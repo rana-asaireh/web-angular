@@ -51,6 +51,7 @@
 					*ngIf="child.showSearchBar"
 					[input]="child.searchInputSchema"
 					[form]="getSubSectionFormGroup(child)"
+					class="mb-2 d-block"
 				>
 				</hyr-form-input>
 				<div *ngFor="let item of child.children; index as i">
@@ -58,9 +59,9 @@
 						*ngIf="i < (child.itemLimit || itemLimit) || child.showMore"
 						class="d-flex justify-content-between align-items-baseline"
 					>
-						<label [for]="child.checkboxes[i].key" class="fs-14 text-capitalize text-body">{{
-							item.name
-						}}</label>
+						<label [for]="child.checkboxes[i].key" class="fs-14 text-capitalize text-body">
+							<span [innerHtml]="item.name"></span>
+						</label>
 						<hyr-form-input
 							[input]="child.checkboxes[i]"
 							[form]="getSubSectionFormGroup(child)"
@@ -97,7 +98,7 @@
 					*ngIf="!isStatus && checkboxes[i]"
 					class="text-capitalize fs-14 txt-dark"
 				>
-					{{ item.name }}
+					<span [innerHtml]="item.name"></span>
 				</label>
 				<label
 					[for]="checkboxes[i].key"

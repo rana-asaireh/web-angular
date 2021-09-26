@@ -1425,6 +1425,7 @@
 		"select_the_stages_you_want_to_use": "Select the stages you want to use:"
 	},
 	"talent_acquisition": {
+		"word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
 		"location": "Location",
 		"active": "Active",
 		"professional_information": "Professional Information",

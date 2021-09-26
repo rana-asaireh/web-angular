@@ -7,7 +7,7 @@ import { FilePreviewModel } from '@shared/models/FilePreview.model';
 
 export class FileUploadAdapter extends FilePickerAdapter {
 	uploadProgress = 0;
-
+	public persist = false;
 	constructor(private http: HttpClient) {
 		super();
 	}
@@ -16,6 +16,7 @@ export class FileUploadAdapter extends FilePickerAdapter {
 		if (!fileItem.skipUpload) {
 			const form = new FormData();
 			form.append('file', fileItem.file);
+			form.append('persist', String(this.persist));
 			const api = apiPaths.files.upload;
 			const req = new HttpRequest('POST', api, form, { reportProgress: true });
 
