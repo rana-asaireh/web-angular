@@ -20,7 +20,7 @@
 					<ul class="navbar-nav mr-auto">
 						<li class="nav-item">
 							<a class="nav-link text-headings" href="https://www.doh.gov.ae/en/about" target="_blank">{{
-								'landing.about_us' | translate
+								'home_page.doh.about_us' | translate
 							}}</a>
 						</li>
 						<li class="nav-item">
@@ -28,12 +28,12 @@
 								class="nav-link text-headings"
 								href="https://www.doh.gov.ae/en/programs-initiatives"
 								target="_blank"
-								>{{ 'landing.programs_campaigns' | translate }}</a
+								>{{ 'home_page.doh.programs_campaigns' | translate }}</a
 							>
 						</li>
 						<li class="nav-item">
 							<a class="nav-link text-headings" href="https://www.doh.gov.ae/en/events" target="_blank">{{
-								'landing.events' | translate
+								'home_page.doh.events' | translate
 							}}</a>
 						</li>
 						<li class="nav-item">
@@ -41,7 +41,7 @@
 								class="nav-link text-headings"
 								href="https://www.doh.gov.ae/en/contact-us"
 								target="_blank"
-								>{{ 'landing.contact_us' | translate }}</a
+								>{{ 'home_page.doh.contact_us' | translate }}</a
 							>
 						</li>
 					</ul>
@@ -52,14 +52,14 @@
 							class="btn btn-outline-primary my-2 my-sm-0 mr-2"
 							type="submit"
 						>
-							{{ 'landing.login' | translate }}
+							{{ 'home_page.doh.login' | translate }}
 						</button>
 						<button
 							[routerLink]="['/auth/jobseeker/signup']"
 							class="btn btn-primary my-2 my-sm-0"
 							type="submit"
 						>
-							{{ 'landing.register' | translate }}
+							{{ 'home_page.doh.register' | translate }}
 						</button>
 					</div>
 				</div>
@@ -68,12 +68,12 @@
 		<section class="banner mb-5">
 			<div class="container h-100 d-flex align-items-center justify-content-center">
 				<div class="text-center">
-					<h1 class="h1 text-white mb-3">{{ 'landing.come_build_the_future_with_us' | translate }}</h1>
+					<h1 class="h1 text-white mb-3">{{ 'home_page.doh.come_build_the_future_with_us' | translate }}</h1>
 					<div class="h5 font-weight-light text-white mb-4">
-						{{ 'landing.banner_description' | translate }}
+						{{ 'home_page.doh.banner_description' | translate }}
 					</div>
 					<a href="/jobs" class="btn btn-outline-primary text-white border-white">{{
-						'landing.find_jobs' | translate
+						'home_page.doh.find_jobs' | translate
 					}}</a>
 				</div>
 			</div>
@@ -82,21 +82,23 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-lg-6">
-						<h3 class="h3 text-headings mb-3">{{ 'landing.about_department_of_health' | translate }}</h3>
+						<h3 class="h3 text-headings mb-3">
+							{{ 'home_page.doh.about_department_of_health' | translate }}
+						</h3>
 						<p class="text-body font-weight-light mb-2">
-							{{ 'landing.department_of_health_abu_dhabi' | translate }}
+							{{ 'home_page.doh.department_of_health_abu_dhabi' | translate }}
 						</p>
 						<p class="text-body font-weight-light mb-2">
-							{{ 'landing.doh_defines_the_strategy_for_the_health' | translate }}
+							{{ 'home_page.doh.doh_defines_the_strategy_for_the_health' | translate }}
 						</p>
 						<p class="text-body font-weight-light mb-2">
-							{{ 'landing.in_addition_doh_shapes_the_regulatory' | translate }}
+							{{ 'home_page.doh.in_addition_doh_shapes_the_regulatory' | translate }}
 						</p>
 						<p class="text-body font-weight-light mb-2">
-							{{ 'landing.doh_also_drives_programs_to_increase' | translate }}
+							{{ 'home_page.doh.doh_also_drives_programs_to_increase' | translate }}
 						</p>
 						<a href="https://www.doh.gov.ae/en/about" class="text-primary">{{
-							'landing.read_more' | translate
+							'home_page.doh.read_more' | translate
 						}}</a>
 					</div>
 					<div class="col-lg-6 mt-4 mt-lg-0">
@@ -111,15 +113,15 @@
 				<div class="row">
 					<div class="col-lg-3">
 						<div class="grid-sm">
-							<h3 class="h3 text-headings mb-3">{{ 'landing.how_do_we_hire' | translate }}</h3>
+							<h3 class="h3 text-headings mb-3">{{ 'home_page.doh.how_do_we_hire' | translate }}</h3>
 							<p class="text-body font-weight-light mb-2">
-								{{ 'landing.how_do_we_hire_description' | translate }}
+								{{ 'home_page.doh.how_do_we_hire_description' | translate }}
 							</p>
 						</div>
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-one.svg" alt="" />
-								<h6 class="text-center h6 mt-3">{{ 'landing.application' | translate }}</h6>
+								<h6 class="text-center h6 mt-3">{{ 'home_page.doh.application' | translate }}</h6>
 							</div>
 						</div>
 					</div>
@@ -127,13 +129,13 @@
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 mt-lg-0 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-two.svg" alt="" />
-								<h6 class="text-center h6 mt-3">{{ 'landing.initial_interview' | translate }}</h6>
+								<h6 class="text-center h6 mt-3">{{ 'home_page.doh.initial_interview' | translate }}</h6>
 							</div>
 						</div>
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-three.svg" alt="" />
-								<h6 class="text-center h6 mt-3">{{ 'landing.final_interview' | translate }}</h6>
+								<h6 class="text-center h6 mt-3">{{ 'home_page.doh.final_interview' | translate }}</h6>
 							</div>
 						</div>
 					</div>
@@ -141,13 +143,13 @@
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 mt-lg-0 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-four.svg" alt="" />
-								<h6 class="text-center h6 mt-3">{{ 'landing.assessment' | translate }}</h6>
+								<h6 class="text-center h6 mt-3">{{ 'home_page.doh.assessment' | translate }}</h6>
 							</div>
 						</div>
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-five.svg" alt="" />
-								<h6 class="text-center h6 mt-3">{{ 'landing.decision' | translate }}</h6>
+								<h6 class="text-center h6 mt-3">{{ 'home_page.doh.decision' | translate }}</h6>
 							</div>
 						</div>
 					</div>
@@ -155,7 +157,7 @@
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 mt-lg-0 p-4 grid-lg">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-six.svg" alt="" />
-								<h6 class="text-center h6 mt-3">{{ 'landing.offer' | translate }}</h6>
+								<h6 class="text-center h6 mt-3">{{ 'home_page.doh.offer' | translate }}</h6>
 							</div>
 						</div>
 					</div>
@@ -169,14 +171,14 @@
 					<div class="col-md-6 d-flex align-items-center">
 						<div>
 							<div class="h5 font-weight-light text-body">
-								{{ 'landing.life_department_of_health' | translate }}
+								{{ 'home_page.doh.life_department_of_health' | translate }}
 							</div>
 							<h2 class="h2 text-headings mt-3">
-								{{ 'landing.together_we_can_build_something_meaningful' | translate }}
+								{{ 'home_page.doh.together_we_can_build_something_meaningful' | translate }}
 							</h2>
 							<a href="#" class="d-inline-flex align-items-center mt-4">
 								<img src="../../../../assets/images/home-page/doh/ic-play.svg" alt="" />
-								<span class="mx-2 text-headings">{{ 'landing.play_video' | translate }}</span>
+								<span class="mx-2 text-headings">{{ 'home_page.doh.play_video' | translate }}</span>
 							</a>
 						</div>
 					</div>
@@ -189,21 +191,21 @@
 
 		<section class="benefits py-5 mt-5 position-relative">
 			<div class="container my-5">
-				<h3 class="h3 text-headings mb-3 text-center">{{ 'landing.employee_benefits' | translate }}</h3>
+				<h3 class="h3 text-headings mb-3 text-center">{{ 'home_page.doh.employee_benefits' | translate }}</h3>
 				<p class="text-body text-center font-weight-light mb-2">
-					{{ 'landing.employee_benefits_description' | translate }}
+					{{ 'home_page.doh.employee_benefits_description' | translate }}
 				</p>
 				<div class="row mt-5">
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-one">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-one.svg" alt="" />
-							<h6 class="text-center h6 mt-3">{{ 'landing.social_security' | translate }}</h6>
+							<h6 class="text-center h6 mt-3">{{ 'home_page.doh.social_security' | translate }}</h6>
 						</div>
 					</div>
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-two">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-two.svg" alt="" />
-							<h6 class="text-center h6 mt-3">{{ 'landing.perks_bonuses' | translate }}</h6>
+							<h6 class="text-center h6 mt-3">{{ 'home_page.doh.perks_bonuses' | translate }}</h6>
 						</div>
 					</div>
 					<div
@@ -211,25 +213,25 @@
 					>
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-three.svg" alt="" />
-							<h6 class="text-center h6 mt-3">{{ 'landing.employee_allowance' | translate }}</h6>
+							<h6 class="text-center h6 mt-3">{{ 'home_page.doh.employee_allowance' | translate }}</h6>
 						</div>
 					</div>
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-four">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-four.svg" alt="" />
-							<h6 class="text-center h6 mt-3">{{ 'landing.pay_raise' | translate }}</h6>
+							<h6 class="text-center h6 mt-3">{{ 'home_page.doh.pay_raise' | translate }}</h6>
 						</div>
 					</div>
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-five">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-five.svg" alt="" />
-							<h6 class="text-center h6 mt-3">{{ 'landing.health_insurance' | translate }}</h6>
+							<h6 class="text-center h6 mt-3">{{ 'home_page.doh.health_insurance' | translate }}</h6>
 						</div>
 					</div>
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-six">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-six.svg" alt="" />
-							<h6 class="text-center h6 mt-3">{{ 'landing.paid_vacation' | translate }}</h6>
+							<h6 class="text-center h6 mt-3">{{ 'home_page.doh.paid_vacation' | translate }}</h6>
 						</div>
 					</div>
 					<div
@@ -237,7 +239,7 @@
 					>
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-seven.svg" alt="" />
-							<h6 class="text-center h6 mt-3">{{ 'landing.meal_breaks' | translate }}</h6>
+							<h6 class="text-center h6 mt-3">{{ 'home_page.doh.meal_breaks' | translate }}</h6>
 						</div>
 					</div>
 					<div
@@ -245,7 +247,7 @@
 					>
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-eight.svg" alt="" />
-							<h6 class="text-center h6 mt-3">{{ 'landing.achievement_award' | translate }}</h6>
+							<h6 class="text-center h6 mt-3">{{ 'home_page.doh.achievement_award' | translate }}</h6>
 						</div>
 					</div>
 				</div>
@@ -254,14 +256,14 @@
 
 		<section class="jobs py-5 mt-5 position-relative">
 			<div class="container my-5">
-				<h3 class="h3 text-headings mb-4 text-center">{{ 'landing.current_openings' | translate }}</h3>
+				<h3 class="h3 text-headings mb-4 text-center">{{ 'home_page.doh.current_openings' | translate }}</h3>
 				<div class="row">
 					<div class="col-md-12 col-lg-6 mb-3" *ngFor="let jobPost of jobPosts.docs">
 						<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
 					</div>
 				</div>
 				<div class="text-center mt-4">
-					<a href="/jobs" class="text-primary">{{ 'landing.view_all_jobs' | translate }}</a>
+					<a href="/jobs" class="text-primary">{{ 'home_page.doh.view_all_jobs' | translate }}</a>
 				</div>
 			</div>
 		</section>
@@ -280,7 +282,7 @@
 								href="https://www.doh.gov.ae/en/about"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>{{ 'landing.about_us' | translate }}</a
+								>{{ 'home_page.doh.about_us' | translate }}</a
 							>
 						</div>
 						<div class="mx-3">
@@ -288,7 +290,7 @@
 								href="https://www.doh.gov.ae/en/programs-initiatives"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>{{ 'landing.programs_campaigns' | translate }}</a
+								>{{ 'home_page.doh.programs_campaigns' | translate }}</a
 							>
 						</div>
 						<div class="mx-3">
@@ -296,7 +298,7 @@
 								href="https://www.doh.gov.ae/en/events"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>{{ 'landing.events' | translate }}</a
+								>{{ 'home_page.doh.events' | translate }}</a
 							>
 						</div>
 						<div class="ml-3">
@@ -304,7 +306,7 @@
 								href="https://www.doh.gov.ae/en/contact-us"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>{{ 'landing.contact_us' | translate }}</a
+								>{{ 'home_page.doh.contact_us' | translate }}</a
 							>
 						</div>
 					</div>
@@ -345,7 +347,7 @@
 								href="https://www.doh.gov.ae/en/privacy-policy"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>{{ 'landing.privacy_policy' | translate }}</a
+								>{{ 'home_page.doh.privacy_policy' | translate }}</a
 							>
 						</div>
 						<div class="mx-3">
@@ -353,13 +355,13 @@
 								href="https://www.doh.gov.ae/en/term-of-use"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>{{ 'landing.terms_conditions' | translate }}</a
+								>{{ 'home_page.doh.terms_conditions' | translate }}</a
 							>
 						</div>
 					</div>
 					<div class="col-xl-6 d-flex align-items-center justify-content-center justify-content-xl-end mt-3">
 						<div class="text-white opacity-5 font-weight-lighter text-center text-lg-right">
-							{{ 'landing.copy_info' | translate }}
+							{{ 'home_page.doh.copy_info' | translate }}
 						</div>
 					</div>
 				</div>
