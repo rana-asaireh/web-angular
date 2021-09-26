@@ -66,9 +66,9 @@ export class NominatedCandidateItemComponent implements OnInit {
 		const fileName = `${this.nominatedCandidate.first_name}_${
 			this.nominatedCandidate.last_name
 		}_${this.translateService.instant('man_power_plan.cv')}`;
-		const fileExtension = fileKey.split('.')
+		const fileExtension = fileKey.split('.');
 		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName + '.' + fileExtension[fileExtension.length - 1] , data);
+			downloadFile(fileName + '.' + fileExtension[fileExtension.length - 1], data);
 		});
 	}
 

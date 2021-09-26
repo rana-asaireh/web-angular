@@ -8,6 +8,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { yearMonthDay } from '@shared/utilities/dates';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
+import { EvaluationFormLayoutService } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
 
 @Component({
 	selector: 'hyr-scheduled-interviews',
@@ -42,15 +43,24 @@ export class ScheduledInterviewsComponent implements OnInit {
 		},
 	});
 	pagination: Pagination = getPaginationInitials();
+	evaluationFormLayoutContent = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private evaluationFormLayoutService: EvaluationFormLayoutService,
 	) {}
 
 	ngOnInit(): void {
 		this.loadInterviews(1, []);
 		this.initializeFilters();
+		this.getActiveLayout();
+	}
+
+	getActiveLayout(): void {
+		this.evaluationFormLayoutService.getActiveLayout().subscribe(layout => {
+			this.evaluationFormLayoutContent = layout ? layout.content : '';
+		});
 	}
 
 	loadInterviews(page: number, filters: { key: string; value: string }[]): void {

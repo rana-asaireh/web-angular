@@ -27172,12 +27172,10 @@
 				}
 				_setupDropMarker() {
 					const t = this.editor;
-					t.conversion
-						.for('editingDowncast')
-						.markerToHighlight({
-							model: 'drop-target',
-							view: { classes: ['ck-clipboard-drop-target-range'] },
-						});
+					t.conversion.for('editingDowncast').markerToHighlight({
+						model: 'drop-target',
+						view: { classes: ['ck-clipboard-drop-target-range'] },
+					});
 					t.conversion.for('editingDowncast').markerToElement({
 						model: 'drop-target',
 						view: (e, { writer: n }) => {
@@ -28766,18 +28764,14 @@
 						],
 						columns: 5,
 					});
-					t.conversion
-						.for('upcast')
-						.elementToAttribute({
-							view: { name: 'span', styles: { color: /[\s\S]+/ } },
-							model: { key: cS, value: uS('color') },
-						});
-					t.conversion
-						.for('upcast')
-						.elementToAttribute({
-							view: { name: 'font', attributes: { color: /^#?\w+$/ } },
-							model: { key: cS, value: t => t.getAttribute('color') },
-						});
+					t.conversion.for('upcast').elementToAttribute({
+						view: { name: 'span', styles: { color: /[\s\S]+/ } },
+						model: { key: cS, value: uS('color') },
+					});
+					t.conversion.for('upcast').elementToAttribute({
+						view: { name: 'font', attributes: { color: /^#?\w+$/ } },
+						model: { key: cS, value: t => t.getAttribute('color') },
+					});
 					t.conversion.for('downcast').attributeToElement({ model: cS, view: hS('color') });
 					t.commands.add(cS, new mS(t));
 					t.model.schema.extend('$text', { allowAttributes: cS });
@@ -28972,12 +28966,10 @@
 							return e.createAttributeElement('span', { style: 'font-size:' + t }, { priority: 7 });
 						},
 					});
-					e.conversion
-						.for('upcast')
-						.elementToAttribute({
-							model: { key: sS, value: t => t.getStyle('font-size') },
-							view: { name: 'span', styles: { 'font-size': /.*/ } },
-						});
+					e.conversion.for('upcast').elementToAttribute({
+						model: { key: sS, value: t => t.getStyle('font-size') },
+						view: { name: 'span', styles: { 'font-size': /.*/ } },
+					});
 				}
 				_prepareCompatibilityConverter() {
 					const t = this.editor;
@@ -30880,12 +30872,10 @@
 							}
 						}),
 					);
-					e.conversion
-						.for('upcast')
-						.attributeToAttribute({
-							view: { name: t === 'imageBlock' ? 'figure' : 'img', styles: { width: /.+/ } },
-							model: { key: 'width', value: t => t.getStyle('width') },
-						});
+					e.conversion.for('upcast').attributeToAttribute({
+						view: { name: t === 'imageBlock' ? 'figure' : 'img', styles: { width: /.+/ } },
+						model: { key: 'width', value: t => t.getStyle('width') },
+					});
 				}
 			}
 			const hT = {
@@ -32066,12 +32056,10 @@
 					t.conversion
 						.for('editingDowncast')
 						.attributeToElement({ model: 'linkHref', view: (t, e) => dP(uP(t), e) });
-					t.conversion
-						.for('upcast')
-						.elementToAttribute({
-							view: { name: 'a', attributes: { href: true } },
-							model: { key: 'linkHref', value: t => t.getAttribute('href') },
-						});
+					t.conversion.for('upcast').elementToAttribute({
+						view: { name: 'a', attributes: { href: true } },
+						model: { key: 'linkHref', value: t => t.getAttribute('href') },
+					});
 					t.commands.add('link', new kP(t));
 					t.commands.add('unlink', new wP(t));
 					const e = fP(t.t, gP(t.config.get('link.decorators')));
@@ -32532,15 +32520,13 @@
 					t.conversion
 						.for('editingDowncast')
 						.markerToHighlight({ model: $P, view: { classes: ['ck-fake-link-selection'] } });
-					t.conversion
-						.for('editingDowncast')
-						.markerToElement({
-							model: $P,
-							view: {
-								name: 'span',
-								classes: ['ck-fake-link-selection', 'ck-fake-link-selection_collapsed'],
-							},
-						});
+					t.conversion.for('editingDowncast').markerToElement({
+						model: $P,
+						view: {
+							name: 'span',
+							classes: ['ck-fake-link-selection', 'ck-fake-link-selection_collapsed'],
+						},
+					});
 				}
 				destroy() {
 					super.destroy();

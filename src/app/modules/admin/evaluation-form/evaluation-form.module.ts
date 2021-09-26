@@ -34,6 +34,6 @@ import { NgbButtonsModule } from '@ng-bootstrap/ng-bootstrap';
 		StandardEvaluationFormCriteriaComponent,
 	],
 	imports: [CommonModule, EvaluationFormRoutingModule, SharedModule, ReactiveFormsModule, NgbButtonsModule],
-	exports: [],
+	exports: [StandardEvaluationFormComponent],
 })
 export class EvaluationFormModule {}

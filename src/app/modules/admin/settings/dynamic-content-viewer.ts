@@ -1,0 +1,90 @@
+import {
+	Component,
+	ComponentFactoryResolver,
+	Injector,
+	ElementRef,
+	Input,
+	ComponentFactory,
+	ComponentRef,
+	OnDestroy,
+	DoCheck,
+} from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { LogoComponent } from '@shared/components/logo/logo.component';
+import { StandardEvaluationFormComponent } from '../evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+
+@Component({
+	selector: 'hyr-content-viewer',
+	template: '',
+})
+export class ContentViewerComponent implements OnDestroy, DoCheck {
+	private hostElement: HTMLElement;
+	private embeddedComponentFactories: Map<string, ComponentFactory<any>> = new Map();
+	private embeddedComponents: ComponentRef<any>[] = [];
+	componentsList = [StandardEvaluationFormComponent, LogoComponent];
+	xmlDoc: Document | null = null;
+
+	constructor(
+		componentFactoryResolver: ComponentFactoryResolver,
+		elementRef: ElementRef,
+		private injector: Injector,
+		public translate: TranslateService,
+	) {
+		this.hostElement = elementRef.nativeElement;
+		this.componentsList.forEach((component: any) => {
+			const factory = componentFactoryResolver.resolveComponentFactory(component);
+			this.embeddedComponentFactories.set(factory.selector, factory);
+		});
+	}
+
+	@Input()
+	set content(content: any) {
+		this.ngOnDestroy();
+		if (content) {
+			this.buildComponents(content);
+		}
+	}
+
+	private buildComponents(content: any): void {
+		this.hostElement.innerHTML = content.content || '';
+		if (!content || !content.content) {
+			return;
+		}
+
+		this.embeddedComponentFactories.forEach((factory: ComponentFactory<any>, selector: string) => {
+			const embeddedComponentElements = this.hostElement.querySelectorAll(selector);
+
+			if (embeddedComponentElements) {
+				Object.values(embeddedComponentElements).forEach((element: Element) => {
+					// convert NodeList into an array
+					const projectableNodes = [Array.prototype.slice.call(element.childNodes)];
+
+					const embeddedComponent = factory.create(this.injector, projectableNodes, element);
+
+					if (embeddedComponent.componentType === StandardEvaluationFormComponent) {
+						embeddedComponent.instance.categories = content.inputs.categories;
+						embeddedComponent.instance.form = content.inputs.form;
+						embeddedComponent.instance.isPreview = content.inputs.isPreview;
+						embeddedComponent.instance.formValue = content.inputs.formValue;
+						embeddedComponent.instance.disableForm = content.inputs.disableForm;
+						embeddedComponent.instance.totalScore = content.inputs.totalScore;
+					} else {
+						// logo
+						embeddedComponent.instance.clickable = false;
+					}
+					this.embeddedComponents.push(embeddedComponent);
+				});
+			}
+		});
+	}
+
+	ngDoCheck(): void {
+		this.embeddedComponents.forEach(comp => comp.changeDetectorRef.detectChanges());
+	}
+
+	ngOnDestroy(): void {
+		// destroy these components else there will be memory leaks
+		this.embeddedComponents.forEach(comp => comp.destroy());
+		this.embeddedComponents.length = 0;
+	}
+}
