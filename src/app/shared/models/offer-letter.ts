@@ -8,7 +8,9 @@ export interface OfferLetter {
 	deleted: boolean;
 	_id: string;
 	name: string;
-	content: string;
+	content?: string;
+	is_document?: boolean;
+	document?: string;
 }
 export interface OfferLetters {
 	_id: string;
