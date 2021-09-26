@@ -41,6 +41,7 @@ export class EditorComponent implements OnInit, OnChanges {
 				'bulletedList',
 				'insertTable',
 				'alignment',
+				'imageUpload',
 			],
 		},
 		table: {
