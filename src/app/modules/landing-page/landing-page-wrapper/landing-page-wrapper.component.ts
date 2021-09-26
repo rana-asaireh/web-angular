@@ -26,7 +26,7 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 		totalPages: 0,
 		limit: 0,
 	};
-	doh = true;
+	doh = false;
 	samsung = false;
 	coolinc = false;
 	general = false;
