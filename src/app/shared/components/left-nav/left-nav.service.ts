@@ -407,6 +407,12 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
 					{
+						title: 'settings.visa_management.visa_management',
+						link: '/admin/visa-management',
+						// TODO: add permissions
+						hasPermission: true,
+					},
+					{
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),

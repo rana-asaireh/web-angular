@@ -892,6 +892,19 @@
 			"restored_successfully": "Job Template has been restored successfully",
 			"delete_form_modal_text": "Are you sure you want to delete {{template}}?",
 			"restore_form_modal_text": "Are you sure you want to restore {{template}}?"
+		},
+		"visa_management": {
+			"visa_management": "Visa Management",
+			"create_new": "Create New",
+			"visa_number": "Visa Number",
+			"end_date": "End Date",
+			"update": "Update",
+			"visa_job": "Visa Job",
+			"allowed_nationality": "Allowed Nationality",
+			"visa_status": "Visa Status",
+			"visa_status_used": "Used",
+			"visa_status_unused": "Unused",
+			"notes": "Notes"
 		}
 	},
 	"job_seeker": {

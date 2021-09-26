@@ -1,0 +1,35 @@
+<div class="w-100 h-100 bg-white">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ 'settings.visa_management.visa_management' | translate }}
+		</h2>
+		<div
+			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
+		>
+			<hyr-search-bar class="mr-1" filter="active"></hyr-search-bar>
+			<hyr-button
+				*ngIf="canCreate"
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.visa_management.create_new"
+				routerLink="./create"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div class="p-3 border-top">
+		<div class="row">
+			<hyr-visa-management-item *ngFor="let visaManagementItem of [1]" class="col-md-6 col-lg-4">
+			</hyr-visa-management-item>
+		</div>
+		<!-- <hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+		<hyr-pagination
+			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="2"
+		></hyr-pagination> -->
+	</div>
+</div>

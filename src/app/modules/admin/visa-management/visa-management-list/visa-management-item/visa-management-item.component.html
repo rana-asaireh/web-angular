@@ -1,0 +1,36 @@
+<div class="border primary-radius light-shadow my-2">
+	<div class="page-head p-2 d-flex justify-content-end">
+		<label class="text-danger text-capitalize fs-12 mt-2 px-3" *ngIf="false">{{
+			'others.deleted' | translate
+		}}</label>
+		<hyr-button
+			[icon]="false ? 'restore' : 'delete'"
+			type="button"
+			*ngIf="canDelete"
+			classes="primary-border px-1 fs-16 btn-sm mx-2 text-danger"
+		></hyr-button>
+		<hyr-button
+			icon="edit"
+			type="button"
+			*ngIf="canUpdate"
+			classes="primary-border px-1 fs-16 btn-sm text-primary"
+			routerLink="./update/id"
+		></hyr-button>
+	</div>
+	<div class="row no-gutters justify-content-between w-100 mb-2 p-3">
+		<div class="d-flex h-100 cursor-pointer mb-2 mb-lg-0">
+			<div class="d-flex flex-column mx-3">
+				<div class="d-flex align-items-center">
+					<span class="font-weight-bold fs-15"
+						>{{ 'settings.visa_management.visa_number' | translate }}:</span
+					>
+					<span class="fs-15 mx-1">123123</span>
+				</div>
+				<div class="d-flex align-items-center">
+					<span class="fs-15 font-weight-bold">{{ 'settings.visa_management.end_date' | translate }}:</span>
+					<span class="fs-15 mx-1">{{ '2021-04-20T13:40:11.000Z' | date: 'd MMMM y' }}</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

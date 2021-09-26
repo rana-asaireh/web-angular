@@ -106,6 +106,11 @@ const routes: Routes = [
 				path: 'agency',
 				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
 			},
+			{
+				path: 'visa-management',
+				loadChildren: () =>
+					import('./modules/admin/visa-management/visa-management.module').then(m => m.VisaManagementModule),
+			},
 		],
 	},
 	{

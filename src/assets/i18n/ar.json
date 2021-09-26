@@ -838,6 +838,19 @@
 			"restored_successfully": "تمت استعادة قالب الوظيفة بنجاح",
 			"delete_form_modal_text": "هل أنت متأكد أنك تريد حذف {{template}}؟",
 			"restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة {{template}}؟?"
+		},
+		"visa_management": {
+			"visa_management": "إدارة التأشيرات",
+			"create_new": "إنشاء جديد",
+			"visa_number": "رقم التأشيرة",
+			"end_date": "تاريخ الانتهاء",
+			"update": "تحديث",
+			"visa_job": "وظيفة تأشيرة",
+			"allowed_nationality": "الجنسية المسموح بها",
+			"visa_status": "حالة التأشيرة",
+			"visa_status_used": "مستعمل",
+			"visa_status_unused": "غير مستعمل",
+			"notes": "ملاحظات"
 		}
 	},
 	"job_seeker": {
