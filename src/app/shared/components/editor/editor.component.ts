@@ -45,7 +45,15 @@ export class EditorComponent implements OnInit, OnChanges {
 			],
 		},
 		table: {
-			contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
+			contentToolbar: [
+				'tableColumn',
+				'tableRow',
+				'mergeTableCells',
+				'tableCellProperties',
+				'tableWidth',
+				'insertTableColumnLeft',
+				'insertTableColumnLeft',
+			],
 		},
 		alignment: {
 			options: ['left', 'right', 'center', 'justify'],
