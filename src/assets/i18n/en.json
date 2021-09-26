@@ -112,6 +112,9 @@
 		"apply": "apply"
 	},
 	"settings": {
+		"questions_builder": {
+			"questions_builder": "Questions Builder"
+		},
 		"admin": {
 			"users.create_label": "Create Users",
 			"users.create_button": "create now",
@@ -596,6 +599,7 @@
 			"organization_settings": "Organization Settings"
 		},
 		"offer_settings": {
+			"offer_settings": "Offer Settings",
 			"salary_range": "Salary Range",
 			"create_new_offer_letter": "Create New Offer Letter",
 			"update_offer_letter": "Update Offer Letter",
