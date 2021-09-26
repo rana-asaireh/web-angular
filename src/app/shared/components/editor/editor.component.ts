@@ -52,7 +52,7 @@ export class EditorComponent implements OnInit, OnChanges {
 				'tableCellProperties',
 				'tableWidth',
 				'insertTableColumnLeft',
-				'insertTableColumnLeft',
+				'insertTableColumnRight',
 			],
 		},
 		alignment: {
