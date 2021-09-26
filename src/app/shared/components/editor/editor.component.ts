@@ -41,10 +41,19 @@ export class EditorComponent implements OnInit, OnChanges {
 				'bulletedList',
 				'insertTable',
 				'alignment',
+				'imageUpload',
 			],
 		},
 		table: {
-			contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
+			contentToolbar: [
+				'tableColumn',
+				'tableRow',
+				'mergeTableCells',
+				'tableCellProperties',
+				'tableWidth',
+				'insertTableColumnLeft',
+				'insertTableColumnRight',
+			],
 		},
 		alignment: {
 			options: ['left', 'right', 'center', 'justify'],
