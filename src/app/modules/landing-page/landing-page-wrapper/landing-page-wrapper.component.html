@@ -19,29 +19,29 @@
 				<div class="collapse navbar-collapse" id="navbarSupportedContent">
 					<ul class="navbar-nav mr-auto">
 						<li class="nav-item">
-							<a class="nav-link text-headings" href="https://www.doh.gov.ae/en/about" target="_blank"
-								>About Us</a
-							>
+							<a class="nav-link text-headings" href="https://www.doh.gov.ae/en/about" target="_blank">{{
+								'landing.about_us' | translate
+							}}</a>
 						</li>
 						<li class="nav-item">
 							<a
 								class="nav-link text-headings"
 								href="https://www.doh.gov.ae/en/programs-initiatives"
 								target="_blank"
-								>Programs & Campaigns</a
+								>{{ 'landing.programs_campaigns' | translate }}</a
 							>
 						</li>
 						<li class="nav-item">
-							<a class="nav-link text-headings" href="https://www.doh.gov.ae/en/events" target="_blank"
-								>Events</a
-							>
+							<a class="nav-link text-headings" href="https://www.doh.gov.ae/en/events" target="_blank">{{
+								'landing.events' | translate
+							}}</a>
 						</li>
 						<li class="nav-item">
 							<a
 								class="nav-link text-headings"
 								href="https://www.doh.gov.ae/en/contact-us"
 								target="_blank"
-								>Contact Us</a
+								>{{ 'landing.contact_us' | translate }}</a
 							>
 						</li>
 					</ul>
@@ -52,14 +52,14 @@
 							class="btn btn-outline-primary my-2 my-sm-0 mr-2"
 							type="submit"
 						>
-							Login
+							{{ 'landing.login' | translate }}
 						</button>
 						<button
 							[routerLink]="['/auth/jobseeker/signup']"
 							class="btn btn-primary my-2 my-sm-0"
 							type="submit"
 						>
-							Register
+							{{ 'landing.register' | translate }}
 						</button>
 					</div>
 				</div>
@@ -68,9 +68,13 @@
 		<section class="banner mb-5">
 			<div class="container h-100 d-flex align-items-center justify-content-center">
 				<div class="text-center">
-					<h1 class="h1 text-white mb-3">Come Build The Future With Us</h1>
-					<div class="h5 font-weight-light text-white mb-4">Lorem Ipsum is simply dummy typesetting.</div>
-					<a href="/jobs" class="btn btn-outline-primary text-white border-white">Find Jobs</a>
+					<h1 class="h1 text-white mb-3">{{ 'landing.come_build_the_future_with_us' | translate }}</h1>
+					<div class="h5 font-weight-light text-white mb-4">
+						{{ 'landing.banner_description' | translate }}
+					</div>
+					<a href="/jobs" class="btn btn-outline-primary text-white border-white">{{
+						'landing.find_jobs' | translate
+					}}</a>
 				</div>
 			</div>
 		</section>
@@ -78,27 +82,22 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-lg-6">
-						<h3 class="h3 text-headings mb-3">About Department of Health</h3>
+						<h3 class="h3 text-headings mb-3">{{ 'landing.about_department_of_health' | translate }}</h3>
 						<p class="text-body font-weight-light mb-2">
-							Department of Health Abu Dhabi is the regulative body of the Healthcare Sector in the
-							Emirate of Abu Dhabi and ensures excellence in Healthcare for the community by monitoring
-							the health status of the population.
+							{{ 'landing.department_of_health_abu_dhabi' | translate }}
 						</p>
 						<p class="text-body font-weight-light mb-2">
-							DOH defines the strategy for the health system, monitors and analyses the health status of
-							the population and performance of the system.
+							{{ 'landing.doh_defines_the_strategy_for_the_health' | translate }}
 						</p>
 						<p class="text-body font-weight-light mb-2">
-							In addition DoH shapes the regulatory framework for the health system, inspects against
-							regulations, enforce standards, and encourages adoption of world – class best practices and
-							performance targets by all healthcare service providers in the Emirate.
+							{{ 'landing.in_addition_doh_shapes_the_regulatory' | translate }}
 						</p>
 						<p class="text-body font-weight-light mb-2">
-							DoH also drives programs to increase awareness and adoption of healthy living standards
-							among the residents of the Emirate of Abu Dhabi in addition to regulating scope of services,
-							premiums and reimbursement rates of the health system in the Emirate of Abu Dhabi.
+							{{ 'landing.doh_also_drives_programs_to_increase' | translate }}
 						</p>
-						<a href="https://www.doh.gov.ae/en/about" class="text-primary">Read More</a>
+						<a href="https://www.doh.gov.ae/en/about" class="text-primary">{{
+							'landing.read_more' | translate
+						}}</a>
 					</div>
 					<div class="col-lg-6 mt-4 mt-lg-0">
 						<img src="../../../../assets/images/home-page/doh/about.jpg" alt="" class="img-fluid" />
@@ -112,16 +111,15 @@
 				<div class="row">
 					<div class="col-lg-3">
 						<div class="grid-sm">
-							<h3 class="h3 text-headings mb-3">How Do We Hire?</h3>
+							<h3 class="h3 text-headings mb-3">{{ 'landing.how_do_we_hire' | translate }}</h3>
 							<p class="text-body font-weight-light mb-2">
-								Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-								has been the industry’s standard dummy text ever since the 1500s.
+								{{ 'landing.how_do_we_hire_description' | translate }}
 							</p>
 						</div>
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-one.svg" alt="" />
-								<h6 class="text-center h6 mt-3">Application</h6>
+								<h6 class="text-center h6 mt-3">{{ 'landing.application' | translate }}</h6>
 							</div>
 						</div>
 					</div>
@@ -129,13 +127,13 @@
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 mt-lg-0 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-two.svg" alt="" />
-								<h6 class="text-center h6 mt-3">Initial Interview</h6>
+								<h6 class="text-center h6 mt-3">{{ 'landing.initial_interview' | translate }}</h6>
 							</div>
 						</div>
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-three.svg" alt="" />
-								<h6 class="text-center h6 mt-3">Final Interview</h6>
+								<h6 class="text-center h6 mt-3">{{ 'landing.final_interview' | translate }}</h6>
 							</div>
 						</div>
 					</div>
@@ -143,13 +141,13 @@
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 mt-lg-0 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-four.svg" alt="" />
-								<h6 class="text-center h6 mt-3">Assessment</h6>
+								<h6 class="text-center h6 mt-3">{{ 'landing.assessment' | translate }}</h6>
 							</div>
 						</div>
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 p-4 grid-sm">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-five.svg" alt="" />
-								<h6 class="text-center h6 mt-3">Decision</h6>
+								<h6 class="text-center h6 mt-3">{{ 'landing.decision' | translate }}</h6>
 							</div>
 						</div>
 					</div>
@@ -157,7 +155,7 @@
 						<div class="bg-white d-flex align-items-center justify-content-center mt-4 mt-lg-0 p-4 grid-lg">
 							<div>
 								<img src="../../../../assets/images/home-page/doh/hire-six.svg" alt="" />
-								<h6 class="text-center h6 mt-3">Offer</h6>
+								<h6 class="text-center h6 mt-3">{{ 'landing.offer' | translate }}</h6>
 							</div>
 						</div>
 					</div>
@@ -170,11 +168,15 @@
 				<div class="row">
 					<div class="col-md-6 d-flex align-items-center">
 						<div>
-							<div class="h5 font-weight-light text-body">Life @ Department of Health</div>
-							<h2 class="h2 text-headings mt-3">Together We Can Build Something Meaningful</h2>
+							<div class="h5 font-weight-light text-body">
+								{{ 'landing.life_department_of_health' | translate }}
+							</div>
+							<h2 class="h2 text-headings mt-3">
+								{{ 'landing.together_we_can_build_something_meaningful' | translate }}
+							</h2>
 							<a href="#" class="d-inline-flex align-items-center mt-4">
 								<img src="../../../../assets/images/home-page/doh/ic-play.svg" alt="" />
-								<span class="mx-2 text-headings">Play Video</span>
+								<span class="mx-2 text-headings">{{ 'landing.play_video' | translate }}</span>
 							</a>
 						</div>
 					</div>
@@ -187,22 +189,21 @@
 
 		<section class="benefits py-5 mt-5 position-relative">
 			<div class="container my-5">
-				<h3 class="h3 text-headings mb-3 text-center">Employee Benefits</h3>
+				<h3 class="h3 text-headings mb-3 text-center">{{ 'landing.employee_benefits' | translate }}</h3>
 				<p class="text-body text-center font-weight-light mb-2">
-					Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-					industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley.
+					{{ 'landing.employee_benefits_description' | translate }}
 				</p>
 				<div class="row mt-5">
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-one">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-one.svg" alt="" />
-							<h6 class="text-center h6 mt-3">Social Security</h6>
+							<h6 class="text-center h6 mt-3">{{ 'landing.social_security' | translate }}</h6>
 						</div>
 					</div>
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-two">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-two.svg" alt="" />
-							<h6 class="text-center h6 mt-3">Perks & Bonuses</h6>
+							<h6 class="text-center h6 mt-3">{{ 'landing.perks_bonuses' | translate }}</h6>
 						</div>
 					</div>
 					<div
@@ -210,25 +211,25 @@
 					>
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-three.svg" alt="" />
-							<h6 class="text-center h6 mt-3">Employee Allowance</h6>
+							<h6 class="text-center h6 mt-3">{{ 'landing.employee_allowance' | translate }}</h6>
 						</div>
 					</div>
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-four">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-four.svg" alt="" />
-							<h6 class="text-center h6 mt-3">Pay Raise</h6>
+							<h6 class="text-center h6 mt-3">{{ 'landing.pay_raise' | translate }}</h6>
 						</div>
 					</div>
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-five">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-five.svg" alt="" />
-							<h6 class="text-center h6 mt-3">Health Insurance</h6>
+							<h6 class="text-center h6 mt-3">{{ 'landing.health_insurance' | translate }}</h6>
 						</div>
 					</div>
 					<div class="col-6 col-md-3 col-sm-6 d-flex align-items-center justify-content-center cols col-six">
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-six.svg" alt="" />
-							<h6 class="text-center h6 mt-3">Paid Vacation</h6>
+							<h6 class="text-center h6 mt-3">{{ 'landing.paid_vacation' | translate }}</h6>
 						</div>
 					</div>
 					<div
@@ -236,7 +237,7 @@
 					>
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-seven.svg" alt="" />
-							<h6 class="text-center h6 mt-3">Meal Breaks</h6>
+							<h6 class="text-center h6 mt-3">{{ 'landing.meal_breaks' | translate }}</h6>
 						</div>
 					</div>
 					<div
@@ -244,7 +245,7 @@
 					>
 						<div class="text-center">
 							<img src="../../../../assets/images/home-page/doh/benefit-eight.svg" alt="" />
-							<h6 class="text-center h6 mt-3">Achievement Award</h6>
+							<h6 class="text-center h6 mt-3">{{ 'landing.achievement_award' | translate }}</h6>
 						</div>
 					</div>
 				</div>
@@ -253,14 +254,14 @@
 
 		<section class="jobs py-5 mt-5 position-relative">
 			<div class="container my-5">
-				<h3 class="h3 text-headings mb-4 text-center">Current Openings</h3>
+				<h3 class="h3 text-headings mb-4 text-center">{{ 'landing.current_openings' | translate }}</h3>
 				<div class="row">
 					<div class="col-md-12 col-lg-6 mb-3" *ngFor="let jobPost of jobPosts.docs">
 						<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
 					</div>
 				</div>
 				<div class="text-center mt-4">
-					<a href="/jobs" class="text-primary">View All Jobs</a>
+					<a href="/jobs" class="text-primary">{{ 'landing.view_all_jobs' | translate }}</a>
 				</div>
 			</div>
 		</section>
@@ -279,7 +280,7 @@
 								href="https://www.doh.gov.ae/en/about"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>About Us</a
+								>{{ 'landing.about_us' | translate }}</a
 							>
 						</div>
 						<div class="mx-3">
@@ -287,7 +288,7 @@
 								href="https://www.doh.gov.ae/en/programs-initiatives"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>Programs & Campaigns</a
+								>{{ 'landing.programs_campaigns' | translate }}</a
 							>
 						</div>
 						<div class="mx-3">
@@ -295,7 +296,7 @@
 								href="https://www.doh.gov.ae/en/events"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>Events</a
+								>{{ 'landing.events' | translate }}</a
 							>
 						</div>
 						<div class="ml-3">
@@ -303,7 +304,7 @@
 								href="https://www.doh.gov.ae/en/contact-us"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>Contact Us</a
+								>{{ 'landing.contact_us' | translate }}</a
 							>
 						</div>
 					</div>
@@ -344,7 +345,7 @@
 								href="https://www.doh.gov.ae/en/privacy-policy"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>Privacy Policy</a
+								>{{ 'landing.privacy_policy' | translate }}</a
 							>
 						</div>
 						<div class="mx-3">
@@ -352,13 +353,13 @@
 								href="https://www.doh.gov.ae/en/term-of-use"
 								target="_blank"
 								class="text-white opacity-5 font-weight-lighter"
-								>Terms & Conditions</a
+								>{{ 'landing.terms_conditions' | translate }}</a
 							>
 						</div>
 					</div>
 					<div class="col-xl-6 d-flex align-items-center justify-content-center justify-content-xl-end mt-3">
 						<div class="text-white opacity-5 font-weight-lighter text-center text-lg-right">
-							© 2020 Department of Health Abu Dhabi. All rights reserved.
+							{{ 'landing.copy_info' | translate }}
 						</div>
 					</div>
 				</div>
