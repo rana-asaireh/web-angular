@@ -87,7 +87,9 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {
-		this.getVariables();
+		if (!this.offerLetterVariables) {
+			this.getVariables();
+		}
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 		this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
 		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.upload));
