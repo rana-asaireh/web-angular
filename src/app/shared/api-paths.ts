@@ -373,6 +373,13 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
 		},
+		visaManagement: {
+			create: `${environment.apiPath}/visa-management`,
+			getAll: `${environment.apiPath}/visa-management`,
+			delete: `${environment.apiPath}/visa-management/{id}`,
+			update: `${environment.apiPath}/visa-management/{id}`,
+			getItem: `${environment.apiPath}/visa-management/{id}`,
+		},
 	},
 	jobSeeker: {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',

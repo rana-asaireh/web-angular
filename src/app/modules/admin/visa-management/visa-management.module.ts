@@ -7,9 +7,15 @@ import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { VisaManagementItemComponent } from './visa-management-list/visa-management-item/visa-management-item.component';
 import { VisaManagementFormComponent } from './visa-management-form/visa-management-form.component';
+import { VisaDetailsComponent } from './visa-management-list/visa-management-item/visa-details/visa-details.component';
 
 @NgModule({
-	declarations: [VisaManagementListComponent, VisaManagementItemComponent, VisaManagementFormComponent],
+	declarations: [
+		VisaManagementListComponent,
+		VisaManagementItemComponent,
+		VisaManagementFormComponent,
+		VisaDetailsComponent,
+	],
 	imports: [CommonModule, VisaManagementRoutingModule, SharedModule, ReactiveFormsModule],
 })
 export class VisaManagementModule {}

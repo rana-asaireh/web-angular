@@ -1,7 +1,8 @@
 import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -9,9 +10,14 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { VisaManagementItem } from '@shared/models/visa-management.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { ListService } from '../../dropdown-values/list/list.service';
+import { JobTemplateService } from '../../job-templates/services/job-template.service';
+import { VisaManagementService } from '../service/visa-management.service';
 
 @Component({
 	selector: 'hyr-visa-management-form',
@@ -27,16 +33,11 @@ export class VisaManagementFormComponent implements OnInit {
 		label: 'settings.visa_management.visa_number',
 		validation: { required: true, min: 0 },
 	});
-	visaJob = new TextBox({
+	visaJob = new Dropdown({
 		key: 'visa_job',
-		label: 'settings.visa_management.visa_job',
-		validation: { required: true },
-	});
-	allowedNationality = new Dropdown({
-		key: 'allowed_nationality',
 		value: '',
-		label: 'settings.visa_management.allowed_nationality',
-		placeholder: 'settings.visa_management.allowed_nationality',
+		label: 'settings.visa_management.visa_job',
+		placeholder: 'settings.visa_management.visa_job',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -46,8 +47,23 @@ export class VisaManagementFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	allowedNationality = new Dropdown({
+		key: 'allowed_nationality',
+		value: '',
+		label: 'settings.visa_management.allowed_nationalities',
+		placeholder: 'settings.visa_management.allowed_nationalities',
+		options: [],
+		config: {
+			multiple: true,
+			isSearchable: true,
+			currentOption: {},
+		},
+		validation: {
+			required: true,
+		},
+	});
 	endDate = new Datepicker({
-		key: 'end_date',
+		key: 'visa_end_date',
 		value: {
 			day: this.today.getDate() + 1,
 			month: this.today.getMonth() + 1,
@@ -83,21 +99,52 @@ export class VisaManagementFormComponent implements OnInit {
 			rows: 2,
 		},
 	});
-	id = '';
+	visaId = '';
+	loading = false;
 
 	constructor(
+		private router: Router,
 		private route: ActivatedRoute,
 		private location: Location,
 		private inputGeneratorService: InputsGeneratorService,
 		private listService: ListService,
+		private jobTemplatesService: JobTemplateService,
+		private visaManagementService: VisaManagementService,
+		private translateService: TranslateService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			this.id = params.get('id') as string;
-		});
 		this.initializeForm();
 		this.loadNationalities();
+		this.loadJobTemplates();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.visaId = params.get('id') as string;
+			if (this.visaId) {
+				this.getVisa(this.visaId);
+			}
+		});
+	}
+
+	getVisa(id: string): void {
+		this.visaManagementService.getVisa(id).subscribe(visa => {
+			this.form.patchValue({
+				visa_number: visa.visa_number,
+				visa_job: visa.visa_job._id,
+				allowed_nationality: visa.allowed_nationality,
+				visa_end_date: generateDateObject(visa.visa_end_date),
+				visa_status: visa.visa_status,
+				notes: visa.notes,
+			});
+			this.visaJob = this.setupCurrentOption(
+				{
+					id: -1,
+					key: visa.visa_job._id,
+					value: visa.visa_job.title,
+				},
+				this.visaJob,
+			);
+		});
 	}
 
 	initializeForm(): void {
@@ -116,16 +163,6 @@ export class VisaManagementFormComponent implements OnInit {
 		]);
 	}
 
-	goBack(): void {
-		this.location.back();
-	}
-
-	onSave(): void {
-		this.form.markAllAsTouched();
-		if (this.form.valid) {
-		}
-	}
-
 	loadNationalities(term?: string): void {
 		this.listService
 			.getList(
@@ -139,5 +176,83 @@ export class VisaManagementFormComponent implements OnInit {
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 				);
 			});
+	}
+
+	loadJobTemplates(term = ''): void {
+		this.jobTemplatesService.get({ name: term }).subscribe(response => {
+			this.visaJob.options = populateDropDownItems(response.docs, 'title');
+		});
+	}
+
+	goBack(): void {
+		this.location.back();
+	}
+
+	onSave(): void {
+		this.form.markAllAsTouched();
+		if (this.form.valid) {
+			const payload: VisaManagementItem = {
+				visa_number: this.form.value.visa_number,
+				visa_job: this.form.value.visa_job,
+				allowed_nationality: this.form.value.allowed_nationality,
+				visa_end_date: yearMonthDay(this.form.value.visa_end_date),
+				visa_status: this.form.value.visa_status,
+				...(this.form.value.notes && { notes: this.form.value.notes }),
+			};
+			this.loading = true;
+			if (this.visaId) {
+				// update
+				this.updateVisaManagementItem(this.visaId, payload);
+			} else {
+				// create new
+				this.createVisaManagementItem(payload);
+			}
+		}
+	}
+
+	createVisaManagementItem(payload: VisaManagementItem): void {
+		this.visaManagementService.createVisa(payload).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.visa_management.visa_created_successfully'),
+					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				);
+				setTimeout(() => {
+					this.loading = false;
+					this.router.navigate(['/admin/visa-management']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			() => {
+				this.loading = false;
+			},
+		);
+	}
+
+	updateVisaManagementItem(id: string, payload: VisaManagementItem): void {
+		this.visaManagementService.updateVisa(id, payload).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.visa_management.visa_updated_successfully'),
+					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				);
+				setTimeout(() => {
+					this.loading = false;
+					this.router.navigate(['/admin/visa-management']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			() => {
+				this.loading = false;
+			},
+		);
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: Dropdown): Dropdown<any> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
 	}
 }

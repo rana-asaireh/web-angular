@@ -447,6 +447,7 @@
 			"visaManagement_create": "إدارة التأشيرات - إنشاء",
 			"visaManagement_update": "إدارة التأشيرات - تحديث",
 			"visaManagement_delete": "إدارة التأشيرات - حذف",
+			"visaManagement_list": "إدارة التأشيرات - قائمة",
 			"Hiring Manager": "مدير التوظيف",
 			"Recruiter": "الموظِف",
 			"Interviewer": "المقابِل",
@@ -458,7 +459,8 @@
 			"agencies_search": "وكالات - بحث",
 			"agencies_bulk_cv_upload": "وكالات - تحميل سير ذاتية مجمعة",
 			"agencies_apply_to_job": "وكالات - تقديم لوظيفة",
-			"agencies_download_cv_template": "وكالات - تنزيل قالب السيرة الذاتية"
+			"agencies_download_cv_template": "وكالات - تنزيل قالب السيرة الذاتية",
+			"visaManagement": "إدارة التأشيرات"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
@@ -846,11 +848,19 @@
 			"end_date": "تاريخ الانتهاء",
 			"update": "تحديث",
 			"visa_job": "وظيفة تأشيرة",
-			"allowed_nationality": "الجنسية المسموح بها",
+			"allowed_nationalities": "الجنسيات المسموح بها",
 			"visa_status": "حالة التأشيرة",
 			"visa_status_used": "مستعمل",
 			"visa_status_unused": "غير مستعمل",
-			"notes": "ملاحظات"
+			"notes": "ملاحظات",
+			"visa_created_successfully": "تم إنشاء التأشيرة بنجاح",
+			"visa_updated_successfully": "تم تحديث التأشيرة بنجاح",
+			"visa_deleted_successfully": "تم حذف التأشيرة بنجاح",
+			"visa_restored_successfully": "تمت استعادة التأشيرة بنجاح",
+			"delete_visa_confirmation": "هل أنت متأكد أنك تريد حذف هذه التأشيرة؟",
+			"restore_visa_confirmation": "هل أنت متأكد أنك تريد استعادة هذه التأشيرة؟",
+			"details": "التفاصيل",
+			"visa_details": "تفاصيل التأشيرة"
 		}
 	},
 	"job_seeker": {

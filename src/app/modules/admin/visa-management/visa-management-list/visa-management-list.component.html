@@ -6,7 +6,7 @@
 		<div
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
-			<hyr-search-bar class="mr-1" filter="active"></hyr-search-bar>
+			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
 			<hyr-button
 				*ngIf="canCreate"
 				classes="btn-primary text-capitalize rounded px-4 my-1"
@@ -17,19 +17,26 @@
 		</div>
 	</div>
 	<div class="p-3 border-top">
-		<div class="row">
-			<hyr-visa-management-item *ngFor="let visaManagementItem of [1]" class="col-md-6 col-lg-4">
+		<div class="row" *ngIf="visaList && visaList.docs.length">
+			<hyr-visa-management-item
+				*ngFor="let visa of visaList.docs"
+				class="col-md-6 col-lg-4"
+				[visa]="visa"
+				[canUpdate]="canUpdate"
+				[canDelete]="canDelete"
+				(visaDeleted)="getAllVisas()"
+			>
 			</hyr-visa-management-item>
 		</div>
-		<!-- <hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+		<hyr-no-results-found [noResultsFound]="!visaList || !visaList.docs.length"></hyr-no-results-found>
 		<hyr-pagination
-			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
+			*ngIf="visaList && visaList.totalPages > 1"
 			(valueChange)="changePage($event)"
 			[page]="pagination.page"
 			[collectionSize]="pagination.collectionSize"
 			[pageSize]="pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 			[maxSize]="2"
-		></hyr-pagination> -->
+		></hyr-pagination>
 	</div>
 </div>
