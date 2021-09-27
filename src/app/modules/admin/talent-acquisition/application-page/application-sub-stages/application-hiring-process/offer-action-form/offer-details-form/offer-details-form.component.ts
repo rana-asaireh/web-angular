@@ -490,7 +490,6 @@ export class OfferDetailsFormComponent implements OnInit {
                         <style>
                         body {
                             font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
-                            margin: 5px;
                         }
                         p {
                         text-align: left;
