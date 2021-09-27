@@ -35,6 +35,9 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		key: 'name',
 		label: 'settings.offer_settings.name_offer_letter',
 		placeholder: 'settings.offer_settings.name_offer_letter',
+		validation: {
+			required: true,
+		},
 	});
 
 	templateType = new Radio({
@@ -120,10 +123,12 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
-		if (this.type?.value && this.offerLetterItemDetails?.document) {
-			this.fileService.getFile(this.offerLetterItemDetails?.document).subscribe(file => {
-				downloadFile(this.offerLetterItemDetails?.document || '', file);
-			});
+		if (this.type?.value) {
+			if (this.formGroup?.value?.document) {
+				this.fileService.getFile(this.formGroup?.value?.document).subscribe(file => {
+					downloadFile(this.formGroup?.value?.document || '', file);
+				});
+			}
 			return;
 		}
 		this.offerLetterItemDetails.name = this.formGroup.value.name;

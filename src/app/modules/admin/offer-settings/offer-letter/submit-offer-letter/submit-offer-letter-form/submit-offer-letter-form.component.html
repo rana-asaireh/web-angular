@@ -37,14 +37,18 @@
 					(clicked)="preview()"
 					classes="btn-primary mx-2 mt-3 px-3"
 					[loading]="isLoading"
-					[disabled]="!formGroup.valid || (!editorContent && !type?.value)"
+					[disabled]="(!editorContent && !type?.value) || (type?.value && !formGroup?.value?.document)"
 				>
 				</hyr-button>
 				<hyr-button
 					[label]="action === 'create' ? 'settings.offer_settings.save' : 'settings.offer_settings.update'"
 					classes="btn-primary mt-3 px-3"
 					[loading]="isLoading"
-					[disabled]="!formGroup.valid || (!editorContent && !type?.value)"
+					[disabled]="
+						formGroup.invalid ||
+						(!editorContent && !type?.value) ||
+						(type?.value && !formGroup?.value?.document)
+					"
 				>
 				</hyr-button>
 			</div>
