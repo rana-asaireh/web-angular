@@ -1,7 +1,11 @@
 <div class="h-100 light-shadow">
 	<header class="page-head">
-		<span *ngIf="action === 'create'">{{ 'settings.offer_settings.add_new_benefits' | translate }}</span>
-		<span *ngIf="action === 'update'">{{ 'settings.offer_settings.update_benefits' | translate }}</span>
+		<span *ngIf="action === 'create'" class="font-weight-bold text-headings">{{
+			'settings.offer_settings.add_new_benefits' | translate
+		}}</span>
+		<span *ngIf="action === 'update'" class="font-weight-bold text-headings">{{
+			'settings.offer_settings.update_benefits' | translate
+		}}</span>
 		<hyr-button classes="btn-sm btn-primary" label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
 	</header>
 	<hyr-submit-salary-benefits-form
