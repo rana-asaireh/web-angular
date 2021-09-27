@@ -4,7 +4,7 @@ import { LandingService } from '../services/landing.service';
 @Component({
 	selector: 'hyr-landing-page-wrapper',
 	templateUrl: './landing-page-wrapper.component.html',
-	styleUrls: ['./general-landing-page-styles.scss'],
+	styleUrls: ['./landing-page-wrapper.component.scss'],
 })
 export class LandingPageWrapperComponent implements OnInit {
 	content = '';

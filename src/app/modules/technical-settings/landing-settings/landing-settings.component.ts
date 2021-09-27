@@ -47,11 +47,6 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 			this.landingService.getActiveLanding().subscribe((data: any) => {
 				// fetch code and fill style , html , javascript in their editors
 				this.htmlEditorContent.session.setValue(data.replace(new RegExp('<script[\\d\\D]*?/script>', 'g'), ''));
-				// this.styleEditorContent.session.setValue(
-				// 	data.includes('<style>')
-				// 		? `<style> ${data.split('<style>').pop().split('</style>')[0]} </style>`
-				// 		: '<style></style>',
-				// );
 				this.javascriptEditorContent.session.setValue(
 					data.includes('<script>')
 						? `<script>${data.split('<script>').pop().split('</script>')[0]}</script>`

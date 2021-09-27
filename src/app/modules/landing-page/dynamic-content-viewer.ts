@@ -18,7 +18,7 @@ import { camelCase } from '@shared/utilities/string';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
 
 @Component({
-	selector: 'hyr--dynamic-content-viewer',
+	selector: 'hyr-dynamic-content-viewer',
 	template: '',
 })
 export class ContentViewerComponent implements OnDestroy, DoCheck {
@@ -60,22 +60,17 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		if (!content) {
 			return;
 		}
-
 		this.embeddedComponentFactories.forEach((factory: ComponentFactory<any>, selector: string) => {
 			const embeddedComponentElements = this.hostElement.querySelectorAll(selector);
-
 			if (embeddedComponentElements) {
 				Object.values(embeddedComponentElements).forEach((element: Element) => {
 					// convert NodeList into an array
 					const projectableNodes = [Array.prototype.slice.call(element.childNodes)];
-
 					const embeddedComponent = factory.create(this.injector, projectableNodes, element);
-
 					// apply inputs into the dynamic component
 					for (const attr of (element as any).attributes) {
 						embeddedComponent.instance[camelCase(attr.nodeName)] = attr.nodeValue;
 					}
-
 					this.embeddedComponents.push(embeddedComponent);
 				});
 			}
