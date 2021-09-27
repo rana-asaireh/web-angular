@@ -43,7 +43,10 @@
 						</a>
 					</div>
 					<div class="mb-2" *ngIf="activeInterview.slots.length === 1">
-						{{ activeInterview.slots[0].time | date: 'd MMM, y  h:mm a' }}
+						{{
+							activeInterview.slots[0].time
+								| localizedDate: 'd MMM, y  h:mm a':undefined:translateService.currentLang
+						}}
 					</div>
 					<div class="mb-2" *ngIf="getInterviewersList(activeInterview)">
 						{{ getInterviewersList(activeInterview) }}
@@ -180,7 +183,10 @@
 										ngbPanelToggle
 									>
 										<div class="mx-2 d-flex justify-content-center align-items-center">
-											{{ fromNgbDateToDate(dateObject) | date: 'd MMM, y' }}
+											{{
+												fromNgbDateToDate(dateObject)
+													| localizedDate: 'd MMM, y':undefined:translateService.currentLang
+											}}
 										</div>
 										<span class="material-icons" *ngIf="!opened"> add </span>
 										<span class="material-icons" *ngIf="opened"> remove </span>

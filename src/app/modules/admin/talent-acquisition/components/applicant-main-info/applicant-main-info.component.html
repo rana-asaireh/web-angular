@@ -26,7 +26,8 @@
 			{{ jobSeekerData.current_country_of_residence?.job_post }}
 		</span>
 		<span class="fs-14 text-body"
-			>{{ 'talent_acquisition.application_date' | translate }}: {{ applicationDate | date: 'd MMM, y' }}</span
+			>{{ 'talent_acquisition.application_date' | translate }}:
+			{{ applicationDate | localizedDate: 'd MMM, y':undefined:translateService.currentLang }}</span
 		>
 		<span class="fs-14 text-body">
 			<span class="text-primary d-none">

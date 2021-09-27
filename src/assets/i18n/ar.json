@@ -1702,7 +1702,8 @@
 		"rank": "التقييم",
 		"rank_application": "تقييم الطلب",
 		"save_item": "Save Item",
-		"questionnaire": "استبيان"
+		"questionnaire": "استبيان",
+		"current_stage": "المرحلة الحالية"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

@@ -19,7 +19,8 @@
 				{{ sharedJob.job_post.extra_details.job_country.job_post }}
 			</div>
 			<div class="fs-14">
-				{{ 'agency.assigned_on' | translate }} {{ sharedJob.created_at | date: 'd MMMM, y' }}
+				{{ 'agency.assigned_on' | translate }}
+				{{ sharedJob.created_at | localizedDate: 'd MMMM, y':undefined:translate.currentLang }}
 			</div>
 		</div>
 	</div>

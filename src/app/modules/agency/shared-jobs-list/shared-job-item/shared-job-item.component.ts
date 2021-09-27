@@ -39,6 +39,7 @@ export class SharedJobItemComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		public translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {

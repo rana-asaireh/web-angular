@@ -1770,6 +1770,7 @@
 		"reject_profile": "Reject Profile",
 		"comment": "Comment",
 		"reason_for_rejection": "Reason for Rejection",
+		"current_stage": "Current Stage",
 		"suggested_candidates": "Suggested Candidates",
 		"view_evaluation_results": "View Evaluation Results",
 		"interview_results": "Interview Results",

@@ -27,7 +27,10 @@
 						<div class="fs-13">
 							<span>{{ 'job_seeker.shared_at' | translate }}: </span>
 							<span>
-								{{ activeOffer.approved_by_jobseeker.shared_at | date: 'd MMM, y h:mm a' }}
+								{{
+									activeOffer.approved_by_jobseeker.shared_at
+										| localizedDate: 'd MMM, y h:mm a':undefined:translateService.currentLang
+								}}
 							</span>
 						</div>
 					</div>

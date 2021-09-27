@@ -50,12 +50,8 @@
 				<hyr-skills [fields]="profile" class="mt-3" [editable]="false"></hyr-skills>
 			</div>
 		</div>
-		<div class="col-lg-9 px-lg-1" *ngIf="application">
-			<hyr-application-stages
-				*ngIf="isAdmin"
-				[application]="application"
-				[stages]="stages"
-			></hyr-application-stages>
+		<div class="col-9 px-1" *ngIf="application">
+			<hyr-application-stages [application]="application" [stages]="stages"></hyr-application-stages>
 			<hyr-application-sub-stages
 				[stages]="stages"
 				[profileFields]="profile"
