@@ -22,7 +22,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() action = 'create';
 	editorContent = '';
-	offerLetterVariables: OfferLetterVariables[] = [{ _id: '', name: '', description: '' }];
+	offerLetterVariables!: OfferLetterVariables[];
 	// will be available on update
 	@Input() offerLetterNameVal = '';
 	@Input() offerLetterItemDetails: OfferLetter = {
