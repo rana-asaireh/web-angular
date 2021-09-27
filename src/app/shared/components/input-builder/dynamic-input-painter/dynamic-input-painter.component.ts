@@ -166,6 +166,22 @@ export class DynamicInputPainterComponent implements OnInit {
 				});
 				this.addSchemaControl();
 				break;
+			case this.inputBuilderTypes.VISA_DROPDOWN.key:
+				this.inputSchema = new Dropdown({
+					key: this.inputData.label,
+					label: this.inputData.label,
+					value: this.inputData.answer ? this.inputData.answer[0] : '',
+					config: {
+						isReadOnly: this.disabled,
+						isSearchable: true,
+					},
+					validation: {
+						required: this.inputData?.validations?.exists,
+					},
+					options: [], // TODO: add options
+				});
+				this.addSchemaControl();
+				break;
 		}
 		this.ref.detectChanges();
 	}

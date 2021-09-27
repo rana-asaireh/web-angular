@@ -31,6 +31,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			{ id: 3, key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key, value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value },
 			{ id: 4, key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key, value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value },
 			{ id: 3, key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key, value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value },
+			{ id: 4, key: INPUT_BUILDER_TYPES.VISA_DROPDOWN.key, value: INPUT_BUILDER_TYPES.VISA_DROPDOWN.value },
 		],
 		validation: {
 			required: true,

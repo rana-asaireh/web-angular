@@ -445,6 +445,10 @@ export const INPUT_BUILDER_TYPES = {
 		key: 'upload',
 		value: 'Upload',
 	},
+	VISA_DROPDOWN: {
+		key: 'visa_management',
+		value: 'Visa Dropdown',
+	},
 };
 
 export enum DROPDOWN_VALUES {
