@@ -8,7 +8,10 @@
 			></hyr-suggested-job-item>
 		</div>
 	</div>
-	<hyr-no-results-found [noResultsFound]="!suggestedJobs || !suggestedJobs.docs.length"></hyr-no-results-found>
+	<hyr-no-results-found
+		[noResultsFound]="!suggestedJobs || !suggestedJobs.docs.length"
+		wraperClasses="min-vh-100"
+	></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="suggestedJobs && suggestedJobs.totalPages > 1"
 		(valueChange)="changePage($event)"

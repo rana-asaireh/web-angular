@@ -25,6 +25,7 @@
 		display: flex;
 		align-items: center;
 		min-height: 40px;
+
 		.checkmark {
 			top: 15px;
 			left: 12px;
@@ -34,12 +35,15 @@
 			border: 1px solid var(--primary);
 		}
 	}
+
 	&.is-icon {
 		.label {
 			margin-left: 0;
 		}
+
 		justify-content: center;
 		min-height: 100px;
+
 		&.checked {
 			color: var(--primary);
 		}
@@ -47,10 +51,12 @@
 
 	.image-container {
 		height: 45px;
+
 		img {
 			height: 100%;
 		}
 	}
+
 	/* Create a custom checkbox */
 	.checkmark {
 		position: absolute;
@@ -107,15 +113,6 @@
 	/* Show the checkmark when checked */
 	input:checked ~ .checkmark:after {
 		display: block;
-	}
-}
-
-:host-context([dir='rtl']) {
-	.container-checkbox {
-		.checkmark {
-			left: auto;
-			right: 2px;
-		}
 	}
 }
 
@@ -204,4 +201,29 @@
 
 .btn-group-toggle {
 	min-height: 45px;
+}
+
+:host-context([dir='rtl']) {
+	.container-checkbox {
+		.checkmark {
+			left: auto;
+			right: 2px;
+		}
+
+		.label {
+			margin-left: inherit;
+			margin-right: 20px;
+		}
+
+		&.is-card {
+			.checkmark {
+				left: auto;
+				right: 12px;
+			}
+		}
+	}
+
+	.form-check {
+		padding-right: 0;
+	}
 }

@@ -55,6 +55,7 @@ export class EducationFormComponent implements OnInit, OnChanges {
 	@Input() initialCountry = '';
 	currentSelectedHighEducation = '';
 	selectedCountryId = '';
+	selectedEducationQualification = '';
 
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -144,6 +145,12 @@ export class EducationFormComponent implements OnInit, OnChanges {
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'country');
 			});
+	}
+
+	educationQualificationChanged($event: any): void {
+		this.selectedEducationQualification = $event.input.options.find((option: any) => {
+			return option.key === $event.id;
+		})?.value;
 	}
 
 	getEducationQualificationsList(searchQuery: any = '', order: number = -1): void {

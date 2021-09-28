@@ -8,7 +8,7 @@
 			class="mb-0"
 			[ngClass]="[
 				form.controls[this.input.key]?.value ? 'checked' : '',
-				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
+				input.config?.isCard ? 'is-card lg border primary-radius' : '',
 				input.config?.additionalClasses ? input.config?.additionalClasses : '',
 				input.config?.icon || input.config?.withImage
 					? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize'
@@ -66,7 +66,7 @@
 			class="container-checkbox"
 			[ngClass]="[
 				form.controls[controlName].value ? 'checked' : '',
-				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
+				input.config?.isCard ? 'is-card lg border primary-radius' : '',
 				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : '',
 				input.config?.isSwitch ? 'switch' : ''
 			]"
