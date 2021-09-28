@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { STAGE_ACTIONS } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 
 @Component({
@@ -10,13 +11,20 @@ import { Applicant } from '@shared/models/applicant';
 export class AgencyApplicationsListItemComponent implements OnInit {
 	@Input() applicant!: Applicant;
 	@Input() isSharedApplication = false;
+	isInOnboardingStage = false;
+	currentStageName = '';
 
 	constructor(private router: Router) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.isInOnboardingStage = this.applicant.current_stage.actions.some(
+			action => action.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD,
+		);
+		this.currentStageName = this.applicant.current_stage.stage.name;
+	}
 
 	moveToApplication(): void {
-		if (this.isSharedApplication) {
+		if (this.isSharedApplication && this.isInOnboardingStage) {
 			this.router.navigateByUrl('/agency/application-details/' + this.applicant._id);
 		}
 	}

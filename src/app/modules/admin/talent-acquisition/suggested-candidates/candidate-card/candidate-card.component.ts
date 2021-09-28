@@ -8,6 +8,7 @@ import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -51,6 +52,7 @@ export class CandidateCardComponent implements OnInit {
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
 		private currentUserService: CurrentUserService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {

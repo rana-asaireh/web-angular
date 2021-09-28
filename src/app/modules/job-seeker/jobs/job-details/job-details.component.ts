@@ -17,6 +17,7 @@ import { LANGUAGE } from '@shared/constants';
 import { MetaService } from '@shared/services/meta.service';
 import { META_TAGS_NAMES } from '@shared/constants';
 import { Title } from '@angular/platform-browser';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -33,6 +34,7 @@ export class JobDetailsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private metaService: MetaService,
 		private titleService: Title,
+		public translateService: TranslateService,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';

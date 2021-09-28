@@ -39,14 +39,13 @@ export class SharedApplicationItemComponent implements OnInit {
 	activeInterview: InterviewGETModel | undefined;
 	evaluationResults: EvaluationResult[] = [];
 	shared: any[] = [];
-	currentLang = '';
 	actionSubmitted = false;
 
 	constructor(
 		private modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -63,7 +62,6 @@ export class SharedApplicationItemComponent implements OnInit {
 			}
 		});
 		this.getSharedWithHiringManagerArray();
-		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 	}
 
 	getSharedWithHiringManagerArray(): void {
