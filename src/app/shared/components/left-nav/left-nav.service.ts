@@ -38,7 +38,7 @@ export class LeftNavService {
 				section: 'man_power_plane',
 				title: 'man_power_plan.jobs',
 				id: '2',
-				icon: '<span class="material-icons">work_outline</span>',
+				icon: '<span class="material-icons">business_center</span>',
 				children: [],
 				link: '/admin/man-power-plan',
 				userType: USER_TYPES.ADMIN,
@@ -62,7 +62,7 @@ export class LeftNavService {
 				section: 'man_power_plane',
 				title: 'man_power_plan.jobs',
 				id: '4',
-				icon: '<span class="material-icons">work_outline</span>',
+				icon: '<span class="material-icons">business_center</span>',
 				children: [],
 				link: '/job-seeker/jobs',
 				userType: USER_TYPES.JOB_SEEKER,
@@ -82,7 +82,7 @@ export class LeftNavService {
 				section: 'folders',
 				title: 'talent_acquisition.folders',
 				id: '6',
-				icon: '<span class="material-icons">folder_open</span>',
+				icon: '<span class="material-icons">folder</span>',
 				children: [],
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
@@ -92,12 +92,11 @@ export class LeftNavService {
 				section: 'agency',
 				title: 'agency.agencies',
 				id: '7',
-				icon: '<span class="material-icons">apps</span>',
+				icon: '<span class="material-icons">business</span>',
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
-				// TODO: :: give it agency show permession
-				hasPermission: true,
+				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
 				section: 'candidate-saerch',
@@ -259,14 +258,14 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									/* 									{
-                                        title: 'settings.dropdown_values.universities',
-                                        link: '/admin/dropdown-values/job-post/universities',
-                                    },
-                                    {
-                                        title: 'settings.dropdown_values.study_major',
-                                        link: '/admin/dropdown-values/job-post/study-majors',
-                                    },
-                                    */
+										title: 'settings.dropdown_values.universities',
+										link: '/admin/dropdown-values/job-post/universities',
+									},
+									{
+										title: 'settings.dropdown_values.study_major',
+										link: '/admin/dropdown-values/job-post/study-majors',
+									},
+									*/
 									{
 										title: 'settings.dropdown_values.experience_level',
 										link: '/admin/dropdown-values/job-post/experience-level',
@@ -393,7 +392,9 @@ export class LeftNavService {
 					{
 						title: 'settings.theme.branding_theme',
 						link: '/admin/settings/theme',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST),
 					},
 					{
 						title: 'settings.questions_builder.questions_builder',

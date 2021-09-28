@@ -34,3 +34,24 @@
 		background: darken($body-bg, 5%);
 	}
 }
+
+:host-context([dir='rtl']) {
+	.stepper {
+		&::before {
+			right: 0;
+			left: inherit;
+		}
+	}
+
+	.stepper-item {
+		margin-right: -18px;
+		margin-left: inherit;
+		-webkit-clip-path: polygon(100% 0%, 100% 52%, 100% 100%, 7% 100%, 0% 50%, 7% 0%);
+		clip-path: polygon(100% 0%, 100% 52%, 100% 100%, 7% 100%, 0% 50%, 7% 0%);
+
+		&:first-child {
+			margin-left: -2px;
+			margin-right: inherit;
+		}
+	}
+}

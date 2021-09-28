@@ -101,12 +101,17 @@
 			<div class="d-flex justify-content-end mt-2 px-4">
 				<hyr-logo></hyr-logo>
 			</div>
-			<h4 class="text-center my-5 mx-2 fs-20">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
+			<h4 class="text-center my-5 mx-2 fs-18">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
 			<div class="mb-3 mx-4 height-md d-flex flex-column h-100">
-				<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
-				<label class="text-danger fs-13 my-2" *ngIf="!editorContent && submitted">
-					{{ 'validation.is_required' | translate }}
-				</label>
+				<div *ngIf="!currentOfferLetter?.is_document">
+					<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
+					<label class="text-danger fs-13 my-2" *ngIf="!editorContent && submitted">
+						{{ 'validation.is_required' | translate }}
+					</label>
+				</div>
+				<div *ngIf="currentOfferLetter?.is_document" class="text-center">
+					{{ 'talent_acquisition.word_document_hint' | translate }}
+				</div>
 				<h6 class="my-3">
 					{{ 'settings.offer_settings.benefits_list' | translate }}
 				</h6>

@@ -1,6 +1,5 @@
 <div class="text-headings fs-14 h-100">
 	<h6 class="mb-3 fs-16">{{ 'man_power_plan.details' | translate }}</h6>
-
 	<div *ngFor="let level of levels">
 		<div class="row" *ngIf="level.unitsStr">
 			<span class="col-sm-6 text-headings text-capitalize fs-14">{{ level.name }}</span>
@@ -12,20 +11,30 @@
 		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
 			'man_power_plan.date_created' | translate
 		}}</span>
-		<span class="col-sm-6 text-body fs-14">:{{ jobPost.created_at | date: 'd MMMM, y' }}</span>
+		<span class="col-sm-6 text-body fs-14"
+			>:{{ jobPost.created_at | localizedDate: 'd MMMM, y':undefined:translateService.currentLang }}</span
+		>
 	</div>
 	<div class="row" *ngIf="jobPost.requisition_date">
 		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
 			'man_power_plan.date_requested' | translate
 		}}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14">:{{ jobPost.requisition_date | date: 'd MMMM, y' }}</span>
+		<span class="col-sm-6 text-body col-sm-6 fs-14"
+			>:{{ jobPost.requisition_date | localizedDate: 'd MMMM, y':undefined:translateService.currentLang }}</span
+		>
 	</div>
 	<div class="row" *ngIf="jobPost.publishing_date">
-		<span class="text-headings text-capitalize fs-14">{{ 'man_power_plan.date_published' | translate }}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14">:{{ jobPost.publishing_date | date: 'd MMMM, y' }}</span>
+		<span class="col-sm-6 text-headings text-capitalize fs-14">{{
+			'man_power_plan.date_published' | translate
+		}}</span>
+		<span class="col-sm-6 text-body col-sm-6 fs-14"
+			>:{{ jobPost.publishing_date | localizedDate: 'd MMMM, y':undefined:translateService.currentLang }}</span
+		>
 	</div>
 	<div class="row" *ngIf="jobPost.closing_date">
 		<span class="col-sm-6 text-headings text-capitalize fs-14">{{ 'man_power_plan.date_closed' | translate }}</span>
-		<span class="col-sm-6 text-body col-sm-6 fs-14">:{{ jobPost.closing_date | date: 'd MMMM, y' }}</span>
+		<span class="col-sm-6 text-body col-sm-6 fs-14"
+			>:{{ jobPost.closing_date | localizedDate: 'd MMMM, y':undefined:translateService.currentLang }}</span
+		>
 	</div>
 </div>

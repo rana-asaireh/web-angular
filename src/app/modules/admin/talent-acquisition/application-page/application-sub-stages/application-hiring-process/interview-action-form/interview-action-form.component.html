@@ -43,7 +43,10 @@
 						</a>
 					</div>
 					<div class="mb-2" *ngIf="activeInterview.slots.length === 1">
-						{{ activeInterview.slots[0].time | date: 'd MMM, y  h:mm a' }}
+						{{
+							activeInterview.slots[0].time
+								| localizedDate: 'd MMM, y  h:mm a':undefined:translateService.currentLang
+						}}
 					</div>
 					<div class="mb-2" *ngIf="getInterviewersList(activeInterview)">
 						{{ getInterviewersList(activeInterview) }}
@@ -60,13 +63,13 @@
 							{{ 'talent_acquisition.click_here' | translate }}
 						</a>
 					</div>
-					<div
-						class="mb-2"
-						*ngIf="interviewLocation && activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE"
-					>
-						<span *ngIf="!interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
+					<div class="mb-2" *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+						<span *ngIf="!interviewLocation">{{ activeInterview.details.address }}</span>
+						<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{
+							interviewLocation.address
+						}}</span>
 						<a
-							*ngIf="interviewLocation.show_on_map"
+							*ngIf="interviewLocation && interviewLocation.show_on_map"
 							class="text-primary text-decoration-underline-hover cursor-pointer"
 							(click)="openLocationOnMap(interviewLocation)"
 						>
@@ -180,7 +183,10 @@
 										ngbPanelToggle
 									>
 										<div class="mx-2 d-flex justify-content-center align-items-center">
-											{{ fromNgbDateToDate(dateObject) | date: 'd MMM, y' }}
+											{{
+												fromNgbDateToDate(dateObject)
+													| localizedDate: 'd MMM, y':undefined:translateService.currentLang
+											}}
 										</div>
 										<span class="material-icons" *ngIf="!opened"> add </span>
 										<span class="material-icons" *ngIf="opened"> remove </span>

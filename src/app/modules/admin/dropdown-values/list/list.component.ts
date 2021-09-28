@@ -16,6 +16,7 @@ import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DictionaryService } from '../../dictionary/services/dictionary.service';
 
 @Component({
 	selector: 'hyr-list',
@@ -41,12 +42,12 @@ export class ListComponent implements OnInit {
 		status: 'Active',
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	selectedFilter = 'Active';
+	selectedFilter = 'active';
 	startWith = '';
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-
+	languages: any[] = [];
 	constructor(
 		private listService: ListService,
 		private route: Router,
@@ -54,6 +55,7 @@ export class ListComponent implements OnInit {
 		private translate: TranslateService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,6 +64,9 @@ export class ListComponent implements OnInit {
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadItems();
 		this.initRoles();
+		this.dictionaryService.getAllLanguages().subscribe(result => {
+			this.languages = result;
+		});
 	}
 
 	initRoles(): void {
@@ -104,6 +109,12 @@ export class ListComponent implements OnInit {
 	}
 
 	createNew(): void {
+		const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: '',
+			};
+		});
 		const extraInputFields =
 			this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
 				? [
@@ -119,18 +130,28 @@ export class ListComponent implements OnInit {
 				: [];
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
-				{
-					inputName: 'name',
-					inputValue: '',
-				},
 				...extraInputFields,
+				{
+					inputName: 'translations',
+					inputValue: '',
+					fields: translationFields,
+				},
 			])
 			.result.then(
 				(result: any) => {
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+						};
+					});
+
 					const objectToSave = {
-						name: result.name,
+						name: result.translations?.EN || result.name,
 						experience_from: result.experienceFrom || undefined,
 						experience_to: result.experienceTo || undefined,
+						translations,
 					};
 					this.listService.createItem(this.apiPathsObject, objectToSave, this.type, 0).subscribe(
 						() => {
@@ -166,18 +187,28 @@ export class ListComponent implements OnInit {
 						},
 				  ]
 				: [];
+		const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: item.translations[language.abbreviation][this.type] || '',
+			};
+		});
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
-				{
-					inputName: 'name',
-					inputValue: item[this.type] || item.name,
-				},
 				...extraInputFields,
+				{
+					inputName: 'translations',
+					inputValue: '',
+					fields: translationFields,
+				},
 			])
 			.result.then(
 				(result: any) => {
 					const objectToSave = { ...item };
-					objectToSave.name = result.name;
+					objectToSave.name = result.translations?.EN || item.name;
+					Object.keys(result.translations).forEach((key: string) => {
+						objectToSave.translations[key][this.type] = result.translations[key];
+					});
 					(objectToSave as any).experience_from = result.experienceFrom || undefined;
 					(objectToSave as any).experience_to = result.experienceTo || undefined;
 
@@ -236,6 +267,7 @@ export class ListComponent implements OnInit {
 	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
+		this.pagination.page = 1;
 		this.loadItems();
 	}
 

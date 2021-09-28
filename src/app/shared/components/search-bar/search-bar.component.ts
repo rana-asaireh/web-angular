@@ -34,6 +34,7 @@ export class SearchBarComponent implements OnInit {
 	query: InputBase<string> = new TextBox({
 		key: 'query',
 		label: this.searchLabel || 'others.search',
+		placeholder: this.searchLabel || 'others.search',
 		config: {
 			hideTopLabel: true,
 			classes: 'form-control-md',

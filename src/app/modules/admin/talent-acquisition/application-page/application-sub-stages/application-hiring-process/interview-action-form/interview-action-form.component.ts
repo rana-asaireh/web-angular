@@ -35,6 +35,7 @@ import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel, LocationList } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
+import { isObjectId } from '@shared/utilities/object-id';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -104,7 +105,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private evaluationFormsService: EvaluationFormService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private timezonesService: TimezonesService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private fb: FormBuilder,
 		private modalService: NgbModal,
 		private locationsService: LocationsService,
@@ -146,7 +147,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
 			if (
 				this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-				this.activeInterview.details.address
+				this.activeInterview.details.address &&
+				isObjectId(this.activeInterview.details.address) // if this is an id, then load location else it's old data
 			) {
 				this.loadLocation(this.activeInterview.details.address);
 			}

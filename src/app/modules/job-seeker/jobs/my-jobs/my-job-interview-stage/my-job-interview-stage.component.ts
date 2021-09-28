@@ -15,6 +15,7 @@ import { DatePipe } from '@angular/common';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { MapComponent } from '@shared/components/map/map.component';
+import { isObjectId } from '@shared/utilities/object-id';
 
 @Component({
 	selector: 'hyr-my-job-interview-stage',
@@ -46,7 +47,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 
 	constructor(
 		private jobsService: JobsService,
-		private translate: TranslateService,
+		public translate: TranslateService,
 		private toastService: ToastService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private modalService: NgbModal,
@@ -94,7 +95,12 @@ export class MyJobInterviewStageComponent implements OnInit {
 						this.interview.details.timezone,
 					);
 				}
-				if (this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE && this.interview.details.address) {
+				if (
+					this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+					this.interview.details.address &&
+					isObjectId(this.interview.details.address)
+				) {
+					// if this is an id, then load location else it's old data
 					this.loadLocation(this.interview.details.address);
 				}
 			}

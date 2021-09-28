@@ -18,7 +18,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
-		private translate: TranslateService,
+		public translate: TranslateService,
 	) {}
 
 	@Input() applicationId = '';

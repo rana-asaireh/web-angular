@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { SuggestedJobItem } from '@shared/models/suggested-jobs.model';
@@ -14,7 +15,12 @@ export class SuggestedJobItemComponent implements OnInit {
 	@Input() suggestedJobItem!: SuggestedJobItem;
 	jobPost!: JobPostGETModel;
 
-	constructor(private router: Router, private activatedRoute: ActivatedRoute, private modalService: NgbModal) {}
+	constructor(
+		private router: Router,
+		private activatedRoute: ActivatedRoute,
+		private modalService: NgbModal,
+		public translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.jobPost = this.suggestedJobItem.job_post;

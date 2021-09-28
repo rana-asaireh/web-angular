@@ -1,12 +1,21 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
 import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable } from 'rxjs';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { AgencyService } from '../../services/agency.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { UploadCvSubmitComponent } from './upload-cv-submit/upload-cv-submit.component';
 
 @Component({
 	selector: 'hyr-shared-job-item',
@@ -17,11 +26,20 @@ export class SharedJobItemComponent implements OnInit {
 	@Input() sharedJob!: AgencySharedJob;
 	bulkCvs!: FileUpload;
 	formGroup: FormGroup = new FormGroup({});
+	isAdmin = false;
+	websiteSettings: WebsiteSettings | undefined;
 
 	constructor(
 		private router: Router,
 		private inputsGeneratorService: InputsGeneratorService,
 		public agenciesService: AgencyService,
+		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		public translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -44,9 +62,47 @@ export class SharedJobItemComponent implements OnInit {
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 		translateDropDownField(this.sharedJob.job_post.extra_details.job_country);
 		translateDropDownField(this.sharedJob.job_post.extra_details.job_city);
+		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
+		if (this.isAdmin) {
+			this.getWebsiteSettings();
+		}
 	}
 
-	redirectToUploadCV(): void {
-		this.router.navigate(['agency/upload-cv', { jobPost: this.sharedJob.job_post._id }]);
+	uploadCVClicked(): void {
+		if (this.isAdmin) {
+			this.openApplyToJobModal();
+		} else {
+			this.router.navigate(['agency/upload-cv', { jobPost: this.sharedJob.job_post._id }]);
+		}
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+			this.websiteSettings = settings;
+		});
+	}
+
+	openApplyToJobModal(): void {
+		const modalReference = this.modalService.open(UploadCvSubmitComponent, { centered: true, size: 'xl' });
+		modalReference.componentInstance.formValue = {};
+		modalReference.componentInstance.websiteSettings = this.websiteSettings;
+		modalReference.result.then(
+			formData => {
+				const candidateCvData = {
+					jobseeker: formData,
+					job_post: this.sharedJob.job_post._id,
+				};
+				this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				});
+			},
+			() => {},
+		);
 	}
 }

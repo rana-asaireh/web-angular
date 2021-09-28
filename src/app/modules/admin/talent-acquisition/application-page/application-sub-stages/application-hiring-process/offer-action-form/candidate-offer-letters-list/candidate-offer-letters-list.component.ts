@@ -15,7 +15,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	constructor(
 		public modalService: NgbModal,
 		private filesService: FilesService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 	) {}
 
 	@Output() offerShared = new EventEmitter<any>();

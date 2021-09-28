@@ -1,4 +1,5 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 
@@ -12,7 +13,7 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 	@Input() userOrgStructures: OrgStructure[] = [];
 	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
 
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {}
 

@@ -113,6 +113,7 @@ export const ADMIN_ROLES = {
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
+	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
@@ -125,10 +126,10 @@ export const ADMIN_ROLES = {
 	DICTIONARY_CREATE: 'dictionary_create',
 	DICTIONARY_UPDATE: 'dictionary_update',
 	DICTIONARY_DELETE: 'dictionary_delete',
-	AGENCY_CREATE: 'agency_create',
-	AGENCY_UPDATE: 'agency_update',
-	AGENCY_DELETE: 'agency_delete',
-	AGENCY_LIST: 'agency_list',
+	AGENCY_CREATE: 'agencies_create',
+	AGENCY_UPDATE: 'agencies_update',
+	AGENCY_DELETE: 'agencies_delete',
+	AGENCY_LIST: 'agencies_list',
 	LOCATIONS_UPDATE: 'locations_update',
 	LOCATIONS_DELETE: 'locations_delete',
 	LOCATIONS_CREATE: 'locations_create',
@@ -150,6 +151,10 @@ export const ADMIN_ROLES = {
 	VISA_MANAGEMENT_UPDATE: 'management_update',
 	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
 	WEBSITE_SETTINGS_CREATE_UPDATE: 'websiteSettings_create_update',
+	EVALUATION_FORM_LAYOUTS_LIST: 'evaluation_form_layouts_list',
+	EVALUATION_FORM_LAYOUTS_CREATE: 'evaluation_form_layouts_create',
+	EVALUATION_FORM_LAYOUTS_UPDATE: 'evaluation_form_layouts_update',
+	EVALUATION_FORM_LAYOUTS_DELETE: 'evaluation_form_layouts_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -178,7 +183,7 @@ export const COLORS = {
 	bodyColor: '--body-color',
 };
 
-export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
+export const DEFAULT_USER_LOGO_CLASS = 'person_outline';
 
 export const LANGUAGE = {
 	AR: 'ar',
@@ -467,10 +472,12 @@ export const WEBSITE_TITLES = {
 	SAMSUNG: 'Samsung Engineering',
 	COOLINC: 'COOL INC',
 };
+
 export const COPY_JOB_POST_TYPES = {
 	NEW_VACANCY: 'new_vacancy',
 	REPLACEMENT: 'replacement',
 };
+
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',
 	APPROVED: 'approved',
@@ -484,4 +491,12 @@ export const META_TAGS_NAMES = {
 	IMAGE: 'image',
 	URL: 'url',
 	KEYWORDS: 'keywords',
+};
+export const VISA_STATUSES_KEYS = {
+	ANY: 'any',
+	NO_VISA: 'no_visa',
+	TOURIST: 'tourist',
+	RESIDENT_VISA_TRANSFERABLE: 'residant_visa_transferable',
+	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
+	CITIZEN: 'citizen',
 };

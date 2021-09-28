@@ -1,7 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { AnalysisItem } from '@shared/models/dashboard-data.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { AnalysisItem, AnalysisItemValue } from '@shared/models/dashboard-data.model';
+import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-funnel-analytics',
@@ -12,19 +13,23 @@ export class FunnelAnalyticsComponent implements OnInit {
 	@Input() analysisItem!: AnalysisItem;
 	@Input() title = '';
 	noResultsFound = false;
+	valuesToPopulate: AnalysisItemValue[] = [];
+	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
+	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
+	mainItemsLength = 0;
 
 	constructor(private currentUserService: CurrentUserService, private translateService: TranslateService) {}
 
 	ngOnInit(): void {
-		this.orderBarsAscending();
+		this.getLimitedValues();
 
-		if (this.analysisItem && this.analysisItem.values && !this.analysisItem.values.length) {
-			this.noResultsFound = true;
+		if (this.analysisItem?.values?.length) {
+			this.mainItemsLength = this.analysisItem?.values?.length;
 		}
 	}
 
 	orderBarsAscending(): void {
-		this.analysisItem.values.sort((a: any, b: any) => {
+		this.valuesToPopulate.sort((a: any, b: any) => {
 			return b.count ? b.count : b.total_applications - a.count ? a.count : a.total_applications;
 		});
 	}
@@ -35,5 +40,23 @@ export class FunnelAnalyticsComponent implements OnInit {
 			this.translateService.instant(`${prefix}.${field?.name}`) ||
 			''
 		);
+	}
+	getLimitedValues(): void {
+		this.valuesToPopulate = this.analysisItem.values.slice(0, this.limit);
+		this.orderBarsAscending();
+
+		if (this.valuesToPopulate && !this.valuesToPopulate.length) {
+			this.noResultsFound = true;
+		}
+	}
+
+	showMore(): void {
+		this.limit = this.analysisItem?.values.length;
+		this.getLimitedValues();
+	}
+
+	showLess(): void {
+		this.limit = this.defaultListLimit;
+		this.getLimitedValues();
 	}
 }

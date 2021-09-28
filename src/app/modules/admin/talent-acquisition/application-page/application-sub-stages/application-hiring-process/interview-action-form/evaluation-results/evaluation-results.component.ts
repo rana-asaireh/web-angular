@@ -1,10 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { EvaluationFormLayoutService } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationResultsService } from './evaluation-results.service';
 
 @Component({
@@ -20,11 +22,14 @@ export class EvaluationResultsComponent implements OnInit {
 	allEvaluationResults: EvaluationResult[] = [];
 	averageScore = 0;
 	scoreFullMark = 5;
+	evaluationFormLayoutContent = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		public evaluationResultsService: EvaluationResultsService,
+		private evaluationFormLayoutService: EvaluationFormLayoutService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -36,6 +41,7 @@ export class EvaluationResultsComponent implements OnInit {
 					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 				));
 		this.prepareAllEvaluationResultsArray();
+		this.getActiveLayout();
 	}
 
 	prepareAllEvaluationResultsArray(): void {
@@ -59,6 +65,12 @@ export class EvaluationResultsComponent implements OnInit {
 					},
 				} as any);
 			}
+		});
+	}
+
+	getActiveLayout(): void {
+		this.evaluationFormLayoutService.getActiveLayout().subscribe(layout => {
+			this.evaluationFormLayoutContent = layout ? layout.content : '';
 		});
 	}
 }

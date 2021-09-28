@@ -36,7 +36,7 @@
 				>
 					{{ lang.name }}
 				</th>
-				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
+				<th scope="col" class="text-headings border-bottom border-primary border-top-0 text-right">
 					{{ 'settings.dictionary.actions' | translate }}
 				</th>
 			</tr>
@@ -46,7 +46,7 @@
 					<td class="text-body fs-16" *ngFor="let lang of languages; index as i">
 						{{ getLanguageValue(lang, dictionaryItem) }}
 					</td>
-					<td class="d-flex">
+					<td class="d-flex justify-content-end">
 						<hyr-button
 							*ngIf="canEdit"
 							type="button"

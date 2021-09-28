@@ -208,7 +208,7 @@ export class FiltersSchemaService {
 								item.value?.job_post ||
 								item[fieldKey]?.job_seeker ||
 								item[fieldKey]?.job_post ||
-								item._id) + ` (${item.count})`,
+								item._id) + ` <span class="text-primary">(${item.count})</span>`,
 					};
 				})) ||
 			[]

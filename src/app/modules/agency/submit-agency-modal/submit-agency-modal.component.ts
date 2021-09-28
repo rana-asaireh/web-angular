@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -96,6 +96,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		public activeModal: NgbActiveModal,
 		private agencyService: AgencyService,
+		private ref: ChangeDetectorRef,
 		private listService: ListService,
 	) {}
 
@@ -154,10 +155,8 @@ export class SubmitAgencyModalComponent implements OnInit {
 		}
 
 		this.initializeForm();
-		// TODO: no need for this after fixing phone issue
-		setTimeout(() => {
-			this.formGroup.patchValue({ phone_number: this.agency.phone_number });
-		});
+		this.ref.detectChanges();
+		this.formGroup.patchValue({ phone_number: this.agency.phone_number });
 	}
 
 	getCountriesList(searchQuery: any = ''): void {

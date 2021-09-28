@@ -104,7 +104,12 @@
 		"dont_have_account": "ليس لديك حساب؟",
 		"sign_up": "اشتراك",
 		"confirmation_success": "تم تأكيد حسابك بنجاح",
-		"login": "تسجيل الدخول"
+		"login": "تسجيل الدخول",
+		"recaptcha_branding": "هذا الموقع محمي بواسطة reCAPTCHA و",
+		"privacy_policy": "سياسة جوجل الخاصة",
+		"and": "و",
+		"terms_of_service": "شروط الخدمة",
+		"apply": "تطبق"
 	},
 	"settings": {
 		"questions_builder": {
@@ -145,7 +150,6 @@
 		"dropdown_values": {
 			"job_seeker": "الباحث عن عمل",
 			"job_post": "الوظيفة",
-			"locations": "الأماكن",
 			"universities": "الجامعات",
 			"languages": "اللغات",
 			"countries_cities": "الدول والمدن",
@@ -191,7 +195,19 @@
 			"universities_cities_linked_with_country_deleted": "سيتم حذف الجامعات والمدن المرتبطة بهذا البلد تلقائيًا",
 			"cities_linked_with_country_deleted": "سيتم حذف المدن المرتبطة بهذا البلد تلقائيًا",
 			"hiring_sources": "مصادر التوظيف",
-			"hiring_types": "انواع التوظيف"
+			"hiring_types": "انواع التوظيف",
+			"locations": "المواقع",
+			"locations.add_new_location": "أضف موقع جديد",
+			"locations.edit_location": "تعديل الموقع",
+			"locations.name": "الاسم",
+			"locations.address": "العنوان",
+			"locations.created_successfully": "تمت إضافة الموقع بنجاح",
+			"locations.updated_successfully": "تم تعديل الموقع بنجاح",
+			"locations.deleted_successfully": "تم حذف الموقع بنجاح",
+			"locations.restored_successfully": "تم استرجاع الموقع بنجاح",
+			"locations.delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا الموقع؟",
+			"locations.restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا الموقع؟",
+			"locations.show_on_map": "أظهر على الخريطة"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -211,7 +227,24 @@
 			"text_heading_color": "لون عنوان النص",
 			"global_text_colors": "ألوان النص العالمية",
 			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط",
-			"fav_icon": "الايقونة الرئيسية"
+			"evaluation_form_layouts": "تخطيطات نموذج التقييم",
+			"evaluation_form_layout": "تخطيط نموذج التقييم",
+			"name_of_layout": "اسم التخطيط",
+			"layout_delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا التخطيط؟",
+			"layout_restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا التخطيط؟",
+			"add_new_layout": "أضف تخطيط جديد",
+			"update_layout": "تحديث التخطيط",
+			"active": "نشط",
+			"inactive": "غير نشط",
+			"fav_icon": "الايقونة الرئيسية",
+			"evaluation_form_layout_created_successfully": "تم إنشاء تخطيط نموذج التقييم بنجاح",
+			"evaluation_form_layout_deleted_successfully": "تم حذف تخطيط نموذج التقييم بنجاح",
+			"evaluation_form_layout_restored_successfully": "تم استرجاع تخطيط نموذج التقييم بنجاح",
+			"evaluation_form_layout_updated_successfully": "تم تحديث تخطيط نموذج التقييم بنجاح",
+			"please_fill_in_the_layout_editor": "يرجى ملء محرر التخطيط",
+			"general_styles": "أنماط عامة",
+			"logo_styles": "أنماط الشعار",
+			"content_styles": "أنماط المحتوى"
 		},
 		"website_social_media": {
 			"sharing_image": "صورة مشاركة الروابط الافتراضية",
@@ -416,7 +449,16 @@
 			"visaManagement_delete": "إدارة التأشيرات - حذف",
 			"Hiring Manager": "مدير التوظيف",
 			"Recruiter": "الموظِف",
-			"Interviewer": "المقابِل"
+			"Interviewer": "المقابِل",
+			"evaluation": "التقييم",
+			"evaluation_form_layouts_list": "تخطيطات نماذج التقييم - قائمة",
+			"evaluation_form_layouts_create": "تخطيطات نماذج التقييم - إنشاء",
+			"evaluation_form_layouts_update": "تخطيطات نماذج التقييم - تحديث",
+			"evaluation_form_layouts_delete": "تخطيطات نماذج التقييم - حذف",
+			"agencies_search": "وكالات - بحث",
+			"agencies_bulk_cv_upload": "وكالات - تحميل سير ذاتية مجمعة",
+			"agencies_apply_to_job": "وكالات - تقديم لوظيفة",
+			"agencies_download_cv_template": "وكالات - تنزيل قالب السيرة الذاتية"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
@@ -608,6 +650,7 @@
 			"salary_benefits": "مزايا الراتب",
 			"show_yearly_benefits": "عرض الفوائد السنوية",
 			"no_units_found": "لا توجد وحدات",
+			"immediately": "فوراً",
 			"in_range_offer_requisition": "طلب عرض في النطاق",
 			"above_range_offer_requisition": "طلب العرض فوق النطاق"
 		},
@@ -1000,10 +1043,10 @@
 		"you_have_no_scheduled_interviews_yet": "ليس لديك مقابلات مجدولة حتى الآن",
 		"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 		"empty_section": "غير متاح",
-		"suggested_jobs": "الوظائف المقترحةs",
-		"driving_license.false": "لا",
-		"driving_license.true": "نعم",
 		"job": "المسمى الوظيفي",
+		"suggested_jobs": "الوظائف المقترحة",
+		"job_title": "المسمى الوظيفي",
+		"driving_license.false": "لا",
 		"driving_license.true": "نعم"
 	},
 	"others": {
@@ -1095,7 +1138,10 @@
 		"please_confirm_your_account": "يرجى تأكيد حسابك من البريد الإلكتروني المرسل بالفعل",
 		"email_unique_validation": "يجب أن يكون البريد الإلكتروني فريدًا",
 		"minimum_value_should_be": "يجب أن تكون القيمة الدنيا",
-		"maximum_value_should_be": "يجب أن تكون القيمة القصوى "
+		"maximum_value_should_be": "يجب أن تكون القيمة القصوى ",
+		"password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
+		"email already exists": "البريد الالكتروني موجود بالفعل",
+		"User not found": "لم يتم العثور على المستخدم"
 	},
 	"jobs": {},
 	"candidates": {},
@@ -1104,14 +1150,6 @@
 	"employees": {},
 	"interview": {},
 	"registration": {},
-	"landing": {
-        "landing_template": "قالب الصفحة الرئيسية",
-        "update_landing_page_theme": "تحديث قالب الصفحة الرئيسية",
-        "html_style_editor": "محرر البرمجه و الانماط",
-        "javascript_editor": "محرر الجافا سكريبت",
-        "edit_landing_page": "تعديل الصفحه الرئيسية",
-        "default_values": "القيم الافتراضيه"
-    },
 	"page": {},
 	"page_not_found": {
 		"head": "عفوا هذه الصفحة غير موجودة",
@@ -1302,7 +1340,8 @@
 		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
 		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
 		"application_stages": "مراحل التقديم للوظيفة",
-		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:"
+		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
+		"units": "الوحدات"
 	},
 	"talent_acquisition": {
 		"location": "موقع",
@@ -1661,7 +1700,10 @@
 		"matching_score": "نتيجة المطابقة",
 		"applied": "مطبق",
 		"rank": "التقييم",
-		"rank_application": "تقييم الطلب"
+		"rank_application": "تقييم الطلب",
+		"save_item": "Save Item",
+		"questionnaire": "استبيان",
+		"current_stage": "المرحلة الحالية"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -1751,12 +1793,12 @@
 		"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy"
 	},
 	"home_page": {
-        "register": "تسجيل",
+		"register": "تسجيل",
 		"explore_jobs": "اكتشف الوظائف",
 		"view_all": "مشاهدة الكل",
 		"quick_links": "روابط سريعة",
 		"about_us": "معلومات عنا",
-        "login": "تسجيل الدخول",
+		"login": "تسجيل الدخول",
 		"business": "عمل",
 		"investors": "المستثمرون",
 		"sustainability": "الاستدامة",
@@ -1783,7 +1825,50 @@
 		"address_1": "شركة سامسونج الهندسية المحدودة",
 		"address_2": "Samsung GEC ، 26 ، Sangil-ro 6-gil ، Gangdong-gu ، سيول ، كوريا",
 		"headquarters_text_1": "كوريا",
-		"headquarters_text_2": "مقرs"
+		"headquarters_text_2": "مقر",
+		"doh": {
+			"about_us": "About Us",
+			"programs_campaigns": "Programs & Campaigns",
+			"events": "Events",
+			"contact_us": "Contact Us",
+			"login": "Login",
+			"register": "Register",
+			"come_build_the_future_with_us": "Come Build The Future With Us",
+			"banner_description": "Lorem Ipsum is simply dummy typesetting.",
+			"find_jobs": "Find Jobs",
+			"about_department_of_health": "About Department of Health",
+			"department_of_health_abu_dhabi": "Department of Health Abu Dhabi is the regulative body of the Healthcare Sector in the Emirate of Abu Dhabi and ensures excellence in Healthcare for the community by monitoring the health status of the population.",
+			"doh_defines_the_strategy_for_the_health": "DOH defines the strategy for the health system, monitors and analyses the health status of the population and performance of the system.",
+			"in_addition_doh_shapes_the_regulatory": "In addition DOH shapes the regulatory framework for the health system, inspects against regulations, enforce standards, and encourages adoption of world – class best practices and performance targets by all healthcare service providers in the Emirate.",
+			"doh_also_drives_programs_to_increase": "DOH also drives programs to increase awareness and adoption of healthy living standards among the residents of the Emirate of Abu Dhabi in addition to regulating scope of services, premiums and reimbursement rates of the health system in the Emirate of Abu Dhabi.",
+			"read_more": "Read More",
+			"how_do_we_hire": "How Do We Hire?",
+			"how_do_we_hire_description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s",
+			"application": "Application",
+			"initial_interview": "Initial Interview",
+			"final_interview": "Final Interview",
+			"assessment": "Assessment",
+			"decision": "Decision",
+			"offer": "Offer",
+			"life_department_of_health": "Life @ Department of Health",
+			"together_we_can_build_something_meaningful": "Together We Can Build Something Meaningful",
+			"play_video": "Play Video",
+			"employee_benefits": "Employee Benefits",
+			"employee_benefits_description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley.",
+			"social_security": "Social Security",
+			"perks_bonuses": "Perks & Bonuses",
+			"employee_allowance": "Employee Allowance",
+			"pay_raise": "Pay Raise",
+			"health_insurance": "Health Insurance",
+			"paid_vacation": "Paid Vacation",
+			"meal_breaks": "Meal Breaks",
+			"achievement_award": "Achievement Award",
+			"current_openings": "Current Openings",
+			"view_all_jobs": "View All Jobs",
+			"privacy_policy": "Privacy Policy",
+			"terms_conditions": "Terms & Conditions",
+			"copy_info": "© 2021 Department of Health Abu Dhabi. All rights reserved."
+		}
 	},
 	"technical_settings": {
 		"add_national_id": "أضف الرقم الوطني",
@@ -1794,7 +1879,7 @@
 		"submitted_successfully": "تم الإرسال بنجاح",
 		"scripts": "نصوص",
 		"submitted_successfully": "تم الإرسال بنجاح",
-        "landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
+		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

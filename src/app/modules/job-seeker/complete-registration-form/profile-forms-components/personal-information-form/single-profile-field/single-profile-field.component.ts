@@ -80,7 +80,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			if (this.fieldName === 'visa_status') {
 				this.getVisaStatusesList().then((data: VisaStatus[]) => {
 					const visaStatusId = data.find((visaStatus: VisaStatus) => {
-						return visaStatus.job_seeker === 'Citizen' || visaStatus.job_seeker === 'سائح';
+						return visaStatus.job_seeker === 'Citizen' || visaStatus.job_seeker === 'مواطن';
 					})?._id;
 
 					if (
@@ -111,6 +111,9 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 					this.field.validations,
 					this.websiteSettings,
 				);
+				if (this.formGroup.controls[this.fieldName]) {
+					this.formGroup.removeControl(this.fieldName);
+				}
 				this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
 
 				// filling dropdowns dynamically

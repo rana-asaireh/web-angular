@@ -8,6 +8,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { map } from 'rxjs/operators';
 import { ListService } from '../list/list.service';
+import { TranslationDropdownValue } from '@shared/models/translations.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -39,7 +40,7 @@ export class UniversitiesService {
 			);
 	}
 
-	createUniversity(name: string, type: string, order: number, countryId: string): Observable<any> {
+	createUniversity(name: string, type: string, order: number, countryId: string, translations: any): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.universities.create.replace('{type}', type)}`, {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
@@ -47,9 +48,17 @@ export class UniversitiesService {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			country_id: countryId,
+			translations,
 		});
 	}
-	updateUniversity(id: string, name: string, type: string, order: number, countryId: string): Observable<any> {
+	updateUniversity(
+		id: string,
+		name: string,
+		type: string,
+		order: number,
+		countryId: string,
+		translations: TranslationDropdownValue,
+	): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.universities.update.replace('{id}', id).replace('{type}', type)}`,
 			{
@@ -57,6 +66,7 @@ export class UniversitiesService {
 				order,
 				type,
 				country_id: countryId,
+				translations,
 			},
 		);
 	}

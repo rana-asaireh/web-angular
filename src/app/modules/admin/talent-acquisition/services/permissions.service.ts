@@ -42,6 +42,9 @@ export class PermissionsService {
 		} else if (action === 'remove_from_folder') {
 			// show this action only if in folders page
 			return this.router.url.includes('folders');
+		} else if (action === 'apply_applicant' && this.router.url.includes('candidate-search')) {
+			// if we're in candidate search, show this action only for users with apply permission
+			return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY);
 		}
 		return true;
 	}

@@ -1,6 +1,8 @@
 <div>
-	<h4 class="w-100 my-3 text-center text-headings">{{ 'settings.evaluation_form.interview_form' | translate }}</h4>
-	<h4 class="w-100 my-4 text-center text-headings">{{ 'settings.evaluation_form.rating_scale' | translate }}</h4>
+	<h4 class="w-100 my-3 text-center text-headings" *ngIf="showTitle">
+		{{ 'settings.evaluation_form.interview_form' | translate }}
+	</h4>
+	<h4 class="w-100 my-3 text-center text-headings">{{ 'settings.evaluation_form.rating_scale' | translate }}</h4>
 
 	<div class="w-100 d-flex justify-content-center">
 		<span class="opacity-5 mr-2 bg-primary text-white flex-grow-1 text-center p-2">

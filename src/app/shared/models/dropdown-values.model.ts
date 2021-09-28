@@ -12,6 +12,7 @@ export interface FilterOptions {
 	sortBy?: string;
 	limit?: number;
 	max_order?: string;
+	exact_match?: boolean;
 }
 
 export interface Item {
@@ -26,6 +27,8 @@ export interface Item {
 	order?: number;
 	icon: string;
 	imageLoadError?: boolean;
+	translations: any;
+	key?: string;
 }
 
 export interface List {

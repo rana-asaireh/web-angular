@@ -7,7 +7,9 @@
 				*ngIf="!profileImage"
 				class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar py-3"
 			>
-				<span class="rounded-circle text-primary fs-55 opacity-2" [ngClass]="DEFAULT_USER_LOGO_CLASS"></span>
+				<span class="rounded-circle text-primary fs-55 opacity-2 material-icons">{{
+					DEFAULT_USER_LOGO_CLASS
+				}}</span>
 			</div>
 		</div>
 		<hyr-rating class="w-100" [rate]="applicant.jobseeker.total_rating"></hyr-rating>
@@ -20,7 +22,8 @@
 			{{ applicant.jobseeker.current_country_of_residence?.job_post }}
 		</span>
 		<span class="fs-14" *ngIf="applicant.uploaded_by">
-			{{ 'talent_acquisition.upload_date' | translate }}: {{ applicant.uploaded_by.at | date: 'd MMM, y' }}
+			{{ 'talent_acquisition.upload_date' | translate }}:
+			{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y':undefined:translateService.currentLang }}
 		</span>
 		<span class="fs-14">
 			<span *ngIf="applicant.uploaded_by">
@@ -33,6 +36,10 @@
 		</span>
 		<span class="fs-14 primary-radius text-primary text-capitalize">
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ applicant.jobseeker?.job_seeker_sequential_id }}
+		</span>
+		<span class="fs-13">
+			{{ 'talent_acquisition.current_stage' | translate }}:
+			<span class="text-primary font-weight-bold">{{ currentStageName }}</span>
 		</span>
 	</div>
 </div>

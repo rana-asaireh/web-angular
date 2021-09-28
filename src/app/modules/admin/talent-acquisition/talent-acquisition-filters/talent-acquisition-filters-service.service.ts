@@ -158,7 +158,7 @@ export class TalentAcquisitionFiltersServiceService {
 								type: 'subSection',
 								key: 'notice_period',
 								title: this.translate.instant('talent_acquisition.notice_period'),
-								children: this.getSectionChildren({ docs: NOTICE_PERIODS.slice() }),
+								children: this.getSectionChildren({ docs: NOTICE_PERIODS.slice() }, 'notice_period'),
 							},
 						],
 					},
@@ -712,7 +712,16 @@ export class TalentAcquisitionFiltersServiceService {
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 		);
 	}
-	getSectionChildren(list: any): any {
+	getSectionChildren(list: any, prefix?: string): any {
+		if (prefix === 'notice_period') {
+			list?.docs?.forEach((item: any) => {
+				if (item?.value) {
+					item.value = this.translate.instant(
+						`talent_acquisition.notice_period.${item?.value?.toLowerCase()}`,
+					);
+				}
+			});
+		}
 		return list.docs.map((item: any) => {
 			return {
 				id: item._id || item.value,
@@ -741,7 +750,7 @@ export class TalentAcquisitionFiltersServiceService {
 							(item.value?.job_seeker ||
 								item[fieldKey]?.job_seeker ||
 								item[fieldKey]?.job_post ||
-								item._id) + ` (${item.count})`,
+								item._id) + ` <span class="text-primary">(${item.count})</span>`,
 					};
 				})) ||
 			[]

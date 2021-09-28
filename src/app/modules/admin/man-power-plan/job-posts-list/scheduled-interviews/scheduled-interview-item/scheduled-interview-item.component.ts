@@ -12,9 +12,10 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
+import { isObjectId } from '@shared/utilities/object-id';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
-import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
@@ -25,6 +26,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 })
 export class ScheduledInterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
+	@Input() evaluationFormLayoutContent = '';
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewerStr = '';
 	interviewTimeStr = '';
@@ -43,7 +45,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	constructor(
 		private datePipe: DatePipe,
-		private translate: TranslateService,
+		public translate: TranslateService,
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -56,7 +58,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
-		if (this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE && this.interview.details.address) {
+		if (
+			this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+			this.interview.details.address &&
+			isObjectId(this.interview.details.address)
+		) {
+			// if this is an id, then load location else it's old data
 			this.loadLocation(this.interview.details.address);
 		}
 	}
@@ -126,7 +133,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	openEvaluationFormModal(formValue?: any, score?: number): void {
 		const form: FormGroup = new FormGroup({});
-		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
@@ -135,6 +142,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.categories = this.evaluationForm?.categories;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
+		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		if (formValue && score) {
 			modal.componentInstance.formValue = formValue;
 			modal.componentInstance.disableForm = true;

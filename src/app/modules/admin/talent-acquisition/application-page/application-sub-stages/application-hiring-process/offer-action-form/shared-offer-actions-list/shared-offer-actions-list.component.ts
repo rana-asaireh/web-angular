@@ -41,7 +41,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
 		public modalService: NgbModal,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private filesService: FilesService,
 		private userService: CurrentUserService,
 	) {}

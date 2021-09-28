@@ -21,9 +21,9 @@ export class MyJobItemComponent implements OnInit {
 
 	constructor(
 		private modalService: NgbModal,
-		private translateService: TranslateService,
 		private jobSeekerJobService: JobSeekerJobsService,
 		private toastService: ToastService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {

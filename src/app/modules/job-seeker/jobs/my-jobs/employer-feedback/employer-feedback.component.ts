@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
 import { User } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -13,7 +14,7 @@ export class EmployerFeedbackComponent implements OnInit {
 	jobSeeker!: User;
 	stages: Stage2[] = [];
 
-	constructor(private userService: CurrentUserService) {}
+	constructor(private userService: CurrentUserService, public translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.jobSeeker = this.userService.getUserData().user;

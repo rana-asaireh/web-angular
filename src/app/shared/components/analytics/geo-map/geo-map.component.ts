@@ -48,7 +48,14 @@ export class GeoMapComponent implements OnInit {
 				},
 			},
 			colorAxis: {
-				min: 0,
+				min: 1,
+				type: 'logarithmic',
+				minColor: '#fff',
+				maxColor: getComputedStyle(document.documentElement).getPropertyValue('--primary'),
+				stops: [
+					[0, '#fff'],
+					[1, getComputedStyle(document.documentElement).getPropertyValue('--primary')],
+				],
 			},
 			series: [
 				{

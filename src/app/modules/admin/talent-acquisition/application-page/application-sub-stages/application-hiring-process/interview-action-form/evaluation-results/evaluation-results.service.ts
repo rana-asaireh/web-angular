@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
-import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -9,7 +9,12 @@ import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluatio
 export class EvaluationResultsService {
 	constructor(private modalService: NgbModal) {}
 
-	viewEvaluationForm(evaluationResult: EvaluationResult, isPreview: boolean, disableForm: boolean): void {
+	viewEvaluationForm(
+		evaluationResult: EvaluationResult,
+		isPreview: boolean,
+		disableForm: boolean,
+		evaluationFormLayoutContent: string,
+	): void {
 		const formValue: any = {
 			general_comments: evaluationResult.evaluation_form.comment || '',
 		};
@@ -20,7 +25,7 @@ export class EvaluationResultsService {
 				formValue[category._id][criterion._id] = criterion.value;
 			});
 		});
-		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
@@ -31,5 +36,6 @@ export class EvaluationResultsService {
 		modal.componentInstance.formValue = formValue;
 		modal.componentInstance.disableForm = disableForm;
 		modal.componentInstance.totalScore = evaluationResult.score / 20.0; // convert the score to out of 5
+		modal.componentInstance.content = evaluationFormLayoutContent;
 	}
 }

@@ -30,12 +30,16 @@
 			<hyr-button type="reset" classes="btn-primary mt-md-4" label="talent_acquisition.reset"></hyr-button>
 		</div>
 	</form>
-	<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
-		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	<div class="d-flex justify-content-center align-items-center mt-2 bg-white" *ngIf="noResultsFound">
+		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 	</div>
 	<div *ngIf="interviewList">
 		<div class="mt-2" *ngFor="let interview of interviewList.docs">
-			<hyr-scheduled-interview-item [interview]="interview" (evaluationFormSubmitted)="evaluationFormSubmitted()">
+			<hyr-scheduled-interview-item
+				[interview]="interview"
+				[evaluationFormLayoutContent]="evaluationFormLayoutContent"
+				(evaluationFormSubmitted)="evaluationFormSubmitted()"
+			>
 			</hyr-scheduled-interview-item>
 		</div>
 	</div>

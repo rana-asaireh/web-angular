@@ -42,14 +42,14 @@ export class SignupFormComponent implements OnInit {
 		label: 'signup.password',
 		type: 'password',
 		placeholder: 'signup.password_placeholder',
-		validation: { required: true, min: 5 },
+		validation: { required: true, min: 8 },
 	});
 	confirmPassword: InputBase<string> = new TextBox({
 		key: 'password_confirmation',
 		label: 'signup.confirm_password',
 		placeholder: 'signup.confirm_password_placeholder',
 		type: 'password',
-		validation: { required: true, min: 5, shouldMatch: 'password' },
+		validation: { required: true, min: 8, shouldMatch: 'password' },
 	});
 	nationalId: InputBase<string> = new TextBox({
 		key: 'national_id',
@@ -60,6 +60,8 @@ export class SignupFormComponent implements OnInit {
 	});
 	formData = {};
 	showNationalIdInput = false;
+	passwordStrengthRegex = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
+	weakPassword = true;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -89,4 +91,16 @@ export class SignupFormComponent implements OnInit {
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};
+
+	checkPasswordStrength(event: any): void {
+		if (this.passwordStrengthRegex.test(event.control.value)) {
+			// strong password
+			this.errorMsg = '';
+			this.weakPassword = false;
+		} else {
+			// weak password
+			this.errorMsg = 'password_strength_validation';
+			this.weakPassword = true;
+		}
+	}
 }
