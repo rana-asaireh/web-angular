@@ -411,7 +411,6 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.applicationDetailService
 			.previewOfferLetterDocument(this.applicationId, {
 				document: this.currentOfferLetter?.document,
-				offer_letter: this.formGroup.value.offerLetters,
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
 				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 			})
