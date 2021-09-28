@@ -32,6 +32,7 @@ export class EvaluationResultsService {
 			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.categories = evaluationResult.evaluation_form.categories;
+		modal.componentInstance.markingCriteria = evaluationResult.evaluation_form.evaluation_marking_criteria;
 		modal.componentInstance.isPreview = isPreview;
 		modal.componentInstance.formValue = formValue;
 		modal.componentInstance.disableForm = disableForm;

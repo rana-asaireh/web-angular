@@ -1,0 +1,34 @@
+<div class="mb-3">
+	<div
+		class="gray-text-600 font-weight-bold mt-3 mb-3 mt-md-0 mb-md-1 d-flex justify-content-between align-items-center"
+	>
+		{{ 'settings.evaluation_form.marking_criteria' | translate }}
+		<hyr-button
+			type="button"
+			classes="btn-primary btn-sm"
+			[label]="markingCriteria.length ? 'settings.evaluation_form.add_more' : 'settings.evaluation_form.add'"
+			(clicked)="addNewMarkingCriterionForm()"
+		>
+		</hyr-button>
+	</div>
+
+	<div class="form-group mb-2" *ngFor="let markingCriterionForm of markingCriteria.controls; index as i">
+		<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
+			<div class="col-lg-5">
+				<hyr-form-input [input]="markingCriterionName" [form]="$any(markingCriterionForm)"></hyr-form-input>
+			</div>
+			<div class="col-lg-4 mt-2 mt-lg-0">
+				<hyr-form-input [input]="markingCriterionValue" [form]="$any(markingCriterionForm)"></hyr-form-input>
+			</div>
+			<div class="col-lg-2 mt-2 mt-lg-0" *ngIf="markingCriteria.controls.length > 1">
+				<hyr-button
+					classes="text-danger mt-4 border"
+					type="button"
+					icon="delete"
+					(clicked)="removeMarkingCriterionForm(i)"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</div>
+</div>

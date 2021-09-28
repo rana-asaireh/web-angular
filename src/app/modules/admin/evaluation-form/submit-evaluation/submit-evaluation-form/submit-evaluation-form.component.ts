@@ -20,7 +20,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	criteriaFormsList = { name: '', categories: [] as any };
 	@Input() action = 'create';
-	@Input() evaluationFormDetails = { name: '', categories: [] };
+	@Input() evaluationFormDetails = { name: '', categories: [], evaluation_marking_criteria: [] };
 	categoriesList = [];
 	criteriaNamesList: string[];
 	canCreate = false;
@@ -149,6 +149,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 						}),
 					};
 				}),
+				evaluation_marking_criteria: this.formGroup.value.evaluation_marking_criteria,
 			};
 		}
 		return { msg: 'totalShouldBeEqual100' };
@@ -228,5 +229,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
+		modal.componentInstance.markingCriteria = this.formGroup.value.evaluation_marking_criteria;
 	}
 }

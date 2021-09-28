@@ -68,6 +68,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 						embeddedComponent.instance.formValue = content.inputs.formValue;
 						embeddedComponent.instance.disableForm = content.inputs.disableForm;
 						embeddedComponent.instance.totalScore = content.inputs.totalScore;
+						embeddedComponent.instance.markingCriteria = content.inputs.markingCriteria;
 					} else {
 						// logo
 						embeddedComponent.instance.clickable = false;

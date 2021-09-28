@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-category',
@@ -13,6 +14,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	@Input() public category: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Output() categoryScoreChanged = new EventEmitter<any>();
 	comments!: InputBase<string>;
 	categoryInformation: {

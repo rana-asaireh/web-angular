@@ -500,7 +500,12 @@
 			"general_comments": "التعليقات العامة",
 			"evaluation_form_preview": "معاينة نموذج التقييم",
 			"submit": "يقدم",
-			"ar": "ع"
+			"ar": "ع",
+			"name": "الاسم",
+			"value": "القيمة",
+			"remove_marking_criterion_confirmation": "هل أنت متأكد من أنك تريد إزالة معيار التمييز هذا؟",
+			"add": "إضافة",
+			"add_more": "أضف المزيد"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",
