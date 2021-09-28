@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LandingService } from '../services/landing.service';
 
 @Component({
@@ -9,10 +11,16 @@ import { LandingService } from '../services/landing.service';
 export class LandingPageWrapperComponent implements OnInit {
 	content = '';
 	selectors = [];
-	constructor(private landingService: LandingService) {}
+	constructor(
+		private landingService: LandingService,
+		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
-		this.getActiveLanding();
+		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.getActiveLanding();
+		});
 	}
 
 	getActiveLanding(): void {
