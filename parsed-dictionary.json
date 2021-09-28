@@ -1161,8 +1161,7 @@
 		"landing": {
 			"landing_template": "Landing Template",
 			"update_landing_page_theme": "Update Landing page theme",
-			"html_editor": "HTML Editor",
-			"style_editor": "Style Editor",
+			"html_style_editor": "HTML & Style Editor",
 			"javascript_editor": "Javascript Editor",
 			"edit_landing_page": "Edit Landing Page",
 			"default_values": "Default Values"
@@ -2969,8 +2968,7 @@
 		"landing": {
 			"landing_template": "قالب الصفحة الرئيسية",
 			"update_landing_page_theme": "تحديث قالب الصفحة الرئيسية",
-			"html_editor": "محرر البرمجه",
-			"style_editor": "محرر النمط و الشكل",
+			"html_style_editor": "محرر البرمجه و الانماط",
 			"javascript_editor": "محرر الجافا سكريبت",
 			"edit_landing_page": "تعديل الصفحه الرئيسية",
 			"default_values": "القيم الافتراضيه"
