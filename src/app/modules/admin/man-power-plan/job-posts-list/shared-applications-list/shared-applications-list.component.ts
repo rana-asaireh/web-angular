@@ -5,6 +5,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { EvaluationFormLayoutService } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
 
 @Component({
 	selector: 'hyr-shared-applications-list',
@@ -17,10 +18,22 @@ export class SharedApplicationsListComponent implements OnInit {
 	searchTerm = '';
 	sharedApplicationsList: SharedApplicationsList | null = null;
 	pagination: Pagination = getPaginationInitials();
-	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
+	evaluationFormLayoutContent = '';
+
+	constructor(
+		private talentAcquisitionService: TalentAcquisitionService,
+		private evaluationFormLayoutService: EvaluationFormLayoutService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadSharedApplications(1);
+		this.getActiveLayout();
+	}
+
+	getActiveLayout(): void {
+		this.evaluationFormLayoutService.getActiveLayout().subscribe(layout => {
+			this.evaluationFormLayoutContent = layout ? layout.content : '';
+		});
 	}
 
 	filterFormSubmitted(formGroupValue: any): void {

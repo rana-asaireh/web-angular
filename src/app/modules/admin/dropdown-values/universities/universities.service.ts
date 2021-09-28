@@ -8,6 +8,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { map } from 'rxjs/operators';
 import { ListService } from '../list/list.service';
+import { TranslationDropdownValue } from '@shared/models/translations.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -56,7 +57,7 @@ export class UniversitiesService {
 		type: string,
 		order: number,
 		countryId: string,
-		translations: any,
+		translations: TranslationDropdownValue,
 	): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.universities.update.replace('{id}', id).replace('{type}', type)}`,

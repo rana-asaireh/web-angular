@@ -39,7 +39,10 @@ export class FileUploadComponent implements OnInit, OnChanges {
 		};
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.adapter.persist = this.input?.config?.persist || false;
+	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled;
 		if (changes.input && changes.input.currentValue && changes.input.currentValue.value) {

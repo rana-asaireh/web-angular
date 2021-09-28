@@ -2,6 +2,7 @@
 	<div class="w-100 p-1" *ngIf="sharedApplicationsList">
 		<hyr-shared-application-item
 			[application]="sharedApplication"
+			[evaluationFormLayoutContent]="evaluationFormLayoutContent"
 			*ngFor="let sharedApplication of sharedApplicationsList.docs"
 			(applicationUpdated)="loadSharedApplications(1)"
 		></hyr-shared-application-item>
