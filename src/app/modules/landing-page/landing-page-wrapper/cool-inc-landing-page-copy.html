@@ -1,6 +1,4 @@
 <style>
-	/*rtl:prepend:"Noto Kufi Arabic",*/
-	/*rtl:prepend:"Noto Kufi Arabic",*/
 	.cool-inc {
 		background-color: #ffffff;
 		/************ FONT FAMILY ***************/
@@ -36,19 +34,6 @@
 	.cool-inc b,
 	.cool-inc div {
 		font-family: 'Loew Next';
-	}
-
-	.cool-inc .arabic h1,
-	.cool-inc .arabic h2,
-	.cool-inc .arabic h3,
-	.cool-inc .arabic h4,
-	.cool-inc .arabic h5,
-	.cool-inc .arabic p,
-	.cool-inc .arabic span,
-	.cool-inc .arabic li,
-	.cool-inc .arabic b,
-	.cool-inc .arabic div {
-		font-family: 'Loew Next Arabic';
 	}
 
 	.cool-inc ul {
@@ -128,21 +113,6 @@
 		font-size: 18px;
 	}
 
-	.cool-inc .arabic .mr-2 {
-		margin-right: inherit;
-		margin-left: 0.5rem !important;
-	}
-
-	.cool-inc .arabic .mr-3 {
-		margin-right: inherit;
-		margin-left: 1rem !important;
-	}
-
-	.cool-inc .arabic .mr-md-4 {
-		margin-right: inherit !important;
-		margin-left: 1.5rem !important;
-	}
-
 	.cool-inc .home-header {
 		width: 100%;
 		height: 120px;
@@ -218,18 +188,6 @@
 		}
 	}
 
-	.cool-inc .arabic .home-banner {
-		background-image: url(../../../../assets/images/home-page/cool-inc/banner-ar.jpg);
-	}
-
-	.cool-inc .arabic .banner-content {
-		text-align: right;
-	}
-
-	.cool-inc .arabic .banner-content h1 {
-		text-align: right;
-	}
-
 	.cool-inc .about-us .about-image {
 		width: 100%;
 		height: 240px;
@@ -245,10 +203,6 @@
 		width: 100%;
 		height: 240px;
 		object-fit: cover;
-	}
-
-	.cool-inc .arabic .about-us p {
-		text-align: right;
 	}
 
 	.cool-inc .home-jobs {
@@ -333,23 +287,6 @@
 		background-position: left 10px;
 	}
 
-	.cool-inc .arabic .box-why-join p {
-		text-align: right;
-	}
-
-	.cool-inc .arabic .box-why-join ul li {
-		padding-right: 20px;
-		padding-left: inherit;
-		background-position: right 10px;
-		text-align: right;
-	}
-
-	@media (max-width: 767px) {
-		.cool-inc .arabic .icon-join {
-			text-align: right;
-		}
-	}
-
 	.cool-inc .bg-benefit {
 		background-image: url(../../../../assets/images/home-page/cool-inc/footer-bg.png);
 		background-position: bottom;
@@ -367,15 +304,6 @@
 		}
 	}
 
-	.cool-inc .arabic .box-benefits .border-right {
-		border-right: none !important;
-		border-left: 1px solid #e5e5e5;
-	}
-
-	.cool-inc .arabic .box-benefits p {
-		text-align: right;
-	}
-
 	.cool-inc .home-footer {
 		background-color: var(--primary);
 		padding: 30px 0px;
@@ -385,16 +313,82 @@
 		opacity: 0.5;
 	}
 
-	.cool-inc .arabic .home-footer .powerd-by {
-		text-align: left !important;
+	[dir='rtl'] h1,
+	[dir='rtl'] h2,
+	[dir='rtl'] h3,
+	[dir='rtl'] h4,
+	[dir='rtl'] h5,
+	[dir='rtl'] p,
+	[dir='rtl'] span,
+	[dir='rtl'] li,
+	[dir='rtl'] b,
+	[dir='rtl'] div {
+		font-family: 'Loew Next Arabic';
 	}
 
-	.cool-inc .arabic {
-		direction: rtl;
+	[dir='rtl'] .mr-2 {
+		margin-right: inherit;
+		margin-left: 0.5rem !important;
+	}
+
+	[dir='rtl'] .mr-3 {
+		margin-right: inherit;
+		margin-left: 1rem !important;
+	}
+
+	[dir='rtl'] .mr-md-4 {
+		margin-right: inherit !important;
+		margin-left: 1.5rem !important;
+	}
+
+	[dir='rtl'] .home-banner {
+		background-image: url(../../../../assets/images/home-page/cool-inc/banner-ar.jpg);
+	}
+
+	[dir='rtl'] .banner-content {
+		text-align: right;
+	}
+
+	[dir='rtl'] .banner-content h1 {
+		text-align: right;
+	}
+
+	[dir='rtl'] .about-us p {
+		text-align: right;
+	}
+
+	[dir='rtl'] .box-why-join p {
+		text-align: right;
+	}
+
+	[dir='rtl'] .box-why-join ul li {
+		padding-right: 20px;
+		padding-left: inherit;
+		background-position: right 10px;
+		text-align: right;
+	}
+
+	@media (max-width: 767px) {
+		[dir='rtl'] .icon-join {
+			text-align: right;
+		}
+	}
+
+	[dir='rtl'] .box-benefits .border-right {
+		border-right: none !important;
+		border-left: 1px solid #e5e5e5;
+	}
+
+	[dir='rtl'] .box-benefits p {
+		text-align: right;
+	}
+
+	[dir='rtl'] .home-footer .powerd-by {
+		text-align: left !important;
 	}
 </style>
 <div class="cool-inc">
-	<div>
+	<div class="language-class-place">
 		<!--================ HEADER =================-->
 		<header class="home-header d-flex align-items-center align-items-center">
 			<div class="container">
@@ -405,7 +399,10 @@
 						</a>
 					</div>
 					<div class="col-md-6">
-						<hyr-login-bar></hyr-login-bar>
+						<div class="d-flex justify-content-center justify-content-md-end align-items-center">
+							<hyr-login-bar></hyr-login-bar>
+							<hyr-language-selector class="mx-2"></hyr-language-selector>
+						</div>
 					</div>
 				</div>
 			</div>
