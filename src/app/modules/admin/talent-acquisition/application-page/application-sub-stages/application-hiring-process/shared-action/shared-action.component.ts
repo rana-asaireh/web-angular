@@ -49,7 +49,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 	) {}
 

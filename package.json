@@ -9,7 +9,7 @@
 		"buildProd": "ng build --configuration=production --prod --aot=true --output-path=dist && node src/prepare-sync-dictionary.script.js && rtlcss -d dist/hyrdd",
 		"test": "ng test",
 		"lint": "ng lint",
-		"lint:files": "ng lint --files",
+		"lint:files": "ng lint hyrdd --files",
 		"e2e": "ng e2e",
 		"prettier:write": "prettier --write",
 		"dev:ssr": "ng run hyrdd:serve-ssr",
@@ -89,11 +89,11 @@
 		}
 	},
 	"lint-staged": {
+		"src/**/*.ts": [
+			"node .\\src\\node-scripts\\ng-lint-staged\\ng-lint-staged.js lint -- "
+		],
 		"*": [
 			"prettier --write"
-		],
-		"src/**/*.ts": [
-			"ng-lint-staged lint --fix --"
 		]
 	}
 }
