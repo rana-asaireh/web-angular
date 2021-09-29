@@ -71,7 +71,11 @@
 		"month_oct": "أكتوبر",
 		"month_nov": "نوفمبر",
 		"month_dec": "ديسمبر",
-		"Number Of Applications": "عدد الطلبات"
+		"Number Of Applications": "عدد الطلبات",
+        "hiring_source": "مصدر التزظيف",
+        "hiring_type": "نوع التوظيف",
+        "org_structure": "الهيكل التنظيمي",
+        "city": "المدينة"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",

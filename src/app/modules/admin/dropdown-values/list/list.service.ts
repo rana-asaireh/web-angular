@@ -21,7 +21,7 @@ export class ListService {
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
 			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
 			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}
-			${'&exact_match=' + options.exact_match}`,
+			${options.exact_match ? '&exact_match=' + options.exact_match : ''}`,
 			)
 			.pipe(
 				map((data: any) => {

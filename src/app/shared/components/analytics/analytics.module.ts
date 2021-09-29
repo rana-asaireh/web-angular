@@ -13,6 +13,7 @@ import { VerticalBarsComponent } from '@shared/components/analytics/vertical-bar
 import { FunnelAnalyticsComponent } from './funnel-analytics/funnel-analytics.component';
 import { SharedModule } from '@shared/shared.module';
 import { TopWordsSearchComponent } from './top-words-search/top-words-search.component';
+import { AnalyticsDetailsModalComponent } from './analytics-details-modal/analytics-details-modal.component';
 
 const components = [
 	SimpleInfoCardComponent,
@@ -25,7 +26,13 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components, VerticalBarsComponent, FunnelAnalyticsComponent, TopWordsSearchComponent],
+	declarations: [
+		components,
+		VerticalBarsComponent,
+		FunnelAnalyticsComponent,
+		TopWordsSearchComponent,
+		AnalyticsDetailsModalComponent,
+	],
 	imports: [CommonModule, TranslateModule, NgbModule, NgbNavModule, SharedModule],
 	providers: [],
 	exports: [components, VerticalBarsComponent, FunnelAnalyticsComponent, TopWordsSearchComponent],

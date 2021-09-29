@@ -5,15 +5,15 @@
 		<!--		<hyr-button label="dashboard.export_as_excel" classes="btn-primary"></hyr-button>-->
 	</div>
 	<div class="p-3">
-		<form class="d-md-flex row-cols-md-4 mx-n2" [formGroup]="formGroup">
-			<div class="w-100 px-2">
+		<form class="d-md-flex row-cols-md-5 mx-n2 flex-wrap" [formGroup]="formGroup">
+			<div class="w-100 px-2 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="jobType"></hyr-form-input>
 			</div>
-			<div class="w-100 px-2">
+			<div class="w-100 px-2 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="jobStatus"></hyr-form-input>
 			</div>
 			<div class="d-md-flex justify-content-md-between w-100">
-				<div class="w-100 px-2">
+				<div class="w-100 px-2 mb-3">
 					{{ postedTo.value }}
 					<hyr-form-input
 						[form]="formGroup"
@@ -25,7 +25,7 @@
 					<hyr-form-input [form]="formGroup" [input]="postedTo"></hyr-form-input>
 				</div>
 			</div>
-			<div class="w-100 px-2">
+			<div class="w-100 px-2 mb-3">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="byUser"
@@ -33,6 +33,68 @@
 					(dropDownSearch)="loadAdmins($event)"
 				></hyr-form-input>
 			</div>
+			<div class="w-100 px-2 mb-3">
+				<hyr-form-input
+					[input]="country"
+					[form]="formGroup"
+					(dropdownChanged)="countryChanged($event)"
+					(dropDownSearch)="getCountriesList($event)"
+					(dropdownCleared)="countryCleared()"
+				></hyr-form-input>
+			</div>
+			<div class="w-100 px-2 mb-3">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="city"
+					(dropDownSearch)="getCitiesList($event)"
+					(dropdownCleared)="getCitiesList()"
+				>
+				</hyr-form-input>
+			</div>
+			<div class="w-100 px-2 mb-3">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="hiringSource"
+					(dropDownSearch)="getHiringSourceList($event)"
+					(dropdownCleared)="getHiringSourceList()"
+				>
+				</hyr-form-input>
+			</div>
+			<div class="w-100 px-2 mb-3">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="hiringType"
+					(dropDownSearch)="getHiringTypesList($event)"
+					(dropdownCleared)="getHiringTypesList()"
+				>
+				</hyr-form-input>
+			</div>
+			<div class="w-100 px-2 mb-3">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="orgStructure"
+					(dropDownSearch)="getOrgStructureList()"
+					(dropdownChanged)="onOrgStructureChange($event)"
+					(dropdownCleared)="onOrgStructureRemoved()"
+				>
+				</hyr-form-input>
+			</div>
+			<ng-container *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
+				<div class="w-100 px-2 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+					<hyr-form-input
+						[input]="schema"
+						[form]="orgStructureLevelControlLevels"
+						(dropdownChanged)="
+							selectedOrgStructure &&
+								selectedOrgStructure.levels &&
+								onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+						"
+						(dropdownCleared)="
+							selectedOrgStructure && selectedOrgStructure.levels && onOrgStructureLevelUnitRemoved(i)
+						"
+					></hyr-form-input>
+				</div>
+			</ng-container>
 		</form>
 		<div class="d-md-flex justify-content-md-start mt-3">
 			<hyr-button label="others.search" classes="btn-primary px-2" (clicked)="onSubmit()"></hyr-button>

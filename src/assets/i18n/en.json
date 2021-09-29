@@ -71,7 +71,11 @@
 		"month_oct": "Oct",
 		"month_nov": "Nov",
 		"month_dec": "Dec",
-		"Number Of Applications": "Number Of Applications"
+		"Number Of Applications": "Number Of Applications",
+        "hiring_source": "Hiring Source",
+        "hiring_type": "Hiring Type",
+        "org_structure": "Organization Structure",
+        "city": "City"
 	},
 	"signup": {
 		"first_name": "First Name",

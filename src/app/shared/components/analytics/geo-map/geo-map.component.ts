@@ -1,4 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { ListService } from '../../../../modules/admin/dropdown-values/list/list.service';
+import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-geo-map',
@@ -7,8 +12,9 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class GeoMapComponent implements OnInit {
 	@Input() countriesData: any[] = [];
+	analyticsDetailsModalReference: NgbModalRef | null = null;
 
-	constructor() {}
+	constructor(private listService: ListService, public modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		// load himaps inside component just when needed to enhance the performance
@@ -34,6 +40,8 @@ export class GeoMapComponent implements OnInit {
 	}
 
 	loadHiChars(): void {
+		const thisRef = this;
+
 		(window as any).Highcharts.mapChart('geo-map-container', {
 			chart: {
 				map: 'custom/world-palestine',
@@ -63,6 +71,39 @@ export class GeoMapComponent implements OnInit {
 					name: 'Num. of Applicants',
 				},
 			],
+			plotOptions: {
+				series: {
+					events: {
+						click(e: any): void {
+							console.log(e.point);
+							console.log(e.point.name);
+							thisRef.listService
+								.getList(
+									apiPaths.admin.dropdownValues.countries,
+									{ name: e.point.name },
+									DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+								)
+								.subscribe((data: any) => {
+									// TODO show popup
+									console.log(data.docs[0]);
+									thisRef.showQuestionBuilderModal();
+								});
+						},
+					},
+				},
+			},
 		});
+	}
+
+	showQuestionBuilderModal(): void {
+		this.analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
+			size: 'md',
+			centered: true,
+		});
+
+		this.analyticsDetailsModalReference.result.then(
+			() => {},
+			() => {},
+		);
 	}
 }

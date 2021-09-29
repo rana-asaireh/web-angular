@@ -1,5 +1,5 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -12,6 +12,11 @@ import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { removeSpaces } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-advanced-search',
@@ -36,6 +41,20 @@ export class AdvancedSearchComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+	country: InputBase<string> = new Dropdown({
+		key: 'country',
+		label: 'dashboard.country',
+		config: {
+			isSearchable: true,
+		},
+	});
+	city: InputBase<string> = new Dropdown({
+		key: 'city',
+		label: 'dashboard.city',
+		config: {
+			isSearchable: true,
+		},
+	});
 	postedFrom = new Datepicker({
 		key: 'posted_from',
 		label: 'dashboard.job_posted',
@@ -54,12 +73,41 @@ export class AdvancedSearchComponent implements OnInit {
 			isDisabled: true,
 		},
 	});
+	hiringSource: InputBase<string> = new Dropdown({
+		key: 'hiring_source',
+		label: 'dashboard.hiring_source',
+		config: {
+			isSearchable: true,
+		},
+	});
+	hiringType: InputBase<string> = new Dropdown({
+		key: 'hiring_type',
+		label: 'dashboard.hiring_type',
+		config: {
+			isSearchable: true,
+		},
+	});
+	orgStructure: InputBase<string> = new Dropdown({
+		key: 'org_structure',
+		label: 'dashboard.org_structure',
+		config: {
+			isSearchable: true,
+		},
+	});
+	selectedCountryId = '';
+	orgStructureList: OrgStructure[] = [];
+	selectedOrgStructure: OrgStructure | undefined | null = undefined;
+	orgStructureLevelSchemas: Dropdown<{}>[] = [];
+	orgStructureLevelsObj: any = {};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
 		private usersService: UsersService,
 		private listService: ListService,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private orgStructureService: OrgStructureService,
+		private fb: FormBuilder,
 	) {}
 
 	ngOnInit(): void {
@@ -67,6 +115,10 @@ export class AdvancedSearchComponent implements OnInit {
 		this.loadJobTypes();
 		this.loadJobStatuses();
 		this.loadAdmins();
+		this.getCountriesList();
+		this.getOrgStructureList();
+		this.getHiringTypesList();
+		this.getHiringSourceList();
 	}
 
 	initializeForm(): void {
@@ -76,6 +128,11 @@ export class AdvancedSearchComponent implements OnInit {
 			this.postedFrom,
 			this.postedTo,
 			this.byUser,
+			this.country,
+			this.city,
+			this.orgStructure,
+			this.hiringType,
+			this.hiringSource,
 		]);
 	}
 
@@ -97,6 +154,183 @@ export class AdvancedSearchComponent implements OnInit {
 		this.usersService.getUsersList({ page: 1, name: $event?.data?.term }).subscribe((data: UsersList) => {
 			this.byUser.options = populateDropDownItems(data.docs);
 		});
+	}
+
+	getCountriesList(searchQuery: any = ''): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((data: any) => {
+				this.country.options = populateDropDownItems(data.docs);
+			});
+	}
+
+	getCitiesList(searchQuery: any = ''): void {
+		this.countriesAndCitiesService
+			.getCitiesList(
+				this.selectedCountryId,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((data: any) => {
+				this.city.options = populateDropDownItems(data.docs);
+			});
+	}
+
+	getHiringTypesList(searchQuery: any = ''): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.hiringTypes,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((data: any) => {
+				this.hiringType.options = populateDropDownItems(data.docs);
+			});
+	}
+
+	getHiringSourceList(searchQuery: any = ''): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.hiringSources,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((data: any) => {
+				this.hiringSource.options = populateDropDownItems(data.docs);
+			});
+	}
+
+	getOrgStructureList(): void {
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: OrgStructure[]) => {
+			this.orgStructureList = data;
+			this.orgStructure.options = populateDropDownItems(data);
+		});
+	}
+
+	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
+		return prefix + removeSpaces(level?.name) + level?.order;
+	}
+
+	addLevelsFormGroup(): void {
+		if (this.selectedOrgStructure) {
+			// delete all orgStructureLevel controls
+			this.formGroup.removeControl('org_structure_units');
+			// add level controls from the new selected ogr structure
+			this.orgStructureLevelSchemas = [];
+			const formGroup = {};
+			this.selectedOrgStructure.levels.forEach((level, index) => {
+				const schema = new Dropdown({
+					key: this.getLevelControlName('org_structure_units', level),
+					label: level.name,
+					// only the first level is required
+					validation: {
+						required: index === 0,
+					},
+					// show units for the first level only, other levels' units will be shown based on the parent level selection
+					options:
+						index === 0
+							? (level.units as Array<Unit>).map((unit, unitIndex) => {
+									return {
+										id: unitIndex,
+										key: unit._id || '',
+										value: unit.name || '',
+									};
+							  })
+							: [],
+				});
+				this.orgStructureLevelSchemas.push(schema);
+				formGroup[
+					this.getLevelControlName('org_structure_units', level)
+				] = this.inputsGenerator.generateFormControl(schema);
+			});
+			const levelsFormControlsGroup = this.fb.group(formGroup);
+			this.formGroup.addControl('org_structure_units', levelsFormControlsGroup);
+		}
+	}
+
+	get orgStructureLevelControlLevels(): FormGroup {
+		return this.formGroup.controls.org_structure_units as FormGroup;
+	}
+
+	onOrgStructureChange(event: { id: string; input?: Input }): void {
+		this.selectedOrgStructure = this.orgStructureList.find(
+			(orgStructure: OrgStructure) => orgStructure._id === event.id,
+		);
+		this.addLevelsFormGroup();
+	}
+
+	onOrgStructureLevelUnitSelected(level: Level): void {
+		const selectedUnitId = this.orgStructureLevelControlLevels.get(
+			this.getLevelControlName('org_structure_units', level),
+		)?.value;
+		const selectedUnit = (level.units as Array<Unit>).find(unit => {
+			return unit._id === selectedUnitId;
+		});
+
+		if (selectedUnit && this.selectedOrgStructure) {
+			// for the next level, only show units that selectedUnit is its parent
+			const nextLevelIndex = this.selectedOrgStructure.levels.indexOf(level) + 1;
+			const nextLevel = this.selectedOrgStructure.levels[nextLevelIndex];
+
+			if (nextLevel) {
+				// get next level schema
+				const schema = this.orgStructureLevelSchemas.find(item => {
+					return item.key === this.getLevelControlName('org_structure_units', nextLevel);
+				});
+				if (schema) {
+					schema.options?.splice(0, schema.options?.length);
+					nextLevel.units.forEach((un, index) => {
+						if (un.parent === selectedUnitId) {
+							schema.options?.push({
+								id: index,
+								key: un._id || '',
+								value: un.name || '',
+							});
+						}
+					});
+				}
+			}
+		}
+	}
+
+	onOrgStructureRemoved(): void {
+		this.orgStructureLevelControlLevels.reset();
+		this.orgStructureLevelSchemas.forEach(levelSchema => {
+			levelSchema.options = [];
+		});
+	}
+
+	onOrgStructureLevelUnitRemoved(index: number): void {
+		// remove the options for the lower levels
+		this.orgStructureLevelSchemas.forEach((levelSchema, i) => {
+			if (i >= index + 1 && this.selectedOrgStructure) {
+				levelSchema.options = [];
+				const control = this.orgStructureLevelControlLevels.get(
+					this.getLevelControlName('org_structure_units', this.selectedOrgStructure.levels[i]),
+				);
+				control?.reset();
+			}
+		});
+	}
+
+	// update cities list on country change
+	countryChanged(event: any): void {
+		this.selectedCountryId = event.id;
+		if (this.selectedCountryId) {
+			// reset cities and universities
+			this.formGroup.controls.city?.patchValue([]);
+			this.getCitiesList();
+		}
+	}
+
+	countryCleared(): void {
+		this.formGroup.controls.city?.patchValue([]);
+		this.city.options = [];
+		this.getCountriesList();
 	}
 
 	dateUpdated(event: any): void {
@@ -128,7 +362,15 @@ export class AdvancedSearchComponent implements OnInit {
 
 		for (const key of Object.keys(this.formGroup.value)) {
 			if (this.formGroup.value[key]) {
-				params.set(key, this.formGroup.value[key]);
+				if (key === 'org_structure_units') {
+					Object.values(this.formGroup.value[key]).forEach((levelId: any) => {
+						if (levelId) {
+							params.append(key, levelId);
+						}
+					});
+				} else {
+					params.set(key, this.formGroup.value[key]);
+				}
 			}
 		}
 
