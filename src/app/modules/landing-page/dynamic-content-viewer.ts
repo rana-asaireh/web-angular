@@ -17,7 +17,6 @@ import { JobPostSmallCardComponent } from './components/job-post-small-card/job-
 import { camelCase } from '@shared/utilities/string';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { ButtonComponent } from '@shared/components/form-inputs';
-import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
@@ -42,7 +41,6 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		elementRef: ElementRef,
 		private injector: Injector,
 		public translate: TranslateService,
-		public router: Router,
 	) {
 		this.hostElement = elementRef.nativeElement;
 		this.componentsList.forEach((component: any) => {
@@ -73,26 +71,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 					const embeddedComponent = factory.create(this.injector, projectableNodes, element);
 					// apply inputs into the dynamic component
 					for (const attr of (element as any).attributes) {
-						// handle events
-						// TODO: we need to handle parameters
-						const nodeName: string = attr.nodeName;
-						const nodeValue: string = attr.nodeValue;
-						const eventNameMatches = nodeName.match(/\([\w]*\)/g);
-						if (eventNameMatches?.length) {
-							let nodeValueMatch: any = nodeValue.match(/([\w\W]+?)\([\w]*\)/g);
-							nodeValueMatch = nodeValueMatch?.length ? nodeValueMatch[0] : nodeValueMatch;
-							const callBackName = nodeValueMatch.substr(0, nodeValueMatch.indexOf('('));
-							const callBack = this[callBackName];
-							if (callBack && typeof callBack === 'function') {
-								embeddedComponent.instance[
-									eventNameMatches[0].replace('(', '').replace(')', '')
-								].subscribe(() => {
-									this.redirectToAllJobsPage.apply(this);
-								});
-							}
-						} else {
-							embeddedComponent.instance[camelCase(attr.nodeName)] = attr.nodeValue;
-						}
+						embeddedComponent.instance[camelCase(attr.nodeName)] = attr.nodeValue;
 					}
 					this.embeddedComponents.push(embeddedComponent);
 				});
@@ -129,9 +108,5 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		// destroy these components else there will be memory leaks
 		this.embeddedComponents.forEach(comp => comp.destroy());
 		this.embeddedComponents.length = 0;
-	}
-
-	redirectToAllJobsPage(): void {
-		this.router.navigate(['/jobs']);
 	}
 }

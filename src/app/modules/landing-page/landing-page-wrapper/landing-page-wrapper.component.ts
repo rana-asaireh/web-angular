@@ -23,22 +23,11 @@ export class LandingPageWrapperComponent implements OnInit {
 		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
 			this.getActiveLanding();
 		});
-		document.addEventListener('scroll', this.scrollEventListener);
 	}
 
 	getActiveLanding(): void {
 		this.landingService.getActiveLanding().subscribe((data: string) => {
 			this.content = data;
 		});
-	}
-
-	scrollEventListener(): void {
-		const st = window.pageYOffset || document.documentElement.scrollTop;
-		if (st > this.lastScrollTop) {
-			document.querySelector('#header.with-header-fixed')?.classList.add('header-fixed');
-		} else {
-			document.querySelector('#header.with-header-fixed')?.classList.remove('header-fixed');
-		}
-		this.lastScrollTop = st <= 0 ? 0 : st;
 	}
 }

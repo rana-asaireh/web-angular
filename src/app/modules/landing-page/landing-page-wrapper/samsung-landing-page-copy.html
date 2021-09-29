@@ -754,7 +754,7 @@
 
 		<header class="d-none d-md-block">
 			<div
-				class="container-fluid align-items-center logo-menu-action d-md-flex align-items-center home-header stick with-header-fixed"
+				class="container-fluid align-items-center logo-menu-action d-md-flex align-items-center home-header stick"
 				id="header"
 			>
 				<div id="logo">
@@ -1100,3 +1100,17 @@
 		</footer>
 	</section>
 </div>
+<script>
+	let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+	function scrollEventListener() {
+		const st = window.pageYOffset || document.documentElement.scrollTop;
+		if (st > lastScrollTop) {
+			document.querySelector('#header')?.classList.add('header-fixed');
+		} else {
+			document.querySelector('#header')?.classList.remove('header-fixed');
+		}
+		lastScrollTop = st <= 0 ? 0 : st;
+	}
+
+	document.addEventListener('scroll', scrollEventListener);
+</script>
