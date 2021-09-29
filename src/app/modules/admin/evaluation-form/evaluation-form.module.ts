@@ -19,6 +19,7 @@ import { StandardEvaluationFormCriteriaComponent } from './standard-evaluation/s
 import { NgbButtonsModule } from '@ng-bootstrap/ng-bootstrap';
 import { MarkingCriteriaFormComponent } from './submit-evaluation/marking-criteria-form/marking-criteria-form.component';
 import { EvaluationRecommendationComponent } from './submit-evaluation/evaluation-recommendation/evaluation-recommendation.component';
+import { InterviewerInformationFormComponent } from './standard-evaluation/interviewer-information-form/interviewer-information-form.component';
 
 @NgModule({
 	declarations: [
@@ -36,6 +37,7 @@ import { EvaluationRecommendationComponent } from './submit-evaluation/evaluatio
 		StandardEvaluationFormCriteriaComponent,
 		MarkingCriteriaFormComponent,
 		EvaluationRecommendationComponent,
+		InterviewerInformationFormComponent,
 	],
 	imports: [CommonModule, EvaluationFormRoutingModule, SharedModule, ReactiveFormsModule, NgbButtonsModule],
 	exports: [StandardEvaluationFormComponent],

@@ -511,7 +511,10 @@
 			"recommendation": "توصية",
 			"recommendation_options": "خيارات التوصية",
 			"remove_recommendation_option_confirmation": "هل أنت متأكد أنك تريد إزالة خيار التوصية هذا؟",
-			"option_names_should_be_unique": "يجب أن تكون أسماء الخيارات فريدة"
+			"option_names_should_be_unique": "يجب أن تكون أسماء الخيارات فريدة",
+			"interviewer_information": "معلومات المحاور",
+			"date": "التاريخ",
+			"role": "الدور"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",
