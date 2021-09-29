@@ -31,4 +31,10 @@
 			</div>
 		</div>
 	</div>
+	<div class="text-danger fs-11 my-1" *ngIf="namesDuplicated">
+		{{ 'settings.evaluation_form.marking_criteria_names_should_be_unique' | translate }}
+	</div>
+	<div class="text-danger fs-11 my-1" *ngIf="valuesDuplicated">
+		{{ 'settings.evaluation_form.marking_criteria_values_should_be_unique' | translate }}
+	</div>
 </div>

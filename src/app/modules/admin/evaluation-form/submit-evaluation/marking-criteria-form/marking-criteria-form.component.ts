@@ -15,6 +15,8 @@ import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() evaluationFormDetails!: EvaluationFormGetModel;
+	@Input() namesDuplicated = false;
+	@Input() valuesDuplicated = false;
 	markingCriteria: FormArray = new FormArray([]);
 	markingCriterionName = new TextBox({
 		key: 'name',
@@ -42,6 +44,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('evaluation_marking_criteria', this.markingCriteria);
+		this.addNewMarkingCriterionForm();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

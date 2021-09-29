@@ -559,7 +559,9 @@
 			"value": "Value",
 			"remove_marking_criterion_confirmation": "Are you sure you want to remove this marking criterion?",
 			"add": "Add",
-			"add_more": "Add More"
+			"add_more": "Add More",
+			"marking_criteria_names_should_be_unique": "Marking criteria names should be unique",
+			"marking_criteria_values_should_be_unique": "Marking criteria values should be unique"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
