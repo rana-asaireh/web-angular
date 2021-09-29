@@ -68,6 +68,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 			persist: true,
 			hideInnerLabel: true,
 			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+			extensions: ['.docx'],
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			subHint: 'job_seeker.maximum_upload_3_mb',
