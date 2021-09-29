@@ -5,7 +5,11 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
 import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
+import {
+	EvaluationFormGetModel,
+	EvaluationSubmitModel,
+	RecommendationOption,
+} from '@shared/models/evaluation-forms.model';
 import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -141,6 +145,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		});
 		modal.componentInstance.categories = this.evaluationForm?.categories;
 		modal.componentInstance.markingCriteria = this.evaluationForm?.evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = this.evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
@@ -163,6 +168,25 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	formatSubmitEvaluationData(formValue: any): EvaluationSubmitModel {
+		let recommendationValues: RecommendationOption[] = [];
+		if (
+			this.evaluationForm &&
+			this.evaluationForm.recommendation_options &&
+			this.evaluationForm.recommendation_options.length
+		) {
+			recommendationValues = this.evaluationForm.recommendation_options.map(option => {
+				return {
+					name: option.name,
+					selected: false,
+				};
+			});
+			const selectedOption = recommendationValues.find(
+				option => option.name === formValue.recommendation_options,
+			);
+			if (selectedOption) {
+				selectedOption.selected = true;
+			}
+		}
 		return {
 			evaluation_form: {
 				name: this.evaluationForm?.name || '',
@@ -185,6 +209,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 						};
 					}) || [],
 				evaluation_marking_criteria: this.evaluationForm?.evaluation_marking_criteria || [],
+				recommendation_options: recommendationValues,
 			},
 		};
 	}
@@ -203,6 +228,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		if (this.evaluationForm) {
 			const formValue: any = {
 				general_comments: this.evaluationForm.comment || '',
+				recommendation_options: this.evaluationForm.recommendation_options || [],
 			};
 			this.evaluationForm.categories.forEach(category => {
 				formValue[category._id] = {};

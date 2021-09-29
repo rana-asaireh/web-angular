@@ -3,7 +3,10 @@
 		<div class="row">
 			<div class="col-lg-4 fs-10">
 				<div class="mb-xl-4">
-					<hyr-form-top-section [evaluationNameVal]="evaluationFormDetails.name" [formGroup]="formGroup">
+					<hyr-form-top-section
+						[evaluationNameVal]="evaluationFormDetails?.name || ''"
+						[formGroup]="formGroup"
+					>
 					</hyr-form-top-section>
 				</div>
 				<hyr-select-category
@@ -20,8 +23,8 @@
 				<hyr-marking-criteria-form
 					[formGroup]="formGroup"
 					[evaluationFormDetails]="$any(evaluationFormDetails)"
-					[namesDuplicated]="namesDuplicated"
-					[valuesDuplicated]="valuesDuplicated"
+					[namesDuplicated]="markingCriteriaNamesDuplicated"
+					[valuesDuplicated]="markingCriteriaValuesDuplicated"
 				></hyr-marking-criteria-form>
 				<hyr-criteria-form
 					[evaluationFormDetails]="evaluationFormDetails"
@@ -30,6 +33,11 @@
 					*ngFor="let criteriaForm of criteriaFormsList.categories"
 					[criteriaFormItem]="criteriaForm"
 				></hyr-criteria-form>
+				<hyr-evaluation-recommendation
+					[formGroup]="formGroup"
+					[evaluationFormDetails]="evaluationFormDetails"
+					[namesDuplicated]="recommendationOptionsNamesDuplicated"
+				></hyr-evaluation-recommendation>
 			</div>
 			<div class="d-md-flex col-12 justify-content-md-end">
 				<hyr-button

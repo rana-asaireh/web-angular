@@ -17,6 +17,7 @@ export class EvaluationResultsService {
 	): void {
 		const formValue: any = {
 			general_comments: evaluationResult.evaluation_form.comment || '',
+			recommendation_options: evaluationResult.evaluation_form.recommendation_options || [],
 		};
 		evaluationResult.evaluation_form.categories.forEach(category => {
 			formValue[category._id] = {};
@@ -33,6 +34,7 @@ export class EvaluationResultsService {
 		});
 		modal.componentInstance.categories = evaluationResult.evaluation_form.categories;
 		modal.componentInstance.markingCriteria = evaluationResult.evaluation_form.evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = evaluationResult.evaluation_form.recommendation_options;
 		modal.componentInstance.isPreview = isPreview;
 		modal.componentInstance.formValue = formValue;
 		modal.componentInstance.disableForm = disableForm;

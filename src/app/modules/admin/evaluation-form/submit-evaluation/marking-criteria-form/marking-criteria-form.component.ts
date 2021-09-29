@@ -14,7 +14,7 @@ import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 })
 export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() evaluationFormDetails!: EvaluationFormGetModel;
+	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
 	@Input() namesDuplicated = false;
 	@Input() valuesDuplicated = false;
 	markingCriteria: FormArray = new FormArray([]);
@@ -50,7 +50,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.evaluationFormDetails?.currentValue) {
 			this.markingCriteria.clear();
-			this.evaluationFormDetails.evaluation_marking_criteria.forEach(markingCriterionFormValue => {
+			this.evaluationFormDetails?.evaluation_marking_criteria.forEach(markingCriterionFormValue => {
 				this.addNewMarkingCriterionForm(markingCriterionFormValue);
 			});
 		}

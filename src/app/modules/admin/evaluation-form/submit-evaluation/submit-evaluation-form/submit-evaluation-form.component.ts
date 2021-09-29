@@ -9,7 +9,11 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { EvaluationFormLayoutService } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
-import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
+import {
+	EvaluationFormGetModel,
+	EvaluationMarkingCriterion,
+	RecommendationOption,
+} from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -21,7 +25,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	criteriaFormsList = { name: '', categories: [] as any };
 	@Input() action = 'create';
-	@Input() evaluationFormDetails = { name: '', categories: [], evaluation_marking_criteria: [] };
+	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
 	categoriesList = [];
 	criteriaNamesList: string[];
 	canCreate = false;
@@ -29,8 +33,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	canDelete = false;
 	atLeastOneCriteriaFormError = false;
 	evaluationFormLayoutContent = '';
-	namesDuplicated = false;
-	valuesDuplicated = false;
+	markingCriteriaNamesDuplicated = false;
+	markingCriteriaValuesDuplicated = false;
+	recommendationOptionsNamesDuplicated = false;
 
 	constructor(
 		private categoriesService: CategoriesService,
@@ -51,12 +56,14 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		// for update case
-		this.criteriaFormsList.categories = this.evaluationFormDetails.categories.map((criteriaForm: any) => {
-			return {
-				_id: this.removeSpaces(criteriaForm.name),
-				name: criteriaForm.name,
-			};
-		});
+		if (this.evaluationFormDetails) {
+			this.criteriaFormsList.categories = this.evaluationFormDetails.categories.map((criteriaForm: any) => {
+				return {
+					_id: this.removeSpaces(criteriaForm.name),
+					name: criteriaForm.name,
+				};
+			});
+		}
 	}
 
 	initRoles(): void {
@@ -119,7 +126,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			});
 
 			this.criteriaFormsList.categories.splice(index, 1);
-			this.evaluationFormDetails.categories.splice(index, 1);
+			this.evaluationFormDetails?.categories.splice(index, 1);
 			this.criteriaForms.removeControl(event.input.key);
 		}
 	}
@@ -153,6 +160,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					};
 				}),
 				evaluation_marking_criteria: this.formGroup.value.evaluation_marking_criteria,
+				recommendation_options: this.formGroup.value.recommendation_options,
 			};
 		}
 		return { msg: 'totalShouldBeEqual100' };
@@ -183,6 +191,11 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		};
 	}
 
+	validateRecommendationOptions(recommendationOptions: RecommendationOption[]): boolean {
+		const namesArr = recommendationOptions.map(recommendationOption => recommendationOption.name);
+		return new Set(namesArr).size !== namesArr.length;
+	}
+
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
@@ -198,10 +211,17 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		const markingCriteriaValidations = this.validateMarkingCriteria(
 			this.formGroup.value.evaluation_marking_criteria,
 		);
-		this.namesDuplicated = markingCriteriaValidations.namesDuplicated;
-		this.valuesDuplicated = markingCriteriaValidations.valuesDuplicated;
+		this.markingCriteriaNamesDuplicated = markingCriteriaValidations.namesDuplicated;
+		this.markingCriteriaValuesDuplicated = markingCriteriaValidations.valuesDuplicated;
+		this.recommendationOptionsNamesDuplicated = this.validateRecommendationOptions(
+			this.formGroup.value.recommendation_options,
+		);
 
-		if (this.namesDuplicated || this.valuesDuplicated) {
+		if (
+			this.markingCriteriaNamesDuplicated ||
+			this.markingCriteriaValuesDuplicated ||
+			this.recommendationOptionsNamesDuplicated
+		) {
 			return;
 		}
 
@@ -246,10 +266,17 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		const markingCriteriaValidations = this.validateMarkingCriteria(
 			this.formGroup.value.evaluation_marking_criteria,
 		);
-		this.namesDuplicated = markingCriteriaValidations.namesDuplicated;
-		this.valuesDuplicated = markingCriteriaValidations.valuesDuplicated;
+		this.markingCriteriaNamesDuplicated = markingCriteriaValidations.namesDuplicated;
+		this.markingCriteriaValuesDuplicated = markingCriteriaValidations.valuesDuplicated;
+		this.recommendationOptionsNamesDuplicated = this.validateRecommendationOptions(
+			this.formGroup.value.recommendation_options,
+		);
 
-		if (this.namesDuplicated || this.valuesDuplicated) {
+		if (
+			this.markingCriteriaNamesDuplicated ||
+			this.markingCriteriaValuesDuplicated ||
+			this.recommendationOptionsNamesDuplicated
+		) {
 			return;
 		}
 		const categories = this.generateEvaluationFormPayload().categories;
@@ -263,5 +290,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		modal.componentInstance.markingCriteria = this.formGroup.value.evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
 	}
 }

@@ -507,7 +507,11 @@
 			"add": "إضافة",
 			"add_more": "أضف المزيد",
 			"marking_criteria_names_should_be_unique": "يجب أن تكون أسماء معايير التمييز فريدة",
-			"marking_criteria_values_should_be_unique": "يجب أن تكون قيم معايير التمييز فريدة"
+			"marking_criteria_values_should_be_unique": "يجب أن تكون قيم معايير التمييز فريدة",
+			"recommendation": "توصية",
+			"recommendation_options": "خيارات التوصية",
+			"remove_recommendation_option_confirmation": "هل أنت متأكد أنك تريد إزالة خيار التوصية هذا؟",
+			"option_names_should_be_unique": "يجب أن تكون أسماء الخيارات فريدة"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",
