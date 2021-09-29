@@ -42,19 +42,18 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 
 	templateType = new Radio({
 		key: 'is_document',
-		label: '',
+		label: 'settings.offer_settings.offer_type',
 		value: false,
 		config: {
-			hideTopLabel: true,
 			classes: 'align-items-baseline',
 			values: [
 				{
 					value: false,
-					label: 'Text',
+					label: '.text',
 				},
 				{
 					value: true,
-					label: 'Word Document',
+					label: '.document',
 				},
 			],
 		},
@@ -63,12 +62,12 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 
 	upload: InputBase = new FileUpload({
 		key: 'document',
-		label: '',
+		label: 'settings.offer_settings.offer_letter_document',
 		validation: { required: false },
 		config: {
 			persist: true,
+			hideInnerLabel: true,
 			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-			hideTopLabel: true,
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			subHint: 'job_seeker.maximum_upload_3_mb',

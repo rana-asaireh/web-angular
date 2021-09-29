@@ -574,6 +574,10 @@
 			"organization_settings": "Organization Settings"
 		},
 		"offer_settings": {
+			"offer_type": "Offer Type",
+			"offer_letter_document": "Offer Letter Document (docx)",
+			"offer_type.text": "Text",
+			"offer_type.document": "Word Document",
 			"salary_range": "Salary Range",
 			"create_new_offer_letter": "Create New Offer Letter",
 			"update_offer_letter": "Update Offer Letter",
