@@ -27,8 +27,14 @@ export class CurrentUserService {
 	}
 	// TODO: we should receive language object not just string
 	switchLanguage(lang: string): void {
-		this.currentLanguage.next(lang);
+		// i think here we need to reload the page
+		if (lang !== this.getCurrentLanguage()) {
+			this.localStorageService.setLocalStorageItem('language', lang);
+			location.reload();
+			return;
+		}
 		this.localStorageService.setLocalStorageItem('language', lang);
+		this.currentLanguage.next(lang);
 		this.translationService = this.injector.get(TranslateService);
 		this.translationService?.use(lang);
 		// TODO: we need check direction property in language object not the language itself
