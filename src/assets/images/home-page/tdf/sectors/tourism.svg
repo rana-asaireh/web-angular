@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106.012" height="106.012" viewBox="0 0 106.012 106.012">
+  <g id="Tourism" transform="translate(-247 -3765)">
+    <g id="shape-2" transform="translate(247 3765)" opacity="0.5">
+      <g id="Rectangle_4" data-name="Rectangle 4" transform="translate(0 53.006) rotate(-45)" fill="none" stroke="#fff" stroke-width="2">
+        <rect width="74.962" height="74.962" stroke="none"/>
+        <rect x="1" y="1" width="72.962" height="72.962" fill="none"/>
+      </g>
+    </g>
+    <g id="Tourism_Destinations_Icon" transform="translate(171.151 3672.353)">
+      <g id="Group_971" data-name="Group 971" transform="translate(129.163 143.391)">
+        <path id="Path_2321" data-name="Path 2321" d="M142.232,157.588l-3.88-2.04-3.88,2.04.741-4.32-3.138-3.059,4.337-.63,1.938-3.932,1.938,3.932,4.338.63-3.139,3.059Zm-3.88-3.822,1.782.937-.34-1.984,1.44-1.406-1.994-.29-.891-1.806-.891,1.806-1.994.29,1.44,1.406-.335,1.984Z" transform="translate(-132.076 -145.647)" fill="#fff"/>
+      </g>
+      <g id="Group_972" data-name="Group 972" transform="translate(108.849 127.647)">
+        <path id="Path_2322" data-name="Path 2322" d="M108.849,157.187V131.8l11.278-3.755,12.228,3.5,11.306-3.891v12.7h-1.578V129.86l-9.684,3.332-12.237-3.5-9.734,3.242V155l9.7-3.229,4.6,1.318-.435,1.518-4.13-1.184Z" transform="translate(-108.849 -127.647)" fill="#fff"/>
+        <path id="Path_2323" data-name="Path 2323" d="M137.823,161.214a9.972,9.972,0,1,1,9.972-9.972A9.972,9.972,0,0,1,137.823,161.214Zm0-18.367a8.395,8.395,0,1,0,8.394,8.394,8.395,8.395,0,0,0-8.394-8.394Z" transform="translate(-111.233 -129.356)" fill="#fff"/>
+        <rect id="Rectangle_841" data-name="Rectangle 841" width="1.578" height="9.895" transform="translate(32.591 29.003) rotate(-45)" fill="#fff"/>
+        <rect id="Rectangle_842" data-name="Rectangle 842" width="1.578" height="23.614" transform="translate(10.495 1.333)" fill="#fff"/>
+        <rect id="Rectangle_843" data-name="Rectangle 843" width="1.578" height="6.122" transform="translate(22.74 4.831)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>
