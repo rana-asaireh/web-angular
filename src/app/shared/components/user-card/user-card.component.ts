@@ -18,6 +18,7 @@ export class UserCardComponent implements OnInit {
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	userLogoLoadingError = false;
 	userTypes = USER_TYPES;
+	location = location;
 	constructor(public currentUserService: CurrentUserService, private router: Router) {}
 
 	ngOnInit(): void {

@@ -1050,6 +1050,7 @@
 		"driving_license.true": "نعم"
 	},
 	"others": {
+		"to_the_system": "الى النظام",
 		"import": "استيراد",
 		"submit": "يقدم",
 		"shared.modals.ok": "حسنا",
@@ -1855,7 +1856,6 @@
 			"click_to_explore": "click to Explore",
 			"relevent_websites": "Relevant Websites",
 			"all_rights_reserved": "© 2021 All Rights Reserved"
-			
 		},
 		"doh": {
 			"about_us": "About Us",

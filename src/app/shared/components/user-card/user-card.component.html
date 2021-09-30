@@ -39,6 +39,16 @@
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="
+								currentUserService.getUserType() !== userTypes.JOB_SEEKER && location.pathname === '/'
+							"
+							[routerLink]="currentUserService.getUserDefaultPage()"
+						>
+							<span class="material-icons fs-19"> account_balance </span>
+							<span class="fs-14 px-2">{{ 'others.to_the_system' | translate }}</span>
+						</li>
+						<li
+							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
+							*ngIf="
 								currentUserService.isProfileCompleted() &&
 								currentUserService.getUserType() === userTypes.JOB_SEEKER
 							"

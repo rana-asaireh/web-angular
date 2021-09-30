@@ -191,32 +191,31 @@ export class CurrentUserService {
 		window.location = window.location;
 	}
 
-	// this should load from backend = user profile, to be implemented later, for now direct admins to users list
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
 				if (this.isSuperAdmin() || this.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
-					return 'admin/dashboard';
+					return '/admin/dashboard';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 					this.isSuperAdmin()
 				) {
-					return 'admin/man-power-plan';
+					return '/admin/man-power-plan';
 				} else {
-					return 'admin/dropdown-values/job-seeker/sectors';
+					return '/admin/dropdown-values/job-seeker/sectors';
 				}
 			case USER_TYPES.JOB_SEEKER:
 				if (this.isProfileCompleted()) {
-					return 'job-seeker/profile';
+					return '/job-seeker/profile';
 				} else {
-					return 'job-seeker';
+					return '/job-seeker';
 				}
 			case USER_TYPES.AGENCY:
-				return 'agency';
+				return '/agency';
 			case USER_TYPES.SYSTEM:
-				return 'system-admin';
+				return '/system-admin';
 		}
 		return '';
 	}
