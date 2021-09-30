@@ -172,15 +172,12 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		return true;
 	}
 
-	validateMarkingCriteria(
-		markingCriteria: EvaluationMarkingCriterion[],
-	): { namesDuplicated: boolean; valuesDuplicated: boolean } {
+	isMarkingCriteriaInvalid(markingCriteria: EvaluationMarkingCriterion[]): boolean {
 		const namesArr = markingCriteria.map(markingCriterion => markingCriterion.name);
-		const valuesArr = markingCriteria.map(markingCriterion => markingCriterion.value);
-		return {
-			namesDuplicated: new Set(namesArr).size !== namesArr.length,
-			valuesDuplicated: new Set(valuesArr).size !== valuesArr.length,
-		};
+		const valuesArr = markingCriteria.map(markingCriterion => markingCriterion.value.toString());
+		this.namesDuplicated = new Set(namesArr).size !== namesArr.length;
+		this.valuesDuplicated = new Set(valuesArr).size !== valuesArr.length;
+		return this.namesDuplicated || this.valuesDuplicated;
 	}
 
 	onSubmit(): void {
@@ -195,13 +192,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			this.atLeastOneCriteriaFormError = true;
 		}
 
-		const markingCriteriaValidations = this.validateMarkingCriteria(
-			this.formGroup.value.evaluation_marking_criteria,
-		);
-		this.namesDuplicated = markingCriteriaValidations.namesDuplicated;
-		this.valuesDuplicated = markingCriteriaValidations.valuesDuplicated;
-
-		if (this.namesDuplicated || this.valuesDuplicated) {
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
 			return;
 		}
 
@@ -243,13 +234,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			});
 			return;
 		}
-		const markingCriteriaValidations = this.validateMarkingCriteria(
-			this.formGroup.value.evaluation_marking_criteria,
-		);
-		this.namesDuplicated = markingCriteriaValidations.namesDuplicated;
-		this.valuesDuplicated = markingCriteriaValidations.valuesDuplicated;
-
-		if (this.namesDuplicated || this.valuesDuplicated) {
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
 			return;
 		}
 		const categories = this.generateEvaluationFormPayload().categories;

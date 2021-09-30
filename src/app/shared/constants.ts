@@ -372,14 +372,6 @@ export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
 
-export const EVALUATION_FORM_VALUES = {
-	EXCELLENT: 100,
-	GOOD: 80,
-	MODERATE: 60,
-	MARGINAL: 40,
-	POOR: 20,
-};
-
 export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
 
 export const CHECKLIST_STATUS = {
