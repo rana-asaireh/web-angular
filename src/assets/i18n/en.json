@@ -568,7 +568,9 @@
 			"option_names_should_be_unique": "Option names should be unique",
 			"interviewer_information": "Interviewer Information",
 			"date": "Date",
-			"role": "Role"
+			"role": "Role",
+			"first_name": "First Name",
+			"last_name": "Last Name"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",

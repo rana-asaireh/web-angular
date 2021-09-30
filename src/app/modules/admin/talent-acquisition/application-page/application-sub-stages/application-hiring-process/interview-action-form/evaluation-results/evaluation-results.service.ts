@@ -18,6 +18,7 @@ export class EvaluationResultsService {
 		const formValue: any = {
 			general_comments: evaluationResult.evaluation_form.comment || '',
 			recommendation_options: evaluationResult.evaluation_form.recommendation_options || [],
+			interviewer_information: evaluationResult.evaluation_form.interviewer_information,
 		};
 		evaluationResult.evaluation_form.categories.forEach(category => {
 			formValue[category._id] = {};

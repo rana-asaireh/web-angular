@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { InterviewerInformation } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-interviewer-information-form',
@@ -11,6 +12,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class InterviewerInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() interviewerInformation: InterviewerInformation | undefined;
 	interviewerInformationForm!: FormGroup;
 	maxDate = new Date();
 	name = new TextBox({
@@ -20,16 +22,28 @@ export class InterviewerInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	firstName = new TextBox({
+		key: 'first_name',
+		label: 'settings.evaluation_form.first_name',
+		validation: {
+			required: true,
+		},
+	});
+	lastName = new TextBox({
+		key: 'last_name',
+		label: 'settings.evaluation_form.last_name',
+		validation: {
+			required: true,
+		},
+	});
 	date = new Datepicker({
 		key: 'date',
 		label: 'settings.evaluation_form.date',
+		config: {
+			isDisabled: true,
+		},
 		validation: {
 			required: true,
-			max: {
-				day: this.maxDate.getDate(),
-				month: this.maxDate.getMonth() + 1,
-				year: this.maxDate.getFullYear(),
-			},
 		},
 	});
 	role = new TextBox({
@@ -47,11 +61,16 @@ export class InterviewerInformationFormComponent implements OnInit {
 	}
 
 	initializeForm(): void {
-		this.interviewerInformationForm = this.inputGeneratorService.generateFormGroup([
-			this.name,
-			this.date,
-			this.role,
-		]);
+		const schemas = [this.date, this.role];
+		if (this.interviewerInformation) {
+			// if the evaluation is submitted just display the full name
+			schemas.push(this.name);
+		} else {
+			// if the evaluation is not submitted show first name & last name fields
+			schemas.push(this.firstName);
+			schemas.push(this.lastName);
+		}
+		this.interviewerInformationForm = this.inputGeneratorService.generateFormGroup(schemas);
 		this.formGroup.addControl('interviewer_information', this.interviewerInformationForm);
 	}
 }

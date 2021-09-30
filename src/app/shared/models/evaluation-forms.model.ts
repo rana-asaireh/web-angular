@@ -36,6 +36,12 @@ export interface RecommendationOption {
 	selected?: boolean;
 }
 
+export interface InterviewerInformation {
+	name: string;
+	date: string;
+	role: string;
+}
+
 export interface EvaluationFormGetModel {
 	deleted: boolean;
 	_id: string;
@@ -47,6 +53,7 @@ export interface EvaluationFormGetModel {
 	comment?: string;
 	evaluation_marking_criteria: EvaluationMarkingCriterion[];
 	recommendation_options: RecommendationOption[];
+	interviewer_information: InterviewerInformation;
 }
 
 export interface EvaluationFormSubmitModel {
@@ -55,6 +62,7 @@ export interface EvaluationFormSubmitModel {
 	categories: Category[];
 	evaluation_marking_criteria: EvaluationMarkingCriterion[];
 	recommendation_options: RecommendationOption[];
+	interviewer_information: InterviewerInformation;
 }
 
 export interface EvaluationSubmitModel {

@@ -514,7 +514,9 @@
 			"option_names_should_be_unique": "يجب أن تكون أسماء الخيارات فريدة",
 			"interviewer_information": "معلومات المحاور",
 			"date": "التاريخ",
-			"role": "الدور"
+			"role": "الدور",
+			"first_name": "الاسم الأول",
+			"last_name": "الكنية"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",
