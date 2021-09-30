@@ -4,6 +4,7 @@
 			class="list-container list-unstyled m-0 p-0 z-index-1"
 			(mouseleave)="isMenuActive = false"
 			(mouseenter)="isMenuActive = true"
+			*ngIf="selectorType == 'dropdown'"
 		>
 			<li class="w-100 m-0 p-0 cursor-pointer">
 				<a class="menu">
@@ -32,5 +33,25 @@
 				</a>
 			</li>
 		</ul>
+
+		<div
+			class="language-btn-container d-flex justify-content-end align-items-center mr-2 mr-md-5 mt-3 mt-md-0"
+			*ngIf="selectorType === 'button'"
+		>
+			<hyr-button
+				label="EN"
+				[disabled]="getNotSelectedLanguage() === languages.AR"
+				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer"
+			>
+			</hyr-button>
+			<hyr-button
+				label="عربي"
+				[disabled]="getNotSelectedLanguage() === languages.EN"
+				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer"
+			>
+			</hyr-button>
+		</div>
 	</div>
 </div>
