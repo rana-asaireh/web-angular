@@ -1793,10 +1793,12 @@
 		"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy"
 	},
 	"home_page": {
+		"register": "تسجيل",
 		"explore_jobs": "اكتشف الوظائف",
 		"view_all": "مشاهدة الكل",
 		"quick_links": "روابط سريعة",
 		"about_us": "معلومات عنا",
+		"login": "تسجيل الدخول",
 		"business": "عمل",
 		"investors": "المستثمرون",
 		"sustainability": "الاستدامة",
@@ -1875,7 +1877,9 @@
 		"job_post": "الوظيفة",
 		"sign_up": "الاشتراك",
 		"submitted_successfully": "تم الإرسال بنجاح",
-		"scripts": "نصوص"
+		"scripts": "نصوص",
+		"submitted_successfully": "تم الإرسال بنجاح",
+		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

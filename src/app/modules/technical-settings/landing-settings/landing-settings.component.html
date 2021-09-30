@@ -1,0 +1,38 @@
+<div class="h-100 d-flex flex-column bg-white">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize">{{ 'landing.update_landing_page_theme' | translate }}</h2>
+	</div>
+	<form [formGroup]="formGroup" class="p-4">
+		<div class="row p-2">
+			<div class="col-12 bg-body p-2 mb-3">
+				<hyr-button
+					type="button"
+					classes="btn-light mb-2"
+					(clicked)="collapseHtml.toggle()"
+					[attr.aria-expanded]="!isHtmlCollapsed"
+					aria-controls="collapseHtml"
+					[label]="isHtmlCollapsed ? 'Show HTML & Styles Editor' : 'Hide HTML & Styles Editor'"
+				>
+				</hyr-button>
+				<div #collapseHtml="ngbCollapse" [(ngbCollapse)]="isHtmlCollapsed">
+					<div class="app-ace-editor" #htmlEditor style="height: 500px"></div>
+				</div>
+			</div>
+			<div class="col-12 bg-body p-2 mb-3">
+				<hyr-button
+					type="button"
+					classes="btn-light mb-2"
+					(clicked)="collapseScript.toggle()"
+					[attr.aria-expanded]="!isJavascriptCollapsed"
+					aria-controls="collapseScript"
+					[label]="isStyleCollapsed ? 'Show Javascript Editor' : 'Hide Javascript Editor'"
+				>
+				</hyr-button>
+				<div #collapseScript="ngbCollapse" [(ngbCollapse)]="isJavascriptCollapsed">
+					<div class="app-ace-editor" #javascriptEditor style="height: 500px"></div>
+				</div>
+			</div>
+		</div>
+		<hyr-button label="others.submit" classes="btn-primary px-4" (clicked)="formSubmitted()"></hyr-button>
+	</form>
+</div>

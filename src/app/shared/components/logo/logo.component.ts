@@ -8,7 +8,7 @@ import { apiPaths } from '../../api-paths';
 	styleUrls: ['./logo.component.scss'],
 })
 export class LogoComponent implements OnInit {
-	@Input() clickable = true;
+	@Input() clickable: boolean | string = true;
 	logoName = '';
 	logoFullPath: any;
 	constructor(private themeService: ThemeService) {}

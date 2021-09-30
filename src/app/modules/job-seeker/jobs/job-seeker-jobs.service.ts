@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -10,21 +10,17 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	providedIn: 'root',
 })
 export class JobSeekerJobsService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
-
 	mainInfoList: any[] = [];
 	optionsList: any[] = [];
+
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getJobsList(page: number, params: { name: string; value: string }[] = []): Observable<any> {
-		let httpParams = new HttpParams();
-		params.forEach(param => {
-			httpParams = httpParams.append(param.name, param.value);
-		});
-		return this.http.get(`${apiPaths.jobSeeker.jobPost}?page=${page}`, { params: httpParams }).pipe(
+	getJobsList(params: any): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.jobPost}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),
