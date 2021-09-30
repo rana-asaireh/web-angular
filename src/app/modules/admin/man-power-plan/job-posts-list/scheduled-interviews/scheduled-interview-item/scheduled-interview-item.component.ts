@@ -210,6 +210,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 									display_name: criterion.display_name,
 									weight: criterion.weight,
 									value: formValue[category._id][criterion._id],
+									type: criterion.type,
 								};
 							}),
 						};

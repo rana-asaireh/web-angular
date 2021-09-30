@@ -516,7 +516,13 @@
 			"date": "التاريخ",
 			"role": "الدور",
 			"first_name": "الاسم الأول",
-			"last_name": "الكنية"
+			"last_name": "الكنية",
+			"weighted_question": "سؤال موزون",
+			"yes_or_no_question": "سؤال نعم/لا",
+			"type": "النوع",
+			"category_criteria_type_error": "يجب أن تحتوي كل فئة على سؤال موزون واحد على الأقل",
+			"yes": "نعم",
+			"no": "لا"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",

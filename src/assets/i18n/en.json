@@ -570,7 +570,13 @@
 			"date": "Date",
 			"role": "Role",
 			"first_name": "First Name",
-			"last_name": "Last Name"
+			"last_name": "Last Name",
+			"weighted_question": "Weighted Question",
+			"yes_or_no_question": "Yes/No Question",
+			"type": "Type",
+			"category_criteria_type_error": "Each category should have at least one weighted question",
+			"yes": "Yes",
+			"no": "No"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",

@@ -13,6 +13,7 @@ export interface Criterion {
 	_id: string;
 	display_name: string;
 	weight: number;
+	type: string;
 	value?: number;
 }
 

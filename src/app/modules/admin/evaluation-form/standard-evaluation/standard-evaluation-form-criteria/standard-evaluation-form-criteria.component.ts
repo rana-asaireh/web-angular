@@ -3,7 +3,8 @@ import { FormGroup } from '@angular/forms';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
+import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
+import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-criteria',
@@ -11,12 +12,12 @@ import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.mode
 	styleUrls: ['./standard-evaluation-form-criteria.component.scss'],
 })
 export class StandardEvaluationFormCriteriaComponent implements OnInit {
-	@Input() criteria: any;
+	@Input() criterion!: Criterion;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Output() criterionValueChanged = new EventEmitter<any>();
-	criteriaValue!: InputBase<string | boolean>;
+	criterionValue!: InputBase<string | boolean>;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
@@ -27,30 +28,43 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	addCriteriaValueToForm(): void {
 		let inputKey = '';
 		if (this.isPreview) {
-			inputKey = this.criteria.display_name;
+			inputKey = this.criterion.display_name;
 		} else {
-			inputKey = this.criteria._id;
+			inputKey = this.criterion._id;
 		}
-		this.criteriaValue = new Radio({
+		this.criterionValue = new Radio({
 			key: inputKey,
 			label: '',
 			config: {
 				classes: 'w-100',
 				hideTopLabel: true,
 				isNgbRadio: true,
-				values: this.markingCriteria.map(markingCriterion => {
-					return {
-						value: markingCriterion.value,
-						label: `${markingCriterion.value}% ` + markingCriterion.name,
-					};
-				}),
+				values: this.getValues(this.criterion.type),
 			},
 			validation: { required: true },
 		});
-		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criteriaValue));
+		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criterionValue));
 	}
 
-	criteriaValueUpdated(event: any): void {
-		this.criterionValueChanged.emit({ id: this.criteria._id, value: event.value });
+	criterionValueUpdated(event: any): void {
+		this.criterionValueChanged.emit({ id: this.criterion._id, value: event.value });
+	}
+
+	getValues(type: string): any[] {
+		let values = [];
+		if (type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION) {
+			values = [
+				{ value: 'yes', label: 'settings.evaluation_form.yes' },
+				{ value: 'no', label: 'settings.evaluation_form.no' },
+			];
+		} else {
+			values = this.markingCriteria.map(markingCriterion => {
+				return {
+					value: markingCriterion.value,
+					label: `${markingCriterion.value}% ` + markingCriterion.name,
+				};
+			});
+		}
+		return values;
 	}
 }

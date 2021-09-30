@@ -28,7 +28,12 @@
 		<div *ngFor="let criteria of criterias.controls; let index = index">
 			<div class="form-group">
 				<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
-					<div class="col-lg-5">
+					<div
+						[ngClass]="{
+							'col-lg-4': criteria.get(criteriaWeight.key),
+							'col-lg-7': !criteria.get(criteriaWeight.key)
+						}"
+					>
 						<label class="col-12 px-0">
 							{{ 'settings.evaluation_form.criteria' | translate }} {{ index + 1 }}
 						</label>
@@ -38,7 +43,7 @@
 							[form]="criteria"
 						></hyr-form-input>
 					</div>
-					<div class="col-lg-4 mt-2 mt-lg-0">
+					<div class="col-lg-3 mt-2 mt-lg-0" *ngIf="criteria.get(criteriaWeight.key)">
 						<label class="col-12 px-0 mt-2 mt-md-0">
 							{{ 'settings.evaluation_form.weight' | translate }}
 						</label>
@@ -47,6 +52,16 @@
 							[input]="criteriaWeight"
 							[form]="criteria"
 							(textBoxUpdated)="criteriaWeightUpdated($event)"
+						></hyr-form-input>
+					</div>
+					<div class="col-lg-3 mt-2 mt-lg-0">
+						<label class="col-12 px-0 mt-2 mt-md-0">
+							{{ 'settings.evaluation_form.type' | translate }}
+						</label>
+						<hyr-form-input
+							[input]="criterionType"
+							[form]="criteria"
+							(dropdownChanged)="criterionTypeChanged($event, criteria)"
 						></hyr-form-input>
 					</div>
 					<div class="col-lg-2 mt-2 mt-lg-0" *ngIf="criterias.controls.length > 1">

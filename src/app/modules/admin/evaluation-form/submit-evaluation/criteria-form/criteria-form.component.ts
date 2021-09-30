@@ -4,6 +4,8 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-criteria-form',
@@ -12,7 +14,6 @@ import { Counter } from '@shared/components/form-inputs/components/counter/count
 })
 export class CriteriaFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
-	form: FormGroup = new FormGroup({});
 	@Input() criteriaFormItem = { _id: '', name: '' };
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() evaluationFormDetails: any;
@@ -71,6 +72,32 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	criterionType = new Dropdown({
+		key: 'type',
+		value: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
+		label: '',
+		placeholder: 'settings.evaluation_form.type',
+		options: [
+			{
+				id: 0,
+				key: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
+				value: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
+			},
+			{
+				id: 1,
+				key: EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
+				value: EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
+			},
+		],
+		validation: {
+			required: true,
+		},
+		config: {
+			hideTopLabel: true,
+			translationsPrefix: 'settings.evaluation_form',
+		},
+	});
+	questionTypes = EVALUATION_FORM_QUESTION_TYPES;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -168,6 +195,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.criteriaName),
 						weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
+						type: this.inputsGenerator.generateFormControl(this.criterionType),
 					}),
 				]),
 			}),
@@ -192,6 +220,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 					{
 						display_name: '',
 						weight: null,
+						type: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
 					},
 				],
 				name: this.criteriaFormItem.name,
@@ -207,27 +236,29 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
 				criteriaCount: this.inputsGenerator.generateFormControl(this.criteriaCount),
 				criterias: this.fb.array(
-					this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map(() => {
+					this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map((criterion: any) => {
 						return new FormGroup({
 							name: this.inputsGenerator.generateFormControl(this.criteriaName),
-							weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
+							...(criterion.type !== EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION && {
+								weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
+							}),
+							type: this.inputsGenerator.generateFormControl(this.criterionType),
 						});
 					}),
 				),
 			}),
 		);
-
+		this.changeDetectRef.detectChanges();
 		this.totalCriteriaWeightControl.patchValue(this.evaluationFormDetails.categories[this.getItemIndex()].weight);
 		this.criterias.patchValue(
 			this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map((item: any) => {
 				return {
 					name: item.display_name,
 					weight: item.weight,
+					type: item.type,
 				};
 			}),
 		);
-
-		this.changeDetectRef.detectChanges();
 		this.criteriaListCount.patchValue(this.criterias.length);
 	}
 
@@ -236,6 +267,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			new FormGroup({
 				name: this.inputsGenerator.generateFormControl(this.criteriaName),
 				weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
+				type: this.inputsGenerator.generateFormControl(this.criterionType),
 			}),
 		);
 	}
@@ -250,6 +282,17 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		if (this.criterias.length > 1) {
 			this.criterias.removeAt(index);
 			this.criteriaListCount?.setValue(this.criterias.length);
+		}
+	}
+
+	criterionTypeChanged(event: any, form: FormGroup): void {
+		if (event.id === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION) {
+			form.removeControl(this.criteriaWeight.key);
+		} else if (
+			event.id === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION &&
+			!form.get(this.criteriaWeight.key)
+		) {
+			form.addControl(this.criteriaWeight.key, this.inputsGenerator.generateFormControl(this.criteriaWeight));
 		}
 	}
 }

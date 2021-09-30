@@ -500,3 +500,8 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
 	CITIZEN: 'citizen',
 };
+
+export const EVALUATION_FORM_QUESTION_TYPES = {
+	WEIGHTED_QUESTION: 'weighted_question',
+	YES_NO_QUESTION: 'yes_or_no_question',
+};

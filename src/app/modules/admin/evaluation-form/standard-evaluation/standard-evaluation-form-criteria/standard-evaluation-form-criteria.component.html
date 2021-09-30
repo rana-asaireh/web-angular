@@ -1,8 +1,8 @@
 <div class="w-100 mb-3">
 	<div class="d-flex align-items-center mt-2">
-		<h5>{{ criteria.display_name }}</h5>
-		<h6 class="opacity-3 mx-2">({{ criteria.weight }}%)</h6>
+		<h5>{{ criterion.display_name }}</h5>
+		<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">({{ criterion.weight }}%)</h6>
 	</div>
-	<hyr-form-input [input]="criteriaValue" [form]="form" (radioUpdated)="criteriaValueUpdated($event)">
+	<hyr-form-input [input]="criterionValue" [form]="form" (radioUpdated)="criterionValueUpdated($event)">
 	</hyr-form-input>
 </div>
