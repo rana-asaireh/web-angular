@@ -38,16 +38,20 @@
 			class="language-btn-container d-flex justify-content-end align-items-center mr-2 mr-md-5 mt-3 mt-md-0"
 			*ngIf="selectorType === 'button'"
 		>
-			<a
-				(click)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				class="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer"
-				>EN</a
+			<hyr-button
+				label="EN"
+				[disabled]="getNotSelectedLanguage() === languages.AR"
+				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer"
 			>
-			<a
-				(click)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				class="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer"
-				>عربي</a
+			</hyr-button>
+			<hyr-button
+				label="عربي"
+				[disabled]="getNotSelectedLanguage() === languages.EN"
+				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer"
 			>
+			</hyr-button>
 		</div>
 	</div>
 </div>

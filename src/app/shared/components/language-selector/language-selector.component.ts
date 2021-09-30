@@ -10,6 +10,7 @@ import { LANGUAGE } from '@shared/constants';
 export class LanguageSelectorComponent implements OnInit {
 	@Input() selectorType = 'dropdown';
 	isMenuActive = false;
+	languages = LANGUAGE;
 
 	constructor(public currentUserService: CurrentUserService) {}
 

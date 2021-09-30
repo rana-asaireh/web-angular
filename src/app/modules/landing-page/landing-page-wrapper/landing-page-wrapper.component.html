@@ -1,1 +1,3 @@
-<hyr-dynamic-content-viewer [content]="content" *ngIf="content"></hyr-dynamic-content-viewer>
+<div [ngClass]="{ arabic: currentUserService.getCurrentLanguage() === 'ar' }">
+	<hyr-dynamic-content-viewer [content]="content" *ngIf="content"></hyr-dynamic-content-viewer>
+</div>

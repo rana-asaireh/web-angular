@@ -14,7 +14,7 @@ export class LandingPageWrapperComponent implements OnInit {
 	constructor(
 		private landingService: LandingService,
 		private translateService: TranslateService,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
