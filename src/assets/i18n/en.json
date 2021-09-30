@@ -2000,5 +2000,8 @@
 		"scripts": "Scripts",
 		"landing_page_updated_successfully": "Landing page updated successfully"
 	},
-	"data_translations": {}
+	"data_translations": {},
+	"landing": {
+		"work_at_tdf": "Work at TDF"
+	}
 }

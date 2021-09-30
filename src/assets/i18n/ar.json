@@ -1878,11 +1878,13 @@
 		"sign_up": "الاشتراك",
 		"submitted_successfully": "تم الإرسال بنجاح",
 		"scripts": "نصوص",
-		"submitted_successfully": "تم الإرسال بنجاح",
 		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
 		"Afghanistan": "افغانستان"
+	},
+	"landing": {
+		"work_at_tdf": "اعمل لدى صندوق التنمية السياحي"
 	}
 }
