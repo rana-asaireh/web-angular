@@ -1,7 +1,7 @@
 <div class="small-job-card-list-container" [ngClass]="wrapperClasses">
 	<h3 class="w-100 text-center" *ngIf="title">{{ title | translate }}</h3>
 	<div class="d-flex flex-column mb-3" [ngClass]="itemClasses" *ngFor="let jobPost of jobPosts?.docs">
-		<div class="p-3 d-flex bg-white">
+		<div class="p-3 d-md-flex bg-white">
 			<div class="d-flex justify-content-center align-items-center border p-5 mr-2 text-left">
 				<span class="material-icons text-primary fs-40">domain</span>
 			</div>

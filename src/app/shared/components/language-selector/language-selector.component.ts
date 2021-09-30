@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants';
 
@@ -8,6 +8,7 @@ import { LANGUAGE } from '@shared/constants';
 	styleUrls: ['./language-selector.component.scss'],
 })
 export class LanguageSelectorComponent implements OnInit {
+	@Input() selectorType = 'dropdown';
 	isMenuActive = false;
 
 	constructor(public currentUserService: CurrentUserService) {}
