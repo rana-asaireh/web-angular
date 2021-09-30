@@ -16,6 +16,7 @@ import { CarouselComponent } from './components/carousel/carousel.component';
 import { JobPostSmallCardComponent } from './components/job-post-small-card/job-post-small-card.component';
 import { camelCase } from '@shared/utilities/string';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
+import { ButtonComponent } from '@shared/components/form-inputs';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
@@ -31,6 +32,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		CarouselComponent,
 		JobPostSmallCardComponent,
 		LoginBarComponent,
+		ButtonComponent,
 	];
 	xmlDoc: Document | null = null;
 

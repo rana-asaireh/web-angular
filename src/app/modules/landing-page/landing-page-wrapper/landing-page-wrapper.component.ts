@@ -17,6 +17,8 @@ export class LandingPageWrapperComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 	) {}
 
+	lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
 	ngOnInit(): void {
 		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
 			this.getActiveLanding();

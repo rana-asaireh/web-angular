@@ -1100,3 +1100,17 @@
 		</footer>
 	</section>
 </div>
+<script>
+	let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+	function scrollEventListener() {
+		const st = window.pageYOffset || document.documentElement.scrollTop;
+		if (st > lastScrollTop) {
+			document.querySelector('#header')?.classList.add('header-fixed');
+		} else {
+			document.querySelector('#header')?.classList.remove('header-fixed');
+		}
+		lastScrollTop = st <= 0 ? 0 : st;
+	}
+
+	document.addEventListener('scroll', scrollEventListener);
+</script>
