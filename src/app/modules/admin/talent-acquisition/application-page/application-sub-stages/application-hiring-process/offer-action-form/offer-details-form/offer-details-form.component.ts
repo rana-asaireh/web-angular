@@ -393,9 +393,7 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.currentOfferLetter?.is_document) {
-			this.fileService.getFile(this.currentOfferLetter?.document).subscribe(data => {
-				downloadFile(this.currentOfferLetter?.document, data);
-			});
+			this.previewDocumentBasedOffer();
 			return;
 		}
 		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
@@ -407,6 +405,20 @@ export class OfferDetailsFormComponent implements OnInit {
 			)
 			.catch(() => {})
 			.finally();
+	}
+
+	previewDocumentBasedOffer(): void {
+		this.applicationDetailService
+			.previewOfferLetterDocument(this.applicationId, {
+				document: this.currentOfferLetter?.document,
+				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
+				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
+			})
+			.subscribe((response: any) => {
+				this.fileService.getFile(response.file).subscribe(buffer => {
+					downloadFile(response.file, buffer);
+				});
+			});
 	}
 
 	onSubmit(): void {
