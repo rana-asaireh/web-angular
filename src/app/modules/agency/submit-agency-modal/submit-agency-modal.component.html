@@ -41,7 +41,7 @@
 	<hyr-button (clicked)="activeModal.dismiss()" type="button" classes="btn-outline-primary" label="others.cancel">
 	</hyr-button>
 	<hyr-button
-		(clicked)="activeModal.close({ value: formGroup.value, action: action })"
+		(clicked)="createOrUpdateAgency()"
 		type="button"
 		classes="btn-primary"
 		[disabled]="formGroup.invalid"

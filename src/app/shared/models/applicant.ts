@@ -81,6 +81,7 @@ export interface JobSeeker {
 	folder?: string;
 	score?: number;
 	jobseekers_skills?: DropdownListItem[];
+	national_id: string;
 }
 
 export interface DocumentDetailRequested {

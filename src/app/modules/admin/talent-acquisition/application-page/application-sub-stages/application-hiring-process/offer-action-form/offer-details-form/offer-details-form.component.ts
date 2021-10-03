@@ -470,7 +470,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Candidate_Nationality}')
 				.join(this.application.jobseeker?.nationality?.job_seeker)
 				.split('${Candidate_ID_Number}')
-				.join(this.application.jobseeker.residency_id)
+				.join(this.application.jobseeker.national_id || '')
 				.split('${Candidate_Address}')
 				.join(
 					`${this.application.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application.jobseeker?.current_country_of_residence?.job_seeker}`,
