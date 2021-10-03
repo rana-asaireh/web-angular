@@ -13,7 +13,7 @@ import { map } from 'rxjs/operators';
 export class ListService {
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
-	getList(apiPathsObject: ApiPaths, options: FilterOptions, type: string): Observable<List> {
+	getList(apiPathsObject: ApiPaths, options: FilterOptions, type: string, hasTranslations = true): Observable<List> {
 		return this.http
 			.get<List>(
 				`${apiPathsObject.list.replace('{type}', type)}&page=${options?.page || '1'}
@@ -25,7 +25,7 @@ export class ListService {
 			)
 			.pipe(
 				map((data: any) => {
-					if (this.translateDropDown(data.docs).length) {
+					if (hasTranslations && this.translateDropDown(data.docs).length) {
 						data.docs = this.translateDropDown(data.docs);
 					}
 
