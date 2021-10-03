@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
 import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
@@ -20,7 +21,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	categoryInformation: {
 		categoryId: string;
 		categoryWeight: number;
-		criteria: { id: string; weight: number; value: number }[];
+		criteria: { id: string; weight: number; value: number; type: string }[];
 	} = {
 		categoryId: '',
 		categoryWeight: 0,
@@ -56,7 +57,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 		this.categoryInformation.categoryId = this.category._id;
 		this.categoryInformation.categoryWeight = this.category.weight;
 		this.categoryInformation.criteria = (this.category.criteria as any[]).map(criterion => {
-			return { id: criterion._id, weight: criterion.weight, value: 0 };
+			return { id: criterion._id, weight: criterion.weight, value: 0, type: criterion.type };
 		});
 	}
 
@@ -71,7 +72,9 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	calculateCategoryScore(): void {
 		this.categoryScore = 0;
 		this.categoryInformation.criteria.forEach(criterion => {
-			this.categoryScore += (criterion.value * criterion.weight) / 100.0;
+			if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION) {
+				this.categoryScore += (criterion.value * criterion.weight) / 100.0;
+			}
 		});
 		this.categoryScore = (this.categoryScore * this.categoryInformation.categoryWeight) / 100.0;
 		this.categoryScoreChanged.emit({ id: this.categoryInformation.categoryId, score: this.categoryScore });
