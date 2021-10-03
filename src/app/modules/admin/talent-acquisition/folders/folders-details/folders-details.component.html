@@ -7,7 +7,7 @@
 				[title]="folderName"
 				[hideStatus]="true"
 				(removedFromFolder)="searchForCandidate($event)"
-				(pageChanged)="searchForCandidate($event)"
+				(pageChanged)="searchForCandidate({}, $event)"
 				[filters]="filters"
 				(filterSubmitted)="filter($event)"
 				(searchSubmitted)="searchForCandidate($event)"

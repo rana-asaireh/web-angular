@@ -70,11 +70,11 @@ export class CandidateSearchComponent implements OnInit {
 		}
 	}
 
-	searchForCandidate($event?: any): void {
+	searchForCandidate($event?: any, page = 1): void {
 		if ($event) {
 			this.term = $event?.query || '';
 		}
-		this.pagination.page = 1;
+		this.pagination.page = page;
 		this.searchQuery = {
 			page: this.pagination.page,
 			term: this.term,
