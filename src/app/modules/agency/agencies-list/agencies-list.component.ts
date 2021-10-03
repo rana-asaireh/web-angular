@@ -288,7 +288,7 @@ export class AgenciesListComponent implements OnInit {
 
 	changePage(page: any): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAgenciesList(page);
+		this.getAgenciesList(page, this.params);
 	}
 
 	reset(): void {
