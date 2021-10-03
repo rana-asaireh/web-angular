@@ -23,6 +23,7 @@ export interface Category {
 	criteria: Criterion[];
 	weight: number;
 	comment?: string;
+	number_of_free_questions: number;
 }
 
 export interface EvaluationMarkingCriterion {

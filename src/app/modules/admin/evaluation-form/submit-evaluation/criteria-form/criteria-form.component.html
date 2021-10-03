@@ -29,6 +29,7 @@
 			<div class="form-group">
 				<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
 					<div
+						*ngIf="criteria.get(criteriaName.key)"
 						[ngClass]="{
 							'col-lg-4': criteria.get(criteriaWeight.key),
 							'col-lg-7': !criteria.get(criteriaWeight.key)
@@ -51,7 +52,7 @@
 							[controlName]="'weight'"
 							[input]="criteriaWeight"
 							[form]="criteria"
-							(textBoxUpdated)="criteriaWeightUpdated($event)"
+							(textBoxUpdated)="criteriaWeightUpdated($event, criteria)"
 						></hyr-form-input>
 					</div>
 					<div class="col-lg-3 mt-2 mt-lg-0">

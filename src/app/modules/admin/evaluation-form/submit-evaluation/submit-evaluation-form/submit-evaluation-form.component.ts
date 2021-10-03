@@ -158,6 +158,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 								type: item.type,
 							};
 						}),
+						number_of_free_questions: criteriaForm.criterias.filter(
+							(item: any) => item.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+						).length,
 					};
 				}),
 				evaluation_marking_criteria: this.formGroup.value.evaluation_marking_criteria,
@@ -215,7 +218,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		console.log(Object.values(this.formGroup.value.criteriaForms));
 		this.atLeastOneCriteriaFormError = !this.formGroup.controls.criteriaForms;
 
 		if (

@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
@@ -16,19 +17,33 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
+	@Input() index = 0;
 	@Output() criterionValueChanged = new EventEmitter<any>();
 	criterionValue!: InputBase<string | boolean>;
+	criterionName: InputBase<string> = new TextBox({
+		key: 'display_name',
+		label: '',
+		validation: {
+			required: true,
+		},
+		config: {
+			hideTopLabel: true,
+		},
+	});
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
+		if (!this.criterion.display_name) {
+			this.addCriterionNameToForm();
+		}
 		this.addCriteriaValueToForm();
 	}
 
 	addCriteriaValueToForm(): void {
 		let inputKey = '';
 		if (this.isPreview) {
-			inputKey = this.criterion.display_name;
+			inputKey = this.criterion.display_name || this.index.toString();
 		} else {
 			inputKey = this.criterion._id;
 		}
@@ -44,6 +59,18 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			validation: { required: true },
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criterionValue));
+	}
+
+	addCriterionNameToForm(): void {
+		if (this.isPreview) {
+			this.criterionName.key = 'display_name_' + this.index;
+		} else {
+			this.criterionName.key = 'display_name_' + this.criterion._id;
+		}
+		this.form.addControl(
+			this.criterionName.key,
+			this.inputsGeneratorService.generateFormControl(this.criterionName),
+		);
 	}
 
 	criterionValueUpdated(event: any): void {

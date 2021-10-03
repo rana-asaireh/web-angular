@@ -522,7 +522,10 @@
 			"type": "النوع",
 			"category_criteria_type_error": "يجب أن تحتوي كل فئة على سؤال موزون واحد على الأقل",
 			"yes": "نعم",
-			"no": "لا"
+			"no": "لا",
+			"free_question": "سؤال حر",
+			"label": "ملصق",
+			"add_a_question": "إضافة سؤال"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",

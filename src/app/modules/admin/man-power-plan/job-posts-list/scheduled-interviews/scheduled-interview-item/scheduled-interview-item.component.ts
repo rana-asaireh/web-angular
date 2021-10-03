@@ -193,6 +193,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			date: yearMonthDay(formValue.interviewer_information.date),
 			role: formValue.interviewer_information.role,
 		};
+
 		return {
 			evaluation_form: {
 				name: this.evaluationForm?.name || '',
@@ -204,15 +205,20 @@ export class ScheduledInterviewItemComponent implements OnInit {
 							name: category.name,
 							weight: category.weight,
 							comment: formValue[category._id][category._id + 'Comments'] || '',
-							criteria: category.criteria.map(criterion => {
-								return {
-									_id: criterion._id,
-									display_name: criterion.display_name,
-									weight: criterion.weight,
-									value: formValue[category._id][criterion._id],
-									type: criterion.type,
-								};
-							}),
+							criteria: category.criteria
+								.filter(criterion => formValue[category._id][criterion._id])
+								.map(criterion => {
+									return {
+										_id: criterion._id,
+										display_name:
+											criterion.display_name ||
+											formValue[category._id]['display_name_' + criterion._id],
+										weight: criterion.weight,
+										value: formValue[category._id][criterion._id],
+										type: criterion.type,
+									};
+								}),
+							number_of_free_questions: category.number_of_free_questions,
 						};
 					}) || [],
 				evaluation_marking_criteria: this.evaluationForm?.evaluation_marking_criteria || [],

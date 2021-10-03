@@ -576,7 +576,10 @@
 			"type": "Type",
 			"category_criteria_type_error": "Each category should have at least one weighted question",
 			"yes": "Yes",
-			"no": "No"
+			"no": "No",
+			"free_question": "Free Question",
+			"label": "Label",
+			"add_a_question": "Add a question"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
