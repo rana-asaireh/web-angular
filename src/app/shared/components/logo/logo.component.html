@@ -1,6 +1,6 @@
-<a *ngIf="clickable" href="/" class="d-flex">
+<a *ngIf="clickable && clickable !== 'false'" href="/" class="d-flex">
 	<img [src]="logoFullPath" />
 </a>
-<span *ngIf="!clickable" class="d-flex">
+<span *ngIf="!clickable || clickable === 'false'" class="d-flex">
 	<img [src]="logoFullPath" />
 </span>

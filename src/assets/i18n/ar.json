@@ -1815,10 +1815,12 @@
 		"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy"
 	},
 	"home_page": {
+		"register": "تسجيل",
 		"explore_jobs": "اكتشف الوظائف",
 		"view_all": "مشاهدة الكل",
 		"quick_links": "روابط سريعة",
 		"about_us": "معلومات عنا",
+		"login": "تسجيل الدخول",
 		"business": "عمل",
 		"investors": "المستثمرون",
 		"sustainability": "الاستدامة",
@@ -1846,6 +1848,37 @@
 		"address_2": "Samsung GEC ، 26 ، Sangil-ro 6-gil ، Gangdong-gu ، سيول ، كوريا",
 		"headquarters_text_1": "كوريا",
 		"headquarters_text_2": "مقر",
+		"tdf": {
+			"work_at_tdf": "Work at TDF",
+			"join_a_team_and_inspire": "Join a team and inspire the work.",
+			"about_tdf": "About tdf",
+			"saudi_presents_some_of": "Saudi Arabia presents some of the world’s best tourism investment opportunities. But, in a country that opened its doors to tourists in 2019 and is ripe for development, TDF aims to facilitate investor access to the massive opportunities in tourism.",
+			"pristine_beaches_and_majestic": "Pristine beaches and majestic dunes; adrenalin-pumping adventures; captivating heritage and cultural sites. This is just a fraction of what the Kingdom offers to tourists and investors alike.",
+			"driving_growth_by": "DRIVING GROWTH BY ENABLING PRIVATE SECTOR INVESTMENTS",
+			"find_your_perfect_role": "Find your perfect role.",
+			"explore_a_collaborate_culture": "Explore a collaborative culture of inclusion, growth, and originality, supported by resources that make a difference in your life.",
+			"click_to_explore_more": "click to explore more",
+			"scector_of_opportunities": "scector of opportunities",
+			"turism_destination_and_attractions": "Tourism Destinations & Attractions",
+			"recreational_amenities_that": "Recreational amenities that bring destinations to life. Ranging from theme parks to a combination of mixed-use and large developments that contain multiple types of assets, so there is something for everyone.",
+			"accommodation": "Accommodation",
+			"luxurious": "Luxurious hotels; welcoming serviced apartments; unique camping experiences. Tourists are guaranteed to find a stay that suits their needs.",
+			"restaurants": "restaurants",
+			"establishment_that_curate_authentic": "Establishments that curate authentic culinary delights, from local restaurants to diversified and international cuisines, adding flavor to the entire tourist experience.",
+			"tourism_and_travel_services": "Tourism & Travel Services",
+			"companies_that_plan_and": "Companies that plan and reserve components of the visitor experience such as destination management companies, tour operators, and travel agencies.",
+			"tourism_experiences_and_activities": "Tourism Experiences & Activities",
+			"unique_experience_and_interactions": "Unique experiences and interactions that allow tourists to engage with the destination, be it through sun and sea, adventure, or culture and heritage.",
+			"tourism_retail": "Tourism Retail",
+			"establishment_ranging_from": "Establishments ranging from traditional souks and bazaars to ultra-modern shopping centers, allowing tourists to take a memory from their travels home.",
+			"life_at_tdf": "Life at TDF",
+			"join_our_community_and_help_define_it": "Join our community and help define it.",
+			"explore_a_collaborative_culture_of_inclusion": "Explore a collaborative culture of inclusion, growth, and originality, supported by resources that make a difference in your life.",
+			"click_to_explore": "click to Explore",
+			"relevent_websites": "Relevant Websites",
+			"all_rights_reserved": "© 2021 All Rights Reserved"
+			
+		},
 		"doh": {
 			"about_us": "About Us",
 			"programs_campaigns": "Programs & Campaigns",
@@ -1897,7 +1930,8 @@
 		"job_post": "الوظيفة",
 		"sign_up": "الاشتراك",
 		"submitted_successfully": "تم الإرسال بنجاح",
-		"scripts": "نصوص"
+		"scripts": "نصوص",
+		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

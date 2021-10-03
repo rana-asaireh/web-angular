@@ -4,6 +4,10 @@ export const apiPaths = {
 	translation: {
 		sync: environment.apiPath + '/translation/sync',
 	},
+	landing: {
+		getActiveLanding: environment.apiPath + '/landing-page',
+		update: environment.apiPath + '/landing-page',
+	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
