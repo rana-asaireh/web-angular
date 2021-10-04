@@ -12,6 +12,7 @@
 			(fileAdded)="fileAdded()"
 			[fileMaxSize]="input.config?.fileMaxSize ? input.config?.fileMaxSize : maxFileSize"
 			[accept]="input.config?.accept ? input.config?.accept : ''"
+			[fileExtensions]="input?.config?.extensions"
 			(uploadSuccess)="fileUploaded($event)"
 			class="uploader-wrapper d-flex"
 			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
@@ -26,7 +27,7 @@
 					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
 					[ngStyle]="{ background: input.config?.bg }"
 				>
-					{{ input['label'] | translate }}
+					{{ input?.config?.hideInnerLabel ? '' : (input['label'] | translate) }}
 					<span class="material-icons" *ngIf="input.config?.icon">
 						{{ input.config?.icon }}
 					</span>

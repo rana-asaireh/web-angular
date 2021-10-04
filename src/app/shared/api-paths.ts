@@ -306,6 +306,7 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
+			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,

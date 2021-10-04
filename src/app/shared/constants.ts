@@ -500,3 +500,5 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
 	CITIZEN: 'citizen',
 };
+
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills', 'hiring-sources', 'hiring-types'];

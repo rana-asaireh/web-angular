@@ -49,14 +49,6 @@
 			[activatePrevious]="true"
 			[activeStepIndex]="getActiveStageIndex()"
 		></hyr-arrow-stepper>
-		<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
-			<hyr-checklist-with-upload-action-form
-				*ngIf="jobItem.job_post.stages_clone"
-				[currentStage]="currentStage"
-				[applicationId]="jobItem._id"
-				[jobPost]="jobItem.job_post"
-			></hyr-checklist-with-upload-action-form>
-		</div>
 		<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="px-4 w-100">
 			<div class="py-3" *ngIf="isStage(stageActions.TEST)">
 				<hyr-button classes="btn-primary px-4" label="job_seeker.take_test"></hyr-button>
@@ -69,6 +61,14 @@
 			</div>
 			<div class="py-3" *ngIf="isStage(stageActions.OFFER_CYCLE)">
 				<hyr-my-job-offer-stage [jobItem]="jobItem"></hyr-my-job-offer-stage>
+			</div>
+			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
+				<hyr-checklist-with-upload-action-form
+					*ngIf="jobItem.job_post.stages_clone"
+					[currentStage]="currentStage"
+					[applicationId]="jobItem._id"
+					[jobPost]="jobItem.job_post"
+				></hyr-checklist-with-upload-action-form>
 			</div>
 		</div>
 	</div>

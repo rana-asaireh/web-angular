@@ -80,7 +80,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadPublishedPosts();
+		this.loadPublishedPosts(this.params);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {

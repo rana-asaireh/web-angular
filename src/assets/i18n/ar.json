@@ -212,6 +212,7 @@
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
 		"theme": {
+			"branding_theme": "العلامة التجارية والموضوع",
 			"logo_branding": "الشعار و العلامه التجارية",
 			"logo_theme": "الشعار و القالب",
 			"website_social_media": "الموقع و وسائل التواصل الاجتماعي",
@@ -542,6 +543,10 @@
 			"at_least_one_level_required": "مطلوب مستوى واحد على الأقلd"
 		},
 		"offer_settings": {
+			"offer_type": "صيغة العرض",
+			"offer_letter_document": "ملف العرض (docx)",
+			"offer_type.text": "نص",
+			"offer_type.document": "ملف وورد",
 			"internal_benchmarking": "المقارنة المعيارية الداخلية",
 			"salary_scale_structure": "هيكل سلم الرواتب",
 			"salary_scale": "مقياس الراتب",
@@ -1345,6 +1350,7 @@
 		"units": "الوحدات"
 	},
 	"talent_acquisition": {
+		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
 		"location": "موقع",
 		"active": "نشيط",
 		"professional_information": "معلومات احترافية",
@@ -1899,7 +1905,18 @@
 			"privacy_policy": "Privacy Policy",
 			"terms_conditions": "Terms & Conditions",
 			"copy_info": "© 2021 Department of Health Abu Dhabi. All rights reserved."
+		},
+		"spark": {
+			"current_openings": "Current Openings",
+			"view_all_jobs": "View All Jobs",
+			"copy_info": "Copyright © 20201 spark-ksa.com | All rights reserved",
+			"home": "Home",
+			"about": "About",
+			"key_enablers": "Key Enablers",
+			"become_a_tentant": "Become a Tentant",
+			"contact_us": "Contact Us"
 		}
+
 	},
 	"technical_settings": {
 		"add_national_id": "أضف الرقم الوطني",

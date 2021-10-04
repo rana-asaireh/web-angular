@@ -63,32 +63,8 @@ export class JobPostImportService {
 				org_structure: orgStructure,
 				org_structure_units: orgStructureUnits?.split(',')?.map((unit: string) => unit?.trim()),
 				recruiters: recruiters?.split(',')?.map((recruiter: string) => recruiter?.trim()),
-				approvers: approvers?.split(',')?.reduce((arr: any[], approverObject: string) => {
-					const approverItems = approverObject?.split(':');
-					const object = arr.find((item: any) => item.unit_id === approverItems[0]?.trim());
-					if (object) {
-						object.admins.push(approverItems[1].trim());
-					} else {
-						arr.push({
-							unit_id: approverItems[0].trim(),
-							admins: [approverItems[1].trim()],
-						});
-					}
-					return arr;
-				}, []),
-				hiring_managers: hiringManagers?.split(',')?.reduce((arr: any[], approverObject: string) => {
-					const approverItems = approverObject?.split(':');
-					const object = arr.find((item: any) => item.unit_id === approverItems[0].trim());
-					if (object) {
-						object.admins.push(approverItems[1].trim());
-					} else {
-						arr.push({
-							unit_id: approverItems[0].trim(),
-							admins: [approverItems[1].trim()],
-						});
-					}
-					return arr;
-				}, []),
+				approvers: this.parseManagerData(approvers),
+				hiring_managers: this.parseManagerData(hiringManagers),
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
 			},
@@ -118,8 +94,8 @@ export class JobPostImportService {
 				driving_license: preferableDrivingLicense,
 				country: preferableApplicantCountry,
 				marital_status: preferableMaritalStatus,
-				skills: preferableSkills?.split(',')?.map((skill: string) => skill.trim()),
-				languages: preferableLanguages?.split(',')?.map((language: string) => language.trim()),
+				skills: preferableSkills?.split(',')?.map((skill: string) => skill?.trim()),
+				languages: preferableLanguages?.split(',')?.map((language: string) => language?.trim()),
 				visa_status: preferableVisaStatus,
 				gender: preferableGender?.trim(),
 				nationalities: preferableNationalities?.split(',')?.map((country: string) => country?.trim()),
@@ -137,5 +113,23 @@ export class JobPostImportService {
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
 		};
+	}
+
+	parseManagerData(managers: string): any[] {
+		return managers?.split(',')?.reduce((arr: any[], managerObject: string) => {
+			const managerItems = managerObject?.split(':');
+			if (managerItems.length === 2) {
+				const object = arr.find((item: any) => item.unit_id === managerItems[0]?.trim());
+				if (object) {
+					object.admins.push(managerItems[1]?.trim());
+				} else {
+					arr.push({
+						unit_id: managerItems[0]?.trim(),
+						admins: [managerItems[1]?.trim()],
+					});
+				}
+			}
+			return arr;
+		}, []);
 	}
 }

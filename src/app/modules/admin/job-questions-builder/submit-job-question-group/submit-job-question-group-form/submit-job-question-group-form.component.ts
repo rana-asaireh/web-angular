@@ -83,6 +83,13 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 			backdrop: 'static',
 		});
 
+		this.inputBuilderModalReference.componentInstance.availableInputTypes = {
+			text_box: true,
+			single_option: true,
+			multiple_options: true,
+			dropdown_values: false,
+			dropdown_list: false,
+		};
 		this.inputBuilderModalReference.componentInstance.inputData = input;
 		this.inputBuilderModalReference.componentInstance.showValidations = true;
 
