@@ -296,23 +296,33 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	}
 
 	criterionTypeChanged(event: any, form: FormGroup): void {
-		if (event.id === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION) {
-			form.removeControl(this.criteriaWeight.key);
-			if (!form.get(this.criteriaName.key)) {
-				form.addControl(this.criteriaName.key, this.inputsGenerator.generateFormControl(this.criteriaName));
-			}
-		} else if (event.id === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION) {
-			if (!form.get(this.criteriaName.key)) {
-				form.addControl(this.criteriaName.key, this.inputsGenerator.generateFormControl(this.criteriaName));
-			}
-			if (!form.get(this.criteriaWeight.key)) {
-				form.addControl(this.criteriaWeight.key, this.inputsGenerator.generateFormControl(this.criteriaWeight));
-			}
-		} else if (event.id === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
-			form.removeControl(this.criteriaName.key);
-			if (!form.get(this.criteriaWeight.key)) {
-				form.addControl(this.criteriaWeight.key, this.inputsGenerator.generateFormControl(this.criteriaWeight));
-			}
+		switch (event.id) {
+			case EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION:
+				form.removeControl(this.criteriaWeight.key);
+				if (!form.get(this.criteriaName.key)) {
+					form.addControl(this.criteriaName.key, this.inputsGenerator.generateFormControl(this.criteriaName));
+				}
+				break;
+			case EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION:
+				if (!form.get(this.criteriaName.key)) {
+					form.addControl(this.criteriaName.key, this.inputsGenerator.generateFormControl(this.criteriaName));
+				}
+				if (!form.get(this.criteriaWeight.key)) {
+					form.addControl(
+						this.criteriaWeight.key,
+						this.inputsGenerator.generateFormControl(this.criteriaWeight),
+					);
+				}
+				break;
+			case EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION:
+				form.removeControl(this.criteriaName.key);
+				if (!form.get(this.criteriaWeight.key)) {
+					form.addControl(
+						this.criteriaWeight.key,
+						this.inputsGenerator.generateFormControl(this.criteriaWeight),
+					);
+				}
+				break;
 		}
 		this.getInnerWeightTotal();
 		// show warning message if total not equal 100
