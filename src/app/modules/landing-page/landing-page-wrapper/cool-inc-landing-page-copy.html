@@ -1,0 +1,678 @@
+<style>
+	.cool-inc {
+		background-color: #ffffff;
+		/************ FONT FAMILY ***************/
+		/************ END BASIC STYLES ***************/
+		/************ BOOTSTRAP CUSTOMIZATION STYLES ***************/
+		/************ END BOOTSTRAP CUSTOMIZATION STYLES ***************/
+		/************ HEDER ***************/
+		/************ END HEDER ***************/
+		/************ BANNER ***************/
+		/************ END BANNER ***************/
+		/************ ABOUT US ***************/
+		/************ END ABOUT US ***************/
+		/************ JOB CARD ***************/
+		/************ END JOB CARD ***************/
+		/************ How Do We Hire? ***************/
+		/************ end How Do We Hire? ***************/
+		/************ box-why-join? ***************/
+		/************ end box-why-join? ***************/
+		/************ EMPLOYEE BENEFITS ***************/
+		/************ END EMPLOYEE BENEFITS ***************/
+		/************ HOME FOOTER ***************/
+		/************ END HOME FOOTER ***************/
+	}
+
+	.cool-inc h1,
+	.cool-inc h2,
+	.cool-inc h3,
+	.cool-inc h4,
+	.cool-inc h5,
+	.cool-inc span,
+	.cool-inc p,
+	.cool-inc li,
+	.cool-inc b,
+	.cool-inc div {
+		font-family: 'Loew Next';
+	}
+
+	.cool-inc ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.cool-inc a {
+		text-decoration: none !important;
+	}
+
+	.cool-inc .line-h-8 {
+		line-height: 18px;
+	}
+
+	.cool-inc .section-padding-top {
+		padding-top: 100px;
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .section-padding-top {
+			padding-top: 50px;
+		}
+	}
+
+	.cool-inc .section-padding-bottom {
+		padding-bottom: 100px;
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .section-padding-bottom {
+			padding-bottom: 50px;
+		}
+	}
+
+	.cool-inc .section-title {
+		font-size: 42px;
+		font-weight: bold;
+		margin-bottom: 50px;
+	}
+
+	.cool-inc .max-w-90 {
+		width: 95%;
+	}
+
+	.cool-inc .text-underline {
+		text-decoration: underline !important;
+	}
+
+	.cool-inc .text-primary {
+		color: var(--primary) !important;
+	}
+
+	.cool-inc .btn-primary {
+		background-color: var(--primary);
+		border-color: var(--primary);
+		height: 40px;
+		font-weight: 500;
+		line-height: 14px !important;
+	}
+
+	.cool-inc .btn-primary:hover {
+		background-color: var(--hover);
+		border-color: var(--hover);
+	}
+
+	.cool-inc .btn-primary-outline {
+		line-height: 14px !important;
+		border: 1px solid var(--primary);
+		color: var(--primary);
+		height: 40px;
+		font-weight: 500;
+	}
+
+	.cool-inc .btn-lg {
+		font-size: 18px;
+	}
+
+	.cool-inc .home-header {
+		width: 100%;
+		height: 120px;
+		background-color: var(--white);
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .home-header {
+			padding: 15px;
+			text-align: center;
+			height: auto;
+		}
+	}
+
+	.cool-inc .home-header .logo img {
+		height: 60px;
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .home-header .logo img {
+			margin-bottom: 20px;
+		}
+	}
+
+	.cool-inc .home-header .bt-language {
+		font-family: 'Loew Next Arabic';
+	}
+
+	.cool-inc .home-header .bt-register,
+	.cool-inc .home-header .bt-login {
+		min-width: 100px;
+	}
+
+	.cool-inc .home-banner {
+		background-color: var(--secondary);
+		height: 600px;
+		background-image: url(../../../../assets/images/home-page/cool-inc/banner.jpg);
+		background-size: cover;
+		background-position: top center;
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .home-banner {
+			height: 300px;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .home-banner .row {
+			height: 300px;
+		}
+	}
+
+	.cool-inc .home-banner .banner-img {
+		width: 100%;
+		height: 600px;
+		object-fit: cover;
+		overflow: hidden;
+	}
+
+	.cool-inc .home-banner .banner-content h1 {
+		text-transform: uppercase;
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .home-banner .banner-content {
+			background: rgba(255, 255, 255, 0.37);
+			padding: 20px;
+		}
+
+		.cool-inc .home-banner .banner-content h1 {
+			font-size: 24px;
+		}
+	}
+
+	.cool-inc .about-us .about-image {
+		width: 100%;
+		height: 240px;
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .about-us .about-image {
+			margin-bottom: 20px;
+		}
+	}
+
+	.cool-inc .about-us .about-image img {
+		width: 100%;
+		height: 240px;
+		object-fit: cover;
+	}
+
+	.cool-inc .home-jobs {
+		background-image: url(../../../../assets/images/home-page/cool-inc/bg-job-opening.png);
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-attachment: fixed;
+		padding: 100px 0px;
+	}
+
+	.cool-inc .home-jobs .job-card {
+		width: 100%;
+		background: var(--white);
+		border-radius: 20px;
+		padding: 30px;
+	}
+
+	.cool-inc .home-jobs .job-card .job-header {
+		margin-bottom: 20px;
+	}
+
+	.cool-inc .home-jobs .job-card .job-header i img {
+		height: 80px;
+	}
+
+	.cool-inc .home-jobs .job-card .job-details {
+		border: 1px solid #e5e5e5;
+		padding: 20px;
+		border-radius: 20px;
+	}
+
+	.cool-inc .home-jobs .job-card .job-details h5 {
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+	.cool-inc .home-jobs .job-card .job-details span {
+		display: block;
+		font-size: 16px;
+		color: var(--text);
+	}
+
+	.cool-inc .icon-box {
+		width: 100%;
+		height: 200px;
+		border-radius: 20px;
+		background: #fff;
+		box-shadow: 0px 0px 50px rgba(0, 0, 0, 0.07);
+	}
+
+	.cool-inc .bg-green-linier {
+		background-image: url(../../../../assets/images/home-page/cool-inc/footer-bg.png);
+		background: #bfcec2;
+		background: linear-gradient(0deg, #bfcec2 0%, white 100%);
+	}
+
+	.cool-inc .box-why-join {
+		border-radius: 20px;
+		background: #fff;
+		box-shadow: 0px 0px 50px rgba(0, 0, 0, 0.07);
+		padding: 30px;
+	}
+
+	.cool-inc .box-why-join .icon-join img {
+		height: 80px;
+	}
+
+	.cool-inc .box-why-join p {
+		color: var(--text);
+		font-size: 16px;
+		display: flex;
+	}
+
+	.cool-inc .box-why-join ul li {
+		font-size: 16px;
+		color: var(--text);
+		display: flex;
+		background-image: url(../../../../assets/images/home-page/cool-inc/icons/ellips.svg);
+		background-size: 8px;
+		background-repeat: no-repeat;
+		padding-left: 20px;
+		background-position: left 10px;
+	}
+
+	.cool-inc .bg-benefit {
+		background-image: url(../../../../assets/images/home-page/cool-inc/footer-bg.png);
+		background-position: bottom;
+	}
+
+	.cool-inc .box-benefits {
+		background-color: var(--white);
+		border-radius: 20px;
+	}
+
+	@media (max-width: 767px) {
+		.cool-inc .box-benefits .border-right {
+			border-right: none !important;
+			border-bottom: 1px solid #e5e5e5;
+		}
+	}
+
+	.cool-inc .home-footer {
+		background-color: var(--primary);
+		padding: 30px 0px;
+	}
+
+	.cool-inc .home-footer .opacity-1 {
+		opacity: 0.5;
+	}
+
+	[dir='rtl'] h1,
+	[dir='rtl'] h2,
+	[dir='rtl'] h3,
+	[dir='rtl'] h4,
+	[dir='rtl'] h5,
+	[dir='rtl'] p,
+	[dir='rtl'] span,
+	[dir='rtl'] li,
+	[dir='rtl'] b,
+	[dir='rtl'] div {
+		font-family: 'Loew Next Arabic';
+	}
+
+	[dir='rtl'] .mr-2 {
+		margin-right: inherit;
+		margin-left: 0.5rem !important;
+	}
+
+	[dir='rtl'] .mr-3 {
+		margin-right: inherit;
+		margin-left: 1rem !important;
+	}
+
+	[dir='rtl'] .mr-md-4 {
+		margin-right: inherit !important;
+		margin-left: 1.5rem !important;
+	}
+
+	[dir='rtl'] .home-banner {
+		background-image: url(../../../../assets/images/home-page/cool-inc/banner-ar.jpg);
+	}
+
+	[dir='rtl'] .banner-content {
+		text-align: right;
+	}
+
+	[dir='rtl'] .banner-content h1 {
+		text-align: right;
+	}
+
+	[dir='rtl'] .about-us p {
+		text-align: right;
+	}
+
+	[dir='rtl'] .box-why-join p {
+		text-align: right;
+	}
+
+	[dir='rtl'] .box-why-join ul li {
+		padding-right: 20px;
+		padding-left: inherit;
+		background-position: right 10px;
+		text-align: right;
+	}
+
+	@media (max-width: 767px) {
+		[dir='rtl'] .icon-join {
+			text-align: right;
+		}
+	}
+
+	[dir='rtl'] .box-benefits .border-right {
+		border-right: none !important;
+		border-left: 1px solid #e5e5e5;
+	}
+
+	[dir='rtl'] .box-benefits p {
+		text-align: right;
+	}
+
+	[dir='rtl'] .home-footer .powerd-by {
+		text-align: left !important;
+	}
+</style>
+<div class="cool-inc">
+	<div class="language-class-place">
+		<!--================ HEADER =================-->
+		<header class="home-header d-flex align-items-center align-items-center">
+			<div class="container">
+				<div class="row align-items-center text-center text-md-left">
+					<div class="col-md-6 d-flex">
+						<a href="#" class="logo">
+							<img src="assets/images/home-page/cool-inc/logo.svg" />
+						</a>
+					</div>
+					<div class="col-md-6">
+						<div class="d-flex justify-content-center justify-content-md-end align-items-center">
+							<hyr-login-bar></hyr-login-bar>
+							<hyr-language-selector class="mx-2"></hyr-language-selector>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+		<!--================ END HEADER =================-->
+
+		<!--================ BANNER =================-->
+		<section class="home-banner">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-md-6">
+						<div class="banner-content text-center text-md-left">
+							<h1 class="font-weight-bold d-flex mb-5 translate">
+								home_page.we_are_looking_for_talent_like_you
+							</h1>
+							<div>
+								<a href="jobs" class="btn btn-primary translate"> home_page.find_jobs </a>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6 banner-img d-none d-md-block"></div>
+				</div>
+			</div>
+		</section>
+		<!--================ END BANNER =================-->
+
+		<!--================ OVERVIEW =================-->
+		<section class="about-us section-padding-bottom section-padding-top">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<div class="about-image">
+							<img src="assets/images/home-page/cool-inc/about-us-img.jpg" alt="" />
+						</div>
+					</div>
+					<div class="col-md-8">
+						<h2 class="text-uppercase font-weight-bold d-flex translate">home_page.about_us</h2>
+						<p class="d-flex translate">
+							home_page.cool_inc_searches_the_world_to_bring_the_very_best_in_luxury_lifestyle_experiences_direct_to_the_kingdom_of_saudi_arabia
+						</p>
+						<p class="d-flex translate">
+							home_page.every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!--================ OVERVIEW =================-->
+
+		<!--================ JOBS =================-->
+		<section class="home-jobs">
+			<div class="container">
+				<h2 class="text-center text-white text-uppercase font-weight-bold mb-4 translate">
+					home_page.job_openings
+				</h2>
+				<div class="row justify-content-center p-2 p-md-0">
+					<div class="job-card col-12 col-md-5 mb-2 mb-md-0 ml-md-3">
+						<div class="d-flex flex-column justify-content-center mb-3 align-items-center">
+							<i><img src="assets/images/home-page/cool-inc/icons/operate-jobs.svg" alt="" /></i>
+							<span class="text-center font-weight-bold text-headings fs-25 translate">
+								home_page.head_office_jobs
+							</span>
+						</div>
+						<div class="row boder rounded">
+							<div
+								class="col-md-12 mb-3 mb-md-0"
+								*ngFor="let jobPost of (headOfficeJobsList$ | async)?.docs"
+							>
+								<div class="mb-3">
+									<hyr-job-post-small-card
+										[jobPost]="jobPost"
+										sectors="606f4f71fbac3700261cb74a, 6125da0979c0d993b6685688, 6125da1379c0d9742b685689"
+									></hyr-job-post-small-card>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="job-card col-12 col-md-5 ml-md-3">
+						<div class="d-flex flex-column justify-content-center mb-3 align-items-center">
+							<i><img src="assets/images/home-page/cool-inc/icons/restaurent-jobs.svg" alt="" /></i>
+							<span class="text-center font-weight-bold text-headings fs-25 translate">
+								home_page.restaurant_jobs
+							</span>
+						</div>
+						<div class="row">
+							<div
+								class="col-md-12 mb-3 mb-md-0"
+								*ngFor="let jobPost of (restaurantsJobsList$ | async)?.docs"
+							>
+								<div class="mb-3">
+									<hyr-job-post-small-card
+										[jobPost]="jobPost"
+										sectors="606f4f71fbac3700261cb74a, 6125da0979c0d993b6685688, 6125da1379c0d9742b685689"
+									></hyr-job-post-small-card>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-12 text-center mt-5">
+					<a class="text-white translate" href="/jobs">home_page.view_all_jobs</a>
+				</div>
+			</div>
+		</section>
+		<!--================ JOBS =================-->
+
+		<!--================ How Do We Hire? =================-->
+		<section class="section-padding-top">
+			<div class="container">
+				<div class="text-center mb-4">
+					<h2 class="text-uppercase font-weight-bold translate">home_page.how_do_we_hire</h2>
+				</div>
+				<div class="d-md-flex">
+					<div
+						class="icon-box d-flex align-items-center flex-column justify-content-center mr-md-4 mb-3 mb-md-0"
+					>
+						<i><img src="assets/images/home-page/cool-inc/icons/applications.svg" alt="" /></i>
+						<b class="mt-1 translate">home_page.application</b>
+					</div>
+					<div
+						class="icon-box d-flex align-items-center flex-column justify-content-center mr-md-4 mb-3 mb-md-0"
+					>
+						<i><img src="assets/images/home-page/cool-inc/icons/interviews.svg" alt="" /></i>
+						<b class="mt-1 translate">home_page.initial_interview</b>
+					</div>
+					<div
+						class="icon-box d-flex align-items-center flex-column justify-content-center mr-md-4 mb-3 mb-md-0"
+					>
+						<i><img src="assets/images/home-page/cool-inc/icons/assessment.svg" alt="" /></i>
+						<b class="mt-1 translate">home_page.assesment</b>
+					</div>
+					<div
+						class="icon-box d-flex align-items-center flex-column justify-content-center mr-md-4 mb-3 mb-md-0"
+					>
+						<i><img src="assets/images/home-page/cool-inc/icons/final-interview.svg" alt="" /></i>
+						<b class="mt-1 translate">home_page.final_interview</b>
+					</div>
+					<div class="icon-box d-flex align-items-center flex-column justify-content-center">
+						<i><img src="assets/images/home-page/cool-inc/icons/offer.svg" alt="" /></i>
+						<b class="mt-1 translate">home_page.offer</b>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!--================ end How Do We Hire? =================-->
+		<div class="bg-green-linier">
+			<!--================ JOINING US =================-->
+			<section class="section-padding-top">
+				<div class="container">
+					<div class="text-center mb-4">
+						<h2 class="text-uppercase font-weight-bold translate">home_page.why_join_us</h2>
+					</div>
+
+					<div class="box-why-join w-100 mb-3 d-md-flex">
+						<div class="icon-join mr-3 mb-3 mb-md-0">
+							<img src="assets/images/home-page/cool-inc/icons/bright-future.svg" alt="" />
+						</div>
+						<div class="join-details">
+							<h5 class="font-weight-bold d-flex translate">home_page.a_bright_future</h5>
+							<p class="translate">
+								home_page.with_us_you_ll_work_with_some_of_the_world_s_leading_brands_and_gain_insight_into_what_it_takes_to_create_and_deliver_exceptional_experiences_in_hospitality_dining_wellness_and_recreation
+							</p>
+							<ul>
+								<li class="translate">home_page.globally_acclaimed_partners_and_brands</li>
+								<li class="translate">home_page.high_exposure_to_best_in_industry_standards</li>
+								<li class="translate">home_page.culture_led_by_high_performing_individuals</li>
+								<li class="translate">home_page.global_leadership_team_with_international_expertise</li>
+								<li class="translate">
+									home_page.cross_functional_projects_and_chance_to_experience_new_disciplines
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="box-why-join w-100 d-md-flex">
+						<div class="icon-join mr-3 mb-3 mb-md-0">
+							<img src="assets/images/home-page/cool-inc/icons/unleashing-potential.svg" alt="" />
+						</div>
+						<div class="join-details">
+							<h5 class="font-weight-bold d-flex translate">home_page.unleashing_potential</h5>
+							<p class="translate">
+								home_page.we_build_our_high_performance_teams_on_aptitude_and_attitude_we_invest_in_training_and_development_to_nurture_and_upskill_and_fast_track_exceptional_talent
+							</p>
+							<ul>
+								<li class="translate">home_page.mentoring_assessments_and_guidance</li>
+								<li class="translate">home_page.potential_valued_over_experience</li>
+								<li class="translate">home_page.hospitality_training_for_saudi_nationals</li>
+								<li class="translate">
+									home_page.equality_of_opportunity_regardless_of_nationality_or_gender
+								</li>
+								<li class="translate">
+									home_page.individual_training_and_development_programs_for_every_employee
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--================ END JOINING US =================-->
+
+			<!--================ EMPLOYEE BENEFITS =================-->
+			<section class="section-padding-top section-padding-bottom bg-benefit">
+				<div class="container">
+					<div class="text-center mb-4">
+						<h2 class="text-uppercase font-weight-bold translate">home_page.employee_benefits</h2>
+					</div>
+
+					<div class="box-benefits">
+						<div class="row align-items-center">
+							<div class="col-md-4">
+								<div class="border-right d-flex justify-content-center flex-column text-center p-5">
+									<i>
+										<img src="assets/images/home-page/cool-inc/icons/health-insurance.svg" alt="" />
+									</i>
+									<b class="mt-3 translate">home_page.health_insurance</b>
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="border-right d-flex justify-content-center flex-column text-center p-5">
+									<i>
+										<img
+											src="assets/images/home-page/cool-inc/icons/performance-Incentive.svg"
+											alt=""
+										/>
+									</i>
+									<b class="mt-3 translate"> home_page.performance_incentive_bonus </b>
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="d-flex justify-content-center flex-column text-center p-5">
+									<i>
+										<img src="assets/images/home-page/cool-inc/icons/reward.svg" alt="" />
+									</i>
+									<b class="mt-3 translate">home_page.reward_and_recognition_programs</b>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--================ END EMPLOYEE BENEFITS =================-->
+		</div>
+
+		<!--================ FOOTER =================-->
+		<footer class="home-footer d-md-flex">
+			<div class="container">
+				<div class="row align-items-center">
+					<div
+						class="col-md-4 text-white opacity-1 text-center text-md-left d-flex justify-content-center justify-content-md-start mb-2 mb-md-0 translate"
+					>
+						home_page.2021_cool_inc_all_rights_reserved
+					</div>
+					<div class="col-md-4 text-center">
+						<div class="d-flex justify-content-center mb-3">
+							<span class="mr-2 text-white opacity-1 translate">home_page.follow_us</span>
+							<a href="https://www.linkedin.com/company/coolincsa/" target="_blank" class="mb-3 mb-md-0"
+								><img src="assets/images/home-page/cool-inc/icons/linkedin.svg" alt=""
+							/></a>
+						</div>
+						<div class="mb-3">
+							<img src="assets/images/home-page/cool-inc/footer-logo.svg" alt="" />
+						</div>
+					</div>
+					<div class="col-md-4 text-center text-md-right powerd-by">
+						<a href="https://bloovo.com/" target="_blank">
+							<img src="assets/images/home-page/cool-inc/powered-by-logo.svg" alt=""
+						/></a>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<!--================ FOOTER =================-->
+	</div>
+</div>

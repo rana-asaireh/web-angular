@@ -212,6 +212,7 @@
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
 		"theme": {
+			"branding_theme": "العلامة التجارية والموضوع",
 			"logo_branding": "الشعار و العلامه التجارية",
 			"logo_theme": "الشعار و القالب",
 			"website_social_media": "الموقع و وسائل التواصل الاجتماعي",
@@ -544,6 +545,10 @@
 			"at_least_one_level_required": "مطلوب مستوى واحد على الأقلd"
 		},
 		"offer_settings": {
+			"offer_type": "صيغة العرض",
+			"offer_letter_document": "ملف العرض (docx)",
+			"offer_type.text": "نص",
+			"offer_type.document": "ملف وورد",
 			"internal_benchmarking": "المقارنة المعيارية الداخلية",
 			"salary_scale_structure": "هيكل سلم الرواتب",
 			"salary_scale": "مقياس الراتب",
@@ -1073,6 +1078,7 @@
 		"driving_license.true": "نعم"
 	},
 	"others": {
+		"to_the_system": "الى النظام",
 		"import": "استيراد",
 		"submit": "يقدم",
 		"shared.modals.ok": "حسنا",
@@ -1173,7 +1179,6 @@
 	"employees": {},
 	"interview": {},
 	"registration": {},
-	"landing": {},
 	"page": {},
 	"page_not_found": {
 		"head": "عفوا هذه الصفحة غير موجودة",
@@ -1368,6 +1373,7 @@
 		"units": "الوحدات"
 	},
 	"talent_acquisition": {
+		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
 		"location": "موقع",
 		"active": "نشيط",
 		"professional_information": "معلومات احترافية",
@@ -1726,7 +1732,8 @@
 		"rank": "التقييم",
 		"rank_application": "تقييم الطلب",
 		"save_item": "Save Item",
-		"questionnaire": "استبيان"
+		"questionnaire": "استبيان",
+		"current_stage": "المرحلة الحالية"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -1816,10 +1823,12 @@
 		"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy"
 	},
 	"home_page": {
+		"register": "تسجيل",
 		"explore_jobs": "اكتشف الوظائف",
 		"view_all": "مشاهدة الكل",
 		"quick_links": "روابط سريعة",
 		"about_us": "معلومات عنا",
+		"login": "تسجيل الدخول",
 		"business": "عمل",
 		"investors": "المستثمرون",
 		"sustainability": "الاستدامة",
@@ -1846,7 +1855,80 @@
 		"address_1": "شركة سامسونج الهندسية المحدودة",
 		"address_2": "Samsung GEC ، 26 ، Sangil-ro 6-gil ، Gangdong-gu ، سيول ، كوريا",
 		"headquarters_text_1": "كوريا",
-		"headquarters_text_2": "مقرs"
+		"headquarters_text_2": "مقر",
+		"tdf": {
+			"work_at_tdf": "Work at TDF",
+			"join_a_team_and_inspire": "Join a team and inspire the work.",
+			"about_tdf": "About tdf",
+			"saudi_presents_some_of": "Saudi Arabia presents some of the world’s best tourism investment opportunities. But, in a country that opened its doors to tourists in 2019 and is ripe for development, TDF aims to facilitate investor access to the massive opportunities in tourism.",
+			"pristine_beaches_and_majestic": "Pristine beaches and majestic dunes; adrenalin-pumping adventures; captivating heritage and cultural sites. This is just a fraction of what the Kingdom offers to tourists and investors alike.",
+			"driving_growth_by": "DRIVING GROWTH BY ENABLING PRIVATE SECTOR INVESTMENTS",
+			"find_your_perfect_role": "Find your perfect role.",
+			"explore_a_collaborate_culture": "Explore a collaborative culture of inclusion, growth, and originality, supported by resources that make a difference in your life.",
+			"click_to_explore_more": "click to explore more",
+			"scector_of_opportunities": "scector of opportunities",
+			"turism_destination_and_attractions": "Tourism Destinations & Attractions",
+			"recreational_amenities_that": "Recreational amenities that bring destinations to life. Ranging from theme parks to a combination of mixed-use and large developments that contain multiple types of assets, so there is something for everyone.",
+			"accommodation": "Accommodation",
+			"luxurious": "Luxurious hotels; welcoming serviced apartments; unique camping experiences. Tourists are guaranteed to find a stay that suits their needs.",
+			"restaurants": "restaurants",
+			"establishment_that_curate_authentic": "Establishments that curate authentic culinary delights, from local restaurants to diversified and international cuisines, adding flavor to the entire tourist experience.",
+			"tourism_and_travel_services": "Tourism & Travel Services",
+			"companies_that_plan_and": "Companies that plan and reserve components of the visitor experience such as destination management companies, tour operators, and travel agencies.",
+			"tourism_experiences_and_activities": "Tourism Experiences & Activities",
+			"unique_experience_and_interactions": "Unique experiences and interactions that allow tourists to engage with the destination, be it through sun and sea, adventure, or culture and heritage.",
+			"tourism_retail": "Tourism Retail",
+			"establishment_ranging_from": "Establishments ranging from traditional souks and bazaars to ultra-modern shopping centers, allowing tourists to take a memory from their travels home.",
+			"life_at_tdf": "Life at TDF",
+			"join_our_community_and_help_define_it": "Join our community and help define it.",
+			"explore_a_collaborative_culture_of_inclusion": "Explore a collaborative culture of inclusion, growth, and originality, supported by resources that make a difference in your life.",
+			"click_to_explore": "click to Explore",
+			"relevent_websites": "Relevant Websites",
+			"all_rights_reserved": "© 2021 All Rights Reserved"
+		},
+		"doh": {
+			"about_us": "About Us",
+			"programs_campaigns": "Programs & Campaigns",
+			"events": "Events",
+			"contact_us": "Contact Us",
+			"login": "Login",
+			"register": "Register",
+			"come_build_the_future_with_us": "Come Build The Future With Us",
+			"banner_description": "Lorem Ipsum is simply dummy typesetting.",
+			"find_jobs": "Find Jobs",
+			"about_department_of_health": "About Department of Health",
+			"department_of_health_abu_dhabi": "Department of Health Abu Dhabi is the regulative body of the Healthcare Sector in the Emirate of Abu Dhabi and ensures excellence in Healthcare for the community by monitoring the health status of the population.",
+			"doh_defines_the_strategy_for_the_health": "DOH defines the strategy for the health system, monitors and analyses the health status of the population and performance of the system.",
+			"in_addition_doh_shapes_the_regulatory": "In addition DOH shapes the regulatory framework for the health system, inspects against regulations, enforce standards, and encourages adoption of world – class best practices and performance targets by all healthcare service providers in the Emirate.",
+			"doh_also_drives_programs_to_increase": "DOH also drives programs to increase awareness and adoption of healthy living standards among the residents of the Emirate of Abu Dhabi in addition to regulating scope of services, premiums and reimbursement rates of the health system in the Emirate of Abu Dhabi.",
+			"read_more": "Read More",
+			"how_do_we_hire": "How Do We Hire?",
+			"how_do_we_hire_description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s",
+			"application": "Application",
+			"initial_interview": "Initial Interview",
+			"final_interview": "Final Interview",
+			"assessment": "Assessment",
+			"decision": "Decision",
+			"offer": "Offer",
+			"life_department_of_health": "Life @ Department of Health",
+			"together_we_can_build_something_meaningful": "Together We Can Build Something Meaningful",
+			"play_video": "Play Video",
+			"employee_benefits": "Employee Benefits",
+			"employee_benefits_description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley.",
+			"social_security": "Social Security",
+			"perks_bonuses": "Perks & Bonuses",
+			"employee_allowance": "Employee Allowance",
+			"pay_raise": "Pay Raise",
+			"health_insurance": "Health Insurance",
+			"paid_vacation": "Paid Vacation",
+			"meal_breaks": "Meal Breaks",
+			"achievement_award": "Achievement Award",
+			"current_openings": "Current Openings",
+			"view_all_jobs": "View All Jobs",
+			"privacy_policy": "Privacy Policy",
+			"terms_conditions": "Terms & Conditions",
+			"copy_info": "© 2021 Department of Health Abu Dhabi. All rights reserved."
+		}
 	},
 	"technical_settings": {
 		"add_national_id": "أضف الرقم الوطني",
@@ -1855,7 +1937,8 @@
 		"job_post": "الوظيفة",
 		"sign_up": "الاشتراك",
 		"submitted_successfully": "تم الإرسال بنجاح",
-		"scripts": "نصوص"
+		"scripts": "نصوص",
+		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

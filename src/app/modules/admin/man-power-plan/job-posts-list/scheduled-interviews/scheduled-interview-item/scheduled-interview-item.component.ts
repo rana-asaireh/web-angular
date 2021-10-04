@@ -45,7 +45,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	constructor(
 		private datePipe: DatePipe,
-		private translate: TranslateService,
+		public translate: TranslateService,
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,

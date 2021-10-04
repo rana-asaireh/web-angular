@@ -47,7 +47,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 
 	constructor(
 		private jobsService: JobsService,
-		private translate: TranslateService,
+		public translate: TranslateService,
 		private toastService: ToastService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private modalService: NgbModal,

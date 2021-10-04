@@ -3,6 +3,9 @@ input[readonly] {
 	background-color: #fff;
 	height: 40px;
 }
+.calendar {
+	border: 1px solid #ccc;
+}
 
 ::ng-deep {
 	.dropdown-menu {

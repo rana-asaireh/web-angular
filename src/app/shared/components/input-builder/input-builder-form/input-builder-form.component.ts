@@ -19,20 +19,20 @@ import { TranslateService } from '@ngx-translate/core';
 export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
+	@Input() availableInputTypes = {
+		text_box: true,
+		single_option: true,
+		multiple_options: true,
+		dropdown_values: true,
+		dropdown_list: true,
+	};
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
 		value: 'free_text',
-		options: [
-			{ id: 1, key: INPUT_BUILDER_TYPES.FREE_TEXT.key, value: INPUT_BUILDER_TYPES.FREE_TEXT.value },
-			{ id: 2, key: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key, value: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.value },
-			{ id: 3, key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key, value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value },
-			{ id: 4, key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key, value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value },
-			{ id: 3, key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key, value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value },
-			{ id: 4, key: INPUT_BUILDER_TYPES.VISA_DROPDOWN.key, value: INPUT_BUILDER_TYPES.VISA_DROPDOWN.value },
-		],
+		options: [],
 		validation: {
 			required: true,
 		},
@@ -215,6 +215,44 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	initializeForm(): void {
+		if (this.inputTypes && this.inputTypes.options) {
+			if (this.availableInputTypes.text_box) {
+				this.inputTypes.options.push({
+					id: 1,
+					key: INPUT_BUILDER_TYPES.FREE_TEXT.key,
+					value: INPUT_BUILDER_TYPES.FREE_TEXT.value,
+				});
+			}
+			if (this.availableInputTypes.multiple_options) {
+				this.inputTypes.options.push({
+					id: 2,
+					key: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key,
+					value: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.value,
+				});
+			}
+			if (this.availableInputTypes.single_option) {
+				this.inputTypes.options.push({
+					id: 3,
+					key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key,
+					value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value,
+				});
+			}
+			if (this.availableInputTypes.dropdown_values) {
+				this.inputTypes.options.push({
+					id: 4,
+					key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key,
+					value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value,
+				});
+			}
+			if (this.availableInputTypes.dropdown_list) {
+				this.inputTypes.options.push({
+					id: 3,
+					key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key,
+					value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value,
+				});
+			}
+		}
+
 		// in update case init the values
 		if (this.inputData) {
 			this.isRequired.value = this.inputData?.validations?.exists;

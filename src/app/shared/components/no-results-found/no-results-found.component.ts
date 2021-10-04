@@ -8,6 +8,7 @@ import { Component, Input, OnInit } from '@angular/core';
 export class NoResultsFoundComponent implements OnInit {
 	@Input() noResultsFound = false;
 	@Input() label = 'others.no_results_found';
+	@Input() wraperClasses = '';
 	@Input() labelClasses = '';
 	@Input() icon = {
 		size: 'fs-40',

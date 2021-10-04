@@ -11,7 +11,7 @@
 	</div>
 	<div class="mt-4 row" *ngIf="layoutList && layoutList.docs.length">
 		<hyr-list-card
-			class="col-md-6 col-lg-4"
+			class="col-md-6 col-lg-4 my-1"
 			*ngFor="let layout of layoutList.docs"
 			[label]="layout.name"
 			[isActive]="layout.active"

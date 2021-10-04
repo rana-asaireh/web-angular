@@ -177,24 +177,9 @@ export class AgenciesListComponent implements OnInit {
 		this.addAgencyModalReference.componentInstance.websiteSettings = this.websiteSettings;
 
 		this.addAgencyModalReference.result.then(
-			(value: any) => {
-				if (value.action === 'create') {
-					this.agencyService.addNewAgency(value.value).subscribe(() => {
-						this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.getAgenciesList();
-					});
-				} else if ($event) {
-					this.agencyService.updateAgency(value.value, $event._id).subscribe(() => {
-						this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.getAgenciesList();
-					});
-				}
+			() => {
+				// reload agencies after create/update
+				this.getAgenciesList();
 			},
 			() => {},
 		);
@@ -288,7 +273,7 @@ export class AgenciesListComponent implements OnInit {
 
 	changePage(page: any): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAgenciesList(page);
+		this.getAgenciesList(page, this.params);
 	}
 
 	reset(): void {

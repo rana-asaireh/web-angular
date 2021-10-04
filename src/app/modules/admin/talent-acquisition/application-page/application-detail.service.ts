@@ -54,6 +54,22 @@ export class ApplicationDetailService {
 	}
 
 	/**
+	 * preview document-based offer letter
+	 * @return Observable
+	 */
+	previewOfferLetterDocument(applicationId: string, offerData: any): Observable<any> {
+		return this.http
+			.get(apiPaths.admin.talentAcquisition.previewJobOfferDocument.replace('{id}', applicationId), {
+				params: offerData,
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
 	 * generate new offer letter
 	 * @return Observable
 	 */

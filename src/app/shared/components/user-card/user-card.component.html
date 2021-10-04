@@ -1,11 +1,6 @@
-<div class="d-flex align-items-center">
+<div class="d-flex align-items-center" (mouseleave)="isMenuActive = false" (mouseenter)="isMenuActive = true">
 	<div class="d-flex flex-column position-relative">
-		<ul
-			class="list-container list-unstyled m-0"
-			*ngIf="user"
-			(mouseleave)="isMenuActive = false"
-			(mouseenter)="isMenuActive = true"
-		>
+		<ul class="list-container list-unstyled m-0" *ngIf="user">
 			<li class="w-100">
 				<a class="menu">
 					<div class="d-flex justify-content-end menu-title align-items-center">
@@ -25,16 +20,27 @@
 							/>
 							<span
 								*ngIf="!userLogo || userLogoLoadingError"
-								class="rounded-circle text-primary fs-26 opacity-4"
-								[ngClass]="DEFAULT_USER_LOGO_CLASS"
-							></span>
+								class="rounded-circle text-primary fs-26 opacity-4 material-icons"
+							>
+								person_outline
+							</span>
 						</div>
 						<span class="material-icons fs-22 mx-2"> arrow_drop_down </span>
 					</div>
 					<ul
-						class="position-absolute w-100"
+						class="position-absolute w-100 z-index-2"
 						[ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white py-1 px-3' : 'd-none'"
 					>
+						<li
+							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
+							*ngIf="
+								currentUserService.getUserType() !== userTypes.JOB_SEEKER && location.pathname === '/'
+							"
+							[routerLink]="currentUserService.getUserDefaultPage()"
+						>
+							<span class="material-icons fs-19"> account_balance </span>
+							<span class="fs-14 px-2">{{ 'others.to_the_system' | translate }}</span>
+						</li>
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="

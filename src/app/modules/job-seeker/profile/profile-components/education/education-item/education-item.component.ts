@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { EducationInformation } from '@shared/models/profile.model';
 
 @Component({
@@ -9,7 +10,7 @@ import { EducationInformation } from '@shared/models/profile.model';
 export class EducationItemComponent implements OnInit {
 	@Input() field: EducationInformation | undefined;
 
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {}
 }

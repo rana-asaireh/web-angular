@@ -21,7 +21,6 @@ export class UsersListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
-	currentLocale = 'en';
 	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
 	canCreate = false;
@@ -48,10 +47,6 @@ export class UsersListComponent implements OnInit {
 		if (routerStatus && routerAction) {
 			this.alertMessage = `settings.admin.users.create.${routerAction}`;
 		}
-
-		this.currentUserService.currentLanguage$.subscribe(language => {
-			this.currentLocale = language;
-		});
 
 		this.loading = true;
 		this.usersService.getUsersList({ page: 1 }).subscribe(

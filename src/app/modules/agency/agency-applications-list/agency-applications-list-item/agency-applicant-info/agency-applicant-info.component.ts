@@ -3,6 +3,7 @@ import { Applicant } from '@shared/models/applicant';
 import { DomSanitizer } from '@angular/platform-browser';
 import { FilesService } from '@shared/services/files.service';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-agency-applicant-info',
@@ -11,10 +12,15 @@ import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 })
 export class AgencyApplicantInfoComponent implements OnInit {
 	@Input() applicant!: Applicant;
+	@Input() currentStageName = '';
 	profileImage: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
-	constructor(private sanitizer: DomSanitizer, private filesService: FilesService) {}
+	constructor(
+		private sanitizer: DomSanitizer,
+		private filesService: FilesService,
+		public translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.getProfileImage();

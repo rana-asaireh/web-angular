@@ -101,7 +101,7 @@
 			<div class="d-flex justify-content-end mt-2 px-4">
 				<hyr-logo></hyr-logo>
 			</div>
-			<h4 class="text-center my-5 mx-2 fs-20">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
+			<h4 class="text-center my-5 mx-2 fs-18">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
 			<div class="mb-3 mx-4 height-md d-flex flex-column h-100">
 				<div *ngIf="!currentOfferLetter?.is_document">
 					<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>

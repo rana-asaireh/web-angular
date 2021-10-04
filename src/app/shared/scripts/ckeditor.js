@@ -6,24 +6,40 @@
 	const e = (t['en'] = t['en'] || {});
 	e.dictionary = Object.assign(e.dictionary || {}, {
 		'%0 of %1': '%0 of %1',
+		'Align cell text to the bottom': 'Align cell text to the bottom',
+		'Align cell text to the center': 'Align cell text to the center',
+		'Align cell text to the left': 'Align cell text to the left',
+		'Align cell text to the middle': 'Align cell text to the middle',
+		'Align cell text to the right': 'Align cell text to the right',
+		'Align cell text to the top': 'Align cell text to the top',
 		'Align center': 'Align center',
 		'Align left': 'Align left',
 		'Align right': 'Align right',
+		'Align table to the left': 'Align table to the left',
+		'Align table to the right': 'Align table to the right',
+		Alignment: 'Alignment',
 		Aquamarine: 'Aquamarine',
+		Background: 'Background',
 		Big: 'Big',
 		Black: 'Black',
 		Blue: 'Blue',
 		Bold: 'Bold',
+		Border: 'Border',
 		'Break text': 'Break text',
 		'Bulleted List': 'Bulleted List',
 		'Bulleted list styles toolbar': 'Bulleted list styles toolbar',
 		Cancel: 'Cancel',
+		'Cell properties': 'Cell properties',
+		'Center table': 'Center table',
 		'Centered image': 'Centered image',
 		'Change image text alternative': 'Change image text alternative',
 		'Choose heading': 'Choose heading',
 		'Choose language': 'Choose language',
 		Circle: 'Circle',
+		Color: 'Color',
+		'Color picker': 'Color picker',
 		Column: 'Column',
+		Dashed: 'Dashed',
 		Decimal: 'Decimal',
 		'Decimal with leading zero': 'Decimal with leading zero',
 		'Decrease indent': 'Decrease indent',
@@ -31,18 +47,22 @@
 		'Delete column': 'Delete column',
 		'Delete row': 'Delete row',
 		'Dim grey': 'Dim grey',
+		Dimensions: 'Dimensions',
 		Disc: 'Disc',
 		'Document colors': 'Document colors',
-		Downloadable: 'Downloadable',
+		Dotted: 'Dotted',
+		Double: 'Double',
 		'Dropdown toolbar': 'Dropdown toolbar',
 		'Edit block': 'Edit block',
-		'Edit link': 'Edit link',
 		'Editor toolbar': 'Editor toolbar',
+		'Enter image caption': 'Enter image caption',
+		'Enter table caption': 'Enter table caption',
 		'Font Color': 'Font Color',
 		'Font Size': 'Font Size',
 		'Full size image': 'Full size image',
 		Green: 'Green',
 		Grey: 'Grey',
+		Groove: 'Groove',
 		'Header column': 'Header column',
 		'Header row': 'Header row',
 		Heading: 'Heading',
@@ -52,6 +72,8 @@
 		'Heading 4': 'Heading 4',
 		'Heading 5': 'Heading 5',
 		'Heading 6': 'Heading 6',
+		Height: 'Height',
+		'Horizontal text alignment toolbar': 'Horizontal text alignment toolbar',
 		Huge: 'Huge',
 		'Image resize list': 'Image resize list',
 		'Image toolbar': 'Image toolbar',
@@ -60,35 +82,41 @@
 		'Increase indent': 'Increase indent',
 		'Insert column left': 'Insert column left',
 		'Insert column right': 'Insert column right',
+		'Insert image': 'Insert image',
+		'Insert media': 'Insert media',
 		'Insert paragraph after block': 'Insert paragraph after block',
 		'Insert paragraph before block': 'Insert paragraph before block',
 		'Insert row above': 'Insert row above',
 		'Insert row below': 'Insert row below',
 		'Insert table': 'Insert table',
+		Inset: 'Inset',
 		Italic: 'Italic',
 		Justify: 'Justify',
+		'Justify cell text': 'Justify cell text',
 		Language: 'Language',
 		'Left aligned image': 'Left aligned image',
 		'Light blue': 'Light blue',
 		'Light green': 'Light green',
 		'Light grey': 'Light grey',
-		Link: 'Link',
-		'Link URL': 'Link URL',
 		'Lower-latin': 'Lower-latin',
 		'Lower–roman': 'Lower–roman',
+		'Media URL': 'Media URL',
+		'media widget': 'media widget',
 		'Merge cell down': 'Merge cell down',
 		'Merge cell left': 'Merge cell left',
 		'Merge cell right': 'Merge cell right',
 		'Merge cell up': 'Merge cell up',
 		'Merge cells': 'Merge cells',
 		Next: 'Next',
+		None: 'None',
 		'Numbered List': 'Numbered List',
 		'Numbered list styles toolbar': 'Numbered list styles toolbar',
-		'Open in a new tab': 'Open in a new tab',
-		'Open link in new tab': 'Open link in new tab',
 		Orange: 'Orange',
 		Original: 'Original',
+		Outset: 'Outset',
+		Padding: 'Padding',
 		Paragraph: 'Paragraph',
+		'Paste the media URL in the input.': 'Paste the media URL in the input.',
 		Previous: 'Previous',
 		Purple: 'Purple',
 		Red: 'Red',
@@ -98,8 +126,10 @@
 		'Resize image': 'Resize image',
 		'Resize image to %0': 'Resize image to %0',
 		'Resize image to the original size': 'Resize image to the original size',
+		'Restore default': 'Restore default',
 		'Rich Text Editor': 'Rich Text Editor',
 		'Rich Text Editor, %0': 'Rich Text Editor, %0',
+		Ridge: 'Ridge',
 		'Right aligned image': 'Right aligned image',
 		Row: 'Row',
 		Save: 'Save',
@@ -109,15 +139,28 @@
 		'Show more items': 'Show more items',
 		'Side image': 'Side image',
 		Small: 'Small',
+		Solid: 'Solid',
 		'Split cell horizontally': 'Split cell horizontally',
 		'Split cell vertically': 'Split cell vertically',
 		Square: 'Square',
+		Style: 'Style',
+		'Table alignment toolbar': 'Table alignment toolbar',
+		'Table cell text alignment': 'Table cell text alignment',
+		'Table properties': 'Table properties',
 		'Table toolbar': 'Table toolbar',
 		'Text alignment': 'Text alignment',
 		'Text alignment toolbar': 'Text alignment toolbar',
 		'Text alternative': 'Text alternative',
-		'This link has no URL': 'This link has no URL',
+		'The color is invalid. Try "#FF0000" or "rgb(255,0,0)" or "red".':
+			'The color is invalid. Try "#FF0000" or "rgb(255,0,0)" or "red".',
+		'The URL must not be empty.': 'The URL must not be empty.',
+		'The value is invalid. Try "10px" or "2em" or simply "2".':
+			'The value is invalid. Try "10px" or "2em" or simply "2".',
+		'This media URL is not supported.': 'This media URL is not supported.',
 		Tiny: 'Tiny',
+		'Tip: Paste the URL into the content to embed faster.': 'Tip: Paste the URL into the content to embed faster.',
+		'Toggle caption off': 'Toggle caption off',
+		'Toggle caption on': 'Toggle caption on',
 		'Toggle the circle list style': 'Toggle the circle list style',
 		'Toggle the decimal list style': 'Toggle the decimal list style',
 		'Toggle the decimal with leading zero list style': 'Toggle the decimal with leading zero list style',
@@ -128,13 +171,15 @@
 		'Toggle the upper–latin list style': 'Toggle the upper–latin list style',
 		'Toggle the upper–roman list style': 'Toggle the upper–roman list style',
 		Turquoise: 'Turquoise',
-		Underline: 'Underline',
 		Undo: 'Undo',
-		Unlink: 'Unlink',
+		'Upload failed': 'Upload failed',
+		'Upload in progress': 'Upload in progress',
 		'Upper-latin': 'Upper-latin',
 		'Upper-roman': 'Upper-roman',
+		'Vertical text alignment toolbar': 'Vertical text alignment toolbar',
 		White: 'White',
 		'Widget toolbar': 'Widget toolbar',
+		Width: 'Width',
 		'Wrap text': 'Wrap text',
 		Yellow: 'Yellow',
 	});
@@ -203,7 +248,7 @@
 			return Object.prototype.hasOwnProperty.call(t, e);
 		};
 		n.p = '';
-		return n((n.s = 59));
+		return n((n.s = 70));
 	})([
 		function (t, e, n) {
 			'use strict';
@@ -387,15 +432,15 @@
 					t.appendChild(document.createTextNode(o));
 				}
 			}
-			var f = null;
-			var g = 0;
+			var g = null;
+			var f = 0;
 			function m(t, e) {
 				var n;
 				var o;
 				var i;
 				if (e.singleton) {
-					var r = g++;
-					n = f || (f = c(e));
+					var r = f++;
+					n = g || (g = c(e));
 					o = u.bind(null, n, r, false);
 					i = u.bind(null, n, r, true);
 				} else {
@@ -437,10 +482,10 @@
 					var d = a(o, e);
 					for (var u = 0; u < n.length; u++) {
 						var h = n[u];
-						var f = s(h);
-						if (r[f].references === 0) {
-							r[f].updater();
-							r.splice(f, 1);
+						var g = s(h);
+						if (r[g].references === 0) {
+							r[g].updater();
+							r.splice(g, 1);
 						}
 					}
 					n = d;
@@ -574,7 +619,7 @@
 			'use strict';
 			(function (t) {
 				var o = n(5);
-				var i = n(58);
+				var i = n(69);
 				var r = typeof exports == 'object' && exports && !exports.nodeType && exports;
 				var s = r && typeof t == 'object' && t && !t.nodeType && t;
 				var a = s && s.exports === r;
@@ -608,7 +653,7 @@
 			'use strict';
 			(function (t) {
 				var e = n(0);
-				const o = '29.1.0';
+				const o = '29.2.0';
 				var i = o;
 				const r = typeof window === 'object' ? window : t;
 				if (r.CKEDITOR_VERSION) {
@@ -616,14 +661,14 @@
 				} else {
 					r.CKEDITOR_VERSION = o;
 				}
-			}.call(this, n(57)));
+			}.call(this, n(68)));
 		},
 		function (t, e, n) {
 			'use strict';
 			(function (t) {
 				var n = typeof t == 'object' && t && t.Object === Object && t;
 				e['a'] = n;
-			}.call(this, n(57)));
+			}.call(this, n(68)));
 		},
 		function (t, e, n) {
 			'use strict';
@@ -1208,7 +1253,7 @@
 			var a = s()(i.a);
 			a.push([
 				t.i,
-				'.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper{display:flex;position:relative}.ck.ck-labeled-field-view .ck.ck-label{display:block;position:absolute}:root{--ck-labeled-field-view-transition:.1s cubic-bezier(0,0,0.24,0.95);--ck-labeled-field-empty-unfocused-max-width:100% - 2 * var(--ck-spacing-medium);--ck-color-labeled-field-label-background:var(--ck-color-base-background)}.ck.ck-labeled-field-view{border-radius:0}.ck-rounded-corners .ck.ck-labeled-field-view,.ck.ck-labeled-field-view.ck-rounded-corners{border-radius:var(--ck-border-radius)}.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper{width:100%}.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{top:0}[dir=ltr] .ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{left:0}[dir=rtl] .ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{right:0}.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{pointer-events:none;transform-origin:0 0;transform:translate(var(--ck-spacing-medium),-6px) scale(.75);background:var(--ck-color-labeled-field-label-background);padding:0 calc(var(--ck-font-size-tiny)*0.5);line-height:normal;font-weight:400;text-overflow:ellipsis;overflow:hidden;max-width:100%;transition:transform var(--ck-labeled-field-view-transition),padding var(--ck-labeled-field-view-transition),background var(--ck-labeled-field-view-transition)}.ck.ck-labeled-field-view.ck-error .ck-input:not([readonly])+.ck.ck-label,.ck.ck-labeled-field-view.ck-error>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{color:var(--ck-color-base-error)}.ck.ck-labeled-field-view .ck-labeled-field-view__status{font-size:var(--ck-font-size-small);margin-top:var(--ck-spacing-small);white-space:normal}.ck.ck-labeled-field-view .ck-labeled-field-view__status.ck-labeled-field-view__status_error{color:var(--ck-color-base-error)}.ck.ck-labeled-field-view.ck-disabled>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label,.ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused)>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{color:var(--ck-color-input-disabled-text)}[dir=ltr] .ck.ck-labeled-field-view.ck-disabled>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label,[dir=ltr] .ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder)>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{transform:translate(var(--ck-spacing-medium),calc(var(--ck-font-size-base)*0.6)) scale(1)}[dir=rtl] .ck.ck-labeled-field-view.ck-disabled>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label,[dir=rtl] .ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder)>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{transform:translate(calc(var(--ck-spacing-medium)*-1),calc(var(--ck-font-size-base)*0.6)) scale(1)}.ck.ck-labeled-field-view.ck-disabled>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label,.ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder)>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{max-width:calc(var(--ck-labeled-field-empty-unfocused-max-width));background:transparent;padding:0}.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck-dropdown>.ck.ck-button{background:transparent}.ck.ck-labeled-field-view.ck-labeled-field-view_empty>.ck.ck-labeled-field-view__input-wrapper>.ck-dropdown>.ck-button>.ck-button__label{opacity:0}.ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder)>.ck.ck-labeled-field-view__input-wrapper>.ck-dropdown+.ck-label{max-width:calc(var(--ck-labeled-field-empty-unfocused-max-width) - var(--ck-dropdown-arrow-size) - var(--ck-spacing-standard))}',
+				'.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper{display:flex;position:relative}.ck.ck-labeled-field-view .ck.ck-label{display:block;position:absolute}:root{--ck-labeled-field-view-transition:.1s cubic-bezier(0,0,0.24,0.95);--ck-labeled-field-empty-unfocused-max-width:100% - 2 * var(--ck-spacing-medium);--ck-color-labeled-field-label-background:var(--ck-color-base-background)}.ck.ck-labeled-field-view{border-radius:0}.ck-rounded-corners .ck.ck-labeled-field-view,.ck.ck-labeled-field-view.ck-rounded-corners{border-radius:var(--ck-border-radius)}.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper{width:100%}.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{top:0}[dir=ltr] .ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{left:0}[dir=rtl] .ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{right:0}.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{pointer-events:none;transform-origin:0 0;transform:translate(var(--ck-spacing-medium),-6px) scale(.75);background:var(--ck-color-labeled-field-label-background);padding:0 calc(var(--ck-font-size-tiny)*0.5);line-height:normal;font-weight:400;text-overflow:ellipsis;overflow:hidden;max-width:100%;transition:transform var(--ck-labeled-field-view-transition),padding var(--ck-labeled-field-view-transition),background var(--ck-labeled-field-view-transition)}.ck.ck-labeled-field-view.ck-error .ck-input:not([readonly])+.ck.ck-label,.ck.ck-labeled-field-view.ck-error>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{color:var(--ck-color-base-error)}.ck.ck-labeled-field-view .ck-labeled-field-view__status{font-size:var(--ck-font-size-small);margin-top:var(--ck-spacing-small);white-space:normal}.ck.ck-labeled-field-view .ck-labeled-field-view__status.ck-labeled-field-view__status_error{color:var(--ck-color-base-error)}.ck.ck-labeled-field-view.ck-disabled>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label,.ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused)>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{color:var(--ck-color-input-disabled-text)}[dir=ltr] .ck.ck-labeled-field-view.ck-disabled.ck-labeled-field-view_empty>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label,[dir=ltr] .ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder)>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{transform:translate(var(--ck-spacing-medium),calc(var(--ck-font-size-base)*0.6)) scale(1)}[dir=rtl] .ck.ck-labeled-field-view.ck-disabled.ck-labeled-field-view_empty>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label,[dir=rtl] .ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder)>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{transform:translate(calc(var(--ck-spacing-medium)*-1),calc(var(--ck-font-size-base)*0.6)) scale(1)}.ck.ck-labeled-field-view.ck-disabled.ck-labeled-field-view_empty>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label,.ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder)>.ck.ck-labeled-field-view__input-wrapper>.ck.ck-label{max-width:calc(var(--ck-labeled-field-empty-unfocused-max-width));background:transparent;padding:0}.ck.ck-labeled-field-view>.ck.ck-labeled-field-view__input-wrapper>.ck-dropdown>.ck.ck-button{background:transparent}.ck.ck-labeled-field-view.ck-labeled-field-view_empty>.ck.ck-labeled-field-view__input-wrapper>.ck-dropdown>.ck-button>.ck-button__label{opacity:0}.ck.ck-labeled-field-view.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder)>.ck.ck-labeled-field-view__input-wrapper>.ck-dropdown+.ck-label{max-width:calc(var(--ck-labeled-field-empty-unfocused-max-width) - var(--ck-dropdown-arrow-size) - var(--ck-spacing-standard))}',
 				'',
 				{
 					version: 3,
@@ -1219,10 +1264,10 @@
 					],
 					names: [],
 					mappings:
-						'AAMC,mEACC,YAAa,CACb,iBACD,CAEA,uCACC,aAAc,CACd,iBACD,CCND,MACC,kEAAsE,CACtE,gFAAiF,CACjF,yEACD,CAEA,0BCHC,eD4GD,CAzGA,2FCCE,qCDwGF,CAtGC,mEACC,UAmCD,CAjCC,gFACC,KA+BD,CAhCA,0FAIE,MA4BF,CAhCA,0FAQE,OAwBF,CAhCA,gFAWC,mBAAoB,CACpB,oBAAqB,CAGrB,6DAA+D,CAE/D,yDAA0D,CAC1D,4CAA8C,CAC9C,kBAAoB,CACpB,eAAmB,CAGnB,sBAAuB,CACvB,eAAgB,CAEhB,cAAe,CAEf,+JAID,CAQA,mKACC,gCACD,CAGD,yDACC,mCAAoC,CACpC,kCAAmC,CAInC,kBAKD,CAHC,6FACC,gCACD,CAID,4OAEC,yCACD,CAIA,wSAGE,yFAYF,CAfA,wSAOE,kGAQF,CAfA,oRAWC,iEAAkE,CAElE,sBAAuB,CACvB,SACD,CAKA,8FACC,sBACD,CAGA,yIACC,SACD,CAGA,kMACC,8HACD',
+						'AAMC,mEACC,YAAa,CACb,iBACD,CAEA,uCACC,aAAc,CACd,iBACD,CCND,MACC,kEAAsE,CACtE,gFAAiF,CACjF,yEACD,CAEA,0BCHC,eD4GD,CAzGA,2FCCE,qCDwGF,CAtGC,mEACC,UAmCD,CAjCC,gFACC,KA+BD,CAhCA,0FAIE,MA4BF,CAhCA,0FAQE,OAwBF,CAhCA,gFAWC,mBAAoB,CACpB,oBAAqB,CAGrB,6DAA+D,CAE/D,yDAA0D,CAC1D,4CAA8C,CAC9C,kBAAoB,CACpB,eAAmB,CAGnB,sBAAuB,CACvB,eAAgB,CAEhB,cAAe,CAEf,+JAID,CAQA,mKACC,gCACD,CAGD,yDACC,mCAAoC,CACpC,kCAAmC,CAInC,kBAKD,CAHC,6FACC,gCACD,CAID,4OAEC,yCACD,CAIA,oUAGE,yFAYF,CAfA,oUAOE,kGAQF,CAfA,gTAWC,iEAAkE,CAElE,sBAAuB,CACvB,SACD,CAKA,8FACC,sBACD,CAGA,yIACC,SACD,CAGA,kMACC,8HACD',
 					sourcesContent: [
 						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-labeled-field-view {\n\t& > .ck.ck-labeled-field-view__input-wrapper {\n\t\tdisplay: flex;\n\t\tposition: relative;\n\t}\n\n\t& .ck.ck-label {\n\t\tdisplay: block;\n\t\tposition: absolute;\n\t}\n}\n',
-						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_dir.css";\n@import "../../../mixins/_rounded.css";\n\n:root {\n\t--ck-labeled-field-view-transition: .1s cubic-bezier(0, 0, 0.24, 0.95);\n\t--ck-labeled-field-empty-unfocused-max-width: 100% - 2 * var(--ck-spacing-medium);\n\t--ck-color-labeled-field-label-background: var(--ck-color-base-background);\n}\n\n.ck.ck-labeled-field-view {\n\t@mixin ck-rounded-corners;\n\n\t& > .ck.ck-labeled-field-view__input-wrapper {\n\t\twidth: 100%;\n\n\t\t& > .ck.ck-label {\n\t\t\ttop: 0px;\n\n\t\t\t@mixin ck-dir ltr {\n\t\t\t\tleft: 0px;\n\t\t\t}\n\n\t\t\t@mixin ck-dir rtl {\n\t\t\t\tright: 0px;\n\t\t\t}\n\n\t\t\tpointer-events: none;\n\t\t\ttransform-origin: 0 0;\n\n\t\t\t/* By default, display the label scaled down above the field. */\n\t\t\ttransform: translate(var(--ck-spacing-medium), -6px) scale(.75);\n\n\t\t\tbackground: var(--ck-color-labeled-field-label-background);\n\t\t\tpadding: 0 calc(.5 * var(--ck-font-size-tiny));\n\t\t\tline-height: initial;\n\t\t\tfont-weight: normal;\n\n\t\t\t/* Prevent overflow when the label is longer than the input */\n\t\t\ttext-overflow: ellipsis;\n\t\t\toverflow: hidden;\n\n\t\t\tmax-width: 100%;\n\n\t\t\ttransition:\n\t\t\t\ttransform var(--ck-labeled-field-view-transition),\n\t\t\t\tpadding var(--ck-labeled-field-view-transition),\n\t\t\t\tbackground var(--ck-labeled-field-view-transition);\n\t\t}\n\t}\n\n\t&.ck-error {\n\t\t& > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label {\n\t\t\tcolor: var(--ck-color-base-error);\n\t\t}\n\n\t\t& .ck-input:not([readonly]) + .ck.ck-label {\n\t\t\tcolor: var(--ck-color-base-error);\n\t\t}\n\t}\n\n\t& .ck-labeled-field-view__status {\n\t\tfont-size: var(--ck-font-size-small);\n\t\tmargin-top: var(--ck-spacing-small);\n\n\t\t/* Let the info wrap to the next line to avoid stretching the layout horizontally.\n\t\tThe status could be very long. */\n\t\twhite-space: normal;\n\n\t\t&.ck-labeled-field-view__status_error {\n\t\t\tcolor: var(--ck-color-base-error);\n\t\t}\n\t}\n\n\t/* Disabled fields and fields that have no focus should fade out. */\n\t&.ck-disabled > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label,\n\t&.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused) > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label {\n\t\tcolor: var(--ck-color-input-disabled-text);\n\t}\n\n\t/* Fields that are disabled or not focused and without a placeholder should have full-sized labels. */\n\t/* stylelint-disable-next-line no-descending-specificity */\n\t&.ck-disabled > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label,\n\t&.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder) > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label {\n\t\t@mixin ck-dir ltr {\n\t\t\ttransform: translate(var(--ck-spacing-medium), calc(0.6 * var(--ck-font-size-base))) scale(1);\n\t\t}\n\n\t\t@mixin ck-dir rtl {\n\t\t\ttransform: translate(calc(-1 * var(--ck-spacing-medium)), calc(0.6 * var(--ck-font-size-base))) scale(1);\n\t\t}\n\n\t\t/* Compensate for the default translate position. */\n\t\tmax-width: calc(var(--ck-labeled-field-empty-unfocused-max-width));\n\n\t\tbackground: transparent;\n\t\tpadding: 0;\n\t}\n\n\t/*------ DropdownView integration ----------------------------------------------------------------------------------- */\n\n\t/* Make sure dropdown\' background color in any of dropdown\'s state does not collide with labeled field. */\n\t& > .ck.ck-labeled-field-view__input-wrapper > .ck-dropdown > .ck.ck-button {\n\t\tbackground: transparent;\n\t}\n\n\t/* When the dropdown is "empty", the labeled field label replaces its label. */\n\t&.ck-labeled-field-view_empty > .ck.ck-labeled-field-view__input-wrapper > .ck-dropdown > .ck-button > .ck-button__label {\n\t\topacity: 0;\n\t}\n\n\t/* Make sure the label of the empty, unfocused input does not cover the dropdown arrow. */\n\t&.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder) > .ck.ck-labeled-field-view__input-wrapper > .ck-dropdown + .ck-label {\n\t\tmax-width: calc(var(--ck-labeled-field-empty-unfocused-max-width) - var(--ck-dropdown-arrow-size) - var(--ck-spacing-standard));\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_dir.css";\n@import "../../../mixins/_rounded.css";\n\n:root {\n\t--ck-labeled-field-view-transition: .1s cubic-bezier(0, 0, 0.24, 0.95);\n\t--ck-labeled-field-empty-unfocused-max-width: 100% - 2 * var(--ck-spacing-medium);\n\t--ck-color-labeled-field-label-background: var(--ck-color-base-background);\n}\n\n.ck.ck-labeled-field-view {\n\t@mixin ck-rounded-corners;\n\n\t& > .ck.ck-labeled-field-view__input-wrapper {\n\t\twidth: 100%;\n\n\t\t& > .ck.ck-label {\n\t\t\ttop: 0px;\n\n\t\t\t@mixin ck-dir ltr {\n\t\t\t\tleft: 0px;\n\t\t\t}\n\n\t\t\t@mixin ck-dir rtl {\n\t\t\t\tright: 0px;\n\t\t\t}\n\n\t\t\tpointer-events: none;\n\t\t\ttransform-origin: 0 0;\n\n\t\t\t/* By default, display the label scaled down above the field. */\n\t\t\ttransform: translate(var(--ck-spacing-medium), -6px) scale(.75);\n\n\t\t\tbackground: var(--ck-color-labeled-field-label-background);\n\t\t\tpadding: 0 calc(.5 * var(--ck-font-size-tiny));\n\t\t\tline-height: initial;\n\t\t\tfont-weight: normal;\n\n\t\t\t/* Prevent overflow when the label is longer than the input */\n\t\t\ttext-overflow: ellipsis;\n\t\t\toverflow: hidden;\n\n\t\t\tmax-width: 100%;\n\n\t\t\ttransition:\n\t\t\t\ttransform var(--ck-labeled-field-view-transition),\n\t\t\t\tpadding var(--ck-labeled-field-view-transition),\n\t\t\t\tbackground var(--ck-labeled-field-view-transition);\n\t\t}\n\t}\n\n\t&.ck-error {\n\t\t& > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label {\n\t\t\tcolor: var(--ck-color-base-error);\n\t\t}\n\n\t\t& .ck-input:not([readonly]) + .ck.ck-label {\n\t\t\tcolor: var(--ck-color-base-error);\n\t\t}\n\t}\n\n\t& .ck-labeled-field-view__status {\n\t\tfont-size: var(--ck-font-size-small);\n\t\tmargin-top: var(--ck-spacing-small);\n\n\t\t/* Let the info wrap to the next line to avoid stretching the layout horizontally.\n\t\tThe status could be very long. */\n\t\twhite-space: normal;\n\n\t\t&.ck-labeled-field-view__status_error {\n\t\t\tcolor: var(--ck-color-base-error);\n\t\t}\n\t}\n\n\t/* Disabled fields and fields that have no focus should fade out. */\n\t&.ck-disabled > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label,\n\t&.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused) > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label {\n\t\tcolor: var(--ck-color-input-disabled-text);\n\t}\n\n\t/* Fields that are disabled or not focused and without a placeholder should have full-sized labels. */\n\t/* stylelint-disable-next-line no-descending-specificity */\n\t&.ck-disabled.ck-labeled-field-view_empty > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label,\n\t&.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder) > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label {\n\t\t@mixin ck-dir ltr {\n\t\t\ttransform: translate(var(--ck-spacing-medium), calc(0.6 * var(--ck-font-size-base))) scale(1);\n\t\t}\n\n\t\t@mixin ck-dir rtl {\n\t\t\ttransform: translate(calc(-1 * var(--ck-spacing-medium)), calc(0.6 * var(--ck-font-size-base))) scale(1);\n\t\t}\n\n\t\t/* Compensate for the default translate position. */\n\t\tmax-width: calc(var(--ck-labeled-field-empty-unfocused-max-width));\n\n\t\tbackground: transparent;\n\t\tpadding: 0;\n\t}\n\n\t/*------ DropdownView integration ----------------------------------------------------------------------------------- */\n\n\t/* Make sure dropdown\' background color in any of dropdown\'s state does not collide with labeled field. */\n\t& > .ck.ck-labeled-field-view__input-wrapper > .ck-dropdown > .ck.ck-button {\n\t\tbackground: transparent;\n\t}\n\n\t/* When the dropdown is "empty", the labeled field label replaces its label. */\n\t&.ck-labeled-field-view_empty > .ck.ck-labeled-field-view__input-wrapper > .ck-dropdown > .ck-button > .ck-button__label {\n\t\topacity: 0;\n\t}\n\n\t/* Make sure the label of the empty, unfocused input does not cover the dropdown arrow. */\n\t&.ck-labeled-field-view_empty:not(.ck-labeled-field-view_focused):not(.ck-labeled-field-view_placeholder) > .ck.ck-labeled-field-view__input-wrapper > .ck-dropdown + .ck-label {\n\t\tmax-width: calc(var(--ck-labeled-field-empty-unfocused-max-width) - var(--ck-dropdown-arrow-size) - var(--ck-spacing-standard));\n\t}\n}\n',
 						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n/**\n * Implements rounded corner interface for .ck-rounded-corners class.\n *\n * @see $ck-border-radius\n */\n@define-mixin ck-rounded-corners {\n\tborder-radius: 0;\n\n\t@nest .ck-rounded-corners &,\n\t&.ck-rounded-corners {\n\t\tborder-radius: var(--ck-border-radius);\n\t\t@mixin-content;\n\t}\n}\n',
 					],
 					sourceRoot: '',
@@ -1739,6 +1784,31 @@
 			var a = s()(i.a);
 			a.push([
 				t.i,
+				':root{--ck-color-image-caption-background:#f7f7f7;--ck-color-image-caption-text:#333;--ck-color-image-caption-highligted-background:#fd0}.ck-content .image>figcaption{display:table-caption;caption-side:bottom;word-break:break-word;color:var(--ck-color-image-caption-text);background-color:var(--ck-color-image-caption-background);padding:.6em;font-size:.75em;outline-offset:-1px}.ck.ck-editor__editable .image>figcaption.image__caption_highlighted{animation:ck-image-caption-highlight .6s ease-out}@keyframes ck-image-caption-highlight{0%{background-color:var(--ck-color-image-caption-highligted-background)}to{background-color:var(--ck-color-image-caption-background)}}',
+				'',
+				{
+					version: 3,
+					sources: ['webpack://./node_modules/@ckeditor/ckeditor5-image/theme/imagecaption.css'],
+					names: [],
+					mappings:
+						'AAKA,MACC,2CAAoD,CACpD,kCAA8C,CAC9C,mDACD,CAGA,8BACC,qBAAsB,CACtB,mBAAoB,CACpB,qBAAsB,CACtB,wCAAyC,CACzC,yDAA0D,CAC1D,YAAa,CACb,eAAgB,CAChB,mBACD,CAGA,qEACC,iDACD,CAEA,sCACC,GACC,oEACD,CAEA,GACC,yDACD,CACD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n:root {\n\t--ck-color-image-caption-background: hsl(0, 0%, 97%);\n\t--ck-color-image-caption-text: hsl(0, 0%, 20%);\n\t--ck-color-image-caption-highligted-background: hsl(52deg 100% 50%);\n}\n\n/* Content styles */\n.ck-content .image > figcaption {\n\tdisplay: table-caption;\n\tcaption-side: bottom;\n\tword-break: break-word;\n\tcolor: var(--ck-color-image-caption-text);\n\tbackground-color: var(--ck-color-image-caption-background);\n\tpadding: .6em;\n\tfont-size: .75em;\n\toutline-offset: -1px;\n}\n\n/* Editing styles */\n.ck.ck-editor__editable .image > figcaption.image__caption_highlighted {\n\tanimation: ck-image-caption-highlight .6s ease-out;\n}\n\n@keyframes ck-image-caption-highlight {\n\t0% {\n\t\tbackground-color: var(--ck-color-image-caption-highligted-background);\n\t}\n\n\t100% {\n\t\tbackground-color: var(--ck-color-image-caption-background);\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
 				'.ck-content .image.image_resized{max-width:100%;display:block;box-sizing:border-box}.ck-content .image.image_resized img{width:100%}.ck-content .image.image_resized>figcaption{display:block}.ck.ck-editor__editable td .image-inline.image_resized img,.ck.ck-editor__editable th .image-inline.image_resized img{max-width:100%}[dir=ltr] .ck.ck-button.ck-button_with-text.ck-resize-image-button .ck-button__icon{margin-right:var(--ck-spacing-standard)}[dir=rtl] .ck.ck-button.ck-button_with-text.ck-resize-image-button .ck-button__icon{margin-left:var(--ck-spacing-standard)}.ck.ck-dropdown .ck-button.ck-resize-image-button .ck-button__label{width:4em}',
 				'',
 				{
@@ -1789,16 +1859,20 @@
 			var a = s()(i.a);
 			a.push([
 				t.i,
-				'.ck .ck-link_selected{background:var(--ck-color-link-selected-background)}.ck .ck-link_selected span.image-inline{outline:var(--ck-widget-outline-thickness) solid var(--ck-color-link-selected-background)}.ck .ck-fake-link-selection{background:var(--ck-color-link-fake-selection)}.ck .ck-fake-link-selection_collapsed{height:100%;border-right:1px solid var(--ck-color-base-text);margin-right:-1px;outline:1px solid hsla(0,0%,100%,.5)}',
+				'.ck.ck-editor__editable .image,.ck.ck-editor__editable .image-inline{position:relative}.ck.ck-editor__editable .image-inline .ck-progress-bar,.ck.ck-editor__editable .image .ck-progress-bar{position:absolute;top:0;left:0}.ck.ck-editor__editable .image-inline.ck-appear,.ck.ck-editor__editable .image.ck-appear{animation:fadeIn .7s}.ck.ck-editor__editable .image-inline .ck-progress-bar,.ck.ck-editor__editable .image .ck-progress-bar{height:2px;width:0;background:var(--ck-color-upload-bar-background);transition:width .1s}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}',
 				'',
 				{
 					version: 3,
-					sources: ['webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-link/link.css'],
+					sources: [
+						'webpack://./node_modules/@ckeditor/ckeditor5-image/theme/imageuploadprogress.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-image/imageuploadprogress.css',
+					],
 					names: [],
 					mappings:
-						'AAMA,sBACC,mDAMD,CAHC,wCACC,yFACD,CAOD,4BACC,8CACD,CAGA,sCACC,WAAY,CACZ,gDAAiD,CACjD,iBAAkB,CAClB,oCACD',
+						'AAMC,qEAEC,iBACD,CAGA,uGAEC,iBAAkB,CAClB,KAAM,CACN,MACD,CCRC,yFACC,oBACD,CAID,uGAEC,UAAW,CACX,OAAQ,CACR,gDAAiD,CACjD,oBACD,CAGD,kBACC,GAAO,SAAY,CACnB,GAAO,SAAY,CACpB',
 					sourcesContent: [
-						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n/* Class added to span element surrounding currently selected link. */\n.ck .ck-link_selected {\n\tbackground: var(--ck-color-link-selected-background);\n\n\t/* Give linked inline images some outline to let the user know they are also part of the link. */\n\t& span.image-inline {\n\t\toutline: var(--ck-widget-outline-thickness) solid var(--ck-color-link-selected-background);\n\t}\n}\n\n/*\n * Classes used by the "fake visual selection" displayed in the content when an input\n * in the link UI has focus (the browser does not render the native selection in this state).\n */\n.ck .ck-fake-link-selection {\n\tbackground: var(--ck-color-link-fake-selection);\n}\n\n/* A collapsed fake visual selection. */\n.ck .ck-fake-link-selection_collapsed {\n\theight: 100%;\n\tborder-right: 1px solid var(--ck-color-base-text);\n\tmargin-right: -1px;\n\toutline: solid 1px hsla(0, 0%, 100%, .5);\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-editor__editable {\n\t& .image,\n\t& .image-inline {\n\t\tposition: relative;\n\t}\n\n\t/* Upload progress bar. */\n\t& .image .ck-progress-bar,\n\t& .image-inline .ck-progress-bar {\n\t\tposition: absolute;\n\t\ttop: 0;\n\t\tleft: 0;\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-editor__editable {\n\t& .image,\n\t& .image-inline {\n\t\t/* Showing animation. */\n\t\t&.ck-appear {\n\t\t\tanimation: fadeIn 700ms;\n\t\t}\n\t}\n\n\t/* Upload progress bar. */\n\t& .image .ck-progress-bar,\n\t& .image-inline .ck-progress-bar {\n\t\theight: 2px;\n\t\twidth: 0;\n\t\tbackground: var(--ck-color-upload-bar-background);\n\t\ttransition: width 100ms;\n\t}\n}\n\n@keyframes fadeIn {\n\tfrom { opacity: 0; }\n\tto   { opacity: 1; }\n}\n',
 					],
 					sourceRoot: '',
 				},
@@ -1814,22 +1888,20 @@
 			var a = s()(i.a);
 			a.push([
 				t.i,
-				'.ck.ck-link-form{display:flex}.ck.ck-link-form .ck-label{display:none}@media screen and (max-width:600px){.ck.ck-link-form{flex-wrap:wrap}.ck.ck-link-form .ck-labeled-field-view{flex-basis:100%}.ck.ck-link-form .ck-button{flex-basis:50%}}.ck.ck-link-form_layout-vertical{display:block}.ck.ck-link-form_layout-vertical .ck-button.ck-button-cancel,.ck.ck-link-form_layout-vertical .ck-button.ck-button-save{margin-top:var(--ck-spacing-medium)}.ck.ck-link-form_layout-vertical{padding:0;min-width:var(--ck-input-text-width)}.ck.ck-link-form_layout-vertical .ck-labeled-field-view{margin:var(--ck-spacing-large) var(--ck-spacing-large) var(--ck-spacing-small)}.ck.ck-link-form_layout-vertical .ck-labeled-field-view .ck-input-text{min-width:0;width:100%}.ck.ck-link-form_layout-vertical .ck-button{padding:var(--ck-spacing-standard);margin:0;border-radius:0;border:0;border-top:1px solid var(--ck-color-base-border);width:50%}[dir=ltr] .ck.ck-link-form_layout-vertical .ck-button,[dir=rtl] .ck.ck-link-form_layout-vertical .ck-button{margin-left:0}[dir=rtl] .ck.ck-link-form_layout-vertical .ck-button:last-of-type{border-right:1px solid var(--ck-color-base-border)}.ck.ck-link-form_layout-vertical .ck.ck-list{margin:var(--ck-spacing-standard) var(--ck-spacing-large)}.ck.ck-link-form_layout-vertical .ck.ck-list .ck-button.ck-switchbutton{border:0;padding:0;width:100%}.ck.ck-link-form_layout-vertical .ck.ck-list .ck-button.ck-switchbutton:hover{background:none}',
+				'.ck-image-upload-complete-icon{display:block;position:absolute;top:min(var(--ck-spacing-medium),6%);right:min(var(--ck-spacing-medium),6%);border-radius:50%;z-index:1}.ck-image-upload-complete-icon:after{content:"";position:absolute}:root{--ck-color-image-upload-icon:#fff;--ck-color-image-upload-icon-background:#008a00;--ck-image-upload-icon-size:20;--ck-image-upload-icon-width:2px;--ck-image-upload-icon-is-visible:clamp(0px,100% - 50px,1px)}.ck-image-upload-complete-icon{opacity:0;background:var(--ck-color-image-upload-icon-background);animation-name:ck-upload-complete-icon-show,ck-upload-complete-icon-hide;animation-fill-mode:forwards,forwards;animation-duration:.5s,.5s;font-size:calc(1px*var(--ck-image-upload-icon-size));animation-delay:0ms,3s;overflow:hidden;width:calc(var(--ck-image-upload-icon-is-visible)*var(--ck-image-upload-icon-size));height:calc(var(--ck-image-upload-icon-is-visible)*var(--ck-image-upload-icon-size))}.ck-image-upload-complete-icon:after{left:25%;top:50%;opacity:0;height:0;width:0;transform:scaleX(-1) rotate(135deg);transform-origin:left top;border-top:var(--ck-image-upload-icon-width) solid var(--ck-color-image-upload-icon);border-right:var(--ck-image-upload-icon-width) solid var(--ck-color-image-upload-icon);animation-name:ck-upload-complete-icon-check;animation-duration:.5s;animation-delay:.5s;animation-fill-mode:forwards;box-sizing:border-box}@keyframes ck-upload-complete-icon-show{0%{opacity:0}to{opacity:1}}@keyframes ck-upload-complete-icon-hide{0%{opacity:1}to{opacity:0}}@keyframes ck-upload-complete-icon-check{0%{opacity:1;width:0;height:0}33%{width:.3em;height:0}to{opacity:1;width:.3em;height:.45em}}',
 				'',
 				{
 					version: 3,
 					sources: [
-						'webpack://./node_modules/@ckeditor/ckeditor5-link/theme/linkform.css',
-						'webpack://./node_modules/@ckeditor/ckeditor5-ui/theme/mixins/_rwd.css',
-						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-link/linkform.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-image/theme/imageuploadicon.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-image/imageuploadicon.css',
 					],
 					names: [],
 					mappings:
-						'AAOA,iBACC,YAiBD,CAfC,2BACC,YACD,CCNA,oCDCD,iBAQE,cAUF,CARE,wCACC,eACD,CAEA,4BACC,cACD,CCfD,CDuBD,iCACC,aAYD,CALE,wHAEC,mCACD,CE/BF,iCACC,SAAU,CACV,oCA8CD,CA5CC,wDACC,8EAMD,CAJC,uEACC,WAAY,CACZ,UACD,CAGD,4CACC,kCAAmC,CACnC,QAAS,CACT,eAAgB,CAChB,QAAS,CACT,gDAAiD,CACjD,SAaD,CAnBA,4GAaE,aAMF,CAJE,mEACC,kDACD,CAKF,6CACC,yDAWD,CATC,wEACC,QAAS,CACT,SAAU,CACV,UAKD,CAHC,8EACC,eACD',
+						'AAKA,+BACC,aAAc,CACd,iBAAkB,CAMlB,oCAAsC,CACtC,sCAAwC,CACxC,iBAAkB,CAClB,SAMD,CAJC,qCACC,UAAW,CACX,iBACD,CChBD,MACC,iCAA8C,CAC9C,+CAA4D,CAG5D,8BAA+B,CAC/B,gCAAiC,CACjC,4DACD,CAEA,+BACC,SAAU,CACV,uDAAwD,CACxD,wEAA0E,CAC1E,qCAAuC,CACvC,0BAAgC,CAGhC,oDAAuD,CAGvD,sBAA4B,CAM5B,eAAgB,CAChB,mFAAsF,CACtF,oFAyBD,CAtBC,qCAEC,QAAS,CAET,OAAQ,CACR,SAAU,CACV,QAAS,CACT,OAAQ,CAER,mCAAoC,CACpC,yBAA0B,CAC1B,oFAAqF,CACrF,sFAAuF,CAEvF,4CAA6C,CAC7C,sBAAyB,CACzB,mBAAsB,CACtB,4BAA6B,CAG7B,qBACD,CAGD,wCACC,GACC,SACD,CAEA,GACC,SACD,CACD,CAEA,wCACC,GACC,SACD,CAEA,GACC,SACD,CACD,CAEA,yCACC,GACC,SAAU,CACV,OAAQ,CACR,QACD,CACA,IACC,UAAY,CACZ,QACD,CACA,GACC,SAAU,CACV,UAAY,CACZ,YACD,CACD',
 					sourcesContent: [
-						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_rwd.css";\n\n.ck.ck-link-form {\n\tdisplay: flex;\n\n\t& .ck-label {\n\t\tdisplay: none;\n\t}\n\n\t@mixin ck-media-phone {\n\t\tflex-wrap: wrap;\n\n\t\t& .ck-labeled-field-view {\n\t\t\tflex-basis: 100%;\n\t\t}\n\n\t\t& .ck-button {\n\t\t\tflex-basis: 50%;\n\t\t}\n\t}\n}\n\n/*\n * Style link form differently when manual decorators are available.\n * See: https://github.com/ckeditor/ckeditor5-link/issues/186.\n */\n.ck.ck-link-form_layout-vertical {\n\tdisplay: block;\n\n\t/*\n\t * Whether the form is in the responsive mode or not, if there are decorator buttons\n\t * keep the top margin of action buttons medium.\n\t */\n\t& .ck-button {\n\t\t&.ck-button-save,\n\t\t&.ck-button-cancel {\n\t\t\tmargin-top: var(--ck-spacing-medium);\n\t\t}\n\t}\n}\n',
-						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@define-mixin ck-media-phone {\n\t@media screen and (max-width: 600px) {\n\t\t@mixin-content;\n\t}\n}\n',
-						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_dir.css";\n\n/*\n * Style link form differently when manual decorators are available.\n * See: https://github.com/ckeditor/ckeditor5-link/issues/186.\n */\n.ck.ck-link-form_layout-vertical {\n\tpadding: 0;\n\tmin-width: var(--ck-input-text-width);\n\n\t& .ck-labeled-field-view {\n\t\tmargin: var(--ck-spacing-large) var(--ck-spacing-large) var(--ck-spacing-small);\n\n\t\t& .ck-input-text {\n\t\t\tmin-width: 0;\n\t\t\twidth: 100%;\n\t\t}\n\t}\n\n\t& .ck-button {\n\t\tpadding: var(--ck-spacing-standard);\n\t\tmargin: 0;\n\t\tborder-radius: 0;\n\t\tborder: 0;\n\t\tborder-top: 1px solid var(--ck-color-base-border);\n\t\twidth: 50%;\n\n\t\t@mixin ck-dir ltr {\n\t\t\tmargin-left: 0;\n\t\t}\n\n\t\t@mixin ck-dir rtl {\n\t\t\tmargin-left: 0;\n\n\t\t\t&:last-of-type {\n\t\t\t\tborder-right: 1px solid var(--ck-color-base-border);\n\t\t\t}\n\t\t}\n\t}\n\n\t/* Using additional `.ck` class for stronger CSS specificity than `.ck.ck-link-form > :not(:first-child)`. */\n\t& .ck.ck-list {\n\t\tmargin: var(--ck-spacing-standard) var(--ck-spacing-large);\n\n\t\t& .ck-button.ck-switchbutton {\n\t\t\tborder: 0;\n\t\t\tpadding: 0;\n\t\t\twidth: 100%;\n\n\t\t\t&:hover {\n\t\t\t\tbackground: none;\n\t\t\t}\n\t\t}\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck-image-upload-complete-icon {\n\tdisplay: block;\n\tposition: absolute;\n\n\t/*\n\t * Smaller images should have the icon closer to the border.\n\t * Match the icon position with the linked image indicator brought by the link image feature.\n\t */\n\ttop: min(var(--ck-spacing-medium), 6%);\n\tright: min(var(--ck-spacing-medium), 6%);\n\tborder-radius: 50%;\n\tz-index: 1;\n\n\t&::after {\n\t\tcontent: "";\n\t\tposition: absolute;\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n:root {\n\t--ck-color-image-upload-icon: hsl(0, 0%, 100%);\n\t--ck-color-image-upload-icon-background: hsl(120, 100%, 27%);\n\n\t/* Match the icon size with the linked image indicator brought by the link image feature. */\n\t--ck-image-upload-icon-size: 20;\n\t--ck-image-upload-icon-width: 2px;\n\t--ck-image-upload-icon-is-visible: clamp(0px, 100% - 50px, 1px);\n}\n\n.ck-image-upload-complete-icon {\n\topacity: 0;\n\tbackground: var(--ck-color-image-upload-icon-background);\n\tanimation-name: ck-upload-complete-icon-show, ck-upload-complete-icon-hide;\n\tanimation-fill-mode: forwards, forwards;\n\tanimation-duration: 500ms, 500ms;\n\n\t/* To make animation scalable. */\n\tfont-size: calc(1px * var(--ck-image-upload-icon-size));\n\n\t/* Hide completed upload icon after 3 seconds. */\n\tanimation-delay: 0ms, 3000ms;\n\n\t/*\n\t * Use CSS math to simulate container queries.\n\t * https://css-tricks.com/the-raven-technique-one-step-closer-to-container-queries/#what-about-showing-and-hiding-things\n\t */\n\toverflow: hidden;\n\twidth: calc(var(--ck-image-upload-icon-is-visible) * var(--ck-image-upload-icon-size));\n\theight: calc(var(--ck-image-upload-icon-is-visible) * var(--ck-image-upload-icon-size));\n\n\t/* This is check icon element made from border-width mixed with animations. */\n\t&::after {\n\t\t/* Because of border transformation we need to "hard code" left position. */\n\t\tleft: 25%;\n\n\t\ttop: 50%;\n\t\topacity: 0;\n\t\theight: 0;\n\t\twidth: 0;\n\n\t\ttransform: scaleX(-1) rotate(135deg);\n\t\ttransform-origin: left top;\n\t\tborder-top: var(--ck-image-upload-icon-width) solid var(--ck-color-image-upload-icon);\n\t\tborder-right: var(--ck-image-upload-icon-width) solid var(--ck-color-image-upload-icon);\n\n\t\tanimation-name: ck-upload-complete-icon-check;\n\t\tanimation-duration: 500ms;\n\t\tanimation-delay: 500ms;\n\t\tanimation-fill-mode: forwards;\n\n\t\t/* #1095. While reset is not providing proper box-sizing for pseudoelements, we need to handle it. */\n\t\tbox-sizing: border-box;\n\t}\n}\n\n@keyframes ck-upload-complete-icon-show {\n\tfrom {\n\t\topacity: 0;\n\t}\n\n\tto {\n\t\topacity: 1;\n\t}\n}\n\n@keyframes ck-upload-complete-icon-hide {\n\tfrom {\n\t\topacity: 1;\n\t}\n\n\tto {\n\t\topacity: 0;\n\t}\n}\n\n@keyframes ck-upload-complete-icon-check {\n\t0% {\n\t\topacity: 1;\n\t\twidth: 0;\n\t\theight: 0;\n\t}\n\t33% {\n\t\twidth: 0.3em;\n\t\theight: 0;\n\t}\n\t100% {\n\t\topacity: 1;\n\t\twidth: 0.3em;\n\t\theight: 0.45em;\n\t}\n}\n',
 					],
 					sourceRoot: '',
 				},
@@ -1845,22 +1917,20 @@
 			var a = s()(i.a);
 			a.push([
 				t.i,
-				'.ck.ck-link-actions{display:flex;flex-direction:row;flex-wrap:nowrap}.ck.ck-link-actions .ck-link-actions__preview{display:inline-block}.ck.ck-link-actions .ck-link-actions__preview .ck-button__label{overflow:hidden}@media screen and (max-width:600px){.ck.ck-link-actions{flex-wrap:wrap}.ck.ck-link-actions .ck-link-actions__preview{flex-basis:100%}.ck.ck-link-actions .ck-button:not(.ck-link-actions__preview){flex-basis:50%}}.ck.ck-link-actions .ck-button.ck-link-actions__preview{padding-left:0;padding-right:0}.ck.ck-link-actions .ck-button.ck-link-actions__preview .ck-button__label{padding:0 var(--ck-spacing-medium);color:var(--ck-color-link-default);text-overflow:ellipsis;cursor:pointer;max-width:var(--ck-input-text-width);min-width:3em;text-align:center}.ck.ck-link-actions .ck-button.ck-link-actions__preview .ck-button__label:hover{text-decoration:underline}.ck.ck-link-actions .ck-button.ck-link-actions__preview,.ck.ck-link-actions .ck-button.ck-link-actions__preview:active,.ck.ck-link-actions .ck-button.ck-link-actions__preview:focus,.ck.ck-link-actions .ck-button.ck-link-actions__preview:hover{background:none}.ck.ck-link-actions .ck-button.ck-link-actions__preview:active{box-shadow:none}.ck.ck-link-actions .ck-button.ck-link-actions__preview:focus .ck-button__label{text-decoration:underline}[dir=ltr] .ck.ck-link-actions .ck-button:not(:first-child),[dir=rtl] .ck.ck-link-actions .ck-button:not(:last-child){margin-left:var(--ck-spacing-standard)}@media screen and (max-width:600px){.ck.ck-link-actions .ck-button.ck-link-actions__preview{margin:var(--ck-spacing-standard) var(--ck-spacing-standard) 0}.ck.ck-link-actions .ck-button.ck-link-actions__preview .ck-button__label{min-width:0;max-width:100%}[dir=ltr] .ck.ck-link-actions .ck-button:not(.ck-link-actions__preview),[dir=rtl] .ck.ck-link-actions .ck-button:not(.ck-link-actions__preview){margin-left:0}}',
+				'.ck .ck-upload-placeholder-loader{position:absolute;display:flex;align-items:center;justify-content:center;top:0;left:0}.ck .ck-upload-placeholder-loader:before{content:"";position:relative}:root{--ck-color-upload-placeholder-loader:#b3b3b3;--ck-upload-placeholder-loader-size:32px}.ck .ck-image-upload-placeholder{width:100%;margin:0}.ck .ck-upload-placeholder-loader{width:100%;height:100%}.ck .ck-upload-placeholder-loader:before{width:var(--ck-upload-placeholder-loader-size);height:var(--ck-upload-placeholder-loader-size);border-radius:50%;border-top:3px solid var(--ck-color-upload-placeholder-loader);border-right:2px solid transparent;animation:ck-upload-placeholder-loader 1s linear infinite}@keyframes ck-upload-placeholder-loader{to{transform:rotate(1turn)}}',
 				'',
 				{
 					version: 3,
 					sources: [
-						'webpack://./node_modules/@ckeditor/ckeditor5-link/theme/linkactions.css',
-						'webpack://./node_modules/@ckeditor/ckeditor5-ui/theme/mixins/_rwd.css',
-						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-link/linkactions.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-image/theme/imageuploadloader.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-image/imageuploadloader.css',
 					],
 					names: [],
 					mappings:
-						'AAOA,oBACC,YAAa,CACb,kBAAmB,CACnB,gBAqBD,CAnBC,8CACC,oBAKD,CAHC,gEACC,eACD,CCXD,oCDCD,oBAcE,cAUF,CARE,8CACC,eACD,CAEA,8DACC,cACD,CCrBD,CCKA,wDACC,cAAe,CACf,eAmCD,CAjCC,0EACC,kCAAmC,CACnC,kCAAmC,CACnC,sBAAuB,CACvB,cAAe,CAIf,oCAAqC,CACrC,aAAc,CACd,iBAKD,CAHC,gFACC,yBACD,CAGD,mPAIC,eACD,CAEA,+DACC,eACD,CAGC,gFACC,yBACD,CAWD,qHACC,sCACD,CDvDD,oCC2DC,wDACC,8DAMD,CAJC,0EACC,WAAY,CACZ,cACD,CAGD,gJAME,aAEF,CD1ED',
+						'AAKA,kCACC,iBAAkB,CAClB,YAAa,CACb,kBAAmB,CACnB,sBAAuB,CACvB,KAAM,CACN,MAMD,CAJC,yCACC,UAAW,CACX,iBACD,CCXD,MACC,4CAAqD,CACrD,wCACD,CAEA,iCAEC,UAAW,CACX,QACD,CAEA,kCACC,UAAW,CACX,WAUD,CARC,yCACC,8CAA+C,CAC/C,+CAAgD,CAChD,iBAAkB,CAClB,8DAA+D,CAC/D,kCAAmC,CACnC,yDACD,CAGD,wCACC,GACC,uBACD,CACD',
 					sourcesContent: [
-						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_rwd.css";\n\n.ck.ck-link-actions {\n\tdisplay: flex;\n\tflex-direction: row;\n\tflex-wrap: nowrap;\n\n\t& .ck-link-actions__preview {\n\t\tdisplay: inline-block;\n\n\t\t& .ck-button__label {\n\t\t\toverflow: hidden;\n\t\t}\n\t}\n\n\t@mixin ck-media-phone {\n\t\tflex-wrap: wrap;\n\n\t\t& .ck-link-actions__preview {\n\t\t\tflex-basis: 100%;\n\t\t}\n\n\t\t& .ck-button:not(.ck-link-actions__preview) {\n\t\t\tflex-basis: 50%;\n\t\t}\n\t}\n}\n',
-						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@define-mixin ck-media-phone {\n\t@media screen and (max-width: 600px) {\n\t\t@mixin-content;\n\t}\n}\n',
-						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/components/tooltip/mixins/_tooltip.css";\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_unselectable.css";\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_dir.css";\n@import "../mixins/_focus.css";\n@import "../mixins/_shadow.css";\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_rwd.css";\n\n.ck.ck-link-actions {\n\t& .ck-button.ck-link-actions__preview {\n\t\tpadding-left: 0;\n\t\tpadding-right: 0;\n\n\t\t& .ck-button__label {\n\t\t\tpadding: 0 var(--ck-spacing-medium);\n\t\t\tcolor: var(--ck-color-link-default);\n\t\t\ttext-overflow: ellipsis;\n\t\t\tcursor: pointer;\n\n\t\t\t/* Match the box model of the link editor form\'s input so the balloon\n\t\t\tdoes not change width when moving between actions and the form. */\n\t\t\tmax-width: var(--ck-input-text-width);\n\t\t\tmin-width: 3em;\n\t\t\ttext-align: center;\n\n\t\t\t&:hover {\n\t\t\t\ttext-decoration: underline;\n\t\t\t}\n\t\t}\n\n\t\t&,\n\t\t&:hover,\n\t\t&:focus,\n\t\t&:active {\n\t\t\tbackground: none;\n\t\t}\n\n\t\t&:active {\n\t\t\tbox-shadow: none;\n\t\t}\n\n\t\t&:focus {\n\t\t\t& .ck-button__label {\n\t\t\t\ttext-decoration: underline;\n\t\t\t}\n\t\t}\n\t}\n\n\t@mixin ck-dir ltr {\n\t\t& .ck-button:not(:first-child) {\n\t\t\tmargin-left: var(--ck-spacing-standard);\n\t\t}\n\t}\n\n\t@mixin ck-dir rtl {\n\t\t& .ck-button:not(:last-child) {\n\t\t\tmargin-left: var(--ck-spacing-standard);\n\t\t}\n\t}\n\n\t@mixin ck-media-phone {\n\t\t& .ck-button.ck-link-actions__preview {\n\t\t\tmargin: var(--ck-spacing-standard) var(--ck-spacing-standard) 0;\n\n\t\t\t& .ck-button__label {\n\t\t\t\tmin-width: 0;\n\t\t\t\tmax-width: 100%;\n\t\t\t}\n\t\t}\n\n\t\t& .ck-button:not(.ck-link-actions__preview) {\n\t\t\t@mixin ck-dir ltr {\n\t\t\t\tmargin-left: 0;\n\t\t\t}\n\n\t\t\t@mixin ck-dir rtl {\n\t\t\t\tmargin-left: 0;\n\t\t\t}\n\t\t}\n\t}\n}\n',
+						"/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck .ck-upload-placeholder-loader {\n\tposition: absolute;\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: center;\n\ttop: 0;\n\tleft: 0;\n\n\t&::before {\n\t\tcontent: '';\n\t\tposition: relative;\n\t}\n}\n",
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n:root {\n\t--ck-color-upload-placeholder-loader: hsl(0, 0%, 70%);\n\t--ck-upload-placeholder-loader-size: 32px;\n}\n\n.ck .ck-image-upload-placeholder {\n\t/* We need to control the full width of the SVG gray background. */\n\twidth: 100%;\n\tmargin: 0;\n}\n\n.ck .ck-upload-placeholder-loader {\n\twidth: 100%;\n\theight: 100%;\n\n\t&::before {\n\t\twidth: var(--ck-upload-placeholder-loader-size);\n\t\theight: var(--ck-upload-placeholder-loader-size);\n\t\tborder-radius: 50%;\n\t\tborder-top: 3px solid var(--ck-color-upload-placeholder-loader);\n\t\tborder-right: 2px solid transparent;\n\t\tanimation: ck-upload-placeholder-loader 1s linear infinite;\n\t}\n}\n\n@keyframes ck-upload-placeholder-loader {\n\tto {\n\t\ttransform: rotate( 360deg );\n\t}\n}\n',
 					],
 					sourceRoot: '',
 				},
@@ -1890,6 +1960,90 @@
 					sourcesContent: [
 						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-list-styles-dropdown > .ck-dropdown__panel > .ck-toolbar > .ck-toolbar__items {\n\t/*\n\t * Use the benefits of the toolbar (e.g. out-of-the-box keyboard navigation) but make it look\n\t * like a panel with thumbnails (previews).\n\t */\n\tdisplay: grid;\n}\n',
 						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n:root {\n\t--ck-list-style-button-size: 44px;\n}\n\n.ck.ck-list-styles-dropdown > .ck-dropdown__panel > .ck-toolbar {\n\tbackground: none;\n\tpadding: 0;\n\n\t& > .ck-toolbar__items {\n\t\tgrid-template-columns: repeat( 3, auto );\n\t\trow-gap: var(--ck-spacing-medium);\n\t\tcolumn-gap: var(--ck-spacing-medium);\n\t\tpadding: var(--ck-spacing-medium);\n\n\t\t& .ck-button {\n\t\t\t/* Make the button look like a thumbnail (the icon "takes it all"). */\n\t\t\twidth: var(--ck-list-style-button-size);\n\t\t\theight: var(--ck-list-style-button-size);\n\t\t\tpadding: 0;\n\n\t\t\t/*\n\t\t\t * Buttons are aligned by the grid so disable default button margins to not collide with the\n\t\t\t * gaps in the grid.\n\t\t\t */\n\t\t\tmargin: 0;\n\n\t\t\t/*\n\t\t\t * Make sure the button border (which is displayed on focus, BTW) does not steal pixels\n\t\t\t * from the button dimensions and, as a result, decrease the size of the icon\n\t\t\t * (which becomes blurry as it scales down).\n\t\t\t */\n\t\t\tbox-sizing: content-box;\n\n\t\t\t& .ck-icon {\n\t\t\t\twidth: var(--ck-list-style-button-size);\n\t\t\t\theight: var(--ck-list-style-button-size);\n\t\t\t}\n\t\t}\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck-media__wrapper .ck-media__placeholder{display:flex;flex-direction:column;align-items:center}.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__url .ck-tooltip{display:block}@media (hover:none){.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__url .ck-tooltip{display:none}}.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__url{max-width:100%;position:relative}.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__url:hover .ck-tooltip{visibility:visible;opacity:1}.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__url .ck-media__placeholder__url__text{overflow:hidden;display:block}.ck-media__wrapper[data-oembed-url*="facebook.com"] .ck-media__placeholder__icon *,.ck-media__wrapper[data-oembed-url*="goo.gl/maps"] .ck-media__placeholder__icon *,.ck-media__wrapper[data-oembed-url*="google.com/maps"] .ck-media__placeholder__icon *,.ck-media__wrapper[data-oembed-url*="instagram.com"] .ck-media__placeholder__icon *,.ck-media__wrapper[data-oembed-url*="maps.app.goo.gl"] .ck-media__placeholder__icon *,.ck-media__wrapper[data-oembed-url*="maps.google.com"] .ck-media__placeholder__icon *,.ck-media__wrapper[data-oembed-url*="twitter.com"] .ck-media__placeholder__icon *{display:none}.ck-editor__editable:not(.ck-read-only) .ck-media__wrapper>:not(.ck-media__placeholder),.ck-editor__editable:not(.ck-read-only) .ck-widget:not(.ck-widget_selected) .ck-media__placeholder{pointer-events:none}:root{--ck-media-embed-placeholder-icon-size:3em;--ck-color-media-embed-placeholder-url-text:#757575;--ck-color-media-embed-placeholder-url-text-hover:var(--ck-color-base-text)}.ck-media__wrapper{margin:0 auto}.ck-media__wrapper .ck-media__placeholder{padding:calc(var(--ck-spacing-standard)*3);background:var(--ck-color-base-foreground)}.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__icon{min-width:var(--ck-media-embed-placeholder-icon-size);height:var(--ck-media-embed-placeholder-icon-size);margin-bottom:var(--ck-spacing-large);background-position:50%;background-size:cover}.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__icon .ck-icon{width:100%;height:100%}.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__url__text{color:var(--ck-color-media-embed-placeholder-url-text);white-space:nowrap;text-align:center;font-style:italic;text-overflow:ellipsis}.ck-media__wrapper .ck-media__placeholder .ck-media__placeholder__url__text:hover{color:var(--ck-color-media-embed-placeholder-url-text-hover);cursor:pointer;text-decoration:underline}.ck-media__wrapper[data-oembed-url*="open.spotify.com"]{max-width:300px;max-height:380px}.ck-media__wrapper[data-oembed-url*="goo.gl/maps"] .ck-media__placeholder__icon,.ck-media__wrapper[data-oembed-url*="google.com/maps"] .ck-media__placeholder__icon,.ck-media__wrapper[data-oembed-url*="maps.app.goo.gl"] .ck-media__placeholder__icon,.ck-media__wrapper[data-oembed-url*="maps.google.com"] .ck-media__placeholder__icon{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAuMzc4IiBoZWlnaHQ9IjI1NC4xNjciIHZpZXdCb3g9IjAgMCA2Ni4yNDYgNjcuMjQ4Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTcyLjUzMSAtMjE4LjQ1NSkgc2NhbGUoLjk4MDEyKSI+PHJlY3Qgcnk9IjUuMjM4IiByeD0iNS4yMzgiIHk9IjIzMS4zOTkiIHg9IjE3Ni4wMzEiIGhlaWdodD0iNjAuMDk5IiB3aWR0aD0iNjAuMDk5IiBmaWxsPSIjMzRhNjY4IiBwYWludC1vcmRlcj0ibWFya2VycyBzdHJva2UgZmlsbCIvPjxwYXRoIGQ9Ik0yMDYuNDc3IDI2MC45bC0yOC45ODcgMjguOTg3YTUuMjE4IDUuMjE4IDAgMDAzLjc4IDEuNjFoNDkuNjIxYzEuNjk0IDAgMy4xOS0uNzk4IDQuMTQ2LTIuMDM3eiIgZmlsbD0iIzVjODhjNSIvPjxwYXRoIGQ9Ik0yMjYuNzQyIDIyMi45ODhjLTkuMjY2IDAtMTYuNzc3IDcuMTctMTYuNzc3IDE2LjAxNC4wMDcgMi43NjIuNjYzIDUuNDc0IDIuMDkzIDcuODc1LjQzLjcwMy44MyAxLjQwOCAxLjE5IDIuMTA3LjMzMy41MDIuNjUgMS4wMDUuOTUgMS41MDguMzQzLjQ3Ny42NzMuOTU3Ljk4OCAxLjQ0IDEuMzEgMS43NjkgMi41IDMuNTAyIDMuNjM3IDUuMTY4Ljc5MyAxLjI3NSAxLjY4MyAyLjY0IDIuNDY2IDMuOTkgMi4zNjMgNC4wOTQgNC4wMDcgOC4wOTIgNC42IDEzLjkxNHYuMDEyYy4xODIuNDEyLjUxNi42NjYuODc5LjY2Ny40MDMtLjAwMS43NjgtLjMxNC45My0uNzk5LjYwMy01Ljc1NiAyLjIzOC05LjcyOSA0LjU4NS0xMy43OTQuNzgyLTEuMzUgMS42NzMtMi43MTUgMi40NjUtMy45OSAxLjEzNy0xLjY2NiAyLjMyOC0zLjQgMy42MzgtNS4xNjkuMzE1LS40ODIuNjQ1LS45NjIuOTg4LTEuNDM5LjMtLjUwMy42MTctMS4wMDYuOTUtMS41MDguMzU5LS43Ljc2LTEuNDA0IDEuMTktMi4xMDcgMS40MjYtMi40MDIgMi01LjExNCAyLjAwNC03Ljg3NSAwLTguODQ0LTcuNTExLTE2LjAxNC0xNi43NzYtMTYuMDE0eiIgZmlsbD0iI2RkNGIzZSIgcGFpbnQtb3JkZXI9Im1hcmtlcnMgc3Ryb2tlIGZpbGwiLz48ZWxsaXBzZSByeT0iNS41NjQiIHJ4PSI1LjgyOCIgY3k9IjIzOS4wMDIiIGN4PSIyMjYuNzQyIiBmaWxsPSIjODAyZDI3IiBwYWludC1vcmRlcj0ibWFya2VycyBzdHJva2UgZmlsbCIvPjxwYXRoIGQ9Ik0xOTAuMzAxIDIzNy4yODNjLTQuNjcgMC04LjQ1NyAzLjg1My04LjQ1NyA4LjYwNnMzLjc4NiA4LjYwNyA4LjQ1NyA4LjYwN2MzLjA0MyAwIDQuODA2LS45NTggNi4zMzctMi41MTYgMS41My0xLjU1NyAyLjA4Ny0zLjkxMyAyLjA4Ny02LjI5IDAtLjM2Mi0uMDIzLS43MjItLjA2NC0xLjA3OWgtOC4yNTd2My4wNDNoNC44NWMtLjE5Ny43NTktLjUzMSAxLjQ1LTEuMDU4IDEuOTg2LS45NDIuOTU4LTIuMDI4IDEuNTQ4LTMuOTAxIDEuNTQ4LTIuODc2IDAtNS4yMDgtMi4zNzItNS4yMDgtNS4yOTkgMC0yLjkyNiAyLjMzMi01LjI5OSA1LjIwOC01LjI5OSAxLjM5OSAwIDIuNjE4LjQwNyAzLjU4NCAxLjI5M2wyLjM4MS0yLjM4YzAtLjAwMi0uMDAzLS4wMDQtLjAwNC0uMDA1LTEuNTg4LTEuNTI0LTMuNjItMi4yMTUtNS45NTUtMi4yMTV6bTQuNDMgNS42NmwuMDAzLjAwNnYtLjAwM3oiIGZpbGw9IiNmZmYiIHBhaW50LW9yZGVyPSJtYXJrZXJzIHN0cm9rZSBmaWxsIi8+PHBhdGggZD0iTTIxNS4xODQgMjUxLjkyOWwtNy45OCA3Ljk3OSAyOC40NzcgMjguNDc1YTUuMjMzIDUuMjMzIDAgMDAuNDQ5LTIuMTIzdi0zMS4xNjVjLS40NjkuNjc1LS45MzQgMS4zNDktMS4zODIgMi4wMDUtLjc5MiAxLjI3NS0xLjY4MiAyLjY0LTIuNDY1IDMuOTktMi4zNDcgNC4wNjUtMy45ODIgOC4wMzgtNC41ODUgMTMuNzk0LS4xNjIuNDg1LS41MjcuNzk4LS45My43OTktLjM2My0uMDAxLS42OTctLjI1NS0uODc5LS42Njd2LS4wMTJjLS41OTMtNS44MjItMi4yMzctOS44Mi00LjYtMTMuOTE0LS43ODMtMS4zNS0xLjY3My0yLjcxNS0yLjQ2Ni0zLjk5LTEuMTM3LTEuNjY2LTIuMzI3LTMuNC0zLjYzNy01LjE2OWwtLjAwMi0uMDAzeiIgZmlsbD0iI2MzYzNjMyIvPjxwYXRoIGQ9Ik0yMTIuOTgzIDI0OC40OTVsLTM2Ljk1MiAzNi45NTN2LjgxMmE1LjIyNyA1LjIyNyAwIDAwNS4yMzggNS4yMzhoMS4wMTVsMzUuNjY2LTM1LjY2NmExMzYuMjc1IDEzNi4yNzUgMCAwMC0yLjc2NC0zLjkgMzcuNTc1IDM3LjU3NSAwIDAwLS45ODktMS40NCAzNS4xMjcgMzUuMTI3IDAgMDAtLjk1LTEuNTA4Yy0uMDgzLS4xNjItLjE3Ni0uMzI2LS4yNjQtLjQ4OXoiIGZpbGw9IiNmZGRjNGYiIHBhaW50LW9yZGVyPSJtYXJrZXJzIHN0cm9rZSBmaWxsIi8+PHBhdGggZD0iTTIxMS45OTggMjYxLjA4M2wtNi4xNTIgNi4xNTEgMjQuMjY0IDI0LjI2NGguNzgxYTUuMjI3IDUuMjI3IDAgMDA1LjIzOS01LjIzOHYtMS4wNDV6IiBmaWxsPSIjZmZmIiBwYWludC1vcmRlcj0ibWFya2VycyBzdHJva2UgZmlsbCIvPjwvZz48L3N2Zz4=)}.ck-media__wrapper[data-oembed-url*="facebook.com"] .ck-media__placeholder{background:#4268b3}.ck-media__wrapper[data-oembed-url*="facebook.com"] .ck-media__placeholder .ck-media__placeholder__icon{background-image:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik05NjcuNDg0IDBINTYuNTE3QzI1LjMwNCAwIDAgMjUuMzA0IDAgNTYuNTE3djkxMC45NjZDMCA5OTguNjk0IDI1LjI5NyAxMDI0IDU2LjUyMiAxMDI0SDU0N1Y2MjhINDE0VjQ3M2gxMzNWMzU5LjAyOWMwLTEzMi4yNjIgODAuNzczLTIwNC4yODIgMTk4Ljc1Ni0yMDQuMjgyIDU2LjUxMyAwIDEwNS4wODYgNC4yMDggMTE5LjI0NCA2LjA4OVYyOTlsLTgxLjYxNi4wMzdjLTYzLjk5MyAwLTc2LjM4NCAzMC40OTItNzYuMzg0IDc1LjIzNlY0NzNoMTUzLjQ4N2wtMTkuOTg2IDE1NUg3MDd2Mzk2aDI2MC40ODRjMzEuMjEzIDAgNTYuNTE2LTI1LjMwMyA1Ni41MTYtNTYuNTE2VjU2LjUxNUMxMDI0IDI1LjMwMyA5OTguNjk3IDAgOTY3LjQ4NCAwIiBmaWxsPSIjRkZGRkZFIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4=)}.ck-media__wrapper[data-oembed-url*="facebook.com"] .ck-media__placeholder .ck-media__placeholder__url__text{color:#cdf}.ck-media__wrapper[data-oembed-url*="facebook.com"] .ck-media__placeholder .ck-media__placeholder__url__text:hover{color:#fff}.ck-media__wrapper[data-oembed-url*="instagram.com"] .ck-media__placeholder{background:linear-gradient(-135deg,#1400c7,#b800b1,#f50000)}.ck-media__wrapper[data-oembed-url*="instagram.com"] .ck-media__placeholder .ck-media__placeholder__icon{background-image:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTA0IiBoZWlnaHQ9IjUwNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+PGRlZnM+PHBhdGggaWQ9ImEiIGQ9Ik0wIC4xNTloNTAzLjg0MVY1MDMuOTRIMHoiLz48L2RlZnM+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48bWFzayBpZD0iYiIgZmlsbD0iI2ZmZiI+PHVzZSB4bGluazpocmVmPSIjYSIvPjwvbWFzaz48cGF0aCBkPSJNMjUxLjkyMS4xNTljLTY4LjQxOCAwLTc2Ljk5Ny4yOS0xMDMuODY3IDEuNTE2LTI2LjgxNCAxLjIyMy00NS4xMjcgNS40ODItNjEuMTUxIDExLjcxLTE2LjU2NiA2LjQzNy0zMC42MTUgMTUuMDUxLTQ0LjYyMSAyOS4wNTYtMTQuMDA1IDE0LjAwNi0yMi42MTkgMjguMDU1LTI5LjA1NiA0NC42MjEtNi4yMjggMTYuMDI0LTEwLjQ4NyAzNC4zMzctMTEuNzEgNjEuMTUxQy4yOSAxNzUuMDgzIDAgMTgzLjY2MiAwIDI1Mi4wOGMwIDY4LjQxNy4yOSA3Ni45OTYgMS41MTYgMTAzLjg2NiAxLjIyMyAyNi44MTQgNS40ODIgNDUuMTI3IDExLjcxIDYxLjE1MSA2LjQzNyAxNi41NjYgMTUuMDUxIDMwLjYxNSAyOS4wNTYgNDQuNjIxIDE0LjAwNiAxNC4wMDUgMjguMDU1IDIyLjYxOSA0NC42MjEgMjkuMDU3IDE2LjAyNCA2LjIyNyAzNC4zMzcgMTAuNDg2IDYxLjE1MSAxMS43MDkgMjYuODcgMS4yMjYgMzUuNDQ5IDEuNTE2IDEwMy44NjcgMS41MTYgNjguNDE3IDAgNzYuOTk2LS4yOSAxMDMuODY2LTEuNTE2IDI2LjgxNC0xLjIyMyA0NS4xMjctNS40ODIgNjEuMTUxLTExLjcwOSAxNi41NjYtNi40MzggMzAuNjE1LTE1LjA1MiA0NC42MjEtMjkuMDU3IDE0LjAwNS0xNC4wMDYgMjIuNjE5LTI4LjA1NSAyOS4wNTctNDQuNjIxIDYuMjI3LTE2LjAyNCAxMC40ODYtMzQuMzM3IDExLjcwOS02MS4xNTEgMS4yMjYtMjYuODcgMS41MTYtMzUuNDQ5IDEuNTE2LTEwMy44NjYgMC02OC40MTgtLjI5LTc2Ljk5Ny0xLjUxNi0xMDMuODY3LTEuMjIzLTI2LjgxNC01LjQ4Mi00NS4xMjctMTEuNzA5LTYxLjE1MS02LjQzOC0xNi41NjYtMTUuMDUyLTMwLjYxNS0yOS4wNTctNDQuNjIxLTE0LjAwNi0xNC4wMDUtMjguMDU1LTIyLjYxOS00NC42MjEtMjkuMDU2LTE2LjAyNC02LjIyOC0zNC4zMzctMTAuNDg3LTYxLjE1MS0xMS43MUMzMjguOTE3LjQ0OSAzMjAuMzM4LjE1OSAyNTEuOTIxLjE1OXptMCA0NS4zOTFjNjcuMjY1IDAgNzUuMjMzLjI1NyAxMDEuNzk3IDEuNDY5IDI0LjU2MiAxLjEyIDM3LjkwMSA1LjIyNCA0Ni43NzggOC42NzQgMTEuNzU5IDQuNTcgMjAuMTUxIDEwLjAyOSAyOC45NjYgMTguODQ1IDguODE2IDguODE1IDE0LjI3NSAxNy4yMDcgMTguODQ1IDI4Ljk2NiAzLjQ1IDguODc3IDcuNTU0IDIyLjIxNiA4LjY3NCA0Ni43NzggMS4yMTIgMjYuNTY0IDEuNDY5IDM0LjUzMiAxLjQ2OSAxMDEuNzk4IDAgNjcuMjY1LS4yNTcgNzUuMjMzLTEuNDY5IDEwMS43OTctMS4xMiAyNC41NjItNS4yMjQgMzcuOTAxLTguNjc0IDQ2Ljc3OC00LjU3IDExLjc1OS0xMC4wMjkgMjAuMTUxLTE4Ljg0NSAyOC45NjYtOC44MTUgOC44MTYtMTcuMjA3IDE0LjI3NS0yOC45NjYgMTguODQ1LTguODc3IDMuNDUtMjIuMjE2IDcuNTU0LTQ2Ljc3OCA4LjY3NC0yNi41NiAxLjIxMi0zNC41MjcgMS40NjktMTAxLjc5NyAxLjQ2OS02Ny4yNzEgMC03NS4yMzctLjI1Ny0xMDEuNzk4LTEuNDY5LTI0LjU2Mi0xLjEyLTM3LjkwMS01LjIyNC00Ni43NzgtOC42NzQtMTEuNzU5LTQuNTctMjAuMTUxLTEwLjAyOS0yOC45NjYtMTguODQ1LTguODE1LTguODE1LTE0LjI3NS0xNy4yMDctMTguODQ1LTI4Ljk2Ni0zLjQ1LTguODc3LTcuNTU0LTIyLjIxNi04LjY3NC00Ni43NzgtMS4yMTItMjYuNTY0LTEuNDY5LTM0LjUzMi0xLjQ2OS0xMDEuNzk3IDAtNjcuMjY2LjI1Ny03NS4yMzQgMS40NjktMTAxLjc5OCAxLjEyLTI0LjU2MiA1LjIyNC0zNy45MDEgOC42NzQtNDYuNzc4IDQuNTctMTEuNzU5IDEwLjAyOS0yMC4xNTEgMTguODQ1LTI4Ljk2NiA4LjgxNS04LjgxNiAxNy4yMDctMTQuMjc1IDI4Ljk2Ni0xOC44NDUgOC44NzctMy40NSAyMi4yMTYtNy41NTQgNDYuNzc4LTguNjc0IDI2LjU2NC0xLjIxMiAzNC41MzItMS40NjkgMTAxLjc5OC0xLjQ2OXoiIGZpbGw9IiNGRkYiIG1hc2s9InVybCgjYikiLz48cGF0aCBkPSJNMjUxLjkyMSAzMzYuMDUzYy00Ni4zNzggMC04My45NzQtMzcuNTk2LTgzLjk3NC04My45NzMgMC00Ni4zNzggMzcuNTk2LTgzLjk3NCA4My45NzQtODMuOTc0IDQ2LjM3NyAwIDgzLjk3MyAzNy41OTYgODMuOTczIDgzLjk3NCAwIDQ2LjM3Ny0zNy41OTYgODMuOTczLTgzLjk3MyA4My45NzN6bTAtMjEzLjMzOGMtNzEuNDQ3IDAtMTI5LjM2NSA1Ny45MTgtMTI5LjM2NSAxMjkuMzY1IDAgNzEuNDQ2IDU3LjkxOCAxMjkuMzY0IDEyOS4zNjUgMTI5LjM2NCA3MS40NDYgMCAxMjkuMzY0LTU3LjkxOCAxMjkuMzY0LTEyOS4zNjQgMC03MS40NDctNTcuOTE4LTEyOS4zNjUtMTI5LjM2NC0xMjkuMzY1ek00MTYuNjI3IDExNy42MDRjMCAxNi42OTYtMTMuNTM1IDMwLjIzLTMwLjIzMSAzMC4yMy0xNi42OTUgMC0zMC4yMy0xMy41MzQtMzAuMjMtMzAuMjMgMC0xNi42OTYgMTMuNTM1LTMwLjIzMSAzMC4yMy0zMC4yMzEgMTYuNjk2IDAgMzAuMjMxIDEzLjUzNSAzMC4yMzEgMzAuMjMxIiBmaWxsPSIjRkZGIi8+PC9nPjwvc3ZnPg==)}.ck-media__wrapper[data-oembed-url*="instagram.com"] .ck-media__placeholder .ck-media__placeholder__url__text{color:#ffe0fe}.ck-media__wrapper[data-oembed-url*="instagram.com"] .ck-media__placeholder .ck-media__placeholder__url__text:hover{color:#fff}.ck-media__wrapper[data-oembed-url*="twitter.com"] .ck.ck-media__placeholder{background:linear-gradient(90deg,#71c6f4,#0d70a5)}.ck-media__wrapper[data-oembed-url*="twitter.com"] .ck.ck-media__placeholder .ck-media__placeholder__icon{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNNDAwIDIwMGMwIDExMC41LTg5LjUgMjAwLTIwMCAyMDBTMCAzMTAuNSAwIDIwMCA4OS41IDAgMjAwIDBzMjAwIDg5LjUgMjAwIDIwMHpNMTYzLjQgMzA1LjVjODguNyAwIDEzNy4yLTczLjUgMTM3LjItMTM3LjIgMC0yLjEgMC00LjItLjEtNi4yIDkuNC02LjggMTcuNi0xNS4zIDI0LjEtMjUtOC42IDMuOC0xNy45IDYuNC0yNy43IDcuNiAxMC02IDE3LjYtMTUuNCAyMS4yLTI2LjctOS4zIDUuNS0xOS42IDkuNS0zMC42IDExLjctOC44LTkuNC0yMS4zLTE1LjItMzUuMi0xNS4yLTI2LjYgMC00OC4yIDIxLjYtNDguMiA0OC4yIDAgMy44LjQgNy41IDEuMyAxMS00MC4xLTItNzUuNi0yMS4yLTk5LjQtNTAuNC00LjEgNy4xLTYuNSAxNS40LTYuNSAyNC4yIDAgMTYuNyA4LjUgMzEuNSAyMS41IDQwLjEtNy45LS4yLTE1LjMtMi40LTIxLjgtNnYuNmMwIDIzLjQgMTYuNiA0Mi44IDM4LjcgNDcuMy00IDEuMS04LjMgMS43LTEyLjcgMS43LTMuMSAwLTYuMS0uMy05LjEtLjkgNi4xIDE5LjIgMjMuOSAzMy4xIDQ1IDMzLjUtMTYuNSAxMi45LTM3LjMgMjAuNi01OS45IDIwLjYtMy45IDAtNy43LS4yLTExLjUtLjcgMjEuMSAxMy44IDQ2LjUgMjEuOCA3My43IDIxLjgiIGZpbGw9IiNmZmYiLz48L3N2Zz4=)}.ck-media__wrapper[data-oembed-url*="twitter.com"] .ck.ck-media__placeholder .ck-media__placeholder__url__text{color:#b8e6ff}.ck-media__wrapper[data-oembed-url*="twitter.com"] .ck.ck-media__placeholder .ck-media__placeholder__url__text:hover{color:#fff}',
+				'',
+				{
+					version: 3,
+					sources: [
+						'webpack://./node_modules/@ckeditor/ckeditor5-media-embed/theme/mediaembedediting.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-ui/theme/components/tooltip/mixins/_tooltip.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-media-embed/mediaembedediting.css',
+					],
+					names: [],
+					mappings:
+						'AAQC,0CACC,YAAa,CACb,qBAAsB,CACtB,kBAmBD,CCpBA,kFACC,aAqBD,CAHC,oBAnBD,kFAoBE,YAEF,CADC,CDlBA,sEAIC,cAAe,CAEf,iBAUD,CCoBD,wFACC,kBAAmB,CACnB,SACD,CD3BE,wGACC,eAAgB,CAChB,aACD,CAWD,6kBACC,YACD,CAYF,2LACC,mBACD,CElDA,MACC,0CAA2C,CAE3C,mDAA4D,CAC5D,2EACD,CAEA,mBACC,aA+FD,CA7FC,0CACC,0CAA+C,CAC/C,0CA4BD,CA1BC,uEACC,qDAAsD,CACtD,kDAAmD,CACnD,qCAAsC,CACtC,uBAA2B,CAC3B,qBAMD,CAJC,gFACC,UAAW,CACX,WACD,CAGD,4EACC,sDAAuD,CACvD,kBAAmB,CACnB,iBAAkB,CAClB,iBAAkB,CAClB,sBAOD,CALC,kFACC,4DAA6D,CAC7D,cAAe,CACf,yBACD,CAIF,wDACC,eAAgB,CAChB,gBACD,CAEA,4UAIC,gvGACD,CAEA,2EACC,kBAaD,CAXC,wGACC,orBACD,CAEA,6GACC,UAKD,CAHC,mHACC,UACD,CAIF,4EACC,2DAcD,CAZC,yGACC,4jHACD,CAGA,8GACC,aAKD,CAHC,oHACC,UACD,CAIF,6EAEC,iDAaD,CAXC,0GACC,48BACD,CAEA,+GACC,aAKD,CAHC,qHACC,UACD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/components/tooltip/mixins/_tooltip.css";\n\n.ck-media__wrapper {\n\t& .ck-media__placeholder {\n\t\tdisplay: flex;\n\t\tflex-direction: column;\n\t\talign-items: center;\n\n\t\t& .ck-media__placeholder__url {\n\t\t\t@mixin ck-tooltip_enabled;\n\n\t\t\t/* Otherwise the URL will overflow when the content is very narrow. */\n\t\t\tmax-width: 100%;\n\n\t\t\tposition: relative;\n\n\t\t\t&:hover {\n\t\t\t\t@mixin ck-tooltip_visible;\n\t\t\t}\n\n\t\t\t& .ck-media__placeholder__url__text {\n\t\t\t\toverflow: hidden;\n\t\t\t\tdisplay: block;\n\t\t\t}\n\t\t}\n\t}\n\n\t&[data-oembed-url*="twitter.com"],\n\t&[data-oembed-url*="google.com/maps"],\n\t&[data-oembed-url*="goo.gl/maps"],\n\t&[data-oembed-url*="maps.google.com"],\n\t&[data-oembed-url*="maps.app.goo.gl"],\n\t&[data-oembed-url*="facebook.com"],\n\t&[data-oembed-url*="instagram.com"] {\n\t\t& .ck-media__placeholder__icon * {\n\t\t\tdisplay: none;\n\t\t}\n\t}\n}\n\n/* Disable all mouse interaction as long as the editor is not read–only.\n   https://github.com/ckeditor/ckeditor5-media-embed/issues/58 */\n.ck-editor__editable:not(.ck-read-only) .ck-media__wrapper > *:not(.ck-media__placeholder) {\n\tpointer-events: none;\n}\n\n/* Disable all mouse interaction when the widget is not selected (e.g. to avoid opening links by accident).\n   https://github.com/ckeditor/ckeditor5-media-embed/issues/18 */\n.ck-editor__editable:not(.ck-read-only) .ck-widget:not(.ck-widget_selected) .ck-media__placeholder {\n\tpointer-events: none;\n}\n',
+						"/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n/**\n * Enables the tooltip, which is the tooltip is in DOM but\n * not yet displayed.\n */\n@define-mixin ck-tooltip_enabled {\n\t& .ck-tooltip {\n\t\tdisplay: block;\n\n\t\t/*\n\t\t * Don't display tooltips in devices which don't support :hover.\n\t\t * In fact, it's all about iOS, which forces user to click UI elements twice to execute\n\t\t * the primary action, when tooltips are enabled.\n\t\t *\n\t\t * Q: OK, but why not the following query?\n\t\t *\n\t\t *   @media (hover) {\n\t\t *       display: block;\n\t\t *   }\n\t\t *\n\t\t * A: Because FF does not support it and it would completely disable tooltips\n\t\t * in that browser.\n\t\t *\n\t\t * More in https://github.com/ckeditor/ckeditor5/issues/920.\n\t\t */\n\t\t@media (hover:none) {\n\t\t\tdisplay: none;\n\t\t}\n\t}\n}\n\n/**\n * Disables the tooltip making it disappear from DOM.\n */\n@define-mixin ck-tooltip_disabled {\n\t& .ck-tooltip {\n\t\tdisplay: none;\n\t}\n}\n\n/**\n * Shows the tooltip, which is already in DOM.\n * Requires `ck-tooltip_enabled` first.\n */\n@define-mixin ck-tooltip_visible {\n\t& .ck-tooltip {\n\t\tvisibility: visible;\n\t\topacity: 1;\n\t}\n}\n",
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n:root {\n\t--ck-media-embed-placeholder-icon-size: 3em;\n\n\t--ck-color-media-embed-placeholder-url-text: hsl(0, 0%, 46%);\n\t--ck-color-media-embed-placeholder-url-text-hover: var(--ck-color-base-text);\n}\n\n.ck-media__wrapper {\n\tmargin: 0 auto;\n\n\t& .ck-media__placeholder {\n\t\tpadding: calc( 3 * var(--ck-spacing-standard) );\n\t\tbackground: var(--ck-color-base-foreground);\n\n\t\t& .ck-media__placeholder__icon {\n\t\t\tmin-width: var(--ck-media-embed-placeholder-icon-size);\n\t\t\theight: var(--ck-media-embed-placeholder-icon-size);\n\t\t\tmargin-bottom: var(--ck-spacing-large);\n\t\t\tbackground-position: center;\n\t\t\tbackground-size: cover;\n\n\t\t\t& .ck-icon {\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t}\n\t\t}\n\n\t\t& .ck-media__placeholder__url__text {\n\t\t\tcolor: var(--ck-color-media-embed-placeholder-url-text);\n\t\t\twhite-space: nowrap;\n\t\t\ttext-align: center;\n\t\t\tfont-style: italic;\n\t\t\ttext-overflow: ellipsis;\n\n\t\t\t&:hover {\n\t\t\t\tcolor: var(--ck-color-media-embed-placeholder-url-text-hover);\n\t\t\t\tcursor: pointer;\n\t\t\t\ttext-decoration: underline;\n\t\t\t}\n\t\t}\n\t}\n\n\t&[data-oembed-url*="open.spotify.com"] {\n\t\tmax-width: 300px;\n\t\tmax-height: 380px;\n\t}\n\n\t&[data-oembed-url*="google.com/maps"] .ck-media__placeholder__icon,\n\t&[data-oembed-url*="goo.gl/maps"] .ck-media__placeholder__icon,\n\t&[data-oembed-url*="maps.google.com"] .ck-media__placeholder__icon,\n\t&[data-oembed-url*="maps.app.goo.gl"] .ck-media__placeholder__icon {\n\t\tbackground-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAuMzc4IiBoZWlnaHQ9IjI1NC4xNjciIHZpZXdCb3g9IjAgMCA2Ni4yNDYgNjcuMjQ4Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTcyLjUzMSAtMjE4LjQ1NSkgc2NhbGUoLjk4MDEyKSI+PHJlY3Qgcnk9IjUuMjM4IiByeD0iNS4yMzgiIHk9IjIzMS4zOTkiIHg9IjE3Ni4wMzEiIGhlaWdodD0iNjAuMDk5IiB3aWR0aD0iNjAuMDk5IiBmaWxsPSIjMzRhNjY4IiBwYWludC1vcmRlcj0ibWFya2VycyBzdHJva2UgZmlsbCIvPjxwYXRoIGQ9Ik0yMDYuNDc3IDI2MC45bC0yOC45ODcgMjguOTg3YTUuMjE4IDUuMjE4IDAgMCAwIDMuNzggMS42MWg0OS42MjFjMS42OTQgMCAzLjE5LS43OTggNC4xNDYtMi4wMzd6IiBmaWxsPSIjNWM4OGM1Ii8+PHBhdGggZD0iTTIyNi43NDIgMjIyLjk4OGMtOS4yNjYgMC0xNi43NzcgNy4xNy0xNi43NzcgMTYuMDE0LjAwNyAyLjc2Mi42NjMgNS40NzQgMi4wOTMgNy44NzUuNDMuNzAzLjgzIDEuNDA4IDEuMTkgMi4xMDcuMzMzLjUwMi42NSAxLjAwNS45NSAxLjUwOC4zNDMuNDc3LjY3My45NTcuOTg4IDEuNDQgMS4zMSAxLjc2OSAyLjUgMy41MDIgMy42MzcgNS4xNjguNzkzIDEuMjc1IDEuNjgzIDIuNjQgMi40NjYgMy45OSAyLjM2MyA0LjA5NCA0LjAwNyA4LjA5MiA0LjYgMTMuOTE0di4wMTJjLjE4Mi40MTIuNTE2LjY2Ni44NzkuNjY3LjQwMy0uMDAxLjc2OC0uMzE0LjkzLS43OTkuNjAzLTUuNzU2IDIuMjM4LTkuNzI5IDQuNTg1LTEzLjc5NC43ODItMS4zNSAxLjY3My0yLjcxNSAyLjQ2NS0zLjk5IDEuMTM3LTEuNjY2IDIuMzI4LTMuNCAzLjYzOC01LjE2OS4zMTUtLjQ4Mi42NDUtLjk2Mi45ODgtMS40MzkuMy0uNTAzLjYxNy0xLjAwNi45NS0xLjUwOC4zNTktLjcuNzYtMS40MDQgMS4xOS0yLjEwNyAxLjQyNi0yLjQwMiAyLTUuMTE0IDIuMDA0LTcuODc1IDAtOC44NDQtNy41MTEtMTYuMDE0LTE2Ljc3Ni0xNi4wMTR6IiBmaWxsPSIjZGQ0YjNlIiBwYWludC1vcmRlcj0ibWFya2VycyBzdHJva2UgZmlsbCIvPjxlbGxpcHNlIHJ5PSI1LjU2NCIgcng9IjUuODI4IiBjeT0iMjM5LjAwMiIgY3g9IjIyNi43NDIiIGZpbGw9IiM4MDJkMjciIHBhaW50LW9yZGVyPSJtYXJrZXJzIHN0cm9rZSBmaWxsIi8+PHBhdGggZD0iTTE5MC4zMDEgMjM3LjI4M2MtNC42NyAwLTguNDU3IDMuODUzLTguNDU3IDguNjA2czMuNzg2IDguNjA3IDguNDU3IDguNjA3YzMuMDQzIDAgNC44MDYtLjk1OCA2LjMzNy0yLjUxNiAxLjUzLTEuNTU3IDIuMDg3LTMuOTEzIDIuMDg3LTYuMjkgMC0uMzYyLS4wMjMtLjcyMi0uMDY0LTEuMDc5aC04LjI1N3YzLjA0M2g0Ljg1Yy0uMTk3Ljc1OS0uNTMxIDEuNDUtMS4wNTggMS45ODYtLjk0Mi45NTgtMi4wMjggMS41NDgtMy45MDEgMS41NDgtMi44NzYgMC01LjIwOC0yLjM3Mi01LjIwOC01LjI5OSAwLTIuOTI2IDIuMzMyLTUuMjk5IDUuMjA4LTUuMjk5IDEuMzk5IDAgMi42MTguNDA3IDMuNTg0IDEuMjkzbDIuMzgxLTIuMzhjMC0uMDAyLS4wMDMtLjAwNC0uMDA0LS4wMDUtMS41ODgtMS41MjQtMy42Mi0yLjIxNS01Ljk1NS0yLjIxNXptNC40MyA1LjY2bC4wMDMuMDA2di0uMDAzeiIgZmlsbD0iI2ZmZiIgcGFpbnQtb3JkZXI9Im1hcmtlcnMgc3Ryb2tlIGZpbGwiLz48cGF0aCBkPSJNMjE1LjE4NCAyNTEuOTI5bC03Ljk4IDcuOTc5IDI4LjQ3NyAyOC40NzVjLjI4Ny0uNjQ5LjQ0OS0xLjM2Ni40NDktMi4xMjN2LTMxLjE2NWMtLjQ2OS42NzUtLjkzNCAxLjM0OS0xLjM4MiAyLjAwNS0uNzkyIDEuMjc1LTEuNjgyIDIuNjQtMi40NjUgMy45OS0yLjM0NyA0LjA2NS0zLjk4MiA4LjAzOC00LjU4NSAxMy43OTQtLjE2Mi40ODUtLjUyNy43OTgtLjkzLjc5OS0uMzYzLS4wMDEtLjY5Ny0uMjU1LS44NzktLjY2N3YtLjAxMmMtLjU5My01LjgyMi0yLjIzNy05LjgyLTQuNi0xMy45MTQtLjc4My0xLjM1LTEuNjczLTIuNzE1LTIuNDY2LTMuOTktMS4xMzctMS42NjYtMi4zMjctMy40LTMuNjM3LTUuMTY5bC0uMDAyLS4wMDN6IiBmaWxsPSIjYzNjM2MzIi8+PHBhdGggZD0iTTIxMi45ODMgMjQ4LjQ5NWwtMzYuOTUyIDM2Ljk1M3YuODEyYTUuMjI3IDUuMjI3IDAgMCAwIDUuMjM4IDUuMjM4aDEuMDE1bDM1LjY2Ni0zNS42NjZhMTM2LjI3NSAxMzYuMjc1IDAgMCAwLTIuNzY0LTMuOSAzNy41NzUgMzcuNTc1IDAgMCAwLS45ODktMS40NGMtLjI5OS0uNTAzLS42MTYtMS4wMDYtLjk1LTEuNTA4LS4wODMtLjE2Mi0uMTc2LS4zMjYtLjI2NC0uNDg5eiIgZmlsbD0iI2ZkZGM0ZiIgcGFpbnQtb3JkZXI9Im1hcmtlcnMgc3Ryb2tlIGZpbGwiLz48cGF0aCBkPSJNMjExLjk5OCAyNjEuMDgzbC02LjE1MiA2LjE1MSAyNC4yNjQgMjQuMjY0aC43ODFhNS4yMjcgNS4yMjcgMCAwIDAgNS4yMzktNS4yMzh2LTEuMDQ1eiIgZmlsbD0iI2ZmZiIgcGFpbnQtb3JkZXI9Im1hcmtlcnMgc3Ryb2tlIGZpbGwiLz48L2c+PC9zdmc+);\n\t}\n\n\t&[data-oembed-url*="facebook.com"] .ck-media__placeholder {\n\t\tbackground: hsl(220, 46%, 48%);\n\n\t\t& .ck-media__placeholder__icon {\n\t\t\tbackground-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSIxMDI0cHgiIGhlaWdodD0iMTAyNHB4IiB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPiAgICAgICAgPHRpdGxlPkZpbGwgMTwvdGl0bGU+ICAgIDxkZXNjPkNyZWF0ZWQgd2l0aCBTa2V0Y2guPC9kZXNjPiAgICA8ZGVmcz48L2RlZnM+ICAgIDxnIGlkPSJQYWdlLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPiAgICAgICAgPGcgaWQ9ImZMb2dvX1doaXRlIiBmaWxsPSIjRkZGRkZFIj4gICAgICAgICAgICA8cGF0aCBkPSJNOTY3LjQ4NCwwIEw1Ni41MTcsMCBDMjUuMzA0LDAgMCwyNS4zMDQgMCw1Ni41MTcgTDAsOTY3LjQ4MyBDMCw5OTguNjk0IDI1LjI5NywxMDI0IDU2LjUyMiwxMDI0IEw1NDcsMTAyNCBMNTQ3LDYyOCBMNDE0LDYyOCBMNDE0LDQ3MyBMNTQ3LDQ3MyBMNTQ3LDM1OS4wMjkgQzU0NywyMjYuNzY3IDYyNy43NzMsMTU0Ljc0NyA3NDUuNzU2LDE1NC43NDcgQzgwMi4yNjksMTU0Ljc0NyA4NTAuODQyLDE1OC45NTUgODY1LDE2MC44MzYgTDg2NSwyOTkgTDc4My4zODQsMjk5LjAzNyBDNzE5LjM5MSwyOTkuMDM3IDcwNywzMjkuNTI5IDcwNywzNzQuMjczIEw3MDcsNDczIEw4NjAuNDg3LDQ3MyBMODQwLjUwMSw2MjggTDcwNyw2MjggTDcwNywxMDI0IEw5NjcuNDg0LDEwMjQgQzk5OC42OTcsMTAyNCAxMDI0LDk5OC42OTcgMTAyNCw5NjcuNDg0IEwxMDI0LDU2LjUxNSBDMTAyNCwyNS4zMDMgOTk4LjY5NywwIDk2Ny40ODQsMCIgaWQ9IkZpbGwtMSI+PC9wYXRoPiAgICAgICAgPC9nPiAgICA8L2c+PC9zdmc+);\n\t\t}\n\n\t\t& .ck-media__placeholder__url__text {\n\t\t\tcolor: hsl(220, 100%, 90%);\n\n\t\t\t&:hover {\n\t\t\t\tcolor: hsl(0, 0%, 100%);\n\t\t\t}\n\t\t}\n\t}\n\n\t&[data-oembed-url*="instagram.com"] .ck-media__placeholder {\n\t\tbackground: linear-gradient(-135deg,hsl(246, 100%, 39%),hsl(302, 100%, 36%),hsl(0, 100%, 48%));\n\n\t\t& .ck-media__placeholder__icon {\n\t\t\tbackground-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSI1MDRweCIgaGVpZ2h0PSI1MDRweCIgdmlld0JveD0iMCAwIDUwNCA1MDQiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+ICAgICAgICA8dGl0bGU+Z2x5cGgtbG9nb19NYXkyMDE2PC90aXRsZT4gICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+ICAgIDxkZWZzPiAgICAgICAgPHBvbHlnb24gaWQ9InBhdGgtMSIgcG9pbnRzPSIwIDAuMTU5IDUwMy44NDEgMC4xNTkgNTAzLjg0MSA1MDMuOTQgMCA1MDMuOTQiPjwvcG9seWdvbj4gICAgPC9kZWZzPiAgICA8ZyBpZD0iZ2x5cGgtbG9nb19NYXkyMDE2IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4gICAgICAgIDxnIGlkPSJHcm91cC0zIj4gICAgICAgICAgICA8bWFzayBpZD0ibWFzay0yIiBmaWxsPSJ3aGl0ZSI+ICAgICAgICAgICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3BhdGgtMSI+PC91c2U+ICAgICAgICAgICAgPC9tYXNrPiAgICAgICAgICAgIDxnIGlkPSJDbGlwLTIiPjwvZz4gICAgICAgICAgICA8cGF0aCBkPSJNMjUxLjkyMSwwLjE1OSBDMTgzLjUwMywwLjE1OSAxNzQuOTI0LDAuNDQ5IDE0OC4wNTQsMS42NzUgQzEyMS4yNCwyLjg5OCAxMDIuOTI3LDcuMTU3IDg2LjkwMywxMy4zODUgQzcwLjMzNywxOS44MjIgNTYuMjg4LDI4LjQzNiA0Mi4yODIsNDIuNDQxIEMyOC4yNzcsNTYuNDQ3IDE5LjY2Myw3MC40OTYgMTMuMjI2LDg3LjA2MiBDNi45OTgsMTAzLjA4NiAyLjczOSwxMjEuMzk5IDEuNTE2LDE0OC4yMTMgQzAuMjksMTc1LjA4MyAwLDE4My42NjIgMCwyNTIuMDggQzAsMzIwLjQ5NyAwLjI5LDMyOS4wNzYgMS41MTYsMzU1Ljk0NiBDMi43MzksMzgyLjc2IDYuOTk4LDQwMS4wNzMgMTMuMjI2LDQxNy4wOTcgQzE5LjY2Myw0MzMuNjYzIDI4LjI3Nyw0NDcuNzEyIDQyLjI4Miw0NjEuNzE4IEM1Ni4yODgsNDc1LjcyMyA3MC4zMzcsNDg0LjMzNyA4Ni45MDMsNDkwLjc3NSBDMTAyLjkyNyw0OTcuMDAyIDEyMS4yNCw1MDEuMjYxIDE0OC4wNTQsNTAyLjQ4NCBDMTc0LjkyNCw1MDMuNzEgMTgzLjUwMyw1MDQgMjUxLjkyMSw1MDQgQzMyMC4zMzgsNTA0IDMyOC45MTcsNTAzLjcxIDM1NS43ODcsNTAyLjQ4NCBDMzgyLjYwMSw1MDEuMjYxIDQwMC45MTQsNDk3LjAwMiA0MTYuOTM4LDQ5MC43NzUgQzQzMy41MDQsNDg0LjMzNyA0NDcuNTUzLDQ3NS43MjMgNDYxLjU1OSw0NjEuNzE4IEM0NzUuNTY0LDQ0Ny43MTIgNDg0LjE3OCw0MzMuNjYzIDQ5MC42MTYsNDE3LjA5NyBDNDk2Ljg0Myw0MDEuMDczIDUwMS4xMDIsMzgyLjc2IDUwMi4zMjUsMzU1Ljk0NiBDNTAzLjU1MSwzMjkuMDc2IDUwMy44NDEsMzIwLjQ5NyA1MDMuODQxLDI1Mi4wOCBDNTAzLjg0MSwxODMuNjYyIDUwMy41NTEsMTc1LjA4MyA1MDIuMzI1LDE0OC4yMTMgQzUwMS4xMDIsMTIxLjM5OSA0OTYuODQzLDEwMy4wODYgNDkwLjYxNiw4Ny4wNjIgQzQ4NC4xNzgsNzAuNDk2IDQ3NS41NjQsNTYuNDQ3IDQ2MS41NTksNDIuNDQxIEM0NDcuNTUzLDI4LjQzNiA0MzMuNTA0LDE5LjgyMiA0MTYuOTM4LDEzLjM4NSBDNDAwLjkxNCw3LjE1NyAzODIuNjAxLDIuODk4IDM1NS43ODcsMS42NzUgQzMyOC45MTcsMC40NDkgMzIwLjMzOCwwLjE1OSAyNTEuOTIxLDAuMTU5IFogTTI1MS45MjEsNDUuNTUgQzMxOS4xODYsNDUuNTUgMzI3LjE1NCw0NS44MDcgMzUzLjcxOCw0Ny4wMTkgQzM3OC4yOCw0OC4xMzkgMzkxLjYxOSw1Mi4yNDMgNDAwLjQ5Niw1NS42OTMgQzQxMi4yNTUsNjAuMjYzIDQyMC42NDcsNjUuNzIyIDQyOS40NjIsNzQuNTM4IEM0MzguMjc4LDgzLjM1MyA0NDMuNzM3LDkxLjc0NSA0NDguMzA3LDEwMy41MDQgQzQ1MS43NTcsMTEyLjM4MSA0NTUuODYxLDEyNS43MiA0NTYuOTgxLDE1MC4yODIgQzQ1OC4xOTMsMTc2Ljg0NiA0NTguNDUsMTg0LjgxNCA0NTguNDUsMjUyLjA4IEM0NTguNDUsMzE5LjM0NSA0NTguMTkzLDMyNy4zMTMgNDU2Ljk4MSwzNTMuODc3IEM0NTUuODYxLDM3OC40MzkgNDUxLjc1NywzOTEuNzc4IDQ0OC4zMDcsNDAwLjY1NSBDNDQzLjczNyw0MTIuNDE0IDQzOC4yNzgsNDIwLjgwNiA0MjkuNDYyLDQyOS42MjEgQzQyMC42NDcsNDM4LjQzNyA0MTIuMjU1LDQ0My44OTYgNDAwLjQ5Niw0NDguNDY2IEMzOTEuNjE5LDQ1MS45MTYgMzc4LjI4LDQ1Ni4wMiAzNTMuNzE4LDQ1Ny4xNCBDMzI3LjE1OCw0NTguMzUyIDMxOS4xOTEsNDU4LjYwOSAyNTEuOTIxLDQ1OC42MDkgQzE4NC42NSw0NTguNjA5IDE3Ni42ODQsNDU4LjM1MiAxNTAuMTIzLDQ1Ny4xNCBDMTI1LjU2MSw0NTYuMDIgMTEyLjIyMiw0NTEuOTE2IDEwMy4zNDUsNDQ4LjQ2NiBDOTEuNTg2LDQ0My44OTYgODMuMTk0LDQzOC40MzcgNzQuMzc5LDQyOS42MjEgQzY1LjU2NCw0MjAuODA2IDYwLjEwNCw0MTIuNDE0IDU1LjUzNCw0MDAuNjU1IEM1Mi4wODQsMzkxLjc3OCA0Ny45OCwzNzguNDM5IDQ2Ljg2LDM1My44NzcgQzQ1LjY0OCwzMjcuMzEzIDQ1LjM5MSwzMTkuMzQ1IDQ1LjM5MSwyNTIuMDggQzQ1LjM5MSwxODQuODE0IDQ1LjY0OCwxNzYuODQ2IDQ2Ljg2LDE1MC4yODIgQzQ3Ljk4LDEyNS43MiA1Mi4wODQsMTEyLjM4MSA1NS41MzQsMTAzLjUwNCBDNjAuMTA0LDkxLjc0NSA2NS41NjMsODMuMzUzIDc0LjM3OSw3NC41MzggQzgzLjE5NCw2NS43MjIgOTEuNTg2LDYwLjI2MyAxMDMuMzQ1LDU1LjY5MyBDMTEyLjIyMiw1Mi4yNDMgMTI1LjU2MSw0OC4xMzkgMTUwLjEyMyw0Ny4wMTkgQzE3Ni42ODcsNDUuODA3IDE4NC42NTUsNDUuNTUgMjUxLjkyMSw0NS41NSBaIiBpZD0iRmlsbC0xIiBmaWxsPSIjRkZGRkZGIiBtYXNrPSJ1cmwoI21hc2stMikiPjwvcGF0aD4gICAgICAgIDwvZz4gICAgICAgIDxwYXRoIGQ9Ik0yNTEuOTIxLDMzNi4wNTMgQzIwNS41NDMsMzM2LjA1MyAxNjcuOTQ3LDI5OC40NTcgMTY3Ljk0NywyNTIuMDggQzE2Ny45NDcsMjA1LjcwMiAyMDUuNTQzLDE2OC4xMDYgMjUxLjkyMSwxNjguMTA2IEMyOTguMjk4LDE2OC4xMDYgMzM1Ljg5NCwyMDUuNzAyIDMzNS44OTQsMjUyLjA4IEMzMzUuODk0LDI5OC40NTcgMjk4LjI5OCwzMzYuMDUzIDI1MS45MjEsMzM2LjA1MyBaIE0yNTEuOTIxLDEyMi43MTUgQzE4MC40NzQsMTIyLjcxNSAxMjIuNTU2LDE4MC42MzMgMTIyLjU1NiwyNTIuMDggQzEyMi41NTYsMzIzLjUyNiAxODAuNDc0LDM4MS40NDQgMjUxLjkyMSwzODEuNDQ0IEMzMjMuMzY3LDM4MS40NDQgMzgxLjI4NSwzMjMuNTI2IDM4MS4yODUsMjUyLjA4IEMzODEuMjg1LDE4MC42MzMgMzIzLjM2NywxMjIuNzE1IDI1MS45MjEsMTIyLjcxNSBaIiBpZD0iRmlsbC00IiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+ICAgICAgICA8cGF0aCBkPSJNNDE2LjYyNywxMTcuNjA0IEM0MTYuNjI3LDEzNC4zIDQwMy4wOTIsMTQ3LjgzNCAzODYuMzk2LDE0Ny44MzQgQzM2OS43MDEsMTQ3LjgzNCAzNTYuMTY2LDEzNC4zIDM1Ni4xNjYsMTE3LjYwNCBDMzU2LjE2NiwxMDAuOTA4IDM2OS43MDEsODcuMzczIDM4Ni4zOTYsODcuMzczIEM0MDMuMDkyLDg3LjM3MyA0MTYuNjI3LDEwMC45MDggNDE2LjYyNywxMTcuNjA0IiBpZD0iRmlsbC01IiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+ICAgIDwvZz48L3N2Zz4=);\n\t\t}\n\n\t\t/* stylelint-disable-next-line no-descending-specificity */\n\t\t& .ck-media__placeholder__url__text {\n\t\t\tcolor: hsl(302, 100%, 94%);\n\n\t\t\t&:hover {\n\t\t\t\tcolor: hsl(0, 0%, 100%);\n\t\t\t}\n\t\t}\n\t}\n\n\t&[data-oembed-url*="twitter.com"] .ck.ck-media__placeholder {\n\t\t/* Use gradient to contrast with focused widget (ckeditor/ckeditor5-media-embed#22). */\n\t\tbackground: linear-gradient( to right, hsl(201, 85%, 70%), hsl(201, 85%, 35%) );\n\n\t\t& .ck-media__placeholder__icon {\n\t\t\tbackground-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48c3ZnIHZlcnNpb249IjEuMSIgaWQ9IldoaXRlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDQwMCA0MDA7IiB4bWw6c3BhY2U9InByZXNlcnZlIj48c3R5bGUgdHlwZT0idGV4dC9jc3MiPi5zdDB7ZmlsbDojRkZGRkZGO308L3N0eWxlPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik00MDAsMjAwYzAsMTEwLjUtODkuNSwyMDAtMjAwLDIwMFMwLDMxMC41LDAsMjAwUzg5LjUsMCwyMDAsMFM0MDAsODkuNSw0MDAsMjAweiBNMTYzLjQsMzA1LjVjODguNywwLDEzNy4yLTczLjUsMTM3LjItMTM3LjJjMC0yLjEsMC00LjItMC4xLTYuMmM5LjQtNi44LDE3LjYtMTUuMywyNC4xLTI1Yy04LjYsMy44LTE3LjksNi40LTI3LjcsNy42YzEwLTYsMTcuNi0xNS40LDIxLjItMjYuN2MtOS4zLDUuNS0xOS42LDkuNS0zMC42LDExLjdjLTguOC05LjQtMjEuMy0xNS4yLTM1LjItMTUuMmMtMjYuNiwwLTQ4LjIsMjEuNi00OC4yLDQ4LjJjMCwzLjgsMC40LDcuNSwxLjMsMTFjLTQwLjEtMi03NS42LTIxLjItOTkuNC01MC40Yy00LjEsNy4xLTYuNSwxNS40LTYuNSwyNC4yYzAsMTYuNyw4LjUsMzEuNSwyMS41LDQwLjFjLTcuOS0wLjItMTUuMy0yLjQtMjEuOC02YzAsMC4yLDAsMC40LDAsMC42YzAsMjMuNCwxNi42LDQyLjgsMzguNyw0Ny4zYy00LDEuMS04LjMsMS43LTEyLjcsMS43Yy0zLjEsMC02LjEtMC4zLTkuMS0wLjljNi4xLDE5LjIsMjMuOSwzMy4xLDQ1LDMzLjVjLTE2LjUsMTIuOS0zNy4zLDIwLjYtNTkuOSwyMC42Yy0zLjksMC03LjctMC4yLTExLjUtMC43QzExMC44LDI5Ny41LDEzNi4yLDMwNS41LDE2My40LDMwNS41Ii8+PC9zdmc+);\n\t\t}\n\n\t\t& .ck-media__placeholder__url__text {\n\t\t\tcolor: hsl(201, 100%, 86%);\n\n\t\t\t&:hover {\n\t\t\t\tcolor: hsl(0, 0%, 100%);\n\t\t\t}\n\t\t}\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck.ck-media-form{display:flex;align-items:flex-start;flex-direction:row;flex-wrap:nowrap}.ck.ck-media-form .ck-labeled-field-view{display:inline-block}.ck.ck-media-form .ck-label{display:none}@media screen and (max-width:600px){.ck.ck-media-form{flex-wrap:wrap}.ck.ck-media-form .ck-labeled-field-view{flex-basis:100%}.ck.ck-media-form .ck-button{flex-basis:50%}}',
+				'',
+				{
+					version: 3,
+					sources: [
+						'webpack://./node_modules/@ckeditor/ckeditor5-media-embed/theme/mediaform.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-ui/theme/mixins/_rwd.css',
+					],
+					names: [],
+					mappings:
+						'AAOA,kBACC,YAAa,CACb,sBAAuB,CACvB,kBAAmB,CACnB,gBAqBD,CAnBC,yCACC,oBACD,CAEA,4BACC,YACD,CCbA,oCDCD,kBAeE,cAUF,CARE,yCACC,eACD,CAEA,6BACC,cACD,CCtBD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_rwd.css";\n\n.ck.ck-media-form {\n\tdisplay: flex;\n\talign-items: flex-start;\n\tflex-direction: row;\n\tflex-wrap: nowrap;\n\n\t& .ck-labeled-field-view {\n\t\tdisplay: inline-block;\n\t}\n\n\t& .ck-label {\n\t\tdisplay: none;\n\t}\n\n\t@mixin ck-media-phone {\n\t\tflex-wrap: wrap;\n\n\t\t& .ck-labeled-field-view {\n\t\t\tflex-basis: 100%;\n\t\t}\n\n\t\t& .ck-button {\n\t\t\tflex-basis: 50%;\n\t\t}\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@define-mixin ck-media-phone {\n\t@media screen and (max-width: 600px) {\n\t\t@mixin-content;\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck-content .media{clear:both;margin:.9em 0;display:block;min-width:15em}',
+				'',
+				{
+					version: 3,
+					sources: ['webpack://./node_modules/@ckeditor/ckeditor5-media-embed/theme/mediaembed.css'],
+					names: [],
+					mappings: 'AAKA,mBAGC,UAAW,CAKX,aAAe,CAIf,aAAc,CAId,cACD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck-content .media {\n\t/* Don\'t allow floated content overlap the media.\n\thttps://github.com/ckeditor/ckeditor5-media-embed/issues/53 */\n\tclear: both;\n\n\t/* Make sure there is some space between the content and the media. */\n\t/* The first value should be equal to --ck-spacing-large variable if used in the editor context\n\tto avoid the content jumping (See https://github.com/ckeditor/ckeditor5/issues/9825). */\n\tmargin: 0.9em 0;\n\n\t/* Make sure media is not overriden with Bootstrap default `flex` value.\n\tSee: https://github.com/ckeditor/ckeditor5/issues/1373. */\n\tdisplay: block;\n\n\t/* Give the media some minimal width in the content to prevent them\n\tfrom being "squashed" in tight spaces, e.g. in table cells (#44) */\n\tmin-width: 15em;\n}\n',
 					],
 					sourceRoot: '',
 				},
@@ -2012,6 +2166,205 @@
 			var a = s()(i.a);
 			a.push([
 				t.i,
+				':root{--ck-color-table-caption-background:#f7f7f7;--ck-color-table-caption-text:#333;--ck-color-table-caption-highlighted-background:#fd0}.ck-content .table>figcaption{display:table-caption;caption-side:top;word-break:break-word;text-align:center;color:var(--ck-color-table-caption-text);background-color:var(--ck-color-table-caption-background);padding:.6em;font-size:.75em;outline-offset:-1px}.ck.ck-editor__editable .table>figcaption.table__caption_highlighted{animation:ck-table-caption-highlight .6s ease-out}.ck.ck-editor__editable .table>figcaption.ck-placeholder:before{padding-left:inherit;padding-right:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@keyframes ck-table-caption-highlight{0%{background-color:var(--ck-color-table-caption-highlighted-background)}to{background-color:var(--ck-color-table-caption-background)}}',
+				'',
+				{
+					version: 3,
+					sources: ['webpack://./node_modules/@ckeditor/ckeditor5-table/theme/tablecaption.css'],
+					names: [],
+					mappings:
+						'AAKA,MACC,2CAAoD,CACpD,kCAA8C,CAC9C,oDACD,CAGA,8BACC,qBAAsB,CACtB,gBAAiB,CACjB,qBAAsB,CACtB,iBAAkB,CAClB,wCAAyC,CACzC,yDAA0D,CAC1D,YAAa,CACb,eAAgB,CAChB,mBACD,CAIC,qEACC,iDACD,CAEA,gEACC,oBAAqB,CACrB,qBAAsB,CAMtB,kBAAmB,CACnB,eAAgB,CAChB,sBACD,CAGD,sCACC,GACC,qEACD,CAEA,GACC,yDACD,CACD',
+					sourcesContent: [
+						"/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n:root {\n\t--ck-color-table-caption-background: hsl(0, 0%, 97%);\n\t--ck-color-table-caption-text: hsl(0, 0%, 20%);\n\t--ck-color-table-caption-highlighted-background: hsl(52deg 100% 50%);\n}\n\n/* Content styles */\n.ck-content .table > figcaption {\n\tdisplay: table-caption;\n\tcaption-side: top;\n\tword-break: break-word;\n\ttext-align: center;\n\tcolor: var(--ck-color-table-caption-text);\n\tbackground-color: var(--ck-color-table-caption-background);\n\tpadding: .6em;\n\tfont-size: .75em;\n\toutline-offset: -1px;\n}\n\n/* Editing styles */\n.ck.ck-editor__editable .table > figcaption {\n\t&.table__caption_highlighted {\n\t\tanimation: ck-table-caption-highlight .6s ease-out;\n\t}\n\n\t&.ck-placeholder::before {\n\t\tpadding-left: inherit;\n\t\tpadding-right: inherit;\n\n\t\t/*\n\t\t * Make sure the table caption placeholder doesn't overflow the placeholder area.\n\t\t * See https://github.com/ckeditor/ckeditor5/issues/9162.\n\t\t */\n\t\twhite-space: nowrap;\n\t\toverflow: hidden;\n\t\ttext-overflow: ellipsis;\n\t}\n}\n\n@keyframes ck-table-caption-highlight {\n\t0% {\n\t\tbackground-color: var(--ck-color-table-caption-highlighted-background);\n\t}\n\n\t100% {\n\t\tbackground-color: var(--ck-color-table-caption-background);\n\t}\n}\n",
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck.ck-input-color{width:100%;display:flex;flex-direction:row-reverse}.ck.ck-input-color>input.ck.ck-input-text{min-width:auto;flex-grow:1}.ck.ck-input-color>div.ck.ck-dropdown{min-width:auto}.ck.ck-input-color>div.ck.ck-dropdown>.ck-input-color__button .ck-dropdown__arrow{display:none}.ck.ck-input-color .ck.ck-input-color__button .ck.ck-input-color__button__preview{position:relative;overflow:hidden}.ck.ck-input-color .ck.ck-input-color__button .ck.ck-input-color__button__preview>.ck.ck-input-color__button__preview__no-color-indicator{position:absolute;display:block}[dir=ltr] .ck.ck-input-color>.ck.ck-input-text{border-top-right-radius:0;border-bottom-right-radius:0}[dir=rtl] .ck.ck-input-color>.ck.ck-input-text{border-top-left-radius:0;border-bottom-left-radius:0}.ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button{padding:0}[dir=ltr] .ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button{border-left-width:0;border-top-left-radius:0;border-bottom-left-radius:0}[dir=rtl] .ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button{border-right-width:0;border-top-right-radius:0;border-bottom-right-radius:0}.ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button.ck-disabled{background:var(--ck-color-input-disabled-background)}.ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button>.ck.ck-input-color__button__preview{border-radius:0}.ck-rounded-corners .ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button>.ck.ck-input-color__button__preview,.ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button>.ck.ck-input-color__button__preview.ck-rounded-corners{border-radius:var(--ck-border-radius)}.ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button>.ck.ck-input-color__button__preview{width:20px;height:20px;border:1px solid var(--ck-color-input-border)}.ck.ck-input-color>.ck.ck-dropdown>.ck.ck-button.ck-input-color__button>.ck.ck-input-color__button__preview>.ck.ck-input-color__button__preview__no-color-indicator{top:-30%;left:50%;height:150%;width:8%;background:red;border-radius:2px;transform:rotate(45deg);transform-origin:50%}.ck.ck-input-color .ck.ck-input-color__remove-color{width:100%;border-bottom:1px solid var(--ck-color-input-border);padding:calc(var(--ck-spacing-standard)/2) var(--ck-spacing-standard);border-bottom-left-radius:0;border-bottom-right-radius:0}[dir=ltr] .ck.ck-input-color .ck.ck-input-color__remove-color{border-top-right-radius:0}[dir=rtl] .ck.ck-input-color .ck.ck-input-color__remove-color{border-top-left-radius:0}.ck.ck-input-color .ck.ck-input-color__remove-color .ck.ck-icon{margin-right:var(--ck-spacing-standard)}[dir=rtl] .ck.ck-input-color .ck.ck-input-color__remove-color .ck.ck-icon{margin-right:0;margin-left:var(--ck-spacing-standard)}',
+				'',
+				{
+					version: 3,
+					sources: [
+						'webpack://./node_modules/@ckeditor/ckeditor5-table/theme/colorinput.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-table/colorinput.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/mixins/_rounded.css',
+					],
+					names: [],
+					mappings:
+						'AAKA,mBACC,UAAW,CACX,YAAa,CACb,0BA2BD,CAzBC,0CACC,cAAe,CACf,WACD,CAEA,sCACC,cAMD,CAHC,kFACC,YACD,CAIA,kFACC,iBAAkB,CAClB,eAMD,CAJC,0IACC,iBAAkB,CAClB,aACD,CCvBF,+CAEE,yBAA0B,CAC1B,4BAOF,CAVA,+CAOE,wBAAyB,CACzB,2BAEF,CAGC,wEACC,SAoCD,CArCA,kFAIE,mBAAoB,CACpB,wBAAyB,CACzB,2BA+BF,CArCA,kFAUE,oBAAqB,CACrB,yBAA0B,CAC1B,4BAyBF,CAtBC,oFACC,oDACD,CAEA,4GC9BF,eD+CE,CAjBA,+PC1BD,qCD2CC,CAjBA,4GAGC,UAAW,CACX,WAAY,CACZ,6CAYD,CAVC,oKACC,QAAS,CACT,QAAS,CACT,WAAY,CACZ,QAAS,CACT,cAA6B,CAC7B,iBAAkB,CAClB,uBAAwB,CACxB,oBACD,CAKH,oDACC,UAAW,CACX,oDAAqD,CACrD,qEAAwE,CAExE,2BAA4B,CAC5B,4BAkBD,CAxBA,8DASE,yBAeF,CAxBA,8DAaE,wBAWF,CARC,gEACC,uCAMD,CAPA,0EAIE,cAAe,CACf,sCAEF',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-input-color {\n\twidth: 100%;\n\tdisplay: flex;\n\tflex-direction: row-reverse;\n\n\t& > input.ck.ck-input-text {\n\t\tmin-width: auto;\n\t\tflex-grow: 1;\n\t}\n\n\t& > div.ck.ck-dropdown {\n\t\tmin-width: auto;\n\n\t\t/* This dropdown has no arrow but a color preview instead. */\n\t\t& > .ck-input-color__button .ck-dropdown__arrow {\n\t\t\tdisplay: none;\n\t\t}\n\t}\n\n\t& .ck.ck-input-color__button {\n\t\t& .ck.ck-input-color__button__preview {\n\t\t\tposition: relative;\n\t\t\toverflow: hidden;\n\n\t\t\t& > .ck.ck-input-color__button__preview__no-color-indicator {\n\t\t\t\tposition: absolute;\n\t\t\t\tdisplay: block;\n\t\t\t}\n\t\t}\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_dir.css";\n@import "../mixins/_rounded.css";\n\n.ck.ck-input-color {\n\t& > .ck.ck-input-text {\n\t\t@mixin ck-dir ltr {\n\t\t\tborder-top-right-radius: 0;\n\t\t\tborder-bottom-right-radius: 0;\n\t\t}\n\n\t\t@mixin ck-dir rtl {\n\t\t\tborder-top-left-radius: 0;\n\t\t\tborder-bottom-left-radius: 0;\n\t\t}\n\t}\n\n\t& > .ck.ck-dropdown {\n\t\t& > .ck.ck-button.ck-input-color__button {\n\t\t\tpadding: 0;\n\n\t\t\t@mixin ck-dir ltr {\n\t\t\t\tborder-left-width: 0;\n\t\t\t\tborder-top-left-radius: 0;\n\t\t\t\tborder-bottom-left-radius: 0;\n\t\t\t}\n\n\t\t\t@mixin ck-dir rtl {\n\t\t\t\tborder-right-width: 0;\n\t\t\t\tborder-top-right-radius: 0;\n\t\t\t\tborder-bottom-right-radius: 0;\n\t\t\t}\n\n\t\t\t&.ck-disabled {\n\t\t\t\tbackground: var(--ck-color-input-disabled-background);\n\t\t\t}\n\n\t\t\t& > .ck.ck-input-color__button__preview {\n\t\t\t\t@mixin ck-rounded-corners;\n\n\t\t\t\twidth: 20px;\n\t\t\t\theight: 20px;\n\t\t\t\tborder: 1px solid var(--ck-color-input-border);\n\n\t\t\t\t& > .ck.ck-input-color__button__preview__no-color-indicator {\n\t\t\t\t\ttop: -30%;\n\t\t\t\t\tleft: 50%;\n\t\t\t\t\theight: 150%;\n\t\t\t\t\twidth: 8%;\n\t\t\t\t\tbackground: hsl(0, 100%, 50%);\n\t\t\t\t\tborder-radius: 2px;\n\t\t\t\t\ttransform: rotate(45deg);\n\t\t\t\t\ttransform-origin: 50%;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\t& .ck.ck-input-color__remove-color {\n\t\twidth: 100%;\n\t\tborder-bottom: 1px solid var(--ck-color-input-border);\n\t\tpadding: calc(var(--ck-spacing-standard) / 2) var(--ck-spacing-standard);\n\n\t\tborder-bottom-left-radius: 0;\n\t\tborder-bottom-right-radius: 0;\n\n\t\t@mixin ck-dir ltr {\n\t\t\tborder-top-right-radius: 0;\n\t\t}\n\n\t\t@mixin ck-dir rtl {\n\t\t\tborder-top-left-radius: 0;\n\t\t}\n\n\t\t& .ck.ck-icon {\n\t\t\tmargin-right: var(--ck-spacing-standard);\n\n\t\t\t@mixin ck-dir rtl {\n\t\t\t\tmargin-right: 0;\n\t\t\t\tmargin-left: var(--ck-spacing-standard);\n\t\t\t}\n\t\t}\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n/**\n * Implements rounded corner interface for .ck-rounded-corners class.\n *\n * @see $ck-border-radius\n */\n@define-mixin ck-rounded-corners {\n\tborder-radius: 0;\n\n\t@nest .ck-rounded-corners &,\n\t&.ck-rounded-corners {\n\t\tborder-radius: var(--ck-border-radius);\n\t\t@mixin-content;\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck.ck-form__row{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between}.ck.ck-form__row>:not(.ck-label){flex-grow:1}.ck.ck-form__row.ck-table-form__action-row .ck-button-cancel,.ck.ck-form__row.ck-table-form__action-row .ck-button-save{justify-content:center}.ck.ck-form__row{padding:var(--ck-spacing-standard) var(--ck-spacing-large) 0}[dir=ltr] .ck.ck-form__row>:not(.ck-label)+*{margin-left:var(--ck-spacing-large)}[dir=rtl] .ck.ck-form__row>:not(.ck-label)+*{margin-right:var(--ck-spacing-large)}.ck.ck-form__row>.ck-label{width:100%;min-width:100%}.ck.ck-form__row.ck-table-form__action-row{margin-top:var(--ck-spacing-large)}.ck.ck-form__row.ck-table-form__action-row .ck-button .ck-button__label{color:var(--ck-color-text)}',
+				'',
+				{
+					version: 3,
+					sources: [
+						'webpack://./node_modules/@ckeditor/ckeditor5-table/theme/formrow.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-table/formrow.css',
+					],
+					names: [],
+					mappings:
+						'AAKA,iBACC,YAAa,CACb,kBAAmB,CACnB,gBAAiB,CACjB,6BAaD,CAVC,iCACC,WACD,CAGC,wHAEC,sBACD,CCbF,iBACC,4DA2BD,CAvBE,6CAEE,mCAMF,CARA,6CAME,oCAEF,CAGD,2BACC,UAAW,CACX,cACD,CAEA,2CACC,kCAKD,CAHC,wEACC,0BACD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-form__row {\n\tdisplay: flex;\n\tflex-direction: row;\n\tflex-wrap: nowrap;\n\tjustify-content: space-between;\n\n\t/* Ignore labels that work as fieldset legends */\n\t& > *:not(.ck-label) {\n\t\tflex-grow: 1;\n\t}\n\n\t&.ck-table-form__action-row {\n\t\t& .ck-button-save,\n\t\t& .ck-button-cancel {\n\t\t\tjustify-content: center;\n\t\t}\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "@ckeditor/ckeditor5-ui/theme/mixins/_dir.css";\n\n.ck.ck-form__row {\n\tpadding: var(--ck-spacing-standard) var(--ck-spacing-large) 0;\n\n\t/* Ignore labels that work as fieldset legends */\n\t& > *:not(.ck-label) {\n\t\t& + * {\n\t\t\t@mixin ck-dir ltr {\n\t\t\t\tmargin-left: var(--ck-spacing-large);\n\t\t\t}\n\n\t\t\t@mixin ck-dir rtl {\n\t\t\t\tmargin-right: var(--ck-spacing-large);\n\t\t\t}\n\t\t}\n\t}\n\n\t& > .ck-label {\n\t\twidth: 100%;\n\t\tmin-width: 100%;\n\t}\n\n\t&.ck-table-form__action-row {\n\t\tmargin-top: var(--ck-spacing-large);\n\n\t\t& .ck-button .ck-button__label {\n\t\t\tcolor: var(--ck-color-text);\n\t\t}\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck.ck-form{padding:0 0 var(--ck-spacing-large)}.ck.ck-form:focus{outline:none}.ck.ck-form .ck.ck-input-text{min-width:100%;width:0}.ck.ck-form .ck.ck-dropdown{min-width:100%}.ck.ck-form .ck.ck-dropdown .ck-dropdown__button:not(:focus){border:1px solid var(--ck-color-base-border)}.ck.ck-form .ck.ck-dropdown .ck-dropdown__button .ck-button__label{width:100%}',
+				'',
+				{
+					version: 3,
+					sources: ['webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-table/form.css'],
+					names: [],
+					mappings:
+						'AAKA,YACC,mCAyBD,CAvBC,kBAEC,YACD,CAEA,8BACC,cAAe,CACf,OACD,CAEA,4BACC,cAWD,CARE,6DACC,4CACD,CAEA,mEACC,UACD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-form {\n\tpadding: 0 0 var(--ck-spacing-large);\n\n\t&:focus {\n\t\t/* See: https://github.com/ckeditor/ckeditor5/issues/4773 */\n\t\toutline: none;\n\t}\n\n\t& .ck.ck-input-text {\n\t\tmin-width: 100%;\n\t\twidth: 0;\n\t}\n\n\t& .ck.ck-dropdown {\n\t\tmin-width: 100%;\n\n\t\t& .ck-dropdown__button {\n\t\t\t&:not(:focus) {\n\t\t\t\tborder: 1px solid var(--ck-color-base-border);\n\t\t\t}\n\n\t\t\t& .ck-button__label {\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t}\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck.ck-table-form .ck-form__row.ck-table-form__background-row,.ck.ck-table-form .ck-form__row.ck-table-form__border-row{flex-wrap:wrap}.ck.ck-table-form .ck-form__row.ck-table-form__dimensions-row{flex-wrap:wrap;align-items:center}.ck.ck-table-form .ck-form__row.ck-table-form__dimensions-row .ck-labeled-field-view{display:flex;flex-direction:column-reverse;align-items:center}.ck.ck-table-form .ck-form__row.ck-table-form__dimensions-row .ck-labeled-field-view .ck.ck-dropdown,.ck.ck-table-form .ck-form__row.ck-table-form__dimensions-row .ck-table-form__dimension-operator{flex-grow:0}.ck.ck-table-form .ck.ck-labeled-field-view{position:relative}.ck.ck-table-form .ck.ck-labeled-field-view .ck.ck-labeled-field-view__status{position:absolute;left:50%;bottom:calc(var(--ck-table-properties-error-arrow-size)*-1);transform:translate(-50%,100%);z-index:1}.ck.ck-table-form .ck.ck-labeled-field-view .ck.ck-labeled-field-view__status:after{content:"";position:absolute;top:calc(var(--ck-table-properties-error-arrow-size)*-1);left:50%;transform:translateX(-50%)}:root{--ck-table-properties-error-arrow-size:6px;--ck-table-properties-min-error-width:150px}.ck.ck-table-form .ck-form__row.ck-table-form__border-row .ck-labeled-field-view>.ck-label{font-size:var(--ck-font-size-tiny);text-align:center}.ck.ck-table-form .ck-form__row.ck-table-form__border-row .ck-table-form__border-style,.ck.ck-table-form .ck-form__row.ck-table-form__border-row .ck-table-form__border-width{width:80px;min-width:80px;max-width:80px}.ck.ck-table-form .ck-form__row.ck-table-form__dimensions-row{padding:0}.ck.ck-table-form .ck-form__row.ck-table-form__dimensions-row .ck-table-form__dimensions-row__height,.ck.ck-table-form .ck-form__row.ck-table-form__dimensions-row .ck-table-form__dimensions-row__width{margin:0}.ck.ck-table-form .ck-form__row.ck-table-form__dimensions-row .ck-table-form__dimension-operator{align-self:flex-end;display:inline-block;height:var(--ck-ui-component-min-height);line-height:var(--ck-ui-component-min-height);margin:0 var(--ck-spacing-small)}.ck.ck-table-form .ck.ck-labeled-field-view{padding-top:var(--ck-spacing-standard)}.ck.ck-table-form .ck.ck-labeled-field-view .ck.ck-labeled-field-view__status{border-radius:0}.ck-rounded-corners .ck.ck-table-form .ck.ck-labeled-field-view .ck.ck-labeled-field-view__status,.ck.ck-table-form .ck.ck-labeled-field-view .ck.ck-labeled-field-view__status.ck-rounded-corners{border-radius:var(--ck-border-radius)}.ck.ck-table-form .ck.ck-labeled-field-view .ck.ck-labeled-field-view__status{background:var(--ck-color-base-error);color:var(--ck-color-base-background);padding:var(--ck-spacing-small) var(--ck-spacing-medium);min-width:var(--ck-table-properties-min-error-width);text-align:center}.ck.ck-table-form .ck.ck-labeled-field-view .ck.ck-labeled-field-view__status:after{border-left:var(--ck-table-properties-error-arrow-size) solid transparent;border-bottom:var(--ck-table-properties-error-arrow-size) solid var(--ck-color-base-error);border-right:var(--ck-table-properties-error-arrow-size) solid transparent;border-top:0 solid transparent}.ck.ck-table-form .ck.ck-labeled-field-view .ck.ck-labeled-field-view__status{animation:ck-table-form-labeled-view-status-appear .15s ease both}.ck.ck-table-form .ck.ck-labeled-field-view .ck-input.ck-error:not(:focus)+.ck.ck-labeled-field-view__status{display:none}@keyframes ck-table-form-labeled-view-status-appear{0%{opacity:0}to{opacity:1}}',
+				'',
+				{
+					version: 3,
+					sources: [
+						'webpack://./node_modules/@ckeditor/ckeditor5-table/theme/tableform.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-table/tableform.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/mixins/_rounded.css',
+					],
+					names: [],
+					mappings:
+						'AAWE,wHACC,cACD,CAEA,8DACC,cAAe,CACf,kBAeD,CAbC,qFACC,YAAa,CACb,6BAA8B,CAC9B,kBAKD,CAEA,sMACC,WACD,CAIF,4CAEC,iBAoBD,CAlBC,8EACC,iBAAkB,CAClB,QAAS,CACT,2DAAgE,CAChE,8BAA+B,CAG/B,SAUD,CAPC,oFACC,UAAW,CACX,iBAAkB,CAClB,wDAA6D,CAC7D,QAAS,CACT,0BACD,CChDH,MACC,0CAA2C,CAC3C,2CACD,CAMI,2FACC,kCAAmC,CACnC,iBACD,CAGD,8KAEC,UAAW,CACX,cAAe,CACf,cACD,CAGD,8DACC,SAcD,CAZC,yMAEC,QACD,CAEA,iGACC,mBAAoB,CACpB,oBAAqB,CACrB,wCAAyC,CACzC,6CAA8C,CAC9C,gCACD,CAIF,4CACC,sCAyBD,CAvBC,8ECxCD,eDyDC,CAjBA,mMCpCA,qCDqDA,CAjBA,8EAGC,qCAAsC,CACtC,qCAAsC,CACtC,wDAAyD,CACzD,oDAAqD,CACrD,iBAUD,CAPC,oFAGC,yEAAmB,CAAnB,0FAAmB,CAAnB,0EAAmB,CAAnB,8BACD,CAdD,8EAgBC,iEACD,CAGA,6GACC,YACD,CAIF,oDACC,GACC,SACD,CAEA,GACC,SACD,CACD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-table-form {\n\t& .ck-form__row {\n\t\t&.ck-table-form__border-row {\n\t\t\tflex-wrap: wrap;\n\t\t}\n\n\t\t&.ck-table-form__background-row {\n\t\t\tflex-wrap: wrap;\n\t\t}\n\n\t\t&.ck-table-form__dimensions-row {\n\t\t\tflex-wrap: wrap;\n\t\t\talign-items: center;\n\n\t\t\t& .ck-labeled-field-view {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column-reverse;\n\t\t\t\talign-items: center;\n\n\t\t\t\t& .ck.ck-dropdown {\n\t\t\t\t\tflex-grow: 0;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t& .ck-table-form__dimension-operator {\n\t\t\t\tflex-grow: 0;\n\t\t\t}\n\t\t}\n\t}\n\n\t& .ck.ck-labeled-field-view {\n\t\t/* Allow absolute positioning of the status (error) balloons. */\n\t\tposition: relative;\n\n\t\t& .ck.ck-labeled-field-view__status {\n\t\t\tposition: absolute;\n\t\t\tleft: 50%;\n\t\t\tbottom: calc( -1 * var(--ck-table-properties-error-arrow-size) );\n\t\t\ttransform: translate(-50%,100%);\n\n\t\t\t/* Make sure the balloon status stays on top of other form elements. */\n\t\t\tz-index: 1;\n\n\t\t\t/* The arrow pointing towards the field. */\n\t\t\t&::after {\n\t\t\t\tcontent: "";\n\t\t\t\tposition: absolute;\n\t\t\t\ttop: calc( -1 * var(--ck-table-properties-error-arrow-size) );\n\t\t\t\tleft: 50%;\n\t\t\t\ttransform: translateX( -50% );\n\t\t\t}\n\t\t}\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n@import "../mixins/_rounded.css";\n\n:root {\n\t--ck-table-properties-error-arrow-size: 6px;\n\t--ck-table-properties-min-error-width: 150px;\n}\n\n.ck.ck-table-form {\n\t& .ck-form__row {\n\t\t&.ck-table-form__border-row {\n\t\t\t& .ck-labeled-field-view {\n\t\t\t\t& > .ck-label {\n\t\t\t\t\tfont-size: var(--ck-font-size-tiny);\n\t\t\t\t\ttext-align: center;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t& .ck-table-form__border-style,\n\t\t\t& .ck-table-form__border-width {\n\t\t\t\twidth: 80px;\n\t\t\t\tmin-width: 80px;\n\t\t\t\tmax-width: 80px;\n\t\t\t}\n\t\t}\n\n\t\t&.ck-table-form__dimensions-row {\n\t\t\tpadding: 0;\n\n\t\t\t& .ck-table-form__dimensions-row__width,\n\t\t\t& .ck-table-form__dimensions-row__height {\n\t\t\t\tmargin: 0\n\t\t\t}\n\n\t\t\t& .ck-table-form__dimension-operator {\n\t\t\t\talign-self: flex-end;\n\t\t\t\tdisplay: inline-block;\n\t\t\t\theight: var(--ck-ui-component-min-height);\n\t\t\t\tline-height: var(--ck-ui-component-min-height);\n\t\t\t\tmargin: 0 var(--ck-spacing-small);\n\t\t\t}\n\t\t}\n\t}\n\n\t& .ck.ck-labeled-field-view {\n\t\tpadding-top: var(--ck-spacing-standard);\n\n\t\t& .ck.ck-labeled-field-view__status {\n\t\t\t@mixin ck-rounded-corners;\n\n\t\t\tbackground: var(--ck-color-base-error);\n\t\t\tcolor: var(--ck-color-base-background);\n\t\t\tpadding: var(--ck-spacing-small) var(--ck-spacing-medium);\n\t\t\tmin-width: var(--ck-table-properties-min-error-width);\n\t\t\ttext-align: center;\n\n\t\t\t/* The arrow pointing towards the field. */\n\t\t\t&::after {\n\t\t\t\tborder-color: transparent transparent var(--ck-color-base-error) transparent;\n\t\t\t\tborder-width: 0 var(--ck-table-properties-error-arrow-size) var(--ck-table-properties-error-arrow-size) var(--ck-table-properties-error-arrow-size);\n\t\t\t\tborder-style: solid;\n\t\t\t}\n\n\t\t\tanimation: ck-table-form-labeled-view-status-appear .15s ease both;\n\t\t}\n\n\t\t/* Hide the error balloon when the field is blurred. Makes the experience much more clear. */\n\t\t& .ck-input.ck-error:not(:focus) + .ck.ck-labeled-field-view__status {\n\t\t\tdisplay: none;\n\t\t}\n\t}\n}\n\n@keyframes ck-table-form-labeled-view-status-appear {\n\t0% {\n\t\topacity: 0;\n\t}\n\n\t100% {\n\t\topacity: 1;\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n/**\n * Implements rounded corner interface for .ck-rounded-corners class.\n *\n * @see $ck-border-radius\n */\n@define-mixin ck-rounded-corners {\n\tborder-radius: 0;\n\n\t@nest .ck-rounded-corners &,\n\t&.ck-rounded-corners {\n\t\tborder-radius: var(--ck-border-radius);\n\t\t@mixin-content;\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck.ck-table-cell-properties-form .ck-form__row.ck-table-cell-properties-form__alignment-row{flex-wrap:wrap}.ck.ck-table-cell-properties-form .ck-form__row.ck-table-cell-properties-form__alignment-row .ck.ck-toolbar:first-of-type{flex-grow:0.57}.ck.ck-table-cell-properties-form .ck-form__row.ck-table-cell-properties-form__alignment-row .ck.ck-toolbar:last-of-type{flex-grow:0.43}.ck.ck-table-cell-properties-form .ck-form__row.ck-table-cell-properties-form__alignment-row .ck.ck-toolbar .ck-button{flex-grow:1}.ck.ck-table-cell-properties-form{width:320px}.ck.ck-table-cell-properties-form .ck-form__row.ck-table-cell-properties-form__padding-row{align-self:flex-end;padding:0;width:25%}.ck.ck-table-cell-properties-form .ck-form__row.ck-table-cell-properties-form__alignment-row .ck.ck-toolbar{background:none;margin-top:var(--ck-spacing-standard)}',
+				'',
+				{
+					version: 3,
+					sources: [
+						'webpack://./node_modules/@ckeditor/ckeditor5-table/theme/tablecellproperties.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-table/tablecellproperties.css',
+					],
+					names: [],
+					mappings:
+						'AAOE,6FACC,cAiBD,CAdE,0HAEC,cACD,CAEA,yHAEC,cACD,CAEA,uHACC,WACD,CClBJ,kCACC,WAkBD,CAfE,2FACC,mBAAoB,CACpB,SAAU,CACV,SACD,CAGC,4GACC,eAAgB,CAGhB,qCACD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-table-cell-properties-form {\n\t& .ck-form__row {\n\t\t&.ck-table-cell-properties-form__alignment-row {\n\t\t\tflex-wrap: wrap;\n\n\t\t\t& .ck.ck-toolbar {\n\t\t\t\t&:first-of-type {\n\t\t\t\t\t/* 4 buttons out of 7 (h-alignment + v-alignment) = 0.57 */\n\t\t\t\t\tflex-grow: 0.57;\n\t\t\t\t}\n\n\t\t\t\t&:last-of-type {\n\t\t\t\t\t/* 3 buttons out of 7 (h-alignment + v-alignment) = 0.43 */\n\t\t\t\t\tflex-grow: 0.43;\n\t\t\t\t}\n\n\t\t\t\t& .ck-button {\n\t\t\t\t\tflex-grow: 1;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-table-cell-properties-form {\n\twidth: 320px;\n\n\t& .ck-form__row {\n\t\t&.ck-table-cell-properties-form__padding-row {\n\t\t\talign-self: flex-end;\n\t\t\tpadding: 0;\n\t\t\twidth: 25%;\n\t\t}\n\n\t\t&.ck-table-cell-properties-form__alignment-row {\n\t\t\t& .ck.ck-toolbar {\n\t\t\t\tbackground: none;\n\n\t\t\t\t/* Compensate for missing input label that would push the margin (toolbar has no inputs). */\n\t\t\t\tmargin-top: var(--ck-spacing-standard);\n\t\t\t}\n\t\t}\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
+				'.ck.ck-table-properties-form .ck-form__row.ck-table-properties-form__alignment-row{flex-wrap:wrap;flex-basis:0;align-content:baseline}.ck.ck-table-properties-form .ck-form__row.ck-table-properties-form__alignment-row .ck.ck-toolbar .ck-toolbar__items{flex-wrap:nowrap}.ck.ck-table-properties-form{width:320px}.ck.ck-table-properties-form .ck-form__row.ck-table-properties-form__alignment-row{align-self:flex-end;padding:0}.ck.ck-table-properties-form .ck-form__row.ck-table-properties-form__alignment-row .ck.ck-toolbar{background:none;margin-top:var(--ck-spacing-standard)}.ck.ck-table-properties-form .ck-form__row.ck-table-properties-form__alignment-row .ck.ck-toolbar .ck-toolbar__items>*{width:40px}',
+				'',
+				{
+					version: 3,
+					sources: [
+						'webpack://./node_modules/@ckeditor/ckeditor5-table/theme/tableproperties.css',
+						'webpack://./node_modules/@ckeditor/ckeditor5-theme-lark/theme/ckeditor5-table/tableproperties.css',
+					],
+					names: [],
+					mappings:
+						'AAOE,mFACC,cAAe,CACf,YAAa,CACb,sBAKD,CAHC,qHACC,gBACD,CCTH,6BACC,WAmBD,CAhBE,mFACC,mBAAoB,CACpB,SAYD,CAVC,kGACC,eAAgB,CAGhB,qCAKD,CAHC,uHACC,UACD',
+					sourcesContent: [
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-table-properties-form {\n\t& .ck-form__row {\n\t\t&.ck-table-properties-form__alignment-row {\n\t\t\tflex-wrap: wrap;\n\t\t\tflex-basis: 0;\n\t\t\talign-content: baseline;\n\n\t\t\t& .ck.ck-toolbar .ck-toolbar__items {\n\t\t\t\tflex-wrap: nowrap;\n\t\t\t}\n\t\t}\n\t}\n}\n',
+						'/*\n * Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.\n * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license\n */\n\n.ck.ck-table-properties-form {\n\twidth: 320px;\n\n\t& .ck-form__row {\n\t\t&.ck-table-properties-form__alignment-row {\n\t\t\talign-self: flex-end;\n\t\t\tpadding: 0;\n\n\t\t\t& .ck.ck-toolbar {\n\t\t\t\tbackground: none;\n\n\t\t\t\t/* Compensate for missing input label that would push the margin (toolbar has no inputs). */\n\t\t\t\tmargin-top: var(--ck-spacing-standard);\n\n\t\t\t\t& .ck-toolbar__items > * {\n\t\t\t\t\twidth: 40px;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n',
+					],
+					sourceRoot: '',
+				},
+			]);
+			e['a'] = a;
+		},
+		function (t, e, n) {
+			'use strict';
+			var o = n(2);
+			var i = n.n(o);
+			var r = n(3);
+			var s = n.n(r);
+			var a = s()(i.a);
+			a.push([
+				t.i,
 				'.ck-content span[lang]{font-style:italic}',
 				'',
 				{
@@ -2106,8 +2459,8 @@
 			var d = n(8);
 			var u = n(0);
 			const h = Symbol('listeningTo');
-			const f = Symbol('emitterId');
-			const g = {
+			const g = Symbol('emitterId');
+			const f = {
 				on(t, e, n = {}) {
 					this.listenTo(this, t, e, n);
 				},
@@ -2183,7 +2536,7 @@
 					try {
 						const n = t instanceof r ? t : new r(this, t);
 						const o = n.name;
-						let i = A(this, o);
+						let i = v(this, o);
 						n.path.push(this);
 						if (i) {
 							const t = [n, ...e];
@@ -2247,8 +2600,8 @@
 					}
 				},
 				_addEventListener(t, e, n) {
-					v(this, t);
-					const o = C(this, t);
+					A(this, t);
+					const o = _(this, t);
 					const i = l.get(n.priority);
 					const r = { callback: e, priority: i };
 					for (const t of o) {
@@ -2266,7 +2619,7 @@
 					}
 				},
 				_removeEventListener(t, e) {
-					const n = C(this, t);
+					const n = _(this, t);
 					for (const t of n) {
 						for (let n = 0; n < t.length; n++) {
 							if (t[n].callback == e) {
@@ -2277,7 +2630,7 @@
 					}
 				},
 			};
-			var m = g;
+			var m = f;
 			function p(t, e) {
 				if (t[h] && t[h][e]) {
 					return t[h][e].emitter;
@@ -2285,12 +2638,12 @@
 				return null;
 			}
 			function b(t, e) {
-				if (!t[f]) {
-					t[f] = e || a();
+				if (!t[g]) {
+					t[g] = e || a();
 				}
 			}
 			function k(t) {
-				return t[f];
+				return t[g];
 			}
 			function w(t) {
 				if (!t._events) {
@@ -2298,10 +2651,10 @@
 				}
 				return t._events;
 			}
-			function _() {
+			function C() {
 				return { callbacks: [], childEvents: [] };
 			}
-			function v(t, e) {
+			function A(t, e) {
 				const n = w(t);
 				if (n[e]) {
 					return;
@@ -2313,7 +2666,7 @@
 					if (n[o]) {
 						break;
 					}
-					n[o] = _();
+					n[o] = C();
 					r.push(n[o]);
 					if (i) {
 						n[o].childEvents.push(i);
@@ -2328,23 +2681,23 @@
 					n[o].childEvents.push(i);
 				}
 			}
-			function C(t, e) {
+			function _(t, e) {
 				const n = w(t)[e];
 				if (!n) {
 					return [];
 				}
 				let o = [n.callbacks];
 				for (let e = 0; e < n.childEvents.length; e++) {
-					const i = C(t, n.childEvents[e]);
+					const i = _(t, n.childEvents[e]);
 					o = o.concat(i);
 				}
 				return o;
 			}
-			function A(t, e) {
+			function v(t, e) {
 				let n;
 				if (!t._events || !(n = t._events[e]) || !n.callbacks.length) {
 					if (e.indexOf(':') > -1) {
-						return A(t, e.substr(0, e.lastIndexOf(':')));
+						return v(t, e.substr(0, e.lastIndexOf(':')));
 					} else {
 						return null;
 					}
@@ -2377,66 +2730,66 @@
 					t._removeEventListener.call(e, n, o);
 				}
 			}
-			function S(t) {
+			function D(t) {
 				var e = typeof t;
 				return t != null && (e == 'object' || e == 'function');
 			}
-			var D = S;
-			var T = n(5);
-			var B = T['a'].Symbol;
-			var P = B;
-			var I = Object.prototype;
-			var R = I.hasOwnProperty;
-			var z = I.toString;
-			var O = P ? P.toStringTag : undefined;
-			function F(t) {
-				var e = R.call(t, O),
-					n = t[O];
+			var T = D;
+			var I = n(5);
+			var S = I['a'].Symbol;
+			var M = S;
+			var N = Object.prototype;
+			var B = N.hasOwnProperty;
+			var z = N.toString;
+			var P = M ? M.toStringTag : undefined;
+			function L(t) {
+				var e = B.call(t, P),
+					n = t[P];
 				try {
-					t[O] = undefined;
+					t[P] = undefined;
 					var o = true;
 				} catch (t) {}
 				var i = z.call(t);
 				if (o) {
 					if (e) {
-						t[O] = n;
+						t[P] = n;
 					} else {
-						delete t[O];
+						delete t[P];
 					}
 				}
 				return i;
 			}
-			var M = F;
-			var N = Object.prototype;
-			var V = N.toString;
-			function L(t) {
-				return V.call(t);
+			var O = L;
+			var R = Object.prototype;
+			var j = R.toString;
+			function F(t) {
+				return j.call(t);
 			}
-			var H = L;
-			var K = '[object Null]',
-				j = '[object Undefined]';
-			var q = P ? P.toStringTag : undefined;
-			function W(t) {
+			var V = F;
+			var H = '[object Null]',
+				U = '[object Undefined]';
+			var W = M ? M.toStringTag : undefined;
+			function G(t) {
 				if (t == null) {
-					return t === undefined ? j : K;
+					return t === undefined ? U : H;
 				}
-				return q && q in Object(t) ? M(t) : H(t);
+				return W && W in Object(t) ? O(t) : V(t);
 			}
-			var $ = W;
-			var G = '[object AsyncFunction]',
-				U = '[object Function]',
-				J = '[object GeneratorFunction]',
-				Y = '[object Proxy]';
-			function Q(t) {
-				if (!D(t)) {
+			var K = G;
+			var q = '[object AsyncFunction]',
+				Y = '[object Function]',
+				$ = '[object GeneratorFunction]',
+				Q = '[object Proxy]';
+			function J(t) {
+				if (!T(t)) {
 					return false;
 				}
-				var e = $(t);
-				return e == U || e == J || e == G || e == Y;
+				var e = K(t);
+				return e == Y || e == $ || e == q || e == Q;
 			}
-			var X = Q;
-			var Z = T['a']['__core-js_shared__'];
-			var tt = Z;
+			var Z = J;
+			var X = I['a']['__core-js_shared__'];
+			var tt = X;
 			var et = (function () {
 				var t = /[^.]+$/.exec((tt && tt.keys && tt.keys.IE_PROTO) || '');
 				return t ? 'Symbol(src)_1.' + t : '';
@@ -2464,20 +2817,20 @@
 			var dt = Function.prototype,
 				ut = Object.prototype;
 			var ht = dt.toString;
-			var ft = ut.hasOwnProperty;
-			var gt = RegExp(
+			var gt = ut.hasOwnProperty;
+			var ft = RegExp(
 				'^' +
 					ht
-						.call(ft)
+						.call(gt)
 						.replace(ct, '\\$&')
 						.replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, '$1.*?') +
 					'$',
 			);
 			function mt(t) {
-				if (!D(t) || ot(t)) {
+				if (!T(t) || ot(t)) {
 					return false;
 				}
-				var e = X(t) ? gt : lt;
+				var e = Z(t) ? ft : lt;
 				return e.test(at(t));
 			}
 			var pt = mt;
@@ -2489,37 +2842,37 @@
 				var n = kt(t, e);
 				return pt(n) ? n : undefined;
 			}
-			var _t = wt;
-			var vt = (function () {
+			var Ct = wt;
+			var At = (function () {
 				try {
-					var t = _t(Object, 'defineProperty');
+					var t = Ct(Object, 'defineProperty');
 					t({}, '', {});
 					return t;
 				} catch (t) {}
 			})();
-			var Ct = vt;
-			function At(t, e, n) {
-				if (e == '__proto__' && Ct) {
-					Ct(t, e, { configurable: true, enumerable: true, value: n, writable: true });
+			var _t = At;
+			function vt(t, e, n) {
+				if (e == '__proto__' && _t) {
+					_t(t, e, { configurable: true, enumerable: true, value: n, writable: true });
 				} else {
 					t[e] = n;
 				}
 			}
-			var yt = At;
+			var yt = vt;
 			function xt(t, e) {
 				return t === e || (t !== t && e !== e);
 			}
 			var Et = xt;
-			var St = Object.prototype;
-			var Dt = St.hasOwnProperty;
-			function Tt(t, e, n) {
+			var Dt = Object.prototype;
+			var Tt = Dt.hasOwnProperty;
+			function It(t, e, n) {
 				var o = t[e];
-				if (!(Dt.call(t, e) && Et(o, n)) || (n === undefined && !(e in t))) {
+				if (!(Tt.call(t, e) && Et(o, n)) || (n === undefined && !(e in t))) {
 					yt(t, e, n);
 				}
 			}
-			var Bt = Tt;
-			function Pt(t, e, n, o) {
+			var St = It;
+			function Mt(t, e, n, o) {
 				var i = !n;
 				n || (n = {});
 				var r = -1,
@@ -2533,17 +2886,17 @@
 					if (i) {
 						yt(n, a, c);
 					} else {
-						Bt(n, a, c);
+						St(n, a, c);
 					}
 				}
 				return n;
 			}
-			var It = Pt;
-			function Rt(t) {
+			var Nt = Mt;
+			function Bt(t) {
 				return t;
 			}
-			var zt = Rt;
-			function Ot(t, e, n) {
+			var zt = Bt;
+			function Pt(t, e, n) {
 				switch (n.length) {
 					case 0:
 						return t.call(e);
@@ -2556,14 +2909,14 @@
 				}
 				return t.apply(e, n);
 			}
-			var Ft = Ot;
-			var Mt = Math.max;
-			function Nt(t, e, n) {
-				e = Mt(e === undefined ? t.length - 1 : e, 0);
+			var Lt = Pt;
+			var Ot = Math.max;
+			function Rt(t, e, n) {
+				e = Ot(e === undefined ? t.length - 1 : e, 0);
 				return function () {
 					var o = arguments,
 						i = -1,
-						r = Mt(o.length - e, 0),
+						r = Ot(o.length - e, 0),
 						s = Array(r);
 					while (++i < r) {
 						s[i] = o[e + i];
@@ -2574,39 +2927,39 @@
 						a[i] = o[i];
 					}
 					a[e] = n(s);
-					return Ft(t, this, a);
+					return Lt(t, this, a);
 				};
 			}
-			var Vt = Nt;
-			function Lt(t) {
+			var jt = Rt;
+			function Ft(t) {
 				return function () {
 					return t;
 				};
 			}
-			var Ht = Lt;
-			var Kt = !Ct
+			var Vt = Ft;
+			var Ht = !_t
 				? zt
 				: function (t, e) {
-						return Ct(t, 'toString', {
+						return _t(t, 'toString', {
 							configurable: true,
 							enumerable: false,
-							value: Ht(e),
+							value: Vt(e),
 							writable: true,
 						});
 				  };
-			var jt = Kt;
-			var qt = 800,
-				Wt = 16;
-			var $t = Date.now;
-			function Gt(t) {
+			var Ut = Ht;
+			var Wt = 800,
+				Gt = 16;
+			var Kt = Date.now;
+			function qt(t) {
 				var e = 0,
 					n = 0;
 				return function () {
-					var o = $t(),
-						i = Wt - (o - n);
+					var o = Kt(),
+						i = Gt - (o - n);
 					n = o;
 					if (i > 0) {
-						if (++e >= qt) {
+						if (++e >= Wt) {
 							return arguments[0];
 						}
 					} else {
@@ -2615,20 +2968,20 @@
 					return t.apply(undefined, arguments);
 				};
 			}
-			var Ut = Gt;
-			var Jt = Ut(jt);
-			var Yt = Jt;
-			function Qt(t, e) {
-				return Yt(Vt(t, e, zt), t + '');
+			var Yt = qt;
+			var $t = Yt(Ut);
+			var Qt = $t;
+			function Jt(t, e) {
+				return Qt(jt(t, e, zt), t + '');
 			}
-			var Xt = Qt;
-			var Zt = 9007199254740991;
+			var Zt = Jt;
+			var Xt = 9007199254740991;
 			function te(t) {
-				return typeof t == 'number' && t > -1 && t % 1 == 0 && t <= Zt;
+				return typeof t == 'number' && t > -1 && t % 1 == 0 && t <= Xt;
 			}
 			var ee = te;
 			function ne(t) {
-				return t != null && ee(t.length) && !X(t);
+				return t != null && ee(t.length) && !Z(t);
 			}
 			var oe = ne;
 			var ie = 9007199254740991;
@@ -2640,7 +2993,7 @@
 			}
 			var ae = se;
 			function ce(t, e, n) {
-				if (!D(n)) {
+				if (!T(n)) {
 					return false;
 				}
 				var o = typeof e;
@@ -2651,7 +3004,7 @@
 			}
 			var le = ce;
 			function de(t) {
-				return Xt(function (e, n) {
+				return Zt(function (e, n) {
 					var o = -1,
 						i = n.length,
 						r = i > 1 ? n[i - 1] : undefined,
@@ -2680,65 +3033,65 @@
 				}
 				return o;
 			}
-			var fe = he;
-			function ge(t) {
+			var ge = he;
+			function fe(t) {
 				return t != null && typeof t == 'object';
 			}
-			var me = ge;
+			var me = fe;
 			var pe = '[object Arguments]';
 			function be(t) {
-				return me(t) && $(t) == pe;
+				return me(t) && K(t) == pe;
 			}
 			var ke = be;
 			var we = Object.prototype;
-			var _e = we.hasOwnProperty;
-			var ve = we.propertyIsEnumerable;
-			var Ce = ke(
+			var Ce = we.hasOwnProperty;
+			var Ae = we.propertyIsEnumerable;
+			var _e = ke(
 				(function () {
 					return arguments;
 				})(),
 			)
 				? ke
 				: function (t) {
-						return me(t) && _e.call(t, 'callee') && !ve.call(t, 'callee');
+						return me(t) && Ce.call(t, 'callee') && !Ae.call(t, 'callee');
 				  };
-			var Ae = Ce;
+			var ve = _e;
 			var ye = Array.isArray;
 			var xe = ye;
 			var Ee = n(6);
-			var Se = '[object Arguments]',
-				De = '[object Array]',
-				Te = '[object Boolean]',
-				Be = '[object Date]',
-				Pe = '[object Error]',
-				Ie = '[object Function]',
-				Re = '[object Map]',
+			var De = '[object Arguments]',
+				Te = '[object Array]',
+				Ie = '[object Boolean]',
+				Se = '[object Date]',
+				Me = '[object Error]',
+				Ne = '[object Function]',
+				Be = '[object Map]',
 				ze = '[object Number]',
-				Oe = '[object Object]',
-				Fe = '[object RegExp]',
-				Me = '[object Set]',
-				Ne = '[object String]',
-				Ve = '[object WeakMap]';
-			var Le = '[object ArrayBuffer]',
-				He = '[object DataView]',
-				Ke = '[object Float32Array]',
-				je = '[object Float64Array]',
-				qe = '[object Int8Array]',
-				We = '[object Int16Array]',
-				$e = '[object Int32Array]',
-				Ge = '[object Uint8Array]',
-				Ue = '[object Uint8ClampedArray]',
-				Je = '[object Uint16Array]',
-				Ye = '[object Uint32Array]';
-			var Qe = {};
-			Qe[Ke] = Qe[je] = Qe[qe] = Qe[We] = Qe[$e] = Qe[Ge] = Qe[Ue] = Qe[Je] = Qe[Ye] = true;
-			Qe[Se] = Qe[De] = Qe[Le] = Qe[Te] = Qe[He] = Qe[Be] = Qe[Pe] = Qe[Ie] = Qe[Re] = Qe[ze] = Qe[Oe] = Qe[
-				Fe
-			] = Qe[Me] = Qe[Ne] = Qe[Ve] = false;
-			function Xe(t) {
-				return me(t) && ee(t.length) && !!Qe[$(t)];
+				Pe = '[object Object]',
+				Le = '[object RegExp]',
+				Oe = '[object Set]',
+				Re = '[object String]',
+				je = '[object WeakMap]';
+			var Fe = '[object ArrayBuffer]',
+				Ve = '[object DataView]',
+				He = '[object Float32Array]',
+				Ue = '[object Float64Array]',
+				We = '[object Int8Array]',
+				Ge = '[object Int16Array]',
+				Ke = '[object Int32Array]',
+				qe = '[object Uint8Array]',
+				Ye = '[object Uint8ClampedArray]',
+				$e = '[object Uint16Array]',
+				Qe = '[object Uint32Array]';
+			var Je = {};
+			Je[He] = Je[Ue] = Je[We] = Je[Ge] = Je[Ke] = Je[qe] = Je[Ye] = Je[$e] = Je[Qe] = true;
+			Je[De] = Je[Te] = Je[Fe] = Je[Ie] = Je[Ve] = Je[Se] = Je[Me] = Je[Ne] = Je[Be] = Je[ze] = Je[Pe] = Je[
+				Le
+			] = Je[Oe] = Je[Re] = Je[je] = false;
+			function Ze(t) {
+				return me(t) && ee(t.length) && !!Je[K(t)];
 			}
-			var Ze = Xe;
+			var Xe = Ze;
 			function tn(t) {
 				return function (e) {
 					return t(e);
@@ -2747,17 +3100,17 @@
 			var en = tn;
 			var nn = n(7);
 			var on = nn['a'] && nn['a'].isTypedArray;
-			var rn = on ? en(on) : Ze;
+			var rn = on ? en(on) : Xe;
 			var sn = rn;
 			var an = Object.prototype;
 			var cn = an.hasOwnProperty;
 			function ln(t, e) {
 				var n = xe(t),
-					o = !n && Ae(t),
+					o = !n && ve(t),
 					i = !n && !o && Object(Ee['a'])(t),
 					r = !n && !o && !i && sn(t),
 					s = n || o || i || r,
-					a = s ? fe(t.length, String) : [],
+					a = s ? ge(t.length, String) : [],
 					c = a.length;
 				for (var l in t) {
 					if (
@@ -2782,8 +3135,8 @@
 					n = (typeof e == 'function' && e.prototype) || un;
 				return t === n;
 			}
-			var fn = hn;
-			function gn(t) {
+			var gn = hn;
+			function fn(t) {
 				var e = [];
 				if (t != null) {
 					for (var n in Object(t)) {
@@ -2792,14 +3145,14 @@
 				}
 				return e;
 			}
-			var mn = gn;
+			var mn = fn;
 			var pn = Object.prototype;
 			var bn = pn.hasOwnProperty;
 			function kn(t) {
-				if (!D(t)) {
+				if (!T(t)) {
 					return mn(t);
 				}
-				var e = fn(t),
+				var e = gn(t),
 					n = [];
 				for (var o in t) {
 					if (!(o == 'constructor' && (e || !bn.call(t, o)))) {
@@ -2809,28 +3162,28 @@
 				return n;
 			}
 			var wn = kn;
-			function _n(t) {
+			function Cn(t) {
 				return oe(t) ? dn(t, true) : wn(t);
 			}
-			var vn = _n;
-			var Cn = ue(function (t, e) {
-				It(e, vn(e), t);
-			});
 			var An = Cn;
+			var _n = ue(function (t, e) {
+				Nt(e, An(e), t);
+			});
+			var vn = _n;
 			const yn = Symbol('observableProperties');
 			const xn = Symbol('boundObservables');
 			const En = Symbol('boundProperties');
-			const Sn = Symbol('decoratedMethods');
-			const Dn = Symbol('decoratedOriginal');
-			const Tn = {
+			const Dn = Symbol('decoratedMethods');
+			const Tn = Symbol('decoratedOriginal');
+			const In = {
 				set(t, e) {
-					if (D(t)) {
+					if (T(t)) {
 						Object.keys(t).forEach(e => {
 							this.set(e, t[e]);
 						}, this);
 						return;
 					}
-					Pn(this);
+					Mn(this);
 					const n = this[yn];
 					if (t in this && !n.has(t)) {
 						throw new u['a']('observable-set-cannot-override', this);
@@ -2856,13 +3209,13 @@
 					this[t] = e;
 				},
 				bind(...t) {
-					if (!t.length || !On(t)) {
+					if (!t.length || !Pn(t)) {
 						throw new u['a']('observable-bind-wrong-properties', this);
 					}
 					if (new Set(t).size !== t.length) {
 						throw new u['a']('observable-bind-duplicate-properties', this);
 					}
-					Pn(this);
+					Mn(this);
 					const e = this[En];
 					t.forEach(t => {
 						if (e.has(t)) {
@@ -2875,7 +3228,7 @@
 						e.set(t, o);
 						n.set(t, o);
 					});
-					return { to: In, toMany: Rn, _observable: this, _bindProperties: t, _to: [], _bindings: n };
+					return { to: Nn, toMany: Bn, _observable: this, _bindProperties: t, _to: [], _bindings: n };
 				},
 				unbind(...t) {
 					if (!this[yn]) {
@@ -2884,7 +3237,7 @@
 					const e = this[En];
 					const n = this[xn];
 					if (t.length) {
-						if (!On(t)) {
+						if (!Pn(t)) {
 							throw new u['a']('observable-unbind-wrong-properties', this);
 						}
 						t.forEach(t => {
@@ -2931,25 +3284,25 @@
 					this[t] = function (...e) {
 						return this.fire(t, e);
 					};
-					this[t][Dn] = e;
-					if (!this[Sn]) {
-						this[Sn] = [];
+					this[t][Tn] = e;
+					if (!this[Dn]) {
+						this[Dn] = [];
 					}
-					this[Sn].push(t);
+					this[Dn].push(t);
 				},
 			};
-			An(Tn, m);
-			Tn.stopListening = function (t, e, n) {
-				if (!t && this[Sn]) {
-					for (const t of this[Sn]) {
-						this[t] = this[t][Dn];
+			vn(In, m);
+			In.stopListening = function (t, e, n) {
+				if (!t && this[Dn]) {
+					for (const t of this[Dn]) {
+						this[t] = this[t][Tn];
 					}
-					delete this[Sn];
+					delete this[Dn];
 				}
 				m.stopListening.call(this, t, e, n);
 			};
-			var Bn = Tn;
-			function Pn(t) {
+			var Sn = In;
+			function Mn(t) {
 				if (t[yn]) {
 					return;
 				}
@@ -2957,8 +3310,8 @@
 				Object.defineProperty(t, xn, { value: new Map() });
 				Object.defineProperty(t, En, { value: new Map() });
 			}
-			function In(...t) {
-				const e = Fn(...t);
+			function Nn(...t) {
+				const e = Ln(...t);
 				const n = Array.from(this._bindings.keys());
 				const o = n.length;
 				if (!e.callback && e.to.length > 1) {
@@ -2979,13 +3332,13 @@
 				if (e.callback) {
 					this._bindings.get(n[0]).callback = e.callback;
 				}
-				Ln(this._observable, this._to);
-				Nn(this);
+				Fn(this._observable, this._to);
+				Rn(this);
 				this._bindProperties.forEach(t => {
-					Vn(this._observable, t);
+					jn(this._observable, t);
 				});
 			}
-			function Rn(t, e, n) {
+			function Bn(t, e, n) {
 				if (this._bindings.size > 1) {
 					throw new u['a']('observable-bind-to-many-not-one-binding', this);
 				}
@@ -2995,10 +3348,10 @@
 				const n = t.map(t => [t, e]);
 				return Array.prototype.concat.apply([], n);
 			}
-			function On(t) {
+			function Pn(t) {
 				return t.every(t => typeof t == 'string');
 			}
-			function Fn(...t) {
+			function Ln(...t) {
 				if (!t.length) {
 					throw new u['a']('observable-bind-to-parse-error', null);
 				}
@@ -3019,7 +3372,7 @@
 				});
 				return e;
 			}
-			function Mn(t, e, n, o) {
+			function On(t, e, n, o) {
 				const i = t[xn];
 				const r = i.get(n);
 				const s = r || {};
@@ -3031,17 +3384,17 @@
 					i.set(n, s);
 				}
 			}
-			function Nn(t) {
+			function Rn(t) {
 				let e;
 				t._bindings.forEach((n, o) => {
 					t._to.forEach(i => {
 						e = i.properties[n.callback ? 0 : t._bindProperties.indexOf(o)];
 						n.to.push([i.observable, e]);
-						Mn(t._observable, n, i.observable, e);
+						On(t._observable, n, i.observable, e);
 					});
 				});
 			}
-			function Vn(t, e) {
+			function jn(t, e) {
 				const n = t[En];
 				const o = n.get(e);
 				let i;
@@ -3060,7 +3413,7 @@
 					t.set(e, i);
 				}
 			}
-			function Ln(t, e) {
+			function Fn(t, e) {
 				e.forEach(e => {
 					const n = t[xn];
 					let o;
@@ -3069,14 +3422,14 @@
 							o = n.get(e.observable)[r];
 							if (o) {
 								o.forEach(e => {
-									Vn(t, e.property);
+									jn(t, e.property);
 								});
 							}
 						});
 					}
 				});
 			}
-			function Hn(t, ...e) {
+			function Vn(t, ...e) {
 				e.forEach(e => {
 					Object.getOwnPropertyNames(e)
 						.concat(Object.getOwnPropertySymbols(e))
@@ -3090,7 +3443,7 @@
 						});
 				});
 			}
-			class Kn {
+			class Hn {
 				constructor(t) {
 					this.editor = t;
 					this.set('isEnabled', true);
@@ -3099,14 +3452,14 @@
 				forceDisabled(t) {
 					this._disableStack.add(t);
 					if (this._disableStack.size == 1) {
-						this.on('set:isEnabled', jn, { priority: 'highest' });
+						this.on('set:isEnabled', Un, { priority: 'highest' });
 						this.isEnabled = false;
 					}
 				}
 				clearForceDisabled(t) {
 					this._disableStack.delete(t);
 					if (this._disableStack.size == 0) {
-						this.off('set:isEnabled', jn);
+						this.off('set:isEnabled', Un);
 						this.isEnabled = true;
 					}
 				}
@@ -3117,12 +3470,12 @@
 					return false;
 				}
 			}
-			Hn(Kn, Bn);
-			function jn(t) {
+			Vn(Hn, Sn);
+			function Un(t) {
 				t.return = false;
 				t.stop();
 			}
-			class qn {
+			class Wn {
 				constructor(t) {
 					this.editor = t;
 					this.set('value', undefined);
@@ -3155,14 +3508,14 @@
 				forceDisabled(t) {
 					this._disableStack.add(t);
 					if (this._disableStack.size == 1) {
-						this.on('set:isEnabled', Wn, { priority: 'highest' });
+						this.on('set:isEnabled', Gn, { priority: 'highest' });
 						this.isEnabled = false;
 					}
 				}
 				clearForceDisabled(t) {
 					this._disableStack.delete(t);
 					if (this._disableStack.size == 0) {
-						this.off('set:isEnabled', Wn);
+						this.off('set:isEnabled', Gn);
 						this.refresh();
 					}
 				}
@@ -3171,12 +3524,12 @@
 					this.stopListening();
 				}
 			}
-			Hn(qn, Bn);
-			function Wn(t) {
+			Vn(Wn, Sn);
+			function Gn(t) {
 				t.return = false;
 				t.stop();
 			}
-			class $n extends qn {
+			class Kn extends Wn {
 				constructor(t) {
 					super(t);
 					this._childCommands = [];
@@ -3198,25 +3551,25 @@
 					return this._childCommands.find(t => t.isEnabled);
 				}
 			}
-			function Gn(t, e) {
+			function qn(t, e) {
 				return function (n) {
 					return t(e(n));
 				};
 			}
-			var Un = Gn;
-			var Jn = Un(Object.getPrototypeOf, Object);
-			var Yn = Jn;
-			var Qn = '[object Object]';
-			var Xn = Function.prototype,
-				Zn = Object.prototype;
-			var to = Xn.toString;
-			var eo = Zn.hasOwnProperty;
+			var Yn = qn;
+			var $n = Yn(Object.getPrototypeOf, Object);
+			var Qn = $n;
+			var Jn = '[object Object]';
+			var Zn = Function.prototype,
+				Xn = Object.prototype;
+			var to = Zn.toString;
+			var eo = Xn.hasOwnProperty;
 			var no = to.call(Object);
 			function oo(t) {
-				if (!me(t) || $(t) != Qn) {
+				if (!me(t) || K(t) != Jn) {
 					return false;
 				}
-				var e = Yn(t);
+				var e = Qn(t);
 				if (e === null) {
 					return true;
 				}
@@ -3256,13 +3609,13 @@
 				--this.size;
 				return true;
 			}
-			var fo = ho;
-			function go(t) {
+			var go = ho;
+			function fo(t) {
 				var e = this.__data__,
 					n = co(e, t);
 				return n < 0 ? undefined : e[n][1];
 			}
-			var mo = go;
+			var mo = fo;
 			function po(t) {
 				return co(this.__data__, t) > -1;
 			}
@@ -3279,7 +3632,7 @@
 				return this;
 			}
 			var wo = ko;
-			function _o(t) {
+			function Co(t) {
 				var e = -1,
 					n = t == null ? 0 : t.length;
 				this.clear();
@@ -3288,17 +3641,17 @@
 					this.set(o[0], o[1]);
 				}
 			}
-			_o.prototype.clear = so;
-			_o.prototype['delete'] = fo;
-			_o.prototype.get = mo;
-			_o.prototype.has = bo;
-			_o.prototype.set = wo;
-			var vo = _o;
-			function Co() {
-				this.__data__ = new vo();
+			Co.prototype.clear = so;
+			Co.prototype['delete'] = go;
+			Co.prototype.get = mo;
+			Co.prototype.has = bo;
+			Co.prototype.set = wo;
+			var Ao = Co;
+			function _o() {
+				this.__data__ = new Ao();
 				this.size = 0;
 			}
-			var Ao = Co;
+			var vo = _o;
 			function yo(t) {
 				var e = this.__data__,
 					n = e['delete'](t);
@@ -3309,54 +3662,54 @@
 			function Eo(t) {
 				return this.__data__.get(t);
 			}
-			var So = Eo;
-			function Do(t) {
+			var Do = Eo;
+			function To(t) {
 				return this.__data__.has(t);
 			}
-			var To = Do;
-			var Bo = _t(T['a'], 'Map');
-			var Po = Bo;
-			var Io = _t(Object, 'create');
-			var Ro = Io;
+			var Io = To;
+			var So = Ct(I['a'], 'Map');
+			var Mo = So;
+			var No = Ct(Object, 'create');
+			var Bo = No;
 			function zo() {
-				this.__data__ = Ro ? Ro(null) : {};
+				this.__data__ = Bo ? Bo(null) : {};
 				this.size = 0;
 			}
-			var Oo = zo;
-			function Fo(t) {
+			var Po = zo;
+			function Lo(t) {
 				var e = this.has(t) && delete this.__data__[t];
 				this.size -= e ? 1 : 0;
 				return e;
 			}
-			var Mo = Fo;
-			var No = '__lodash_hash_undefined__';
-			var Vo = Object.prototype;
-			var Lo = Vo.hasOwnProperty;
-			function Ho(t) {
-				var e = this.__data__;
-				if (Ro) {
-					var n = e[t];
-					return n === No ? undefined : n;
-				}
-				return Lo.call(e, t) ? e[t] : undefined;
-			}
-			var Ko = Ho;
+			var Oo = Lo;
+			var Ro = '__lodash_hash_undefined__';
 			var jo = Object.prototype;
-			var qo = jo.hasOwnProperty;
-			function Wo(t) {
+			var Fo = jo.hasOwnProperty;
+			function Vo(t) {
 				var e = this.__data__;
-				return Ro ? e[t] !== undefined : qo.call(e, t);
+				if (Bo) {
+					var n = e[t];
+					return n === Ro ? undefined : n;
+				}
+				return Fo.call(e, t) ? e[t] : undefined;
 			}
-			var $o = Wo;
-			var Go = '__lodash_hash_undefined__';
-			function Uo(t, e) {
+			var Ho = Vo;
+			var Uo = Object.prototype;
+			var Wo = Uo.hasOwnProperty;
+			function Go(t) {
+				var e = this.__data__;
+				return Bo ? e[t] !== undefined : Wo.call(e, t);
+			}
+			var Ko = Go;
+			var qo = '__lodash_hash_undefined__';
+			function Yo(t, e) {
 				var n = this.__data__;
 				this.size += this.has(t) ? 0 : 1;
-				n[t] = Ro && e === undefined ? Go : e;
+				n[t] = Bo && e === undefined ? qo : e;
 				return this;
 			}
-			var Jo = Uo;
-			function Yo(t) {
+			var $o = Yo;
+			function Qo(t) {
 				var e = -1,
 					n = t == null ? 0 : t.length;
 				this.clear();
@@ -3365,17 +3718,17 @@
 					this.set(o[0], o[1]);
 				}
 			}
-			Yo.prototype.clear = Oo;
-			Yo.prototype['delete'] = Mo;
-			Yo.prototype.get = Ko;
-			Yo.prototype.has = $o;
-			Yo.prototype.set = Jo;
-			var Qo = Yo;
-			function Xo() {
+			Qo.prototype.clear = Po;
+			Qo.prototype['delete'] = Oo;
+			Qo.prototype.get = Ho;
+			Qo.prototype.has = Ko;
+			Qo.prototype.set = $o;
+			var Jo = Qo;
+			function Zo() {
 				this.size = 0;
-				this.__data__ = { hash: new Qo(), map: new (Po || vo)(), string: new Qo() };
+				this.__data__ = { hash: new Jo(), map: new (Mo || Ao)(), string: new Jo() };
 			}
-			var Zo = Xo;
+			var Xo = Zo;
 			function ti(t) {
 				var e = typeof t;
 				return e == 'string' || e == 'number' || e == 'symbol' || e == 'boolean'
@@ -3419,23 +3772,23 @@
 					this.set(o[0], o[1]);
 				}
 			}
-			hi.prototype.clear = Zo;
+			hi.prototype.clear = Xo;
 			hi.prototype['delete'] = ri;
 			hi.prototype.get = ai;
 			hi.prototype.has = li;
 			hi.prototype.set = ui;
-			var fi = hi;
-			var gi = 200;
+			var gi = hi;
+			var fi = 200;
 			function mi(t, e) {
 				var n = this.__data__;
-				if (n instanceof vo) {
+				if (n instanceof Ao) {
 					var o = n.__data__;
-					if (!Po || o.length < gi - 1) {
+					if (!Mo || o.length < fi - 1) {
 						o.push([t, e]);
 						this.size = ++n.size;
 						return this;
 					}
-					n = this.__data__ = new fi(o);
+					n = this.__data__ = new gi(o);
 				}
 				n.set(t, e);
 				this.size = n.size;
@@ -3443,13 +3796,13 @@
 			}
 			var pi = mi;
 			function bi(t) {
-				var e = (this.__data__ = new vo(t));
+				var e = (this.__data__ = new Ao(t));
 				this.size = e.size;
 			}
-			bi.prototype.clear = Ao;
+			bi.prototype.clear = vo;
 			bi.prototype['delete'] = xo;
-			bi.prototype.get = So;
-			bi.prototype.has = To;
+			bi.prototype.get = Do;
+			bi.prototype.has = Io;
 			bi.prototype.set = pi;
 			var ki = bi;
 			function wi(t, e) {
@@ -3462,14 +3815,14 @@
 				}
 				return t;
 			}
-			var _i = wi;
-			var vi = Un(Object.keys, Object);
-			var Ci = vi;
-			var Ai = Object.prototype;
-			var yi = Ai.hasOwnProperty;
+			var Ci = wi;
+			var Ai = Yn(Object.keys, Object);
+			var _i = Ai;
+			var vi = Object.prototype;
+			var yi = vi.hasOwnProperty;
 			function xi(t) {
-				if (!fn(t)) {
-					return Ci(t);
+				if (!gn(t)) {
+					return _i(t);
 				}
 				var e = [];
 				for (var n in Object(t)) {
@@ -3480,19 +3833,19 @@
 				return e;
 			}
 			var Ei = xi;
-			function Si(t) {
+			function Di(t) {
 				return oe(t) ? dn(t) : Ei(t);
 			}
-			var Di = Si;
-			function Ti(t, e) {
-				return t && It(e, Di(e), t);
+			var Ti = Di;
+			function Ii(t, e) {
+				return t && Nt(e, Ti(e), t);
 			}
-			var Bi = Ti;
-			function Pi(t, e) {
-				return t && It(e, vn(e), t);
+			var Si = Ii;
+			function Mi(t, e) {
+				return t && Nt(e, An(e), t);
 			}
-			var Ii = Pi;
-			var Ri = n(10);
+			var Ni = Mi;
+			var Bi = n(10);
 			function zi(t, e) {
 				var n = -1,
 					o = t.length;
@@ -3502,8 +3855,8 @@
 				}
 				return e;
 			}
-			var Oi = zi;
-			function Fi(t, e) {
+			var Pi = zi;
+			function Li(t, e) {
 				var n = -1,
 					o = t == null ? 0 : t.length,
 					i = 0,
@@ -3516,31 +3869,31 @@
 				}
 				return r;
 			}
-			var Mi = Fi;
-			function Ni() {
+			var Oi = Li;
+			function Ri() {
 				return [];
 			}
-			var Vi = Ni;
-			var Li = Object.prototype;
-			var Hi = Li.propertyIsEnumerable;
-			var Ki = Object.getOwnPropertySymbols;
-			var ji = !Ki
-				? Vi
+			var ji = Ri;
+			var Fi = Object.prototype;
+			var Vi = Fi.propertyIsEnumerable;
+			var Hi = Object.getOwnPropertySymbols;
+			var Ui = !Hi
+				? ji
 				: function (t) {
 						if (t == null) {
 							return [];
 						}
 						t = Object(t);
-						return Mi(Ki(t), function (e) {
-							return Hi.call(t, e);
+						return Oi(Hi(t), function (e) {
+							return Vi.call(t, e);
 						});
 				  };
-			var qi = ji;
-			function Wi(t, e) {
-				return It(t, qi(t), e);
-			}
-			var $i = Wi;
+			var Wi = Ui;
 			function Gi(t, e) {
+				return Nt(t, Wi(t), e);
+			}
+			var Ki = Gi;
+			function qi(t, e) {
 				var n = -1,
 					o = e.length,
 					i = t.length;
@@ -3549,76 +3902,76 @@
 				}
 				return t;
 			}
-			var Ui = Gi;
-			var Ji = Object.getOwnPropertySymbols;
-			var Yi = !Ji
-				? Vi
+			var Yi = qi;
+			var $i = Object.getOwnPropertySymbols;
+			var Qi = !$i
+				? ji
 				: function (t) {
 						var e = [];
 						while (t) {
-							Ui(e, qi(t));
-							t = Yn(t);
+							Yi(e, Wi(t));
+							t = Qn(t);
 						}
 						return e;
 				  };
-			var Qi = Yi;
-			function Xi(t, e) {
-				return It(t, Qi(t), e);
+			var Ji = Qi;
+			function Zi(t, e) {
+				return Nt(t, Ji(t), e);
 			}
-			var Zi = Xi;
+			var Xi = Zi;
 			function tr(t, e, n) {
 				var o = e(t);
-				return xe(t) ? o : Ui(o, n(t));
+				return xe(t) ? o : Yi(o, n(t));
 			}
 			var er = tr;
 			function nr(t) {
-				return er(t, Di, qi);
+				return er(t, Ti, Wi);
 			}
 			var or = nr;
 			function ir(t) {
-				return er(t, vn, Qi);
+				return er(t, An, Ji);
 			}
 			var rr = ir;
-			var sr = _t(T['a'], 'DataView');
+			var sr = Ct(I['a'], 'DataView');
 			var ar = sr;
-			var cr = _t(T['a'], 'Promise');
+			var cr = Ct(I['a'], 'Promise');
 			var lr = cr;
-			var dr = _t(T['a'], 'Set');
+			var dr = Ct(I['a'], 'Set');
 			var ur = dr;
-			var hr = _t(T['a'], 'WeakMap');
-			var fr = hr;
-			var gr = '[object Map]',
+			var hr = Ct(I['a'], 'WeakMap');
+			var gr = hr;
+			var fr = '[object Map]',
 				mr = '[object Object]',
 				pr = '[object Promise]',
 				br = '[object Set]',
 				kr = '[object WeakMap]';
 			var wr = '[object DataView]';
-			var _r = at(ar),
-				vr = at(Po),
-				Cr = at(lr),
-				Ar = at(ur),
-				yr = at(fr);
-			var xr = $;
+			var Cr = at(ar),
+				Ar = at(Mo),
+				_r = at(lr),
+				vr = at(ur),
+				yr = at(gr);
+			var xr = K;
 			if (
 				(ar && xr(new ar(new ArrayBuffer(1))) != wr) ||
-				(Po && xr(new Po()) != gr) ||
+				(Mo && xr(new Mo()) != fr) ||
 				(lr && xr(lr.resolve()) != pr) ||
 				(ur && xr(new ur()) != br) ||
-				(fr && xr(new fr()) != kr)
+				(gr && xr(new gr()) != kr)
 			) {
 				xr = function (t) {
-					var e = $(t),
+					var e = K(t),
 						n = e == mr ? t.constructor : undefined,
 						o = n ? at(n) : '';
 					if (o) {
 						switch (o) {
-							case _r:
-								return wr;
-							case vr:
-								return gr;
 							case Cr:
-								return pr;
+								return wr;
 							case Ar:
+								return fr;
+							case _r:
+								return pr;
+							case vr:
 								return br;
 							case yr:
 								return kr;
@@ -3628,57 +3981,57 @@
 				};
 			}
 			var Er = xr;
-			var Sr = Object.prototype;
-			var Dr = Sr.hasOwnProperty;
-			function Tr(t) {
+			var Dr = Object.prototype;
+			var Tr = Dr.hasOwnProperty;
+			function Ir(t) {
 				var e = t.length,
 					n = new t.constructor(e);
-				if (e && typeof t[0] == 'string' && Dr.call(t, 'index')) {
+				if (e && typeof t[0] == 'string' && Tr.call(t, 'index')) {
 					n.index = t.index;
 					n.input = t.input;
 				}
 				return n;
 			}
-			var Br = Tr;
-			var Pr = T['a'].Uint8Array;
-			var Ir = Pr;
-			function Rr(t) {
+			var Sr = Ir;
+			var Mr = I['a'].Uint8Array;
+			var Nr = Mr;
+			function Br(t) {
 				var e = new t.constructor(t.byteLength);
-				new Ir(e).set(new Ir(t));
+				new Nr(e).set(new Nr(t));
 				return e;
 			}
-			var zr = Rr;
-			function Or(t, e) {
+			var zr = Br;
+			function Pr(t, e) {
 				var n = e ? zr(t.buffer) : t.buffer;
 				return new t.constructor(n, t.byteOffset, t.byteLength);
 			}
-			var Fr = Or;
-			var Mr = /\w*$/;
-			function Nr(t) {
-				var e = new t.constructor(t.source, Mr.exec(t));
+			var Lr = Pr;
+			var Or = /\w*$/;
+			function Rr(t) {
+				var e = new t.constructor(t.source, Or.exec(t));
 				e.lastIndex = t.lastIndex;
 				return e;
 			}
-			var Vr = Nr;
-			var Lr = P ? P.prototype : undefined,
-				Hr = Lr ? Lr.valueOf : undefined;
-			function Kr(t) {
-				return Hr ? Object(Hr.call(t)) : {};
+			var jr = Rr;
+			var Fr = M ? M.prototype : undefined,
+				Vr = Fr ? Fr.valueOf : undefined;
+			function Hr(t) {
+				return Vr ? Object(Vr.call(t)) : {};
 			}
-			var jr = Kr;
-			function qr(t, e) {
+			var Ur = Hr;
+			function Wr(t, e) {
 				var n = e ? zr(t.buffer) : t.buffer;
 				return new t.constructor(n, t.byteOffset, t.length);
 			}
-			var Wr = qr;
-			var $r = '[object Boolean]',
-				Gr = '[object Date]',
-				Ur = '[object Map]',
-				Jr = '[object Number]',
-				Yr = '[object RegExp]',
-				Qr = '[object Set]',
-				Xr = '[object String]',
-				Zr = '[object Symbol]';
+			var Gr = Wr;
+			var Kr = '[object Boolean]',
+				qr = '[object Date]',
+				Yr = '[object Map]',
+				$r = '[object Number]',
+				Qr = '[object RegExp]',
+				Jr = '[object Set]',
+				Zr = '[object String]',
+				Xr = '[object Symbol]';
 			var ts = '[object ArrayBuffer]',
 				es = '[object DataView]',
 				ns = '[object Float32Array]',
@@ -3695,11 +4048,11 @@
 				switch (e) {
 					case ts:
 						return zr(t);
-					case $r:
-					case Gr:
+					case Kr:
+					case qr:
 						return new o(+t);
 					case es:
-						return Fr(t, n);
+						return Lr(t, n);
 					case ns:
 					case os:
 					case is:
@@ -3709,30 +4062,30 @@
 					case cs:
 					case ls:
 					case ds:
-						return Wr(t, n);
-					case Ur:
-						return new o();
-					case Jr:
-					case Xr:
-						return new o(t);
+						return Gr(t, n);
 					case Yr:
-						return Vr(t);
-					case Qr:
 						return new o();
+					case $r:
 					case Zr:
+						return new o(t);
+					case Qr:
 						return jr(t);
+					case Jr:
+						return new o();
+					case Xr:
+						return Ur(t);
 				}
 			}
 			var hs = us;
-			var fs = Object.create;
-			var gs = (function () {
+			var gs = Object.create;
+			var fs = (function () {
 				function t() {}
 				return function (e) {
-					if (!D(e)) {
+					if (!T(e)) {
 						return {};
 					}
-					if (fs) {
-						return fs(e);
+					if (gs) {
+						return gs(e);
 					}
 					t.prototype = e;
 					var n = new t();
@@ -3740,91 +4093,91 @@
 					return n;
 				};
 			})();
-			var ms = gs;
+			var ms = fs;
 			function ps(t) {
-				return typeof t.constructor == 'function' && !fn(t) ? ms(Yn(t)) : {};
+				return typeof t.constructor == 'function' && !gn(t) ? ms(Qn(t)) : {};
 			}
 			var bs = ps;
 			var ks = '[object Map]';
 			function ws(t) {
 				return me(t) && Er(t) == ks;
 			}
-			var _s = ws;
-			var vs = nn['a'] && nn['a'].isMap;
-			var Cs = vs ? en(vs) : _s;
-			var As = Cs;
+			var Cs = ws;
+			var As = nn['a'] && nn['a'].isMap;
+			var _s = As ? en(As) : Cs;
+			var vs = _s;
 			var ys = '[object Set]';
 			function xs(t) {
 				return me(t) && Er(t) == ys;
 			}
 			var Es = xs;
-			var Ss = nn['a'] && nn['a'].isSet;
-			var Ds = Ss ? en(Ss) : Es;
-			var Ts = Ds;
-			var Bs = 1,
-				Ps = 2,
-				Is = 4;
-			var Rs = '[object Arguments]',
+			var Ds = nn['a'] && nn['a'].isSet;
+			var Ts = Ds ? en(Ds) : Es;
+			var Is = Ts;
+			var Ss = 1,
+				Ms = 2,
+				Ns = 4;
+			var Bs = '[object Arguments]',
 				zs = '[object Array]',
-				Os = '[object Boolean]',
-				Fs = '[object Date]',
-				Ms = '[object Error]',
-				Ns = '[object Function]',
-				Vs = '[object GeneratorFunction]',
-				Ls = '[object Map]',
-				Hs = '[object Number]',
-				Ks = '[object Object]',
-				js = '[object RegExp]',
-				qs = '[object Set]',
-				Ws = '[object String]',
-				$s = '[object Symbol]',
-				Gs = '[object WeakMap]';
-			var Us = '[object ArrayBuffer]',
-				Js = '[object DataView]',
-				Ys = '[object Float32Array]',
-				Qs = '[object Float64Array]',
-				Xs = '[object Int8Array]',
-				Zs = '[object Int16Array]',
+				Ps = '[object Boolean]',
+				Ls = '[object Date]',
+				Os = '[object Error]',
+				Rs = '[object Function]',
+				js = '[object GeneratorFunction]',
+				Fs = '[object Map]',
+				Vs = '[object Number]',
+				Hs = '[object Object]',
+				Us = '[object RegExp]',
+				Ws = '[object Set]',
+				Gs = '[object String]',
+				Ks = '[object Symbol]',
+				qs = '[object WeakMap]';
+			var Ys = '[object ArrayBuffer]',
+				$s = '[object DataView]',
+				Qs = '[object Float32Array]',
+				Js = '[object Float64Array]',
+				Zs = '[object Int8Array]',
+				Xs = '[object Int16Array]',
 				ta = '[object Int32Array]',
 				ea = '[object Uint8Array]',
 				na = '[object Uint8ClampedArray]',
 				oa = '[object Uint16Array]',
 				ia = '[object Uint32Array]';
 			var ra = {};
-			ra[Rs] = ra[zs] = ra[Us] = ra[Js] = ra[Os] = ra[Fs] = ra[Ys] = ra[Qs] = ra[Xs] = ra[Zs] = ra[ta] = ra[
-				Ls
-			] = ra[Hs] = ra[Ks] = ra[js] = ra[qs] = ra[Ws] = ra[$s] = ra[ea] = ra[na] = ra[oa] = ra[ia] = true;
-			ra[Ms] = ra[Ns] = ra[Gs] = false;
+			ra[Bs] = ra[zs] = ra[Ys] = ra[$s] = ra[Ps] = ra[Ls] = ra[Qs] = ra[Js] = ra[Zs] = ra[Xs] = ra[ta] = ra[
+				Fs
+			] = ra[Vs] = ra[Hs] = ra[Us] = ra[Ws] = ra[Gs] = ra[Ks] = ra[ea] = ra[na] = ra[oa] = ra[ia] = true;
+			ra[Os] = ra[Rs] = ra[qs] = false;
 			function sa(t, e, n, o, i, r) {
 				var s,
-					a = e & Bs,
-					c = e & Ps,
-					l = e & Is;
+					a = e & Ss,
+					c = e & Ms,
+					l = e & Ns;
 				if (n) {
 					s = i ? n(t, o, i, r) : n(t);
 				}
 				if (s !== undefined) {
 					return s;
 				}
-				if (!D(t)) {
+				if (!T(t)) {
 					return t;
 				}
 				var d = xe(t);
 				if (d) {
-					s = Br(t);
+					s = Sr(t);
 					if (!a) {
-						return Oi(t, s);
+						return Pi(t, s);
 					}
 				} else {
 					var u = Er(t),
-						h = u == Ns || u == Vs;
+						h = u == Rs || u == js;
 					if (Object(Ee['a'])(t)) {
-						return Object(Ri['a'])(t, a);
+						return Object(Bi['a'])(t, a);
 					}
-					if (u == Ks || u == Rs || (h && !i)) {
+					if (u == Hs || u == Bs || (h && !i)) {
 						s = c || h ? {} : bs(t);
 						if (!a) {
-							return c ? Zi(t, Ii(s, t)) : $i(t, Bi(s, t));
+							return c ? Xi(t, Ni(s, t)) : Ki(t, Si(s, t));
 						}
 					} else {
 						if (!ra[u]) {
@@ -3834,28 +4187,28 @@
 					}
 				}
 				r || (r = new ki());
-				var f = r.get(t);
-				if (f) {
-					return f;
+				var g = r.get(t);
+				if (g) {
+					return g;
 				}
 				r.set(t, s);
-				if (Ts(t)) {
+				if (Is(t)) {
 					t.forEach(function (o) {
 						s.add(sa(o, e, n, o, t, r));
 					});
-				} else if (As(t)) {
+				} else if (vs(t)) {
 					t.forEach(function (o, i) {
 						s.set(i, sa(o, e, n, i, t, r));
 					});
 				}
-				var g = l ? (c ? rr : or) : c ? vn : Di;
-				var m = d ? undefined : g(t);
-				_i(m || t, function (o, i) {
+				var f = l ? (c ? rr : or) : c ? An : Ti;
+				var m = d ? undefined : f(t);
+				Ci(m || t, function (o, i) {
 					if (m) {
 						i = o;
 						o = t[i];
 					}
-					Bt(s, i, sa(o, e, n, i, t, r));
+					St(s, i, sa(o, e, n, i, t, r));
 				});
 				return s;
 			}
@@ -3870,8 +4223,8 @@
 			function ha(t) {
 				return me(t) && t.nodeType === 1 && !io(t);
 			}
-			var fa = ha;
-			class ga {
+			var ga = ha;
+			class fa {
 				constructor(t, e) {
 					this._config = {};
 					if (e) {
@@ -3944,7 +4297,7 @@
 				return ua(t, pa);
 			}
 			function pa(t) {
-				return fa(t) ? t : undefined;
+				return ga(t) ? t : undefined;
 			}
 			function ba(t) {
 				return !!(t && t[Symbol.iterator]);
@@ -4179,7 +4532,7 @@
 					return this._items[Symbol.iterator]();
 				}
 			}
-			Hn(ka, m);
+			Vn(ka, m);
 			class wa {
 				constructor(t, e = [], n = []) {
 					this._context = t;
@@ -4223,14 +4576,14 @@
 				init(t, e = [], n = []) {
 					const o = this;
 					const i = this._context;
-					f(t);
+					g(t);
 					m(t);
 					const r = t.filter(t => !d(t, e));
-					const s = [...g(r)];
-					v(s, n);
+					const s = [...f(r)];
+					A(s, n);
 					const a = w(s);
-					return _(a, 'init')
-						.then(() => _(a, 'afterInit'))
+					return C(a, 'init')
+						.then(() => C(a, 'afterInit'))
 						.then(() => a);
 					function c(t) {
 						return typeof t === 'function';
@@ -4255,7 +4608,7 @@
 					function h(t) {
 						return c(t) ? t.pluginName || t.name : t;
 					}
-					function f(t, e = new Set()) {
+					function g(t, e = new Set()) {
 						t.forEach(t => {
 							if (!c(t)) {
 								return;
@@ -4268,11 +4621,11 @@
 								o._availablePlugins.set(t.pluginName, t);
 							}
 							if (t.requires) {
-								f(t.requires, e);
+								g(t.requires, e);
 							}
 						});
 					}
-					function g(t, e = new Set()) {
+					function f(t, e = new Set()) {
 						return t
 							.map(t => (c(t) ? t : o._availablePlugins.get(t)))
 							.reduce((t, n) => {
@@ -4282,7 +4635,7 @@
 								e.add(n);
 								if (n.requires) {
 									m(n.requires, n);
-									g(n.requires, e).forEach(e => t.add(e));
+									f(n.requires, e).forEach(e => t.add(e));
 								}
 								return t.add(n);
 							}, new Set());
@@ -4331,7 +4684,7 @@
 							return e;
 						});
 					}
-					function _(t, e) {
+					function C(t, e) {
 						return t.reduce((t, n) => {
 							if (!n[e]) {
 								return t;
@@ -4342,7 +4695,7 @@
 							return t.then(n[e].bind(n));
 						}, Promise.resolve());
 					}
-					function v(t, e) {
+					function A(t, e) {
 						for (const n of e) {
 							if (typeof n != 'function') {
 								throw new u['a']('plugincollection-replace-plugin-invalid-type', null, {
@@ -4412,14 +4765,14 @@
 					this._plugins.set(n, e);
 				}
 			}
-			Hn(wa, m);
-			function _a(t) {
+			Vn(wa, m);
+			function Ca(t) {
 				return Array.isArray(t) ? t : [t];
 			}
 			if (!window.CKEDITOR_TRANSLATIONS) {
 				window.CKEDITOR_TRANSLATIONS = {};
 			}
-			function va(t, e, n) {
+			function Aa(t, e, n) {
 				if (!window.CKEDITOR_TRANSLATIONS[t]) {
 					window.CKEDITOR_TRANSLATIONS[t] = {};
 				}
@@ -4428,7 +4781,7 @@
 				o.getPluralForm = n || o.getPluralForm;
 				Object.assign(o.dictionary, e);
 			}
-			function Ca(t, e, n = 1) {
+			function _a(t, e, n = 1) {
 				if (typeof n !== 'number') {
 					throw new u['a']('translation-service-quantity-not-a-number', null, { quantity: n });
 				}
@@ -4451,7 +4804,7 @@
 				const a = Number(s(n));
 				return r[i][a];
 			}
-			function Aa() {
+			function va() {
 				window.CKEDITOR_TRANSLATIONS = {};
 			}
 			function ya(t, e) {
@@ -4461,15 +4814,15 @@
 				return Object.keys(window.CKEDITOR_TRANSLATIONS).length;
 			}
 			const Ea = ['ar', 'ara', 'fa', 'per', 'fas', 'he', 'heb', 'ku', 'kur', 'ug', 'uig'];
-			function Sa(t) {
+			function Da(t) {
 				return Ea.includes(t) ? 'rtl' : 'ltr';
 			}
-			class Da {
+			class Ta {
 				constructor(t = {}) {
 					this.uiLanguage = t.uiLanguage || 'en';
 					this.contentLanguage = t.contentLanguage || this.uiLanguage;
-					this.uiLanguageDirection = Sa(this.uiLanguage);
-					this.contentLanguageDirection = Sa(this.contentLanguage);
+					this.uiLanguageDirection = Da(this.uiLanguage);
+					this.contentLanguageDirection = Da(this.contentLanguage);
 					this.t = (t, e) => this._t(t, e);
 				}
 				get language() {
@@ -4481,27 +4834,27 @@
 					return this.uiLanguage;
 				}
 				_t(t, e = []) {
-					e = _a(e);
+					e = Ca(e);
 					if (typeof t === 'string') {
 						t = { string: t };
 					}
 					const n = !!t.plural;
 					const o = n ? e[0] : 1;
-					const i = Ca(this.uiLanguage, t, o);
-					return Ta(i, e);
+					const i = _a(this.uiLanguage, t, o);
+					return Ia(i, e);
 				}
 			}
-			function Ta(t, e) {
+			function Ia(t, e) {
 				return t.replace(/%(\d+)/g, (t, n) => (n < e.length ? e[n] : t));
 			}
-			class Ba {
+			class Sa {
 				constructor(t) {
-					this.config = new ga(t, this.constructor.defaultConfig);
+					this.config = new fa(t, this.constructor.defaultConfig);
 					const e = this.constructor.builtinPlugins;
 					this.config.define('plugins', e);
 					this.plugins = new wa(this, e);
 					const n = this.config.get('language') || {};
-					this.locale = new Da({
+					this.locale = new Ta({
 						uiLanguage: typeof n === 'string' ? n : n.ui,
 						contentLanguage: this.config.get('language.content'),
 					});
@@ -4559,7 +4912,7 @@
 					});
 				}
 			}
-			class Pa {
+			class Ma {
 				constructor(t) {
 					this.context = t;
 				}
@@ -4570,8 +4923,8 @@
 					return true;
 				}
 			}
-			Hn(Pa, Bn);
-			function Ia(t, e) {
+			Vn(Ma, Sn);
+			function Na(t, e) {
 				const n = Math.min(t.length, e.length);
 				for (let o = 0; o < n; o++) {
 					if (t[o] != e[o]) {
@@ -4586,12 +4939,12 @@
 					return 'extension';
 				}
 			}
-			var Ra = 4;
+			var Ba = 4;
 			function za(t) {
-				return aa(t, Ra);
+				return aa(t, Ba);
 			}
-			var Oa = za;
-			class Fa {
+			var Pa = za;
+			class La {
 				constructor(t) {
 					this.document = t;
 					this.parent = null;
@@ -4660,7 +5013,7 @@
 					}
 					const e = this.getPath();
 					const n = t.getPath();
-					const o = Ia(e, n);
+					const o = Na(e, n);
 					switch (o) {
 						case 'prefix':
 							return true;
@@ -4689,7 +5042,7 @@
 					}
 				}
 				toJSON() {
-					const t = Oa(this);
+					const t = Pa(this);
 					delete t.parent;
 					return t;
 				}
@@ -4697,8 +5050,8 @@
 					return t === 'node' || t === 'view:node';
 				}
 			}
-			Hn(Fa, m);
-			class Ma extends Fa {
+			Vn(La, m);
+			class Oa extends La {
 				constructor(t, e) {
 					super(t);
 					this._textData = e;
@@ -4724,16 +5077,16 @@
 					this._textData = t;
 				}
 				isSimilar(t) {
-					if (!(t instanceof Ma)) {
+					if (!(t instanceof Oa)) {
 						return false;
 					}
 					return this === t || this.data === t.data;
 				}
 				_clone() {
-					return new Ma(this.document, this.data);
+					return new Oa(this.document, this.data);
 				}
 			}
-			class Na {
+			class Ra {
 				constructor(t, e, n) {
 					this.textNode = t;
 					if (e < 0 || e > t.data.length) {
@@ -4773,21 +5126,21 @@
 					return e;
 				}
 			}
-			function Va(t) {
+			function ja(t) {
 				const e = new Map();
 				for (const n in t) {
 					e.set(n, t[n]);
 				}
 				return e;
 			}
-			function La(t) {
+			function Fa(t) {
 				if (ba(t)) {
 					return new Map(t);
 				} else {
-					return Va(t);
+					return ja(t);
 				}
 			}
-			class Ha {
+			class Va {
 				constructor(...t) {
 					this._patterns = [];
 					this.add(...t);
@@ -4803,7 +5156,7 @@
 				match(...t) {
 					for (const e of t) {
 						for (const t of this._patterns) {
-							const n = Ka(e, t);
+							const n = Ha(e, t);
 							if (n) {
 								return { element: e, pattern: t, match: n };
 							}
@@ -4815,7 +5168,7 @@
 					const e = [];
 					for (const n of t) {
 						for (const t of this._patterns) {
-							const o = Ka(n, t);
+							const o = Ha(n, t);
 							if (o) {
 								e.push({ element: n, pattern: t, match: o });
 							}
@@ -4832,50 +5185,50 @@
 					return typeof t != 'function' && e && !(e instanceof RegExp) ? e : null;
 				}
 			}
-			function Ka(t, e) {
+			function Ha(t, e) {
 				if (typeof e == 'function') {
 					return e(t);
 				}
 				const n = {};
 				if (e.name) {
-					n.name = ja(e.name, t.name);
+					n.name = Ua(e.name, t.name);
 					if (!n.name) {
 						return null;
 					}
 				}
 				if (e.attributes) {
-					n.attributes = Ua(e.attributes, t);
+					n.attributes = Ya(e.attributes, t);
 					if (!n.attributes) {
 						return null;
 					}
 				}
 				if (e.classes) {
-					n.classes = Ja(e.classes, t);
+					n.classes = $a(e.classes, t);
 					if (!n.classes) {
 						return false;
 					}
 				}
 				if (e.styles) {
-					n.styles = Ya(e.styles, t);
+					n.styles = Qa(e.styles, t);
 					if (!n.styles) {
 						return false;
 					}
 				}
 				return n;
 			}
-			function ja(t, e) {
+			function Ua(t, e) {
 				if (t instanceof RegExp) {
 					return t.test(e);
 				}
 				return t === e;
 			}
-			function qa(t, e, n) {
-				const o = Wa(t);
+			function Wa(t, e, n) {
+				const o = Ga(t);
 				const i = Array.from(e);
 				const r = [];
 				o.forEach(([t, e]) => {
 					i.forEach(o => {
-						if ($a(t, o) && Ga(e, o, n)) {
+						if (Ka(t, o) && qa(e, o, n)) {
 							r.push(o);
 						}
 					});
@@ -4885,7 +5238,7 @@
 				}
 				return r;
 			}
-			function Wa(t) {
+			function Ga(t) {
 				if (Array.isArray(t)) {
 					return t.map(t => {
 						if (io(t)) {
@@ -4902,17 +5255,17 @@
 				}
 				return [[t, true]];
 			}
-			function $a(t, e) {
+			function Ka(t, e) {
 				return t === true || t === e || (t instanceof RegExp && t.test(e));
 			}
-			function Ga(t, e, n) {
+			function qa(t, e, n) {
 				if (t === true) {
 					return true;
 				}
 				const o = n(e);
 				return t === o || (t instanceof RegExp && t.test(o));
 			}
-			function Ua(t, e) {
+			function Ya(t, e) {
 				const n = new Set(e.getAttributeKeys());
 				if (io(t)) {
 					if (t.style !== undefined) {
@@ -4925,19 +5278,19 @@
 					n.delete('style');
 					n.delete('class');
 				}
-				return qa(t, n, t => e.getAttribute(t));
+				return Wa(t, n, t => e.getAttribute(t));
 			}
-			function Ja(t, e) {
-				return qa(t, e.getClassNames());
+			function $a(t, e) {
+				return Wa(t, e.getClassNames());
 			}
-			function Ya(t, e) {
-				return qa(t, e.getStyleNames(true), t => e.getStyle(t));
+			function Qa(t, e) {
+				return Wa(t, e.getStyleNames(true), t => e.getStyle(t));
 			}
-			var Qa = '[object Symbol]';
-			function Xa(t) {
-				return typeof t == 'symbol' || (me(t) && $(t) == Qa);
+			var Ja = '[object Symbol]';
+			function Za(t) {
+				return typeof t == 'symbol' || (me(t) && K(t) == Ja);
 			}
-			var Za = Xa;
+			var Xa = Za;
 			var tc = /\.|\[(?:[^[\]]*|(["'])(?:(?!\1)[^\\]|\\.)*?\1)\]/,
 				ec = /^\w*$/;
 			function nc(t, e) {
@@ -4945,7 +5298,7 @@
 					return false;
 				}
 				var n = typeof t;
-				if (n == 'number' || n == 'symbol' || n == 'boolean' || t == null || Za(t)) {
+				if (n == 'number' || n == 'symbol' || n == 'boolean' || t == null || Xa(t)) {
 					return true;
 				}
 				return ec.test(t) || !tc.test(t) || (e != null && t in Object(e));
@@ -4967,10 +5320,10 @@
 					n.cache = r.set(i, s) || r;
 					return s;
 				};
-				n.cache = new (rc.Cache || fi)();
+				n.cache = new (rc.Cache || gi)();
 				return n;
 			}
-			rc.Cache = fi;
+			rc.Cache = gi;
 			var sc = rc;
 			var ac = 500;
 			function cc(t) {
@@ -4996,8 +5349,8 @@
 				});
 				return e;
 			});
-			var fc = hc;
-			function gc(t, e) {
+			var gc = hc;
+			function fc(t, e) {
 				var n = -1,
 					o = t == null ? 0 : t.length,
 					i = Array(o);
@@ -5006,9 +5359,9 @@
 				}
 				return i;
 			}
-			var mc = gc;
+			var mc = fc;
 			var pc = 1 / 0;
-			var bc = P ? P.prototype : undefined,
+			var bc = M ? M.prototype : undefined,
 				kc = bc ? bc.toString : undefined;
 			function wc(t) {
 				if (typeof t == 'string') {
@@ -5017,49 +5370,49 @@
 				if (xe(t)) {
 					return mc(t, wc) + '';
 				}
-				if (Za(t)) {
+				if (Xa(t)) {
 					return kc ? kc.call(t) : '';
 				}
 				var e = t + '';
 				return e == '0' && 1 / t == -pc ? '-0' : e;
 			}
-			var _c = wc;
-			function vc(t) {
-				return t == null ? '' : _c(t);
+			var Cc = wc;
+			function Ac(t) {
+				return t == null ? '' : Cc(t);
 			}
-			var Cc = vc;
-			function Ac(t, e) {
+			var _c = Ac;
+			function vc(t, e) {
 				if (xe(t)) {
 					return t;
 				}
-				return oc(t, e) ? [t] : fc(Cc(t));
+				return oc(t, e) ? [t] : gc(_c(t));
 			}
-			var yc = Ac;
+			var yc = vc;
 			function xc(t) {
 				var e = t == null ? 0 : t.length;
 				return e ? t[e - 1] : undefined;
 			}
 			var Ec = xc;
-			var Sc = 1 / 0;
-			function Dc(t) {
-				if (typeof t == 'string' || Za(t)) {
+			var Dc = 1 / 0;
+			function Tc(t) {
+				if (typeof t == 'string' || Xa(t)) {
 					return t;
 				}
 				var e = t + '';
-				return e == '0' && 1 / t == -Sc ? '-0' : e;
+				return e == '0' && 1 / t == -Dc ? '-0' : e;
 			}
-			var Tc = Dc;
-			function Bc(t, e) {
+			var Ic = Tc;
+			function Sc(t, e) {
 				e = yc(e, t);
 				var n = 0,
 					o = e.length;
 				while (t != null && n < o) {
-					t = t[Tc(e[n++])];
+					t = t[Ic(e[n++])];
 				}
 				return n && n == o ? t : undefined;
 			}
-			var Pc = Bc;
-			function Ic(t, e, n) {
+			var Mc = Sc;
+			function Nc(t, e, n) {
 				var o = -1,
 					i = t.length;
 				if (e < 0) {
@@ -5077,33 +5430,33 @@
 				}
 				return r;
 			}
-			var Rc = Ic;
+			var Bc = Nc;
 			function zc(t, e) {
-				return e.length < 2 ? t : Pc(t, Rc(e, 0, -1));
+				return e.length < 2 ? t : Mc(t, Bc(e, 0, -1));
 			}
-			var Oc = zc;
-			function Fc(t, e) {
+			var Pc = zc;
+			function Lc(t, e) {
 				e = yc(e, t);
-				t = Oc(t, e);
-				return t == null || delete t[Tc(Ec(e))];
+				t = Pc(t, e);
+				return t == null || delete t[Ic(Ec(e))];
 			}
-			var Mc = Fc;
-			function Nc(t, e) {
-				return t == null ? true : Mc(t, e);
+			var Oc = Lc;
+			function Rc(t, e) {
+				return t == null ? true : Oc(t, e);
 			}
-			var Vc = Nc;
-			function Lc(t, e, n) {
-				var o = t == null ? undefined : Pc(t, e);
+			var jc = Rc;
+			function Fc(t, e, n) {
+				var o = t == null ? undefined : Mc(t, e);
 				return o === undefined ? n : o;
 			}
-			var Hc = Lc;
-			function Kc(t, e, n) {
+			var Vc = Fc;
+			function Hc(t, e, n) {
 				if ((n !== undefined && !Et(t[e], n)) || (n === undefined && !(e in t))) {
 					yt(t, e, n);
 				}
 			}
-			var jc = Kc;
-			function qc(t) {
+			var Uc = Hc;
+			function Wc(t) {
 				return function (e, n, o) {
 					var i = -1,
 						r = Object(e),
@@ -5118,14 +5471,14 @@
 					return e;
 				};
 			}
-			var Wc = qc;
-			var $c = Wc();
-			var Gc = $c;
-			function Uc(t) {
+			var Gc = Wc;
+			var Kc = Gc();
+			var qc = Kc;
+			function Yc(t) {
 				return me(t) && oe(t);
 			}
-			var Jc = Uc;
-			function Yc(t, e) {
+			var $c = Yc;
+			function Qc(t, e) {
 				if (e === 'constructor' && typeof t[e] === 'function') {
 					return;
 				}
@@ -5134,45 +5487,45 @@
 				}
 				return t[e];
 			}
-			var Qc = Yc;
-			function Xc(t) {
-				return It(t, vn(t));
+			var Jc = Qc;
+			function Zc(t) {
+				return Nt(t, An(t));
 			}
-			var Zc = Xc;
+			var Xc = Zc;
 			function tl(t, e, n, o, i, r, s) {
-				var a = Qc(t, n),
-					c = Qc(e, n),
+				var a = Jc(t, n),
+					c = Jc(e, n),
 					l = s.get(c);
 				if (l) {
-					jc(t, n, l);
+					Uc(t, n, l);
 					return;
 				}
 				var d = r ? r(a, c, n + '', t, e, s) : undefined;
 				var u = d === undefined;
 				if (u) {
 					var h = xe(c),
-						f = !h && Object(Ee['a'])(c),
-						g = !h && !f && sn(c);
+						g = !h && Object(Ee['a'])(c),
+						f = !h && !g && sn(c);
 					d = c;
-					if (h || f || g) {
+					if (h || g || f) {
 						if (xe(a)) {
 							d = a;
-						} else if (Jc(a)) {
-							d = Oi(a);
-						} else if (f) {
-							u = false;
-							d = Object(Ri['a'])(c, true);
+						} else if ($c(a)) {
+							d = Pi(a);
 						} else if (g) {
 							u = false;
-							d = Wr(c, true);
+							d = Object(Bi['a'])(c, true);
+						} else if (f) {
+							u = false;
+							d = Gr(c, true);
 						} else {
 							d = [];
 						}
-					} else if (io(c) || Ae(c)) {
+					} else if (io(c) || ve(c)) {
 						d = a;
-						if (Ae(a)) {
-							d = Zc(a);
-						} else if (!D(a) || X(a)) {
+						if (ve(a)) {
+							d = Xc(a);
+						} else if (!T(a) || Z(a)) {
 							d = bs(c);
 						}
 					} else {
@@ -5184,28 +5537,28 @@
 					i(d, c, o, r, s);
 					s['delete'](c);
 				}
-				jc(t, n, d);
+				Uc(t, n, d);
 			}
 			var el = tl;
 			function nl(t, e, n, o, i) {
 				if (t === e) {
 					return;
 				}
-				Gc(
+				qc(
 					e,
 					function (r, s) {
 						i || (i = new ki());
-						if (D(r)) {
+						if (T(r)) {
 							el(t, e, s, n, nl, o, i);
 						} else {
-							var a = o ? o(Qc(t, s), r, s + '', t, e, i) : undefined;
+							var a = o ? o(Jc(t, s), r, s + '', t, e, i) : undefined;
 							if (a === undefined) {
 								a = r;
 							}
-							jc(t, s, a);
+							Uc(t, s, a);
 						}
 					},
-					vn,
+					An,
 				);
 			}
 			var ol = nl;
@@ -5214,7 +5567,7 @@
 			});
 			var rl = il;
 			function sl(t, e, n, o) {
-				if (!D(t)) {
+				if (!T(t)) {
 					return t;
 				}
 				e = yc(e, t);
@@ -5223,7 +5576,7 @@
 					s = r - 1,
 					a = t;
 				while (a != null && ++i < r) {
-					var c = Tc(e[i]),
+					var c = Ic(e[i]),
 						l = n;
 					if (c === '__proto__' || c === 'constructor' || c === 'prototype') {
 						return t;
@@ -5232,10 +5585,10 @@
 						var d = a[c];
 						l = o ? o(d, c, a) : undefined;
 						if (l === undefined) {
-							l = D(d) ? d : ae(e[i + 1]) ? [] : {};
+							l = T(d) ? d : ae(e[i + 1]) ? [] : {};
 						}
 					}
-					Bt(a, c, l);
+					St(a, c, l);
 					a = a[c];
 				}
 				return t;
@@ -5277,7 +5630,7 @@
 					return Array.isArray(n);
 				}
 				set(t, e) {
-					if (D(t)) {
+					if (T(t)) {
 						for (const [e, n] of Object.entries(t)) {
 							this._styleProcessor.toNormalizedForm(e, n, this._styles);
 						}
@@ -5286,8 +5639,8 @@
 					}
 				}
 				remove(t) {
-					const e = fl(t);
-					Vc(this._styles, e);
+					const e = gl(t);
+					jc(this._styles, e);
 					delete this._styles[t];
 					this._cleanEmptyObjectsOnPath(e);
 				}
@@ -5309,7 +5662,7 @@
 					if (this.isEmpty) {
 						return;
 					}
-					if (this._styles[t] && !D(this._styles[t])) {
+					if (this._styles[t] && !T(this._styles[t])) {
 						return this._styles[t];
 					}
 					const e = this._styleProcessor.getReducedForm(t, this._styles);
@@ -5346,7 +5699,7 @@
 						return;
 					}
 					const o = e.splice(0, e.length - 1).join('.');
-					const i = Hc(this._styles, o);
+					const i = Vc(this._styles, o);
 					if (!i) {
 						return;
 					}
@@ -5364,16 +5717,16 @@
 					this._consumables = new Map();
 				}
 				toNormalizedForm(t, e, n) {
-					if (D(e)) {
-						gl(n, fl(t), e);
+					if (T(e)) {
+						fl(n, gl(t), e);
 						return;
 					}
 					if (this._normalizers.has(t)) {
 						const o = this._normalizers.get(t);
 						const { path: i, value: r } = o(e);
-						gl(n, i, r);
+						fl(n, i, r);
 					} else {
-						gl(n, t, e);
+						fl(n, t, e);
 					}
 				}
 				getNormalized(t, e) {
@@ -5386,14 +5739,14 @@
 					if (this._extractors.has(t)) {
 						const n = this._extractors.get(t);
 						if (typeof n === 'string') {
-							return Hc(e, n);
+							return Vc(e, n);
 						}
 						const o = n(t, e);
 						if (o) {
 							return o;
 						}
 					}
-					return Hc(e, fl(t));
+					return Vc(e, gl(t));
 				}
 				getReducedForm(t, e) {
 					const n = this.getNormalized(t, e);
@@ -5484,17 +5837,17 @@
 				}
 				return r;
 			}
-			function fl(t) {
+			function gl(t) {
 				return t.replace('-', '.');
 			}
-			function gl(t, e, n) {
+			function fl(t, e, n) {
 				let o = n;
-				if (D(n)) {
-					o = rl({}, Hc(t, e), n);
+				if (T(n)) {
+					o = rl({}, Vc(t, e), n);
 				}
 				ll(t, e, o);
 			}
-			class ml extends Fa {
+			class ml extends La {
 				constructor(t, e, n, o) {
 					super(t);
 					this.name = e;
@@ -5648,7 +6001,7 @@
 					return true;
 				}
 				findAncestor(...t) {
-					const e = new Ha(...t);
+					const e = new Va(...t);
 					let n = this.parent;
 					while (n) {
 						if (e.match(n)) {
@@ -5750,13 +6103,13 @@
 				}
 				_addClass(t) {
 					this._fireChange('attributes', this);
-					for (const e of _a(t)) {
+					for (const e of Ca(t)) {
 						this._classes.add(e);
 					}
 				}
 				_removeClass(t) {
 					this._fireChange('attributes', this);
-					for (const e of _a(t)) {
+					for (const e of Ca(t)) {
 						this._classes.delete(e);
 					}
 				}
@@ -5766,7 +6119,7 @@
 				}
 				_removeStyle(t) {
 					this._fireChange('attributes', this);
-					for (const e of _a(t)) {
+					for (const e of Ca(t)) {
 						this._styles.remove(e);
 					}
 				}
@@ -5778,7 +6131,7 @@
 				}
 			}
 			function pl(t) {
-				t = La(t);
+				t = Fa(t);
 				for (const [e, n] of t) {
 					if (n === null) {
 						t.delete(e);
@@ -5795,17 +6148,17 @@
 			}
 			function kl(t, e) {
 				if (typeof e == 'string') {
-					return [new Ma(t, e)];
+					return [new Oa(t, e)];
 				}
 				if (!ba(e)) {
 					e = [e];
 				}
 				return Array.from(e).map(e => {
 					if (typeof e == 'string') {
-						return new Ma(t, e);
+						return new Oa(t, e);
 					}
-					if (e instanceof Na) {
-						return new Ma(t, e.data);
+					if (e instanceof Ra) {
+						return new Oa(t, e.data);
 					}
 					return e;
 				});
@@ -5813,7 +6166,7 @@
 			class wl extends ml {
 				constructor(t, e, n, o) {
 					super(t, e, n, o);
-					this.getFillerOffset = _l;
+					this.getFillerOffset = Cl;
 				}
 				is(t, e = null) {
 					if (!e) {
@@ -5836,7 +6189,7 @@
 					}
 				}
 			}
-			function _l() {
+			function Cl() {
 				const t = [...this.getChildren()];
 				const e = t[this.childCount - 1];
 				if (e && e.is('element', 'br')) {
@@ -5849,7 +6202,7 @@
 				}
 				return this.childCount;
 			}
-			class vl extends wl {
+			class Al extends wl {
 				constructor(t, e, n, o) {
 					super(t, e, n, o);
 					this.set('isReadOnly', false);
@@ -5888,9 +6241,9 @@
 					this.stopListening();
 				}
 			}
-			Hn(vl, Bn);
-			const Cl = Symbol('rootName');
-			class Al extends vl {
+			Vn(Al, Sn);
+			const _l = Symbol('rootName');
+			class vl extends Al {
 				constructor(t, e) {
 					super(t, e);
 					this.rootName = 'main';
@@ -5924,10 +6277,10 @@
 					}
 				}
 				get rootName() {
-					return this.getCustomProperty(Cl);
+					return this.getCustomProperty(_l);
 				}
 				set rootName(t) {
-					this._setCustomProperty(Cl, t);
+					this._setCustomProperty(_l, t);
 				}
 				set _name(t) {
 					this.name = t;
@@ -5987,7 +6340,7 @@
 						return { done: true };
 					}
 					let o;
-					if (n instanceof Ma) {
+					if (n instanceof Oa) {
 						if (t.isAtEnd) {
 							this.position = xl._createAfter(n);
 							return this._next();
@@ -6004,7 +6357,7 @@
 						}
 						this.position = t;
 						return this._formatReturnValue('elementStart', o, e, t, 1);
-					} else if (o instanceof Ma) {
+					} else if (o instanceof Oa) {
 						if (this.singleCharacters) {
 							t = new xl(o, 0);
 							this.position = t;
@@ -6014,10 +6367,10 @@
 							let i;
 							if (o == this._boundaryEndParent) {
 								n = this.boundaries.end.offset;
-								i = new Na(o, 0, n);
+								i = new Ra(o, 0, n);
 								t = xl._createAfter(i);
 							} else {
-								i = new Na(o, 0, o.data.length);
+								i = new Ra(o, 0, o.data.length);
 								t.offset++;
 							}
 							this.position = t;
@@ -6031,7 +6384,7 @@
 							const e = n === this._boundaryEndParent ? this.boundaries.end.offset : n.data.length;
 							o = e - t.offset;
 						}
-						const i = new Na(n, t.offset, o);
+						const i = new Ra(n, t.offset, o);
 						t.offset += o;
 						this.position = t;
 						return this._formatReturnValue('text', i, e, t, o);
@@ -6056,7 +6409,7 @@
 						return { done: true };
 					}
 					let o;
-					if (n instanceof Ma) {
+					if (n instanceof Oa) {
 						if (t.isAtStart) {
 							this.position = xl._createBefore(n);
 							return this._previous();
@@ -6079,7 +6432,7 @@
 							this.position = t;
 							return this._formatReturnValue('elementStart', o, e, t, 1);
 						}
-					} else if (o instanceof Ma) {
+					} else if (o instanceof Oa) {
 						if (this.singleCharacters) {
 							t = new xl(o, o.data.length);
 							this.position = t;
@@ -6089,11 +6442,11 @@
 							let i;
 							if (o == this._boundaryStartParent) {
 								const e = this.boundaries.start.offset;
-								i = new Na(o, e, o.data.length - e);
+								i = new Ra(o, e, o.data.length - e);
 								n = i.data.length;
 								t = xl._createBefore(i);
 							} else {
-								i = new Na(o, 0, o.data.length);
+								i = new Ra(o, 0, o.data.length);
 								t.offset--;
 							}
 							this.position = t;
@@ -6108,7 +6461,7 @@
 							o = 1;
 						}
 						t.offset -= o;
-						const i = new Na(n, t.offset, o);
+						const i = new Ra(n, t.offset, o);
 						this.position = t;
 						return this._formatReturnValue('text', i, e, t, o);
 					} else {
@@ -6118,7 +6471,7 @@
 					}
 				}
 				_formatReturnValue(t, e, n, o, i) {
-					if (e instanceof Na) {
+					if (e instanceof Ra) {
 						if (e.offsetInText + e.data.length == e.textNode.data.length) {
 							if (
 								this.direction == 'forward' &&
@@ -6177,7 +6530,7 @@
 				}
 				get editableElement() {
 					let t = this.parent;
-					while (!(t instanceof vl)) {
+					while (!(t instanceof Al)) {
 						if (t.parent) {
 							t = t.parent;
 						} else {
@@ -6237,7 +6590,7 @@
 					const n = t.parent.is('node') ? t.parent.getPath() : [];
 					e.push(this.offset);
 					n.push(t.offset);
-					const o = Ia(e, n);
+					const o = Na(e, n);
 					switch (o) {
 						case 'prefix':
 							return 'before';
@@ -6308,8 +6661,8 @@
 					return this.start.root;
 				}
 				getEnlarged() {
-					let t = this.start.getLastMatchingPosition(Sl, { direction: 'backward' });
-					let e = this.end.getLastMatchingPosition(Sl);
+					let t = this.start.getLastMatchingPosition(Dl, { direction: 'backward' });
+					let e = this.end.getLastMatchingPosition(Dl);
 					if (t.parent.is('$text') && t.isAtStart) {
 						t = xl._createBefore(t.parent);
 					}
@@ -6319,11 +6672,11 @@
 					return new El(t, e);
 				}
 				getTrimmed() {
-					let t = this.start.getLastMatchingPosition(Sl);
+					let t = this.start.getLastMatchingPosition(Dl);
 					if (t.isAfter(this.end) || t.isEqual(this.end)) {
 						return new El(t, t);
 					}
-					let e = this.end.getLastMatchingPosition(Sl, { direction: 'backward' });
+					let e = this.end.getLastMatchingPosition(Dl, { direction: 'backward' });
 					const n = t.nodeAfter;
 					const o = e.nodeBefore;
 					if (n && n.is('$text')) {
@@ -6441,20 +6794,20 @@
 					return this._createFromPositionAndShift(xl._createBefore(t), e);
 				}
 			}
-			function Sl(t) {
+			function Dl(t) {
 				if (t.item.is('attributeElement') || t.item.is('uiElement')) {
 					return true;
 				}
 				return false;
 			}
-			function Dl(t) {
+			function Tl(t) {
 				let e = 0;
 				for (const n of t) {
 					e++;
 				}
 				return e;
 			}
-			class Tl {
+			class Il {
 				constructor(t = null, e, n) {
 					this._ranges = [];
 					this._lastRangeBackward = false;
@@ -6563,8 +6916,8 @@
 					if (this.isBackward != t.isBackward) {
 						return false;
 					}
-					const e = Dl(this.getRanges());
-					const n = Dl(t.getRanges());
+					const e = Tl(this.getRanges());
+					const n = Tl(t.getRanges());
 					if (e != n) {
 						return false;
 					}
@@ -6597,7 +6950,7 @@
 					if (t === null) {
 						this._setRanges([]);
 						this._setFakeOptions(e);
-					} else if (t instanceof Tl || t instanceof Bl) {
+					} else if (t instanceof Il || t instanceof Sl) {
 						this._setRanges(t.getRanges(), t.isBackward);
 						this._setFakeOptions({ fake: t.isFake, label: t.fakeSelectionLabel });
 					} else if (t instanceof El) {
@@ -6606,7 +6959,7 @@
 					} else if (t instanceof xl) {
 						this._setRanges([new El(t)]);
 						this._setFakeOptions(e);
-					} else if (t instanceof Fa) {
+					} else if (t instanceof La) {
 						const o = !!n && !!n.backward;
 						let i;
 						if (e === undefined) {
@@ -6679,10 +7032,10 @@
 					this._ranges.push(new El(t.start, t.end));
 				}
 			}
-			Hn(Tl, m);
-			class Bl {
+			Vn(Il, m);
+			class Sl {
 				constructor(t = null, e, n) {
-					this._selection = new Tl();
+					this._selection = new Il();
 					this._selection.delegate('change').to(this);
 					this._selection.setTo(t, e, n);
 				}
@@ -6752,8 +7105,8 @@
 					this._selection.setFocus(t, e);
 				}
 			}
-			Hn(Bl, m);
-			class Pl extends r {
+			Vn(Sl, m);
+			class Ml extends r {
 				constructor(t, e, n) {
 					super(t, e);
 					this.startRange = n;
@@ -6767,56 +7120,56 @@
 					return this._currentTarget;
 				}
 			}
-			const Il = Symbol('bubbling contexts');
-			const Rl = {
+			const Nl = Symbol('bubbling contexts');
+			const Bl = {
 				fire(t, ...e) {
 					try {
 						const n = t instanceof r ? t : new r(this, t);
-						const o = Nl(this);
+						const o = Rl(this);
 						if (!o.size) {
 							return;
 						}
-						Ol(n, 'capturing', this);
-						if (Fl(o, '$capture', n, ...e)) {
+						Pl(n, 'capturing', this);
+						if (Ll(o, '$capture', n, ...e)) {
 							return n.return;
 						}
 						const i = n.startRange || this.selection.getFirstRange();
 						const s = i ? i.getContainedElement() : null;
-						const a = s ? Boolean(Ml(o, s)) : false;
-						let c = s || Vl(i);
-						Ol(n, 'atTarget', c);
+						const a = s ? Boolean(Ol(o, s)) : false;
+						let c = s || jl(i);
+						Pl(n, 'atTarget', c);
 						if (!a) {
-							if (Fl(o, '$text', n, ...e)) {
+							if (Ll(o, '$text', n, ...e)) {
 								return n.return;
 							}
-							Ol(n, 'bubbling', c);
+							Pl(n, 'bubbling', c);
 						}
 						while (c) {
 							if (c.is('rootElement')) {
-								if (Fl(o, '$root', n, ...e)) {
+								if (Ll(o, '$root', n, ...e)) {
 									return n.return;
 								}
 							} else if (c.is('element')) {
-								if (Fl(o, c.name, n, ...e)) {
+								if (Ll(o, c.name, n, ...e)) {
 									return n.return;
 								}
 							}
-							if (Fl(o, c, n, ...e)) {
+							if (Ll(o, c, n, ...e)) {
 								return n.return;
 							}
 							c = c.parent;
-							Ol(n, 'bubbling', c);
+							Pl(n, 'bubbling', c);
 						}
-						Ol(n, 'bubbling', this);
-						Fl(o, '$document', n, ...e);
+						Pl(n, 'bubbling', this);
+						Ll(o, '$document', n, ...e);
 						return n.return;
 					} catch (t) {
 						u['a'].rethrowUnexpectedError(t, this);
 					}
 				},
 				_addEventListener(t, e, n) {
-					const o = _a(n.context || '$document');
-					const i = Nl(this);
+					const o = Ca(n.context || '$document');
+					const i = Rl(this);
 					for (const r of o) {
 						let o = i.get(r);
 						if (!o) {
@@ -6827,28 +7180,28 @@
 					}
 				},
 				_removeEventListener(t, e) {
-					const n = Nl(this);
+					const n = Rl(this);
 					for (const o of n.values()) {
 						this.stopListening(o, t, e);
 					}
 				},
 			};
-			var zl = Rl;
-			function Ol(t, e, n) {
-				if (t instanceof Pl) {
+			var zl = Bl;
+			function Pl(t, e, n) {
+				if (t instanceof Ml) {
 					t._eventPhase = e;
 					t._currentTarget = n;
 				}
 			}
-			function Fl(t, e, n, ...o) {
-				const i = typeof e == 'string' ? t.get(e) : Ml(t, e);
+			function Ll(t, e, n, ...o) {
+				const i = typeof e == 'string' ? t.get(e) : Ol(t, e);
 				if (!i) {
 					return false;
 				}
 				i.fire(n, ...o);
 				return n.stop.called;
 			}
-			function Ml(t, e) {
+			function Ol(t, e) {
 				for (const [n, o] of t) {
 					if (typeof n == 'function' && n(e)) {
 						return o;
@@ -6856,13 +7209,13 @@
 				}
 				return null;
 			}
-			function Nl(t) {
-				if (!t[Il]) {
-					t[Il] = new Map();
+			function Rl(t) {
+				if (!t[Nl]) {
+					t[Nl] = new Map();
 				}
-				return t[Il];
+				return t[Nl];
 			}
-			function Vl(t) {
+			function jl(t) {
 				if (!t) {
 					return null;
 				}
@@ -6872,9 +7225,9 @@
 				const i = n.getPath();
 				return o.length > i.length ? e : n;
 			}
-			class Ll {
+			class Fl {
 				constructor(t) {
-					this.selection = new Bl();
+					this.selection = new Sl();
 					this.roots = new ka({ idProperty: 'rootName' });
 					this.stylesProcessor = t;
 					this.set('isReadOnly', false);
@@ -6904,14 +7257,14 @@
 					} while (e);
 				}
 			}
-			Hn(Ll, zl);
-			Hn(Ll, Bn);
-			const Hl = 10;
-			class Kl extends ml {
+			Vn(Fl, zl);
+			Vn(Fl, Sn);
+			const Vl = 10;
+			class Hl extends ml {
 				constructor(t, e, n, o) {
 					super(t, e, n, o);
-					this.getFillerOffset = jl;
-					this._priority = Hl;
+					this.getFillerOffset = Ul;
+					this._priority = Vl;
 					this._id = null;
 					this._clonesGroup = null;
 				}
@@ -6960,31 +7313,31 @@
 					return e;
 				}
 			}
-			Kl.DEFAULT_PRIORITY = Hl;
-			function jl() {
-				if (ql(this)) {
+			Hl.DEFAULT_PRIORITY = Vl;
+			function Ul() {
+				if (Wl(this)) {
 					return null;
 				}
 				let t = this.parent;
 				while (t && t.is('attributeElement')) {
-					if (ql(t) > 1) {
+					if (Wl(t) > 1) {
 						return null;
 					}
 					t = t.parent;
 				}
-				if (!t || ql(t) > 1) {
+				if (!t || Wl(t) > 1) {
 					return null;
 				}
 				return this.childCount;
 			}
-			function ql(t) {
+			function Wl(t) {
 				return Array.from(t.getChildren()).filter(t => !t.is('uiElement')).length;
 			}
-			class Wl extends ml {
+			class Gl extends ml {
 				constructor(t, e, n, o) {
 					super(t, e, n, o);
 					this._isAllowedInsideAttributeElement = true;
-					this.getFillerOffset = $l;
+					this.getFillerOffset = Kl;
 				}
 				is(t, e = null) {
 					if (!e) {
@@ -7007,34 +7360,34 @@
 					}
 				}
 				_insertChild(t, e) {
-					if (e && (e instanceof Fa || Array.from(e).length > 0)) {
+					if (e && (e instanceof La || Array.from(e).length > 0)) {
 						throw new u['a']('view-emptyelement-cannot-add', [this, e]);
 					}
 				}
 			}
-			function $l() {
+			function Kl() {
 				return null;
 			}
-			const Gl = navigator.userAgent.toLowerCase();
-			const Ul = {
-				isMac: Yl(Gl),
-				isGecko: Ql(Gl),
-				isSafari: Xl(Gl),
-				isAndroid: Zl(Gl),
-				isBlink: td(Gl),
+			const ql = navigator.userAgent.toLowerCase();
+			const Yl = {
+				isMac: Ql(ql),
+				isGecko: Jl(ql),
+				isSafari: Zl(ql),
+				isAndroid: Xl(ql),
+				isBlink: td(ql),
 				features: { isRegExpUnicodePropertySupported: ed() },
 			};
-			var Jl = Ul;
-			function Yl(t) {
+			var $l = Yl;
+			function Ql(t) {
 				return t.indexOf('macintosh') > -1;
 			}
-			function Ql(t) {
+			function Jl(t) {
 				return !!t.match(/gecko\/\d+/);
 			}
-			function Xl(t) {
+			function Zl(t) {
 				return t.indexOf(' applewebkit/') > -1 && t.indexOf('chrome') === -1;
 			}
-			function Zl(t) {
+			function Xl(t) {
 				return t.indexOf('android') > -1;
 			}
 			function td(t) {
@@ -7049,7 +7402,7 @@
 			}
 			const nd = { ctrl: '⌃', cmd: '⌘', alt: '⌥', shift: '⇧' };
 			const od = { ctrl: 'Ctrl+', alt: 'Alt+', shift: 'Shift+' };
-			const id = fd();
+			const id = gd();
 			const rd = Object.fromEntries(
 				Object.entries(id).map(([t, e]) => [e, t.charAt(0).toUpperCase() + t.slice(1)]),
 			);
@@ -7072,13 +7425,13 @@
 			}
 			function ad(t) {
 				if (typeof t == 'string') {
-					t = gd(t);
+					t = fd(t);
 				}
 				return t.map(t => (typeof t == 'string' ? ud(t) : t)).reduce((t, e) => e + t, 0);
 			}
 			function cd(t) {
 				let e = ad(t);
-				const n = Object.entries(Jl.isMac ? nd : od);
+				const n = Object.entries($l.isMac ? nd : od);
 				const o = n.reduce((t, [n, o]) => {
 					if ((e & id[n]) != 0) {
 						e &= ~id[n];
@@ -7109,13 +7462,13 @@
 					return sd(t.slice(0, -1));
 				}
 				const e = sd(t);
-				return Jl.isMac && e == id.ctrl ? id.cmd : e;
+				return $l.isMac && e == id.ctrl ? id.cmd : e;
 			}
 			function hd(t, e) {
 				const n = dd(t, e);
 				return n === 'down' || n === 'right';
 			}
-			function fd() {
+			function gd() {
 				const t = {
 					arrowleft: 37,
 					arrowup: 38,
@@ -7144,7 +7497,7 @@
 				}
 				return t;
 			}
-			function gd(t) {
+			function fd(t) {
 				return t.split('+').map(t => t.trim());
 			}
 			class md extends ml {
@@ -7171,7 +7524,7 @@
 					}
 				}
 				_insertChild(t, e) {
-					if (e && (e instanceof Fa || Array.from(e).length > 0)) {
+					if (e && (e instanceof La || Array.from(e).length > 0)) {
 						throw new u['a']('view-uielement-cannot-add', this);
 					}
 				}
@@ -7228,7 +7581,7 @@
 				constructor(t, e, n, o) {
 					super(t, e, n, o);
 					this._isAllowedInsideAttributeElement = true;
-					this.getFillerOffset = _d;
+					this.getFillerOffset = Cd;
 				}
 				is(t, e = null) {
 					if (!e) {
@@ -7250,15 +7603,15 @@
 					}
 				}
 				_insertChild(t, e) {
-					if (e && (e instanceof Fa || Array.from(e).length > 0)) {
+					if (e && (e instanceof La || Array.from(e).length > 0)) {
 						throw new u['a']('view-rawelement-cannot-add', [this, e]);
 					}
 				}
 			}
-			function _d() {
+			function Cd() {
 				return null;
 			}
-			class vd {
+			class Ad {
 				constructor(t, e) {
 					this.document = t;
 					this._children = [];
@@ -7299,7 +7652,7 @@
 				_insertChild(t, e) {
 					this._fireChange('children', this);
 					let n = 0;
-					const o = Cd(this.document, e);
+					const o = _d(this.document, e);
 					for (const e of o) {
 						if (e.parent !== null) {
 							e._remove();
@@ -7322,25 +7675,25 @@
 					this.fire('change:' + t, e);
 				}
 			}
-			Hn(vd, m);
-			function Cd(t, e) {
+			Vn(Ad, m);
+			function _d(t, e) {
 				if (typeof e == 'string') {
-					return [new Ma(t, e)];
+					return [new Oa(t, e)];
 				}
 				if (!ba(e)) {
 					e = [e];
 				}
 				return Array.from(e).map(e => {
 					if (typeof e == 'string') {
-						return new Ma(t, e);
+						return new Oa(t, e);
 					}
-					if (e instanceof Na) {
-						return new Ma(t, e.data);
+					if (e instanceof Ra) {
+						return new Oa(t, e.data);
 					}
 					return e;
 				});
 			}
-			class Ad {
+			class vd {
 				constructor(t) {
 					this.document = t;
 					this._cloneGroups = new Map();
@@ -7352,13 +7705,13 @@
 					this.document.selection._setFocus(t, e);
 				}
 				createDocumentFragment(t) {
-					return new vd(this.document, t);
+					return new Ad(this.document, t);
 				}
 				createText(t) {
-					return new Ma(this.document, t);
+					return new Oa(this.document, t);
 				}
 				createAttributeElement(t, e, n = {}) {
-					const o = new Kl(this.document, t, e);
+					const o = new Hl(this.document, t, e);
 					if (typeof n.priority === 'number') {
 						o._priority = n.priority;
 					}
@@ -7375,12 +7728,12 @@
 					return o;
 				}
 				createEditableElement(t, e) {
-					const n = new vl(this.document, t, e);
+					const n = new Al(this.document, t, e);
 					n._document = this.document;
 					return n;
 				}
 				createEmptyElement(t, e, n = {}) {
-					const o = new Wl(this.document, t, e);
+					const o = new Gl(this.document, t, e);
 					if (n.isAllowedInsideAttributeElement !== undefined) {
 						o._isAllowedInsideAttributeElement = n.isAllowedInsideAttributeElement;
 					}
@@ -7476,7 +7829,7 @@
 						return t;
 					}
 					if (o.is('$text') && i.is('$text')) {
-						return Td(o, i);
+						return Id(o, i);
 					} else if (o.is('attributeElement') && i.is('attributeElement') && o.isSimilar(i)) {
 						const t = o.childCount;
 						o._appendChild(i.getChildren());
@@ -7493,14 +7846,14 @@
 						throw new u['a']('view-writer-merge-containers-invalid-position', this.document);
 					}
 					const o = e.getChild(e.childCount - 1);
-					const i = o instanceof Ma ? xl._createAt(o, 'end') : xl._createAt(e, 'end');
+					const i = o instanceof Oa ? xl._createAt(o, 'end') : xl._createAt(e, 'end');
 					this.move(El._createIn(n), xl._createAt(e, 'end'));
 					this.remove(El._createOn(n));
 					return i;
 				}
 				insert(t, e) {
 					e = ba(e) ? [...e] : [e];
-					Bd(e, this.document);
+					Sd(e, this.document);
 					const n = e.reduce((t, e) => {
 						const n = t[t.length - 1];
 						const o = !(e.is('uiElement') && e.isAllowedInsideAttributeElement);
@@ -7527,9 +7880,9 @@
 				}
 				remove(t) {
 					const e = t instanceof El ? t : El._createOn(t);
-					Rd(e, this.document);
+					Bd(e, this.document);
 					if (e.isCollapsed) {
-						return new vd(this.document);
+						return new Ad(this.document);
 					}
 					const { start: n, end: o } = this._breakAttributesRange(e, true);
 					const i = n.parent;
@@ -7541,10 +7894,10 @@
 					const a = this.mergeAttributes(n);
 					e.start = a;
 					e.end = a.clone();
-					return new vd(this.document, s);
+					return new Ad(this.document, s);
 				}
 				clear(t, e) {
-					Rd(t, this.document);
+					Bd(t, this.document);
 					const n = t.getWalker({ direction: 'backward', ignoreElementEnd: true });
 					for (const o of n) {
 						const n = o.item;
@@ -7583,10 +7936,10 @@
 					return this.insert(e, n);
 				}
 				wrap(t, e) {
-					if (!(e instanceof Kl)) {
+					if (!(e instanceof Hl)) {
 						throw new u['a']('view-writer-wrap-invalid-attribute', this.document);
 					}
-					Rd(t, this.document);
+					Bd(t, this.document);
 					if (!t.isCollapsed) {
 						return this._wrapRange(t, e);
 					} else {
@@ -7603,10 +7956,10 @@
 					}
 				}
 				unwrap(t, e) {
-					if (!(e instanceof Kl)) {
+					if (!(e instanceof Hl)) {
 						throw new u['a']('view-writer-unwrap-invalid-attribute', this.document);
 					}
-					Rd(t, this.document);
+					Bd(t, this.document);
 					if (t.isCollapsed) {
 						return t;
 					}
@@ -7649,7 +8002,7 @@
 					return El._createIn(t);
 				}
 				createSelection(t, e, n) {
-					return new Tl(t, e, n);
+					return new Il(t, e, n);
 				}
 				_insertNodes(t, e, n) {
 					let o;
@@ -7665,7 +8018,7 @@
 					if (n) {
 						i = this._breakAttributes(t, true);
 					} else {
-						i = t.parent.is('$text') ? Dd(t) : t;
+						i = t.parent.is('$text') ? Td(t) : t;
 					}
 					const r = o._insertChild(i.offset, e);
 					for (const t of e) {
@@ -7770,10 +8123,10 @@
 				}
 				_wrapPosition(t, e) {
 					if (e.isSimilar(t.parent)) {
-						return Sd(t.clone());
+						return Dd(t.clone());
 					}
 					if (t.parent.is('$text')) {
-						t = Dd(t);
+						t = Td(t);
 					}
 					const n = this.createAttributeElement();
 					n._priority = Number.POSITIVE_INFINITY;
@@ -7785,10 +8138,10 @@
 					n._remove();
 					const r = i.nodeBefore;
 					const s = i.nodeAfter;
-					if (r instanceof Ma && s instanceof Ma) {
-						return Td(r, s);
+					if (r instanceof Oa && s instanceof Oa) {
+						return Id(r, s);
 					}
-					return Sd(i);
+					return Dd(i);
 				}
 				_wrapAttributeElement(t, e) {
 					if (!zd(t, e)) {
@@ -7866,7 +8219,7 @@
 				_breakAttributesRange(t, e = false) {
 					const n = t.start;
 					const o = t.end;
-					Rd(t, this.document);
+					Bd(t, this.document);
 					if (t.isCollapsed) {
 						const n = this._breakAttributes(t.start, e);
 						return new El(n, n);
@@ -7889,14 +8242,14 @@
 					if (t.parent.is('rawElement')) {
 						throw new u['a']('view-writer-cannot-break-raw-element', this.document);
 					}
-					if (!e && o.is('$text') && Id(o.parent)) {
+					if (!e && o.is('$text') && Nd(o.parent)) {
 						return t.clone();
 					}
-					if (Id(o)) {
+					if (Nd(o)) {
 						return t.clone();
 					}
 					if (o.is('$text')) {
-						return this._breakAttributes(Dd(t), e);
+						return this._breakAttributes(Td(t), e);
 					}
 					const i = o.childCount;
 					if (n == i) {
@@ -7962,7 +8315,7 @@
 			}
 			function xd(t) {
 				let e = t.parent;
-				while (!Id(e)) {
+				while (!Nd(e)) {
 					if (!e) {
 						return undefined;
 					}
@@ -7978,7 +8331,7 @@
 				}
 				return t.getIdentity() < e.getIdentity();
 			}
-			function Sd(t) {
+			function Dd(t) {
 				const e = t.nodeBefore;
 				if (e && e.is('$text')) {
 					return new xl(e, e.data.length);
@@ -7989,7 +8342,7 @@
 				}
 				return t;
 			}
-			function Dd(t) {
+			function Td(t) {
 				if (t.offset == t.parent.data.length) {
 					return new xl(t.parent.parent, t.parent.index + 1);
 				}
@@ -7998,30 +8351,30 @@
 				}
 				const e = t.parent.data.slice(t.offset);
 				t.parent._data = t.parent.data.slice(0, t.offset);
-				t.parent.parent._insertChild(t.parent.index + 1, new Ma(t.root.document, e));
+				t.parent.parent._insertChild(t.parent.index + 1, new Oa(t.root.document, e));
 				return new xl(t.parent.parent, t.parent.index + 1);
 			}
-			function Td(t, e) {
+			function Id(t, e) {
 				const n = t.data.length;
 				t._data += e.data;
 				e._remove();
 				return new xl(t, n);
 			}
-			function Bd(t, e) {
+			function Sd(t, e) {
 				for (const n of t) {
-					if (!Pd.some(t => n instanceof t)) {
+					if (!Md.some(t => n instanceof t)) {
 						throw new u['a']('view-writer-insert-invalid-node-type', e);
 					}
 					if (!n.is('$text')) {
-						Bd(n.getChildren(), e);
+						Sd(n.getChildren(), e);
 					}
 				}
 			}
-			const Pd = [Ma, Kl, wl, Wl, wd, md];
-			function Id(t) {
+			const Md = [Oa, Hl, wl, Gl, wd, md];
+			function Nd(t) {
 				return t && (t.is('containerElement') || t.is('documentFragment'));
 			}
-			function Rd(t, e) {
+			function Bd(t, e) {
 				const n = xd(t.start);
 				const o = xd(t.end);
 				if (!n || !o || n !== o) {
@@ -8031,52 +8384,52 @@
 			function zd(t, e) {
 				return t.id === null && e.id === null;
 			}
-			function Od(t) {
+			function Pd(t) {
 				return Object.prototype.toString.call(t) == '[object Text]';
 			}
-			const Fd = t => t.createTextNode(' ');
-			const Md = t => {
+			const Ld = t => t.createTextNode(' ');
+			const Od = t => {
 				const e = t.createElement('span');
 				e.dataset.ckeFiller = true;
 				e.innerHTML = ' ';
 				return e;
 			};
-			const Nd = t => {
+			const Rd = t => {
 				const e = t.createElement('br');
 				e.dataset.ckeFiller = true;
 				return e;
 			};
-			const Vd = 7;
-			const Ld = '⁠'.repeat(Vd);
+			const jd = 7;
+			const Fd = '⁠'.repeat(jd);
+			function Vd(t) {
+				return Pd(t) && t.data.substr(0, jd) === Fd;
+			}
 			function Hd(t) {
-				return Od(t) && t.data.substr(0, Vd) === Ld;
+				return t.data.length == jd && Vd(t);
 			}
-			function Kd(t) {
-				return t.data.length == Vd && Hd(t);
-			}
-			function jd(t) {
-				if (Hd(t)) {
-					return t.data.slice(Vd);
+			function Ud(t) {
+				if (Vd(t)) {
+					return t.data.slice(jd);
 				} else {
 					return t.data;
 				}
 			}
-			function qd(t) {
-				t.document.on('arrowKey', Wd, { priority: 'low' });
+			function Wd(t) {
+				t.document.on('arrowKey', Gd, { priority: 'low' });
 			}
-			function Wd(t, e) {
+			function Gd(t, e) {
 				if (e.keyCode == id.arrowleft) {
 					const t = e.domTarget.ownerDocument.defaultView.getSelection();
 					if (t.rangeCount == 1 && t.getRangeAt(0).collapsed) {
 						const e = t.getRangeAt(0).startContainer;
 						const n = t.getRangeAt(0).startOffset;
-						if (Hd(e) && n <= Vd) {
+						if (Vd(e) && n <= jd) {
 							t.collapse(e, 0);
 						}
 					}
 				}
 			}
-			function $d(t, e, n, o = false) {
+			function Kd(t, e, n, o = false) {
 				n =
 					n ||
 					function (t, e) {
@@ -8088,22 +8441,22 @@
 				if (!Array.isArray(e)) {
 					e = Array.prototype.slice.call(e);
 				}
-				const i = Gd(t, e, n);
-				return o ? Qd(i, e.length) : Yd(e, i);
+				const i = qd(t, e, n);
+				return o ? Jd(i, e.length) : Qd(e, i);
 			}
-			function Gd(t, e, n) {
-				const o = Ud(t, e, n);
+			function qd(t, e, n) {
+				const o = Yd(t, e, n);
 				if (o === -1) {
 					return { firstIndex: -1, lastIndexOld: -1, lastIndexNew: -1 };
 				}
-				const i = Jd(t, o);
-				const r = Jd(e, o);
-				const s = Ud(i, r, n);
+				const i = $d(t, o);
+				const r = $d(e, o);
+				const s = Yd(i, r, n);
 				const a = t.length - s;
 				const c = e.length - s;
 				return { firstIndex: o, lastIndexOld: a, lastIndexNew: c };
 			}
-			function Ud(t, e, n) {
+			function Yd(t, e, n) {
 				for (let o = 0; o < Math.max(t.length, e.length); o++) {
 					if (t[o] === undefined || e[o] === undefined || !n(t[o], e[o])) {
 						return o;
@@ -8111,10 +8464,10 @@
 				}
 				return -1;
 			}
-			function Jd(t, e) {
+			function $d(t, e) {
 				return t.slice(e).reverse();
 			}
-			function Yd(t, e) {
+			function Qd(t, e) {
 				const n = [];
 				const { firstIndex: o, lastIndexOld: i, lastIndexNew: r } = e;
 				if (r - o > 0) {
@@ -8125,7 +8478,7 @@
 				}
 				return n;
 			}
-			function Qd(t, e) {
+			function Jd(t, e) {
 				const { firstIndex: n, lastIndexOld: o, lastIndexNew: i } = t;
 				if (n === -1) {
 					return Array(e).fill('equal');
@@ -8145,7 +8498,7 @@
 				}
 				return r;
 			}
-			function Xd(t, e, n) {
+			function Zd(t, e, n) {
 				n =
 					n ||
 					function (t, e) {
@@ -8154,7 +8507,7 @@
 				const o = t.length;
 				const i = e.length;
 				if (o > 200 || i > 200 || o + i > 300) {
-					return Xd.fastDiff(t, e, n, true);
+					return Zd.fastDiff(t, e, n, true);
 				}
 				let r, s;
 				if (i < o) {
@@ -8183,31 +8536,31 @@
 						d[o] = [];
 					}
 					d[o].push(i > l ? r : s);
-					let f = Math.max(i, l);
-					let g = f - o;
-					while (g < a && f < c && n(t[g], e[f])) {
-						g++;
+					let g = Math.max(i, l);
+					let f = g - o;
+					while (f < a && g < c && n(t[f], e[g])) {
 						f++;
+						g++;
 						d[o].push('equal');
 					}
-					return f;
+					return g;
 				}
-				let f = 0;
-				let g;
+				let g = 0;
+				let f;
 				do {
-					for (g = -f; g < l; g++) {
-						u[g] = h(g);
+					for (f = -g; f < l; f++) {
+						u[f] = h(f);
 					}
-					for (g = l + f; g > l; g--) {
-						u[g] = h(g);
+					for (f = l + g; f > l; f--) {
+						u[f] = h(f);
 					}
 					u[l] = h(l);
-					f++;
+					g++;
 				} while (u[l] !== c);
 				return d[l].slice(1);
 			}
-			Xd.fastDiff = $d;
-			function Zd(t, e, n) {
+			Zd.fastDiff = Kd;
+			function Xd(t, e, n) {
 				t.insertBefore(n, t.childNodes[e] || null);
 			}
 			function tu(t) {
@@ -8284,7 +8637,7 @@
 					if (t) {
 						const e = this.domConverter.viewPositionToDom(t);
 						const n = e.parent.ownerDocument;
-						if (!Hd(e.parent)) {
+						if (!Vd(e.parent)) {
 							this._inlineFiller = iu(n, e.parent, e.offset);
 						} else {
 							this._inlineFiller = e.parent;
@@ -8347,20 +8700,20 @@
 					}
 					const t = this.selection.getFirstPosition();
 					const e = this.domConverter.viewPositionToDom(t);
-					if (e && Od(e.parent) && Hd(e.parent)) {
+					if (e && Pd(e.parent) && Vd(e.parent)) {
 						return true;
 					}
 					return false;
 				}
 				_removeInlineFiller() {
 					const t = this._inlineFiller;
-					if (!Hd(t)) {
+					if (!Vd(t)) {
 						throw new u['a']('view-renderer-filler-was-lost', this);
 					}
-					if (Kd(t)) {
+					if (Hd(t)) {
 						t.parentNode.removeChild(t);
 					} else {
-						t.data = t.data.substr(Vd);
+						t.data = t.data.substr(jd);
 					}
 					this._inlineFiller = null;
 				}
@@ -8385,7 +8738,7 @@
 					}
 					const o = t.nodeBefore;
 					const i = t.nodeAfter;
-					if (o instanceof Ma || i instanceof Ma) {
+					if (o instanceof Oa || i instanceof Oa) {
 						return false;
 					}
 					return true;
@@ -8397,10 +8750,10 @@
 					let r = o.data;
 					const s = e.inlineFillerPosition;
 					if (s && s.parent == t.parent && s.offset == t.index) {
-						r = Ld + r;
+						r = Fd + r;
 					}
 					if (i != r) {
-						const t = $d(i, r);
+						const t = Kd(i, r);
 						for (const e of t) {
 							if (e.type === 'insert') {
 								n.insertData(e.index, e.values.join(''));
@@ -8456,7 +8809,7 @@
 					a = 0;
 					for (const t of s) {
 						if (t === 'insert') {
-							Zd(n, a, r[a]);
+							Xd(n, a, r[a]);
 							a++;
 						} else if (t === 'equal') {
 							this._markDescendantTextToSync(this.domConverter.domToView(r[a]));
@@ -8471,7 +8824,7 @@
 				}
 				_diffNodeLists(t, e) {
 					t = cu(t, this._fakeSelectionContainer);
-					return Xd(t, e, su.bind(null, this.domConverter));
+					return Zd(t, e, su.bind(null, this.domConverter));
 				}
 				_findReplaceActions(t, e, n) {
 					if (t.indexOf('insert') === -1 || t.indexOf('delete') === -1) {
@@ -8487,14 +8840,14 @@
 						} else if (a === 'delete') {
 							i.push(e[s.equal + s.delete]);
 						} else {
-							o = o.concat(Xd(i, r, ru).map(t => (t === 'equal' ? 'replace' : t)));
+							o = o.concat(Zd(i, r, ru).map(t => (t === 'equal' ? 'replace' : t)));
 							o.push('equal');
 							i = [];
 							r = [];
 						}
 						s[a]++;
 					}
-					return o.concat(Xd(i, r, ru).map(t => (t === 'equal' ? 'replace' : t)));
+					return o.concat(Zd(i, r, ru).map(t => (t === 'equal' ? 'replace' : t)));
 				}
 				_markDescendantTextToSync(t) {
 					if (!t) {
@@ -8554,7 +8907,7 @@
 					const o = this.domConverter.viewPositionToDom(this.selection.focus);
 					e.collapse(n.parent, n.offset);
 					e.extend(o.parent, o.offset);
-					if (Jl.isGecko) {
+					if ($l.isGecko) {
 						au(o, e);
 					}
 				}
@@ -8609,7 +8962,7 @@
 					}
 				}
 			}
-			Hn(nu, Bn);
+			Vn(nu, Sn);
 			function ou(t) {
 				if (t.getAttribute('contenteditable') == 'false') {
 					return false;
@@ -8620,15 +8973,15 @@
 			function iu(t, e, n) {
 				const o = e instanceof Array ? e : e.childNodes;
 				const i = o[n];
-				if (Od(i)) {
-					i.data = Ld + i.data;
+				if (Pd(i)) {
+					i.data = Fd + i.data;
 					return i;
 				} else {
-					const i = t.createTextNode(Ld);
+					const i = t.createTextNode(Fd);
 					if (Array.isArray(e)) {
 						o.splice(n, 0, i);
 					} else {
-						Zd(e, n, i);
+						Xd(e, n, i);
 					}
 					return i;
 				}
@@ -8637,8 +8990,8 @@
 				return (
 					eu(t) &&
 					eu(e) &&
-					!Od(t) &&
-					!Od(e) &&
+					!Pd(t) &&
+					!Pd(e) &&
 					t.nodeType !== Node.COMMENT_NODE &&
 					e.nodeType !== Node.COMMENT_NODE &&
 					t.tagName.toLowerCase() === e.tagName.toLowerCase()
@@ -8647,7 +9000,7 @@
 			function su(t, e, n) {
 				if (e === n) {
 					return true;
-				} else if (Od(e) && Od(n)) {
+				} else if (Pd(e) && Pd(n)) {
 					return e.data === n.data;
 				} else if (t.isBlockFiller(e) && t.isBlockFiller(n)) {
 					return true;
@@ -8699,9 +9052,9 @@
 				}
 				return e;
 			}
-			const fu = Nd(document);
-			const gu = Fd(document);
-			const mu = Md(document);
+			const gu = Rd(document);
+			const fu = Ld(document);
+			const mu = Od(document);
 			class pu {
 				constructor(t, e = {}) {
 					this.document = t;
@@ -8769,11 +9122,11 @@
 					this._domToViewMapping = new WeakMap();
 					this._viewToDomMapping = new WeakMap();
 					this._fakeSelectionMapping = new WeakMap();
-					this._rawContentElementMatcher = new Ha();
+					this._rawContentElementMatcher = new Va();
 					this._encounteredRawContentDomNodes = new WeakSet();
 				}
 				bindFakeSelection(t, e) {
-					this._fakeSelectionMapping.set(t, new Tl(e));
+					this._fakeSelectionMapping.set(t, new Il(e));
 				}
 				fakeSelectionToView(t) {
 					return this._fakeSelectionMapping.get(t);
@@ -8874,8 +9227,8 @@
 							return null;
 						}
 						let o = t.offset;
-						if (Hd(n)) {
-							o += Vd;
+						if (Vd(n)) {
+							o += jd;
 						}
 						return { parent: n, offset: o };
 					} else {
@@ -8895,8 +9248,8 @@
 							n = o.parentNode;
 							i = o.nextSibling;
 						}
-						if (Od(i) && Hd(i)) {
-							return { parent: i, offset: Vd };
+						if (Pd(i) && Vd(i)) {
+							return { parent: i, offset: jd };
 						}
 						const r = o ? uu(o) + 1 : 0;
 						return { parent: n, offset: r };
@@ -8913,12 +9266,12 @@
 					if (this.isComment(t) && e.skipComments) {
 						return null;
 					}
-					if (Od(t)) {
-						if (Kd(t)) {
+					if (Pd(t)) {
+						if (Hd(t)) {
 							return null;
 						} else {
 							const e = this._processDataFromDomText(t);
-							return e === '' ? null : new Ma(this.document, e);
+							return e === '' ? null : new Oa(this.document, e);
 						}
 					} else {
 						if (this.mapDomToView(t)) {
@@ -8926,7 +9279,7 @@
 						}
 						let n;
 						if (this.isDocumentFragment(t)) {
-							n = new vd(this.document);
+							n = new Ad(this.document);
 							if (e.bind) {
 								this.bindDocumentFragments(t, n);
 							}
@@ -8968,7 +9321,7 @@
 				domSelectionToView(t) {
 					if (t.rangeCount === 1) {
 						let e = t.getRangeAt(0).startContainer;
-						if (Od(e)) {
+						if (Pd(e)) {
 							e = e.parentNode;
 						}
 						const n = this.fakeSelectionToView(e);
@@ -8985,7 +9338,7 @@
 							n.push(i);
 						}
 					}
-					return new Tl(n, { backward: e });
+					return new Il(n, { backward: e });
 				}
 				domRangeToView(t) {
 					const e = this.domPositionToView(t.startContainer, t.startOffset);
@@ -9003,8 +9356,8 @@
 					if (n && (n.is('uiElement') || n.is('rawElement'))) {
 						return xl._createBefore(n);
 					}
-					if (Od(t)) {
-						if (Kd(t)) {
+					if (Pd(t)) {
+						if (Hd(t)) {
 							return this.domPositionToView(t.parentNode, uu(t));
 						}
 						const n = this.findCorrespondingViewText(t);
@@ -9012,8 +9365,8 @@
 						if (!n) {
 							return null;
 						}
-						if (Hd(t)) {
-							o -= Vd;
+						if (Vd(t)) {
+							o -= jd;
 							o = o < 0 ? 0 : o;
 						}
 						return new xl(n, o);
@@ -9025,7 +9378,7 @@
 							}
 						} else {
 							const n = t.childNodes[e - 1];
-							const o = Od(n) ? this.findCorrespondingViewText(n) : this.mapDomToView(n);
+							const o = Pd(n) ? this.findCorrespondingViewText(n) : this.mapDomToView(n);
 							if (o && o.parent) {
 								return new xl(o.parent, o.index + 1);
 							}
@@ -9038,7 +9391,7 @@
 					return e || this._domToViewMapping.get(t);
 				}
 				findCorrespondingViewText(t) {
-					if (Kd(t)) {
+					if (Hd(t)) {
 						return null;
 					}
 					const e = this.getHostViewElement(t);
@@ -9053,7 +9406,7 @@
 						const t = this.mapDomToView(n);
 						if (t) {
 							const e = t.nextSibling;
-							if (e instanceof Ma) {
+							if (e instanceof Oa) {
 								return t.nextSibling;
 							} else {
 								return null;
@@ -9063,7 +9416,7 @@
 						const e = this.mapDomToView(t.parentNode);
 						if (e) {
 							const t = e.getChild(0);
-							if (t instanceof Ma) {
+							if (t instanceof Oa) {
 								return t;
 							} else {
 								return null;
@@ -9114,9 +9467,9 @@
 				}
 				isBlockFiller(t) {
 					if (this.blockFillerMode == 'br') {
-						return t.isEqualNode(fu);
+						return t.isEqualNode(gu);
 					}
-					if (t.tagName === 'BR' && _u(t, this.blockElements) && t.parentNode.childNodes.length === 1) {
+					if (t.tagName === 'BR' && Cu(t, this.blockElements) && t.parentNode.childNodes.length === 1) {
 						return true;
 					}
 					return t.isEqualNode(mu) || wu(t, this.blockElements);
@@ -9156,18 +9509,18 @@
 				_getBlockFiller(t) {
 					switch (this.blockFillerMode) {
 						case 'nbsp':
-							return Fd(t);
+							return Ld(t);
 						case 'markedNbsp':
-							return Md(t);
+							return Od(t);
 						case 'br':
-							return Nd(t);
+							return Rd(t);
 					}
 				}
 				_isDomSelectionPositionCorrect(t, e) {
-					if (Od(t) && Hd(t) && e < Vd) {
+					if (Pd(t) && Vd(t) && e < jd) {
 						return false;
 					}
-					if (this.isElement(t) && Hd(t.childNodes[e])) {
+					if (this.isElement(t) && Vd(t.childNodes[e])) {
 						return false;
 					}
 					const n = this.mapDomToView(t);
@@ -9207,7 +9560,7 @@
 				_processDataFromDomText(t) {
 					let e = t.data;
 					if (bu(t, this.preElements)) {
-						return jd(t);
+						return Ud(t);
 					}
 					e = e.replace(/[ \n\t\r]{1,}/g, ' ');
 					const n = this._getTouchingInlineDomNode(t, false);
@@ -9220,10 +9573,10 @@
 					if (r) {
 						e = e.replace(/ $/, '');
 					}
-					e = jd(new Text(e));
+					e = Ud(new Text(e));
 					e = e.replace(/ \u00A0/g, '  ');
 					const s = o && this.isElement(o) && o.tagName != 'BR';
-					const a = o && Od(o) && o.data.charAt(0) == ' ';
+					const a = o && Pd(o) && o.data.charAt(0) == ' ';
 					if (/( |\u00A0)\u00A0$/.test(e) || !o || s || a) {
 						e = e.replace(/\u00A0$/, ' ');
 					}
@@ -9248,7 +9601,7 @@
 					if (e) {
 						return false;
 					}
-					return !Hd(t);
+					return !Vd(t);
 				}
 				_getTouchingInlineViewNode(t, e) {
 					const n = new yl({
@@ -9288,7 +9641,7 @@
 						if (!t || this._isBlockElement(t)) {
 							return null;
 						}
-					} while (!(Od(t) || t.tagName == 'BR' || this._isInlineObjectElement(t)));
+					} while (!(Pd(t) || t.tagName == 'BR' || this._isInlineObjectElement(t)));
 					return t;
 				}
 				_isBlockElement(t) {
@@ -9319,14 +9672,14 @@
 				}
 			}
 			function wu(t, e) {
-				const n = t.isEqualNode(gu);
-				return n && _u(t, e) && t.parentNode.childNodes.length === 1;
+				const n = t.isEqualNode(fu);
+				return n && Cu(t, e) && t.parentNode.childNodes.length === 1;
 			}
-			function _u(t, e) {
+			function Cu(t, e) {
 				const n = t.parentNode;
 				return n && n.tagName && e.includes(n.tagName.toLowerCase());
 			}
-			function vu(t) {
+			function Au(t) {
 				const e = Object.prototype.toString.apply(t);
 				if (e == '[object Window]') {
 					return true;
@@ -9336,9 +9689,9 @@
 				}
 				return false;
 			}
-			const Cu = An({}, m, {
+			const _u = vn({}, m, {
 				listenTo(t, ...e) {
-					if (eu(t) || vu(t)) {
+					if (eu(t) || Au(t)) {
 						const n = this._getProxyEmitter(t) || new yu(t);
 						n.attach(...e);
 						t = n;
@@ -9346,7 +9699,7 @@
 					m.listenTo.call(this, t, ...e);
 				},
 				stopListening(t, e, n) {
-					if (eu(t) || vu(t)) {
+					if (eu(t) || Au(t)) {
 						const e = this._getProxyEmitter(t);
 						if (!e) {
 							return;
@@ -9362,14 +9715,14 @@
 					return p(this, xu(t));
 				},
 			});
-			var Au = Cu;
+			var vu = _u;
 			class yu {
 				constructor(t) {
 					b(this, xu(t));
 					this._domNode = t;
 				}
 			}
-			An(yu.prototype, m, {
+			vn(yu.prototype, m, {
 				attach(t, e, n = {}) {
 					if (this._domListeners && this._domListeners[t]) {
 						return;
@@ -9428,28 +9781,28 @@
 					return t.matches('[data-cke-ignore-events], [data-cke-ignore-events] *');
 				}
 			}
-			Hn(Eu, Au);
-			var Su = '__lodash_hash_undefined__';
-			function Du(t) {
-				this.__data__.set(t, Su);
+			Vn(Eu, vu);
+			var Du = '__lodash_hash_undefined__';
+			function Tu(t) {
+				this.__data__.set(t, Du);
 				return this;
 			}
-			var Tu = Du;
-			function Bu(t) {
+			var Iu = Tu;
+			function Su(t) {
 				return this.__data__.has(t);
 			}
-			var Pu = Bu;
-			function Iu(t) {
+			var Mu = Su;
+			function Nu(t) {
 				var e = -1,
 					n = t == null ? 0 : t.length;
-				this.__data__ = new fi();
+				this.__data__ = new gi();
 				while (++e < n) {
 					this.add(t[e]);
 				}
 			}
-			Iu.prototype.add = Iu.prototype.push = Tu;
-			Iu.prototype.has = Pu;
-			var Ru = Iu;
+			Nu.prototype.add = Nu.prototype.push = Iu;
+			Nu.prototype.has = Mu;
+			var Bu = Nu;
 			function zu(t, e) {
 				var n = -1,
 					o = t == null ? 0 : t.length;
@@ -9460,15 +9813,15 @@
 				}
 				return false;
 			}
-			var Ou = zu;
-			function Fu(t, e) {
+			var Pu = zu;
+			function Lu(t, e) {
 				return t.has(e);
 			}
-			var Mu = Fu;
-			var Nu = 1,
-				Vu = 2;
-			function Lu(t, e, n, o, i, r) {
-				var s = n & Nu,
+			var Ou = Lu;
+			var Ru = 1,
+				ju = 2;
+			function Fu(t, e, n, o, i, r) {
+				var s = n & Ru,
 					a = t.length,
 					c = e.length;
 				if (a != c && !(s && c > a)) {
@@ -9481,14 +9834,14 @@
 				}
 				var u = -1,
 					h = true,
-					f = n & Vu ? new Ru() : undefined;
+					g = n & ju ? new Bu() : undefined;
 				r.set(t, e);
 				r.set(e, t);
 				while (++u < a) {
-					var g = t[u],
+					var f = t[u],
 						m = e[u];
 					if (o) {
-						var p = s ? o(m, g, u, e, t, r) : o(g, m, u, t, e, r);
+						var p = s ? o(m, f, u, e, t, r) : o(f, m, u, t, e, r);
 					}
 					if (p !== undefined) {
 						if (p) {
@@ -9497,18 +9850,18 @@
 						h = false;
 						break;
 					}
-					if (f) {
+					if (g) {
 						if (
-							!Ou(e, function (t, e) {
-								if (!Mu(f, e) && (g === t || i(g, t, n, o, r))) {
-									return f.push(e);
+							!Pu(e, function (t, e) {
+								if (!Ou(g, e) && (f === t || i(f, t, n, o, r))) {
+									return g.push(e);
 								}
 							})
 						) {
 							h = false;
 							break;
 						}
-					} else if (!(g === m || i(g, m, n, o, r))) {
+					} else if (!(f === m || i(f, m, n, o, r))) {
 						h = false;
 						break;
 					}
@@ -9517,8 +9870,8 @@
 				r['delete'](e);
 				return h;
 			}
-			var Hu = Lu;
-			function Ku(t) {
+			var Vu = Fu;
+			function Hu(t) {
 				var e = -1,
 					n = Array(t.size);
 				t.forEach(function (t, o) {
@@ -9526,8 +9879,8 @@
 				});
 				return n;
 			}
-			var ju = Ku;
-			function qu(t) {
+			var Uu = Hu;
+			function Wu(t) {
 				var e = -1,
 					n = Array(t.size);
 				t.forEach(function (t) {
@@ -9535,21 +9888,21 @@
 				});
 				return n;
 			}
-			var Wu = qu;
-			var $u = 1,
-				Gu = 2;
-			var Uu = '[object Boolean]',
-				Ju = '[object Date]',
-				Yu = '[object Error]',
-				Qu = '[object Map]',
-				Xu = '[object Number]',
-				Zu = '[object RegExp]',
+			var Gu = Wu;
+			var Ku = 1,
+				qu = 2;
+			var Yu = '[object Boolean]',
+				$u = '[object Date]',
+				Qu = '[object Error]',
+				Ju = '[object Map]',
+				Zu = '[object Number]',
+				Xu = '[object RegExp]',
 				th = '[object Set]',
 				eh = '[object String]',
 				nh = '[object Symbol]';
 			var oh = '[object ArrayBuffer]',
 				ih = '[object DataView]';
-			var rh = P ? P.prototype : undefined,
+			var rh = M ? M.prototype : undefined,
 				sh = rh ? rh.valueOf : undefined;
 			function ah(t, e, n, o, i, r, s) {
 				switch (n) {
@@ -9560,24 +9913,24 @@
 						t = t.buffer;
 						e = e.buffer;
 					case oh:
-						if (t.byteLength != e.byteLength || !r(new Ir(t), new Ir(e))) {
+						if (t.byteLength != e.byteLength || !r(new Nr(t), new Nr(e))) {
 							return false;
 						}
 						return true;
-					case Uu:
-					case Ju:
-					case Xu:
-						return Et(+t, +e);
 					case Yu:
-						return t.name == e.name && t.message == e.message;
+					case $u:
 					case Zu:
+						return Et(+t, +e);
+					case Qu:
+						return t.name == e.name && t.message == e.message;
+					case Xu:
 					case eh:
 						return t == e + '';
-					case Qu:
-						var a = ju;
+					case Ju:
+						var a = Uu;
 					case th:
-						var c = o & $u;
-						a || (a = Wu);
+						var c = o & Ku;
+						a || (a = Gu);
 						if (t.size != e.size && !c) {
 							return false;
 						}
@@ -9585,9 +9938,9 @@
 						if (l) {
 							return l == e;
 						}
-						o |= Gu;
+						o |= qu;
 						s.set(t, e);
-						var d = Hu(a(t), a(e), o, i, r, s);
+						var d = Vu(a(t), a(e), o, i, r, s);
 						s['delete'](t);
 						return d;
 					case nh:
@@ -9617,10 +9970,10 @@
 						return false;
 					}
 				}
-				var f = r.get(t);
-				var g = r.get(e);
-				if (f && g) {
-					return f == e && g == t;
+				var g = r.get(t);
+				var f = r.get(e);
+				if (g && f) {
+					return g == e && f == t;
 				}
 				var m = true;
 				r.set(t, e);
@@ -9640,13 +9993,13 @@
 					p || (p = h == 'constructor');
 				}
 				if (m && !p) {
-					var _ = t.constructor,
-						v = e.constructor;
+					var C = t.constructor,
+						A = e.constructor;
 					if (
-						_ != v &&
+						C != A &&
 						'constructor' in t &&
 						'constructor' in e &&
-						!(typeof _ == 'function' && _ instanceof _ && typeof v == 'function' && v instanceof v)
+						!(typeof C == 'function' && C instanceof C && typeof A == 'function' && A instanceof A)
 					) {
 						m = false;
 					}
@@ -9655,14 +10008,14 @@
 				r['delete'](e);
 				return m;
 			}
-			var fh = hh;
-			var gh = 1;
+			var gh = hh;
+			var fh = 1;
 			var mh = '[object Arguments]',
 				ph = '[object Array]',
 				bh = '[object Object]';
 			var kh = Object.prototype;
 			var wh = kh.hasOwnProperty;
-			function _h(t, e, n, o, i, r) {
+			function Ch(t, e, n, o, i, r) {
 				var s = xe(t),
 					a = xe(e),
 					c = s ? ph : Er(t),
@@ -9681,14 +10034,14 @@
 				}
 				if (h && !d) {
 					r || (r = new ki());
-					return s || sn(t) ? Hu(t, e, n, o, i, r) : ch(t, e, c, n, o, i, r);
+					return s || sn(t) ? Vu(t, e, n, o, i, r) : ch(t, e, c, n, o, i, r);
 				}
-				if (!(n & gh)) {
-					var f = d && wh.call(t, '__wrapped__'),
-						g = u && wh.call(e, '__wrapped__');
-					if (f || g) {
-						var m = f ? t.value() : t,
-							p = g ? e.value() : e;
+				if (!(n & fh)) {
+					var g = d && wh.call(t, '__wrapped__'),
+						f = u && wh.call(e, '__wrapped__');
+					if (g || f) {
+						var m = g ? t.value() : t,
+							p = f ? e.value() : e;
 						r || (r = new ki());
 						return i(m, p, n, o, r);
 					}
@@ -9697,23 +10050,23 @@
 					return false;
 				}
 				r || (r = new ki());
-				return fh(t, e, n, o, i, r);
+				return gh(t, e, n, o, i, r);
 			}
-			var vh = _h;
-			function Ch(t, e, n, o, i) {
+			var Ah = Ch;
+			function _h(t, e, n, o, i) {
 				if (t === e) {
 					return true;
 				}
 				if (t == null || e == null || (!me(t) && !me(e))) {
 					return t !== t && e !== e;
 				}
-				return vh(t, e, n, o, Ch, i);
+				return Ah(t, e, n, o, _h, i);
 			}
-			var Ah = Ch;
+			var vh = _h;
 			function yh(t, e, n) {
 				n = typeof n == 'function' ? n : undefined;
 				var o = n ? n(t, e) : undefined;
-				return o === undefined ? Ah(t, e, undefined, n) : !!o;
+				return o === undefined ? vh(t, e, undefined, n) : !!o;
 			}
 			var xh = yh;
 			class Eh extends Eu {
@@ -9774,8 +10127,8 @@
 						if (i.type === 'characterData') {
 							const t = e.findCorrespondingViewText(i.target);
 							if (t && !o.has(t.parent)) {
-								n.set(t, { type: 'text', oldText: t.data, newText: jd(i.target), node: t });
-							} else if (!t && Hd(i.target)) {
+								n.set(t, { type: 'text', oldText: t.data, newText: Ud(i.target), node: t });
+							} else if (!t && Vd(i.target)) {
 								o.add(e.mapDomToView(i.target.parentNode));
 							}
 						}
@@ -9800,7 +10153,7 @@
 						const t = e.domPositionToView(r.anchorNode, r.anchorOffset);
 						const n = e.domPositionToView(r.focusNode, r.focusOffset);
 						if (t && n) {
-							s = new Tl(t);
+							s = new Il(t);
 							s.setFocus(n);
 						}
 					}
@@ -9828,13 +10181,13 @@
 					return e && e.is('element', 'br');
 				}
 			}
-			class Sh {
+			class Dh {
 				constructor(t, e, n) {
 					this.view = t;
 					this.document = t.document;
 					this.domEvent = e;
 					this.domTarget = e.target;
-					An(this, n);
+					vn(this, n);
 				}
 				get target() {
 					return this.view.domConverter.mapDomToView(this.domTarget);
@@ -9846,7 +10199,7 @@
 					this.domEvent.stopPropagation();
 				}
 			}
-			class Dh extends Eu {
+			class Th extends Eu {
 				constructor(t) {
 					super(t);
 					this.useCapture = false;
@@ -9868,11 +10221,11 @@
 				}
 				fire(t, e, n) {
 					if (this.isEnabled) {
-						this.document.fire(t, new Sh(this.view, e, n));
+						this.document.fire(t, new Dh(this.view, e, n));
 					}
 				}
 			}
-			class Th extends Dh {
+			class Ih extends Th {
 				constructor(t) {
 					super(t);
 					this.domEventType = ['keydown', 'keyup'];
@@ -9890,50 +10243,50 @@
 					});
 				}
 			}
-			var Bh = function () {
-				return T['a'].Date.now();
+			var Sh = function () {
+				return I['a'].Date.now();
 			};
-			var Ph = Bh;
-			var Ih = /\s/;
-			function Rh(t) {
+			var Mh = Sh;
+			var Nh = /\s/;
+			function Bh(t) {
 				var e = t.length;
-				while (e-- && Ih.test(t.charAt(e))) {}
+				while (e-- && Nh.test(t.charAt(e))) {}
 				return e;
 			}
-			var zh = Rh;
-			var Oh = /^\s+/;
-			function Fh(t) {
-				return t ? t.slice(0, zh(t) + 1).replace(Oh, '') : t;
+			var zh = Bh;
+			var Ph = /^\s+/;
+			function Lh(t) {
+				return t ? t.slice(0, zh(t) + 1).replace(Ph, '') : t;
 			}
-			var Mh = Fh;
-			var Nh = 0 / 0;
-			var Vh = /^[-+]0x[0-9a-f]+$/i;
-			var Lh = /^0b[01]+$/i;
-			var Hh = /^0o[0-7]+$/i;
-			var Kh = parseInt;
-			function jh(t) {
+			var Oh = Lh;
+			var Rh = 0 / 0;
+			var jh = /^[-+]0x[0-9a-f]+$/i;
+			var Fh = /^0b[01]+$/i;
+			var Vh = /^0o[0-7]+$/i;
+			var Hh = parseInt;
+			function Uh(t) {
 				if (typeof t == 'number') {
 					return t;
 				}
-				if (Za(t)) {
-					return Nh;
+				if (Xa(t)) {
+					return Rh;
 				}
-				if (D(t)) {
+				if (T(t)) {
 					var e = typeof t.valueOf == 'function' ? t.valueOf() : t;
-					t = D(e) ? e + '' : e;
+					t = T(e) ? e + '' : e;
 				}
 				if (typeof t != 'string') {
 					return t === 0 ? t : +t;
 				}
-				t = Mh(t);
-				var n = Lh.test(t);
-				return n || Hh.test(t) ? Kh(t.slice(2), n ? 2 : 8) : Vh.test(t) ? Nh : +t;
+				t = Oh(t);
+				var n = Fh.test(t);
+				return n || Vh.test(t) ? Hh(t.slice(2), n ? 2 : 8) : jh.test(t) ? Rh : +t;
 			}
-			var qh = jh;
-			var Wh = 'Expected a function';
-			var $h = Math.max,
-				Gh = Math.min;
-			function Uh(t, e, n) {
+			var Wh = Uh;
+			var Gh = 'Expected a function';
+			var Kh = Math.max,
+				qh = Math.min;
+			function Yh(t, e, n) {
 				var o,
 					i,
 					r,
@@ -9945,16 +10298,16 @@
 					u = false,
 					h = true;
 				if (typeof t != 'function') {
-					throw new TypeError(Wh);
+					throw new TypeError(Gh);
 				}
-				e = qh(e) || 0;
-				if (D(n)) {
+				e = Wh(e) || 0;
+				if (T(n)) {
 					d = !!n.leading;
 					u = 'maxWait' in n;
-					r = u ? $h(qh(n.maxWait) || 0, e) : r;
+					r = u ? Kh(Wh(n.maxWait) || 0, e) : r;
 					h = 'trailing' in n ? !!n.trailing : h;
 				}
-				function f(e) {
+				function g(e) {
 					var n = o,
 						r = i;
 					o = i = undefined;
@@ -9962,16 +10315,16 @@
 					s = t.apply(r, n);
 					return s;
 				}
-				function g(t) {
+				function f(t) {
 					l = t;
 					a = setTimeout(b, e);
-					return d ? f(t) : s;
+					return d ? g(t) : s;
 				}
 				function m(t) {
 					var n = t - c,
 						o = t - l,
 						i = e - n;
-					return u ? Gh(i, r - o) : i;
+					return u ? qh(i, r - o) : i;
 				}
 				function p(t) {
 					var n = t - c,
@@ -9979,7 +10332,7 @@
 					return c === undefined || n >= e || n < 0 || (u && o >= r);
 				}
 				function b() {
-					var t = Ph();
+					var t = Mh();
 					if (p(t)) {
 						return k(t);
 					}
@@ -9988,7 +10341,7 @@
 				function k(t) {
 					a = undefined;
 					if (h && o) {
-						return f(t);
+						return g(t);
 					}
 					o = i = undefined;
 					return s;
@@ -10000,23 +10353,23 @@
 					l = 0;
 					o = c = i = a = undefined;
 				}
-				function _() {
-					return a === undefined ? s : k(Ph());
+				function C() {
+					return a === undefined ? s : k(Mh());
 				}
-				function v() {
-					var t = Ph(),
+				function A() {
+					var t = Mh(),
 						n = p(t);
 					o = arguments;
 					i = this;
 					c = t;
 					if (n) {
 						if (a === undefined) {
-							return g(c);
+							return f(c);
 						}
 						if (u) {
 							clearTimeout(a);
 							a = setTimeout(b, e);
-							return f(c);
+							return g(c);
 						}
 					}
 					if (a === undefined) {
@@ -10024,15 +10377,15 @@
 					}
 					return s;
 				}
-				v.cancel = w;
-				v.flush = _;
-				return v;
+				A.cancel = w;
+				A.flush = C;
+				return A;
 			}
-			var Jh = Uh;
-			class Yh extends Eu {
+			var $h = Yh;
+			class Qh extends Eu {
 				constructor(t) {
 					super(t);
-					this._fireSelectionChangeDoneDebounced = Jh(t => this.document.fire('selectionChangeDone', t), 200);
+					this._fireSelectionChangeDoneDebounced = $h(t => this.document.fire('selectionChangeDone', t), 200);
 				}
 				observe() {
 					const t = this.document;
@@ -10063,7 +10416,7 @@
 				}
 				_handleSelectionMove(t) {
 					const e = this.document.selection;
-					const n = new Tl(e.getRanges(), { backward: e.isBackward, fake: false });
+					const n = new Il(e.getRanges(), { backward: e.isBackward, fake: false });
 					if (t == id.arrowleft || t == id.arrowup) {
 						n.setTo(n.getFirstPosition());
 					}
@@ -10075,14 +10428,14 @@
 					this._fireSelectionChangeDoneDebounced(o);
 				}
 			}
-			class Qh extends Eu {
+			class Jh extends Eu {
 				constructor(t) {
 					super(t);
 					this.mutationObserver = t.getObserver(Eh);
 					this.selection = this.document.selection;
 					this.domConverter = t.domConverter;
 					this._documents = new WeakSet();
-					this._fireSelectionChangeDoneDebounced = Jh(t => this.document.fire('selectionChangeDone', t), 200);
+					this._fireSelectionChangeDoneDebounced = $h(t => this.document.fire('selectionChangeDone', t), 200);
 					this._clearInfiniteLoopInterval = setInterval(() => this._clearInfiniteLoop(), 1e3);
 					this._loopbackCounter = 0;
 				}
@@ -10134,7 +10487,7 @@
 					this._loopbackCounter = 0;
 				}
 			}
-			class Xh extends Dh {
+			class Zh extends Th {
 				constructor(t) {
 					super(t);
 					this.domEventType = ['focus', 'blur'];
@@ -10162,7 +10515,7 @@
 					super.destroy();
 				}
 			}
-			class Zh extends Dh {
+			class Xh extends Th {
 				constructor(t) {
 					super(t);
 					this.domEventType = ['compositionstart', 'compositionupdate', 'compositionend'];
@@ -10178,7 +10531,7 @@
 					this.fire(t.type, t);
 				}
 			}
-			class tf extends Dh {
+			class tg extends Th {
 				constructor(t) {
 					super(t);
 					this.domEventType = ['beforeinput'];
@@ -10187,7 +10540,7 @@
 					this.fire(t.type, t);
 				}
 			}
-			class ef {
+			class eg {
 				constructor() {
 					this._replacedElements = [];
 				}
@@ -10208,38 +10561,38 @@
 					this._replacedElements = [];
 				}
 			}
-			var nf = '[object String]';
-			function of(t) {
-				return typeof t == 'string' || (!xe(t) && me(t) && $(t) == nf);
+			var ng = '[object String]';
+			function og(t) {
+				return typeof t == 'string' || (!xe(t) && me(t) && K(t) == ng);
 			}
-			var rf = of;
-			function sf(t, e, n = {}, o = []) {
+			var ig = og;
+			function rg(t, e, n = {}, o = []) {
 				const i = n && n.xmlns;
 				const r = i ? t.createElementNS(i, e) : t.createElement(e);
 				for (const t in n) {
 					r.setAttribute(t, n[t]);
 				}
-				if (rf(o) || !ba(o)) {
+				if (ig(o) || !ba(o)) {
 					o = [o];
 				}
 				for (let e of o) {
-					if (rf(e)) {
+					if (ig(e)) {
 						e = t.createTextNode(e);
 					}
 					r.appendChild(e);
 				}
 				return r;
 			}
-			function af(t) {
+			function sg(t) {
 				if (t instanceof HTMLTextAreaElement) {
 					return t.value;
 				}
 				return t.innerHTML;
 			}
-			function cf(t) {
+			function ag(t) {
 				return Object.prototype.toString.apply(t) == '[object Range]';
 			}
-			function lf(t) {
+			function cg(t) {
 				const e = t.ownerDocument.defaultView.getComputedStyle(t);
 				return {
 					top: parseInt(e.borderTopWidth, 10),
@@ -10248,31 +10601,31 @@
 					left: parseInt(e.borderLeftWidth, 10),
 				};
 			}
-			const df = ['top', 'right', 'bottom', 'left', 'width', 'height'];
-			class uf {
+			const lg = ['top', 'right', 'bottom', 'left', 'width', 'height'];
+			class dg {
 				constructor(t) {
-					const e = cf(t);
+					const e = ag(t);
 					Object.defineProperty(this, '_source', {
 						value: t._source || t,
 						writable: true,
 						enumerable: false,
 					});
-					if (fa(t) || e) {
+					if (ga(t) || e) {
 						if (e) {
-							const e = uf.getDomRangeRects(t);
-							hf(this, uf.getBoundingRect(e));
+							const e = dg.getDomRangeRects(t);
+							ug(this, dg.getBoundingRect(e));
 						} else {
-							hf(this, t.getBoundingClientRect());
+							ug(this, t.getBoundingClientRect());
 						}
-					} else if (vu(t)) {
+					} else if (Au(t)) {
 						const { innerWidth: e, innerHeight: n } = t;
-						hf(this, { top: 0, right: e, bottom: n, left: 0, width: e, height: n });
+						ug(this, { top: 0, right: e, bottom: n, left: 0, width: e, height: n });
 					} else {
-						hf(this, t);
+						ug(this, t);
 					}
 				}
 				clone() {
-					return new uf(this);
+					return new dg(this);
 				}
 				moveTo(t, e) {
 					this.top = e;
@@ -10300,7 +10653,7 @@
 					if (e.width < 0 || e.height < 0) {
 						return null;
 					} else {
-						return new uf(e);
+						return new dg(e);
 					}
 				}
 				getIntersectionArea(t) {
@@ -10317,10 +10670,10 @@
 				getVisible() {
 					const t = this._source;
 					let e = this.clone();
-					if (!ff(t)) {
+					if (!hg(t)) {
 						let n = t.parentNode || t.commonAncestorContainer;
-						while (n && !ff(n)) {
-							const t = new uf(n);
+						while (n && !hg(n)) {
+							const t = new dg(n);
 							const o = e.getIntersection(t);
 							if (o) {
 								if (o.getArea() < e.getArea()) {
@@ -10335,7 +10688,7 @@
 					return e;
 				}
 				isEqual(t) {
-					for (const e of df) {
+					for (const e of lg) {
 						if (this[e] !== t[e]) {
 							return false;
 						}
@@ -10349,12 +10702,12 @@
 				excludeScrollbarsAndBorders() {
 					const t = this._source;
 					let e, n, o;
-					if (vu(t)) {
+					if (Au(t)) {
 						e = t.innerWidth - t.document.documentElement.clientWidth;
 						n = t.innerHeight - t.document.documentElement.clientHeight;
 						o = t.getComputedStyle(t.document.documentElement).direction;
 					} else {
-						const i = lf(this._source);
+						const i = cg(this._source);
 						e = t.offsetWidth - t.clientWidth - i.left - i.right;
 						n = t.offsetHeight - t.clientHeight - i.top - i.bottom;
 						o = t.ownerDocument.defaultView.getComputedStyle(t).direction;
@@ -10380,14 +10733,14 @@
 					const n = Array.from(t.getClientRects());
 					if (n.length) {
 						for (const t of n) {
-							e.push(new uf(t));
+							e.push(new dg(t));
 						}
 					} else {
 						let n = t.startContainer;
-						if (Od(n)) {
+						if (Pd(n)) {
 							n = n.parentNode;
 						}
-						const o = new uf(n.getBoundingClientRect());
+						const o = new dg(n.getBoundingClientRect());
 						o.right = o.left;
 						o.width = 0;
 						e.push(o);
@@ -10414,75 +10767,75 @@
 					}
 					e.width = e.right - e.left;
 					e.height = e.bottom - e.top;
-					return new uf(e);
+					return new dg(e);
 				}
 			}
-			function hf(t, e) {
-				for (const n of df) {
+			function ug(t, e) {
+				for (const n of lg) {
 					t[n] = e[n];
 				}
 			}
-			function ff(t) {
-				if (!fa(t)) {
+			function hg(t) {
+				if (!ga(t)) {
 					return false;
 				}
 				return t === t.ownerDocument.body;
 			}
-			const gf = 100;
-			class mf {
+			const gg = 100;
+			class fg {
 				constructor(t, e) {
-					if (!mf._observerInstance) {
-						mf._createObserver();
+					if (!fg._observerInstance) {
+						fg._createObserver();
 					}
 					this._element = t;
 					this._callback = e;
-					mf._addElementCallback(t, e);
-					mf._observerInstance.observe(t);
+					fg._addElementCallback(t, e);
+					fg._observerInstance.observe(t);
 				}
 				destroy() {
-					mf._deleteElementCallback(this._element, this._callback);
+					fg._deleteElementCallback(this._element, this._callback);
 				}
 				static _addElementCallback(t, e) {
-					if (!mf._elementCallbacks) {
-						mf._elementCallbacks = new Map();
+					if (!fg._elementCallbacks) {
+						fg._elementCallbacks = new Map();
 					}
-					let n = mf._elementCallbacks.get(t);
+					let n = fg._elementCallbacks.get(t);
 					if (!n) {
 						n = new Set();
-						mf._elementCallbacks.set(t, n);
+						fg._elementCallbacks.set(t, n);
 					}
 					n.add(e);
 				}
 				static _deleteElementCallback(t, e) {
-					const n = mf._getElementCallbacks(t);
+					const n = fg._getElementCallbacks(t);
 					if (n) {
 						n.delete(e);
 						if (!n.size) {
-							mf._elementCallbacks.delete(t);
-							mf._observerInstance.unobserve(t);
+							fg._elementCallbacks.delete(t);
+							fg._observerInstance.unobserve(t);
 						}
 					}
-					if (mf._elementCallbacks && !mf._elementCallbacks.size) {
-						mf._observerInstance = null;
-						mf._elementCallbacks = null;
+					if (fg._elementCallbacks && !fg._elementCallbacks.size) {
+						fg._observerInstance = null;
+						fg._elementCallbacks = null;
 					}
 				}
 				static _getElementCallbacks(t) {
-					if (!mf._elementCallbacks) {
+					if (!fg._elementCallbacks) {
 						return null;
 					}
-					return mf._elementCallbacks.get(t);
+					return fg._elementCallbacks.get(t);
 				}
 				static _createObserver() {
 					let t;
 					if (typeof du.window.ResizeObserver === 'function') {
 						t = du.window.ResizeObserver;
 					} else {
-						t = pf;
+						t = mg;
 					}
-					mf._observerInstance = new t(t => {
+					fg._observerInstance = new t(t => {
 						for (const e of t) {
-							const t = mf._getElementCallbacks(e.target);
+							const t = fg._getElementCallbacks(e.target);
 							if (t) {
 								for (const n of t) {
 									n(e);
@@ -10492,9 +10845,9 @@
 					});
 				}
 			}
-			mf._observerInstance = null;
-			mf._elementCallbacks = null;
-			class pf {
+			fg._observerInstance = null;
+			fg._elementCallbacks = null;
+			class mg {
 				constructor(t) {
 					this._callback = t;
 					this._elements = new Set();
@@ -10518,12 +10871,12 @@
 				_startPeriodicCheck() {
 					const t = () => {
 						this._checkElementRectsAndExecuteCallback();
-						this._periodicCheckTimeout = setTimeout(t, gf);
+						this._periodicCheckTimeout = setTimeout(t, gg);
 					};
 					this.listenTo(du.window, 'resize', () => {
 						this._checkElementRectsAndExecuteCallback();
 					});
-					this._periodicCheckTimeout = setTimeout(t, gf);
+					this._periodicCheckTimeout = setTimeout(t, gg);
 				}
 				_stopPeriodicCheck() {
 					clearTimeout(this._periodicCheckTimeout);
@@ -10545,31 +10898,31 @@
 					if (!t.ownerDocument.body.contains(t)) {
 						return false;
 					}
-					const e = new uf(t);
+					const e = new dg(t);
 					const n = this._previousRects.get(t);
 					const o = !n || !n.isEqual(e);
 					this._previousRects.set(t, e);
 					return o;
 				}
 			}
-			Hn(pf, Au);
-			function bf(t, e) {
+			Vn(mg, vu);
+			function pg(t, e) {
 				if (t instanceof HTMLTextAreaElement) {
 					t.value = e;
 				}
 				t.innerHTML = e;
 			}
-			function kf(t) {
+			function bg(t) {
 				return e => e + t;
 			}
-			function wf(t) {
+			function kg(t) {
 				const e = t.next();
 				if (e.done) {
 					return null;
 				}
 				return e.value;
 			}
-			class _f {
+			class wg {
 				constructor() {
 					this.set('isFocused', false);
 					this.set('focusedElement', null);
@@ -10609,11 +10962,11 @@
 					}, 0);
 				}
 			}
-			Hn(_f, Au);
-			Hn(_f, Bn);
-			class vf {
+			Vn(wg, vu);
+			Vn(wg, Sn);
+			class Cg {
 				constructor() {
-					this._listener = Object.create(Au);
+					this._listener = Object.create(vu);
 				}
 				listenTo(t) {
 					this._listener.listenTo(t, 'keydown', (t, e) => {
@@ -10644,12 +10997,12 @@
 					this._listener.stopListening();
 				}
 			}
-			class Cf extends Eu {
+			class Ag extends Eu {
 				constructor(t) {
 					super(t);
 					this.document.on('keydown', (t, e) => {
 						if (this.isEnabled && ld(e.keyCode)) {
-							const n = new Pl(this.document, 'arrowKey', this.document.selection.getFirstRange());
+							const n = new Ml(this.document, 'arrowKey', this.document.selection.getFirstRange());
 							this.document.fire(n, e);
 							if (n.stop.called) {
 								t.stop();
@@ -10659,21 +11012,21 @@
 				}
 				observe() {}
 			}
-			const Af = {};
-			function yf({ target: t, viewportOffset: e = 0 }) {
-				const n = If(t);
+			const _g = {};
+			function vg({ target: t, viewportOffset: e = 0 }) {
+				const n = Mg(t);
 				let o = n;
 				let i = null;
 				while (o) {
 					let r;
 					if (o == n) {
-						r = Rf(t);
+						r = Ng(t);
 					} else {
-						r = Rf(i);
+						r = Ng(i);
 					}
-					Sf(r, () => zf(t, o));
-					const s = zf(t, o);
-					Ef(o, s, e);
+					Eg(r, () => Bg(t, o));
+					const s = Bg(t, o);
+					xg(o, s, e);
 					if (o.parent != o) {
 						i = o.frameElement;
 						o = o.parent;
@@ -10685,75 +11038,75 @@
 					}
 				}
 			}
-			function xf(t) {
-				const e = Rf(t);
-				Sf(e, () => new uf(t));
+			function yg(t) {
+				const e = Ng(t);
+				Eg(e, () => new dg(t));
 			}
-			Object.assign(Af, { scrollViewportToShowTarget: yf, scrollAncestorsToShowTarget: xf });
-			function Ef(t, e, n) {
+			Object.assign(_g, { scrollViewportToShowTarget: vg, scrollAncestorsToShowTarget: yg });
+			function xg(t, e, n) {
 				const o = e.clone().moveBy(0, n);
 				const i = e.clone().moveBy(0, -n);
-				const r = new uf(t).excludeScrollbarsAndBorders();
+				const r = new dg(t).excludeScrollbarsAndBorders();
 				const s = [i, o];
 				if (!s.every(t => r.contains(t))) {
 					let { scrollX: s, scrollY: a } = t;
-					if (Tf(i, r)) {
+					if (Tg(i, r)) {
 						a -= r.top - e.top + n;
-					} else if (Df(o, r)) {
+					} else if (Dg(o, r)) {
 						a += e.bottom - r.bottom + n;
 					}
-					if (Bf(e, r)) {
+					if (Ig(e, r)) {
 						s -= r.left - e.left + n;
-					} else if (Pf(e, r)) {
+					} else if (Sg(e, r)) {
 						s += e.right - r.right + n;
 					}
 					t.scrollTo(s, a);
 				}
 			}
-			function Sf(t, e) {
-				const n = If(t);
+			function Eg(t, e) {
+				const n = Mg(t);
 				let o, i;
 				while (t != n.document.body) {
 					i = e();
-					o = new uf(t).excludeScrollbarsAndBorders();
+					o = new dg(t).excludeScrollbarsAndBorders();
 					if (!o.contains(i)) {
-						if (Tf(i, o)) {
+						if (Tg(i, o)) {
 							t.scrollTop -= o.top - i.top;
-						} else if (Df(i, o)) {
+						} else if (Dg(i, o)) {
 							t.scrollTop += i.bottom - o.bottom;
 						}
-						if (Bf(i, o)) {
+						if (Ig(i, o)) {
 							t.scrollLeft -= o.left - i.left;
-						} else if (Pf(i, o)) {
+						} else if (Sg(i, o)) {
 							t.scrollLeft += i.right - o.right;
 						}
 					}
 					t = t.parentNode;
 				}
 			}
-			function Df(t, e) {
+			function Dg(t, e) {
 				return t.bottom > e.bottom;
 			}
-			function Tf(t, e) {
+			function Tg(t, e) {
 				return t.top < e.top;
 			}
-			function Bf(t, e) {
+			function Ig(t, e) {
 				return t.left < e.left;
 			}
-			function Pf(t, e) {
+			function Sg(t, e) {
 				return t.right > e.right;
 			}
-			function If(t) {
-				if (cf(t)) {
+			function Mg(t) {
+				if (ag(t)) {
 					return t.startContainer.ownerDocument.defaultView;
 				} else {
 					return t.ownerDocument.defaultView;
 				}
 			}
-			function Rf(t) {
-				if (cf(t)) {
+			function Ng(t) {
+				if (ag(t)) {
 					let e = t.commonAncestorContainer;
-					if (Od(e)) {
+					if (Pd(e)) {
 						e = e.parentNode;
 					}
 					return e;
@@ -10761,25 +11114,25 @@
 					return t.parentNode;
 				}
 			}
-			function zf(t, e) {
-				const n = If(t);
-				const o = new uf(t);
+			function Bg(t, e) {
+				const n = Mg(t);
+				const o = new dg(t);
 				if (n === e) {
 					return o;
 				} else {
 					let t = n;
 					while (t != e) {
 						const e = t.frameElement;
-						const n = new uf(e).excludeScrollbarsAndBorders();
+						const n = new dg(e).excludeScrollbarsAndBorders();
 						o.moveBy(n.left, n.top);
 						t = t.parent;
 					}
 				}
 				return o;
 			}
-			class Of {
+			class zg {
 				constructor(t) {
-					this.document = new Ll(t);
+					this.document = new Fl(t);
 					this.domConverter = new pu(this.document);
 					this.domRoots = new Map();
 					this.set('isRenderingInProgress', false);
@@ -10792,18 +11145,18 @@
 					this._postFixersInProgress = false;
 					this._renderingDisabled = false;
 					this._hasChangedSinceTheLastRendering = false;
-					this._writer = new Ad(this.document);
+					this._writer = new vd(this.document);
 					this.addObserver(Eh);
+					this.addObserver(Jh);
+					this.addObserver(Zh);
+					this.addObserver(Ih);
 					this.addObserver(Qh);
 					this.addObserver(Xh);
-					this.addObserver(Th);
-					this.addObserver(Yh);
-					this.addObserver(Zh);
-					this.addObserver(Cf);
-					if (Jl.isAndroid) {
-						this.addObserver(tf);
+					this.addObserver(Ag);
+					if ($l.isAndroid) {
+						this.addObserver(tg);
 					}
-					qd(this);
+					Wd(this);
 					pd(this);
 					this.on('render', () => {
 						this._render();
@@ -10897,7 +11250,7 @@
 				scrollToTheSelection() {
 					const t = this.document.selection.getFirstRange();
 					if (t) {
-						yf({ target: this.domConverter.viewRangeToDom(t), viewportOffset: 20 });
+						vg({ target: this.domConverter.viewRangeToDom(t), viewportOffset: 20 });
 					}
 				}
 				focus() {
@@ -10962,7 +11315,7 @@
 					return El._createIn(t);
 				}
 				createSelection(t, e, n) {
-					return new Tl(t, e, n);
+					return new Il(t, e, n);
 				}
 				_disableRendering(t) {
 					this._renderingDisabled = t;
@@ -10978,11 +11331,11 @@
 					this.isRenderingInProgress = false;
 				}
 			}
-			Hn(Of, Bn);
-			class Ff {
+			Vn(zg, Sn);
+			class Pg {
 				constructor(t) {
 					this.parent = null;
-					this._attrs = La(t);
+					this._attrs = Fa(t);
 				}
 				get index() {
 					let t;
@@ -11067,7 +11420,7 @@
 					}
 					const e = this.getPath();
 					const n = t.getPath();
-					const o = Ia(e, n);
+					const o = Na(e, n);
 					switch (o) {
 						case 'prefix':
 							return true;
@@ -11112,7 +11465,7 @@
 					return t === 'node' || t === 'model:node';
 				}
 				_clone() {
-					return new Ff(this._attrs);
+					return new Pg(this._attrs);
 				}
 				_remove() {
 					this.parent._removeChildren(this.index);
@@ -11121,7 +11474,7 @@
 					this._attrs.set(t, e);
 				}
 				_setAttributesTo(t) {
-					this._attrs = La(t);
+					this._attrs = Fa(t);
 				}
 				_removeAttribute(t) {
 					return this._attrs.delete(t);
@@ -11130,7 +11483,7 @@
 					this._attrs.clear();
 				}
 			}
-			class Mf extends Ff {
+			class Lg extends Pg {
 				constructor(t, e) {
 					super(e);
 					this._data = t || '';
@@ -11157,13 +11510,13 @@
 					return t;
 				}
 				_clone() {
-					return new Mf(this.data, this.getAttributes());
+					return new Lg(this.data, this.getAttributes());
 				}
 				static fromJSON(t) {
-					return new Mf(t.data, t.attributes);
+					return new Lg(t.data, t.attributes);
 				}
 			}
-			class Nf {
+			class Og {
 				constructor(t, e, n) {
 					this.textNode = t;
 					if (e < 0 || e > t.offsetSize) {
@@ -11227,7 +11580,7 @@
 					return this.textNode.getAttributeKeys();
 				}
 			}
-			class Vf {
+			class Rg {
 				constructor(t) {
 					this._nodes = [];
 					if (t) {
@@ -11279,7 +11632,7 @@
 				}
 				_insertNodes(t, e) {
 					for (const t of e) {
-						if (!(t instanceof Ff)) {
+						if (!(t instanceof Pg)) {
 							throw new u['a']('model-nodelist-insertnodes-not-node', this);
 						}
 					}
@@ -11292,11 +11645,11 @@
 					return this._nodes.map(t => t.toJSON());
 				}
 			}
-			class Lf extends Ff {
+			class jg extends Pg {
 				constructor(t, e, n) {
 					super(e);
 					this.name = t;
-					this._children = new Vf();
+					this._children = new Rg();
 					if (n) {
 						this._insertChild(0, n);
 					}
@@ -11361,13 +11714,13 @@
 				}
 				_clone(t = false) {
 					const e = t ? Array.from(this._children).map(t => t._clone(true)) : null;
-					return new Lf(this.name, this.getAttributes(), e);
+					return new jg(this.name, this.getAttributes(), e);
 				}
 				_appendChild(t) {
 					this._insertChild(this.childCount, t);
 				}
 				_insertChild(t, e) {
-					const n = Hf(e);
+					const n = Fg(e);
 					for (const t of n) {
 						if (t.parent !== null) {
 							t._remove();
@@ -11389,33 +11742,33 @@
 						e = [];
 						for (const n of t.children) {
 							if (n.name) {
-								e.push(Lf.fromJSON(n));
+								e.push(jg.fromJSON(n));
 							} else {
-								e.push(Mf.fromJSON(n));
+								e.push(Lg.fromJSON(n));
 							}
 						}
 					}
-					return new Lf(t.name, t.attributes, e);
+					return new jg(t.name, t.attributes, e);
 				}
 			}
-			function Hf(t) {
+			function Fg(t) {
 				if (typeof t == 'string') {
-					return [new Mf(t)];
+					return [new Lg(t)];
 				}
 				if (!ba(t)) {
 					t = [t];
 				}
 				return Array.from(t).map(t => {
 					if (typeof t == 'string') {
-						return new Mf(t);
+						return new Lg(t);
 					}
-					if (t instanceof Nf) {
-						return new Mf(t.data, t.getAttributes());
+					if (t instanceof Og) {
+						return new Lg(t.data, t.getAttributes());
 					}
 					return t;
 				});
 			}
-			class Kf {
+			class Vg {
 				constructor(t = {}) {
 					if (!t.boundaries && !t.startPosition) {
 						throw new u['a']('model-tree-walker-no-start-position', null);
@@ -11429,7 +11782,7 @@
 					if (t.startPosition) {
 						this.position = t.startPosition.clone();
 					} else {
-						this.position = qf._createAt(this.boundaries[this.direction == 'backward' ? 'end' : 'start']);
+						this.position = Ug._createAt(this.boundaries[this.direction == 'backward' ? 'end' : 'start']);
 					}
 					this.position.stickiness = 'toNone';
 					this.singleCharacters = !!t.singleCharacters;
@@ -11472,9 +11825,9 @@
 						return { done: true };
 					}
 					const o = e.parent;
-					const i = Wf(e, o);
-					const r = i ? i : $f(e, o, i);
-					if (r instanceof Lf) {
+					const i = Wg(e, o);
+					const r = i ? i : Gg(e, o, i);
+					if (r instanceof jg) {
 						if (!this.shallow) {
 							e.path.push(0);
 							this._visitedParent = r;
@@ -11482,8 +11835,8 @@
 							e.offset++;
 						}
 						this.position = e;
-						return jf('elementStart', r, t, e, 1);
-					} else if (r instanceof Mf) {
+						return Hg('elementStart', r, t, e, 1);
+					} else if (r instanceof Lg) {
 						let o;
 						if (this.singleCharacters) {
 							o = 1;
@@ -11495,10 +11848,10 @@
 							o = t - e.offset;
 						}
 						const i = e.offset - r.startOffset;
-						const s = new Nf(r, i, o);
+						const s = new Og(r, i, o);
 						e.offset += o;
 						this.position = e;
-						return jf('text', s, t, e, o);
+						return Hg('text', s, t, e, o);
 					} else {
 						e.path.pop();
 						e.offset++;
@@ -11507,7 +11860,7 @@
 						if (this.ignoreElementEnd) {
 							return this._next();
 						} else {
-							return jf('elementEnd', n, t, e);
+							return Hg('elementEnd', n, t, e);
 						}
 					}
 				}
@@ -11522,9 +11875,9 @@
 						return { done: true };
 					}
 					const o = e.parent;
-					const i = Wf(e, o);
-					const r = i ? i : Gf(e, o, i);
-					if (r instanceof Lf) {
+					const i = Wg(e, o);
+					const r = i ? i : Kg(e, o, i);
+					if (r instanceof jg) {
 						e.offset--;
 						if (!this.shallow) {
 							e.path.push(r.maxOffset);
@@ -11533,13 +11886,13 @@
 							if (this.ignoreElementEnd) {
 								return this._previous();
 							} else {
-								return jf('elementEnd', r, t, e);
+								return Hg('elementEnd', r, t, e);
 							}
 						} else {
 							this.position = e;
-							return jf('elementStart', r, t, e, 1);
+							return Hg('elementStart', r, t, e, 1);
 						}
-					} else if (r instanceof Mf) {
+					} else if (r instanceof Lg) {
 						let o;
 						if (this.singleCharacters) {
 							o = 1;
@@ -11551,22 +11904,22 @@
 							o = e.offset - t;
 						}
 						const i = e.offset - r.startOffset;
-						const s = new Nf(r, i - o, o);
+						const s = new Og(r, i - o, o);
 						e.offset -= o;
 						this.position = e;
-						return jf('text', s, t, e, o);
+						return Hg('text', s, t, e, o);
 					} else {
 						e.path.pop();
 						this.position = e;
 						this._visitedParent = n.parent;
-						return jf('elementStart', n, t, e, 1);
+						return Hg('elementStart', n, t, e, 1);
 					}
 				}
 			}
-			function jf(t, e, n, o, i) {
+			function Hg(t, e, n, o, i) {
 				return { done: false, value: { type: t, item: e, previousPosition: n, nextPosition: o, length: i } };
 			}
-			class qf {
+			class Ug {
 				constructor(t, e, n = 'toNone') {
 					if (!t.is('element') && !t.is('documentFragment')) {
 						throw new u['a']('model-position-root-invalid', t);
@@ -11607,15 +11960,15 @@
 					return this.parent.offsetToIndex(this.offset);
 				}
 				get textNode() {
-					return Wf(this, this.parent);
+					return Wg(this, this.parent);
 				}
 				get nodeAfter() {
 					const t = this.parent;
-					return $f(this, t, Wf(this, t));
+					return Gg(this, t, Wg(this, t));
 				}
 				get nodeBefore() {
 					const t = this.parent;
-					return Gf(this, t, Wf(this, t));
+					return Kg(this, t, Wg(this, t));
 				}
 				get isAtStart() {
 					return this.offset === 0;
@@ -11627,7 +11980,7 @@
 					if (this.root != t.root) {
 						return 'different';
 					}
-					const e = Ia(this.path, t.path);
+					const e = Na(this.path, t.path);
 					switch (e) {
 						case 'same':
 							return 'same';
@@ -11641,7 +11994,7 @@
 				}
 				getLastMatchingPosition(t, e = {}) {
 					e.startPosition = this;
-					const n = new Kf(e);
+					const n = new Vg(e);
 					n.skip(t);
 					return n.position;
 				}
@@ -11667,7 +12020,7 @@
 					if (this.root != t.root) {
 						return [];
 					}
-					const e = Ia(this.path, t.path);
+					const e = Na(this.path, t.path);
 					const n = typeof e == 'string' ? Math.min(this.path.length, t.path.length) : e;
 					return this.path.slice(0, n);
 				}
@@ -11703,12 +12056,12 @@
 						case 'same':
 							return true;
 						case 'before':
-							e = qf._createAt(this);
-							n = qf._createAt(t);
+							e = Ug._createAt(this);
+							n = Ug._createAt(t);
 							break;
 						case 'after':
-							e = qf._createAt(t);
-							n = qf._createAt(this);
+							e = Ug._createAt(t);
+							n = Ug._createAt(this);
 							break;
 						default:
 							return false;
@@ -11742,7 +12095,7 @@
 					}
 					const e = this.getParentPath();
 					const n = t.getParentPath();
-					return Ia(e, n) == 'same';
+					return Na(e, n) == 'same';
 				}
 				getTransformedByOperation(t) {
 					let e;
@@ -11762,7 +12115,7 @@
 							e = this._getTransformedByMergeOperation(t);
 							break;
 						default:
-							e = qf._createAt(this);
+							e = Ug._createAt(this);
 							break;
 					}
 					return e;
@@ -11796,18 +12149,18 @@
 							o = o._getTransformedByDeletion(t.deletionPosition, 1);
 						}
 					} else if (this.isEqual(t.deletionPosition)) {
-						o = qf._createAt(t.deletionPosition);
+						o = Ug._createAt(t.deletionPosition);
 					} else {
 						o = this._getTransformedByMove(t.deletionPosition, t.graveyardPosition, 1);
 					}
 					return o;
 				}
 				_getTransformedByDeletion(t, e) {
-					const n = qf._createAt(this);
+					const n = Ug._createAt(this);
 					if (this.root != t.root) {
 						return n;
 					}
-					if (Ia(t.getParentPath(), this.getParentPath()) == 'same') {
+					if (Na(t.getParentPath(), this.getParentPath()) == 'same') {
 						if (t.offset < this.offset) {
 							if (t.offset + e > this.offset) {
 								return null;
@@ -11815,7 +12168,7 @@
 								n.offset -= e;
 							}
 						}
-					} else if (Ia(t.getParentPath(), this.getParentPath()) == 'prefix') {
+					} else if (Na(t.getParentPath(), this.getParentPath()) == 'prefix') {
 						const o = t.path.length - 1;
 						if (t.offset <= this.path[o]) {
 							if (t.offset + e > this.path[o]) {
@@ -11828,15 +12181,15 @@
 					return n;
 				}
 				_getTransformedByInsertion(t, e) {
-					const n = qf._createAt(this);
+					const n = Ug._createAt(this);
 					if (this.root != t.root) {
 						return n;
 					}
-					if (Ia(t.getParentPath(), this.getParentPath()) == 'same') {
+					if (Na(t.getParentPath(), this.getParentPath()) == 'same') {
 						if (t.offset < this.offset || (t.offset == this.offset && this.stickiness != 'toPrevious')) {
 							n.offset += e;
 						}
-					} else if (Ia(t.getParentPath(), this.getParentPath()) == 'prefix') {
+					} else if (Na(t.getParentPath(), this.getParentPath()) == 'prefix') {
 						const o = t.path.length - 1;
 						if (t.offset <= this.path[o]) {
 							n.path[o] += e;
@@ -11847,7 +12200,7 @@
 				_getTransformedByMove(t, e, n) {
 					e = e._getTransformedByDeletion(t, n);
 					if (t.isEqual(e)) {
-						return qf._createAt(this);
+						return Ug._createAt(this);
 					}
 					const o = this._getTransformedByDeletion(t, n);
 					const i =
@@ -11862,7 +12215,7 @@
 				}
 				_getCombined(t, e) {
 					const n = t.path.length - 1;
-					const o = qf._createAt(e);
+					const o = Ug._createAt(e);
 					o.stickiness = this.stickiness;
 					o.offset = o.offset + this.path[n] - t.offset;
 					o.path = [...o.path, ...this.path.slice(n + 1)];
@@ -11875,8 +12228,8 @@
 					return new this.constructor(this.root, this.path, this.stickiness);
 				}
 				static _createAt(t, e, n = 'toNone') {
-					if (t instanceof qf) {
-						return new qf(t.root, t.path, t.stickiness);
+					if (t instanceof Ug) {
+						return new Ug(t.root, t.path, t.stickiness);
 					} else {
 						const o = t;
 						if (e == 'end') {
@@ -11910,44 +12263,44 @@
 				}
 				static fromJSON(t, e) {
 					if (t.root === '$graveyard') {
-						const n = new qf(e.graveyard, t.path);
+						const n = new Ug(e.graveyard, t.path);
 						n.stickiness = t.stickiness;
 						return n;
 					}
 					if (!e.getRoot(t.root)) {
 						throw new u['a']('model-position-fromjson-no-root', e, { rootName: t.root });
 					}
-					return new qf(e.getRoot(t.root), t.path, t.stickiness);
+					return new Ug(e.getRoot(t.root), t.path, t.stickiness);
 				}
 			}
-			function Wf(t, e) {
+			function Wg(t, e) {
 				const n = e.getChild(e.offsetToIndex(t.offset));
 				if (n && n.is('$text') && n.startOffset < t.offset) {
 					return n;
 				}
 				return null;
 			}
-			function $f(t, e, n) {
+			function Gg(t, e, n) {
 				if (n !== null) {
 					return null;
 				}
 				return e.getChild(e.offsetToIndex(t.offset));
 			}
-			function Gf(t, e, n) {
+			function Kg(t, e, n) {
 				if (n !== null) {
 					return null;
 				}
 				return e.getChild(e.offsetToIndex(t.offset) - 1);
 			}
-			class Uf {
+			class qg {
 				constructor(t, e = null) {
-					this.start = qf._createAt(t);
-					this.end = e ? qf._createAt(e) : qf._createAt(t);
+					this.start = Ug._createAt(t);
+					this.end = e ? Ug._createAt(e) : Ug._createAt(t);
 					this.start.stickiness = this.isCollapsed ? 'toNone' : 'toNext';
 					this.end.stickiness = this.isCollapsed ? 'toNone' : 'toPrevious';
 				}
 				*[Symbol.iterator]() {
-					yield* new Kf({ boundaries: this, ignoreElementEnd: true });
+					yield* new Vg({ boundaries: this, ignoreElementEnd: true });
 				}
 				get isCollapsed() {
 					return this.start.isEqual(this.end);
@@ -11955,7 +12308,7 @@
 				get isFlat() {
 					const t = this.start.getParentPath();
 					const e = this.end.getParentPath();
-					return Ia(t, e) == 'same';
+					return Na(t, e) == 'same';
 				}
 				get root() {
 					return this.start.root;
@@ -11972,7 +12325,7 @@
 					return n && o;
 				}
 				containsItem(t) {
-					const e = qf._createBefore(t);
+					const e = Ug._createBefore(t);
 					return this.containsPosition(e) || this.start.isEqual(e);
 				}
 				is(t) {
@@ -11988,13 +12341,13 @@
 					const e = [];
 					if (this.isIntersecting(t)) {
 						if (this.containsPosition(t.start)) {
-							e.push(new Uf(this.start, t.start));
+							e.push(new qg(this.start, t.start));
 						}
 						if (this.containsPosition(t.end)) {
-							e.push(new Uf(t.end, this.end));
+							e.push(new qg(t.end, this.end));
 						}
 					} else {
-						e.push(new Uf(this.start, this.end));
+						e.push(new qg(this.start, this.end));
 					}
 					return e;
 				}
@@ -12008,7 +12361,7 @@
 						if (this.containsPosition(t.end)) {
 							n = t.end;
 						}
-						return new Uf(e, n);
+						return new qg(e, n);
 					}
 					return null;
 				}
@@ -12032,17 +12385,17 @@
 					if (t.end.isAfter(i)) {
 						i = t.end;
 					}
-					return new Uf(o, i);
+					return new qg(o, i);
 				}
 				getMinimalFlatRanges() {
 					const t = [];
 					const e = this.start.getCommonPath(this.end).length;
-					const n = qf._createAt(this.start);
+					const n = Ug._createAt(this.start);
 					let o = n.parent;
 					while (n.path.length > e + 1) {
 						const e = o.maxOffset - n.offset;
 						if (e !== 0) {
-							t.push(new Uf(n, n.getShiftedBy(e)));
+							t.push(new qg(n, n.getShiftedBy(e)));
 						}
 						n.path = n.path.slice(0, -1);
 						n.offset++;
@@ -12052,7 +12405,7 @@
 						const e = this.end.path[n.path.length - 1];
 						const o = e - n.offset;
 						if (o !== 0) {
-							t.push(new Uf(n, n.getShiftedBy(o)));
+							t.push(new qg(n, n.getShiftedBy(o)));
 						}
 						n.offset = e;
 						n.path.push(0);
@@ -12061,19 +12414,19 @@
 				}
 				getWalker(t = {}) {
 					t.boundaries = this;
-					return new Kf(t);
+					return new Vg(t);
 				}
 				*getItems(t = {}) {
 					t.boundaries = this;
 					t.ignoreElementEnd = true;
-					const e = new Kf(t);
+					const e = new Vg(t);
 					for (const t of e) {
 						yield t.item;
 					}
 				}
 				*getPositions(t = {}) {
 					t.boundaries = this;
-					const e = new Kf(t);
+					const e = new Vg(t);
 					yield e.position;
 					for (const t of e) {
 						yield t.nextPosition;
@@ -12092,10 +12445,10 @@
 						case 'merge':
 							return [this._getTransformedByMergeOperation(t)];
 					}
-					return [new Uf(this.start, this.end)];
+					return [new qg(this.start, this.end)];
 				}
 				getTransformedByOperations(t) {
-					const e = [new Uf(this.start, this.end)];
+					const e = [new qg(this.start, this.end)];
 					for (const n of t) {
 						for (let t = 0; t < e.length; t++) {
 							const o = e[t].getTransformedByOperation(n);
@@ -12152,11 +12505,11 @@
 					if (e.root != n.root) {
 						n = this.end.getShiftedBy(-1);
 					}
-					return new Uf(e, n);
+					return new qg(e, n);
 				}
 				_getTransformedByMergeOperation(t) {
 					if (this.start.isEqual(t.targetPosition) && this.end.isEqual(t.deletionPosition)) {
-						return new Uf(this.start);
+						return new qg(this.start);
 					}
 					let e = this.start._getTransformedByMergeOperation(t);
 					let n = this.end._getTransformedByMergeOperation(t);
@@ -12165,7 +12518,7 @@
 					}
 					if (e.isAfter(n)) {
 						if (t.sourcePosition.isBefore(t.targetPosition)) {
-							e = qf._createAt(n);
+							e = Ug._createAt(n);
 							e.offset = 0;
 						} else {
 							if (!t.deletionPosition.isEqual(e)) {
@@ -12173,18 +12526,18 @@
 							}
 							e = t.targetPosition;
 						}
-						return new Uf(e, n);
+						return new qg(e, n);
 					}
-					return new Uf(e, n);
+					return new qg(e, n);
 				}
 				_getTransformedByInsertion(t, e, n = false) {
 					if (n && this.containsPosition(t)) {
 						return [
-							new Uf(this.start, t),
-							new Uf(t.getShiftedBy(e), this.end._getTransformedByInsertion(t, e)),
+							new qg(this.start, t),
+							new qg(t.getShiftedBy(e), this.end._getTransformedByInsertion(t, e)),
 						];
 					} else {
-						const n = new Uf(this.start, this.end);
+						const n = new qg(this.start, this.end);
 						n.start = n.start._getTransformedByInsertion(t, e);
 						n.end = n.end._getTransformedByInsertion(t, e);
 						return [n];
@@ -12193,15 +12546,15 @@
 				_getTransformedByMove(t, e, n, o = false) {
 					if (this.isCollapsed) {
 						const o = this.start._getTransformedByMove(t, e, n);
-						return [new Uf(o)];
+						return [new qg(o)];
 					}
-					const i = Uf._createFromPositionAndShift(t, n);
+					const i = qg._createFromPositionAndShift(t, n);
 					const r = e._getTransformedByDeletion(t, n);
 					if (this.containsPosition(e) && !o) {
 						if (i.containsPosition(this.start) || i.containsPosition(this.end)) {
 							const o = this.start._getTransformedByMove(t, e, n);
 							const i = this.end._getTransformedByMove(t, e, n);
-							return [new Uf(o, i)];
+							return [new qg(o, i)];
 						}
 					}
 					let s;
@@ -12209,12 +12562,12 @@
 					let c = null;
 					const l = this.getIntersection(i);
 					if (a.length == 1) {
-						c = new Uf(
+						c = new qg(
 							a[0].start._getTransformedByDeletion(t, n),
 							a[0].end._getTransformedByDeletion(t, n),
 						);
 					} else if (a.length == 2) {
-						c = new Uf(this.start, this.end._getTransformedByDeletion(t, n));
+						c = new qg(this.start, this.end._getTransformedByDeletion(t, n));
 					}
 					if (c) {
 						s = c._getTransformedByInsertion(r, n, l !== null || o);
@@ -12222,7 +12575,7 @@
 						s = [];
 					}
 					if (l) {
-						const t = new Uf(l.start._getCombined(i.start, r), l.end._getCombined(i.start, r));
+						const t = new qg(l.start._getCombined(i.start, r), l.end._getCombined(i.start, r));
 						if (s.length == 2) {
 							s.splice(1, 0, t);
 						} else {
@@ -12243,7 +12596,7 @@
 					if (o == null) {
 						o = t;
 					}
-					return new Uf(n, o);
+					return new qg(n, o);
 				}
 				static _createFromPositionAndShift(t, e) {
 					const n = t;
@@ -12251,10 +12604,10 @@
 					return e > 0 ? new this(n, o) : new this(o, n);
 				}
 				static _createIn(t) {
-					return new this(qf._createAt(t, 0), qf._createAt(t, t.maxOffset));
+					return new this(Ug._createAt(t, 0), Ug._createAt(t, t.maxOffset));
 				}
 				static _createOn(t) {
-					return this._createFromPositionAndShift(qf._createBefore(t), t.offsetSize);
+					return this._createFromPositionAndShift(Ug._createBefore(t), t.offsetSize);
 				}
 				static _createFromRanges(t) {
 					if (t.length === 0) {
@@ -12269,7 +12622,7 @@
 					if (n > 0) {
 						for (let e = n - 1; true; e++) {
 							if (t[e].end.isEqual(o.start)) {
-								o.start = qf._createAt(t[e].start);
+								o.start = Ug._createAt(t[e].start);
 							} else {
 								break;
 							}
@@ -12277,7 +12630,7 @@
 					}
 					for (let e = n + 1; e < t.length; e++) {
 						if (t[e].start.isEqual(o.end)) {
-							o.end = qf._createAt(t[e].end);
+							o.end = Ug._createAt(t[e].end);
 						} else {
 							break;
 						}
@@ -12285,10 +12638,10 @@
 					return o;
 				}
 				static fromJSON(t, e) {
-					return new this(qf.fromJSON(t.start, e), qf.fromJSON(t.end, e));
+					return new this(Ug.fromJSON(t.start, e), Ug.fromJSON(t.end, e));
 				}
 			}
-			class Jf {
+			class Yg {
 				constructor() {
 					this._modelToViewMapping = new WeakMap();
 					this._viewToModelMapping = new WeakMap();
@@ -12316,7 +12669,7 @@
 							const n = this.findMappedViewAncestor(e.viewPosition);
 							const o = this._viewToModelMapping.get(n);
 							const i = this._toModelOffset(e.viewPosition.parent, e.viewPosition.offset, n);
-							e.modelPosition = qf._createAt(o, i);
+							e.modelPosition = Ug._createAt(o, i);
 						},
 						{ priority: 'low' },
 					);
@@ -12387,7 +12740,7 @@
 					return this._modelToViewMapping.get(t);
 				}
 				toModelRange(t) {
-					return new Uf(this.toModelPosition(t.start), this.toModelPosition(t.end));
+					return new qg(this.toModelPosition(t.start), this.toModelPosition(t.end));
 				}
 				toViewRange(t) {
 					return new El(this.toViewPosition(t.start), this.toViewPosition(t.end));
@@ -12485,23 +12838,23 @@
 				_moveViewPositionToTextNode(t) {
 					const e = t.nodeBefore;
 					const n = t.nodeAfter;
-					if (e instanceof Ma) {
+					if (e instanceof Oa) {
 						return new xl(e, e.data.length);
-					} else if (n instanceof Ma) {
+					} else if (n instanceof Oa) {
 						return new xl(n, 0);
 					}
 					return t;
 				}
 			}
-			Hn(Jf, m);
-			class Yf {
+			Vn(Yg, m);
+			class $g {
 				constructor() {
 					this._consumable = new Map();
 					this._textProxyRegistry = new Map();
 				}
 				add(t, e) {
-					e = Qf(e);
-					if (t instanceof Nf) {
+					e = Qg(e);
+					if (t instanceof Og) {
 						t = this._getSymbolForTextProxy(t);
 					}
 					if (!this._consumable.has(t)) {
@@ -12510,8 +12863,8 @@
 					this._consumable.get(t).set(e, true);
 				}
 				consume(t, e) {
-					e = Qf(e);
-					if (t instanceof Nf) {
+					e = Qg(e);
+					if (t instanceof Og) {
 						t = this._getSymbolForTextProxy(t);
 					}
 					if (this.test(t, e)) {
@@ -12522,8 +12875,8 @@
 					}
 				}
 				test(t, e) {
-					e = Qf(e);
-					if (t instanceof Nf) {
+					e = Qg(e);
+					if (t instanceof Og) {
 						t = this._getSymbolForTextProxy(t);
 					}
 					const n = this._consumable.get(t);
@@ -12537,8 +12890,8 @@
 					return o;
 				}
 				revert(t, e) {
-					e = Qf(e);
-					if (t instanceof Nf) {
+					e = Qg(e);
+					if (t instanceof Og) {
 						t = this._getSymbolForTextProxy(t);
 					}
 					const n = this.test(t, e);
@@ -12581,14 +12934,14 @@
 					return o;
 				}
 			}
-			function Qf(t) {
+			function Qg(t) {
 				const e = t.split(':');
 				if (e[0] == 'addMarker' || e[0] == 'removeMarker') {
 					return t;
 				}
 				return e.length > 1 ? e[0] + ':' + e[1] : e[0];
 			}
-			class Xf {
+			class Jg {
 				constructor(t) {
 					this.conversionApi = Object.assign({ dispatcher: this }, t);
 					this._reconversionEventsMapping = new Map();
@@ -12600,7 +12953,7 @@
 					const o = this._mapChangesWithAutomaticReconversion(t);
 					for (const t of o) {
 						if (t.type === 'insert') {
-							this.convertInsert(Uf._createFromPositionAndShift(t.position, t.length), n);
+							this.convertInsert(qg._createFromPositionAndShift(t.position, t.length), n);
 						} else if (t.type === 'remove') {
 							this.convertRemove(t.position, t.length, t.name, n);
 						} else if (t.type === 'reconvert') {
@@ -12621,7 +12974,7 @@
 				convertInsert(t, e) {
 					this.conversionApi.writer = e;
 					this.conversionApi.consumable = this._createInsertConsumable(t);
-					for (const e of Array.from(t).map(eg)) {
+					for (const e of Array.from(t).map(tf)) {
 						this._convertInsertWithAttributes(e);
 					}
 					this._clearConversionApi();
@@ -12636,14 +12989,14 @@
 					this.conversionApi.consumable = this._createConsumableForRange(t, `attribute:${e}`);
 					for (const i of t) {
 						const t = i.item;
-						const r = Uf._createFromPositionAndShift(i.previousPosition, i.length);
+						const r = qg._createFromPositionAndShift(i.previousPosition, i.length);
 						const s = { item: t, range: r, attributeKey: e, attributeOldValue: n, attributeNewValue: o };
 						this._testAndFire(`attribute:${e}`, s);
 					}
 					this._clearConversionApi();
 				}
 				reconvertElement(t, e) {
-					const n = Uf._createOn(t);
+					const n = qg._createOn(t);
 					this.conversionApi.writer = e;
 					this.conversionApi.consumable = this._createInsertConsumable(n);
 					const o = this.conversionApi.mapper;
@@ -12651,15 +13004,15 @@
 					e.remove(i);
 					this._convertInsertWithAttributes({ item: t, range: n });
 					const r = o.toViewElement(t);
-					for (const n of Uf._createIn(t)) {
+					for (const n of qg._createIn(t)) {
 						const { item: t } = n;
-						const i = ng(t, o);
+						const i = ef(t, o);
 						if (i) {
 							if (i.root !== r.root) {
-								e.move(e.createRangeOn(i), o.toViewPosition(qf._createBefore(t)));
+								e.move(e.createRangeOn(i), o.toViewPosition(Ug._createBefore(t)));
 							}
 						} else {
-							this._convertInsertWithAttributes(eg(n));
+							this._convertInsertWithAttributes(tf(n));
 						}
 					}
 					o.unbindViewElement(i);
@@ -12676,7 +13029,7 @@
 					}
 					for (const e of o) {
 						const n = e.getRange();
-						if (!Zf(t.getFirstPosition(), e, this.conversionApi.mapper)) {
+						if (!Zg(t.getFirstPosition(), e, this.conversionApi.mapper)) {
 							continue;
 						}
 						const o = { item: t, markerName: e.name, markerRange: n };
@@ -12704,7 +13057,7 @@
 					}
 					this.conversionApi.writer = n;
 					const o = 'addMarker:' + t;
-					const i = new Yf();
+					const i = new $g();
 					i.add(e, o);
 					this.conversionApi.consumable = i;
 					this.fire(o, { markerName: t, markerRange: e }, this.conversionApi);
@@ -12717,7 +13070,7 @@
 						if (!this.conversionApi.consumable.test(n, o)) {
 							continue;
 						}
-						const i = { item: n, range: Uf._createOn(n), markerName: t, markerRange: e };
+						const i = { item: n, range: qg._createOn(n), markerName: t, markerRange: e };
 						this.fire(o, i, this.conversionApi);
 					}
 					this._clearConversionApi();
@@ -12734,7 +13087,7 @@
 					this._reconversionEventsMapping.set(e, t);
 				}
 				_createInsertConsumable(t) {
-					const e = new Yf();
+					const e = new $g();
 					for (const n of t) {
 						const t = n.item;
 						e.add(t, 'insert');
@@ -12745,14 +13098,14 @@
 					return e;
 				}
 				_createConsumableForRange(t, e) {
-					const n = new Yf();
+					const n = new $g();
 					for (const o of t.getItems()) {
 						n.add(o, e);
 					}
 					return n;
 				}
 				_createSelectionConsumable(t, e) {
-					const n = new Yf();
+					const n = new $g();
 					n.add(t, 'selection');
 					for (const o of e) {
 						n.add(t, 'addMarker:' + o.name);
@@ -12766,7 +13119,7 @@
 					if (!this.conversionApi.consumable.test(e.item, t)) {
 						return;
 					}
-					this.fire(tg(t, e), e, this.conversionApi);
+					this.fire(Xg(t, e), e, this.conversionApi);
 				}
 				_clearConversionApi() {
 					delete this.conversionApi.writer;
@@ -12787,12 +13140,12 @@
 					for (const o of t.getChanges()) {
 						const t = o.position || o.range.start;
 						const i = t.parent;
-						const r = Wf(t, i);
+						const r = Wg(t, i);
 						if (r) {
 							n.push(o);
 							continue;
 						}
-						const s = o.type === 'attribute' ? $f(t, i, null) : i;
+						const s = o.type === 'attribute' ? Gg(t, i, null) : i;
 						if (s.is('$text')) {
 							n.push(o);
 							continue;
@@ -12819,8 +13172,8 @@
 					return this._reconversionEventsMapping.get(t) === e;
 				}
 			}
-			Hn(Xf, m);
-			function Zf(t, e, n) {
+			Vn(Jg, m);
+			function Zg(t, e, n) {
 				const o = e.getRange();
 				const i = Array.from(t.getAncestors());
 				i.shift();
@@ -12833,24 +13186,24 @@
 				});
 				return !r;
 			}
-			function tg(t, e) {
+			function Xg(t, e) {
 				const n = e.item.name || '$text';
 				return `${t}:${n}`;
 			}
-			function eg(t) {
+			function tf(t) {
 				const e = t.item;
-				const n = Uf._createFromPositionAndShift(t.previousPosition, t.length);
+				const n = qg._createFromPositionAndShift(t.previousPosition, t.length);
 				return { item: e, range: n };
 			}
-			function ng(t, e) {
+			function ef(t, e) {
 				if (t.is('textProxy')) {
-					const n = e.toViewPosition(qf._createBefore(t));
+					const n = e.toViewPosition(Ug._createBefore(t));
 					const o = n.parent;
 					return o.is('$text') ? o : null;
 				}
 				return e.toViewElement(t);
 			}
-			class og {
+			class nf {
 				constructor(t, e, n) {
 					this._lastRangeBackward = false;
 					this._ranges = [];
@@ -12912,7 +13265,7 @@
 				}
 				*getRanges() {
 					for (const t of this._ranges) {
-						yield new Uf(t.start, t.end);
+						yield new qg(t.start, t.end);
 					}
 				}
 				getFirstRange() {
@@ -12922,7 +13275,7 @@
 							t = e;
 						}
 					}
-					return t ? new Uf(t.start, t.end) : null;
+					return t ? new qg(t.start, t.end) : null;
 				}
 				getLastRange() {
 					let t = null;
@@ -12931,7 +13284,7 @@
 							t = e;
 						}
 					}
-					return t ? new Uf(t.start, t.end) : null;
+					return t ? new qg(t.start, t.end) : null;
 				}
 				getFirstPosition() {
 					const t = this.getFirstRange();
@@ -12944,23 +13297,23 @@
 				setTo(t, e, n) {
 					if (t === null) {
 						this._setRanges([]);
-					} else if (t instanceof og) {
+					} else if (t instanceof nf) {
 						this._setRanges(t.getRanges(), t.isBackward);
 					} else if (t && typeof t.getRanges == 'function') {
 						this._setRanges(t.getRanges(), t.isBackward);
-					} else if (t instanceof Uf) {
+					} else if (t instanceof qg) {
 						this._setRanges([t], !!e && !!e.backward);
-					} else if (t instanceof qf) {
-						this._setRanges([new Uf(t)]);
-					} else if (t instanceof Ff) {
+					} else if (t instanceof Ug) {
+						this._setRanges([new qg(t)]);
+					} else if (t instanceof Pg) {
 						const o = !!n && !!n.backward;
 						let i;
 						if (e == 'in') {
-							i = Uf._createIn(t);
+							i = qg._createIn(t);
 						} else if (e == 'on') {
-							i = Uf._createOn(t);
+							i = qg._createOn(t);
 						} else if (e !== undefined) {
-							i = new Uf(qf._createAt(t, e));
+							i = new qg(Ug._createAt(t, e));
 						} else {
 							throw new u['a']('model-selection-setto-required-second-parameter', [this, t]);
 						}
@@ -12974,7 +13327,7 @@
 				_setRanges(t, e = false) {
 					t = Array.from(t);
 					const n = t.some(e => {
-						if (!(e instanceof Uf)) {
+						if (!(e instanceof qg)) {
 							throw new u['a']('model-selection-set-ranges-not-range', [this, t]);
 						}
 						return this._ranges.every(t => !t.isEqual(e));
@@ -12993,7 +13346,7 @@
 					if (this.anchor === null) {
 						throw new u['a']('model-selection-setfocus-no-ranges', [this, t]);
 					}
-					const n = qf._createAt(t, e);
+					const n = Ug._createAt(t, e);
 					if (n.compareWith(this.focus) == 'same') {
 						return;
 					}
@@ -13002,10 +13355,10 @@
 						this._popRange();
 					}
 					if (n.compareWith(o) == 'before') {
-						this._pushRange(new Uf(n, o));
+						this._pushRange(new qg(n, o));
 						this._lastRangeBackward = true;
 					} else {
-						this._pushRange(new Uf(o, n));
+						this._pushRange(new qg(o, n));
 						this._lastRangeBackward = false;
 					}
 					this.fire('change:range', { directChange: true });
@@ -13046,30 +13399,30 @@
 				*getSelectedBlocks() {
 					const t = new WeakSet();
 					for (const e of this.getRanges()) {
-						const n = sg(e.start, t);
-						if (n && ag(n, e)) {
+						const n = sf(e.start, t);
+						if (n && af(n, e)) {
 							yield n;
 						}
 						for (const n of e.getWalker()) {
 							const o = n.item;
-							if (n.type == 'elementEnd' && rg(o, t, e)) {
+							if (n.type == 'elementEnd' && rf(o, t, e)) {
 								yield o;
 							}
 						}
-						const o = sg(e.end, t);
-						if (o && !e.end.isTouching(qf._createAt(o, 0)) && ag(o, e)) {
+						const o = sf(e.end, t);
+						if (o && !e.end.isTouching(Ug._createAt(o, 0)) && af(o, e)) {
 							yield o;
 						}
 					}
 				}
 				containsEntireContent(t = this.anchor.root) {
-					const e = qf._createAt(t, 0);
-					const n = qf._createAt(t, 'end');
+					const e = Ug._createAt(t, 0);
+					const n = Ug._createAt(t, 'end');
 					return e.isTouching(this.getFirstPosition()) && n.isTouching(this.getLastPosition());
 				}
 				_pushRange(t) {
 					this._checkRange(t);
-					this._ranges.push(new Uf(t.start, t.end));
+					this._ranges.push(new qg(t.start, t.end));
 				}
 				_checkRange(t) {
 					for (let e = 0; e < this._ranges.length; e++) {
@@ -13090,18 +13443,18 @@
 					this._ranges.pop();
 				}
 			}
-			Hn(og, m);
-			function ig(t, e) {
+			Vn(nf, m);
+			function of(t, e) {
 				if (e.has(t)) {
 					return false;
 				}
 				e.add(t);
 				return t.root.document.model.schema.isBlock(t) && t.parent;
 			}
-			function rg(t, e, n) {
-				return ig(t, e) && ag(t, n);
+			function rf(t, e, n) {
+				return of(t, e) && af(t, n);
 			}
-			function sg(t, e) {
+			function sf(t, e) {
 				const n = t.parent;
 				const o = n.root.document.model.schema;
 				const i = t.parent.getAncestors({ parentFirst: true, includeSelf: true });
@@ -13111,20 +13464,20 @@
 						return false;
 					}
 					r = o.isLimit(t);
-					return !r && ig(t, e);
+					return !r && of(t, e);
 				});
 				i.forEach(t => e.add(t));
 				return s;
 			}
-			function ag(t, e) {
-				const n = cg(t);
+			function af(t, e) {
+				const n = cf(t);
 				if (!n) {
 					return true;
 				}
-				const o = e.containsRange(Uf._createOn(n), true);
+				const o = e.containsRange(qg._createOn(n), true);
 				return !o;
 			}
-			function cg(t) {
+			function cf(t) {
 				const e = t.root.document.model.schema;
 				let n = t.parent;
 				while (n) {
@@ -13134,10 +13487,10 @@
 					n = n.parent;
 				}
 			}
-			class lg extends Uf {
+			class lf extends qg {
 				constructor(t, e) {
 					super(t, e);
-					dg.call(this);
+					df.call(this);
 				}
 				detach() {
 					this.stopListening();
@@ -13146,13 +13499,13 @@
 					return t === 'liveRange' || t === 'model:liveRange' || t == 'range' || t === 'model:range';
 				}
 				toRange() {
-					return new Uf(this.start, this.end);
+					return new qg(this.start, this.end);
 				}
 				static fromRange(t) {
-					return new lg(t.start, t.end);
+					return new lf(t.start, t.end);
 				}
 			}
-			function dg() {
+			function df() {
 				this.listenTo(
 					this.root.document.model,
 					'applyOperation',
@@ -13161,16 +13514,16 @@
 						if (!n.isDocumentOperation) {
 							return;
 						}
-						ug.call(this, n);
+						uf.call(this, n);
 					},
 					{ priority: 'low' },
 				);
 			}
-			function ug(t) {
+			function uf(t) {
 				const e = this.getTransformedByOperation(t);
-				const n = Uf._createFromRanges(e);
+				const n = qg._createFromRanges(e);
 				const o = !n.isEqual(this);
-				const i = hg(this, t);
+				const i = hf(this, t);
 				let r = null;
 				if (o) {
 					if (n.root.rootName == '$graveyard') {
@@ -13188,7 +13541,7 @@
 					this.fire('change:content', this.toRange(), { deletionPosition: r });
 				}
 			}
-			function hg(t, e) {
+			function hf(t, e) {
 				switch (e.type) {
 					case 'insert':
 						return t.containsPosition(e.position);
@@ -13206,11 +13559,11 @@
 				}
 				return false;
 			}
-			Hn(lg, m);
-			const fg = 'selection:';
-			class gg {
+			Vn(lf, m);
+			const gf = 'selection:';
+			class ff {
 				constructor(t) {
-					this._selection = new mg(t);
+					this._selection = new mf(t);
 					this._selection.delegate('change:range').to(this);
 					this._selection.delegate('change:attribute').to(this);
 					this._selection.delegate('change:marker').to(this);
@@ -13318,14 +13671,14 @@
 					this._selection.restoreGravity(t);
 				}
 				static _getStoreAttributeKey(t) {
-					return fg + t;
+					return gf + t;
 				}
 				static _isStoreAttributeKey(t) {
-					return t.startsWith(fg);
+					return t.startsWith(gf);
 				}
 			}
-			Hn(gg, m);
-			class mg extends og {
+			Vn(ff, m);
+			class mf extends nf {
 				constructor(t) {
 					super();
 					this.markers = new ka({ idProperty: 'name' });
@@ -13371,7 +13724,7 @@
 						this._updateMarker(e, o);
 					});
 					this.listenTo(this._document, 'change', (t, e) => {
-						bg(this._model, e);
+						bf(this._model, e);
 					});
 				}
 				get isCollapsed() {
@@ -13469,7 +13822,7 @@
 					if (t.root == this._document.graveyard) {
 						return;
 					}
-					const e = lg.fromRange(t);
+					const e = lf.fromRange(t);
 					e.on('change:range', (t, n, o) => {
 						this._hasChangedRange = true;
 						if (e.root == this._document.graveyard) {
@@ -13550,8 +13903,8 @@
 					}
 				}
 				_updateAttributes(t) {
-					const e = La(this._getSurroundingAttributes());
-					const n = La(this.getAttributes());
+					const e = Fa(this._getSurroundingAttributes());
+					const n = Fa(this.getAttributes());
 					if (t) {
 						this._attributePriority = new Map();
 						this._attrs = new Map();
@@ -13624,8 +13977,8 @@
 					const t = this.getFirstPosition().parent;
 					if (this.isCollapsed && t.isEmpty) {
 						for (const e of t.getAttributeKeys()) {
-							if (e.startsWith(fg)) {
-								const n = e.substr(fg.length);
+							if (e.startsWith(gf)) {
+								const n = e.substr(gf.length);
 								yield [n, t.getAttribute(e)];
 							}
 						}
@@ -13650,23 +14003,23 @@
 						const o = t.textNode ? t.textNode : t.nodeBefore;
 						const i = t.textNode ? t.textNode : t.nodeAfter;
 						if (!this.isGravityOverridden) {
-							n = pg(o);
+							n = pf(o);
 						}
 						if (!n) {
-							n = pg(i);
+							n = pf(i);
 						}
 						if (!this.isGravityOverridden && !n) {
 							let t = o;
 							while (t && !e.isInline(t) && !n) {
 								t = t.previousSibling;
-								n = pg(t);
+								n = pf(t);
 							}
 						}
 						if (!n) {
 							let t = i;
 							while (t && !e.isInline(t) && !n) {
 								t = t.nextSibling;
-								n = pg(t);
+								n = pf(t);
 							}
 						}
 						if (!n) {
@@ -13682,13 +14035,13 @@
 					}
 				}
 			}
-			function pg(t) {
-				if (t instanceof Nf || t instanceof Mf) {
+			function pf(t) {
+				if (t instanceof Og || t instanceof Lg) {
 					return t.getAttributes();
 				}
 				return null;
 			}
-			function bg(t, e) {
+			function bf(t, e) {
 				const n = t.document.differ;
 				for (const o of n.getChanges()) {
 					if (o.type != 'insert') {
@@ -13698,7 +14051,7 @@
 					const i = o.length === n.maxOffset;
 					if (i) {
 						t.enqueueChange(e, t => {
-							const e = Array.from(n.getAttributeKeys()).filter(t => t.startsWith(fg));
+							const e = Array.from(n.getAttributeKeys()).filter(t => t.startsWith(gf));
 							for (const o of e) {
 								t.removeAttribute(o, n);
 							}
@@ -13706,7 +14059,7 @@
 					}
 				}
 			}
-			class kg {
+			class kf {
 				constructor(t) {
 					this._dispatchers = t;
 				}
@@ -13717,33 +14070,33 @@
 					return this;
 				}
 			}
-			var wg = 1,
-				_g = 4;
-			function vg(t) {
-				return aa(t, wg | _g);
+			var wf = 1,
+				Cf = 4;
+			function Af(t) {
+				return aa(t, wf | Cf);
 			}
-			var Cg = vg;
-			class Ag extends kg {
+			var _f = Af;
+			class vf extends kf {
 				elementToElement(t) {
-					return this.add(jg(t));
+					return this.add(Uf(t));
 				}
 				attributeToElement(t) {
-					return this.add(qg(t));
+					return this.add(Wf(t));
 				}
 				attributeToAttribute(t) {
-					return this.add(Wg(t));
+					return this.add(Gf(t));
 				}
 				markerToElement(t) {
-					return this.add($g(t));
+					return this.add(Kf(t));
 				}
 				markerToHighlight(t) {
-					return this.add(Ug(t));
+					return this.add(Yf(t));
 				}
 				markerToData(t) {
-					return this.add(Gg(t));
+					return this.add(qf(t));
 				}
 			}
-			function yg() {
+			function yf() {
 				return (t, e, n) => {
 					if (!n.consumable.consume(e.item, 'insert')) {
 						return;
@@ -13754,7 +14107,7 @@
 					o.insert(i, r);
 				};
 			}
-			function xg() {
+			function xf() {
 				return (t, e, n) => {
 					const o = n.mapper.toViewPosition(e.position);
 					const i = e.position.getShiftedBy(e.length);
@@ -13766,7 +14119,7 @@
 					}
 				};
 			}
-			function Eg(t, e) {
+			function Ef(t, e) {
 				const n = t.createAttributeElement('span', e.attributes);
 				if (e.classes) {
 					n._addClass(e.classes);
@@ -13777,7 +14130,7 @@
 				n._id = e.id;
 				return n;
 			}
-			function Sg() {
+			function Df() {
 				return (t, e, n) => {
 					const o = e.selection;
 					if (o.isCollapsed) {
@@ -13794,7 +14147,7 @@
 					n.writer.setSelection(i, { backward: o.isBackward });
 				};
 			}
-			function Dg() {
+			function Tf() {
 				return (t, e, n) => {
 					const o = e.selection;
 					if (!o.isCollapsed) {
@@ -13810,7 +14163,7 @@
 					i.setSelection(a);
 				};
 			}
-			function Tg() {
+			function If() {
 				return (t, e, n) => {
 					const o = n.writer;
 					const i = o.document.selection;
@@ -13824,7 +14177,7 @@
 					o.setSelection(null);
 				};
 			}
-			function Bg(t) {
+			function Sf(t) {
 				return (e, n, o) => {
 					const i = t(n.attributeOldValue, o);
 					const r = t(n.attributeNewValue, o);
@@ -13836,7 +14189,7 @@
 					}
 					const s = o.writer;
 					const a = s.document.selection;
-					if (n.item instanceof og || n.item instanceof gg) {
+					if (n.item instanceof nf || n.item instanceof ff) {
 						s.wrap(a.getFirstRange(), r);
 					} else {
 						let t = o.mapper.toViewRange(n.range);
@@ -13849,7 +14202,7 @@
 					}
 				};
 			}
-			function Pg(t) {
+			function Mf(t) {
 				return (e, n, o) => {
 					const i = t(n.item, o);
 					if (!i) {
@@ -13863,7 +14216,7 @@
 					o.writer.insert(r, i);
 				};
 			}
-			function Ig(t) {
+			function Nf(t) {
 				return (e, n, o) => {
 					n.isOpening = true;
 					const i = t(n, o);
@@ -13892,7 +14245,7 @@
 					e.stop();
 				};
 			}
-			function Rg() {
+			function Bf() {
 				return (t, e, n) => {
 					const o = n.mapper.markerNameToElements(e.markerName);
 					if (!o) {
@@ -13906,7 +14259,7 @@
 					t.stop();
 				};
 			}
-			function zg(t) {
+			function zf(t) {
 				return (e, n, o) => {
 					const i = t(n.markerName, o);
 					if (!i) {
@@ -13916,12 +14269,12 @@
 					if (!o.consumable.consume(r, e.name)) {
 						return;
 					}
-					Og(r, false, o, n, i);
-					Og(r, true, o, n, i);
+					Pf(r, false, o, n, i);
+					Pf(r, true, o, n, i);
 					e.stop();
 				};
 			}
-			function Og(t, e, n, o, i) {
+			function Pf(t, e, n, o, i) {
 				const r = e ? t.start : t.end;
 				const s = r.nodeAfter && r.nodeAfter.is('element') ? r.nodeAfter : null;
 				const a = r.nodeBefore && r.nodeBefore.is('element') ? r.nodeBefore : null;
@@ -13937,28 +14290,28 @@
 					}
 					const c = n.mapper.toViewElement(t);
 					if (c) {
-						Fg(c, e, r, n, o, i);
+						Lf(c, e, r, n, o, i);
 						return;
 					}
 				}
 				const c = n.mapper.toViewPosition(r);
-				Mg(c, e, n, o, i);
+				Of(c, e, n, o, i);
 			}
-			function Fg(t, e, n, o, i, r) {
+			function Lf(t, e, n, o, i, r) {
 				const s = `data-${r.group}-${e ? 'start' : 'end'}-${n ? 'before' : 'after'}`;
 				const a = t.hasAttribute(s) ? t.getAttribute(s).split(',') : [];
 				a.unshift(r.name);
 				o.writer.setAttribute(s, a.join(','), t);
 				o.mapper.bindElementToMarker(t, i.markerName);
 			}
-			function Mg(t, e, n, o, i) {
+			function Of(t, e, n, o, i) {
 				const r = `${i.group}-${e ? 'start' : 'end'}`;
 				const s = i.name ? { name: i.name } : null;
 				const a = n.writer.createUIElement(r, s);
 				n.writer.insert(t, a);
 				n.mapper.bindElementToMarker(a, o.markerName);
 			}
-			function Ng(t) {
+			function Rf(t) {
 				return (e, n, o) => {
 					const i = t(n.markerName, o);
 					if (!i) {
@@ -13994,7 +14347,7 @@
 					}
 				};
 			}
-			function Vg(t) {
+			function jf(t) {
 				return (e, n, o) => {
 					const i = t(n.attributeOldValue, o);
 					const r = t(n.attributeNewValue, o);
@@ -14011,7 +14364,7 @@
 					}
 					if (n.attributeOldValue !== null && i) {
 						if (i.key == 'class') {
-							const t = _a(i.value);
+							const t = Ca(i.value);
 							for (const e of t) {
 								a.removeClass(e, s);
 							}
@@ -14026,7 +14379,7 @@
 					}
 					if (n.attributeNewValue !== null && r) {
 						if (r.key == 'class') {
-							const t = _a(r.value);
+							const t = Ca(r.value);
 							for (const e of t) {
 								a.addClass(e, s);
 							}
@@ -14041,15 +14394,15 @@
 					}
 				};
 			}
-			function Lg(t) {
+			function Ff(t) {
 				return (e, n, o) => {
 					if (!n.item) {
 						return;
 					}
-					if (!(n.item instanceof og || n.item instanceof gg) && !n.item.is('$textProxy')) {
+					if (!(n.item instanceof nf || n.item instanceof ff) && !n.item.is('$textProxy')) {
 						return;
 					}
-					const i = Zg(t, n, o);
+					const i = Xf(t, n, o);
 					if (!i) {
 						return;
 					}
@@ -14057,9 +14410,9 @@
 						return;
 					}
 					const r = o.writer;
-					const s = Eg(r, i);
+					const s = Ef(r, i);
 					const a = r.document.selection;
-					if (n.item instanceof og || n.item instanceof gg) {
+					if (n.item instanceof nf || n.item instanceof ff) {
 						r.wrap(a.getFirstRange(), s, a);
 					} else {
 						const t = o.mapper.toViewRange(n.range);
@@ -14073,15 +14426,15 @@
 					}
 				};
 			}
-			function Hg(t) {
+			function Vf(t) {
 				return (e, n, o) => {
 					if (!n.item) {
 						return;
 					}
-					if (!(n.item instanceof Lf)) {
+					if (!(n.item instanceof jg)) {
 						return;
 					}
-					const i = Zg(t, n, o);
+					const i = Xf(t, n, o);
 					if (!i) {
 						return;
 					}
@@ -14091,7 +14444,7 @@
 					const r = o.mapper.toViewElement(n.item);
 					if (r && r.getCustomProperty('addHighlight')) {
 						o.consumable.consume(n.item, e.name);
-						for (const t of Uf._createIn(n.item)) {
+						for (const t of qg._createIn(n.item)) {
 							o.consumable.consume(t.item, e.name);
 						}
 						r.getCustomProperty('addHighlight')(r, i, o.writer);
@@ -14099,16 +14452,16 @@
 					}
 				};
 			}
-			function Kg(t) {
+			function Hf(t) {
 				return (e, n, o) => {
 					if (n.markerRange.isCollapsed) {
 						return;
 					}
-					const i = Zg(t, n, o);
+					const i = Xf(t, n, o);
 					if (!i) {
 						return;
 					}
-					const r = Eg(o.writer, i);
+					const r = Ef(o.writer, i);
 					const s = o.mapper.markerNameToElements(n.markerName);
 					if (!s) {
 						return;
@@ -14125,11 +14478,11 @@
 					e.stop();
 				};
 			}
-			function jg(t) {
-				t = Cg(t);
-				t.view = Jg(t.view, 'container');
+			function Uf(t) {
+				t = _f(t);
+				t.view = $f(t.view, 'container');
 				return e => {
-					e.on('insert:' + t.model, Pg(t.view), { priority: t.converterPriority || 'normal' });
+					e.on('insert:' + t.model, Mf(t.view), { priority: t.converterPriority || 'normal' });
 					if (t.triggerBy) {
 						if (t.triggerBy.attributes) {
 							for (const n of t.triggerBy.attributes) {
@@ -14145,8 +14498,8 @@
 					}
 				};
 			}
-			function qg(t) {
-				t = Cg(t);
+			function Wf(t) {
+				t = _f(t);
 				const e = t.model.key ? t.model.key : t.model;
 				let n = 'attribute:' + e;
 				if (t.model.name) {
@@ -14154,18 +14507,18 @@
 				}
 				if (t.model.values) {
 					for (const e of t.model.values) {
-						t.view[e] = Jg(t.view[e], 'attribute');
+						t.view[e] = $f(t.view[e], 'attribute');
 					}
 				} else {
-					t.view = Jg(t.view, 'attribute');
+					t.view = $f(t.view, 'attribute');
 				}
-				const o = Qg(t);
+				const o = Jf(t);
 				return e => {
-					e.on(n, Bg(o), { priority: t.converterPriority || 'normal' });
+					e.on(n, Sf(o), { priority: t.converterPriority || 'normal' });
 				};
 			}
-			function Wg(t) {
-				t = Cg(t);
+			function Gf(t) {
+				t = _f(t);
 				const e = t.model.key ? t.model.key : t.model;
 				let n = 'attribute:' + e;
 				if (t.model.name) {
@@ -14173,49 +14526,49 @@
 				}
 				if (t.model.values) {
 					for (const e of t.model.values) {
-						t.view[e] = Xg(t.view[e]);
+						t.view[e] = Zf(t.view[e]);
 					}
 				} else {
-					t.view = Xg(t.view);
+					t.view = Zf(t.view);
 				}
-				const o = Qg(t);
+				const o = Jf(t);
 				return e => {
-					e.on(n, Vg(o), { priority: t.converterPriority || 'normal' });
+					e.on(n, jf(o), { priority: t.converterPriority || 'normal' });
 				};
 			}
-			function $g(t) {
-				t = Cg(t);
-				t.view = Jg(t.view, 'ui');
+			function Kf(t) {
+				t = _f(t);
+				t.view = $f(t.view, 'ui');
 				return e => {
-					e.on('addMarker:' + t.model, Ig(t.view), { priority: t.converterPriority || 'normal' });
-					e.on('removeMarker:' + t.model, Rg(t.view), { priority: t.converterPriority || 'normal' });
+					e.on('addMarker:' + t.model, Nf(t.view), { priority: t.converterPriority || 'normal' });
+					e.on('removeMarker:' + t.model, Bf(t.view), { priority: t.converterPriority || 'normal' });
 				};
 			}
-			function Gg(t) {
-				t = Cg(t);
+			function qf(t) {
+				t = _f(t);
 				const e = t.model;
 				if (!t.view) {
 					t.view = n => ({ group: e, name: n.substr(t.model.length + 1) });
 				}
 				return n => {
-					n.on('addMarker:' + e, zg(t.view), { priority: t.converterPriority || 'normal' });
-					n.on('removeMarker:' + e, Ng(t.view), { priority: t.converterPriority || 'normal' });
+					n.on('addMarker:' + e, zf(t.view), { priority: t.converterPriority || 'normal' });
+					n.on('removeMarker:' + e, Rf(t.view), { priority: t.converterPriority || 'normal' });
 				};
 			}
-			function Ug(t) {
+			function Yf(t) {
 				return e => {
-					e.on('addMarker:' + t.model, Lg(t.view), { priority: t.converterPriority || 'normal' });
-					e.on('addMarker:' + t.model, Hg(t.view), { priority: t.converterPriority || 'normal' });
-					e.on('removeMarker:' + t.model, Kg(t.view), { priority: t.converterPriority || 'normal' });
+					e.on('addMarker:' + t.model, Ff(t.view), { priority: t.converterPriority || 'normal' });
+					e.on('addMarker:' + t.model, Vf(t.view), { priority: t.converterPriority || 'normal' });
+					e.on('removeMarker:' + t.model, Hf(t.view), { priority: t.converterPriority || 'normal' });
 				};
 			}
-			function Jg(t, e) {
+			function $f(t, e) {
 				if (typeof t == 'function') {
 					return t;
 				}
-				return (n, o) => Yg(t, o, e);
+				return (n, o) => Qf(t, o, e);
 			}
-			function Yg(t, e, n) {
+			function Qf(t, e, n) {
 				if (typeof t == 'string') {
 					t = { name: t };
 				}
@@ -14225,7 +14578,7 @@
 				if (n == 'container') {
 					o = i.createContainerElement(t.name, r);
 				} else if (n == 'attribute') {
-					const e = { priority: t.priority || Kl.DEFAULT_PRIORITY };
+					const e = { priority: t.priority || Hl.DEFAULT_PRIORITY };
 					o = i.createAttributeElement(t.name, r, e);
 				} else {
 					o = i.createUIElement(t.name, r);
@@ -14248,7 +14601,7 @@
 				}
 				return o;
 			}
-			function Qg(t) {
+			function Jf(t) {
 				if (t.model.values) {
 					return (e, n) => {
 						const o = t.view[e];
@@ -14261,7 +14614,7 @@
 					return t.view;
 				}
 			}
-			function Xg(t) {
+			function Zf(t) {
 				if (typeof t == 'string') {
 					return e => ({ key: t, value: e });
 				} else if (typeof t == 'object') {
@@ -14274,7 +14627,7 @@
 					return t;
 				}
 			}
-			function Zg(t, e, n) {
+			function Xf(t, e, n) {
 				const o = typeof t == 'function' ? t(e, n) : t;
 				if (!o) {
 					return null;
@@ -14315,7 +14668,7 @@
 				e.insert(n, t);
 				return e.createPositionAt(n, 0);
 			}
-			class om extends kg {
+			class om extends kf {
 				elementToElement(t) {
 					return this.add(am(t));
 				}
@@ -14376,26 +14729,26 @@
 				};
 			}
 			function am(t) {
-				t = Cg(t);
-				const e = gm(t);
-				const n = fm(t.view);
+				t = _f(t);
+				const e = fm(t);
+				const n = gm(t.view);
 				const o = n ? 'element:' + n : 'element';
 				return n => {
 					n.on(o, e, { priority: t.converterPriority || 'normal' });
 				};
 			}
 			function cm(t) {
-				t = Cg(t);
+				t = _f(t);
 				bm(t);
 				const e = km(t, false);
-				const n = fm(t.view);
+				const n = gm(t.view);
 				const o = n ? 'element:' + n : 'element';
 				return n => {
 					n.on(o, e, { priority: t.converterPriority || 'low' });
 				};
 			}
 			function lm(t) {
-				t = Cg(t);
+				t = _f(t);
 				let e = null;
 				if (typeof t.view == 'string' || t.view.key) {
 					e = pm(t);
@@ -14407,17 +14760,17 @@
 				};
 			}
 			function dm(t) {
-				t = Cg(t);
-				vm(t);
+				t = _f(t);
+				Am(t);
 				return am(t);
 			}
 			function um(t) {
-				t = Cg(t);
+				t = _f(t);
 				if (!t.model) {
 					t.model = e => (e ? t.view + ':' + e : t.view);
 				}
-				const e = gm(Cm(t, 'start'));
-				const n = gm(Cm(t, 'end'));
+				const e = fm(_m(t, 'start'));
+				const n = fm(_m(t, 'end'));
 				return o => {
 					o.on('element:' + t.view + '-start', e, { priority: t.converterPriority || 'normal' });
 					o.on('element:' + t.view + '-end', n, { priority: t.converterPriority || 'normal' });
@@ -14468,7 +14821,7 @@
 					}
 				};
 			}
-			function fm(t) {
+			function gm(t) {
 				if (typeof t == 'string') {
 					return t;
 				}
@@ -14477,8 +14830,8 @@
 				}
 				return null;
 			}
-			function gm(t) {
-				const e = new Ha(t.view);
+			function fm(t) {
+				const e = new Va(t.view);
 				return (n, o, i) => {
 					const r = e.match(o.viewItem);
 					if (!r) {
@@ -14534,7 +14887,7 @@
 				t.model = { key: o, value: i };
 			}
 			function km(t, e) {
-				const n = new Ha(t.view);
+				const n = new Va(t.view);
 				return (o, i, r) => {
 					const s = n.match(i.viewItem);
 					if (!s) {
@@ -14556,7 +14909,7 @@
 					if (!i.modelRange) {
 						Object.assign(i, r.convertChildren(i.viewItem, i.modelCursor));
 					}
-					const l = _m(i.modelRange, { key: a, value: c }, e, r);
+					const l = Cm(i.modelRange, { key: a, value: c }, e, r);
 					if (l) {
 						r.consumable.consume(i.viewItem, s.match);
 					}
@@ -14564,12 +14917,12 @@
 			}
 			function wm(t, e) {
 				const n = typeof t == 'function' ? t(e) : t;
-				if (typeof n == 'object' && !fm(n)) {
+				if (typeof n == 'object' && !gm(n)) {
 					return false;
 				}
 				return !n.classes && !n.attributes && !n.styles;
 			}
-			function _m(t, e, n, o) {
+			function Cm(t, e, n, o) {
 				let i = false;
 				for (const r of Array.from(t.getItems({ shallow: n }))) {
 					if (!o.schema.checkAttribute(r, e.key)) {
@@ -14583,14 +14936,14 @@
 				}
 				return i;
 			}
-			function vm(t) {
+			function Am(t) {
 				const e = t.model;
 				t.model = (t, n) => {
 					const o = typeof e == 'string' ? e : e(t, n);
 					return n.writer.createElement('$marker', { 'data-name': o });
 				};
 			}
-			function Cm(t, e) {
+			function _m(t, e) {
 				const n = {};
 				n.view = t.view + '-' + e;
 				n.model = (e, n) => {
@@ -14600,12 +14953,12 @@
 				};
 				return n;
 			}
-			class Am {
+			class vm {
 				constructor(t, e) {
 					this.model = t;
-					this.view = new Of(e);
-					this.mapper = new Jf();
-					this.downcastDispatcher = new Xf({ mapper: this.mapper, schema: t.schema });
+					this.view = new zg(e);
+					this.mapper = new Yg();
+					this.downcastDispatcher = new Jg({ mapper: this.mapper, schema: t.schema });
 					const n = this.model.document;
 					const o = n.selection;
 					const i = this.model.markers;
@@ -14637,16 +14990,16 @@
 						{ priority: 'low' },
 					);
 					this.listenTo(this.view.document, 'selectionChange', sm(this.model, this.mapper));
-					this.downcastDispatcher.on('insert:$text', yg(), { priority: 'lowest' });
-					this.downcastDispatcher.on('remove', xg(), { priority: 'low' });
-					this.downcastDispatcher.on('selection', Tg(), { priority: 'high' });
-					this.downcastDispatcher.on('selection', Sg(), { priority: 'low' });
-					this.downcastDispatcher.on('selection', Dg(), { priority: 'low' });
+					this.downcastDispatcher.on('insert:$text', yf(), { priority: 'lowest' });
+					this.downcastDispatcher.on('remove', xf(), { priority: 'low' });
+					this.downcastDispatcher.on('selection', If(), { priority: 'high' });
+					this.downcastDispatcher.on('selection', Df(), { priority: 'low' });
+					this.downcastDispatcher.on('selection', Tf(), { priority: 'low' });
 					this.view.document.roots.bindTo(this.model.document.roots).using(t => {
 						if (t.rootName == '$graveyard') {
 							return null;
 						}
-						const e = new Al(this.view.document, t.name);
+						const e = new vl(this.view.document, t.name);
 						e.rootName = t.rootName;
 						this.mapper.bindElements(t, e);
 						return e;
@@ -14657,7 +15010,7 @@
 					this.stopListening();
 				}
 			}
-			Hn(Am, Bn);
+			Vn(vm, Sn);
 			class ym {
 				constructor() {
 					this._commands = new Map();
@@ -14898,7 +15251,7 @@
 					}
 				}
 			}
-			class Sm {
+			class Dm {
 				constructor() {
 					this._sourceDefinitions = {};
 					this._attributeProperties = {};
@@ -14907,14 +15260,14 @@
 					this.on(
 						'checkAttribute',
 						(t, e) => {
-							e[0] = new Dm(e[0]);
+							e[0] = new Tm(e[0]);
 						},
 						{ priority: 'highest' },
 					);
 					this.on(
 						'checkChild',
 						(t, e) => {
-							e[0] = new Dm(e[0]);
+							e[0] = new Tm(e[0]);
 							e[1] = this.getDefinition(e[1]);
 						},
 						{ priority: 'highest' },
@@ -15004,13 +15357,13 @@
 					return n.allowAttributes.includes(e);
 				}
 				checkMerge(t, e = null) {
-					if (t instanceof qf) {
+					if (t instanceof Ug) {
 						const e = t.nodeBefore;
 						const n = t.nodeAfter;
-						if (!(e instanceof Lf)) {
+						if (!(e instanceof jg)) {
 							throw new u['a']('schema-check-merge-no-element-before', this);
 						}
-						if (!(n instanceof Lf)) {
+						if (!(n instanceof jg)) {
 							throw new u['a']('schema-check-merge-no-element-after', this);
 						}
 						return this.checkMerge(e, n);
@@ -15059,10 +15412,10 @@
 				}
 				getLimitElement(t) {
 					let e;
-					if (t instanceof qf) {
+					if (t instanceof Ug) {
 						e = t.parent;
 					} else {
-						const n = t instanceof Uf ? [t] : Array.from(t.getRanges());
+						const n = t instanceof qg ? [t] : Array.from(t.getRanges());
 						e = n.reduce((t, e) => {
 							const n = e.getCommonAncestor();
 							if (!t) {
@@ -15083,7 +15436,7 @@
 				checkAttributeInSelection(t, e) {
 					if (t.isCollapsed) {
 						const n = t.getFirstPosition();
-						const o = [...n.getAncestors(), new Mf('', t.getAttributes())];
+						const o = [...n.getAncestors(), new Lg('', t.getAttributes())];
 						return this.checkAttribute(o, e);
 					} else {
 						const n = t.getRanges();
@@ -15098,14 +15451,14 @@
 					return false;
 				}
 				*getValidRanges(t, e) {
-					t = Wm(t);
+					t = Gm(t);
 					for (const n of t) {
 						yield* this._getValidRangesForRange(n, e);
 					}
 				}
 				getNearestSelectionRange(t, e = 'both') {
 					if (this.checkChild(t, '$text')) {
-						return new Uf(t);
+						return new qg(t);
 					}
 					let n, o;
 					const i =
@@ -15114,19 +15467,19 @@
 							.reverse()
 							.find(t => this.isLimit(t)) || t.root;
 					if (e == 'both' || e == 'backward') {
-						n = new Kf({ boundaries: Uf._createIn(i), startPosition: t, direction: 'backward' });
+						n = new Vg({ boundaries: qg._createIn(i), startPosition: t, direction: 'backward' });
 					}
 					if (e == 'both' || e == 'forward') {
-						o = new Kf({ boundaries: Uf._createIn(i), startPosition: t });
+						o = new Vg({ boundaries: qg._createIn(i), startPosition: t });
 					}
-					for (const t of qm(n, o)) {
+					for (const t of Wm(n, o)) {
 						const e = t.walker == n ? 'elementEnd' : 'elementStart';
 						const o = t.value;
 						if (o.type == e && this.isObject(o.item)) {
-							return Uf._createOn(o.item);
+							return qg._createOn(o.item);
 						}
 						if (this.checkChild(o.nextPosition, '$text')) {
-							return new Uf(o.nextPosition);
+							return new qg(o.nextPosition);
 						}
 					}
 					return null;
@@ -15147,19 +15500,19 @@
 				removeDisallowedAttributes(t, e) {
 					for (const n of t) {
 						if (n.is('$text')) {
-							$m(this, n, e);
+							Km(this, n, e);
 						} else {
-							const t = Uf._createIn(n);
+							const t = qg._createIn(n);
 							const o = t.getPositions();
 							for (const t of o) {
 								const n = t.nodeBefore || t.parent;
-								$m(this, n, e);
+								Km(this, n, e);
 							}
 						}
 					}
 				}
 				createContext(t) {
-					return new Dm(t);
+					return new Tm(t);
 				}
 				_clearCache() {
 					this._compiledDefinitions = null;
@@ -15169,25 +15522,25 @@
 					const e = this._sourceDefinitions;
 					const n = Object.keys(e);
 					for (const o of n) {
-						t[o] = Tm(e[o], o);
+						t[o] = Im(e[o], o);
+					}
+					for (const e of n) {
+						Sm(t, e);
+					}
+					for (const e of n) {
+						Mm(t, e);
+					}
+					for (const e of n) {
+						Nm(t, e);
 					}
 					for (const e of n) {
 						Bm(t, e);
-					}
-					for (const e of n) {
-						Pm(t, e);
-					}
-					for (const e of n) {
-						Im(t, e);
-					}
-					for (const e of n) {
-						Rm(t, e);
 						zm(t, e);
 					}
 					for (const e of n) {
+						Pm(t, e);
+						Lm(t, e);
 						Om(t, e);
-						Fm(t, e);
-						Mm(t, e);
 					}
 					this._compiledDefinitions = t;
 				}
@@ -15209,25 +15562,25 @@
 					let o = t.start;
 					for (const i of t.getItems({ shallow: true })) {
 						if (i.is('element')) {
-							yield* this._getValidRangesForRange(Uf._createIn(i), e);
+							yield* this._getValidRangesForRange(qg._createIn(i), e);
 						}
 						if (!this.checkAttribute(i, e)) {
 							if (!n.isEqual(o)) {
-								yield new Uf(n, o);
+								yield new qg(n, o);
 							}
-							n = qf._createAfter(i);
+							n = Ug._createAfter(i);
 						}
-						o = qf._createAfter(i);
+						o = Ug._createAfter(i);
 					}
 					if (!n.isEqual(o)) {
-						yield new Uf(n, o);
+						yield new qg(n, o);
 					}
 				}
 			}
-			Hn(Sm, Bn);
-			class Dm {
+			Vn(Dm, Sn);
+			class Tm {
 				constructor(t) {
-					if (t instanceof Dm) {
+					if (t instanceof Tm) {
 						return t;
 					}
 					if (typeof t == 'string') {
@@ -15235,7 +15588,7 @@
 					} else if (!Array.isArray(t)) {
 						t = t.getAncestors({ includeSelf: true });
 					}
-					this._items = t.map(jm);
+					this._items = t.map(Um);
 				}
 				get length() {
 					return this._items.length;
@@ -15247,7 +15600,7 @@
 					return this._items[Symbol.iterator]();
 				}
 				push(t) {
-					const e = new Dm([t]);
+					const e = new Tm([t]);
 					e._items = [...this._items, ...e._items];
 					return e;
 				}
@@ -15264,7 +15617,7 @@
 					return Array.from(this.getNames()).join(' ').startsWith(t);
 				}
 			}
-			function Tm(t, e) {
+			function Im(t, e) {
 				const n = {
 					name: e,
 					allowIn: [],
@@ -15275,18 +15628,18 @@
 					allowChildren: [],
 					inheritTypesFrom: [],
 				};
-				Nm(t, n);
-				Vm(t, n, 'allowIn');
-				Vm(t, n, 'allowContentOf');
-				Vm(t, n, 'allowWhere');
-				Vm(t, n, 'allowAttributes');
-				Vm(t, n, 'allowAttributesOf');
-				Vm(t, n, 'allowChildren');
-				Vm(t, n, 'inheritTypesFrom');
-				Lm(t, n);
+				Rm(t, n);
+				jm(t, n, 'allowIn');
+				jm(t, n, 'allowContentOf');
+				jm(t, n, 'allowWhere');
+				jm(t, n, 'allowAttributes');
+				jm(t, n, 'allowAttributesOf');
+				jm(t, n, 'allowChildren');
+				jm(t, n, 'inheritTypesFrom');
+				Fm(t, n);
 				return n;
 			}
-			function Bm(t, e) {
+			function Sm(t, e) {
 				const n = t[e];
 				for (const o of n.allowChildren) {
 					const n = t[o];
@@ -15297,10 +15650,10 @@
 				}
 				n.allowChildren.length = 0;
 			}
-			function Pm(t, e) {
+			function Mm(t, e) {
 				for (const n of t[e].allowContentOf) {
 					if (t[n]) {
-						const o = Hm(t, n);
+						const o = Vm(t, n);
 						o.forEach(t => {
 							t.allowIn.push(e);
 						});
@@ -15308,7 +15661,7 @@
 				}
 				delete t[e].allowContentOf;
 			}
-			function Im(t, e) {
+			function Nm(t, e) {
 				for (const n of t[e].allowWhere) {
 					const o = t[n];
 					if (o) {
@@ -15318,7 +15671,7 @@
 				}
 				delete t[e].allowWhere;
 			}
-			function Rm(t, e) {
+			function Bm(t, e) {
 				for (const n of t[e].allowAttributesOf) {
 					const o = t[n];
 					if (o) {
@@ -15343,23 +15696,23 @@
 				}
 				delete n.inheritTypesFrom;
 			}
-			function Om(t, e) {
+			function Pm(t, e) {
 				const n = t[e];
 				const o = n.allowIn.filter(e => t[e]);
 				n.allowIn = Array.from(new Set(o));
 			}
-			function Fm(t, e) {
+			function Lm(t, e) {
 				const n = t[e];
 				for (const o of n.allowIn) {
 					const n = t[o];
 					n.allowChildren.push(e);
 				}
 			}
-			function Mm(t, e) {
+			function Om(t, e) {
 				const n = t[e];
 				n.allowAttributes = Array.from(new Set(n.allowAttributes));
 			}
-			function Nm(t, e) {
+			function Rm(t, e) {
 				for (const n of t) {
 					const t = Object.keys(n).filter(t => t.startsWith('is'));
 					for (const o of t) {
@@ -15367,7 +15720,7 @@
 					}
 				}
 			}
-			function Vm(t, e, n) {
+			function jm(t, e, n) {
 				for (const o of t) {
 					if (typeof o[n] == 'string') {
 						e[n].push(o[n]);
@@ -15376,7 +15729,7 @@
 					}
 				}
 			}
-			function Lm(t, e) {
+			function Fm(t, e) {
 				for (const n of t) {
 					const t = n.inheritAllFrom;
 					if (t) {
@@ -15387,14 +15740,14 @@
 					}
 				}
 			}
-			function Hm(t, e) {
+			function Vm(t, e) {
 				const n = t[e];
-				return Km(t).filter(t => t.allowIn.includes(n.name));
+				return Hm(t).filter(t => t.allowIn.includes(n.name));
 			}
-			function Km(t) {
+			function Hm(t) {
 				return Object.keys(t).map(e => t[e]);
 			}
-			function jm(t) {
+			function Um(t) {
 				if (typeof t == 'string' || t.is('documentFragment')) {
 					return {
 						name: typeof t == 'string' ? t : '$documentFragment',
@@ -15413,7 +15766,7 @@
 					};
 				}
 			}
-			function* qm(t, e) {
+			function* Wm(t, e) {
 				let n = false;
 				while (!n) {
 					n = true;
@@ -15433,19 +15786,19 @@
 					}
 				}
 			}
-			function* Wm(t) {
+			function* Gm(t) {
 				for (const e of t) {
 					yield* e.getMinimalFlatRanges();
 				}
 			}
-			function $m(t, e, n) {
+			function Km(t, e, n) {
 				for (const o of e.getAttributeKeys()) {
 					if (!t.checkAttribute(e, o)) {
 						n.removeAttribute(o, e);
 					}
 				}
 			}
-			class Gm {
+			class qm {
 				constructor(t = {}) {
 					this._splitParts = new Map();
 					this._cursorParents = new Map();
@@ -15460,7 +15813,7 @@
 				}
 				convert(t, e, n = ['$root']) {
 					this.fire('viewCleanup', t);
-					this._modelCursor = Jm(n, e);
+					this._modelCursor = $m(n, e);
 					this.conversionApi.writer = e;
 					this.conversionApi.consumable = xm.createFrom(t);
 					this.conversionApi.store = {};
@@ -15471,7 +15824,7 @@
 						for (const t of Array.from(this._modelCursor.parent.getChildren())) {
 							e.append(t, i);
 						}
-						i.markers = Um(i, e);
+						i.markers = Ym(i, e);
 					}
 					this._modelCursor = null;
 					this._splitParts.clear();
@@ -15489,17 +15842,17 @@
 					} else {
 						this.fire('documentFragment', n, this.conversionApi);
 					}
-					if (n.modelRange && !(n.modelRange instanceof Uf)) {
+					if (n.modelRange && !(n.modelRange instanceof qg)) {
 						throw new u['a']('view-conversion-dispatcher-incorrect-result', this);
 					}
 					return { modelRange: n.modelRange, modelCursor: n.modelCursor };
 				}
 				_convertChildren(t, e) {
-					let n = e.is('position') ? e : qf._createAt(e, 0);
-					const o = new Uf(n);
+					let n = e.is('position') ? e : Ug._createAt(e, 0);
+					const o = new qg(n);
 					for (const e of Array.from(t.getChildren())) {
 						const t = this._convertItem(e, n);
-						if (t.modelRange instanceof Uf) {
+						if (t.modelRange instanceof qg) {
 							o.end = t.modelRange.end;
 							n = t.modelCursor;
 						}
@@ -15590,11 +15943,11 @@
 					}
 				}
 			}
-			Hn(Gm, m);
-			function Um(t, e) {
+			Vn(qm, m);
+			function Ym(t, e) {
 				const n = new Set();
 				const o = new Map();
-				const i = Uf._createIn(t).getItems();
+				const i = qg._createIn(t).getItems();
 				for (const t of i) {
 					if (t.name == '$marker') {
 						n.add(t);
@@ -15604,7 +15957,7 @@
 					const n = t.getAttribute('data-name');
 					const i = e.createPositionBefore(t);
 					if (!o.has(n)) {
-						o.set(n, new Uf(i.clone()));
+						o.set(n, new qg(i.clone()));
 					} else {
 						o.get(n).end = i.clone();
 					}
@@ -15612,9 +15965,9 @@
 				}
 				return o;
 			}
-			function Jm(t, e) {
+			function $m(t, e) {
 				let n;
-				for (const o of new Dm(t)) {
+				for (const o of new Tm(t)) {
 					const t = {};
 					for (const e of o.getAttributeKeys()) {
 						t[e] = o.getAttribute(e);
@@ -15623,11 +15976,11 @@
 					if (n) {
 						e.append(i, n);
 					}
-					n = qf._createAt(i, 0);
+					n = Ug._createAt(i, 0);
 				}
 				return n;
 			}
-			class Ym {
+			class Qm {
 				getHtml(t) {
 					const e = document.implementation.createHTMLDocument('');
 					const n = e.createElement('div');
@@ -15635,11 +15988,11 @@
 					return n.innerHTML;
 				}
 			}
-			class Qm {
+			class Jm {
 				constructor(t) {
 					this._domParser = new DOMParser();
 					this._domConverter = new pu(t, { blockFillerMode: 'nbsp' });
-					this._htmlWriter = new Ym();
+					this._htmlWriter = new Qm();
 				}
 				toData(t) {
 					const e = this._domConverter.viewToDom(t, document);
@@ -15673,18 +16026,18 @@
 					return n;
 				}
 			}
-			class Xm {
+			class Zm {
 				constructor(t, e) {
 					this.model = t;
-					this.mapper = new Jf();
-					this.downcastDispatcher = new Xf({ mapper: this.mapper, schema: t.schema });
-					this.downcastDispatcher.on('insert:$text', yg(), { priority: 'lowest' });
-					this.upcastDispatcher = new Gm({ schema: t.schema });
-					this.viewDocument = new Ll(e);
+					this.mapper = new Yg();
+					this.downcastDispatcher = new Jg({ mapper: this.mapper, schema: t.schema });
+					this.downcastDispatcher.on('insert:$text', yf(), { priority: 'lowest' });
+					this.upcastDispatcher = new qm({ schema: t.schema });
+					this.viewDocument = new Fl(e);
 					this.stylesProcessor = e;
-					this.htmlProcessor = new Qm(this.viewDocument);
+					this.htmlProcessor = new Jm(this.viewDocument);
 					this.processor = this.htmlProcessor;
-					this._viewWriter = new Ad(this.viewDocument);
+					this._viewWriter = new vd(this.viewDocument);
 					this.upcastDispatcher.on('text', rm(), { priority: 'lowest' });
 					this.upcastDispatcher.on('element', im(), { priority: 'lowest' });
 					this.upcastDispatcher.on('documentFragment', im(), { priority: 'lowest' });
@@ -15724,12 +16077,12 @@
 					const n = this.viewDocument;
 					const o = this._viewWriter;
 					this.mapper.clearBindings();
-					const i = Uf._createIn(t);
-					const r = new vd(n);
+					const i = qg._createIn(t);
+					const r = new Ad(n);
 					this.mapper.bindElements(t, r);
 					this.downcastDispatcher.conversionApi.options = e;
 					this.downcastDispatcher.convertInsert(i, o);
-					const s = t.is('documentFragment') ? Array.from(t.markers) : Zm(t);
+					const s = t.is('documentFragment') ? Array.from(t.markers) : Xm(t);
 					for (const [t, e] of s) {
 						this.downcastDispatcher.convertMarkerAdd(t, e, o);
 					}
@@ -15806,14 +16159,14 @@
 					return true;
 				}
 			}
-			Hn(Xm, Bn);
-			function Zm(t) {
+			Vn(Zm, Sn);
+			function Xm(t) {
 				const e = [];
 				const n = t.root.document;
 				if (!n) {
 					return [];
 				}
-				const o = Uf._createIn(t);
+				const o = qg._createIn(t);
 				for (const t of n.model.markers) {
 					const n = t.getRange();
 					const i = n.isCollapsed;
@@ -15832,9 +16185,9 @@
 			class tp {
 				constructor(t, e) {
 					this._helpers = new Map();
-					this._downcast = _a(t);
+					this._downcast = Ca(t);
 					this._createConversionHelpers({ name: 'downcast', dispatchers: this._downcast, isDowncast: true });
-					this._upcast = _a(e);
+					this._upcast = Ca(e);
 					this._createConversionHelpers({ name: 'upcast', dispatchers: this._upcast, isDowncast: false });
 				}
 				addAlias(t, e) {
@@ -15881,7 +16234,7 @@
 					if (this._helpers.has(t)) {
 						throw new u['a']('conversion-group-exists', this);
 					}
-					const o = n ? new Ag(e) : new om(e);
+					const o = n ? new vf(e) : new om(e);
 					this._helpers.set(t, o);
 				}
 			}
@@ -15900,7 +16253,7 @@
 			function* np(t, e, n) {
 				yield { model: t, view: e };
 				if (n) {
-					for (const e of _a(n)) {
+					for (const e of Ca(n)) {
 						yield { model: t, view: e };
 					}
 				}
@@ -15948,7 +16301,7 @@
 			class rp {
 				constructor(t) {
 					this.markers = new Map();
-					this._children = new Vf();
+					this._children = new Rg();
 					if (t) {
 						this._insertChild(0, t);
 					}
@@ -16010,9 +16363,9 @@
 					const e = [];
 					for (const n of t) {
 						if (n.name) {
-							e.push(Lf.fromJSON(n));
+							e.push(jg.fromJSON(n));
 						} else {
-							e.push(Mf.fromJSON(n));
+							e.push(Lg.fromJSON(n));
 						}
 					}
 					return new rp(e);
@@ -16040,17 +16393,17 @@
 			}
 			function sp(t) {
 				if (typeof t == 'string') {
-					return [new Mf(t)];
+					return [new Lg(t)];
 				}
 				if (!ba(t)) {
 					t = [t];
 				}
 				return Array.from(t).map(t => {
 					if (typeof t == 'string') {
-						return new Mf(t);
+						return new Lg(t);
 					}
-					if (t instanceof Nf) {
-						return new Mf(t.data, t.getAttributes());
+					if (t instanceof Og) {
+						return new Lg(t.data, t.getAttributes());
 					}
 					return t;
 				});
@@ -16059,20 +16412,20 @@
 				e = up(e);
 				const n = e.reduce((t, e) => t + e.offsetSize, 0);
 				const o = t.parent;
-				fp(t);
+				gp(t);
 				const i = t.index;
 				o._insertChild(i, e);
 				hp(o, i + e.length);
 				hp(o, i);
-				return new Uf(t, t.getShiftedBy(n));
+				return new qg(t, t.getShiftedBy(n));
 			}
 			function cp(t) {
 				if (!t.isFlat) {
 					throw new u['a']('operation-utils-remove-range-not-flat', this);
 				}
 				const e = t.start.parent;
-				fp(t.start);
-				fp(t.end);
+				gp(t.start);
+				gp(t.end);
 				const n = e._removeChildren(t.start.index, t.end.index - t.start.index);
 				hp(e, t.start.index);
 				return n;
@@ -16086,8 +16439,8 @@
 				return ap(e, n);
 			}
 			function dp(t, e, n) {
-				fp(t.start);
-				fp(t.end);
+				gp(t.start);
+				gp(t.end);
 				for (const o of t.getItems({ shallow: true })) {
 					const t = o.is('$textProxy') ? o.textNode : o;
 					if (n !== null) {
@@ -16106,22 +16459,22 @@
 				}
 				for (let n = 0; n < t.length; n++) {
 					if (typeof t[n] == 'string') {
-						e.push(new Mf(t[n]));
-					} else if (t[n] instanceof Nf) {
-						e.push(new Mf(t[n].data, t[n].getAttributes()));
-					} else if (t[n] instanceof rp || t[n] instanceof Vf) {
+						e.push(new Lg(t[n]));
+					} else if (t[n] instanceof Og) {
+						e.push(new Lg(t[n].data, t[n].getAttributes()));
+					} else if (t[n] instanceof rp || t[n] instanceof Rg) {
 						for (const o of t[n]) {
 							e.push(o);
 						}
-					} else if (t[n] instanceof Ff) {
+					} else if (t[n] instanceof Pg) {
 						e.push(t[n]);
 					}
 				}
 				for (let t = 1; t < e.length; t++) {
 					const n = e[t];
 					const o = e[t - 1];
-					if (n instanceof Mf && o instanceof Mf && gp(n, o)) {
-						e.splice(t - 1, 2, new Mf(o.data + n.data, o.getAttributes()));
+					if (n instanceof Lg && o instanceof Lg && fp(n, o)) {
+						e.splice(t - 1, 2, new Lg(o.data + n.data, o.getAttributes()));
 						t--;
 					}
 				}
@@ -16130,25 +16483,25 @@
 			function hp(t, e) {
 				const n = t.getChild(e - 1);
 				const o = t.getChild(e);
-				if (n && o && n.is('$text') && o.is('$text') && gp(n, o)) {
-					const i = new Mf(n.data + o.data, n.getAttributes());
+				if (n && o && n.is('$text') && o.is('$text') && fp(n, o)) {
+					const i = new Lg(n.data + o.data, n.getAttributes());
 					t._removeChildren(e - 1, 2);
 					t._insertChild(e - 1, i);
 				}
 			}
-			function fp(t) {
+			function gp(t) {
 				const e = t.textNode;
 				const n = t.parent;
 				if (e) {
 					const o = t.offset - e.startOffset;
 					const i = e.index;
 					n._removeChildren(i, 1);
-					const r = new Mf(e.data.substr(0, o), e.getAttributes());
-					const s = new Mf(e.data.substr(o), e.getAttributes());
+					const r = new Lg(e.data.substr(0, o), e.getAttributes());
+					const s = new Lg(e.data.substr(o), e.getAttributes());
 					n._insertChild(i, [r, s]);
 				}
 			}
-			function gp(t, e) {
+			function fp(t, e) {
 				const n = t.getAttributes();
 				const o = e.getAttributes();
 				for (const t of n) {
@@ -16160,7 +16513,7 @@
 				return o.next().done;
 			}
 			function mp(t, e) {
-				return Ah(t, e);
+				return vh(t, e);
 			}
 			var pp = mp;
 			class bp extends ip {
@@ -16217,7 +16570,7 @@
 					return 'AttributeOperation';
 				}
 				static fromJSON(t, e) {
-					return new bp(Uf.fromJSON(t.range, e), t.key, t.oldValue, t.newValue, t.baseVersion);
+					return new bp(qg.fromJSON(t.range, e), t.key, t.oldValue, t.newValue, t.baseVersion);
 				}
 			}
 			class kp extends ip {
@@ -16240,7 +16593,7 @@
 					}
 				}
 				_execute() {
-					cp(Uf._createFromPositionAndShift(this.sourcePosition, this.howMany));
+					cp(qg._createFromPositionAndShift(this.sourcePosition, this.howMany));
 				}
 				static get className() {
 					return 'DetachOperation';
@@ -16288,7 +16641,7 @@
 					} else if (t === e && n < o && o < n + this.howMany) {
 						throw new u['a']('move-operation-range-into-itself', this);
 					} else if (this.sourcePosition.root == this.targetPosition.root) {
-						if (Ia(this.sourcePosition.getParentPath(), this.targetPosition.getParentPath()) == 'prefix') {
+						if (Na(this.sourcePosition.getParentPath(), this.targetPosition.getParentPath()) == 'prefix') {
 							const t = this.sourcePosition.path.length - 1;
 							if (this.targetPosition.path[t] >= n && this.targetPosition.path[t] < n + this.howMany) {
 								throw new u['a']('move-operation-node-into-itself', this);
@@ -16297,7 +16650,7 @@
 					}
 				}
 				_execute() {
-					lp(Uf._createFromPositionAndShift(this.sourcePosition, this.howMany), this.targetPosition);
+					lp(qg._createFromPositionAndShift(this.sourcePosition, this.howMany), this.targetPosition);
 				}
 				toJSON() {
 					const t = super.toJSON();
@@ -16309,17 +16662,17 @@
 					return 'MoveOperation';
 				}
 				static fromJSON(t, e) {
-					const n = qf.fromJSON(t.sourcePosition, e);
-					const o = qf.fromJSON(t.targetPosition, e);
+					const n = Ug.fromJSON(t.sourcePosition, e);
+					const o = Ug.fromJSON(t.targetPosition, e);
 					return new this(n, t.howMany, o, t.baseVersion);
 				}
 			}
-			class _p extends ip {
+			class Cp extends ip {
 				constructor(t, e, n) {
 					super(n);
 					this.position = t.clone();
 					this.position.stickiness = 'toNone';
-					this.nodes = new Vf(up(e));
+					this.nodes = new Rg(up(e));
 					this.shouldReceiveAttributes = false;
 				}
 				get type() {
@@ -16329,14 +16682,14 @@
 					return this.nodes.maxOffset;
 				}
 				clone() {
-					const t = new Vf([...this.nodes].map(t => t._clone(true)));
-					const e = new _p(this.position, t, this.baseVersion);
+					const t = new Rg([...this.nodes].map(t => t._clone(true)));
+					const e = new Cp(this.position, t, this.baseVersion);
 					e.shouldReceiveAttributes = this.shouldReceiveAttributes;
 					return e;
 				}
 				getReversed() {
 					const t = this.position.root.document.graveyard;
-					const e = new qf(t, [0]);
+					const e = new Ug(t, [0]);
 					return new wp(this.position, this.nodes.maxOffset, e, this.baseVersion + 1);
 				}
 				_validate() {
@@ -16347,7 +16700,7 @@
 				}
 				_execute() {
 					const t = this.nodes;
-					this.nodes = new Vf([...t].map(t => t._clone(true)));
+					this.nodes = new Rg([...t].map(t => t._clone(true)));
 					ap(this.position, t);
 				}
 				toJSON() {
@@ -16363,17 +16716,17 @@
 					const n = [];
 					for (const e of t.nodes) {
 						if (e.name) {
-							n.push(Lf.fromJSON(e));
+							n.push(jg.fromJSON(e));
 						} else {
-							n.push(Mf.fromJSON(e));
+							n.push(Lg.fromJSON(e));
 						}
 					}
-					const o = new _p(qf.fromJSON(t.position, e), n, t.baseVersion);
+					const o = new Cp(Ug.fromJSON(t.position, e), n, t.baseVersion);
 					o.shouldReceiveAttributes = t.shouldReceiveAttributes;
 					return o;
 				}
 			}
-			class vp extends ip {
+			class Ap extends ip {
 				constructor(t, e, n, o, i, r) {
 					super(r);
 					this.name = t;
@@ -16386,7 +16739,7 @@
 					return 'marker';
 				}
 				clone() {
-					return new vp(
+					return new Ap(
 						this.name,
 						this.oldRange,
 						this.newRange,
@@ -16396,7 +16749,7 @@
 					);
 				}
 				getReversed() {
-					return new vp(
+					return new Ap(
 						this.name,
 						this.newRange,
 						this.oldRange,
@@ -16424,17 +16777,17 @@
 					return 'MarkerOperation';
 				}
 				static fromJSON(t, e) {
-					return new vp(
+					return new Ap(
 						t.name,
-						t.oldRange ? Uf.fromJSON(t.oldRange, e) : null,
-						t.newRange ? Uf.fromJSON(t.newRange, e) : null,
+						t.oldRange ? qg.fromJSON(t.oldRange, e) : null,
+						t.newRange ? qg.fromJSON(t.newRange, e) : null,
 						e.model.markers,
 						t.affectsData,
 						t.baseVersion,
 					);
 				}
 			}
-			class Cp extends ip {
+			class _p extends ip {
 				constructor(t, e, n, o) {
 					super(o);
 					this.position = t;
@@ -16446,14 +16799,14 @@
 					return 'rename';
 				}
 				clone() {
-					return new Cp(this.position.clone(), this.oldName, this.newName, this.baseVersion);
+					return new _p(this.position.clone(), this.oldName, this.newName, this.baseVersion);
 				}
 				getReversed() {
-					return new Cp(this.position.clone(), this.newName, this.oldName, this.baseVersion + 1);
+					return new _p(this.position.clone(), this.newName, this.oldName, this.baseVersion + 1);
 				}
 				_validate() {
 					const t = this.position.nodeAfter;
-					if (!(t instanceof Lf)) {
+					if (!(t instanceof jg)) {
 						throw new u['a']('rename-operation-wrong-position', this);
 					} else if (t.name !== this.oldName) {
 						throw new u['a']('rename-operation-wrong-name', this);
@@ -16472,10 +16825,10 @@
 					return 'RenameOperation';
 				}
 				static fromJSON(t, e) {
-					return new Cp(qf.fromJSON(t.position, e), t.oldName, t.newName, t.baseVersion);
+					return new _p(Ug.fromJSON(t.position, e), t.oldName, t.newName, t.baseVersion);
 				}
 			}
-			class Ap extends ip {
+			class vp extends ip {
 				constructor(t, e, n, o, i) {
 					super(i);
 					this.root = t;
@@ -16493,10 +16846,10 @@
 					}
 				}
 				clone() {
-					return new Ap(this.root, this.key, this.oldValue, this.newValue, this.baseVersion);
+					return new vp(this.root, this.key, this.oldValue, this.newValue, this.baseVersion);
 				}
 				getReversed() {
-					return new Ap(this.root, this.key, this.newValue, this.oldValue, this.baseVersion + 1);
+					return new vp(this.root, this.key, this.newValue, this.oldValue, this.baseVersion + 1);
 				}
 				_validate() {
 					if (this.root != this.root.root || this.root.is('documentFragment')) {
@@ -16537,7 +16890,7 @@
 					if (!e.getRoot(t.root)) {
 						throw new u['a']('rootattribute-operation-fromjson-no-root', this, { rootName: t.root });
 					}
-					return new Ap(e.getRoot(t.root), t.key, t.oldValue, t.newValue, t.baseVersion);
+					return new vp(e.getRoot(t.root), t.key, t.oldValue, t.newValue, t.baseVersion);
 				}
 			}
 			class yp extends ip {
@@ -16554,11 +16907,11 @@
 					return 'merge';
 				}
 				get deletionPosition() {
-					return new qf(this.sourcePosition.root, this.sourcePosition.path.slice(0, -1));
+					return new Ug(this.sourcePosition.root, this.sourcePosition.path.slice(0, -1));
 				}
 				get movedRange() {
 					const t = this.sourcePosition.getShiftedBy(Number.POSITIVE_INFINITY);
-					return new Uf(this.sourcePosition, t);
+					return new qg(this.sourcePosition, t);
 				}
 				clone() {
 					return new this.constructor(
@@ -16572,7 +16925,7 @@
 				getReversed() {
 					const t = this.targetPosition._getTransformedByMergeOperation(this);
 					const e = this.sourcePosition.path.slice(0, -1);
-					const n = new qf(this.sourcePosition.root, e)._getTransformedByMergeOperation(this);
+					const n = new Ug(this.sourcePosition.root, e)._getTransformedByMergeOperation(this);
 					return new xp(t, this.howMany, n, this.graveyardPosition, this.baseVersion + 1);
 				}
 				_validate() {
@@ -16588,9 +16941,9 @@
 				}
 				_execute() {
 					const t = this.sourcePosition.parent;
-					const e = Uf._createIn(t);
+					const e = qg._createIn(t);
 					lp(e, this.targetPosition);
-					lp(Uf._createOn(t), this.graveyardPosition);
+					lp(qg._createOn(t), this.graveyardPosition);
 				}
 				toJSON() {
 					const t = super.toJSON();
@@ -16603,9 +16956,9 @@
 					return 'MergeOperation';
 				}
 				static fromJSON(t, e) {
-					const n = qf.fromJSON(t.sourcePosition, e);
-					const o = qf.fromJSON(t.targetPosition, e);
-					const i = qf.fromJSON(t.graveyardPosition, e);
+					const n = Ug.fromJSON(t.sourcePosition, e);
+					const o = Ug.fromJSON(t.targetPosition, e);
+					const i = Ug.fromJSON(t.graveyardPosition, e);
 					return new this(n, t.howMany, o, i, t.baseVersion);
 				}
 			}
@@ -16627,11 +16980,11 @@
 				get moveTargetPosition() {
 					const t = this.insertionPosition.path.slice();
 					t.push(0);
-					return new qf(this.insertionPosition.root, t);
+					return new Ug(this.insertionPosition.root, t);
 				}
 				get movedRange() {
 					const t = this.splitPosition.getShiftedBy(Number.POSITIVE_INFINITY);
-					return new Uf(this.splitPosition, t);
+					return new qg(this.splitPosition, t);
 				}
 				clone() {
 					return new this.constructor(
@@ -16644,7 +16997,7 @@
 				}
 				getReversed() {
 					const t = this.splitPosition.root.document.graveyard;
-					const e = new qf(t, [0]);
+					const e = new Ug(t, [0]);
 					return new yp(this.moveTargetPosition, this.howMany, this.splitPosition, e, this.baseVersion + 1);
 				}
 				_validate() {
@@ -16663,12 +17016,12 @@
 				_execute() {
 					const t = this.splitPosition.parent;
 					if (this.graveyardPosition) {
-						lp(Uf._createFromPositionAndShift(this.graveyardPosition, 1), this.insertionPosition);
+						lp(qg._createFromPositionAndShift(this.graveyardPosition, 1), this.insertionPosition);
 					} else {
 						const e = t._clone();
 						ap(this.insertionPosition, e);
 					}
-					const e = new Uf(qf._createAt(t, this.splitPosition.offset), qf._createAt(t, t.maxOffset));
+					const e = new qg(Ug._createAt(t, this.splitPosition.offset), Ug._createAt(t, t.maxOffset));
 					lp(e, this.moveTargetPosition);
 				}
 				toJSON() {
@@ -16686,16 +17039,16 @@
 				static getInsertionPosition(t) {
 					const e = t.path.slice(0, -1);
 					e[e.length - 1]++;
-					return new qf(t.root, e, 'toPrevious');
+					return new Ug(t.root, e, 'toPrevious');
 				}
 				static fromJSON(t, e) {
-					const n = qf.fromJSON(t.splitPosition, e);
-					const o = qf.fromJSON(t.insertionPosition, e);
-					const i = t.graveyardPosition ? qf.fromJSON(t.graveyardPosition, e) : null;
+					const n = Ug.fromJSON(t.splitPosition, e);
+					const o = Ug.fromJSON(t.insertionPosition, e);
+					const i = t.graveyardPosition ? Ug.fromJSON(t.graveyardPosition, e) : null;
 					return new this(n, t.howMany, o, i, t.baseVersion);
 				}
 			}
-			class Ep extends Lf {
+			class Ep extends jg {
 				constructor(t, e, n = 'main') {
 					super(e);
 					this._document = t;
@@ -16724,16 +17077,16 @@
 					return this.rootName;
 				}
 			}
-			class Sp {
+			class Dp {
 				constructor(t, e) {
 					this.model = t;
 					this.batch = e;
 				}
 				createText(t, e) {
-					return new Mf(t, e);
+					return new Lg(t, e);
 				}
 				createElement(t, e) {
-					return new Lf(t, e);
+					return new jg(t, e);
 				}
 				createDocumentFragment() {
 					return new rp();
@@ -16743,13 +17096,13 @@
 				}
 				insert(t, e, n = 0) {
 					this._assertWriterUsedCorrectly();
-					if (t instanceof Mf && t.data == '') {
+					if (t instanceof Lg && t.data == '') {
 						return;
 					}
-					const o = qf._createAt(e, n);
+					const o = Ug._createAt(e, n);
 					if (t.parent) {
-						if (Ip(t.root, o.root)) {
-							this.move(Uf._createOn(t), o);
+						if (Np(t.root, o.root)) {
+							this.move(qg._createOn(t), o);
 							return;
 						} else {
 							if (t.root.document) {
@@ -16760,16 +17113,16 @@
 						}
 					}
 					const i = o.root.document ? o.root.document.version : null;
-					const r = new _p(o, t, i);
-					if (t instanceof Mf) {
+					const r = new Cp(o, t, i);
+					if (t instanceof Lg) {
 						r.shouldReceiveAttributes = true;
 					}
 					this.batch.addOperation(r);
 					this.model.applyOperation(r);
 					if (t instanceof rp) {
 						for (const [e, n] of t.markers) {
-							const t = qf._createAt(n.root, 0);
-							const i = new Uf(n.start._getCombined(t, o), n.end._getCombined(t, o));
+							const t = Ug._createAt(n.root, 0);
+							const i = new qg(n.start._getCombined(t, o), n.end._getCombined(t, o));
 							const r = { range: i, usingOperation: true, affectsData: true };
 							if (this.model.markers.has(e)) {
 								this.updateMarker(e, r);
@@ -16780,14 +17133,14 @@
 					}
 				}
 				insertText(t, e, n, o) {
-					if (e instanceof rp || e instanceof Lf || e instanceof qf) {
+					if (e instanceof rp || e instanceof jg || e instanceof Ug) {
 						this.insert(this.createText(t), e, n);
 					} else {
 						this.insert(this.createText(t, e), n, o);
 					}
 				}
 				insertElement(t, e, n, o) {
-					if (e instanceof rp || e instanceof Lf || e instanceof qf) {
+					if (e instanceof rp || e instanceof jg || e instanceof Ug) {
 						this.insert(this.createElement(t), e, n);
 					} else {
 						this.insert(this.createElement(t, e), n, o);
@@ -16797,14 +17150,14 @@
 					this.insert(t, e, 'end');
 				}
 				appendText(t, e, n) {
-					if (e instanceof rp || e instanceof Lf) {
+					if (e instanceof rp || e instanceof jg) {
 						this.insert(this.createText(t), e, 'end');
 					} else {
 						this.insert(this.createText(t, e), n, 'end');
 					}
 				}
 				appendElement(t, e, n) {
-					if (e instanceof rp || e instanceof Lf) {
+					if (e instanceof rp || e instanceof jg) {
 						this.insert(this.createElement(t), e, 'end');
 					} else {
 						this.insert(this.createElement(t, e), n, 'end');
@@ -16812,29 +17165,29 @@
 				}
 				setAttribute(t, e, n) {
 					this._assertWriterUsedCorrectly();
-					if (n instanceof Uf) {
+					if (n instanceof qg) {
 						const o = n.getMinimalFlatRanges();
 						for (const n of o) {
-							Dp(this, t, e, n);
+							Tp(this, t, e, n);
 						}
 					} else {
-						Tp(this, t, e, n);
+						Ip(this, t, e, n);
 					}
 				}
 				setAttributes(t, e) {
-					for (const [n, o] of La(t)) {
+					for (const [n, o] of Fa(t)) {
 						this.setAttribute(n, o, e);
 					}
 				}
 				removeAttribute(t, e) {
 					this._assertWriterUsedCorrectly();
-					if (e instanceof Uf) {
+					if (e instanceof qg) {
 						const n = e.getMinimalFlatRanges();
 						for (const e of n) {
-							Dp(this, t, null, e);
+							Tp(this, t, null, e);
 						}
 					} else {
-						Tp(this, t, null, e);
+						Ip(this, t, null, e);
 					}
 				}
 				clearAttributes(t) {
@@ -16844,7 +17197,7 @@
 							this.removeAttribute(e, t);
 						}
 					};
-					if (!(t instanceof Uf)) {
+					if (!(t instanceof qg)) {
 						e(t);
 					} else {
 						for (const n of t.getItems()) {
@@ -16854,18 +17207,18 @@
 				}
 				move(t, e, n) {
 					this._assertWriterUsedCorrectly();
-					if (!(t instanceof Uf)) {
+					if (!(t instanceof qg)) {
 						throw new u['a']('writer-move-invalid-range', this);
 					}
 					if (!t.isFlat) {
 						throw new u['a']('writer-move-range-not-flat', this);
 					}
-					const o = qf._createAt(e, n);
+					const o = Ug._createAt(e, n);
 					if (o.isEqual(t.start)) {
 						return;
 					}
 					this._addOperationForAffectedMarkers('move', t);
-					if (!Ip(t.root, o.root)) {
+					if (!Np(t.root, o.root)) {
 						throw new u['a']('writer-move-different-document', this);
 					}
 					const i = t.root.document ? t.root.document.version : null;
@@ -16875,11 +17228,11 @@
 				}
 				remove(t) {
 					this._assertWriterUsedCorrectly();
-					const e = t instanceof Uf ? t : Uf._createOn(t);
+					const e = t instanceof qg ? t : qg._createOn(t);
 					const n = e.getMinimalFlatRanges().reverse();
 					for (const t of n) {
 						this._addOperationForAffectedMarkers('move', t);
-						Pp(t.start, t.end.offset - t.start.offset, this.batch, this.model);
+						Mp(t.start, t.end.offset - t.start.offset, this.batch, this.model);
 					}
 				}
 				merge(t) {
@@ -16887,10 +17240,10 @@
 					const e = t.nodeBefore;
 					const n = t.nodeAfter;
 					this._addOperationForAffectedMarkers('merge', t);
-					if (!(e instanceof Lf)) {
+					if (!(e instanceof jg)) {
 						throw new u['a']('writer-merge-no-element-before', this);
 					}
-					if (!(n instanceof Lf)) {
+					if (!(n instanceof jg)) {
 						throw new u['a']('writer-merge-no-element-after', this);
 					}
 					if (!t.root.document) {
@@ -16926,14 +17279,14 @@
 				_mergeDetached(t) {
 					const e = t.nodeBefore;
 					const n = t.nodeAfter;
-					this.move(Uf._createIn(n), qf._createAt(e, 'end'));
+					this.move(qg._createIn(n), Ug._createAt(e, 'end'));
 					this.remove(n);
 				}
 				_merge(t) {
-					const e = qf._createAt(t.nodeBefore, 'end');
-					const n = qf._createAt(t.nodeAfter, 0);
+					const e = Ug._createAt(t.nodeBefore, 'end');
+					const n = Ug._createAt(t.nodeAfter, 0);
 					const o = t.root.document.graveyard;
-					const i = new qf(o, [0]);
+					const i = new Ug(o, [0]);
 					const r = t.root.document.version;
 					const s = new yp(n, t.nodeAfter.maxOffset, e, i, r);
 					this.batch.addOperation(s);
@@ -16941,11 +17294,11 @@
 				}
 				rename(t, e) {
 					this._assertWriterUsedCorrectly();
-					if (!(t instanceof Lf)) {
+					if (!(t instanceof jg)) {
 						throw new u['a']('writer-rename-not-element-instance', this);
 					}
 					const n = t.root.document ? t.root.document.version : null;
-					const o = new Cp(qf._createBefore(t), t.name, e, n);
+					const o = new _p(Ug._createBefore(t), t.name, e, n);
 					this.batch.addOperation(o);
 					this.model.applyOperation(o);
 				}
@@ -16976,14 +17329,14 @@
 						t = this.createPositionAfter(t.parent);
 						n = t.parent;
 					} while (n !== e);
-					return { position: t, range: new Uf(qf._createAt(o, 'end'), qf._createAt(i, 0)) };
+					return { position: t, range: new qg(Ug._createAt(o, 'end'), Ug._createAt(i, 0)) };
 				}
 				wrap(t, e) {
 					this._assertWriterUsedCorrectly();
 					if (!t.isFlat) {
 						throw new u['a']('writer-wrap-range-not-flat', this);
 					}
-					const n = e instanceof Lf ? e : new Lf(e);
+					const n = e instanceof jg ? e : new jg(e);
 					if (n.childCount > 0) {
 						throw new u['a']('writer-wrap-element-not-empty', this);
 					}
@@ -16991,15 +17344,15 @@
 						throw new u['a']('writer-wrap-element-attached', this);
 					}
 					this.insert(n, t.start);
-					const o = new Uf(t.start.getShiftedBy(1), t.end.getShiftedBy(1));
-					this.move(o, qf._createAt(n, 0));
+					const o = new qg(t.start.getShiftedBy(1), t.end.getShiftedBy(1));
+					this.move(o, Ug._createAt(n, 0));
 				}
 				unwrap(t) {
 					this._assertWriterUsedCorrectly();
 					if (t.parent === null) {
 						throw new u['a']('writer-unwrap-element-no-parent', this);
 					}
-					this.move(Uf._createIn(t), this.createPositionAfter(t));
+					this.move(qg._createIn(t), this.createPositionAfter(t));
 					this.remove(t);
 				}
 				addMarker(t, e) {
@@ -17019,7 +17372,7 @@
 					if (!n) {
 						return this.model.markers._set(t, o, n, i);
 					}
-					Bp(this, t, null, o, i);
+					Sp(this, t, null, o, i);
 					return this.model.markers.get(t);
 				}
 				updateMarker(t, e) {
@@ -17043,15 +17396,15 @@
 					const c = e.range ? e.range : a;
 					if (i && e.usingOperation !== o.managedUsingOperations) {
 						if (e.usingOperation) {
-							Bp(this, n, null, c, s);
+							Sp(this, n, null, c, s);
 						} else {
-							Bp(this, n, a, null, s);
+							Sp(this, n, a, null, s);
 							this.model.markers._set(n, c, undefined, s);
 						}
 						return;
 					}
 					if (o.managedUsingOperations) {
-						Bp(this, n, a, c, s);
+						Sp(this, n, a, c, s);
 					} else {
 						this.model.markers._set(n, c, undefined, s);
 					}
@@ -17068,7 +17421,7 @@
 						return;
 					}
 					const o = n.getRange();
-					Bp(this, e, o, null, n.affectsData);
+					Sp(this, e, o, null, n.affectsData);
 				}
 				setSelection(t, e, n) {
 					this._assertWriterUsedCorrectly();
@@ -17083,7 +17436,7 @@
 					if (typeof t === 'string') {
 						this._setSelectionAttribute(t, e);
 					} else {
-						for (const [e, n] of La(t)) {
+						for (const [e, n] of Fa(t)) {
 							this._setSelectionAttribute(e, n);
 						}
 					}
@@ -17107,7 +17460,7 @@
 				_setSelectionAttribute(t, e) {
 					const n = this.model.document.selection;
 					if (n.isCollapsed && n.anchor.parent.isEmpty) {
-						const o = gg._getStoreAttributeKey(t);
+						const o = ff._getStoreAttributeKey(t);
 						this.setAttribute(o, e, n.anchor.parent);
 					}
 					n._setAttribute(t, e);
@@ -17115,7 +17468,7 @@
 				_removeSelectionAttribute(t) {
 					const e = this.model.document.selection;
 					if (e.isCollapsed && e.anchor.parent.isEmpty) {
-						const n = gg._getStoreAttributeKey(t);
+						const n = ff._getStoreAttributeKey(t);
 						this.removeAttribute(n, e.anchor.parent);
 					}
 					e._removeAttribute(t);
@@ -17153,7 +17506,7 @@
 					}
 				}
 			}
-			function Dp(t, e, n, o) {
+			function Tp(t, e, n, o) {
 				const i = t.model;
 				const r = i.document;
 				let s = o.start;
@@ -17171,18 +17524,18 @@
 					a = t.nextPosition;
 					c = l;
 				}
-				if (a instanceof qf && a != s && c != n) {
+				if (a instanceof Ug && a != s && c != n) {
 					d();
 				}
 				function d() {
-					const o = new Uf(s, a);
+					const o = new qg(s, a);
 					const l = o.root.document ? r.version : null;
 					const d = new bp(o, e, c, n, l);
 					t.batch.addOperation(d);
 					i.applyOperation(d);
 				}
 			}
-			function Tp(t, e, n, o) {
+			function Ip(t, e, n, o) {
 				const i = t.model;
 				const r = i.document;
 				const s = o.getAttribute(e);
@@ -17191,9 +17544,9 @@
 					const l = o.root === o;
 					if (l) {
 						const t = o.document ? r.version : null;
-						c = new Ap(o, e, s, n, t);
+						c = new vp(o, e, s, n, t);
 					} else {
-						a = new Uf(qf._createBefore(o), t.createPositionAfter(o));
+						a = new qg(Ug._createBefore(o), t.createPositionAfter(o));
 						const i = a.root.document ? r.version : null;
 						c = new bp(a, e, s, n, i);
 					}
@@ -17201,18 +17554,18 @@
 					i.applyOperation(c);
 				}
 			}
-			function Bp(t, e, n, o, i) {
+			function Sp(t, e, n, o, i) {
 				const r = t.model;
 				const s = r.document;
-				const a = new vp(e, n, o, r.markers, i, s.version);
+				const a = new Ap(e, n, o, r.markers, i, s.version);
 				t.batch.addOperation(a);
 				r.applyOperation(a);
 			}
-			function Pp(t, e, n, o) {
+			function Mp(t, e, n, o) {
 				let i;
 				if (t.root.document) {
 					const n = o.document;
-					const r = new qf(n.graveyard, [0]);
+					const r = new Ug(n.graveyard, [0]);
 					i = new wp(t, e, r, n.version);
 				} else {
 					i = new kp(t, e);
@@ -17220,7 +17573,7 @@
 				n.addOperation(i);
 				o.applyOperation(i);
 			}
-			function Ip(t, e) {
+			function Np(t, e) {
 				if (t === e) {
 					return true;
 				}
@@ -17229,7 +17582,7 @@
 				}
 				return false;
 			}
-			class Rp {
+			class Bp {
 				constructor(t) {
 					this._markerCollection = t;
 					this._changesInElement = new Map();
@@ -17248,7 +17601,7 @@
 					}
 					this._markRemove(t.parent, t.startOffset, t.offsetSize);
 					this._markInsert(t.parent, t.startOffset, t.offsetSize);
-					const e = Uf._createOn(t);
+					const e = qg._createOn(t);
 					for (const t of this._markerCollection.getMarkersIntersectingRange(e)) {
 						const e = t.getRange();
 						this.bufferMarkerChange(t.name, e, e, t.affectsData);
@@ -17300,7 +17653,7 @@
 							}
 							this._markRemove(t.position.parent, t.position.offset, 1);
 							this._markInsert(t.position.parent, t.position.offset, 1);
-							const e = Uf._createFromPositionAndShift(t.position, 1);
+							const e = qg._createFromPositionAndShift(t.position, 1);
 							for (const t of this._markerCollection.getMarkersIntersectingRange(e)) {
 								const e = t.getRange();
 								this.bufferMarkerChange(t.name, e, e, t.affectsData);
@@ -17401,7 +17754,7 @@
 						});
 						const o = this._elementSnapshots.get(t);
 						const i = zp(t.getChildren());
-						const r = Op(o.length, n);
+						const r = Pp(o.length, n);
 						let s = 0;
 						let a = 0;
 						for (const n of r) {
@@ -17416,10 +17769,10 @@
 								const r = o[a].attributes;
 								let c;
 								if (i[s].name == '$text') {
-									c = new Uf(qf._createAt(t, s), qf._createAt(t, s + 1));
+									c = new qg(Ug._createAt(t, s), Ug._createAt(t, s + 1));
 								} else {
 									const e = t.offsetToIndex(s);
-									c = new Uf(qf._createAt(t, s), qf._createAt(t.getChild(e), 0));
+									c = new qg(Ug._createAt(t, s), Ug._createAt(t.getChild(e), 0));
 								}
 								e.push(...this._getAttributesDiff(c, r, n));
 								s++;
@@ -17485,7 +17838,7 @@
 					}
 					this._changeCount = 0;
 					this._cachedChangesWithGraveyard = e.slice();
-					this._cachedChanges = e.filter(Fp);
+					this._cachedChanges = e.filter(Lp);
 					if (t.includeChangesInGraveyard) {
 						return this._cachedChangesWithGraveyard;
 					} else {
@@ -17689,7 +18042,7 @@
 				_getInsertDiff(t, e, n) {
 					return {
 						type: 'insert',
-						position: qf._createAt(t, e),
+						position: Ug._createAt(t, e),
 						name: n,
 						length: 1,
 						changeCount: this._changeCount++,
@@ -17698,7 +18051,7 @@
 				_getRemoveDiff(t, e, n) {
 					return {
 						type: 'remove',
-						position: qf._createAt(t, e),
+						position: Ug._createAt(t, e),
 						name: n,
 						length: 1,
 						changeCount: this._changeCount++,
@@ -17754,7 +18107,7 @@
 					return this._isInInsertedElement(e);
 				}
 				_removeAllNestedChanges(t, e, n) {
-					const o = new Uf(qf._createAt(t, e), qf._createAt(t, e + n));
+					const o = new qg(Ug._createAt(t, e), Ug._createAt(t, e + n));
 					for (const t of o.getItems({ shallow: true })) {
 						if (t.is('element')) {
 							this._elementSnapshots.delete(t);
@@ -17777,7 +18130,7 @@
 				}
 				return e;
 			}
-			function Op(t, e) {
+			function Pp(t, e) {
 				const n = [];
 				let o = 0;
 				let i = 0;
@@ -17812,12 +18165,12 @@
 				}
 				return n;
 			}
-			function Fp(t) {
+			function Lp(t) {
 				const e = t.position && t.position.root.rootName == '$graveyard';
 				const n = t.range && t.range.root.rootName == '$graveyard';
 				return !e && !n;
 			}
-			class Mp {
+			class Op {
 				constructor() {
 					this._operations = [];
 					this._undoPairs = new Map();
@@ -17859,37 +18212,37 @@
 					return this._undoPairs.get(t);
 				}
 			}
-			function Np(t) {
+			function Rp(t) {
 				return (
 					!!t &&
 					t.length == 1 &&
 					/[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]/.test(t)
 				);
 			}
-			function Vp(t) {
+			function jp(t) {
 				return !!t && t.length == 1 && /[\ud800-\udbff]/.test(t);
 			}
-			function Lp(t) {
+			function Fp(t) {
 				return !!t && t.length == 1 && /[\udc00-\udfff]/.test(t);
 			}
+			function Vp(t, e) {
+				return jp(t.charAt(e - 1)) && Fp(t.charAt(e));
+			}
 			function Hp(t, e) {
-				return Vp(t.charAt(e - 1)) && Lp(t.charAt(e));
+				return Rp(t.charAt(e));
 			}
-			function Kp(t, e) {
-				return Np(t.charAt(e));
-			}
-			const jp = '$graveyard';
-			class qp {
+			const Up = '$graveyard';
+			class Wp {
 				constructor(t) {
 					this.model = t;
 					this.version = 0;
-					this.history = new Mp(this);
-					this.selection = new gg(this);
+					this.history = new Op(this);
+					this.selection = new ff(this);
 					this.roots = new ka({ idProperty: 'rootName' });
-					this.differ = new Rp(t.markers);
+					this.differ = new Bp(t.markers);
 					this._postFixers = new Set();
 					this._hasSelectionChangedFromTheLastChangeBlock = false;
-					this.createRoot('$root', jp);
+					this.createRoot('$root', Up);
 					this.listenTo(
 						t,
 						'applyOperation',
@@ -17937,7 +18290,7 @@
 					});
 				}
 				get graveyard() {
-					return this.getRoot(jp);
+					return this.getRoot(Up);
 				}
 				createRoot(t = '$root', e = 'main') {
 					if (this.roots.get(e)) {
@@ -17955,13 +18308,13 @@
 					return this.roots.get(t);
 				}
 				getRootNames() {
-					return Array.from(this.roots, t => t.rootName).filter(t => t != jp);
+					return Array.from(this.roots, t => t.rootName).filter(t => t != Up);
 				}
 				registerPostFixer(t) {
 					this._postFixers.add(t);
 				}
 				toJSON() {
-					const t = Oa(this);
+					const t = Pa(this);
 					t.selection = '[engine.model.DocumentSelection]';
 					t.model = '[engine.model.Model]';
 					return t;
@@ -18000,7 +18353,7 @@
 					return i || e.createRange(o);
 				}
 				_validateSelectionRange(t) {
-					return Wp(t.start) && Wp(t.end);
+					return Gp(t.start) && Gp(t.end);
 				}
 				_callPostFixers(t) {
 					let e = false;
@@ -18015,17 +18368,17 @@
 					} while (e);
 				}
 			}
-			Hn(qp, m);
-			function Wp(t) {
+			Vn(Wp, m);
+			function Gp(t) {
 				const e = t.textNode;
 				if (e) {
 					const n = e.data;
 					const o = t.offset - e.startOffset;
-					return !Hp(n, o) && !Kp(n, o);
+					return !Vp(n, o) && !Hp(n, o);
 				}
 				return true;
 			}
-			class $p {
+			class Kp {
 				constructor() {
 					this._markers = new Map();
 				}
@@ -18039,7 +18392,7 @@
 					return this._markers.get(t) || null;
 				}
 				_set(t, e, n = false, o = false) {
-					const i = t instanceof Gp ? t.name : t;
+					const i = t instanceof qp ? t.name : t;
 					if (i.includes(',')) {
 						throw new u['a']('markercollection-incorrect-marker-name', this);
 					}
@@ -18048,7 +18401,7 @@
 						const t = r.getRange();
 						let s = false;
 						if (!t.isEqual(e)) {
-							r._attachLiveRange(lg.fromRange(e));
+							r._attachLiveRange(lf.fromRange(e));
 							s = true;
 						}
 						if (n != r.managedUsingOperations) {
@@ -18064,14 +18417,14 @@
 						}
 						return r;
 					}
-					const s = lg.fromRange(e);
-					const a = new Gp(i, s, n, o);
+					const s = lf.fromRange(e);
+					const a = new qp(i, s, n, o);
 					this._markers.set(i, a);
 					this.fire('update:' + i, a, null, e);
 					return a;
 				}
 				_remove(t) {
-					const e = t instanceof Gp ? t.name : t;
+					const e = t instanceof qp ? t.name : t;
 					const n = this._markers.get(e);
 					if (n) {
 						this._markers.delete(e);
@@ -18082,7 +18435,7 @@
 					return false;
 				}
 				_refresh(t) {
-					const e = t instanceof Gp ? t.name : t;
+					const e = t instanceof qp ? t.name : t;
 					const n = this._markers.get(e);
 					if (!n) {
 						throw new u['a']('markercollection-refresh-marker-not-exists', this);
@@ -18123,8 +18476,8 @@
 					t._detachLiveRange();
 				}
 			}
-			Hn($p, m);
-			class Gp {
+			Vn(Kp, m);
+			class qp {
 				constructor(t, e, n, o) {
 					this.name = t;
 					this._liveRange = this._attachLiveRange(e);
@@ -18180,45 +18533,45 @@
 					this._liveRange = null;
 				}
 			}
-			Hn(Gp, m);
-			class Up extends ip {
+			Vn(qp, m);
+			class Yp extends ip {
 				get type() {
 					return 'noop';
 				}
 				clone() {
-					return new Up(this.baseVersion);
+					return new Yp(this.baseVersion);
 				}
 				getReversed() {
-					return new Up(this.baseVersion + 1);
+					return new Yp(this.baseVersion + 1);
 				}
 				_execute() {}
 				static get className() {
 					return 'NoOperation';
 				}
 			}
-			const Jp = {};
-			Jp[bp.className] = bp;
-			Jp[_p.className] = _p;
-			Jp[vp.className] = vp;
-			Jp[wp.className] = wp;
-			Jp[Up.className] = Up;
-			Jp[ip.className] = ip;
-			Jp[Cp.className] = Cp;
-			Jp[Ap.className] = Ap;
-			Jp[xp.className] = xp;
-			Jp[yp.className] = yp;
-			class Yp {
+			const $p = {};
+			$p[bp.className] = bp;
+			$p[Cp.className] = Cp;
+			$p[Ap.className] = Ap;
+			$p[wp.className] = wp;
+			$p[Yp.className] = Yp;
+			$p[ip.className] = ip;
+			$p[_p.className] = _p;
+			$p[vp.className] = vp;
+			$p[xp.className] = xp;
+			$p[yp.className] = yp;
+			class Qp {
 				static fromJSON(t, e) {
-					return Jp[t.__className].fromJSON(t, e);
+					return $p[t.__className].fromJSON(t, e);
 				}
 			}
-			class Qp extends qf {
+			class Jp extends Ug {
 				constructor(t, e, n = 'toNone') {
 					super(t, e, n);
 					if (!this.root.is('rootElement')) {
 						throw new u['a']('model-liveposition-root-not-rootelement', t);
 					}
-					Xp.call(this);
+					Zp.call(this);
 				}
 				detach() {
 					this.stopListening();
@@ -18229,13 +18582,13 @@
 					);
 				}
 				toPosition() {
-					return new qf(this.root, this.path.slice(), this.stickiness);
+					return new Ug(this.root, this.path.slice(), this.stickiness);
 				}
 				static fromPosition(t, e) {
 					return new this(t.root, t.path.slice(), e ? e : t.stickiness);
 				}
 			}
-			function Xp() {
+			function Zp() {
 				this.listenTo(
 					this.root.document.model,
 					'applyOperation',
@@ -18244,12 +18597,12 @@
 						if (!n.isDocumentOperation) {
 							return;
 						}
-						Zp.call(this, n);
+						Xp.call(this, n);
 					},
 					{ priority: 'low' },
 				);
 			}
-			function Zp(t) {
+			function Xp(t) {
 				const e = this.getTransformedByOperation(t);
 				if (!this.isEqual(e)) {
 					const t = this.toPosition();
@@ -18258,13 +18611,13 @@
 					this.fire('change', t);
 				}
 			}
-			Hn(Qp, m);
+			Vn(Jp, m);
 			function tb(t, e, n, o) {
 				return t.change(i => {
 					let r;
 					if (!n) {
 						r = t.document.selection;
-					} else if (n instanceof og || n instanceof gg) {
+					} else if (n instanceof nf || n instanceof ff) {
 						r = n;
 					} else {
 						r = i.createSelection(n, o);
@@ -18282,7 +18635,7 @@
 					s.handleNodes(a);
 					const c = s.getSelectionRange();
 					if (c) {
-						if (r instanceof gg) {
+						if (r instanceof ff) {
 							i.setSelection(c);
 						} else {
 							r.setTo(c);
@@ -18336,7 +18689,7 @@
 				}
 				getSelectionRange() {
 					if (this.nodeToSelect) {
-						return Uf._createOn(this.nodeToSelect);
+						return qg._createOn(this.nodeToSelect);
 					}
 					return this.model.schema.getNearestSelectionRange(this.position);
 				}
@@ -18344,7 +18697,7 @@
 					if (!this._affectedStart) {
 						return null;
 					}
-					return new Uf(this._affectedStart, this._affectedEnd);
+					return new qg(this._affectedStart, this._affectedEnd);
 				}
 				destroy() {
 					if (this._affectedStart) {
@@ -18377,7 +18730,7 @@
 					if (this._documentFragment.isEmpty) {
 						return;
 					}
-					const t = Qp.fromPosition(this.position, 'toNext');
+					const t = Jp.fromPosition(this.position, 'toNext');
 					this._setAffectedBoundaries(this.position);
 					if (this._documentFragment.getChild(0) == this._firstNode) {
 						this.writer.insert(this._firstNode, this.position);
@@ -18420,29 +18773,29 @@
 				}
 				_setAffectedBoundaries(t) {
 					if (!this._affectedStart) {
-						this._affectedStart = Qp.fromPosition(t, 'toPrevious');
+						this._affectedStart = Jp.fromPosition(t, 'toPrevious');
 					}
 					if (!this._affectedEnd || this._affectedEnd.isBefore(t)) {
 						if (this._affectedEnd) {
 							this._affectedEnd.detach();
 						}
-						this._affectedEnd = Qp.fromPosition(t, 'toNext');
+						this._affectedEnd = Jp.fromPosition(t, 'toNext');
 					}
 				}
 				_mergeOnLeft() {
 					const t = this._firstNode;
-					if (!(t instanceof Lf)) {
+					if (!(t instanceof jg)) {
 						return;
 					}
 					if (!this._canMergeLeft(t)) {
 						return;
 					}
-					const e = Qp._createBefore(t);
+					const e = Jp._createBefore(t);
 					e.stickiness = 'toNext';
-					const n = Qp.fromPosition(this.position, 'toNext');
+					const n = Jp.fromPosition(this.position, 'toNext');
 					if (this._affectedStart.isEqual(e)) {
 						this._affectedStart.detach();
-						this._affectedStart = Qp._createAt(e.nodeBefore, 'end', 'toPrevious');
+						this._affectedStart = Jp._createAt(e.nodeBefore, 'end', 'toPrevious');
 					}
 					if (this._firstNode === this._lastNode) {
 						this._firstNode = e.nodeBefore;
@@ -18451,7 +18804,7 @@
 					this.writer.merge(e);
 					if (e.isEqual(this._affectedEnd) && this._firstNode === this._lastNode) {
 						this._affectedEnd.detach();
-						this._affectedEnd = Qp._createAt(e.nodeBefore, 'end', 'toNext');
+						this._affectedEnd = Jp._createAt(e.nodeBefore, 'end', 'toNext');
 					}
 					this.position = n.toPosition();
 					n.detach();
@@ -18460,22 +18813,22 @@
 				}
 				_mergeOnRight() {
 					const t = this._lastNode;
-					if (!(t instanceof Lf)) {
+					if (!(t instanceof jg)) {
 						return;
 					}
 					if (!this._canMergeRight(t)) {
 						return;
 					}
-					const e = Qp._createAfter(t);
+					const e = Jp._createAfter(t);
 					e.stickiness = 'toNext';
 					if (!this.position.isEqual(e)) {
 						throw new u['a']('insertcontent-invalid-insertion-position', this);
 					}
-					this.position = qf._createAt(e.nodeBefore, 'end');
-					const n = Qp.fromPosition(this.position, 'toPrevious');
+					this.position = Ug._createAt(e.nodeBefore, 'end');
+					const n = Jp.fromPosition(this.position, 'toPrevious');
 					if (this._affectedEnd.isEqual(e)) {
 						this._affectedEnd.detach();
-						this._affectedEnd = Qp._createAt(e.nodeBefore, 'end', 'toNext');
+						this._affectedEnd = Jp._createAt(e.nodeBefore, 'end', 'toNext');
 					}
 					if (this._firstNode === this._lastNode) {
 						this._firstNode = e.nodeBefore;
@@ -18484,7 +18837,7 @@
 					this.writer.merge(e);
 					if (e.getShiftedBy(-1).isEqual(this._affectedStart) && this._firstNode === this._lastNode) {
 						this._affectedStart.detach();
-						this._affectedStart = Qp._createAt(e.nodeBefore, 0, 'toPrevious');
+						this._affectedStart = Jp._createAt(e.nodeBefore, 0, 'toPrevious');
 					}
 					this.position = n.toPosition();
 					n.detach();
@@ -18493,11 +18846,11 @@
 				}
 				_canMergeLeft(t) {
 					const e = t.previousSibling;
-					return e instanceof Lf && this.canMergeWith.has(e) && this.model.schema.checkMerge(e, t);
+					return e instanceof jg && this.canMergeWith.has(e) && this.model.schema.checkMerge(e, t);
 				}
 				_canMergeRight(t) {
 					const e = t.nextSibling;
-					return e instanceof Lf && this.canMergeWith.has(e) && this.model.schema.checkMerge(t, e);
+					return e instanceof jg && this.canMergeWith.has(e) && this.model.schema.checkMerge(t, e);
 				}
 				_tryAutoparagraphing(t) {
 					const e = this.writer.createElement('paragraph');
@@ -18572,7 +18925,7 @@
 				const i = t.schema;
 				t.change(t => {
 					if (!n.doNotResetEntireContent && mb(i, e)) {
-						gb(t, e, i);
+						fb(t, e, i);
 						return;
 					}
 					const [r, s] = ob(o);
@@ -18585,7 +18938,7 @@
 					}
 					pb(t, e, r);
 					if (!n.doNotAutoparagraph && ub(i, r)) {
-						fb(t, r, e);
+						gb(t, r, e);
 					}
 					r.detach();
 					s.detach();
@@ -18607,7 +18960,7 @@
 						}
 					}
 				}
-				return [Qp.fromPosition(n, 'toPrevious'), Qp.fromPosition(o, 'toNext')];
+				return [Jp.fromPosition(n, 'toPrevious'), Jp.fromPosition(o, 'toNext')];
 			}
 			function ib(t) {
 				const e = t.parent;
@@ -18718,7 +19071,7 @@
 				return !n && o;
 			}
 			function hb(t, e, n) {
-				const o = new Uf(t, e);
+				const o = new qg(t, e);
 				for (const t of o.getWalker()) {
 					if (n.isLimit(t.item)) {
 						return false;
@@ -18726,15 +19079,15 @@
 				}
 				return true;
 			}
-			function fb(t, e, n) {
+			function gb(t, e, n) {
 				const o = t.createElement('paragraph');
 				t.insert(o, e);
 				pb(t, n, t.createPositionAt(o, 0));
 			}
-			function gb(t, e) {
+			function fb(t, e) {
 				const n = t.model.schema.getLimitElement(e);
 				t.remove(t.createRangeIn(n));
-				fb(t, t.createPositionAt(n, 0), e);
+				gb(t, t.createPositionAt(n, 0), e);
 			}
 			function mb(t, e) {
 				const n = t.getLimitElement(e);
@@ -18748,7 +19101,7 @@
 				return t.checkChild(n, 'paragraph');
 			}
 			function pb(t, e, n) {
-				if (e instanceof gg) {
+				if (e instanceof ff) {
 					t.setSelection(n);
 				} else {
 					e.setTo(n);
@@ -18760,8 +19113,8 @@
 				const i = n.direction != 'backward';
 				const r = n.unit ? n.unit : 'character';
 				const s = e.focus;
-				const a = new Kf({
-					boundaries: Cb(s, i),
+				const a = new Vg({
+					boundaries: _b(s, i),
 					singleCharacters: true,
 					direction: i ? 'forward' : 'backward',
 				});
@@ -18773,7 +19126,7 @@
 					}
 					const n = wb(c, l.value);
 					if (n) {
-						if (e instanceof gg) {
+						if (e instanceof ff) {
 							t.change(t => {
 								t.setSelectionFocus(n);
 							});
@@ -18789,13 +19142,13 @@
 				const { type: s, item: a, nextPosition: c } = e;
 				if (s == 'text') {
 					if (t.unit === 'word') {
-						return vb(o, n);
+						return Ab(o, n);
 					}
-					return _b(o, i, n);
+					return Cb(o, i, n);
 				}
 				if (s == (n ? 'elementStart' : 'elementEnd')) {
 					if (r.isSelectable(a)) {
-						return qf._createAt(a, n ? 'after' : 'before');
+						return Ug._createAt(a, n ? 'after' : 'before');
 					}
 					if (r.checkChild(c, '$text')) {
 						return c;
@@ -18810,23 +19163,23 @@
 					}
 				}
 			}
-			function _b(t, e) {
+			function Cb(t, e) {
 				const n = t.position.textNode;
 				if (n) {
 					const o = n.data;
 					let i = t.position.offset - n.startOffset;
-					while (Hp(o, i) || (e == 'character' && Kp(o, i))) {
+					while (Vp(o, i) || (e == 'character' && Hp(o, i))) {
 						t.next();
 						i = t.position.offset - n.startOffset;
 					}
 				}
 				return t.position;
 			}
-			function vb(t, e) {
+			function Ab(t, e) {
 				let n = t.position.textNode;
 				if (n) {
 					let o = t.position.offset - n.startOffset;
-					while (!Ab(n.data, o, e) && !yb(n, o, e)) {
+					while (!vb(n.data, o, e) && !yb(n, o, e)) {
 						t.next();
 						const i = e ? t.position.nodeAfter : t.position.nodeBefore;
 						if (i && i.is('$text')) {
@@ -18841,16 +19194,16 @@
 				}
 				return t.position;
 			}
-			function Cb(t, e) {
+			function _b(t, e) {
 				const n = t.root;
-				const o = qf._createAt(n, e ? 'end' : 0);
+				const o = Ug._createAt(n, e ? 'end' : 0);
 				if (e) {
-					return new Uf(t, o);
+					return new qg(t, o);
 				} else {
-					return new Uf(o, t);
+					return new qg(o, t);
 				}
 			}
-			function Ab(t, e, n) {
+			function vb(t, e, n) {
 				const o = e + (n ? 0 : -1);
 				return bb.includes(t.charAt(o));
 			}
@@ -18917,16 +19270,16 @@
 					}
 				});
 			}
-			function Sb(t) {
-				t.document.registerPostFixer(e => Db(e, t));
+			function Db(t) {
+				t.document.registerPostFixer(e => Tb(e, t));
 			}
-			function Db(t, e) {
+			function Tb(t, e) {
 				const n = e.document.selection;
 				const o = e.schema;
 				const i = [];
 				let r = false;
 				for (const t of n.getRanges()) {
-					const e = Tb(t, o);
+					const e = Ib(t, o);
 					if (e && !e.isEqual(t)) {
 						i.push(e);
 						r = true;
@@ -18938,13 +19291,13 @@
 					t.setSelection(zb(i), { backward: n.isBackward });
 				}
 			}
-			function Tb(t, e) {
+			function Ib(t, e) {
 				if (t.isCollapsed) {
-					return Bb(t, e);
+					return Sb(t, e);
 				}
-				return Pb(t, e);
+				return Mb(t, e);
 			}
-			function Bb(t, e) {
+			function Sb(t, e) {
 				const n = t.start;
 				const o = e.getNearestSelectionRange(n);
 				if (!o) {
@@ -18957,9 +19310,9 @@
 				if (n.isEqual(i)) {
 					return null;
 				}
-				return new Uf(i);
+				return new qg(i);
 			}
-			function Pb(t, e) {
+			function Mb(t, e) {
 				const { start: n, end: o } = t;
 				const i = e.checkChild(n, '$text');
 				const r = e.checkChild(o, '$text');
@@ -18969,35 +19322,35 @@
 					if (i && r) {
 						return null;
 					}
-					if (Rb(n, o, e)) {
+					if (Bb(n, o, e)) {
 						const t = n.nodeAfter && e.isSelectable(n.nodeAfter);
 						const i = t ? null : e.getNearestSelectionRange(n, 'forward');
 						const r = o.nodeBefore && e.isSelectable(o.nodeBefore);
 						const s = r ? null : e.getNearestSelectionRange(o, 'backward');
 						const a = i ? i.start : n;
 						const c = s ? s.end : o;
-						return new Uf(a, c);
+						return new qg(a, c);
 					}
 				}
 				const c = s && !s.is('rootElement');
 				const l = a && !a.is('rootElement');
 				if (c || l) {
 					const t = n.nodeAfter && o.nodeBefore && n.nodeAfter.parent === o.nodeBefore.parent;
-					const i = c && (!t || !Ob(n.nodeAfter, e));
-					const r = l && (!t || !Ob(o.nodeBefore, e));
+					const i = c && (!t || !Pb(n.nodeAfter, e));
+					const r = l && (!t || !Pb(o.nodeBefore, e));
 					let d = n;
 					let u = o;
 					if (i) {
-						d = qf._createBefore(Ib(s, e));
+						d = Ug._createBefore(Nb(s, e));
 					}
 					if (r) {
-						u = qf._createAfter(Ib(a, e));
+						u = Ug._createAfter(Nb(a, e));
 					}
-					return new Uf(d, u);
+					return new qg(d, u);
 				}
 				return null;
 			}
-			function Ib(t, e) {
+			function Nb(t, e) {
 				let n = t;
 				let o = n;
 				while (e.isLimit(o) && o.parent) {
@@ -19006,7 +19359,7 @@
 				}
 				return n;
 			}
-			function Rb(t, e, n) {
+			function Bb(t, e, n) {
 				const o = (t.nodeAfter && !n.isLimit(t.nodeAfter)) || n.checkChild(t, '$text');
 				const i = (e.nodeBefore && !n.isLimit(e.nodeBefore)) || n.checkChild(e, '$text');
 				return o || i;
@@ -19021,7 +19374,7 @@
 					} else if (n.isIntersecting(t)) {
 						const o = t.start.isAfter(n.start) ? n.start : t.start;
 						const i = t.end.isAfter(n.end) ? t.end : n.end;
-						const r = new Uf(o, i);
+						const r = new qg(o, i);
 						e.push(r);
 					} else {
 						e.push(t);
@@ -19030,14 +19383,14 @@
 				}
 				return e;
 			}
-			function Ob(t, e) {
+			function Pb(t, e) {
 				return t && e.isSelectable(t);
 			}
-			class Fb {
+			class Lb {
 				constructor() {
-					this.markers = new $p();
-					this.document = new qp(this);
-					this.schema = new Sm();
+					this.markers = new Kp();
+					this.document = new Wp(this);
+					this.schema = new Dm();
 					this._pendingChanges = [];
 					this._currentWriter = null;
 					[
@@ -19074,7 +19427,7 @@
 							return true;
 						}
 					});
-					Sb(this);
+					Db(this);
 					this.document.registerPostFixer(tm);
 				}
 				change(t) {
@@ -19121,7 +19474,7 @@
 					return xb(this, t);
 				}
 				hasContent(t, e = {}) {
-					const n = t instanceof Lf ? Uf._createIn(t) : t;
+					const n = t instanceof jg ? qg._createIn(t) : t;
 					if (n.isCollapsed) {
 						return false;
 					}
@@ -19149,34 +19502,34 @@
 					return false;
 				}
 				createPositionFromPath(t, e, n) {
-					return new qf(t, e, n);
+					return new Ug(t, e, n);
 				}
 				createPositionAt(t, e) {
-					return qf._createAt(t, e);
+					return Ug._createAt(t, e);
 				}
 				createPositionAfter(t) {
-					return qf._createAfter(t);
+					return Ug._createAfter(t);
 				}
 				createPositionBefore(t) {
-					return qf._createBefore(t);
+					return Ug._createBefore(t);
 				}
 				createRange(t, e) {
-					return new Uf(t, e);
+					return new qg(t, e);
 				}
 				createRangeIn(t) {
-					return Uf._createIn(t);
+					return qg._createIn(t);
 				}
 				createRangeOn(t) {
-					return Uf._createOn(t);
+					return qg._createOn(t);
 				}
 				createSelection(t, e, n) {
-					return new og(t, e, n);
+					return new nf(t, e, n);
 				}
 				createBatch(t) {
 					return new op(t);
 				}
 				createOperationFromJSON(t) {
-					return Yp.fromJSON(t, this.document);
+					return Qp.fromJSON(t, this.document);
 				}
 				destroy() {
 					this.document.destroy();
@@ -19187,7 +19540,7 @@
 					this.fire('_beforeChanges');
 					while (this._pendingChanges.length) {
 						const e = this._pendingChanges[0].batch;
-						this._currentWriter = new Sp(this, e);
+						this._currentWriter = new Dp(this, e);
 						const n = this._pendingChanges[0].callback(this._currentWriter);
 						t.push(n);
 						this.document._handleChangeBlock(this._currentWriter);
@@ -19198,8 +19551,8 @@
 					return t;
 				}
 			}
-			Hn(Fb, Bn);
-			class Mb extends vf {
+			Vn(Lb, Sn);
+			class Ob extends Cg {
 				constructor(t) {
 					super();
 					this.editor = t;
@@ -19215,12 +19568,12 @@
 					super.set(t, e, n);
 				}
 			}
-			class Nb {
+			class Rb {
 				constructor(t = {}) {
-					this._context = t.context || new Ba({ language: t.language });
+					this._context = t.context || new Sa({ language: t.language });
 					this._context._addEditor(this, !t.context);
 					const e = Array.from(this.constructor.builtinPlugins || []);
-					this.config = new ga(t, this.constructor.defaultConfig);
+					this.config = new fa(t, this.constructor.defaultConfig);
 					this.config.define('plugins', e);
 					this.config.define(this._context._getEditorConfig());
 					this.plugins = new wa(this, e, this._context.plugins);
@@ -19231,10 +19584,10 @@
 					this.once('ready', () => (this.state = 'ready'), { priority: 'high' });
 					this.once('destroy', () => (this.state = 'destroyed'), { priority: 'high' });
 					this.set('isReadOnly', false);
-					this.model = new Fb();
+					this.model = new Lb();
 					const n = new ul();
-					this.data = new Xm(this.model, n);
-					this.editing = new Am(this.model, n);
+					this.data = new Zm(this.model, n);
+					this.editing = new vm(this.model, n);
 					this.editing.view.document.bind('isReadOnly').to(this);
 					this.conversion = new tp(
 						[this.editing.downcastDispatcher, this.data.downcastDispatcher],
@@ -19242,7 +19595,7 @@
 					);
 					this.conversion.addAlias('dataDowncast', this.data.downcastDispatcher);
 					this.conversion.addAlias('editingDowncast', this.editing.downcastDispatcher);
-					this.keystrokes = new Mb(this);
+					this.keystrokes = new Ob(this);
 					this.keystrokes.listenTo(this.editing.view.document);
 				}
 				initPlugins() {
@@ -19284,8 +19637,8 @@
 					this.editing.view.focus();
 				}
 			}
-			Hn(Nb, Bn);
-			class Vb {
+			Vn(Rb, Sn);
+			class jb {
 				constructor(t) {
 					this.editor = t;
 					this._components = new Map();
@@ -19296,26 +19649,26 @@
 					}
 				}
 				add(t, e) {
-					this._components.set(Lb(t), { callback: e, originalName: t });
+					this._components.set(Fb(t), { callback: e, originalName: t });
 				}
 				create(t) {
 					if (!this.has(t)) {
 						throw new u['a']('componentfactory-item-missing', this, { name: t });
 					}
-					return this._components.get(Lb(t)).callback(this.editor.locale);
+					return this._components.get(Fb(t)).callback(this.editor.locale);
 				}
 				has(t) {
-					return this._components.has(Lb(t));
+					return this._components.has(Fb(t));
 				}
 			}
-			function Lb(t) {
+			function Fb(t) {
 				return String(t).toLowerCase();
 			}
-			class Hb {
+			class Vb {
 				constructor(t) {
 					this.editor = t;
-					this.componentFactory = new Vb(t);
-					this.focusTracker = new _f();
+					this.componentFactory = new jb(t);
+					this.focusTracker = new wg();
 					this._editableElementsMap = new Map();
 					this.listenTo(t.editing.view.document, 'layoutChanged', () => this.update());
 				}
@@ -19354,9 +19707,9 @@
 					return this._editableElementsMap;
 				}
 			}
-			Hn(Hb, m);
-			function Kb(t) {
-				if (!X(t.updateSourceElement)) {
+			Vn(Vb, m);
+			function Hb(t) {
+				if (!Z(t.updateSourceElement)) {
 					throw new u['a']('attachtoform-missing-elementapi-interface', t);
 				}
 				const e = t.sourceElement;
@@ -19364,7 +19717,7 @@
 					let n;
 					const o = e.form;
 					const i = () => t.updateSourceElement();
-					if (X(o.submit)) {
+					if (Z(o.submit)) {
 						n = o.submit;
 						o.submit = () => {
 							i();
@@ -19380,7 +19733,7 @@
 					});
 				}
 			}
-			const jb = {
+			const Ub = {
 				setData(t) {
 					this.data.set(t);
 				},
@@ -19388,17 +19741,17 @@
 					return this.data.get(t);
 				},
 			};
-			var qb = jb;
-			const Wb = {
+			var Wb = Ub;
+			const Gb = {
 				updateSourceElement() {
 					if (!this.sourceElement) {
 						throw new u['a']('editor-missing-sourceelement', this);
 					}
-					bf(this.sourceElement, this.data.get());
+					pg(this.sourceElement, this.data.get());
 				},
 			};
-			var $b = Wb;
-			function Gb(t) {
+			var Kb = Gb;
+			function qb(t) {
 				const e = t.sourceElement;
 				if (!e) {
 					return;
@@ -19411,7 +19764,7 @@
 					delete e.ckeditorInstance;
 				});
 			}
-			class Ub extends Pa {
+			class Yb extends Ma {
 				static get pluginName() {
 					return 'PendingActions';
 				}
@@ -19424,7 +19777,7 @@
 					if (typeof t !== 'string') {
 						throw new u['a']('pendingactions-add-invalid-message', this);
 					}
-					const e = Object.create(Bn);
+					const e = Object.create(Sn);
 					e.set('message', t);
 					this._actions.add(e);
 					this.hasAny = true;
@@ -19441,93 +19794,96 @@
 					return this._actions[Symbol.iterator]();
 				}
 			}
-			var Jb =
+			var $b =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m11.591 10.177 4.243 4.242a1 1 0 0 1-1.415 1.415l-4.242-4.243-4.243 4.243a1 1 0 0 1-1.414-1.415l4.243-4.242L4.52 5.934A1 1 0 0 1 5.934 4.52l4.243 4.243 4.242-4.243a1 1 0 1 1 1.415 1.414l-4.243 4.243z"/></svg>';
-			var Yb =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 16h9a1 1 0 0 1 0 2H2a1 1 0 0 1 0-2z"/><path d="M17 1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h14zm0 1.5H3a.5.5 0 0 0-.492.41L2.5 3v9a.5.5 0 0 0 .41.492L3 12.5h14a.5.5 0 0 0 .492-.41L17.5 12V3a.5.5 0 0 0-.41-.492L17 2.5z" fill-opacity=".6"/></svg>';
 			var Qb =
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 16h9a1 1 0 0 1 0 2H2a1 1 0 0 1 0-2z"/><path d="M17 1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h14zm0 1.5H3a.5.5 0 0 0-.492.41L2.5 3v9a.5.5 0 0 0 .41.492L3 12.5h14a.5.5 0 0 0 .492-.41L17.5 12V3a.5.5 0 0 0-.41-.492L17 2.5z" fill-opacity=".6"/></svg>';
+			var Jb =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M6.972 16.615a.997.997 0 0 1-.744-.292l-4.596-4.596a1 1 0 1 1 1.414-1.414l3.926 3.926 9.937-9.937a1 1 0 0 1 1.414 1.415L7.717 16.323a.997.997 0 0 1-.745.292z"/></svg>';
+			var Zb =
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m11.333 2 .19 2.263a5.899 5.899 0 0 1 1.458.604L14.714 3.4 16.6 5.286l-1.467 1.733c.263.452.468.942.605 1.46L18 8.666v2.666l-2.263.19a5.899 5.899 0 0 1-.604 1.458l1.467 1.733-1.886 1.886-1.733-1.467a5.899 5.899 0 0 1-1.46.605L11.334 18H8.667l-.19-2.263a5.899 5.899 0 0 1-1.458-.604L5.286 16.6 3.4 14.714l1.467-1.733a5.899 5.899 0 0 1-.604-1.458L2 11.333V8.667l2.262-.189a5.899 5.899 0 0 1 .605-1.459L3.4 5.286 5.286 3.4l1.733 1.467a5.899 5.899 0 0 1 1.46-.605L8.666 2h2.666zM10 6.267a3.733 3.733 0 1 0 0 7.466 3.733 3.733 0 0 0 0-7.466z"/></svg>';
 			var Xb =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m8.636 9.531-2.758 3.94a.5.5 0 0 0 .122.696l3.224 2.284h1.314l2.636-3.736L8.636 9.53zm.288 8.451L5.14 15.396a2 2 0 0 1-.491-2.786l6.673-9.53a2 2 0 0 1 2.785-.49l3.742 2.62a2 2 0 0 1 .491 2.785l-7.269 10.053-2.147-.066z"/><path d="M4 18h5.523v-1H4zm-2 0h1v-1H2z"/></svg>';
-			var Zb =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M5.085 6.22 2.943 4.078a.75.75 0 1 1 1.06-1.06l2.592 2.59A11.094 11.094 0 0 1 10 5.068c4.738 0 8.578 3.101 8.578 5.083 0 1.197-1.401 2.803-3.555 3.887l1.714 1.713a.75.75 0 0 1-.09 1.138.488.488 0 0 1-.15.084.75.75 0 0 1-.821-.16L6.17 7.304c-.258.11-.51.233-.757.365l6.239 6.24-.006.005.78.78c-.388.094-.78.166-1.174.215l-1.11-1.11h.011L4.55 8.197a7.2 7.2 0 0 0-.665.514l-.112.098 4.897 4.897-.005.006 1.276 1.276a10.164 10.164 0 0 1-1.477-.117l-.479-.479-.009.009-4.863-4.863-.022.031a2.563 2.563 0 0 0-.124.2c-.043.077-.08.158-.108.241a.534.534 0 0 0-.028.133.29.29 0 0 0 .008.072.927.927 0 0 0 .082.226c.067.133.145.26.234.379l3.242 3.365.025.01.59.623c-3.265-.918-5.59-3.155-5.59-4.668 0-1.194 1.448-2.838 3.663-3.93zm7.07.531a4.632 4.632 0 0 1 1.108 5.992l.345.344.046-.018a9.313 9.313 0 0 0 2-1.112c.256-.187.5-.392.727-.613.137-.134.27-.277.392-.431.072-.091.141-.185.203-.286.057-.093.107-.19.148-.292a.72.72 0 0 0 .036-.12.29.29 0 0 0 .008-.072.492.492 0 0 0-.028-.133.999.999 0 0 0-.036-.096 2.165 2.165 0 0 0-.071-.145 2.917 2.917 0 0 0-.125-.2 3.592 3.592 0 0 0-.263-.335 5.444 5.444 0 0 0-.53-.523 7.955 7.955 0 0 0-1.054-.768 9.766 9.766 0 0 0-1.879-.891c-.337-.118-.68-.219-1.027-.301zm-2.85.21-.069.002a.508.508 0 0 0-.254.097.496.496 0 0 0-.104.679.498.498 0 0 0 .326.199l.045.005c.091.003.181.003.272.012a2.45 2.45 0 0 1 2.017 1.513c.024.061.043.125.069.185a.494.494 0 0 0 .45.287h.008a.496.496 0 0 0 .35-.158.482.482 0 0 0 .13-.335.638.638 0 0 0-.048-.219 3.379 3.379 0 0 0-.36-.723 3.438 3.438 0 0 0-2.791-1.543l-.028-.001h-.013z"/></svg>';
 			var tk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M6.91 10.54c.26-.23.64-.21.88.03l3.36 3.14 2.23-2.06a.64.64 0 0 1 .87 0l2.52 2.97V4.5H3.2v10.12l3.71-4.08zm10.27-7.51c.6 0 1.09.47 1.09 1.05v11.84c0 .59-.49 1.06-1.09 1.06H2.79c-.6 0-1.09-.47-1.09-1.06V4.08c0-.58.49-1.05 1.1-1.05h14.38zm-5.22 5.56a1.96 1.96 0 1 1 3.4-1.96 1.96 1.96 0 0 1-3.4 1.96z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M5.085 6.22 2.943 4.078a.75.75 0 1 1 1.06-1.06l2.592 2.59A11.094 11.094 0 0 1 10 5.068c4.738 0 8.578 3.101 8.578 5.083 0 1.197-1.401 2.803-3.555 3.887l1.714 1.713a.75.75 0 0 1-.09 1.138.488.488 0 0 1-.15.084.75.75 0 0 1-.821-.16L6.17 7.304c-.258.11-.51.233-.757.365l6.239 6.24-.006.005.78.78c-.388.094-.78.166-1.174.215l-1.11-1.11h.011L4.55 8.197a7.2 7.2 0 0 0-.665.514l-.112.098 4.897 4.897-.005.006 1.276 1.276a10.164 10.164 0 0 1-1.477-.117l-.479-.479-.009.009-4.863-4.863-.022.031a2.563 2.563 0 0 0-.124.2c-.043.077-.08.158-.108.241a.534.534 0 0 0-.028.133.29.29 0 0 0 .008.072.927.927 0 0 0 .082.226c.067.133.145.26.234.379l3.242 3.365.025.01.59.623c-3.265-.918-5.59-3.155-5.59-4.668 0-1.194 1.448-2.838 3.663-3.93zm7.07.531a4.632 4.632 0 0 1 1.108 5.992l.345.344.046-.018a9.313 9.313 0 0 0 2-1.112c.256-.187.5-.392.727-.613.137-.134.27-.277.392-.431.072-.091.141-.185.203-.286.057-.093.107-.19.148-.292a.72.72 0 0 0 .036-.12.29.29 0 0 0 .008-.072.492.492 0 0 0-.028-.133.999.999 0 0 0-.036-.096 2.165 2.165 0 0 0-.071-.145 2.917 2.917 0 0 0-.125-.2 3.592 3.592 0 0 0-.263-.335 5.444 5.444 0 0 0-.53-.523 7.955 7.955 0 0 0-1.054-.768 9.766 9.766 0 0 0-1.879-.891c-.337-.118-.68-.219-1.027-.301zm-2.85.21-.069.002a.508.508 0 0 0-.254.097.496.496 0 0 0-.104.679.498.498 0 0 0 .326.199l.045.005c.091.003.181.003.272.012a2.45 2.45 0 0 1 2.017 1.513c.024.061.043.125.069.185a.494.494 0 0 0 .45.287h.008a.496.496 0 0 0 .35-.158.482.482 0 0 0 .13-.335.638.638 0 0 0-.048-.219 3.379 3.379 0 0 0-.36-.723 3.438 3.438 0 0 0-2.791-1.543l-.028-.001h-.013z"/></svg>';
 			var ek =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m9.239 13.938-2.88-1.663a.75.75 0 0 1 .75-1.3L9 12.067V4.75a.75.75 0 1 1 1.5 0v7.318l1.89-1.093a.75.75 0 0 1 .75 1.3l-2.879 1.663a.752.752 0 0 1-.511.187.752.752 0 0 1-.511-.187zM4.25 17a.75.75 0 1 1 0-1.5h10.5a.75.75 0 0 1 0 1.5H4.25z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M6.91 10.54c.26-.23.64-.21.88.03l3.36 3.14 2.23-2.06a.64.64 0 0 1 .87 0l2.52 2.97V4.5H3.2v10.12l3.71-4.08zm10.27-7.51c.6 0 1.09.47 1.09 1.05v11.84c0 .59-.49 1.06-1.09 1.06H2.79c-.6 0-1.09-.47-1.09-1.06V4.08c0-.58.49-1.05 1.1-1.05h14.38zm-5.22 5.56a1.96 1.96 0 1 1 3.4-1.96 1.96 1.96 0 0 1-3.4 1.96z"/></svg>';
 			var nk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.75 11.875a.752.752 0 0 1 .508.184l2.883 1.666a.75.75 0 0 1-.659 1.344l-.091-.044-1.892-1.093.001 4.318a.75.75 0 1 1-1.5 0v-4.317l-1.89 1.092a.75.75 0 0 1-.75-1.3l2.879-1.663a.752.752 0 0 1 .51-.187zM15.25 9a.75.75 0 1 1 0 1.5H4.75a.75.75 0 1 1 0-1.5h10.5zM9.75.375a.75.75 0 0 1 .75.75v4.318l1.89-1.093.092-.045a.75.75 0 0 1 .659 1.344l-2.883 1.667a.752.752 0 0 1-.508.184.752.752 0 0 1-.511-.187L6.359 5.65a.75.75 0 0 1 .75-1.299L9 5.442V1.125a.75.75 0 0 1 .75-.75z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m9.239 13.938-2.88-1.663a.75.75 0 0 1 .75-1.3L9 12.067V4.75a.75.75 0 1 1 1.5 0v7.318l1.89-1.093a.75.75 0 0 1 .75 1.3l-2.879 1.663a.752.752 0 0 1-.511.187.752.752 0 0 1-.511-.187zM4.25 17a.75.75 0 1 1 0-1.5h10.5a.75.75 0 0 1 0 1.5H4.25z"/></svg>';
 			var ok =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m10.261 7.062 2.88 1.663a.75.75 0 0 1-.75 1.3L10.5 8.933v7.317a.75.75 0 1 1-1.5 0V8.932l-1.89 1.093a.75.75 0 0 1-.75-1.3l2.879-1.663a.752.752 0 0 1 .511-.187.752.752 0 0 1 .511.187zM15.25 4a.75.75 0 1 1 0 1.5H4.75a.75.75 0 0 1 0-1.5h10.5z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.75 11.875a.752.752 0 0 1 .508.184l2.883 1.666a.75.75 0 0 1-.659 1.344l-.091-.044-1.892-1.093.001 4.318a.75.75 0 1 1-1.5 0v-4.317l-1.89 1.092a.75.75 0 0 1-.75-1.3l2.879-1.663a.752.752 0 0 1 .51-.187zM15.25 9a.75.75 0 1 1 0 1.5H4.75a.75.75 0 1 1 0-1.5h10.5zM9.75.375a.75.75 0 0 1 .75.75v4.318l1.89-1.093.092-.045a.75.75 0 0 1 .659 1.344l-2.883 1.667a.752.752 0 0 1-.508.184.752.752 0 0 1-.511-.187L6.359 5.65a.75.75 0 0 1 .75-1.299L9 5.442V1.125a.75.75 0 0 1 .75-.75z"/></svg>';
 			var ik =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.75c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 8c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 4c0 .414.336.75.75.75h9.929a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0-8c0 .414.336.75.75.75h9.929a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m10.261 7.062 2.88 1.663a.75.75 0 0 1-.75 1.3L10.5 8.933v7.317a.75.75 0 1 1-1.5 0V8.932l-1.89 1.093a.75.75 0 0 1-.75-1.3l2.879-1.663a.752.752 0 0 1 .511-.187.752.752 0 0 1 .511.187zM15.25 4a.75.75 0 1 1 0 1.5H4.75a.75.75 0 0 1 0-1.5h10.5z"/></svg>';
 			var rk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.75c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 8c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm2.286 4c0 .414.336.75.75.75h9.928a.75.75 0 1 0 0-1.5H5.036a.75.75 0 0 0-.75.75zm0-8c0 .414.336.75.75.75h9.928a.75.75 0 1 0 0-1.5H5.036a.75.75 0 0 0-.75.75z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.75c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 8c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 4c0 .414.336.75.75.75h9.929a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0-8c0 .414.336.75.75.75h9.929a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75z"/></svg>';
 			var sk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M18 3.75a.75.75 0 0 1-.75.75H2.75a.75.75 0 1 1 0-1.5h14.5a.75.75 0 0 1 .75.75zm0 8a.75.75 0 0 1-.75.75H2.75a.75.75 0 1 1 0-1.5h14.5a.75.75 0 0 1 .75.75zm0 4a.75.75 0 0 1-.75.75H7.321a.75.75 0 1 1 0-1.5h9.929a.75.75 0 0 1 .75.75zm0-8a.75.75 0 0 1-.75.75H7.321a.75.75 0 1 1 0-1.5h9.929a.75.75 0 0 1 .75.75z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.75c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 8c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm2.286 4c0 .414.336.75.75.75h9.928a.75.75 0 1 0 0-1.5H5.036a.75.75 0 0 0-.75.75zm0-8c0 .414.336.75.75.75h9.928a.75.75 0 1 0 0-1.5H5.036a.75.75 0 0 0-.75.75z"/></svg>';
 			var ak =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.75c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 8c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 4c0 .414.336.75.75.75h9.929a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0-8c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M18 3.75a.75.75 0 0 1-.75.75H2.75a.75.75 0 1 1 0-1.5h14.5a.75.75 0 0 1 .75.75zm0 8a.75.75 0 0 1-.75.75H2.75a.75.75 0 1 1 0-1.5h14.5a.75.75 0 0 1 .75.75zm0 4a.75.75 0 0 1-.75.75H7.321a.75.75 0 1 1 0-1.5h9.929a.75.75 0 0 1 .75.75zm0-8a.75.75 0 0 1-.75.75H7.321a.75.75 0 1 1 0-1.5h9.929a.75.75 0 0 1 .75.75z"/></svg>';
 			var ck =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2z"/><path d="M12.003 7v5.5a1 1 0 0 1-1 1H2.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H3.5V12h6.997V7.5z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.75c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 8c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0 4c0 .414.336.75.75.75h9.929a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm0-8c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75z"/></svg>';
 			var lk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2z"/><path d="M15.003 7v5.5a1 1 0 0 1-1 1H5.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H6.5V12h6.997V7.5z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2z"/><path d="M12.003 7v5.5a1 1 0 0 1-1 1H2.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H3.5V12h6.997V7.5z"/></svg>';
 			var dk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2z"/><path d="M18.003 7v5.5a1 1 0 0 1-1 1H8.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H9.5V12h6.997V7.5z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2z"/><path d="M15.003 7v5.5a1 1 0 0 1-1 1H5.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H6.5V12h6.997V7.5z"/></svg>';
 			var uk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2z"/><path d="M18 7v5.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1zm-1.505.5H3.504V12h12.991V7.5z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2z"/><path d="M18.003 7v5.5a1 1 0 0 1-1 1H8.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H9.5V12h6.997V7.5z"/></svg>';
 			var hk =
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2z"/><path d="M18 7v5.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1zm-1.505.5H3.504V12h12.991V7.5z"/></svg>';
+			var gk =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm11.5 9H18v1.5h-4.5zM2 15h16v1.5H2z"/><path d="M12.003 7v5.5a1 1 0 0 1-1 1H2.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H3.5V12h6.997V7.5z"/></svg>';
 			var fk =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm11.5 9H18v1.5h-4.5zm0-3H18v1.5h-4.5zm0-3H18v1.5h-4.5zM2 15h16v1.5H2z"/><path d="M12.003 7v5.5a1 1 0 0 1-1 1H2.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H3.5V12h6.997V7.5z"/></svg>';
-			var gk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2zm0-9h5v1.5H2zm0 3h5v1.5H2zm0 3h5v1.5H2z"/><path d="M18.003 7v5.5a1 1 0 0 1-1 1H8.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H9.5V12h6.997V7.5z"/></svg>';
 			var mk =
-				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.5 17v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zM1 15.5v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm0-2v1h-1v-1h1zm-19 0v1H0v-1h1zM14.5 2v1h-1V2h1zm2 0v1h-1V2h1zm2 0v1h-1V2h1zm-8 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm8 0v1h-1V2h1zm-10 0v1h-1V2h1z"/><path d="M18.095 2H1.905C.853 2 0 2.895 0 4v12c0 1.105.853 2 1.905 2h16.19C19.147 18 20 17.105 20 16V4c0-1.105-.853-2-1.905-2zm0 1.5c.263 0 .476.224.476.5v12c0 .276-.213.5-.476.5H1.905a.489.489 0 0 1-.476-.5V4c0-.276.213-.5.476-.5h16.19z"/></svg>';
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path opacity=".5" d="M2 3h16v1.5H2zm0 12h16v1.5H2zm0-9h5v1.5H2zm0 3h5v1.5H2zm0 3h5v1.5H2z"/><path d="M18.003 7v5.5a1 1 0 0 1-1 1H8.996a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h8.007a1 1 0 0 1 1 1zm-1.506.5H9.5V12h6.997V7.5z"/></svg>';
 			var pk =
-				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.5 17v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zM1 15.5v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm0-2v1h-1v-1h1zm-19 0v1H0v-1h1zM14.5 2v1h-1V2h1zm2 0v1h-1V2h1zm2 0v1h-1V2h1zm-8 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm8 0v1h-1V2h1zm-10 0v1h-1V2h1z"/><path d="M13 6H2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 1.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V8a.5.5 0 0 1 .5-.5h11z"/></svg>';
+				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.5 17v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zM1 15.5v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm0-2v1h-1v-1h1zm-19 0v1H0v-1h1zM14.5 2v1h-1V2h1zm2 0v1h-1V2h1zm2 0v1h-1V2h1zm-8 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm8 0v1h-1V2h1zm-10 0v1h-1V2h1z"/><path d="M18.095 2H1.905C.853 2 0 2.895 0 4v12c0 1.105.853 2 1.905 2h16.19C19.147 18 20 17.105 20 16V4c0-1.105-.853-2-1.905-2zm0 1.5c.263 0 .476.224.476.5v12c0 .276-.213.5-.476.5H1.905a.489.489 0 0 1-.476-.5V4c0-.276.213-.5.476-.5h16.19z"/></svg>';
 			var bk =
-				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.5 17v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zM1 15.5v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm0-2v1h-1v-1h1zm-19 0v1H0v-1h1zM14.5 2v1h-1V2h1zm2 0v1h-1V2h1zm2 0v1h-1V2h1zm-8 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm8 0v1h-1V2h1zm-10 0v1h-1V2h1z"/><path d="M7 10H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2zm0 1.5a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5h5z"/></svg>';
+				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.5 17v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zM1 15.5v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm0-2v1h-1v-1h1zm-19 0v1H0v-1h1zM14.5 2v1h-1V2h1zm2 0v1h-1V2h1zm2 0v1h-1V2h1zm-8 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm8 0v1h-1V2h1zm-10 0v1h-1V2h1z"/><path d="M13 6H2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 1.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V8a.5.5 0 0 1 .5-.5h11z"/></svg>';
 			var kk =
-				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.5 17v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zM1 15.5v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm0-2v1h-1v-1h1zm-19 0v1H0v-1h1zM14.5 2v1h-1V2h1zm2 0v1h-1V2h1zm2 0v1h-1V2h1zm-8 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm8 0v1h-1V2h1zm-10 0v1h-1V2h1z"/><path d="M10 8H2a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2zm0 1.5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 .5-.5h8z"/></svg>';
+				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.5 17v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zM1 15.5v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm0-2v1h-1v-1h1zm-19 0v1H0v-1h1zM14.5 2v1h-1V2h1zm2 0v1h-1V2h1zm2 0v1h-1V2h1zm-8 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm8 0v1h-1V2h1zm-10 0v1h-1V2h1z"/><path d="M7 10H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2zm0 1.5a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5h5z"/></svg>';
 			var wk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m7.3 17.37-.061.088a1.518 1.518 0 0 1-.934.535l-4.178.663-.806-4.153a1.495 1.495 0 0 1 .187-1.058l.056-.086L8.77 2.639c.958-1.351 2.803-1.076 4.296-.03 1.497 1.047 2.387 2.693 1.433 4.055L7.3 17.37zM9.14 4.728l-5.545 8.346 3.277 2.294 5.544-8.346L9.14 4.728zM6.07 16.512l-3.276-2.295.53 2.73 2.746-.435zM9.994 3.506 13.271 5.8c.316-.452-.16-1.333-1.065-1.966-.905-.634-1.895-.78-2.212-.328zM8 18.5 9.375 17H19v1.5H8z"/></svg>';
-			var _k =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M6.999 2H15a1 1 0 0 1 0 2h-1.004v13a1 1 0 1 1-2 0V4H8.999v13a1 1 0 1 1-2 0v-7A4 4 0 0 1 3 6a4 4 0 0 1 3.999-4z"/></svg>';
-			var vk =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.423a6.5 6.5 0 0 1 6.056-6.408l.038.67C6.448 5.423 5.354 7.663 5.22 10H9c.552 0 .5.432.5.986v4.511c0 .554-.448.503-1 .503h-5c-.552 0-.5-.449-.5-1.003v-4.574zm8 0a6.5 6.5 0 0 1 6.056-6.408l.038.67c-2.646.739-3.74 2.979-3.873 5.315H17c.552 0 .5.432.5.986v4.511c0 .554-.448.503-1 .503h-5c-.552 0-.5-.449-.5-1.003v-4.574z"/></svg>';
+				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.5 17v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zm2 0v1h-1v-1h1zM1 15.5v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm-19-2v1H0v-1h1zm19 0v1h-1v-1h1zm0-2v1h-1v-1h1zm-19 0v1H0v-1h1zM14.5 2v1h-1V2h1zm2 0v1h-1V2h1zm2 0v1h-1V2h1zm-8 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm-2 0v1h-1V2h1zm8 0v1h-1V2h1zm-10 0v1h-1V2h1z"/><path d="M10 8H2a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2zm0 1.5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 .5-.5h8z"/></svg>';
 			var Ck =
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m7.3 17.37-.061.088a1.518 1.518 0 0 1-.934.535l-4.178.663-.806-4.153a1.495 1.495 0 0 1 .187-1.058l.056-.086L8.77 2.639c.958-1.351 2.803-1.076 4.296-.03 1.497 1.047 2.387 2.693 1.433 4.055L7.3 17.37zM9.14 4.728l-5.545 8.346 3.277 2.294 5.544-8.346L9.14 4.728zM6.07 16.512l-3.276-2.295.53 2.73 2.746-.435zM9.994 3.506 13.271 5.8c.316-.452-.16-1.333-1.065-1.966-.905-.634-1.895-.78-2.212-.328zM8 18.5 9.375 17H19v1.5H8z"/></svg>';
+			var Ak =
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M6.999 2H15a1 1 0 0 1 0 2h-1.004v13a1 1 0 1 1-2 0V4H8.999v13a1 1 0 1 1-2 0v-7A4 4 0 0 1 3 6a4 4 0 0 1 3.999-4z"/></svg>';
+			var _k =
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.423a6.5 6.5 0 0 1 6.056-6.408l.038.67C6.448 5.423 5.354 7.663 5.22 10H9c.552 0 .5.432.5.986v4.511c0 .554-.448.503-1 .503h-5c-.552 0-.5-.449-.5-1.003v-4.574zm8 0a6.5 6.5 0 0 1 6.056-6.408l.038.67c-2.646.739-3.74 2.979-3.873 5.315H17c.552 0 .5.432.5.986v4.511c0 .554-.448.503-1 .503h-5c-.552 0-.5-.449-.5-1.003v-4.574z"/></svg>';
+			var vk =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><circle cx="9.5" cy="4.5" r="1.5"/><circle cx="9.5" cy="10.5" r="1.5"/><circle cx="9.5" cy="16.5" r="1.5"/></svg>';
-			const Ak = {
-				cancel: Jb,
-				caption: Yb,
-				check: Qb,
+			const yk = {
+				cancel: $b,
+				caption: Qb,
+				check: Jb,
+				cog: Zb,
 				eraser: Xb,
-				lowVision: Zb,
-				image: tk,
-				alignBottom: ek,
-				alignMiddle: nk,
-				alignTop: ok,
-				alignLeft: ik,
-				alignCenter: rk,
-				alignRight: sk,
-				alignJustify: ak,
+				lowVision: tk,
+				image: ek,
+				alignBottom: nk,
+				alignMiddle: ok,
+				alignTop: ik,
+				alignLeft: rk,
+				alignCenter: sk,
+				alignRight: ak,
+				alignJustify: ck,
 				objectLeft: fk,
-				objectCenter: lk,
-				objectRight: gk,
-				objectFullWidth: uk,
-				objectInline: hk,
-				objectBlockLeft: ck,
-				objectBlockRight: dk,
-				objectSizeFull: mk,
-				objectSizeLarge: pk,
-				objectSizeSmall: bk,
-				objectSizeMedium: kk,
-				pencil: wk,
-				pilcrow: _k,
-				quote: vk,
-				threeVerticalDots: Ck,
+				objectCenter: dk,
+				objectRight: mk,
+				objectFullWidth: hk,
+				objectInline: gk,
+				objectBlockLeft: lk,
+				objectBlockRight: uk,
+				objectSizeFull: pk,
+				objectSizeLarge: bk,
+				objectSizeSmall: kk,
+				objectSizeMedium: wk,
+				pencil: Ck,
+				pilcrow: Ak,
+				quote: _k,
+				threeVerticalDots: vk,
 			};
-			function yk({ emitter: t, activator: e, callback: n, contextElements: o }) {
+			function xk({ emitter: t, activator: e, callback: n, contextElements: o }) {
 				t.listenTo(document, 'mousedown', (t, i) => {
 					if (!e()) {
 						return;
@@ -19541,7 +19897,7 @@
 					n();
 				});
 			}
-			function xk(t) {
+			function Ek(t) {
 				t.set('_isCssTransitionsDisabled', false);
 				t.disableCssTransitions = () => {
 					t._isCssTransitionsDisabled = true;
@@ -19553,7 +19909,7 @@
 					attributes: { class: [t.bindTemplate.if('_isCssTransitionsDisabled', 'ck-transitions-disabled')] },
 				});
 			}
-			function Ek({ view: t }) {
+			function Dk({ view: t }) {
 				t.listenTo(
 					t.element,
 					'submit',
@@ -19564,7 +19920,7 @@
 					{ useCapture: true },
 				);
 			}
-			class Sk extends ka {
+			class Tk extends ka {
 				constructor(t = []) {
 					super(t, { idProperty: 'viewUid' });
 					this.on('add', (t, e, n) => {
@@ -19587,7 +19943,7 @@
 					}
 				}
 				delegate(...t) {
-					if (!t.length || !Dk(t)) {
+					if (!t.length || !Ik(t)) {
 						throw new u['a']('ui-viewcollection-delegate-wrong-events', this);
 					}
 					return {
@@ -19619,18 +19975,18 @@
 					}
 				}
 			}
-			function Dk(t) {
+			function Ik(t) {
 				return t.every(t => typeof t == 'string');
 			}
-			var Tk = n(1);
-			var Bk = n.n(Tk);
-			var Pk = n(12);
-			var Ik = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Ik.insert = 'head';
-			Ik.singleton = true;
-			var Rk = Bk()(Pk['a'], Ik);
-			var zk = Pk['a'].locals || {};
-			class Ok {
+			var Sk = n(1);
+			var Mk = n.n(Sk);
+			var Nk = n(12);
+			var Bk = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			Bk.insert = 'head';
+			Bk.singleton = true;
+			var zk = Mk()(Nk['a'], Bk);
+			var Pk = Nk['a'].locals || {};
+			class Lk {
 				constructor(t) {
 					this.element = null;
 					this.isRendered = false;
@@ -19647,10 +20003,10 @@
 					if (this._bindTemplate) {
 						return this._bindTemplate;
 					}
-					return (this._bindTemplate = Mk.bind(this, this));
+					return (this._bindTemplate = Rk.bind(this, this));
 				}
 				createCollection(t) {
-					const e = new Sk(t);
+					const e = new Tk(t);
 					this._viewCollections.add(e);
 					return e;
 				}
@@ -19671,10 +20027,10 @@
 					}
 				}
 				setTemplate(t) {
-					this.template = new Mk(t);
+					this.template = new Rk(t);
 				}
 				extendTemplate(t) {
-					Mk.extend(this.template, t);
+					Rk.extend(this.template, t);
 				}
 				render() {
 					if (this.isRendered) {
@@ -19694,12 +20050,12 @@
 					}
 				}
 			}
-			Hn(Ok, Au);
-			Hn(Ok, Bn);
-			const Fk = 'http://www.w3.org/1999/xhtml';
-			class Mk {
+			Vn(Lk, vu);
+			Vn(Lk, Sn);
+			const Ok = 'http://www.w3.org/1999/xhtml';
+			class Rk {
 				constructor(t) {
-					Object.assign(this, Uk(Gk(t)));
+					Object.assign(this, $k(Yk(t)));
 					this._isRendered = false;
 					this._revertData = null;
 				}
@@ -19709,7 +20065,7 @@
 					return t;
 				}
 				apply(t) {
-					this._revertData = aw();
+					this._revertData = cw();
 					this._renderNode({ node: t, isApplying: true, revertData: this._revertData });
 					return t;
 				}
@@ -19723,9 +20079,9 @@
 					function* t(e) {
 						if (e.children) {
 							for (const n of e.children) {
-								if (iw(n)) {
+								if (rw(n)) {
 									yield n;
-								} else if (rw(n)) {
+								} else if (sw(n)) {
 									yield* t(n);
 								}
 							}
@@ -19736,7 +20092,7 @@
 				static bind(t, e) {
 					return {
 						to(n, o) {
-							return new Vk({
+							return new Fk({
 								eventNameOrFunction: n,
 								attribute: n,
 								observable: t,
@@ -19745,7 +20101,7 @@
 							});
 						},
 						if(n, o, i) {
-							return new Lk({ observable: t, emitter: e, attribute: n, valueIfTrue: o, callback: i });
+							return new Vk({ observable: t, emitter: e, attribute: n, valueIfTrue: o, callback: i });
 						},
 					};
 				}
@@ -19753,7 +20109,7 @@
 					if (t._isRendered) {
 						throw new u['a']('template-extend-render', [this, t]);
 					}
-					nw(t, Uk(Gk(e)));
+					ow(t, $k(Yk(e)));
 				}
 				_renderNode(t) {
 					let e;
@@ -19774,7 +20130,7 @@
 				_renderElement(t) {
 					let e = t.node;
 					if (!e) {
-						e = t.node = document.createElementNS(this.ns || Fk, this.tag);
+						e = t.node = document.createElementNS(this.ns || Ok, this.tag);
 					}
 					this._renderAttributes(t);
 					this._renderElementChildren(t);
@@ -19789,7 +20145,7 @@
 						e = t.node = document.createTextNode('');
 					}
 					if (Hk(this.text)) {
-						this._bindToObservable({ schema: this.text, updater: qk(e), data: t });
+						this._bindToObservable({ schema: this.text, updater: Gk(e), data: t });
 					} else {
 						e.textContent = this.text.join('');
 					}
@@ -19808,24 +20164,24 @@
 						if (s) {
 							s.attributes[e] = o;
 						}
-						i = D(n[0]) && n[0].ns ? n[0].ns : null;
+						i = T(n[0]) && n[0].ns ? n[0].ns : null;
 						if (Hk(n)) {
 							const a = i ? n[0].value : n;
-							if (s && cw(e)) {
+							if (s && lw(e)) {
 								a.unshift(o);
 							}
-							this._bindToObservable({ schema: a, updater: Wk(r, e, i), data: t });
+							this._bindToObservable({ schema: a, updater: Kk(r, e, i), data: t });
 						} else if (e == 'style' && typeof n[0] !== 'string') {
 							this._renderStyleAttribute(n[0], t);
 						} else {
-							if (s && o && cw(e)) {
+							if (s && o && lw(e)) {
 								n.unshift(o);
 							}
 							n = n
 								.map(t => (t ? t.value || t : t))
 								.reduce((t, e) => t.concat(e), [])
-								.reduce(tw, '');
-							if (!ow(n)) {
+								.reduce(ew, '');
+							if (!iw(n)) {
 								r.setAttributeNS(i, e, n);
 							}
 						}
@@ -19836,7 +20192,7 @@
 					for (const o in t) {
 						const i = t[o];
 						if (Hk(i)) {
-							this._bindToObservable({ schema: [i], updater: $k(n, o), data: e });
+							this._bindToObservable({ schema: [i], updater: qk(n, o), data: e });
 						} else {
 							n.style[o] = i;
 						}
@@ -19848,14 +20204,14 @@
 					const o = t.isApplying;
 					let i = 0;
 					for (const r of this.children) {
-						if (sw(r)) {
+						if (aw(r)) {
 							if (!o) {
 								r.setParent(e);
 								for (const t of r) {
 									n.appendChild(t.element);
 								}
 							}
-						} else if (iw(r)) {
+						} else if (rw(r)) {
 							if (!o) {
 								if (!r.isRendered) {
 									r.render();
@@ -19867,7 +20223,7 @@
 						} else {
 							if (o) {
 								const e = t.revertData;
-								const o = aw();
+								const o = cw();
 								e.children.push(o);
 								r._renderNode({ node: n.childNodes[i++], isApplying: true, revertData: o });
 							} else {
@@ -19895,9 +20251,9 @@
 				}
 				_bindToObservable({ schema: t, updater: e, data: n }) {
 					const o = n.revertData;
-					jk(t, e, n);
+					Wk(t, e, n);
 					const i = t
-						.filter(t => !ow(t))
+						.filter(t => !iw(t))
 						.filter(t => t.observable)
 						.map(o => o.activateAttributeListener(t, e, n));
 					if (o) {
@@ -19927,8 +20283,8 @@
 					}
 				}
 			}
-			Hn(Mk, m);
-			class Nk {
+			Vn(Rk, m);
+			class jk {
 				constructor(t) {
 					Object.assign(this, t);
 				}
@@ -19937,14 +20293,14 @@
 					return this.callback ? this.callback(e, t) : e;
 				}
 				activateAttributeListener(t, e, n) {
-					const o = () => jk(t, e, n);
+					const o = () => Wk(t, e, n);
 					this.emitter.listenTo(this.observable, 'change:' + this.attribute, o);
 					return () => {
 						this.emitter.stopListening(this.observable, 'change:' + this.attribute, o);
 					};
 				}
 			}
-			class Vk extends Nk {
+			class Fk extends jk {
 				activateDomEventListener(t, e, n) {
 					const o = (t, n) => {
 						if (!e || n.target.matches(e)) {
@@ -19961,10 +20317,10 @@
 					};
 				}
 			}
-			class Lk extends Nk {
+			class Vk extends jk {
 				getValue(t) {
 					const e = super.getValue(t);
-					return ow(e) ? false : this.valueIfTrue || true;
+					return iw(e) ? false : this.valueIfTrue || true;
 				}
 			}
 			function Hk(t) {
@@ -19976,33 +20332,33 @@
 				}
 				if (Array.isArray(t)) {
 					return t.some(Hk);
-				} else if (t instanceof Nk) {
+				} else if (t instanceof jk) {
 					return true;
 				}
 				return false;
 			}
-			function Kk(t, e) {
+			function Uk(t, e) {
 				return t.map(t => {
-					if (t instanceof Nk) {
+					if (t instanceof jk) {
 						return t.getValue(e);
 					}
 					return t;
 				});
 			}
-			function jk(t, e, { node: n }) {
-				let o = Kk(t, n);
-				if (t.length == 1 && t[0] instanceof Lk) {
+			function Wk(t, e, { node: n }) {
+				let o = Uk(t, n);
+				if (t.length == 1 && t[0] instanceof Vk) {
 					o = o[0];
 				} else {
-					o = o.reduce(tw, '');
+					o = o.reduce(ew, '');
 				}
-				if (ow(o)) {
+				if (iw(o)) {
 					e.remove();
 				} else {
 					e.set(o);
 				}
 			}
-			function qk(t) {
+			function Gk(t) {
 				return {
 					set(e) {
 						t.textContent = e;
@@ -20012,7 +20368,7 @@
 					},
 				};
 			}
-			function Wk(t, e, n) {
+			function Kk(t, e, n) {
 				return {
 					set(o) {
 						t.setAttributeNS(n, e, o);
@@ -20022,7 +20378,7 @@
 					},
 				};
 			}
-			function $k(t, e) {
+			function qk(t, e) {
 				return {
 					set(n) {
 						t.style[e] = n;
@@ -20032,38 +20388,38 @@
 					},
 				};
 			}
-			function Gk(t) {
+			function Yk(t) {
 				const e = ua(t, t => {
-					if (t && (t instanceof Nk || rw(t) || iw(t) || sw(t))) {
+					if (t && (t instanceof jk || sw(t) || rw(t) || aw(t))) {
 						return t;
 					}
 				});
 				return e;
 			}
-			function Uk(t) {
+			function $k(t) {
 				if (typeof t == 'string') {
-					t = Qk(t);
+					t = Zk(t);
 				} else if (t.text) {
 					Xk(t);
 				}
 				if (t.on) {
-					t.eventListeners = Yk(t.on);
+					t.eventListeners = Jk(t.on);
 					delete t.on;
 				}
 				if (!t.text) {
 					if (t.attributes) {
-						Jk(t.attributes);
+						Qk(t.attributes);
 					}
 					const e = [];
 					if (t.children) {
-						if (sw(t.children)) {
+						if (aw(t.children)) {
 							e.push(t.children);
 						} else {
 							for (const n of t.children) {
-								if (rw(n) || iw(n) || eu(n)) {
+								if (sw(n) || rw(n) || eu(n)) {
 									e.push(n);
 								} else {
-									e.push(new Mk(n));
+									e.push(new Rk(n));
 								}
 							}
 						}
@@ -20072,39 +20428,39 @@
 				}
 				return t;
 			}
-			function Jk(t) {
+			function Qk(t) {
 				for (const e in t) {
 					if (t[e].value) {
-						t[e].value = _a(t[e].value);
+						t[e].value = Ca(t[e].value);
 					}
-					Zk(t, e);
+					tw(t, e);
 				}
 			}
-			function Yk(t) {
+			function Jk(t) {
 				for (const e in t) {
-					Zk(t, e);
+					tw(t, e);
 				}
 				return t;
 			}
-			function Qk(t) {
+			function Zk(t) {
 				return { text: [t] };
 			}
 			function Xk(t) {
-				t.text = _a(t.text);
-			}
-			function Zk(t, e) {
-				t[e] = _a(t[e]);
+				t.text = Ca(t.text);
 			}
 			function tw(t, e) {
-				if (ow(e)) {
+				t[e] = Ca(t[e]);
+			}
+			function ew(t, e) {
+				if (iw(e)) {
 					return t;
-				} else if (ow(t)) {
+				} else if (iw(t)) {
 					return e;
 				} else {
 					return `${t} ${e}`;
 				}
 			}
-			function ew(t, e) {
+			function nw(t, e) {
 				for (const n in e) {
 					if (t[n]) {
 						t[n].push(...e[n]);
@@ -20113,18 +20469,18 @@
 					}
 				}
 			}
-			function nw(t, e) {
+			function ow(t, e) {
 				if (e.attributes) {
 					if (!t.attributes) {
 						t.attributes = {};
 					}
-					ew(t.attributes, e.attributes);
+					nw(t.attributes, e.attributes);
 				}
 				if (e.eventListeners) {
 					if (!t.eventListeners) {
 						t.eventListeners = {};
 					}
-					ew(t.eventListeners, e.eventListeners);
+					nw(t.eventListeners, e.eventListeners);
 				}
 				if (e.text) {
 					t.text.push(...e.text);
@@ -20135,35 +20491,35 @@
 					}
 					let n = 0;
 					for (const o of e.children) {
-						nw(t.children[n++], o);
+						ow(t.children[n++], o);
 					}
 				}
 			}
-			function ow(t) {
+			function iw(t) {
 				return !t && t !== 0;
 			}
-			function iw(t) {
-				return t instanceof Ok;
-			}
 			function rw(t) {
-				return t instanceof Mk;
+				return t instanceof Lk;
 			}
 			function sw(t) {
-				return t instanceof Sk;
+				return t instanceof Rk;
 			}
-			function aw() {
+			function aw(t) {
+				return t instanceof Tk;
+			}
+			function cw() {
 				return { children: [], bindings: [], attributes: {} };
 			}
-			function cw(t) {
+			function lw(t) {
 				return t == 'class' || t == 'style';
 			}
-			class lw extends Sk {
+			class dw extends Tk {
 				constructor(t, e = []) {
 					super(e);
 					this.locale = t;
 				}
 				attachToDom() {
-					this._bodyCollectionContainer = new Mk({
+					this._bodyCollectionContainer = new Rk({
 						tag: 'div',
 						attributes: {
 							class: ['ck', 'ck-reset_all', 'ck-body', 'ck-rounded-corners'],
@@ -20173,7 +20529,7 @@
 					}).render();
 					let t = document.querySelector('.ck-body-wrapper');
 					if (!t) {
-						t = sf(document, 'div', { class: 'ck-body-wrapper' });
+						t = rg(document, 'div', { class: 'ck-body-wrapper' });
 						document.body.appendChild(t);
 					}
 					t.appendChild(this._bodyCollectionContainer);
@@ -20189,13 +20545,13 @@
 					}
 				}
 			}
-			var dw = n(13);
-			var uw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			uw.insert = 'head';
-			uw.singleton = true;
-			var hw = Bk()(dw['a'], uw);
-			var fw = dw['a'].locals || {};
-			class gw extends Ok {
+			var uw = n(13);
+			var hw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			hw.insert = 'head';
+			hw.singleton = true;
+			var gw = Mk()(uw['a'], hw);
+			var fw = uw['a'].locals || {};
+			class mw extends Lk {
 				constructor() {
 					super();
 					const t = this.bindTemplate;
@@ -20242,13 +20598,13 @@
 					}
 				}
 			}
-			var mw = n(14);
-			var pw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			pw.insert = 'head';
-			pw.singleton = true;
-			var bw = Bk()(mw['a'], pw);
-			var kw = mw['a'].locals || {};
-			class ww extends Ok {
+			var pw = n(14);
+			var bw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			bw.insert = 'head';
+			bw.singleton = true;
+			var kw = Mk()(pw['a'], bw);
+			var ww = pw['a'].locals || {};
+			class Cw extends Lk {
 				constructor(t) {
 					super(t);
 					this.set('text', '');
@@ -20274,13 +20630,13 @@
 					});
 				}
 			}
-			var _w = n(15);
-			var vw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			vw.insert = 'head';
-			vw.singleton = true;
-			var Cw = Bk()(_w['a'], vw);
-			var Aw = _w['a'].locals || {};
-			class yw extends Ok {
+			var Aw = n(15);
+			var _w = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			_w.insert = 'head';
+			_w.singleton = true;
+			var vw = Mk()(Aw['a'], _w);
+			var yw = Aw['a'].locals || {};
+			class xw extends Lk {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
@@ -20303,7 +20659,7 @@
 					this.children = this.createCollection();
 					this.tooltipView = this._createTooltipView();
 					this.labelView = this._createLabelView(n);
-					this.iconView = new gw();
+					this.iconView = new mw();
 					this.iconView.extendTemplate({ attributes: { class: 'ck-button__icon' } });
 					this.keystrokeView = this._createKeystrokeView();
 					this.bind('_tooltipString').to(
@@ -20365,13 +20721,13 @@
 					this.element.focus();
 				}
 				_createTooltipView() {
-					const t = new ww();
+					const t = new Cw();
 					t.bind('text').to(this, '_tooltipString');
 					t.bind('position').to(this, 'tooltipPosition');
 					return t;
 				}
 				_createLabelView(t) {
-					const e = new Ok();
+					const e = new Lk();
 					const n = this.bindTemplate;
 					e.setTemplate({
 						tag: 'span',
@@ -20385,7 +20741,7 @@
 					return e;
 				}
 				_createKeystrokeView() {
-					const t = new Ok();
+					const t = new Lk();
 					t.setTemplate({
 						tag: 'span',
 						attributes: { class: ['ck', 'ck-button__keystroke'] },
@@ -20411,13 +20767,13 @@
 					return '';
 				}
 			}
-			var xw = n(16);
-			var Ew = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Ew.insert = 'head';
-			Ew.singleton = true;
-			var Sw = Bk()(xw['a'], Ew);
-			var Dw = xw['a'].locals || {};
-			class Tw extends yw {
+			var Ew = n(16);
+			var Dw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			Dw.insert = 'head';
+			Dw.singleton = true;
+			var Tw = Mk()(Ew['a'], Dw);
+			var Iw = Ew['a'].locals || {};
+			class Sw extends xw {
 				constructor(t) {
 					super(t);
 					this.isToggleable = true;
@@ -20429,7 +20785,7 @@
 					this.children.add(this.toggleSwitchView);
 				}
 				_createToggleView() {
-					const t = new Ok();
+					const t = new Lk();
 					t.setTemplate({
 						tag: 'span',
 						attributes: { class: ['ck', 'ck-button__toggle'] },
@@ -20438,7 +20794,7 @@
 					return t;
 				}
 			}
-			function Bw(t, e) {
+			function Mw(t, e) {
 				const n = t.t;
 				const o = {
 					Black: n('Black'),
@@ -20465,10 +20821,10 @@
 					return t;
 				});
 			}
-			function Pw(t) {
-				return t.map(Iw).filter(t => !!t);
+			function Nw(t) {
+				return t.map(Bw).filter(t => !!t);
 			}
-			function Iw(t) {
+			function Bw(t) {
 				if (typeof t === 'string') {
 					return { model: t, label: t, hasBorder: false, view: { name: 'span', styles: { color: t } } };
 				} else {
@@ -20480,15 +20836,15 @@
 					};
 				}
 			}
-			var Rw =
+			var zw =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path class="ck-icon__fill" d="M16.935 5.328a2 2 0 0 1 0 2.829l-7.778 7.778a2 2 0 0 1-2.829 0L3.5 13.107a1.999 1.999 0 1 1 2.828-2.829l.707.707a1 1 0 0 0 1.414 0l5.658-5.657a2 2 0 0 1 2.828 0z"/><path d="M14.814 6.035 8.448 12.4a1 1 0 0 1-1.414 0l-1.413-1.415A1 1 0 1 0 4.207 12.4l2.829 2.829a1 1 0 0 0 1.414 0l7.778-7.778a1 1 0 1 0-1.414-1.415z"/></svg>';
-			class zw extends yw {
+			class Pw extends xw {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
 					this.set('color');
 					this.set('hasBorder');
-					this.icon = Rw;
+					this.icon = zw;
 					this.extendTemplate({
 						attributes: {
 							style: { backgroundColor: e.to('color') },
@@ -20505,7 +20861,7 @@
 					this.iconView.fillColor = 'hsl(0, 0%, 100%)';
 				}
 			}
-			class Ow {
+			class Lw {
 				constructor(t) {
 					Object.assign(this, t);
 					if (t.actions && t.keystrokeHandler) {
@@ -20524,10 +20880,10 @@
 					}
 				}
 				get first() {
-					return this.focusables.find(Fw) || null;
+					return this.focusables.find(Ow) || null;
 				}
 				get last() {
-					return this.focusables.filter(Fw).slice(-1)[0] || null;
+					return this.focusables.filter(Ow).slice(-1)[0] || null;
 				}
 				get next() {
 					return this._getFocusableItem(1);
@@ -20578,7 +20934,7 @@
 					let o = (e + n + t) % n;
 					do {
 						const e = this.focusables.get(o);
-						if (Fw(e)) {
+						if (Ow(e)) {
 							return e;
 						}
 						o = (o + n + t) % n;
@@ -20586,16 +20942,16 @@
 					return null;
 				}
 			}
-			function Fw(t) {
+			function Ow(t) {
 				return !!(t.focus && du.window.getComputedStyle(t.element).display != 'none');
 			}
-			var Mw = n(17);
-			var Nw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Nw.insert = 'head';
-			Nw.singleton = true;
-			var Vw = Bk()(Mw['a'], Nw);
-			var Lw = Mw['a'].locals || {};
-			class Hw extends Ok {
+			var Rw = n(17);
+			var jw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			jw.insert = 'head';
+			jw.singleton = true;
+			var Fw = Mk()(Rw['a'], jw);
+			var Vw = Rw['a'].locals || {};
+			class Hw extends Lk {
 				constructor(t, e) {
 					super(t);
 					const n = (e && e.colorDefinitions) || [];
@@ -20605,9 +20961,9 @@
 					}
 					this.set('selectedColor');
 					this.items = this.createCollection();
-					this.focusTracker = new _f();
-					this.keystrokes = new vf();
-					this._focusCycler = new Ow({
+					this.focusTracker = new wg();
+					this.keystrokes = new Cg();
+					this._focusCycler = new Lw({
 						focusables: this.items,
 						focusTracker: this.focusTracker,
 						keystrokeHandler: this.keystrokes,
@@ -20617,7 +20973,7 @@
 						e.isOn = e.color === this.selectedColor;
 					});
 					n.forEach(t => {
-						const e = new zw();
+						const e = new Pw();
 						e.set({ color: t.color, label: t.label, tooltip: true, hasBorder: t.options.hasBorder });
 						e.on('execute', () => {
 							this.fire('execute', { value: t.color, hasBorder: t.options.hasBorder, label: t.label });
@@ -20659,9 +21015,9 @@
 					this.keystrokes.listenTo(this.element);
 				}
 			}
-			var Kw =
+			var Uw =
 				'<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg"><path d="M.941 4.523a.75.75 0 1 1 1.06-1.06l3.006 3.005 3.005-3.005a.75.75 0 1 1 1.06 1.06l-3.549 3.55a.75.75 0 0 1-1.168-.136L.941 4.523z"/></svg>';
-			class jw extends yw {
+			class Ww extends xw {
 				constructor(t) {
 					super(t);
 					this.arrowView = this._createArrowView();
@@ -20673,19 +21029,19 @@
 					this.children.add(this.arrowView);
 				}
 				_createArrowView() {
-					const t = new gw();
-					t.content = Kw;
+					const t = new mw();
+					t.content = Uw;
 					t.extendTemplate({ attributes: { class: 'ck-dropdown__arrow' } });
 					return t;
 				}
 			}
-			var qw = n(18);
-			var Ww = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Ww.insert = 'head';
-			Ww.singleton = true;
-			var $w = Bk()(qw['a'], Ww);
-			var Gw = qw['a'].locals || {};
-			class Uw extends Ok {
+			var Gw = n(18);
+			var Kw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			Kw.insert = 'head';
+			Kw.singleton = true;
+			var qw = Mk()(Gw['a'], Kw);
+			var Yw = Gw['a'].locals || {};
+			class $w extends Lk {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
@@ -20705,8 +21061,8 @@
 					this.children = this.createCollection();
 					this.actionView = this._createActionView();
 					this.arrowView = this._createArrowView();
-					this.keystrokes = new vf();
-					this.focusTracker = new _f();
+					this.keystrokes = new Cg();
+					this.focusTracker = new wg();
 					this.setTemplate({
 						tag: 'div',
 						attributes: {
@@ -20745,7 +21101,7 @@
 					this.actionView.focus();
 				}
 				_createActionView() {
-					const t = new yw();
+					const t = new xw();
 					t.bind(
 						'icon',
 						'isEnabled',
@@ -20764,9 +21120,9 @@
 					return t;
 				}
 				_createArrowView() {
-					const t = new yw();
+					const t = new xw();
 					const e = t.bindTemplate;
-					t.icon = Kw;
+					t.icon = Uw;
 					t.extendTemplate({
 						attributes: {
 							class: 'ck-splitbutton__arrow',
@@ -20779,7 +21135,7 @@
 					return t;
 				}
 			}
-			class Jw extends Ok {
+			class Qw extends Lk {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
@@ -20817,13 +21173,13 @@
 					}
 				}
 			}
-			var Yw = n(19);
-			var Qw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Qw.insert = 'head';
-			Qw.singleton = true;
-			var Xw = Bk()(Yw['a'], Qw);
-			var Zw = Yw['a'].locals || {};
-			function t_(t) {
+			var Jw = n(19);
+			var Zw = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			Zw.insert = 'head';
+			Zw.singleton = true;
+			var Xw = Mk()(Jw['a'], Zw);
+			var tC = Jw['a'].locals || {};
+			function eC(t) {
 				if (!t || !t.parentNode) {
 					return null;
 				}
@@ -20832,33 +21188,33 @@
 				}
 				return t.offsetParent;
 			}
-			function e_({ element: t, target: e, positions: n, limiter: o, fitInViewport: i }) {
-				if (X(e)) {
+			function nC({ element: t, target: e, positions: n, limiter: o, fitInViewport: i }) {
+				if (Z(e)) {
 					e = e();
 				}
-				if (X(o)) {
+				if (Z(o)) {
 					o = o();
 				}
-				const r = t_(t);
-				const s = new uf(t);
-				const a = new uf(e);
+				const r = eC(t);
+				const s = new dg(t);
+				const a = new dg(e);
 				let c;
 				let l;
 				if (!o && !i) {
-					[l, c] = n_(n[0], a, s);
+					[l, c] = oC(n[0], a, s);
 				} else {
-					const t = o && new uf(o).getVisible();
-					const e = i && new uf(du.window);
-					const r = o_(n, { targetRect: a, elementRect: s, limiterRect: t, viewportRect: e });
-					[l, c] = r || n_(n[0], a, s);
+					const t = o && new dg(o).getVisible();
+					const e = i && new dg(du.window);
+					const r = iC(n, { targetRect: a, elementRect: s, limiterRect: t, viewportRect: e });
+					[l, c] = r || oC(n[0], a, s);
 				}
-				let d = a_(c);
+				let d = cC(c);
 				if (r) {
-					d = s_(d, r);
+					d = aC(d, r);
 				}
 				return { left: d.left, top: d.top, name: l };
 			}
-			function n_(t, e, n) {
+			function oC(t, e, n) {
 				const o = t(e, n);
 				if (!o) {
 					return null;
@@ -20866,24 +21222,24 @@
 				const { left: i, top: r, name: s } = o;
 				return [s, n.clone().moveTo(i, r)];
 			}
-			function o_(t, e) {
+			function iC(t, e) {
 				const { elementRect: n, viewportRect: o } = e;
 				const i = n.getArea();
-				const r = i_(t, e);
+				const r = rC(t, e);
 				if (o) {
 					const t = r.filter(({ viewportIntersectArea: t }) => t === i);
-					const e = r_(t, i);
+					const e = sC(t, i);
 					if (e) {
 						return e;
 					}
 				}
-				return r_(r, i);
+				return sC(r, i);
 			}
-			function i_(t, { targetRect: e, elementRect: n, limiterRect: o, viewportRect: i }) {
+			function rC(t, { targetRect: e, elementRect: n, limiterRect: o, viewportRect: i }) {
 				const r = [];
 				const s = n.getArea();
 				for (const a of t) {
-					const t = n_(a, e, n);
+					const t = oC(a, e, n);
 					if (!t) {
 						continue;
 					}
@@ -20911,7 +21267,7 @@
 				}
 				return r;
 			}
-			function r_(t, e) {
+			function sC(t, e) {
 				let n = 0;
 				let o;
 				let i;
@@ -20933,9 +21289,9 @@
 				}
 				return o ? [i, o] : null;
 			}
-			function s_({ left: t, top: e }, n) {
-				const o = a_(new uf(n));
-				const i = lf(n);
+			function aC({ left: t, top: e }, n) {
+				const o = cC(new dg(n));
+				const i = cg(n);
 				t -= o.left;
 				e -= o.top;
 				t += n.scrollLeft;
@@ -20944,11 +21300,11 @@
 				e -= i.top;
 				return { left: t, top: e };
 			}
-			function a_({ left: t, top: e }) {
+			function cC({ left: t, top: e }) {
 				const { scrollX: n, scrollY: o } = du.window;
 				return { left: t + n, top: e + o };
 			}
-			class c_ extends Ok {
+			class lC extends Lk {
 				constructor(t, e, n) {
 					super(t);
 					const o = this.bindTemplate;
@@ -20959,7 +21315,7 @@
 					this.set('class');
 					this.set('id');
 					this.set('panelPosition', 'auto');
-					this.keystrokes = new vf();
+					this.keystrokes = new Cg();
 					this.setTemplate({
 						tag: 'div',
 						attributes: {
@@ -20982,7 +21338,7 @@
 							return;
 						}
 						if (this.panelPosition === 'auto') {
-							this.panelView.position = c_._getOptimalPosition({
+							this.panelView.position = lC._getOptimalPosition({
 								element: this.panelView.element,
 								target: this.buttonView.element,
 								fitInViewport: true,
@@ -21029,7 +21385,7 @@
 						southMiddleWest: a,
 						northMiddleEast: c,
 						northMiddleWest: l,
-					} = c_.defaultPanelPositions;
+					} = lC.defaultPanelPositions;
 					if (this.locale.uiLanguageDirection !== 'rtl') {
 						return [n, o, s, a, t, i, r, c, l, e];
 					} else {
@@ -21037,7 +21393,7 @@
 					}
 				}
 			}
-			c_.defaultPanelPositions = {
+			lC.defaultPanelPositions = {
 				south: (t, e) => ({ top: t.bottom, left: t.left - (e.width - t.width) / 2, name: 's' }),
 				southEast: t => ({ top: t.bottom, left: t.left, name: 'se' }),
 				southWest: (t, e) => ({ top: t.bottom, left: t.left - e.width + t.width, name: 'sw' }),
@@ -21061,27 +21417,27 @@
 					name: 'nmw',
 				}),
 			};
-			c_._getOptimalPosition = e_;
-			class l_ extends Ok {
+			lC._getOptimalPosition = nC;
+			class dC extends Lk {
 				constructor(t) {
 					super(t);
 					this.setTemplate({ tag: 'span', attributes: { class: ['ck', 'ck-toolbar__separator'] } });
 				}
 			}
-			class d_ extends Ok {
+			class uC extends Lk {
 				constructor(t) {
 					super(t);
 					this.setTemplate({ tag: 'span', attributes: { class: ['ck', 'ck-toolbar__line-break'] } });
 				}
 			}
-			function u_(t) {
+			function hC(t) {
 				return t.bindTemplate.to(e => {
 					if (e.target === t.element) {
 						e.preventDefault();
 					}
 				});
 			}
-			function h_(t) {
+			function gC(t) {
 				if (Array.isArray(t)) {
 					return { items: t, removeItems: [] };
 				}
@@ -21090,13 +21446,13 @@
 				}
 				return Object.assign({ items: [], removeItems: [] }, t);
 			}
-			var f_ = n(20);
-			var g_ = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			g_.insert = 'head';
-			g_.singleton = true;
-			var m_ = Bk()(f_['a'], g_);
-			var p_ = f_['a'].locals || {};
-			class b_ extends Ok {
+			var fC = n(20);
+			var mC = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			mC.insert = 'head';
+			mC.singleton = true;
+			var pC = Mk()(fC['a'], mC);
+			var bC = fC['a'].locals || {};
+			class kC extends Lk {
 				constructor(t, e) {
 					super(t);
 					const n = this.bindTemplate;
@@ -21105,16 +21461,16 @@
 					this.set('ariaLabel', o('Editor toolbar'));
 					this.set('maxWidth', 'auto');
 					this.items = this.createCollection();
-					this.focusTracker = new _f();
-					this.keystrokes = new vf();
+					this.focusTracker = new wg();
+					this.keystrokes = new Cg();
 					this.set('class');
 					this.set('isCompact', false);
-					this.itemsView = new k_(t);
+					this.itemsView = new wC(t);
 					this.children = this.createCollection();
 					this.children.add(this.itemsView);
 					this.focusables = this.createCollection();
 					const i = t.uiLanguageDirection === 'rtl';
-					this._focusCycler = new Ow({
+					this._focusCycler = new Lw({
 						focusables: this.focusables,
 						focusTracker: this.focusTracker,
 						keystrokeHandler: this.keystrokes,
@@ -21136,9 +21492,9 @@
 							style: { maxWidth: n.to('maxWidth') },
 						},
 						children: this.children,
-						on: { mousedown: u_(this) },
+						on: { mousedown: hC(this) },
 					});
-					this._behavior = this.options.shouldGroupWhenFull ? new __(this) : new w_(this);
+					this._behavior = this.options.shouldGroupWhenFull ? new AC(this) : new CC(this);
 				}
 				render() {
 					super.render();
@@ -21165,7 +21521,7 @@
 					this._focusCycler.focusLast();
 				}
 				fillFromConfig(t, e) {
-					const n = h_(t);
+					const n = gC(t);
 					const o = n.items.filter((t, o, i) => {
 						if (t === '|') {
 							return true;
@@ -21188,9 +21544,9 @@
 					});
 					const i = this._cleanSeparators(o).map(t => {
 						if (t === '|') {
-							return new l_();
+							return new dC();
 						} else if (t === '-') {
-							return new d_();
+							return new uC();
 						}
 						return e.create(t);
 					});
@@ -21210,7 +21566,7 @@
 					});
 				}
 			}
-			class k_ extends Ok {
+			class wC extends Lk {
 				constructor(t) {
 					super(t);
 					this.children = this.createCollection();
@@ -21221,7 +21577,7 @@
 					});
 				}
 			}
-			class w_ {
+			class CC {
 				constructor(t) {
 					const e = t.bindTemplate;
 					t.set('isVertical', false);
@@ -21232,7 +21588,7 @@
 				render() {}
 				destroy() {}
 			}
-			class __ {
+			class AC {
 				constructor(t) {
 					this.view = t;
 					this.viewChildren = t.children;
@@ -21313,8 +21669,8 @@
 					}
 					const t = this.viewElement;
 					const e = this.viewLocale.uiLanguageDirection;
-					const n = new uf(t.lastChild);
-					const o = new uf(t);
+					const n = new dg(t.lastChild);
+					const o = new dg(t);
 					if (!this.cachedPadding) {
 						const n = du.window.getComputedStyle(t);
 						const o = e === 'ltr' ? 'paddingRight' : 'paddingLeft';
@@ -21328,7 +21684,7 @@
 				}
 				_enableGroupingOnResize() {
 					let t;
-					this.resizeObserver = new mf(this.viewElement, e => {
+					this.resizeObserver = new fg(this.viewElement, e => {
 						if (!t || t !== e.contentRect.width || this.shouldUpdateGroupingOnNextResize) {
 							this.shouldUpdateGroupingOnNextResize = false;
 							this._updateGrouping();
@@ -21344,7 +21700,7 @@
 				}
 				_groupLastItem() {
 					if (!this.groupedItems.length) {
-						this.viewChildren.add(new l_());
+						this.viewChildren.add(new dC());
 						this.viewChildren.add(this.groupedItemsDropdown);
 						this.viewFocusTracker.add(this.groupedItemsDropdown.element);
 					}
@@ -21361,15 +21717,15 @@
 				_createGroupedItemsDropdown() {
 					const t = this.viewLocale;
 					const e = t.t;
-					const n = F_(t);
+					const n = OC(t);
 					n.class = 'ck-toolbar__grouped-dropdown';
 					n.panelPosition = t.uiLanguageDirection === 'ltr' ? 'sw' : 'se';
-					M_(n, []);
+					RC(n, []);
 					n.buttonView.set({
 						label: e('Show more items'),
 						tooltip: true,
 						tooltipPosition: t.uiLanguageDirection === 'rtl' ? 'se' : 'sw',
-						icon: Ak.threeVerticalDots,
+						icon: yk.threeVerticalDots,
 					});
 					n.toolbarView.items.bindTo(this.groupedItems).using(t => t);
 					return n;
@@ -21384,19 +21740,19 @@
 					}
 				}
 			}
-			var v_ = n(21);
-			var C_ = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			C_.insert = 'head';
-			C_.singleton = true;
-			var A_ = Bk()(v_['a'], C_);
-			var y_ = v_['a'].locals || {};
-			class x_ extends Ok {
+			var _C = n(21);
+			var vC = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			vC.insert = 'head';
+			vC.singleton = true;
+			var yC = Mk()(_C['a'], vC);
+			var xC = _C['a'].locals || {};
+			class EC extends Lk {
 				constructor() {
 					super();
 					this.items = this.createCollection();
-					this.focusTracker = new _f();
-					this.keystrokes = new vf();
-					this._focusCycler = new Ow({
+					this.focusTracker = new wg();
+					this.keystrokes = new Cg();
+					this._focusCycler = new Lw({
 						focusables: this.items,
 						focusTracker: this.focusTracker,
 						keystrokeHandler: this.keystrokes,
@@ -21428,7 +21784,7 @@
 					this._focusCycler.focusLast();
 				}
 			}
-			class E_ extends Ok {
+			class DC extends Lk {
 				constructor(t) {
 					super(t);
 					this.children = this.createCollection();
@@ -21442,60 +21798,60 @@
 					this.children.first.focus();
 				}
 			}
-			class S_ extends Ok {
+			class TC extends Lk {
 				constructor(t) {
 					super(t);
 					this.setTemplate({ tag: 'li', attributes: { class: ['ck', 'ck-list__separator'] } });
 				}
 			}
-			var D_ = n(22);
-			var T_ = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			T_.insert = 'head';
-			T_.singleton = true;
-			var B_ = Bk()(D_['a'], T_);
-			var P_ = D_['a'].locals || {};
-			var I_ = n(23);
-			var R_ = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			R_.insert = 'head';
-			R_.singleton = true;
-			var z_ = Bk()(I_['a'], R_);
-			var O_ = I_['a'].locals || {};
-			function F_(t, e = jw) {
+			var IC = n(22);
+			var SC = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			SC.insert = 'head';
+			SC.singleton = true;
+			var MC = Mk()(IC['a'], SC);
+			var NC = IC['a'].locals || {};
+			var BC = n(23);
+			var zC = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			zC.insert = 'head';
+			zC.singleton = true;
+			var PC = Mk()(BC['a'], zC);
+			var LC = BC['a'].locals || {};
+			function OC(t, e = Ww) {
 				const n = new e(t);
-				const o = new Jw(t);
-				const i = new c_(t, n, o);
+				const o = new Qw(t);
+				const i = new lC(t, n, o);
 				n.bind('isEnabled').to(i);
-				if (n instanceof jw) {
+				if (n instanceof Ww) {
 					n.bind('isOn').to(i, 'isOpen');
 				} else {
 					n.arrowView.bind('isOn').to(i, 'isOpen');
 				}
-				V_(i);
+				FC(i);
 				return i;
 			}
-			function M_(t, e) {
+			function RC(t, e) {
 				const n = t.locale;
 				const o = n.t;
-				const i = (t.toolbarView = new b_(n));
+				const i = (t.toolbarView = new kC(n));
 				i.set('ariaLabel', o('Dropdown toolbar'));
 				t.extendTemplate({ attributes: { class: ['ck-toolbar-dropdown'] } });
 				e.map(t => i.items.add(t));
 				t.panelView.children.add(i);
 				i.items.delegate('execute').to(t);
 			}
-			function N_(t, e) {
+			function jC(t, e) {
 				const n = t.locale;
-				const o = (t.listView = new x_(n));
+				const o = (t.listView = new EC(n));
 				o.items.bindTo(e).using(({ type: t, model: e }) => {
 					if (t === 'separator') {
-						return new S_(n);
+						return new TC(n);
 					} else if (t === 'button' || t === 'switchbutton') {
-						const o = new E_(n);
+						const o = new DC(n);
 						let i;
 						if (t === 'button') {
-							i = new yw(n);
+							i = new xw(n);
 						} else {
-							i = new Tw(n);
+							i = new Sw(n);
 						}
 						i.bind(...Object.keys(e)).to(e);
 						i.delegate('execute').to(o);
@@ -21506,14 +21862,14 @@
 				t.panelView.children.add(o);
 				o.items.delegate('execute').to(t);
 			}
-			function V_(t) {
-				L_(t);
-				H_(t);
-				K_(t);
+			function FC(t) {
+				VC(t);
+				HC(t);
+				UC(t);
 			}
-			function L_(t) {
+			function VC(t) {
 				t.on('render', () => {
-					yk({
+					xk({
 						emitter: t,
 						activator: () => t.isOpen,
 						callback: () => {
@@ -21523,15 +21879,15 @@
 					});
 				});
 			}
-			function H_(t) {
+			function HC(t) {
 				t.on('execute', e => {
-					if (e.source instanceof Tw) {
+					if (e.source instanceof Sw) {
 						return;
 					}
 					t.isOpen = false;
 				});
 			}
-			function K_(t) {
+			function UC(t) {
 				t.keystrokes.set('arrowdown', (e, n) => {
 					if (t.isOpen) {
 						t.panelView.focus();
@@ -21545,16 +21901,16 @@
 					}
 				});
 			}
-			var j_ = n(24);
-			var q_ = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			q_.insert = 'head';
-			q_.singleton = true;
-			var W_ = Bk()(j_['a'], q_);
-			var $_ = j_['a'].locals || {};
-			class G_ extends Ok {
+			var WC = n(24);
+			var GC = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			GC.insert = 'head';
+			GC.singleton = true;
+			var KC = Mk()(WC['a'], GC);
+			var qC = WC['a'].locals || {};
+			class YC extends Lk {
 				constructor(t) {
 					super(t);
-					this.body = new lw(t);
+					this.body = new dw(t);
 				}
 				render() {
 					super.render();
@@ -21565,13 +21921,13 @@
 					return super.destroy();
 				}
 			}
-			var U_ = n(25);
-			var J_ = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			J_.insert = 'head';
-			J_.singleton = true;
-			var Y_ = Bk()(U_['a'], J_);
-			var Q_ = U_['a'].locals || {};
-			class X_ extends Ok {
+			var $C = n(25);
+			var QC = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			QC.insert = 'head';
+			QC.singleton = true;
+			var JC = Mk()($C['a'], QC);
+			var ZC = $C['a'].locals || {};
+			class XC extends Lk {
 				constructor(t) {
 					super(t);
 					this.set('text');
@@ -21585,7 +21941,7 @@
 					});
 				}
 			}
-			class Z_ extends G_ {
+			class tA extends YC {
 				constructor(t) {
 					super(t);
 					this.top = this.createCollection();
@@ -21617,13 +21973,13 @@
 				}
 				_createVoiceLabel() {
 					const t = this.t;
-					const e = new X_();
+					const e = new XC();
 					e.text = t('Rich Text Editor');
 					e.extendTemplate({ attributes: { class: 'ck-voice-label' } });
 					return e;
 				}
 			}
-			class tv extends Ok {
+			class eA extends Lk {
 				constructor(t, e, n) {
 					super(t);
 					this.setTemplate({
@@ -21681,7 +22037,7 @@
 					}
 				}
 			}
-			class ev extends tv {
+			class nA extends eA {
 				constructor(t, e, n) {
 					super(t, e, n);
 					this.extendTemplate({ attributes: { role: 'textbox', class: 'ck-editor__editable_inline' } });
@@ -21696,13 +22052,13 @@
 					});
 				}
 			}
-			var nv = n(26);
-			var ov = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			ov.insert = 'head';
-			ov.singleton = true;
-			var iv = Bk()(nv['a'], ov);
-			var rv = nv['a'].locals || {};
-			class sv extends Ok {
+			var oA = n(26);
+			var iA = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			iA.insert = 'head';
+			iA.singleton = true;
+			var rA = Mk()(oA['a'], iA);
+			var sA = oA['a'].locals || {};
+			class aA extends Lk {
 				constructor(t, e = {}) {
 					super(t);
 					const n = this.bindTemplate;
@@ -21714,7 +22070,7 @@
 						attributes: { class: ['ck', 'ck-form__header', n.to('class')] },
 						children: this.children,
 					});
-					const o = new Ok(t);
+					const o = new Lk(t);
 					o.setTemplate({
 						tag: 'span',
 						attributes: { class: ['ck', 'ck-form__header__label'] },
@@ -21723,13 +22079,13 @@
 					this.children.add(o);
 				}
 			}
-			var av = n(27);
-			var cv = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			cv.insert = 'head';
-			cv.singleton = true;
-			var lv = Bk()(av['a'], cv);
-			var dv = av['a'].locals || {};
-			class uv extends Ok {
+			var cA = n(27);
+			var lA = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			lA.insert = 'head';
+			lA.singleton = true;
+			var dA = Mk()(cA['a'], lA);
+			var uA = cA['a'].locals || {};
+			class hA extends Lk {
 				constructor(t) {
 					super(t);
 					this.set('value');
@@ -21738,7 +22094,7 @@
 					this.set('isReadOnly', false);
 					this.set('hasError', false);
 					this.set('ariaDescribedById');
-					this.focusTracker = new _f();
+					this.focusTracker = new wg();
 					this.bind('isFocused').to(this.focusTracker);
 					this.set('isEmpty', true);
 					const e = this.bindTemplate;
@@ -21780,16 +22136,16 @@
 					this.element.focus();
 				}
 				_updateIsEmpty() {
-					this.isEmpty = hv(this.element);
+					this.isEmpty = gA(this.element);
 				}
 				_setDomElementValue(t) {
 					this.element.value = !t && t !== 0 ? '' : t;
 				}
 			}
-			function hv(t) {
+			function gA(t) {
 				return !t.value;
 			}
-			class fv extends Ok {
+			class fA extends Lk {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
@@ -21806,13 +22162,13 @@
 					});
 				}
 			}
-			var gv = n(28);
-			var mv = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			mv.insert = 'head';
-			mv.singleton = true;
-			var pv = Bk()(gv['a'], mv);
-			var bv = gv['a'].locals || {};
-			class kv extends Ok {
+			var mA = n(28);
+			var pA = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			pA.insert = 'head';
+			pA.singleton = true;
+			var bA = Mk()(mA['a'], pA);
+			var kA = mA['a'].locals || {};
+			class wA extends Lk {
 				constructor(t, e) {
 					super(t);
 					const n = `ck-labeled-field-view-${a()}`;
@@ -21855,13 +22211,13 @@
 					});
 				}
 				_createLabelView(t) {
-					const e = new X_(this.locale);
+					const e = new XC(this.locale);
 					e.for = t;
 					e.bind('text').to(this, 'label');
 					return e;
 				}
 				_createStatusView(t) {
-					const e = new Ok(this.locale);
+					const e = new Lk(this.locale);
 					const n = this.bindTemplate;
 					e.setTemplate({
 						tag: 'div',
@@ -21883,8 +22239,8 @@
 					this.fieldView.focus();
 				}
 			}
-			function wv(t, e, n) {
-				const o = new uv(t.locale);
+			function CA(t, e, n) {
+				const o = new hA(t.locale);
 				o.set({ id: e, ariaDescribedById: n });
 				o.bind('isReadOnly').to(t, 'isEnabled', t => !t);
 				o.bind('hasError').to(t, 'errorText', t => !!t);
@@ -21894,13 +22250,13 @@
 				t.bind('isEmpty', 'isFocused', 'placeholder').to(o);
 				return o;
 			}
-			function _v(t, e, n) {
-				const o = F_(t.locale);
+			function AA(t, e, n) {
+				const o = OC(t.locale);
 				o.set({ id: e, ariaDescribedById: n });
 				o.bind('isEnabled').to(t);
 				return o;
 			}
-			class vv extends Pa {
+			class _A extends Ma {
 				static get pluginName() {
 					return 'Notification';
 				}
@@ -21927,26 +22283,26 @@
 					this.fire(e, { message: t.message, type: t.type, title: t.title || '' });
 				}
 			}
-			class Cv {
+			class vA {
 				constructor(t, e) {
 					if (e) {
-						An(this, e);
+						vn(this, e);
 					}
 					if (t) {
 						this.set(t);
 					}
 				}
 			}
-			Hn(Cv, Bn);
-			var Av = n(29);
-			var yv = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			yv.insert = 'head';
-			yv.singleton = true;
-			var xv = Bk()(Av['a'], yv);
-			var Ev = Av['a'].locals || {};
-			const Sv = kf('px');
-			const Dv = du.document.body;
-			class Tv extends Ok {
+			Vn(vA, Sn);
+			var yA = n(29);
+			var xA = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			xA.insert = 'head';
+			xA.singleton = true;
+			var EA = Mk()(yA['a'], xA);
+			var DA = yA['a'].locals || {};
+			const TA = bg('px');
+			const IA = du.document.body;
+			class SA extends Lk {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
@@ -21968,7 +22324,7 @@
 								e.if('withArrow', 'ck-balloon-panel_with-arrow'),
 								e.to('class'),
 							],
-							style: { top: e.to('top', Sv), left: e.to('left', Sv) },
+							style: { top: e.to('top', TA), left: e.to('left', TA) },
 						},
 						children: this.content,
 					});
@@ -21981,7 +22337,7 @@
 				}
 				attachTo(t) {
 					this.show();
-					const e = Tv.defaultPositions;
+					const e = SA.defaultPositions;
 					const n = Object.assign(
 						{},
 						{
@@ -21998,12 +22354,12 @@
 								e.northArrowSouthWest,
 								e.northArrowSouthEast,
 							],
-							limiter: Dv,
+							limiter: IA,
 							fitInViewport: true,
 						},
 						t,
 					);
-					const o = Tv._getOptimalPosition(n);
+					const o = SA._getOptimalPosition(n);
 					const i = parseInt(o.left);
 					const r = parseInt(o.top);
 					const s = o.name;
@@ -22031,8 +22387,8 @@
 				}
 				_startPinning(t) {
 					this.attachTo(t);
-					const e = Bv(t.target);
-					const n = t.limiter ? Bv(t.limiter) : Dv;
+					const e = MA(t.target);
+					const n = t.limiter ? MA(t.limiter) : IA;
 					this.listenTo(
 						du.document,
 						'scroll',
@@ -22055,181 +22411,181 @@
 					this.stopListening(du.window, 'resize');
 				}
 			}
-			function Bv(t) {
-				if (fa(t)) {
+			function MA(t) {
+				if (ga(t)) {
 					return t;
 				}
-				if (cf(t)) {
+				if (ag(t)) {
 					return t.commonAncestorContainer;
 				}
 				if (typeof t == 'function') {
-					return Bv(t());
+					return MA(t());
 				}
 				return null;
 			}
-			Tv.arrowHorizontalOffset = 25;
-			Tv.arrowVerticalOffset = 10;
-			Tv._getOptimalPosition = e_;
-			Tv.defaultPositions = {
+			SA.arrowHorizontalOffset = 25;
+			SA.arrowVerticalOffset = 10;
+			SA._getOptimalPosition = nC;
+			SA.defaultPositions = {
 				northWestArrowSouthWest: (t, e) => ({
-					top: Pv(t, e),
-					left: t.left - Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.left - SA.arrowHorizontalOffset,
 					name: 'arrow_sw',
 				}),
 				northWestArrowSouthMiddleWest: (t, e) => ({
-					top: Pv(t, e),
-					left: t.left - e.width * 0.25 - Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.left - e.width * 0.25 - SA.arrowHorizontalOffset,
 					name: 'arrow_smw',
 				}),
-				northWestArrowSouth: (t, e) => ({ top: Pv(t, e), left: t.left - e.width / 2, name: 'arrow_s' }),
+				northWestArrowSouth: (t, e) => ({ top: NA(t, e), left: t.left - e.width / 2, name: 'arrow_s' }),
 				northWestArrowSouthMiddleEast: (t, e) => ({
-					top: Pv(t, e),
-					left: t.left - e.width * 0.75 + Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.left - e.width * 0.75 + SA.arrowHorizontalOffset,
 					name: 'arrow_sme',
 				}),
 				northWestArrowSouthEast: (t, e) => ({
-					top: Pv(t, e),
-					left: t.left - e.width + Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.left - e.width + SA.arrowHorizontalOffset,
 					name: 'arrow_se',
 				}),
 				northArrowSouthWest: (t, e) => ({
-					top: Pv(t, e),
-					left: t.left + t.width / 2 - Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.left + t.width / 2 - SA.arrowHorizontalOffset,
 					name: 'arrow_sw',
 				}),
 				northArrowSouthMiddleWest: (t, e) => ({
-					top: Pv(t, e),
-					left: t.left + t.width / 2 - e.width * 0.25 - Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.left + t.width / 2 - e.width * 0.25 - SA.arrowHorizontalOffset,
 					name: 'arrow_smw',
 				}),
 				northArrowSouth: (t, e) => ({
-					top: Pv(t, e),
+					top: NA(t, e),
 					left: t.left + t.width / 2 - e.width / 2,
 					name: 'arrow_s',
 				}),
 				northArrowSouthMiddleEast: (t, e) => ({
-					top: Pv(t, e),
-					left: t.left + t.width / 2 - e.width * 0.75 + Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.left + t.width / 2 - e.width * 0.75 + SA.arrowHorizontalOffset,
 					name: 'arrow_sme',
 				}),
 				northArrowSouthEast: (t, e) => ({
-					top: Pv(t, e),
-					left: t.left + t.width / 2 - e.width + Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.left + t.width / 2 - e.width + SA.arrowHorizontalOffset,
 					name: 'arrow_se',
 				}),
 				northEastArrowSouthWest: (t, e) => ({
-					top: Pv(t, e),
-					left: t.right - Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.right - SA.arrowHorizontalOffset,
 					name: 'arrow_sw',
 				}),
 				northEastArrowSouthMiddleWest: (t, e) => ({
-					top: Pv(t, e),
-					left: t.right - e.width * 0.25 - Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.right - e.width * 0.25 - SA.arrowHorizontalOffset,
 					name: 'arrow_smw',
 				}),
-				northEastArrowSouth: (t, e) => ({ top: Pv(t, e), left: t.right - e.width / 2, name: 'arrow_s' }),
+				northEastArrowSouth: (t, e) => ({ top: NA(t, e), left: t.right - e.width / 2, name: 'arrow_s' }),
 				northEastArrowSouthMiddleEast: (t, e) => ({
-					top: Pv(t, e),
-					left: t.right - e.width * 0.75 + Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.right - e.width * 0.75 + SA.arrowHorizontalOffset,
 					name: 'arrow_sme',
 				}),
 				northEastArrowSouthEast: (t, e) => ({
-					top: Pv(t, e),
-					left: t.right - e.width + Tv.arrowHorizontalOffset,
+					top: NA(t, e),
+					left: t.right - e.width + SA.arrowHorizontalOffset,
 					name: 'arrow_se',
 				}),
 				southWestArrowNorthWest: (t, e) => ({
-					top: Iv(t, e),
-					left: t.left - Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.left - SA.arrowHorizontalOffset,
 					name: 'arrow_nw',
 				}),
 				southWestArrowNorthMiddleWest: (t, e) => ({
-					top: Iv(t, e),
-					left: t.left - e.width * 0.25 - Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.left - e.width * 0.25 - SA.arrowHorizontalOffset,
 					name: 'arrow_nmw',
 				}),
-				southWestArrowNorth: (t, e) => ({ top: Iv(t, e), left: t.left - e.width / 2, name: 'arrow_n' }),
+				southWestArrowNorth: (t, e) => ({ top: BA(t, e), left: t.left - e.width / 2, name: 'arrow_n' }),
 				southWestArrowNorthMiddleEast: (t, e) => ({
-					top: Iv(t, e),
-					left: t.left - e.width * 0.75 + Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.left - e.width * 0.75 + SA.arrowHorizontalOffset,
 					name: 'arrow_nme',
 				}),
 				southWestArrowNorthEast: (t, e) => ({
-					top: Iv(t, e),
-					left: t.left - e.width + Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.left - e.width + SA.arrowHorizontalOffset,
 					name: 'arrow_ne',
 				}),
 				southArrowNorthWest: (t, e) => ({
-					top: Iv(t, e),
-					left: t.left + t.width / 2 - Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.left + t.width / 2 - SA.arrowHorizontalOffset,
 					name: 'arrow_nw',
 				}),
 				southArrowNorthMiddleWest: (t, e) => ({
-					top: Iv(t, e),
-					left: t.left + t.width / 2 - e.width * 0.25 - Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.left + t.width / 2 - e.width * 0.25 - SA.arrowHorizontalOffset,
 					name: 'arrow_nmw',
 				}),
 				southArrowNorth: (t, e) => ({
-					top: Iv(t, e),
+					top: BA(t, e),
 					left: t.left + t.width / 2 - e.width / 2,
 					name: 'arrow_n',
 				}),
 				southArrowNorthMiddleEast: (t, e) => ({
-					top: Iv(t, e),
-					left: t.left + t.width / 2 - e.width * 0.75 + Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.left + t.width / 2 - e.width * 0.75 + SA.arrowHorizontalOffset,
 					name: 'arrow_nme',
 				}),
 				southArrowNorthEast: (t, e) => ({
-					top: Iv(t, e),
-					left: t.left + t.width / 2 - e.width + Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.left + t.width / 2 - e.width + SA.arrowHorizontalOffset,
 					name: 'arrow_ne',
 				}),
 				southEastArrowNorthWest: (t, e) => ({
-					top: Iv(t, e),
-					left: t.right - Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.right - SA.arrowHorizontalOffset,
 					name: 'arrow_nw',
 				}),
 				southEastArrowNorthMiddleWest: (t, e) => ({
-					top: Iv(t, e),
-					left: t.right - e.width * 0.25 - Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.right - e.width * 0.25 - SA.arrowHorizontalOffset,
 					name: 'arrow_nmw',
 				}),
-				southEastArrowNorth: (t, e) => ({ top: Iv(t, e), left: t.right - e.width / 2, name: 'arrow_n' }),
+				southEastArrowNorth: (t, e) => ({ top: BA(t, e), left: t.right - e.width / 2, name: 'arrow_n' }),
 				southEastArrowNorthMiddleEast: (t, e) => ({
-					top: Iv(t, e),
-					left: t.right - e.width * 0.75 + Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.right - e.width * 0.75 + SA.arrowHorizontalOffset,
 					name: 'arrow_nme',
 				}),
 				southEastArrowNorthEast: (t, e) => ({
-					top: Iv(t, e),
-					left: t.right - e.width + Tv.arrowHorizontalOffset,
+					top: BA(t, e),
+					left: t.right - e.width + SA.arrowHorizontalOffset,
 					name: 'arrow_ne',
 				}),
 			};
-			function Pv(t, e) {
-				return t.top - e.height - Tv.arrowVerticalOffset;
+			function NA(t, e) {
+				return t.top - e.height - SA.arrowVerticalOffset;
 			}
-			function Iv(t) {
-				return t.bottom + Tv.arrowVerticalOffset;
+			function BA(t) {
+				return t.bottom + SA.arrowVerticalOffset;
 			}
-			var Rv =
+			var zA =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M11.463 5.187a.888.888 0 1 1 1.254 1.255L9.16 10l3.557 3.557a.888.888 0 1 1-1.254 1.255L7.26 10.61a.888.888 0 0 1 .16-1.382l4.043-4.042z"/></svg>';
-			var zv =
+			var PA =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M8.537 14.813a.888.888 0 1 1-1.254-1.255L10.84 10 7.283 6.442a.888.888 0 1 1 1.254-1.255L12.74 9.39a.888.888 0 0 1-.16 1.382l-4.043 4.042z"/></svg>';
-			var Ov = n(30);
-			var Fv = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Fv.insert = 'head';
-			Fv.singleton = true;
-			var Mv = Bk()(Ov['a'], Fv);
-			var Nv = Ov['a'].locals || {};
-			var Vv = n(31);
-			var Lv = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Lv.insert = 'head';
-			Lv.singleton = true;
-			var Hv = Bk()(Vv['a'], Lv);
-			var Kv = Vv['a'].locals || {};
-			const jv = kf('px');
-			class qv extends Kn {
+			var LA = n(30);
+			var OA = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			OA.insert = 'head';
+			OA.singleton = true;
+			var RA = Mk()(LA['a'], OA);
+			var jA = LA['a'].locals || {};
+			var FA = n(31);
+			var VA = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			VA.insert = 'head';
+			VA.singleton = true;
+			var HA = Mk()(FA['a'], VA);
+			var UA = FA['a'].locals || {};
+			const WA = bg('px');
+			class GA extends Hn {
 				static get pluginName() {
 					return 'ContextualBalloon';
 				}
@@ -22245,7 +22601,7 @@
 						return null;
 					};
 					this.set('visibleView', null);
-					this.view = new Tv(t.locale);
+					this.view = new SA(t.locale);
 					t.ui.view.body.add(this.view);
 					t.ui.focusTracker.add(this.view.element);
 					this._viewToStack = new Map();
@@ -22353,7 +22709,7 @@
 					this.showStack(this._getStackId(t[e]));
 				}
 				_createRotatorView() {
-					const t = new Wv(this.editor.locale);
+					const t = new KA(this.editor.locale);
 					const e = this.editor.locale.t;
 					this.view.content.add(t);
 					t.bind('isNavigationVisible').to(
@@ -22386,7 +22742,7 @@
 					return t;
 				}
 				_createFakePanelsView() {
-					const t = new $v(this.editor.locale, this.view);
+					const t = new qA(this.editor.locale, this.view);
 					t.bind('numberOfPanels').to(this, '_numberOfStacks', this, '_singleViewMode', (t, e) => {
 						const n = !e && t >= 2;
 						return n ? Math.min(t - 1, 2) : 0;
@@ -22415,15 +22771,15 @@
 					return t;
 				}
 			}
-			class Wv extends Ok {
+			class KA extends Lk {
 				constructor(t) {
 					super(t);
 					const e = t.t;
 					const n = this.bindTemplate;
 					this.set('isNavigationVisible', true);
-					this.focusTracker = new _f();
-					this.buttonPrevView = this._createButtonView(e('Previous'), Rv);
-					this.buttonNextView = this._createButtonView(e('Next'), zv);
+					this.focusTracker = new wg();
+					this.buttonPrevView = this._createButtonView(e('Previous'), zA);
+					this.buttonNextView = this._createButtonView(e('Next'), PA);
 					this.content = this.createCollection();
 					this.setTemplate({
 						tag: 'div',
@@ -22467,12 +22823,12 @@
 					this.content.clear();
 				}
 				_createButtonView(t, e) {
-					const n = new yw(this.locale);
+					const n = new xw(this.locale);
 					n.set({ label: t, icon: e, tooltip: true });
 					return n;
 				}
 			}
-			class $v extends Ok {
+			class qA extends Lk {
 				constructor(t, e) {
 					super(t);
 					const n = this.bindTemplate;
@@ -22488,10 +22844,10 @@
 						attributes: {
 							class: ['ck-fake-panel', n.to('numberOfPanels', t => (t ? '' : 'ck-hidden'))],
 							style: {
-								top: n.to('top', jv),
-								left: n.to('left', jv),
-								width: n.to('width', jv),
-								height: n.to('height', jv),
+								top: n.to('top', WA),
+								left: n.to('left', WA),
+								width: n.to('width', WA),
+								height: n.to('height', WA),
 							},
 						},
 						children: this.content,
@@ -22507,7 +22863,7 @@
 				}
 				_addPanels(t) {
 					while (t--) {
-						const t = new Ok();
+						const t = new Lk();
 						t.setTemplate({ tag: 'div' });
 						this.content.add(t);
 						this.registerChild(t);
@@ -22524,19 +22880,19 @@
 				updatePosition() {
 					if (this.numberOfPanels) {
 						const { top: t, left: e } = this._balloonPanelView;
-						const { width: n, height: o } = new uf(this._balloonPanelView.element);
+						const { width: n, height: o } = new dg(this._balloonPanelView.element);
 						Object.assign(this, { top: t, left: e, width: n, height: o });
 					}
 				}
 			}
-			var Gv = n(32);
-			var Uv = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Uv.insert = 'head';
-			Uv.singleton = true;
-			var Jv = Bk()(Gv['a'], Uv);
-			var Yv = Gv['a'].locals || {};
-			const Qv = kf('px');
-			class Xv extends Ok {
+			var YA = n(32);
+			var $A = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			$A.insert = 'head';
+			$A.singleton = true;
+			var QA = Mk()(YA['a'], $A);
+			var JA = YA['a'].locals || {};
+			const ZA = bg('px');
+			class XA extends Lk {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
@@ -22549,17 +22905,17 @@
 					this.set('_isStickyToTheLimiter', false);
 					this.set('_hasViewportTopOffset', false);
 					this.content = this.createCollection();
-					this._contentPanelPlaceholder = new Mk({
+					this._contentPanelPlaceholder = new Rk({
 						tag: 'div',
 						attributes: {
 							class: ['ck', 'ck-sticky-panel__placeholder'],
 							style: {
 								display: e.to('isSticky', t => (t ? 'block' : 'none')),
-								height: e.to('isSticky', t => (t ? Qv(this._panelRect.height) : null)),
+								height: e.to('isSticky', t => (t ? ZA(this._panelRect.height) : null)),
 							},
 						},
 					}).render();
-					this._contentPanel = new Mk({
+					this._contentPanel = new Rk({
 						tag: 'div',
 						attributes: {
 							class: [
@@ -22570,10 +22926,10 @@
 							],
 							style: {
 								width: e.to('isSticky', t =>
-									t ? Qv(this._contentPanelPlaceholder.getBoundingClientRect().width) : null,
+									t ? ZA(this._contentPanelPlaceholder.getBoundingClientRect().width) : null,
 								),
-								top: e.to('_hasViewportTopOffset', t => (t ? Qv(this.viewportTopOffset) : null)),
-								bottom: e.to('_isStickyToTheLimiter', t => (t ? Qv(this.limiterBottomOffset) : null)),
+								top: e.to('_hasViewportTopOffset', t => (t ? ZA(this.viewportTopOffset) : null)),
+								bottom: e.to('_isStickyToTheLimiter', t => (t ? ZA(this.limiterBottomOffset) : null)),
 								marginLeft: e.to('_marginLeft'),
 							},
 						},
@@ -22611,7 +22967,7 @@
 						this._isStickyToTheLimiter =
 							e.bottom < t.height + this.limiterBottomOffset + this.viewportTopOffset;
 						this._hasViewportTopOffset = !this._isStickyToTheLimiter && !!this.viewportTopOffset;
-						this._marginLeft = this._isStickyToTheLimiter ? null : Qv(-du.window.scrollX);
+						this._marginLeft = this._isStickyToTheLimiter ? null : ZA(-du.window.scrollX);
 					} else {
 						this._isStickyToTheLimiter = false;
 						this._hasViewportTopOffset = false;
@@ -22619,7 +22975,7 @@
 					}
 				}
 			}
-			function Zv({
+			function t_({
 				origin: t,
 				originKeystrokeHandler: e,
 				originFocusTracker: n,
@@ -22647,26 +23003,26 @@
 					}
 				});
 			}
-			const tC = kf('px');
-			class eC extends Kn {
+			const e_ = bg('px');
+			class n_ extends Hn {
 				static get pluginName() {
 					return 'BalloonToolbar';
 				}
 				static get requires() {
-					return [qv];
+					return [GA];
 				}
 				constructor(t) {
 					super(t);
-					this._balloonConfig = h_(t.config.get('balloonToolbar'));
+					this._balloonConfig = gC(t.config.get('balloonToolbar'));
 					this.toolbarView = this._createToolbarView();
-					this.focusTracker = new _f();
+					this.focusTracker = new wg();
 					t.ui.once('ready', () => {
 						this.focusTracker.add(t.ui.getEditableElement());
 						this.focusTracker.add(this.toolbarView.element);
 					});
 					this._resizeObserver = null;
-					this._balloon = t.plugins.get(qv);
-					this._fireSelectionChangeDebounced = Jh(() => this.fire('_selectionChangeDebounced'), 200);
+					this._balloon = t.plugins.get(GA);
+					this._fireSelectionChangeDebounced = $h(() => this.fire('_selectionChangeDebounced'), 200);
 					this.decorate('show');
 				}
 				init() {
@@ -22694,8 +23050,8 @@
 					if (!this._balloonConfig.shouldNotGroupWhenFull) {
 						this.listenTo(t, 'ready', () => {
 							const e = t.ui.view.editable.element;
-							this._resizeObserver = new mf(e, () => {
-								this.toolbarView.maxWidth = tC(new uf(e).width * 0.9);
+							this._resizeObserver = new fg(e, () => {
+								this.toolbarView.maxWidth = e_(new dg(e).width * 0.9);
 							});
 						});
 					}
@@ -22709,7 +23065,7 @@
 				}
 				_createToolbarView() {
 					const t = !this._balloonConfig.shouldNotGroupWhenFull;
-					const e = new b_(this.editor.locale, { shouldGroupWhenFull: t, isFloating: true });
+					const e = new kC(this.editor.locale, { shouldGroupWhenFull: t, isFloating: true });
 					e.render();
 					return e;
 				}
@@ -22723,7 +23079,7 @@
 					if (e.isCollapsed) {
 						return;
 					}
-					if (oC(e, n)) {
+					if (i_(e, n)) {
 						return;
 					}
 					if (Array.from(this.toolbarView.items).every(t => t.isEnabled !== undefined && !t.isEnabled)) {
@@ -22753,7 +23109,7 @@
 					return {
 						target: () => {
 							const t = i ? o.getFirstRange() : o.getLastRange();
-							const n = uf.getDomRangeRects(e.domConverter.viewRangeToDom(t));
+							const n = dg.getDomRangeRects(e.domConverter.viewRangeToDom(t));
 							if (i) {
 								return n[0];
 							} else {
@@ -22763,7 +23119,7 @@
 								return n[n.length - 1];
 							}
 						},
-						positions: nC(i),
+						positions: o_(i),
 					};
 				}
 				_updatePosition() {
@@ -22780,8 +23136,8 @@
 					}
 				}
 			}
-			function nC(t) {
-				const e = Tv.defaultPositions;
+			function o_(t) {
+				const e = SA.defaultPositions;
 				return t
 					? [
 							e.northWestArrowSouth,
@@ -22808,7 +23164,7 @@
 							e.northEastArrowSouthMiddleWest,
 					  ];
 			}
-			function oC(t, e) {
+			function i_(t, e) {
 				if (t.rangeCount === 1) {
 					return false;
 				}
@@ -22817,14 +23173,14 @@
 					return n && e.isSelectable(n);
 				});
 			}
-			var iC = n(33);
-			var rC = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			rC.insert = 'head';
-			rC.singleton = true;
-			var sC = Bk()(iC['a'], rC);
-			var aC = iC['a'].locals || {};
-			const cC = kf('px');
-			class lC extends yw {
+			var r_ = n(33);
+			var s_ = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			s_.insert = 'head';
+			s_.singleton = true;
+			var a_ = Mk()(r_['a'], s_);
+			var c_ = r_['a'].locals || {};
+			const l_ = bg('px');
+			class d_ extends xw {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
@@ -22835,24 +23191,24 @@
 					this.extendTemplate({
 						attributes: {
 							class: 'ck-block-toolbar-button',
-							style: { top: e.to('top', t => cC(t)), left: e.to('left', t => cC(t)) },
+							style: { top: e.to('top', t => l_(t)), left: e.to('left', t => l_(t)) },
 						},
 					});
 				}
 			}
-			const dC = kf('px');
-			class uC extends Kn {
+			const u_ = bg('px');
+			class h_ extends Hn {
 				static get pluginName() {
 					return 'BlockToolbar';
 				}
 				constructor(t) {
 					super(t);
-					this._blockToolbarConfig = h_(this.editor.config.get('blockToolbar'));
+					this._blockToolbarConfig = gC(this.editor.config.get('blockToolbar'));
 					this.toolbarView = this._createToolbarView();
 					this.panelView = this._createPanelView();
 					this.buttonView = this._createButtonView();
 					this._resizeObserver = null;
-					yk({
+					xk({
 						emitter: this.panelView,
 						contextElements: [this.panelView.element, this.buttonView.element],
 						activator: () => this.panelView.isVisible,
@@ -22888,7 +23244,7 @@
 					if (!e.shouldNotGroupWhenFull) {
 						this.listenTo(this.editor, 'ready', () => {
 							const t = this.editor.ui.view.editable.element;
-							this._resizeObserver = new mf(t, () => {
+							this._resizeObserver = new fg(t, () => {
 								this.toolbarView.maxWidth = this._getToolbarMaxWidth();
 							});
 						});
@@ -22905,7 +23261,7 @@
 				}
 				_createToolbarView() {
 					const t = !this._blockToolbarConfig.shouldNotGroupWhenFull;
-					const e = new b_(this.editor.locale, { shouldGroupWhenFull: t, isFloating: true });
+					const e = new kC(this.editor.locale, { shouldGroupWhenFull: t, isFloating: true });
 					e.focusTracker.on('change:isFocused', (t, e, n) => {
 						if (!n) {
 							this._hidePanel();
@@ -22915,7 +23271,7 @@
 				}
 				_createPanelView() {
 					const t = this.editor;
-					const e = new Tv(t.locale);
+					const e = new SA(t.locale);
 					e.content.add(this.toolbarView);
 					e.class = 'ck-toolbar-container';
 					t.ui.view.body.add(e);
@@ -22929,8 +23285,8 @@
 				_createButtonView() {
 					const t = this.editor;
 					const e = t.t;
-					const n = new lC(t.locale);
-					n.set({ label: e('Edit block'), icon: Ak.pilcrow, withText: false });
+					const n = new d_(t.locale);
+					n.set({ label: e('Edit block'), icon: yk.pilcrow, withText: false });
 					n.bind('isOn').to(this.panelView, 'isVisible');
 					n.bind('tooltip').to(this.panelView, 'isVisible', t => !t);
 					this.listenTo(n, 'execute', () => {
@@ -22991,10 +23347,10 @@
 				}
 				_attachButtonToElement(t) {
 					const e = window.getComputedStyle(t);
-					const n = new uf(this.editor.ui.getEditableElement());
+					const n = new dg(this.editor.ui.getEditableElement());
 					const o = parseInt(e.paddingTop, 10);
 					const i = parseInt(e.lineHeight, 10) || parseInt(e.fontSize, 10) * 1.2;
-					const r = e_({
+					const r = nC({
 						element: this.buttonView.element,
 						target: t,
 						positions: [
@@ -23014,58 +23370,58 @@
 				}
 				_getToolbarMaxWidth() {
 					const t = this.editor.ui.view.editable.element;
-					const e = new uf(t);
-					const n = new uf(this.buttonView.element);
+					const e = new dg(t);
+					const n = new dg(this.buttonView.element);
 					const o = this.editor.locale.uiLanguageDirection === 'rtl';
 					const i = o ? n.left - e.right + n.width : e.left - n.left;
-					return dC(e.width + i);
+					return u_(e.width + i);
 				}
 			}
-			var hC = n(34);
-			var fC = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			fC.insert = 'head';
-			fC.singleton = true;
-			var gC = Bk()(hC['a'], fC);
-			var mC = hC['a'].locals || {};
-			const pC = new WeakMap();
-			function bC(t) {
+			var g_ = n(34);
+			var f_ = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			f_.insert = 'head';
+			f_.singleton = true;
+			var m_ = Mk()(g_['a'], f_);
+			var p_ = g_['a'].locals || {};
+			const b_ = new WeakMap();
+			function k_(t) {
 				const { view: e, element: n, text: o, isDirectHost: i = true, keepOnFocus: r = false } = t;
 				const s = e.document;
-				if (!pC.has(s)) {
-					pC.set(s, new Map());
-					s.registerPostFixer(t => CC(s, t));
+				if (!b_.has(s)) {
+					b_.set(s, new Map());
+					s.registerPostFixer(t => v_(s, t));
 				}
-				pC.get(s).set(n, { text: o, isDirectHost: i, keepOnFocus: r, hostElement: i ? n : null });
-				e.change(t => CC(s, t));
+				b_.get(s).set(n, { text: o, isDirectHost: i, keepOnFocus: r, hostElement: i ? n : null });
+				e.change(t => v_(s, t));
 			}
-			function kC(t, e) {
+			function w_(t, e) {
 				const n = e.document;
 				t.change(t => {
-					if (!pC.has(n)) {
+					if (!b_.has(n)) {
 						return;
 					}
-					const o = pC.get(n);
+					const o = b_.get(n);
 					const i = o.get(e);
 					t.removeAttribute('data-placeholder', i.hostElement);
-					_C(t, i.hostElement);
+					A_(t, i.hostElement);
 					o.delete(e);
 				});
 			}
-			function wC(t, e) {
+			function C_(t, e) {
 				if (!e.hasClass('ck-placeholder')) {
 					t.addClass('ck-placeholder', e);
 					return true;
 				}
 				return false;
 			}
-			function _C(t, e) {
+			function A_(t, e) {
 				if (e.hasClass('ck-placeholder')) {
 					t.removeClass('ck-placeholder', e);
 					return true;
 				}
 				return false;
 			}
-			function vC(t, e) {
+			function __(t, e) {
 				if (!t.isAttached()) {
 					return false;
 				}
@@ -23084,14 +23440,14 @@
 				const r = i.anchor;
 				return r && r.parent !== t;
 			}
-			function CC(t, e) {
-				const n = pC.get(t);
+			function v_(t, e) {
+				const n = b_.get(t);
 				const o = [];
 				let i = false;
 				for (const [t, r] of n) {
 					if (r.isDirectHost) {
 						o.push(t);
-						if (AC(e, t, r)) {
+						if (y_(e, t, r)) {
 							i = true;
 						}
 					}
@@ -23100,7 +23456,7 @@
 					if (r.isDirectHost) {
 						continue;
 					}
-					const n = yC(t);
+					const n = x_(t);
 					if (!n) {
 						continue;
 					}
@@ -23108,13 +23464,13 @@
 						continue;
 					}
 					r.hostElement = n;
-					if (AC(e, t, r)) {
+					if (y_(e, t, r)) {
 						i = true;
 					}
 				}
 				return i;
 			}
-			function AC(t, e, n) {
+			function y_(t, e, n) {
 				const { text: o, isDirectHost: i, hostElement: r } = n;
 				let s = false;
 				if (r.getAttribute('data-placeholder') !== o) {
@@ -23122,16 +23478,16 @@
 					s = true;
 				}
 				const a = i || e.childCount == 1;
-				if (a && vC(r, n.keepOnFocus)) {
-					if (wC(t, r)) {
+				if (a && __(r, n.keepOnFocus)) {
+					if (C_(t, r)) {
 						s = true;
 					}
-				} else if (_C(t, r)) {
+				} else if (A_(t, r)) {
 					s = true;
 				}
 				return s;
 			}
-			function yC(t) {
+			function x_(t) {
 				if (t.childCount) {
 					const e = t.getChild(0);
 					if (e.is('element') && !e.is('uiElement')) {
@@ -23140,27 +23496,27 @@
 				}
 				return null;
 			}
-			const xC = new Map();
-			function EC(t, e, n) {
-				let o = xC.get(t);
+			const E_ = new Map();
+			function D_(t, e, n) {
+				let o = E_.get(t);
 				if (!o) {
 					o = new Map();
-					xC.set(t, o);
+					E_.set(t, o);
 				}
 				o.set(e, n);
 			}
-			function SC(t, e) {
-				const n = xC.get(t);
+			function T_(t, e) {
+				const n = E_.get(t);
 				if (n && n.has(e)) {
 					return n.get(e);
 				}
-				return DC;
+				return I_;
 			}
-			function DC(t) {
+			function I_(t) {
 				return [t];
 			}
-			function TC(t, e, n = {}) {
-				const o = SC(t.constructor, e.constructor);
+			function S_(t, e, n = {}) {
+				const o = T_(t.constructor, e.constructor);
 				try {
 					t = t.clone();
 					return o(t, e, n);
@@ -23168,10 +23524,10 @@
 					throw t;
 				}
 			}
-			function BC(t, e, n) {
+			function M_(t, e, n) {
 				t = t.slice();
 				e = e.slice();
-				const o = new PC(n.document, n.useRelations, n.forceWeakRemove);
+				const o = new N_(n.document, n.useRelations, n.forceWeakRemove);
 				o.setOriginalOperations(t);
 				o.setOriginalOperations(e);
 				const i = o.originalOperations;
@@ -23197,8 +23553,8 @@
 						continue;
 					}
 					const s = e[i];
-					const c = TC(n, s, o.getContext(n, s, true));
-					const l = TC(s, n, o.getContext(s, n, false));
+					const c = S_(n, s, o.getContext(n, s, true));
+					const l = S_(s, n, o.getContext(s, n, false));
 					o.updateRelation(n, s);
 					o.setOriginalOperations(c, n);
 					o.setOriginalOperations(l, s);
@@ -23211,14 +23567,14 @@
 				if (n.padWithNoOps) {
 					const n = t.length - s.originalOperationsACount;
 					const o = e.length - s.originalOperationsBCount;
-					RC(t, o - n);
-					RC(e, n - o);
+					z_(t, o - n);
+					z_(e, n - o);
 				}
-				IC(t, s.nextBaseVersionB);
-				IC(e, s.nextBaseVersionA);
+				B_(t, s.nextBaseVersionB);
+				B_(e, s.nextBaseVersionA);
 				return { operationsA: t, operationsB: e, originalOperations: i };
 			}
-			class PC {
+			class N_ {
 				constructor(t, e, n = false) {
 					this.originalOperations = new Map();
 					this._history = t.history;
@@ -23278,7 +23634,7 @@
 									) {
 										this._setRelation(t, e, 'splitBefore');
 									} else {
-										const n = Uf._createFromPositionAndShift(e.sourcePosition, e.howMany);
+										const n = qg._createFromPositionAndShift(e.sourcePosition, e.howMany);
 										if (
 											t.splitPosition.hasSameParentAs(e.sourcePosition) &&
 											n.containsPosition(t.splitPosition)
@@ -23314,14 +23670,14 @@
 							}
 							break;
 						}
-						case vp: {
+						case Ap: {
 							const n = t.newRange;
 							if (!n) {
 								return;
 							}
 							switch (e.constructor) {
 								case wp: {
-									const o = Uf._createFromPositionAndShift(e.sourcePosition, e.howMany);
+									const o = qg._createFromPositionAndShift(e.sourcePosition, e.howMany);
 									const i = o.containsPosition(n.start) || o.start.isEqual(n.start);
 									const r = o.containsPosition(n.end) || o.end.isEqual(n.end);
 									if ((i || r) && !o.containsRange(n)) {
@@ -23390,17 +23746,17 @@
 					r.set(i, n);
 				}
 			}
-			function IC(t, e) {
+			function B_(t, e) {
 				for (const n of t) {
 					n.baseVersion = e++;
 				}
 			}
-			function RC(t, e) {
+			function z_(t, e) {
 				for (let n = 0; n < e; n++) {
-					t.push(new Up(0));
+					t.push(new Yp(0));
 				}
 			}
-			EC(bp, bp, (t, e, n) => {
+			D_(bp, bp, (t, e, n) => {
 				if (t.key === e.key && t.range.start.hasSameParentAs(e.range.start)) {
 					const o = t.range.getDifference(e.range).map(e => new bp(e, t.key, t.oldValue, t.newValue, 0));
 					const i = t.range.getIntersection(e.range);
@@ -23410,19 +23766,19 @@
 						}
 					}
 					if (o.length == 0) {
-						return [new Up(0)];
+						return [new Yp(0)];
 					}
 					return o;
 				} else {
 					return [t];
 				}
 			});
-			EC(bp, _p, (t, e) => {
+			D_(bp, Cp, (t, e) => {
 				if (t.range.start.hasSameParentAs(e.position) && t.range.containsPosition(e.position)) {
 					const n = t.range._getTransformedByInsertion(e.position, e.howMany, !e.shouldReceiveAttributes);
 					const o = n.map(e => new bp(e, t.key, t.oldValue, t.newValue, t.baseVersion));
 					if (e.shouldReceiveAttributes) {
-						const n = zC(e, t.key, t.oldValue);
+						const n = P_(e, t.key, t.oldValue);
 						if (n) {
 							o.unshift(n);
 						}
@@ -23432,20 +23788,20 @@
 				t.range = t.range._getTransformedByInsertion(e.position, e.howMany, false)[0];
 				return [t];
 			});
-			function zC(t, e, n) {
+			function P_(t, e, n) {
 				const o = t.nodes;
 				const i = o.getNode(0).getAttribute(e);
 				if (i == n) {
 					return null;
 				}
-				const r = new Uf(t.position, t.position.getShiftedBy(t.howMany));
+				const r = new qg(t.position, t.position.getShiftedBy(t.howMany));
 				return new bp(r, e, i, n, 0);
 			}
-			EC(bp, yp, (t, e) => {
+			D_(bp, yp, (t, e) => {
 				const n = [];
 				if (t.range.start.hasSameParentAs(e.deletionPosition)) {
 					if (t.range.containsPosition(e.deletionPosition) || t.range.start.isEqual(e.deletionPosition)) {
-						n.push(Uf._createFromPositionAndShift(e.graveyardPosition, 1));
+						n.push(qg._createFromPositionAndShift(e.graveyardPosition, 1));
 					}
 				}
 				const o = t.range._getTransformedByMergeOperation(e);
@@ -23454,12 +23810,12 @@
 				}
 				return n.map(e => new bp(e, t.key, t.oldValue, t.newValue, t.baseVersion));
 			});
-			EC(bp, wp, (t, e) => {
-				const n = OC(t.range, e);
+			D_(bp, wp, (t, e) => {
+				const n = L_(t.range, e);
 				return n.map(e => new bp(e, t.key, t.oldValue, t.newValue, t.baseVersion));
 			});
-			function OC(t, e) {
-				const n = Uf._createFromPositionAndShift(e.sourcePosition, e.howMany);
+			function L_(t, e) {
+				const n = qg._createFromPositionAndShift(e.sourcePosition, e.howMany);
 				let o = null;
 				let i = [];
 				if (n.containsRange(t, true)) {
@@ -23483,7 +23839,7 @@
 				}
 				return r;
 			}
-			EC(bp, xp, (t, e) => {
+			D_(bp, xp, (t, e) => {
 				if (t.range.end.isEqual(e.insertionPosition)) {
 					if (!e.graveyardPosition) {
 						t.range.end.offset++;
@@ -23492,7 +23848,7 @@
 				}
 				if (t.range.start.hasSameParentAs(e.splitPosition) && t.range.containsPosition(e.splitPosition)) {
 					const n = t.clone();
-					n.range = new Uf(
+					n.range = new qg(
 						e.moveTargetPosition.clone(),
 						t.range.end._getCombined(e.splitPosition, e.moveTargetPosition),
 					);
@@ -23503,40 +23859,40 @@
 				t.range = t.range._getTransformedBySplitOperation(e);
 				return [t];
 			});
-			EC(_p, bp, (t, e) => {
+			D_(Cp, bp, (t, e) => {
 				const n = [t];
 				if (
 					t.shouldReceiveAttributes &&
 					t.position.hasSameParentAs(e.range.start) &&
 					e.range.containsPosition(t.position)
 				) {
-					const o = zC(t, e.key, e.newValue);
+					const o = P_(t, e.key, e.newValue);
 					if (o) {
 						n.push(o);
 					}
 				}
 				return n;
 			});
-			EC(_p, _p, (t, e, n) => {
+			D_(Cp, Cp, (t, e, n) => {
 				if (t.position.isEqual(e.position) && n.aIsStrong) {
 					return [t];
 				}
 				t.position = t.position._getTransformedByInsertOperation(e);
 				return [t];
 			});
-			EC(_p, wp, (t, e) => {
+			D_(Cp, wp, (t, e) => {
 				t.position = t.position._getTransformedByMoveOperation(e);
 				return [t];
 			});
-			EC(_p, xp, (t, e) => {
+			D_(Cp, xp, (t, e) => {
 				t.position = t.position._getTransformedBySplitOperation(e);
 				return [t];
 			});
-			EC(_p, yp, (t, e) => {
+			D_(Cp, yp, (t, e) => {
 				t.position = t.position._getTransformedByMergeOperation(e);
 				return [t];
 			});
-			EC(vp, _p, (t, e) => {
+			D_(Ap, Cp, (t, e) => {
 				if (t.oldRange) {
 					t.oldRange = t.oldRange._getTransformedByInsertOperation(e)[0];
 				}
@@ -23545,17 +23901,17 @@
 				}
 				return [t];
 			});
-			EC(vp, vp, (t, e, n) => {
+			D_(Ap, Ap, (t, e, n) => {
 				if (t.name == e.name) {
 					if (n.aIsStrong) {
 						t.oldRange = e.newRange ? e.newRange.clone() : null;
 					} else {
-						return [new Up(0)];
+						return [new Yp(0)];
 					}
 				}
 				return [t];
 			});
-			EC(vp, yp, (t, e) => {
+			D_(Ap, yp, (t, e) => {
 				if (t.oldRange) {
 					t.oldRange = t.oldRange._getTransformedByMergeOperation(e);
 				}
@@ -23564,13 +23920,13 @@
 				}
 				return [t];
 			});
-			EC(vp, wp, (t, e, n) => {
+			D_(Ap, wp, (t, e, n) => {
 				if (t.oldRange) {
-					t.oldRange = Uf._createFromRanges(t.oldRange._getTransformedByMoveOperation(e));
+					t.oldRange = qg._createFromRanges(t.oldRange._getTransformedByMoveOperation(e));
 				}
 				if (t.newRange) {
 					if (n.abRelation) {
-						const o = Uf._createFromRanges(t.newRange._getTransformedByMoveOperation(e));
+						const o = qg._createFromRanges(t.newRange._getTransformedByMoveOperation(e));
 						if (n.abRelation.side == 'left' && e.targetPosition.isEqual(t.newRange.start)) {
 							t.newRange.start.path = n.abRelation.path;
 							t.newRange.end = o.end;
@@ -23581,11 +23937,11 @@
 							return [t];
 						}
 					}
-					t.newRange = Uf._createFromRanges(t.newRange._getTransformedByMoveOperation(e));
+					t.newRange = qg._createFromRanges(t.newRange._getTransformedByMoveOperation(e));
 				}
 				return [t];
 			});
-			EC(vp, xp, (t, e, n) => {
+			D_(Ap, xp, (t, e, n) => {
 				if (t.oldRange) {
 					t.oldRange = t.oldRange._getTransformedBySplitOperation(e);
 				}
@@ -23593,14 +23949,14 @@
 					if (n.abRelation) {
 						const o = t.newRange._getTransformedBySplitOperation(e);
 						if (t.newRange.start.isEqual(e.splitPosition) && n.abRelation.wasStartBeforeMergedElement) {
-							t.newRange.start = qf._createAt(e.insertionPosition);
+							t.newRange.start = Ug._createAt(e.insertionPosition);
 						} else if (t.newRange.start.isEqual(e.splitPosition) && !n.abRelation.wasInLeftElement) {
-							t.newRange.start = qf._createAt(e.moveTargetPosition);
+							t.newRange.start = Ug._createAt(e.moveTargetPosition);
 						}
 						if (t.newRange.end.isEqual(e.splitPosition) && n.abRelation.wasInRightElement) {
-							t.newRange.end = qf._createAt(e.moveTargetPosition);
+							t.newRange.end = Ug._createAt(e.moveTargetPosition);
 						} else if (t.newRange.end.isEqual(e.splitPosition) && n.abRelation.wasEndBeforeMergedElement) {
-							t.newRange.end = qf._createAt(e.insertionPosition);
+							t.newRange.end = Ug._createAt(e.insertionPosition);
 						} else {
 							t.newRange.end = o.end;
 						}
@@ -23610,7 +23966,7 @@
 				}
 				return [t];
 			});
-			EC(yp, _p, (t, e) => {
+			D_(yp, Cp, (t, e) => {
 				if (t.sourcePosition.hasSameParentAs(e.position)) {
 					t.howMany += e.howMany;
 				}
@@ -23618,14 +23974,14 @@
 				t.targetPosition = t.targetPosition._getTransformedByInsertOperation(e);
 				return [t];
 			});
-			EC(yp, yp, (t, e, n) => {
+			D_(yp, yp, (t, e, n) => {
 				if (t.sourcePosition.isEqual(e.sourcePosition) && t.targetPosition.isEqual(e.targetPosition)) {
 					if (!n.bWasUndone) {
-						return [new Up(0)];
+						return [new Yp(0)];
 					} else {
 						const n = e.graveyardPosition.path.slice();
 						n.push(0);
-						t.sourcePosition = new qf(e.graveyardPosition.root, n);
+						t.sourcePosition = new Ug(e.graveyardPosition.root, n);
 						t.howMany = 0;
 						return [t];
 					}
@@ -23646,7 +24002,7 @@
 						const o = t.targetPosition._getTransformedByMergeOperation(e);
 						return [new wp(n, t.howMany, o, 0)];
 					} else {
-						return [new Up(0)];
+						return [new Yp(0)];
 					}
 				}
 				if (t.sourcePosition.hasSameParentAs(e.targetPosition)) {
@@ -23659,11 +24015,11 @@
 				}
 				return [t];
 			});
-			EC(yp, wp, (t, e, n) => {
-				const o = Uf._createFromPositionAndShift(e.sourcePosition, e.howMany);
+			D_(yp, wp, (t, e, n) => {
+				const o = qg._createFromPositionAndShift(e.sourcePosition, e.howMany);
 				if (e.type == 'remove' && !n.bWasUndone && !n.forceWeakRemove) {
 					if (t.deletionPosition.hasSameParentAs(e.sourcePosition) && o.containsPosition(t.sourcePosition)) {
-						return [new Up(0)];
+						return [new Yp(0)];
 					}
 				}
 				if (t.sourcePosition.hasSameParentAs(e.targetPosition)) {
@@ -23679,7 +24035,7 @@
 				}
 				return [t];
 			});
-			EC(yp, xp, (t, e, n) => {
+			D_(yp, xp, (t, e, n) => {
 				if (e.graveyardPosition) {
 					t.graveyardPosition = t.graveyardPosition._getTransformedByDeletion(e.graveyardPosition, 1);
 					if (t.deletionPosition.isEqual(e.graveyardPosition)) {
@@ -23713,8 +24069,8 @@
 				t.targetPosition = t.targetPosition._getTransformedBySplitOperation(e);
 				return [t];
 			});
-			EC(wp, _p, (t, e) => {
-				const n = Uf._createFromPositionAndShift(t.sourcePosition, t.howMany);
+			D_(wp, Cp, (t, e) => {
+				const n = qg._createFromPositionAndShift(t.sourcePosition, t.howMany);
 				const o = n._getTransformedByInsertOperation(e, false)[0];
 				t.sourcePosition = o.start;
 				t.howMany = o.end.offset - o.start.offset;
@@ -23723,9 +24079,9 @@
 				}
 				return [t];
 			});
-			EC(wp, wp, (t, e, n) => {
-				const o = Uf._createFromPositionAndShift(t.sourcePosition, t.howMany);
-				const i = Uf._createFromPositionAndShift(e.sourcePosition, e.howMany);
+			D_(wp, wp, (t, e, n) => {
+				const o = qg._createFromPositionAndShift(t.sourcePosition, t.howMany);
+				const i = qg._createFromPositionAndShift(e.sourcePosition, e.howMany);
 				let r = n.aIsStrong;
 				let s = !n.aIsStrong;
 				if (n.abRelation == 'insertBefore' || n.baRelation == 'insertAfter') {
@@ -23739,26 +24095,26 @@
 				} else {
 					a = t.targetPosition._getTransformedByMove(e.sourcePosition, e.targetPosition, e.howMany);
 				}
-				if (FC(t, e) && FC(e, t)) {
+				if (O_(t, e) && O_(e, t)) {
 					return [e.getReversed()];
 				}
 				const c = o.containsPosition(e.targetPosition);
 				if (c && o.containsRange(i, true)) {
 					o.start = o.start._getTransformedByMove(e.sourcePosition, e.targetPosition, e.howMany);
 					o.end = o.end._getTransformedByMove(e.sourcePosition, e.targetPosition, e.howMany);
-					return MC([o], a);
+					return R_([o], a);
 				}
 				const l = i.containsPosition(t.targetPosition);
 				if (l && i.containsRange(o, true)) {
 					o.start = o.start._getCombined(e.sourcePosition, e.getMovedRangeStart());
 					o.end = o.end._getCombined(e.sourcePosition, e.getMovedRangeStart());
-					return MC([o], a);
+					return R_([o], a);
 				}
-				const d = Ia(t.sourcePosition.getParentPath(), e.sourcePosition.getParentPath());
+				const d = Na(t.sourcePosition.getParentPath(), e.sourcePosition.getParentPath());
 				if (d == 'prefix' || d == 'extension') {
 					o.start = o.start._getTransformedByMove(e.sourcePosition, e.targetPosition, e.howMany);
 					o.end = o.end._getTransformedByMove(e.sourcePosition, e.targetPosition, e.howMany);
-					return MC([o], a);
+					return R_([o], a);
 				}
 				if (t.type == 'remove' && e.type != 'remove' && !n.aWasUndone && !n.forceWeakRemove) {
 					r = true;
@@ -23770,32 +24126,32 @@
 				for (const t of h) {
 					t.start = t.start._getTransformedByDeletion(e.sourcePosition, e.howMany);
 					t.end = t.end._getTransformedByDeletion(e.sourcePosition, e.howMany);
-					const n = Ia(t.start.getParentPath(), e.getMovedRangeStart().getParentPath()) == 'same';
+					const n = Na(t.start.getParentPath(), e.getMovedRangeStart().getParentPath()) == 'same';
 					const o = t._getTransformedByInsertion(e.getMovedRangeStart(), e.howMany, n);
 					u.push(...o);
 				}
-				const f = o.getIntersection(i);
-				if (f !== null && r) {
-					f.start = f.start._getCombined(e.sourcePosition, e.getMovedRangeStart());
-					f.end = f.end._getCombined(e.sourcePosition, e.getMovedRangeStart());
+				const g = o.getIntersection(i);
+				if (g !== null && r) {
+					g.start = g.start._getCombined(e.sourcePosition, e.getMovedRangeStart());
+					g.end = g.end._getCombined(e.sourcePosition, e.getMovedRangeStart());
 					if (u.length === 0) {
-						u.push(f);
+						u.push(g);
 					} else if (u.length == 1) {
 						if (i.start.isBefore(o.start) || i.start.isEqual(o.start)) {
-							u.unshift(f);
+							u.unshift(g);
 						} else {
-							u.push(f);
+							u.push(g);
 						}
 					} else {
-						u.splice(1, 0, f);
+						u.splice(1, 0, g);
 					}
 				}
 				if (u.length === 0) {
-					return [new Up(t.baseVersion)];
+					return [new Yp(t.baseVersion)];
 				}
-				return MC(u, a);
+				return R_(u, a);
 			});
-			EC(wp, xp, (t, e, n) => {
+			D_(wp, xp, (t, e, n) => {
 				let o = t.targetPosition.clone();
 				if (
 					!t.targetPosition.isEqual(e.insertionPosition) ||
@@ -23804,7 +24160,7 @@
 				) {
 					o = t.targetPosition._getTransformedBySplitOperation(e);
 				}
-				const i = Uf._createFromPositionAndShift(t.sourcePosition, t.howMany);
+				const i = qg._createFromPositionAndShift(t.sourcePosition, t.howMany);
 				if (i.end.isEqual(e.insertionPosition)) {
 					if (!e.graveyardPosition) {
 						t.howMany++;
@@ -23813,10 +24169,10 @@
 					return [t];
 				}
 				if (i.start.hasSameParentAs(e.splitPosition) && i.containsPosition(e.splitPosition)) {
-					let t = new Uf(e.splitPosition, i.end);
+					let t = new qg(e.splitPosition, i.end);
 					t = t._getTransformedBySplitOperation(e);
-					const n = [new Uf(i.start, e.splitPosition), t];
-					return MC(n, o);
+					const n = [new qg(i.start, e.splitPosition), t];
+					return R_(n, o);
 				}
 				if (t.targetPosition.isEqual(e.splitPosition) && n.abRelation == 'insertAtSource') {
 					o = e.moveTargetPosition;
@@ -23829,13 +24185,13 @@
 				if (e.graveyardPosition) {
 					const o = i.start.isEqual(e.graveyardPosition) || i.containsPosition(e.graveyardPosition);
 					if (t.howMany > 1 && o && !n.aWasUndone) {
-						s.push(Uf._createFromPositionAndShift(e.insertionPosition, 1));
+						s.push(qg._createFromPositionAndShift(e.insertionPosition, 1));
 					}
 				}
-				return MC(s, o);
+				return R_(s, o);
 			});
-			EC(wp, yp, (t, e, n) => {
-				const o = Uf._createFromPositionAndShift(t.sourcePosition, t.howMany);
+			D_(wp, yp, (t, e, n) => {
+				const o = qg._createFromPositionAndShift(t.sourcePosition, t.howMany);
 				if (e.deletionPosition.hasSameParentAs(t.sourcePosition) && o.containsPosition(e.sourcePosition)) {
 					if (t.type == 'remove' && !n.forceWeakRemove) {
 						if (!n.aWasUndone) {
@@ -23851,7 +24207,7 @@
 							const s = new wp(o, 1, r, 0);
 							const a = s.getMovedRangeStart().path.slice();
 							a.push(0);
-							const c = new qf(s.targetPosition.root, a);
+							const c = new Ug(s.targetPosition.root, a);
 							i = i._getTransformedByMove(o, r, 1);
 							const l = new wp(i, e.howMany, c, 0);
 							n.push(s);
@@ -23861,7 +24217,7 @@
 					} else {
 						if (t.howMany == 1) {
 							if (!n.bWasUndone) {
-								return [new Up(0)];
+								return [new Yp(0)];
 							} else {
 								t.sourcePosition = e.graveyardPosition.clone();
 								t.targetPosition = t.targetPosition._getTransformedByMergeOperation(e);
@@ -23870,18 +24226,18 @@
 						}
 					}
 				}
-				const i = Uf._createFromPositionAndShift(t.sourcePosition, t.howMany);
+				const i = qg._createFromPositionAndShift(t.sourcePosition, t.howMany);
 				const r = i._getTransformedByMergeOperation(e);
 				t.sourcePosition = r.start;
 				t.howMany = r.end.offset - r.start.offset;
 				t.targetPosition = t.targetPosition._getTransformedByMergeOperation(e);
 				return [t];
 			});
-			EC(Cp, _p, (t, e) => {
+			D_(_p, Cp, (t, e) => {
 				t.position = t.position._getTransformedByInsertOperation(e);
 				return [t];
 			});
-			EC(Cp, yp, (t, e) => {
+			D_(_p, yp, (t, e) => {
 				if (t.position.isEqual(e.deletionPosition)) {
 					t.position = e.graveyardPosition.clone();
 					t.position.stickiness = 'toNext';
@@ -23890,41 +24246,41 @@
 				t.position = t.position._getTransformedByMergeOperation(e);
 				return [t];
 			});
-			EC(Cp, wp, (t, e) => {
+			D_(_p, wp, (t, e) => {
 				t.position = t.position._getTransformedByMoveOperation(e);
 				return [t];
 			});
-			EC(Cp, Cp, (t, e, n) => {
+			D_(_p, _p, (t, e, n) => {
 				if (t.position.isEqual(e.position)) {
 					if (n.aIsStrong) {
 						t.oldName = e.newName;
 					} else {
-						return [new Up(0)];
+						return [new Yp(0)];
 					}
 				}
 				return [t];
 			});
-			EC(Cp, xp, (t, e) => {
+			D_(_p, xp, (t, e) => {
 				const n = t.position.path;
 				const o = e.splitPosition.getParentPath();
-				if (Ia(n, o) == 'same' && !e.graveyardPosition) {
-					const e = new Cp(t.position.getShiftedBy(1), t.oldName, t.newName, 0);
+				if (Na(n, o) == 'same' && !e.graveyardPosition) {
+					const e = new _p(t.position.getShiftedBy(1), t.oldName, t.newName, 0);
 					return [t, e];
 				}
 				t.position = t.position._getTransformedBySplitOperation(e);
 				return [t];
 			});
-			EC(Ap, Ap, (t, e, n) => {
+			D_(vp, vp, (t, e, n) => {
 				if (t.root === e.root && t.key === e.key) {
 					if (!n.aIsStrong || t.newValue === e.newValue) {
-						return [new Up(0)];
+						return [new Yp(0)];
 					} else {
 						t.oldValue = e.newValue;
 					}
 				}
 				return [t];
 			});
-			EC(xp, _p, (t, e) => {
+			D_(xp, Cp, (t, e) => {
 				if (t.splitPosition.hasSameParentAs(e.position) && t.splitPosition.offset < e.position.offset) {
 					t.howMany += e.howMany;
 				}
@@ -23932,12 +24288,12 @@
 				t.insertionPosition = t.insertionPosition._getTransformedByInsertOperation(e);
 				return [t];
 			});
-			EC(xp, yp, (t, e, n) => {
+			D_(xp, yp, (t, e, n) => {
 				if (!t.graveyardPosition && !n.bWasUndone && t.splitPosition.hasSameParentAs(e.sourcePosition)) {
 					const n = e.graveyardPosition.path.slice();
 					n.push(0);
-					const o = new qf(e.graveyardPosition.root, n);
-					const i = xp.getInsertionPosition(new qf(e.graveyardPosition.root, n));
+					const o = new Ug(e.graveyardPosition.root, n);
+					const i = xp.getInsertionPosition(new Ug(e.graveyardPosition.root, n));
 					const r = new xp(o, 0, i, null, 0);
 					t.splitPosition = t.splitPosition._getTransformedByMergeOperation(e);
 					t.insertionPosition = xp.getInsertionPosition(t.splitPosition);
@@ -23961,8 +24317,8 @@
 				}
 				return [t];
 			});
-			EC(xp, wp, (t, e, n) => {
-				const o = Uf._createFromPositionAndShift(e.sourcePosition, e.howMany);
+			D_(xp, wp, (t, e, n) => {
+				const o = qg._createFromPositionAndShift(e.sourcePosition, e.howMany);
 				if (t.graveyardPosition) {
 					const i = o.start.isEqual(t.graveyardPosition) || o.containsPosition(t.graveyardPosition);
 					if (!n.bWasUndone && i) {
@@ -23970,7 +24326,7 @@
 						const o = t.graveyardPosition._getTransformedByMoveOperation(e);
 						const i = o.path.slice();
 						i.push(0);
-						const r = new qf(o.root, i);
+						const r = new Ug(o.root, i);
 						const s = new wp(n, t.howMany, r, 0);
 						return [s];
 					}
@@ -24026,17 +24382,17 @@
 				}
 				return [t];
 			});
-			EC(xp, xp, (t, e, n) => {
+			D_(xp, xp, (t, e, n) => {
 				if (t.splitPosition.isEqual(e.splitPosition)) {
 					if (!t.graveyardPosition && !e.graveyardPosition) {
-						return [new Up(0)];
+						return [new Yp(0)];
 					}
 					if (
 						t.graveyardPosition &&
 						e.graveyardPosition &&
 						t.graveyardPosition.isEqual(e.graveyardPosition)
 					) {
-						return [new Up(0)];
+						return [new Yp(0)];
 					}
 					if (n.abRelation == 'splitBefore') {
 						t.howMany = 0;
@@ -24060,7 +24416,7 @@
 						}
 						return n;
 					} else {
-						return [new Up(0)];
+						return [new Yp(0)];
 					}
 				}
 				if (t.graveyardPosition) {
@@ -24073,7 +24429,7 @@
 				if (e.splitPosition.isEqual(t.insertionPosition) && n.baRelation == 'splitBefore') {
 					const n = e.insertionPosition.path.slice();
 					n.push(0);
-					const o = new qf(e.insertionPosition.root, n);
+					const o = new Ug(e.insertionPosition.root, n);
 					const i = new wp(t.insertionPosition, 1, o, 0);
 					return [t, i];
 				}
@@ -24087,10 +24443,10 @@
 				t.insertionPosition = xp.getInsertionPosition(t.splitPosition);
 				return [t];
 			});
-			function FC(t, e) {
+			function O_(t, e) {
 				return t.targetPosition._getTransformedByDeletion(e.sourcePosition, e.howMany) === null;
 			}
-			function MC(t, e) {
+			function R_(t, e) {
 				const n = [];
 				for (let o = 0; o < t.length; o++) {
 					const i = t[o];
@@ -24103,7 +24459,7 @@
 				}
 				return n;
 			}
-			class NC extends Dh {
+			class j_ extends Th {
 				constructor(t) {
 					super(t);
 					this.domEventType = 'click';
@@ -24112,7 +24468,7 @@
 					this.fire(t.type, t);
 				}
 			}
-			class VC extends Dh {
+			class F_ extends Th {
 				constructor(t) {
 					super(t);
 					this.domEventType = ['mousedown', 'mouseup', 'mouseover', 'mouseout'];
@@ -24121,18 +24477,18 @@
 					this.fire(t.type, t);
 				}
 			}
-			class LC {
+			class V_ {
 				constructor(t) {
 					this.document = t;
 				}
 				createDocumentFragment(t) {
-					return new vd(this.document, t);
+					return new Ad(this.document, t);
 				}
 				createElement(t, e, n) {
 					return new ml(this.document, t, e, n);
 				}
 				createText(t) {
-					return new Ma(this.document, t);
+					return new Oa(this.document, t);
 				}
 				clone(t, e = false) {
 					return t._clone(e);
@@ -24221,15 +24577,15 @@
 					return El._createIn(t);
 				}
 				createSelection(t, e, n) {
-					return new Tl(t, e, n);
+					return new Il(t, e, n);
 				}
 			}
-			const HC = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
-			const KC = /^rgb\([ ]?([0-9]{1,3}[ %]?,[ ]?){2,3}[0-9]{1,3}[ %]?\)$/i;
-			const jC = /^rgba\([ ]?([0-9]{1,3}[ %]?,[ ]?){3}(1|[0-9]+%|[0]?\.?[0-9]+)\)$/i;
-			const qC = /^hsl\([ ]?([0-9]{1,3}[ %]?[,]?[ ]*){3}(1|[0-9]+%|[0]?\.?[0-9]+)?\)$/i;
-			const WC = /^hsla\([ ]?([0-9]{1,3}[ %]?,[ ]?){2,3}(1|[0-9]+%|[0]?\.?[0-9]+)\)$/i;
-			const $C = new Set([
+			const H_ = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+			const U_ = /^rgb\([ ]?([0-9]{1,3}[ %]?,[ ]?){2,3}[0-9]{1,3}[ %]?\)$/i;
+			const W_ = /^rgba\([ ]?([0-9]{1,3}[ %]?,[ ]?){3}(1|[0-9]+%|[0]?\.?[0-9]+)\)$/i;
+			const G_ = /^hsl\([ ]?([0-9]{1,3}[ %]?[,]?[ ]*){3}(1|[0-9]+%|[0]?\.?[0-9]+)?\)$/i;
+			const K_ = /^hsla\([ ]?([0-9]{1,3}[ %]?,[ ]?){2,3}(1|[0-9]+%|[0]?\.?[0-9]+)\)$/i;
+			const q_ = new Set([
 				'black',
 				'silver',
 				'gray',
@@ -24381,58 +24737,58 @@
 				'currentcolor',
 				'transparent',
 			]);
-			function GC(t) {
+			function Y_(t) {
 				if (t.startsWith('#')) {
-					return HC.test(t);
+					return H_.test(t);
 				}
 				if (t.startsWith('rgb')) {
-					return KC.test(t) || jC.test(t);
+					return U_.test(t) || W_.test(t);
 				}
 				if (t.startsWith('hsl')) {
-					return qC.test(t) || WC.test(t);
+					return G_.test(t) || K_.test(t);
 				}
-				return $C.has(t.toLowerCase());
+				return q_.has(t.toLowerCase());
 			}
-			const UC = ['none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset'];
-			function JC(t) {
-				return UC.includes(t);
+			const $_ = ['none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset'];
+			function Q_(t) {
+				return $_.includes(t);
 			}
-			const YC = /^([+-]?[0-9]*([.][0-9]+)?(px|cm|mm|in|pc|pt|ch|em|ex|rem|vh|vw|vmin|vmax)|0)$/;
-			function QC(t) {
-				return YC.test(t);
+			const J_ = /^([+-]?[0-9]*([.][0-9]+)?(px|cm|mm|in|pc|pt|ch|em|ex|rem|vh|vw|vmin|vmax)|0)$/;
+			function Z_(t) {
+				return J_.test(t);
 			}
-			const XC = /^[+-]?[0-9]*([.][0-9]+)?%$/;
-			function ZC(t) {
-				return XC.test(t);
+			const X_ = /^[+-]?[0-9]*([.][0-9]+)?%$/;
+			function tv(t) {
+				return X_.test(t);
 			}
-			const tA = ['repeat-x', 'repeat-y', 'repeat', 'space', 'round', 'no-repeat'];
-			function eA(t) {
-				return tA.includes(t);
+			const ev = ['repeat-x', 'repeat-y', 'repeat', 'space', 'round', 'no-repeat'];
+			function nv(t) {
+				return ev.includes(t);
 			}
-			const nA = ['center', 'top', 'bottom', 'left', 'right'];
-			function oA(t) {
-				return nA.includes(t);
+			const ov = ['center', 'top', 'bottom', 'left', 'right'];
+			function iv(t) {
+				return ov.includes(t);
 			}
-			const iA = ['fixed', 'scroll', 'local'];
-			function rA(t) {
-				return iA.includes(t);
+			const rv = ['fixed', 'scroll', 'local'];
+			function sv(t) {
+				return rv.includes(t);
 			}
-			const sA = /^url\(/;
-			function aA(t) {
-				return sA.test(t);
+			const av = /^url\(/;
+			function cv(t) {
+				return av.test(t);
 			}
-			function cA(t = '') {
+			function lv(t = '') {
 				if (t === '') {
 					return { top: undefined, right: undefined, bottom: undefined, left: undefined };
 				}
-				const e = hA(t);
+				const e = gv(t);
 				const n = e[0];
 				const o = e[2] || n;
 				const i = e[1] || n;
 				const r = e[3] || i;
 				return { top: n, bottom: o, right: i, left: r };
 			}
-			function lA(t) {
+			function dv(t) {
 				return e => {
 					const { top: n, right: o, bottom: i, left: r } = e;
 					const s = [];
@@ -24450,12 +24806,12 @@
 							s.push([t + '-left', r]);
 						}
 					} else {
-						s.push([t, dA(e)]);
+						s.push([t, uv(e)]);
 					}
 					return s;
 				};
 			}
-			function dA({ top: t, right: e, bottom: n, left: o }) {
+			function uv({ top: t, right: e, bottom: n, left: o }) {
 				const i = [];
 				if (o !== e) {
 					i.push(t, e, n, o);
@@ -24468,17 +24824,17 @@
 				}
 				return i.join(' ');
 			}
-			function uA(t) {
-				return e => ({ path: t, value: cA(e) });
+			function hv(t) {
+				return e => ({ path: t, value: lv(e) });
 			}
-			function hA(t) {
+			function gv(t) {
 				return t
 					.replace(/, /g, ',')
 					.split(' ')
 					.map(t => t.replace(/,/g, ', '));
 			}
-			function fA(t) {
-				t.setNormalizer('background', gA);
+			function fv(t) {
+				t.setNormalizer('background', mv);
 				t.setNormalizer('background-color', t => ({ path: 'background.color', value: t }));
 				t.setReducer('background', t => {
 					const e = [];
@@ -24487,51 +24843,51 @@
 				});
 				t.setStyleRelation('background', ['background-color']);
 			}
-			function gA(t) {
+			function mv(t) {
 				const e = {};
-				const n = hA(t);
+				const n = gv(t);
 				for (const t of n) {
-					if (eA(t)) {
+					if (nv(t)) {
 						e.repeat = e.repeat || [];
 						e.repeat.push(t);
-					} else if (oA(t)) {
+					} else if (iv(t)) {
 						e.position = e.position || [];
 						e.position.push(t);
-					} else if (rA(t)) {
+					} else if (sv(t)) {
 						e.attachment = t;
-					} else if (GC(t)) {
+					} else if (Y_(t)) {
 						e.color = t;
-					} else if (aA(t)) {
+					} else if (cv(t)) {
 						e.image = t;
 					}
 				}
 				return { path: 'background', value: e };
 			}
-			function mA(t) {
-				t.setNormalizer('border', pA);
-				t.setNormalizer('border-top', bA('top'));
-				t.setNormalizer('border-right', bA('right'));
-				t.setNormalizer('border-bottom', bA('bottom'));
-				t.setNormalizer('border-left', bA('left'));
-				t.setNormalizer('border-color', kA('color'));
-				t.setNormalizer('border-width', kA('width'));
-				t.setNormalizer('border-style', kA('style'));
-				t.setNormalizer('border-top-color', _A('color', 'top'));
-				t.setNormalizer('border-top-style', _A('style', 'top'));
-				t.setNormalizer('border-top-width', _A('width', 'top'));
-				t.setNormalizer('border-right-color', _A('color', 'right'));
-				t.setNormalizer('border-right-style', _A('style', 'right'));
-				t.setNormalizer('border-right-width', _A('width', 'right'));
-				t.setNormalizer('border-bottom-color', _A('color', 'bottom'));
-				t.setNormalizer('border-bottom-style', _A('style', 'bottom'));
-				t.setNormalizer('border-bottom-width', _A('width', 'bottom'));
-				t.setNormalizer('border-left-color', _A('color', 'left'));
-				t.setNormalizer('border-left-style', _A('style', 'left'));
-				t.setNormalizer('border-left-width', _A('width', 'left'));
-				t.setExtractor('border-top', vA('top'));
-				t.setExtractor('border-right', vA('right'));
-				t.setExtractor('border-bottom', vA('bottom'));
-				t.setExtractor('border-left', vA('left'));
+			function pv(t) {
+				t.setNormalizer('border', bv);
+				t.setNormalizer('border-top', kv('top'));
+				t.setNormalizer('border-right', kv('right'));
+				t.setNormalizer('border-bottom', kv('bottom'));
+				t.setNormalizer('border-left', kv('left'));
+				t.setNormalizer('border-color', wv('color'));
+				t.setNormalizer('border-width', wv('width'));
+				t.setNormalizer('border-style', wv('style'));
+				t.setNormalizer('border-top-color', Av('color', 'top'));
+				t.setNormalizer('border-top-style', Av('style', 'top'));
+				t.setNormalizer('border-top-width', Av('width', 'top'));
+				t.setNormalizer('border-right-color', Av('color', 'right'));
+				t.setNormalizer('border-right-style', Av('style', 'right'));
+				t.setNormalizer('border-right-width', Av('width', 'right'));
+				t.setNormalizer('border-bottom-color', Av('color', 'bottom'));
+				t.setNormalizer('border-bottom-style', Av('style', 'bottom'));
+				t.setNormalizer('border-bottom-width', Av('width', 'bottom'));
+				t.setNormalizer('border-left-color', Av('color', 'left'));
+				t.setNormalizer('border-left-style', Av('style', 'left'));
+				t.setNormalizer('border-left-width', Av('width', 'left'));
+				t.setExtractor('border-top', _v('top'));
+				t.setExtractor('border-right', _v('right'));
+				t.setExtractor('border-bottom', _v('bottom'));
+				t.setExtractor('border-left', _v('left'));
 				t.setExtractor('border-top-color', 'border.color.top');
 				t.setExtractor('border-right-color', 'border.color.right');
 				t.setExtractor('border-bottom-color', 'border.color.bottom');
@@ -24544,14 +24900,14 @@
 				t.setExtractor('border-right-style', 'border.style.right');
 				t.setExtractor('border-bottom-style', 'border.style.bottom');
 				t.setExtractor('border-left-style', 'border.style.left');
-				t.setReducer('border-color', lA('border-color'));
-				t.setReducer('border-style', lA('border-style'));
-				t.setReducer('border-width', lA('border-width'));
-				t.setReducer('border-top', xA('top'));
-				t.setReducer('border-right', xA('right'));
-				t.setReducer('border-bottom', xA('bottom'));
-				t.setReducer('border-left', xA('left'));
-				t.setReducer('border', yA());
+				t.setReducer('border-color', dv('border-color'));
+				t.setReducer('border-style', dv('border-style'));
+				t.setReducer('border-width', dv('border-width'));
+				t.setReducer('border-top', Ev('top'));
+				t.setReducer('border-right', Ev('right'));
+				t.setReducer('border-bottom', Ev('bottom'));
+				t.setReducer('border-left', Ev('left'));
+				t.setReducer('border', xv());
 				t.setStyleRelation('border', [
 					'border-color',
 					'border-style',
@@ -24600,13 +24956,13 @@
 				]);
 				t.setStyleRelation('border-left', ['border-left-color', 'border-left-style', 'border-left-width']);
 			}
-			function pA(t) {
-				const { color: e, style: n, width: o } = AA(t);
-				return { path: 'border', value: { color: cA(e), style: cA(n), width: cA(o) } };
+			function bv(t) {
+				const { color: e, style: n, width: o } = yv(t);
+				return { path: 'border', value: { color: lv(e), style: lv(n), width: lv(o) } };
 			}
-			function bA(t) {
+			function kv(t) {
 				return e => {
-					const { color: n, style: o, width: i } = AA(e);
+					const { color: n, style: o, width: i } = yv(e);
 					const r = {};
 					if (n !== undefined) {
 						r.color = { [t]: n };
@@ -24620,23 +24976,23 @@
 					return { path: 'border', value: r };
 				};
 			}
-			function kA(t) {
-				return e => ({ path: 'border', value: wA(e, t) });
+			function wv(t) {
+				return e => ({ path: 'border', value: Cv(e, t) });
 			}
-			function wA(t, e) {
-				return { [e]: cA(t) };
+			function Cv(t, e) {
+				return { [e]: lv(t) };
 			}
-			function _A(t, e) {
+			function Av(t, e) {
 				return n => ({ path: 'border', value: { [t]: { [e]: n } } });
 			}
-			function vA(t) {
+			function _v(t) {
 				return (e, n) => {
 					if (n.border) {
-						return CA(n.border, t);
+						return vv(n.border, t);
 					}
 				};
 			}
-			function CA(t, e) {
+			function vv(t, e) {
 				const n = {};
 				if (t.width && t.width[e]) {
 					n.width = t.width[e];
@@ -24649,13 +25005,13 @@
 				}
 				return n;
 			}
-			function AA(t) {
+			function yv(t) {
 				const e = {};
-				const n = hA(t);
+				const n = gv(t);
 				for (const t of n) {
-					if (QC(t) || /thin|medium|thick/.test(t)) {
+					if (Z_(t) || /thin|medium|thick/.test(t)) {
 						e.width = t;
-					} else if (JC(t)) {
+					} else if (Q_(t)) {
 						e.style = t;
 					} else {
 						e.color = t;
@@ -24663,15 +25019,15 @@
 				}
 				return e;
 			}
-			function yA() {
+			function xv() {
 				return e => {
-					const n = CA(e, 'top');
-					const o = CA(e, 'right');
-					const i = CA(e, 'bottom');
-					const r = CA(e, 'left');
+					const n = vv(e, 'top');
+					const o = vv(e, 'right');
+					const i = vv(e, 'bottom');
+					const r = vv(e, 'left');
 					const s = [n, o, i, r];
 					const a = { width: t(s, 'width'), style: t(s, 'style'), color: t(s, 'color') };
-					const c = EA(a, 'all');
+					const c = Dv(a, 'all');
 					if (c.length) {
 						return c;
 					}
@@ -24682,16 +25038,16 @@
 						}
 						return t;
 					}, []);
-					return [...l, ...EA(n, 'top'), ...EA(o, 'right'), ...EA(i, 'bottom'), ...EA(r, 'left')];
+					return [...l, ...Dv(n, 'top'), ...Dv(o, 'right'), ...Dv(i, 'bottom'), ...Dv(r, 'left')];
 				};
 				function t(t, e) {
 					return t.map(t => t[e]).reduce((t, e) => (t == e ? t : null));
 				}
 			}
-			function xA(t) {
-				return e => EA(e, t);
+			function Ev(t) {
+				return e => Dv(e, t);
 			}
-			function EA(t, e) {
+			function Dv(t, e) {
 				const n = [];
 				if (t && t.width) {
 					n.push('width');
@@ -24711,30 +25067,30 @@
 				}
 				return n.map(n => [`border-${e}-${n}`, t[n]]);
 			}
-			function SA(t) {
-				t.setNormalizer('margin', uA('margin'));
+			function Tv(t) {
+				t.setNormalizer('margin', hv('margin'));
 				t.setNormalizer('margin-top', t => ({ path: 'margin.top', value: t }));
 				t.setNormalizer('margin-right', t => ({ path: 'margin.right', value: t }));
 				t.setNormalizer('margin-bottom', t => ({ path: 'margin.bottom', value: t }));
 				t.setNormalizer('margin-left', t => ({ path: 'margin.left', value: t }));
-				t.setReducer('margin', lA('margin'));
+				t.setReducer('margin', dv('margin'));
 				t.setStyleRelation('margin', ['margin-top', 'margin-right', 'margin-bottom', 'margin-left']);
 			}
-			function DA(t) {
-				t.setNormalizer('padding', uA('padding'));
+			function Iv(t) {
+				t.setNormalizer('padding', hv('padding'));
 				t.setNormalizer('padding-top', t => ({ path: 'padding.top', value: t }));
 				t.setNormalizer('padding-right', t => ({ path: 'padding.right', value: t }));
 				t.setNormalizer('padding-bottom', t => ({ path: 'padding.bottom', value: t }));
 				t.setNormalizer('padding-left', t => ({ path: 'padding.left', value: t }));
-				t.setReducer('padding', lA('padding'));
+				t.setReducer('padding', dv('padding'));
 				t.setStyleRelation('padding', ['padding-top', 'padding-right', 'padding-bottom', 'padding-left']);
 			}
-			class TA extends Hb {
+			class Sv extends Vb {
 				constructor(t, e) {
 					super(t);
 					this.view = e;
-					this._toolbarConfig = h_(t.config.get('toolbar'));
-					this._elementReplacer = new ef();
+					this._toolbarConfig = gC(t.config.get('toolbar'));
+					this._elementReplacer = new eg();
 				}
 				get element() {
 					return this.view.element;
@@ -24777,7 +25133,7 @@
 						e.stickyPanel.viewportTopOffset = this._toolbarConfig.viewportTopOffset;
 					}
 					e.toolbar.fillFromConfig(this._toolbarConfig, this.componentFactory);
-					Zv({
+					t_({
 						origin: n,
 						originFocusTracker: this.focusTracker,
 						originKeystrokeHandler: t.keystrokes,
@@ -24793,22 +25149,22 @@
 						t.config.get('placeholder') ||
 						(o && o.tagName.toLowerCase() === 'textarea' && o.getAttribute('placeholder'));
 					if (i) {
-						bC({ view: e, element: n, text: i, isDirectHost: false, keepOnFocus: true });
+						k_({ view: e, element: n, text: i, isDirectHost: false, keepOnFocus: true });
 					}
 				}
 			}
-			var BA = n(35);
-			var PA = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			PA.insert = 'head';
-			PA.singleton = true;
-			var IA = Bk()(BA['a'], PA);
-			var RA = BA['a'].locals || {};
-			class zA extends Z_ {
+			var Mv = n(35);
+			var Nv = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			Nv.insert = 'head';
+			Nv.singleton = true;
+			var Bv = Mk()(Mv['a'], Nv);
+			var zv = Mv['a'].locals || {};
+			class Pv extends tA {
 				constructor(t, e, n = {}) {
 					super(t);
-					this.stickyPanel = new Xv(t);
-					this.toolbar = new b_(t, { shouldGroupWhenFull: n.shouldToolbarGroupWhenFull });
-					this.editable = new ev(t, e);
+					this.stickyPanel = new XA(t);
+					this.toolbar = new kC(t, { shouldGroupWhenFull: n.shouldToolbarGroupWhenFull });
+					this.editable = new nA(t, e);
 				}
 				render() {
 					super.render();
@@ -24817,17 +25173,17 @@
 					this.main.add(this.editable);
 				}
 			}
-			class OA extends Nb {
+			class Lv extends Rb {
 				constructor(t, e) {
 					super(e);
-					if (fa(t)) {
+					if (ga(t)) {
 						this.sourceElement = t;
 					}
 					this.model.document.createRoot();
 					const n = !this.config.get('toolbar.shouldNotGroupWhenFull');
-					const o = new zA(this.locale, this.editing.view, { shouldToolbarGroupWhenFull: n });
-					this.ui = new TA(this, o);
-					Kb(this);
+					const o = new Pv(this.locale, this.editing.view, { shouldToolbarGroupWhenFull: n });
+					this.ui = new Sv(this, o);
+					Hb(this);
 				}
 				destroy() {
 					if (this.sourceElement) {
@@ -24842,12 +25198,12 @@
 						n(
 							o
 								.initPlugins()
-								.then(() => o.ui.init(fa(t) ? t : null))
+								.then(() => o.ui.init(ga(t) ? t : null))
 								.then(() => {
-									if (!fa(t) && e.initialData) {
+									if (!ga(t) && e.initialData) {
 										throw new u['a']('editor-create-initial-data', null);
 									}
-									const n = e.initialData !== undefined ? e.initialData : FA(t);
+									const n = e.initialData !== undefined ? e.initialData : Ov(t);
 									return o.data.init(n);
 								})
 								.then(() => o.fire('ready'))
@@ -24856,23 +25212,23 @@
 					});
 				}
 			}
-			Hn(OA, qb);
-			Hn(OA, $b);
-			function FA(t) {
-				return fa(t) ? af(t) : t;
+			Vn(Lv, Wb);
+			Vn(Lv, Kb);
+			function Ov(t) {
+				return ga(t) ? sg(t) : t;
 			}
-			const MA = ['left', 'right', 'center', 'justify'];
-			function NA(t) {
-				return MA.includes(t);
+			const Rv = ['left', 'right', 'center', 'justify'];
+			function jv(t) {
+				return Rv.includes(t);
 			}
-			function VA(t, e) {
+			function Fv(t, e) {
 				if (e.contentLanguageDirection == 'rtl') {
 					return t === 'right';
 				} else {
 					return t === 'left';
 				}
 			}
-			function LA(t) {
+			function Vv(t) {
 				const e = t
 					.map(t => {
 						let e;
@@ -24884,7 +25240,7 @@
 						return e;
 					})
 					.filter(t => {
-						const e = !!MA.includes(t.name);
+						const e = !!Rv.includes(t.name);
 						if (!e) {
 							Object(u['b'])('alignment-config-name-not-recognized', { option: t });
 						}
@@ -24912,12 +25268,12 @@
 				});
 				return e;
 			}
-			const HA = 'alignment';
-			class KA extends qn {
+			const Hv = 'alignment';
+			class Uv extends Wn {
 				refresh() {
 					const t = this.editor;
 					const e = t.locale;
-					const n = wf(this.editor.model.document.selection.getSelectedBlocks());
+					const n = kg(this.editor.model.document.selection.getSelectedBlocks());
 					this.isEnabled = !!n && this._canBeAligned(n);
 					if (this.isEnabled && n.hasAttribute('alignment')) {
 						this.value = n.getAttribute('alignment');
@@ -24934,69 +25290,69 @@
 					o.change(t => {
 						const e = Array.from(i.selection.getSelectedBlocks()).filter(t => this._canBeAligned(t));
 						const o = e[0].getAttribute('alignment');
-						const s = VA(r, n) || o === r || !r;
+						const s = Fv(r, n) || o === r || !r;
 						if (s) {
-							jA(e, t);
+							Wv(e, t);
 						} else {
-							qA(e, t, r);
+							Gv(e, t, r);
 						}
 					});
 				}
 				_canBeAligned(t) {
-					return this.editor.model.schema.checkAttribute(t, HA);
+					return this.editor.model.schema.checkAttribute(t, Hv);
 				}
 			}
-			function jA(t, e) {
+			function Wv(t, e) {
 				for (const n of t) {
-					e.removeAttribute(HA, n);
+					e.removeAttribute(Hv, n);
 				}
 			}
-			function qA(t, e, n) {
+			function Gv(t, e, n) {
 				for (const o of t) {
-					e.setAttribute(HA, n, o);
+					e.setAttribute(Hv, n, o);
 				}
 			}
-			class WA extends Kn {
+			class Kv extends Hn {
 				static get pluginName() {
 					return 'AlignmentEditing';
 				}
 				constructor(t) {
 					super(t);
-					t.config.define('alignment', { options: [...MA.map(t => ({ name: t }))] });
+					t.config.define('alignment', { options: [...Rv.map(t => ({ name: t }))] });
 				}
 				init() {
 					const t = this.editor;
 					const e = t.locale;
 					const n = t.model.schema;
-					const o = LA(t.config.get('alignment.options'));
-					const i = o.filter(t => NA(t.name) && !VA(t.name, e));
+					const o = Vv(t.config.get('alignment.options'));
+					const i = o.filter(t => jv(t.name) && !Fv(t.name, e));
 					const r = i.some(t => !!t.className);
 					n.extend('$block', { allowAttributes: 'alignment' });
 					t.model.schema.setAttributeProperties('alignment', { isFormatting: true });
 					if (r) {
-						t.conversion.attributeToAttribute(JA(i));
+						t.conversion.attributeToAttribute(Qv(i));
 					} else {
-						t.conversion.for('downcast').attributeToAttribute($A(i));
+						t.conversion.for('downcast').attributeToAttribute(qv(i));
 					}
-					const s = GA(i);
+					const s = Yv(i);
 					for (const e of s) {
 						t.conversion.for('upcast').attributeToAttribute(e);
 					}
-					const a = UA(i);
+					const a = $v(i);
 					for (const e of a) {
 						t.conversion.for('upcast').attributeToAttribute(e);
 					}
-					t.commands.add('alignment', new KA(t));
+					t.commands.add('alignment', new Uv(t));
 				}
 			}
-			function $A(t) {
+			function qv(t) {
 				const e = { model: { key: 'alignment', values: t.map(t => t.name) }, view: {} };
 				for (const { name: n } of t) {
 					e.view[n] = { key: 'style', value: { 'text-align': n } };
 				}
 				return e;
 			}
-			function GA(t) {
+			function Yv(t) {
 				const e = [];
 				for (const { name: n } of t) {
 					e.push({
@@ -25006,27 +25362,27 @@
 				}
 				return e;
 			}
-			function UA(t) {
+			function $v(t) {
 				const e = [];
 				for (const { name: n } of t) {
 					e.push({ view: { key: 'align', value: n }, model: { key: 'alignment', value: n } });
 				}
 				return e;
 			}
-			function JA(t) {
+			function Qv(t) {
 				const e = { model: { key: 'alignment', values: t.map(t => t.name) }, view: {} };
 				for (const n of t) {
 					e.view[n.name] = { key: 'class', value: n.className };
 				}
 				return e;
 			}
-			const YA = new Map([
-				['left', Ak.alignLeft],
-				['right', Ak.alignRight],
-				['center', Ak.alignCenter],
-				['justify', Ak.alignJustify],
+			const Jv = new Map([
+				['left', yk.alignLeft],
+				['right', yk.alignRight],
+				['center', yk.alignCenter],
+				['justify', yk.alignJustify],
 			]);
-			class QA extends Kn {
+			class Zv extends Hn {
 				get localizedOptionTitles() {
 					const t = this.editor.t;
 					return {
@@ -25043,19 +25399,19 @@
 					const t = this.editor;
 					const e = t.ui.componentFactory;
 					const n = t.t;
-					const o = LA(t.config.get('alignment.options'));
+					const o = Vv(t.config.get('alignment.options'));
 					o.map(t => t.name)
-						.filter(NA)
+						.filter(jv)
 						.forEach(t => this._addButton(t));
 					e.add('alignment', t => {
-						const i = F_(t);
+						const i = OC(t);
 						const r = o.map(t => e.create(`alignment:${t.name}`));
-						M_(i, r);
+						RC(i, r);
 						i.buttonView.set({ label: n('Text alignment'), tooltip: true });
 						i.toolbarView.isVertical = true;
 						i.toolbarView.ariaLabel = n('Text alignment toolbar');
 						i.extendTemplate({ attributes: { class: 'ck-alignment-dropdown' } });
-						const s = t.contentLanguageDirection === 'rtl' ? YA.get('right') : YA.get('left');
+						const s = t.contentLanguageDirection === 'rtl' ? Jv.get('right') : Jv.get('left');
 						i.buttonView.bind('icon').toMany(r, 'isOn', (...t) => {
 							const e = t.findIndex(t => t);
 							if (e < 0) {
@@ -25071,10 +25427,10 @@
 					const e = this.editor;
 					e.ui.componentFactory.add(`alignment:${t}`, n => {
 						const o = e.commands.get('alignment');
-						const i = new yw(n);
+						const i = new xw(n);
 						i.set({
 							label: this.localizedOptionTitles[t],
-							icon: YA.get(t),
+							icon: Jv.get(t),
 							tooltip: true,
 							isToggleable: true,
 						});
@@ -25088,15 +25444,524 @@
 					});
 				}
 			}
-			class XA extends Kn {
+			class Xv extends Hn {
 				static get requires() {
-					return [WA, QA];
+					return [Kv, Zv];
 				}
 				static get pluginName() {
 					return 'Alignment';
 				}
 			}
-			class ZA extends qn {
+			function ty(t, e, n, o) {
+				let i;
+				let r = null;
+				if (typeof o == 'function') {
+					i = o;
+				} else {
+					r = t.commands.get(o);
+					i = () => {
+						t.execute(o);
+					};
+				}
+				t.model.document.on('change:data', (s, a) => {
+					if ((r && !r.isEnabled) || !e.isEnabled) {
+						return;
+					}
+					const c = kg(t.model.document.selection.getRanges());
+					if (!c.isCollapsed) {
+						return;
+					}
+					if (a.type == 'transparent') {
+						return;
+					}
+					const l = Array.from(t.model.document.differ.getChanges());
+					const d = l[0];
+					if (l.length != 1 || d.type !== 'insert' || d.name != '$text' || d.length != 1) {
+						return;
+					}
+					const u = d.position.parent;
+					if (u.is('element', 'codeBlock')) {
+						return;
+					}
+					if (
+						u.is('element', 'listItem') &&
+						typeof o !== 'function' &&
+						!['numberedList', 'bulletedList', 'todoList'].includes(o)
+					) {
+						return;
+					}
+					if (r && r.value === true) {
+						return;
+					}
+					const h = u.getChild(0);
+					const g = t.model.createRangeOn(h);
+					if (!g.containsRange(c) && !c.end.isEqual(g.end)) {
+						return;
+					}
+					const f = n.exec(h.data.substr(0, c.end.offset));
+					if (!f) {
+						return;
+					}
+					t.model.enqueueChange(e => {
+						const n = e.createPositionAt(u, 0);
+						const o = e.createPositionAt(u, f[0].length);
+						const r = new lf(n, o);
+						const s = i({ match: f });
+						if (s !== false) {
+							e.remove(r);
+							const n = t.model.document.selection.getFirstRange();
+							const o = e.createRangeIn(u);
+							if (u.isEmpty && !o.isEqual(n) && !o.containsRange(n, true)) {
+								e.remove(u);
+							}
+						}
+						r.detach();
+					});
+				});
+			}
+			function ey(t, e, n, o) {
+				let i;
+				let r;
+				if (n instanceof RegExp) {
+					i = n;
+				} else {
+					r = n;
+				}
+				r =
+					r ||
+					(t => {
+						let e;
+						const n = [];
+						const o = [];
+						while ((e = i.exec(t)) !== null) {
+							if (e && e.length < 4) {
+								break;
+							}
+							let { index: t, 1: i, 2: r, 3: s } = e;
+							const a = i + r + s;
+							t += e[0].length - a.length;
+							const c = [t, t + i.length];
+							const l = [t + i.length + r.length, t + i.length + r.length + s.length];
+							n.push(c);
+							n.push(l);
+							o.push([t + i.length, t + i.length + r.length]);
+						}
+						return { remove: n, format: o };
+					});
+				t.model.document.on('change:data', (n, i) => {
+					if (i.type == 'transparent' || !e.isEnabled) {
+						return;
+					}
+					const s = t.model;
+					const a = s.document.selection;
+					if (!a.isCollapsed) {
+						return;
+					}
+					const c = Array.from(s.document.differ.getChanges());
+					const l = c[0];
+					if (c.length != 1 || l.type !== 'insert' || l.name != '$text' || l.length != 1) {
+						return;
+					}
+					const d = a.focus;
+					const u = d.parent;
+					const { text: h, range: g } = oy(s.createRange(s.createPositionAt(u, 0), d), s);
+					const f = r(h);
+					const m = ny(g.start, f.format, s);
+					const p = ny(g.start, f.remove, s);
+					if (!(m.length && p.length)) {
+						return;
+					}
+					s.enqueueChange(t => {
+						const e = o(t, m);
+						if (e === false) {
+							return;
+						}
+						for (const e of p.reverse()) {
+							t.remove(e);
+						}
+					});
+				});
+			}
+			function ny(t, e, n) {
+				return e
+					.filter(t => t[0] !== undefined && t[1] !== undefined)
+					.map(e => n.createRange(t.getShiftedBy(e[0]), t.getShiftedBy(e[1])));
+			}
+			function oy(t, e) {
+				let n = t.start;
+				const o = Array.from(t.getItems()).reduce((t, o) => {
+					if (!(o.is('$text') || o.is('$textProxy')) || o.getAttribute('code')) {
+						n = e.createPositionAfter(o);
+						return '';
+					}
+					return t + o.data;
+				}, '');
+				return { text: o, range: e.createRange(n, t.end) };
+			}
+			class iy extends Hn {
+				static get pluginName() {
+					return 'Autoformat';
+				}
+				afterInit() {
+					this._addListAutoformats();
+					this._addBasicStylesAutoformats();
+					this._addHeadingAutoformats();
+					this._addBlockQuoteAutoformats();
+					this._addCodeBlockAutoformats();
+					this._addHorizontalLineAutoformats();
+				}
+				_addListAutoformats() {
+					const t = this.editor.commands;
+					if (t.get('bulletedList')) {
+						ty(this.editor, this, /^[*-]\s$/, 'bulletedList');
+					}
+					if (t.get('numberedList')) {
+						ty(this.editor, this, /^1[.|)]\s$/, 'numberedList');
+					}
+					if (t.get('todoList')) {
+						ty(this.editor, this, /^\[\s?\]\s$/, 'todoList');
+					}
+					if (t.get('checkTodoList')) {
+						ty(this.editor, this, /^\[\s?x\s?\]\s$/, () => {
+							this.editor.execute('todoList');
+							this.editor.execute('checkTodoList');
+						});
+					}
+				}
+				_addBasicStylesAutoformats() {
+					const t = this.editor.commands;
+					if (t.get('bold')) {
+						const t = ry(this.editor, 'bold');
+						ey(this.editor, this, /(?:^|\s)(\*\*)([^*]+)(\*\*)$/g, t);
+						ey(this.editor, this, /(?:^|\s)(__)([^_]+)(__)$/g, t);
+					}
+					if (t.get('italic')) {
+						const t = ry(this.editor, 'italic');
+						ey(this.editor, this, /(?:^|\s)(\*)([^*_]+)(\*)$/g, t);
+						ey(this.editor, this, /(?:^|\s)(_)([^_]+)(_)$/g, t);
+					}
+					if (t.get('code')) {
+						const t = ry(this.editor, 'code');
+						ey(this.editor, this, /(`)([^`]+)(`)$/g, t);
+					}
+					if (t.get('strikethrough')) {
+						const t = ry(this.editor, 'strikethrough');
+						ey(this.editor, this, /(~~)([^~]+)(~~)$/g, t);
+					}
+				}
+				_addHeadingAutoformats() {
+					const t = this.editor.commands.get('heading');
+					if (t) {
+						t.modelElements
+							.filter(t => t.match(/^heading[1-6]$/))
+							.forEach(e => {
+								const n = e[7];
+								const o = new RegExp(`^(#{${n}})\\s$`);
+								ty(this.editor, this, o, () => {
+									if (!t.isEnabled || t.value === e) {
+										return false;
+									}
+									this.editor.execute('heading', { value: e });
+								});
+							});
+					}
+				}
+				_addBlockQuoteAutoformats() {
+					if (this.editor.commands.get('blockQuote')) {
+						ty(this.editor, this, /^>\s$/, 'blockQuote');
+					}
+				}
+				_addCodeBlockAutoformats() {
+					const t = this.editor;
+					const e = t.model.document.selection;
+					if (t.commands.get('codeBlock')) {
+						ty(t, this, /^```$/, () => {
+							if (e.getFirstPosition().parent.is('element', 'listItem')) {
+								return false;
+							}
+							this.editor.execute('codeBlock', { usePreviousLanguageChoice: true });
+						});
+					}
+				}
+				_addHorizontalLineAutoformats() {
+					if (this.editor.commands.get('horizontalLine')) {
+						ty(this.editor, this, /^---$/, 'horizontalLine');
+					}
+				}
+			}
+			function ry(t, e) {
+				return (n, o) => {
+					const i = t.commands.get(e);
+					if (!i.isEnabled) {
+						return false;
+					}
+					const r = t.model.schema.getValidRanges(o, e);
+					for (const t of r) {
+						n.setAttribute(e, true, t);
+					}
+					n.removeSelectionAttribute(e);
+				};
+			}
+			class sy {
+				constructor() {
+					const t = new window.FileReader();
+					this._reader = t;
+					this._data = undefined;
+					this.set('loaded', 0);
+					t.onprogress = t => {
+						this.loaded = t.loaded;
+					};
+				}
+				get error() {
+					return this._reader.error;
+				}
+				get data() {
+					return this._data;
+				}
+				read(t) {
+					const e = this._reader;
+					this.total = t.size;
+					return new Promise((n, o) => {
+						e.onload = () => {
+							const t = e.result;
+							this._data = t;
+							n(t);
+						};
+						e.onerror = () => {
+							o('error');
+						};
+						e.onabort = () => {
+							o('aborted');
+						};
+						this._reader.readAsDataURL(t);
+					});
+				}
+				abort() {
+					this._reader.abort();
+				}
+			}
+			Vn(sy, Sn);
+			class ay extends Hn {
+				static get pluginName() {
+					return 'FileRepository';
+				}
+				static get requires() {
+					return [Yb];
+				}
+				init() {
+					this.loaders = new ka();
+					this.loaders.on('add', () => this._updatePendingAction());
+					this.loaders.on('remove', () => this._updatePendingAction());
+					this._loadersMap = new Map();
+					this._pendingAction = null;
+					this.set('uploaded', 0);
+					this.set('uploadTotal', null);
+					this.bind('uploadedPercent').to(this, 'uploaded', this, 'uploadTotal', (t, e) =>
+						e ? (t / e) * 100 : 0,
+					);
+				}
+				getLoader(t) {
+					return this._loadersMap.get(t) || null;
+				}
+				createLoader(t) {
+					if (!this.createUploadAdapter) {
+						Object(u['b'])('filerepository-no-upload-adapter');
+						return null;
+					}
+					const e = new cy(Promise.resolve(t), this.createUploadAdapter);
+					this.loaders.add(e);
+					this._loadersMap.set(t, e);
+					if (t instanceof Promise) {
+						e.file
+							.then(t => {
+								this._loadersMap.set(t, e);
+							})
+							.catch(() => {});
+					}
+					e.on('change:uploaded', () => {
+						let t = 0;
+						for (const e of this.loaders) {
+							t += e.uploaded;
+						}
+						this.uploaded = t;
+					});
+					e.on('change:uploadTotal', () => {
+						let t = 0;
+						for (const e of this.loaders) {
+							if (e.uploadTotal) {
+								t += e.uploadTotal;
+							}
+						}
+						this.uploadTotal = t;
+					});
+					return e;
+				}
+				destroyLoader(t) {
+					const e = t instanceof cy ? t : this.getLoader(t);
+					e._destroy();
+					this.loaders.remove(e);
+					this._loadersMap.forEach((t, n) => {
+						if (t === e) {
+							this._loadersMap.delete(n);
+						}
+					});
+				}
+				_updatePendingAction() {
+					const t = this.editor.plugins.get(Yb);
+					if (this.loaders.length) {
+						if (!this._pendingAction) {
+							const e = this.editor.t;
+							const n = t => `${e('Upload in progress')} ${parseInt(t)}%.`;
+							this._pendingAction = t.add(n(this.uploadedPercent));
+							this._pendingAction.bind('message').to(this, 'uploadedPercent', n);
+						}
+					} else {
+						t.remove(this._pendingAction);
+						this._pendingAction = null;
+					}
+				}
+			}
+			Vn(ay, Sn);
+			class cy {
+				constructor(t, e) {
+					this.id = a();
+					this._filePromiseWrapper = this._createFilePromiseWrapper(t);
+					this._adapter = e(this);
+					this._reader = new sy();
+					this.set('status', 'idle');
+					this.set('uploaded', 0);
+					this.set('uploadTotal', null);
+					this.bind('uploadedPercent').to(this, 'uploaded', this, 'uploadTotal', (t, e) =>
+						e ? (t / e) * 100 : 0,
+					);
+					this.set('uploadResponse', null);
+				}
+				get file() {
+					if (!this._filePromiseWrapper) {
+						return Promise.resolve(null);
+					} else {
+						return this._filePromiseWrapper.promise.then(t => (this._filePromiseWrapper ? t : null));
+					}
+				}
+				get data() {
+					return this._reader.data;
+				}
+				read() {
+					if (this.status != 'idle') {
+						throw new u['a']('filerepository-read-wrong-status', this);
+					}
+					this.status = 'reading';
+					return this.file
+						.then(t => this._reader.read(t))
+						.then(t => {
+							if (this.status !== 'reading') {
+								throw this.status;
+							}
+							this.status = 'idle';
+							return t;
+						})
+						.catch(t => {
+							if (t === 'aborted') {
+								this.status = 'aborted';
+								throw 'aborted';
+							}
+							this.status = 'error';
+							throw this._reader.error ? this._reader.error : t;
+						});
+				}
+				upload() {
+					if (this.status != 'idle') {
+						throw new u['a']('filerepository-upload-wrong-status', this);
+					}
+					this.status = 'uploading';
+					return this.file
+						.then(() => this._adapter.upload())
+						.then(t => {
+							this.uploadResponse = t;
+							this.status = 'idle';
+							return t;
+						})
+						.catch(t => {
+							if (this.status === 'aborted') {
+								throw 'aborted';
+							}
+							this.status = 'error';
+							throw t;
+						});
+				}
+				abort() {
+					const t = this.status;
+					this.status = 'aborted';
+					if (!this._filePromiseWrapper.isFulfilled) {
+						this._filePromiseWrapper.promise.catch(() => {});
+						this._filePromiseWrapper.rejecter('aborted');
+					} else if (t == 'reading') {
+						this._reader.abort();
+					} else if (t == 'uploading' && this._adapter.abort) {
+						this._adapter.abort();
+					}
+					this._destroy();
+				}
+				_destroy() {
+					this._filePromiseWrapper = undefined;
+					this._reader = undefined;
+					this._adapter = undefined;
+					this.uploadResponse = undefined;
+				}
+				_createFilePromiseWrapper(t) {
+					const e = {};
+					e.promise = new Promise((n, o) => {
+						e.rejecter = o;
+						e.isFulfilled = false;
+						t.then(t => {
+							e.isFulfilled = true;
+							n(t);
+						}).catch(t => {
+							e.isFulfilled = true;
+							o(t);
+						});
+					});
+					return e;
+				}
+			}
+			Vn(cy, Sn);
+			class ly extends Hn {
+				static get requires() {
+					return [ay];
+				}
+				static get pluginName() {
+					return 'Base64UploadAdapter';
+				}
+				init() {
+					this.editor.plugins.get(ay).createUploadAdapter = t => new dy(t);
+				}
+			}
+			class dy {
+				constructor(t) {
+					this.loader = t;
+				}
+				upload() {
+					return new Promise((t, e) => {
+						const n = (this.reader = new window.FileReader());
+						n.addEventListener('load', () => {
+							t({ default: n.result });
+						});
+						n.addEventListener('error', t => {
+							e(t);
+						});
+						n.addEventListener('abort', () => {
+							e();
+						});
+						this.loader.file.then(t => {
+							n.readAsDataURL(t);
+						});
+					});
+				}
+				abort() {
+					this.reader.abort();
+				}
+			}
+			class uy extends Wn {
 				constructor(t, e) {
 					super(t);
 					this.attributeKey = e;
@@ -25148,17 +26013,17 @@
 					return false;
 				}
 			}
-			const ty = 'bold';
-			class ey extends Kn {
+			const hy = 'bold';
+			class gy extends Hn {
 				static get pluginName() {
 					return 'BoldEditing';
 				}
 				init() {
 					const t = this.editor;
-					t.model.schema.extend('$text', { allowAttributes: ty });
-					t.model.schema.setAttributeProperties(ty, { isFormatting: true, copyOnEnter: true });
+					t.model.schema.extend('$text', { allowAttributes: hy });
+					t.model.schema.setAttributeProperties(hy, { isFormatting: true, copyOnEnter: true });
 					t.conversion.attributeToElement({
-						model: ty,
+						model: hy,
 						view: 'strong',
 						upcastAlso: [
 							'b',
@@ -25173,44 +26038,44 @@
 							},
 						],
 					});
-					t.commands.add(ty, new ZA(t, ty));
-					t.keystrokes.set('CTRL+B', ty);
+					t.commands.add(hy, new uy(t, hy));
+					t.keystrokes.set('CTRL+B', hy);
 				}
 			}
-			var ny =
+			var fy =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10.187 17H5.773c-.637 0-1.092-.138-1.364-.415-.273-.277-.409-.718-.409-1.323V4.738c0-.617.14-1.062.419-1.332.279-.27.73-.406 1.354-.406h4.68c.69 0 1.288.041 1.793.124.506.083.96.242 1.36.478.341.197.644.447.906.75a3.262 3.262 0 0 1 .808 2.162c0 1.401-.722 2.426-2.167 3.075C15.05 10.175 16 11.315 16 13.01a3.756 3.756 0 0 1-2.296 3.504 6.1 6.1 0 0 1-1.517.377c-.571.073-1.238.11-2 .11zm-.217-6.217H7v4.087h3.069c1.977 0 2.965-.69 2.965-2.072 0-.707-.256-1.22-.768-1.537-.512-.319-1.277-.478-2.296-.478zM7 5.13v3.619h2.606c.729 0 1.292-.067 1.69-.2a1.6 1.6 0 0 0 .91-.765c.165-.267.247-.566.247-.897 0-.707-.26-1.176-.778-1.409-.519-.232-1.31-.348-2.375-.348H7z"/></svg>';
-			const oy = 'bold';
-			class iy extends Kn {
+			const my = 'bold';
+			class py extends Hn {
 				static get pluginName() {
 					return 'BoldUI';
 				}
 				init() {
 					const t = this.editor;
 					const e = t.t;
-					t.ui.componentFactory.add(oy, n => {
-						const o = t.commands.get(oy);
-						const i = new yw(n);
-						i.set({ label: e('Bold'), icon: ny, keystroke: 'CTRL+B', tooltip: true, isToggleable: true });
+					t.ui.componentFactory.add(my, n => {
+						const o = t.commands.get(my);
+						const i = new xw(n);
+						i.set({ label: e('Bold'), icon: fy, keystroke: 'CTRL+B', tooltip: true, isToggleable: true });
 						i.bind('isOn', 'isEnabled').to(o, 'value', 'isEnabled');
 						this.listenTo(i, 'execute', () => {
-							t.execute(oy);
+							t.execute(my);
 							t.editing.view.focus();
 						});
 						return i;
 					});
 				}
 			}
-			class ry extends Kn {
+			class by extends Hn {
 				static get requires() {
-					return [ey, iy];
+					return [gy, py];
 				}
 				static get pluginName() {
 					return 'Bold';
 				}
 			}
-			class sy {
+			class ky {
 				constructor(t) {
-					this.files = ay(t);
+					this.files = wy(t);
 					this._native = t;
 				}
 				get types() {
@@ -25238,15 +26103,15 @@
 					return this._native.dropEffect == 'none' || !!this._native.mozUserCancelled;
 				}
 			}
-			function ay(t) {
-				const e = t.files ? Array.from(t.files) : [];
-				const n = t.items ? Array.from(t.items) : [];
+			function wy(t) {
+				const e = Array.from(t.files || []);
+				const n = Array.from(t.items || []);
 				if (e.length) {
 					return e;
 				}
 				return n.filter(t => t.kind === 'file').map(t => t.getAsFile());
 			}
-			class cy extends Dh {
+			class Cy extends Th {
 				constructor(t) {
 					super(t);
 					const e = this.document;
@@ -25282,14 +26147,14 @@
 					}
 				}
 				onDomEvent(t) {
-					const e = { dataTransfer: new sy(t.clipboardData ? t.clipboardData : t.dataTransfer) };
+					const e = { dataTransfer: new ky(t.clipboardData ? t.clipboardData : t.dataTransfer) };
 					if (t.type == 'drop' || t.type == 'dragover') {
-						e.dropRange = ly(this.view, t);
+						e.dropRange = Ay(this.view, t);
 					}
 					this.fire(t.type, t, e);
 				}
 			}
-			function ly(t, e) {
+			function Ay(t, e) {
 				const n = e.target.ownerDocument;
 				const o = e.clientX;
 				const i = e.clientY;
@@ -25306,7 +26171,7 @@
 				}
 				return null;
 			}
-			function dy(t) {
+			function _y(t) {
 				t = t
 					.replace(/</g, '&lt;')
 					.replace(/>/g, '&gt;')
@@ -25320,16 +26185,18 @@
 				}
 				return t;
 			}
-			function uy(t) {
-				return t.replace(/<span(?: class="Apple-converted-space"|)>(\s+)<\/span>/g, (t, e) => {
-					if (e.length == 1) {
-						return ' ';
-					}
-					return e;
-				});
+			function vy(t) {
+				return t
+					.replace(/<span(?: class="Apple-converted-space"|)>(\s+)<\/span>/g, (t, e) => {
+						if (e.length == 1) {
+							return ' ';
+						}
+						return e;
+					})
+					.replace(/<!--[\s\S]*?-->/g, '');
 			}
-			const hy = ['figcaption', 'li'];
-			function fy(t) {
+			const yy = ['figcaption', 'li'];
+			function xy(t) {
 				let e = '';
 				if (t.is('$text') || t.is('$textProxy')) {
 					e = t.data;
@@ -25340,9 +26207,9 @@
 				} else {
 					let n = null;
 					for (const o of t.getChildren()) {
-						const t = fy(o);
+						const t = xy(o);
 						if (n && (n.is('containerElement') || o.is('containerElement'))) {
-							if (hy.includes(n.name) || hy.includes(o.name)) {
+							if (yy.includes(n.name) || yy.includes(o.name)) {
 								e += '\n';
 							} else {
 								e += '\n\n';
@@ -25354,14 +26221,14 @@
 				}
 				return e;
 			}
-			class gy extends Kn {
+			class Ey extends Hn {
 				static get pluginName() {
 					return 'ClipboardPipeline';
 				}
 				init() {
 					const t = this.editor;
 					const e = t.editing.view;
-					e.addObserver(cy);
+					e.addObserver(Cy);
 					this._setupPasteDrop();
 					this._setupCopyCut();
 				}
@@ -25388,9 +26255,9 @@
 							let i = e.content || '';
 							if (!i) {
 								if (o.getData('text/html')) {
-									i = uy(o.getData('text/html'));
+									i = vy(o.getData('text/html'));
 								} else if (o.getData('text/plain')) {
-									i = dy(o.getData('text/plain'));
+									i = _y(o.getData('text/plain'));
 								}
 								i = this.editor.data.htmlProcessor.toView(i);
 							}
@@ -25471,7 +26338,7 @@
 						(n, o) => {
 							if (!o.content.isEmpty) {
 								o.dataTransfer.setData('text/html', this.editor.data.htmlProcessor.toData(o.content));
-								o.dataTransfer.setData('text/plain', fy(o.content));
+								o.dataTransfer.setData('text/plain', xy(o.content));
 							}
 							if (o.method == 'cut') {
 								t.model.deleteContent(e.selection);
@@ -25481,24 +26348,24 @@
 					);
 				}
 			}
-			function* my(t, e) {
+			function* Dy(t, e) {
 				for (const n of e) {
 					if (n && t.getAttributeProperties(n[0]).copyOnEnter) {
 						yield n;
 					}
 				}
 			}
-			class py extends qn {
+			class Ty extends Wn {
 				execute() {
 					const t = this.editor.model;
 					const e = t.document;
 					t.change(n => {
-						by(this.editor.model, n, e.selection, t.schema);
+						Iy(this.editor.model, n, e.selection, t.schema);
 						this.fire('afterExecute', { writer: n });
 					});
 				}
 			}
-			function by(t, e, n, o) {
+			function Iy(t, e, n, o) {
 				const i = n.isCollapsed;
 				const r = n.getFirstRange();
 				const s = r.start.parent;
@@ -25510,8 +26377,8 @@
 					return;
 				}
 				if (i) {
-					const t = my(e.model.schema, n.getAttributes());
-					ky(e, r.start);
+					const t = Dy(e.model.schema, n.getAttributes());
+					Sy(e, r.start);
 					e.setSelectionAttribute(t);
 				} else {
 					const o = !(r.start.isAtStart && r.end.isAtEnd);
@@ -25519,25 +26386,25 @@
 					t.deleteContent(n, { leaveUnmerged: o });
 					if (o) {
 						if (i) {
-							ky(e, n.focus);
+							Sy(e, n.focus);
 						} else {
 							e.setSelection(a, 0);
 						}
 					}
 				}
 			}
-			function ky(t, e) {
+			function Sy(t, e) {
 				t.split(e);
 				t.setSelection(e.parent.nextSibling, 0);
 			}
-			class wy extends Eu {
+			class My extends Eu {
 				constructor(t) {
 					super(t);
 					const e = this.document;
 					e.on('keydown', (t, n) => {
 						if (this.isEnabled && n.keyCode == id.enter) {
-							const o = new Pl(e, 'enter', e.selection.getFirstRange());
-							e.fire(o, new Sh(e, n.domEvent, { isSoft: n.shiftKey }));
+							const o = new Ml(e, 'enter', e.selection.getFirstRange());
+							e.fire(o, new Dh(e, n.domEvent, { isSoft: n.shiftKey }));
 							if (o.stop.called) {
 								t.stop();
 							}
@@ -25546,7 +26413,7 @@
 				}
 				observe() {}
 			}
-			class _y extends Kn {
+			class Ny extends Hn {
 				static get pluginName() {
 					return 'Enter';
 				}
@@ -25554,8 +26421,8 @@
 					const t = this.editor;
 					const e = t.editing.view;
 					const n = e.document;
-					e.addObserver(wy);
-					t.commands.add('enter', new py(t));
+					e.addObserver(My);
+					t.commands.add('enter', new Ty(t));
 					this.listenTo(
 						n,
 						'enter',
@@ -25571,7 +26438,7 @@
 					);
 				}
 			}
-			class vy {
+			class By {
 				constructor(t, e = 20) {
 					this.model = t;
 					this.size = 0;
@@ -25619,11 +26486,11 @@
 					}
 				}
 			}
-			class Cy extends qn {
+			class zy extends Wn {
 				constructor(t, e) {
 					super(t);
 					this.direction = e;
-					this._buffer = new vy(t.model, t.config.get('typing.undoStep'));
+					this._buffer = new By(t.model, t.config.get('typing.undoStep'));
 				}
 				get buffer() {
 					return this._buffer;
@@ -25654,7 +26521,7 @@
 						i.getFirstRange()
 							.getMinimalFlatRanges()
 							.forEach(t => {
-								a += Dl(t.getWalker({ singleCharacters: true, ignoreElementEnd: true, shallow: true }));
+								a += Tl(t.getWalker({ singleCharacters: true, ignoreElementEnd: true, shallow: true }));
 							});
 						e.deleteContent(i, { doNotResetEntireContent: s, direction: this.direction });
 						this._buffer.input(a);
@@ -25719,7 +26586,7 @@
 					return true;
 				}
 			}
-			class Ay extends Eu {
+			class Py extends Eu {
 				constructor(t) {
 					super(t);
 					const e = t.document;
@@ -25740,12 +26607,12 @@
 						} else {
 							return;
 						}
-						const r = Jl.isMac ? e.altKey : e.ctrlKey;
+						const r = $l.isMac ? e.altKey : e.ctrlKey;
 						i.unit = r ? 'word' : i.unit;
 						i.sequence = ++n;
 						o(t, e.domEvent, i);
 					});
-					if (Jl.isAndroid) {
+					if ($l.isAndroid) {
 						e.on('beforeinput', (e, n) => {
 							if (n.domEvent.inputType != 'deleteContentBackward') {
 								return;
@@ -25759,8 +26626,8 @@
 						});
 					}
 					function o(t, n, o) {
-						const i = new Pl(e, 'delete', e.selection.getFirstRange());
-						e.fire(i, new Sh(e, n, o));
+						const i = new Ml(e, 'delete', e.selection.getFirstRange());
+						e.fire(i, new Dh(e, n, o));
 						if (i.stop.called) {
 							t.stop();
 						}
@@ -25768,7 +26635,7 @@
 				}
 				observe() {}
 			}
-			class yy extends Kn {
+			class Ly extends Hn {
 				static get pluginName() {
 					return 'Delete';
 				}
@@ -25776,11 +26643,11 @@
 					const t = this.editor;
 					const e = t.editing.view;
 					const n = e.document;
-					e.addObserver(Ay);
-					const o = new Cy(t, 'forward');
+					e.addObserver(Py);
+					const o = new zy(t, 'forward');
 					t.commands.add('deleteForward', o);
 					t.commands.add('forwardDelete', o);
-					t.commands.add('delete', new Cy(t, 'backward'));
+					t.commands.add('delete', new zy(t, 'backward'));
 					this.listenTo(
 						n,
 						'delete',
@@ -25801,7 +26668,7 @@
 						},
 						{ priority: 'low' },
 					);
-					if (Jl.isAndroid) {
+					if ($l.isAndroid) {
 						let t = null;
 						this.listenTo(
 							n,
@@ -25828,7 +26695,7 @@
 					}
 				}
 			}
-			class xy {
+			class Oy {
 				constructor() {
 					this._stack = [];
 				}
@@ -25837,7 +26704,7 @@
 					const o = n[0];
 					this._insertDescriptor(t);
 					const i = n[0];
-					if (o !== i && !Ey(o, i)) {
+					if (o !== i && !Ry(o, i)) {
 						this.fire('change:top', { oldDescriptor: o, newDescriptor: i, writer: e });
 					}
 				}
@@ -25846,21 +26713,21 @@
 					const o = n[0];
 					this._removeDescriptor(t);
 					const i = n[0];
-					if (o !== i && !Ey(o, i)) {
+					if (o !== i && !Ry(o, i)) {
 						this.fire('change:top', { oldDescriptor: o, newDescriptor: i, writer: e });
 					}
 				}
 				_insertDescriptor(t) {
 					const e = this._stack;
 					const n = e.findIndex(e => e.id === t.id);
-					if (Ey(t, e[n])) {
+					if (Ry(t, e[n])) {
 						return;
 					}
 					if (n > -1) {
 						e.splice(n, 1);
 					}
 					let o = 0;
-					while (e[o] && Sy(e[o], t)) {
+					while (e[o] && jy(e[o], t)) {
 						o++;
 					}
 					e.splice(o, 0, t);
@@ -25873,51 +26740,51 @@
 					}
 				}
 			}
-			Hn(xy, m);
-			function Ey(t, e) {
-				return t && e && t.priority == e.priority && Dy(t.classes) == Dy(e.classes);
+			Vn(Oy, m);
+			function Ry(t, e) {
+				return t && e && t.priority == e.priority && Fy(t.classes) == Fy(e.classes);
 			}
-			function Sy(t, e) {
+			function jy(t, e) {
 				if (t.priority > e.priority) {
 					return true;
 				} else if (t.priority < e.priority) {
 					return false;
 				}
-				return Dy(t.classes) > Dy(e.classes);
+				return Fy(t.classes) > Fy(e.classes);
 			}
-			function Dy(t) {
+			function Fy(t) {
 				return Array.isArray(t) ? t.sort().join(',') : t;
 			}
-			var Ty =
+			var Vy =
 				'<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 0v1H1v3H0V.5A.5.5 0 0 1 .5 0H4zm8 0h3.5a.5.5 0 0 1 .5.5V4h-1V1h-3V0zM4 16H.5a.5.5 0 0 1-.5-.5V12h1v3h3v1zm8 0v-1h3v-3h1v3.5a.5.5 0 0 1-.5.5H12z"/><path fill-opacity=".256" d="M1 1h14v14H1z"/><g class="ck-icon__selected-indicator"><path d="M7 0h2v1H7V0zM0 7h1v2H0V7zm15 0h1v2h-1V7zm-8 8h2v1H7v-1z"/><path fill-opacity=".254" d="M1 1h14v14H1z"/></g></svg>';
-			const By = 'ck-widget';
-			const Py = 'ck-widget_selected';
-			function Iy(t) {
+			const Hy = 'ck-widget';
+			const Uy = 'ck-widget_selected';
+			function Wy(t) {
 				if (!t.is('element')) {
 					return false;
 				}
 				return !!t.getCustomProperty('widget');
 			}
-			function Ry(t, e, n = {}) {
+			function Gy(t, e, n = {}) {
 				if (!t.is('containerElement')) {
 					throw new u['a']('widget-to-widget-wrong-element-type', null, { element: t });
 				}
 				e.setAttribute('contenteditable', 'false', t);
-				e.addClass(By, t);
+				e.addClass(Hy, t);
 				e.setCustomProperty('widget', true, t);
-				t.getFillerOffset = jy;
+				t.getFillerOffset = ex;
 				if (n.label) {
-					My(t, n.label, e);
+					$y(t, n.label, e);
 				}
 				if (n.hasSelectionHandle) {
-					qy(t, e);
+					nx(t, e);
 				}
-				Fy(t, e, zy, Oy);
+				Yy(t, e, Ky, qy);
 				return t;
 			}
-			function zy(t, e, n) {
+			function Ky(t, e, n) {
 				if (e.classes) {
-					n.addClass(_a(e.classes), t);
+					n.addClass(Ca(e.classes), t);
 				}
 				if (e.attributes) {
 					for (const o in e.attributes) {
@@ -25925,9 +26792,9 @@
 					}
 				}
 			}
-			function Oy(t, e, n) {
+			function qy(t, e, n) {
 				if (e.classes) {
-					n.removeClass(_a(e.classes), t);
+					n.removeClass(Ca(e.classes), t);
 				}
 				if (e.attributes) {
 					for (const o in e.attributes) {
@@ -25935,8 +26802,8 @@
 					}
 				}
 			}
-			function Fy(t, e, n, o) {
-				const i = new xy();
+			function Yy(t, e, n, o) {
+				const i = new Oy();
 				i.on('change:top', (e, i) => {
 					if (i.oldDescriptor) {
 						o(t, i.oldDescriptor, i.writer);
@@ -25948,17 +26815,17 @@
 				e.setCustomProperty('addHighlight', (t, e, n) => i.add(e, n), t);
 				e.setCustomProperty('removeHighlight', (t, e, n) => i.remove(e, n), t);
 			}
-			function My(t, e, n) {
+			function $y(t, e, n) {
 				n.setCustomProperty('widgetLabel', e, t);
 			}
-			function Ny(t) {
+			function Qy(t) {
 				const e = t.getCustomProperty('widgetLabel');
 				if (!e) {
 					return '';
 				}
 				return typeof e == 'function' ? e() : e;
 			}
-			function Vy(t, e) {
+			function Jy(t, e) {
 				e.addClass(['ck-editor__editable', 'ck-editor__nested-editable'], t);
 				e.setAttribute('contenteditable', t.isReadOnly ? 'false' : 'true', t);
 				t.on('change:isReadOnly', (n, o, i) => {
@@ -25973,10 +26840,10 @@
 				});
 				return t;
 			}
-			function Ly(t, e) {
+			function Zy(t, e) {
 				const n = t.getSelectedElement();
 				if (n) {
-					const o = Yy(t);
+					const o = cx(t);
 					if (o) {
 						return e.createRange(e.createPositionAt(n, o));
 					}
@@ -25997,7 +26864,7 @@
 				}
 				return e.createRange(t.focus);
 			}
-			function Hy(t, e) {
+			function Xy(t, e) {
 				return (n, o) => {
 					const { mapper: i, viewPosition: r } = o;
 					const s = i.findMappedViewAncestor(r);
@@ -26008,25 +26875,25 @@
 					o.modelPosition = t.createPositionAt(a, r.isAtStart ? 'before' : 'after');
 				};
 			}
-			function Ky(t, e) {
-				const n = new uf(du.window);
+			function tx(t, e) {
+				const n = new dg(du.window);
 				const o = n.getIntersection(t);
-				const i = e.height + Tv.arrowVerticalOffset;
+				const i = e.height + SA.arrowVerticalOffset;
 				if (t.top - i > n.top || t.bottom + i < n.bottom) {
 					return null;
 				}
 				const r = o || t;
 				const s = r.left + r.width / 2 - e.width / 2;
-				return { top: Math.max(t.top, 0) + Tv.arrowVerticalOffset, left: s, name: 'arrow_n' };
+				return { top: Math.max(t.top, 0) + SA.arrowVerticalOffset, left: s, name: 'arrow_n' };
 			}
-			function jy() {
+			function ex() {
 				return null;
 			}
-			function qy(t, e) {
+			function nx(t, e) {
 				const n = e.createUIElement('div', { class: 'ck ck-widget__selection-handle' }, function (t) {
 					const e = this.toDomElement(t);
-					const n = new gw();
-					n.set('content', Ty);
+					const n = new mw();
+					n.set('content', Vy);
 					n.render();
 					e.appendChild(n.element);
 					return e;
@@ -26034,29 +26901,29 @@
 				e.insert(e.createPositionAt(t, 0), n);
 				e.addClass(['ck-widget_with-selection-handle'], t);
 			}
-			const Wy = 'widget-type-around';
-			function $y(t, e, n) {
-				return t && Iy(t) && !n.isInline(e);
+			const ox = 'widget-type-around';
+			function ix(t, e, n) {
+				return t && Wy(t) && !n.isInline(e);
 			}
-			function Gy(t) {
+			function rx(t) {
 				return t.closest('.ck-widget__type-around__button');
 			}
-			function Uy(t) {
+			function sx(t) {
 				return t.classList.contains('ck-widget__type-around__button_before') ? 'before' : 'after';
 			}
-			function Jy(t, e) {
+			function ax(t, e) {
 				const n = t.closest('.ck-widget');
 				return e.mapDomToView(n);
 			}
-			function Yy(t) {
-				return t.getAttribute(Wy);
+			function cx(t) {
+				return t.getAttribute(ox);
 			}
-			function Qy(t) {
+			function lx(t) {
 				let e = null;
 				const n = t.model;
 				const o = t.editing.view;
 				const i = t.commands.get('input');
-				if (Jl.isAndroid) {
+				if ($l.isAndroid) {
 					o.document.on('beforeinput', (t, e) => r(e), { priority: 'lowest' });
 				} else {
 					o.document.on('keydown', (t, e) => r(e), { priority: 'lowest' });
@@ -26077,7 +26944,7 @@
 					if (!i.isEnabled) {
 						return;
 					}
-					if (Zy(t) || r.selection.isCollapsed) {
+					if (ux(t) || r.selection.isCollapsed) {
 						return;
 					}
 					if (s && t.keyCode === 229) {
@@ -26107,7 +26974,7 @@
 					t.unlock();
 				}
 			}
-			const Xy = [
+			const dx = [
 				sd('arrowUp'),
 				sd('arrowRight'),
 				sd('arrowDown'),
@@ -26138,31 +27005,31 @@
 				255,
 			];
 			for (let t = 112; t <= 135; t++) {
-				Xy.push(t);
+				dx.push(t);
 			}
-			function Zy(t) {
+			function ux(t) {
 				if (t.ctrlKey || t.metaKey) {
 					return true;
 				}
-				return Xy.includes(t.keyCode);
+				return dx.includes(t.keyCode);
 			}
-			var tx =
+			var hx =
 				'<svg viewBox="0 0 10 8" xmlns="http://www.w3.org/2000/svg"><path d="M9.055.263v3.972h-6.77M1 4.216l2-2.038m-2 2 2 2.038"/></svg>';
-			var ex = n(36);
-			var nx = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			nx.insert = 'head';
-			nx.singleton = true;
-			var ox = Bk()(ex['a'], nx);
-			var ix = ex['a'].locals || {};
-			const rx = ['before', 'after'];
-			const sx = new DOMParser().parseFromString(tx, 'image/svg+xml').firstChild;
-			const ax = 'ck-widget__type-around_disabled';
-			class cx extends Kn {
+			var gx = n(36);
+			var fx = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			fx.insert = 'head';
+			fx.singleton = true;
+			var mx = Mk()(gx['a'], fx);
+			var px = gx['a'].locals || {};
+			const bx = ['before', 'after'];
+			const kx = new DOMParser().parseFromString(hx, 'image/svg+xml').firstChild;
+			const wx = 'ck-widget__type-around_disabled';
+			class Cx extends Hn {
 				static get pluginName() {
 					return 'WidgetTypeAround';
 				}
 				static get requires() {
-					return [_y, yy];
+					return [Ny, Ly];
 				}
 				constructor(t) {
 					super(t);
@@ -26175,15 +27042,15 @@
 						e.change(t => {
 							for (const n of e.document.roots) {
 								if (i) {
-									t.removeClass(ax, n);
+									t.removeClass(wx, n);
 								} else {
-									t.addClass(ax, n);
+									t.addClass(wx, n);
 								}
 							}
 						});
 						if (!i) {
 							t.model.change(t => {
-								t.removeSelectionAttribute(Wy);
+								t.removeSelectionAttribute(ox);
 							});
 						}
 					});
@@ -26222,7 +27089,7 @@
 					const t = this.editor;
 					const e = t.model;
 					const n = e.document.selection;
-					const o = Yy(n);
+					const o = cx(n);
 					if (!o) {
 						return false;
 					}
@@ -26239,8 +27106,8 @@
 						'insert',
 						(t, n, i) => {
 							const r = i.mapper.toViewElement(n.item);
-							if ($y(r, n.item, e)) {
-								lx(i.writer, o, r);
+							if (ix(r, n.item, e)) {
+								Ax(i.writer, o, r);
 							}
 						},
 						{ priority: 'low' },
@@ -26258,26 +27125,26 @@
 						(t, e) => {
 							this._handleArrowKeyPress(t, e);
 						},
-						{ context: [Iy, '$text'], priority: 'high' },
+						{ context: [Wy, '$text'], priority: 'high' },
 					);
 					this._listenToIfEnabled(n, 'change:range', (e, n) => {
 						if (!n.directChange) {
 							return;
 						}
 						t.model.change(t => {
-							t.removeSelectionAttribute(Wy);
+							t.removeSelectionAttribute(ox);
 						});
 					});
 					this._listenToIfEnabled(e.document, 'change:data', () => {
 						const e = n.getSelectedElement();
 						if (e) {
 							const n = t.editing.mapper.toViewElement(e);
-							if ($y(n, e, o)) {
+							if (ix(n, e, o)) {
 								return;
 							}
 						}
 						t.model.change(t => {
-							t.removeSelectionAttribute(Wy);
+							t.removeSelectionAttribute(ox);
 						});
 					});
 					this._listenToIfEnabled(t.editing.downcastDispatcher, 'selection', (t, e, n) => {
@@ -26285,7 +27152,7 @@
 						if (this._currentFakeCaretModelElement) {
 							const t = n.mapper.toViewElement(this._currentFakeCaretModelElement);
 							if (t) {
-								i.removeClass(rx.map(r), t);
+								i.removeClass(bx.map(r), t);
 								this._currentFakeCaretModelElement = null;
 							}
 						}
@@ -26294,10 +27161,10 @@
 							return;
 						}
 						const a = n.mapper.toViewElement(s);
-						if (!$y(a, s, o)) {
+						if (!ix(a, s, o)) {
 							return;
 						}
-						const c = Yy(e.selection);
+						const c = cx(e.selection);
 						if (!c) {
 							return;
 						}
@@ -26307,7 +27174,7 @@
 					this._listenToIfEnabled(t.ui.focusTracker, 'change:isFocused', (e, n, o) => {
 						if (!o) {
 							t.model.change(t => {
-								t.removeSelectionAttribute(Wy);
+								t.removeSelectionAttribute(ox);
 							});
 						}
 					});
@@ -26326,7 +27193,7 @@
 					const l = s.document.selection.getSelectedElement();
 					const d = n.editing.mapper.toModelElement(l);
 					let u;
-					if ($y(l, d, r)) {
+					if (ix(l, d, r)) {
 						u = this._handleArrowKeyPressOnSelectedWidget(c);
 					} else if (i.isCollapsed) {
 						u = this._handleArrowKeyPressWhenSelectionNextToAWidget(c);
@@ -26340,16 +27207,16 @@
 					const e = this.editor;
 					const n = e.model;
 					const o = n.document.selection;
-					const i = Yy(o);
+					const i = cx(o);
 					return n.change(e => {
 						if (i) {
 							const n = i === (t ? 'after' : 'before');
 							if (!n) {
-								e.removeSelectionAttribute(Wy);
+								e.removeSelectionAttribute(ox);
 								return true;
 							}
 						} else {
-							e.setSelectionAttribute(Wy, t ? 'after' : 'before');
+							e.setSelectionAttribute(ox, t ? 'after' : 'before');
 							return true;
 						}
 						return false;
@@ -26362,10 +27229,10 @@
 					const i = e.plugins.get('Widget');
 					const r = i._getObjectElementNextToSelection(t);
 					const s = e.editing.mapper.toViewElement(r);
-					if ($y(s, r, o)) {
+					if (ix(s, r, o)) {
 						n.change(e => {
 							i._setSelectionOverElement(r);
-							e.setSelectionAttribute(Wy, t ? 'before' : 'after');
+							e.setSelectionAttribute(ox, t ? 'before' : 'after');
 						});
 						return true;
 					}
@@ -26375,12 +27242,12 @@
 					const t = this.editor;
 					const e = t.editing.view;
 					this._listenToIfEnabled(e.document, 'mousedown', (n, o) => {
-						const i = Gy(o.domTarget);
+						const i = rx(o.domTarget);
 						if (!i) {
 							return;
 						}
-						const r = Uy(i);
-						const s = Jy(i, e.domConverter);
+						const r = sx(i);
+						const s = ax(i, e.domConverter);
 						const a = t.editing.mapper.toModelElement(s);
 						this._insertParagraph(a, r);
 						o.preventDefault();
@@ -26404,7 +27271,7 @@
 							let a;
 							if (this._insertParagraphAccordingToFakeCaretPosition()) {
 								a = true;
-							} else if ($y(r, i, s)) {
+							} else if (ix(r, i, s)) {
 								this._insertParagraph(i, o.isSoft ? 'before' : 'after');
 								a = true;
 							}
@@ -26413,7 +27280,7 @@
 								n.stop();
 							}
 						},
-						{ context: Iy },
+						{ context: Wy },
 					);
 				}
 				_enableInsertingParagraphsOnTypingKeystroke() {
@@ -26424,7 +27291,7 @@
 						e.document,
 						'keydown',
 						(t, e) => {
-							if (!n.includes(e.keyCode) && !Zy(e)) {
+							if (!n.includes(e.keyCode) && !ux(e)) {
 								this._insertParagraphAccordingToFakeCaretPosition();
 							}
 						},
@@ -26443,7 +27310,7 @@
 							if (e.eventPhase != 'atTarget') {
 								return;
 							}
-							const r = Yy(n.document.selection);
+							const r = cx(n.document.selection);
 							if (!r) {
 								return;
 							}
@@ -26471,7 +27338,7 @@
 												t.execute(l ? 'deleteForward' : 'delete');
 											});
 										} else {
-											const t = hx(o, e.start.parent);
+											const t = yx(o, e.start.parent);
 											n.deleteContent(n.createSelection(t, 'on'), { doNotAutoparagraph: true });
 										}
 									}
@@ -26480,7 +27347,7 @@
 							i.preventDefault();
 							e.stop();
 						},
-						{ context: Iy },
+						{ context: Wy },
 					);
 				}
 				_enableInsertContentIntegration() {
@@ -26494,7 +27361,7 @@
 							if (i && !i.is('documentSelection')) {
 								return;
 							}
-							const r = Yy(n);
+							const r = cx(n);
 							if (!r) {
 								return;
 							}
@@ -26522,7 +27389,7 @@
 							if (e && !e.is('documentSelection')) {
 								return;
 							}
-							const o = Yy(n);
+							const o = cx(n);
 							if (o) {
 								t.stop();
 							}
@@ -26531,33 +27398,33 @@
 					);
 				}
 			}
-			function lx(t, e, n) {
+			function Ax(t, e, n) {
 				const o = t.createUIElement('div', { class: 'ck ck-reset_all ck-widget__type-around' }, function (t) {
 					const n = this.toDomElement(t);
-					dx(n, e);
-					ux(n);
+					_x(n, e);
+					vx(n);
 					return n;
 				});
 				t.insert(t.createPositionAt(n, 'end'), o);
 			}
-			function dx(t, e) {
-				for (const n of rx) {
-					const o = new Mk({
+			function _x(t, e) {
+				for (const n of bx) {
+					const o = new Rk({
 						tag: 'div',
 						attributes: {
 							class: ['ck', 'ck-widget__type-around__button', `ck-widget__type-around__button_${n}`],
 							title: e[n],
 						},
-						children: [t.ownerDocument.importNode(sx, true)],
+						children: [t.ownerDocument.importNode(kx, true)],
 					});
 					t.appendChild(o.render());
 				}
 			}
-			function ux(t) {
-				const e = new Mk({ tag: 'div', attributes: { class: ['ck', 'ck-widget__type-around__fake-caret'] } });
+			function vx(t) {
+				const e = new Rk({ tag: 'div', attributes: { class: ['ck', 'ck-widget__type-around__fake-caret'] } });
 				t.appendChild(e.render());
 			}
-			function hx(t, e) {
+			function yx(t, e) {
 				let n = e;
 				for (const o of e.getAncestors({ parentFirst: true })) {
 					if (o.childCount > 1 || t.isLimit(o)) {
@@ -26567,13 +27434,13 @@
 				}
 				return n;
 			}
-			var fx = n(37);
-			var gx = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			gx.insert = 'head';
-			gx.singleton = true;
-			var mx = Bk()(fx['a'], gx);
-			var px = fx['a'].locals || {};
-			function bx(t) {
+			var xx = n(37);
+			var Ex = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			Ex.insert = 'head';
+			Ex.singleton = true;
+			var Dx = Mk()(xx['a'], Ex);
+			var Tx = xx['a'].locals || {};
+			function Ix(t) {
 				const e = t.model;
 				return (n, o) => {
 					const i = o.keyCode == id.arrowup;
@@ -26584,14 +27451,14 @@
 						return;
 					}
 					const c = r;
-					if (s && Cx(a, c)) {
+					if (s && zx(a, c)) {
 						return;
 					}
-					const l = kx(t, a, c);
+					const l = Sx(t, a, c);
 					if (!l || l.isCollapsed) {
 						return;
 					}
-					if (vx(t, l, c)) {
+					if (Bx(t, l, c)) {
 						e.change(t => {
 							const n = c ? l.end : l.start;
 							if (s) {
@@ -26608,35 +27475,35 @@
 					}
 				};
 			}
-			function kx(t, e, n) {
+			function Sx(t, e, n) {
 				const o = t.model;
 				if (n) {
 					const t = e.isCollapsed ? e.focus : e.getLastPosition();
-					const n = wx(o, t, 'forward');
+					const n = Mx(o, t, 'forward');
 					if (!n) {
 						return null;
 					}
 					const i = o.createRange(t, n);
-					const r = _x(o.schema, i, 'backward');
+					const r = Nx(o.schema, i, 'backward');
 					if (r && t.isBefore(r)) {
 						return o.createRange(t, r);
 					}
 					return null;
 				} else {
 					const t = e.isCollapsed ? e.focus : e.getFirstPosition();
-					const n = wx(o, t, 'backward');
+					const n = Mx(o, t, 'backward');
 					if (!n) {
 						return null;
 					}
 					const i = o.createRange(n, t);
-					const r = _x(o.schema, i, 'forward');
+					const r = Nx(o.schema, i, 'forward');
 					if (r && t.isAfter(r)) {
 						return o.createRange(r, t);
 					}
 					return null;
 				}
 			}
-			function wx(t, e, n) {
+			function Mx(t, e, n) {
 				const o = t.schema;
 				const i = t.createRangeIn(e.root);
 				const r = n == 'forward' ? 'elementStart' : 'elementEnd';
@@ -26653,7 +27520,7 @@
 				}
 				return null;
 			}
-			function _x(t, e, n) {
+			function Nx(t, e, n) {
 				const o = n == 'backward' ? e.end : e.start;
 				if (t.checkChild(o, '$text')) {
 					return o;
@@ -26664,7 +27531,7 @@
 					}
 				}
 			}
-			function vx(t, e, n) {
+			function Bx(t, e, n) {
 				const o = t.model;
 				const i = t.view.domConverter;
 				if (n) {
@@ -26676,7 +27543,7 @@
 				}
 				const r = t.mapper.toViewRange(e);
 				const s = i.viewRangeToDom(r);
-				const a = uf.getDomRangeRects(s);
+				const a = dg.getDomRangeRects(s);
 				let c;
 				for (const t of a) {
 					if (c === undefined) {
@@ -26690,15 +27557,15 @@
 				}
 				return true;
 			}
-			function Cx(t, e) {
+			function zx(t, e) {
 				return !t.isCollapsed && t.isBackward == e;
 			}
-			class Ax extends Kn {
+			class Px extends Hn {
 				static get pluginName() {
 					return 'Widget';
 				}
 				static get requires() {
-					return [cx, yy];
+					return [Cx, Ly];
 				}
 				init() {
 					const t = this.editor;
@@ -26716,13 +27583,13 @@
 							return;
 						}
 						const a = t.editing.mapper.toViewElement(s);
-						if (!Iy(a)) {
+						if (!Wy(a)) {
 							return;
 						}
 						if (!o.consumable.consume(r, 'selection')) {
 							return;
 						}
-						i.setSelection(i.createRangeOn(a), { fake: true, label: Ny(a) });
+						i.setSelection(i.createRangeOn(a), { fake: true, label: Qy(a) });
 					});
 					this.editor.editing.downcastDispatcher.on(
 						'selection',
@@ -26734,8 +27601,8 @@
 							for (const t of i.getRanges()) {
 								for (const e of t) {
 									const t = e.item;
-									if (Iy(t) && !xx(t, r)) {
-										o.addClass(Py, t);
+									if (Wy(t) && !Ox(t, r)) {
+										o.addClass(Uy, t);
 										this._previouslySelected.add(t);
 										r = t;
 									}
@@ -26744,7 +27611,7 @@
 						},
 						{ priority: 'low' },
 					);
-					e.addObserver(VC);
+					e.addObserver(F_);
 					this.listenTo(n, 'mousedown', (...t) => this._onMousedown(...t));
 					this.listenTo(
 						n,
@@ -26752,7 +27619,7 @@
 						(...t) => {
 							this._handleSelectionChangeOnArrowKeyPress(...t);
 						},
-						{ context: [Iy, '$text'] },
+						{ context: [Wy, '$text'] },
 					);
 					this.listenTo(
 						n,
@@ -26762,7 +27629,7 @@
 						},
 						{ context: '$root' },
 					);
-					this.listenTo(n, 'arrowKey', bx(this.editor.editing), { context: '$text' });
+					this.listenTo(n, 'arrowKey', Ix(this.editor.editing), { context: '$text' });
 					this.listenTo(
 						n,
 						'delete',
@@ -26780,8 +27647,8 @@
 					const o = n.editing.view;
 					const i = o.document;
 					let r = e.target;
-					if (yx(r)) {
-						if ((Jl.isSafari || Jl.isGecko) && e.domEvent.detail >= 3) {
+					if (Lx(r)) {
+						if (($l.isSafari || $l.isGecko) && e.domEvent.detail >= 3) {
 							const t = n.editing.mapper;
 							const o = r.is('attributeElement') ? r.findAncestor(t => !t.is('attributeElement')) : r;
 							const i = t.toModelElement(o);
@@ -26792,13 +27659,13 @@
 						}
 						return;
 					}
-					if (!Iy(r)) {
-						r = r.findAncestor(Iy);
+					if (!Wy(r)) {
+						r = r.findAncestor(Wy);
 						if (!r) {
 							return;
 						}
 					}
-					if (Jl.isAndroid) {
+					if ($l.isAndroid) {
 						e.preventDefault();
 					}
 					if (!i.isFocused) {
@@ -26887,55 +27754,55 @@
 				}
 				_clearPreviouslySelectedWidgets(t) {
 					for (const e of this._previouslySelected) {
-						t.removeClass(Py, e);
+						t.removeClass(Uy, e);
 					}
 					this._previouslySelected.clear();
 				}
 			}
-			function yx(t) {
+			function Lx(t) {
 				while (t) {
 					if (t.is('editableElement') && !t.is('rootElement')) {
 						return true;
 					}
-					if (Iy(t)) {
+					if (Wy(t)) {
 						return false;
 					}
 					t = t.parent;
 				}
 				return false;
 			}
-			function xx(t, e) {
+			function Ox(t, e) {
 				if (!e) {
 					return false;
 				}
 				return Array.from(t.getAncestors()).includes(e);
 			}
-			var Ex = 'Expected a function';
-			function Sx(t, e, n) {
+			var Rx = 'Expected a function';
+			function jx(t, e, n) {
 				var o = true,
 					i = true;
 				if (typeof t != 'function') {
-					throw new TypeError(Ex);
+					throw new TypeError(Rx);
 				}
-				if (D(n)) {
+				if (T(n)) {
 					o = 'leading' in n ? !!n.leading : o;
 					i = 'trailing' in n ? !!n.trailing : i;
 				}
-				return Jh(t, e, { leading: o, maxWait: e, trailing: i });
+				return $h(t, e, { leading: o, maxWait: e, trailing: i });
 			}
-			var Dx = Sx;
-			var Tx = n(38);
-			var Bx = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			Bx.insert = 'head';
-			Bx.singleton = true;
-			var Px = Bk()(Tx['a'], Bx);
-			var Ix = Tx['a'].locals || {};
-			class Rx extends Kn {
+			var Fx = jx;
+			var Vx = n(38);
+			var Hx = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			Hx.insert = 'head';
+			Hx.singleton = true;
+			var Ux = Mk()(Vx['a'], Hx);
+			var Wx = Vx['a'].locals || {};
+			class Gx extends Hn {
 				static get pluginName() {
 					return 'DragDrop';
 				}
 				static get requires() {
-					return [gy, Ax];
+					return [Ey, Px];
 				}
 				init() {
 					const t = this.editor;
@@ -26943,11 +27810,11 @@
 					this._draggedRange = null;
 					this._draggingUid = '';
 					this._draggableElement = null;
-					this._updateDropMarkerThrottled = Dx(t => this._updateDropMarker(t), 40);
-					this._removeDropMarkerDelayed = Hx(() => this._removeDropMarker(), 40);
-					this._clearDraggableAttributesDelayed = Hx(() => this._clearDraggableAttributes(), 40);
-					e.addObserver(cy);
-					e.addObserver(VC);
+					this._updateDropMarkerThrottled = Fx(t => this._updateDropMarker(t), 40);
+					this._removeDropMarkerDelayed = Xx(() => this._removeDropMarker(), 40);
+					this._clearDraggableAttributesDelayed = Xx(() => this._clearDraggableAttributes(), 40);
+					e.addObserver(Cy);
+					e.addObserver(F_);
 					this._setupDragging();
 					this._setupContentInsertionIntegration();
 					this._setupClipboardInputIntegration();
@@ -26965,7 +27832,7 @@
 							this._finalizeDragging(false);
 						}
 					});
-					if (Jl.isAndroid) {
+					if ($l.isAndroid) {
 						this.forceDisabled('noAndroidSupport');
 					}
 				}
@@ -26994,17 +27861,17 @@
 								r.preventDefault();
 								return;
 							}
-							const c = r.target ? Kx(r.target) : null;
+							const c = r.target ? tE(r.target) : null;
 							if (c) {
 								const n = t.editing.mapper.toModelElement(c);
-								this._draggedRange = lg.fromRange(e.createRangeOn(n));
+								this._draggedRange = lf.fromRange(e.createRangeOn(n));
 								if (t.plugins.has('WidgetToolbarRepository')) {
 									t.plugins.get('WidgetToolbarRepository').forceDisabled('dragDrop');
 								}
 							} else if (!i.selection.isCollapsed) {
 								const t = i.selection.getSelectedElement();
-								if (!t || !Iy(t)) {
-									this._draggedRange = lg.fromRange(s.getFirstRange());
+								if (!t || !Wy(t)) {
+									this._draggedRange = lf.fromRange(s.getFirstRange());
 								}
 							}
 							if (!this._draggedRange) {
@@ -27051,11 +27918,11 @@
 								return;
 							}
 							this._removeDropMarkerDelayed.cancel();
-							const o = zx(t, n.targetRanges, n.target);
+							const o = Kx(t, n.targetRanges, n.target);
 							if (!this._draggedRange) {
 								n.dataTransfer.dropEffect = 'copy';
 							}
-							if (!Jl.isGecko) {
+							if (!$l.isGecko) {
 								if (n.dataTransfer.effectAllowed == 'copy') {
 									n.dataTransfer.dropEffect = 'copy';
 								} else if (['all', 'copyMove'].includes(n.dataTransfer.effectAllowed)) {
@@ -27080,7 +27947,7 @@
 							if (n.method != 'drop') {
 								return;
 							}
-							const o = zx(t, n.targetRanges, n.target);
+							const o = Kx(t, n.targetRanges, n.target);
 							this._removeDropMarker();
 							if (!o) {
 								this._finalizeDragging(false);
@@ -27095,7 +27962,7 @@
 								this._draggedRange = null;
 								this._draggingUid = '';
 							}
-							const i = Lx(n.dataTransfer) == 'move';
+							const i = Zx(n.dataTransfer) == 'move';
 							if (i && this._draggedRange && this._draggedRange.containsRange(o, true)) {
 								this._finalizeDragging(false);
 								e.stop();
@@ -27107,7 +27974,7 @@
 					);
 				}
 				_setupContentInsertionIntegration() {
-					const t = this.editor.plugins.get(gy);
+					const t = this.editor.plugins.get(Ey);
 					t.on(
 						'contentInsertion',
 						(t, e) => {
@@ -27125,7 +27992,7 @@
 							if (!this.isEnabled || e.method !== 'drop') {
 								return;
 							}
-							const n = Lx(e.dataTransfer) == 'move';
+							const n = Zx(e.dataTransfer) == 'move';
 							const o = !e.resultRange || !e.resultRange.isCollapsed;
 							this._finalizeDragging(o && n);
 						},
@@ -27137,14 +28004,14 @@
 					const e = t.editing.view;
 					const n = e.document;
 					this.listenTo(n, 'mousedown', (o, i) => {
-						if (Jl.isAndroid || !i) {
+						if ($l.isAndroid || !i) {
 							return;
 						}
 						this._clearDraggableAttributesDelayed.cancel();
-						let r = Kx(i.target);
-						if (Jl.isBlink && !t.isReadOnly && !r && !n.selection.isCollapsed) {
+						let r = tE(i.target);
+						if ($l.isBlink && !t.isReadOnly && !r && !n.selection.isCollapsed) {
 							const t = n.selection.getSelectedElement();
-							if (!t || !Iy(t)) {
+							if (!t || !Wy(t)) {
 								r = n.selection.editableElement;
 							}
 						}
@@ -27156,7 +28023,7 @@
 						}
 					});
 					this.listenTo(n, 'mouseup', () => {
-						if (!Jl.isAndroid) {
+						if (!$l.isAndroid) {
 							this._clearDraggableAttributesDelayed();
 						}
 					});
@@ -27237,7 +28104,7 @@
 					this._draggedRange = null;
 				}
 			}
-			function zx(t, e, n) {
+			function Kx(t, e, n) {
 				const o = t.model;
 				const i = t.editing.mapper;
 				let r = null;
@@ -27245,46 +28112,46 @@
 				if (n.is('uiElement')) {
 					n = n.parent;
 				}
-				r = Ox(t, n);
+				r = qx(t, n);
 				if (r) {
 					return r;
 				}
-				const a = Vx(t, n);
+				const a = Jx(t, n);
 				const c = s ? i.toModelPosition(s) : null;
 				if (!c) {
-					return Fx(t, a);
+					return Yx(t, a);
 				}
-				r = Mx(t, c, a);
+				r = $x(t, c, a);
 				if (r) {
 					return r;
 				}
-				r = o.schema.getNearestSelectionRange(c, Jl.isGecko ? 'forward' : 'backward');
+				r = o.schema.getNearestSelectionRange(c, $l.isGecko ? 'forward' : 'backward');
 				if (r) {
 					return r;
 				}
-				return Nx(t, c.parent);
+				return Qx(t, c.parent);
 			}
-			function Ox(t, e) {
+			function qx(t, e) {
 				const n = t.model;
 				const o = t.editing.mapper;
-				if (Iy(e)) {
+				if (Wy(e)) {
 					return n.createRangeOn(o.toModelElement(e));
 				}
 				if (!e.is('editableElement')) {
-					const t = e.findAncestor(t => Iy(t) || t.is('editableElement'));
-					if (Iy(t)) {
+					const t = e.findAncestor(t => Wy(t) || t.is('editableElement'));
+					if (Wy(t)) {
 						return n.createRangeOn(o.toModelElement(t));
 					}
 				}
 				return null;
 			}
-			function Fx(t, e) {
+			function Yx(t, e) {
 				const n = t.model;
 				const o = n.schema;
 				const i = n.createPositionAt(e, 0);
 				return o.getNearestSelectionRange(i, 'forward');
 			}
-			function Mx(t, e, n) {
+			function $x(t, e, n) {
 				const o = t.model;
 				if (!o.schema.checkChild(n, '$block')) {
 					return null;
@@ -27298,7 +28165,7 @@
 				}
 				return null;
 			}
-			function Nx(t, e) {
+			function Qx(t, e) {
 				const n = t.model;
 				while (e) {
 					if (n.schema.isObject(e)) {
@@ -27307,7 +28174,7 @@
 					e = e.parent;
 				}
 			}
-			function Vx(t, e) {
+			function Jx(t, e) {
 				const n = t.editing.mapper;
 				const o = t.editing.view;
 				const i = n.toModelElement(e);
@@ -27318,13 +28185,13 @@
 				const s = n.findMappedViewAncestor(r);
 				return n.toModelElement(s);
 			}
-			function Lx(t) {
-				if (Jl.isGecko) {
+			function Zx(t) {
+				if ($l.isGecko) {
 					return t.dropEffect;
 				}
 				return ['all', 'copyMove'].includes(t.effectAllowed) ? 'move' : 'copy';
 			}
-			function Hx(t, e) {
+			function Xx(t, e) {
 				let n;
 				function o(...i) {
 					o.cancel();
@@ -27335,28 +28202,28 @@
 				};
 				return o;
 			}
-			function Kx(t) {
+			function tE(t) {
 				if (t.is('editableElement')) {
 					return null;
 				}
 				if (t.hasClass('ck-widget__selection-handle')) {
-					return t.findAncestor(Iy);
+					return t.findAncestor(Wy);
 				}
-				if (Iy(t)) {
+				if (Wy(t)) {
 					return t;
 				}
-				const e = t.findAncestor(t => Iy(t) || t.is('editableElement'));
-				if (Iy(e)) {
+				const e = t.findAncestor(t => Wy(t) || t.is('editableElement'));
+				if (Wy(e)) {
 					return e;
 				}
 				return null;
 			}
-			class jx extends Kn {
+			class eE extends Hn {
 				static get pluginName() {
 					return 'PastePlainText';
 				}
 				static get requires() {
-					return [gy];
+					return [Ey];
 				}
 				init() {
 					const t = this.editor;
@@ -27365,12 +28232,12 @@
 					const o = n.document;
 					const i = e.document.selection;
 					let r = false;
-					n.addObserver(cy);
+					n.addObserver(Cy);
 					this.listenTo(o, 'keydown', (t, e) => {
 						r = e.shiftKey;
 					});
-					t.plugins.get(gy).on('contentInsertion', (t, n) => {
-						if (!r && !qx(n.content, e.schema)) {
+					t.plugins.get(Ey).on('contentInsertion', (t, n) => {
+						if (!r && !nE(n.content, e.schema)) {
 							return;
 						}
 						e.change(t => {
@@ -27391,7 +28258,7 @@
 					});
 				}
 			}
-			function qx(t, e) {
+			function nE(t, e) {
 				if (t.childCount > 1) {
 					return false;
 				}
@@ -27401,30 +28268,30 @@
 				}
 				return [...n.getAttributeKeys()].length == 0;
 			}
-			class Wx extends Kn {
+			class oE extends Hn {
 				static get pluginName() {
 					return 'Clipboard';
 				}
 				static get requires() {
-					return [gy, Rx, jx];
+					return [Ey, Gx, eE];
 				}
 			}
-			class $x extends qn {
+			class iE extends Wn {
 				execute() {
 					const t = this.editor.model;
 					const e = t.document;
 					t.change(n => {
-						Ux(t, n, e.selection);
+						sE(t, n, e.selection);
 						this.fire('afterExecute', { writer: n });
 					});
 				}
 				refresh() {
 					const t = this.editor.model;
 					const e = t.document;
-					this.isEnabled = Gx(t.schema, e.selection);
+					this.isEnabled = rE(t.schema, e.selection);
 				}
 			}
-			function Gx(t, e) {
+			function rE(t, e) {
 				if (e.rangeCount > 1) {
 					return false;
 				}
@@ -27435,27 +28302,27 @@
 				const o = e.getFirstRange();
 				const i = o.start.parent;
 				const r = o.end.parent;
-				if ((Yx(i, t) || Yx(r, t)) && i !== r) {
+				if ((cE(i, t) || cE(r, t)) && i !== r) {
 					return false;
 				}
 				return true;
 			}
-			function Ux(t, e, n) {
+			function sE(t, e, n) {
 				const o = n.isCollapsed;
 				const i = n.getFirstRange();
 				const r = i.start.parent;
 				const s = i.end.parent;
 				const a = r == s;
 				if (o) {
-					const o = my(t.schema, n.getAttributes());
-					Jx(t, e, i.end);
+					const o = Dy(t.schema, n.getAttributes());
+					aE(t, e, i.end);
 					e.removeSelectionAttribute(n.getAttributeKeys());
 					e.setSelectionAttribute(o);
 				} else {
 					const o = !(i.start.isAtStart && i.end.isAtEnd);
 					t.deleteContent(n, { leaveUnmerged: o });
 					if (a) {
-						Jx(t, e, n.focus);
+						aE(t, e, n.focus);
 					} else {
 						if (o) {
 							e.setSelection(s, 0);
@@ -27463,18 +28330,18 @@
 					}
 				}
 			}
-			function Jx(t, e, n) {
+			function aE(t, e, n) {
 				const o = e.createElement('softBreak');
 				t.insertContent(o, n);
 				e.setSelection(o, 'after');
 			}
-			function Yx(t, e) {
+			function cE(t, e) {
 				if (t.is('rootElement')) {
 					return false;
 				}
-				return e.isLimit(t) || Yx(t.parent, e);
+				return e.isLimit(t) || cE(t.parent, e);
 			}
-			class Qx extends Kn {
+			class lE extends Hn {
 				static get pluginName() {
 					return 'ShiftEnter';
 				}
@@ -27490,8 +28357,8 @@
 						model: 'softBreak',
 						view: (t, { writer: e }) => e.createEmptyElement('br'),
 					});
-					o.addObserver(wy);
-					t.commands.add('shiftEnter', new $x(t));
+					o.addObserver(My);
+					t.commands.add('shiftEnter', new iE(t));
 					this.listenTo(
 						i,
 						'enter',
@@ -27507,29 +28374,29 @@
 					);
 				}
 			}
-			class Xx extends qn {
+			class dE extends Wn {
 				execute() {
 					const t = this.editor.model;
 					const e = t.document.selection;
 					let n = t.schema.getLimitElement(e);
-					if (e.containsEntireContent(n) || !Zx(t.schema, n)) {
+					if (e.containsEntireContent(n) || !uE(t.schema, n)) {
 						do {
 							n = n.parent;
 							if (!n) {
 								return;
 							}
-						} while (!Zx(t.schema, n));
+						} while (!uE(t.schema, n));
 					}
 					t.change(t => {
 						t.setSelection(n, 'in');
 					});
 				}
 			}
-			function Zx(t, e) {
+			function uE(t, e) {
 				return t.isLimit(e) && (t.checkChild(e, '$text') || t.checkChild(e, 'paragraph'));
 			}
-			const tE = ad('Ctrl+A');
-			class eE extends Kn {
+			const hE = ad('Ctrl+A');
+			class gE extends Hn {
 				static get pluginName() {
 					return 'SelectAllEditing';
 				}
@@ -27537,18 +28404,18 @@
 					const t = this.editor;
 					const e = t.editing.view;
 					const n = e.document;
-					t.commands.add('selectAll', new Xx(t));
+					t.commands.add('selectAll', new dE(t));
 					this.listenTo(n, 'keydown', (e, n) => {
-						if (sd(n) === tE) {
+						if (sd(n) === hE) {
 							t.execute('selectAll');
 							n.preventDefault();
 						}
 					});
 				}
 			}
-			var nE =
+			var fE =
 				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M.75 15.5a.75.75 0 0 1 .75.75V18l.008.09A.5.5 0 0 0 2 18.5h1.75a.75.75 0 1 1 0 1.5H1.5l-.144-.007a1.5 1.5 0 0 1-1.35-1.349L0 18.5v-2.25a.75.75 0 0 1 .75-.75zm18.5 0a.75.75 0 0 1 .75.75v2.25l-.007.144a1.5 1.5 0 0 1-1.349 1.35L18.5 20h-2.25a.75.75 0 1 1 0-1.5H18a.5.5 0 0 0 .492-.41L18.5 18v-1.75a.75.75 0 0 1 .75-.75zm-10.45 3c.11 0 .2.09.2.2v1.1a.2.2 0 0 1-.2.2H7.2a.2.2 0 0 1-.2-.2v-1.1c0-.11.09-.2.2-.2h1.6zm4 0c.11 0 .2.09.2.2v1.1a.2.2 0 0 1-.2.2h-1.6a.2.2 0 0 1-.2-.2v-1.1c0-.11.09-.2.2-.2h1.6zm.45-5.5a.75.75 0 1 1 0 1.5h-8.5a.75.75 0 1 1 0-1.5h8.5zM1.3 11c.11 0 .2.09.2.2v1.6a.2.2 0 0 1-.2.2H.2a.2.2 0 0 1-.2-.2v-1.6c0-.11.09-.2.2-.2h1.1zm18.5 0c.11 0 .2.09.2.2v1.6a.2.2 0 0 1-.2.2h-1.1a.2.2 0 0 1-.2-.2v-1.6c0-.11.09-.2.2-.2h1.1zm-4.55-2a.75.75 0 1 1 0 1.5H4.75a.75.75 0 1 1 0-1.5h10.5zM1.3 7c.11 0 .2.09.2.2v1.6a.2.2 0 0 1-.2.2H.2a.2.2 0 0 1-.2-.2V7.2c0-.11.09-.2.2-.2h1.1zm18.5 0c.11 0 .2.09.2.2v1.6a.2.2 0 0 1-.2.2h-1.1a.2.2 0 0 1-.2-.2V7.2c0-.11.09-.2.2-.2h1.1zm-4.55-2a.75.75 0 1 1 0 1.5h-2.5a.75.75 0 1 1 0-1.5h2.5zm-5 0a.75.75 0 1 1 0 1.5h-5.5a.75.75 0 0 1 0-1.5h5.5zm-6.5-5a.75.75 0 0 1 0 1.5H2a.5.5 0 0 0-.492.41L1.5 2v1.75a.75.75 0 0 1-1.5 0V1.5l.007-.144A1.5 1.5 0 0 1 1.356.006L1.5 0h2.25zM18.5 0l.144.007a1.5 1.5 0 0 1 1.35 1.349L20 1.5v2.25a.75.75 0 1 1-1.5 0V2l-.008-.09A.5.5 0 0 0 18 1.5h-1.75a.75.75 0 1 1 0-1.5h2.25zM8.8 0c.11 0 .2.09.2.2v1.1a.2.2 0 0 1-.2.2H7.2a.2.2 0 0 1-.2-.2V.2c0-.11.09-.2.2-.2h1.6zm4 0c.11 0 .2.09.2.2v1.1a.2.2 0 0 1-.2.2h-1.6a.2.2 0 0 1-.2-.2V.2c0-.11.09-.2.2-.2h1.6z"/></svg>';
-			class oE extends Kn {
+			class mE extends Hn {
 				static get pluginName() {
 					return 'SelectAllUI';
 				}
@@ -27556,9 +28423,9 @@
 					const t = this.editor;
 					t.ui.componentFactory.add('selectAll', e => {
 						const n = t.commands.get('selectAll');
-						const o = new yw(e);
+						const o = new xw(e);
 						const i = e.t;
-						o.set({ label: i('Select all'), icon: nE, keystroke: 'Ctrl+A', tooltip: true });
+						o.set({ label: i('Select all'), icon: fE, keystroke: 'Ctrl+A', tooltip: true });
 						o.bind('isOn', 'isEnabled').to(n, 'value', 'isEnabled');
 						this.listenTo(o, 'execute', () => {
 							t.execute('selectAll');
@@ -27568,18 +28435,18 @@
 					});
 				}
 			}
-			class iE extends Kn {
+			class pE extends Hn {
 				static get requires() {
-					return [eE, oE];
+					return [gE, mE];
 				}
 				static get pluginName() {
 					return 'SelectAll';
 				}
 			}
-			class rE extends qn {
+			class bE extends Wn {
 				constructor(t, e) {
 					super(t);
-					this._buffer = new vy(t.model, e);
+					this._buffer = new By(t.model, e);
 					this._batches = new WeakSet();
 				}
 				get buffer() {
@@ -27613,7 +28480,7 @@
 					});
 				}
 			}
-			function sE(t, e) {
+			function kE(t, e) {
 				const n = [];
 				let o = 0;
 				let i;
@@ -27650,23 +28517,23 @@
 					return i && i.type == t;
 				}
 			}
-			function aE(t) {
+			function wE(t) {
 				if (t.length == 0) {
 					return false;
 				}
 				for (const e of t) {
-					if (e.type === 'children' && !cE(e)) {
+					if (e.type === 'children' && !CE(e)) {
 						return true;
 					}
 				}
 				return false;
 			}
-			function cE(t) {
+			function CE(t) {
 				if (t.newChildren.length - t.oldChildren.length != 1) {
 					return;
 				}
-				const e = Xd(t.oldChildren, t.newChildren, lE);
-				const n = sE(e, t.newChildren);
+				const e = Zd(t.oldChildren, t.newChildren, AE);
+				const n = kE(e, t.newChildren);
 				if (n.length > 1) {
 					return;
 				}
@@ -27676,25 +28543,25 @@
 				}
 				return o;
 			}
-			function lE(t, e) {
+			function AE(t, e) {
 				if (!!t && t.is('$text') && !!e && e.is('$text')) {
 					return t.data === e.data;
 				} else {
 					return t === e;
 				}
 			}
-			function dE(t) {
+			function _E(t) {
 				t.editing.view.document.on('mutations', (e, n, o) => {
-					new uE(t).handle(n, o);
+					new vE(t).handle(n, o);
 				});
 			}
-			class uE {
+			class vE {
 				constructor(t) {
 					this.editor = t;
 					this.editing = this.editor.editing;
 				}
 				handle(t, e) {
-					if (aE(t)) {
+					if (wE(t)) {
 						this._handleContainerChildrenMutations(t, e);
 					} else {
 						for (const n of t) {
@@ -27704,7 +28571,7 @@
 					}
 				}
 				_handleContainerChildrenMutations(t, e) {
-					const n = hE(t);
+					const n = yE(t);
 					if (!n) {
 						return;
 					}
@@ -27721,12 +28588,12 @@
 					const d = c[c.length - 1];
 					const u = l[l.length - 1];
 					const h = d && d.is('element', 'softBreak');
-					const f = u && !u.is('element', 'softBreak');
-					if (h && f) {
+					const g = u && !u.is('element', 'softBreak');
+					if (h && g) {
 						c.pop();
 					}
-					const g = this.editor.model.schema;
-					if (!fE(c, g) || !fE(l, g)) {
+					const f = this.editor.model.schema;
+					if (!xE(c, f) || !xE(l, f)) {
 						return;
 					}
 					const m = c
@@ -27740,18 +28607,18 @@
 					if (p === m) {
 						return;
 					}
-					const b = Xd(p, m);
-					const { firstChangeAt: k, insertions: w, deletions: _ } = gE(b);
-					let v = null;
+					const b = Zd(p, m);
+					const { firstChangeAt: k, insertions: w, deletions: C } = EE(b);
+					let A = null;
 					if (e) {
-						v = this.editing.mapper.toModelRange(e.getFirstRange());
+						A = this.editing.mapper.toModelRange(e.getFirstRange());
 					}
-					const C = m.substr(k, w);
-					const A = this.editor.model.createRange(
+					const _ = m.substr(k, w);
+					const v = this.editor.model.createRange(
 						this.editor.model.createPositionAt(a, k),
-						this.editor.model.createPositionAt(a, k + _),
+						this.editor.model.createPositionAt(a, k + C),
 					);
-					this.editor.execute('input', { text: C, range: A, resultRange: v });
+					this.editor.execute('input', { text: _, range: v, resultRange: A });
 				}
 				_handleTextMutation(t, e) {
 					if (t.type != 'text') {
@@ -27762,8 +28629,8 @@
 					if (o === n) {
 						return;
 					}
-					const i = Xd(o, n);
-					const { firstChangeAt: r, insertions: s, deletions: a } = gE(i);
+					const i = Zd(o, n);
+					const { firstChangeAt: r, insertions: s, deletions: a } = EE(i);
 					let c = null;
 					if (e) {
 						c = this.editing.mapper.toModelRange(e.getFirstRange());
@@ -27778,7 +28645,7 @@
 					if (t.type != 'children') {
 						return;
 					}
-					const e = cE(t);
+					const e = CE(t);
 					const n = this.editing.view.createPositionAt(t.node, e.index);
 					const o = this.editing.mapper.toModelPosition(n);
 					const i = e.values[0].data;
@@ -27788,7 +28655,7 @@
 					});
 				}
 			}
-			function hE(t) {
+			function yE(t) {
 				const e = t.map(t => t.node).reduce((t, e) => t.getCommonAncestor(e, { includeSelf: true }));
 				if (!e) {
 					return;
@@ -27797,10 +28664,10 @@
 					.getAncestors({ includeSelf: true, parentFirst: true })
 					.find(t => t.is('containerElement') || t.is('rootElement'));
 			}
-			function fE(t, e) {
+			function xE(t, e) {
 				return t.every(t => e.isInline(t));
 			}
-			function gE(t) {
+			function EE(t) {
 				let e = null;
 				let n = null;
 				for (let o = 0; o < t.length; o++) {
@@ -27822,31 +28689,31 @@
 				}
 				return { insertions: i, deletions: o, firstChangeAt: e };
 			}
-			class mE extends Kn {
+			class DE extends Hn {
 				static get pluginName() {
 					return 'Input';
 				}
 				init() {
 					const t = this.editor;
-					const e = new rE(t, t.config.get('typing.undoStep') || 20);
+					const e = new bE(t, t.config.get('typing.undoStep') || 20);
 					t.commands.add('input', e);
-					Qy(t);
-					dE(t);
+					lx(t);
+					_E(t);
 				}
 				isInput(t) {
 					const e = this.editor.commands.get('input');
 					return e._batches.has(t);
 				}
 			}
-			class pE extends Kn {
+			class TE extends Hn {
 				static get requires() {
-					return [mE, yy];
+					return [DE, Ly];
 				}
 				static get pluginName() {
 					return 'Typing';
 				}
 			}
-			function bE(t, e) {
+			function IE(t, e) {
 				let n = t.start;
 				const o = Array.from(t.getItems()).reduce((t, o) => {
 					if (!(o.is('$text') || o.is('$textProxy'))) {
@@ -27857,7 +28724,7 @@
 				}, '');
 				return { text: o, range: e.createRange(n, t.end) };
 			}
-			class kE {
+			class SE {
 				constructor(t, e) {
 					this.model = t;
 					this.testCallback = e;
@@ -27901,7 +28768,7 @@
 					const o = n.document;
 					const i = o.selection;
 					const r = n.createRange(n.createPositionAt(i.focus.parent, 0), i.focus);
-					const { text: s, range: a } = bE(r, n);
+					const { text: s, range: a } = IE(r, n);
 					const c = this.testCallback(s);
 					if (!c && this.hasMatch) {
 						this.fire('unmatched');
@@ -27916,8 +28783,8 @@
 					}
 				}
 			}
-			Hn(kE, Bn);
-			class wE extends Kn {
+			Vn(SE, Sn);
+			class ME extends Hn {
 				static get pluginName() {
 					return 'TwoStepCaretMovement';
 				}
@@ -27969,7 +28836,7 @@
 						if (!this._isGravityOverridden) {
 							return;
 						}
-						if (!e.directChange && yE(i.getFirstPosition(), this.attributes)) {
+						if (!e.directChange && LE(i.getFirstPosition(), this.attributes)) {
 							return;
 						}
 						this._restoreGravity();
@@ -27986,11 +28853,11 @@
 					if (this._isGravityOverridden) {
 						return false;
 					}
-					if (i.isAtStart && _E(o, e)) {
+					if (i.isAtStart && NE(o, e)) {
 						return false;
 					}
-					if (yE(i, e)) {
-						CE(t);
+					if (LE(i, e)) {
+						zE(t);
 						this._overrideGravity();
 						return true;
 					}
@@ -28001,23 +28868,23 @@
 					const o = n.document.selection;
 					const i = o.getFirstPosition();
 					if (this._isGravityOverridden) {
-						CE(t);
+						zE(t);
 						this._restoreGravity();
-						vE(n, e, i);
+						BE(n, e, i);
 						return true;
 					} else {
 						if (i.isAtStart) {
-							if (_E(o, e)) {
-								CE(t);
-								vE(n, e, i);
+							if (NE(o, e)) {
+								zE(t);
+								BE(n, e, i);
 								return true;
 							}
 							return false;
 						}
-						if (AE(i, e)) {
-							if (i.isAtEnd && !_E(o, e) && yE(i, e)) {
-								CE(t);
-								vE(n, e, i);
+						if (PE(i, e)) {
+							if (i.isAtEnd && !NE(o, e) && LE(i, e)) {
+								zE(t);
+								BE(n, e, i);
 								return true;
 							}
 							this._isNextGravityRestorationSkipped = true;
@@ -28039,7 +28906,7 @@
 					});
 				}
 			}
-			function _E(t, e) {
+			function NE(t, e) {
 				for (const n of e) {
 					if (t.hasAttribute(n)) {
 						return true;
@@ -28047,7 +28914,7 @@
 				}
 				return false;
 			}
-			function vE(t, e, n) {
+			function BE(t, e, n) {
 				const o = n.nodeBefore;
 				t.change(t => {
 					if (o) {
@@ -28057,14 +28924,14 @@
 					}
 				});
 			}
-			function CE(t) {
+			function zE(t) {
 				t.preventDefault();
 			}
-			function AE(t, e) {
+			function PE(t, e) {
 				const n = t.getShiftedBy(-1);
-				return yE(n, e);
+				return LE(n, e);
 			}
-			function yE(t, e) {
+			function LE(t, e) {
 				const { nodeBefore: n, nodeAfter: o } = t;
 				for (const t of e) {
 					const e = n ? n.getAttribute(t) : undefined;
@@ -28075,14 +28942,14 @@
 				}
 				return false;
 			}
-			var xE = /[\\^$.*+?()[\]{}|]/g,
-				EE = RegExp(xE.source);
-			function SE(t) {
-				t = Cc(t);
-				return t && EE.test(t) ? t.replace(xE, '\\$&') : t;
+			var OE = /[\\^$.*+?()[\]{}|]/g,
+				RE = RegExp(OE.source);
+			function jE(t) {
+				t = _c(t);
+				return t && RE.test(t) ? t.replace(OE, '\\$&') : t;
 			}
-			var DE = SE;
-			const TE = {
+			var FE = jE;
+			const VE = {
 				copyright: { from: '(c)', to: '©' },
 				registeredTrademark: { from: '(r)', to: '®' },
 				trademark: { from: '(tm)', to: '™' },
@@ -28099,14 +28966,14 @@
 				horizontalEllipsis: { from: '...', to: '…' },
 				enDash: { from: /(^| )(--)( )$/, to: [null, '–', null] },
 				emDash: { from: /(^| )(---)( )$/, to: [null, '—', null] },
-				quotesPrimary: { from: FE('"'), to: [null, '“', null, '”'] },
-				quotesSecondary: { from: FE("'"), to: [null, '‘', null, '’'] },
-				quotesPrimaryEnGb: { from: FE("'"), to: [null, '‘', null, '’'] },
-				quotesSecondaryEnGb: { from: FE('"'), to: [null, '“', null, '”'] },
-				quotesPrimaryPl: { from: FE('"'), to: [null, '„', null, '”'] },
-				quotesSecondaryPl: { from: FE("'"), to: [null, '‚', null, '’'] },
+				quotesPrimary: { from: YE('"'), to: [null, '“', null, '”'] },
+				quotesSecondary: { from: YE("'"), to: [null, '‘', null, '’'] },
+				quotesPrimaryEnGb: { from: YE("'"), to: [null, '‘', null, '’'] },
+				quotesSecondaryEnGb: { from: YE('"'), to: [null, '“', null, '”'] },
+				quotesPrimaryPl: { from: YE('"'), to: [null, '„', null, '”'] },
+				quotesSecondaryPl: { from: YE("'"), to: [null, '‚', null, '’'] },
 			};
-			const BE = {
+			const HE = {
 				symbols: ['copyright', 'registeredTrademark', 'trademark'],
 				mathematical: [
 					'oneHalf',
@@ -28123,14 +28990,14 @@
 				typography: ['horizontalEllipsis', 'enDash', 'emDash'],
 				quotes: ['quotesPrimary', 'quotesSecondary'],
 			};
-			const PE = ['symbols', 'mathematical', 'typography', 'quotes'];
-			class IE extends Kn {
+			const UE = ['symbols', 'mathematical', 'typography', 'quotes'];
+			class WE extends Hn {
 				static get pluginName() {
 					return 'TextTransformation';
 				}
 				constructor(t) {
 					super(t);
-					t.config.define('typing', { transformations: { include: PE } });
+					t.config.define('typing', { transformations: { include: UE } });
 				}
 				init() {
 					const t = this.editor.model;
@@ -28144,7 +29011,7 @@
 					const t = this.editor;
 					const e = t.model;
 					const n = t.plugins.get('Input');
-					const o = ME(t.config.get('typing.transformations'));
+					const o = $E(t.config.get('typing.transformations'));
 					const i = t => {
 						for (const e of o) {
 							const n = e.from;
@@ -28173,24 +29040,24 @@
 								}
 								const r = c.start.getShiftedBy(l);
 								const d = e.createRange(r, r.getShiftedBy(o.length));
-								const u = OE(r);
+								const u = qE(r);
 								e.insertContent(t.createText(i, u), d);
 								l += i.length;
 							}
 						});
 					};
-					const s = new kE(t.model, i);
+					const s = new SE(t.model, i);
 					s.on('matched:data', r);
 					s.bind('isEnabled').to(this);
 				}
 			}
-			function RE(t) {
+			function GE(t) {
 				if (typeof t == 'string') {
-					return new RegExp(`(${DE(t)})$`);
+					return new RegExp(`(${FE(t)})$`);
 				}
 				return t;
 			}
-			function zE(t) {
+			function KE(t) {
 				if (typeof t == 'string') {
 					return () => [t];
 				} else if (t instanceof Array) {
@@ -28198,28 +29065,28 @@
 				}
 				return t;
 			}
-			function OE(t) {
+			function qE(t) {
 				const e = t.textNode ? t.textNode : t.nodeAfter;
 				return e.getAttributes();
 			}
-			function FE(t) {
+			function YE(t) {
 				return new RegExp(`(^|\\s)(${t})([^${t}]*)(${t})$`);
 			}
-			function ME(t) {
+			function $E(t) {
 				const e = t.extra || [];
 				const n = t.remove || [];
 				const o = t => !n.includes(t);
 				const i = t.include.concat(e).filter(o);
-				return NE(i)
+				return QE(i)
 					.filter(o)
-					.map(t => TE[t] || t)
-					.map(t => ({ from: RE(t.from), to: zE(t.to) }));
+					.map(t => VE[t] || t)
+					.map(t => ({ from: GE(t.from), to: KE(t.to) }));
 			}
-			function NE(t) {
+			function QE(t) {
 				const e = new Set();
 				for (const n of t) {
-					if (BE[n]) {
-						for (const t of BE[n]) {
+					if (HE[n]) {
+						for (const t of HE[n]) {
 							e.add(t);
 						}
 					} else {
@@ -28228,10 +29095,10 @@
 				}
 				return Array.from(e);
 			}
-			function VE(t, e, n, o) {
-				return o.createRange(LE(t, e, n, true, o), LE(t, e, n, false, o));
+			function JE(t, e, n, o) {
+				return o.createRange(ZE(t, e, n, true, o), ZE(t, e, n, false, o));
 			}
-			function LE(t, e, n, o, i) {
+			function ZE(t, e, n, o, i) {
 				let r = t.textNode || (o ? t.nodeBefore : t.nodeAfter);
 				let s = null;
 				while (r && r.getAttribute(e) == n) {
@@ -28240,14 +29107,14 @@
 				}
 				return s ? i.createPositionAt(s, o ? 'before' : 'after') : t;
 			}
-			function HE(t, e, n, o) {
+			function XE(t, e, n, o) {
 				const i = t.editing.view;
 				const r = new Set();
 				i.document.registerPostFixer(i => {
 					const s = t.model.document.selection;
 					let a = false;
 					if (s.hasAttribute(e)) {
-						const c = VE(s.getFirstPosition(), e, s.getAttribute(e), t.model);
+						const c = JE(s.getFirstPosition(), e, s.getAttribute(e), t.model);
 						const l = t.editing.mapper.toViewRange(c);
 						for (const t of l.getItems()) {
 							if (t.is('element', n) && !t.hasClass(o)) {
@@ -28274,7 +29141,7 @@
 					}
 				});
 			}
-			class KE extends qn {
+			class tD extends Wn {
 				constructor(t) {
 					super(t);
 					this._stack = [];
@@ -28320,11 +29187,11 @@
 					const s = t.map(t => t.getTransformedByOperations(n));
 					const a = s.flat();
 					for (const t of s) {
-						const e = t.filter(t => t.root != i.graveyard).filter(t => !qE(t, a));
+						const e = t.filter(t => t.root != i.graveyard).filter(t => !nD(t, a));
 						if (!e.length) {
 							continue;
 						}
-						jE(e);
+						eD(e);
 						r.push(e[0]);
 					}
 					if (r.length) {
@@ -28342,7 +29209,7 @@
 					for (const t of i) {
 						const i = t.baseVersion + 1;
 						const r = Array.from(o.history.getOperations(i));
-						const s = BC([t.getReversed()], r, {
+						const s = M_([t.getReversed()], r, {
 							useRelations: true,
 							document: this.editor.model.document,
 							padWithNoOps: false,
@@ -28357,7 +29224,7 @@
 					}
 				}
 			}
-			function jE(t) {
+			function eD(t) {
 				t.sort((t, e) => (t.start.isBefore(e.start) ? -1 : 1));
 				for (let e = 1; e < t.length; e++) {
 					const n = t[e - 1];
@@ -28368,10 +29235,10 @@
 					}
 				}
 			}
-			function qE(t, e) {
+			function nD(t, e) {
 				return e.some(e => e !== t && e.containsRange(t, true));
 			}
-			class WE extends KE {
+			class oD extends tD {
 				execute(t = null) {
 					const e = t ? this._stack.findIndex(e => e.batch == t) : this._stack.length - 1;
 					const n = this._stack.splice(e, 1)[0];
@@ -28385,7 +29252,7 @@
 					this.refresh();
 				}
 			}
-			class $E extends KE {
+			class iD extends tD {
 				execute() {
 					const t = this._stack.pop();
 					const e = this.editor.model.createBatch('transparent');
@@ -28399,7 +29266,7 @@
 					this.refresh();
 				}
 			}
-			class GE extends Kn {
+			class rD extends Hn {
 				static get pluginName() {
 					return 'UndoEditing';
 				}
@@ -28409,8 +29276,8 @@
 				}
 				init() {
 					const t = this.editor;
-					this._undoCommand = new WE(t);
-					this._redoCommand = new $E(t);
+					this._undoCommand = new oD(t);
+					this._redoCommand = new iD(t);
 					t.commands.add('undo', this._undoCommand);
 					t.commands.add('redo', this._redoCommand);
 					this.listenTo(
@@ -28447,11 +29314,11 @@
 					t.keystrokes.set('CTRL+SHIFT+Z', 'redo');
 				}
 			}
-			var UE =
+			var sD =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m5.042 9.367 2.189 1.837a.75.75 0 0 1-.965 1.149l-3.788-3.18a.747.747 0 0 1-.21-.284.75.75 0 0 1 .17-.945L6.23 4.762a.75.75 0 1 1 .964 1.15L4.863 7.866h8.917A.75.75 0 0 1 14 7.9a4 4 0 1 1-1.477 7.718l.344-1.489a2.5 2.5 0 1 0 1.094-4.73l.008-.032H5.042z"/></svg>';
-			var JE =
+			var aD =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m14.958 9.367-2.189 1.837a.75.75 0 0 0 .965 1.149l3.788-3.18a.747.747 0 0 0 .21-.284.75.75 0 0 0-.17-.945L13.77 4.762a.75.75 0 1 0-.964 1.15l2.331 1.955H6.22A.75.75 0 0 0 6 7.9a4 4 0 1 0 1.477 7.718l-.344-1.489A2.5 2.5 0 1 1 6.039 9.4l-.008-.032h8.927z"/></svg>';
-			class YE extends Kn {
+			class cD extends Hn {
 				static get pluginName() {
 					return 'UndoUI';
 				}
@@ -28459,8 +29326,8 @@
 					const t = this.editor;
 					const e = t.locale;
 					const n = t.t;
-					const o = e.uiLanguageDirection == 'ltr' ? UE : JE;
-					const i = e.uiLanguageDirection == 'ltr' ? JE : UE;
+					const o = e.uiLanguageDirection == 'ltr' ? sD : aD;
+					const i = e.uiLanguageDirection == 'ltr' ? aD : sD;
 					this._addButton('undo', n('Undo'), 'CTRL+Z', o);
 					this._addButton('redo', n('Redo'), 'CTRL+Y', i);
 				}
@@ -28468,7 +29335,7 @@
 					const i = this.editor;
 					i.ui.componentFactory.add(t, r => {
 						const s = i.commands.get(t);
-						const a = new yw(r);
+						const a = new xw(r);
 						a.set({ label: e, icon: o, keystroke: n, tooltip: true });
 						a.bind('isEnabled').to(s, 'isEnabled');
 						this.listenTo(a, 'execute', () => {
@@ -28479,23 +29346,23 @@
 					});
 				}
 			}
-			class QE extends Kn {
+			class lD extends Hn {
 				static get requires() {
-					return [GE, YE];
+					return [rD, cD];
 				}
 				static get pluginName() {
 					return 'Undo';
 				}
 			}
-			class XE extends Kn {
+			class dD extends Hn {
 				static get requires() {
-					return [Wx, _y, iE, Qx, pE, QE];
+					return [oE, Ny, pE, lE, TE, lD];
 				}
 				static get pluginName() {
 					return 'Essentials';
 				}
 			}
-			class ZE extends qn {
+			class uD extends Wn {
 				constructor(t, e) {
 					super(t);
 					this.attributeKey = e;
@@ -28531,7 +29398,7 @@
 					});
 				}
 			}
-			class tS extends ka {
+			class hD extends ka {
 				constructor(t) {
 					super(t);
 					this.set('isEmpty', true);
@@ -28549,14 +29416,14 @@
 					return !!this.find(e => e.color === t);
 				}
 			}
-			Hn(tS, Bn);
-			var eS = n(39);
-			var nS = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			nS.insert = 'head';
-			nS.singleton = true;
-			var oS = Bk()(eS['a'], nS);
-			var iS = eS['a'].locals || {};
-			class rS extends Ok {
+			Vn(hD, Sn);
+			var gD = n(39);
+			var fD = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			fD.insert = 'head';
+			fD.singleton = true;
+			var mD = Mk()(gD['a'], fD);
+			var pD = gD['a'].locals || {};
+			class bD extends Lk {
 				constructor(
 					t,
 					{ colors: e, columns: n, removeButtonLabel: o, documentColorsLabel: i, documentColorsCount: r },
@@ -28564,14 +29431,14 @@
 					super(t);
 					this.items = this.createCollection();
 					this.colorDefinitions = e;
-					this.focusTracker = new _f();
-					this.keystrokes = new vf();
+					this.focusTracker = new wg();
+					this.keystrokes = new Cg();
 					this.set('selectedColor');
 					this.removeButtonLabel = o;
 					this.columns = n;
-					this.documentColors = new tS();
+					this.documentColors = new hD();
 					this.documentColorsCount = r;
-					this._focusCycler = new Ow({
+					this._focusCycler = new Lw({
 						focusables: this.items,
 						focusTracker: this.focusTracker,
 						keystrokeHandler: this.keystrokes,
@@ -28625,8 +29492,8 @@
 					this.staticColorsGrid = this._createStaticColorsGrid();
 					this.items.add(this.staticColorsGrid);
 					if (this.documentColorsCount) {
-						const t = Mk.bind(this.documentColors, this.documentColors);
-						const e = new X_(this.locale);
+						const t = Rk.bind(this.documentColors, this.documentColors);
+						const e = new XC(this.locale);
 						e.text = this._documentColorsLabel;
 						e.extendTemplate({
 							attributes: { class: ['ck', 'ck-color-grid__label', t.if('isEmpty', 'ck-hidden')] },
@@ -28643,8 +29510,8 @@
 					this._focusCycler.focusLast();
 				}
 				_removeColorButton() {
-					const t = new yw();
-					t.set({ withText: true, icon: Ak.eraser, tooltip: true, label: this.removeButtonLabel });
+					const t = new xw();
+					t.set({ withText: true, icon: yk.eraser, tooltip: true, label: this.removeButtonLabel });
 					t.class = 'ck-color-table__remove-color';
 					t.on('execute', () => {
 						this.fire('execute', { value: null });
@@ -28657,12 +29524,12 @@
 					return t;
 				}
 				_createDocumentColorsGrid() {
-					const t = Mk.bind(this.documentColors, this.documentColors);
+					const t = Rk.bind(this.documentColors, this.documentColors);
 					const e = new Hw(this.locale, { columns: this.columns });
 					e.delegate('execute').to(this);
 					e.extendTemplate({ attributes: { class: t.if('isEmpty', 'ck-hidden') } });
 					e.items.bindTo(this.documentColors).using(t => {
-						const e = new zw();
+						const e = new Pw();
 						e.set({ color: t.color, hasBorder: t.options && t.options.hasBorder });
 						if (t.label) {
 							e.set({ label: t.label, tooltip: true });
@@ -28688,11 +29555,11 @@
 					}
 				}
 			}
-			const sS = 'fontSize';
-			const aS = 'fontFamily';
-			const cS = 'fontColor';
-			const lS = 'fontBackgroundColor';
-			function dS(t, e) {
+			const kD = 'fontSize';
+			const wD = 'fontFamily';
+			const CD = 'fontColor';
+			const AD = 'fontBackgroundColor';
+			function _D(t, e) {
 				const n = { model: { key: t, values: [] }, view: {}, upcastAlso: {} };
 				for (const t of e) {
 					n.model.values.push(t.model);
@@ -28703,13 +29570,13 @@
 				}
 				return n;
 			}
-			function uS(t) {
-				return e => gS(e.getStyle(t));
+			function vD(t) {
+				return e => ED(e.getStyle(t));
 			}
-			function hS(t) {
+			function yD(t) {
 				return (e, { writer: n }) => n.createAttributeElement('span', { style: `${t}:${e}` }, { priority: 7 });
 			}
-			function fS({
+			function xD({
 				dropdownView: t,
 				colors: e,
 				columns: n,
@@ -28718,7 +29585,7 @@
 				documentColorsCount: r,
 			}) {
 				const s = t.locale;
-				const a = new rS(s, {
+				const a = new bD(s, {
 					colors: e,
 					columns: n,
 					removeButtonLabel: o,
@@ -28730,21 +29597,21 @@
 				a.delegate('execute').to(t, 'execute');
 				return a;
 			}
-			function gS(t) {
+			function ED(t) {
 				return t.replace(/\s/g, '');
 			}
-			class mS extends ZE {
+			class DD extends uD {
 				constructor(t) {
-					super(t, cS);
+					super(t, CD);
 				}
 			}
-			class pS extends Kn {
+			class TD extends Hn {
 				static get pluginName() {
 					return 'FontColorEditing';
 				}
 				constructor(t) {
 					super(t);
-					t.config.define(cS, {
+					t.config.define(CD, {
 						colors: [
 							{ color: 'hsl(0, 0%, 0%)', label: 'Black' },
 							{ color: 'hsl(0, 0%, 30%)', label: 'Dim grey' },
@@ -28766,19 +29633,19 @@
 					});
 					t.conversion.for('upcast').elementToAttribute({
 						view: { name: 'span', styles: { color: /[\s\S]+/ } },
-						model: { key: cS, value: uS('color') },
+						model: { key: CD, value: vD('color') },
 					});
 					t.conversion.for('upcast').elementToAttribute({
 						view: { name: 'font', attributes: { color: /^#?\w+$/ } },
-						model: { key: cS, value: t => t.getAttribute('color') },
+						model: { key: CD, value: t => t.getAttribute('color') },
 					});
-					t.conversion.for('downcast').attributeToElement({ model: cS, view: hS('color') });
-					t.commands.add(cS, new mS(t));
-					t.model.schema.extend('$text', { allowAttributes: cS });
-					t.model.schema.setAttributeProperties(cS, { isFormatting: true, copyOnEnter: true });
+					t.conversion.for('downcast').attributeToElement({ model: CD, view: yD('color') });
+					t.commands.add(CD, new DD(t));
+					t.model.schema.extend('$text', { allowAttributes: CD });
+					t.model.schema.setAttributeProperties(CD, { isFormatting: true, copyOnEnter: true });
 				}
 			}
-			class bS extends Kn {
+			class ID extends Hn {
 				constructor(t, { commandName: e, icon: n, componentName: o, dropdownLabel: i }) {
 					super(t);
 					this.commandName = e;
@@ -28793,12 +29660,12 @@
 					const e = t.locale;
 					const n = e.t;
 					const o = t.commands.get(this.commandName);
-					const i = Pw(t.config.get(this.componentName).colors);
-					const r = Bw(e, i);
+					const i = Nw(t.config.get(this.componentName).colors);
+					const r = Mw(e, i);
 					const s = t.config.get(`${this.componentName}.documentColors`);
 					t.ui.componentFactory.add(this.componentName, e => {
-						const i = F_(e);
-						this.colorTableView = fS({
+						const i = OC(e);
+						this.colorTableView = xD({
 							dropdownView: i,
 							colors: r.map(t => ({
 								label: t.label,
@@ -28831,34 +29698,34 @@
 					});
 				}
 			}
-			var kS =
+			var SD =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M12.4 10.3 10 4.5l-2.4 5.8h4.8zm.5 1.2H7.1L5.7 15H4.2l5-12h1.6l5 12h-1.5L13 11.5zm3.1 7H4a1 1 0 0 1 0-2h12a1 1 0 0 1 0 2z"/></svg>';
-			class wS extends bS {
+			class MD extends ID {
 				constructor(t) {
 					const e = t.locale.t;
-					super(t, { commandName: cS, componentName: cS, icon: kS, dropdownLabel: e('Font Color') });
+					super(t, { commandName: CD, componentName: CD, icon: SD, dropdownLabel: e('Font Color') });
 				}
 				static get pluginName() {
 					return 'FontColorUI';
 				}
 			}
-			class _S extends Kn {
+			class ND extends Hn {
 				static get requires() {
-					return [pS, wS];
+					return [TD, MD];
 				}
 				static get pluginName() {
 					return 'FontColor';
 				}
 			}
-			class vS extends ZE {
+			class BD extends uD {
 				constructor(t) {
-					super(t, sS);
+					super(t, kD);
 				}
 			}
-			function CS(t) {
-				return t.map(t => yS(t)).filter(t => !!t);
+			function zD(t) {
+				return t.map(t => LD(t)).filter(t => !!t);
 			}
-			const AS = {
+			const PD = {
 				get tiny() {
 					return { title: 'Tiny', model: 'tiny', view: { name: 'span', classes: 'text-tiny', priority: 7 } };
 				},
@@ -28876,42 +29743,42 @@
 					return { title: 'Huge', model: 'huge', view: { name: 'span', classes: 'text-huge', priority: 7 } };
 				},
 			};
-			function yS(t) {
-				if (DS(t)) {
-					return ES(t);
+			function LD(t) {
+				if (FD(t)) {
+					return RD(t);
 				}
-				const e = SS(t);
+				const e = jD(t);
 				if (e) {
-					return ES(e);
+					return RD(e);
 				}
 				if (t === 'default') {
 					return { model: undefined, title: 'Default' };
 				}
-				if (TS(t)) {
+				if (VD(t)) {
 					return;
 				}
-				return xS(t);
+				return OD(t);
 			}
-			function xS(t) {
+			function OD(t) {
 				if (typeof t === 'number' || typeof t === 'string') {
 					t = { title: String(t), model: `${parseFloat(t)}px` };
 				}
 				t.view = { name: 'span', styles: { 'font-size': t.model } };
-				return ES(t);
+				return RD(t);
 			}
-			function ES(t) {
+			function RD(t) {
 				if (!t.view.priority) {
 					t.view.priority = 7;
 				}
 				return t;
 			}
-			function SS(t) {
-				return AS[t] || AS[t.model];
+			function jD(t) {
+				return PD[t] || PD[t.model];
 			}
-			function DS(t) {
+			function FD(t) {
 				return typeof t === 'object' && t.title && t.model && t.view;
 			}
-			function TS(t) {
+			function VD(t) {
 				let e;
 				if (typeof t === 'object') {
 					if (!t.model) {
@@ -28924,41 +29791,41 @@
 				}
 				return isNaN(e);
 			}
-			const BS = ['x-small', 'x-small', 'small', 'medium', 'large', 'x-large', 'xx-large', 'xxx-large'];
-			class PS extends Kn {
+			const HD = ['x-small', 'x-small', 'small', 'medium', 'large', 'x-large', 'xx-large', 'xxx-large'];
+			class UD extends Hn {
 				static get pluginName() {
 					return 'FontSizeEditing';
 				}
 				constructor(t) {
 					super(t);
-					t.config.define(sS, {
+					t.config.define(kD, {
 						options: ['tiny', 'small', 'default', 'big', 'huge'],
 						supportAllValues: false,
 					});
 				}
 				init() {
 					const t = this.editor;
-					t.model.schema.extend('$text', { allowAttributes: sS });
-					t.model.schema.setAttributeProperties(sS, { isFormatting: true, copyOnEnter: true });
+					t.model.schema.extend('$text', { allowAttributes: kD });
+					t.model.schema.setAttributeProperties(kD, { isFormatting: true, copyOnEnter: true });
 					const e = t.config.get('fontSize.supportAllValues');
-					const n = CS(this.editor.config.get('fontSize.options')).filter(t => t.model);
-					const o = dS(sS, n);
+					const n = zD(this.editor.config.get('fontSize.options')).filter(t => t.model);
+					const o = _D(kD, n);
 					if (e) {
 						this._prepareAnyValueConverters(o);
 						this._prepareCompatibilityConverter();
 					} else {
 						t.conversion.attributeToElement(o);
 					}
-					t.commands.add(sS, new vS(t));
+					t.commands.add(kD, new BD(t));
 				}
 				_prepareAnyValueConverters(t) {
 					const e = this.editor;
-					const n = t.model.values.filter(t => !QC(String(t)) && !ZC(String(t)));
+					const n = t.model.values.filter(t => !Z_(String(t)) && !tv(String(t)));
 					if (n.length) {
 						throw new u['a']('font-size-invalid-use-of-named-presets', null, { presets: n });
 					}
 					e.conversion.for('downcast').attributeToElement({
-						model: sS,
+						model: kD,
 						view: (t, { writer: e }) => {
 							if (!t) {
 								return;
@@ -28967,7 +29834,7 @@
 						},
 					});
 					e.conversion.for('upcast').elementToAttribute({
-						model: { key: sS, value: t => t.getStyle('font-size') },
+						model: { key: kD, value: t => t.getStyle('font-size') },
 						view: { name: 'span', styles: { 'font-size': /.*/ } },
 					});
 				}
@@ -28976,7 +29843,7 @@
 					t.conversion.for('upcast').elementToAttribute({
 						view: { name: 'font', attributes: { size: /^[+-]?\d{1,3}$/ } },
 						model: {
-							key: sS,
+							key: kD,
 							value: t => {
 								const e = t.getAttribute('size');
 								const n = e[0] === '-' || e[0] === '+';
@@ -28984,23 +29851,23 @@
 								if (n) {
 									o = 3 + o;
 								}
-								const i = BS.length - 1;
+								const i = HD.length - 1;
 								const r = Math.min(Math.max(o, 0), i);
-								return BS[r];
+								return HD[r];
 							},
 						},
 					});
 				}
 			}
-			var IS =
+			var WD =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.816 11.5 7.038 4.785 4.261 11.5h5.555zm.62 1.5H3.641l-1.666 4.028H.312l5.789-14h1.875l5.789 14h-1.663L10.436 13zm7.55 2.279.779-.779.707.707-2.265 2.265-2.193-2.265.707-.707.765.765V4.825c0-.042 0-.083.002-.123l-.77.77-.707-.707L17.207 2.5l2.265 2.265-.707.707-.782-.782c.002.043.003.089.003.135v10.454z"/></svg>';
-			var RS = n(40);
-			var zS = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			zS.insert = 'head';
-			zS.singleton = true;
-			var OS = Bk()(RS['a'], zS);
-			var FS = RS['a'].locals || {};
-			class MS extends Kn {
+			var GD = n(40);
+			var KD = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			KD.insert = 'head';
+			KD.singleton = true;
+			var qD = Mk()(GD['a'], KD);
+			var YD = GD['a'].locals || {};
+			class $D extends Hn {
 				static get pluginName() {
 					return 'FontSizeUI';
 				}
@@ -29008,11 +29875,11 @@
 					const t = this.editor;
 					const e = t.t;
 					const n = this._getLocalizedOptions();
-					const o = t.commands.get(sS);
-					t.ui.componentFactory.add(sS, i => {
-						const r = F_(i);
-						N_(r, NS(n, o));
-						r.buttonView.set({ label: e('Font Size'), icon: IS, tooltip: true });
+					const o = t.commands.get(kD);
+					t.ui.componentFactory.add(kD, i => {
+						const r = OC(i);
+						jC(r, QD(n, o));
+						r.buttonView.set({ label: e('Font Size'), icon: WD, tooltip: true });
 						r.extendTemplate({ attributes: { class: ['ck-font-size-dropdown'] } });
 						r.bind('isEnabled').to(o);
 						this.listenTo(r, 'execute', e => {
@@ -29032,7 +29899,7 @@
 						Big: e('Big'),
 						Huge: e('Huge'),
 					};
-					const o = CS(t.config.get(sS).options);
+					const o = zD(t.config.get(kD).options);
 					return o.map(t => {
 						const e = n[t.title];
 						if (e && e != t.title) {
@@ -29042,13 +29909,13 @@
 					});
 				}
 			}
-			function NS(t, e) {
+			function QD(t, e) {
 				const n = new ka();
 				for (const o of t) {
 					const t = {
 						type: 'button',
-						model: new Cv({
-							commandName: sS,
+						model: new vA({
+							commandName: kD,
 							commandParam: o.model,
 							label: o.title,
 							class: 'ck-fontsize-option',
@@ -29066,21 +29933,21 @@
 				}
 				return n;
 			}
-			class VS extends Kn {
+			class JD extends Hn {
 				static get requires() {
-					return [PS, MS];
+					return [UD, $D];
 				}
 				static get pluginName() {
 					return 'FontSize';
 				}
 			}
-			class LS extends qn {
+			class ZD extends Wn {
 				refresh() {
 					const t = this.editor.model;
 					const e = t.document;
-					const n = wf(e.selection.getSelectedBlocks());
+					const n = kg(e.selection.getSelectedBlocks());
 					this.value = !!n && n.is('element', 'paragraph');
-					this.isEnabled = !!n && HS(n, t.schema);
+					this.isEnabled = !!n && XD(n, t.schema);
 				}
 				execute(t = {}) {
 					const e = this.editor.model;
@@ -29088,17 +29955,17 @@
 					e.change(o => {
 						const i = (t.selection || n.selection).getSelectedBlocks();
 						for (const t of i) {
-							if (!t.is('element', 'paragraph') && HS(t, e.schema)) {
+							if (!t.is('element', 'paragraph') && XD(t, e.schema)) {
 								o.rename(t, 'paragraph');
 							}
 						}
 					});
 				}
 			}
-			function HS(t, e) {
+			function XD(t, e) {
 				return e.checkChild(t.parent, 'paragraph') && !e.isObject(t);
 			}
-			class KS extends qn {
+			class tT extends Wn {
 				execute(t) {
 					const e = this.editor.model;
 					let n = t.position;
@@ -29116,20 +29983,20 @@
 					});
 				}
 			}
-			class jS extends Kn {
+			class eT extends Hn {
 				static get pluginName() {
 					return 'Paragraph';
 				}
 				init() {
 					const t = this.editor;
 					const e = t.model;
-					t.commands.add('paragraph', new LS(t));
-					t.commands.add('insertParagraph', new KS(t));
+					t.commands.add('paragraph', new ZD(t));
+					t.commands.add('insertParagraph', new tT(t));
 					e.schema.register('paragraph', { inheritAllFrom: '$block' });
 					t.conversion.elementToElement({ model: 'paragraph', view: 'p' });
 					t.conversion.for('upcast').elementToElement({
 						model: (t, { writer: e }) => {
-							if (!jS.paragraphLikeElements.has(t.name)) {
+							if (!eT.paragraphLikeElements.has(t.name)) {
 								return null;
 							}
 							if (t.isEmpty) {
@@ -29142,7 +30009,7 @@
 					});
 				}
 			}
-			jS.paragraphLikeElements = new Set([
+			eT.paragraphLikeElements = new Set([
 				'blockquote',
 				'dd',
 				'div',
@@ -29158,17 +30025,17 @@
 				'td',
 				'th',
 			]);
-			var qS =
+			var nT =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 5.5H7v5h3.5a2.5 2.5 0 1 0 0-5zM5 3h6.5v.025a5 5 0 0 1 0 9.95V13H7v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg>';
-			class WS extends Kn {
+			class oT extends Hn {
 				init() {
 					const t = this.editor;
 					const e = t.t;
 					t.ui.componentFactory.add('paragraph', n => {
-						const o = new yw(n);
+						const o = new xw(n);
 						const i = t.commands.get('paragraph');
 						o.label = e('Paragraph');
-						o.icon = qS;
+						o.icon = nT;
 						o.tooltip = true;
 						o.isToggleable = true;
 						o.bind('isEnabled').to(i);
@@ -29180,22 +30047,22 @@
 					});
 				}
 			}
-			class $S extends qn {
+			class iT extends Wn {
 				constructor(t, e) {
 					super(t);
 					this.modelElements = e;
 				}
 				refresh() {
-					const t = wf(this.editor.model.document.selection.getSelectedBlocks());
+					const t = kg(this.editor.model.document.selection.getSelectedBlocks());
 					this.value = !!t && this.modelElements.includes(t.name) && t.name;
-					this.isEnabled = !!t && this.modelElements.some(e => GS(t, e, this.editor.model.schema));
+					this.isEnabled = !!t && this.modelElements.some(e => rT(t, e, this.editor.model.schema));
 				}
 				execute(t) {
 					const e = this.editor.model;
 					const n = e.document;
 					const o = t.value;
 					e.change(t => {
-						const i = Array.from(n.selection.getSelectedBlocks()).filter(t => GS(t, o, e.schema));
+						const i = Array.from(n.selection.getSelectedBlocks()).filter(t => rT(t, o, e.schema));
 						for (const e of i) {
 							if (!e.is('element', o)) {
 								t.rename(e, o);
@@ -29204,11 +30071,11 @@
 					});
 				}
 			}
-			function GS(t, e, n) {
+			function rT(t, e, n) {
 				return n.checkChild(t.parent, e) && !n.isObject(t);
 			}
-			const US = 'paragraph';
-			class JS extends Kn {
+			const sT = 'paragraph';
+			class aT extends Hn {
 				static get pluginName() {
 					return 'HeadingEditing';
 				}
@@ -29224,21 +30091,21 @@
 					});
 				}
 				static get requires() {
-					return [jS];
+					return [eT];
 				}
 				init() {
 					const t = this.editor;
 					const e = t.config.get('heading.options');
 					const n = [];
 					for (const o of e) {
-						if (o.model !== US) {
+						if (o.model !== sT) {
 							t.model.schema.register(o.model, { inheritAllFrom: '$block' });
 							t.conversion.elementToElement(o);
 							n.push(o.model);
 						}
 					}
 					this._addDefaultH1Conversion(t);
-					t.commands.add('heading', new $S(t, n));
+					t.commands.add('heading', new iT(t, n));
 				}
 				afterInit() {
 					const t = this.editor;
@@ -29248,8 +30115,8 @@
 						this.listenTo(e, 'afterExecute', (e, o) => {
 							const i = t.model.document.selection.getFirstPosition().parent;
 							const r = n.some(t => i.is('element', t.model));
-							if (r && !i.is('element', US) && i.childCount === 0) {
-								o.writer.rename(i, US);
+							if (r && !i.is('element', sT) && i.childCount === 0) {
+								o.writer.rename(i, sT);
 							}
 						});
 					}
@@ -29260,7 +30127,7 @@
 						.elementToElement({ model: 'heading1', view: 'h1', converterPriority: l.get('low') + 1 });
 				}
 			}
-			function YS(t) {
+			function cT(t) {
 				const e = t.t;
 				const n = {
 					Paragraph: e('Paragraph'),
@@ -29279,20 +30146,20 @@
 					return t;
 				});
 			}
-			var QS = n(41);
-			var XS = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			XS.insert = 'head';
-			XS.singleton = true;
-			var ZS = Bk()(QS['a'], XS);
-			var tD = QS['a'].locals || {};
-			class eD extends Kn {
+			var lT = n(41);
+			var dT = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			dT.insert = 'head';
+			dT.singleton = true;
+			var uT = Mk()(lT['a'], dT);
+			var hT = lT['a'].locals || {};
+			class gT extends Hn {
 				static get pluginName() {
 					return 'HeadingUI';
 				}
 				init() {
 					const t = this.editor;
 					const e = t.t;
-					const n = YS(t);
+					const n = cT(t);
 					const o = e('Choose heading');
 					const i = e('Heading');
 					t.ui.componentFactory.add('heading', e => {
@@ -29304,7 +30171,7 @@
 						for (const t of n) {
 							const e = {
 								type: 'button',
-								model: new Cv({ label: t.title, class: t.class, withText: true }),
+								model: new vA({ label: t.title, class: t.class, withText: true }),
 							};
 							if (t.model === 'paragraph') {
 								e.model.bind('isOn').to(c, 'value');
@@ -29317,8 +30184,8 @@
 							s.add(e);
 							r[t.model] = t.title;
 						}
-						const d = F_(e);
-						N_(d, s);
+						const d = OC(e);
+						jC(d, s);
 						d.buttonView.set({ isOn: false, withText: true, tooltip: i });
 						d.extendTemplate({ attributes: { class: ['ck-heading-dropdown'] } });
 						d.bind('isEnabled').toMany(l, 'isEnabled', (...t) => t.some(t => t));
@@ -29337,17 +30204,17 @@
 					});
 				}
 			}
-			class nD extends Kn {
+			class fT extends Hn {
 				static get requires() {
-					return [JS, eD];
+					return [aT, gT];
 				}
 				static get pluginName() {
 					return 'Heading';
 				}
 			}
-			class oD extends Kn {
+			class mT extends Hn {
 				static get requires() {
-					return [qv];
+					return [GA];
 				}
 				static get pluginName() {
 					return 'WidgetToolbarRepository';
@@ -29360,7 +30227,7 @@
 							e,
 							'show',
 							e => {
-								if (sD(t.editing.view.document.selection)) {
+								if (kT(t.editing.view.document.selection)) {
 									e.stop();
 								}
 							},
@@ -29400,7 +30267,7 @@
 					}
 					const r = this.editor;
 					const s = r.t;
-					const a = new b_(r.locale);
+					const a = new kC(r.locale);
 					a.ariaLabel = e || s('Widget toolbar');
 					if (this._toolbarDefinitions.has(t)) {
 						throw new u['a']('widget-toolbar-duplicated', this, { toolbarId: t });
@@ -29441,18 +30308,18 @@
 				}
 				_showToolbar(t, e) {
 					if (this._isToolbarVisible(t)) {
-						iD(this.editor, e);
+						pT(this.editor, e);
 					} else if (!this._isToolbarInBalloon(t)) {
 						this._balloon.add({
 							view: t.view,
-							position: rD(this.editor, e),
+							position: bT(this.editor, e),
 							balloonClassName: t.balloonClassName,
 						});
 						this.listenTo(this._balloon, 'change:visibleView', () => {
 							for (const t of this._toolbarDefinitions.values()) {
 								if (this._isToolbarVisible(t)) {
 									const e = t.getRelatedElement(this.editor.editing.view.document.selection);
-									iD(this.editor, e);
+									pT(this.editor, e);
 								}
 							}
 						});
@@ -29465,14 +30332,14 @@
 					return this._balloon.hasView(t.view);
 				}
 			}
-			function iD(t, e) {
+			function pT(t, e) {
 				const n = t.plugins.get('ContextualBalloon');
-				const o = rD(t, e);
+				const o = bT(t, e);
 				n.updatePosition(o);
 			}
-			function rD(t, e) {
+			function bT(t, e) {
 				const n = t.editing.view;
-				const o = Tv.defaultPositions;
+				const o = SA.defaultPositions;
 				return {
 					target: n.domConverter.mapViewToDom(e),
 					positions: [
@@ -29482,15 +30349,15 @@
 						o.southArrowNorth,
 						o.southArrowNorthWest,
 						o.southArrowNorthEast,
-						Ky,
+						tx,
 					],
 				};
 			}
-			function sD(t) {
+			function kT(t) {
 				const e = t.getSelectedElement();
-				return !!(e && Iy(e));
+				return !!(e && Wy(e));
 			}
-			class aD {
+			class wT {
 				constructor(t) {
 					this.set('activeHandlePosition', null);
 					this.set('proposedWidthPercents', null);
@@ -29502,9 +30369,9 @@
 					this._referenceCoordinates = null;
 				}
 				begin(t, e, n) {
-					const o = new uf(e);
-					this.activeHandlePosition = uD(t);
-					this._referenceCoordinates = lD(e, hD(this.activeHandlePosition));
+					const o = new dg(e);
+					this.activeHandlePosition = vT(t);
+					this._referenceCoordinates = AT(e, yT(this.activeHandlePosition));
 					this.originalWidth = o.width;
 					this.originalHeight = o.height;
 					this.aspectRatio = o.width / o.height;
@@ -29512,7 +30379,7 @@
 					if (i && i.match(/^\d+(\.\d*)?%$/)) {
 						this.originalWidthPercents = parseFloat(i);
 					} else {
-						this.originalWidthPercents = cD(n, o);
+						this.originalWidthPercents = CT(n, o);
 					}
 				}
 				update(t) {
@@ -29523,37 +30390,37 @@
 					this.proposedHandleHostHeight = t.handleHostHeight;
 				}
 			}
-			Hn(aD, Bn);
-			function cD(t, e) {
+			Vn(wT, Sn);
+			function CT(t, e) {
 				const n = t.parentElement;
 				const o = parseFloat(n.ownerDocument.defaultView.getComputedStyle(n).width);
 				return (e.width / o) * 100;
 			}
-			function lD(t, e) {
-				const n = new uf(t);
+			function AT(t, e) {
+				const n = new dg(t);
 				const o = e.split('-');
 				const i = { x: o[1] == 'right' ? n.right : n.left, y: o[0] == 'bottom' ? n.bottom : n.top };
 				i.x += t.ownerDocument.defaultView.scrollX;
 				i.y += t.ownerDocument.defaultView.scrollY;
 				return i;
 			}
-			function dD(t) {
+			function _T(t) {
 				return `ck-widget__resizer__handle-${t}`;
 			}
-			function uD(t) {
+			function vT(t) {
 				const e = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
 				for (const n of e) {
-					if (t.classList.contains(dD(n))) {
+					if (t.classList.contains(_T(n))) {
 						return n;
 					}
 				}
 			}
-			function hD(t) {
+			function yT(t) {
 				const e = t.split('-');
 				const n = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
 				return `${n[e[0]]}-${n[e[1]]}`;
 			}
-			class fD extends Ok {
+			class xT extends Lk {
 				constructor() {
 					super();
 					const t = this.bindTemplate;
@@ -29604,7 +30471,7 @@
 					this._isVisible = false;
 				}
 			}
-			class gD {
+			class ET {
 				constructor(t) {
 					this._options = t;
 					this._viewResizerWrapper = null;
@@ -29654,7 +30521,7 @@
 					});
 				}
 				begin(t) {
-					this.state = new aD(this._options);
+					this.state = new wT(this._options);
 					this._sizeView._bindToState(this._options, this.state);
 					this._initialViewWidth = this._options.viewElement.getStyle('width');
 					this.state.begin(t, this._getHandleHost(), this._getResizeHost());
@@ -29668,10 +30535,10 @@
 						t.setStyle('width', o, this._options.viewElement);
 					});
 					const o = this._getHandleHost();
-					const i = new uf(o);
+					const i = new dg(o);
 					e.handleHostWidth = Math.round(i.width);
 					e.handleHostHeight = Math.round(i.height);
-					const r = new uf(o);
+					const r = new dg(o);
 					e.width = Math.round(r.width);
 					e.height = Math.round(r.height);
 					this.redraw(i);
@@ -29693,7 +30560,7 @@
 				}
 				redraw(t) {
 					const e = this._domResizerWrapper;
-					if (!bD(e)) {
+					if (!IT(e)) {
 						return;
 					}
 					const n = e.parentElement;
@@ -29702,12 +30569,12 @@
 					const r = [i.getStyle('width'), i.getStyle('height'), i.getStyle('left'), i.getStyle('top')];
 					let s;
 					if (n.isSameNode(o)) {
-						const e = t || new uf(o);
+						const e = t || new dg(o);
 						s = [e.width + 'px', e.height + 'px', undefined, undefined];
 					} else {
 						s = [o.offsetWidth + 'px', o.offsetHeight + 'px', o.offsetLeft + 'px', o.offsetTop + 'px'];
 					}
-					if (Ia(r, s) !== 'same') {
+					if (Na(r, s) !== 'same') {
 						this._options.editor.editing.view.change(t => {
 							t.setStyle({ width: s[0], height: s[1], left: s[2], top: s[3] }, i);
 						});
@@ -29728,7 +30595,7 @@
 				}
 				_proposeNewSize(t) {
 					const e = this.state;
-					const n = pD(t);
+					const n = TT(t);
 					const o = this._options.isCentered ? this._options.isCentered(this) : true;
 					const i = {
 						x: e._referenceCoordinates.x - (n.x + e.originalWidth),
@@ -29773,36 +30640,36 @@
 					const e = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
 					for (const n of e) {
 						t.appendChild(
-							new Mk({
+							new Rk({
 								tag: 'div',
-								attributes: { class: `ck-widget__resizer__handle ${mD(n)}` },
+								attributes: { class: `ck-widget__resizer__handle ${DT(n)}` },
 							}).render(),
 						);
 					}
 				}
 				_appendSizeUI(t) {
-					this._sizeView = new fD();
+					this._sizeView = new xT();
 					this._sizeView.render();
 					t.appendChild(this._sizeView.element);
 				}
 			}
-			Hn(gD, Bn);
-			function mD(t) {
+			Vn(ET, Sn);
+			function DT(t) {
 				return `ck-widget__resizer__handle-${t}`;
 			}
-			function pD(t) {
+			function TT(t) {
 				return { x: t.pageX, y: t.pageY };
 			}
-			function bD(t) {
+			function IT(t) {
 				return t && t.ownerDocument && t.ownerDocument.contains(t);
 			}
-			var kD = n(42);
-			var wD = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			wD.insert = 'head';
-			wD.singleton = true;
-			var _D = Bk()(kD['a'], wD);
-			var vD = kD['a'].locals || {};
-			class CD extends Kn {
+			var ST = n(42);
+			var MT = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			MT.insert = 'head';
+			MT.singleton = true;
+			var NT = Mk()(ST['a'], MT);
+			var BT = ST['a'].locals || {};
+			class zT extends Hn {
 				static get pluginName() {
 					return 'WidgetResize';
 				}
@@ -29812,8 +30679,8 @@
 					this.set('visibleResizer', null);
 					this.set('_activeResizer', null);
 					this._resizers = new Map();
-					t.view.addObserver(VC);
-					this._observer = Object.create(Au);
+					t.view.addObserver(F_);
+					this._observer = Object.create(vu);
 					this.listenTo(t.view.document, 'mousedown', this._mouseDownListener.bind(this), {
 						priority: 'high',
 					});
@@ -29824,7 +30691,7 @@
 							this.visibleResizer.redraw();
 						}
 					};
-					this._redrawFocusedResizerThrottled = Dx(n, 200);
+					this._redrawFocusedResizerThrottled = Fx(n, 200);
 					this.on('change:visibleResizer', n);
 					this.editor.ui.on('update', this._redrawFocusedResizerThrottled);
 					this.editor.model.document.on(
@@ -29854,7 +30721,7 @@
 					this._redrawFocusedResizerThrottled.cancel();
 				}
 				attachTo(t) {
-					const e = new gD(t);
+					const e = new ET(t);
 					const n = this.editor.plugins;
 					e.attach();
 					if (n.has('WidgetToolbarRepository')) {
@@ -29901,7 +30768,7 @@
 				}
 				_mouseDownListener(t, e) {
 					const n = e.domTarget;
-					if (!gD.isResizeHandle(n)) {
+					if (!ET.isResizeHandle(n)) {
 						return;
 					}
 					this._activeResizer = this._getResizerByHandle(n);
@@ -29923,8 +30790,8 @@
 					}
 				}
 			}
-			Hn(CD, Bn);
-			class AD extends qn {
+			Vn(zT, Sn);
+			class PT extends Wn {
 				refresh() {
 					const t = this.editor;
 					const e = t.plugins.get('ImageUtils');
@@ -29946,7 +30813,7 @@
 					});
 				}
 			}
-			function yD(t, e) {
+			function LT(t, e) {
 				const n = t.createEmptyElement('img');
 				const o =
 					e === 'imageBlock'
@@ -29959,7 +30826,7 @@
 				t.insert(t.createPositionAt(o, 0), n);
 				return o;
 			}
-			function xD(t, e) {
+			function OT(t, e) {
 				if (t.plugins.has('ImageInlineEditing') !== t.plugins.has('ImageBlockEditing')) {
 					return { name: 'img', attributes: { src: true } };
 				}
@@ -29975,8 +30842,8 @@
 					return { name: true, attributes: ['src'] };
 				};
 			}
-			function ED(t, e) {
-				const n = wf(e.getSelectedBlocks());
+			function RT(t, e) {
+				const n = kg(e.getSelectedBlocks());
 				if (!n || t.isObject(n)) {
 					return 'imageBlock';
 				}
@@ -29985,7 +30852,7 @@
 				}
 				return 'imageInline';
 			}
-			class SD extends Kn {
+			class jT extends Hn {
 				static get pluginName() {
 					return 'ImageUtils';
 				}
@@ -30002,7 +30869,7 @@
 					const o = this.editor;
 					const i = o.model;
 					const r = i.document.selection;
-					n = PD(o, e || r, n);
+					n = UT(o, e || r, n);
 					t = { ...Object.fromEntries(r.getAttributes()), ...t };
 					for (const e in t) {
 						if (!i.schema.checkAttribute(n, e)) {
@@ -30012,7 +30879,7 @@
 					return i.change(o => {
 						const s = o.createElement(n, t);
 						if (!e && n != 'imageInline') {
-							e = Ly(r, i);
+							e = Zy(r, i);
 						}
 						i.insertContent(s, e);
 						if (s.parent) {
@@ -30043,7 +30910,7 @@
 				isImageAllowed() {
 					const t = this.editor.model;
 					const e = t.document.selection;
-					return DD(this.editor, e) && TD(e);
+					return FT(this.editor, e) && VT(e);
 				}
 				toImageWidget(t, e, n) {
 					e.setCustomProperty('image', true, t);
@@ -30052,10 +30919,10 @@
 						const o = e.getAttribute('alt');
 						return o ? `${o} ${n}` : n;
 					};
-					return Ry(t, e, { label: o });
+					return Gy(t, e, { label: o });
 				}
 				isImageWidget(t) {
-					return !!t.getCustomProperty('image') && Iy(t);
+					return !!t.getCustomProperty('image') && Wy(t);
 				}
 				isBlockImage(t) {
 					return !!t && t.is('element', 'imageBlock');
@@ -30075,10 +30942,10 @@
 					}
 				}
 			}
-			function DD(t, e) {
-				const n = PD(t, e);
+			function FT(t, e) {
+				const n = UT(t, e);
 				if (n == 'imageBlock') {
-					const n = BD(e, t.model);
+					const n = HT(e, t.model);
 					if (t.model.schema.checkChild(n, 'imageBlock')) {
 						return true;
 					}
@@ -30087,18 +30954,18 @@
 				}
 				return false;
 			}
-			function TD(t) {
+			function VT(t) {
 				return [...t.focus.getAncestors()].every(t => !t.is('element', 'imageBlock'));
 			}
-			function BD(t, e) {
-				const n = Ly(t, e);
+			function HT(t, e) {
+				const n = Zy(t, e);
 				const o = n.start.parent;
 				if (o.isEmpty && !o.is('element', '$root')) {
 					return o.parent;
 				}
 				return o;
 			}
-			function PD(t, e, n) {
+			function UT(t, e, n) {
 				const o = t.model.schema;
 				const i = t.config.get('image.insert.type');
 				if (!t.plugins.has('ImageBlockEditing')) {
@@ -30117,45 +30984,45 @@
 					return 'imageBlock';
 				}
 				if (e.is('selection')) {
-					return ED(o, e);
+					return RT(o, e);
 				}
 				return o.checkChild(e, 'imageInline') ? 'imageInline' : 'imageBlock';
 			}
-			class ID extends Kn {
+			class WT extends Hn {
 				static get requires() {
-					return [SD];
+					return [jT];
 				}
 				static get pluginName() {
 					return 'ImageTextAlternativeEditing';
 				}
 				init() {
-					this.editor.commands.add('imageTextAlternative', new AD(this.editor));
+					this.editor.commands.add('imageTextAlternative', new PT(this.editor));
 				}
 			}
-			var RD = n(43);
-			var zD = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			zD.insert = 'head';
-			zD.singleton = true;
-			var OD = Bk()(RD['a'], zD);
-			var FD = RD['a'].locals || {};
-			var MD = n(44);
-			var ND = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			ND.insert = 'head';
-			ND.singleton = true;
-			var VD = Bk()(MD['a'], ND);
-			var LD = MD['a'].locals || {};
-			class HD extends Ok {
+			var GT = n(43);
+			var KT = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			KT.insert = 'head';
+			KT.singleton = true;
+			var qT = Mk()(GT['a'], KT);
+			var YT = GT['a'].locals || {};
+			var $T = n(44);
+			var QT = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			QT.insert = 'head';
+			QT.singleton = true;
+			var JT = Mk()($T['a'], QT);
+			var ZT = $T['a'].locals || {};
+			class XT extends Lk {
 				constructor(t) {
 					super(t);
 					const e = this.locale.t;
-					this.focusTracker = new _f();
-					this.keystrokes = new vf();
+					this.focusTracker = new wg();
+					this.keystrokes = new Cg();
 					this.labeledInput = this._createLabeledInputView();
-					this.saveButtonView = this._createButton(e('Save'), Ak.check, 'ck-button-save');
+					this.saveButtonView = this._createButton(e('Save'), yk.check, 'ck-button-save');
 					this.saveButtonView.type = 'submit';
-					this.cancelButtonView = this._createButton(e('Cancel'), Ak.cancel, 'ck-button-cancel', 'cancel');
-					this._focusables = new Sk();
-					this._focusCycler = new Ow({
+					this.cancelButtonView = this._createButton(e('Cancel'), yk.cancel, 'ck-button-cancel', 'cancel');
+					this._focusables = new Tk();
+					this._focusCycler = new Lw({
 						focusables: this._focusables,
 						focusTracker: this.focusTracker,
 						keystrokeHandler: this.keystrokes,
@@ -30166,19 +31033,19 @@
 						attributes: { class: ['ck', 'ck-text-alternative-form', 'ck-responsive-form'], tabindex: '-1' },
 						children: [this.labeledInput, this.saveButtonView, this.cancelButtonView],
 					});
-					xk(this);
+					Ek(this);
 				}
 				render() {
 					super.render();
 					this.keystrokes.listenTo(this.element);
-					Ek({ view: this });
+					Dk({ view: this });
 					[this.labeledInput, this.saveButtonView, this.cancelButtonView].forEach(t => {
 						this._focusables.add(t);
 						this.focusTracker.add(t.element);
 					});
 				}
 				_createButton(t, e, n, o) {
-					const i = new yw(this.locale);
+					const i = new xw(this.locale);
 					i.set({ label: t, icon: e, tooltip: true });
 					i.extendTemplate({ attributes: { class: n } });
 					if (o) {
@@ -30188,21 +31055,21 @@
 				}
 				_createLabeledInputView() {
 					const t = this.locale.t;
-					const e = new kv(this.locale, wv);
+					const e = new wA(this.locale, CA);
 					e.label = t('Text alternative');
 					return e;
 				}
 			}
-			function KD(t) {
+			function tI(t) {
 				const e = t.plugins.get('ContextualBalloon');
 				if (t.plugins.get('ImageUtils').getClosestSelectedImageWidget(t.editing.view.document.selection)) {
-					const n = jD(t);
+					const n = eI(t);
 					e.updatePosition(n);
 				}
 			}
-			function jD(t) {
+			function eI(t) {
 				const e = t.editing.view;
-				const n = Tv.defaultPositions;
+				const n = SA.defaultPositions;
 				const o = t.plugins.get('ImageUtils');
 				return {
 					target: e.domConverter.viewToDom(o.getClosestSelectedImageWidget(e.document.selection)),
@@ -30216,9 +31083,9 @@
 					],
 				};
 			}
-			class qD extends Kn {
+			class nI extends Hn {
 				static get requires() {
-					return [qv];
+					return [GA];
 				}
 				static get pluginName() {
 					return 'ImageTextAlternativeUI';
@@ -30236,8 +31103,8 @@
 					const e = t.t;
 					t.ui.componentFactory.add('imageTextAlternative', n => {
 						const o = t.commands.get('imageTextAlternative');
-						const i = new yw(n);
-						i.set({ label: e('Change image text alternative'), icon: Ak.lowVision, tooltip: true });
+						const i = new xw(n);
+						i.set({ label: e('Change image text alternative'), icon: yk.lowVision, tooltip: true });
 						i.bind('isEnabled').to(o, 'isEnabled');
 						this.listenTo(i, 'execute', () => {
 							this._showForm();
@@ -30251,7 +31118,7 @@
 					const n = e.document;
 					const o = t.plugins.get('ImageUtils');
 					this._balloon = this.editor.plugins.get('ContextualBalloon');
-					this._form = new HD(t.locale);
+					this._form = new XT(t.locale);
 					this._form.render();
 					this.listenTo(this._form, 'submit', () => {
 						t.execute('imageTextAlternative', {
@@ -30270,10 +31137,10 @@
 						if (!o.getClosestSelectedImageWidget(n.selection)) {
 							this._hideForm(true);
 						} else if (this._isVisible) {
-							KD(t);
+							tI(t);
 						}
 					});
-					yk({
+					xk({
 						emitter: this._form,
 						activator: () => this._isVisible,
 						contextElements: [this._balloon.view.element],
@@ -30289,7 +31156,7 @@
 					const n = this._form.labeledInput;
 					this._form.disableCssTransitions();
 					if (!this._isInBalloon) {
-						this._balloon.add({ view: this._form, position: jD(t) });
+						this._balloon.add({ view: this._form, position: eI(t) });
 					}
 					n.fieldView.value = n.fieldView.element.value = e.value || '';
 					this._form.labeledInput.fieldView.select();
@@ -30314,15 +31181,15 @@
 					return this._balloon.hasView(this._form);
 				}
 			}
-			class WD extends Kn {
+			class oI extends Hn {
 				static get requires() {
-					return [ID, qD];
+					return [WT, nI];
 				}
 				static get pluginName() {
 					return 'ImageTextAlternative';
 				}
 			}
-			function $D(t) {
+			function iI(t) {
 				return t => {
 					t.on('element:figure', e);
 				};
@@ -30335,7 +31202,7 @@
 						return;
 					}
 					const r = o.convertItem(i, n.modelCursor);
-					const s = wf(r.modelRange.getItems());
+					const s = kg(r.modelRange.getItems());
 					if (!s) {
 						return;
 					}
@@ -30343,7 +31210,7 @@
 					o.updateConversionResult(s, n);
 				}
 			}
-			function GD(t) {
+			function rI(t) {
 				const e = ['srcset', 'media', 'type'];
 				return t => {
 					t.on('element:picture', n);
@@ -30378,7 +31245,7 @@
 						const t = i.convertItem(a, o.modelCursor);
 						o.modelRange = t.modelRange;
 						o.modelCursor = t.modelCursor;
-						c = wf(t.modelRange.getItems());
+						c = kg(t.modelRange.getItems());
 						if (!c) {
 							return;
 						}
@@ -30393,7 +31260,7 @@
 					i.convertChildren(r, c);
 				}
 			}
-			function UD(t, e) {
+			function sI(t, e) {
 				return t => {
 					t.on(`attribute:srcset:${e}`, n);
 				};
@@ -30425,7 +31292,7 @@
 					}
 				}
 			}
-			function JD(t) {
+			function aI(t) {
 				return t => {
 					t.on('attribute:sources:imageBlock', e);
 					t.on('attribute:sources:imageInline', e);
@@ -30463,7 +31330,7 @@
 					}
 				}
 			}
-			function YD(t, e, n) {
+			function cI(t, e, n) {
 				return t => {
 					t.on(`attribute:${n}:${e}`, o);
 				};
@@ -30477,7 +31344,7 @@
 					i.setAttribute(n.attributeKey, n.attributeNewValue || '', s);
 				}
 			}
-			class QD extends Eu {
+			class lI extends Eu {
 				observe(t) {
 					this.listenTo(
 						t,
@@ -30501,7 +31368,7 @@
 					}
 				}
 			}
-			class XD extends qn {
+			class dI extends Wn {
 				constructor(t) {
 					super(t);
 					const e = t.config.get('image.insert.type');
@@ -30520,7 +31387,7 @@
 					this.isEnabled = this.editor.plugins.get('ImageUtils').isImageAllowed();
 				}
 				execute(t) {
-					const e = _a(t.source);
+					const e = Ca(t.source);
 					const n = this.editor.model.document.selection;
 					const o = this.editor.plugins.get('ImageUtils');
 					const i = Object.fromEntries(n.getAttributes());
@@ -30538,9 +31405,9 @@
 					});
 				}
 			}
-			class ZD extends Kn {
+			class uI extends Hn {
 				static get requires() {
-					return [SD];
+					return [jT];
 				}
 				static get pluginName() {
 					return 'ImageEditing';
@@ -30548,7 +31415,7 @@
 				init() {
 					const t = this.editor;
 					const e = t.conversion;
-					t.editing.view.addObserver(QD);
+					t.editing.view.addObserver(lI);
 					e.for('upcast')
 						.attributeToAttribute({ view: { name: 'img', key: 'alt' }, model: 'alt' })
 						.attributeToAttribute({
@@ -30564,12 +31431,12 @@
 								},
 							},
 						});
-					const n = new XD(t);
+					const n = new dI(t);
 					t.commands.add('insertImage', n);
 					t.commands.add('imageInsert', n);
 				}
 			}
-			class tT extends qn {
+			class hI extends Wn {
 				constructor(t, e) {
 					super(t);
 					this._modelElementName = e;
@@ -30609,9 +31476,9 @@
 					});
 				}
 			}
-			class eT extends Kn {
+			class gI extends Hn {
 				static get requires() {
-					return [ZD, SD, gy];
+					return [uI, jT, Ey];
 				}
 				static get pluginName() {
 					return 'ImageBlockEditing';
@@ -30627,7 +31494,7 @@
 					});
 					this._setupConversion();
 					if (t.plugins.has('ImageInlineEditing')) {
-						t.commands.add('imageTypeBlock', new tT(this.editor, 'imageBlock'));
+						t.commands.add('imageTypeBlock', new hI(this.editor, 'imageBlock'));
 						this._setupClipboardIntegration();
 					}
 				}
@@ -30638,22 +31505,22 @@
 					const o = t.plugins.get('ImageUtils');
 					n.for('dataDowncast').elementToElement({
 						model: 'imageBlock',
-						view: (t, { writer: e }) => yD(e, 'imageBlock'),
+						view: (t, { writer: e }) => LT(e, 'imageBlock'),
 					});
 					n.for('editingDowncast').elementToElement({
 						model: 'imageBlock',
-						view: (t, { writer: n }) => o.toImageWidget(yD(n, 'imageBlock'), n, e('image widget')),
+						view: (t, { writer: n }) => o.toImageWidget(LT(n, 'imageBlock'), n, e('image widget')),
 					});
 					n.for('downcast')
-						.add(YD(o, 'imageBlock', 'src'))
-						.add(YD(o, 'imageBlock', 'alt'))
-						.add(UD(o, 'imageBlock'));
+						.add(cI(o, 'imageBlock', 'src'))
+						.add(cI(o, 'imageBlock', 'alt'))
+						.add(sI(o, 'imageBlock'));
 					n.for('upcast')
 						.elementToElement({
-							view: xD(t, 'imageBlock'),
+							view: OT(t, 'imageBlock'),
 							model: (t, { writer: e }) => e.createElement('imageBlock', { src: t.getAttribute('src') }),
 						})
-						.add($D(o));
+						.add(iI(o));
 				}
 				_setupClipboardIntegration() {
 					const t = this.editor;
@@ -30672,31 +31539,31 @@
 							a = e.document.selection.getFirstRange();
 						}
 						const c = e.createSelection(a);
-						if (ED(e.schema, c) === 'imageBlock') {
-							const t = new LC(n.document);
+						if (RT(e.schema, c) === 'imageBlock') {
+							const t = new V_(n.document);
 							const e = s.map(e => t.createElement('figure', { class: 'image' }, e));
 							r.content = t.createDocumentFragment(e);
 						}
 					});
 				}
 			}
-			var nT = n(45);
-			var oT = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			oT.insert = 'head';
-			oT.singleton = true;
-			var iT = Bk()(nT['a'], oT);
-			var rT = nT['a'].locals || {};
-			class sT extends Kn {
+			var fI = n(45);
+			var mI = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			mI.insert = 'head';
+			mI.singleton = true;
+			var pI = Mk()(fI['a'], mI);
+			var bI = fI['a'].locals || {};
+			class kI extends Hn {
 				static get requires() {
-					return [eT, Ax, WD];
+					return [gI, Px, oI];
 				}
 				static get pluginName() {
 					return 'ImageBlock';
 				}
 			}
-			class aT extends Kn {
+			class wI extends Hn {
 				static get requires() {
-					return [ZD, SD, gy];
+					return [uI, jT, Ey];
 				}
 				static get pluginName() {
 					return 'ImageInlineEditing';
@@ -30717,7 +31584,7 @@
 					});
 					this._setupConversion();
 					if (t.plugins.has('ImageBlockEditing')) {
-						t.commands.add('imageTypeInline', new tT(this.editor, 'imageInline'));
+						t.commands.add('imageTypeInline', new hI(this.editor, 'imageInline'));
 						this._setupClipboardIntegration();
 					}
 				}
@@ -30732,14 +31599,14 @@
 					});
 					n.for('editingDowncast').elementToElement({
 						model: 'imageInline',
-						view: (t, { writer: n }) => o.toImageWidget(yD(n, 'imageInline'), n, e('image widget')),
+						view: (t, { writer: n }) => o.toImageWidget(LT(n, 'imageInline'), n, e('image widget')),
 					});
 					n.for('downcast')
-						.add(YD(o, 'imageInline', 'src'))
-						.add(YD(o, 'imageInline', 'alt'))
-						.add(UD(o, 'imageInline'));
+						.add(cI(o, 'imageInline', 'src'))
+						.add(cI(o, 'imageInline', 'alt'))
+						.add(sI(o, 'imageInline'));
 					n.for('upcast').elementToElement({
-						view: xD(t, 'imageInline'),
+						view: OT(t, 'imageInline'),
 						model: (t, { writer: e }) => e.createElement('imageInline', { src: t.getAttribute('src') }),
 					});
 				}
@@ -30760,8 +31627,8 @@
 							a = e.document.selection.getFirstRange();
 						}
 						const c = e.createSelection(a);
-						if (ED(e.schema, c) === 'imageInline') {
-							const t = new LC(n.document);
+						if (RT(e.schema, c) === 'imageInline') {
+							const t = new V_(n.document);
 							const e = s.map(e => {
 								if (e.childCount === 1) {
 									Array.from(e.getAttributes()).forEach(n =>
@@ -30777,23 +31644,273 @@
 					});
 				}
 			}
-			class cT extends Kn {
+			class CI extends Hn {
 				static get requires() {
-					return [aT, Ax, WD];
+					return [wI, Px, oI];
 				}
 				static get pluginName() {
 					return 'ImageInline';
 				}
 			}
-			class lT extends Kn {
+			class AI extends Hn {
 				static get requires() {
-					return [sT, cT];
+					return [kI, CI];
 				}
 				static get pluginName() {
 					return 'Image';
 				}
 			}
-			class dT extends qn {
+			function _I(t) {
+				for (const e of t.getChildren()) {
+					if (!!e && e.is('element', 'caption')) {
+						return e;
+					}
+				}
+				return null;
+			}
+			function vI(t, e) {
+				const n = e.getFirstPosition().findAncestor('caption');
+				if (!n) {
+					return null;
+				}
+				if (t.isBlockImage(n.parent)) {
+					return n;
+				}
+				return null;
+			}
+			function yI(t, e) {
+				if (e.name == 'figcaption' && t.isBlockImageView(e.parent)) {
+					return { name: true };
+				}
+				return null;
+			}
+			class xI extends Wn {
+				refresh() {
+					const t = this.editor;
+					const e = t.plugins.get('ImageUtils');
+					if (!t.plugins.has(gI)) {
+						this.isEnabled = false;
+						this.value = false;
+						return;
+					}
+					const n = t.model.document.selection;
+					const o = n.getSelectedElement();
+					if (!o) {
+						const t = vI(e, n);
+						this.isEnabled = !!t;
+						this.value = !!t;
+						return;
+					}
+					this.isEnabled = this.editor.plugins.get('ImageUtils').isImage(o);
+					if (!this.isEnabled) {
+						this.value = false;
+					} else {
+						this.value = !!_I(o);
+					}
+				}
+				execute(t = {}) {
+					const { focusCaptionOnShow: e } = t;
+					this.editor.model.change(t => {
+						if (this.value) {
+							this._hideImageCaption(t);
+						} else {
+							this._showImageCaption(t, e);
+						}
+					});
+				}
+				_showImageCaption(t, e) {
+					const n = this.editor.model;
+					const o = n.document.selection;
+					const i = this.editor.plugins.get('ImageCaptionEditing');
+					let r = o.getSelectedElement();
+					const s = i._getSavedCaption(r);
+					if (this.editor.plugins.get('ImageUtils').isInlineImage(r)) {
+						this.editor.execute('imageTypeBlock');
+						r = o.getSelectedElement();
+					}
+					const a = s || t.createElement('caption');
+					t.append(a, r);
+					if (e) {
+						t.setSelection(a, 'in');
+					}
+				}
+				_hideImageCaption(t) {
+					const e = this.editor;
+					const n = e.model.document.selection;
+					const o = e.plugins.get('ImageCaptionEditing');
+					const i = e.plugins.get('ImageUtils');
+					let r = n.getSelectedElement();
+					let s;
+					if (r) {
+						s = _I(r);
+					} else {
+						s = vI(i, n);
+						r = s.parent;
+					}
+					o._saveCaption(r, s);
+					t.setSelection(r, 'on');
+					t.remove(s);
+				}
+			}
+			class EI extends Hn {
+				static get requires() {
+					return [jT];
+				}
+				static get pluginName() {
+					return 'ImageCaptionEditing';
+				}
+				constructor(t) {
+					super(t);
+					this._savedCaptionsMap = new WeakMap();
+				}
+				init() {
+					const t = this.editor;
+					const e = t.model.schema;
+					if (!e.isRegistered('caption')) {
+						e.register('caption', { allowIn: 'imageBlock', allowContentOf: '$block', isLimit: true });
+					} else {
+						e.extend('caption', { allowIn: 'imageBlock' });
+					}
+					t.commands.add('toggleImageCaption', new xI(this.editor));
+					this._setupConversion();
+					this._setupImageTypeCommandsIntegration();
+				}
+				_setupConversion() {
+					const t = this.editor;
+					const e = t.editing.view;
+					const n = t.plugins.get('ImageUtils');
+					const o = t.t;
+					t.conversion.for('upcast').elementToElement({ view: t => yI(n, t), model: 'caption' });
+					t.conversion.for('dataDowncast').elementToElement({
+						model: 'caption',
+						view: (t, { writer: e }) => {
+							if (!n.isBlockImage(t.parent)) {
+								return null;
+							}
+							return e.createContainerElement('figcaption');
+						},
+					});
+					t.conversion.for('editingDowncast').elementToElement({
+						model: 'caption',
+						view: (t, { writer: i }) => {
+							if (!n.isBlockImage(t.parent)) {
+								return null;
+							}
+							const r = i.createEditableElement('figcaption');
+							i.setCustomProperty('imageCaption', true, r);
+							k_({ view: e, element: r, text: o('Enter image caption'), keepOnFocus: true });
+							const s = Jy(r, i);
+							Yy(
+								s,
+								i,
+								(t, e, n) => n.addClass(Ca(e.classes), t),
+								(t, e, n) => n.removeClass(Ca(e.classes), t),
+							);
+							return s;
+						},
+					});
+					t.editing.mapper.on('modelToViewPosition', DI(e));
+					t.data.mapper.on('modelToViewPosition', DI(e));
+				}
+				_setupImageTypeCommandsIntegration() {
+					const t = this.editor;
+					const e = t.plugins.get('ImageUtils');
+					const n = t.commands.get('imageTypeInline');
+					const o = t.commands.get('imageTypeBlock');
+					const i = t => {
+						if (!t.return) {
+							return;
+						}
+						const { oldElement: n, newElement: o } = t.return;
+						if (!n) {
+							return;
+						}
+						if (e.isBlockImage(n)) {
+							const t = _I(n);
+							if (t) {
+								this._saveCaption(o, t);
+								return;
+							}
+						}
+						const i = this._getSavedCaption(n);
+						if (i) {
+							this._saveCaption(o, i);
+						}
+					};
+					if (n) {
+						this.listenTo(n, 'execute', i, { priority: 'low' });
+					}
+					if (o) {
+						this.listenTo(o, 'execute', i, { priority: 'low' });
+					}
+				}
+				_getSavedCaption(t) {
+					const e = this._savedCaptionsMap.get(t);
+					return e ? jg.fromJSON(e) : null;
+				}
+				_saveCaption(t, e) {
+					this._savedCaptionsMap.set(t, e.toJSON());
+				}
+			}
+			function DI(t) {
+				return (e, n) => {
+					const o = n.modelPosition;
+					const i = o.parent;
+					if (!i.is('element', 'imageBlock')) {
+						return;
+					}
+					const r = n.mapper.toViewElement(i);
+					n.viewPosition = t.createPositionAt(r, o.offset + 1);
+				};
+			}
+			class TI extends Hn {
+				static get requires() {
+					return [jT];
+				}
+				static get pluginName() {
+					return 'ImageCaptionUI';
+				}
+				init() {
+					const t = this.editor;
+					const e = t.editing.view;
+					const n = t.plugins.get('ImageUtils');
+					const o = t.t;
+					t.ui.componentFactory.add('toggleImageCaption', i => {
+						const r = t.commands.get('toggleImageCaption');
+						const s = new xw(i);
+						s.set({ icon: yk.caption, tooltip: true, isToggleable: true });
+						s.bind('isOn', 'isEnabled').to(r, 'value', 'isEnabled');
+						s.bind('label').to(r, 'value', t => (t ? o('Toggle caption off') : o('Toggle caption on')));
+						this.listenTo(s, 'execute', () => {
+							t.execute('toggleImageCaption', { focusCaptionOnShow: true });
+							const o = vI(n, t.model.document.selection);
+							if (o) {
+								const n = t.editing.mapper.toViewElement(o);
+								e.scrollToTheSelection();
+								e.change(t => {
+									t.addClass('image__caption_highlighted', n);
+								});
+							}
+						});
+						return s;
+					});
+				}
+			}
+			var II = n(46);
+			var SI = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			SI.insert = 'head';
+			SI.singleton = true;
+			var MI = Mk()(II['a'], SI);
+			var NI = II['a'].locals || {};
+			class BI extends Hn {
+				static get requires() {
+					return [EI, TI];
+				}
+				static get pluginName() {
+					return 'ImageCaption';
+				}
+			}
+			class zI extends Wn {
 				refresh() {
 					const t = this.editor;
 					const e = t.plugins.get('ImageUtils');
@@ -30818,9 +31935,9 @@
 					}
 				}
 			}
-			class uT extends Kn {
+			class PI extends Hn {
 				static get requires() {
-					return [SD];
+					return [jT];
 				}
 				static get pluginName() {
 					return 'ImageResizeEditing';
@@ -30839,7 +31956,7 @@
 				}
 				init() {
 					const t = this.editor;
-					const e = new dT(t);
+					const e = new zI(t);
 					this._registerSchema();
 					this._registerConverters('imageBlock');
 					this._registerConverters('imageInline');
@@ -30878,15 +31995,15 @@
 					});
 				}
 			}
-			const hT = {
-				small: Ak.objectSizeSmall,
-				medium: Ak.objectSizeMedium,
-				large: Ak.objectSizeLarge,
-				original: Ak.objectSizeFull,
+			const LI = {
+				small: yk.objectSizeSmall,
+				medium: yk.objectSizeMedium,
+				large: yk.objectSizeLarge,
+				original: yk.objectSizeFull,
 			};
-			class fT extends Kn {
+			class OI extends Hn {
 				static get requires() {
-					return [uT];
+					return [PI];
 				}
 				static get pluginName() {
 					return 'ImageResizeButtons';
@@ -30910,15 +32027,15 @@
 					const { name: n, value: o, icon: i } = t;
 					const r = o ? o + this._resizeUnit : null;
 					e.ui.componentFactory.add(n, n => {
-						const o = new yw(n);
+						const o = new xw(n);
 						const s = e.commands.get('resizeImage');
 						const a = this._getOptionLabelValue(t, true);
-						if (!hT[i]) {
+						if (!LI[i]) {
 							throw new u['a']('imageresizebuttons-missing-icon', e, t);
 						}
-						o.set({ label: a, icon: hT[i], tooltip: a, isToggleable: true });
+						o.set({ label: a, icon: LI[i], tooltip: a, isToggleable: true });
 						o.bind('isEnabled').to(this);
-						o.bind('isOn').to(s, 'value', gT(r));
+						o.bind('isOn').to(s, 'value', RI(r));
 						this.listenTo(o, 'execute', () => {
 							e.execute('resizeImage', { width: r });
 						});
@@ -30931,12 +32048,12 @@
 					const o = t.find(t => !t.value);
 					const i = i => {
 						const r = e.commands.get('resizeImage');
-						const s = F_(i, jw);
+						const s = OC(i, Ww);
 						const a = s.buttonView;
 						a.set({
 							tooltip: n('Resize image'),
 							commandValue: o.value,
-							icon: hT.medium,
+							icon: LI.medium,
 							isToggleable: true,
 							label: this._getOptionLabelValue(o),
 							withText: true,
@@ -30951,7 +32068,7 @@
 						});
 						s.bind('isOn').to(r);
 						s.bind('isEnabled').to(this);
-						N_(s, this._getResizeDropdownListItemDefinitions(t, r));
+						jC(s, this._getResizeDropdownListItemDefinitions(t, r));
 						s.listView.ariaLabel = n('Image resize list');
 						this.listenTo(s, 'execute', t => {
 							e.execute(t.source.commandName, { width: t.source.commandValue });
@@ -30986,7 +32103,7 @@
 						const o = t.value ? t.value + this._resizeUnit : null;
 						const i = {
 							type: 'button',
-							model: new Cv({
+							model: new vA({
 								commandName: 'resizeImage',
 								commandValue: o,
 								label: this._getOptionLabelValue(t),
@@ -30994,13 +32111,13 @@
 								icon: null,
 							}),
 						};
-						i.model.bind('isOn').to(e, 'value', gT(o));
+						i.model.bind('isOn').to(e, 'value', RI(o));
 						n.add(i);
 					});
 					return n;
 				}
 			}
-			function gT(t) {
+			function RI(t) {
 				return e => {
 					if (t === null && e === t) {
 						return true;
@@ -31008,18 +32125,18 @@
 					return e && e.width === t;
 				};
 			}
-			const mT =
+			const jI =
 				'figure.image.ck-widget > img,' +
 				'figure.image.ck-widget > picture > img,' +
 				'figure.image.ck-widget > a > img,' +
 				'figure.image.ck-widget > a > picture > img,' +
 				'span.image-inline.ck-widget > img,' +
 				'span.image-inline.ck-widget > picture > img';
-			const pT = /(image|image-inline)/;
-			const bT = 'image_resized';
-			class kT extends Kn {
+			const FI = /(image|image-inline)/;
+			const VI = 'image_resized';
+			class HI extends Hn {
 				static get requires() {
-					return [CD];
+					return [zT];
 				}
 				static get pluginName() {
 					return 'ImageResizeHandles';
@@ -31032,22 +32149,22 @@
 				_setupResizerCreator() {
 					const t = this.editor;
 					const e = t.editing.view;
-					e.addObserver(QD);
+					e.addObserver(lI);
 					this.listenTo(e.document, 'imageLoaded', (n, o) => {
-						if (!o.target.matches(mT)) {
+						if (!o.target.matches(jI)) {
 							return;
 						}
 						const i = t.editing.view.domConverter;
 						const r = i.domToView(o.target);
-						const s = r.findAncestor({ classes: pT });
-						let a = this.editor.plugins.get(CD).getResizerByViewElement(s);
+						const s = r.findAncestor({ classes: FI });
+						let a = this.editor.plugins.get(zT).getResizerByViewElement(s);
 						if (a) {
 							a.redraw();
 							return;
 						}
 						const c = t.editing.mapper;
 						const l = c.toModelElement(s);
-						a = t.plugins.get(CD).attachTo({
+						a = t.plugins.get(zT).attachTo({
 							unit: t.config.get('image.resizeUnit'),
 							modelElement: l,
 							viewElement: s,
@@ -31064,15 +32181,15 @@
 							},
 							onCommit(n) {
 								e.change(t => {
-									t.removeClass(bT, s);
+									t.removeClass(VI, s);
 								});
 								t.execute('resizeImage', { width: n });
 							},
 						});
 						a.on('updateSize', () => {
-							if (!s.hasClass(bT)) {
+							if (!s.hasClass(VI)) {
 								e.change(t => {
-									t.addClass(bT, s);
+									t.addClass(VI, s);
 								});
 							}
 						});
@@ -31080,21 +32197,21 @@
 					});
 				}
 			}
-			var wT = n(46);
-			var _T = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			_T.insert = 'head';
-			_T.singleton = true;
-			var vT = Bk()(wT['a'], _T);
-			var CT = wT['a'].locals || {};
-			class AT extends Kn {
+			var UI = n(47);
+			var WI = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			WI.insert = 'head';
+			WI.singleton = true;
+			var GI = Mk()(UI['a'], WI);
+			var KI = UI['a'].locals || {};
+			class qI extends Hn {
 				static get requires() {
-					return [uT, kT, fT];
+					return [PI, HI, OI];
 				}
 				static get pluginName() {
 					return 'ImageResize';
 				}
 			}
-			class yT extends qn {
+			class YI extends Wn {
 				constructor(t, e) {
 					super(t);
 					this._defaultStyles = { imageBlock: false, imageInline: false };
@@ -31146,68 +32263,68 @@
 				}
 			}
 			const {
-				objectFullWidth: xT,
-				objectInline: ET,
-				objectLeft: ST,
-				objectRight: DT,
-				objectCenter: TT,
-				objectBlockLeft: BT,
-				objectBlockRight: PT,
-			} = Ak;
-			const IT = {
-				inline: { name: 'inline', title: 'In line', icon: ET, modelElements: ['imageInline'], isDefault: true },
+				objectFullWidth: $I,
+				objectInline: QI,
+				objectLeft: JI,
+				objectRight: ZI,
+				objectCenter: XI,
+				objectBlockLeft: tS,
+				objectBlockRight: eS,
+			} = yk;
+			const nS = {
+				inline: { name: 'inline', title: 'In line', icon: QI, modelElements: ['imageInline'], isDefault: true },
 				alignLeft: {
 					name: 'alignLeft',
 					title: 'Left aligned image',
-					icon: ST,
+					icon: JI,
 					modelElements: ['imageBlock', 'imageInline'],
 					className: 'image-style-align-left',
 				},
 				alignBlockLeft: {
 					name: 'alignBlockLeft',
 					title: 'Left aligned image',
-					icon: BT,
+					icon: tS,
 					modelElements: ['imageBlock'],
 					className: 'image-style-block-align-left',
 				},
 				alignCenter: {
 					name: 'alignCenter',
 					title: 'Centered image',
-					icon: TT,
+					icon: XI,
 					modelElements: ['imageBlock'],
 					className: 'image-style-align-center',
 				},
 				alignRight: {
 					name: 'alignRight',
 					title: 'Right aligned image',
-					icon: DT,
+					icon: ZI,
 					modelElements: ['imageBlock', 'imageInline'],
 					className: 'image-style-align-right',
 				},
 				alignBlockRight: {
 					name: 'alignBlockRight',
 					title: 'Right aligned image',
-					icon: PT,
+					icon: eS,
 					modelElements: ['imageBlock'],
 					className: 'image-style-block-align-right',
 				},
 				block: {
 					name: 'block',
 					title: 'Centered image',
-					icon: TT,
+					icon: XI,
 					modelElements: ['imageBlock'],
 					isDefault: true,
 				},
 				side: {
 					name: 'side',
 					title: 'Side image',
-					icon: DT,
+					icon: ZI,
 					modelElements: ['imageBlock'],
 					className: 'image-style-side',
 				},
 			};
-			const RT = { full: xT, left: BT, right: PT, center: TT, inlineLeft: ST, inlineRight: DT, inline: ET };
-			const zT = [
+			const oS = { full: $I, left: tS, right: eS, center: XI, inlineLeft: JI, inlineRight: ZI, inline: QI };
+			const iS = [
 				{
 					name: 'imageStyle:wrapText',
 					title: 'Wrap text',
@@ -31221,12 +32338,12 @@
 					items: ['imageStyle:alignBlockLeft', 'imageStyle:block', 'imageStyle:alignBlockRight'],
 				},
 			];
-			function OT(t) {
+			function rS(t) {
 				const e = t.configuredStyles.options || [];
-				const n = e.map(t => NT(t)).filter(e => VT(e, t));
+				const n = e.map(t => cS(t)).filter(e => lS(e, t));
 				return n;
 			}
-			function FT(t, e) {
+			function sS(t, e) {
 				if (t && e) {
 					return {
 						options: [
@@ -31247,32 +32364,32 @@
 				}
 				return {};
 			}
-			function MT(t) {
+			function aS(t) {
 				if (t.has('ImageBlockEditing') && t.has('ImageInlineEditing')) {
-					return [...zT];
+					return [...iS];
 				} else {
 					return [];
 				}
 			}
-			function NT(t) {
+			function cS(t) {
 				if (typeof t === 'string') {
-					if (!IT[t]) {
+					if (!nS[t]) {
 						t = { name: t };
 					} else {
-						t = { ...IT[t] };
+						t = { ...nS[t] };
 					}
 				} else {
-					t = LT(IT[t.name], t);
+					t = dS(nS[t.name], t);
 				}
 				if (typeof t.icon === 'string') {
-					t.icon = RT[t.icon] || t.icon;
+					t.icon = oS[t.icon] || t.icon;
 				}
 				return t;
 			}
-			function VT(t, { isBlockPluginLoaded: e, isInlinePluginLoaded: n }) {
+			function lS(t, { isBlockPluginLoaded: e, isInlinePluginLoaded: n }) {
 				const { modelElements: o, name: i } = t;
 				if (!o || !o.length || !i) {
-					HT({ style: t });
+					uS({ style: t });
 					return false;
 				} else {
 					const i = [e ? 'imageBlock' : null, n ? 'imageInline' : null];
@@ -31288,7 +32405,7 @@
 				}
 				return true;
 			}
-			function LT(t, e) {
+			function dS(t, e) {
 				const n = { ...e };
 				for (const o in t) {
 					if (!Object.prototype.hasOwnProperty.call(e, o)) {
@@ -31297,25 +32414,25 @@
 				}
 				return n;
 			}
-			function HT(t) {
+			function uS(t) {
 				Object(u['b'])('image-style-configuration-definition-invalid', t);
 			}
-			var KT = {
-				normalizeStyles: OT,
-				getDefaultStylesConfiguration: FT,
-				getDefaultDropdownDefinitions: MT,
-				warnInvalidStyle: HT,
-				DEFAULT_OPTIONS: IT,
-				DEFAULT_ICONS: RT,
-				DEFAULT_DROPDOWN_DEFINITIONS: zT,
+			var hS = {
+				normalizeStyles: rS,
+				getDefaultStylesConfiguration: sS,
+				getDefaultDropdownDefinitions: aS,
+				warnInvalidStyle: uS,
+				DEFAULT_OPTIONS: nS,
+				DEFAULT_ICONS: oS,
+				DEFAULT_DROPDOWN_DEFINITIONS: iS,
 			};
-			function jT(t) {
+			function gS(t) {
 				return (e, n, o) => {
 					if (!o.consumable.consume(n.item, e.name)) {
 						return;
 					}
-					const i = WT(n.attributeNewValue, t);
-					const r = WT(n.attributeOldValue, t);
+					const i = mS(n.attributeNewValue, t);
+					const r = mS(n.attributeOldValue, t);
 					const s = o.mapper.toViewElement(n.item);
 					const a = o.writer;
 					if (r) {
@@ -31326,7 +32443,7 @@
 					}
 				};
 			}
-			function qT(t) {
+			function fS(t) {
 				const e = {
 					imageInline: t.filter(t => !t.isDefault && t.modelElements.includes('imageInline')),
 					imageBlock: t.filter(t => !t.isDefault && t.modelElements.includes('imageBlock')),
@@ -31336,7 +32453,7 @@
 						return;
 					}
 					const i = n.viewItem;
-					const r = wf(n.modelRange.getItems());
+					const r = kg(n.modelRange.getItems());
 					if (!r) {
 						return;
 					}
@@ -31350,22 +32467,22 @@
 					}
 				};
 			}
-			function WT(t, e) {
+			function mS(t, e) {
 				for (const n of e) {
 					if (n.name === t) {
 						return n;
 					}
 				}
 			}
-			class $T extends Kn {
+			class pS extends Hn {
 				static get pluginName() {
 					return 'ImageStyleEditing';
 				}
 				static get requires() {
-					return [SD];
+					return [jT];
 				}
 				init() {
-					const { normalizeStyles: t, getDefaultStylesConfiguration: e } = KT;
+					const { normalizeStyles: t, getDefaultStylesConfiguration: e } = hS;
 					const n = this.editor;
 					const o = n.plugins.has('ImageBlockEditing');
 					const i = n.plugins.has('ImageInlineEditing');
@@ -31377,13 +32494,13 @@
 					});
 					this._setupConversion(o, i);
 					this._setupPostFixer();
-					n.commands.add('imageStyle', new yT(n, this.normalizedStyles));
+					n.commands.add('imageStyle', new YI(n, this.normalizedStyles));
 				}
 				_setupConversion(t, e) {
 					const n = this.editor;
 					const o = n.model.schema;
-					const i = jT(this.normalizedStyles);
-					const r = qT(this.normalizedStyles);
+					const i = gS(this.normalizedStyles);
+					const r = fS(this.normalizedStyles);
 					n.editing.downcastDispatcher.on('attribute:imageStyle', i);
 					n.data.downcastDispatcher.on('attribute:imageStyle', i);
 					if (t) {
@@ -31398,7 +32515,7 @@
 				_setupPostFixer() {
 					const t = this.editor;
 					const e = t.model.document;
-					const n = t.plugins.get(SD);
+					const n = t.plugins.get(jT);
 					const o = new Map(this.normalizedStyles.map(t => [t.name, t]));
 					e.registerPostFixer(t => {
 						let i = false;
@@ -31426,15 +32543,15 @@
 					});
 				}
 			}
-			var GT = n(47);
-			var UT = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			UT.insert = 'head';
-			UT.singleton = true;
-			var JT = Bk()(GT['a'], UT);
-			var YT = GT['a'].locals || {};
-			class QT extends Kn {
+			var bS = n(48);
+			var kS = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			kS.insert = 'head';
+			kS.singleton = true;
+			var wS = Mk()(bS['a'], kS);
+			var CS = bS['a'].locals || {};
+			class AS extends Hn {
 				static get requires() {
-					return [$T];
+					return [pS];
 				}
 				static get pluginName() {
 					return 'ImageStyleUI';
@@ -31455,12 +32572,12 @@
 				init() {
 					const t = this.editor.plugins;
 					const e = this.editor.config.get('image.toolbar') || [];
-					const n = XT(t.get('ImageStyleEditing').normalizedStyles, this.localizedDefaultStylesTitles);
+					const n = _S(t.get('ImageStyleEditing').normalizedStyles, this.localizedDefaultStylesTitles);
 					for (const t of n) {
 						this._createButton(t);
 					}
-					const o = XT(
-						[...e.filter(D), ...KT.getDefaultDropdownDefinitions(t)],
+					const o = _S(
+						[...e.filter(T), ...hS.getDefaultDropdownDefinitions(t)],
 						this.localizedDefaultStylesTitles,
 					);
 					for (const t of o) {
@@ -31473,7 +32590,7 @@
 						let i;
 						const { defaultItem: r, items: s, title: a } = t;
 						const c = s
-							.filter(t => e.find(({ name: e }) => ZT(e) === t))
+							.filter(t => e.find(({ name: e }) => vS(e) === t))
 							.map(t => {
 								const e = n.create(t);
 								if (t === r) {
@@ -31482,19 +32599,19 @@
 								return e;
 							});
 						if (s.length !== c.length) {
-							KT.warnInvalidStyle({ dropdown: t });
+							hS.warnInvalidStyle({ dropdown: t });
 						}
-						const l = F_(o, Uw);
+						const l = OC(o, $w);
 						const d = l.buttonView;
-						M_(l, c);
-						d.set({ label: tB(a, i.label), class: null, tooltip: true });
+						RC(l, c);
+						d.set({ label: yS(a, i.label), class: null, tooltip: true });
 						d.bind('icon').toMany(c, 'isOn', (...t) => {
 							const e = t.findIndex(zt);
 							return e < 0 ? i.icon : c[e].icon;
 						});
 						d.bind('label').toMany(c, 'isOn', (...t) => {
 							const e = t.findIndex(zt);
-							return tB(a, e < 0 ? i.label : c[e].label);
+							return yS(a, e < 0 ? i.label : c[e].label);
 						});
 						d.bind('isOn').toMany(c, 'isOn', (...t) => t.some(zt));
 						d.bind('class').toMany(c, 'isOn', (...t) => (t.some(zt) ? 'ck-splitbutton_flatten' : null));
@@ -31511,9 +32628,9 @@
 				}
 				_createButton(t) {
 					const e = t.name;
-					this.editor.ui.componentFactory.add(ZT(e), n => {
+					this.editor.ui.componentFactory.add(vS(e), n => {
 						const o = this.editor.commands.get('imageStyle');
-						const i = new yw(n);
+						const i = new xw(n);
 						i.set({ label: t.title, icon: t.icon, tooltip: true, isToggleable: true });
 						i.bind('isEnabled').to(o, 'isEnabled');
 						i.bind('isOn').to(o, 'value', t => t === e);
@@ -31526,7 +32643,7 @@
 					this.editor.editing.view.focus();
 				}
 			}
-			function XT(t, e) {
+			function _S(t, e) {
 				for (const n of t) {
 					if (e[n.title]) {
 						n.title = e[n.title];
@@ -31534,23 +32651,23 @@
 				}
 				return t;
 			}
-			function ZT(t) {
+			function vS(t) {
 				return `imageStyle:${t}`;
 			}
-			function tB(t, e) {
+			function yS(t, e) {
 				return (t ? t + ': ' : '') + e;
 			}
-			class eB extends Kn {
+			class xS extends Hn {
 				static get requires() {
-					return [$T, QT];
+					return [pS, AS];
 				}
 				static get pluginName() {
 					return 'ImageStyle';
 				}
 			}
-			class nB extends Kn {
+			class ES extends Hn {
 				static get requires() {
-					return [oD, SD];
+					return [mT, jT];
 				}
 				static get pluginName() {
 					return 'ImageToolbar';
@@ -31558,33 +32675,653 @@
 				afterInit() {
 					const t = this.editor;
 					const e = t.t;
-					const n = t.plugins.get(oD);
+					const n = t.plugins.get(mT);
 					const o = t.plugins.get('ImageUtils');
 					n.register('image', {
 						ariaLabel: e('Image toolbar'),
-						items: oB(t.config.get('image.toolbar') || []),
+						items: DS(t.config.get('image.toolbar') || []),
 						getRelatedElement: t => o.getClosestSelectedImageWidget(t),
 					});
 				}
 			}
-			function oB(t) {
-				return t.map(t => (D(t) ? t.name : t));
+			function DS(t) {
+				return t.map(t => (T(t) ? t.name : t));
 			}
-			class iB extends Kn {
+			class TS extends Lk {
+				constructor(t) {
+					super(t);
+					this.buttonView = new xw(t);
+					this._fileInputView = new IS(t);
+					this._fileInputView.bind('acceptedType').to(this);
+					this._fileInputView.bind('allowMultipleFiles').to(this);
+					this._fileInputView.delegate('done').to(this);
+					this.setTemplate({
+						tag: 'span',
+						attributes: { class: 'ck-file-dialog-button' },
+						children: [this.buttonView, this._fileInputView],
+					});
+					this.buttonView.on('execute', () => {
+						this._fileInputView.open();
+					});
+				}
+				focus() {
+					this.buttonView.focus();
+				}
+			}
+			class IS extends Lk {
+				constructor(t) {
+					super(t);
+					this.set('acceptedType');
+					this.set('allowMultipleFiles', false);
+					const e = this.bindTemplate;
+					this.setTemplate({
+						tag: 'input',
+						attributes: {
+							class: ['ck-hidden'],
+							type: 'file',
+							tabindex: '-1',
+							accept: e.to('acceptedType'),
+							multiple: e.to('allowMultipleFiles'),
+						},
+						on: {
+							change: e.to(() => {
+								if (this.element && this.element.files && this.element.files.length) {
+									this.fire('done', this.element.files);
+								}
+								this.element.value = '';
+							}),
+						},
+					});
+				}
+				open() {
+					this.element.click();
+				}
+			}
+			class SS extends Hn {
+				static get requires() {
+					return [ay];
+				}
+				static get pluginName() {
+					return 'SimpleUploadAdapter';
+				}
+				init() {
+					const t = this.editor.config.get('simpleUpload');
+					if (!t) {
+						return;
+					}
+					if (!t.uploadUrl) {
+						Object(u['b'])('simple-upload-adapter-missing-uploadurl');
+						return;
+					}
+					this.editor.plugins.get(ay).createUploadAdapter = e => new MS(e, t);
+				}
+			}
+			class MS {
+				constructor(t, e) {
+					this.loader = t;
+					this.options = e;
+				}
+				upload() {
+					return this.loader.file.then(
+						t =>
+							new Promise((e, n) => {
+								this._initRequest();
+								this._initListeners(e, n, t);
+								this._sendRequest(t);
+							}),
+					);
+				}
+				abort() {
+					if (this.xhr) {
+						this.xhr.abort();
+					}
+				}
+				_initRequest() {
+					const t = (this.xhr = new XMLHttpRequest());
+					t.open('POST', this.options.uploadUrl, true);
+					t.responseType = 'json';
+				}
+				_initListeners(t, e, n) {
+					const o = this.xhr;
+					const i = this.loader;
+					const r = `Couldn't upload file: ${n.name}.`;
+					o.addEventListener('error', () => e(r));
+					o.addEventListener('abort', () => e());
+					o.addEventListener('load', () => {
+						const n = o.response;
+						if (!n || n.error) {
+							return e(n && n.error && n.error.message ? n.error.message : r);
+						}
+						const i = n.url ? { default: n.url } : n.urls;
+						t({ ...n, urls: i });
+					});
+					if (o.upload) {
+						o.upload.addEventListener('progress', t => {
+							if (t.lengthComputable) {
+								i.uploadTotal = t.total;
+								i.uploaded = t.loaded;
+							}
+						});
+					}
+				}
+				_sendRequest(t) {
+					const e = this.options.headers || {};
+					const n = this.options.withCredentials || false;
+					for (const t of Object.keys(e)) {
+						this.xhr.setRequestHeader(t, e[t]);
+					}
+					this.xhr.withCredentials = n;
+					const o = new FormData();
+					o.append('upload', t);
+					this.xhr.send(o);
+				}
+			}
+			function NS(t) {
+				const e = t.map(t => t.replace('+', '\\+'));
+				return new RegExp(`^image\\/(${e.join('|')})$`);
+			}
+			function BS(t) {
+				return new Promise((e, n) => {
+					const o = t.getAttribute('src');
+					fetch(o)
+						.then(t => t.blob())
+						.then(t => {
+							const n = PS(t, o);
+							const i = n.replace('image/', '');
+							const r = `image.${i}`;
+							const s = new File([t], r, { type: n });
+							e(s);
+						})
+						.catch(t => (t && t.name === 'TypeError' ? LS(o).then(e).catch(n) : n(t)));
+				});
+			}
+			function zS(t, e) {
+				if (!t.isInlineImageView(e) || !e.getAttribute('src')) {
+					return false;
+				}
+				return (
+					e.getAttribute('src').match(/^data:image\/\w+;base64,/g) || e.getAttribute('src').match(/^blob:/g)
+				);
+			}
+			function PS(t, e) {
+				if (t.type) {
+					return t.type;
+				} else if (e.match(/data:(image\/\w+);base64/)) {
+					return e.match(/data:(image\/\w+);base64/)[1].toLowerCase();
+				} else {
+					return 'image/jpeg';
+				}
+			}
+			function LS(t) {
+				return OS(t).then(e => {
+					const n = PS(e, t);
+					const o = n.replace('image/', '');
+					const i = `image.${o}`;
+					return new File([e], i, { type: n });
+				});
+			}
+			function OS(t) {
+				return new Promise((e, n) => {
+					const o = du.document.createElement('img');
+					o.addEventListener('load', () => {
+						const t = du.document.createElement('canvas');
+						t.width = o.width;
+						t.height = o.height;
+						const i = t.getContext('2d');
+						i.drawImage(o, 0, 0);
+						t.toBlob(t => (t ? e(t) : n()));
+					});
+					o.addEventListener('error', () => n());
+					o.src = t;
+				});
+			}
+			class RS extends Hn {
+				static get pluginName() {
+					return 'ImageUploadUI';
+				}
+				init() {
+					const t = this.editor;
+					const e = t.t;
+					const n = n => {
+						const o = new TS(n);
+						const i = t.commands.get('uploadImage');
+						const r = t.config.get('image.upload.types');
+						const s = NS(r);
+						o.set({ acceptedType: r.map(t => `image/${t}`).join(','), allowMultipleFiles: true });
+						o.buttonView.set({ label: e('Insert image'), icon: yk.image, tooltip: true });
+						o.buttonView.bind('isEnabled').to(i);
+						o.on('done', (e, n) => {
+							const o = Array.from(n).filter(t => s.test(t.type));
+							if (o.length) {
+								t.execute('uploadImage', { file: o });
+							}
+						});
+						return o;
+					};
+					t.ui.componentFactory.add('uploadImage', n);
+					t.ui.componentFactory.add('imageUpload', n);
+				}
+			}
+			var jS = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250"><rect rx="4"/></svg>';
+			var FS = n(49);
+			var VS = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			VS.insert = 'head';
+			VS.singleton = true;
+			var HS = Mk()(FS['a'], VS);
+			var US = FS['a'].locals || {};
+			var WS = n(50);
+			var GS = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			GS.insert = 'head';
+			GS.singleton = true;
+			var KS = Mk()(WS['a'], GS);
+			var qS = WS['a'].locals || {};
+			var YS = n(51);
+			var $S = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			$S.insert = 'head';
+			$S.singleton = true;
+			var QS = Mk()(YS['a'], $S);
+			var JS = YS['a'].locals || {};
+			class ZS extends Hn {
+				static get pluginName() {
+					return 'ImageUploadProgress';
+				}
+				constructor(t) {
+					super(t);
+					this.placeholder = 'data:image/svg+xml;utf8,' + encodeURIComponent(jS);
+				}
+				init() {
+					const t = this.editor;
+					if (t.plugins.has('ImageBlockEditing')) {
+						t.editing.downcastDispatcher.on('attribute:uploadStatus:imageBlock', (...t) =>
+							this.uploadStatusChange(...t),
+						);
+					}
+					if (t.plugins.has('ImageInlineEditing')) {
+						t.editing.downcastDispatcher.on('attribute:uploadStatus:imageInline', (...t) =>
+							this.uploadStatusChange(...t),
+						);
+					}
+				}
+				uploadStatusChange(t, e, n) {
+					const o = this.editor;
+					const i = e.item;
+					const r = i.getAttribute('uploadId');
+					if (!n.consumable.consume(e.item, t.name)) {
+						return;
+					}
+					const s = o.plugins.get('ImageUtils');
+					const a = o.plugins.get(ay);
+					const c = r ? e.attributeNewValue : null;
+					const l = this.placeholder;
+					const d = o.editing.mapper.toViewElement(i);
+					const u = n.writer;
+					if (c == 'reading') {
+						XS(d, u);
+						eM(s, l, d, u);
+						return;
+					}
+					if (c == 'uploading') {
+						const t = a.loaders.get(r);
+						XS(d, u);
+						if (!t) {
+							eM(s, l, d, u);
+						} else {
+							nM(d, u);
+							oM(d, u, t, o.editing.view);
+							dM(s, d, u, t);
+						}
+						return;
+					}
+					if (c == 'complete' && a.loaders.get(r)) {
+						rM(d, u, o.editing.view);
+					}
+					iM(d, u);
+					nM(d, u);
+					tM(d, u);
+				}
+			}
+			function XS(t, e) {
+				if (!t.hasClass('ck-appear')) {
+					e.addClass('ck-appear', t);
+				}
+			}
+			function tM(t, e) {
+				e.removeClass('ck-appear', t);
+			}
+			function eM(t, e, n, o) {
+				if (!n.hasClass('ck-image-upload-placeholder')) {
+					o.addClass('ck-image-upload-placeholder', n);
+				}
+				const i = t.findViewImgElement(n);
+				if (i.getAttribute('src') !== e) {
+					o.setAttribute('src', e, i);
+				}
+				if (!cM(n, 'placeholder')) {
+					o.insert(o.createPositionAfter(i), aM(o));
+				}
+			}
+			function nM(t, e) {
+				if (t.hasClass('ck-image-upload-placeholder')) {
+					e.removeClass('ck-image-upload-placeholder', t);
+				}
+				lM(t, e, 'placeholder');
+			}
+			function oM(t, e, n, o) {
+				const i = sM(e);
+				e.insert(e.createPositionAt(t, 'end'), i);
+				n.on('change:uploadedPercent', (t, e, n) => {
+					o.change(t => {
+						t.setStyle('width', n + '%', i);
+					});
+				});
+			}
+			function iM(t, e) {
+				lM(t, e, 'progressBar');
+			}
+			function rM(t, e, n) {
+				const o = e.createUIElement('div', { class: 'ck-image-upload-complete-icon' });
+				e.insert(e.createPositionAt(t, 'end'), o);
+				setTimeout(() => {
+					n.change(t => t.remove(t.createRangeOn(o)));
+				}, 3e3);
+			}
+			function sM(t) {
+				const e = t.createUIElement('div', { class: 'ck-progress-bar' });
+				t.setCustomProperty('progressBar', true, e);
+				return e;
+			}
+			function aM(t) {
+				const e = t.createUIElement('div', { class: 'ck-upload-placeholder-loader' });
+				t.setCustomProperty('placeholder', true, e);
+				return e;
+			}
+			function cM(t, e) {
+				for (const n of t.getChildren()) {
+					if (n.getCustomProperty(e)) {
+						return n;
+					}
+				}
+			}
+			function lM(t, e, n) {
+				const o = cM(t, n);
+				if (o) {
+					e.remove(e.createRangeOn(o));
+				}
+			}
+			function dM(t, e, n, o) {
+				if (o.data) {
+					const i = t.findViewImgElement(e);
+					n.setAttribute('src', o.data, i);
+				}
+			}
+			class uM extends Wn {
+				refresh() {
+					const t = this.editor;
+					const e = t.plugins.get('ImageUtils');
+					const n = t.model.document.selection.getSelectedElement();
+					this.isEnabled = e.isImageAllowed() || e.isImage(n);
+				}
+				execute(t) {
+					const e = Ca(t.file);
+					const n = this.editor.model.document.selection;
+					const o = this.editor.plugins.get('ImageUtils');
+					const i = Object.fromEntries(n.getAttributes());
+					e.forEach((t, e) => {
+						const r = n.getSelectedElement();
+						if (e && r && o.isImage(r)) {
+							const e = this.editor.model.createPositionAfter(r);
+							this._uploadImage(t, i, e);
+						} else {
+							this._uploadImage(t, i);
+						}
+					});
+				}
+				_uploadImage(t, e, n) {
+					const o = this.editor;
+					const i = o.plugins.get(ay);
+					const r = i.createLoader(t);
+					const s = o.plugins.get('ImageUtils');
+					if (!r) {
+						return;
+					}
+					s.insertImage({ ...e, uploadId: r.id }, n);
+				}
+			}
+			class hM extends Hn {
+				static get requires() {
+					return [ay, _A, Ey, jT];
+				}
+				static get pluginName() {
+					return 'ImageUploadEditing';
+				}
+				constructor(t) {
+					super(t);
+					t.config.define('image', { upload: { types: ['jpeg', 'png', 'gif', 'bmp', 'webp', 'tiff'] } });
+					this._uploadImageElements = new Map();
+				}
+				init() {
+					const t = this.editor;
+					const e = t.model.document;
+					const n = t.conversion;
+					const o = t.plugins.get(ay);
+					const i = t.plugins.get('ImageUtils');
+					const r = NS(t.config.get('image.upload.types'));
+					const s = new uM(t);
+					t.commands.add('uploadImage', s);
+					t.commands.add('imageUpload', s);
+					n.for('upcast').attributeToAttribute({ view: { name: 'img', key: 'uploadId' }, model: 'uploadId' });
+					this.listenTo(t.editing.view.document, 'clipboardInput', (e, n) => {
+						if (gM(n.dataTransfer)) {
+							return;
+						}
+						const o = Array.from(n.dataTransfer.files).filter(t => {
+							if (!t) {
+								return false;
+							}
+							return r.test(t.type);
+						});
+						if (!o.length) {
+							return;
+						}
+						e.stop();
+						t.model.change(e => {
+							if (n.targetRanges) {
+								e.setSelection(n.targetRanges.map(e => t.editing.mapper.toModelRange(e)));
+							}
+							t.model.enqueueChange('default', () => {
+								t.execute('uploadImage', { file: o });
+							});
+						});
+					});
+					this.listenTo(t.plugins.get('ClipboardPipeline'), 'inputTransformation', (e, n) => {
+						const r = Array.from(t.editing.view.createRangeIn(n.content))
+							.filter(t => zS(i, t.item) && !t.item.getAttribute('uploadProcessed'))
+							.map(t => ({ promise: BS(t.item), imageElement: t.item }));
+						if (!r.length) {
+							return;
+						}
+						const s = new V_(t.editing.view.document);
+						for (const t of r) {
+							s.setAttribute('uploadProcessed', true, t.imageElement);
+							const e = o.createLoader(t.promise);
+							if (e) {
+								s.setAttribute('src', '', t.imageElement);
+								s.setAttribute('uploadId', e.id, t.imageElement);
+							}
+						}
+					});
+					t.editing.view.document.on('dragover', (t, e) => {
+						e.preventDefault();
+					});
+					e.on('change', () => {
+						const n = e.differ.getChanges({ includeChangesInGraveyard: true }).reverse();
+						const i = new Set();
+						for (const e of n) {
+							if (e.type == 'insert' && e.name != '$text') {
+								const n = e.position.nodeAfter;
+								const r = e.position.root.rootName == '$graveyard';
+								for (const e of fM(t, n)) {
+									const t = e.getAttribute('uploadId');
+									if (!t) {
+										continue;
+									}
+									const n = o.loaders.get(t);
+									if (!n) {
+										continue;
+									}
+									if (r) {
+										if (!i.has(t)) {
+											n.abort();
+										}
+									} else {
+										i.add(t);
+										this._uploadImageElements.set(t, e);
+										if (n.status == 'idle') {
+											this._readAndUpload(n);
+										}
+									}
+								}
+							}
+						}
+					});
+					this.on(
+						'uploadComplete',
+						(t, { imageElement: e, data: n }) => {
+							const o = n.urls ? n.urls : n;
+							this.editor.model.change(t => {
+								t.setAttribute('src', o.default, e);
+								this._parseAndSetSrcsetAttributeOnImage(o, e, t);
+							});
+						},
+						{ priority: 'low' },
+					);
+				}
+				afterInit() {
+					const t = this.editor.model.schema;
+					if (this.editor.plugins.has('ImageBlockEditing')) {
+						t.extend('imageBlock', { allowAttributes: ['uploadId', 'uploadStatus'] });
+					}
+					if (this.editor.plugins.has('ImageInlineEditing')) {
+						t.extend('imageInline', { allowAttributes: ['uploadId', 'uploadStatus'] });
+					}
+				}
+				_readAndUpload(t) {
+					const e = this.editor;
+					const n = e.model;
+					const o = e.locale.t;
+					const i = e.plugins.get(ay);
+					const r = e.plugins.get(_A);
+					const s = e.plugins.get('ImageUtils');
+					const a = this._uploadImageElements;
+					n.enqueueChange('transparent', e => {
+						e.setAttribute('uploadStatus', 'reading', a.get(t.id));
+					});
+					return t
+						.read()
+						.then(() => {
+							const o = t.upload();
+							const i = a.get(t.id);
+							if ($l.isSafari) {
+								const t = e.editing.mapper.toViewElement(i);
+								const n = s.findViewImgElement(t);
+								e.editing.view.once('render', () => {
+									if (!n.parent) {
+										return;
+									}
+									const t = e.editing.view.domConverter.mapViewToDom(n.parent);
+									if (!t) {
+										return;
+									}
+									const o = t.style.display;
+									t.style.display = 'none';
+									t._ckHack = t.offsetHeight;
+									t.style.display = o;
+								});
+							}
+							n.enqueueChange('transparent', t => {
+								t.setAttribute('uploadStatus', 'uploading', i);
+							});
+							return o;
+						})
+						.then(e => {
+							n.enqueueChange('transparent', n => {
+								const o = a.get(t.id);
+								n.setAttribute('uploadStatus', 'complete', o);
+								this.fire('uploadComplete', { data: e, imageElement: o });
+							});
+							c();
+						})
+						.catch(e => {
+							if (t.status !== 'error' && t.status !== 'aborted') {
+								throw e;
+							}
+							if (t.status == 'error' && e) {
+								r.showWarning(e, { title: o('Upload failed'), namespace: 'upload' });
+							}
+							n.enqueueChange('transparent', e => {
+								e.remove(a.get(t.id));
+							});
+							c();
+						});
+					function c() {
+						n.enqueueChange('transparent', e => {
+							const n = a.get(t.id);
+							e.removeAttribute('uploadId', n);
+							e.removeAttribute('uploadStatus', n);
+							a.delete(t.id);
+						});
+						i.destroyLoader(t);
+					}
+				}
+				_parseAndSetSrcsetAttributeOnImage(t, e, n) {
+					let o = 0;
+					const i = Object.keys(t)
+						.filter(t => {
+							const e = parseInt(t, 10);
+							if (!isNaN(e)) {
+								o = Math.max(o, e);
+								return true;
+							}
+						})
+						.map(e => `${t[e]} ${e}w`)
+						.join(', ');
+					if (i != '') {
+						n.setAttribute('srcset', { data: i, width: o }, e);
+					}
+				}
+			}
+			function gM(t) {
+				return Array.from(t.types).includes('text/html') && t.getData('text/html') !== '';
+			}
+			function fM(t, e) {
+				const n = t.plugins.get('ImageUtils');
+				return Array.from(t.model.createRangeOn(e))
+					.filter(t => n.isImage(t.item))
+					.map(t => t.item);
+			}
+			class mM extends Hn {
+				static get pluginName() {
+					return 'ImageUpload';
+				}
+				static get requires() {
+					return [hM, RS, ZS];
+				}
+			}
+			class pM extends Hn {
 				static get pluginName() {
 					return 'IndentEditing';
 				}
 				init() {
 					const t = this.editor;
-					t.commands.add('indent', new $n(t));
-					t.commands.add('outdent', new $n(t));
+					t.commands.add('indent', new Kn(t));
+					t.commands.add('outdent', new Kn(t));
 				}
 			}
-			var rB =
+			var bM =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.75c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm5 6c0 .414.336.75.75.75h9.5a.75.75 0 1 0 0-1.5h-9.5a.75.75 0 0 0-.75.75zM2.75 16.5h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 1 0 0 1.5zM1.632 6.95 5.02 9.358a.4.4 0 0 1-.013.661l-3.39 2.207A.4.4 0 0 1 1 11.892V7.275a.4.4 0 0 1 .632-.326z"/></svg>';
-			var sB =
+			var kM =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.75c0 .414.336.75.75.75h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 0 0-.75.75zm5 6c0 .414.336.75.75.75h9.5a.75.75 0 1 0 0-1.5h-9.5a.75.75 0 0 0-.75.75zM2.75 16.5h14.5a.75.75 0 1 0 0-1.5H2.75a.75.75 0 1 0 0 1.5zm1.618-9.55L.98 9.358a.4.4 0 0 0 .013.661l3.39 2.207A.4.4 0 0 0 5 11.892V7.275a.4.4 0 0 0-.632-.326z"/></svg>';
-			class aB extends Kn {
+			class wM extends Hn {
 				static get pluginName() {
 					return 'IndentUI';
 				}
@@ -31592,8 +33329,8 @@
 					const t = this.editor;
 					const e = t.locale;
 					const n = t.t;
-					const o = e.uiLanguageDirection == 'ltr' ? rB : sB;
-					const i = e.uiLanguageDirection == 'ltr' ? sB : rB;
+					const o = e.uiLanguageDirection == 'ltr' ? bM : kM;
+					const i = e.uiLanguageDirection == 'ltr' ? kM : bM;
 					this._defineButton('indent', n('Increase indent'), o);
 					this._defineButton('outdent', n('Decrease indent'), i);
 				}
@@ -31601,7 +33338,7 @@
 					const o = this.editor;
 					o.ui.componentFactory.add(t, i => {
 						const r = o.commands.get(t);
-						const s = new yw(i);
+						const s = new xw(i);
 						s.set({ label: e, icon: n, tooltip: true });
 						s.bind('isOn', 'isEnabled').to(r, 'value', 'isEnabled');
 						this.listenTo(s, 'execute', () => {
@@ -31612,1352 +33349,64 @@
 					});
 				}
 			}
-			class cB extends Kn {
+			class CM extends Hn {
 				static get pluginName() {
 					return 'Indent';
 				}
 				static get requires() {
-					return [iB, aB];
+					return [pM, wM];
 				}
 			}
-			const lB = 'italic';
-			class dB extends Kn {
+			const AM = 'italic';
+			class _M extends Hn {
 				static get pluginName() {
 					return 'ItalicEditing';
 				}
 				init() {
 					const t = this.editor;
-					t.model.schema.extend('$text', { allowAttributes: lB });
-					t.model.schema.setAttributeProperties(lB, { isFormatting: true, copyOnEnter: true });
+					t.model.schema.extend('$text', { allowAttributes: AM });
+					t.model.schema.setAttributeProperties(AM, { isFormatting: true, copyOnEnter: true });
 					t.conversion.attributeToElement({
-						model: lB,
+						model: AM,
 						view: 'i',
 						upcastAlso: ['em', { styles: { 'font-style': 'italic' } }],
 					});
-					t.commands.add(lB, new ZA(t, lB));
-					t.keystrokes.set('CTRL+I', lB);
+					t.commands.add(AM, new uy(t, AM));
+					t.keystrokes.set('CTRL+I', AM);
 				}
 			}
-			var uB =
+			var vM =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m9.586 14.633.021.004c-.036.335.095.655.393.962.082.083.173.15.274.201h1.474a.6.6 0 1 1 0 1.2H5.304a.6.6 0 0 1 0-1.2h1.15c.474-.07.809-.182 1.005-.334.157-.122.291-.32.404-.597l2.416-9.55a1.053 1.053 0 0 0-.281-.823 1.12 1.12 0 0 0-.442-.296H8.15a.6.6 0 0 1 0-1.2h6.443a.6.6 0 1 1 0 1.2h-1.195c-.376.056-.65.155-.823.296-.215.175-.423.439-.623.79l-2.366 9.347z"/></svg>';
-			const hB = 'italic';
-			class fB extends Kn {
+			const yM = 'italic';
+			class xM extends Hn {
 				static get pluginName() {
 					return 'ItalicUI';
 				}
 				init() {
 					const t = this.editor;
 					const e = t.t;
-					t.ui.componentFactory.add(hB, n => {
-						const o = t.commands.get(hB);
-						const i = new yw(n);
-						i.set({ label: e('Italic'), icon: uB, keystroke: 'CTRL+I', tooltip: true, isToggleable: true });
+					t.ui.componentFactory.add(yM, n => {
+						const o = t.commands.get(yM);
+						const i = new xw(n);
+						i.set({ label: e('Italic'), icon: vM, keystroke: 'CTRL+I', tooltip: true, isToggleable: true });
 						i.bind('isOn', 'isEnabled').to(o, 'value', 'isEnabled');
 						this.listenTo(i, 'execute', () => {
-							t.execute(hB);
+							t.execute(yM);
 							t.editing.view.focus();
 						});
 						return i;
 					});
 				}
 			}
-			class gB extends Kn {
+			class EM extends Hn {
 				static get requires() {
-					return [dB, fB];
+					return [_M, xM];
 				}
 				static get pluginName() {
 					return 'Italic';
 				}
 			}
-			class mB {
-				constructor() {
-					this._definitions = new Set();
-				}
-				get length() {
-					return this._definitions.size;
-				}
-				add(t) {
-					if (Array.isArray(t)) {
-						t.forEach(t => this._definitions.add(t));
-					} else {
-						this._definitions.add(t);
-					}
-				}
-				getDispatcher() {
-					return t => {
-						t.on(
-							'attribute:linkHref',
-							(t, e, n) => {
-								if (!n.consumable.test(e.item, 'attribute:linkHref')) {
-									return;
-								}
-								const o = n.writer;
-								const i = o.document.selection;
-								for (const t of this._definitions) {
-									const r = o.createAttributeElement('a', t.attributes, { priority: 5 });
-									if (t.classes) {
-										o.addClass(t.classes, r);
-									}
-									for (const e in t.styles) {
-										o.setStyle(e, t.styles[e], r);
-									}
-									o.setCustomProperty('link', true, r);
-									if (t.callback(e.attributeNewValue)) {
-										if (e.item.is('selection')) {
-											o.wrap(i.getFirstRange(), r);
-										} else {
-											o.wrap(n.mapper.toViewRange(e.range), r);
-										}
-									} else {
-										o.unwrap(n.mapper.toViewRange(e.range), r);
-									}
-								}
-							},
-							{ priority: 'high' },
-						);
-					};
-				}
-				getDispatcherForLinkedImage() {
-					return t => {
-						t.on('attribute:linkHref:imageBlock', (t, e, { writer: n, mapper: o }) => {
-							const i = o.toViewElement(e.item);
-							const r = Array.from(i.getChildren()).find(t => t.name === 'a');
-							for (const t of this._definitions) {
-								const o = La(t.attributes);
-								if (t.callback(e.attributeNewValue)) {
-									for (const [t, e] of o) {
-										if (t === 'class') {
-											n.addClass(e, r);
-										} else {
-											n.setAttribute(t, e, r);
-										}
-									}
-									if (t.classes) {
-										n.addClass(t.classes, r);
-									}
-									for (const e in t.styles) {
-										n.setStyle(e, t.styles[e], r);
-									}
-								} else {
-									for (const [t, e] of o) {
-										if (t === 'class') {
-											n.removeClass(e, r);
-										} else {
-											n.removeAttribute(t, r);
-										}
-									}
-									if (t.classes) {
-										n.removeClass(t.classes, r);
-									}
-									for (const e in t.styles) {
-										n.removeStyle(e, r);
-									}
-								}
-							}
-						});
-					};
-				}
-			}
-			function pB(t, e, n) {
-				var o = t.length;
-				n = n === undefined ? o : n;
-				return !e && n >= o ? t : Rc(t, e, n);
-			}
-			var bB = pB;
-			var kB = '\\ud800-\\udfff',
-				wB = '\\u0300-\\u036f',
-				_B = '\\ufe20-\\ufe2f',
-				vB = '\\u20d0-\\u20ff',
-				CB = wB + _B + vB,
-				AB = '\\ufe0e\\ufe0f';
-			var yB = '\\u200d';
-			var xB = RegExp('[' + yB + kB + CB + AB + ']');
-			function EB(t) {
-				return xB.test(t);
-			}
-			var SB = EB;
-			function DB(t) {
-				return t.split('');
-			}
-			var TB = DB;
-			var BB = '\\ud800-\\udfff',
-				PB = '\\u0300-\\u036f',
-				IB = '\\ufe20-\\ufe2f',
-				RB = '\\u20d0-\\u20ff',
-				zB = PB + IB + RB,
-				OB = '\\ufe0e\\ufe0f';
-			var FB = '[' + BB + ']',
-				MB = '[' + zB + ']',
-				NB = '\\ud83c[\\udffb-\\udfff]',
-				VB = '(?:' + MB + '|' + NB + ')',
-				LB = '[^' + BB + ']',
-				HB = '(?:\\ud83c[\\udde6-\\uddff]){2}',
-				KB = '[\\ud800-\\udbff][\\udc00-\\udfff]',
-				jB = '\\u200d';
-			var qB = VB + '?',
-				WB = '[' + OB + ']?',
-				$B = '(?:' + jB + '(?:' + [LB, HB, KB].join('|') + ')' + WB + qB + ')*',
-				GB = WB + qB + $B,
-				UB = '(?:' + [LB + MB + '?', MB, HB, KB, FB].join('|') + ')';
-			var JB = RegExp(NB + '(?=' + NB + ')|' + UB + GB, 'g');
-			function YB(t) {
-				return t.match(JB) || [];
-			}
-			var QB = YB;
-			function XB(t) {
-				return SB(t) ? QB(t) : TB(t);
-			}
-			var ZB = XB;
-			function tP(t) {
-				return function (e) {
-					e = Cc(e);
-					var n = SB(e) ? ZB(e) : undefined;
-					var o = n ? n[0] : e.charAt(0);
-					var i = n ? bB(n, 1).join('') : e.slice(1);
-					return o[t]() + i;
-				};
-			}
-			var eP = tP;
-			var nP = eP('toUpperCase');
-			var oP = nP;
-			const iP = /[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205f\u3000]/g;
-			const rP = /^(?:(?:https?|ftps?|mailto):|[^a-z]|[a-z+.-]+(?:[^a-z+.:-]|$))/i;
-			const sP = /^[\S]+@((?![-_])(?:[-\w\u00a1-\uffff]{0,63}[^-_]\.))+(?:[a-z\u00a1-\uffff]{2,})$/i;
-			const aP = /^((\w+:(\/{2,})?)|(\W))/i;
-			const cP = 'Ctrl+K';
-			function lP(t) {
-				return t.is('attributeElement') && !!t.getCustomProperty('link');
-			}
-			function dP(t, { writer: e }) {
-				const n = e.createAttributeElement('a', { href: t }, { priority: 5 });
-				e.setCustomProperty('link', true, n);
-				return n;
-			}
-			function uP(t) {
-				t = String(t);
-				return hP(t) ? t : '#';
-			}
-			function hP(t) {
-				const e = t.replace(iP, '');
-				return e.match(rP);
-			}
-			function fP(t, e) {
-				const n = { 'Open in a new tab': t('Open in a new tab'), Downloadable: t('Downloadable') };
-				e.forEach(t => {
-					if (t.label && n[t.label]) {
-						t.label = n[t.label];
-					}
-					return t;
-				});
-				return e;
-			}
-			function gP(t) {
-				const e = [];
-				if (t) {
-					for (const [n, o] of Object.entries(t)) {
-						const t = Object.assign({}, o, { id: `link${oP(n)}` });
-						e.push(t);
-					}
-				}
-				return e;
-			}
-			function mP(t, e) {
-				if (!t) {
-					return false;
-				}
-				return e.checkAttribute(t.name, 'linkHref');
-			}
-			function pP(t) {
-				return sP.test(t);
-			}
-			function bP(t, e) {
-				const n = pP(t) ? 'mailto:' : e;
-				const o = !!n && !aP.test(t);
-				return t && o ? n + t : t;
-			}
-			class kP extends qn {
-				constructor(t) {
-					super(t);
-					this.manualDecorators = new ka();
-					this.automaticDecorators = new mB();
-				}
-				restoreManualDecoratorStates() {
-					for (const t of this.manualDecorators) {
-						t.value = this._getDecoratorStateFromModel(t.id);
-					}
-				}
-				refresh() {
-					const t = this.editor.model;
-					const e = t.document.selection;
-					const n = e.getSelectedElement() || wf(e.getSelectedBlocks());
-					if (mP(n, t.schema)) {
-						this.value = n.getAttribute('linkHref');
-						this.isEnabled = t.schema.checkAttribute(n, 'linkHref');
-					} else {
-						this.value = e.getAttribute('linkHref');
-						this.isEnabled = t.schema.checkAttributeInSelection(e, 'linkHref');
-					}
-					for (const t of this.manualDecorators) {
-						t.value = this._getDecoratorStateFromModel(t.id);
-					}
-				}
-				execute(t, e = {}) {
-					const n = this.editor.model;
-					const o = n.document.selection;
-					const i = [];
-					const r = [];
-					for (const t in e) {
-						if (e[t]) {
-							i.push(t);
-						} else {
-							r.push(t);
-						}
-					}
-					n.change(e => {
-						if (o.isCollapsed) {
-							const s = o.getFirstPosition();
-							if (o.hasAttribute('linkHref')) {
-								const a = VE(s, 'linkHref', o.getAttribute('linkHref'), n);
-								e.setAttribute('linkHref', t, a);
-								i.forEach(t => {
-									e.setAttribute(t, true, a);
-								});
-								r.forEach(t => {
-									e.removeAttribute(t, a);
-								});
-								e.setSelection(e.createPositionAfter(a.end.nodeBefore));
-							} else if (t !== '') {
-								const r = La(o.getAttributes());
-								r.set('linkHref', t);
-								i.forEach(t => {
-									r.set(t, true);
-								});
-								const { end: a } = n.insertContent(e.createText(t, r), s);
-								e.setSelection(a);
-							}
-							['linkHref', ...i, ...r].forEach(t => {
-								e.removeSelectionAttribute(t);
-							});
-						} else {
-							const s = n.schema.getValidRanges(o.getRanges(), 'linkHref');
-							const a = [];
-							for (const t of o.getSelectedBlocks()) {
-								if (n.schema.checkAttribute(t, 'linkHref')) {
-									a.push(e.createRangeOn(t));
-								}
-							}
-							const c = a.slice();
-							for (const t of s) {
-								if (this._isRangeToUpdate(t, a)) {
-									c.push(t);
-								}
-							}
-							for (const n of c) {
-								e.setAttribute('linkHref', t, n);
-								i.forEach(t => {
-									e.setAttribute(t, true, n);
-								});
-								r.forEach(t => {
-									e.removeAttribute(t, n);
-								});
-							}
-						}
-					});
-				}
-				_getDecoratorStateFromModel(t) {
-					const e = this.editor.model;
-					const n = e.document.selection;
-					const o = n.getSelectedElement();
-					if (mP(o, e.schema)) {
-						return o.getAttribute(t);
-					}
-					return n.getAttribute(t);
-				}
-				_isRangeToUpdate(t, e) {
-					for (const n of e) {
-						if (n.containsRange(t)) {
-							return false;
-						}
-					}
-					return true;
-				}
-			}
-			class wP extends qn {
-				refresh() {
-					const t = this.editor.model;
-					const e = t.document.selection;
-					const n = e.getSelectedElement();
-					if (mP(n, t.schema)) {
-						this.isEnabled = t.schema.checkAttribute(n, 'linkHref');
-					} else {
-						this.isEnabled = t.schema.checkAttributeInSelection(e, 'linkHref');
-					}
-				}
-				execute() {
-					const t = this.editor;
-					const e = this.editor.model;
-					const n = e.document.selection;
-					const o = t.commands.get('link');
-					e.change(t => {
-						const i = n.isCollapsed
-							? [VE(n.getFirstPosition(), 'linkHref', n.getAttribute('linkHref'), e)]
-							: e.schema.getValidRanges(n.getRanges(), 'linkHref');
-						for (const e of i) {
-							t.removeAttribute('linkHref', e);
-							if (o) {
-								for (const n of o.manualDecorators) {
-									t.removeAttribute(n.id, e);
-								}
-							}
-						}
-					});
-				}
-			}
-			class _P {
-				constructor({ id: t, label: e, attributes: n, classes: o, styles: i, defaultValue: r }) {
-					this.id = t;
-					this.set('value');
-					this.defaultValue = r;
-					this.label = e;
-					this.attributes = n;
-					this.classes = o;
-					this.styles = i;
-				}
-				_createPattern() {
-					return { attributes: this.attributes, classes: this.classes, styles: this.styles };
-				}
-			}
-			Hn(_P, Bn);
-			var vP = n(48);
-			var CP = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			CP.insert = 'head';
-			CP.singleton = true;
-			var AP = Bk()(vP['a'], CP);
-			var yP = vP['a'].locals || {};
-			const xP = 'ck-link_selected';
-			const EP = 'automatic';
-			const SP = 'manual';
-			const DP = /^(https?:)?\/\//;
-			class TP extends Kn {
-				static get pluginName() {
-					return 'LinkEditing';
-				}
-				static get requires() {
-					return [wE, mE, gy];
-				}
-				constructor(t) {
-					super(t);
-					t.config.define('link', { addTargetToExternalLinks: false });
-				}
-				init() {
-					const t = this.editor;
-					t.model.schema.extend('$text', { allowAttributes: 'linkHref' });
-					t.conversion.for('dataDowncast').attributeToElement({ model: 'linkHref', view: dP });
-					t.conversion
-						.for('editingDowncast')
-						.attributeToElement({ model: 'linkHref', view: (t, e) => dP(uP(t), e) });
-					t.conversion.for('upcast').elementToAttribute({
-						view: { name: 'a', attributes: { href: true } },
-						model: { key: 'linkHref', value: t => t.getAttribute('href') },
-					});
-					t.commands.add('link', new kP(t));
-					t.commands.add('unlink', new wP(t));
-					const e = fP(t.t, gP(t.config.get('link.decorators')));
-					this._enableAutomaticDecorators(e.filter(t => t.mode === EP));
-					this._enableManualDecorators(e.filter(t => t.mode === SP));
-					const n = t.plugins.get(wE);
-					n.registerAttribute('linkHref');
-					HE(t, 'linkHref', 'a', xP);
-					this._enableInsertContentSelectionAttributesFixer();
-					this._enableClickingAfterLink();
-					this._enableTypingOverLink();
-					this._handleDeleteContentAfterLink();
-				}
-				_enableAutomaticDecorators(t) {
-					const e = this.editor;
-					const n = e.commands.get('link');
-					const o = n.automaticDecorators;
-					if (e.config.get('link.addTargetToExternalLinks')) {
-						o.add({
-							id: 'linkIsExternal',
-							mode: EP,
-							callback: t => DP.test(t),
-							attributes: { target: '_blank', rel: 'noopener noreferrer' },
-						});
-					}
-					o.add(t);
-					if (o.length) {
-						e.conversion.for('downcast').add(o.getDispatcher());
-					}
-				}
-				_enableManualDecorators(t) {
-					if (!t.length) {
-						return;
-					}
-					const e = this.editor;
-					const n = e.commands.get('link');
-					const o = n.manualDecorators;
-					t.forEach(t => {
-						e.model.schema.extend('$text', { allowAttributes: t.id });
-						t = new _P(t);
-						o.add(t);
-						e.conversion.for('downcast').attributeToElement({
-							model: t.id,
-							view: (e, { writer: n }) => {
-								if (e) {
-									const e = n.createAttributeElement('a', t.attributes, { priority: 5 });
-									if (t.classes) {
-										n.addClass(t.classes, e);
-									}
-									for (const o in t.styles) {
-										n.setStyle(o, t.styles[o], e);
-									}
-									n.setCustomProperty('link', true, e);
-									return e;
-								}
-							},
-						});
-						e.conversion
-							.for('upcast')
-							.elementToAttribute({ view: { name: 'a', ...t._createPattern() }, model: { key: t.id } });
-					});
-				}
-				_enableInsertContentSelectionAttributesFixer() {
-					const t = this.editor;
-					const e = t.model;
-					const n = e.document.selection;
-					this.listenTo(
-						e,
-						'insertContent',
-						() => {
-							const t = n.anchor.nodeBefore;
-							const o = n.anchor.nodeAfter;
-							if (!n.hasAttribute('linkHref')) {
-								return;
-							}
-							if (!t) {
-								return;
-							}
-							if (!t.hasAttribute('linkHref')) {
-								return;
-							}
-							if (o && o.hasAttribute('linkHref')) {
-								return;
-							}
-							e.change(t => {
-								BP(t, RP(e.schema));
-							});
-						},
-						{ priority: 'low' },
-					);
-				}
-				_enableClickingAfterLink() {
-					const t = this.editor;
-					const e = t.model;
-					t.editing.view.addObserver(VC);
-					let n = false;
-					this.listenTo(t.editing.view.document, 'mousedown', () => {
-						n = true;
-					});
-					this.listenTo(t.editing.view.document, 'selectionChange', () => {
-						if (!n) {
-							return;
-						}
-						n = false;
-						const t = e.document.selection;
-						if (!t.isCollapsed) {
-							return;
-						}
-						if (!t.hasAttribute('linkHref')) {
-							return;
-						}
-						const o = t.getFirstPosition();
-						const i = VE(o, 'linkHref', t.getAttribute('linkHref'), e);
-						if (o.isTouching(i.start) || o.isTouching(i.end)) {
-							e.change(t => {
-								BP(t, RP(e.schema));
-							});
-						}
-					});
-				}
-				_enableTypingOverLink() {
-					const t = this.editor;
-					const e = t.editing.view;
-					let n;
-					let o;
-					this.listenTo(
-						e.document,
-						'delete',
-						() => {
-							o = true;
-						},
-						{ priority: 'high' },
-					);
-					this.listenTo(
-						t.model,
-						'deleteContent',
-						() => {
-							const e = t.model.document.selection;
-							if (e.isCollapsed) {
-								return;
-							}
-							if (o) {
-								o = false;
-								return;
-							}
-							if (!IP(t)) {
-								return;
-							}
-							if (PP(t.model)) {
-								n = e.getAttributes();
-							}
-						},
-						{ priority: 'high' },
-					);
-					this.listenTo(
-						t.model,
-						'insertContent',
-						(e, [i]) => {
-							o = false;
-							if (!IP(t)) {
-								return;
-							}
-							if (!n) {
-								return;
-							}
-							t.model.change(t => {
-								for (const [e, o] of n) {
-									t.setAttribute(e, o, i);
-								}
-							});
-							n = null;
-						},
-						{ priority: 'high' },
-					);
-				}
-				_handleDeleteContentAfterLink() {
-					const t = this.editor;
-					const e = t.model;
-					const n = e.document.selection;
-					const o = t.editing.view;
-					let i = false;
-					let r = false;
-					this.listenTo(
-						o.document,
-						'delete',
-						(t, e) => {
-							r = e.domEvent.keyCode === id.backspace;
-						},
-						{ priority: 'high' },
-					);
-					this.listenTo(
-						e,
-						'deleteContent',
-						() => {
-							i = false;
-							const t = n.getFirstPosition();
-							const o = n.getAttribute('linkHref');
-							if (!o) {
-								return;
-							}
-							const r = VE(t, 'linkHref', o, e);
-							i = r.containsPosition(t) || r.end.isEqual(t);
-						},
-						{ priority: 'high' },
-					);
-					this.listenTo(
-						e,
-						'deleteContent',
-						() => {
-							if (!r) {
-								return;
-							}
-							r = false;
-							if (i) {
-								return;
-							}
-							t.model.enqueueChange(t => {
-								BP(t, RP(e.schema));
-							});
-						},
-						{ priority: 'low' },
-					);
-				}
-			}
-			function BP(t, e) {
-				t.removeSelectionAttribute('linkHref');
-				for (const n of e) {
-					t.removeSelectionAttribute(n);
-				}
-			}
-			function PP(t) {
-				const e = t.document.selection;
-				const n = e.getFirstPosition();
-				const o = e.getLastPosition();
-				const i = n.nodeAfter;
-				if (!i) {
-					return false;
-				}
-				if (!i.is('$text')) {
-					return false;
-				}
-				if (!i.hasAttribute('linkHref')) {
-					return false;
-				}
-				const r = o.textNode || o.nodeBefore;
-				if (i === r) {
-					return true;
-				}
-				const s = VE(n, 'linkHref', i.getAttribute('linkHref'), t);
-				return s.containsRange(t.createRange(n, o), true);
-			}
-			function IP(t) {
-				const e = t.plugins.get('Input');
-				return e.isInput(t.model.change(t => t.batch));
-			}
-			function RP(t) {
-				const e = t.getDefinition('$text').allowAttributes;
-				return e.filter(t => t.startsWith('link'));
-			}
-			var zP = n(49);
-			var OP = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			OP.insert = 'head';
-			OP.singleton = true;
-			var FP = Bk()(zP['a'], OP);
-			var MP = zP['a'].locals || {};
-			class NP extends Ok {
-				constructor(t, e) {
-					super(t);
-					const n = t.t;
-					this.focusTracker = new _f();
-					this.keystrokes = new vf();
-					this.urlInputView = this._createUrlInput();
-					this.saveButtonView = this._createButton(n('Save'), Ak.check, 'ck-button-save');
-					this.saveButtonView.type = 'submit';
-					this.cancelButtonView = this._createButton(n('Cancel'), Ak.cancel, 'ck-button-cancel', 'cancel');
-					this._manualDecoratorSwitches = this._createManualDecoratorSwitches(e);
-					this.children = this._createFormChildren(e.manualDecorators);
-					this._focusables = new Sk();
-					this._focusCycler = new Ow({
-						focusables: this._focusables,
-						focusTracker: this.focusTracker,
-						keystrokeHandler: this.keystrokes,
-						actions: { focusPrevious: 'shift + tab', focusNext: 'tab' },
-					});
-					const o = ['ck', 'ck-link-form', 'ck-responsive-form'];
-					if (e.manualDecorators.length) {
-						o.push('ck-link-form_layout-vertical', 'ck-vertical-form');
-					}
-					this.setTemplate({
-						tag: 'form',
-						attributes: { class: o, tabindex: '-1' },
-						children: this.children,
-					});
-					xk(this);
-				}
-				getDecoratorSwitchesState() {
-					return Array.from(this._manualDecoratorSwitches).reduce((t, e) => {
-						t[e.name] = e.isOn;
-						return t;
-					}, {});
-				}
-				render() {
-					super.render();
-					Ek({ view: this });
-					const t = [
-						this.urlInputView,
-						...this._manualDecoratorSwitches,
-						this.saveButtonView,
-						this.cancelButtonView,
-					];
-					t.forEach(t => {
-						this._focusables.add(t);
-						this.focusTracker.add(t.element);
-					});
-					this.keystrokes.listenTo(this.element);
-				}
-				focus() {
-					this._focusCycler.focusFirst();
-				}
-				_createUrlInput() {
-					const t = this.locale.t;
-					const e = new kv(this.locale, wv);
-					e.label = t('Link URL');
-					return e;
-				}
-				_createButton(t, e, n, o) {
-					const i = new yw(this.locale);
-					i.set({ label: t, icon: e, tooltip: true });
-					i.extendTemplate({ attributes: { class: n } });
-					if (o) {
-						i.delegate('execute').to(this, o);
-					}
-					return i;
-				}
-				_createManualDecoratorSwitches(t) {
-					const e = this.createCollection();
-					for (const n of t.manualDecorators) {
-						const o = new Tw(this.locale);
-						o.set({ name: n.id, label: n.label, withText: true });
-						o.bind('isOn').toMany([n, t], 'value', (t, e) =>
-							e === undefined && t === undefined ? n.defaultValue : t,
-						);
-						o.on('execute', () => {
-							n.set('value', !o.isOn);
-						});
-						e.add(o);
-					}
-					return e;
-				}
-				_createFormChildren(t) {
-					const e = this.createCollection();
-					e.add(this.urlInputView);
-					if (t.length) {
-						const t = new Ok();
-						t.setTemplate({
-							tag: 'ul',
-							children: this._manualDecoratorSwitches.map(t => ({
-								tag: 'li',
-								children: [t],
-								attributes: { class: ['ck', 'ck-list__item'] },
-							})),
-							attributes: { class: ['ck', 'ck-reset', 'ck-list'] },
-						});
-						e.add(t);
-					}
-					e.add(this.saveButtonView);
-					e.add(this.cancelButtonView);
-					return e;
-				}
-			}
-			var VP = n(50);
-			var LP = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			LP.insert = 'head';
-			LP.singleton = true;
-			var HP = Bk()(VP['a'], LP);
-			var KP = VP['a'].locals || {};
-			var jP =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m11.077 15 .991-1.416a.75.75 0 1 1 1.229.86l-1.148 1.64a.748.748 0 0 1-.217.206 5.251 5.251 0 0 1-8.503-5.955.741.741 0 0 1 .12-.274l1.147-1.639a.75.75 0 1 1 1.228.86L4.933 10.7l.006.003a3.75 3.75 0 0 0 6.132 4.294l.006.004zm5.494-5.335a.748.748 0 0 1-.12.274l-1.147 1.639a.75.75 0 1 1-1.228-.86l.86-1.23a3.75 3.75 0 0 0-6.144-4.301l-.86 1.229a.75.75 0 0 1-1.229-.86l1.148-1.64a.748.748 0 0 1 .217-.206 5.251 5.251 0 0 1 8.503 5.955zm-4.563-2.532a.75.75 0 0 1 .184 1.045l-3.155 4.505a.75.75 0 1 1-1.229-.86l3.155-4.506a.75.75 0 0 1 1.045-.184zm4.919 10.562-1.414 1.414a.75.75 0 1 1-1.06-1.06l1.414-1.415-1.415-1.414a.75.75 0 0 1 1.061-1.06l1.414 1.414 1.414-1.415a.75.75 0 0 1 1.061 1.061l-1.414 1.414 1.414 1.415a.75.75 0 0 1-1.06 1.06l-1.415-1.414z"/></svg>';
-			class qP extends Ok {
-				constructor(t) {
-					super(t);
-					const e = t.t;
-					this.focusTracker = new _f();
-					this.keystrokes = new vf();
-					this.previewButtonView = this._createPreviewButton();
-					this.unlinkButtonView = this._createButton(e('Unlink'), jP, 'unlink');
-					this.editButtonView = this._createButton(e('Edit link'), Ak.pencil, 'edit');
-					this.set('href');
-					this._focusables = new Sk();
-					this._focusCycler = new Ow({
-						focusables: this._focusables,
-						focusTracker: this.focusTracker,
-						keystrokeHandler: this.keystrokes,
-						actions: { focusPrevious: 'shift + tab', focusNext: 'tab' },
-					});
-					this.setTemplate({
-						tag: 'div',
-						attributes: { class: ['ck', 'ck-link-actions', 'ck-responsive-form'], tabindex: '-1' },
-						children: [this.previewButtonView, this.editButtonView, this.unlinkButtonView],
-					});
-				}
-				render() {
-					super.render();
-					const t = [this.previewButtonView, this.editButtonView, this.unlinkButtonView];
-					t.forEach(t => {
-						this._focusables.add(t);
-						this.focusTracker.add(t.element);
-					});
-					this.keystrokes.listenTo(this.element);
-				}
-				focus() {
-					this._focusCycler.focusFirst();
-				}
-				_createButton(t, e, n) {
-					const o = new yw(this.locale);
-					o.set({ label: t, icon: e, tooltip: true });
-					o.delegate('execute').to(this, n);
-					return o;
-				}
-				_createPreviewButton() {
-					const t = new yw(this.locale);
-					const e = this.bindTemplate;
-					const n = this.t;
-					t.set({ withText: true, tooltip: n('Open link in new tab') });
-					t.extendTemplate({
-						attributes: {
-							class: ['ck', 'ck-link-actions__preview'],
-							href: e.to('href', t => t && uP(t)),
-							target: '_blank',
-							rel: 'noopener noreferrer',
-						},
-					});
-					t.bind('label').to(this, 'href', t => t || n('This link has no URL'));
-					t.bind('isEnabled').to(this, 'href', t => !!t);
-					t.template.tag = 'a';
-					t.template.eventListeners = {};
-					return t;
-				}
-			}
-			var WP =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m11.077 15 .991-1.416a.75.75 0 1 1 1.229.86l-1.148 1.64a.748.748 0 0 1-.217.206 5.251 5.251 0 0 1-8.503-5.955.741.741 0 0 1 .12-.274l1.147-1.639a.75.75 0 1 1 1.228.86L4.933 10.7l.006.003a3.75 3.75 0 0 0 6.132 4.294l.006.004zm5.494-5.335a.748.748 0 0 1-.12.274l-1.147 1.639a.75.75 0 1 1-1.228-.86l.86-1.23a3.75 3.75 0 0 0-6.144-4.301l-.86 1.229a.75.75 0 0 1-1.229-.86l1.148-1.64a.748.748 0 0 1 .217-.206 5.251 5.251 0 0 1 8.503 5.955zm-4.563-2.532a.75.75 0 0 1 .184 1.045l-3.155 4.505a.75.75 0 1 1-1.229-.86l3.155-4.506a.75.75 0 0 1 1.045-.184z"/></svg>';
-			const $P = 'link-ui';
-			class GP extends Kn {
-				static get requires() {
-					return [qv];
-				}
-				static get pluginName() {
-					return 'LinkUI';
-				}
-				init() {
-					const t = this.editor;
-					t.editing.view.addObserver(NC);
-					this.actionsView = this._createActionsView();
-					this.formView = this._createFormView();
-					this._balloon = t.plugins.get(qv);
-					this._createToolbarLinkButton();
-					this._enableUserBalloonInteractions();
-					t.conversion
-						.for('editingDowncast')
-						.markerToHighlight({ model: $P, view: { classes: ['ck-fake-link-selection'] } });
-					t.conversion.for('editingDowncast').markerToElement({
-						model: $P,
-						view: {
-							name: 'span',
-							classes: ['ck-fake-link-selection', 'ck-fake-link-selection_collapsed'],
-						},
-					});
-				}
-				destroy() {
-					super.destroy();
-					this.formView.destroy();
-				}
-				_createActionsView() {
-					const t = this.editor;
-					const e = new qP(t.locale);
-					const n = t.commands.get('link');
-					const o = t.commands.get('unlink');
-					e.bind('href').to(n, 'value');
-					e.editButtonView.bind('isEnabled').to(n);
-					e.unlinkButtonView.bind('isEnabled').to(o);
-					this.listenTo(e, 'edit', () => {
-						this._addFormView();
-					});
-					this.listenTo(e, 'unlink', () => {
-						t.execute('unlink');
-						this._hideUI();
-					});
-					e.keystrokes.set('Esc', (t, e) => {
-						this._hideUI();
-						e();
-					});
-					e.keystrokes.set(cP, (t, e) => {
-						this._addFormView();
-						e();
-					});
-					return e;
-				}
-				_createFormView() {
-					const t = this.editor;
-					const e = t.commands.get('link');
-					const n = t.config.get('link.defaultProtocol');
-					const o = new NP(t.locale, e);
-					o.urlInputView.fieldView.bind('value').to(e, 'value');
-					o.urlInputView.bind('isReadOnly').to(e, 'isEnabled', t => !t);
-					o.saveButtonView.bind('isEnabled').to(e);
-					this.listenTo(o, 'submit', () => {
-						const { value: e } = o.urlInputView.fieldView.element;
-						const i = bP(e, n);
-						t.execute('link', i, o.getDecoratorSwitchesState());
-						this._closeFormView();
-					});
-					this.listenTo(o, 'cancel', () => {
-						this._closeFormView();
-					});
-					o.keystrokes.set('Esc', (t, e) => {
-						this._closeFormView();
-						e();
-					});
-					return o;
-				}
-				_createToolbarLinkButton() {
-					const t = this.editor;
-					const e = t.commands.get('link');
-					const n = t.t;
-					t.keystrokes.set(cP, (t, n) => {
-						n();
-						if (e.isEnabled) {
-							this._showUI(true);
-						}
-					});
-					t.ui.componentFactory.add('link', t => {
-						const o = new yw(t);
-						o.isEnabled = true;
-						o.label = n('Link');
-						o.icon = WP;
-						o.keystroke = cP;
-						o.tooltip = true;
-						o.isToggleable = true;
-						o.bind('isEnabled').to(e, 'isEnabled');
-						o.bind('isOn').to(e, 'value', t => !!t);
-						this.listenTo(o, 'execute', () => this._showUI(true));
-						return o;
-					});
-				}
-				_enableUserBalloonInteractions() {
-					const t = this.editor.editing.view.document;
-					this.listenTo(t, 'click', () => {
-						const t = this._getSelectedLinkElement();
-						if (t) {
-							this._showUI();
-						}
-					});
-					this.editor.keystrokes.set(
-						'Tab',
-						(t, e) => {
-							if (this._areActionsVisible && !this.actionsView.focusTracker.isFocused) {
-								this.actionsView.focus();
-								e();
-							}
-						},
-						{ priority: 'high' },
-					);
-					this.editor.keystrokes.set('Esc', (t, e) => {
-						if (this._isUIVisible) {
-							this._hideUI();
-							e();
-						}
-					});
-					yk({
-						emitter: this.formView,
-						activator: () => this._isUIInPanel,
-						contextElements: [this._balloon.view.element],
-						callback: () => this._hideUI(),
-					});
-				}
-				_addActionsView() {
-					if (this._areActionsInPanel) {
-						return;
-					}
-					this._balloon.add({ view: this.actionsView, position: this._getBalloonPositionData() });
-				}
-				_addFormView() {
-					if (this._isFormInPanel) {
-						return;
-					}
-					const t = this.editor;
-					const e = t.commands.get('link');
-					this.formView.disableCssTransitions();
-					this._balloon.add({ view: this.formView, position: this._getBalloonPositionData() });
-					if (this._balloon.visibleView === this.formView) {
-						this.formView.urlInputView.fieldView.select();
-					}
-					this.formView.enableCssTransitions();
-					this.formView.urlInputView.fieldView.element.value = e.value || '';
-				}
-				_closeFormView() {
-					const t = this.editor.commands.get('link');
-					t.restoreManualDecoratorStates();
-					if (t.value !== undefined) {
-						this._removeFormView();
-					} else {
-						this._hideUI();
-					}
-				}
-				_removeFormView() {
-					if (this._isFormInPanel) {
-						this.formView.saveButtonView.focus();
-						this._balloon.remove(this.formView);
-						this.editor.editing.view.focus();
-						this._hideFakeVisualSelection();
-					}
-				}
-				_showUI(t = false) {
-					if (!this._getSelectedLinkElement()) {
-						this._showFakeVisualSelection();
-						this._addActionsView();
-						if (t) {
-							this._balloon.showStack('main');
-						}
-						this._addFormView();
-					} else {
-						if (this._areActionsVisible) {
-							this._addFormView();
-						} else {
-							this._addActionsView();
-						}
-						if (t) {
-							this._balloon.showStack('main');
-						}
-					}
-					this._startUpdatingUI();
-				}
-				_hideUI() {
-					if (!this._isUIInPanel) {
-						return;
-					}
-					const t = this.editor;
-					this.stopListening(t.ui, 'update');
-					this.stopListening(this._balloon, 'change:visibleView');
-					t.editing.view.focus();
-					this._removeFormView();
-					this._balloon.remove(this.actionsView);
-					this._hideFakeVisualSelection();
-				}
-				_startUpdatingUI() {
-					const t = this.editor;
-					const e = t.editing.view.document;
-					let n = this._getSelectedLinkElement();
-					let o = r();
-					const i = () => {
-						const t = this._getSelectedLinkElement();
-						const e = r();
-						if ((n && !t) || (!n && e !== o)) {
-							this._hideUI();
-						} else if (this._isUIVisible) {
-							this._balloon.updatePosition(this._getBalloonPositionData());
-						}
-						n = t;
-						o = e;
-					};
-					function r() {
-						return e.selection.focus
-							.getAncestors()
-							.reverse()
-							.find(t => t.is('element'));
-					}
-					this.listenTo(t.ui, 'update', i);
-					this.listenTo(this._balloon, 'change:visibleView', i);
-				}
-				get _isFormInPanel() {
-					return this._balloon.hasView(this.formView);
-				}
-				get _areActionsInPanel() {
-					return this._balloon.hasView(this.actionsView);
-				}
-				get _areActionsVisible() {
-					return this._balloon.visibleView === this.actionsView;
-				}
-				get _isUIInPanel() {
-					return this._isFormInPanel || this._areActionsInPanel;
-				}
-				get _isUIVisible() {
-					const t = this._balloon.visibleView;
-					return t == this.formView || this._areActionsVisible;
-				}
-				_getBalloonPositionData() {
-					const t = this.editor.editing.view;
-					const e = this.editor.model;
-					const n = t.document;
-					let o = null;
-					if (e.markers.has($P)) {
-						const e = Array.from(this.editor.editing.mapper.markerNameToElements($P));
-						const n = t.createRange(t.createPositionBefore(e[0]), t.createPositionAfter(e[e.length - 1]));
-						o = t.domConverter.viewRangeToDom(n);
-					} else {
-						o = () => {
-							const e = this._getSelectedLinkElement();
-							return e
-								? t.domConverter.mapViewToDom(e)
-								: t.domConverter.viewRangeToDom(n.selection.getFirstRange());
-						};
-					}
-					return { target: o };
-				}
-				_getSelectedLinkElement() {
-					const t = this.editor.editing.view;
-					const e = t.document.selection;
-					const n = e.getSelectedElement();
-					if (e.isCollapsed || (n && Iy(n))) {
-						return UP(e.getFirstPosition());
-					} else {
-						const n = e.getFirstRange().getTrimmed();
-						const o = UP(n.start);
-						const i = UP(n.end);
-						if (!o || o != i) {
-							return null;
-						}
-						if (t.createRangeIn(o).getTrimmed().isEqual(n)) {
-							return o;
-						} else {
-							return null;
-						}
-					}
-				}
-				_showFakeVisualSelection() {
-					const t = this.editor.model;
-					t.change(e => {
-						const n = t.document.selection.getFirstRange();
-						if (t.markers.has($P)) {
-							e.updateMarker($P, { range: n });
-						} else {
-							if (n.start.isAtEnd) {
-								const o = n.start.getLastMatchingPosition(({ item: e }) => !t.schema.isContent(e), {
-									boundaries: n,
-								});
-								e.addMarker($P, {
-									usingOperation: false,
-									affectsData: false,
-									range: e.createRange(o, n.end),
-								});
-							} else {
-								e.addMarker($P, { usingOperation: false, affectsData: false, range: n });
-							}
-						}
-					});
-				}
-				_hideFakeVisualSelection() {
-					const t = this.editor.model;
-					if (t.markers.has($P)) {
-						t.change(t => {
-							t.removeMarker($P);
-						});
-					}
-				}
-			}
-			function UP(t) {
-				return t.getAncestors().find(t => lP(t));
-			}
-			const JP = 4;
-			const YP = new RegExp(
-				'(^|\\s)' +
-					'(' +
-					'(' +
-					'(?:(?:(?:https?|ftp):)?\\/\\/)' +
-					'(?:\\S+(?::\\S*)?@)?' +
-					'(?:' +
-					'(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])' +
-					'(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}' +
-					'(?:\\.(?:[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))' +
-					'|' +
-					'(' +
-					'((?!www\\.)|(www\\.))' +
-					'(?![-_])(?:[-_a-z0-9\\u00a1-\\uffff]{1,63}\\.)+' +
-					'(?:[a-z\\u00a1-\\uffff]{2,63})' +
-					')' +
-					')' +
-					'(?::\\d{2,5})?' +
-					'(?:[/?#]\\S*)?' +
-					')' +
-					'|' +
-					'(' +
-					'(www.|(\\S+@))' +
-					'((?![-_])(?:[-_a-z0-9\\u00a1-\\uffff]{1,63}\\.))+' +
-					'(?:[a-z\\u00a1-\\uffff]{2,63})' +
-					')' +
-					')$',
-				'i',
-			);
-			const QP = 2;
-			class XP extends Kn {
-				static get pluginName() {
-					return 'AutoLink';
-				}
-				init() {
-					const t = this.editor;
-					const e = t.model.document.selection;
-					e.on('change:range', () => {
-						this.isEnabled = !e.anchor.parent.is('element', 'codeBlock');
-					});
-					this._enableTypingHandling();
-				}
-				afterInit() {
-					this._enableEnterHandling();
-					this._enableShiftEnterHandling();
-				}
-				_enableTypingHandling() {
-					const t = this.editor;
-					const e = new kE(t.model, t => {
-						if (!ZP(t)) {
-							return;
-						}
-						const e = tI(t.substr(0, t.length - 1));
-						if (e) {
-							return { url: e };
-						}
-					});
-					const n = t.plugins.get('Input');
-					e.on('matched:data', (e, o) => {
-						const { batch: i, range: r, url: s } = o;
-						if (!n.isInput(i)) {
-							return;
-						}
-						const a = r.end.getShiftedBy(-1);
-						const c = a.getShiftedBy(-s.length);
-						const l = t.model.createRange(c, a);
-						this._applyAutoLink(s, l);
-					});
-					e.bind('isEnabled').to(this);
-				}
-				_enableEnterHandling() {
-					const t = this.editor;
-					const e = t.model;
-					const n = t.commands.get('enter');
-					if (!n) {
-						return;
-					}
-					n.on('execute', () => {
-						const t = e.document.selection.getFirstPosition();
-						if (!t.parent.previousSibling) {
-							return;
-						}
-						const n = e.createRangeIn(t.parent.previousSibling);
-						this._checkAndApplyAutoLinkOnRange(n);
-					});
-				}
-				_enableShiftEnterHandling() {
-					const t = this.editor;
-					const e = t.model;
-					const n = t.commands.get('shiftEnter');
-					if (!n) {
-						return;
-					}
-					n.on('execute', () => {
-						const t = e.document.selection.getFirstPosition();
-						const n = e.createRange(e.createPositionAt(t.parent, 0), t.getShiftedBy(-1));
-						this._checkAndApplyAutoLinkOnRange(n);
-					});
-				}
-				_checkAndApplyAutoLinkOnRange(t) {
-					const e = this.editor.model;
-					const { text: n, range: o } = bE(t, e);
-					const i = tI(n);
-					if (i) {
-						const t = e.createRange(o.end.getShiftedBy(-i.length), o.end);
-						this._applyAutoLink(i, t);
-					}
-				}
-				_applyAutoLink(t, e) {
-					const n = this.editor.model;
-					if (!this.isEnabled || !eI(e, n)) {
-						return;
-					}
-					n.enqueueChange(n => {
-						const o = this.editor.config.get('link.defaultProtocol');
-						const i = bP(t, o);
-						n.setAttribute('linkHref', i, e);
-					});
-				}
-			}
-			function ZP(t) {
-				return t.length > JP && t[t.length - 1] === ' ' && t[t.length - 2] !== ' ';
-			}
-			function tI(t) {
-				const e = YP.exec(t);
-				return e ? e[QP] : null;
-			}
-			function eI(t, e) {
-				return e.schema.checkAttributeInSelection(e.createSelection(t), 'linkHref');
-			}
-			class nI extends Kn {
-				static get requires() {
-					return [TP, GP, XP];
-				}
-				static get pluginName() {
-					return 'Link';
-				}
-			}
-			class oI extends qn {
+			class DM extends Wn {
 				constructor(t, e) {
 					super(t);
 					this.type = e;
@@ -32969,7 +33418,7 @@
 				execute(t = {}) {
 					const e = this.editor.model;
 					const n = e.document;
-					const o = Array.from(n.selection.getSelectedBlocks()).filter(t => rI(t, e.schema));
+					const o = Array.from(n.selection.getSelectedBlocks()).filter(t => IM(t, e.schema));
 					const i = t.forceValue !== undefined ? !t.forceValue : this.value;
 					e.change(t => {
 						if (i) {
@@ -32998,8 +33447,8 @@
 								}
 							}
 							t = t === 0 ? 1 : t;
-							iI(o, true, t);
-							iI(o, false, t);
+							TM(o, true, t);
+							TM(o, false, t);
 						}
 						for (const e of o.reverse()) {
 							if (i && e.name == 'listItem') {
@@ -33015,7 +33464,7 @@
 					});
 				}
 				_getValue() {
-					const t = wf(this.editor.model.document.selection.getSelectedBlocks());
+					const t = kg(this.editor.model.document.selection.getSelectedBlocks());
 					return !!t && t.is('element', 'listItem') && t.getAttribute('listType') == this.type;
 				}
 				_checkEnabled() {
@@ -33024,14 +33473,14 @@
 					}
 					const t = this.editor.model.document.selection;
 					const e = this.editor.model.schema;
-					const n = wf(t.getSelectedBlocks());
+					const n = kg(t.getSelectedBlocks());
 					if (!n) {
 						return false;
 					}
-					return rI(n, e);
+					return IM(n, e);
 				}
 			}
-			function iI(t, e, n) {
+			function TM(t, e, n) {
 				const o = e ? t[0] : t[t.length - 1];
 				if (o.is('element', 'listItem')) {
 					let i = o[e ? 'previousSibling' : 'nextSibling'];
@@ -33047,10 +33496,10 @@
 					}
 				}
 			}
-			function rI(t, e) {
+			function IM(t, e) {
 				return e.checkChild(t.parent, 'listItem') && !e.isObject(t);
 			}
-			class sI extends qn {
+			class SM extends Wn {
 				constructor(t, e) {
 					super(t);
 					this._indentBy = e == 'forward' ? 1 : -1;
@@ -33088,7 +33537,7 @@
 					});
 				}
 				_checkEnabled() {
-					const t = wf(this.editor.model.document.selection.getSelectedBlocks());
+					const t = kg(this.editor.model.document.selection.getSelectedBlocks());
 					if (!t || !t.is('element', 'listItem')) {
 						return false;
 					}
@@ -33107,27 +33556,27 @@
 					return true;
 				}
 			}
-			function aI(t) {
+			function MM(t) {
 				const e = t.createContainerElement('li');
-				e.getFillerOffset = pI;
+				e.getFillerOffset = FM;
 				return e;
 			}
-			function cI(t, e) {
+			function NM(t, e) {
 				const n = e.mapper;
 				const o = e.writer;
 				const i = t.getAttribute('listType') == 'numbered' ? 'ol' : 'ul';
-				const r = aI(o);
+				const r = MM(o);
 				const s = o.createContainerElement(i, null);
 				o.insert(o.createPositionAt(s, 0), r);
 				n.bindElements(t, r);
 				return r;
 			}
-			function lI(t, e, n, o) {
+			function BM(t, e, n, o) {
 				const i = e.parent;
 				const r = n.mapper;
 				const s = n.writer;
 				let a = r.toViewPosition(o.createPositionBefore(t));
-				const c = hI(t.previousSibling, {
+				const c = LM(t.previousSibling, {
 					sameIndent: true,
 					smallerIndent: true,
 					listIndent: t.getAttribute('listIndent'),
@@ -33140,7 +33589,7 @@
 					if (l && l.name == 'listItem') {
 						a = r.toViewPosition(o.createPositionAt(l, 'end'));
 						const t = r.findMappedViewAncestor(a);
-						const e = gI(t);
+						const e = RM(t);
 						if (e) {
 							a = s.createPositionBefore(e);
 						} else {
@@ -33150,7 +33599,7 @@
 						a = r.toViewPosition(o.createPositionBefore(t));
 					}
 				}
-				a = uI(a);
+				a = PM(a);
 				s.insert(a, i);
 				if (l && l.name == 'listItem') {
 					const t = r.toViewElement(l);
@@ -33161,7 +33610,7 @@
 							const n = s.breakContainer(s.createPositionBefore(t.item));
 							const i = t.item.parent;
 							const r = s.createPositionAt(e, 'end');
-							dI(s, r.nodeBefore, r.nodeAfter);
+							zM(s, r.nodeBefore, r.nodeAfter);
 							s.move(s.createRangeOn(i), r);
 							o.position = n;
 						}
@@ -33184,10 +33633,10 @@
 						}
 					}
 				}
-				dI(s, i, i.nextSibling);
-				dI(s, i.previousSibling, i);
+				zM(s, i, i.nextSibling);
+				zM(s, i.previousSibling, i);
 			}
-			function dI(t, e, n) {
+			function zM(t, e, n) {
 				if (!e || !n || (e.name != 'ul' && e.name != 'ol')) {
 					return null;
 				}
@@ -33196,10 +33645,10 @@
 				}
 				return t.mergeContainers(t.createPositionAfter(e));
 			}
-			function uI(t) {
+			function PM(t) {
 				return t.getLastMatchingPosition(t => t.item.is('uiElement'));
 			}
-			function hI(t, e) {
+			function LM(t, e) {
 				const n = !!e.sameIndent;
 				const o = !!e.smallerIndent;
 				const i = e.listIndent;
@@ -33217,10 +33666,10 @@
 				}
 				return null;
 			}
-			function fI(t, e, n, o) {
+			function OM(t, e, n, o) {
 				t.ui.componentFactory.add(e, i => {
 					const r = t.commands.get(e);
-					const s = new yw(i);
+					const s = new xw(i);
 					s.set({ label: n, icon: o, tooltip: true, isToggleable: true });
 					s.bind('isOn', 'isEnabled').to(r, 'value', 'isEnabled');
 					s.on('execute', () => {
@@ -33230,7 +33679,7 @@
 					return s;
 				});
 			}
-			function gI(t) {
+			function RM(t) {
 				for (const e of t.getChildren()) {
 					if (e.name == 'ul' || e.name == 'ol') {
 						return e;
@@ -33238,12 +33687,12 @@
 				}
 				return null;
 			}
-			function mI(t, e) {
+			function jM(t, e) {
 				const n = [];
 				const o = t.parent;
 				const i = { ignoreElementEnd: true, startPosition: t, shallow: true, direction: e };
 				const r = o.getAttribute('listIndent');
-				const s = [...new Kf(i)].filter(t => t.item.is('element')).map(t => t.item);
+				const s = [...new Vg(i)].filter(t => t.item.is('element')).map(t => t.item);
 				for (const t of s) {
 					if (!t.is('element', 'listItem')) {
 						break;
@@ -33268,14 +33717,14 @@
 				}
 				return n;
 			}
-			function pI() {
+			function FM() {
 				const t = !this.isEmpty && (this.getChild(0).name == 'ul' || this.getChild(0).name == 'ol');
 				if (this.isEmpty || t) {
 					return 0;
 				}
-				return _l.call(this);
+				return Cl.call(this);
 			}
-			function bI(t) {
+			function VM(t) {
 				return (e, n, o) => {
 					const i = o.consumable;
 					if (
@@ -33289,11 +33738,11 @@
 					i.consume(n.item, 'attribute:listType');
 					i.consume(n.item, 'attribute:listIndent');
 					const r = n.item;
-					const s = cI(r, o);
-					lI(r, s, o, t);
+					const s = NM(r, o);
+					BM(r, s, o, t);
 				};
 			}
-			function kI(t) {
+			function HM(t) {
 				return (e, n, o) => {
 					const i = o.mapper.toViewPosition(n.position);
 					const r = i.getLastMatchingPosition(t => !t.item.is('element', 'li'));
@@ -33306,17 +33755,17 @@
 					const d = a.createRangeOn(c);
 					const u = a.remove(d);
 					if (l && l.nextSibling) {
-						dI(a, l, l.nextSibling);
+						zM(a, l, l.nextSibling);
 					}
 					const h = o.mapper.toModelElement(s);
-					RI(h.getAttribute('listIndent') + 1, n.position, d.start, s, o, t);
+					oN(h.getAttribute('listIndent') + 1, n.position, d.start, s, o, t);
 					for (const t of a.createRangeIn(u).getItems()) {
 						o.mapper.unbindViewElement(t);
 					}
 					e.stop();
 				};
 			}
-			function wI(t, e, n) {
+			function UM(t, e, n) {
 				if (!n.consumable.consume(e.item, 'attribute:listType')) {
 					return;
 				}
@@ -33328,17 +33777,17 @@
 				const s = e.attributeNewValue == 'numbered' ? 'ol' : 'ul';
 				i.rename(s, r);
 			}
-			function _I(t, e, n) {
+			function WM(t, e, n) {
 				const o = n.mapper.toViewElement(e.item);
 				const i = o.parent;
 				const r = n.writer;
-				dI(r, i, i.nextSibling);
-				dI(r, i.previousSibling, i);
+				zM(r, i, i.nextSibling);
+				zM(r, i.previousSibling, i);
 				for (const t of e.item.getChildren()) {
 					n.consumable.consume(t, 'insert');
 				}
 			}
-			function vI(t) {
+			function GM(t) {
 				return (e, n, o) => {
 					if (!o.consumable.consume(n.item, 'attribute:listIndent')) {
 						return;
@@ -33352,16 +33801,16 @@
 					const c = r.createRangeOn(s);
 					r.remove(c);
 					if (a && a.nextSibling) {
-						dI(r, a, a.nextSibling);
+						zM(r, a, a.nextSibling);
 					}
-					RI(n.attributeOldValue + 1, n.range.start, c.start, i, o, t);
-					lI(n.item, i, o, t);
+					oN(n.attributeOldValue + 1, n.range.start, c.start, i, o, t);
+					BM(n.item, i, o, t);
 					for (const t of n.item.getChildren()) {
 						o.consumable.consume(t, 'insert');
 					}
 				};
 			}
-			function CI(t, e, n) {
+			function KM(t, e, n) {
 				if (e.item.name != 'listItem') {
 					let t = n.mapper.toViewPosition(e.range.start);
 					const o = n.writer;
@@ -33385,50 +33834,50 @@
 							const r = o.insert(t, i[e]);
 							t = r.end;
 							if (e > 0) {
-								const e = dI(o, n, n.nextSibling);
+								const e = zM(o, n, n.nextSibling);
 								if (e && e.parent == n) {
 									t.offset--;
 								}
 							}
 						}
-						dI(o, t.nodeBefore, t.nodeAfter);
+						zM(o, t.nodeBefore, t.nodeAfter);
 					}
 				}
 			}
-			function AI(t, e, n) {
+			function qM(t, e, n) {
 				const o = n.mapper.toViewPosition(e.position);
 				const i = o.nodeBefore;
 				const r = o.nodeAfter;
-				dI(n.writer, i, r);
+				zM(n.writer, i, r);
 			}
-			function yI(t, e, n) {
+			function YM(t, e, n) {
 				if (n.consumable.consume(e.viewItem, { name: true })) {
 					const t = n.writer;
 					const o = t.createElement('listItem');
-					const i = OI(e.viewItem);
+					const i = rN(e.viewItem);
 					t.setAttribute('listIndent', i, o);
 					const r = e.viewItem.parent && e.viewItem.parent.name == 'ol' ? 'numbered' : 'bulleted';
 					t.setAttribute('listType', r, o);
 					if (!n.safeInsert(o, e.modelCursor)) {
 						return;
 					}
-					const s = PI(o, e.viewItem.getChildren(), n);
+					const s = eN(o, e.viewItem.getChildren(), n);
 					e.modelRange = t.createRange(e.modelCursor, s);
 					n.updateConversionResult(o, e);
 				}
 			}
-			function xI(t, e, n) {
+			function $M(t, e, n) {
 				if (n.consumable.test(e.viewItem, { name: true })) {
 					const t = Array.from(e.viewItem.getChildren());
 					for (const e of t) {
-						const t = !(e.is('element', 'li') || zI(e));
+						const t = !(e.is('element', 'li') || iN(e));
 						if (t) {
 							e._remove();
 						}
 					}
 				}
 			}
-			function EI(t, e, n) {
+			function QM(t, e, n) {
 				if (n.consumable.test(e.viewItem, { name: true })) {
 					if (e.viewItem.childCount === 0) {
 						return;
@@ -33437,24 +33886,24 @@
 					let n = false;
 					let o = true;
 					for (const e of t) {
-						if (n && !zI(e)) {
+						if (n && !iN(e)) {
 							e._remove();
 						}
 						if (e.is('$text')) {
 							if (o) {
 								e._data = e.data.trimStart();
 							}
-							if (!e.nextSibling || zI(e.nextSibling)) {
+							if (!e.nextSibling || iN(e.nextSibling)) {
 								e._data = e.data.trimEnd();
 							}
-						} else if (zI(e)) {
+						} else if (iN(e)) {
 							n = true;
 						}
 						o = false;
 					}
 				}
 			}
-			function SI(t) {
+			function JM(t) {
 				return (e, n) => {
 					if (n.isPhantom) {
 						return;
@@ -33462,7 +33911,7 @@
 					const o = n.modelPosition.nodeBefore;
 					if (o && o.is('element', 'listItem')) {
 						const e = n.mapper.toViewElement(o);
-						const i = e.getAncestors().find(zI);
+						const i = e.getAncestors().find(iN);
 						const r = t.createPositionAt(e, 0).getWalker();
 						for (const t of r) {
 							if (t.type == 'elementStart' && t.item.is('element', 'li')) {
@@ -33476,7 +33925,7 @@
 					}
 				};
 			}
-			function DI(t) {
+			function ZM(t) {
 				return (e, n) => {
 					const o = n.viewPosition;
 					const i = o.parent;
@@ -33499,7 +33948,7 @@
 						const s = r.toModelElement(i);
 						let a = 1;
 						let c = o.nodeBefore;
-						while (c && zI(c)) {
+						while (c && iN(c)) {
 							a += r.getModelLength(c);
 							c = c.previousSibling;
 						}
@@ -33508,7 +33957,7 @@
 					}
 				};
 			}
-			function TI(t, e) {
+			function XM(t, e) {
 				const n = t.document.differ.getChanges();
 				const o = new Map();
 				let i = false;
@@ -33621,7 +34070,7 @@
 					}
 				}
 			}
-			function BI(t, [e, n]) {
+			function tN(t, [e, n]) {
 				let o = e.is('documentFragment') ? e.getChild(0) : e;
 				let i;
 				if (!n) {
@@ -33648,7 +34097,7 @@
 					}
 				}
 			}
-			function PI(t, e, n) {
+			function eN(t, e, n) {
 				const { writer: o, schema: i } = n;
 				let r = o.createPositionAfter(t);
 				for (const s of e) {
@@ -33662,7 +34111,7 @@
 							if (e.modelCursor.parent.is('element', 'listItem')) {
 								t = e.modelCursor.parent;
 							} else {
-								t = II(e.modelCursor);
+								t = nN(e.modelCursor);
 							}
 							r = o.createPositionAfter(t);
 						}
@@ -33670,16 +34119,16 @@
 				}
 				return r;
 			}
-			function II(t) {
-				const e = new Kf({ startPosition: t });
+			function nN(t) {
+				const e = new Vg({ startPosition: t });
 				let n;
 				do {
 					n = e.next();
 				} while (!n.value.item.is('element', 'listItem'));
 				return n.value.item;
 			}
-			function RI(t, e, n, o, i, r) {
-				const s = hI(e.nodeBefore, { sameIndent: true, smallerIndent: true, listIndent: t, foo: 'b' });
+			function oN(t, e, n, o, i, r) {
+				const s = LM(e.nodeBefore, { sameIndent: true, smallerIndent: true, listIndent: t, foo: 'b' });
 				const a = i.mapper;
 				const c = i.writer;
 				const l = s ? s.getAttribute('listIndent') : null;
@@ -33693,19 +34142,19 @@
 					const t = r.createPositionAt(s, 'end');
 					d = a.toViewPosition(t);
 				}
-				d = uI(d);
+				d = PM(d);
 				for (const t of [...o.getChildren()]) {
-					if (zI(t)) {
+					if (iN(t)) {
 						d = c.move(c.createRangeOn(t), d).end;
-						dI(c, t, t.nextSibling);
-						dI(c, t.previousSibling, t);
+						zM(c, t, t.nextSibling);
+						zM(c, t.previousSibling, t);
 					}
 				}
 			}
-			function zI(t) {
+			function iN(t) {
 				return t.is('element', 'ol') || t.is('element', 'ul');
 			}
-			function OI(t) {
+			function rN(t) {
 				let e = 0;
 				let n = t.parent;
 				while (n) {
@@ -33721,12 +34170,12 @@
 				}
 				return e;
 			}
-			class FI extends Kn {
+			class sN extends Hn {
 				static get pluginName() {
 					return 'ListEditing';
 				}
 				static get requires() {
-					return [_y, yy];
+					return [Ny, Ly];
 				}
 				init() {
 					const t = this.editor;
@@ -33736,36 +34185,36 @@
 					});
 					const e = t.data;
 					const n = t.editing;
-					t.model.document.registerPostFixer(e => TI(t.model, e));
-					n.mapper.registerViewToModelLength('li', MI);
-					e.mapper.registerViewToModelLength('li', MI);
-					n.mapper.on('modelToViewPosition', SI(n.view));
-					n.mapper.on('viewToModelPosition', DI(t.model));
-					e.mapper.on('modelToViewPosition', SI(n.view));
+					t.model.document.registerPostFixer(e => XM(t.model, e));
+					n.mapper.registerViewToModelLength('li', aN);
+					e.mapper.registerViewToModelLength('li', aN);
+					n.mapper.on('modelToViewPosition', JM(n.view));
+					n.mapper.on('viewToModelPosition', ZM(t.model));
+					e.mapper.on('modelToViewPosition', JM(n.view));
 					t.conversion.for('editingDowncast').add(e => {
-						e.on('insert', CI, { priority: 'high' });
-						e.on('insert:listItem', bI(t.model));
-						e.on('attribute:listType:listItem', wI, { priority: 'high' });
-						e.on('attribute:listType:listItem', _I, { priority: 'low' });
-						e.on('attribute:listIndent:listItem', vI(t.model));
-						e.on('remove:listItem', kI(t.model));
-						e.on('remove', AI, { priority: 'low' });
+						e.on('insert', KM, { priority: 'high' });
+						e.on('insert:listItem', VM(t.model));
+						e.on('attribute:listType:listItem', UM, { priority: 'high' });
+						e.on('attribute:listType:listItem', WM, { priority: 'low' });
+						e.on('attribute:listIndent:listItem', GM(t.model));
+						e.on('remove:listItem', HM(t.model));
+						e.on('remove', qM, { priority: 'low' });
 					});
 					t.conversion.for('dataDowncast').add(e => {
-						e.on('insert', CI, { priority: 'high' });
-						e.on('insert:listItem', bI(t.model));
+						e.on('insert', KM, { priority: 'high' });
+						e.on('insert:listItem', VM(t.model));
 					});
 					t.conversion.for('upcast').add(t => {
-						t.on('element:ul', xI, { priority: 'high' });
-						t.on('element:ol', xI, { priority: 'high' });
-						t.on('element:li', EI, { priority: 'high' });
-						t.on('element:li', yI);
+						t.on('element:ul', $M, { priority: 'high' });
+						t.on('element:ol', $M, { priority: 'high' });
+						t.on('element:li', QM, { priority: 'high' });
+						t.on('element:li', YM);
 					});
-					t.model.on('insertContent', BI, { priority: 'high' });
-					t.commands.add('numberedList', new oI(t, 'numbered'));
-					t.commands.add('bulletedList', new oI(t, 'bulleted'));
-					t.commands.add('indentList', new sI(t, 'forward'));
-					t.commands.add('outdentList', new sI(t, 'backward'));
+					t.model.on('insertContent', tN, { priority: 'high' });
+					t.commands.add('numberedList', new DM(t, 'numbered'));
+					t.commands.add('bulletedList', new DM(t, 'bulleted'));
+					t.commands.add('indentList', new SM(t, 'forward'));
+					t.commands.add('outdentList', new SM(t, 'backward'));
 					const o = n.view.document;
 					this.listenTo(
 						o,
@@ -33832,40 +34281,40 @@
 					}
 				}
 			}
-			function MI(t) {
+			function aN(t) {
 				let e = 1;
 				for (const n of t.getChildren()) {
 					if (n.name == 'ul' || n.name == 'ol') {
 						for (const t of n.getChildren()) {
-							e += MI(t);
+							e += aN(t);
 						}
 					}
 				}
 				return e;
 			}
-			var NI =
+			var cN =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.75c0 .414.336.75.75.75h9.5a.75.75 0 1 0 0-1.5h-9.5a.75.75 0 0 0-.75.75zM3.5 3v5H2V3.7H1v-1h2.5V3zM.343 17.857l2.59-3.257H2.92a.6.6 0 1 0-1.04 0H.302a2 2 0 1 1 3.995 0h-.001c-.048.405-.16.734-.333.988-.175.254-.59.692-1.244 1.312H4.3v1h-4l.043-.043zM7 14.75a.75.75 0 0 1 .75-.75h9.5a.75.75 0 1 1 0 1.5h-9.5a.75.75 0 0 1-.75-.75z"/></svg>';
-			var VI =
+			var lN =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7 5.75c0 .414.336.75.75.75h9.5a.75.75 0 1 0 0-1.5h-9.5a.75.75 0 0 0-.75.75zm-6 0C1 4.784 1.777 4 2.75 4c.966 0 1.75.777 1.75 1.75 0 .966-.777 1.75-1.75 1.75C1.784 7.5 1 6.723 1 5.75zm6 9c0 .414.336.75.75.75h9.5a.75.75 0 1 0 0-1.5h-9.5a.75.75 0 0 0-.75.75zm-6 0c0-.966.777-1.75 1.75-1.75.966 0 1.75.777 1.75 1.75 0 .966-.777 1.75-1.75 1.75-.966 0-1.75-.777-1.75-1.75z"/></svg>';
-			class LI extends Kn {
+			class dN extends Hn {
 				static get pluginName() {
 					return 'ListUI';
 				}
 				init() {
 					const t = this.editor.t;
-					fI(this.editor, 'numberedList', t('Numbered List'), NI);
-					fI(this.editor, 'bulletedList', t('Bulleted List'), VI);
+					OM(this.editor, 'numberedList', t('Numbered List'), cN);
+					OM(this.editor, 'bulletedList', t('Bulleted List'), lN);
 				}
 			}
-			class HI extends Kn {
+			class uN extends Hn {
 				static get requires() {
-					return [FI, LI];
+					return [sN, dN];
 				}
 				static get pluginName() {
 					return 'List';
 				}
 			}
-			class KI extends qn {
+			class hN extends Wn {
 				constructor(t, e) {
 					super(t);
 					this._defaultType = e;
@@ -33881,7 +34330,7 @@
 						.filter(t => t.is('element', 'listItem'))
 						.map(t => {
 							const n = e.change(e => e.createPositionAt(t, 0));
-							return [...mI(n, 'backward'), ...mI(n, 'forward')];
+							return [...jM(n, 'backward'), ...jM(n, 'forward')];
 						})
 						.flat();
 					o = [...new Set(o)];
@@ -33908,10 +34357,10 @@
 					return e.isEnabled || n.isEnabled;
 				}
 			}
-			const jI = 'default';
-			class qI extends Kn {
+			const gN = 'default';
+			class fN extends Hn {
 				static get requires() {
-					return [FI];
+					return [sN];
 				}
 				static get pluginName() {
 					return 'ListStyleEditing';
@@ -33920,20 +34369,20 @@
 					const t = this.editor;
 					const e = t.model;
 					e.schema.extend('listItem', { allowAttributes: ['listStyle'] });
-					t.commands.add('listStyle', new KI(t, jI));
-					this.listenTo(t.commands.get('indentList'), '_executeCleanup', GI(t));
-					this.listenTo(t.commands.get('outdentList'), '_executeCleanup', UI(t));
-					this.listenTo(t.commands.get('bulletedList'), '_executeCleanup', ZI(t));
-					this.listenTo(t.commands.get('numberedList'), '_executeCleanup', ZI(t));
-					e.document.registerPostFixer(JI(t));
-					t.conversion.for('upcast').add(WI());
-					t.conversion.for('downcast').add($I());
+					t.commands.add('listStyle', new hN(t, gN));
+					this.listenTo(t.commands.get('indentList'), '_executeCleanup', bN(t));
+					this.listenTo(t.commands.get('outdentList'), '_executeCleanup', kN(t));
+					this.listenTo(t.commands.get('bulletedList'), '_executeCleanup', vN(t));
+					this.listenTo(t.commands.get('numberedList'), '_executeCleanup', vN(t));
+					e.document.registerPostFixer(wN(t));
+					t.conversion.for('upcast').add(mN());
+					t.conversion.for('downcast').add(pN());
 					this._mergeListStyleAttributeWhileMergingLists();
 				}
 				afterInit() {
 					const t = this.editor;
 					if (t.commands.get('todoList')) {
-						t.model.document.registerPostFixer(XI(t));
+						t.model.document.registerPostFixer(_N(t));
 					}
 				}
 				_mergeListStyleAttributeWhileMergingLists() {
@@ -33956,7 +34405,7 @@
 							if (!r || !r.is('element', 'listItem')) {
 								return;
 							}
-							const s = hI(o.parent, { sameIndent: true, listIndent: r.getAttribute('listIndent') });
+							const s = LM(o.parent, { sameIndent: true, listIndent: r.getAttribute('listIndent') });
 							if (!s) {
 								return;
 							}
@@ -33974,12 +34423,12 @@
 								return;
 							}
 							e.change(t => {
-								const e = hI(n.nextSibling, {
+								const e = LM(n.nextSibling, {
 									sameIndent: true,
 									listIndent: n.getAttribute('listIndent'),
 									direction: 'forward',
 								});
-								const o = [e, ...mI(t.createPositionAt(e, 0), 'forward')];
+								const o = [e, ...jM(t.createPositionAt(e, 0), 'forward')];
 								for (const e of o) {
 									t.setAttribute('listStyle', n.getAttribute('listStyle'), e);
 								}
@@ -33990,7 +34439,7 @@
 					);
 				}
 			}
-			function WI() {
+			function mN() {
 				return t => {
 					t.on(
 						'element:li',
@@ -33999,7 +34448,7 @@
 							if (!o) {
 								return;
 							}
-							const i = o.getStyle('list-style-type') || jI;
+							const i = o.getStyle('list-style-type') || gN;
 							const r = e.modelRange.start.nodeAfter || e.modelRange.end.nodeBefore;
 							n.writer.setAttribute('listStyle', i, r);
 						},
@@ -34007,14 +34456,14 @@
 					);
 				};
 			}
-			function $I() {
+			function pN() {
 				return n => {
 					n.on(
 						'attribute:listStyle:listItem',
 						(n, o, i) => {
 							const r = i.writer;
 							const s = o.item;
-							const a = hI(s.previousSibling, {
+							const a = LM(s.previousSibling, {
 								sameIndent: true,
 								listIndent: s.getAttribute('listIndent'),
 								direction: 'backward',
@@ -34037,23 +34486,23 @@
 					);
 				}
 				function e(t, e, n) {
-					if (e && e !== jI) {
+					if (e && e !== gN) {
 						t.setStyle('list-style-type', e, n);
 					} else {
 						t.removeStyle('list-style-type', n);
 					}
 				}
 			}
-			function GI(t) {
+			function bN(t) {
 				return (e, n) => {
 					let o;
 					const i = n[0];
 					const r = i.getAttribute('listIndent');
 					const s = n.filter(t => t.getAttribute('listIndent') === r);
 					if (i.previousSibling.getAttribute('listIndent') + 1 === r) {
-						o = jI;
+						o = gN;
 					} else {
-						const t = hI(i.previousSibling, { sameIndent: true, direction: 'backward', listIndent: r });
+						const t = LM(i.previousSibling, { sameIndent: true, direction: 'backward', listIndent: r });
 						o = t.getAttribute('listStyle');
 					}
 					t.model.change(t => {
@@ -34063,7 +34512,7 @@
 					});
 				};
 			}
-			function UI(t) {
+			function kN(t) {
 				return (e, n) => {
 					n = n.reverse().filter(t => t.is('element', 'listItem'));
 					if (!n.length) {
@@ -34096,10 +34545,10 @@
 					});
 				};
 			}
-			function JI(t) {
+			function wN(t) {
 				return e => {
 					let n = false;
-					const o = tR(t.model.document.differ.getChanges()).filter(
+					const o = yN(t.model.document.differ.getChanges()).filter(
 						t => t.getAttribute('listType') !== 'todo',
 					);
 					if (!o.length) {
@@ -34120,15 +34569,15 @@
 					}
 					for (const t of o) {
 						if (!t.hasAttribute('listStyle')) {
-							if (YI(i, t)) {
+							if (CN(i, t)) {
 								e.setAttribute('listStyle', i.getAttribute('listStyle'), t);
 							} else {
-								e.setAttribute('listStyle', jI, t);
+								e.setAttribute('listStyle', gN, t);
 							}
 							n = true;
 						} else {
 							const o = t.previousSibling;
-							if (QI(o, t)) {
+							if (AN(o, t)) {
 								e.setAttribute('listStyle', o.getAttribute('listStyle'), t);
 								n = true;
 							}
@@ -34137,7 +34586,7 @@
 					return n;
 				};
 			}
-			function YI(t, e) {
+			function CN(t, e) {
 				if (!t) {
 					return false;
 				}
@@ -34145,7 +34594,7 @@
 				if (!n) {
 					return false;
 				}
-				if (n === jI) {
+				if (n === gN) {
 					return false;
 				}
 				if (t.getAttribute('listType') !== e.getAttribute('listType')) {
@@ -34153,7 +34602,7 @@
 				}
 				return true;
 			}
-			function QI(t, e) {
+			function AN(t, e) {
 				if (!t || !t.is('element', 'listItem')) {
 					return false;
 				}
@@ -34170,9 +34619,9 @@
 				}
 				return true;
 			}
-			function XI(t) {
+			function _N(t) {
 				return e => {
-					const n = tR(t.model.document.differ.getChanges()).filter(
+					const n = yN(t.model.document.differ.getChanges()).filter(
 						t => t.getAttribute('listType') === 'todo' && t.hasAttribute('listStyle'),
 					);
 					if (!n.length) {
@@ -34184,7 +34633,7 @@
 					return true;
 				};
 			}
-			function ZI(t) {
+			function vN(t) {
 				return (e, n) => {
 					n = n.filter(t => t.is('element', 'listItem'));
 					t.model.change(t => {
@@ -34194,17 +34643,17 @@
 					});
 				};
 			}
-			function tR(t) {
+			function yN(t) {
 				const e = [];
 				for (const n of t) {
-					const t = eR(n);
+					const t = xN(n);
 					if (t && t.is('element', 'listItem')) {
 						e.push(t);
 					}
 				}
 				return e;
 			}
-			function eR(t) {
+			function xN(t) {
 				if (t.type === 'attribute') {
 					return t.range.start.nodeAfter;
 				}
@@ -34213,31 +34662,31 @@
 				}
 				return null;
 			}
-			var nR =
+			var EN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="M11 27a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0-9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0-9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>';
-			var oR =
+			var DN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="M11 27a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 1a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0-10a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 1a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0-10a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 1a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>';
-			var iR =
+			var TN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="M14 27v6H8v-6h6zm0-9v6H8v-6h6zm0-9v6H8V9h6z"/></svg>';
-			var rR =
+			var IN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="M10.29 15V8.531H9.286c-.14.393-.4.736-.778 1.03-.378.295-.728.495-1.05.6v1.121a4.257 4.257 0 0 0 1.595-.936V15h1.235zm3.343 0v-1.235h-1.235V15h1.235zM11.3 24v-1.147H8.848c.064-.111.148-.226.252-.343.104-.117.351-.354.74-.712.39-.357.66-.631.81-.821.225-.288.39-.562.494-.824.104-.263.156-.539.156-.829 0-.51-.182-.936-.545-1.279-.363-.342-.863-.514-1.499-.514-.58 0-1.063.148-1.45.444-.387.296-.617.784-.69 1.463l1.23.124c.024-.36.112-.619.264-.774.153-.155.358-.233.616-.233.26 0 .465.074.613.222.148.148.222.36.222.635 0 .25-.085.501-.255.756-.126.185-.468.536-1.024 1.055-.692.641-1.155 1.156-1.389 1.544-.234.389-.375.8-.422 1.233H11.3zm2.333 0v-1.235h-1.235V24h1.235zM9.204 34.11c.615 0 1.129-.2 1.542-.598.413-.398.62-.88.62-1.446 0-.39-.11-.722-.332-.997a1.5 1.5 0 0 0-.886-.532c.619-.337.928-.788.928-1.353 0-.399-.151-.756-.453-1.073-.366-.386-.852-.58-1.459-.58a2.25 2.25 0 0 0-.96.2 1.617 1.617 0 0 0-.668.55c-.16.232-.28.544-.358.933l1.138.194c.032-.282.123-.495.272-.642.15-.146.33-.22.54-.22.215 0 .386.065.515.194s.193.302.193.518c0 .255-.087.46-.263.613-.176.154-.43.227-.765.218l-.136 1.006c.22-.061.409-.092.567-.092.24 0 .444.09.61.272.168.182.251.428.251.739 0 .328-.087.589-.261.782a.833.833 0 0 1-.644.29.841.841 0 0 1-.607-.242c-.167-.16-.27-.394-.307-.698l-1.196.145c.062.542.285.98.668 1.316.384.335.868.503 1.45.503zm4.43-.11v-1.235h-1.236V34h1.235z"/></svg>';
-			var sR =
+			var SN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="M5.714 15.11c.624 0 1.11-.22 1.46-.66.421-.533.632-1.408.632-2.627 0-1.222-.21-2.096-.629-2.624-.351-.445-.839-.668-1.463-.668-.624 0-1.11.22-1.459.66-.422.533-.633 1.406-.633 2.619 0 1.236.192 2.095.576 2.577.384.482.89.723 1.516.723zm0-1.024a.614.614 0 0 1-.398-.14c-.115-.094-.211-.283-.287-.565-.077-.283-.115-.802-.115-1.558s.043-1.294.128-1.613c.064-.246.155-.417.272-.512a.617.617 0 0 1 .4-.143.61.61 0 0 1 .398.143c.116.095.211.284.288.567.076.283.114.802.114 1.558s-.043 1.292-.128 1.608c-.064.246-.155.417-.272.512a.617.617 0 0 1-.4.143zm6.078.914V8.531H10.79c-.14.393-.4.736-.778 1.03-.378.295-.728.495-1.05.6v1.121a4.257 4.257 0 0 0 1.595-.936V15h1.235zm3.344 0v-1.235h-1.235V15h1.235zm-9.422 9.11c.624 0 1.11-.22 1.46-.66.421-.533.632-1.408.632-2.627 0-1.222-.21-2.096-.629-2.624-.351-.445-.839-.668-1.463-.668-.624 0-1.11.22-1.459.66-.422.533-.633 1.406-.633 2.619 0 1.236.192 2.095.576 2.577.384.482.89.723 1.516.723zm0-1.024a.614.614 0 0 1-.398-.14c-.115-.094-.211-.283-.287-.565-.077-.283-.115-.802-.115-1.558s.043-1.294.128-1.613c.064-.246.155-.417.272-.512a.617.617 0 0 1 .4-.143.61.61 0 0 1 .398.143c.116.095.211.284.288.567.076.283.114.802.114 1.558s-.043 1.292-.128 1.608c-.064.246-.155.417-.272.512a.617.617 0 0 1-.4.143zm7.088.914v-1.147H10.35c.065-.111.149-.226.253-.343.104-.117.35-.354.74-.712.39-.357.66-.631.81-.821.225-.288.39-.562.493-.824.104-.263.156-.539.156-.829 0-.51-.181-.936-.544-1.279-.364-.342-.863-.514-1.499-.514-.58 0-1.063.148-1.45.444-.387.296-.617.784-.69 1.463l1.23.124c.024-.36.112-.619.264-.774.152-.155.357-.233.615-.233.261 0 .465.074.613.222.148.148.222.36.222.635 0 .25-.085.501-.255.756-.126.185-.467.536-1.024 1.055-.691.641-1.154 1.156-1.388 1.544-.235.389-.375.8-.422 1.233h4.328zm2.334 0v-1.235h-1.235V24h1.235zM5.714 34.11c.624 0 1.11-.22 1.46-.66.421-.533.632-1.408.632-2.627 0-1.222-.21-2.096-.629-2.624-.351-.445-.839-.668-1.463-.668-.624 0-1.11.22-1.459.66-.422.533-.633 1.406-.633 2.619 0 1.236.192 2.095.576 2.577.384.482.89.723 1.516.723zm0-1.024a.614.614 0 0 1-.398-.14c-.115-.094-.211-.283-.287-.565-.077-.283-.115-.802-.115-1.558s.043-1.294.128-1.613c.064-.246.155-.417.272-.512a.617.617 0 0 1 .4-.143.61.61 0 0 1 .398.143c.116.095.211.284.288.567.076.283.114.802.114 1.558s-.043 1.292-.128 1.608c-.064.246-.155.417-.272.512a.617.617 0 0 1-.4.143zm4.992 1.024c.616 0 1.13-.2 1.543-.598.413-.398.62-.88.62-1.446 0-.39-.111-.722-.332-.997a1.5 1.5 0 0 0-.886-.532c.618-.337.927-.788.927-1.353 0-.399-.15-.756-.452-1.073-.366-.386-.853-.58-1.46-.58a2.25 2.25 0 0 0-.96.2 1.617 1.617 0 0 0-.667.55c-.16.232-.28.544-.359.933l1.139.194c.032-.282.123-.495.272-.642.15-.146.33-.22.54-.22.214 0 .386.065.515.194s.193.302.193.518c0 .255-.088.46-.264.613-.175.154-.43.227-.764.218l-.136 1.006c.22-.061.408-.092.566-.092.24 0 .444.09.611.272.167.182.25.428.25.739 0 .328-.086.589-.26.782a.833.833 0 0 1-.644.29.841.841 0 0 1-.607-.242c-.167-.16-.27-.394-.308-.698l-1.195.145c.062.542.284.98.668 1.316.384.335.867.503 1.45.503zm4.43-.11v-1.235h-1.235V34h1.235z"/></svg>';
-			var aR =
+			var MN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="M11.88 8.7V7.558h-1.234V8.7h1.234zm0 5.3V9.333h-1.234V14h1.234zm2.5 0v-1.235h-1.234V14h1.235zm-4.75 4.7v-1.142H8.395V18.7H9.63zm0 5.3v-4.667H8.395V24H9.63zm2.5-5.3v-1.142h-1.234V18.7h1.235zm0 5.3v-4.667h-1.234V24h1.235zm2.501 0v-1.235h-1.235V24h1.235zM7.38 28.7v-1.142H6.145V28.7H7.38zm0 5.3v-4.667H6.145V34H7.38zm2.5-5.3v-1.142H8.646V28.7H9.88zm0 5.3v-4.667H8.646V34H9.88zm2.5-5.3v-1.142h-1.234V28.7h1.235zm0 5.3v-4.667h-1.234V34h1.235zm2.501 0v-1.235h-1.235V34h1.235z"/></svg>';
-			var cR =
+			var NN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="M11.916 15V8.558h-1.301V15h1.3zm2.465 0v-1.235h-1.235V15h1.235zM9.665 25v-6.442h-1.3V25h1.3zm2.5 0v-6.442h-1.3V25h1.3zm2.466 0v-1.235h-1.235V25h1.235zm-7.216 9v-6.442h-1.3V34h1.3zm2.5 0v-6.442h-1.3V34h1.3zm2.501 0v-6.442h-1.3V34h1.3zm2.465 0v-1.235h-1.235V34h1.235z"/></svg>';
-			var lR =
+			var BN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="M9.62 14.105c.272 0 .528-.05.768-.153s.466-.257.677-.462c.009.024.023.072.044.145.047.161.086.283.119.365h1.221a2.649 2.649 0 0 1-.222-.626c-.04-.195-.059-.498-.059-.908l.013-1.441c0-.536-.055-.905-.165-1.105-.11-.201-.3-.367-.569-.497-.27-.13-.68-.195-1.23-.195-.607 0-1.064.108-1.371.325-.308.217-.525.55-.65 1.002l1.12.202c.076-.217.176-.369.299-.455.123-.086.294-.13.514-.13.325 0 .546.05.663.152.118.101.176.27.176.508v.123c-.222.093-.622.194-1.2.303-.427.082-.755.178-.982.288-.227.11-.403.268-.53.474a1.327 1.327 0 0 0-.188.706c0 .398.138.728.415.988.277.261.656.391 1.136.391zm.368-.87a.675.675 0 0 1-.492-.189.606.606 0 0 1-.193-.448c0-.176.08-.32.241-.435.106-.07.33-.142.673-.215a7.19 7.19 0 0 0 .751-.19v.247c0 .296-.016.496-.048.602a.773.773 0 0 1-.295.409 1.07 1.07 0 0 1-.637.22zm4.645.765v-1.235h-1.235V14h1.235zM10.2 25.105c.542 0 1.003-.215 1.382-.646.38-.43.57-1.044.57-1.84 0-.771-.187-1.362-.559-1.774a1.82 1.82 0 0 0-1.41-.617c-.522 0-.973.216-1.354.65v-2.32H7.594V25h1.147v-.686a1.9 1.9 0 0 0 .67.592c.26.133.523.2.79.2zm-.299-.975c-.354 0-.638-.164-.852-.492-.153-.232-.229-.59-.229-1.073 0-.468.098-.818.295-1.048a.93.93 0 0 1 .738-.345c.302 0 .55.118.743.354.193.236.29.62.29 1.154 0 .5-.096.868-.288 1.1-.192.233-.424.35-.697.35zm4.478.87v-1.235h-1.234V25h1.234zm-4.017 9.105c.6 0 1.08-.142 1.437-.426.357-.284.599-.704.725-1.261l-1.213-.207c-.061.326-.167.555-.316.688a.832.832 0 0 1-.576.2.916.916 0 0 1-.75-.343c-.185-.228-.278-.62-.278-1.173 0-.498.091-.853.274-1.066.183-.212.429-.318.736-.318.232 0 .42.061.565.184.145.123.238.306.28.55l1.216-.22c-.146-.501-.387-.874-.722-1.119-.336-.244-.788-.366-1.356-.366-.695 0-1.245.214-1.653.643-.407.43-.61 1.03-.61 1.8 0 .762.202 1.358.608 1.788.406.431.95.646 1.633.646zM14.633 34v-1.235h-1.235V34h1.235z"/></svg>';
-			var dR =
+			var zN =
 				'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M35 29a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17zm0-9a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h17z" fill-opacity=".163"/><path d="m7.88 15 .532-1.463h2.575L11.549 15h1.415l-2.58-6.442H9.01L6.5 15h1.38zm2.69-2.549H8.811l.87-2.39.887 2.39zM14.88 15v-1.235h-1.234V15h1.234zM9.352 25c.83-.006 1.352-.02 1.569-.044.346-.038.636-.14.872-.305.236-.166.422-.387.558-.664.137-.277.205-.562.205-.855 0-.372-.106-.695-.317-.97-.21-.276-.512-.471-.905-.585a1.51 1.51 0 0 0 .661-.567 1.5 1.5 0 0 0 .244-.83c0-.28-.066-.53-.197-.754a1.654 1.654 0 0 0-.495-.539 1.676 1.676 0 0 0-.672-.266c-.25-.042-.63-.063-1.14-.063H7.158V25h2.193zm.142-3.88H8.46v-1.49h.747c.612 0 .983.007 1.112.022.217.026.38.102.49.226.11.125.165.287.165.486a.68.68 0 0 1-.192.503.86.86 0 0 1-.525.23 11.47 11.47 0 0 1-.944.023h.18zm.17 2.795H8.46v-1.723h1.05c.592 0 .977.03 1.154.092.177.062.313.16.406.295a.84.84 0 0 1 .14.492c0 .228-.06.41-.181.547a.806.806 0 0 1-.473.257c-.126.026-.423.04-.892.04zM14.88 25v-1.235h-1.234V25h1.234zm-5.018 9.11c.691 0 1.262-.17 1.711-.512.45-.341.772-.864.965-1.567l-1.261-.4c-.109.472-.287.818-.536 1.037-.25.22-.547.33-.892.33-.47 0-.85-.173-1.143-.519-.293-.345-.44-.925-.44-1.74 0-.767.15-1.322.447-1.665.297-.343.684-.514 1.162-.514.346 0 .64.096.881.29.242.193.4.457.477.79l1.288-.307c-.147-.516-.367-.911-.66-1.187-.492-.465-1.132-.698-1.92-.698-.902 0-1.63.296-2.184.89-.554.593-.83 1.426-.83 2.498 0 1.014.275 1.813.825 2.397.551.585 1.254.877 2.11.877zM14.88 34v-1.235h-1.234V34h1.234z"/></svg>';
-			var uR = n(51);
-			var hR = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			hR.insert = 'head';
-			hR.singleton = true;
-			var fR = Bk()(uR['a'], hR);
-			var gR = uR['a'].locals || {};
-			class mR extends Kn {
+			var PN = n(52);
+			var LN = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			LN.insert = 'head';
+			LN.singleton = true;
+			var ON = Mk()(PN['a'], LN);
+			var RN = PN['a'].locals || {};
+			class jN extends Hn {
 				static get pluginName() {
 					return 'ListStyleUI';
 				}
@@ -34246,80 +34695,80 @@
 					const e = t.locale.t;
 					t.ui.componentFactory.add(
 						'bulletedList',
-						pR({
+						FN({
 							editor: t,
 							parentCommandName: 'bulletedList',
 							buttonLabel: e('Bulleted List'),
-							buttonIcon: VI,
+							buttonIcon: lN,
 							toolbarAriaLabel: e('Bulleted list styles toolbar'),
 							styleDefinitions: [
-								{ label: e('Toggle the disc list style'), tooltip: e('Disc'), type: 'disc', icon: nR },
+								{ label: e('Toggle the disc list style'), tooltip: e('Disc'), type: 'disc', icon: EN },
 								{
 									label: e('Toggle the circle list style'),
 									tooltip: e('Circle'),
 									type: 'circle',
-									icon: oR,
+									icon: DN,
 								},
 								{
 									label: e('Toggle the square list style'),
 									tooltip: e('Square'),
 									type: 'square',
-									icon: iR,
+									icon: TN,
 								},
 							],
 						}),
 					);
 					t.ui.componentFactory.add(
 						'numberedList',
-						pR({
+						FN({
 							editor: t,
 							parentCommandName: 'numberedList',
 							buttonLabel: e('Numbered List'),
-							buttonIcon: NI,
+							buttonIcon: cN,
 							toolbarAriaLabel: e('Numbered list styles toolbar'),
 							styleDefinitions: [
 								{
 									label: e('Toggle the decimal list style'),
 									tooltip: e('Decimal'),
 									type: 'decimal',
-									icon: rR,
+									icon: IN,
 								},
 								{
 									label: e('Toggle the decimal with leading zero list style'),
 									tooltip: e('Decimal with leading zero'),
 									type: 'decimal-leading-zero',
-									icon: sR,
+									icon: SN,
 								},
 								{
 									label: e('Toggle the lower–roman list style'),
 									tooltip: e('Lower–roman'),
 									type: 'lower-roman',
-									icon: aR,
+									icon: MN,
 								},
 								{
 									label: e('Toggle the upper–roman list style'),
 									tooltip: e('Upper-roman'),
 									type: 'upper-roman',
-									icon: cR,
+									icon: NN,
 								},
 								{
 									label: e('Toggle the lower–latin list style'),
 									tooltip: e('Lower-latin'),
 									type: 'lower-latin',
-									icon: lR,
+									icon: BN,
 								},
 								{
 									label: e('Toggle the upper–latin list style'),
 									tooltip: e('Upper-latin'),
 									type: 'upper-latin',
-									icon: dR,
+									icon: zN,
 								},
 							],
 						}),
 					);
 				}
 			}
-			function pR({
+			function FN({
 				editor: t,
 				parentCommandName: e,
 				buttonLabel: n,
@@ -34330,10 +34779,10 @@
 				const s = t.commands.get(e);
 				const a = t.commands.get('listStyle');
 				return c => {
-					const l = F_(c, Uw);
+					const l = OC(c, $w);
 					const d = l.buttonView;
-					const u = bR({ editor: t, parentCommandName: e, listStyleCommand: a });
-					M_(l, r.map(u));
+					const u = VN({ editor: t, parentCommandName: e, listStyleCommand: a });
+					RC(l, r.map(u));
 					l.bind('isEnabled').to(s);
 					l.toolbarView.ariaLabel = i;
 					l.class = 'ck-list-styles-dropdown';
@@ -34346,11 +34795,11 @@
 					return l;
 				};
 			}
-			function bR({ editor: t, listStyleCommand: e, parentCommandName: n }) {
+			function VN({ editor: t, listStyleCommand: e, parentCommandName: n }) {
 				const o = t.locale;
 				const i = t.commands.get(n);
 				return ({ label: r, type: s, icon: a, tooltip: c }) => {
-					const l = new yw(o);
+					const l = new xw(o);
 					l.set({ label: r, icon: a, tooltip: c });
 					e.on('change:value', () => {
 						l.isOn = e.value === s;
@@ -34373,15 +34822,680 @@
 					return l;
 				};
 			}
-			class kR extends Kn {
+			class HN extends Hn {
 				static get requires() {
-					return [qI, mR];
+					return [fN, jN];
 				}
 				static get pluginName() {
 					return 'ListStyle';
 				}
 			}
-			function wR(t, e) {
+			function UN(t, e) {
+				return t => {
+					t.on('attribute:url:media', n);
+				};
+				function n(n, o, i) {
+					if (!i.consumable.consume(o.item, n.name)) {
+						return;
+					}
+					const r = o.attributeNewValue;
+					const s = i.writer;
+					const a = i.mapper.toViewElement(o.item);
+					const c = [...a.getChildren()].find(t => t.getCustomProperty('media-content'));
+					s.remove(c);
+					const l = t.getMediaViewElement(s, r, e);
+					s.insert(s.createPositionAt(a, 0), l);
+				}
+			}
+			function WN(t, e, n) {
+				e.setCustomProperty('media', true, t);
+				return Gy(t, e, { label: n });
+			}
+			function GN(t) {
+				const e = t.getSelectedElement();
+				if (e && KN(e)) {
+					return e;
+				}
+				return null;
+			}
+			function KN(t) {
+				return !!t.getCustomProperty('media') && Wy(t);
+			}
+			function qN(t, e, n, o) {
+				const i = t.createContainerElement('figure', { class: 'media' });
+				t.insert(t.createPositionAt(i, 0), e.getMediaViewElement(t, n, o));
+				return i;
+			}
+			function YN(t) {
+				const e = t.getSelectedElement();
+				if (e && e.is('element', 'media')) {
+					return e;
+				}
+				return null;
+			}
+			function $N(t, e, n) {
+				t.change(o => {
+					const i = o.createElement('media', { url: e });
+					t.insertContent(i, n);
+					o.setSelection(i, 'on');
+				});
+			}
+			class QN extends Wn {
+				refresh() {
+					const t = this.editor.model;
+					const e = t.document.selection;
+					const n = YN(e);
+					this.value = n ? n.getAttribute('url') : null;
+					this.isEnabled = ZN(e) || JN(e, t);
+				}
+				execute(t) {
+					const e = this.editor.model;
+					const n = e.document.selection;
+					const o = YN(n);
+					if (o) {
+						e.change(e => {
+							e.setAttribute('url', t, o);
+						});
+					} else {
+						$N(e, t, Zy(n, e));
+					}
+				}
+			}
+			function JN(t, e) {
+				const n = Zy(t, e);
+				let o = n.start.parent;
+				if (o.isEmpty && !e.schema.isLimit(o)) {
+					o = o.parent;
+				}
+				return e.schema.checkChild(o, 'media');
+			}
+			function ZN(t) {
+				const e = t.getSelectedElement();
+				return !!e && e.name === 'media';
+			}
+			var XN =
+				'<svg viewBox="0 0 64 42" xmlns="http://www.w3.org/2000/svg"><path d="M47.426 17V3.713L63.102 0v19.389h-.001l.001.272c0 1.595-2.032 3.43-4.538 4.098-2.506.668-4.538-.083-4.538-1.678 0-1.594 2.032-3.43 4.538-4.098.914-.244 2.032-.565 2.888-.603V4.516L49.076 7.447v9.556A1.014 1.014 0 0 0 49 17h-1.574zM29.5 17h-8.343a7.073 7.073 0 1 0-4.657 4.06v3.781H3.3a2.803 2.803 0 0 1-2.8-2.804V8.63a2.803 2.803 0 0 1 2.8-2.805h4.082L8.58 2.768A1.994 1.994 0 0 1 10.435 1.5h8.985c.773 0 1.477.448 1.805 1.149l1.488 3.177H26.7c1.546 0 2.8 1.256 2.8 2.805V17zm-11.637 0H17.5a1 1 0 0 0-1 1v.05A4.244 4.244 0 1 1 17.863 17zm29.684 2c.97 0 .953-.048.953.889v20.743c0 .953.016.905-.953.905H19.453c-.97 0-.953.048-.953-.905V19.89c0-.937-.016-.889.97-.889h28.077zm-4.701 19.338V22.183H24.154v16.155h18.692zM20.6 21.375v1.616h1.616v-1.616H20.6zm0 3.231v1.616h1.616v-1.616H20.6zm0 3.231v1.616h1.616v-1.616H20.6zm0 3.231v1.616h1.616v-1.616H20.6zm0 3.231v1.616h1.616v-1.616H20.6zm0 3.231v1.616h1.616V37.53H20.6zm24.233-16.155v1.616h1.615v-1.616h-1.615zm0 3.231v1.616h1.615v-1.616h-1.615zm0 3.231v1.616h1.615v-1.616h-1.615zm0 3.231v1.616h1.615v-1.616h-1.615zm0 3.231v1.616h1.615v-1.616h-1.615zm0 3.231v1.616h1.615V37.53h-1.615zM29.485 25.283a.4.4 0 0 1 .593-.35l9.05 4.977a.4.4 0 0 1 0 .701l-9.05 4.978a.4.4 0 0 1-.593-.35v-9.956z"/></svg>';
+			const tB = '0 0 64 42';
+			class eB {
+				constructor(t, e) {
+					const n = e.providers;
+					const o = e.extraProviders || [];
+					const i = new Set(e.removeProviders);
+					const r = n.concat(o).filter(t => {
+						const e = t.name;
+						if (!e) {
+							Object(u['b'])('media-embed-no-provider-name', { provider: t });
+							return false;
+						}
+						return !i.has(e);
+					});
+					this.locale = t;
+					this.providerDefinitions = r;
+				}
+				hasMedia(t) {
+					return !!this._getMedia(t);
+				}
+				getMediaViewElement(t, e, n) {
+					return this._getMedia(e).getViewElement(t, n);
+				}
+				_getMedia(t) {
+					if (!t) {
+						return new nB(this.locale);
+					}
+					t = t.trim();
+					for (const e of this.providerDefinitions) {
+						const n = e.html;
+						const o = Ca(e.url);
+						for (const e of o) {
+							const o = this._getUrlMatches(t, e);
+							if (o) {
+								return new nB(this.locale, t, o, n);
+							}
+						}
+					}
+					return null;
+				}
+				_getUrlMatches(t, e) {
+					let n = t.match(e);
+					if (n) {
+						return n;
+					}
+					let o = t.replace(/^https?:\/\//, '');
+					n = o.match(e);
+					if (n) {
+						return n;
+					}
+					o = o.replace(/^www\./, '');
+					n = o.match(e);
+					if (n) {
+						return n;
+					}
+					return null;
+				}
+			}
+			class nB {
+				constructor(t, e, n, o) {
+					this.url = this._getValidUrl(e);
+					this._t = t.t;
+					this._match = n;
+					this._previewRenderer = o;
+				}
+				getViewElement(t, e) {
+					const n = {};
+					let o;
+					if (e.renderForEditingView || (e.renderMediaPreview && this.url && this._previewRenderer)) {
+						if (this.url) {
+							n['data-oembed-url'] = this.url;
+						}
+						if (e.renderForEditingView) {
+							n.class = 'ck-media__wrapper';
+						}
+						const i = this._getPreviewHtml(e);
+						o = t.createRawElement('div', n, function (t) {
+							t.innerHTML = i;
+						});
+					} else {
+						if (this.url) {
+							n.url = this.url;
+						}
+						o = t.createEmptyElement(e.elementName, n);
+					}
+					t.setCustomProperty('media-content', true, o);
+					return o;
+				}
+				_getPreviewHtml(t) {
+					if (this._previewRenderer) {
+						return this._previewRenderer(this._match);
+					} else {
+						if (this.url && t.renderForEditingView) {
+							return this._getPlaceholderHtml();
+						}
+						return '';
+					}
+				}
+				_getPlaceholderHtml() {
+					const t = new Cw();
+					const e = new mw();
+					t.text = this._t('Open media in new tab');
+					e.content = XN;
+					e.viewBox = tB;
+					const n = new Rk({
+						tag: 'div',
+						attributes: { class: 'ck ck-reset_all ck-media__placeholder' },
+						children: [
+							{ tag: 'div', attributes: { class: 'ck-media__placeholder__icon' }, children: [e] },
+							{
+								tag: 'a',
+								attributes: {
+									class: 'ck-media__placeholder__url',
+									target: '_blank',
+									rel: 'noopener noreferrer',
+									href: this.url,
+								},
+								children: [
+									{
+										tag: 'span',
+										attributes: { class: 'ck-media__placeholder__url__text' },
+										children: [this.url],
+									},
+									t,
+								],
+							},
+						],
+					}).render();
+					return n.outerHTML;
+				}
+				_getValidUrl(t) {
+					if (!t) {
+						return null;
+					}
+					if (t.match(/^https?/)) {
+						return t;
+					}
+					return 'https://' + t;
+				}
+			}
+			var oB = n(53);
+			var iB = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			iB.insert = 'head';
+			iB.singleton = true;
+			var rB = Mk()(oB['a'], iB);
+			var sB = oB['a'].locals || {};
+			class aB extends Hn {
+				static get pluginName() {
+					return 'MediaEmbedEditing';
+				}
+				constructor(t) {
+					super(t);
+					t.config.define('mediaEmbed', {
+						elementName: 'oembed',
+						providers: [
+							{
+								name: 'dailymotion',
+								url: /^dailymotion\.com\/video\/(\w+)/,
+								html: t => {
+									const e = t[1];
+									return (
+										'<div style="position: relative; padding-bottom: 100%; height: 0; ">' +
+										`<iframe src="https://www.dailymotion.com/embed/video/${e}" ` +
+										'style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;" ' +
+										'frameborder="0" width="480" height="270" allowfullscreen allow="autoplay">' +
+										'</iframe>' +
+										'</div>'
+									);
+								},
+							},
+							{
+								name: 'spotify',
+								url: [
+									/^open\.spotify\.com\/(artist\/\w+)/,
+									/^open\.spotify\.com\/(album\/\w+)/,
+									/^open\.spotify\.com\/(track\/\w+)/,
+								],
+								html: t => {
+									const e = t[1];
+									return (
+										'<div style="position: relative; padding-bottom: 100%; height: 0; padding-bottom: 126%;">' +
+										`<iframe src="https://open.spotify.com/embed/${e}" ` +
+										'style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;" ' +
+										'frameborder="0" allowtransparency="true" allow="encrypted-media">' +
+										'</iframe>' +
+										'</div>'
+									);
+								},
+							},
+							{
+								name: 'youtube',
+								url: [
+									/^(?:m\.)?youtube\.com\/watch\?v=([\w-]+)/,
+									/^(?:m\.)?youtube\.com\/v\/([\w-]+)/,
+									/^youtube\.com\/embed\/([\w-]+)/,
+									/^youtu\.be\/([\w-]+)/,
+								],
+								html: t => {
+									const e = t[1];
+									return (
+										'<div style="position: relative; padding-bottom: 100%; height: 0; padding-bottom: 56.2493%;">' +
+										`<iframe src="https://www.youtube.com/embed/${e}" ` +
+										'style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;" ' +
+										'frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>' +
+										'</iframe>' +
+										'</div>'
+									);
+								},
+							},
+							{
+								name: 'vimeo',
+								url: [
+									/^vimeo\.com\/(\d+)/,
+									/^vimeo\.com\/[^/]+\/[^/]+\/video\/(\d+)/,
+									/^vimeo\.com\/album\/[^/]+\/video\/(\d+)/,
+									/^vimeo\.com\/channels\/[^/]+\/(\d+)/,
+									/^vimeo\.com\/groups\/[^/]+\/videos\/(\d+)/,
+									/^vimeo\.com\/ondemand\/[^/]+\/(\d+)/,
+									/^player\.vimeo\.com\/video\/(\d+)/,
+								],
+								html: t => {
+									const e = t[1];
+									return (
+										'<div style="position: relative; padding-bottom: 100%; height: 0; padding-bottom: 56.2493%;">' +
+										`<iframe src="https://player.vimeo.com/video/${e}" ` +
+										'style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;" ' +
+										'frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen>' +
+										'</iframe>' +
+										'</div>'
+									);
+								},
+							},
+							{ name: 'instagram', url: /^instagram\.com\/p\/(\w+)/ },
+							{ name: 'twitter', url: /^twitter\.com/ },
+							{
+								name: 'googleMaps',
+								url: [
+									/^google\.com\/maps/,
+									/^goo\.gl\/maps/,
+									/^maps\.google\.com/,
+									/^maps\.app\.goo\.gl/,
+								],
+							},
+							{ name: 'flickr', url: /^flickr\.com/ },
+							{ name: 'facebook', url: /^facebook\.com/ },
+						],
+					});
+					this.registry = new eB(t.locale, t.config.get('mediaEmbed'));
+				}
+				init() {
+					const t = this.editor;
+					const e = t.model.schema;
+					const n = t.t;
+					const o = t.conversion;
+					const i = t.config.get('mediaEmbed.previewsInData');
+					const r = t.config.get('mediaEmbed.elementName');
+					const s = this.registry;
+					t.commands.add('mediaEmbed', new QN(t));
+					e.register('media', {
+						isObject: true,
+						isBlock: true,
+						allowWhere: '$block',
+						allowAttributes: ['url'],
+					});
+					o.for('dataDowncast').elementToElement({
+						model: 'media',
+						view: (t, { writer: e }) => {
+							const n = t.getAttribute('url');
+							return qN(e, s, n, { elementName: r, renderMediaPreview: n && i });
+						},
+					});
+					o.for('dataDowncast').add(UN(s, { elementName: r, renderMediaPreview: i }));
+					o.for('editingDowncast').elementToElement({
+						model: 'media',
+						view: (t, { writer: e }) => {
+							const o = t.getAttribute('url');
+							const i = qN(e, s, o, { elementName: r, renderForEditingView: true });
+							return WN(i, e, n('media widget'));
+						},
+					});
+					o.for('editingDowncast').add(UN(s, { elementName: r, renderForEditingView: true }));
+					o.for('upcast')
+						.elementToElement({
+							view: t =>
+								['oembed', r].includes(t.name) && t.getAttribute('url') ? { name: true } : null,
+							model: (t, { writer: e }) => {
+								const n = t.getAttribute('url');
+								if (s.hasMedia(n)) {
+									return e.createElement('media', { url: n });
+								}
+							},
+						})
+						.elementToElement({
+							view: { name: 'div', attributes: { 'data-oembed-url': true } },
+							model: (t, { writer: e }) => {
+								const n = t.getAttribute('data-oembed-url');
+								if (s.hasMedia(n)) {
+									return e.createElement('media', { url: n });
+								}
+							},
+						});
+				}
+			}
+			const cB = /^(?:http(s)?:\/\/)?[\w-]+\.[\w-.~:/?#[\]@!$&'()*+,;=%]+$/;
+			class lB extends Hn {
+				static get requires() {
+					return [oE, lD];
+				}
+				static get pluginName() {
+					return 'AutoMediaEmbed';
+				}
+				constructor(t) {
+					super(t);
+					this._timeoutId = null;
+					this._positionToInsert = null;
+				}
+				init() {
+					const t = this.editor;
+					const e = t.model.document;
+					this.listenTo(t.plugins.get('ClipboardPipeline'), 'inputTransformation', () => {
+						const t = e.selection.getFirstRange();
+						const n = Jp.fromPosition(t.start);
+						n.stickiness = 'toPrevious';
+						const o = Jp.fromPosition(t.end);
+						o.stickiness = 'toNext';
+						e.once(
+							'change:data',
+							() => {
+								this._embedMediaBetweenPositions(n, o);
+								n.detach();
+								o.detach();
+							},
+							{ priority: 'high' },
+						);
+					});
+					t.commands.get('undo').on(
+						'execute',
+						() => {
+							if (this._timeoutId) {
+								du.window.clearTimeout(this._timeoutId);
+								this._positionToInsert.detach();
+								this._timeoutId = null;
+								this._positionToInsert = null;
+							}
+						},
+						{ priority: 'high' },
+					);
+				}
+				_embedMediaBetweenPositions(t, e) {
+					const n = this.editor;
+					const o = n.plugins.get(aB).registry;
+					const i = new lf(t, e);
+					const r = i.getWalker({ ignoreElementEnd: true });
+					let s = '';
+					for (const t of r) {
+						if (t.item.is('$textProxy')) {
+							s += t.item.data;
+						}
+					}
+					s = s.trim();
+					if (!s.match(cB)) {
+						i.detach();
+						return;
+					}
+					if (!o.hasMedia(s)) {
+						i.detach();
+						return;
+					}
+					const a = n.commands.get('mediaEmbed');
+					if (!a.isEnabled) {
+						i.detach();
+						return;
+					}
+					this._positionToInsert = Jp.fromPosition(t);
+					this._timeoutId = du.window.setTimeout(() => {
+						n.model.change(t => {
+							this._timeoutId = null;
+							t.remove(i);
+							i.detach();
+							let e;
+							if (this._positionToInsert.root.rootName !== '$graveyard') {
+								e = this._positionToInsert;
+							}
+							$N(n.model, s, e);
+							this._positionToInsert.detach();
+							this._positionToInsert = null;
+						});
+					}, 100);
+				}
+			}
+			var dB = n(54);
+			var uB = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			uB.insert = 'head';
+			uB.singleton = true;
+			var hB = Mk()(dB['a'], uB);
+			var gB = dB['a'].locals || {};
+			class fB extends Lk {
+				constructor(t, e) {
+					super(e);
+					const n = e.t;
+					this.focusTracker = new wg();
+					this.keystrokes = new Cg();
+					this.set('mediaURLInputValue', '');
+					this.urlInputView = this._createUrlInput();
+					this.saveButtonView = this._createButton(n('Save'), yk.check, 'ck-button-save');
+					this.saveButtonView.type = 'submit';
+					this.saveButtonView.bind('isEnabled').to(this, 'mediaURLInputValue', t => !!t);
+					this.cancelButtonView = this._createButton(n('Cancel'), yk.cancel, 'ck-button-cancel', 'cancel');
+					this._focusables = new Tk();
+					this._focusCycler = new Lw({
+						focusables: this._focusables,
+						focusTracker: this.focusTracker,
+						keystrokeHandler: this.keystrokes,
+						actions: { focusPrevious: 'shift + tab', focusNext: 'tab' },
+					});
+					this._validators = t;
+					this.setTemplate({
+						tag: 'form',
+						attributes: { class: ['ck', 'ck-media-form', 'ck-responsive-form'], tabindex: '-1' },
+						children: [this.urlInputView, this.saveButtonView, this.cancelButtonView],
+					});
+					Ek(this);
+				}
+				render() {
+					super.render();
+					Dk({ view: this });
+					const t = [this.urlInputView, this.saveButtonView, this.cancelButtonView];
+					t.forEach(t => {
+						this._focusables.add(t);
+						this.focusTracker.add(t.element);
+					});
+					this.keystrokes.listenTo(this.element);
+					const e = t => t.stopPropagation();
+					this.keystrokes.set('arrowright', e);
+					this.keystrokes.set('arrowleft', e);
+					this.keystrokes.set('arrowup', e);
+					this.keystrokes.set('arrowdown', e);
+					this.listenTo(
+						this.urlInputView.element,
+						'selectstart',
+						(t, e) => {
+							e.stopPropagation();
+						},
+						{ priority: 'high' },
+					);
+				}
+				focus() {
+					this._focusCycler.focusFirst();
+				}
+				get url() {
+					return this.urlInputView.fieldView.element.value.trim();
+				}
+				set url(t) {
+					this.urlInputView.fieldView.element.value = t.trim();
+				}
+				isValid() {
+					this.resetFormStatus();
+					for (const t of this._validators) {
+						const e = t(this);
+						if (e) {
+							this.urlInputView.errorText = e;
+							return false;
+						}
+					}
+					return true;
+				}
+				resetFormStatus() {
+					this.urlInputView.errorText = null;
+					this.urlInputView.infoText = this._urlInputViewInfoDefault;
+				}
+				_createUrlInput() {
+					const t = this.locale.t;
+					const e = new wA(this.locale, CA);
+					const n = e.fieldView;
+					this._urlInputViewInfoDefault = t('Paste the media URL in the input.');
+					this._urlInputViewInfoTip = t('Tip: Paste the URL into the content to embed faster.');
+					e.label = t('Media URL');
+					e.infoText = this._urlInputViewInfoDefault;
+					n.on('input', () => {
+						e.infoText = n.element.value ? this._urlInputViewInfoTip : this._urlInputViewInfoDefault;
+						this.mediaURLInputValue = n.element.value.trim();
+					});
+					return e;
+				}
+				_createButton(t, e, n, o) {
+					const i = new xw(this.locale);
+					i.set({ label: t, icon: e, tooltip: true });
+					i.extendTemplate({ attributes: { class: n } });
+					if (o) {
+						i.delegate('execute').to(this, o);
+					}
+					return i;
+				}
+			}
+			var mB =
+				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M18.68 3.03c.6 0 .59-.03.59.55v12.84c0 .59.01.56-.59.56H1.29c-.6 0-.59.03-.59-.56V3.58c0-.58-.01-.55.6-.55h17.38zM15.77 15V5H4.2v10h11.57zM2 4v1h1V4H2zm0 2v1h1V6H2zm0 2v1h1V8H2zm0 2v1h1v-1H2zm0 2v1h1v-1H2zm0 2v1h1v-1H2zM17 4v1h1V4h-1zm0 2v1h1V6h-1zm0 2v1h1V8h-1zm0 2v1h1v-1h-1zm0 2v1h1v-1h-1zm0 2v1h1v-1h-1zM7.5 7.177a.4.4 0 0 1 .593-.351l5.133 2.824a.4.4 0 0 1 0 .7l-5.133 2.824a.4.4 0 0 1-.593-.35V7.176v.001z"/></svg>';
+			class pB extends Hn {
+				static get requires() {
+					return [aB];
+				}
+				static get pluginName() {
+					return 'MediaEmbedUI';
+				}
+				init() {
+					const t = this.editor;
+					const e = t.commands.get('mediaEmbed');
+					const n = t.plugins.get(aB).registry;
+					t.ui.componentFactory.add('mediaEmbed', o => {
+						const i = OC(o);
+						const r = new fB(bB(t.t, n), t.locale);
+						this._setUpDropdown(i, r, e, t);
+						this._setUpForm(i, r, e);
+						return i;
+					});
+				}
+				_setUpDropdown(t, e, n) {
+					const o = this.editor;
+					const i = o.t;
+					const r = t.buttonView;
+					t.bind('isEnabled').to(n);
+					t.panelView.children.add(e);
+					r.set({ label: i('Insert media'), icon: mB, tooltip: true });
+					r.on(
+						'open',
+						() => {
+							e.disableCssTransitions();
+							e.url = n.value || '';
+							e.urlInputView.fieldView.select();
+							e.focus();
+							e.enableCssTransitions();
+						},
+						{ priority: 'low' },
+					);
+					t.on('submit', () => {
+						if (e.isValid()) {
+							o.execute('mediaEmbed', e.url);
+							s();
+						}
+					});
+					t.on('change:isOpen', () => e.resetFormStatus());
+					t.on('cancel', () => s());
+					function s() {
+						o.editing.view.focus();
+						t.isOpen = false;
+					}
+				}
+				_setUpForm(t, e, n) {
+					e.delegate('submit', 'cancel').to(t);
+					e.urlInputView.bind('value').to(n, 'value');
+					e.urlInputView.bind('isReadOnly').to(n, 'isEnabled', t => !t);
+				}
+			}
+			function bB(t, e) {
+				return [
+					e => {
+						if (!e.url.length) {
+							return t('The URL must not be empty.');
+						}
+					},
+					n => {
+						if (!e.hasMedia(n.url)) {
+							return t('This media URL is not supported.');
+						}
+					},
+				];
+			}
+			var kB = n(55);
+			var wB = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			wB.insert = 'head';
+			wB.singleton = true;
+			var CB = Mk()(kB['a'], wB);
+			var AB = kB['a'].locals || {};
+			class _B extends Hn {
+				static get requires() {
+					return [aB, pB, lB, Px];
+				}
+				static get pluginName() {
+					return 'MediaEmbed';
+				}
+			}
+			function vB(t, e) {
 				for (const n of t.getChildren()) {
 					if (n.is('element', 'b') && n.getStyle('font-weight') === 'normal') {
 						const o = t.getChildIndex(n);
@@ -34390,37 +35504,37 @@
 					}
 				}
 			}
-			function _R(t, e) {
+			function yB(t, e) {
 				if (!t.childCount) {
 					return;
 				}
-				const n = new LC(t.document);
-				const o = CR(t, n);
+				const n = new V_(t.document);
+				const o = EB(t, n);
 				if (!o.length) {
 					return;
 				}
 				let i = null;
 				let r = 1;
 				o.forEach((t, s) => {
-					const a = PR(o[s - 1], t);
+					const a = PB(o[s - 1], t);
 					const c = a ? null : o[s - 1];
-					const l = RR(c, t);
+					const l = OB(c, t);
 					if (a) {
 						i = null;
 						r = 1;
 					}
 					if (!i || l !== 0) {
-						const o = AR(t, e);
+						const o = DB(t, e);
 						if (!i) {
-							i = SR(o, t.element, n);
+							i = MB(o, t.element, n);
 						} else if (t.indent > r) {
 							const t = i.getChild(i.childCount - 1);
 							const e = t.getChild(t.childCount - 1);
-							i = SR(o, e, n);
+							i = MB(o, e, n);
 							r += 1;
 						} else if (t.indent < r) {
 							const e = r - t.indent;
-							i = zR(i, e);
+							i = RB(i, e);
 							r = parseInt(t.indent);
 						}
 						if (t.indent <= r) {
@@ -34429,11 +35543,11 @@
 							}
 						}
 					}
-					const d = DR(t.element, n);
+					const d = NB(t.element, n);
 					n.appendChild(d, i);
 				});
 			}
-			function vR(t, e) {
+			function xB(t, e) {
 				for (const n of e.createRangeIn(t)) {
 					const t = n.item;
 					if (t.is('element', 'li')) {
@@ -34444,19 +35558,19 @@
 					}
 				}
 			}
-			function CR(t, e) {
+			function EB(t, e) {
 				const n = e.createRangeIn(t);
-				const o = new Ha({ name: /^p|h\d+$/, styles: { 'mso-list': /.*/ } });
+				const o = new Va({ name: /^p|h\d+$/, styles: { 'mso-list': /.*/ } });
 				const i = [];
 				for (const t of n) {
 					if (t.type === 'elementStart' && o.match(t.item)) {
-						const e = TR(t.item);
+						const e = BB(t.item);
 						i.push({ element: t.item, id: e.id, order: e.order, indent: e.indent });
 					}
 				}
 				return i;
 			}
-			function AR(t, e) {
+			function DB(t, e) {
 				const n = new RegExp(`@list l${t.id}:level${t.indent}\\s*({[^}]*)`, 'gi');
 				const o = /mso-level-number-format:([^;]{0,100});/gi;
 				const i = n.exec(e);
@@ -34469,16 +35583,16 @@
 						s = r !== 'bullet' && r !== 'image' ? 'ol' : 'ul';
 					}
 					if (r === 'bullet') {
-						const e = yR(t.element);
+						const e = TB(t.element);
 						if (e) {
 							r = e;
 						}
 					}
 				}
-				return { type: s, style: ER(r) };
+				return { type: s, style: SB(r) };
 			}
-			function yR(t) {
-				const e = xR(t);
+			function TB(t) {
+				const e = IB(t);
 				if (!e) {
 					return null;
 				}
@@ -34492,7 +35606,7 @@
 				}
 				return null;
 			}
-			function xR(t) {
+			function IB(t) {
 				if (t.getChild(0).is('$text')) {
 					return null;
 				}
@@ -34507,7 +35621,7 @@
 					return t.getChild(0);
 				}
 			}
-			function ER(t) {
+			function SB(t) {
 				switch (t) {
 					case 'arabic-leading-zero':
 						return 'decimal-leading-zero';
@@ -34527,7 +35641,7 @@
 						return null;
 				}
 			}
-			function SR(t, e, n) {
+			function MB(t, e, n) {
 				const o = e.parent;
 				const i = n.createElement(t.type);
 				const r = o.getChildIndex(e) + 1;
@@ -34537,11 +35651,11 @@
 				}
 				return i;
 			}
-			function DR(t, e) {
-				BR(t, e);
+			function NB(t, e) {
+				zB(t, e);
 				return e.rename('li', t);
 			}
-			function TR(t) {
+			function BB(t) {
 				const e = {};
 				const n = t.getStyle('mso-list');
 				if (n) {
@@ -34556,8 +35670,8 @@
 				}
 				return e;
 			}
-			function BR(t, e) {
-				const n = new Ha({ name: 'span', styles: { 'mso-list': 'Ignore' } });
+			function zB(t, e) {
+				const n = new Va({ name: 'span', styles: { 'mso-list': 'Ignore' } });
 				const o = e.createRangeIn(t);
 				for (const t of o) {
 					if (t.type === 'elementStart' && n.match(t.item)) {
@@ -34565,7 +35679,7 @@
 					}
 				}
 			}
-			function PR(t, e) {
+			function PB(t, e) {
 				if (!t) {
 					return true;
 				}
@@ -34579,15 +35693,15 @@
 				if (!n) {
 					return true;
 				}
-				return !IR(n);
+				return !LB(n);
 			}
-			function IR(t) {
+			function LB(t) {
 				return t.is('element', 'ol') || t.is('element', 'ul');
 			}
-			function RR(t, e) {
+			function OB(t, e) {
 				return t ? e.indent - t.indent : e.indent - 1;
 			}
-			function zR(t, e) {
+			function RB(t, e) {
 				const n = t.getAncestors({ parentFirst: true });
 				let o = null;
 				let i = 0;
@@ -34602,36 +35716,36 @@
 				}
 				return o;
 			}
-			const OR = /id=("|')docs-internal-guid-[-0-9a-f]+("|')/i;
-			class FR {
+			const jB = /id=("|')docs-internal-guid-[-0-9a-f]+("|')/i;
+			class FB {
 				constructor(t) {
 					this.document = t;
 				}
 				isActive(t) {
-					return OR.test(t);
+					return jB.test(t);
 				}
 				execute(t) {
-					const e = new LC(this.document);
+					const e = new V_(this.document);
 					const { body: n } = t._parsedData;
-					wR(n, e);
-					vR(n, e);
+					vB(n, e);
+					xB(n, e);
 					t.content = n;
 				}
 			}
-			function MR(t, e) {
+			function VB(t, e) {
 				if (!t.childCount) {
 					return;
 				}
-				const n = new LC();
-				const o = VR(t, n);
-				LR(o, t, n);
-				HR(t, n);
-				const i = KR(t, n);
+				const n = new V_();
+				const o = UB(t, n);
+				WB(o, t, n);
+				GB(t, n);
+				const i = KB(t, n);
 				if (i.length) {
-					qR(i, jR(e), n);
+					YB(i, qB(e), n);
 				}
 			}
-			function NR(t) {
+			function HB(t) {
 				return btoa(
 					t
 						.match(/\w{2}/g)
@@ -34639,9 +35753,9 @@
 						.join(''),
 				);
 			}
-			function VR(t, e) {
+			function UB(t, e) {
 				const n = e.createRangeIn(t);
-				const o = new Ha({ name: /v:(.+)/ });
+				const o = new Va({ name: /v:(.+)/ });
 				const i = [];
 				for (const t of n) {
 					const e = t.item;
@@ -34652,9 +35766,9 @@
 				}
 				return i;
 			}
-			function LR(t, e, n) {
+			function WB(t, e, n) {
 				const o = n.createRangeIn(e);
-				const i = new Ha({ name: 'img' });
+				const i = new Va({ name: 'img' });
 				const r = [];
 				for (const e of o) {
 					if (i.match(e.item)) {
@@ -34671,9 +35785,9 @@
 					n.remove(t);
 				}
 			}
-			function HR(t, e) {
+			function GB(t, e) {
 				const n = e.createRangeIn(t);
-				const o = new Ha({ name: /v:(.+)/ });
+				const o = new Va({ name: /v:(.+)/ });
 				const i = [];
 				for (const t of n) {
 					if (o.match(t.item)) {
@@ -34684,9 +35798,9 @@
 					e.remove(t);
 				}
 			}
-			function KR(t, e) {
+			function KB(t, e) {
 				const n = e.createRangeIn(t);
-				const o = new Ha({ name: 'img' });
+				const o = new Va({ name: 'img' });
 				const i = [];
 				for (const t of n) {
 					if (o.match(t.item)) {
@@ -34697,7 +35811,7 @@
 				}
 				return i;
 			}
-			function jR(t) {
+			function qB(t) {
 				if (!t) {
 					return [];
 				}
@@ -34720,32 +35834,32 @@
 				}
 				return i;
 			}
-			function qR(t, e, n) {
+			function YB(t, e, n) {
 				if (t.length === e.length) {
 					for (let o = 0; o < t.length; o++) {
-						const i = `data:${e[o].type};base64,${NR(e[o].hex)}`;
+						const i = `data:${e[o].type};base64,${HB(e[o].hex)}`;
 						n.setAttribute('src', i, t[o]);
 					}
 				}
 			}
-			const WR = /<meta\s*name="?generator"?\s*content="?microsoft\s*word\s*\d+"?\/?>/i;
-			const $R = /xmlns:o="urn:schemas-microsoft-com/i;
-			class GR {
+			const $B = /<meta\s*name="?generator"?\s*content="?microsoft\s*word\s*\d+"?\/?>/i;
+			const QB = /xmlns:o="urn:schemas-microsoft-com/i;
+			class JB {
 				constructor(t) {
 					this.document = t;
 				}
 				isActive(t) {
-					return WR.test(t) || $R.test(t);
+					return $B.test(t) || QB.test(t);
 				}
 				execute(t) {
 					const { body: e, stylesString: n } = t._parsedData;
-					_R(e, n);
-					MR(e, t.dataTransfer.getData('text/rtf'));
+					yB(e, n);
+					VB(e, t.dataTransfer.getData('text/rtf'));
 					t.content = e;
 				}
 			}
-			function UR(t) {
-				return YR(YR(t))
+			function ZB(t) {
+				return tz(tz(t))
 					.replace(/(<span\s+style=['"]mso-spacerun:yes['"]>[^\S\r\n]*?)[\r\n]+([^\S\r\n]*<\/span>)/g, '$1$2')
 					.replace(/<span\s+style=['"]mso-spacerun:yes['"]><\/span>/g, '')
 					.replace(/ <\//g, ' </')
@@ -34753,7 +35867,7 @@
 					.replace(/<o:p>(&nbsp;|\u00A0)<\/o:p>/g, '')
 					.replace(/>([^\S\r\n]*[\r\n]\s*)</g, '><');
 			}
-			function JR(t) {
+			function XB(t) {
 				t.querySelectorAll('span[style*=spacerun]').forEach(t => {
 					const e = t.innerText.length || 0;
 					t.innerHTML = Array(e + 1)
@@ -34761,7 +35875,7 @@
 						.substr(0, e);
 				});
 			}
-			function YR(t) {
+			function tz(t) {
 				return t.replace(/<span(?: class="Apple-converted-space"|)>(\s+)<\/span>/g, (t, e) =>
 					e.length === 1
 						? ' '
@@ -34770,19 +35884,19 @@
 								.substr(0, e.length),
 				);
 			}
-			function QR(t, e) {
+			function ez(t, e) {
 				const n = new DOMParser();
 				t = t.replace(/<!--\[if gte vml 1]>/g, '');
-				const o = UR(tz(t));
+				const o = ZB(iz(t));
 				const i = n.parseFromString(o, 'text/html');
-				JR(i);
+				XB(i);
 				const r = i.body.innerHTML;
-				const s = XR(i, e);
-				const a = ZR(i);
+				const s = nz(i, e);
+				const a = oz(i);
 				return { body: s, bodyString: r, styles: a.styles, stylesString: a.stylesString };
 			}
-			function XR(t, e) {
-				const n = new Ll(e);
+			function nz(t, e) {
+				const n = new Fl(e);
 				const o = new pu(n, { blockFillerMode: 'nbsp' });
 				const i = t.createDocumentFragment();
 				const r = t.body.childNodes;
@@ -34791,7 +35905,7 @@
 				}
 				return o.domToView(i, { skipComments: true });
 			}
-			function ZR(t) {
+			function oz(t) {
 				const e = [];
 				const n = [];
 				const o = Array.from(t.getElementsByTagName('style'));
@@ -34803,7 +35917,7 @@
 				}
 				return { styles: e, stylesString: n.join(' ') };
 			}
-			function tz(t) {
+			function iz(t) {
 				const e = '</body>';
 				const n = '</html>';
 				const o = t.indexOf(e);
@@ -34813,19 +35927,19 @@
 				const i = t.indexOf(n, o + e.length);
 				return t.substring(0, o + e.length) + (i >= 0 ? t.substring(i) : '');
 			}
-			class ez extends Kn {
+			class rz extends Hn {
 				static get pluginName() {
 					return 'PasteFromOffice';
 				}
 				static get requires() {
-					return [gy];
+					return [Ey];
 				}
 				init() {
 					const t = this.editor;
 					const e = t.editing.view.document;
 					const n = [];
-					n.push(new GR(e));
-					n.push(new FR(e));
+					n.push(new JB(e));
+					n.push(new FB(e));
 					t.plugins.get('ClipboardPipeline').on(
 						'inputTransformation',
 						(t, o) => {
@@ -34835,7 +35949,7 @@
 							const i = o.dataTransfer.getData('text/html');
 							const r = n.find(t => t.isActive(i));
 							if (r) {
-								o._parsedData = QR(i, e.stylesProcessor);
+								o._parsedData = ez(i, e.stylesProcessor);
 								r.execute(o);
 								o._isTransformedWithPasteFromOffice = true;
 							}
@@ -34844,37 +35958,37 @@
 					);
 				}
 			}
-			function nz(t, e, n, o, i = 1) {
+			function sz(t, e, n, o, i = 1) {
 				if (e > i) {
 					o.setAttribute(t, e, n);
 				} else {
 					o.removeAttribute(t, n);
 				}
 			}
-			function oz(t, e, n = {}) {
+			function az(t, e, n = {}) {
 				const o = t.createElement('tableCell', n);
 				t.insertElement('paragraph', o);
 				t.insert(o, e);
 				return o;
 			}
-			function iz(t, e) {
+			function cz(t, e) {
 				const n = e.parent.parent;
 				const o = parseInt(n.getAttribute('headingColumns') || 0);
 				const { column: i } = t.getCellLocation(e);
 				return !!o && i < o;
 			}
-			function rz() {
+			function lz() {
 				return t => {
 					t.on('element:figure', (t, e, n) => {
 						if (!n.consumable.test(e.viewItem, { name: true, classes: 'table' })) {
 							return;
 						}
-						const o = lz(e.viewItem);
+						const o = gz(e.viewItem);
 						if (!o || !n.consumable.test(o, { name: true })) {
 							return;
 						}
 						const i = n.convertItem(o, e.modelCursor);
-						const r = wf(i.modelRange.getItems());
+						const r = kg(i.modelRange.getItems());
 						if (!r) {
 							return;
 						}
@@ -34883,14 +35997,14 @@
 					});
 				};
 			}
-			function sz() {
+			function dz() {
 				return t => {
 					t.on('element:table', (t, e, n) => {
 						const o = e.viewItem;
 						if (!n.consumable.test(o, { name: true })) {
 							return;
 						}
-						const { rows: i, headingRows: r, headingColumns: s } = dz(o);
+						const { rows: i, headingRows: r, headingColumns: s } = fz(o);
 						const a = {};
 						if (s) {
 							a.headingColumns = s;
@@ -34908,13 +36022,13 @@
 						if (c.isEmpty) {
 							const t = n.writer.createElement('tableRow');
 							n.writer.insert(t, n.writer.createPositionAt(c, 'end'));
-							oz(n.writer, n.writer.createPositionAt(t, 'end'));
+							az(n.writer, n.writer.createPositionAt(t, 'end'));
 						}
 						n.updateConversionResult(c, e);
 					});
 				};
 			}
-			function az() {
+			function uz() {
 				return t => {
 					t.on(
 						'element:tr',
@@ -34927,7 +36041,7 @@
 					);
 				};
 			}
-			function cz(t) {
+			function hz(t) {
 				return e => {
 					e.on(
 						`element:${t}`,
@@ -34945,14 +36059,14 @@
 					);
 				};
 			}
-			function lz(t) {
+			function gz(t) {
 				for (const e of t.getChildren()) {
 					if (e.is('element', 'table')) {
 						return e;
 					}
 				}
 			}
-			function dz(t) {
+			function fz(t) {
 				const e = { headingRows: 0, headingColumns: 0 };
 				const n = [];
 				const o = [];
@@ -34969,7 +36083,7 @@
 								n.push(r);
 							} else {
 								o.push(r);
-								const t = uz(r, e, i);
+								const t = mz(r, e, i);
 								if (t > e.headingColumns) {
 									e.headingColumns = t;
 								}
@@ -34980,7 +36094,7 @@
 				e.rows = [...n, ...o];
 				return e;
 			}
-			function uz(t) {
+			function mz(t) {
 				let e = 0;
 				let n = 0;
 				const o = Array.from(t.getChildren()).filter(t => t.name === 'th' || t.name === 'td');
@@ -34992,7 +36106,7 @@
 				}
 				return e;
 			}
-			class hz {
+			class pz {
 				constructor(t, e = {}) {
 					this._table = t;
 					this._startRow = e.row !== undefined ? e.row : e.startRow || 0;
@@ -35068,7 +36182,7 @@
 					return this._endColumn !== undefined && this._column > this._endColumn;
 				}
 				_formatOutValue(t, e = this._row, n = this._column) {
-					return { done: false, value: new fz(this, t, e, n) };
+					return { done: false, value: new bz(this, t, e, n) };
 				}
 				_shouldSkipSlot() {
 					const t = this._skipRows.has(this._row);
@@ -35102,7 +36216,7 @@
 					o.set(e, n);
 				}
 			}
-			class fz {
+			class bz {
 				constructor(t, e, n, o) {
 					this.cell = e;
 					this.row = t._row;
@@ -35130,7 +36244,7 @@
 					return t.createPositionAt(this._table.getChild(this.row), this._cellIndex);
 				}
 			}
-			function gz(t = {}) {
+			function kz(t = {}) {
 				return e =>
 					e.on('insert:table', (e, n, o) => {
 						const i = n.item;
@@ -35145,9 +36259,9 @@
 						o.writer.insert(o.writer.createPositionAt(s, 0), a);
 						let c;
 						if (r) {
-							c = vz(s, o.writer);
+							c = xz(s, o.writer);
 						}
-						const l = new hz(i);
+						const l = new pz(i);
 						const d = {
 							headingRows: i.getAttribute('headingRows') || 0,
 							headingColumns: i.getAttribute('headingColumns') || 0,
@@ -35156,16 +36270,16 @@
 						for (const e of l) {
 							const { row: n, cell: r } = e;
 							const s = i.getChild(n);
-							const c = u.get(n) || xz(a, s, n, d, o);
+							const c = u.get(n) || Iz(a, s, n, d, o);
 							u.set(n, c);
 							o.consumable.consume(r, 'insert');
 							const l = o.writer.createPositionAt(c, 'end');
-							yz(e, d, l, o, t);
+							Tz(e, d, l, o, t);
 						}
 						for (const t of i.getChildren()) {
 							const e = t.index;
 							if (t.is('element', 'tableRow') && !u.has(e)) {
-								u.set(e, xz(a, t, e, d, o));
+								u.set(e, Iz(a, t, e, d, o));
 							}
 						}
 						const h = o.mapper.toViewPosition(n.range.start);
@@ -35173,7 +36287,7 @@
 						o.writer.insert(h, r ? c : s);
 					});
 			}
-			function mz() {
+			function wz() {
 				return t =>
 					t.on('insert:tableRow', (t, e, n) => {
 						const o = e.item;
@@ -35182,24 +36296,24 @@
 						}
 						const i = o.parent;
 						const r = n.mapper.toViewElement(i);
-						const s = Iz(r);
+						const s = Lz(r);
 						const a = i.getChildIndex(o);
-						const c = new hz(i, { row: a });
+						const c = new pz(i, { row: a });
 						const l = {
 							headingRows: i.getAttribute('headingRows') || 0,
 							headingColumns: i.getAttribute('headingColumns') || 0,
 						};
 						const d = new Map();
 						for (const t of c) {
-							const e = d.get(a) || xz(s, o, a, l, n);
+							const e = d.get(a) || Iz(s, o, a, l, n);
 							d.set(a, e);
 							n.consumable.consume(t.cell, 'insert');
 							const i = n.writer.createPositionAt(e, 'end');
-							yz(t, l, i, n, { asWidget: true });
+							Tz(t, l, i, n, { asWidget: true });
 						}
 					});
 			}
-			function pz() {
+			function Cz() {
 				return t =>
 					t.on('insert:tableCell', (t, e, n) => {
 						const o = e.item;
@@ -35209,7 +36323,7 @@
 						const i = o.parent;
 						const r = i.parent;
 						const s = r.getChildIndex(i);
-						const a = new hz(r, { row: s });
+						const a = new pz(r, { row: s });
 						const c = {
 							headingRows: r.getAttribute('headingRows') || 0,
 							headingColumns: r.getAttribute('headingColumns') || 0,
@@ -35218,13 +36332,13 @@
 							if (t.cell === o) {
 								const e = n.mapper.toViewElement(i);
 								const r = n.writer.createPositionAt(e, i.getChildIndex(o));
-								yz(t, c, r, n, { asWidget: true });
+								Tz(t, c, r, n, { asWidget: true });
 								return;
 							}
 						}
 					});
 			}
-			function bz() {
+			function Az() {
 				return t =>
 					t.on('attribute:headingColumns:table', (t, e, n) => {
 						const o = e.item;
@@ -35238,12 +36352,12 @@
 						const r = e.attributeOldValue;
 						const s = e.attributeNewValue;
 						const a = (r > s ? r : s) - 1;
-						for (const t of new hz(o, { endColumn: a })) {
-							Az(t, i, n);
+						for (const t of new pz(o, { endColumn: a })) {
+							Dz(t, i, n);
 						}
 					});
 			}
-			function kz() {
+			function _z() {
 				return t =>
 					t.on(
 						'remove:tableRow',
@@ -35268,36 +36382,36 @@
 						{ priority: 'higher' },
 					);
 			}
-			function wz(t, e) {
+			function vz(t, e) {
 				const { writer: n } = e;
 				if (!t.parent.is('element', 'tableCell')) {
 					return;
 				}
-				if (_z(t)) {
+				if (yz(t)) {
 					return n.createContainerElement('span', { class: 'ck-table-bogus-paragraph' });
 				} else {
 					return n.createContainerElement('p');
 				}
 			}
-			function _z(t) {
+			function yz(t) {
 				const e = t.parent;
 				const n = e.childCount === 1;
-				return n && !Rz(t);
+				return n && !Oz(t);
 			}
-			function vz(t, e) {
+			function xz(t, e) {
 				e.setCustomProperty('table', true, t);
-				return Ry(t, e, { hasSelectionHandle: true });
+				return Gy(t, e, { hasSelectionHandle: true });
 			}
-			function Cz(t, e, n) {
+			function Ez(t, e, n) {
 				const o = n.writer;
 				const i = n.mapper.toViewElement(t);
 				const r = o.createEditableElement(e, i.getAttributes());
-				const s = Vy(r, o);
-				Fy(
+				const s = Jy(r, o);
+				Yy(
 					s,
 					o,
-					(t, e, n) => n.addClass(_a(e.classes), t),
-					(t, e, n) => n.removeClass(_a(e.classes), t),
+					(t, e, n) => n.addClass(Ca(e.classes), t),
+					(t, e, n) => n.removeClass(Ca(e.classes), t),
 				);
 				o.insert(o.createPositionAfter(i), s);
 				o.move(o.createRangeIn(i), o.createPositionAt(s, 0));
@@ -35305,24 +36419,24 @@
 				n.mapper.unbindViewElement(i);
 				n.mapper.bindElements(t, s);
 			}
-			function Az(t, e, n) {
+			function Dz(t, e, n) {
 				const { cell: o } = t;
-				const i = Ez(t, e);
+				const i = Sz(t, e);
 				const r = n.mapper.toViewElement(o);
 				if (r && r.name !== i) {
-					Cz(o, i, n);
+					Ez(o, i, n);
 				}
 			}
-			function yz(t, e, n, o, i) {
+			function Tz(t, e, n, o, i) {
 				const r = i && i.asWidget;
-				const s = Ez(t, e);
-				const a = r ? Vy(o.writer.createEditableElement(s), o.writer) : o.writer.createContainerElement(s);
+				const s = Sz(t, e);
+				const a = r ? Jy(o.writer.createEditableElement(s), o.writer) : o.writer.createContainerElement(s);
 				if (r) {
-					Fy(
+					Yy(
 						a,
 						o.writer,
-						(t, e, n) => n.addClass(_a(e.classes), t),
-						(t, e, n) => n.removeClass(_a(e.classes), t),
+						(t, e, n) => n.addClass(Ca(e.classes), t),
+						(t, e, n) => n.removeClass(Ca(e.classes), t),
 					);
 				}
 				const c = t.cell;
@@ -35330,24 +36444,24 @@
 				const d = c.childCount === 1 && l.name === 'paragraph';
 				o.writer.insert(n, a);
 				o.mapper.bindElements(c, a);
-				if (!r && d && !Rz(l)) {
+				if (!r && d && !Oz(l)) {
 					const t = c.getChild(0);
 					o.consumable.consume(t, 'insert');
 					o.mapper.bindElements(t, a);
 				}
 			}
-			function xz(t, e, n, o, i) {
+			function Iz(t, e, n, o, i) {
 				i.consumable.consume(e, 'insert');
 				const r = e.isEmpty ? i.writer.createEmptyElement('tr') : i.writer.createContainerElement('tr');
 				i.mapper.bindElements(e, r);
 				const s = o.headingRows;
-				const a = Dz(Sz(n, o), t, i);
+				const a = Nz(Mz(n, o), t, i);
 				const c = s > 0 && n >= s ? n - s : n;
 				const l = i.writer.createPositionAt(a, c);
 				i.writer.insert(l, r);
 				return r;
 			}
-			function Ez(t, e) {
+			function Sz(t, e) {
 				const { row: n, column: o } = t;
 				const { headingColumns: i, headingRows: r } = e;
 				const s = r && r > n;
@@ -35357,55 +36471,55 @@
 				const a = i && i > o;
 				return a ? 'th' : 'td';
 			}
-			function Sz(t, e) {
+			function Mz(t, e) {
 				return t < e.headingRows ? 'thead' : 'tbody';
 			}
-			function Dz(t, e, n) {
-				const o = Tz(t, e);
-				return o ? o : Bz(t, e, n);
+			function Nz(t, e, n) {
+				const o = Bz(t, e);
+				return o ? o : zz(t, e, n);
 			}
-			function Tz(t, e) {
+			function Bz(t, e) {
 				for (const n of e.getChildren()) {
 					if (n.name == t) {
 						return n;
 					}
 				}
 			}
-			function Bz(t, e, n) {
+			function zz(t, e, n) {
 				const o = n.writer.createContainerElement(t);
 				const i = n.writer.createPositionAt(e, t == 'tbody' ? 'end' : 0);
 				n.writer.insert(i, o);
 				return o;
 			}
 			function Pz(t, e, n) {
-				const o = Tz(t, e);
+				const o = Bz(t, e);
 				if (o && o.childCount === 0) {
 					n.writer.remove(n.writer.createRangeOn(o));
 				}
 			}
-			function Iz(t) {
+			function Lz(t) {
 				for (const e of t.getChildren()) {
 					if (e.name === 'table') {
 						return e;
 					}
 				}
 			}
-			function Rz(t) {
+			function Oz(t) {
 				return !![...t.getAttributeKeys()].length;
 			}
-			class zz extends qn {
+			class Rz extends Wn {
 				refresh() {
 					const t = this.editor.model;
 					const e = t.document.selection;
 					const n = t.schema;
-					this.isEnabled = Oz(e, n);
+					this.isEnabled = jz(e, n);
 				}
 				execute(t = {}) {
 					const e = this.editor.model;
 					const n = e.document.selection;
 					const o = this.editor.plugins.get('TableUtils');
 					const i = this.editor.config.get('table');
-					const r = Ly(n, e);
+					const r = Zy(n, e);
 					const s = i.defaultHeadings.rows;
 					const a = i.defaultHeadings.columns;
 					if (t.headingRows === undefined && s) {
@@ -35421,7 +36535,7 @@
 					});
 				}
 			}
-			function Oz(t, e) {
+			function jz(t, e) {
 				const n = t.getFirstPosition().parent;
 				const o = n === n.root ? n : n.parent;
 				return e.checkChild(o, 'table');
@@ -35436,7 +36550,7 @@
 				}
 				return e;
 			}
-			function Mz(t) {
+			function Vz(t) {
 				const e = [];
 				for (const n of t.getRanges()) {
 					const t = n.start.findAncestor('tableCell');
@@ -35446,25 +36560,25 @@
 				}
 				return e;
 			}
-			function Nz(t) {
+			function Hz(t) {
 				const e = Fz(t);
 				if (e.length) {
 					return e;
 				}
-				return Mz(t);
+				return Vz(t);
 			}
-			function Vz(t) {
+			function Uz(t) {
 				const e = t.map(t => t.parent.index);
-				return jz(e);
+				return qz(e);
 			}
-			function Lz(t) {
+			function Wz(t) {
 				const e = t[0].findAncestor('table');
-				const n = [...new hz(e)];
+				const n = [...new pz(e)];
 				const o = n.filter(e => t.includes(e.cell)).map(t => t.column);
-				return jz(o);
+				return qz(o);
 			}
-			function Hz(t, e) {
-				if (t.length < 2 || !$z(t)) {
+			function Gz(t, e) {
+				if (t.length < 2 || !Qz(t)) {
 					return false;
 				}
 				const n = new Set();
@@ -35484,24 +36598,24 @@
 					}
 					i += a * c;
 				}
-				const r = Wz(n, o);
+				const r = $z(n, o);
 				return r == i;
 			}
 			function Kz(t) {
-				return Array.from(t).sort(qz);
+				return Array.from(t).sort(Yz);
 			}
-			function jz(t) {
+			function qz(t) {
 				const e = t.sort((t, e) => t - e);
 				const n = e[0];
 				const o = e[e.length - 1];
 				return { first: n, last: o };
 			}
-			function qz(t, e) {
+			function Yz(t, e) {
 				const n = t.start;
 				const o = e.start;
 				return n.isBefore(o) ? -1 : 1;
 			}
-			function Wz(t, e) {
+			function $z(t, e) {
 				const n = Array.from(t.values());
 				const o = Array.from(e.values());
 				const i = Math.max(...n);
@@ -35510,30 +36624,30 @@
 				const a = Math.min(...o);
 				return (i - r + 1) * (s - a + 1);
 			}
-			function $z(t) {
+			function Qz(t) {
 				const e = t[0].findAncestor('table');
-				const n = Vz(t);
+				const n = Uz(t);
 				const o = parseInt(e.getAttribute('headingRows') || 0);
-				if (!Gz(n, o)) {
+				if (!Jz(n, o)) {
 					return false;
 				}
 				const i = parseInt(e.getAttribute('headingColumns') || 0);
-				const r = Lz(t);
-				return Gz(r, i);
+				const r = Wz(t);
+				return Jz(r, i);
 			}
-			function Gz({ first: t, last: e }, n) {
+			function Jz({ first: t, last: e }, n) {
 				const o = t < n;
 				const i = e < n;
 				return o === i;
 			}
-			class Uz extends qn {
+			class Zz extends Wn {
 				constructor(t, e = {}) {
 					super(t);
 					this.order = e.order || 'below';
 				}
 				refresh() {
 					const t = this.editor.model.document.selection;
-					const e = !!Nz(t).length;
+					const e = !!Hz(t).length;
 					this.isEnabled = e;
 				}
 				execute() {
@@ -35541,21 +36655,21 @@
 					const e = t.model.document.selection;
 					const n = t.plugins.get('TableUtils');
 					const o = this.order === 'above';
-					const i = Nz(e);
-					const r = Vz(i);
+					const i = Hz(e);
+					const r = Uz(i);
 					const s = o ? r.first : r.last;
 					const a = i[0].findAncestor('table');
 					n.insertRows(a, { at: o ? s : s + 1, copyStructureFromAbove: !o });
 				}
 			}
-			class Jz extends qn {
+			class Xz extends Wn {
 				constructor(t, e = {}) {
 					super(t);
 					this.order = e.order || 'right';
 				}
 				refresh() {
 					const t = this.editor.model.document.selection;
-					const e = !!Nz(t).length;
+					const e = !!Hz(t).length;
 					this.isEnabled = e;
 				}
 				execute() {
@@ -35563,24 +36677,24 @@
 					const e = t.model.document.selection;
 					const n = t.plugins.get('TableUtils');
 					const o = this.order === 'left';
-					const i = Nz(e);
-					const r = Lz(i);
+					const i = Hz(e);
+					const r = Wz(i);
 					const s = o ? r.first : r.last;
 					const a = i[0].findAncestor('table');
 					n.insertColumns(a, { columns: 1, at: o ? s : s + 1 });
 				}
 			}
-			class Yz extends qn {
+			class tP extends Wn {
 				constructor(t, e = {}) {
 					super(t);
 					this.direction = e.direction || 'horizontally';
 				}
 				refresh() {
-					const t = Nz(this.editor.model.document.selection);
+					const t = Hz(this.editor.model.document.selection);
 					this.isEnabled = t.length === 1;
 				}
 				execute() {
-					const t = Nz(this.editor.model.document.selection)[0];
+					const t = Hz(this.editor.model.document.selection)[0];
 					const e = this.direction === 'horizontally';
 					const n = this.editor.plugins.get('TableUtils');
 					if (e) {
@@ -35590,7 +36704,7 @@
 					}
 				}
 			}
-			function Qz(t, e, n) {
+			function eP(t, e, n) {
 				const { startRow: o, startColumn: i, endRow: r, endColumn: s } = e;
 				const a = n.createElement('table');
 				const c = r - o + 1;
@@ -35598,27 +36712,27 @@
 					n.insertElement('tableRow', a, 'end');
 				}
 				const l = [
-					...new hz(t, { startRow: o, endRow: r, startColumn: i, endColumn: s, includeAllSlots: true }),
+					...new pz(t, { startRow: o, endRow: r, startColumn: i, endColumn: s, includeAllSlots: true }),
 				];
 				for (const { row: t, column: e, cell: c, isAnchor: d, cellAnchorRow: u, cellAnchorColumn: h } of l) {
 					const l = t - o;
-					const f = a.getChild(l);
+					const g = a.getChild(l);
 					if (!d) {
 						if (u < o || h < i) {
-							oz(n, n.createPositionAt(f, 'end'));
+							az(n, n.createPositionAt(g, 'end'));
 						}
 					} else {
 						const o = n.cloneElement(c);
-						n.append(o, f);
-						nO(o, t, e, r, s, n);
+						n.append(o, g);
+						sP(o, t, e, r, s, n);
 					}
 				}
-				oO(a, t, o, i, n);
+				aP(a, t, o, i, n);
 				return a;
 			}
-			function Xz(t, e, n = 0) {
+			function nP(t, e, n = 0) {
 				const o = [];
-				const i = new hz(t, { startRow: n, endRow: e - 1 });
+				const i = new pz(t, { startRow: n, endRow: e - 1 });
 				for (const t of i) {
 					const { row: n, cellHeight: i } = t;
 					const r = n + i - 1;
@@ -35628,7 +36742,7 @@
 				}
 				return o;
 			}
-			function Zz(t, e, n) {
+			function oP(t, e, n) {
 				const o = t.parent;
 				const i = o.parent;
 				const r = o.index;
@@ -35645,24 +36759,24 @@
 				}
 				const u = r;
 				const h = u + a;
-				const f = [...new hz(i, { startRow: u, endRow: h, includeAllSlots: true })];
-				let g = null;
+				const g = [...new pz(i, { startRow: u, endRow: h, includeAllSlots: true })];
+				let f = null;
 				let m;
-				for (const e of f) {
+				for (const e of g) {
 					const { row: o, column: i, cell: r } = e;
 					if (r === t && m === undefined) {
 						m = i;
 					}
 					if (m !== undefined && m === i && o === h) {
-						g = oz(n, e.getPositionBefore(), c);
+						f = az(n, e.getPositionBefore(), c);
 					}
 				}
-				nz('rowspan', a, t, n);
-				return g;
+				sz('rowspan', a, t, n);
+				return f;
 			}
-			function tO(t, e) {
+			function iP(t, e) {
 				const n = [];
-				const o = new hz(t);
+				const o = new pz(t);
 				for (const t of o) {
 					const { column: o, cellWidth: i } = t;
 					const r = o + i - 1;
@@ -35672,7 +36786,7 @@
 				}
 				return n;
 			}
-			function eO(t, e, n, o) {
+			function rP(t, e, n, o) {
 				const i = parseInt(t.getAttribute('colspan'));
 				const r = n - e;
 				const s = {};
@@ -35684,40 +36798,40 @@
 				if (c > 1) {
 					s.rowspan = c;
 				}
-				const l = oz(o, o.createPositionAfter(t), s);
-				nz('colspan', r, t, o);
+				const l = az(o, o.createPositionAfter(t), s);
+				sz('colspan', r, t, o);
 				return l;
 			}
-			function nO(t, e, n, o, i, r) {
+			function sP(t, e, n, o, i, r) {
 				const s = parseInt(t.getAttribute('colspan') || 1);
 				const a = parseInt(t.getAttribute('rowspan') || 1);
 				const c = n + s - 1;
 				if (c > i) {
 					const e = i - n + 1;
-					nz('colspan', e, t, r, 1);
+					sz('colspan', e, t, r, 1);
 				}
 				const l = e + a - 1;
 				if (l > o) {
 					const n = o - e + 1;
-					nz('rowspan', n, t, r, 1);
+					sz('rowspan', n, t, r, 1);
 				}
 			}
-			function oO(t, e, n, o, i) {
+			function aP(t, e, n, o, i) {
 				const r = parseInt(e.getAttribute('headingRows') || 0);
 				if (r > 0) {
 					const e = r - n;
-					nz('headingRows', e, t, i, 0);
+					sz('headingRows', e, t, i, 0);
 				}
 				const s = parseInt(e.getAttribute('headingColumns') || 0);
 				if (s > 0) {
 					const e = s - o;
-					nz('headingColumns', e, t, i, 0);
+					sz('headingColumns', e, t, i, 0);
 				}
 			}
-			function iO(t, e) {
+			function cP(t, e) {
 				const n = e.getColumns(t);
 				const o = new Array(n).fill(0);
-				for (const { column: e } of new hz(t)) {
+				for (const { column: e } of new pz(t)) {
 					o[e]++;
 				}
 				const i = o.reduce((t, e, n) => (e ? t : [...t, n]), []);
@@ -35728,7 +36842,7 @@
 				}
 				return false;
 			}
-			function rO(t, e) {
+			function lP(t, e) {
 				const n = [];
 				const o = e.getRows(t);
 				for (let e = 0; e < o; e++) {
@@ -35744,15 +36858,15 @@
 				}
 				return false;
 			}
-			function sO(t, e) {
-				const n = iO(t, e);
+			function dP(t, e) {
+				const n = cP(t, e);
 				if (!n) {
-					rO(t, e);
+					lP(t, e);
 				}
 			}
-			function aO(t, e) {
+			function uP(t, e) {
 				const n = Array.from(
-					new hz(t, { startColumn: e.firstColumn, endColumn: e.lastColumn, row: e.lastRow }),
+					new pz(t, { startColumn: e.firstColumn, endColumn: e.lastColumn, row: e.lastRow }),
 				);
 				const o = n.every(({ cellHeight: t }) => t === 1);
 				if (o) {
@@ -35761,8 +36875,8 @@
 				const i = n[0].cellHeight - 1;
 				return e.lastRow + i;
 			}
-			function cO(t, e) {
-				const n = Array.from(new hz(t, { startRow: e.firstRow, endRow: e.lastRow, column: e.lastColumn }));
+			function hP(t, e) {
+				const n = Array.from(new pz(t, { startRow: e.firstRow, endRow: e.lastRow, column: e.lastColumn }));
 				const o = n.every(({ cellWidth: t }) => t === 1);
 				if (o) {
 					return e.lastColumn;
@@ -35770,7 +36884,7 @@
 				const i = n[0].cellWidth - 1;
 				return e.lastColumn + i;
 			}
-			class lO extends qn {
+			class gP extends Wn {
 				constructor(t, e) {
 					super(t);
 					this.direction = e.direction;
@@ -35784,7 +36898,7 @@
 				execute() {
 					const t = this.editor.model;
 					const e = t.document;
-					const n = Mz(e.selection)[0];
+					const n = Vz(e.selection)[0];
 					const o = this.value;
 					const i = this.direction;
 					t.change(t => {
@@ -35792,7 +36906,7 @@
 						const r = e ? n : o;
 						const s = e ? o : n;
 						const a = s.parent;
-						hO(s, r, t);
+						pP(s, r, t);
 						const c = this.isHorizontal ? 'colspan' : 'rowspan';
 						const l = parseInt(n.getAttribute(c) || 1);
 						const d = parseInt(o.getAttribute(c) || 1);
@@ -35800,18 +36914,18 @@
 						t.setSelection(t.createRangeIn(r));
 						const u = this.editor.plugins.get('TableUtils');
 						const h = a.findAncestor('table');
-						sO(h, u);
+						dP(h, u);
 					});
 				}
 				_getMergeableCell() {
 					const t = this.editor.model;
 					const e = t.document;
-					const n = Mz(e.selection)[0];
+					const n = Vz(e.selection)[0];
 					if (!n) {
 						return;
 					}
 					const o = this.editor.plugins.get('TableUtils');
-					const i = this.isHorizontal ? dO(n, this.direction, o) : uO(n, this.direction, o);
+					const i = this.isHorizontal ? fP(n, this.direction, o) : mP(n, this.direction, o);
 					if (!i) {
 						return;
 					}
@@ -35823,7 +36937,7 @@
 					}
 				}
 			}
-			function dO(t, e, n) {
+			function fP(t, e, n) {
 				const o = t.parent;
 				const i = o.parent;
 				const r = e == 'right' ? t.nextSibling : t.previousSibling;
@@ -35836,15 +36950,15 @@
 				const { column: l } = n.getCellLocation(a);
 				const { column: d } = n.getCellLocation(c);
 				const u = parseInt(a.getAttribute('colspan') || 1);
-				const h = iz(n, a, i);
-				const f = iz(n, c, i);
-				if (s && h != f) {
+				const h = cz(n, a, i);
+				const g = cz(n, c, i);
+				if (s && h != g) {
 					return;
 				}
-				const g = l + u === d;
-				return g ? r : undefined;
+				const f = l + u === d;
+				return f ? r : undefined;
 			}
-			function uO(t, e, n) {
+			function mP(t, e, n) {
 				const o = t.parent;
 				const i = o.parent;
 				const r = i.getChildIndex(o);
@@ -35860,11 +36974,11 @@
 				}
 				const d = parseInt(t.getAttribute('rowspan') || 1);
 				const u = e == 'down' ? r + d : r;
-				const h = [...new hz(i, { endRow: u })];
-				const f = h.find(e => e.cell === t);
-				const g = f.column;
+				const h = [...new pz(i, { endRow: u })];
+				const g = h.find(e => e.cell === t);
+				const f = g.column;
 				const m = h.find(({ row: t, cellHeight: n, column: o }) => {
-					if (o !== g) {
+					if (o !== f) {
 						return false;
 					}
 					if (e == 'down') {
@@ -35875,27 +36989,27 @@
 				});
 				return m && m.cell;
 			}
-			function hO(t, e, n) {
-				if (!fO(t)) {
-					if (fO(e)) {
+			function pP(t, e, n) {
+				if (!bP(t)) {
+					if (bP(e)) {
 						n.remove(n.createRangeIn(e));
 					}
 					n.move(n.createRangeIn(t), n.createPositionAt(e, 'end'));
 				}
 				n.remove(t);
 			}
-			function fO(t) {
+			function bP(t) {
 				return t.childCount == 1 && t.getChild(0).is('element', 'paragraph') && t.getChild(0).isEmpty;
 			}
-			class gO extends qn {
+			class kP extends Wn {
 				refresh() {
-					const t = Nz(this.editor.model.document.selection);
+					const t = Hz(this.editor.model.document.selection);
 					const e = t[0];
 					if (e) {
 						const n = e.findAncestor('table');
 						const o = this.editor.plugins.get('TableUtils').getRows(n);
 						const i = o - 1;
-						const r = Vz(t);
+						const r = Uz(t);
 						const s = r.first === 0 && r.last === i;
 						this.isEnabled = !s;
 					} else {
@@ -35905,20 +37019,20 @@
 				execute() {
 					const t = this.editor.model;
 					const e = this.editor.plugins.get('TableUtils');
-					const n = Nz(t.document.selection);
-					const o = Vz(n);
+					const n = Hz(t.document.selection);
+					const o = Uz(n);
 					const i = n[0];
 					const r = i.findAncestor('table');
 					const s = e.getCellLocation(i).column;
 					t.change(t => {
 						const n = o.last - o.first + 1;
 						e.removeRows(r, { at: o.first, rows: n });
-						const i = mO(r, o.first, s, e.getRows(r));
+						const i = wP(r, o.first, s, e.getRows(r));
 						t.setSelection(t.createPositionAt(i, 0));
 					});
 				}
 			}
-			function mO(t, e, n, o) {
+			function wP(t, e, n, o) {
 				const i = t.getChild(Math.min(e, o - 1));
 				let r = i.getChild(0);
 				let s = 0;
@@ -35931,25 +37045,25 @@
 				}
 				return r;
 			}
-			class pO extends qn {
+			class CP extends Wn {
 				refresh() {
-					const t = Nz(this.editor.model.document.selection);
+					const t = Hz(this.editor.model.document.selection);
 					const e = t[0];
 					if (e) {
 						const n = e.findAncestor('table');
 						const o = this.editor.plugins.get('TableUtils').getColumns(n);
-						const { first: i, last: r } = Lz(t);
+						const { first: i, last: r } = Wz(t);
 						this.isEnabled = r - i < o - 1;
 					} else {
 						this.isEnabled = false;
 					}
 				}
 				execute() {
-					const [t, e] = kO(this.editor.model.document.selection);
+					const [t, e] = _P(this.editor.model.document.selection);
 					const n = t.parent.parent;
-					const o = [...new hz(n)];
+					const o = [...new pz(n)];
 					const i = { first: o.find(e => e.cell === t).column, last: o.find(t => t.cell === e).column };
-					const r = bO(o, t, e, i);
+					const r = AP(o, t, e, i);
 					this.editor.model.change(t => {
 						const e = i.last - i.first + 1;
 						this.editor.plugins.get('TableUtils').removeColumns(n, { at: i.first, columns: e });
@@ -35957,7 +37071,7 @@
 					});
 				}
 			}
-			function bO(t, e, n, o) {
+			function AP(t, e, n, o) {
 				const i = parseInt(n.getAttribute('colspan') || 1);
 				if (i > 1) {
 					return n;
@@ -35971,17 +37085,17 @@
 					}
 				}
 			}
-			function kO(t) {
-				const e = Nz(t);
+			function _P(t) {
+				const e = Hz(t);
 				const n = e[0];
 				const o = e.pop();
 				const i = [n, o];
 				return n.isBefore(o) ? i : i.reverse();
 			}
-			class wO extends qn {
+			class vP extends Wn {
 				refresh() {
 					const t = this.editor.model;
-					const e = Nz(t.document.selection);
+					const e = Hz(t.document.selection);
 					const n = e.length > 0;
 					this.isEnabled = n;
 					this.value = n && e.every(t => this._isInHeading(t, t.parent.parent));
@@ -35991,20 +37105,20 @@
 						return;
 					}
 					const e = this.editor.model;
-					const n = Nz(e.document.selection);
+					const n = Hz(e.document.selection);
 					const o = n[0].findAncestor('table');
-					const { first: i, last: r } = Vz(n);
+					const { first: i, last: r } = Uz(n);
 					const s = this.value ? i : r + 1;
 					const a = o.getAttribute('headingRows') || 0;
 					e.change(t => {
 						if (s) {
 							const e = s > a ? a : 0;
-							const n = Xz(o, s, e);
+							const n = nP(o, s, e);
 							for (const { cell: e } of n) {
-								Zz(e, s, t);
+								oP(e, s, t);
 							}
 						}
-						nz('headingRows', s, o, t, 0);
+						sz('headingRows', s, o, t, 0);
 					});
 				}
 				_isInHeading(t, e) {
@@ -36012,36 +37126,36 @@
 					return !!n && t.parent.index < n;
 				}
 			}
-			class _O extends qn {
+			class yP extends Wn {
 				refresh() {
 					const t = this.editor.model;
-					const e = Nz(t.document.selection);
+					const e = Hz(t.document.selection);
 					const n = this.editor.plugins.get('TableUtils');
 					const o = e.length > 0;
 					this.isEnabled = o;
-					this.value = o && e.every(t => iz(n, t));
+					this.value = o && e.every(t => cz(n, t));
 				}
 				execute(t = {}) {
 					if (t.forceValue === this.value) {
 						return;
 					}
 					const e = this.editor.model;
-					const n = Nz(e.document.selection);
+					const n = Hz(e.document.selection);
 					const o = n[0].findAncestor('table');
-					const { first: i, last: r } = Lz(n);
+					const { first: i, last: r } = Wz(n);
 					const s = this.value ? i : r + 1;
 					e.change(t => {
 						if (s) {
-							const e = tO(o, s);
+							const e = iP(o, s);
 							for (const { cell: n, column: o } of e) {
-								eO(n, o, s, t);
+								rP(n, o, s, t);
 							}
 						}
-						nz('headingColumns', s, o, t, 0);
+						sz('headingColumns', s, o, t, 0);
 					});
 				}
 			}
-			class vO extends Kn {
+			class xP extends Hn {
 				static get pluginName() {
 					return 'TableUtils';
 				}
@@ -36053,7 +37167,7 @@
 					const e = t.parent;
 					const n = e.parent;
 					const o = n.getChildIndex(e);
-					const i = new hz(n, { row: o });
+					const i = new pz(n, { row: o });
 					for (const { cell: e, row: n, column: o } of i) {
 						if (e === t) {
 							return { row: n, column: o };
@@ -36064,12 +37178,12 @@
 					const n = t.createElement('table');
 					const o = parseInt(e.rows) || 2;
 					const i = parseInt(e.columns) || 2;
-					CO(t, n, 0, o, i);
+					EP(t, n, 0, o, i);
 					if (e.headingRows) {
-						nz('headingRows', Math.min(e.headingRows, o), n, t, 0);
+						sz('headingRows', Math.min(e.headingRows, o), n, t, 0);
 					}
 					if (e.headingColumns) {
-						nz('headingColumns', Math.min(e.headingColumns, i), n, t, 0);
+						sz('headingColumns', Math.min(e.headingColumns, i), n, t, 0);
 					}
 					return n;
 				}
@@ -36087,23 +37201,23 @@
 					n.change(e => {
 						const n = t.getAttribute('headingRows') || 0;
 						if (n > o) {
-							nz('headingRows', n + i, t, e, 0);
+							sz('headingRows', n + i, t, e, 0);
 						}
 						if (!r && (o === 0 || o === a)) {
-							CO(e, t, o, i, c);
+							EP(e, t, o, i, c);
 							return;
 						}
 						const l = r ? Math.max(o, s) : o;
-						const d = new hz(t, { endRow: l });
+						const d = new pz(t, { endRow: l });
 						const u = new Array(c).fill(1);
 						for (const { row: t, column: n, cellHeight: a, cellWidth: c, cell: l } of d) {
 							const d = t + a - 1;
 							const h = t < o && o <= d;
-							const f = t <= s && s <= d;
+							const g = t <= s && s <= d;
 							if (h) {
 								e.setAttribute('rowspan', a + i, l);
 								u[n] = -c;
-							} else if (r && f) {
+							} else if (r && g) {
 								u[n] = c;
 							}
 						}
@@ -36114,7 +37228,7 @@
 								const o = u[t];
 								const i = e.createPositionAt(n, 'end');
 								if (o > 0) {
-									oz(e, i, o > 1 ? { colspan: o } : null);
+									az(e, i, o > 1 ? { colspan: o } : null);
 								}
 								t += Math.abs(o) - 1;
 							}
@@ -36136,11 +37250,11 @@
 								if (!n.is('element', 'tableRow')) {
 									continue;
 								}
-								AO(i, e, e.createPositionAt(n, o ? 'end' : 0));
+								DP(i, e, e.createPositionAt(n, o ? 'end' : 0));
 							}
 							return;
 						}
-						const s = new hz(t, { column: o, includeAllSlots: true });
+						const s = new pz(t, { column: o, includeAllSlots: true });
 						for (const t of s) {
 							const {
 								row: n,
@@ -36157,7 +37271,7 @@
 									s.skipRow(e);
 								}
 							} else {
-								AO(i, e, t.getPositionBefore());
+								DP(i, e, t.getPositionBefore());
 							}
 						}
 					});
@@ -36175,20 +37289,20 @@
 						});
 					}
 					n.change(e => {
-						const { cellsToMove: n, cellsToTrim: o } = SO(t, r, s);
+						const { cellsToMove: n, cellsToTrim: o } = MP(t, r, s);
 						if (n.size) {
 							const o = s + 1;
-							DO(t, o, n, e);
+							NP(t, o, n, e);
 						}
 						for (let n = s; n >= r; n--) {
 							e.remove(t.getChild(n));
 						}
 						for (const { rowspan: t, cell: n } of o) {
-							nz('rowspan', t, n, e);
+							sz('rowspan', t, n, e);
 						}
-						EO(t, r, s, e);
-						if (!iO(t, this)) {
-							rO(t, this);
+						SP(t, r, s, e);
+						if (!cP(t, this)) {
+							lP(t, this);
 						}
 					});
 				}
@@ -36198,18 +37312,18 @@
 					const i = e.columns || 1;
 					const r = e.at + i - 1;
 					n.change(e => {
-						xO(t, { first: o, last: r }, e);
+						IP(t, { first: o, last: r }, e);
 						for (let n = r; n >= o; n--) {
-							for (const { cell: o, column: i, cellWidth: r } of [...new hz(t)]) {
+							for (const { cell: o, column: i, cellWidth: r } of [...new pz(t)]) {
 								if (i <= n && r > 1 && i + r > n) {
-									nz('colspan', r - 1, o, e);
+									sz('colspan', r - 1, o, e);
 								} else if (i === n) {
 									e.remove(o);
 								}
 							}
 						}
-						if (!rO(t, this)) {
-							iO(t, this);
+						if (!lP(t, this)) {
+							cP(t, this);
 						}
 					});
 				}
@@ -36221,8 +37335,8 @@
 					const s = parseInt(t.getAttribute('colspan') || 1);
 					n.change(n => {
 						if (s > 1) {
-							const { newCellsSpan: o, updatedSpan: i } = yO(s, e);
-							nz('colspan', i, t, n);
+							const { newCellsSpan: o, updatedSpan: i } = TP(s, e);
+							sz('colspan', i, t, n);
 							const a = {};
 							if (o > 1) {
 								a.colspan = o;
@@ -36231,11 +37345,11 @@
 								a.rowspan = r;
 							}
 							const c = s > e ? e - 1 : s - 1;
-							AO(c, n, n.createPositionAfter(t), a);
+							DP(c, n, n.createPositionAfter(t), a);
 						}
 						if (s < e) {
 							const o = e - s;
-							const a = [...new hz(i)];
+							const a = [...new pz(i)];
 							const { column: c } = a.find(({ cell: e }) => e === t);
 							const l = a.filter(({ cell: e, cellWidth: n, column: o }) => {
 								const i = e !== t && o === c;
@@ -36249,10 +37363,10 @@
 							if (r > 1) {
 								d.rowspan = r;
 							}
-							AO(o, n, n.createPositionAfter(t), d);
+							DP(o, n, n.createPositionAfter(t), d);
 							const u = i.getAttribute('headingColumns') || 0;
 							if (u > c) {
-								nz('headingColumns', u + o, i, n);
+								sz('headingColumns', u + o, i, n);
 							}
 						}
 					});
@@ -36266,9 +37380,9 @@
 					const a = parseInt(t.getAttribute('colspan') || 1);
 					n.change(n => {
 						if (s > 1) {
-							const o = [...new hz(i, { startRow: r, endRow: r + s - 1, includeAllSlots: true })];
-							const { newCellsSpan: c, updatedSpan: l } = yO(s, e);
-							nz('rowspan', l, t, n);
+							const o = [...new pz(i, { startRow: r, endRow: r + s - 1, includeAllSlots: true })];
+							const { newCellsSpan: c, updatedSpan: l } = TP(s, e);
+							sz('rowspan', l, t, n);
 							const { column: d } = o.find(({ cell: e }) => e === t);
 							const u = {};
 							if (c > 1) {
@@ -36283,13 +37397,13 @@
 								const s = e === d;
 								const a = (o + r + l) % c === 0;
 								if (i && s && a) {
-									AO(1, n, t.getPositionBefore(), u);
+									DP(1, n, t.getPositionBefore(), u);
 								}
 							}
 						}
 						if (s < e) {
 							const o = e - s;
-							const c = [...new hz(i, { startRow: 0, endRow: r })];
+							const c = [...new pz(i, { startRow: 0, endRow: r })];
 							for (const { cell: e, cellHeight: i, row: s } of c) {
 								if (e !== t && s + i > r) {
 									const t = i + o;
@@ -36300,10 +37414,10 @@
 							if (a > 1) {
 								l.colspan = a;
 							}
-							CO(n, i, r + 1, o, 1, l);
+							EP(n, i, r + 1, o, 1, l);
 							const d = i.getAttribute('headingRows') || 0;
 							if (d > r) {
-								nz('headingRows', d + o, i, n);
+								sz('headingRows', d + o, i, n);
 							}
 						}
 					});
@@ -36319,19 +37433,19 @@
 					return Array.from(t.getChildren()).reduce((t, e) => (e.is('element', 'tableRow') ? t + 1 : t), 0);
 				}
 			}
-			function CO(t, e, n, o, i, r = {}) {
+			function EP(t, e, n, o, i, r = {}) {
 				for (let s = 0; s < o; s++) {
 					const o = t.createElement('tableRow');
 					t.insert(o, e, n);
-					AO(i, t, t.createPositionAt(o, 'end'), r);
+					DP(i, t, t.createPositionAt(o, 'end'), r);
 				}
 			}
-			function AO(t, e, n, o = {}) {
+			function DP(t, e, n, o = {}) {
 				for (let i = 0; i < t; i++) {
-					oz(e, n, o);
+					az(e, n, o);
 				}
 			}
-			function yO(t, e) {
+			function TP(t, e) {
 				if (t < e) {
 					return { newCellsSpan: 1, updatedSpan: 1 };
 				}
@@ -36339,24 +37453,24 @@
 				const o = t - n * e + n;
 				return { newCellsSpan: n, updatedSpan: o };
 			}
-			function xO(t, e, n) {
+			function IP(t, e, n) {
 				const o = t.getAttribute('headingColumns') || 0;
 				if (o && e.first < o) {
 					const i = Math.min(o - 1, e.last) - e.first + 1;
 					n.setAttribute('headingColumns', o - i, t);
 				}
 			}
-			function EO(t, e, n, o) {
+			function SP(t, e, n, o) {
 				const i = t.getAttribute('headingRows') || 0;
 				if (e < i) {
 					const r = n < i ? i - (n - e + 1) : e;
-					nz('headingRows', r, t, o, 0);
+					sz('headingRows', r, t, o, 0);
 				}
 			}
-			function SO(t, e, n) {
+			function MP(t, e, n) {
 				const o = new Map();
 				const i = [];
-				for (const { row: r, column: s, cellHeight: a, cell: c } of new hz(t, { endRow: n })) {
+				for (const { row: r, column: s, cellHeight: a, cell: c } of new pz(t, { endRow: n })) {
 					const t = r + a - 1;
 					const l = r >= e && r <= n && t > n;
 					if (l) {
@@ -36377,8 +37491,8 @@
 				}
 				return { cellsToMove: o, cellsToTrim: i };
 			}
-			function DO(t, e, n, o) {
-				const i = new hz(t, { includeAllSlots: true, row: e });
+			function NP(t, e, n, o) {
+				const i = new pz(t, { includeAllSlots: true, row: e });
 				const r = [...i];
 				const s = t.getChild(e);
 				let a;
@@ -36387,74 +37501,74 @@
 						const { cell: e, rowspan: i } = n.get(t);
 						const r = a ? o.createPositionAfter(a) : o.createPositionAt(s, 0);
 						o.move(o.createRangeOn(e), r);
-						nz('rowspan', i, e, o);
+						sz('rowspan', i, e, o);
 						a = e;
 					} else if (i) {
 						a = e;
 					}
 				}
 			}
-			class TO extends qn {
+			class BP extends Wn {
 				refresh() {
 					const t = Fz(this.editor.model.document.selection);
-					this.isEnabled = Hz(t, this.editor.plugins.get(vO));
+					this.isEnabled = Gz(t, this.editor.plugins.get(xP));
 				}
 				execute() {
 					const t = this.editor.model;
-					const e = this.editor.plugins.get(vO);
+					const e = this.editor.plugins.get(xP);
 					t.change(n => {
 						const o = Fz(t.document.selection);
 						const i = o.shift();
-						const { mergeWidth: r, mergeHeight: s } = IO(i, o, e);
-						nz('colspan', r, i, n);
-						nz('rowspan', s, i, n);
+						const { mergeWidth: r, mergeHeight: s } = LP(i, o, e);
+						sz('colspan', r, i, n);
+						sz('rowspan', s, i, n);
 						for (const t of o) {
-							BO(t, i, n);
+							zP(t, i, n);
 						}
 						const a = i.findAncestor('table');
-						sO(a, e);
+						dP(a, e);
 						n.setSelection(i, 'in');
 					});
 				}
 			}
-			function BO(t, e, n) {
-				if (!PO(t)) {
-					if (PO(e)) {
+			function zP(t, e, n) {
+				if (!PP(t)) {
+					if (PP(e)) {
 						n.remove(n.createRangeIn(e));
 					}
 					n.move(n.createRangeIn(t), n.createPositionAt(e, 'end'));
 				}
 				n.remove(t);
 			}
-			function PO(t) {
+			function PP(t) {
 				return t.childCount == 1 && t.getChild(0).is('element', 'paragraph') && t.getChild(0).isEmpty;
 			}
-			function IO(t, e, n) {
+			function LP(t, e, n) {
 				let o = 0;
 				let i = 0;
 				for (const t of e) {
 					const { row: e, column: r } = n.getCellLocation(t);
-					o = RO(t, r, o, 'colspan');
-					i = RO(t, e, i, 'rowspan');
+					o = OP(t, r, o, 'colspan');
+					i = OP(t, e, i, 'rowspan');
 				}
 				const { row: r, column: s } = n.getCellLocation(t);
 				const a = o - s;
 				const c = i - r;
 				return { mergeWidth: a, mergeHeight: c };
 			}
-			function RO(t, e, n, o) {
+			function OP(t, e, n, o) {
 				const i = parseInt(t.getAttribute(o) || 1);
 				return Math.max(n, e + i);
 			}
-			class zO extends qn {
+			class RP extends Wn {
 				refresh() {
-					const t = Nz(this.editor.model.document.selection);
+					const t = Hz(this.editor.model.document.selection);
 					this.isEnabled = t.length > 0;
 				}
 				execute() {
 					const t = this.editor.model;
-					const e = Nz(t.document.selection);
-					const n = Vz(e);
+					const e = Hz(t.document.selection);
+					const n = Uz(e);
 					const o = e[0].findAncestor('table');
 					const i = [];
 					for (let e = n.first; e <= n.last; e++) {
@@ -36467,14 +37581,14 @@
 					});
 				}
 			}
-			class OO extends qn {
+			class jP extends Wn {
 				refresh() {
-					const t = Nz(this.editor.model.document.selection);
+					const t = Hz(this.editor.model.document.selection);
 					this.isEnabled = t.length > 0;
 				}
 				execute() {
 					const t = this.editor.model;
-					const e = Nz(t.document.selection);
+					const e = Hz(t.document.selection);
 					const n = e[0];
 					const o = e.pop();
 					const i = n.findAncestor('table');
@@ -36484,7 +37598,7 @@
 					const c = Math.min(s.column, a.column);
 					const l = Math.max(s.column, a.column);
 					const d = [];
-					for (const e of new hz(i, { startColumn: c, endColumn: l })) {
+					for (const e of new pz(i, { startColumn: c, endColumn: l })) {
 						d.push(t.createRangeOn(e.cell));
 					}
 					t.change(t => {
@@ -36492,10 +37606,10 @@
 					});
 				}
 			}
-			function FO(t) {
-				t.document.registerPostFixer(e => MO(e, t));
+			function FP(t) {
+				t.document.registerPostFixer(e => VP(e, t));
 			}
-			function MO(t, e) {
+			function VP(t, e) {
 				const n = e.document.differ.getChanges();
 				let o = false;
 				const i = new Set();
@@ -36507,31 +37621,31 @@
 					if (e.name == 'tableRow' || e.name == 'tableCell') {
 						n = e.position.findAncestor('table');
 					}
-					if (KO(e)) {
+					if (KP(e)) {
 						n = e.range.start.findAncestor('table');
 					}
 					if (n && !i.has(n)) {
-						o = NO(n, t) || o;
-						o = VO(n, t) || o;
+						o = HP(n, t) || o;
+						o = UP(n, t) || o;
 						i.add(n);
 					}
 				}
 				return o;
 			}
-			function NO(t, e) {
+			function HP(t, e) {
 				let n = false;
-				const o = LO(t);
+				const o = WP(t);
 				if (o.length) {
 					n = true;
 					for (const t of o) {
-						nz('rowspan', t.rowspan, t.cell, e, 1);
+						sz('rowspan', t.rowspan, t.cell, e, 1);
 					}
 				}
 				return n;
 			}
-			function VO(t, e) {
+			function UP(t, e) {
 				let n = false;
-				const o = HO(t);
+				const o = GP(t);
 				const i = [];
 				for (const [e, n] of o.entries()) {
 					if (!n && t.getChild(e).is('element', 'tableRow')) {
@@ -36554,7 +37668,7 @@
 						const r = o - s;
 						if (r) {
 							for (let n = 0; n < r; n++) {
-								oz(e, e.createPositionAt(t.getChild(i), 'end'));
+								az(e, e.createPositionAt(t.getChild(i), 'end'));
 							}
 							n = true;
 						}
@@ -36562,11 +37676,11 @@
 				}
 				return n;
 			}
-			function LO(t) {
+			function WP(t) {
 				const e = parseInt(t.getAttribute('headingRows') || 0);
 				const n = Array.from(t.getChildren()).reduce((t, e) => (e.is('element', 'tableRow') ? t + 1 : t), 0);
 				const o = [];
-				for (const { row: i, cell: r, cellHeight: s } of new hz(t)) {
+				for (const { row: i, cell: r, cellHeight: s } of new pz(t)) {
 					if (s < 2) {
 						continue;
 					}
@@ -36579,57 +37693,57 @@
 				}
 				return o;
 			}
-			function HO(t) {
+			function GP(t) {
 				const e = new Array(t.childCount).fill(0);
-				for (const { rowIndex: n } of new hz(t, { includeAllSlots: true })) {
+				for (const { rowIndex: n } of new pz(t, { includeAllSlots: true })) {
 					e[n]++;
 				}
 				return e;
 			}
-			function KO(t) {
+			function KP(t) {
 				const e = t.type === 'attribute';
 				const n = t.attributeKey;
 				return e && (n === 'headingRows' || n === 'colspan' || n === 'rowspan');
 			}
-			function jO(t) {
-				t.document.registerPostFixer(e => qO(e, t));
+			function qP(t) {
+				t.document.registerPostFixer(e => YP(e, t));
 			}
-			function qO(t, e) {
+			function YP(t, e) {
 				const n = e.document.differ.getChanges();
 				let o = false;
 				for (const e of n) {
 					if (e.type == 'insert' && e.name == 'table') {
-						o = WO(e.position.nodeAfter, t) || o;
+						o = $P(e.position.nodeAfter, t) || o;
 					}
 					if (e.type == 'insert' && e.name == 'tableRow') {
-						o = $O(e.position.nodeAfter, t) || o;
+						o = QP(e.position.nodeAfter, t) || o;
 					}
 					if (e.type == 'insert' && e.name == 'tableCell') {
-						o = GO(e.position.nodeAfter, t) || o;
+						o = JP(e.position.nodeAfter, t) || o;
 					}
-					if (UO(e)) {
-						o = GO(e.position.parent, t) || o;
+					if (ZP(e)) {
+						o = JP(e.position.parent, t) || o;
 					}
 				}
 				return o;
 			}
-			function WO(t, e) {
+			function $P(t, e) {
 				let n = false;
 				for (const o of t.getChildren()) {
 					if (o.is('element', 'tableRow')) {
-						n = $O(o, e) || n;
+						n = QP(o, e) || n;
 					}
 				}
 				return n;
 			}
-			function $O(t, e) {
+			function QP(t, e) {
 				let n = false;
 				for (const o of t.getChildren()) {
-					n = GO(o, e) || n;
+					n = JP(o, e) || n;
 				}
 				return n;
 			}
-			function GO(t, e) {
+			function JP(t, e) {
 				if (t.childCount == 0) {
 					e.insertElement('paragraph', t);
 					return true;
@@ -36640,16 +37754,16 @@
 				}
 				return !!n.length;
 			}
-			function UO(t) {
+			function ZP(t) {
 				if (!t.position || !t.position.parent.is('element', 'tableCell')) {
 					return false;
 				}
 				return (t.type == 'insert' && t.name == '$text') || t.type == 'remove';
 			}
-			function JO(t, e) {
-				t.document.registerPostFixer(() => YO(t.document.differ, e));
+			function XP(t, e) {
+				t.document.registerPostFixer(() => tL(t.document.differ, e));
 			}
-			function YO(t, e) {
+			function tL(t, e) {
 				const n = new Set();
 				for (const e of t.getChanges()) {
 					const t = e.type == 'attribute' ? e.range.start.parent : e.position.parent;
@@ -36658,13 +37772,13 @@
 					}
 				}
 				for (const o of n.values()) {
-					for (const n of [...o.getChildren()].filter(t => QO(t, e))) {
+					for (const n of [...o.getChildren()].filter(t => eL(t, e))) {
 						t.refreshItem(n);
 					}
 				}
 				return false;
 			}
-			function QO(t, e) {
+			function eL(t, e) {
 				if (!t.is('element', 'paragraph')) {
 					return false;
 				}
@@ -36672,12 +37786,12 @@
 				if (!n) {
 					return false;
 				}
-				return _z(t) !== n.is('element', 'span');
+				return yz(t) !== n.is('element', 'span');
 			}
-			function XO(t) {
-				t.document.registerPostFixer(() => ZO(t));
+			function nL(t) {
+				t.document.registerPostFixer(() => oL(t));
 			}
-			function ZO(t) {
+			function oL(t) {
 				const e = t.document.differ;
 				const n = new Set();
 				for (const t of e.getChanges()) {
@@ -36697,13 +37811,13 @@
 				}
 				return false;
 			}
-			var tF = n(52);
-			var eF = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			eF.insert = 'head';
-			eF.singleton = true;
-			var nF = Bk()(tF['a'], eF);
-			var oF = tF['a'].locals || {};
-			class iF extends Kn {
+			var iL = n(56);
+			var rL = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			rL.insert = 'head';
+			rL.singleton = true;
+			var sL = Mk()(iL['a'], rL);
+			var aL = iL['a'].locals || {};
+			class cL extends Hn {
 				static get pluginName() {
 					return 'TableEditing';
 				}
@@ -36726,66 +37840,66 @@
 						isLimit: true,
 						isSelectable: true,
 					});
-					o.for('upcast').add(rz());
-					o.for('upcast').add(sz());
-					o.for('editingDowncast').add(gz({ asWidget: true }));
-					o.for('dataDowncast').add(gz());
+					o.for('upcast').add(lz());
+					o.for('upcast').add(dz());
+					o.for('editingDowncast').add(kz({ asWidget: true }));
+					o.for('dataDowncast').add(kz());
 					o.for('upcast').elementToElement({ model: 'tableRow', view: 'tr' });
-					o.for('upcast').add(az());
-					o.for('editingDowncast').add(mz());
-					o.for('editingDowncast').add(kz());
+					o.for('upcast').add(uz());
+					o.for('editingDowncast').add(wz());
+					o.for('editingDowncast').add(_z());
 					o.for('upcast').elementToElement({ model: 'tableCell', view: 'td' });
 					o.for('upcast').elementToElement({ model: 'tableCell', view: 'th' });
-					o.for('upcast').add(cz('td'));
-					o.for('upcast').add(cz('th'));
-					o.for('editingDowncast').add(pz());
+					o.for('upcast').add(hz('td'));
+					o.for('upcast').add(hz('th'));
+					o.for('editingDowncast').add(Cz());
 					o.for('editingDowncast').elementToElement({
 						model: 'paragraph',
-						view: wz,
+						view: vz,
 						converterPriority: 'high',
 					});
 					o.for('downcast').attributeToAttribute({ model: 'colspan', view: 'colspan' });
 					o.for('upcast').attributeToAttribute({
-						model: { key: 'colspan', value: sF('colspan') },
+						model: { key: 'colspan', value: dL('colspan') },
 						view: 'colspan',
 					});
 					o.for('downcast').attributeToAttribute({ model: 'rowspan', view: 'rowspan' });
 					o.for('upcast').attributeToAttribute({
-						model: { key: 'rowspan', value: sF('rowspan') },
+						model: { key: 'rowspan', value: dL('rowspan') },
 						view: 'rowspan',
 					});
-					o.for('editingDowncast').add(bz());
-					t.data.mapper.on('modelToViewPosition', rF());
+					o.for('editingDowncast').add(Az());
+					t.data.mapper.on('modelToViewPosition', lL());
 					t.config.define('table.defaultHeadings.rows', 0);
 					t.config.define('table.defaultHeadings.columns', 0);
-					t.commands.add('insertTable', new zz(t));
-					t.commands.add('insertTableRowAbove', new Uz(t, { order: 'above' }));
-					t.commands.add('insertTableRowBelow', new Uz(t, { order: 'below' }));
-					t.commands.add('insertTableColumnLeft', new Jz(t, { order: 'left' }));
-					t.commands.add('insertTableColumnRight', new Jz(t, { order: 'right' }));
-					t.commands.add('removeTableRow', new gO(t));
-					t.commands.add('removeTableColumn', new pO(t));
-					t.commands.add('splitTableCellVertically', new Yz(t, { direction: 'vertically' }));
-					t.commands.add('splitTableCellHorizontally', new Yz(t, { direction: 'horizontally' }));
-					t.commands.add('mergeTableCells', new TO(t));
-					t.commands.add('mergeTableCellRight', new lO(t, { direction: 'right' }));
-					t.commands.add('mergeTableCellLeft', new lO(t, { direction: 'left' }));
-					t.commands.add('mergeTableCellDown', new lO(t, { direction: 'down' }));
-					t.commands.add('mergeTableCellUp', new lO(t, { direction: 'up' }));
-					t.commands.add('setTableColumnHeader', new _O(t));
-					t.commands.add('setTableRowHeader', new wO(t));
-					t.commands.add('selectTableRow', new zO(t));
-					t.commands.add('selectTableColumn', new OO(t));
-					XO(e);
-					FO(e);
-					JO(e, t.editing.mapper);
-					jO(e);
+					t.commands.add('insertTable', new Rz(t));
+					t.commands.add('insertTableRowAbove', new Zz(t, { order: 'above' }));
+					t.commands.add('insertTableRowBelow', new Zz(t, { order: 'below' }));
+					t.commands.add('insertTableColumnLeft', new Xz(t, { order: 'left' }));
+					t.commands.add('insertTableColumnRight', new Xz(t, { order: 'right' }));
+					t.commands.add('removeTableRow', new kP(t));
+					t.commands.add('removeTableColumn', new CP(t));
+					t.commands.add('splitTableCellVertically', new tP(t, { direction: 'vertically' }));
+					t.commands.add('splitTableCellHorizontally', new tP(t, { direction: 'horizontally' }));
+					t.commands.add('mergeTableCells', new BP(t));
+					t.commands.add('mergeTableCellRight', new gP(t, { direction: 'right' }));
+					t.commands.add('mergeTableCellLeft', new gP(t, { direction: 'left' }));
+					t.commands.add('mergeTableCellDown', new gP(t, { direction: 'down' }));
+					t.commands.add('mergeTableCellUp', new gP(t, { direction: 'up' }));
+					t.commands.add('setTableColumnHeader', new yP(t));
+					t.commands.add('setTableRowHeader', new vP(t));
+					t.commands.add('selectTableRow', new RP(t));
+					t.commands.add('selectTableColumn', new jP(t));
+					nL(e);
+					FP(e);
+					XP(e, t.editing.mapper);
+					qP(e);
 				}
 				static get requires() {
-					return [vO];
+					return [xP];
 				}
 			}
-			function rF() {
+			function lL() {
 				return (t, e) => {
 					const n = e.modelPosition.parent;
 					const o = e.modelPosition.nodeBefore;
@@ -36802,7 +37916,7 @@
 					}
 				};
 			}
-			function sF(t) {
+			function dL(t) {
 				return e => {
 					const n = parseInt(e.getAttribute(t));
 					if (Number.isNaN(n) || n <= 0) {
@@ -36811,13 +37925,13 @@
 					return n;
 				};
 			}
-			var aF = n(53);
-			var cF = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			cF.insert = 'head';
-			cF.singleton = true;
-			var lF = Bk()(aF['a'], cF);
-			var dF = aF['a'].locals || {};
-			class uF extends Ok {
+			var uL = n(57);
+			var hL = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			hL.insert = 'head';
+			hL.singleton = true;
+			var gL = Mk()(uL['a'], hL);
+			var fL = uL['a'].locals || {};
+			class mL extends Lk {
 				constructor(t) {
 					super(t);
 					const e = this.bindTemplate;
@@ -36878,12 +37992,12 @@
 					for (let e = 0; e < 100; e++) {
 						const n = Math.floor(e / 10);
 						const o = e % 10;
-						t.push(new hF(this.locale, n + 1, o + 1));
+						t.push(new pL(this.locale, n + 1, o + 1));
 					}
 					return this.createCollection(t);
 				}
 			}
-			class hF extends Ok {
+			class pL extends Lk {
 				constructor(t, e, n) {
 					super(t);
 					const o = this.bindTemplate;
@@ -36898,15 +38012,15 @@
 					});
 				}
 			}
-			var fF =
+			var bL =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M3 6v3h4V6H3zm0 4v3h4v-3H3zm0 4v3h4v-3H3zm5 3h4v-3H8v3zm5 0h4v-3h-4v3zm4-4v-3h-4v3h4zm0-4V6h-4v3h4zm1.5 8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17V4c.222-.863 1.068-1.5 2-1.5h13c.932 0 1.778.637 2 1.5v13zM12 13v-3H8v3h4zm0-4V6H8v3h4z"/></svg>';
-			var gF =
+			var kL =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 1h15A1.5 1.5 0 0 1 19 2.5v15a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 17.5v-15A1.5 1.5 0 0 1 2.5 1zM2 2v16h16V2H2z" opacity=".6"/><path d="M18 7v1H2V7h16zm0 5v1H2v-1h16z" opacity=".6"/><path d="M14 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1zm-2 1H8v4h4V2zm0 6H8v4h4V8zm0 6H8v4h4v-4z"/></svg>';
-			var mF =
+			var wL =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 1h15A1.5 1.5 0 0 1 19 2.5v15a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 17.5v-15A1.5 1.5 0 0 1 2.5 1zM2 2v16h16V2H2z" opacity=".6"/><path d="M7 2h1v16H7V2zm5 0h1v16h-1V2z" opacity=".6"/><path d="M1 6h18a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm1 2v4h4V8H2zm6 0v4h4V8H8zm6 0v4h4V8h-4z"/></svg>';
-			var pF =
+			var CL =
 				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 1h15A1.5 1.5 0 0 1 19 2.5v15a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 17.5v-15A1.5 1.5 0 0 1 2.5 1zM2 2v16h16V2H2z" opacity=".6"/><path d="M7 2h1v16H7V2zm5 0h1v7h-1V2zm6 5v1H2V7h16zM8 12v1H2v-1h6z" opacity=".6"/><path d="M7 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1 2v9h10V9H8z"/></svg>';
-			class bF extends Kn {
+			class AL extends Hn {
 				static get pluginName() {
 					return 'TableUI';
 				}
@@ -36917,15 +38031,15 @@
 					const o = n === 'ltr';
 					t.ui.componentFactory.add('insertTable', n => {
 						const o = t.commands.get('insertTable');
-						const i = F_(n);
+						const i = OC(n);
 						i.bind('isEnabled').to(o);
-						i.buttonView.set({ icon: fF, label: e('Insert table'), tooltip: true });
+						i.buttonView.set({ icon: bL, label: e('Insert table'), tooltip: true });
 						let r;
 						i.on('change:isOpen', () => {
 							if (r) {
 								return;
 							}
-							r = new uF(n);
+							r = new mL(n);
 							i.panelView.children.add(r);
 							r.delegate('execute').to(i);
 							i.buttonView.on('open', () => {
@@ -36967,7 +38081,7 @@
 							{ type: 'button', model: { commandName: 'removeTableColumn', label: e('Delete column') } },
 							{ type: 'button', model: { commandName: 'selectTableColumn', label: e('Select column') } },
 						];
-						return this._prepareDropdown(e('Column'), gF, n, t);
+						return this._prepareDropdown(e('Column'), kL, n, t);
 					});
 					t.ui.componentFactory.add('tableRow', t => {
 						const n = [
@@ -36987,7 +38101,7 @@
 							{ type: 'button', model: { commandName: 'removeTableRow', label: e('Delete row') } },
 							{ type: 'button', model: { commandName: 'selectTableRow', label: e('Select row') } },
 						];
-						return this._prepareDropdown(e('Row'), mF, n, t);
+						return this._prepareDropdown(e('Row'), wL, n, t);
 					});
 					t.ui.componentFactory.add('mergeTableCells', t => {
 						const n = [
@@ -37023,12 +38137,12 @@
 								},
 							},
 						];
-						return this._prepareMergeSplitButtonDropdown(e('Merge cells'), pF, n, t);
+						return this._prepareMergeSplitButtonDropdown(e('Merge cells'), CL, n, t);
 					});
 				}
 				_prepareDropdown(t, e, n, o) {
 					const i = this.editor;
-					const r = F_(o);
+					const r = OC(o);
 					const s = this._fillDropdownWithListOptions(r, n);
 					r.buttonView.set({ label: t, icon: e, tooltip: true });
 					r.bind('isEnabled').toMany(s, 'isEnabled', (...t) => t.some(t => t));
@@ -37040,7 +38154,7 @@
 				}
 				_prepareMergeSplitButtonDropdown(t, e, n, o) {
 					const i = this.editor;
-					const r = F_(o, Uw);
+					const r = OC(o, $w);
 					const s = 'mergeTableCells';
 					const a = i.commands.get(s);
 					const c = this._fillDropdownWithListOptions(r, n);
@@ -37061,14 +38175,14 @@
 					const o = [];
 					const i = new ka();
 					for (const t of e) {
-						kF(t, n, o, i);
+						_L(t, n, o, i);
 					}
-					N_(t, i, n.ui.componentFactory);
+					jC(t, i, n.ui.componentFactory);
 					return o;
 				}
 			}
-			function kF(t, e, n, o) {
-				const i = (t.model = new Cv(t.model));
+			function _L(t, e, n, o) {
+				const i = (t.model = new vA(t.model));
 				const { commandName: r, bindIsOn: s } = t.model;
 				if (t.type === 'button' || t.type === 'switchbutton') {
 					const t = e.commands.get(r);
@@ -37082,18 +38196,18 @@
 				i.set({ withText: true });
 				o.add(t);
 			}
-			var wF = n(54);
-			var _F = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			_F.insert = 'head';
-			_F.singleton = true;
-			var vF = Bk()(wF['a'], _F);
-			var CF = wF['a'].locals || {};
-			class AF extends Kn {
+			var vL = n(58);
+			var yL = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			yL.insert = 'head';
+			yL.singleton = true;
+			var xL = Mk()(vL['a'], yL);
+			var EL = vL['a'].locals || {};
+			class DL extends Hn {
 				static get pluginName() {
 					return 'TableSelection';
 				}
 				static get requires() {
-					return [vO];
+					return [xP];
 				}
 				init() {
 					const t = this.editor;
@@ -37118,18 +38232,18 @@
 					return this.editor.model.change(e => {
 						const n = e.createDocumentFragment();
 						const o = this.editor.plugins.get('TableUtils');
-						const { first: i, last: r } = Lz(t);
-						const { first: s, last: a } = Vz(t);
+						const { first: i, last: r } = Wz(t);
+						const { first: s, last: a } = Uz(t);
 						const c = t[0].findAncestor('table');
 						let l = a;
 						let d = r;
-						if (Hz(t, o)) {
+						if (Gz(t, o)) {
 							const t = { firstColumn: i, lastColumn: r, firstRow: s, lastRow: a };
-							l = aO(c, t);
-							d = cO(c, t);
+							l = uP(c, t);
+							d = hP(c, t);
 						}
 						const u = { startRow: s, startColumn: i, endRow: l, endColumn: d };
-						const h = Qz(c, u, e);
+						const h = eP(c, u, e);
 						e.insert(h, n, 0);
 						return n;
 					});
@@ -37154,7 +38268,7 @@
 				}
 				getAnchorCell() {
 					const t = this.editor.model.document.selection;
-					const e = wf(t.getRanges());
+					const e = kg(t.getRanges());
 					const n = e.getContainedElement();
 					if (n && n.is('element', 'tableCell')) {
 						return n;
@@ -37242,7 +38356,7 @@
 					const c = Math.max(o.column, i.column);
 					const l = new Array(s - r + 1).fill(null).map(() => []);
 					const d = { startRow: r, endRow: s, startColumn: a, endColumn: c };
-					for (const { row: e, cell: n } of new hz(t.findAncestor('table'), d)) {
+					for (const { row: e, cell: n } of new pz(t.findAncestor('table'), d)) {
 						l[e - r].push(n);
 					}
 					const u = i.row < o.row;
@@ -37256,12 +38370,12 @@
 					return { cells: l.flat(), backward: u || h };
 				}
 			}
-			class yF extends Kn {
+			class TL extends Hn {
 				static get pluginName() {
 					return 'TableClipboard';
 				}
 				static get requires() {
-					return [AF, vO];
+					return [DL, xP];
 				}
 				init() {
 					const t = this.editor;
@@ -37274,7 +38388,7 @@
 					this.decorate('_replaceTableSlotCell');
 				}
 				_onCopyCut(t, e) {
-					const n = this.editor.plugins.get(AF);
+					const n = this.editor.plugins.get(DL);
 					if (!n.getSelectedTableCells()) {
 						return;
 					}
@@ -37293,20 +38407,20 @@
 						return;
 					}
 					const o = this.editor.model;
-					const i = this.editor.plugins.get(vO);
-					let r = xF(e, o);
+					const i = this.editor.plugins.get(xP);
+					let r = IL(e, o);
 					if (!r) {
 						return;
 					}
-					const s = Nz(o.document.selection);
+					const s = Hz(o.document.selection);
 					if (!s.length) {
-						sO(r, i);
+						dP(r, i);
 						return;
 					}
 					t.stop();
 					o.change(t => {
 						const e = { width: i.getColumns(r), height: i.getRows(r) };
-						const n = EF(s, e, t, i);
+						const n = SL(s, e, t, i);
 						const o = n.lastRow - n.firstRow + 1;
 						const a = n.lastColumn - n.firstColumn + 1;
 						const c = {
@@ -37315,7 +38429,7 @@
 							endRow: Math.min(o, e.height) - 1,
 							endColumn: Math.min(a, e.width) - 1,
 						};
-						r = Qz(r, c, t);
+						r = eP(r, c, t);
 						const l = s[0].findAncestor('table');
 						const d = this._replaceSelectedCellsWithPasted(r, e, l, n, t);
 						if (this.editor.plugins.get('TableSelection').isEnabled) {
@@ -37328,9 +38442,9 @@
 				}
 				_replaceSelectedCellsWithPasted(t, e, n, o, i) {
 					const { width: r, height: s } = e;
-					const a = DF(t, r, s);
+					const a = NL(t, r, s);
 					const c = [
-						...new hz(n, {
+						...new pz(n, {
 							startRow: o.firstRow,
 							endRow: o.lastRow,
 							startColumn: o.firstColumn,
@@ -37348,27 +38462,27 @@
 						const c = e - o.firstRow;
 						const u = n - o.firstColumn;
 						const h = a[c % s][u % r];
-						const f = h ? i.cloneElement(h) : null;
-						const g = this._replaceTableSlotCell(t, f, d, i);
-						if (!g) {
+						const g = h ? i.cloneElement(h) : null;
+						const f = this._replaceTableSlotCell(t, g, d, i);
+						if (!f) {
 							continue;
 						}
-						nO(g, e, n, o.lastRow, o.lastColumn, i);
-						l.push(g);
-						d = i.createPositionAfter(g);
+						sP(f, e, n, o.lastRow, o.lastColumn, i);
+						l.push(f);
+						d = i.createPositionAfter(f);
 					}
 					const u = parseInt(n.getAttribute('headingRows') || 0);
 					const h = parseInt(n.getAttribute('headingColumns') || 0);
-					const f = o.firstRow < u && u <= o.lastRow;
-					const g = o.firstColumn < h && h <= o.lastColumn;
-					if (f) {
+					const g = o.firstRow < u && u <= o.lastRow;
+					const f = o.firstColumn < h && h <= o.lastColumn;
+					if (g) {
 						const t = { first: o.firstColumn, last: o.lastColumn };
-						const e = BF(n, u, t, i, o.firstRow);
+						const e = zL(n, u, t, i, o.firstRow);
 						l.push(...e);
 					}
-					if (g) {
+					if (f) {
 						const t = { first: o.firstRow, last: o.lastRow };
-						const e = PF(n, h, t, i);
+						const e = PL(n, h, t, i);
 						l.push(...e);
 					}
 					return l;
@@ -37385,7 +38499,7 @@
 					return e;
 				}
 			}
-			function xF(t, e) {
+			function IL(t, e) {
 				if (!t.is('documentFragment') && !t.is('element')) {
 					return null;
 				}
@@ -37411,26 +38525,26 @@
 				}
 				return null;
 			}
-			function EF(t, e, n, o) {
+			function SL(t, e, n, o) {
 				const i = t[0].findAncestor('table');
-				const r = Lz(t);
-				const s = Vz(t);
+				const r = Wz(t);
+				const s = Uz(t);
 				const a = { firstColumn: r.first, lastColumn: r.last, firstRow: s.first, lastRow: s.last };
 				const c = t.length === 1;
 				if (c) {
 					a.lastRow += e.height - 1;
 					a.lastColumn += e.width - 1;
-					SF(i, a.lastRow + 1, a.lastColumn + 1, o);
+					ML(i, a.lastRow + 1, a.lastColumn + 1, o);
 				}
-				if (c || !Hz(t, o)) {
-					TF(i, a, n);
+				if (c || !Gz(t, o)) {
+					BL(i, a, n);
 				} else {
-					a.lastRow = aO(i, a);
-					a.lastColumn = cO(i, a);
+					a.lastRow = uP(i, a);
+					a.lastColumn = hP(i, a);
 				}
 				return a;
 			}
-			function SF(t, e, n, o) {
+			function ML(t, e, n, o) {
 				const i = o.getColumns(t);
 				const r = o.getRows(t);
 				if (n > i) {
@@ -37440,51 +38554,51 @@
 					o.insertRows(t, { at: r, rows: e - r });
 				}
 			}
-			function DF(t, e, n) {
+			function NL(t, e, n) {
 				const o = new Array(n).fill(null).map(() => new Array(e).fill(null));
-				for (const { column: e, row: n, cell: i } of new hz(t)) {
+				for (const { column: e, row: n, cell: i } of new pz(t)) {
 					o[n][e] = i;
 				}
 				return o;
 			}
-			function TF(t, e, n) {
+			function BL(t, e, n) {
 				const { firstRow: o, lastRow: i, firstColumn: r, lastColumn: s } = e;
 				const a = { first: o, last: i };
 				const c = { first: r, last: s };
-				PF(t, r, a, n);
-				PF(t, s + 1, a, n);
-				BF(t, o, c, n);
-				BF(t, i + 1, c, n, o);
+				PL(t, r, a, n);
+				PL(t, s + 1, a, n);
+				zL(t, o, c, n);
+				zL(t, i + 1, c, n, o);
 			}
-			function BF(t, e, n, o, i = 0) {
+			function zL(t, e, n, o, i = 0) {
 				if (e < 1) {
 					return;
 				}
-				const r = Xz(t, e, i);
-				const s = r.filter(({ column: t, cellWidth: e }) => IF(t, e, n));
-				return s.map(({ cell: t }) => Zz(t, e, o));
+				const r = nP(t, e, i);
+				const s = r.filter(({ column: t, cellWidth: e }) => LL(t, e, n));
+				return s.map(({ cell: t }) => oP(t, e, o));
 			}
-			function PF(t, e, n, o) {
+			function PL(t, e, n, o) {
 				if (e < 1) {
 					return;
 				}
-				const i = tO(t, e);
-				const r = i.filter(({ row: t, cellHeight: e }) => IF(t, e, n));
-				return r.map(({ cell: t, column: n }) => eO(t, n, e, o));
+				const i = iP(t, e);
+				const r = i.filter(({ row: t, cellHeight: e }) => LL(t, e, n));
+				return r.map(({ cell: t, column: n }) => rP(t, n, e, o));
 			}
-			function IF(t, e, n) {
+			function LL(t, e, n) {
 				const o = t + e - 1;
 				const { first: i, last: r } = n;
 				const s = t >= i && t <= r;
 				const a = t < i && o >= i;
 				return s || a;
 			}
-			class RF extends Kn {
+			class OL extends Hn {
 				static get pluginName() {
 					return 'TableKeyboard';
 				}
 				static get requires() {
-					return [AF];
+					return [DL];
 				}
 				init() {
 					const t = this.editor.editing.view;
@@ -37512,7 +38626,7 @@
 					const e = this.editor;
 					return (n, o) => {
 						const i = e.model.document.selection;
-						let r = Mz(i)[0];
+						let r = Vz(i)[0];
 						if (!r) {
 							r = this.editor.plugins.get('TableSelection').getFocusCell();
 						}
@@ -37533,8 +38647,8 @@
 						}
 						const u = this.editor.plugins.get('TableUtils');
 						const h = l === s.childCount - 1;
-						const f = c === u.getRows(a) - 1;
-						if (t && f && h) {
+						const g = c === u.getRows(a) - 1;
+						if (t && g && h) {
 							e.execute('insertTableRowBelow');
 							if (c === u.getRows(a) - 1) {
 								e.model.change(t => {
@@ -37543,18 +38657,18 @@
 								return;
 							}
 						}
-						let g;
+						let f;
 						if (t && h) {
 							const t = a.getChild(c + 1);
-							g = t.getChild(0);
+							f = t.getChild(0);
 						} else if (!t && d) {
 							const t = a.getChild(c - 1);
-							g = t.getChild(t.childCount - 1);
+							f = t.getChild(t.childCount - 1);
 						} else {
-							g = s.getChild(l + (t ? 1 : -1));
+							f = s.getChild(l + (t ? 1 : -1));
 						}
 						e.model.change(t => {
-							t.setSelection(t.createRangeIn(g));
+							t.setSelection(t.createRangeIn(f));
 						});
 					};
 				}
@@ -37612,7 +38726,7 @@
 				_navigateFromCellInDirection(t, e, n = false) {
 					const o = this.editor.model;
 					const i = t.findAncestor('table');
-					const r = [...new hz(i, { includeAllSlots: true })];
+					const r = [...new pz(i, { includeAllSlots: true })];
 					const { row: s, column: a } = r[r.length - 1];
 					const c = r.find(({ cell: e }) => e == t);
 					let { row: l, column: d } = c;
@@ -37632,8 +38746,8 @@
 					}
 					const u = l < 0 || l > s;
 					const h = d < 0 && l <= 0;
-					const f = d > a && l >= s;
-					if (u || h || f) {
+					const g = d > a && l >= s;
+					if (u || h || g) {
 						o.change(t => {
 							t.setSelection(t.createRangeOn(i));
 						});
@@ -37646,21 +38760,21 @@
 						d = n ? a : 0;
 						l++;
 					}
-					const g = r.find(t => t.row == l && t.column == d).cell;
+					const f = r.find(t => t.row == l && t.column == d).cell;
 					const m = ['right', 'down'].includes(e);
 					const p = this.editor.plugins.get('TableSelection');
 					if (n && p.isEnabled) {
 						const e = p.getAnchorCell() || t;
-						p.setCellSelection(e, g);
+						p.setCellSelection(e, f);
 					} else {
-						const t = o.createPositionAt(g, m ? 0 : 'end');
+						const t = o.createPositionAt(f, m ? 0 : 'end');
 						o.change(e => {
 							e.setSelection(t);
 						});
 					}
 				}
 			}
-			class zF extends Dh {
+			class RL extends Th {
 				constructor(t) {
 					super(t);
 					this.domEventType = ['mousemove', 'mouseleave'];
@@ -37669,23 +38783,23 @@
 					this.fire(t.type, t);
 				}
 			}
-			class OF extends Kn {
+			class jL extends Hn {
 				static get pluginName() {
 					return 'TableMouse';
 				}
 				static get requires() {
-					return [AF];
+					return [DL];
 				}
 				init() {
 					const t = this.editor;
-					t.editing.view.addObserver(zF);
+					t.editing.view.addObserver(RL);
 					this._enableShiftClickSelection();
 					this._enableMouseDragSelection();
 				}
 				_enableShiftClickSelection() {
 					const t = this.editor;
 					let e = false;
-					const n = t.plugins.get(AF);
+					const n = t.plugins.get(DL);
 					this.listenTo(t.editing.view.document, 'mousedown', (o, i) => {
 						if (!this.isEnabled || !n.isEnabled) {
 							return;
@@ -37693,12 +38807,12 @@
 						if (!i.domEvent.shiftKey) {
 							return;
 						}
-						const r = n.getAnchorCell() || Mz(t.model.document.selection)[0];
+						const r = n.getAnchorCell() || Vz(t.model.document.selection)[0];
 						if (!r) {
 							return;
 						}
 						const s = this._getModelTableCellFromDomEvent(i);
-						if (s && FF(r, s)) {
+						if (s && FL(r, s)) {
 							e = true;
 							n.setCellSelection(r, s);
 							i.preventDefault();
@@ -37723,7 +38837,7 @@
 					let e, n;
 					let o = false;
 					let i = false;
-					const r = t.plugins.get(AF);
+					const r = t.plugins.get(DL);
 					this.listenTo(t.editing.view.document, 'mousedown', (t, n) => {
 						if (!this.isEnabled || !r.isEnabled) {
 							return;
@@ -37741,7 +38855,7 @@
 							return;
 						}
 						const a = this._getModelTableCellFromDomEvent(s);
-						if (a && FF(e, a)) {
+						if (a && FL(e, a)) {
 							n = a;
 							if (!o && n != e) {
 								o = true;
@@ -37779,46 +38893,2307 @@
 					return i.findAncestor('tableCell', { includeSelf: true });
 				}
 			}
-			function FF(t, e) {
+			function FL(t, e) {
 				return t.parent.parent == e.parent.parent;
 			}
-			var MF = n(55);
-			var NF = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			NF.insert = 'head';
-			NF.singleton = true;
-			var VF = Bk()(MF['a'], NF);
-			var LF = MF['a'].locals || {};
-			class HF extends Kn {
+			var VL = n(59);
+			var HL = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			HL.insert = 'head';
+			HL.singleton = true;
+			var UL = Mk()(VL['a'], HL);
+			var WL = VL['a'].locals || {};
+			class GL extends Hn {
 				static get requires() {
-					return [iF, bF, AF, OF, RF, yF, Ax];
+					return [cL, AL, DL, jL, OL, TL, Px];
 				}
 				static get pluginName() {
 					return 'Table';
 				}
 			}
-			function KF(t) {
+			function KL(t) {
+				t.document.registerPostFixer(e => qL(e, t));
+			}
+			function qL(t, e) {
+				const n = e.document.differ.getChanges();
+				let o = false;
+				for (const e of n) {
+					if (e.type != 'insert') {
+						continue;
+					}
+					const n = e.position.parent;
+					if (n.is('element', 'table') || e.name == 'table') {
+						const n = e.name == 'table' ? e.position.nodeAfter : e.position.parent;
+						const i = Array.from(n.getChildren()).filter(t => t.is('element', 'caption'));
+						const r = i.shift();
+						if (!r) {
+							continue;
+						}
+						for (const e of i) {
+							t.move(t.createRangeIn(e), r, 'end');
+							t.remove(e);
+						}
+						if (r.nextSibling) {
+							t.move(t.createRangeOn(r), n, 'end');
+							o = true;
+						}
+						o = !!i.length || o;
+					}
+				}
+				return o;
+			}
+			function YL(t) {
+				return !!t && t.is('element', 'table');
+			}
+			function $L(t) {
+				for (const e of t.getChildren()) {
+					if (e.is('element', 'caption')) {
+						return e;
+					}
+				}
+				return null;
+			}
+			function QL(t) {
+				const e = ZL(t);
+				if (!e) {
+					return null;
+				}
+				return $L(e);
+			}
+			function JL(t) {
+				const e = t.parent;
+				if (t.name == 'figcaption' && e && e.name == 'figure' && e.hasClass('table')) {
+					return { name: true };
+				}
+				if (t.name == 'caption' && e && e.name == 'table') {
+					return { name: true };
+				}
+				return null;
+			}
+			function ZL(t) {
 				const e = t.getSelectedElement();
-				if (e && qF(e)) {
+				if (e && e.is('element', 'table')) {
+					return e;
+				}
+				return t.getFirstPosition().findAncestor('table');
+			}
+			class XL extends Wn {
+				refresh() {
+					const t = this.editor;
+					const e = ZL(t.model.document.selection);
+					this.isEnabled = !!e;
+					if (!this.isEnabled) {
+						this.value = false;
+					} else {
+						this.value = !!$L(e);
+					}
+				}
+				execute(t = {}) {
+					const { focusCaptionOnShow: e } = t;
+					this.editor.model.change(t => {
+						if (this.value) {
+							this._hideTableCaption(t);
+						} else {
+							this._showTableCaption(t, e);
+						}
+					});
+				}
+				_showTableCaption(t, e) {
+					const n = this.editor.model;
+					const o = ZL(n.document.selection);
+					const i = this.editor.plugins.get('TableCaptionEditing');
+					const r = i._getSavedCaption(o);
+					const s = r || t.createElement('caption');
+					t.append(s, o);
+					if (e) {
+						t.setSelection(s, 'in');
+					}
+				}
+				_hideTableCaption(t) {
+					const e = this.editor.model;
+					const n = ZL(e.document.selection);
+					const o = this.editor.plugins.get('TableCaptionEditing');
+					const i = $L(n);
+					o._saveCaption(n, i);
+					t.setSelection(t.createRangeIn(n.getChild(0).getChild(0)));
+					t.remove(i);
+				}
+			}
+			class tO extends Hn {
+				static get pluginName() {
+					return 'TableCaptionEditing';
+				}
+				constructor(t) {
+					super(t);
+					this._savedCaptionsMap = new WeakMap();
+				}
+				init() {
+					const t = this.editor;
+					const e = t.model.schema;
+					const n = t.editing.view;
+					const o = t.t;
+					if (!e.isRegistered('caption')) {
+						e.register('caption', { allowIn: 'table', allowContentOf: '$block', isLimit: true });
+					} else {
+						e.extend('caption', { allowIn: 'table' });
+					}
+					t.commands.add('toggleTableCaption', new XL(this.editor));
+					t.conversion.for('upcast').elementToElement({ view: JL, model: 'caption' });
+					t.conversion.for('dataDowncast').elementToElement({
+						model: 'caption',
+						view: (t, { writer: e }) => {
+							if (!YL(t.parent)) {
+								return null;
+							}
+							return e.createContainerElement('figcaption');
+						},
+					});
+					t.conversion.for('editingDowncast').elementToElement({
+						model: 'caption',
+						view: (t, { writer: e }) => {
+							if (!YL(t.parent)) {
+								return null;
+							}
+							const i = e.createEditableElement('figcaption');
+							e.setCustomProperty('tableCaption', true, i);
+							k_({ view: n, element: i, text: o('Enter table caption'), keepOnFocus: true });
+							return Jy(i, e);
+						},
+					});
+					KL(t.model);
+				}
+				_getSavedCaption(t) {
+					const e = this._savedCaptionsMap.get(t);
+					return e ? jg.fromJSON(e) : null;
+				}
+				_saveCaption(t, e) {
+					this._savedCaptionsMap.set(t, e.toJSON());
+				}
+			}
+			class eO extends Hn {
+				static get pluginName() {
+					return 'TableCaptionUI';
+				}
+				init() {
+					const t = this.editor;
+					const e = t.editing.view;
+					const n = t.t;
+					t.ui.componentFactory.add('toggleTableCaption', o => {
+						const i = t.commands.get('toggleTableCaption');
+						const r = new xw(o);
+						r.set({ icon: yk.caption, tooltip: true, isToggleable: true });
+						r.bind('isOn', 'isEnabled').to(i, 'value', 'isEnabled');
+						r.bind('label').to(i, 'value', t => (t ? n('Toggle caption off') : n('Toggle caption on')));
+						this.listenTo(r, 'execute', () => {
+							t.execute('toggleTableCaption', { focusCaptionOnShow: true });
+							if (i.value) {
+								const n = QL(t.model.document.selection);
+								const o = t.editing.mapper.toViewElement(n);
+								if (!o) {
+									return;
+								}
+								e.scrollToTheSelection();
+								e.change(t => {
+									t.addClass('table__caption_highlighted', o);
+								});
+							}
+						});
+						return r;
+					});
+				}
+			}
+			var nO = n(60);
+			var oO = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			oO.insert = 'head';
+			oO.singleton = true;
+			var iO = Mk()(nO['a'], oO);
+			var rO = nO['a'].locals || {};
+			class sO extends Hn {
+				static get pluginName() {
+					return 'TableCaption';
+				}
+				static get requires() {
+					return [tO, eO];
+				}
+			}
+			var aO = n(61);
+			var cO = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			cO.insert = 'head';
+			cO.singleton = true;
+			var lO = Mk()(aO['a'], cO);
+			var dO = aO['a'].locals || {};
+			class uO extends Lk {
+				constructor(t, e) {
+					super(t);
+					const n = this.bindTemplate;
+					this.set('value', '');
+					this.set('id');
+					this.set('isReadOnly', false);
+					this.set('hasError', false);
+					this.set('isFocused', false);
+					this.set('isEmpty', true);
+					this.set('ariaDescribedById');
+					this.options = e;
+					this._dropdownView = this._createDropdownView();
+					this._inputView = this._createInputTextView();
+					this._stillTyping = false;
+					this.setTemplate({
+						tag: 'div',
+						attributes: {
+							class: ['ck', 'ck-input-color', n.if('hasError', 'ck-error')],
+							id: n.to('id'),
+							'aria-invalid': n.if('hasError', true),
+							'aria-describedby': n.to('ariaDescribedById'),
+						},
+						children: [this._dropdownView, this._inputView],
+					});
+					this.on('change:value', (t, e, n) => this._setInputValue(n));
+				}
+				focus() {
+					this._inputView.focus();
+				}
+				_createDropdownView() {
+					const t = this.locale;
+					const e = t.t;
+					const n = this.bindTemplate;
+					const o = this._createColorGrid(t);
+					const i = OC(t);
+					const r = new Lk();
+					const s = this._createRemoveColorButton();
+					r.setTemplate({
+						tag: 'span',
+						attributes: {
+							class: ['ck', 'ck-input-color__button__preview'],
+							style: { backgroundColor: n.to('value') },
+						},
+						children: [
+							{
+								tag: 'span',
+								attributes: {
+									class: [
+										'ck',
+										'ck-input-color__button__preview__no-color-indicator',
+										n.if('value', 'ck-hidden', t => t != ''),
+									],
+								},
+							},
+						],
+					});
+					i.buttonView.extendTemplate({ attributes: { class: 'ck-input-color__button' } });
+					i.buttonView.children.add(r);
+					i.buttonView.tooltip = e('Color picker');
+					i.panelPosition = t.uiLanguageDirection === 'rtl' ? 'se' : 'sw';
+					i.panelView.children.add(s);
+					i.panelView.children.add(o);
+					i.bind('isEnabled').to(this, 'isReadOnly', t => !t);
+					return i;
+				}
+				_createInputTextView() {
+					const t = this.locale;
+					const e = new hA(t);
+					e.extendTemplate({ on: { blur: e.bindTemplate.to('blur') } });
+					e.value = this.value;
+					e.bind('isReadOnly', 'hasError').to(this);
+					this.bind('isFocused', 'isEmpty').to(e);
+					e.on('input', () => {
+						const t = e.element.value;
+						const n = this.options.colorDefinitions.find(e => t === e.label);
+						this._stillTyping = true;
+						this.value = (n && n.color) || t;
+					});
+					e.on('blur', () => {
+						this._stillTyping = false;
+						this._setInputValue(e.element.value);
+					});
+					e.delegate('input').to(this);
+					return e;
+				}
+				_createRemoveColorButton() {
+					const t = this.locale;
+					const e = t.t;
+					const n = new xw(t);
+					const o = this.options.defaultColorValue || '';
+					const i = o ? e('Restore default') : e('Remove color');
+					n.class = 'ck-input-color__remove-color';
+					n.withText = true;
+					n.icon = yk.eraser;
+					n.label = i;
+					n.on('execute', () => {
+						this.value = o;
+						this._dropdownView.isOpen = false;
+						this.fire('input');
+					});
+					return n;
+				}
+				_createColorGrid(t) {
+					const e = new Hw(t, {
+						colorDefinitions: this.options.colorDefinitions,
+						columns: this.options.columns,
+					});
+					e.on('execute', (t, e) => {
+						this.value = e.value;
+						this._dropdownView.isOpen = false;
+						this.fire('input');
+					});
+					e.bind('selectedColor').to(this, 'value');
+					return e;
+				}
+				_setInputValue(t) {
+					if (!this._stillTyping) {
+						const e = hO(t);
+						const n = this.options.colorDefinitions.find(t => e === hO(t.color));
+						if (n) {
+							this._inputView.value = n.label;
+						} else {
+							this._inputView.value = t || '';
+						}
+					}
+				}
+			}
+			function hO(t) {
+				return t
+					.replace(/([(,])\s+/g, '$1')
+					.replace(/^\s+|\s+(?=[),\s]|$)/g, '')
+					.replace(/,|\s/g, ' ');
+			}
+			const gO = t => t === '';
+			function fO(t) {
+				return {
+					none: t('None'),
+					solid: t('Solid'),
+					dotted: t('Dotted'),
+					dashed: t('Dashed'),
+					double: t('Double'),
+					groove: t('Groove'),
+					ridge: t('Ridge'),
+					inset: t('Inset'),
+					outset: t('Outset'),
+				};
+			}
+			function mO(t) {
+				return t('The color is invalid. Try "#FF0000" or "rgb(255,0,0)" or "red".');
+			}
+			function pO(t) {
+				return t('The value is invalid. Try "10px" or "2em" or simply "2".');
+			}
+			function bO(t) {
+				t = t.trim();
+				return gO(t) || Y_(t);
+			}
+			function kO(t) {
+				t = t.trim();
+				return gO(t) || yO(t) || Z_(t) || tv(t);
+			}
+			function wO(t) {
+				t = t.trim();
+				return gO(t) || yO(t) || Z_(t);
+			}
+			function CO(t, e) {
+				const n = new ka();
+				const o = fO(t.t);
+				for (const i in o) {
+					const r = { type: 'button', model: new vA({ _borderStyleValue: i, label: o[i], withText: true }) };
+					if (i === 'none') {
+						r.model.bind('isOn').to(t, 'borderStyle', t => {
+							if (e === 'none') {
+								return !t;
+							}
+							return t === i;
+						});
+					} else {
+						r.model.bind('isOn').to(t, 'borderStyle', t => t === i);
+					}
+					n.add(r);
+				}
+				return n;
+			}
+			function AO(t) {
+				const {
+					view: e,
+					icons: n,
+					toolbar: o,
+					labels: i,
+					propertyName: r,
+					nameToValue: s,
+					defaultValue: a,
+				} = t;
+				for (const t in i) {
+					const c = new xw(e.locale);
+					c.set({ label: i[t], icon: n[t], tooltip: i[t] });
+					const l = s ? s(t) : t;
+					c.bind('isOn').to(e, r, t => {
+						let e = t;
+						if (t === '' && a) {
+							e = a;
+						}
+						return l === e;
+					});
+					c.on('execute', () => {
+						e[r] = l;
+					});
+					o.items.add(c);
+				}
+			}
+			const _O = [
+				{ color: 'hsl(0, 0%, 0%)', label: 'Black' },
+				{ color: 'hsl(0, 0%, 30%)', label: 'Dim grey' },
+				{ color: 'hsl(0, 0%, 60%)', label: 'Grey' },
+				{ color: 'hsl(0, 0%, 90%)', label: 'Light grey' },
+				{ color: 'hsl(0, 0%, 100%)', label: 'White', hasBorder: true },
+				{ color: 'hsl(0, 75%, 60%)', label: 'Red' },
+				{ color: 'hsl(30, 75%, 60%)', label: 'Orange' },
+				{ color: 'hsl(60, 75%, 60%)', label: 'Yellow' },
+				{ color: 'hsl(90, 75%, 60%)', label: 'Light green' },
+				{ color: 'hsl(120, 75%, 60%)', label: 'Green' },
+				{ color: 'hsl(150, 75%, 60%)', label: 'Aquamarine' },
+				{ color: 'hsl(180, 75%, 60%)', label: 'Turquoise' },
+				{ color: 'hsl(210, 75%, 60%)', label: 'Light blue' },
+				{ color: 'hsl(240, 75%, 60%)', label: 'Blue' },
+				{ color: 'hsl(270, 75%, 60%)', label: 'Purple' },
+			];
+			function vO(t) {
+				return (e, n, o) => {
+					const i = new uO(e.locale, {
+						colorDefinitions: xO(t.colorConfig),
+						columns: t.columns,
+						defaultColorValue: t.defaultColorValue,
+					});
+					i.set({ id: n, ariaDescribedById: o });
+					i.bind('isReadOnly').to(e, 'isEnabled', t => !t);
+					i.bind('hasError').to(e, 'errorText', t => !!t);
+					i.on('input', () => {
+						e.errorText = null;
+					});
+					e.bind('isEmpty', 'isFocused').to(i);
+					return i;
+				};
+			}
+			function yO(t) {
+				const e = parseFloat(t);
+				return !Number.isNaN(e) && t === String(e);
+			}
+			function xO(t) {
+				return t.map(t => ({ color: t.model, label: t.label, options: { hasBorder: t.hasBorder } }));
+			}
+			var EO = n(62);
+			var DO = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			DO.insert = 'head';
+			DO.singleton = true;
+			var TO = Mk()(EO['a'], DO);
+			var IO = EO['a'].locals || {};
+			class SO extends Lk {
+				constructor(t, e = {}) {
+					super(t);
+					const n = this.bindTemplate;
+					this.set('class', e.class || null);
+					this.children = this.createCollection();
+					if (e.children) {
+						e.children.forEach(t => this.children.add(t));
+					}
+					this.set('_role', null);
+					this.set('_ariaLabelledBy', null);
+					if (e.labelView) {
+						this.set({ _role: 'group', _ariaLabelledBy: e.labelView.id });
+					}
+					this.setTemplate({
+						tag: 'div',
+						attributes: {
+							class: ['ck', 'ck-form__row', n.to('class')],
+							role: n.to('_role'),
+							'aria-labelledby': n.to('_ariaLabelledBy'),
+						},
+						children: this.children,
+					});
+				}
+			}
+			var MO = n(63);
+			var NO = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			NO.insert = 'head';
+			NO.singleton = true;
+			var BO = Mk()(MO['a'], NO);
+			var zO = MO['a'].locals || {};
+			var PO = n(64);
+			var LO = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			LO.insert = 'head';
+			LO.singleton = true;
+			var OO = Mk()(PO['a'], LO);
+			var RO = PO['a'].locals || {};
+			var jO = n(65);
+			var FO = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			FO.insert = 'head';
+			FO.singleton = true;
+			var VO = Mk()(jO['a'], FO);
+			var HO = jO['a'].locals || {};
+			const UO = {
+				left: yk.alignLeft,
+				center: yk.alignCenter,
+				right: yk.alignRight,
+				justify: yk.alignJustify,
+				top: yk.alignTop,
+				middle: yk.alignMiddle,
+				bottom: yk.alignBottom,
+			};
+			class WO extends Lk {
+				constructor(t, e) {
+					super(t);
+					this.set({
+						borderStyle: '',
+						borderWidth: '',
+						borderColor: '',
+						padding: '',
+						backgroundColor: '',
+						width: '',
+						height: '',
+						horizontalAlignment: '',
+						verticalAlignment: '',
+					});
+					this.options = e;
+					const {
+						borderStyleDropdown: n,
+						borderWidthInput: o,
+						borderColorInput: i,
+						borderRowLabel: r,
+					} = this._createBorderFields();
+					const { backgroundRowLabel: s, backgroundInput: a } = this._createBackgroundFields();
+					const {
+						widthInput: c,
+						operatorLabel: l,
+						heightInput: d,
+						dimensionsLabel: u,
+					} = this._createDimensionFields();
+					const {
+						horizontalAlignmentToolbar: h,
+						verticalAlignmentToolbar: g,
+						alignmentLabel: f,
+					} = this._createAlignmentFields();
+					this.focusTracker = new wg();
+					this.keystrokes = new Cg();
+					this.children = this.createCollection();
+					this.borderStyleDropdown = n;
+					this.borderWidthInput = o;
+					this.borderColorInput = i;
+					this.backgroundInput = a;
+					this.paddingInput = this._createPaddingField();
+					this.widthInput = c;
+					this.heightInput = d;
+					this.horizontalAlignmentToolbar = h;
+					this.verticalAlignmentToolbar = g;
+					const { saveButtonView: m, cancelButtonView: p } = this._createActionButtons();
+					this.saveButtonView = m;
+					this.cancelButtonView = p;
+					this._focusables = new Tk();
+					this._focusCycler = new Lw({
+						focusables: this._focusables,
+						focusTracker: this.focusTracker,
+						keystrokeHandler: this.keystrokes,
+						actions: { focusPrevious: 'shift + tab', focusNext: 'tab' },
+					});
+					this.children.add(new aA(t, { label: this.t('Cell properties') }));
+					this.children.add(
+						new SO(t, { labelView: r, children: [r, n, i, o], class: 'ck-table-form__border-row' }),
+					);
+					this.children.add(
+						new SO(t, { labelView: s, children: [s, a], class: 'ck-table-form__background-row' }),
+					);
+					this.children.add(
+						new SO(t, {
+							children: [
+								new SO(t, {
+									labelView: u,
+									children: [u, c, l, d],
+									class: 'ck-table-form__dimensions-row',
+								}),
+								new SO(t, {
+									children: [this.paddingInput],
+									class: 'ck-table-cell-properties-form__padding-row',
+								}),
+							],
+						}),
+					);
+					this.children.add(
+						new SO(t, {
+							labelView: f,
+							children: [f, h, g],
+							class: 'ck-table-cell-properties-form__alignment-row',
+						}),
+					);
+					this.children.add(
+						new SO(t, {
+							children: [this.saveButtonView, this.cancelButtonView],
+							class: 'ck-table-form__action-row',
+						}),
+					);
+					this.setTemplate({
+						tag: 'form',
+						attributes: {
+							class: ['ck', 'ck-form', 'ck-table-form', 'ck-table-cell-properties-form'],
+							tabindex: '-1',
+						},
+						children: this.children,
+					});
+				}
+				render() {
+					super.render();
+					Dk({ view: this });
+					[
+						this.borderStyleDropdown,
+						this.borderColorInput,
+						this.borderWidthInput,
+						this.backgroundInput,
+						this.widthInput,
+						this.heightInput,
+						this.paddingInput,
+						this.horizontalAlignmentToolbar,
+						this.verticalAlignmentToolbar,
+						this.saveButtonView,
+						this.cancelButtonView,
+					].forEach(t => {
+						this._focusables.add(t);
+						this.focusTracker.add(t.element);
+					});
+					this.keystrokes.listenTo(this.element);
+				}
+				focus() {
+					this._focusCycler.focusFirst();
+				}
+				_createBorderFields() {
+					const t = this.options.defaultTableCellProperties;
+					const e = { style: t.borderStyle, width: t.borderWidth, color: t.borderColor };
+					const n = vO({ colorConfig: this.options.borderColors, columns: 5, defaultColorValue: e.color });
+					const o = this.locale;
+					const i = this.t;
+					const r = new XC(o);
+					r.text = i('Border');
+					const s = fO(i);
+					const a = new wA(o, AA);
+					a.set({ label: i('Style'), class: 'ck-table-form__border-style' });
+					a.fieldView.buttonView.set({ isOn: false, withText: true, tooltip: i('Style') });
+					a.fieldView.buttonView.bind('label').to(this, 'borderStyle', t => s[t ? t : 'none']);
+					a.fieldView.on('execute', t => {
+						this.borderStyle = t.source._borderStyleValue;
+					});
+					a.bind('isEmpty').to(this, 'borderStyle', t => !t);
+					jC(a.fieldView, CO(this, e.style));
+					const c = new wA(o, CA);
+					c.set({ label: i('Width'), class: 'ck-table-form__border-width' });
+					c.fieldView.bind('value').to(this, 'borderWidth');
+					c.bind('isEnabled').to(this, 'borderStyle', GO);
+					c.fieldView.on('input', () => {
+						this.borderWidth = c.fieldView.element.value;
+					});
+					const l = new wA(o, n);
+					l.set({ label: i('Color'), class: 'ck-table-form__border-color' });
+					l.fieldView.bind('value').to(this, 'borderColor');
+					l.bind('isEnabled').to(this, 'borderStyle', GO);
+					l.fieldView.on('input', () => {
+						this.borderColor = l.fieldView.value;
+					});
+					this.on('change:borderStyle', (t, n, o, i) => {
+						if (!GO(o)) {
+							this.borderColor = '';
+							this.borderWidth = '';
+						}
+						if (!GO(i)) {
+							this.borderColor = e.color;
+							this.borderWidth = e.width;
+						}
+					});
+					return { borderRowLabel: r, borderStyleDropdown: a, borderColorInput: l, borderWidthInput: c };
+				}
+				_createBackgroundFields() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new XC(t);
+					n.text = e('Background');
+					const o = vO({
+						colorConfig: this.options.backgroundColors,
+						columns: 5,
+						defaultColorValue: this.options.defaultTableCellProperties.backgroundColor,
+					});
+					const i = new wA(t, o);
+					i.set({ label: e('Color'), class: 'ck-table-cell-properties-form__background' });
+					i.fieldView.bind('value').to(this, 'backgroundColor');
+					i.fieldView.on('input', () => {
+						this.backgroundColor = i.fieldView.value;
+					});
+					return { backgroundRowLabel: n, backgroundInput: i };
+				}
+				_createDimensionFields() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new XC(t);
+					n.text = e('Dimensions');
+					const o = new wA(t, CA);
+					o.set({ label: e('Width'), class: 'ck-table-form__dimensions-row__width' });
+					o.fieldView.bind('value').to(this, 'width');
+					o.fieldView.on('input', () => {
+						this.width = o.fieldView.element.value;
+					});
+					const i = new Lk(t);
+					i.setTemplate({
+						tag: 'span',
+						attributes: { class: ['ck-table-form__dimension-operator'] },
+						children: [{ text: '×' }],
+					});
+					const r = new wA(t, CA);
+					r.set({ label: e('Height'), class: 'ck-table-form__dimensions-row__height' });
+					r.fieldView.bind('value').to(this, 'height');
+					r.fieldView.on('input', () => {
+						this.height = r.fieldView.element.value;
+					});
+					return { dimensionsLabel: n, widthInput: o, operatorLabel: i, heightInput: r };
+				}
+				_createPaddingField() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new wA(t, CA);
+					n.set({ label: e('Padding'), class: 'ck-table-cell-properties-form__padding' });
+					n.fieldView.bind('value').to(this, 'padding');
+					n.fieldView.on('input', () => {
+						this.padding = n.fieldView.element.value;
+					});
+					return n;
+				}
+				_createAlignmentFields() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new XC(t);
+					n.text = e('Table cell text alignment');
+					const o = new kC(t);
+					const i = this.locale.contentLanguageDirection === 'rtl';
+					o.set({ isCompact: true, ariaLabel: e('Horizontal text alignment toolbar') });
+					AO({
+						view: this,
+						icons: UO,
+						toolbar: o,
+						labels: this._horizontalAlignmentLabels,
+						propertyName: 'horizontalAlignment',
+						nameToValue: t => {
+							if (i) {
+								if (t === 'left') {
+									return 'right';
+								} else if (t === 'right') {
+									return 'left';
+								}
+							}
+							return t;
+						},
+						defaultValue: this.options.defaultTableCellProperties.horizontalAlignment,
+					});
+					const r = new kC(t);
+					r.set({ isCompact: true, ariaLabel: e('Vertical text alignment toolbar') });
+					AO({
+						view: this,
+						icons: UO,
+						toolbar: r,
+						labels: this._verticalAlignmentLabels,
+						propertyName: 'verticalAlignment',
+						defaultValue: this.options.defaultTableCellProperties.verticalAlignment,
+					});
+					return { horizontalAlignmentToolbar: o, verticalAlignmentToolbar: r, alignmentLabel: n };
+				}
+				_createActionButtons() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new xw(t);
+					const o = new xw(t);
+					const i = [this.borderWidthInput, this.borderColorInput, this.backgroundInput, this.paddingInput];
+					n.set({
+						label: e('Save'),
+						icon: yk.check,
+						class: 'ck-button-save',
+						type: 'submit',
+						withText: true,
+					});
+					n.bind('isEnabled').toMany(i, 'errorText', (...t) => t.every(t => !t));
+					o.set({
+						label: e('Cancel'),
+						icon: yk.cancel,
+						class: 'ck-button-cancel',
+						type: 'cancel',
+						withText: true,
+					});
+					o.delegate('execute').to(this, 'cancel');
+					return { saveButtonView: n, cancelButtonView: o };
+				}
+				get _horizontalAlignmentLabels() {
+					const t = this.locale;
+					const e = this.t;
+					const n = e('Align cell text to the left');
+					const o = e('Align cell text to the center');
+					const i = e('Align cell text to the right');
+					const r = e('Justify cell text');
+					if (t.uiLanguageDirection === 'rtl') {
+						return { right: i, center: o, left: n, justify: r };
+					} else {
+						return { left: n, center: o, right: i, justify: r };
+					}
+				}
+				get _verticalAlignmentLabels() {
+					const t = this.t;
+					return {
+						top: t('Align cell text to the top'),
+						middle: t('Align cell text to the middle'),
+						bottom: t('Align cell text to the bottom'),
+					};
+				}
+			}
+			function GO(t) {
+				return t !== 'none';
+			}
+			function KO(t) {
+				const e = t.getSelectedElement();
+				if (e && YO(e)) {
 					return e;
 				}
 				return null;
 			}
-			function jF(t) {
+			function qO(t) {
 				let e = t.getFirstPosition().parent;
 				while (e) {
-					if (e.is('element') && qF(e)) {
+					if (e.is('element') && YO(e)) {
 						return e;
 					}
 					e = e.parent;
 				}
 				return null;
 			}
-			function qF(t) {
-				return !!t.getCustomProperty('table') && Iy(t);
+			function YO(t) {
+				return !!t.getCustomProperty('table') && Wy(t);
 			}
-			class WF extends Kn {
+			const $O = SA.defaultPositions;
+			const QO = [
+				$O.northArrowSouth,
+				$O.northArrowSouthWest,
+				$O.northArrowSouthEast,
+				$O.southArrowNorth,
+				$O.southArrowNorthWest,
+				$O.southArrowNorthEast,
+			];
+			const JO = [...QO, tx];
+			function ZO(t, e) {
+				const n = t.plugins.get('ContextualBalloon');
+				if (qO(t.editing.view.document.selection)) {
+					let o;
+					if (e === 'cell') {
+						o = tR(t);
+					} else {
+						o = XO(t);
+					}
+					n.updatePosition(o);
+				}
+			}
+			function XO(t) {
+				const e = t.model.document.selection.getFirstPosition();
+				const n = e.findAncestor('table');
+				const o = t.editing.mapper.toViewElement(n);
+				return { target: t.editing.view.domConverter.viewToDom(o), positions: JO };
+			}
+			function tR(t) {
+				const e = t.editing.mapper;
+				const n = t.editing.view.domConverter;
+				const o = t.model.document.selection;
+				if (o.rangeCount > 1) {
+					return { target: () => nR(o.getRanges(), t), positions: QO };
+				}
+				const i = eR(o.getFirstPosition());
+				const r = e.toViewElement(i);
+				return { target: n.viewToDom(r), positions: QO };
+			}
+			function eR(t) {
+				const e = t.nodeAfter && t.nodeAfter.is('element', 'tableCell');
+				return e ? t.nodeAfter : t.findAncestor('tableCell');
+			}
+			function nR(t, e) {
+				const n = e.editing.mapper;
+				const o = e.editing.view.domConverter;
+				const i = Array.from(t).map(t => {
+					const e = eR(t.start);
+					const i = n.toViewElement(e);
+					return new dg(o.viewToDom(i));
+				});
+				return dg.getBoundingRect(i);
+			}
+			var oR =
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m11.105 18-.17 1H2.5A1.5 1.5 0 0 1 1 17.5v-15A1.5 1.5 0 0 1 2.5 1h15A1.5 1.5 0 0 1 19 2.5v9.975l-.85-.124-.15-.302V8h-5v4h.021l-.172.351-1.916.28-.151.027c-.287.063-.54.182-.755.341L8 13v5h3.105zM2 12h5V8H2v4zm10-4H8v4h4V8zM2 2v5h5V2H2zm0 16h5v-5H2v5zM13 7h5V2h-5v5zM8 2v5h4V2H8z" opacity=".6"/><path d="m15.5 11.5 1.323 2.68 2.957.43-2.14 2.085.505 2.946L15.5 18.25l-2.645 1.39.505-2.945-2.14-2.086 2.957-.43L15.5 11.5zM13 6a1 1 0 0 1 1 1v3.172a2.047 2.047 0 0 0-.293.443l-.858 1.736-1.916.28-.151.027A1.976 1.976 0 0 0 9.315 14H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6zm-1 2H8v4h4V8z"/></svg>';
+			function iR(t) {
+				if (!t || !T(t)) {
+					return t;
+				}
+				const { top: e, right: n, bottom: o, left: i } = t;
+				if (e == n && n == o && o == i) {
+					return e;
+				}
+			}
+			function rR(t, e) {
+				const n = parseFloat(t);
+				if (Number.isNaN(n)) {
+					return t;
+				}
+				if (String(n) !== String(t)) {
+					return t;
+				}
+				return `${n}${e}`;
+			}
+			function sR(t, e = {}) {
+				const n = Object.assign(
+					{
+						borderStyle: 'none',
+						borderWidth: '',
+						borderColor: '',
+						backgroundColor: '',
+						width: '',
+						height: '',
+					},
+					t,
+				);
+				if (e.includeAlignmentProperty && !n.alignment) {
+					n.alignment = 'center';
+				}
+				if (e.includePaddingProperty && !n.padding) {
+					n.padding = '';
+				}
+				if (e.includeVerticalAlignmentProperty && !n.verticalAlignment) {
+					n.verticalAlignment = 'middle';
+				}
+				if (e.includeHorizontalAlignmentProperty && !n.horizontalAlignment) {
+					n.horizontalAlignment = e.isRightToLeftContent ? 'right' : 'left';
+				}
+				return n;
+			}
+			const aR = 500;
+			const cR = {
+				borderStyle: 'tableCellBorderStyle',
+				borderColor: 'tableCellBorderColor',
+				borderWidth: 'tableCellBorderWidth',
+				width: 'tableCellWidth',
+				height: 'tableCellHeight',
+				padding: 'tableCellPadding',
+				backgroundColor: 'tableCellBackgroundColor',
+				horizontalAlignment: 'tableCellHorizontalAlignment',
+				verticalAlignment: 'tableCellVerticalAlignment',
+			};
+			class lR extends Hn {
 				static get requires() {
-					return [oD];
+					return [GA];
+				}
+				static get pluginName() {
+					return 'TableCellPropertiesUI';
+				}
+				constructor(t) {
+					super(t);
+					t.config.define('table.tableCellProperties', { borderColors: _O, backgroundColors: _O });
+				}
+				init() {
+					const t = this.editor;
+					const e = t.t;
+					this._defaultTableCellProperties = sR(t.config.get('table.tableCellProperties.defaultProperties'), {
+						includeVerticalAlignmentProperty: true,
+						includeHorizontalAlignmentProperty: true,
+						includePaddingProperty: true,
+						isRightToLeftContent: t.locale.contentLanguageDirection === 'rtl',
+					});
+					this._balloon = t.plugins.get(GA);
+					this.view = this._createPropertiesView();
+					this._undoStepBatch = null;
+					t.ui.componentFactory.add('tableCellProperties', n => {
+						const o = new xw(n);
+						o.set({ label: e('Cell properties'), icon: oR, tooltip: true });
+						this.listenTo(o, 'execute', () => this._showView());
+						const i = Object.values(cR).map(e => t.commands.get(e));
+						o.bind('isEnabled').toMany(i, 'isEnabled', (...t) => t.some(t => t));
+						return o;
+					});
+				}
+				destroy() {
+					super.destroy();
+					this.view.destroy();
+				}
+				_createPropertiesView() {
+					const t = this.editor;
+					const e = t.editing.view.document;
+					const n = t.config.get('table.tableCellProperties');
+					const o = Nw(n.borderColors);
+					const i = Mw(t.locale, o);
+					const r = Nw(n.backgroundColors);
+					const s = Mw(t.locale, r);
+					const a = new WO(t.locale, {
+						borderColors: i,
+						backgroundColors: s,
+						defaultTableCellProperties: this._defaultTableCellProperties,
+					});
+					const c = t.t;
+					a.render();
+					this.listenTo(a, 'submit', () => {
+						this._hideView();
+					});
+					this.listenTo(a, 'cancel', () => {
+						if (this._undoStepBatch.operations.length) {
+							t.execute('undo', this._undoStepBatch);
+						}
+						this._hideView();
+					});
+					a.keystrokes.set('Esc', (t, e) => {
+						this._hideView();
+						e();
+					});
+					this.listenTo(t.ui, 'update', () => {
+						if (!qO(e.selection)) {
+							this._hideView();
+						} else if (this._isViewVisible) {
+							ZO(t, 'cell');
+						}
+					});
+					xk({
+						emitter: a,
+						activator: () => this._isViewInBalloon,
+						contextElements: [this._balloon.view.element],
+						callback: () => this._hideView(),
+					});
+					const l = mO(c);
+					const d = pO(c);
+					a.on(
+						'change:borderStyle',
+						this._getPropertyChangeCallback(
+							'tableCellBorderStyle',
+							this._defaultTableCellProperties.borderStyle,
+						),
+					);
+					a.on(
+						'change:borderColor',
+						this._getValidatedPropertyChangeCallback({
+							viewField: a.borderColorInput,
+							commandName: 'tableCellBorderColor',
+							errorText: l,
+							validator: bO,
+							defaultValue: this._defaultTableCellProperties.borderColor,
+						}),
+					);
+					a.on(
+						'change:borderWidth',
+						this._getValidatedPropertyChangeCallback({
+							viewField: a.borderWidthInput,
+							commandName: 'tableCellBorderWidth',
+							errorText: d,
+							validator: wO,
+							defaultValue: this._defaultTableCellProperties.borderWidth,
+						}),
+					);
+					a.on(
+						'change:padding',
+						this._getValidatedPropertyChangeCallback({
+							viewField: a.paddingInput,
+							commandName: 'tableCellPadding',
+							errorText: d,
+							validator: kO,
+							defaultValue: this._defaultTableCellProperties.padding,
+						}),
+					);
+					a.on(
+						'change:width',
+						this._getValidatedPropertyChangeCallback({
+							viewField: a.widthInput,
+							commandName: 'tableCellWidth',
+							errorText: d,
+							validator: kO,
+							defaultValue: this._defaultTableCellProperties.width,
+						}),
+					);
+					a.on(
+						'change:height',
+						this._getValidatedPropertyChangeCallback({
+							viewField: a.heightInput,
+							commandName: 'tableCellHeight',
+							errorText: d,
+							validator: kO,
+							defaultValue: this._defaultTableCellProperties.height,
+						}),
+					);
+					a.on(
+						'change:backgroundColor',
+						this._getValidatedPropertyChangeCallback({
+							viewField: a.backgroundInput,
+							commandName: 'tableCellBackgroundColor',
+							errorText: l,
+							validator: bO,
+							defaultValue: this._defaultTableCellProperties.backgroundColor,
+						}),
+					);
+					a.on(
+						'change:horizontalAlignment',
+						this._getPropertyChangeCallback(
+							'tableCellHorizontalAlignment',
+							this._defaultTableCellProperties.horizontalAlignment,
+						),
+					);
+					a.on(
+						'change:verticalAlignment',
+						this._getPropertyChangeCallback(
+							'tableCellVerticalAlignment',
+							this._defaultTableCellProperties.verticalAlignment,
+						),
+					);
+					return a;
+				}
+				_fillViewFormFromCommandValues() {
+					const t = this.editor.commands;
+					const e = t.get('tableCellBorderStyle');
+					Object.entries(cR)
+						.map(([e, n]) => {
+							const o = this._defaultTableCellProperties[e] || '';
+							return [e, t.get(n).value || o];
+						})
+						.forEach(([t, n]) => {
+							if ((t === 'borderColor' || t === 'borderWidth') && e.value === 'none') {
+								return;
+							}
+							this.view.set(t, n);
+						});
+				}
+				_showView() {
+					const t = this.editor;
+					this._fillViewFormFromCommandValues();
+					this._balloon.add({ view: this.view, position: tR(t) });
+					this._undoStepBatch = t.model.createBatch();
+					this.view.focus();
+				}
+				_hideView() {
+					if (!this._isViewInBalloon) {
+						return;
+					}
+					const t = this.editor;
+					this.stopListening(t.ui, 'update');
+					this.view.saveButtonView.focus();
+					this._balloon.remove(this.view);
+					this.editor.editing.view.focus();
+				}
+				get _isViewVisible() {
+					return this._balloon.visibleView === this.view;
+				}
+				get _isViewInBalloon() {
+					return this._balloon.hasView(this.view);
+				}
+				_getPropertyChangeCallback(t, e) {
+					return (n, o, i, r) => {
+						if (!r && e === i) {
+							return;
+						}
+						this.editor.execute(t, { value: i, batch: this._undoStepBatch });
+					};
+				}
+				_getValidatedPropertyChangeCallback(t) {
+					const { commandName: e, viewField: n, validator: o, errorText: i, defaultValue: r } = t;
+					const s = $h(() => {
+						n.errorText = i;
+					}, aR);
+					return (t, i, a, c) => {
+						s.cancel();
+						if (!c && r === a) {
+							return;
+						}
+						if (o(a)) {
+							this.editor.execute(e, { value: a, batch: this._undoStepBatch });
+							n.errorText = null;
+						} else {
+							s();
+						}
+					};
+				}
+			}
+			function dR(t, e) {
+				const {
+					viewElement: n,
+					defaultValue: o,
+					modelAttribute: i,
+					styleName: r,
+					reduceBoxSides: s = false,
+				} = e;
+				t.for('upcast').attributeToAttribute({
+					view: { name: n, styles: { [r]: /[\s\S]+/ } },
+					model: {
+						key: i,
+						value: t => {
+							const e = t.getNormalizedStyle(r);
+							const n = s ? fR(e) : e;
+							if (o !== n) {
+								return n;
+							}
+						},
+					},
+				});
+			}
+			function uR(t, e, n) {
+				t.for('upcast').add(t =>
+					t.on('element:' + e, (t, e, o) => {
+						if (!e.modelRange) {
+							return;
+						}
+						const i = [
+							'border-top-width',
+							'border-top-color',
+							'border-top-style',
+							'border-bottom-width',
+							'border-bottom-color',
+							'border-bottom-style',
+							'border-right-width',
+							'border-right-color',
+							'border-right-style',
+							'border-left-width',
+							'border-left-color',
+							'border-left-style',
+						].filter(t => e.viewItem.hasStyle(t));
+						if (!i.length) {
+							return;
+						}
+						const r = { styles: i };
+						if (!o.consumable.test(e.viewItem, r)) {
+							return;
+						}
+						const s = [...e.modelRange.getItems({ shallow: true })].pop();
+						o.consumable.consume(e.viewItem, r);
+						const a = {
+							style: e.viewItem.getNormalizedStyle('border-style'),
+							color: e.viewItem.getNormalizedStyle('border-color'),
+							width: e.viewItem.getNormalizedStyle('border-width'),
+						};
+						const c = { style: fR(a.style), color: fR(a.color), width: fR(a.width) };
+						if (c.style !== n.style) {
+							o.writer.setAttribute('borderStyle', c.style, s);
+						}
+						if (c.color !== n.color) {
+							o.writer.setAttribute('borderColor', c.color, s);
+						}
+						if (c.width !== n.width) {
+							o.writer.setAttribute('borderWidth', c.width, s);
+						}
+					}),
+				);
+			}
+			function hR(t, { modelElement: e, modelAttribute: n, styleName: o }) {
+				t.for('downcast').attributeToAttribute({
+					model: { name: e, key: n },
+					view: t => ({ key: 'style', value: { [o]: t } }),
+				});
+			}
+			function gR(t, { modelAttribute: e, styleName: n }) {
+				t.for('downcast').add(t =>
+					t.on(`attribute:${e}:table`, (t, e, o) => {
+						const { item: i, attributeNewValue: r } = e;
+						const { mapper: s, writer: a } = o;
+						if (!o.consumable.consume(e.item, t.name)) {
+							return;
+						}
+						const c = [...s.toViewElement(i).getChildren()].find(t => t.is('element', 'table'));
+						if (r) {
+							a.setStyle(n, r, c);
+						} else {
+							a.removeStyle(n, c);
+						}
+					}),
+				);
+			}
+			function fR(t) {
+				if (!t) {
+					return;
+				}
+				const e = ['top', 'right', 'bottom', 'left'].map(e => t[e]).reduce((t, e) => (t == e ? t : null));
+				return e || t;
+			}
+			class mR extends Wn {
+				constructor(t, e, n) {
+					super(t);
+					this.attributeName = e;
+					this._defaultValue = n;
+				}
+				refresh() {
+					const t = this.editor;
+					const e = Hz(t.model.document.selection);
+					this.isEnabled = !!e.length;
+					this.value = this._getSingleValue(e);
+				}
+				execute(t = {}) {
+					const { value: e, batch: n } = t;
+					const o = this.editor.model;
+					const i = Hz(o.document.selection);
+					const r = this._getValueToSet(e);
+					o.enqueueChange(n || 'default', t => {
+						if (r) {
+							i.forEach(e => t.setAttribute(this.attributeName, r, e));
+						} else {
+							i.forEach(e => t.removeAttribute(this.attributeName, e));
+						}
+					});
+				}
+				_getAttribute(t) {
+					if (!t) {
+						return;
+					}
+					const e = t.getAttribute(this.attributeName);
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+				_getValueToSet(t) {
+					if (t === this._defaultValue) {
+						return;
+					}
+					return t;
+				}
+				_getSingleValue(t) {
+					const e = this._getAttribute(t[0]);
+					const n = t.every(t => this._getAttribute(t) === e);
+					return n ? e : undefined;
+				}
+			}
+			class pR extends mR {
+				constructor(t, e) {
+					super(t, 'padding', e);
+				}
+				_getAttribute(t) {
+					if (!t) {
+						return;
+					}
+					const e = iR(t.getAttribute(this.attributeName));
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+				_getValueToSet(t) {
+					t = rR(t, 'px');
+					if (t === this._defaultValue) {
+						return;
+					}
+					return t;
+				}
+			}
+			class bR extends mR {
+				constructor(t, e) {
+					super(t, 'width', e);
+				}
+				_getValueToSet(t) {
+					t = rR(t, 'px');
+					if (t === this._defaultValue) {
+						return;
+					}
+					return t;
+				}
+			}
+			class kR extends mR {
+				constructor(t, e) {
+					super(t, 'height', e);
+				}
+				_getValueToSet(t) {
+					t = rR(t, 'px');
+					if (t === this._defaultValue) {
+						return null;
+					}
+					return t;
+				}
+			}
+			class wR extends mR {
+				constructor(t, e) {
+					super(t, 'backgroundColor', e);
+				}
+			}
+			class CR extends mR {
+				constructor(t, e) {
+					super(t, 'verticalAlignment', e);
+				}
+			}
+			class AR extends mR {
+				constructor(t, e) {
+					super(t, 'horizontalAlignment', e);
+				}
+			}
+			class _R extends mR {
+				constructor(t, e) {
+					super(t, 'borderStyle', e);
+				}
+				_getAttribute(t) {
+					if (!t) {
+						return;
+					}
+					const e = iR(t.getAttribute(this.attributeName));
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+			}
+			class vR extends mR {
+				constructor(t, e) {
+					super(t, 'borderColor', e);
+				}
+				_getAttribute(t) {
+					if (!t) {
+						return;
+					}
+					const e = iR(t.getAttribute(this.attributeName));
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+			}
+			class yR extends mR {
+				constructor(t, e) {
+					super(t, 'borderWidth', e);
+				}
+				_getAttribute(t) {
+					if (!t) {
+						return;
+					}
+					const e = iR(t.getAttribute(this.attributeName));
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+				_getValueToSet(t) {
+					t = rR(t, 'px');
+					if (t === this._defaultValue) {
+						return;
+					}
+					return t;
+				}
+			}
+			const xR = /^(top|middle|bottom)$/;
+			const ER = /^(left|center|right|justify)$/;
+			class DR extends Hn {
+				static get pluginName() {
+					return 'TableCellPropertiesEditing';
+				}
+				static get requires() {
+					return [cL];
+				}
+				init() {
+					const t = this.editor;
+					const e = t.model.schema;
+					const n = t.conversion;
+					t.config.define('table.tableCellProperties.defaultProperties', {});
+					const o = sR(t.config.get('table.tableCellProperties.defaultProperties'), {
+						includeVerticalAlignmentProperty: true,
+						includeHorizontalAlignmentProperty: true,
+						includePaddingProperty: true,
+						isRightToLeftContent: t.locale.contentLanguageDirection === 'rtl',
+					});
+					t.data.addStyleProcessorRules(pv);
+					TR(e, n, { color: o.borderColor, style: o.borderStyle, width: o.borderWidth });
+					t.commands.add('tableCellBorderStyle', new _R(t, o.borderStyle));
+					t.commands.add('tableCellBorderColor', new vR(t, o.borderColor));
+					t.commands.add('tableCellBorderWidth', new yR(t, o.borderWidth));
+					IR(e, n, o.horizontalAlignment);
+					t.commands.add('tableCellHorizontalAlignment', new AR(t, o.horizontalAlignment));
+					MR(e, n, { modelAttribute: 'width', styleName: 'width', defaultValue: o.width });
+					t.commands.add('tableCellWidth', new bR(t, o.width));
+					MR(e, n, { modelAttribute: 'height', styleName: 'height', defaultValue: o.height });
+					t.commands.add('tableCellHeight', new kR(t, o.height));
+					t.data.addStyleProcessorRules(Iv);
+					MR(e, n, {
+						modelAttribute: 'padding',
+						styleName: 'padding',
+						reduceBoxSides: true,
+						defaultValue: o.padding,
+					});
+					t.commands.add('tableCellPadding', new pR(t, o.padding));
+					t.data.addStyleProcessorRules(fv);
+					MR(e, n, {
+						modelAttribute: 'backgroundColor',
+						styleName: 'background-color',
+						defaultValue: o.backgroundColor,
+					});
+					t.commands.add('tableCellBackgroundColor', new wR(t, o.backgroundColor));
+					SR(e, n, o.verticalAlignment);
+					t.commands.add('tableCellVerticalAlignment', new CR(t, o.verticalAlignment));
+				}
+			}
+			function TR(t, e, n) {
+				t.extend('tableCell', { allowAttributes: ['borderWidth', 'borderColor', 'borderStyle'] });
+				uR(e, 'td', n);
+				uR(e, 'th', n);
+				hR(e, { modelElement: 'tableCell', modelAttribute: 'borderStyle', styleName: 'border-style' });
+				hR(e, { modelElement: 'tableCell', modelAttribute: 'borderColor', styleName: 'border-color' });
+				hR(e, { modelElement: 'tableCell', modelAttribute: 'borderWidth', styleName: 'border-width' });
+			}
+			function IR(t, e, n) {
+				t.extend('tableCell', { allowAttributes: ['horizontalAlignment'] });
+				e.for('downcast').attributeToAttribute({
+					model: { name: 'tableCell', key: 'horizontalAlignment' },
+					view: t => ({ key: 'style', value: { 'text-align': t } }),
+				});
+				e.for('upcast')
+					.attributeToAttribute({
+						view: { name: /^(td|th)$/, styles: { 'text-align': ER } },
+						model: {
+							key: 'horizontalAlignment',
+							value: t => {
+								const e = t.getStyle('text-align');
+								return e === n ? null : e;
+							},
+						},
+					})
+					.attributeToAttribute({
+						view: { name: /^(td|th)$/, attributes: { align: ER } },
+						model: {
+							key: 'horizontalAlignment',
+							value: t => {
+								const e = t.getAttribute('align');
+								return e === n ? null : e;
+							},
+						},
+					});
+			}
+			function SR(t, e, n) {
+				t.extend('tableCell', { allowAttributes: ['verticalAlignment'] });
+				e.for('downcast').attributeToAttribute({
+					model: { name: 'tableCell', key: 'verticalAlignment' },
+					view: t => ({ key: 'style', value: { 'vertical-align': t } }),
+				});
+				e.for('upcast')
+					.attributeToAttribute({
+						view: { name: /^(td|th)$/, styles: { 'vertical-align': xR } },
+						model: {
+							key: 'verticalAlignment',
+							value: t => {
+								const e = t.getStyle('vertical-align');
+								return e === n ? null : e;
+							},
+						},
+					})
+					.attributeToAttribute({
+						view: { name: /^(td|th)$/, attributes: { valign: xR } },
+						model: {
+							key: 'verticalAlignment',
+							value: t => {
+								const e = t.getAttribute('valign');
+								return e === n ? null : e;
+							},
+						},
+					});
+			}
+			function MR(t, e, n) {
+				const { modelAttribute: o } = n;
+				t.extend('tableCell', { allowAttributes: [o] });
+				dR(e, { viewElement: /^(td|th)$/, ...n });
+				hR(e, { modelElement: 'tableCell', ...n });
+			}
+			class NR extends Hn {
+				static get pluginName() {
+					return 'TableCellProperties';
+				}
+				static get requires() {
+					return [DR, lR];
+				}
+			}
+			class BR extends Wn {
+				constructor(t, e, n) {
+					super(t);
+					this.attributeName = e;
+					this._defaultValue = n;
+				}
+				refresh() {
+					const t = this.editor;
+					const e = t.model.document.selection;
+					const n = e.getFirstPosition().findAncestor('table');
+					this.isEnabled = !!n;
+					this.value = this._getValue(n);
+				}
+				execute(t = {}) {
+					const e = this.editor.model;
+					const n = e.document.selection;
+					const { value: o, batch: i } = t;
+					const r = n.getFirstPosition().findAncestor('table');
+					const s = this._getValueToSet(o);
+					e.enqueueChange(i || 'default', t => {
+						if (s) {
+							t.setAttribute(this.attributeName, s, r);
+						} else {
+							t.removeAttribute(this.attributeName, r);
+						}
+					});
+				}
+				_getValue(t) {
+					if (!t) {
+						return;
+					}
+					const e = t.getAttribute(this.attributeName);
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+				_getValueToSet(t) {
+					if (t === this._defaultValue) {
+						return;
+					}
+					return t;
+				}
+			}
+			class zR extends BR {
+				constructor(t, e) {
+					super(t, 'backgroundColor', e);
+				}
+			}
+			class PR extends BR {
+				constructor(t, e) {
+					super(t, 'borderColor', e);
+				}
+				_getValue(t) {
+					if (!t) {
+						return;
+					}
+					const e = iR(t.getAttribute(this.attributeName));
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+			}
+			class LR extends BR {
+				constructor(t, e) {
+					super(t, 'borderStyle', e);
+				}
+				_getValue(t) {
+					if (!t) {
+						return;
+					}
+					const e = iR(t.getAttribute(this.attributeName));
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+			}
+			class OR extends BR {
+				constructor(t, e) {
+					super(t, 'borderWidth', e);
+				}
+				_getValue(t) {
+					if (!t) {
+						return;
+					}
+					const e = iR(t.getAttribute(this.attributeName));
+					if (e === this._defaultValue) {
+						return;
+					}
+					return e;
+				}
+				_getValueToSet(t) {
+					t = rR(t, 'px');
+					if (t === this._defaultValue) {
+						return;
+					}
+					return t;
+				}
+			}
+			class RR extends BR {
+				constructor(t, e) {
+					super(t, 'width', e);
+				}
+				_getValueToSet(t) {
+					t = rR(t, 'px');
+					if (t === this._defaultValue) {
+						return;
+					}
+					return t;
+				}
+			}
+			class jR extends BR {
+				constructor(t, e) {
+					super(t, 'height', e);
+				}
+				_getValueToSet(t) {
+					t = rR(t, 'px');
+					if (t === this._defaultValue) {
+						return null;
+					}
+					return t;
+				}
+			}
+			class FR extends BR {
+				constructor(t, e) {
+					super(t, 'alignment', e);
+				}
+			}
+			const VR = /^(left|center|right)$/;
+			const HR = /^(left|none|right)$/;
+			class UR extends Hn {
+				static get pluginName() {
+					return 'TablePropertiesEditing';
+				}
+				static get requires() {
+					return [cL];
+				}
+				init() {
+					const t = this.editor;
+					const e = t.model.schema;
+					const n = t.conversion;
+					t.config.define('table.tableProperties.defaultProperties', {});
+					const o = sR(t.config.get('table.tableProperties.defaultProperties'), {
+						includeAlignmentProperty: true,
+					});
+					t.data.addStyleProcessorRules(pv);
+					WR(e, n, { color: o.borderColor, style: o.borderStyle, width: o.borderWidth });
+					t.commands.add('tableBorderColor', new PR(t, o.borderColor));
+					t.commands.add('tableBorderStyle', new LR(t, o.borderStyle));
+					t.commands.add('tableBorderWidth', new OR(t, o.borderWidth));
+					GR(e, n, o.alignment);
+					t.commands.add('tableAlignment', new FR(t, o.alignment));
+					qR(e, n, { modelAttribute: 'width', styleName: 'width', defaultValue: o.width });
+					t.commands.add('tableWidth', new RR(t, o.width));
+					qR(e, n, { modelAttribute: 'height', styleName: 'height', defaultValue: o.height });
+					t.commands.add('tableHeight', new jR(t, o.height));
+					t.data.addStyleProcessorRules(fv);
+					KR(e, n, {
+						modelAttribute: 'backgroundColor',
+						styleName: 'background-color',
+						defaultValue: o.backgroundColor,
+					});
+					t.commands.add('tableBackgroundColor', new zR(t, o.backgroundColor));
+				}
+			}
+			function WR(t, e, n) {
+				t.extend('table', { allowAttributes: ['borderWidth', 'borderColor', 'borderStyle'] });
+				uR(e, 'table', n);
+				gR(e, { modelAttribute: 'borderColor', styleName: 'border-color' });
+				gR(e, { modelAttribute: 'borderStyle', styleName: 'border-style' });
+				gR(e, { modelAttribute: 'borderWidth', styleName: 'border-width' });
+			}
+			function GR(t, e, n) {
+				t.extend('table', { allowAttributes: ['alignment'] });
+				e.for('downcast').attributeToAttribute({
+					model: { name: 'table', key: 'alignment' },
+					view: t => ({ key: 'style', value: { float: t === 'center' ? 'none' : t } }),
+					converterPriority: 'high',
+				});
+				e.for('upcast')
+					.attributeToAttribute({
+						view: { name: /^(table|figure)$/, styles: { float: HR } },
+						model: {
+							key: 'alignment',
+							value: t => {
+								let e = t.getStyle('float');
+								if (e === 'none') {
+									e = 'center';
+								}
+								return e === n ? null : e;
+							},
+						},
+					})
+					.attributeToAttribute({
+						view: { attributes: { align: VR } },
+						model: {
+							name: 'table',
+							key: 'alignment',
+							value: t => {
+								const e = t.getAttribute('align');
+								return e === n ? null : e;
+							},
+						},
+					});
+			}
+			function KR(t, e, n) {
+				const { modelAttribute: o } = n;
+				t.extend('table', { allowAttributes: [o] });
+				dR(e, { viewElement: 'table', ...n });
+				gR(e, n);
+			}
+			function qR(t, e, n) {
+				const { modelAttribute: o } = n;
+				t.extend('table', { allowAttributes: [o] });
+				dR(e, { viewElement: /^(table|figure)$/, ...n });
+				hR(e, { modelElement: 'table', ...n });
+			}
+			var YR = n(66);
+			var $R = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			$R.insert = 'head';
+			$R.singleton = true;
+			var QR = Mk()(YR['a'], $R);
+			var JR = YR['a'].locals || {};
+			const ZR = { left: yk.objectLeft, center: yk.objectCenter, right: yk.objectRight };
+			class XR extends Lk {
+				constructor(t, e) {
+					super(t);
+					this.set({
+						borderStyle: '',
+						borderWidth: '',
+						borderColor: '',
+						backgroundColor: '',
+						width: '',
+						height: '',
+						alignment: '',
+					});
+					this.options = e;
+					const {
+						borderStyleDropdown: n,
+						borderWidthInput: o,
+						borderColorInput: i,
+						borderRowLabel: r,
+					} = this._createBorderFields();
+					const { backgroundRowLabel: s, backgroundInput: a } = this._createBackgroundFields();
+					const {
+						widthInput: c,
+						operatorLabel: l,
+						heightInput: d,
+						dimensionsLabel: u,
+					} = this._createDimensionFields();
+					const { alignmentToolbar: h, alignmentLabel: g } = this._createAlignmentFields();
+					this.focusTracker = new wg();
+					this.keystrokes = new Cg();
+					this.children = this.createCollection();
+					this.borderStyleDropdown = n;
+					this.borderWidthInput = o;
+					this.borderColorInput = i;
+					this.backgroundInput = a;
+					this.widthInput = c;
+					this.heightInput = d;
+					this.alignmentToolbar = h;
+					const { saveButtonView: f, cancelButtonView: m } = this._createActionButtons();
+					this.saveButtonView = f;
+					this.cancelButtonView = m;
+					this._focusables = new Tk();
+					this._focusCycler = new Lw({
+						focusables: this._focusables,
+						focusTracker: this.focusTracker,
+						keystrokeHandler: this.keystrokes,
+						actions: { focusPrevious: 'shift + tab', focusNext: 'tab' },
+					});
+					this.children.add(new aA(t, { label: this.t('Table properties') }));
+					this.children.add(
+						new SO(t, { labelView: r, children: [r, n, i, o], class: 'ck-table-form__border-row' }),
+					);
+					this.children.add(
+						new SO(t, { labelView: s, children: [s, a], class: 'ck-table-form__background-row' }),
+					);
+					this.children.add(
+						new SO(t, {
+							children: [
+								new SO(t, {
+									labelView: u,
+									children: [u, c, l, d],
+									class: 'ck-table-form__dimensions-row',
+								}),
+								new SO(t, {
+									labelView: g,
+									children: [g, h],
+									class: 'ck-table-properties-form__alignment-row',
+								}),
+							],
+						}),
+					);
+					this.children.add(
+						new SO(t, {
+							children: [this.saveButtonView, this.cancelButtonView],
+							class: 'ck-table-form__action-row',
+						}),
+					);
+					this.setTemplate({
+						tag: 'form',
+						attributes: {
+							class: ['ck', 'ck-form', 'ck-table-form', 'ck-table-properties-form'],
+							tabindex: '-1',
+						},
+						children: this.children,
+					});
+				}
+				render() {
+					super.render();
+					Dk({ view: this });
+					[
+						this.borderStyleDropdown,
+						this.borderColorInput,
+						this.borderWidthInput,
+						this.backgroundInput,
+						this.widthInput,
+						this.heightInput,
+						this.alignmentToolbar,
+						this.saveButtonView,
+						this.cancelButtonView,
+					].forEach(t => {
+						this._focusables.add(t);
+						this.focusTracker.add(t.element);
+					});
+					this.keystrokes.listenTo(this.element);
+				}
+				focus() {
+					this._focusCycler.focusFirst();
+				}
+				_createBorderFields() {
+					const t = this.options.defaultTableProperties;
+					const e = { style: t.borderStyle, width: t.borderWidth, color: t.borderColor };
+					const n = vO({ colorConfig: this.options.borderColors, columns: 5, defaultColorValue: e.color });
+					const o = this.locale;
+					const i = this.t;
+					const r = new XC(o);
+					r.text = i('Border');
+					const s = fO(this.t);
+					const a = new wA(o, AA);
+					a.set({ label: i('Style'), class: 'ck-table-form__border-style' });
+					a.fieldView.buttonView.set({ isOn: false, withText: true, tooltip: i('Style') });
+					a.fieldView.buttonView.bind('label').to(this, 'borderStyle', t => s[t ? t : 'none']);
+					a.fieldView.on('execute', t => {
+						this.borderStyle = t.source._borderStyleValue;
+					});
+					a.bind('isEmpty').to(this, 'borderStyle', t => !t);
+					jC(a.fieldView, CO(this, e.style));
+					const c = new wA(o, CA);
+					c.set({ label: i('Width'), class: 'ck-table-form__border-width' });
+					c.fieldView.bind('value').to(this, 'borderWidth');
+					c.bind('isEnabled').to(this, 'borderStyle', tj);
+					c.fieldView.on('input', () => {
+						this.borderWidth = c.fieldView.element.value;
+					});
+					const l = new wA(o, n);
+					l.set({ label: i('Color'), class: 'ck-table-form__border-color' });
+					l.fieldView.bind('value').to(this, 'borderColor');
+					l.bind('isEnabled').to(this, 'borderStyle', tj);
+					l.fieldView.on('input', () => {
+						this.borderColor = l.fieldView.value;
+					});
+					this.on('change:borderStyle', (t, n, o, i) => {
+						if (!tj(o)) {
+							this.borderColor = '';
+							this.borderWidth = '';
+						}
+						if (!tj(i)) {
+							this.borderColor = e.color;
+							this.borderWidth = e.width;
+						}
+					});
+					return { borderRowLabel: r, borderStyleDropdown: a, borderColorInput: l, borderWidthInput: c };
+				}
+				_createBackgroundFields() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new XC(t);
+					n.text = e('Background');
+					const o = vO({
+						colorConfig: this.options.backgroundColors,
+						columns: 5,
+						defaultColorValue: this.options.defaultTableProperties.backgroundColor,
+					});
+					const i = new wA(t, o);
+					i.set({ label: e('Color'), class: 'ck-table-properties-form__background' });
+					i.fieldView.bind('value').to(this, 'backgroundColor');
+					i.fieldView.on('input', () => {
+						this.backgroundColor = i.fieldView.value;
+					});
+					return { backgroundRowLabel: n, backgroundInput: i };
+				}
+				_createDimensionFields() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new XC(t);
+					n.text = e('Dimensions');
+					const o = new wA(t, CA);
+					o.set({ label: e('Width'), class: 'ck-table-form__dimensions-row__width' });
+					o.fieldView.bind('value').to(this, 'width');
+					o.fieldView.on('input', () => {
+						this.width = o.fieldView.element.value;
+					});
+					const i = new Lk(t);
+					i.setTemplate({
+						tag: 'span',
+						attributes: { class: ['ck-table-form__dimension-operator'] },
+						children: [{ text: '×' }],
+					});
+					const r = new wA(t, CA);
+					r.set({ label: e('Height'), class: 'ck-table-form__dimensions-row__height' });
+					r.fieldView.bind('value').to(this, 'height');
+					r.fieldView.on('input', () => {
+						this.height = r.fieldView.element.value;
+					});
+					return { dimensionsLabel: n, widthInput: o, operatorLabel: i, heightInput: r };
+				}
+				_createAlignmentFields() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new XC(t);
+					n.text = e('Alignment');
+					const o = new kC(t);
+					o.set({ isCompact: true, ariaLabel: e('Table alignment toolbar') });
+					AO({
+						view: this,
+						icons: ZR,
+						toolbar: o,
+						labels: this._alignmentLabels,
+						propertyName: 'alignment',
+						defaultValue: this.options.defaultTableProperties.alignment,
+					});
+					return { alignmentLabel: n, alignmentToolbar: o };
+				}
+				_createActionButtons() {
+					const t = this.locale;
+					const e = this.t;
+					const n = new xw(t);
+					const o = new xw(t);
+					const i = [
+						this.borderWidthInput,
+						this.borderColorInput,
+						this.backgroundInput,
+						this.widthInput,
+						this.heightInput,
+					];
+					n.set({
+						label: e('Save'),
+						icon: yk.check,
+						class: 'ck-button-save',
+						type: 'submit',
+						withText: true,
+					});
+					n.bind('isEnabled').toMany(i, 'errorText', (...t) => t.every(t => !t));
+					o.set({
+						label: e('Cancel'),
+						icon: yk.cancel,
+						class: 'ck-button-cancel',
+						type: 'cancel',
+						withText: true,
+					});
+					o.delegate('execute').to(this, 'cancel');
+					return { saveButtonView: n, cancelButtonView: o };
+				}
+				get _alignmentLabels() {
+					const t = this.locale;
+					const e = this.t;
+					const n = e('Align table to the left');
+					const o = e('Center table');
+					const i = e('Align table to the right');
+					if (t.uiLanguageDirection === 'rtl') {
+						return { right: i, center: o, left: n };
+					} else {
+						return { left: n, center: o, right: i };
+					}
+				}
+			}
+			function tj(t) {
+				return t !== 'none';
+			}
+			var ej =
+				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v5h4V2h1v5h5v1h-5v4h.021l-.172.351-1.916.28-.151.027c-.287.063-.54.182-.755.341L8 13v5H7v-5H2v-1h5V8H2V7h5V2h1zm4 6H8v4h4V8z" opacity=".6"/><path d="m15.5 11.5 1.323 2.68 2.957.43-2.14 2.085.505 2.946L15.5 18.25l-2.645 1.39.505-2.945-2.14-2.086 2.957-.43L15.5 11.5zM17 1a2 2 0 0 1 2 2v9.475l-.85-.124-.857-1.736a2.048 2.048 0 0 0-.292-.44L17 3H3v14h7.808l.402.392L10.935 19H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h14z"/></svg>';
+			const nj = 500;
+			const oj = {
+				borderStyle: 'tableBorderStyle',
+				borderColor: 'tableBorderColor',
+				borderWidth: 'tableBorderWidth',
+				backgroundColor: 'tableBackgroundColor',
+				width: 'tableWidth',
+				height: 'tableHeight',
+				alignment: 'tableAlignment',
+			};
+			class ij extends Hn {
+				static get requires() {
+					return [GA];
+				}
+				static get pluginName() {
+					return 'TablePropertiesUI';
+				}
+				constructor(t) {
+					super(t);
+					t.config.define('table.tableProperties', { borderColors: _O, backgroundColors: _O });
+				}
+				init() {
+					const t = this.editor;
+					const e = t.t;
+					this._defaultTableProperties = sR(t.config.get('table.tableProperties.defaultProperties'), {
+						includeAlignmentProperty: true,
+					});
+					this._balloon = t.plugins.get(GA);
+					this.view = this._createPropertiesView();
+					this._undoStepBatch = null;
+					t.ui.componentFactory.add('tableProperties', n => {
+						const o = new xw(n);
+						o.set({ label: e('Table properties'), icon: ej, tooltip: true });
+						this.listenTo(o, 'execute', () => this._showView());
+						const i = Object.values(oj).map(e => t.commands.get(e));
+						o.bind('isEnabled').toMany(i, 'isEnabled', (...t) => t.some(t => t));
+						return o;
+					});
+				}
+				destroy() {
+					super.destroy();
+					this.view.destroy();
+				}
+				_createPropertiesView() {
+					const t = this.editor;
+					const e = t.config.get('table.tableProperties');
+					const n = Nw(e.borderColors);
+					const o = Mw(t.locale, n);
+					const i = Nw(e.backgroundColors);
+					const r = Mw(t.locale, i);
+					const s = new XR(t.locale, {
+						borderColors: o,
+						backgroundColors: r,
+						defaultTableProperties: this._defaultTableProperties,
+					});
+					const a = t.t;
+					s.render();
+					this.listenTo(s, 'submit', () => {
+						this._hideView();
+					});
+					this.listenTo(s, 'cancel', () => {
+						if (this._undoStepBatch.operations.length) {
+							t.execute('undo', this._undoStepBatch);
+						}
+						this._hideView();
+					});
+					s.keystrokes.set('Esc', (t, e) => {
+						this._hideView();
+						e();
+					});
+					xk({
+						emitter: s,
+						activator: () => this._isViewInBalloon,
+						contextElements: [this._balloon.view.element],
+						callback: () => this._hideView(),
+					});
+					const c = mO(a);
+					const l = pO(a);
+					s.on(
+						'change:borderStyle',
+						this._getPropertyChangeCallback('tableBorderStyle', this._defaultTableProperties.borderStyle),
+					);
+					s.on(
+						'change:borderColor',
+						this._getValidatedPropertyChangeCallback({
+							viewField: s.borderColorInput,
+							commandName: 'tableBorderColor',
+							errorText: c,
+							validator: bO,
+							defaultValue: this._defaultTableProperties.borderColor,
+						}),
+					);
+					s.on(
+						'change:borderWidth',
+						this._getValidatedPropertyChangeCallback({
+							viewField: s.borderWidthInput,
+							commandName: 'tableBorderWidth',
+							errorText: l,
+							validator: wO,
+							defaultValue: this._defaultTableProperties.borderWidth,
+						}),
+					);
+					s.on(
+						'change:backgroundColor',
+						this._getValidatedPropertyChangeCallback({
+							viewField: s.backgroundInput,
+							commandName: 'tableBackgroundColor',
+							errorText: c,
+							validator: bO,
+							defaultValue: this._defaultTableProperties.backgroundColor,
+						}),
+					);
+					s.on(
+						'change:width',
+						this._getValidatedPropertyChangeCallback({
+							viewField: s.widthInput,
+							commandName: 'tableWidth',
+							errorText: l,
+							validator: kO,
+							defaultValue: this._defaultTableProperties.width,
+						}),
+					);
+					s.on(
+						'change:height',
+						this._getValidatedPropertyChangeCallback({
+							viewField: s.heightInput,
+							commandName: 'tableHeight',
+							errorText: l,
+							validator: kO,
+							defaultValue: this._defaultTableProperties.height,
+						}),
+					);
+					s.on(
+						'change:alignment',
+						this._getPropertyChangeCallback('tableAlignment', this._defaultTableProperties.alignment),
+					);
+					return s;
+				}
+				_fillViewFormFromCommandValues() {
+					const t = this.editor.commands;
+					const e = t.get('tableBorderStyle');
+					Object.entries(oj)
+						.map(([e, n]) => {
+							const o = this._defaultTableProperties[e] || '';
+							return [e, t.get(n).value || o];
+						})
+						.forEach(([t, n]) => {
+							if ((t === 'borderColor' || t === 'borderWidth') && e.value === 'none') {
+								return;
+							}
+							this.view.set(t, n);
+						});
+				}
+				_showView() {
+					const t = this.editor;
+					this.listenTo(t.ui, 'update', () => {
+						this._updateView();
+					});
+					this._fillViewFormFromCommandValues();
+					this._balloon.add({ view: this.view, position: XO(t) });
+					this._undoStepBatch = t.model.createBatch();
+					this.view.focus();
+				}
+				_hideView() {
+					const t = this.editor;
+					this.stopListening(t.ui, 'update');
+					this.view.saveButtonView.focus();
+					this._balloon.remove(this.view);
+					this.editor.editing.view.focus();
+				}
+				_updateView() {
+					const t = this.editor;
+					const e = t.editing.view.document;
+					if (!qO(e.selection)) {
+						this._hideView();
+					} else if (this._isViewVisible) {
+						ZO(t, 'table');
+					}
+				}
+				get _isViewVisible() {
+					return this._balloon.visibleView === this.view;
+				}
+				get _isViewInBalloon() {
+					return this._balloon.hasView(this.view);
+				}
+				_getPropertyChangeCallback(t, e) {
+					return (n, o, i, r) => {
+						if (!r && e === i) {
+							return;
+						}
+						this.editor.execute(t, { value: i, batch: this._undoStepBatch });
+					};
+				}
+				_getValidatedPropertyChangeCallback(t) {
+					const { commandName: e, viewField: n, validator: o, errorText: i, defaultValue: r } = t;
+					const s = $h(() => {
+						n.errorText = i;
+					}, nj);
+					return (t, i, a, c) => {
+						s.cancel();
+						if (!c && r === a) {
+							return;
+						}
+						if (o(a)) {
+							this.editor.execute(e, { value: a, batch: this._undoStepBatch });
+							n.errorText = null;
+						} else {
+							s();
+						}
+					};
+				}
+			}
+			class rj extends Hn {
+				static get pluginName() {
+					return 'TableProperties';
+				}
+				static get requires() {
+					return [UR, ij];
+				}
+			}
+			class sj extends Hn {
+				static get requires() {
+					return [mT];
 				}
 				static get pluginName() {
 					return 'TableToolbar';
@@ -37826,26 +41201,26 @@
 				afterInit() {
 					const t = this.editor;
 					const e = t.t;
-					const n = t.plugins.get(oD);
+					const n = t.plugins.get(mT);
 					const o = t.config.get('table.contentToolbar');
 					const i = t.config.get('table.tableToolbar');
 					if (o) {
-						n.register('tableContent', { ariaLabel: e('Table toolbar'), items: o, getRelatedElement: jF });
+						n.register('tableContent', { ariaLabel: e('Table toolbar'), items: o, getRelatedElement: qO });
 					}
 					if (i) {
-						n.register('table', { ariaLabel: e('Table toolbar'), items: i, getRelatedElement: KF });
+						n.register('table', { ariaLabel: e('Table toolbar'), items: i, getRelatedElement: KO });
 					}
 				}
 			}
-			function $F(t, e) {
-				e = e || Sa(t);
+			function aj(t, e) {
+				e = e || Da(t);
 				return `${t}:${e}`;
 			}
-			function GF(t) {
+			function cj(t) {
 				const [e, n] = t.split(':');
 				return { languageCode: e, textDirection: n };
 			}
-			class UF extends qn {
+			class lj extends Wn {
 				refresh() {
 					const t = this.editor.model;
 					const e = t.document;
@@ -37856,7 +41231,7 @@
 					const n = this.editor.model;
 					const o = n.document;
 					const i = o.selection;
-					const r = t ? $F(t, e) : false;
+					const r = t ? aj(t, e) : false;
 					n.change(t => {
 						if (i.isCollapsed) {
 							if (r) {
@@ -37893,7 +41268,7 @@
 					return false;
 				}
 			}
-			class JF extends Kn {
+			class dj extends Hn {
 				static get pluginName() {
 					return 'TextPartLanguageEditing';
 				}
@@ -37912,7 +41287,7 @@
 					t.model.schema.extend('$text', { allowAttributes: 'language' });
 					t.model.schema.setAttributeProperties('language', { copyOnEnter: true });
 					this._defineConverters();
-					t.commands.add('textPartLanguage', new UF(t));
+					t.commands.add('textPartLanguage', new lj(t));
 				}
 				_defineConverters() {
 					const t = this.editor.conversion;
@@ -37922,7 +41297,7 @@
 							value: t => {
 								const e = t.getAttribute('lang');
 								const n = t.getAttribute('dir');
-								return $F(e, n);
+								return aj(e, n);
 							},
 						},
 						view: { name: 'span', attributes: { lang: /[\s\S]+/ } },
@@ -37933,19 +41308,19 @@
 							if (!t) {
 								return;
 							}
-							const { languageCode: n, textDirection: o } = GF(t);
+							const { languageCode: n, textDirection: o } = cj(t);
 							return e.createAttributeElement('span', { lang: n, dir: o });
 						},
 					});
 				}
 			}
-			var YF = n(56);
-			var QF = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
-			QF.insert = 'head';
-			QF.singleton = true;
-			var XF = Bk()(YF['a'], QF);
-			var ZF = YF['a'].locals || {};
-			class tM extends Kn {
+			var uj = n(67);
+			var hj = { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } };
+			hj.insert = 'head';
+			hj.singleton = true;
+			var gj = Mk()(uj['a'], hj);
+			var fj = uj['a'].locals || {};
+			class mj extends Hn {
 				static get pluginName() {
 					return 'TextPartLanguageUI';
 				}
@@ -37960,25 +41335,25 @@
 						const s = new ka();
 						const a = {};
 						const c = t.commands.get('textPartLanguage');
+						s.add({ type: 'button', model: new vA({ label: i, languageCode: false, withText: true }) });
+						s.add({ type: 'separator' });
 						for (const t of n) {
 							const e = {
 								type: 'button',
-								model: new Cv({
+								model: new vA({
 									label: t.title,
 									languageCode: t.languageCode,
 									textDirection: t.textDirection,
 									withText: true,
 								}),
 							};
-							const n = $F(t.languageCode, t.textDirection);
+							const n = aj(t.languageCode, t.textDirection);
 							e.model.bind('isOn').to(c, 'value', t => t === n);
 							s.add(e);
 							a[n] = t.title;
 						}
-						s.add({ type: 'separator' });
-						s.add({ type: 'button', model: new Cv({ label: i, languageCode: false, withText: true }) });
-						const l = F_(e);
-						N_(l, s);
+						const l = OC(e);
+						jC(l, s);
 						l.buttonView.set({ isOn: false, withText: true, tooltip: r });
 						l.extendTemplate({ attributes: { class: ['ck-text-fragment-language-dropdown'] } });
 						l.bind('isEnabled').to(c, 'isEnabled');
@@ -37991,95 +41366,46 @@
 					});
 				}
 			}
-			class eM extends Kn {
+			class pj extends Hn {
 				static get requires() {
-					return [JF, tM];
+					return [dj, mj];
 				}
 				static get pluginName() {
 					return 'TextPartLanguage';
 				}
 			}
-			const nM = 'underline';
-			class oM extends Kn {
-				static get pluginName() {
-					return 'UnderlineEditing';
-				}
-				init() {
-					const t = this.editor;
-					t.model.schema.extend('$text', { allowAttributes: nM });
-					t.model.schema.setAttributeProperties(nM, { isFormatting: true, copyOnEnter: true });
-					t.conversion.attributeToElement({
-						model: nM,
-						view: 'u',
-						upcastAlso: { styles: { 'text-decoration': 'underline' } },
-					});
-					t.commands.add(nM, new ZA(t, nM));
-					t.keystrokes.set('CTRL+U', 'underline');
-				}
-			}
-			var iM =
-				'<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M3 18v-1.5h14V18zm2.2-8V3.6c0-.4.4-.6.8-.6.3 0 .7.2.7.6v6.2c0 2 1.3 2.8 3.2 2.8 1.9 0 3.4-.9 3.4-2.9V3.6c0-.3.4-.5.8-.5.3 0 .7.2.7.5V10c0 2.7-2.2 4-4.9 4-2.6 0-4.7-1.2-4.7-4z"/></svg>';
-			const rM = 'underline';
-			class sM extends Kn {
-				static get pluginName() {
-					return 'UnderlineUI';
-				}
-				init() {
-					const t = this.editor;
-					const e = t.t;
-					t.ui.componentFactory.add(rM, n => {
-						const o = t.commands.get(rM);
-						const i = new yw(n);
-						i.set({
-							label: e('Underline'),
-							icon: iM,
-							keystroke: 'CTRL+U',
-							tooltip: true,
-							isToggleable: true,
-						});
-						i.bind('isOn', 'isEnabled').to(o, 'value', 'isEnabled');
-						this.listenTo(i, 'execute', () => {
-							t.execute(rM);
-							t.editing.view.focus();
-						});
-						return i;
-					});
-				}
-			}
-			class aM extends Kn {
-				static get requires() {
-					return [oM, sM];
-				}
-				static get pluginName() {
-					return 'Underline';
-				}
-			}
-			class cM extends OA {}
-			cM.builtinPlugins = [
-				XA,
-				ry,
-				XE,
-				_S,
-				VS,
-				nD,
-				lT,
-				AT,
-				eB,
-				nB,
-				cB,
-				gB,
-				nI,
-				HI,
-				kR,
-				jS,
-				ez,
-				HF,
-				WF,
-				eM,
-				IE,
-				aM,
+			class bj extends Lv {}
+			bj.builtinPlugins = [
+				Xv,
+				iy,
+				ly,
+				by,
+				dD,
+				ND,
+				JD,
+				fT,
+				AI,
+				BI,
+				qI,
+				xS,
+				ES,
+				mM,
+				CM,
+				EM,
+				uN,
+				HN,
+				_B,
+				eT,
+				rz,
+				GL,
+				sO,
+				NR,
+				rj,
+				sj,
+				pj,
+				WE,
 			];
-			var lM = (e['default'] = cM);
+			var kj = (e['default'] = bj);
 		},
 	])['default'];
 });

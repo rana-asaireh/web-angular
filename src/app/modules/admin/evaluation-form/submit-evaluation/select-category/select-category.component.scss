@@ -8,7 +8,6 @@
 
 @include media-breakpoint-up('md') {
 	.categories-list {
-		max-width: 380px;
 		border-right: $border;
 	}
 }

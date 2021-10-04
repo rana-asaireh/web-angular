@@ -6,7 +6,7 @@
 			</div>
 			<div class="text-primary">{{ formatAdminsStr(approver.admins) }}</div>
 			<div *ngIf="approver.status" class="text-headings opacity-4">
-				{{ approver.status.at | date: 'd MMMM y, h:mm a' }}
+				{{ approver.status.at | localizedDate: 'd MMMM y, h:mm a':undefined:translateService.currentLang }}
 			</div>
 		</div>
 		<div *ngIf="approver.status" class="d-flex flex-wrap justify-content-end">

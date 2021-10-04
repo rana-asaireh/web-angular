@@ -4,6 +4,10 @@ export const apiPaths = {
 	translation: {
 		sync: environment.apiPath + '/translation/sync',
 	},
+	landing: {
+		getActiveLanding: environment.apiPath + '/landing-page',
+		update: environment.apiPath + '/landing-page',
+	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
@@ -302,6 +306,7 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
+			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,

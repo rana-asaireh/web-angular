@@ -18,7 +18,10 @@
 					</div>
 					<span class="mt-1 fs-12 text-black">
 						{{ 'talent_acquisition.requested_at' | translate }}
-						{{ sharedOffer.updatedAt | date: 'd MMM, y h:mm a' }}
+						{{
+							sharedOffer.updatedAt
+								| localizedDate: 'd MMM, y h:mm a':undefined:translateService.currentLang
+						}}
 					</span>
 				</div>
 				<div
@@ -105,4 +108,5 @@
 	label="talent_acquisition.no_shared_Offers"
 	[icon]="{ size: 'fs-30', name: 'description' }"
 	[noResultsFound]="!sharedOffersList || !sharedOffersList.docs?.length"
+	wraperClasses="min-vh-100"
 ></hyr-no-results-found>

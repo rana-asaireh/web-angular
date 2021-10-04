@@ -4,6 +4,7 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { ApplicationDetailService } from '../../../../../application-detail.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-offers-list-history',
@@ -18,6 +19,7 @@ export class OffersListHistoryComponent implements OnInit {
 		public modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
 		private filesService: FilesService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {

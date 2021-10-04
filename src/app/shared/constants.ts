@@ -183,7 +183,7 @@ export const COLORS = {
 	bodyColor: '--body-color',
 };
 
-export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
+export const DEFAULT_USER_LOGO_CLASS = 'person_outline';
 
 export const LANGUAGE = {
 	AR: 'ar',
@@ -504,3 +504,5 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
 	CITIZEN: 'citizen',
 };
+
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills', 'hiring-sources', 'hiring-types'];
