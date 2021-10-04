@@ -3,6 +3,8 @@ import { DashboardService } from '../service/dashboard.service';
 import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DecimalPipe } from '@angular/common';
+import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -36,8 +38,14 @@ export class DashboardWrapperComponent implements OnInit {
 	defaultCurrency = '';
 	daysToHire = '';
 	decimalPipe = new DecimalPipe('en-Us');
+	searchQuery = '';
+	analyticsDetailsModalReference: NgbModalRef | null = null;
 
-	constructor(private dashboardService: DashboardService, private websiteSettingsService: WebsiteSettingsService) {}
+	constructor(
+		private dashboardService: DashboardService,
+		private websiteSettingsService: WebsiteSettingsService,
+		public modalService: NgbModal,
+	) {}
 
 	ngOnInit(): void {
 		this.getAdvancedFiltersData();
@@ -52,6 +60,7 @@ export class DashboardWrapperComponent implements OnInit {
 	}
 
 	getAdvancedFiltersData($event: any = ''): void {
+		this.searchQuery = $event;
 		this.dashboardService.getAdvancedFiltersData($event).subscribe((data: any) => {
 			this.analytics = data;
 			this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
@@ -187,5 +196,24 @@ export class DashboardWrapperComponent implements OnInit {
 				},
 			],
 		};
+	}
+
+	openAnalyticsDetailsModal($event: any, api: string): void {
+		this.analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
+			size: 'md',
+			centered: true,
+		});
+
+		this.analyticsDetailsModalReference.componentInstance.id = $event._id?._id || $event._id;
+		this.analyticsDetailsModalReference.componentInstance.api = api;
+		this.analyticsDetailsModalReference.componentInstance.searchQuery = this.searchQuery;
+		this.analyticsDetailsModalReference.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	mapClicked($event: any): void {
+		this.openAnalyticsDetailsModal($event.docs[0], 'getApplicantsByCountryDetails');
 	}
 }

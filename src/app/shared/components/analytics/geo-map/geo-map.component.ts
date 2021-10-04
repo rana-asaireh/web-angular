@@ -1,8 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ListService } from '../../../../modules/admin/dropdown-values/list/list.service';
-import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -12,6 +11,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 })
 export class GeoMapComponent implements OnInit {
 	@Input() countriesData: any[] = [];
+	@Output() mapClicked = new EventEmitter<any>();
 	analyticsDetailsModalReference: NgbModalRef | null = null;
 
 	constructor(private listService: ListService, public modalService: NgbModal) {}
@@ -75,8 +75,6 @@ export class GeoMapComponent implements OnInit {
 				series: {
 					events: {
 						click(e: any): void {
-							console.log(e.point);
-							console.log(e.point.name);
 							thisRef.listService
 								.getList(
 									apiPaths.admin.dropdownValues.countries,
@@ -84,26 +82,12 @@ export class GeoMapComponent implements OnInit {
 									DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 								)
 								.subscribe((data: any) => {
-									// TODO show popup
-									console.log(data.docs[0]);
-									thisRef.showQuestionBuilderModal();
+									thisRef.mapClicked.emit(data);
 								});
 						},
 					},
 				},
 			},
 		});
-	}
-
-	showQuestionBuilderModal(): void {
-		this.analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
-			size: 'md',
-			centered: true,
-		});
-
-		this.analyticsDetailsModalReference.result.then(
-			() => {},
-			() => {},
-		);
 	}
 }

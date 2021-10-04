@@ -1,5 +1,6 @@
 {
 	"dashboard": {
+        "total_count": "المجموع الكلي",
 		"add_new_role": "أضف دورًا جديدًا",
 		"advanced_filter": "تصفية متقدم",
 		"export_as_excel": "تصدير بتنسيق Excel",
@@ -72,10 +73,13 @@
 		"month_nov": "نوفمبر",
 		"month_dec": "ديسمبر",
 		"Number Of Applications": "عدد الطلبات",
-        "hiring_source": "مصدر التزظيف",
+        "hiring_source": "مصدر التوظيف",
         "hiring_type": "نوع التوظيف",
         "org_structure": "الهيكل التنظيمي",
-        "city": "المدينة"
+        "city": "المدينة",
+        "applicants_names": "اسماء المتقدمين",
+        "applied_vacancies_titles": "عنواين الوظائف المقدم لها",
+        "analytics_details": "تفاصيل تحليل البيانات"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",
@@ -1064,7 +1068,7 @@
 		"ok": "حسنا",
 		"cancel": "إلغاء",
 		"add": "يضيف",
-		"close": "يغلق",
+		"close": "اغلاق",
 		"shared.pagination.first": "أول",
 		"shared.pagination.last": "الاخير",
 		"shared.pagination.next": "التالي",
@@ -1108,7 +1112,8 @@
 		"share_on_social_media": "شارك على وسائل التواصل الاجتماعي",
 		"more_than_max": "أكثر من {{max}}",
 		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
-		"press_enter_to_add": "اضغط إدخال لإضافة قيمة"
+		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
+        "show_more": "عرض المزيد"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

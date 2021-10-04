@@ -1,5 +1,6 @@
 {
 	"dashboard": {
+        "total_count": "Total Count",
 		"add_new_role": "Add new Role",
 		"advanced_filter": "Advanced Filter",
 		"export_as_excel": "Export as Excel",
@@ -75,7 +76,10 @@
         "hiring_source": "Hiring Source",
         "hiring_type": "Hiring Type",
         "org_structure": "Organization Structure",
-        "city": "City"
+        "city": "City",
+        "applicants_names": "Applicants Names",
+        "applied_vacancies_titles": "Applied Vacancies Titles",
+        "analytics_details": "Analytics Details"
 	},
 	"signup": {
 		"first_name": "First Name",
@@ -1185,7 +1189,8 @@
 		"editor_reset_direction": "Reset Direction",
 		"editor_direction": "Direction",
 		"editor_rtl": "RTL",
-		"editor_ltr": "LTR"
+		"editor_ltr": "LTR",
+        "show_more": "Show More"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

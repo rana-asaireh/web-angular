@@ -14,6 +14,7 @@ import { FunnelAnalyticsComponent } from './funnel-analytics/funnel-analytics.co
 import { SharedModule } from '@shared/shared.module';
 import { TopWordsSearchComponent } from './top-words-search/top-words-search.component';
 import { AnalyticsDetailsModalComponent } from './analytics-details-modal/analytics-details-modal.component';
+import { RouterModule } from '@angular/router';
 
 const components = [
 	SimpleInfoCardComponent,
@@ -33,7 +34,7 @@ const components = [
 		TopWordsSearchComponent,
 		AnalyticsDetailsModalComponent,
 	],
-	imports: [CommonModule, TranslateModule, NgbModule, NgbNavModule, SharedModule],
+	imports: [CommonModule, TranslateModule, NgbModule, NgbNavModule, SharedModule, RouterModule],
 	providers: [],
 	exports: [components, VerticalBarsComponent, FunnelAnalyticsComponent, TopWordsSearchComponent],
 })

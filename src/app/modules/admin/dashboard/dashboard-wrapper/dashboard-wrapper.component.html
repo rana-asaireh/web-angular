@@ -29,7 +29,7 @@
 		</div>
 		<div class="w-100 p-2">
 			<div class="bg-white primary-radius light-shadow overflow-x-hidden overflow-y-hidden">
-				<hyr-geo-map [countriesData]="countriesData"></hyr-geo-map>
+				<hyr-geo-map [countriesData]="countriesData" (mapClicked)="mapClicked($event)"></hyr-geo-map>
 			</div>
 		</div>
 	</div>
@@ -173,6 +173,7 @@
 				<hyr-funnel-analytics
 					[analysisItem]="analytics.percentages[7]"
 					title="dashboard.hiring_source"
+					(barClicked)="openAnalyticsDetailsModal($event, 'getHiringSourceDetails')"
 				></hyr-funnel-analytics>
 			</div>
 		</div>
@@ -181,6 +182,7 @@
 				<hyr-funnel-analytics
 					[analysisItem]="analytics.percentages[8]"
 					title="dashboard.hiring_type"
+					(barClicked)="openAnalyticsDetailsModal($event, 'getHiringTypesDetails')"
 				></hyr-funnel-analytics>
 			</div>
 		</div>

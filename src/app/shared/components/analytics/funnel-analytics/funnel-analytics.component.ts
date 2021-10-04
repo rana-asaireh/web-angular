@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AnalysisItem, AnalysisItemValue } from '@shared/models/dashboard-data.model';
@@ -12,6 +12,7 @@ import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants';
 export class FunnelAnalyticsComponent implements OnInit {
 	@Input() analysisItem!: AnalysisItem;
 	@Input() title = '';
+	@Output() barClicked = new EventEmitter<any>();
 	noResultsFound = false;
 	valuesToPopulate: AnalysisItemValue[] = [];
 	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
@@ -34,13 +35,14 @@ export class FunnelAnalyticsComponent implements OnInit {
 		});
 	}
 
-	translateField(field: any, prefix: string): void {
+	translateField(field: any): void {
 		return (
-			field?.name[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name ||
-			this.translateService.instant(`${prefix}.${field?.name}`) ||
-			''
+			field?.name[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			field?.name[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.job_post ||
+			this.translateService.instant(`dashboard.total_count`)
 		);
 	}
+
 	getLimitedValues(): void {
 		this.valuesToPopulate = this.analysisItem.values.slice(0, this.limit);
 		this.orderBarsAscending();
