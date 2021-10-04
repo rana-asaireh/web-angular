@@ -75,15 +75,12 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 			criterionToUpdate.value = event.value;
 			this.calculateCategoryScore();
 		}
-		console.log(this.form.value);
 	}
 
 	calculateCategoryScore(): void {
 		this.categoryScore = 0;
 		this.categoryInformation.criteria.forEach(criterion => {
-			if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION) {
-				this.categoryScore += (criterion.value * criterion.weight) / 100.0;
-			}
+			this.categoryScore += (criterion.value * criterion.weight) / 100.0;
 		});
 		this.categoryScore = (this.categoryScore * this.categoryInformation.categoryWeight) / 100.0;
 		this.categoryScoreChanged.emit({ id: this.categoryInformation.categoryId, score: this.categoryScore });
@@ -104,29 +101,36 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 
 	removeFreeQuestion(): void {
 		this.addedFreeQuestions.pop();
+		this.fixWeights();
 		this.numberOfAddedFreeQuestions--;
 	}
 
-	fixWeights(criterionTobeAdded: Criterion): void {
-		console.log(JSON.parse(JSON.stringify(this.categoryInformation.criteria)));
+	fixWeights(criterionToBeAdded?: Criterion): void {
+		if (!criterionToBeAdded) {
+			// remove last question
+			this.categoryInformation.criteria.pop();
+		}
+		// restore original weights
 		this.categoryInformation.criteria.forEach(criterion => {
 			criterion.weight = (this.category.criteria as any[]).find(cri => cri._id === criterion.id)?.weight;
 		});
-		console.log(JSON.parse(JSON.stringify(this.categoryInformation.criteria)));
-		this.categoryInformation.criteria.push({
-			id: criterionTobeAdded._id,
-			weight: criterionTobeAdded.weight,
-			value: 0,
-			type: criterionTobeAdded.type,
-		});
-		console.log(JSON.parse(JSON.stringify(this.categoryInformation.criteria)));
-		let weightSum = 0;
-		this.categoryInformation.criteria.forEach(criterion => {
-			weightSum += criterion.weight;
-		});
+		if (criterionToBeAdded) {
+			// add free question
+			this.categoryInformation.criteria.push({
+				id: criterionToBeAdded._id,
+				weight: criterionToBeAdded.weight,
+				value: 0,
+				type: criterionToBeAdded.type,
+			});
+		}
+		// redistribute the weights
+		const weightSum = this.categoryInformation.criteria.reduce((total, criterion) => {
+			return total + criterion.weight;
+		}, 0);
 		this.categoryInformation.criteria.forEach(criterion => {
 			criterion.weight = (criterion.weight / weightSum) * 100.0;
 		});
-		console.log(JSON.parse(JSON.stringify(this.categoryInformation.criteria)));
+		// recalculate the score
+		this.calculateCategoryScore();
 	}
 }

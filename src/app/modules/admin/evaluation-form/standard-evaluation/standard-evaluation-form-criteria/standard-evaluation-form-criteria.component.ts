@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -12,7 +12,7 @@ import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation
 	templateUrl: './standard-evaluation-form-criteria.component.html',
 	styleUrls: ['./standard-evaluation-form-criteria.component.scss'],
 })
-export class StandardEvaluationFormCriteriaComponent implements OnInit {
+export class StandardEvaluationFormCriteriaComponent implements OnInit, OnDestroy {
 	@Input() criterion!: Criterion;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
@@ -93,5 +93,15 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			});
 		}
 		return values;
+	}
+
+	ngOnDestroy(): void {
+		if (this.isPreview) {
+			this.form.removeControl(this.criterion.display_name || this.index.toString());
+			this.form.removeControl('display_name_' + this.index);
+		} else {
+			this.form.removeControl(this.criterion._id);
+			this.form.removeControl('display_name_' + this.criterion._id);
+		}
 	}
 }
