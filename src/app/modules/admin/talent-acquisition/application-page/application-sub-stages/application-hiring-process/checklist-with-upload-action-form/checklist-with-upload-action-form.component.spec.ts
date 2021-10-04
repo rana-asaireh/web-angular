@@ -1,19 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ChecklistWithUploadFormComponent } from './checklist-with-upload-action-form.component';
 
-import { SelectedActionFormComponent } from './checklist-with-upload-action-form.component';
-
-describe('SelectedActionFormComponent', () => {
-	let component: SelectedActionFormComponent;
-	let fixture: ComponentFixture<SelectedActionFormComponent>;
+describe('ChecklistWithUploadFormComponent', () => {
+	let component: ChecklistWithUploadFormComponent;
+	let fixture: ComponentFixture<ChecklistWithUploadFormComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [SelectedActionFormComponent],
+			declarations: [ChecklistWithUploadFormComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(SelectedActionFormComponent);
+		fixture = TestBed.createComponent(ChecklistWithUploadFormComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
