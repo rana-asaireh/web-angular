@@ -325,6 +325,7 @@ export const apiPaths = {
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
+			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

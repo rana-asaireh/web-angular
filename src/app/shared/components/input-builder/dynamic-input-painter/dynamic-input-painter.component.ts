@@ -178,7 +178,13 @@ export class DynamicInputPainterComponent implements OnInit {
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
-					options: [], // TODO: add options
+					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
+						return {
+							id: index,
+							key: option1._id,
+							value: option1.option,
+						};
+					}),
 				});
 				this.addSchemaControl();
 				break;

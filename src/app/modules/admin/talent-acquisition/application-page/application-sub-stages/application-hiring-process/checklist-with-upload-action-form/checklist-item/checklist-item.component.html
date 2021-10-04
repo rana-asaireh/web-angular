@@ -34,8 +34,9 @@
 				(checkboxUpdated)="checkboxUpdated($event)"
 				(fileUpdated)="checkboxUpdated($event)"
 			></hyr-form-input>
-			<div *ngIf="item.input_definition?.type" class="d-flex align-items-end">
+			<div *ngIf="item.input_definition?.type && (!isVisaDropdown || needsVisa)" class="d-flex align-items-end">
 				<hyr-dynamic-input-painter
+					*ngIf="!isVisaDropdown || item.input_definition?.options?.length"
 					[formGroup]="formGroup"
 					[inputData]="item.input_definition"
 					[disabled]="!enabledChecklistItem"
