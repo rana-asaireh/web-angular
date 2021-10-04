@@ -2023,7 +2023,18 @@
 			"privacy_policy": "Privacy Policy",
 			"terms_conditions": "Terms & Conditions",
 			"copy_info": "© 2021 Department of Health Abu Dhabi. All rights reserved."
+		},
+		"spark": {
+			"current_openings": "Current Openings",
+			"view_all_jobs": "View All Jobs",
+			"copy_info": "Copyright © 20201 spark-ksa.com | All rights reserved",
+			"home": "Home",
+			"about": "About",
+			"key_enablers": "Key Enablers",
+			"become_a_tentant": "Become a Tentant",
+			"contact_us": "Contact Us"
 		}
+
 	},
 	"technical_settings": {
 		"add_national_id": "Add National ID",
