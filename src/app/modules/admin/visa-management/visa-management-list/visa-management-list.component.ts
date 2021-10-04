@@ -34,10 +34,12 @@ export class VisaManagementListComponent implements OnInit {
 	}
 
 	getAllVisas(page = 1): void {
-		this.visaManagementService.getAllVisas({ page, status: this.searchFilter }).subscribe(response => {
-			this.visaList = response;
-			this.setPagination(response.page || 1, response.totalDocs, response.limit);
-		});
+		this.visaManagementService
+			.getAllVisas({ page, visa_number: this.searchQuery, status: this.searchFilter })
+			.subscribe(response => {
+				this.visaList = response;
+				this.setPagination(response.page || 1, response.totalDocs, response.limit);
+			});
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {

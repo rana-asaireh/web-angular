@@ -3,37 +3,37 @@
 		{{ 'settings.visa_management.visa_details' | translate }}
 	</h6>
 </div>
-<div class="modal-body border">
+<div class="p-3 border">
 	<div class="row my-1">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.visa_number' | translate }}:</span>
 		<span class="col-md-6 fs-15">{{ visa.visa_number }}</span>
 	</div>
 	<div class="row my-1">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.visa_job' | translate }}:</span>
-		<span class="col-md-6 fs-15">{{ visa.visa_job.title }}</span>
+		<span class="col-md-7 fs-15">{{ visa.visa_job.title }}</span>
 	</div>
 	<div class="row my-1">
 		<span class="col-md-5 font-weight-bold fs-15"
 			>{{ 'settings.visa_management.allowed_nationalities' | translate }}:</span
 		>
-		<span class="col-md-6 fs-15 text-wrap">{{ visa.allowed_nationality }}</span>
+		<span class="col-md-7 fs-15 text-wrap">{{ formattedAllowedNationalities }}</span>
 	</div>
 	<div class="row my-1">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.end_date' | translate }}:</span>
-		<span class="col-md-6 fs-15">{{ visa.visa_end_date | date: 'd MMMM y' }}</span>
+		<span class="col-md-7 fs-15">{{ visa.visa_end_date | date: 'd MMMM y' }}</span>
 	</div>
 	<div class="row my-1">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.visa_status' | translate }}:</span>
-		<span class="col-md-6 fs-15" *ngIf="visa.visa_status">{{
+		<span class="col-md-7 fs-15" *ngIf="visa.visa_status">{{
 			'settings.visa_management.visa_status_used' | translate
 		}}</span>
-		<span class="col-md-6 fs-15" *ngIf="!visa.visa_status">{{
+		<span class="col-md-7 fs-15" *ngIf="!visa.visa_status">{{
 			'settings.visa_management.visa_status_unused' | translate
 		}}</span>
 	</div>
 	<div class="row my-1" *ngIf="visa.notes">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.notes' | translate }}:</span>
-		<span class="col-md-6 fs-15 text-wrap">{{ visa.notes }}</span>
+		<span class="col-md-7 fs-15 text-wrap">{{ visa.notes }}</span>
 	</div>
 </div>
 <div class="modal-footer d-flex justify-content-center align-items-center rounded-bottom">

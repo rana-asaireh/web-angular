@@ -131,11 +131,14 @@ export class VisaManagementFormComponent implements OnInit {
 			this.form.patchValue({
 				visa_number: visa.visa_number,
 				visa_job: visa.visa_job._id,
-				allowed_nationality: visa.allowed_nationality,
+				allowed_nationality: visa.allowed_nationality.map(nationality => nationality._id),
 				visa_end_date: generateDateObject(visa.visa_end_date),
 				visa_status: visa.visa_status,
 				notes: visa.notes,
 			});
+			if (this.endDate.validation) {
+				this.endDate.validation.min = { ...this.endDate.validation.min };
+			}
 			this.visaJob = this.setupCurrentOption(
 				{
 					id: -1,
@@ -143,6 +146,21 @@ export class VisaManagementFormComponent implements OnInit {
 					value: visa.visa_job.title,
 				},
 				this.visaJob,
+			);
+			this.allowedNationality = this.setupCurrentOption(
+				visa.allowed_nationality.map((allowedNationality, index) => {
+					return {
+						id: -1 - index,
+						key: allowedNationality._id,
+						value:
+							allowedNationality.translations &&
+							allowedNationality.translations[this.translateService.currentLang.toLocaleUpperCase()]
+								? allowedNationality.translations[this.translateService.currentLang.toLocaleUpperCase()]
+										.job_seeker
+								: allowedNationality.job_seeker,
+					};
+				}),
+				this.allowedNationality,
 			);
 		});
 	}
@@ -246,7 +264,7 @@ export class VisaManagementFormComponent implements OnInit {
 		);
 	}
 
-	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: Dropdown): Dropdown<any> {
+	setupCurrentOption(currentOption: any, input: Dropdown): Dropdown<any> {
 		return {
 			...input,
 			config: {
