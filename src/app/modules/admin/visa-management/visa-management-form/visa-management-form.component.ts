@@ -183,11 +183,7 @@ export class VisaManagementFormComponent implements OnInit {
 
 	loadNationalities(term?: string): void {
 		this.listService
-			.getList(
-				apiPaths.admin.dropdownValues.countries,
-				{ name: term, exact_match: false },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
+			.getList(apiPaths.admin.dropdownValues.countries, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe(response => {
 				this.allowedNationality.options = populateDropDownItems(
 					response.docs,

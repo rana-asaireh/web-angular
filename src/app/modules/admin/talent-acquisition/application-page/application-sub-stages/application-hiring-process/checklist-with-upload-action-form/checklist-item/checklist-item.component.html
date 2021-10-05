@@ -34,26 +34,43 @@
 				(checkboxUpdated)="checkboxUpdated($event)"
 				(fileUpdated)="checkboxUpdated($event)"
 			></hyr-form-input>
-			<div *ngIf="item.input_definition?.type && (!isVisaDropdown || needsVisa)" class="d-flex align-items-end">
+			<div *ngIf="item.input_definition?.type && (!isVisaDropdown || needsVisa)">
+				<div class="d-flex align-items-center my-1" *ngIf="visa">
+					{{ 'settings.visa_management.selected_visa' | translate }}:
+					<a
+						class="cursor-pointer text-decoration-underline-hover mx-2"
+						(click)="openVisaDetailsModal(visa)"
+						>{{ visa.visa_number }}</a
+					>
+				</div>
 				<hyr-dynamic-input-painter
-					*ngIf="!isVisaDropdown || item.input_definition?.options?.length"
 					[formGroup]="formGroup"
 					[inputData]="item.input_definition"
 					[disabled]="!enabledChecklistItem"
 				></hyr-dynamic-input-painter>
-				<hyr-button
-					classes="mx-1 btn-outline-primary"
-					(clicked)="saveItem()"
-					*ngIf="enabledChecklistItem"
-					label="talent_acquisition.save"
-				></hyr-button>
+				<div class="d-flex justify-content-start my-2" *ngIf="enabledChecklistItem">
+					<hyr-button
+						classes="btn-outline-primary btn-sm"
+						(clicked)="onSave()"
+						label="talent_acquisition.save"
+					></hyr-button>
+				</div>
+				<div
+					class="my-1 text-warning fs-12"
+					*ngIf="isVisaDropdown && needsVisa && !item.input_definition?.options?.length"
+				>
+					{{ 'settings.visa_management.no_suitable_visas_for_application' | translate }}
+				</div>
+			</div>
+			<div class="my-1" *ngIf="isVisaDropdown && !needsVisa && isAdmin">
+				{{ 'settings.visa_management.no_visa_needed_for_application' | translate }}
 			</div>
 		</form>
 	</div>
 	<!-- STATUS -->
 	<label
 		class="font-weight-bold text-warning mb-0 align-self-end"
-		*ngIf="(item.document && !isFileUploaded()) || !lastAction"
+		*ngIf="((item.document && !isFileUploaded()) || !lastAction) && (!isVisaDropdown || needsVisa)"
 	>
 		{{ 'talent_acquisition.pending' | translate }}
 		<span class="fs-12 font-italic">
@@ -74,7 +91,7 @@
 	<label
 		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="lastAction?.created_by?.name"
+		*ngIf="lastAction?.created_by?.name && (!isVisaDropdown || needsVisa)"
 	>
 		{{
 			'talent_acquisition.handled_by'

@@ -865,7 +865,10 @@
 			"delete_visa_confirmation": "هل أنت متأكد أنك تريد حذف هذه التأشيرة؟",
 			"restore_visa_confirmation": "هل أنت متأكد أنك تريد استعادة هذه التأشيرة؟",
 			"details": "التفاصيل",
-			"visa_details": "تفاصيل التأشيرة"
+			"visa_details": "تفاصيل التأشيرة",
+			"no_suitable_visas_for_application": "لا توجد تأشيرات مناسبة لهذا الطلب، يرجى إنشاء تأشيرة مناسبة",
+			"no_visa_needed_for_application": "لا حاجة لتأشيرة لهذا الطلب",
+			"selected_visa": "التأشيرة المختارة"
 		}
 	},
 	"job_seeker": {

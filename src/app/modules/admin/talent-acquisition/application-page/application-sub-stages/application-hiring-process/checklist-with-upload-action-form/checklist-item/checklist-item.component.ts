@@ -11,7 +11,17 @@ import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Component, Input, Output, EventEmitter, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import {
+	Component,
+	Input,
+	Output,
+	EventEmitter,
+	OnChanges,
+	OnInit,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	SimpleChanges,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -25,6 +35,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
 import { Applicant } from '@shared/models/applicant';
+import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
+import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
+import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -53,6 +66,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	inchargeSortedByPriority: string[] = [];
 	isVisaDropdown = false;
 	needsVisa = false;
+	visa: VisaManagementItemGetModel | undefined;
+	isAdmin = false;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -63,36 +78,48 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private checklistAction: ChecklistActionService,
 		private filesService: FilesService,
 		private modalService: NgbModal,
+		private ref: ChangeDetectorRef,
+		private visaManagementService: VisaManagementService,
 	) {}
 
 	ngOnInit(): void {
 		this.currentUserObject = this.currentUserService.getUserData().user;
+		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
 		this.prepareForm();
 		this.prepareVisaConditions();
 	}
 
-	ngOnChanges(): void {
-		this.prepareForm();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.itemValue?.currentValue && this.isVisaDropdown && this.needsVisa) {
+			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+			this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+			if (this.item.input_definition?.answer && this.item.input_definition?.answer[0]) {
+				this.getSelectedVisa(this.item.input_definition?.answer[0]);
+				this.formGroup?.get(this.item.input_definition?.label)?.reset();
+				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+			}
+		}
 	}
 
 	prepareVisaConditions(): void {
 		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN.key;
 		this.needsVisa =
+			this.isAdmin &&
 			this.isVisaDropdown &&
-			(this.application.jobseeker.current_city_of_residence._id !==
+			(this.application.jobseeker.current_country_of_residence?._id !==
 				this.application.job_post.extra_details.job_country._id ||
-				(this.application.jobseeker.current_city_of_residence._id ===
+				(this.application.jobseeker.current_country_of_residence._id ===
 					this.application.job_post.extra_details.job_country._id &&
-					(this.application.jobseeker.visa_status as any).key ===
-						VISA_STATUSES_KEYS.RESIDENT_VISA_TRANSFERABLE) ||
-				this.application.jobseeker.nationality._id !== this.application.job_post.extra_details.job_country._id);
+					(this.application.jobseeker.visa_status as any).key !==
+						VISA_STATUSES_KEYS.RESIDENT_VISA_TRANSFERABLE)) &&
+			this.application.jobseeker.nationality._id !== this.application.job_post.extra_details.job_country._id;
 		if (this.needsVisa) {
-			this.getSuitableVisa(this.application.jobseeker._id, this.application.job_post._id);
+			this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
 		}
 	}
 
-	getSuitableVisa(jobSeekerId: string, jobPostId: string): void {
-		this.checklistAction.getSuitableVisa(jobSeekerId, jobPostId).subscribe(visaList => {
+	getSuitableVisas(jobSeekerId: string, jobPostId: string): void {
+		this.checklistAction.getSuitableVisas(jobSeekerId, jobPostId).subscribe(visaList => {
 			this.item.input_definition.options = visaList.map(visa => {
 				return {
 					_id: visa._id,
@@ -100,7 +127,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					with_comment: false,
 				};
 			});
-			console.log(this.item.input_definition.options);
+			this.item.input_definition = { ...this.item.input_definition };
+			this.ref.detectChanges();
+		});
+	}
+
+	getSelectedVisa(id: string): void {
+		this.visaManagementService.getVisa(id).subscribe(visa => {
+			this.visa = visa;
+			this.ref.detectChanges();
 		});
 	}
 
@@ -350,6 +385,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		);
 	}
 
+	onSave(): void {
+		this.formGroup?.markAllAsTouched();
+		if (this.formGroup?.valid) {
+			if (this.isVisaDropdown) {
+				this.useVisa(this.formGroup.value[this.item.input_definition?.label], this.application._id);
+			} else {
+				this.saveItem();
+			}
+		}
+	}
+
 	saveItem(): void {
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
@@ -380,5 +426,23 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return formValues[this.item.input_definition.label];
 		}
 		return [formValues[this.item.input_definition.label]];
+	}
+
+	useVisa(visaId: string, applicationId: string): void {
+		this.checklistAction.useVisa(visaId, applicationId).subscribe(() => {
+			this.saveItem();
+		});
+	}
+
+	openVisaDetailsModal(visa: VisaManagementItemGetModel): void {
+		const modal = this.modalService.open(VisaDetailsComponent);
+		modal.componentInstance.visa = visa;
+		modal.result
+			.then(
+				() => {},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
 	}
 }

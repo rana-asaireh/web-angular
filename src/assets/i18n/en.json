@@ -921,7 +921,10 @@
 			"delete_visa_confirmation": "Are you sure you want to delete this visa?",
 			"restore_visa_confirmation": "Are you sure you want to restore this visa?",
 			"details": "Details",
-			"visa_details": "Visa Details"
+			"visa_details": "Visa Details",
+			"no_suitable_visas_for_application": "There are no suitable visas for this application, please create a suitable visa",
+			"no_visa_needed_for_application": "No visa needed for this application",
+			"selected_visa": "Selected Visa"
 		}
 	},
 	"job_seeker": {

@@ -75,7 +75,7 @@ export class ChecklistActionService {
 		return true;
 	}
 
-	getSuitableVisa(jobSeekerId: string, jobPostId: string): Observable<VisaManagementItemGetModel[]> {
+	getSuitableVisas(jobSeekerId: string, jobPostId: string): Observable<VisaManagementItemGetModel[]> {
 		return this.http
 			.get(
 				apiPaths.admin.talentAcquisition.suitableVisa
@@ -85,6 +85,16 @@ export class ChecklistActionService {
 			.pipe(
 				map((data: any) => {
 					return data as VisaManagementItemGetModel[];
+				}),
+			);
+	}
+
+	useVisa(visaId: string, applicationId: string): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.useVisa.replace('{id}', visaId), { job_application: applicationId })
+			.pipe(
+				map((data: any) => {
+					return data;
 				}),
 			);
 	}
