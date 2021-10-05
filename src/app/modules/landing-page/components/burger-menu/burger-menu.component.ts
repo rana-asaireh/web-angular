@@ -15,7 +15,7 @@ export class BurgerMenuComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {
-		this.generateCarouselObject();
+		this.generateMenuLinksObject();
 	}
 
 	/*
@@ -23,7 +23,7 @@ export class BurgerMenuComponent implements OnInit {
 	 * @output: parsed json
 	 * convert string as json into parsed json
 	 * */
-	generateCarouselObject(): void {
+	generateMenuLinksObject(): void {
 		if (this.menuData && typeof this.menuData === 'string') {
 			this.linksData = JSON.parse(String(this.menuData.split('\\n').join('').split("'").join('')));
 		}
