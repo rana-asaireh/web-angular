@@ -118,25 +118,28 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.workExperiencesForms.length < 1) {
 			this.addNewForm();
 		} else {
-			changes?.sectionFormData?.currentValue?.value.map((item: any, index: number) => {
+			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
 				// in update case dont init more forms than number of already saved
 				if (this.workExperiencesForms.length < changes?.sectionFormData?.currentValue?.value?.length) {
 					this.addNewForm();
 				}
 
-				if (!this.citiesInputArray[index]) {
-					// add city control if it doesn't exist
-					const cityInput = this.schemaGeneratorService.generateSchema(
-						'city',
-						this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists || false,
-					);
-					this.citiesInputArray.push(cityInput);
-					this.selectedCountries.push('');
-					this.workExperiencesFormGroup(index)?.addControl(
-						'city',
-						this.inputsGenerator.generateFormControl(cityInput),
-					);
-				}
+				this.workExperiencesForms.controls.forEach((_, index: number) => {
+					if (!this.citiesInputArray[index]) {
+						// add city control if it doesn't exist
+						const cityInput = this.schemaGeneratorService.generateSchema(
+							'city',
+							this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists ||
+								false,
+						);
+						this.citiesInputArray.push(cityInput);
+						this.selectedCountries.push('');
+						this.workExperiencesFormGroup(index)?.addControl(
+							'city',
+							this.inputsGenerator.generateFormControl(cityInput),
+						);
+					}
+				});
 
 				// if selected option not available in response page then push it
 				for (const [key] of Object.entries(item)) {
@@ -293,8 +296,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	// check if should show the field based on the backend
-	checkFieldAvailable(fieldName: string): number {
-		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
+	checkFieldAvailable(fieldName: string): boolean {
+		return this.fieldsList.some((field: any) => field.name === fieldName);
 	}
 
 	// if selected option not available in response page then push it
