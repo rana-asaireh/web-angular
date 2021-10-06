@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <g id="Group_33965" data-name="Group 33965" transform="translate(-240 -3387)">
+    <circle id="Ellipse_84" data-name="Ellipse 84" cx="40" cy="40" r="40" transform="translate(240 3387)" fill="#1f5fa0"/>
+    <g id="stethoscope" transform="translate(229.498 3410.59)">
+      <g id="Group_33954" data-name="Group 33954" transform="translate(35.501 1.359)">
+        <g id="Group_33953" data-name="Group 33953" transform="translate(0)">
+          <path id="Path_36185" data-name="Path 36185" d="M54.613,19.932H50.536V22.48h2.8v4.8a7.645,7.645,0,1,1-15.29,0v-4.8h2.718V19.932H36.775A1.274,1.274,0,0,0,35.5,21.206V27.28a10.193,10.193,0,0,0,20.386,0V21.206A1.274,1.274,0,0,0,54.613,19.932Z" transform="translate(-35.501 -19.932)" fill="#fff"/>
+        </g>
+      </g>
+      <g id="Group_33956" data-name="Group 33956" transform="translate(44.293 17.668)">
+        <g id="Group_33955" data-name="Group 33955">
+          <path id="Path_36186" data-name="Path 36186" d="M179.724,261.407v6.031a6.371,6.371,0,1,1-12.742,0v-8.324h-2.548v8.324a8.919,8.919,0,1,0,17.838,0v-6.031Z" transform="translate(-164.434 -259.114)" fill="#fff"/>
+        </g>
+      </g>
+      <g id="Group_33958" data-name="Group 33958" transform="translate(56.142 11.722)">
+        <g id="Group_33957" data-name="Group 33957" transform="translate(0)">
+          <path id="Path_36187" data-name="Path 36187" d="M342.931,171.912a4.714,4.714,0,1,0,4.714,4.714A4.72,4.72,0,0,0,342.931,171.912Zm0,6.88a2.166,2.166,0,1,1,2.166-2.166A2.169,2.169,0,0,1,342.93,178.792Z" transform="translate(-338.216 -171.912)" fill="#fff"/>
+        </g>
+      </g>
+      <g id="Group_33960" data-name="Group 33960" transform="translate(39.451)">
+        <g id="Group_33959" data-name="Group 33959" transform="translate(0)">
+          <path id="Path_36188" data-name="Path 36188" d="M94.7,0a1.274,1.274,0,0,0-1.274,1.274V3.992a1.274,1.274,0,1,0,2.548,0V1.274A1.274,1.274,0,0,0,94.7,0Z" transform="translate(-93.428)" fill="#fff"/>
+        </g>
+      </g>
+      <g id="Group_33962" data-name="Group 33962" transform="translate(49.304)">
+        <g id="Group_33961" data-name="Group 33961" transform="translate(0)">
+          <path id="Path_36189" data-name="Path 36189" d="M239.208,0a1.274,1.274,0,0,0-1.274,1.274V3.992a1.274,1.274,0,0,0,2.548,0V1.274A1.274,1.274,0,0,0,239.208,0Z" transform="translate(-237.934)" fill="#fff"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

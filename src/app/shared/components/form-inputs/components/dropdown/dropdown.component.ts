@@ -1,6 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+import { DEBOUNCE_TIME } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-dropdown',
@@ -21,6 +24,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
 	@ViewChild('select') select!: any;
+	searchChanged: Subject<string> = new Subject<string>();
 
 	constructor() {
 		this.input = {
@@ -42,14 +46,19 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	searched(event: any): any {
 		// scroll all the way up before firing the dropdownSearch event
-
 		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
 		scrollContainer?.scrollTo({
 			left: 0,
 			top: 0,
 			behavior: 'auto',
 		});
-		this.dropdownSearch.emit({ data: event, input: this.input });
+
+		if (this.searchChanged.observers.length === 0) {
+			this.searchChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
+				this.dropdownSearch.emit({ data: { term: filterQuery, items: event.items }, input: this.input });
+			});
+		}
+		this.searchChanged.next(event.term);
 	}
 
 	changed(id: string): void {
