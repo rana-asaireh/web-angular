@@ -41,7 +41,8 @@
 		class="d-flex justify-content-end"
 		*ngIf="
 			!formValue &&
-			category.number_of_free_questions && numberOfAddedFreeQuestions < category.number_of_free_questions
+			category.number_of_free_questions &&
+			numberOfAddedFreeQuestions < category.number_of_free_questions
 		"
 	>
 		<hyr-button

@@ -578,7 +578,7 @@
 			"yes": "Yes",
 			"no": "No",
 			"free_question": "Free Question",
-			"label": "Label",
+			"question": "Question",
 			"add_a_question": "Add a question"
 		},
 		"org_structure": {

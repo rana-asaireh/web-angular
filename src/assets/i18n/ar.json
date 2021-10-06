@@ -524,7 +524,7 @@
 			"yes": "نعم",
 			"no": "لا",
 			"free_question": "سؤال حر",
-			"label": "ملصق",
+			"question": "السؤال",
 			"add_a_question": "إضافة سؤال"
 		},
 		"org_structure": {
