@@ -499,3 +499,4 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
+export const DEBOUNCE_TIME = 1000;
