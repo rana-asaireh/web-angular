@@ -24,6 +24,18 @@ export interface Category {
 	comment?: string;
 }
 
+export interface EvaluationMarkingCriterion {
+	_id?: string;
+	name: string;
+	value: number;
+}
+
+export interface RecommendationOption {
+	_id?: string;
+	name: string;
+	selected?: boolean;
+}
+
 export interface EvaluationFormGetModel {
 	deleted: boolean;
 	_id: string;
@@ -33,12 +45,16 @@ export interface EvaluationFormGetModel {
 	createdAt: Date;
 	updatedAt: Date;
 	comment?: string;
+	evaluation_marking_criteria: EvaluationMarkingCriterion[];
+	recommendation_options: RecommendationOption[];
 }
 
 export interface EvaluationFormSubmitModel {
 	name: string;
 	comment: string;
 	categories: Category[];
+	evaluation_marking_criteria: EvaluationMarkingCriterion[];
+	recommendation_options: RecommendationOption[];
 }
 
 export interface EvaluationSubmitModel {
