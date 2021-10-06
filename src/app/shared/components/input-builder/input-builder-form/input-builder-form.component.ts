@@ -37,6 +37,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		validation: {
 			required: true,
 		},
+		config: {
+			translationsPrefix: 'talent_acquisition',
+		},
 	});
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
@@ -220,43 +223,43 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			if (this.availableInputTypes.text_box) {
 				this.inputTypes.options.push({
 					id: 1,
-					key: INPUT_BUILDER_TYPES.FREE_TEXT.key,
-					value: INPUT_BUILDER_TYPES.FREE_TEXT.value,
+					key: INPUT_BUILDER_TYPES.FREE_TEXT,
+					value: INPUT_BUILDER_TYPES.FREE_TEXT,
 				});
 			}
 			if (this.availableInputTypes.multiple_options) {
 				this.inputTypes.options.push({
 					id: 2,
-					key: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key,
-					value: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.value,
+					key: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+					value: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				});
 			}
 			if (this.availableInputTypes.single_option) {
 				this.inputTypes.options.push({
 					id: 3,
-					key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key,
-					value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value,
+					key: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+					value: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				});
 			}
 			if (this.availableInputTypes.dropdown_values) {
 				this.inputTypes.options.push({
 					id: 4,
-					key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key,
-					value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value,
+					key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 				});
 			}
 			if (this.availableInputTypes.dropdown_list) {
 				this.inputTypes.options.push({
 					id: 3,
-					key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key,
-					value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value,
+					key: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					value: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				});
 			}
 			if (this.availableInputTypes.visa_dropdown) {
 				this.inputTypes.options.push({
 					id: 5,
-					key: INPUT_BUILDER_TYPES.VISA_DROPDOWN.key,
-					value: INPUT_BUILDER_TYPES.VISA_DROPDOWN.value,
+					key: INPUT_BUILDER_TYPES.VISA_DROPDOWN,
+					value: INPUT_BUILDER_TYPES.VISA_DROPDOWN,
 				});
 			}
 		}
@@ -292,7 +295,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			);
 		});
 
-		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key) {
+		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		}
 	}
@@ -336,7 +339,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	inputTypesChanged($event: any): void {
-		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key) {
+		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else {
 			this.formGroup.removeControl('dropdownValues');

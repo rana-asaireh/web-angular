@@ -430,25 +430,13 @@ export const WEBSITE_FAV_ICONS = {
 	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
 };
 export const INPUT_BUILDER_TYPES = {
-	FREE_TEXT: { key: 'free_text', value: 'Free Text' },
-	MULTIPLE_CHOICES: { key: 'multiple_choices', value: 'Multiple Choices' },
-	SINGLE_CHOICES: { key: 'single_choices', value: 'Single Choices' },
-	DROPDOWN_VALUES: {
-		key: 'dropdown_values',
-		value: 'Dropdown Values',
-	},
-	DROPDOWN_LIST: {
-		key: 'dropdown_list',
-		value: 'Dropdown List',
-	},
-	UPLOAD: {
-		key: 'upload',
-		value: 'Upload',
-	},
-	VISA_DROPDOWN: {
-		key: 'visa_management',
-		value: 'Visa Dropdown',
-	},
+	FREE_TEXT: 'free_text',
+	MULTIPLE_CHOICES: 'multiple_choices',
+	SINGLE_CHOICES: 'single_choices',
+	DROPDOWN_VALUES: 'dropdown_values',
+	DROPDOWN_LIST: 'dropdown_list',
+	UPLOAD: 'upload',
+	VISA_DROPDOWN: 'visa_management',
 };
 
 export enum DROPDOWN_VALUES {

@@ -102,7 +102,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	prepareVisaConditions(): void {
-		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN.key;
+		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
 		this.needsVisa =
 			this.isAdmin &&
 			this.isVisaDropdown &&
@@ -422,7 +422,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getInputDefinitionAnswers(): any[] {
 		const formValues = this.formGroup?.value;
-		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key) {
+		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			return formValues[this.item.input_definition.label];
 		}
 		return [formValues[this.item.input_definition.label]];

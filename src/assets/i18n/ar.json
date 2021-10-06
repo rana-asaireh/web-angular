@@ -1736,7 +1736,14 @@
 		"rank_application": "تقييم الطلب",
 		"save_item": "Save Item",
 		"questionnaire": "استبيان",
-		"current_stage": "المرحلة الحالية"
+		"current_stage": "المرحلة الحالية",
+		"free_text": "نص حر",
+		"multiple_choices": "خيارات متعددة",
+		"single_choices": "خيار واحد",
+		"dropdown_values": "قيم قائمة منسدلة",
+		"dropdown_list": "قائمة منسدلة",
+		"upload": "تحميل",
+		"visa_management": "قائمة تأشيرات منسدلة"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

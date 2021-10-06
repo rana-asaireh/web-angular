@@ -68,7 +68,7 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.inputData?.currentValue && this.inputData?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN.key) {
+		if (changes.inputData?.currentValue && this.inputData?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN) {
 			this.inputSchema.options = this.inputData?.options.map(
 				(option1: { _id: string; option: string }, index) => {
 					return {
@@ -83,7 +83,7 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 
 	generateInputSchema(): void {
 		switch (this.inputData?.type) {
-			case this.inputBuilderTypes.FREE_TEXT.key:
+			case this.inputBuilderTypes.FREE_TEXT:
 				this.inputSchema = new TextArea({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -100,7 +100,7 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				this.addSchemaControl();
 				break;
 
-			case this.inputBuilderTypes.SINGLE_CHOICES.key:
+			case this.inputBuilderTypes.SINGLE_CHOICES:
 				this.inputSchema = new Radio({
 					key: this.inputData.label,
 					label: '',
@@ -121,7 +121,7 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				this.addSchemaControl();
 				break;
 
-			case this.inputBuilderTypes.MULTIPLE_CHOICES.key:
+			case this.inputBuilderTypes.MULTIPLE_CHOICES:
 				this.inputSchema = new Checkbox({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -143,7 +143,7 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 
 				this.addSchemaControl('array');
 				break;
-			case this.inputBuilderTypes.DROPDOWN_VALUES.key:
+			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -158,7 +158,7 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
-			case this.inputBuilderTypes.DROPDOWN_LIST.key:
+			case this.inputBuilderTypes.DROPDOWN_LIST:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -180,7 +180,7 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				});
 				this.addSchemaControl();
 				break;
-			case this.inputBuilderTypes.VISA_DROPDOWN.key:
+			case this.inputBuilderTypes.VISA_DROPDOWN:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
