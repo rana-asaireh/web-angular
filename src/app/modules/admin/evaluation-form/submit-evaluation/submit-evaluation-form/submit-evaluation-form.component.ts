@@ -4,7 +4,7 @@ import { CategoriesService } from '../select-category/categories.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
@@ -150,13 +150,17 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				categories: criteriaListArray.map((criteriaForm: any) => {
 					return {
 						name: criteriaForm.name,
-						weight: criteriaForm.totalCriteriaWeight,
+						weight: Number(criteriaForm.totalCriteriaWeight),
 						criteria: criteriaForm.criterias.map((item: any) => {
 							return {
 								display_name: item.name,
-								weight: item.weight,
+								weight: Number(item.weight),
+								type: item.type,
 							};
 						}),
+						number_of_free_questions: criteriaForm.criterias.filter(
+							(item: any) => item.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+						).length,
 					};
 				}),
 				evaluation_marking_criteria: this.formGroup.value.evaluation_marking_criteria,
@@ -170,7 +174,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		for (const [key] of Object.entries(this.formGroup.value.criteriaForms)) {
 			let totalInnerWeight = 0;
 			for (const criteria of this.formGroup.value.criteriaForms[key].criterias) {
-				totalInnerWeight += Number(criteria.weight);
+				if (criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION) {
+					totalInnerWeight += Number(criteria.weight);
+				}
 			}
 
 			if (totalInnerWeight !== 100) {
@@ -194,6 +200,19 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	validateRecommendationOptions(recommendationOptions: RecommendationOption[]): boolean {
 		const namesArr = recommendationOptions.map(recommendationOption => recommendationOption.name);
 		return new Set(namesArr).size !== namesArr.length;
+	}
+
+	criteriaTypesValid(): boolean {
+		// each category must have at least one weighted question
+		let hasWeightedQuestion = true;
+		Object.values(this.formGroup.value.criteriaForms).forEach((category: any) => {
+			hasWeightedQuestion =
+				hasWeightedQuestion &&
+				category.criterias.some(
+					(criterion: any) => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
+				);
+		});
+		return hasWeightedQuestion;
 	}
 
 	onSubmit(): void {
@@ -226,7 +245,15 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		}
 
 		if (this.formGroup.valid) {
-			if (!this.checkInnerWeightsCount()) {
+			if (!this.criteriaTypesValid()) {
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.category_criteria_type_error'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			} else if (!this.checkInnerWeightsCount()) {
 				this.toastService.show(
 					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
 					{
@@ -234,7 +261,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				return;
 			} else if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
 				this.toastService.show(
 					this.translate.instant('settings.evaluation_form.total_weight_should_equal_100'),
@@ -250,6 +276,13 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	}
 
 	previewEvaluationForm(): void {
+		if (!this.criteriaTypesValid()) {
+			this.toastService.show(this.translate.instant('settings.evaluation_form.category_criteria_type_error'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
 		if (!this.checkInnerWeightsCount()) {
 			this.toastService.show(this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'), {
 				classname: 'bg-danger text-light',

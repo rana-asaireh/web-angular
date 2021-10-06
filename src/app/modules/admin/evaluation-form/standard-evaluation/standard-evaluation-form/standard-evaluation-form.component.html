@@ -14,6 +14,7 @@
 						[form]="categoryFormGroups[i]"
 						[isPreview]="isPreview"
 						[markingCriteria]="markingCriteria"
+						[formValue]="formValue"
 						(categoryScoreChanged)="categoryScoreChanged($event)"
 					>
 					</hyr-standard-evaluation-form-category>
@@ -28,6 +29,13 @@
 	<div class="w-100 px-5 mt-4" *ngIf="recommendationOptions && recommendationOptions.length">
 		<h5 class="mb-3">{{ 'settings.evaluation_form.recommendation' | translate }}</h5>
 		<hyr-form-input [input]="recommendationOptionsInput" [form]="form"></hyr-form-input>
+	</div>
+	<div class="w-100 px-5 mt-4">
+		<hyr-interviewer-information-form
+			*ngIf="!formValue || formValue.interviewer_information"
+			[formGroup]="form"
+			[interviewerInformation]="formValue?.interviewer_information"
+		></hyr-interviewer-information-form>
 	</div>
 	<div class="px-5 mt-4 align-self-start d-flex" *ngIf="!isPreview">
 		<h5 class="mr-2">{{ 'talent_acquisition.score' | translate }}:</h5>

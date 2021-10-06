@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -72,6 +73,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 			this.setRecommendationOptionsValue(this.formValue);
+			this.setInterviewerDate(this.formValue);
 			this.ref.detectChanges();
 		}
 		if (this.disableForm) {
@@ -87,6 +89,14 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 			);
 			this.form.patchValue({
 				recommendation_options: selectedOption?.name,
+			});
+		}
+	}
+
+	setInterviewerDate(formValue: any): void {
+		if (formValue.interviewer_information) {
+			this.form.patchValue({
+				interviewer_information: { date: generateDateObject(formValue.interviewer_information.date) },
 			});
 		}
 	}

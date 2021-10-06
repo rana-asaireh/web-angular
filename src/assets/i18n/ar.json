@@ -512,7 +512,21 @@
 			"recommendation": "توصية",
 			"recommendation_options": "خيارات التوصية",
 			"remove_recommendation_option_confirmation": "هل أنت متأكد أنك تريد إزالة خيار التوصية هذا؟",
-			"option_names_should_be_unique": "يجب أن تكون أسماء الخيارات فريدة"
+			"option_names_should_be_unique": "يجب أن تكون أسماء الخيارات فريدة",
+			"interviewer_information": "معلومات المحاور",
+			"date": "التاريخ",
+			"role": "الدور",
+			"first_name": "الاسم الأول",
+			"last_name": "الكنية",
+			"weighted_question": "سؤال موزون",
+			"yes_or_no_question": "سؤال نعم/لا",
+			"type": "النوع",
+			"category_criteria_type_error": "يجب أن تحتوي كل فئة على سؤال موزون واحد على الأقل",
+			"yes": "نعم",
+			"no": "لا",
+			"free_question": "سؤال حر",
+			"question": "السؤال",
+			"add_a_question": "إضافة سؤال"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",

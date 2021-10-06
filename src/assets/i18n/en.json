@@ -565,7 +565,21 @@
 			"recommendation": "Recommendation",
 			"recommendation_options": "Recommendation Options",
 			"remove_recommendation_option_confirmation": "Are you sure you want to remove this recommendation option?",
-			"option_names_should_be_unique": "Option names should be unique"
+			"option_names_should_be_unique": "Option names should be unique",
+			"interviewer_information": "Interviewer Information",
+			"date": "Date",
+			"role": "Role",
+			"first_name": "First Name",
+			"last_name": "Last Name",
+			"weighted_question": "Weighted Question",
+			"yes_or_no_question": "Yes/No Question",
+			"type": "Type",
+			"category_criteria_type_error": "Each category should have at least one weighted question",
+			"yes": "Yes",
+			"no": "No",
+			"free_question": "Free Question",
+			"question": "Question",
+			"add_a_question": "Add a question"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",

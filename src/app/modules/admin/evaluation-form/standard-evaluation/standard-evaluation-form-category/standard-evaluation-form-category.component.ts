@@ -3,7 +3,8 @@ import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
+import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
+import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-category',
@@ -15,24 +16,30 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
+	@Input() formValue: any;
 	@Output() categoryScoreChanged = new EventEmitter<any>();
 	comments!: InputBase<string>;
 	categoryInformation: {
 		categoryId: string;
 		categoryWeight: number;
-		criteria: { id: string; weight: number; value: number }[];
+		criteria: { id: string; weight: number; value: number; type: string }[];
 	} = {
 		categoryId: '',
 		categoryWeight: 0,
 		criteria: [],
 	};
 	categoryScore = 0;
+	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
+	numberOfAddedFreeQuestions = 0;
+	categoryFreeQuestions: Criterion[] = [];
+	addedFreeQuestions: Criterion[] = [];
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.addCommentsToCategoryForm();
 		this.prepareCategoryInformation();
+		this.getAllFreeQuestions(this.category.criteria);
 	}
 
 	addCommentsToCategoryForm(): void {
@@ -55,9 +62,11 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	prepareCategoryInformation(): void {
 		this.categoryInformation.categoryId = this.category._id;
 		this.categoryInformation.categoryWeight = this.category.weight;
-		this.categoryInformation.criteria = (this.category.criteria as any[]).map(criterion => {
-			return { id: criterion._id, weight: criterion.weight, value: 0 };
-		});
+		this.categoryInformation.criteria = (this.category.criteria as any[])
+			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
+			.map(criterion => {
+				return { id: criterion._id, weight: criterion.weight, value: 0, type: criterion.type };
+			});
 	}
 
 	criterionValueChanged(event: { id: string; value: number }): void {
@@ -75,5 +84,53 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 		});
 		this.categoryScore = (this.categoryScore * this.categoryInformation.categoryWeight) / 100.0;
 		this.categoryScoreChanged.emit({ id: this.categoryInformation.categoryId, score: this.categoryScore });
+	}
+
+	getAllFreeQuestions(criteria: Criterion[]): void {
+		this.categoryFreeQuestions = criteria.filter(
+			criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+		);
+	}
+
+	addFreeQuestion(): void {
+		const freeQuestionToBeAdded = this.categoryFreeQuestions[this.numberOfAddedFreeQuestions];
+		this.fixWeights(freeQuestionToBeAdded);
+		this.addedFreeQuestions.push(freeQuestionToBeAdded);
+		this.numberOfAddedFreeQuestions++;
+	}
+
+	removeFreeQuestion(): void {
+		this.addedFreeQuestions.pop();
+		this.fixWeights();
+		this.numberOfAddedFreeQuestions--;
+	}
+
+	fixWeights(criterionToBeAdded?: Criterion): void {
+		if (!criterionToBeAdded) {
+			// remove last question
+			this.categoryInformation.criteria.pop();
+		}
+		// restore original weights
+		this.categoryInformation.criteria.forEach(criterion => {
+			criterion.weight = (this.category.criteria as any[]).find(cri => cri._id === criterion.id)?.weight;
+		});
+		if (criterionToBeAdded) {
+			// add free question
+			this.categoryInformation.criteria.push({
+				id: criterionToBeAdded._id,
+				weight: criterionToBeAdded.weight,
+				value: 0,
+				type: criterionToBeAdded.type,
+			});
+		}
+		// redistribute the weights
+		const weightSum = this.categoryInformation.criteria.reduce((total, criterion) => {
+			return total + criterion.weight;
+		}, 0);
+		this.categoryInformation.criteria.forEach(criterion => {
+			criterion.weight = (criterion.weight / weightSum) * 100.0;
+		});
+		// recalculate the score
+		this.calculateCategoryScore();
 	}
 }
