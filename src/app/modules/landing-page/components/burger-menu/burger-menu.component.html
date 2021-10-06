@@ -1,0 +1,33 @@
+<button
+	type="button"
+	class="btn btn-outline-primary outline-none burger-menu-btn d-flex p-1 shadow-none"
+	(click)="collapse.toggle()"
+	[attr.aria-expanded]="!isCollapsed"
+	aria-controls="collapseExample"
+	[class]="hideClass"
+>
+	<span class="material-icons"> menu </span>
+</button>
+<div
+	#collapse="ngbCollapse"
+	[(ngbCollapse)]="isCollapsed"
+	class="w-100 bg-white position-absolute menu-container mt-3 border-top border-bottom"
+	[class]="hideClass"
+>
+	<ul class="list-unstyled">
+		<li
+			*ngFor="let item of linksData; let last = last"
+			class="py-3 px-4 burger-menu-item"
+			[ngClass]="{ 'border-bottom': !last }"
+			[routerLink]="item.link"
+		>
+			{{ item.label | translate }}
+		</li>
+		<li class="py-3 px-3 d-flex">
+			<hyr-login-bar></hyr-login-bar>
+		</li>
+		<li class="border-bottom border-top bg-primary py-2">
+			<hyr-language-selector selectorType="button" classes="m-0"></hyr-language-selector>
+		</li>
+	</ul>
+</div>
