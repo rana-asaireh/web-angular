@@ -89,6 +89,12 @@ export class ChecklistActionService {
 			);
 	}
 
+	/**
+	 * set visa status to used
+	 * @param visaId string | visa id
+	 * @param applicationId string | job application id
+	 * @returns Observable
+	 */
 	useVisa(visaId: string, applicationId: string): Observable<any> {
 		return this.http
 			.put(apiPaths.admin.talentAcquisition.useVisa.replace('{id}', visaId), { job_application: applicationId })

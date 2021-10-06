@@ -92,10 +92,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.itemValue?.currentValue && this.isVisaDropdown && this.needsVisa) {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+			// update item answer
 			this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 			if (this.item.input_definition?.answer && this.item.input_definition?.answer[0]) {
+				// reload visa after answer change
 				this.getSelectedVisa(this.item.input_definition?.answer[0]);
 				this.formGroup?.get(this.item.input_definition?.label)?.reset();
+				// reload visa dropdown options
 				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
 			}
 		}
@@ -106,12 +109,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.needsVisa =
 			this.isAdmin &&
 			this.isVisaDropdown &&
+			// if jobseeker current country of residence is not same as job location
 			(this.application.jobseeker.current_country_of_residence?._id !==
 				this.application.job_post.extra_details.job_country._id ||
+				// if jobseeker current country of residence is same as job location and visa is not transferable
 				(this.application.jobseeker.current_country_of_residence._id ===
 					this.application.job_post.extra_details.job_country._id &&
 					(this.application.jobseeker.visa_status as any).key !==
 						VISA_STATUSES_KEYS.RESIDENT_VISA_TRANSFERABLE)) &&
+			// if jobseeker nationality is not same as job location
 			this.application.jobseeker.nationality._id !== this.application.job_post.extra_details.job_country._id;
 		if (this.needsVisa) {
 			this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
@@ -385,7 +391,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		);
 	}
 
-	onSave(): void {
+	onSaveClicked(): void {
 		this.formGroup?.markAllAsTouched();
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
