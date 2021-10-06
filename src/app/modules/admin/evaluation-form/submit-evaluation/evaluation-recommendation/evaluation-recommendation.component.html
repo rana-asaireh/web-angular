@@ -1,0 +1,34 @@
+<div class="pb-2 mb-3">
+	<div class="d-flex justify-content-between align-items-center bg-body fs-14 mb-3 p-3 font-weight-bold">
+		{{ 'settings.evaluation_form.recommendation_options' | translate }}
+		<hyr-button
+			type="button"
+			classes="btn-primary btn-sm"
+			[label]="
+				recommendationOptions.length ? 'settings.evaluation_form.add_more' : 'settings.evaluation_form.add'
+			"
+			(clicked)="addNewRecommendationOption()"
+		>
+		</hyr-button>
+	</div>
+
+	<div class="form-group mb-2" *ngFor="let recommendationOption of recommendationOptions.controls; index as i">
+		<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
+			<div class="col-lg-5">
+				<hyr-form-input [input]="optionName" [form]="$any(recommendationOption)"></hyr-form-input>
+			</div>
+			<div class="col-lg-2 mt-2 mt-lg-0">
+				<hyr-button
+					classes="text-danger mt-4 border"
+					type="button"
+					icon="delete"
+					(clicked)="removeRecommendationOption(i)"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</div>
+	<div class="text-danger fs-11 my-1" *ngIf="namesDuplicated">
+		{{ 'settings.evaluation_form.option_names_should_be_unique' | translate }}
+	</div>
+</div>

@@ -372,14 +372,6 @@ export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
 
-export const EVALUATION_FORM_VALUES = {
-	EXCELLENT: 100,
-	GOOD: 80,
-	MODERATE: 60,
-	MARGINAL: 40,
-	POOR: 20,
-};
-
 export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
 
 export const CHECKLIST_STATUS = {
@@ -502,3 +494,8 @@ export const VISA_STATUSES_KEYS = {
 };
 
 export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills', 'hiring-sources', 'hiring-types'];
+export const EVALUATION_FORM_QUESTION_TYPES = {
+	WEIGHTED_QUESTION: 'weighted_question',
+	YES_NO_QUESTION: 'yes_or_no_question',
+	FREE_QUESTION: 'free_question',
+};
