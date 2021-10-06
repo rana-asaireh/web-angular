@@ -15,7 +15,7 @@ export class InterviewerInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() interviewerInformation: InterviewerInformation | undefined;
 	interviewerInformationForm!: FormGroup;
-	maxDate = new Date();
+	today = new Date();
 	name = new TextBox({
 		key: 'name',
 		label: 'settings.evaluation_form.name',
@@ -46,6 +46,11 @@ export class InterviewerInformationFormComponent implements OnInit {
 	date = new Datepicker({
 		key: 'date',
 		label: 'settings.evaluation_form.date',
+		value: {
+			day: this.today.getDate(),
+			month: this.today.getMonth() + 1,
+			year: this.today.getFullYear(),
+		} as any,
 		config: {
 			isDisabled: true,
 		},
