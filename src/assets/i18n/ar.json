@@ -1996,8 +1996,8 @@
 			"fax": "Fax",
 			"fax_number": "+965 25764444",
 			"emails": "Emails",
-			"email_one": "General: info@alseef-hospital.com",
-			"email_two": "HR: hr-office@alseef-hospital.com, careers@alseef-hospital.com",
+			"general": "General:",
+			"hr": "HR:",
 			"copy_info": "Copyright 2021 © Al Seef Hospital. All Rights Reserved."
 		}
 
