@@ -80,7 +80,9 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 			}
 		});
 
-		this.translatePage();
+		setTimeout(() =>{
+			this.translatePage();
+		})
 		this.compileCustomJavascript();
 	}
 
