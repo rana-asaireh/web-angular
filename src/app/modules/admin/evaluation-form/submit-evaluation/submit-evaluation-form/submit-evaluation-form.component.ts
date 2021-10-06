@@ -186,15 +186,20 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		return true;
 	}
 
-	validateMarkingCriteria(
-		markingCriteria: EvaluationMarkingCriterion[],
-	): { namesDuplicated: boolean; valuesDuplicated: boolean } {
+	isMarkingCriteriaInvalid(markingCriteria: EvaluationMarkingCriterion[]): boolean {
 		const namesArr = markingCriteria.map(markingCriterion => markingCriterion.name);
-		const valuesArr = markingCriteria.map(markingCriterion => markingCriterion.value);
-		return {
-			namesDuplicated: new Set(namesArr).size !== namesArr.length,
-			valuesDuplicated: new Set(valuesArr).size !== valuesArr.length,
-		};
+		const valuesArr = markingCriteria.map(markingCriterion => markingCriterion.value.toString());
+		this.markingCriteriaNamesDuplicated = new Set(namesArr).size !== namesArr.length;
+		this.markingCriteriaValuesDuplicated = new Set(valuesArr).size !== valuesArr.length;
+		this.recommendationOptionsNamesDuplicated = this.validateRecommendationOptions(
+			this.formGroup.value.recommendation_options,
+		);
+
+		return (
+			this.markingCriteriaNamesDuplicated ||
+			this.markingCriteriaValuesDuplicated ||
+			this.recommendationOptionsNamesDuplicated
+		);
 	}
 
 	validateRecommendationOptions(recommendationOptions: RecommendationOption[]): boolean {
@@ -227,20 +232,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			this.atLeastOneCriteriaFormError = true;
 		}
 
-		const markingCriteriaValidations = this.validateMarkingCriteria(
-			this.formGroup.value.evaluation_marking_criteria,
-		);
-		this.markingCriteriaNamesDuplicated = markingCriteriaValidations.namesDuplicated;
-		this.markingCriteriaValuesDuplicated = markingCriteriaValidations.valuesDuplicated;
-		this.recommendationOptionsNamesDuplicated = this.validateRecommendationOptions(
-			this.formGroup.value.recommendation_options,
-		);
-
-		if (
-			this.markingCriteriaNamesDuplicated ||
-			this.markingCriteriaValuesDuplicated ||
-			this.recommendationOptionsNamesDuplicated
-		) {
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
 			return;
 		}
 
@@ -296,20 +288,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			});
 			return;
 		}
-		const markingCriteriaValidations = this.validateMarkingCriteria(
-			this.formGroup.value.evaluation_marking_criteria,
-		);
-		this.markingCriteriaNamesDuplicated = markingCriteriaValidations.namesDuplicated;
-		this.markingCriteriaValuesDuplicated = markingCriteriaValidations.valuesDuplicated;
-		this.recommendationOptionsNamesDuplicated = this.validateRecommendationOptions(
-			this.formGroup.value.recommendation_options,
-		);
-
-		if (
-			this.markingCriteriaNamesDuplicated ||
-			this.markingCriteriaValuesDuplicated ||
-			this.recommendationOptionsNamesDuplicated
-		) {
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
 			return;
 		}
 		const categories = this.generateEvaluationFormPayload().categories;
