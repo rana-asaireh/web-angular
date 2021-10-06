@@ -4,6 +4,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InterviewerInformation } from '@shared/models/evaluation-forms.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-interviewer-information-form',
@@ -28,12 +29,18 @@ export class InterviewerInformationFormComponent implements OnInit {
 		validation: {
 			required: true,
 		},
+		config: {
+			isReadOnly: true,
+		},
 	});
 	lastName = new TextBox({
 		key: 'last_name',
 		label: 'settings.evaluation_form.last_name',
 		validation: {
 			required: true,
+		},
+		config: {
+			isReadOnly: true,
 		},
 	});
 	date = new Datepicker({
@@ -44,6 +51,11 @@ export class InterviewerInformationFormComponent implements OnInit {
 			year: this.today.getFullYear(),
 		} as any,
 		label: 'settings.evaluation_form.date',
+		value: {
+			day: this.today.getDate(),
+			month: this.today.getMonth() + 1,
+			year: this.today.getFullYear(),
+		} as any,
 		config: {
 			isDisabled: true,
 		},
@@ -59,7 +71,10 @@ export class InterviewerInformationFormComponent implements OnInit {
 		},
 	});
 
-	constructor(private inputGeneratorService: InputsGeneratorService) {}
+	constructor(
+		private inputGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -72,6 +87,9 @@ export class InterviewerInformationFormComponent implements OnInit {
 			schemas.push(this.name);
 		} else {
 			// if the evaluation is not submitted show first name & last name fields
+			const userData = this.currentUserService.getUserData();
+			this.firstName.value = userData.user.first_name;
+			this.lastName.value = userData.user.last_name;
 			schemas.push(this.firstName);
 			schemas.push(this.lastName);
 		}
