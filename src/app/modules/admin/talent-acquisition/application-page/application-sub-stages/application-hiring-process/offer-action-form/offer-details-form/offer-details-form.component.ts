@@ -23,6 +23,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
+import { DEBOUNCE_TIME } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-offer-details-form',
