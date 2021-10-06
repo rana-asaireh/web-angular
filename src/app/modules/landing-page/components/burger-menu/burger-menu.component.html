@@ -19,9 +19,9 @@
 			*ngFor="let item of linksData; let last = last"
 			class="py-3 px-4 burger-menu-item"
 			[ngClass]="{ 'border-bottom': !last }"
-			[routerLink]="item.link"
 		>
-			{{ item.label | translate }}
+			<a [href]="item.link"> {{ item.label | translate }}</a>
+			
 		</li>
 		<li class="py-3 px-3 d-flex">
 			<hyr-login-bar></hyr-login-bar>
