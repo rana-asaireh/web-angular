@@ -89,9 +89,6 @@
 		}
 	},
 	"lint-staged": {
-		"src/**/*.ts": [
-			"node .\\src\\node-scripts\\ng-lint-staged\\ng-lint-staged.js lint -- "
-		],
 		"*": [
 			"prettier --write"
 		]

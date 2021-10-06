@@ -7,7 +7,7 @@ import { BurgerMenuModel } from '@shared/models/burger-menu.model';
 	styleUrls: ['./burger-menu.component.scss'],
 })
 export class BurgerMenuComponent implements OnInit {
-	@Input() hideClass = 'd-md-none';
+	@Input() hideClass = 'd-lg-none';
 	@Input() menuData: string | BurgerMenuModel[] = '';
 	public isCollapsed = true;
 	linksData!: BurgerMenuModel[];
