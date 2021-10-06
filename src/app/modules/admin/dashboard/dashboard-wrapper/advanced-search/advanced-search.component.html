@@ -79,7 +79,7 @@
 				>
 				</hyr-form-input>
 			</div>
-			<ng-container *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
+			<ng-container *ngIf="orgStructureLevelSchemas?.length">
 				<div class="w-100 px-2 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
 					<hyr-form-input
 						[input]="schema"

@@ -20,7 +20,8 @@
 			</td>
 			<td class="p-2">
 				<a
-					(click)="navigateToJobDetails(jobDetails._id)"
+					[routerLink]="['/admin/man-power-plan/details', { jobPostId: jobDetails._id }]"
+					target="_blank"
 					*ngFor="let jobDetails of item.job_posts; let last = last"
 					class="cursor-pointer fs-14"
 					>{{ jobDetails.title }}<span *ngIf="!last">, </span></a
@@ -30,7 +31,7 @@
 	</table>
 	<div class="w-100 d-flex justify-content-start">
 		<hyr-pagination
-			*ngIf="details?.docs && details?.totalDocs"
+			*ngIf="details?.docs && details?.totalDocs && details?.totalPages > 1"
 			(valueChange)="changePage($event)"
 			[page]="pagination.page"
 			[collectionSize]="pagination.collectionSize"

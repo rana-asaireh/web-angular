@@ -13,21 +13,12 @@ export class DashboardService {
 		return this.http.get(`${apiPaths.dashboard.advancedFilters}?${query}`);
 	}
 
-	getHiringTypesDetails(id: string, query: any, page = 1): Observable<any> {
+	getAnalyticsDetails(data: any): Observable<any> {
+		console.log(data);
 		return this.http.get(
-			`${apiPaths.dashboard.hiringTypesDetails.replace('{hiring_type_id}', id)}?${query}&page=${page}`,
-		);
-	}
-
-	getHiringSourceDetails(id: string, query: any, page = 1): Observable<any> {
-		return this.http.get(
-			`${apiPaths.dashboard.hiringSourceDetails.replace('{hiring_source_id}', id)}?${query}&page=${page}`,
-		);
-	}
-
-	getApplicantsByCountryDetails(id: string, query: any, page = 1): Observable<any> {
-		return this.http.get(
-			`${apiPaths.dashboard.applicantsByCountryDetails.replace('{country_id}', id)}?${query}&page=${page}`,
+			`${apiPaths.dashboard[data.api].replace('{id}', data?.id)}?${data.query ? data.query + '&' : ''}page=${
+				data.page || 1
+			}`,
 		);
 	}
 }

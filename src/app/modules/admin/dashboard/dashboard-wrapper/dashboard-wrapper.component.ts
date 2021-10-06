@@ -39,7 +39,6 @@ export class DashboardWrapperComponent implements OnInit {
 	daysToHire = '';
 	decimalPipe = new DecimalPipe('en-Us');
 	searchQuery = '';
-	analyticsDetailsModalReference: NgbModalRef | null = null;
 
 	constructor(
 		private dashboardService: DashboardService,
@@ -199,15 +198,16 @@ export class DashboardWrapperComponent implements OnInit {
 	}
 
 	openAnalyticsDetailsModal($event: any, api: string): void {
-		this.analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
-			size: 'md',
+		let analyticsDetailsModalReference: NgbModalRef | null;
+		analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
+			size: 'lg',
 			centered: true,
 		});
 
-		this.analyticsDetailsModalReference.componentInstance.id = $event._id?._id || $event._id;
-		this.analyticsDetailsModalReference.componentInstance.api = api;
-		this.analyticsDetailsModalReference.componentInstance.searchQuery = this.searchQuery;
-		this.analyticsDetailsModalReference.result.then(
+		analyticsDetailsModalReference.componentInstance.id = $event._id?._id || $event._id;
+		analyticsDetailsModalReference.componentInstance.api = api;
+		analyticsDetailsModalReference.componentInstance.searchQuery = this.searchQuery;
+		analyticsDetailsModalReference.result.then(
 			() => {},
 			() => {},
 		);

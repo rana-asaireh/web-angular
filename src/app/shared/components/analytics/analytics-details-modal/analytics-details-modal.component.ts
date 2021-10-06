@@ -25,16 +25,23 @@ export class AnalyticsDetailsModalComponent implements OnInit {
 	}
 
 	getAnalyticsDetails(): void {
-		this.dashboardService[this.api](this.id, this.searchQuery, this.pagination.page).subscribe(
-			(data: AnalyticsDetailsModel) => {
+		console.log({
+			id: this.id,
+			page: this.pagination.page,
+			searchQuery: this.searchQuery,
+			api: this.api,
+		});
+		this.dashboardService
+			.getAnalyticsDetails({
+				id: this.id,
+				page: this.pagination.page,
+				searchQuery: this.searchQuery,
+				api: this.api,
+			})
+			.subscribe((data: AnalyticsDetailsModel) => {
 				this.details = data;
 				this.setPagination(data.page || 1, data.totalDocs, data.limit);
-			},
-		);
-	}
-
-	navigateToJobDetails(jobPostId: string): void {
-		window.open('admin/man-power-plan/details;jobPostId=' + jobPostId);
+			});
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
