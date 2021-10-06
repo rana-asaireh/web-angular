@@ -45,11 +45,6 @@ export class InterviewerInformationFormComponent implements OnInit {
 	});
 	date = new Datepicker({
 		key: 'date',
-		value: {
-			day: this.today.getDate(),
-			month: this.today.getMonth() + 1,
-			year: this.today.getFullYear(),
-		} as any,
 		label: 'settings.evaluation_form.date',
 		value: {
 			day: this.today.getDate(),
