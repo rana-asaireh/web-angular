@@ -1,11 +1,11 @@
 <section class="bg-white p-4">
 	<form [formGroup]="formGroup">
 		<div class="row">
-			<div class="col-12 fs-10 mb-xl-4">
-				<hyr-form-top-section [evaluationNameVal]="evaluationFormDetails.name" [formGroup]="formGroup">
-				</hyr-form-top-section>
-			</div>
-			<div class="col-lg-4">
+			<div class="col-lg-4 fs-10">
+				<div class="mb-xl-4">
+					<hyr-form-top-section [evaluationNameVal]="evaluationFormDetails.name" [formGroup]="formGroup">
+					</hyr-form-top-section>
+				</div>
 				<hyr-select-category
 					[categoriesList]="categoriesList"
 					[preselectedCategories]="[criteriaFormsList.categories]"
@@ -17,6 +17,12 @@
 				</hyr-select-category>
 			</div>
 			<div class="col-lg-8">
+				<hyr-marking-criteria-form
+					[formGroup]="formGroup"
+					[evaluationFormDetails]="$any(evaluationFormDetails)"
+					[namesDuplicated]="namesDuplicated"
+					[valuesDuplicated]="valuesDuplicated"
+				></hyr-marking-criteria-form>
 				<hyr-criteria-form
 					[evaluationFormDetails]="evaluationFormDetails"
 					[formGroup]="formGroup"

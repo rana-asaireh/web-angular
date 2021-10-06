@@ -5,20 +5,11 @@
 	<h4 class="w-100 my-3 text-center text-headings">{{ 'settings.evaluation_form.rating_scale' | translate }}</h4>
 
 	<div class="w-100 d-flex justify-content-center">
-		<span class="opacity-5 mr-2 bg-primary text-white flex-grow-1 text-center p-2">
-			{{ 'settings.evaluation_form.excellent' | translate }}
-		</span>
-		<span class="opacity-4 mr-2 bg-primary text-white flex-grow-1 text-center p-2">
-			{{ 'settings.evaluation_form.good' | translate }}
-		</span>
-		<span class="opacity-3 mr-2 bg-primary text-white flex-grow-1 text-center p-2">
-			{{ 'settings.evaluation_form.moderate' | translate }}
-		</span>
-		<span class="opacity-2 mr-2 bg-primary text-white flex-grow-1 text-center p-2">
-			{{ 'settings.evaluation_form.marginal' | translate }}
-		</span>
-		<span class="opacity-1 bg-primary text-white flex-grow-1 text-center p-2">
-			{{ 'settings.evaluation_form.poor' | translate }}
+		<span
+			class="opacity-5 bg-primary text-white flex-grow-1 text-center mr-2 p-2"
+			*ngFor="let markingCriterion of markingCriteria"
+		>
+			{{ markingCriterion.name }}
 		</span>
 	</div>
 </div>

@@ -1,10 +1,9 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EVALUATION_FORM_VALUES } from '@shared/constants';
+import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-criteria',
@@ -15,10 +14,11 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() criteria: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Output() criterionValueChanged = new EventEmitter<any>();
 	criteriaValue!: InputBase<string | boolean>;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService, private translateService: TranslateService) {}
+	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.addCriteriaValueToForm();
@@ -38,28 +38,12 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				classes: 'w-100',
 				hideTopLabel: true,
 				isNgbRadio: true,
-				values: [
-					{
-						value: EVALUATION_FORM_VALUES.EXCELLENT,
-						label: '100% ' + this.translateService.instant('settings.evaluation_form.excellent'),
-					},
-					{
-						value: EVALUATION_FORM_VALUES.GOOD,
-						label: '80% ' + this.translateService.instant('settings.evaluation_form.good'),
-					},
-					{
-						value: EVALUATION_FORM_VALUES.MODERATE,
-						label: '60% ' + this.translateService.instant('settings.evaluation_form.moderate'),
-					},
-					{
-						value: EVALUATION_FORM_VALUES.MARGINAL,
-						label: '40% ' + this.translateService.instant('settings.evaluation_form.marginal'),
-					},
-					{
-						value: EVALUATION_FORM_VALUES.POOR,
-						label: '20% ' + this.translateService.instant('settings.evaluation_form.poor'),
-					},
-				],
+				values: this.markingCriteria.map(markingCriterion => {
+					return {
+						value: markingCriterion.value,
+						label: `${markingCriterion.value}% ` + markingCriterion.name,
+					};
+				}),
 			},
 			validation: { required: true },
 		});

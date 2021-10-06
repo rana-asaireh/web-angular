@@ -14,7 +14,7 @@ export class SubmitEvaluationComponent implements OnInit {
 	isLoading = false;
 	evaluationFormId: string | null = '';
 	action = 'create';
-	evaluationFormDetails = { name: '', categories: [] };
+	evaluationFormDetails = { name: '', categories: [], evaluation_marking_criteria: [] };
 
 	constructor(
 		private evaluationForm: EvaluationFormService,

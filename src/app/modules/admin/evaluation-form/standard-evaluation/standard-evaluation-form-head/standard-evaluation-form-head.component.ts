@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-head',
@@ -7,6 +8,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class StandardEvaluationFormHeadComponent implements OnInit {
 	@Input() showTitle = false;
+	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 
 	constructor() {}
 

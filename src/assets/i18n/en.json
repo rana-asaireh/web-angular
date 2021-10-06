@@ -554,7 +554,14 @@
 			"general_comments": "General Comments",
 			"evaluation_form_preview": "Evaluation Form Preview",
 			"submit": "Submit",
-			"evaluation_forms": "Evaluation Forms"
+			"evaluation_forms": "Evaluation Forms",
+			"name": "Name",
+			"value": "Value",
+			"remove_marking_criterion_confirmation": "Are you sure you want to remove this marking criterion?",
+			"add": "Add",
+			"add_more": "Add More",
+			"marking_criteria_names_should_be_unique": "Marking criteria names should be unique",
+			"marking_criteria_values_should_be_unique": "Marking criteria values should be unique"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",

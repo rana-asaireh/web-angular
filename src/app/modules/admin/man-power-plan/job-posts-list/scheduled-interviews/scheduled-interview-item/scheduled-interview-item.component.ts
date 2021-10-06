@@ -140,6 +140,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.categories = this.evaluationForm?.categories;
+		modal.componentInstance.markingCriteria = this.evaluationForm?.evaluation_marking_criteria;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
@@ -183,6 +184,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 							}),
 						};
 					}) || [],
+				evaluation_marking_criteria: this.evaluationForm?.evaluation_marking_criteria || [],
 			},
 		};
 	}

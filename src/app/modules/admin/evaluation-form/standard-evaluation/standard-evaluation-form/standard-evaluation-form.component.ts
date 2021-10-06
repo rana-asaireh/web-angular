@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { Category } from '@shared/models/evaluation-forms.model';
+import { Category, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -22,6 +22,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
 	@Input() showTitle = false;
+	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',

@@ -9,6 +9,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { EvaluationFormLayoutService } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
+import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -20,7 +21,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	criteriaFormsList = { name: '', categories: [] as any };
 	@Input() action = 'create';
-	@Input() evaluationFormDetails = { name: '', categories: [] };
+	@Input() evaluationFormDetails = { name: '', categories: [], evaluation_marking_criteria: [] };
 	categoriesList = [];
 	criteriaNamesList: string[];
 	canCreate = false;
@@ -28,6 +29,8 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	canDelete = false;
 	atLeastOneCriteriaFormError = false;
 	evaluationFormLayoutContent = '';
+	namesDuplicated = false;
+	valuesDuplicated = false;
 
 	constructor(
 		private categoriesService: CategoriesService,
@@ -149,6 +152,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 						}),
 					};
 				}),
+				evaluation_marking_criteria: this.formGroup.value.evaluation_marking_criteria,
 			};
 		}
 		return { msg: 'totalShouldBeEqual100' };
@@ -168,6 +172,14 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		return true;
 	}
 
+	isMarkingCriteriaInvalid(markingCriteria: EvaluationMarkingCriterion[]): boolean {
+		const namesArr = markingCriteria.map(markingCriterion => markingCriterion.name);
+		const valuesArr = markingCriteria.map(markingCriterion => markingCriterion.value.toString());
+		this.namesDuplicated = new Set(namesArr).size !== namesArr.length;
+		this.valuesDuplicated = new Set(valuesArr).size !== valuesArr.length;
+		return this.namesDuplicated || this.valuesDuplicated;
+	}
+
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
@@ -178,6 +190,10 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			Object.keys(this.formGroup.controls.criteriaForms.value).length === 0
 		) {
 			this.atLeastOneCriteriaFormError = true;
+		}
+
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
+			return;
 		}
 
 		if (this.formGroup.valid) {
@@ -218,6 +234,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			});
 			return;
 		}
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
+			return;
+		}
 		const categories = this.generateEvaluationFormPayload().categories;
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
@@ -228,5 +247,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
+		modal.componentInstance.markingCriteria = this.formGroup.value.evaluation_marking_criteria;
 	}
 }

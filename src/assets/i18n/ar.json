@@ -501,7 +501,14 @@
 			"general_comments": "التعليقات العامة",
 			"evaluation_form_preview": "معاينة نموذج التقييم",
 			"submit": "يقدم",
-			"ar": "ع"
+			"ar": "ع",
+			"name": "الاسم",
+			"value": "القيمة",
+			"remove_marking_criterion_confirmation": "هل أنت متأكد من أنك تريد إزالة معيار التمييز هذا؟",
+			"add": "إضافة",
+			"add_more": "أضف المزيد",
+			"marking_criteria_names_should_be_unique": "يجب أن تكون أسماء معايير التمييز فريدة",
+			"marking_criteria_values_should_be_unique": "يجب أن تكون قيم معايير التمييز فريدة"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",
