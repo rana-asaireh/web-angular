@@ -1,4 +1,4 @@
-<hyr-spinner *ngIf="analytics"></hyr-spinner>
+<hyr-spinner *ngIf="!analytics"></hyr-spinner>
 <div *ngIf="analytics">
 	<div class="mb-1">
 		<hyr-advanced-search (searchSubmitted)="getAdvancedFiltersData($event)"></hyr-advanced-search>
