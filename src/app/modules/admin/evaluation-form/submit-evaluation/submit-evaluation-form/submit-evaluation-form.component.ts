@@ -178,8 +178,47 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					totalInnerWeight += Number(criteria.weight);
 				}
 			}
+			const allQuestionsAreYesNo =
+				(this.formGroup.value.criteriaForms[key].criterias as any[]).length ===
+				(this.formGroup.value.criteriaForms[key].criterias as any[]).filter(
+					criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
+				).length;
 
-			if (totalInnerWeight !== 100) {
+			if (allQuestionsAreYesNo && Number(this.formGroup.value.criteriaForms[key].totalCriteriaWeight) !== 0) {
+				// category weight should be zero
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.category_with_yes_no_questions_only_weight_error'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return false;
+			}
+
+			const numberOfFreeQuestions = (this.formGroup.value.criteriaForms[key].criterias as any[]).filter(
+				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+			).length;
+
+			if (numberOfFreeQuestions && totalInnerWeight >= 100) {
+				// total weight of weighted questions should be < 100
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.inner_weights_should_be_less_than_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return false;
+			} else if (!numberOfFreeQuestions && totalInnerWeight !== 100) {
+				// total weight of weighted questions should be exactly 100
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
 				return false;
 			}
 		}
@@ -207,19 +246,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		return new Set(namesArr).size !== namesArr.length;
 	}
 
-	criteriaTypesValid(): boolean {
-		// each category must have at least one weighted question
-		let hasWeightedQuestion = true;
-		Object.values(this.formGroup.value.criteriaForms).forEach((category: any) => {
-			hasWeightedQuestion =
-				hasWeightedQuestion &&
-				category.criterias.some(
-					(criterion: any) => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
-				);
-		});
-		return hasWeightedQuestion;
-	}
-
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
@@ -237,55 +263,35 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		}
 
 		if (this.formGroup.valid) {
-			if (!this.criteriaTypesValid()) {
-				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.category_criteria_type_error'),
-					{
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-			} else if (!this.checkInnerWeightsCount()) {
-				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
-					{
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-			} else if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
-				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.total_weight_should_equal_100'),
-					{
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-			} else {
-				this.formSubmitted.emit(this.generateEvaluationFormPayload());
+			if (!this.checkInnerWeightsCount()) {
+				return;
 			}
+			if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.total_category_weight_should_equal_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return;
+			}
+			this.formSubmitted.emit(this.generateEvaluationFormPayload());
 		}
 	}
 
 	previewEvaluationForm(): void {
-		if (!this.criteriaTypesValid()) {
-			this.toastService.show(this.translate.instant('settings.evaluation_form.category_criteria_type_error'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+		if (!this.checkInnerWeightsCount()) {
 			return;
 		}
-		if (!this.checkInnerWeightsCount()) {
-			this.toastService.show(this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			return;
-		} else if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
-			this.toastService.show(this.translate.instant('settings.evaluation_form.total_weight_should_equal_100'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+		if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
+			this.toastService.show(
+				this.translate.instant('settings.evaluation_form.total_category_weight_should_equal_100'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
 			return;
 		}
 		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {

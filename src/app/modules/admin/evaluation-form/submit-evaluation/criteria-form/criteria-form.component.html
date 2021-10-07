@@ -7,6 +7,7 @@
 				[fGroupName]="removeSpaces(criteriaFormItem.name)"
 				(textBoxUpdated)="totalCriteriaWeightUpdated()"
 			></hyr-form-input>
+			eee
 		</div>
 		<div class="col-md-7">
 			<h6 class="fs-14 font-weight-bold criteria-title ml-md-3 py-3 py-md-0 m-0">
@@ -52,12 +53,24 @@
 							[controlName]="'weight'"
 							[input]="criteriaWeight"
 							[form]="criteria"
-							(textBoxUpdated)="criteriaWeightUpdated($event, criteria)"
+							(textBoxUpdated)="validateInnerWeights()"
 						></hyr-form-input>
 					</div>
-					<div class="col-lg-3 mt-2 mt-lg-0">
-						<label class="col-12 px-0 mt-2 mt-md-0">
+					<div
+						class="mt-2 mt-lg-0"
+						[ngClass]="{
+							'col-lg-3': criteria.value.type !== questionTypes.FREE_QUESTION,
+							'col-lg-10': criteria.value.type === questionTypes.FREE_QUESTION
+						}"
+					>
+						<label
+							class="col-12 px-0 mt-2 mt-md-0"
+							*ngIf="criteria.value.type !== questionTypes.FREE_QUESTION"
+						>
 							{{ 'settings.evaluation_form.type' | translate }}
+						</label>
+						<label class="col-12 px-0" *ngIf="criteria.value.type === questionTypes.FREE_QUESTION">
+							{{ 'settings.evaluation_form.criteria' | translate }} {{ index + 1 }}
 						</label>
 						<hyr-form-input
 							[input]="criterionType"
@@ -77,8 +90,14 @@
 				</div>
 			</div>
 		</div>
-		<div class="text-warning fs-12" *ngIf="showInnerCriteriasWeightWarningMessage">
-			{{ 'settings.evaluation_form.total_weight_should_equal_100' | translate }}
+		<div class="text-warning fs-12" *ngIf="showWeightShouldBe100">
+			{{ 'settings.evaluation_form.inner_weights_should_equal_100' | translate }}
+		</div>
+		<div class="text-warning fs-12" *ngIf="showWeightShouldBeLessThan100">
+			{{ 'settings.evaluation_form.inner_weights_should_be_less_than_100' | translate }}
+		</div>
+		<div class="text-warning fs-12" *ngIf="showCategoryWeightShouldBeZero">
+			{{ 'settings.evaluation_form.category_with_yes_no_questions_only_weight_error' | translate }}
 		</div>
 	</div>
 </div>

@@ -480,8 +480,9 @@
 			"create_new_evaluation_form": "إنشاء نموذج تقييم جديد",
 			"create": "إنشاء نموذج تقييم جديد",
 			"update": "تحديث استمارة التقييم",
-			"total_weight_should_equal_100": "يجب أن يساوي مجموع الوزن الإجمالي 100",
-			"inner_weights_should_equal_100": "يجب أن يكون مجموع الأوزان الداخلية يساوي 100",
+			"total_category_weight_should_equal_100": "يجب أن يكون إجمالي أوزان الفئات 100",
+			"inner_weights_should_equal_100": "يجب أن يكون مجموع الوزن الداخلي يساوي 100 في الفئات التي لا تحتوي على أسئلة حرة",
+			"inner_weights_should_be_less_than_100": "يجب أن يكون مجموع الوزن الداخلي أقل من 100 في الفئات ذات الأسئلة الحرة",
 			"at_least_one_category_should_be_selected": "يجب تحديد فئة واحدة على الأقل",
 			"add_new_category": "إضافة فئة جديدة",
 			"new_evaluation_form_added_successfully": "تمت إضافة نموذج التقييم الجديد بنجاح",
@@ -521,12 +522,12 @@
 			"weighted_question": "سؤال موزون",
 			"yes_or_no_question": "سؤال نعم/لا",
 			"type": "النوع",
-			"category_criteria_type_error": "يجب أن تحتوي كل فئة على سؤال موزون واحد على الأقل",
 			"yes": "نعم",
 			"no": "لا",
 			"free_question": "سؤال حر",
 			"question": "السؤال",
-			"add_a_question": "إضافة سؤال"
+			"add_a_question": "إضافة سؤال",
+			"category_with_yes_no_questions_only_weight_error": "الفئة التي تحتوي على أسئلة بنعم / لا فقط يجب أن يكون لها وزن صفر"
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",
