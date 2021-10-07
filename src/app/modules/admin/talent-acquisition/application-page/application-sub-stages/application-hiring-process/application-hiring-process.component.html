@@ -13,7 +13,7 @@
 
 	<hyr-checklist-with-upload-action-form
 		[currentStage]="currentStage"
-		[applicationId]="application._id"
+		[application]="application"
 		[jobPost]="jobPost"
 		*ngIf="isActionVisible(ACTIONS.CHECKLIST_WITH_UPLOAD, application.current_stage)"
 	>

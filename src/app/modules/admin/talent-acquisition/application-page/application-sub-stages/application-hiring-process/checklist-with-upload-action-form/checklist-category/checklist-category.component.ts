@@ -6,6 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { FIXED_ROLES } from '@shared/constants';
 import { ChecklistActionService } from '../checklist-action.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-checklist-category',
@@ -16,7 +17,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() category!: ActionCategory;
 	@Input() currentStage: Stage | null = null;
-	@Input() applicationId = '';
+	@Input() application!: Applicant;
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
@@ -46,14 +47,41 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 
 	showChecklistItem(item: CheckListItem): boolean {
 		// check if job post location match
-		const matchedProjectLocation = item?.project_locations?.find(
-			(nationality: any) => nationality._id === this.jobPost?.extra_details?.job_country?._id,
+		const matchedProjectLocation = item?.project_locations?.some(
+			(location: any) => location._id === this.jobPost?.extra_details?.job_country?._id,
 		);
-		// if exclude and not matched or not exclude and matched then go a head or no locations selected at all
+		// check if candidate nationality matches
+		const candidateNationalityMatched = item?.candidate_nationalities?.some(
+			(nationality: any) =>
+				nationality._id ===
+				(this.application.jobseeker.nationality._id || this.application.jobseeker.nationality),
+		);
+		// check if candidate country of residence matches
+		const candidateCountryOfResidenceMatched = item?.countries_of_residence?.some(
+			(country: any) =>
+				country._id ===
+				(this.application.jobseeker.current_country_of_residence._id ||
+					this.application.jobseeker.current_country_of_residence),
+		);
+		console.log('-----------------------------------------------------------------');
+		console.log(candidateNationalityMatched);
+		console.log(item.exclude_candidate_nationalities);
+		console.log(item);
+		console.log('-----------------------------------------------------------------');
+
 		if (
-			(item.exclude_project_locations && !matchedProjectLocation) ||
-			(!item.exclude_project_locations && !!matchedProjectLocation) ||
-			!item?.project_locations?.length
+			// if exclude and not match or not exclude and match or no locations selected at all
+			((item.exclude_project_locations && !matchedProjectLocation) ||
+				(!item.exclude_project_locations && matchedProjectLocation) ||
+				!item?.project_locations?.length) &&
+			// if exclude and not match or not exclude and match or no nationalities selected at all
+			((item.exclude_candidate_nationalities && !candidateNationalityMatched) ||
+				(!item.exclude_candidate_nationalities && candidateNationalityMatched) ||
+				!item?.candidate_nationalities?.length) &&
+			// if exclude and not match or not exclude and match or no countries selected at all
+			((item.exclude_countries_of_residence && !candidateCountryOfResidenceMatched) ||
+				(!item.exclude_countries_of_residence && candidateCountryOfResidenceMatched) ||
+				!item?.countries_of_residence?.length)
 		) {
 			// return true if the current user role is listed in the "incharge" roles
 			// if super admin, can do anything, if recruiter, need to see it to approve/reject
