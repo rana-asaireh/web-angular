@@ -141,11 +141,10 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				numberOfYesNoQuestions++;
 			}
 		});
-
 		if (numberOfYesNoQuestions === this.criterias.controls.length) {
 			this.showWeightShouldBe100 = false;
 			this.showWeightShouldBeLessThan100 = false;
-			this.showCategoryWeightShouldBeZero = true;
+			this.showCategoryWeightShouldBeZero = Number(this.totalCriteriaWeightControl.value) !== 0;
 		} else if (numberOfFreeQuestions && innerCriteriaWeights >= 100) {
 			this.showWeightShouldBe100 = false;
 			this.showWeightShouldBeLessThan100 = true;
@@ -168,8 +167,9 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		}
 		if (this.showCategoryWeightShouldBeZero && Number(this.totalCriteriaWeightControl.value) === 0) {
 			this.showCategoryWeightShouldBeZero = false;
+		} else {
+			this.validateInnerWeights();
 		}
-		// TODO: add another check to show showCategoryWeightShouldBeZero if needed
 	}
 
 	removeSpaces(name: string): string {

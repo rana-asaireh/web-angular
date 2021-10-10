@@ -10,6 +10,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { generateDateObject } from '@shared/utilities/dates';
+import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -45,7 +46,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		},
 		validation: { required: true },
 	});
-	evaluationInformation: { categoryId: string; score: number }[] = [];
+	evaluationInformation: { categoryId: string; score: number; allFreeQuestions: boolean; weight: number }[] = [];
 	scoreFullMark = 5;
 
 	constructor(
@@ -146,23 +147,37 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	}
 
 	prepareEvaluationInformation(): void {
-		this.evaluationInformation = (this.categories as any[]).map(category => {
-			return { categoryId: category._id, score: 0 };
+		this.evaluationInformation = (this.categories as Category[]).map(category => {
+			const numberOfFreeQuestions = category.criteria.filter(
+				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+			).length;
+			return {
+				categoryId: category._id,
+				score: 0,
+				allFreeQuestions: numberOfFreeQuestions === category.criteria.length,
+				weight: category.weight,
+			};
 		});
 	}
 
 	categoryScoreChanged(event: { id: string; score: number }): void {
+		const sum = this.evaluationInformation
+			.filter(info => info.score || !info.allFreeQuestions)
+			.reduce((total, info) => total + info.weight, 0);
 		const categoryToUpdate = this.evaluationInformation.find(category => category.categoryId === event.id);
 		if (categoryToUpdate) {
 			categoryToUpdate.score = event.score;
-			this.calculateTotalScore();
+			const reWeight = !!this.evaluationInformation.filter(info => !info.score && info.allFreeQuestions).length;
+			this.calculateTotalScore(reWeight, sum);
 		}
 	}
 
-	calculateTotalScore(): void {
+	calculateTotalScore(reWeight: boolean, weightSum: number): void {
 		this.totalScore = 0;
 		this.evaluationInformation.forEach(evaluationInformationItem => {
-			this.totalScore += evaluationInformationItem.score;
+			this.totalScore += reWeight
+				? (evaluationInformationItem.score * 100.0) / weightSum
+				: evaluationInformationItem.score;
 		});
 		// the calculated score is out of 100, convert it to out of 5
 		this.totalScore = this.totalScore / 20.0;

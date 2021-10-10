@@ -16,16 +16,7 @@
 		</hyr-standard-evaluation-form-criteria>
 	</div>
 
-	<div *ngFor="let freeQuestion of addedFreeQuestions; index as i; last as last">
-		<div class="d-flex justify-content-end">
-			<hyr-button
-				*ngIf="last"
-				type="button"
-				classes="fs-18"
-				icon="close"
-				(clicked)="removeFreeQuestion()"
-			></hyr-button>
-		</div>
+	<div *ngFor="let freeQuestion of categoryFreeQuestions; index as i">
 		<hyr-standard-evaluation-form-criteria
 			[criterion]="freeQuestion"
 			[form]="form"
@@ -35,21 +26,6 @@
 			(criterionValueChanged)="criterionValueChanged($event)"
 		>
 		</hyr-standard-evaluation-form-criteria>
-	</div>
-
-	<div
-		class="d-flex justify-content-end"
-		*ngIf="
-			!formValue &&
-			category.number_of_free_questions &&
-			numberOfAddedFreeQuestions < category.number_of_free_questions
-		"
-	>
-		<hyr-button
-			label="settings.evaluation_form.add_a_question"
-			classes="btn-primary"
-			(clicked)="addFreeQuestion()"
-		></hyr-button>
 	</div>
 
 	<div>
