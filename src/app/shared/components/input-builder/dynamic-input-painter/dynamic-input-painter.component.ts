@@ -71,12 +71,13 @@ export class DynamicInputPainterComponent implements OnInit {
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.FREE_TEXT.key:
 				this.inputSchema = new TextArea({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -88,7 +89,7 @@ export class DynamicInputPainterComponent implements OnInit {
 
 			case this.inputBuilderTypes.SINGLE_CHOICES.key:
 				this.inputSchema = new Radio({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: '',
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					config: {
@@ -99,6 +100,7 @@ export class DynamicInputPainterComponent implements OnInit {
 						values: this.inputData.options.map((inputOption: any) => {
 							return { value: inputOption.option, label: inputOption.option };
 						}),
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -109,7 +111,7 @@ export class DynamicInputPainterComponent implements OnInit {
 
 			case this.inputBuilderTypes.MULTIPLE_CHOICES.key:
 				this.inputSchema = new Checkbox({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: false,
 					config: {
@@ -121,6 +123,7 @@ export class DynamicInputPainterComponent implements OnInit {
 								value: option.option,
 							};
 						}),
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -131,12 +134,13 @@ export class DynamicInputPainterComponent implements OnInit {
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES.key:
 				this.inputSchema = new Dropdown({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -146,12 +150,13 @@ export class DynamicInputPainterComponent implements OnInit {
 				break;
 			case this.inputBuilderTypes.DROPDOWN_LIST.key:
 				this.inputSchema = new Dropdown({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,

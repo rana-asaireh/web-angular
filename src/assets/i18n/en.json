@@ -112,6 +112,15 @@
 		"apply": "apply"
 	},
 	"settings": {
+        "reminders": {
+            "reminders": "Reminders",
+            "add_new_reminder": "Add New Reminder",
+            "time": "Time",
+            "action": "Action",
+            "before": "Before",
+            "after": "After",
+            "show_email_template": "Show Email Template"
+        },
 		"questions_builder": {
 			"questions_builder": "Questions Builder"
 		},

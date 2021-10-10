@@ -1,0 +1,71 @@
+<div class="h-100 d-flex flex-column">
+	<div class="page-head mb-2">
+		<h2 class="fs-20 text-headings mb-2 mb-md-0">
+			{{ 'settings.reminders.reminders' | translate }}
+		</h2>
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<hyr-button
+				type="button"
+				classes="btn-primary mt-2 mt-md-0"
+				label="settings.reminders.add_new_reminder"
+				(clicked)="addNewReminder()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+
+	<div
+		class="d-flex py-4 bg-white mb-1 flex-wrap"
+		*ngFor="let reminder of reminders.controls; index as i; let last = last"
+	>
+		<div class="col-md-4 col-lg-3 mb-2">
+			<hyr-dynamic-input-painter
+				[formGroup]="reminderGroup(i)"
+				[inputData]="remindersList[0]"
+				[index]="i"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex align-items-center justify-content-center col-md-4 col-lg-1 px-lg-1 mb-2 label-container">
+			<h5 class="bg-light-blue-300 mb-0 w-100 p-2 text-center fs-16">
+				{{ 'settings.reminders.after' | translate }}
+			</h5>
+		</div>
+		<div class="col-md-4 col-lg-3 mb-2">
+			<hyr-dynamic-input-painter
+				[formGroup]="reminderGroup(i)"
+				[inputData]="remindersList[1]"
+				[index]="i"
+			></hyr-dynamic-input-painter>
+		</div>
+		<hyr-button
+			classes="btn-light mx-3 mx-lg-2"
+			label="settings.reminders.show_email_template"
+			(clicked)="showEmailTemplate()"
+		></hyr-button>
+		<div class="d-flex">
+			<hyr-button
+				icon="delete"
+				classes="btn-outline-danger btn-sm p-2 mx-2 font-weight-bold fs-32 light-shadow"
+				type="button"
+				(clicked)="removeReminder(i)"
+			>
+			</hyr-button>
+			<hyr-button
+				*ngIf="last"
+				icon="add"
+				classes="btn-outline-primary btn-sm p-2 mx-2 font-weight-bold fs-32 light-shadow"
+				type="button"
+				(clicked)="addNewReminder()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div class="d-flex justify-content-end mt-3">
+		<hyr-button
+			type="button"
+			classes="btn-primary px-4"
+			(clicked)="saveReminders()"
+			label="others.save"
+		></hyr-button>
+	</div>
+</div>

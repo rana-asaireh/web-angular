@@ -112,6 +112,15 @@
 		"apply": "تطبق"
 	},
 	"settings": {
+        "reminders": {
+            "reminders": "المنبهات",
+            "add_new_reminder": "أضف منبه جديد",
+            "time": "الوقت",
+            "action": "الحدث",
+            "before": "قبل",
+            "after": "بعد",
+            "show_email_template": "عرض قالب البريد الالكتروني"
+        },
 		"questions_builder": {
 			"questions_builder": "صانع الأسئلة"
 		},

@@ -2,6 +2,7 @@ import { DROPDOWN_VALUES } from '@shared/constants';
 
 export interface DynamicInput {
 	placeholder: string;
+	key?: string;
 	label: string;
 	type: string;
 	validations: Validations;
@@ -10,6 +11,11 @@ export interface DynamicInput {
 	comment?: string;
 	multi_select?: boolean;
 	dropdown_values_key?: DROPDOWN_VALUES;
+	config?: DynamicInputConfigs;
+}
+
+export interface DynamicInputConfigs {
+	hideTopLabel?: boolean;
 }
 
 export interface Validations {
@@ -19,5 +25,5 @@ export interface Validations {
 export interface Option {
 	_id: string;
 	option: string;
-	with_comment: boolean;
+	with_comment?: boolean;
 }
