@@ -2145,7 +2145,6 @@
 			"hr": "HR:",
 			"copy_info": "Copyright 2021 © Al Seef Hospital. All Rights Reserved."
 		}
-
 	},
 	"technical_settings": {
 		"add_national_id": "Add National ID",
@@ -2155,7 +2154,8 @@
 		"sign_up": "Sign up",
 		"submitted_successfully": "Submitted successfully",
 		"scripts": "Scripts",
-		"landing_page_updated_successfully": "Landing page updated successfully"
+		"landing_page_updated_successfully": "Landing page updated successfully",
+		"update_landing_page_theme": "Update Landing Page Theme"
 	},
 	"data_translations": {}
 }
