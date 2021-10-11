@@ -580,7 +580,8 @@
 			"free_question": "Free Question",
 			"question": "Question",
 			"add_a_question": "Add a question",
-			"category_with_yes_no_questions_only_weight_error": "A category with only Yes/No questions should have a weight of zero"
+			"category_with_yes_no_questions_only_weight_error": "A category with only Yes/No questions should have a weight of zero",
+			"free_questions_names_error_msg": "Free Questions should have unique names across each category"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
