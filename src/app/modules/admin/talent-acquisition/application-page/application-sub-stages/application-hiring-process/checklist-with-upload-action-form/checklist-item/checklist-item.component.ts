@@ -1,4 +1,11 @@
-import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE, INPUT_BUILDER_TYPES } from '@shared/constants';
+import {
+	USER_TYPES,
+	CHECKLIST_STATUS,
+	CHECKLIST_STATUS_CODE,
+	IN_CHARGE,
+	INPUT_BUILDER_TYPES,
+	DROPDOWN_VALUES,
+} from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
@@ -330,6 +337,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const formValues = this.formGroup?.value;
 		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key) {
 			return formValues[this.item.input_definition.label];
+		}
+		if (
+			this.item.input_definition.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key &&
+			(this.item.input_definition.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+				this.item.input_definition.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
+		) {
+			// save selected country + city
+			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
 		}
 		return [formValues[this.item.input_definition.label]];
 	}

@@ -770,7 +770,7 @@
 			"exclude_project_locations": "استبعاد مواقع المشروع",
 			"exclude_candidate_nationalities": "استبعاد الجنسيات المرشحة",
 			"exclude_countries_of_residence": "استبعاد دول الإقامة",
-			"country_of_residence": "بلد الإقامةe"
+			"country_of_residence": "بلد الإقامة"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",

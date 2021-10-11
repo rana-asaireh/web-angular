@@ -1,4 +1,13 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES } from '@shared/constants';
@@ -16,7 +25,8 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Input() dropdownKey: DROPDOWN_VALUES | null = null;
 	// DROPDOWN_VALUES_SECTION_TYPES
 	@Input() dropdownType = '';
-	@Input() country = '';
+	// this is used for loading cities and universities when a country is selected
+	@Input() selectedCountry = '';
 	@Input() inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -31,6 +41,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		},
 	};
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
+	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
 
 	constructor(
@@ -43,7 +54,22 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		this.initControl();
 	}
 
-	ngOnChanges(): void {
+	ngOnChanges(changes: SimpleChanges): void {
+		if (
+			changes.selectedCountry &&
+			this.fieldSchema &&
+			(this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES)
+		) {
+			if (this.selectedCountry) {
+				// load cities/universities on country change
+				this.form?.get(this.fieldSchema.key)?.reset();
+				this.loadList();
+			} else {
+				// clear options on country clear
+				this.fieldSchema.options = [];
+			}
+			this.form?.get(this.fieldSchema.key)?.reset();
+		}
 		this.initControl();
 	}
 
@@ -58,7 +84,14 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				this.form.removeControl(this.fieldSchema.key);
 			}
 			this.form.addControl(this.fieldSchema.key, this.inputsGenerator.generateFormControl(this.fieldSchema));
-			this.loadList();
+			if (
+				this.selectedCountry ||
+				(this.dropdownKey &&
+					this.dropdownKey !== DROPDOWN_VALUES.CITIES &&
+					this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES)
+			) {
+				this.loadList();
+			}
 		}
 	}
 
@@ -68,8 +101,13 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 
 	loadList(term: string = ''): void {
 		if (this.dropdownKey) {
+			const options = {
+				name: term,
+				...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
+					this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && { selectedCountry: this.selectedCountry }),
+			};
 			this.listService
-				.getList(apiPaths.admin.dropdownValues[this.dropdownKey], { name: term }, this.dropdownType)
+				.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
 				.subscribe(data => {
 					this.setupDropDownOptions(data.docs);
 				});
@@ -118,6 +156,4 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			}
 		}
 	}
-	// on list cleared  reset the search items list
-	dropDownCleared(): void {}
 }
