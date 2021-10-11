@@ -63,11 +63,6 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 				(this.application.jobseeker.current_country_of_residence._id ||
 					this.application.jobseeker.current_country_of_residence),
 		);
-		console.log('-----------------------------------------------------------------');
-		console.log(candidateNationalityMatched);
-		console.log(item.exclude_candidate_nationalities);
-		console.log(item);
-		console.log('-----------------------------------------------------------------');
 
 		if (
 			// if exclude and not match or not exclude and match or no locations selected at all
