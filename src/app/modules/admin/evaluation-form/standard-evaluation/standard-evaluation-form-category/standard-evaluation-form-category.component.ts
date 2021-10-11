@@ -68,9 +68,10 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 			.map(criterion => {
 				return {
 					id: criterion._id,
-					weight: this.categoryFreeQuestions.length
-						? criterion.weight * (100.0 / this.weightedQuestionsWeightSum)
-						: criterion.weight,
+					weight:
+						this.categoryFreeQuestions.length && this.weightedQuestionsWeightSum
+							? criterion.weight * (100.0 / this.weightedQuestionsWeightSum)
+							: criterion.weight,
 					value: 0,
 					type: criterion.type,
 				};
