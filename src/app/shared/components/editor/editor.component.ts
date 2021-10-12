@@ -52,6 +52,7 @@ export class EditorComponent implements OnInit, OnChanges {
 				'mergeTableCells',
 				'tableCellProperties',
 				'tableWidth',
+				'tableProperties',
 				'insertTableColumnLeft',
 				'insertTableColumnRight',
 			],
