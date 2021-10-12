@@ -315,6 +315,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.inputValues.push(
 			new FormGroup({
 				choice: this.inputsGenerator.generateFormControl(this.choice),
+				withComment: this.inputsGenerator.generateFormControl(this.withComment),
 			}),
 		);
 	}
