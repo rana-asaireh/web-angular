@@ -19,6 +19,7 @@ import { ProcessFiltersService } from '../candidate-search/candidates-list/proce
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-stages',
@@ -204,6 +205,7 @@ export class StagesComponent implements OnInit {
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			scrollTo();
 		});
 	}
 

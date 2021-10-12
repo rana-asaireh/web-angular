@@ -96,6 +96,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 					collectionSize: data?.hits?.total?.value,
 					pageSize: data?.hits?.hits?.length,
 				});
+				scrollTo();
 			});
 	}
 

@@ -9,6 +9,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { AgencyService } from '../services/agency.service';
 import { FormGroup } from '@angular/forms';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-shared-jobs-list',
@@ -126,6 +127,7 @@ export class SharedJobsListComponent implements OnInit {
 			});
 			this.fillFilterSections(filters, isOnLoad);
 			this.noResultsFound = !data?.hits?.hits?.length;
+			scrollTo();
 		});
 	}
 

@@ -9,12 +9,17 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { map } from 'rxjs/operators';
 import { ListService } from '../list/list.service';
 import { TranslationDropdownValue } from '@shared/models/translations.model';
+import { ProcessFiltersService } from '../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class UniversitiesService {
-	constructor(private http: HttpClient, private listService: ListService) {}
+	constructor(
+		private http: HttpClient,
+		private listService: ListService,
+		private processFilterService: ProcessFiltersService,
+	) {}
 
 	geUniversitiesList(
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
@@ -30,6 +35,13 @@ export class UniversitiesService {
 				${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 			)
 			.pipe(
+				map((data: any) => {
+					const response = this.processFilterService.parseResponse({
+						data,
+						page: options?.page || 1,
+					});
+					return response.responseData;
+				}),
 				map((data: any) => {
 					if (this.listService.translateDropDown(data.docs).length) {
 						data.docs = this.listService.translateDropDown(data.docs);

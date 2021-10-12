@@ -16,6 +16,7 @@ import { ProcessFiltersService } from '../../../talent-acquisition/candidate-sea
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -65,6 +66,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				this.postCount = data?.hits?.total?.value;
 				this.fillFilterSections(isOnLoad);
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				scrollTo();
 			});
 	}
 

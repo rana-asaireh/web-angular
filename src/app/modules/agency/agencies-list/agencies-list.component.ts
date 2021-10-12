@@ -18,6 +18,7 @@ import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -145,7 +146,7 @@ export class AgenciesListComponent implements OnInit {
 			this.agenciesList = response.responseData;
 			this.filters = response.filters;
 			this.fillFilterSections(isOnLoad);
-
+			scrollTo();
 			this.setPagination(page, data?.hits?.total?.value, data?.hits?.hits?.length);
 		});
 	}
