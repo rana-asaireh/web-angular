@@ -30,6 +30,9 @@ export class ListService {
 			)
 			.pipe(
 				map((data: any) => {
+					if (!hasTranslations) {
+						return data;
+					}
 					const response = this.processFilterService.parseResponse({
 						data,
 						page: options?.page || 1,
