@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -14,7 +14,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 	templateUrl: './dynamic-input-painter.component.html',
 	styleUrls: ['./dynamic-input-painter.component.scss'],
 })
-export class DynamicInputPainterComponent implements OnInit {
+export class DynamicInputPainterComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
@@ -67,9 +67,23 @@ export class DynamicInputPainterComponent implements OnInit {
 		}
 	}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.inputData?.currentValue && this.inputData?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN) {
+			this.inputSchema.options = this.inputData?.options.map(
+				(option1: { _id: string; option: string }, index) => {
+					return {
+						id: index,
+						key: option1._id,
+						value: option1.option,
+					};
+				},
+			);
+		}
+	}
+
 	generateInputSchema(): void {
 		switch (this.inputData?.type) {
-			case this.inputBuilderTypes.FREE_TEXT.key:
+			case this.inputBuilderTypes.FREE_TEXT:
 				this.inputSchema = new TextArea({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -86,7 +100,7 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.addSchemaControl();
 				break;
 
-			case this.inputBuilderTypes.SINGLE_CHOICES.key:
+			case this.inputBuilderTypes.SINGLE_CHOICES:
 				this.inputSchema = new Radio({
 					key: this.inputData.label,
 					label: '',
@@ -107,7 +121,7 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.addSchemaControl();
 				break;
 
-			case this.inputBuilderTypes.MULTIPLE_CHOICES.key:
+			case this.inputBuilderTypes.MULTIPLE_CHOICES:
 				this.inputSchema = new Checkbox({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -129,7 +143,7 @@ export class DynamicInputPainterComponent implements OnInit {
 
 				this.addSchemaControl('array');
 				break;
-			case this.inputBuilderTypes.DROPDOWN_VALUES.key:
+			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -144,11 +158,33 @@ export class DynamicInputPainterComponent implements OnInit {
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
-			case this.inputBuilderTypes.DROPDOWN_LIST.key:
+			case this.inputBuilderTypes.DROPDOWN_LIST:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
+					config: {
+						isReadOnly: this.disabled,
+						isSearchable: true,
+					},
+					validation: {
+						required: this.inputData?.validations?.exists,
+					},
+					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
+						return {
+							id: index,
+							key: option1._id,
+							value: option1.option,
+						};
+					}),
+				});
+				this.addSchemaControl();
+				break;
+			case this.inputBuilderTypes.VISA_DROPDOWN:
+				this.inputSchema = new Dropdown({
+					key: this.inputData.label,
+					label: this.inputData.label,
+					value: '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,

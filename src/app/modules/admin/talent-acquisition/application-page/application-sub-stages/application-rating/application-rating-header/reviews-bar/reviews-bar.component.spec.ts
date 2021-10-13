@@ -1,19 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { ReivewsBarComponent } from './reivews-bar.component';
-
-describe('ReivewsBarComponent', () => {
-	let component: ReivewsBarComponent;
-	let fixture: ComponentFixture<ReivewsBarComponent>;
+import { ReviewsBarComponent } from './reviews-bar.component';
+describe('ReviewsBarComponent', () => {
+	let component: ReviewsBarComponent;
+	let fixture: ComponentFixture<ReviewsBarComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [ReivewsBarComponent],
+			declarations: [ReviewsBarComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(ReivewsBarComponent);
+		fixture = TestBed.createComponent(ReviewsBarComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

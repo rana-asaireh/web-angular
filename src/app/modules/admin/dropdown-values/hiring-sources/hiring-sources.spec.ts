@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { EducationLevelsComponent } from './education-levels.component';
+import { EducationLevelsComponent } from '../education-levels/education-levels.component';
 
 describe('EducationLevelsComponent', () => {
 	let component: EducationLevelsComponent;

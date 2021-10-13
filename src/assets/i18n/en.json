@@ -454,6 +454,7 @@
 			"visaManagement_create": "Visa Management - Create",
 			"visaManagement_update": "Visa Management - Update",
 			"visaManagement_delete": "Visa Management - Delete",
+			"visaManagement_list": "Visa Management - List",
 			"Hiring Manager": "Hiring Manager",
 			"Recruiter": "Recruiter",
 			"Interviewer": "Interviewer",
@@ -502,7 +503,7 @@
 			"locations": "Locations",
 			"hiringSources": "Hiring sources",
 			"hiringTypes": "Hiring types",
-			"visaManagement": "Visa management",
+			"visaManagement": "Visa Management",
 			"candidateSearch": "Candidate search",
 			"agencies": "Agencies",
 			"evaluation": "Evaluation",
@@ -927,6 +928,30 @@
 			"restored_successfully": "Job Template has been restored successfully",
 			"delete_form_modal_text": "Are you sure you want to delete {{template}}?",
 			"restore_form_modal_text": "Are you sure you want to restore {{template}}?"
+		},
+		"visa_management": {
+			"visa_management": "Visa Management",
+			"create_new": "Create New",
+			"visa_number": "Visa Number",
+			"end_date": "End Date",
+			"update": "Update",
+			"visa_job": "Visa Job",
+			"allowed_nationalities": "Allowed Nationalities",
+			"visa_status": "Visa Status",
+			"visa_status_used": "Used",
+			"visa_status_unused": "Unused",
+			"notes": "Notes",
+			"visa_created_successfully": "Visa created successfully",
+			"visa_updated_successfully": "Visa updated successfully",
+			"visa_deleted_successfully": "Visa deleted successfully",
+			"visa_restored_successfully": "Visa restored successfully",
+			"delete_visa_confirmation": "Are you sure you want to delete this visa?",
+			"restore_visa_confirmation": "Are you sure you want to restore this visa?",
+			"details": "Details",
+			"visa_details": "Visa Details",
+			"no_suitable_visas_for_application": "There are no suitable visas for this application, please create a suitable visa",
+			"no_visa_needed_for_application": "No visa needed for this application",
+			"selected_visa": "Selected Visa"
 		}
 	},
 	"job_seeker": {
@@ -1823,7 +1848,14 @@
 		"notice_period.2 weeks": "2 Weeks",
 		"notice_period.3 weeks": "3 Weeks",
 		"notice_period.1 month": "1 Month",
-		"notice_period.2 months": "2 Months"
+		"notice_period.2 months": "2 Months",
+		"free_text": "Free Text",
+		"multiple_choices": "Multiple Choices",
+		"single_choices": "Single Choice",
+		"dropdown_values": "Dropdown Values",
+		"dropdown_list": "Dropdown List",
+		"upload": "Upload",
+		"visa_management": "Visa Dropdown"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
