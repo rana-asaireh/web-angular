@@ -297,6 +297,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	removeLatestCriteria(): void {
 		if (this.criterias.length - 1) {
 			this.criterias.removeAt(this.criterias.length - 1);
+			this.validateInnerWeights();
 		}
 	}
 
@@ -304,6 +305,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		if (this.criterias.length > 1) {
 			this.criterias.removeAt(index);
 			this.criteriaListCount?.setValue(this.criterias.length);
+			this.validateInnerWeights();
 		}
 	}
 
