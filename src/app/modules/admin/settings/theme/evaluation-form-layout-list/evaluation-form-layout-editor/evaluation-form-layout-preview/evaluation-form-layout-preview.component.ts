@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { Category } from '@shared/models/evaluation-forms.model';
+import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -16,6 +16,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
 	@Input() content = '';
+	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
+	@Input() recommendationOptions: RecommendationOption[] = [];
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 
@@ -41,6 +43,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					formValue: this.formValue,
 					disableForm: this.disableForm,
 					totalScore: this.totalScore,
+					markingCriteria: this.markingCriteria,
+					recommendationOptions: this.recommendationOptions,
 				},
 			};
 		});

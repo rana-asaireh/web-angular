@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-submit-evaluation',
@@ -14,7 +15,7 @@ export class SubmitEvaluationComponent implements OnInit {
 	isLoading = false;
 	evaluationFormId: string | null = '';
 	action = 'create';
-	evaluationFormDetails = { name: '', categories: [] };
+	evaluationFormDetails: EvaluationFormGetModel | undefined;
 
 	constructor(
 		private evaluationForm: EvaluationFormService,

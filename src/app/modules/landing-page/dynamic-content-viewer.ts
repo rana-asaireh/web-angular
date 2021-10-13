@@ -17,6 +17,7 @@ import { JobPostSmallCardComponent } from './components/job-post-small-card/job-
 import { camelCase } from '@shared/utilities/string';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { ButtonComponent } from '@shared/components/form-inputs';
+import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
@@ -33,6 +34,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		JobPostSmallCardComponent,
 		LoginBarComponent,
 		ButtonComponent,
+		BurgerMenuComponent,
 	];
 	xmlDoc: Document | null = null;
 
@@ -78,7 +80,9 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 			}
 		});
 
-		this.translatePage();
+		setTimeout(() =>{
+			this.translatePage();
+		})
 		this.compileCustomJavascript();
 	}
 

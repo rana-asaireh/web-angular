@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Agency } from '@shared/models/agency.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { LANGUAGE } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-agency-item',
@@ -14,10 +16,12 @@ export class AgencyItemComponent implements OnInit {
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.translateCardFields();
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			this.translateCardFields();
+		}
 	}
 
 	translateCardFields(): void {
