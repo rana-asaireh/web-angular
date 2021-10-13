@@ -23,12 +23,14 @@ export class VisaManagementService {
 		);
 	}
 
-	getVisa(id: string): Observable<VisaManagementItemGetModel> {
-		return this.http.get(apiPaths.admin.visaManagement.getItem.replace('{id}', id)).pipe(
-			map((data: any) => {
-				return data as VisaManagementItemGetModel;
-			}),
-		);
+	getVisa(id: string, checklist = false): Observable<VisaManagementItemGetModel> {
+		return this.http
+			.get(`${apiPaths.admin.visaManagement.getItem.replace('{id}', id)}?checklist=${checklist}`)
+			.pipe(
+				map((data: any) => {
+					return data as VisaManagementItemGetModel;
+				}),
+			);
 	}
 
 	createVisa(payload: VisaManagementItem): Observable<any> {

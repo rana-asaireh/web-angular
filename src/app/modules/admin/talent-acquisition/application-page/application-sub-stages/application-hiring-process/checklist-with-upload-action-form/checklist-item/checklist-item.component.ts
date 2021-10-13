@@ -139,7 +139,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	getSelectedVisa(id: string): void {
-		this.visaManagementService.getVisa(id).subscribe(visa => {
+		this.visaManagementService.getVisa(id, true).subscribe(visa => {
 			this.visa = visa;
 			this.ref.detectChanges();
 		});
