@@ -82,6 +82,12 @@
 		"tslint-config-prettier": "1.18.0",
 		"typescript": "~4.0.2"
 	},
+	"husky": {
+		"hooks": {
+			"pre-commit": "lint-staged",
+			"pre-push": "npm run build-validation"
+		}
+	},
 	"lint-staged": {
 		"src/**/*.ts": [
 			"node .\\src\\node-scripts\\ng-lint-staged\\ng-lint-staged.js lint -- "
