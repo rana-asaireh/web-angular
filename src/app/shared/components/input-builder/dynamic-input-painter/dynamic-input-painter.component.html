@@ -4,6 +4,7 @@
 	[form]="formGroup"
 	(checkboxUpdated)="optionSelected($event, inputData)"
 	(radioUpdated)="optionSelected($event, inputData)"
+    (dropdownChanged)="dropDownChanged.emit($event)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES.key"
@@ -11,5 +12,6 @@
 	[form]="formGroup"
 	[dropdownKey]="inputData.dropdown_values_key || null"
 	[dropdownType]="DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
+    (dropDownChanged)="dropDownChanged.emit($event)"
 ></hyr-dropdown-values-renderer>
 <hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown"></hyr-form-input>

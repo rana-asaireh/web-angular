@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import {ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output} from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -14,11 +14,12 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 	templateUrl: './dynamic-input-painter.component.html',
 	styleUrls: ['./dynamic-input-painter.component.scss'],
 })
-export class DynamicInputPainterComponent implements OnInit {
+export class DynamicInputPainterComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
 	@Input() disabled = false;
+    @Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -39,7 +40,7 @@ export class DynamicInputPainterComponent implements OnInit {
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		if (this.inputData) {
 			this.comment = new TextArea({
 				key: this.inputData.label + '_comment',
