@@ -4,15 +4,8 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
+import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import {
-	DAYS_OF_WEEK,
-	EVALUATION_FORM_QUESTION_TYPES,
-	FIXED_ROLES,
-	INTERVIEW_CHANNEL,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
-import {
-	Category,
 	EvaluationFormGetModel,
 	EvaluationSubmitModel,
 	InterviewerInformation,
@@ -167,17 +160,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				() => {
 					// submit evaluation form
 					const evaluationData = this.formatSubmitEvaluationData(form.value);
-					if (this.freeQuestionsNamesValid(evaluationData.evaluation_form.categories)) {
-						this.submitEvaluation(this.interview._id, evaluationData);
-					} else {
-						this.toastService.show(
-							this.translate.instant('settings.evaluation_form.free_questions_names_error_msg'),
-							{
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-					}
+					this.submitEvaluation(this.interview._id, evaluationData);
 				},
 				() => {},
 			)
@@ -243,17 +226,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				interviewer_information: interviewerInformation,
 			},
 		};
-	}
-
-	freeQuestionsNamesValid(categories: Category[]): boolean {
-		let valid = true;
-		categories.forEach(category => {
-			const namesArr = category.criteria
-				.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION)
-				.map(criterion => criterion.display_name);
-			valid = valid && new Set(namesArr).size === namesArr.length;
-		});
-		return valid;
 	}
 
 	submitEvaluation(interviewId: string, evaluationData: any): void {

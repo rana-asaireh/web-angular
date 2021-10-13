@@ -19,6 +19,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() index = 0;
 	@Output() criterionValueChanged = new EventEmitter<any>();
+	@Output() freeQuestionNameChanged = new EventEmitter<any>();
 	isFreeQuestion = false;
 	criterionValue!: InputBase<string | boolean>;
 	criterionName!: InputBase<string>;
@@ -111,6 +112,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				this.form.get(this.criterionValue.key)?.clearValidators();
 				this.form.get(this.criterionValue.key)?.updateValueAndValidity();
 			}
+			this.freeQuestionNameChanged.emit({ id: this.criterion?._id, value: event.control.value });
 		}
 	}
 }

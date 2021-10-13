@@ -24,8 +24,13 @@
 			[markingCriteria]="markingCriteria"
 			[index]="i"
 			(criterionValueChanged)="criterionValueChanged($event)"
+			(freeQuestionNameChanged)="freeQuestionNameChanged()"
 		>
 		</hyr-standard-evaluation-form-criteria>
+	</div>
+
+	<div class="text-danger fs-12 my-1" *ngIf="showFreeQuestionNamesErrorMsg">
+		{{ 'settings.evaluation_form.free_questions_names_error_msg' | translate }}
 	</div>
 
 	<div>

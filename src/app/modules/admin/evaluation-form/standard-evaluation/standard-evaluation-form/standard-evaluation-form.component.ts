@@ -129,7 +129,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	submitEvaluationForm(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.form.valid) {
+		if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
 			const modalReference = this.modalService.open(ModalComponent);
 			modalReference.componentInstance.header = this.translateService.instant(
 				'talent_acquisition.submit_evaluation_confirmation_header',
@@ -144,6 +144,20 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 				() => {},
 			);
 		}
+	}
+
+	freeQuestionsNamesValid(categories: Category[]): boolean {
+		let valid = true;
+		const categoryValues = Object.entries(this.form.value)
+			.filter(([key]) => categories.find(category => category._id === key))
+			.map(([, value]) => value);
+		categoryValues.forEach(categoryValue => {
+			const displayNamesValues = Object.entries(categoryValue as any)
+				.filter(([key, value]) => key.includes('display_name_') && value)
+				.map(([, value]) => value);
+			valid = valid && new Set(displayNamesValues).size === displayNamesValues.length;
+		});
+		return valid;
 	}
 
 	prepareEvaluationInformation(): void {

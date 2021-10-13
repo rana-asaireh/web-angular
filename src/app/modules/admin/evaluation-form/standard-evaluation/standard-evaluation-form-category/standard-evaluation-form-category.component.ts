@@ -33,6 +33,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	categoryFreeQuestions: Criterion[] = [];
 	weightedQuestionsWeightSum = 0;
 	weightsRestored = false;
+	showFreeQuestionNamesErrorMsg = false;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
@@ -156,5 +157,13 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 		return criteria
 			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
 			.reduce((total, criterion) => total + criterion.weight, 0);
+	}
+
+	freeQuestionNameChanged(): void {
+		// a;; names must be unique
+		const freeQuestionNames = Object.entries(this.form.value)
+			.filter(([objKey, objValue]) => objKey.includes('display_name_') && objValue)
+			.map(([, objValue]) => objValue);
+		this.showFreeQuestionNamesErrorMsg = new Set(freeQuestionNames).size !== freeQuestionNames.length;
 	}
 }
