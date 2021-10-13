@@ -171,6 +171,11 @@ export class EducationFormComponent implements OnInit, OnChanges {
 					});
 				}
 
+				// get current selected educations qualifications
+				this.currentSelectedHighEducation = educationsLessThanHighestEducation.find((educationLevel: any) => {
+					return educationLevel._id === this.educationForms.value[this.index].educational_qualification;
+				}).job_seeker;
+
 				this.fillDropDownOptions(educationsLessThanHighestEducation, 'educationalQualification');
 			});
 	}
