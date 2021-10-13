@@ -6,7 +6,7 @@ import { getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
-import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';

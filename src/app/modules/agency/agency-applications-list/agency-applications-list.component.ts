@@ -15,7 +15,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { AgencyService } from '../services/agency.service';
 

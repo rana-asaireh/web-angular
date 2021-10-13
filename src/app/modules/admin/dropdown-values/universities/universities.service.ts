@@ -9,7 +9,7 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { map } from 'rxjs/operators';
 import { ListService } from '../list/list.service';
 import { TranslationDropdownValue } from '@shared/models/translations.model';
-import { ProcessFiltersService } from '../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Injectable({
 	providedIn: 'root',

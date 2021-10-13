@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
-import { ProcessFiltersService } from '../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Injectable({
 	providedIn: 'root',

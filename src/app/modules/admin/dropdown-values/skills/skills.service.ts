@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions, SkillsList } from '@shared/models/skills.model';
-import { ProcessFiltersService } from '../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { map } from 'rxjs/operators';
 
 @Injectable({
