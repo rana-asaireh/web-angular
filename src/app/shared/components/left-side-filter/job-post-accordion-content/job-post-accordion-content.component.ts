@@ -11,6 +11,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionFiltersServiceService } from 'src/app/modules/admin/talent-acquisition/talent-acquisition-filters/talent-acquisition-filters-service.service';
+import { DEBOUNCE_TIME } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',
@@ -130,7 +131,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 						);
 						childFromGroup
 							.get(child.searchInputSchema.key)
-							?.valueChanges.pipe(debounceTime(1000), distinctUntilChanged())
+							?.valueChanges.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged())
 							.subscribe(() => {
 								this.emitSubSectionSearchChanged({
 									event: {

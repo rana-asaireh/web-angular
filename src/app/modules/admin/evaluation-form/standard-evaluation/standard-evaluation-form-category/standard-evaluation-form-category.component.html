@@ -6,12 +6,50 @@
 
 	<div *ngFor="let criterion of category.criteria">
 		<hyr-standard-evaluation-form-criteria
-			[criteria]="criterion"
+			*ngIf="formValue || criterion.type !== isFreeQuestion"
+			[criterion]="criterion"
 			[form]="form"
 			[isPreview]="isPreview"
+			[markingCriteria]="markingCriteria"
 			(criterionValueChanged)="criterionValueChanged($event)"
 		>
 		</hyr-standard-evaluation-form-criteria>
+	</div>
+
+	<div *ngFor="let freeQuestion of addedFreeQuestions; index as i; last as last">
+		<div class="d-flex justify-content-end">
+			<hyr-button
+				*ngIf="last"
+				type="button"
+				classes="fs-18"
+				icon="close"
+				(clicked)="removeFreeQuestion()"
+			></hyr-button>
+		</div>
+		<hyr-standard-evaluation-form-criteria
+			[criterion]="freeQuestion"
+			[form]="form"
+			[isPreview]="isPreview"
+			[markingCriteria]="markingCriteria"
+			[index]="i"
+			(criterionValueChanged)="criterionValueChanged($event)"
+		>
+		</hyr-standard-evaluation-form-criteria>
+	</div>
+
+	<div
+		class="d-flex justify-content-end"
+		*ngIf="
+			!formValue &&
+			category.number_of_free_questions &&
+			numberOfAddedFreeQuestions < category.number_of_free_questions
+		"
+	>
+		<hyr-button
+			label="settings.evaluation_form.add_a_question"
+			classes="btn-primary"
+			(clicked)="addFreeQuestion()"
+		></hyr-button>
 	</div>
 
 	<div>

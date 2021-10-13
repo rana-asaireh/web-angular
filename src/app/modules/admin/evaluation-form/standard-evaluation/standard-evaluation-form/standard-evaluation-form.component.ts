@@ -7,7 +7,9 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { Category } from '@shared/models/evaluation-forms.model';
+import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -22,6 +24,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
 	@Input() showTitle = false;
+	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
+	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -29,6 +33,17 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		config: {
 			rows: 7,
 		},
+	});
+	recommendationOptionsInput = new Radio({
+		key: 'recommendation_options',
+		label: '',
+		config: {
+			classes: 'w-100',
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [],
+		},
+		validation: { required: true },
 	});
 	evaluationInformation: { categoryId: string; score: number }[] = [];
 	scoreFullMark = 5;
@@ -44,11 +59,21 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	ngOnInit(): void {
 		this.initializeFormGroup();
 		this.prepareEvaluationInformation();
+		if (this.recommendationOptions && this.recommendationOptionsInput.config) {
+			this.recommendationOptionsInput.config.values = this.recommendationOptions.map(recommendationOption => {
+				return {
+					value: recommendationOption.name,
+					label: recommendationOption.name,
+				};
+			});
+		}
 	}
 
 	ngAfterViewInit(): void {
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
+			this.setRecommendationOptionsValue(this.formValue);
+			this.setInterviewerDate(this.formValue);
 			this.ref.detectChanges();
 		}
 		if (this.disableForm) {
@@ -57,8 +82,36 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		}
 	}
 
+	setRecommendationOptionsValue(formValue: any): void {
+		if (formValue.recommendation_options && formValue.recommendation_options.length) {
+			const selectedOption = (formValue.recommendation_options as RecommendationOption[]).find(
+				option => option.selected,
+			);
+			this.form.patchValue({
+				recommendation_options: selectedOption?.name,
+			});
+		}
+	}
+
+	setInterviewerDate(formValue: any): void {
+		if (formValue.interviewer_information) {
+			this.form.patchValue({
+				interviewer_information: { date: generateDateObject(formValue.interviewer_information.date) },
+			});
+		}
+	}
+
 	initializeFormGroup(): void {
-		this.form.addControl('general_comments', this.inputsGeneratorService.generateFormControl(this.generalComments));
+		this.form.addControl(
+			this.generalComments.key,
+			this.inputsGeneratorService.generateFormControl(this.generalComments),
+		);
+		if (this.recommendationOptions && this.recommendationOptions.length) {
+			this.form.addControl(
+				this.recommendationOptionsInput.key,
+				this.inputsGeneratorService.generateFormControl(this.recommendationOptionsInput),
+			);
+		}
 		if (this.categories) {
 			for (const category of this.categories) {
 				const catFormGroup = new FormGroup({});
