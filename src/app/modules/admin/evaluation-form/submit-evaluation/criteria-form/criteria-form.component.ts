@@ -18,8 +18,10 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() evaluationFormDetails: any;
 	@Input() action = 'create';
-	innerCriteriasWeights = 0;
-	showInnerCriteriasWeightWarningMessage = false;
+	showWeightShouldBe100 = false;
+	showWeightShouldBeLessThan100 = false;
+	showCategoryWeightShouldBeZero = false;
+	questionTypes = EVALUATION_FORM_QUESTION_TYPES;
 	totalCriteriaWeight: InputBase<string> = new TextBox({
 		key: 'totalCriteriaWeight',
 		label: 'settings.evaluation_form.weight',
@@ -54,7 +56,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		type: 'number',
 		validation: {
 			required: true,
-			min: 0,
+			min: 1,
 			max: 100,
 		},
 		config: {
@@ -122,34 +124,39 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	getInnerWeightTotal(): void {
-		this.innerCriteriasWeights = 0;
+	validateInnerWeights(): void {
+		let innerCriteriaWeights = 0;
+		let numberOfFreeQuestions = 0;
+		let numberOfYesNoQuestions = 0;
 		// get inner inputs total weight
 		this.criterias.controls.forEach((weight: FormGroup) => {
 			if (
 				weight?.controls?.weight?.value &&
 				weight?.controls?.type?.value === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION
 			) {
-				this.innerCriteriasWeights += Number(weight?.controls?.weight?.value);
+				innerCriteriaWeights += Number(weight?.controls?.weight?.value);
+			} else if (weight?.controls?.type?.value === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
+				numberOfFreeQuestions++;
+			} else if (weight?.controls?.type?.value === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION) {
+				numberOfYesNoQuestions++;
 			}
 		});
-	}
-
-	validateInnerWeights(event: any): void {
-		// show warning message if total not equal 100
-		this.showInnerCriteriasWeightWarningMessage = this.innerCriteriasWeights !== 100;
-
-		// validate and correct the input
-		if (this.innerCriteriasWeights > 100) {
-			event.control.patchValue(100 - (this.innerCriteriasWeights - Number(event.control.value)));
-		}
-	}
-
-	// on criteria input updated check if the total max equals 100 if not validate the input
-	criteriaWeightUpdated(event: any, criterionForm: FormGroup): void {
-		if (criterionForm.value.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION) {
-			this.getInnerWeightTotal();
-			this.validateInnerWeights(event);
+		if (numberOfYesNoQuestions === this.criterias.controls.length) {
+			this.showWeightShouldBe100 = false;
+			this.showWeightShouldBeLessThan100 = false;
+			this.showCategoryWeightShouldBeZero = Number(this.totalCriteriaWeightControl.value) !== 0;
+		} else if (numberOfFreeQuestions && innerCriteriaWeights >= 100) {
+			this.showWeightShouldBe100 = false;
+			this.showWeightShouldBeLessThan100 = true;
+			this.showCategoryWeightShouldBeZero = false;
+		} else if (!numberOfFreeQuestions && innerCriteriaWeights !== 100) {
+			this.showWeightShouldBe100 = true;
+			this.showWeightShouldBeLessThan100 = false;
+			this.showCategoryWeightShouldBeZero = false;
+		} else {
+			this.showWeightShouldBe100 = false;
+			this.showWeightShouldBeLessThan100 = false;
+			this.showCategoryWeightShouldBeZero = false;
 		}
 	}
 
@@ -157,6 +164,11 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	totalCriteriaWeightUpdated(): void {
 		if (this.totalCriteriaWeightControl.value < 0 || this.totalCriteriaWeightControl.value > 100) {
 			this.totalCriteriaWeightControl.patchValue(0);
+		}
+		if (this.showCategoryWeightShouldBeZero && Number(this.totalCriteriaWeightControl.value) === 0) {
+			this.showCategoryWeightShouldBeZero = false;
+		} else {
+			this.validateInnerWeights();
 		}
 	}
 
@@ -249,7 +261,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 							...(criterion.type !== EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION && {
 								name: this.inputsGenerator.generateFormControl(this.criteriaName),
 							}),
-							...(criterion.type !== EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION && {
+							...(criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION && {
 								weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
 							}),
 							type: this.inputsGenerator.generateFormControl(this.criterionType),
@@ -285,6 +297,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	removeLatestCriteria(): void {
 		if (this.criterias.length - 1) {
 			this.criterias.removeAt(this.criterias.length - 1);
+			this.validateInnerWeights();
 		}
 	}
 
@@ -292,6 +305,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		if (this.criterias.length > 1) {
 			this.criterias.removeAt(index);
 			this.criteriaListCount?.setValue(this.criterias.length);
+			this.validateInnerWeights();
 		}
 	}
 
@@ -316,16 +330,9 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				break;
 			case EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION:
 				form.removeControl(this.criteriaName.key);
-				if (!form.get(this.criteriaWeight.key)) {
-					form.addControl(
-						this.criteriaWeight.key,
-						this.inputsGenerator.generateFormControl(this.criteriaWeight),
-					);
-				}
+				form.removeControl(this.criteriaWeight.key);
 				break;
 		}
-		this.getInnerWeightTotal();
-		// show warning message if total not equal 100
-		this.showInnerCriteriasWeightWarningMessage = this.innerCriteriasWeights !== 100;
+		this.validateInnerWeights();
 	}
 }

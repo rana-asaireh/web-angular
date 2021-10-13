@@ -397,7 +397,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			this.previewDocumentBasedOffer();
 			return;
 		}
-		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
+		const modal = this.modalService.open(ModalComponent, { size: 'xl' });
 		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate());
 		modal.result
 			.then(

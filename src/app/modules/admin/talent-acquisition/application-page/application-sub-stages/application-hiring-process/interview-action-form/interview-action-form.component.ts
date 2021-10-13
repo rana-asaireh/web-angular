@@ -240,6 +240,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 			},
+			config: {
+				isSearchable: true,
+			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
 				return {
 					id: index,
@@ -405,8 +408,24 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	loadEvaluationForms(): Observable<any> {
-		return this.evaluationFormsService.getAll({});
+	loadEvaluationForms(params = {}): Observable<any> {
+		return this.evaluationFormsService.getAll(params);
+	}
+
+	searchEvaluationForms(event: any): void {
+		this.loadEvaluationForms({ name: event?.data?.term }).subscribe((evaluationFormsList: EvaluationForms) => {
+			this.evaluationFormsList = evaluationFormsList;
+			const options: { key: string; id: number; value: string }[] = this.evaluationFormsList.docs.map(
+				(evaluationFrom: any, index: number) => {
+					return {
+						id: index,
+						key: evaluationFrom._id,
+						value: evaluationFrom.name,
+					};
+				},
+			);
+			this.evaluationFormsDropdown.options?.splice(0, this.evaluationFormsDropdown.options?.length, ...options);
+		});
 	}
 
 	loadTimeZones(): Observable<any> {

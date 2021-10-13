@@ -1,12 +1,12 @@
 <hyr-form-input
-	*ngIf="inputData && inputData.type != inputBuilderTypes.DROPDOWN_VALUES.key"
+	*ngIf="inputData && inputData.type != inputBuilderTypes.DROPDOWN_VALUES"
 	[input]="inputSchema"
 	[form]="formGroup"
 	(checkboxUpdated)="optionSelected($event, inputData)"
 	(radioUpdated)="optionSelected($event, inputData)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
-	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES.key"
+	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES"
 	[inputSchema]="inputSchema"
 	[form]="formGroup"
 	[dropdownKey]="inputData.dropdown_values_key || null"
