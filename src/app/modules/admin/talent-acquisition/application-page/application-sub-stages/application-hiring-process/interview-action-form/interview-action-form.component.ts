@@ -408,7 +408,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	loadEvaluationForms(params = {}): Observable<any> {
+	loadEvaluationForms(params = {}): Observable<EvaluationForms> {
 		return this.evaluationFormsService.getAll(params);
 	}
 
