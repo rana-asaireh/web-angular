@@ -24,14 +24,14 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 		},
-        reminders: {
-            actionsList: environment.apiPath + '/sla-reminders/actions',
-            getAll: environment.apiPath + '/sla-reminders',
-            add: environment.apiPath + '/sla-reminders',
-            getReminder: environment.apiPath + '/sla-reminders/{id}',
-            update: environment.apiPath + '/sla-reminders/{id}',
-            delete: environment.apiPath + '/sla-reminders/{id}',
-        },
+		reminders: {
+			actionsList: `${environment.apiPath}/sla-reminders/actions`,
+			getAll: `${environment.apiPath}/sla-reminders`,
+			add: `${environment.apiPath}/sla-reminders`,
+			getReminder: `${environment.apiPath}/sla-reminders/{id}`,
+			update: `${environment.apiPath}/sla-reminders/{id}`,
+			delete: `${environment.apiPath}/sla-reminders/{id}`,
+		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {

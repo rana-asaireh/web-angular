@@ -406,12 +406,10 @@ export class LeftNavService {
 						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
-
-					// TODO:: ADD Permession
 					{
 						title: 'settings.reminders.reminders',
 						link: '/admin/reminders',
-						hasPermission: true,
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
 					},
 					{
 						title: 'settings.dictionary.dictionary',

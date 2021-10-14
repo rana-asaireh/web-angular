@@ -7,7 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 @Injectable({
 	providedIn: 'root',
 })
-export class OrgStructureListGuard implements CanActivate {
+export class ListGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST);

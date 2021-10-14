@@ -143,10 +143,12 @@ export class ReminderSubmitFormComponent implements OnInit {
 			this.selectedAction = this.actionsList.find((action: ReminderActionModel) => {
 				return action._id === data.action._id;
 			});
-			this.formGroup.patchValue({ action: data.action._id });
-			this.formGroup.patchValue({ time_value: data.time.value });
-			this.formGroup.patchValue({ time_unit: data.time.unit });
-			this.formGroup.patchValue({ limit: data.limit });
+			this.formGroup.patchValue({
+				action: data.action._id,
+				time_value: data.time.value,
+				time_unit: data.time.unit,
+				limit: data.limit,
+			});
 		});
 	}
 
