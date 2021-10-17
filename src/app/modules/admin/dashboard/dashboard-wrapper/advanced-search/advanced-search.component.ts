@@ -361,7 +361,10 @@ export class AdvancedSearchComponent implements OnInit {
 		}
 
 		for (const key of Object.keys(this.formGroup.value)) {
-			if (this.formGroup.value[key]) {
+			if (
+				(Array.isArray(this.formGroup.value[key]) && this.formGroup.value[key].length) ||
+				(!Array.isArray(this.formGroup.value[key]) && this.formGroup.value[key])
+			) {
 				if (key === 'org_structure_units') {
 					Object.values(this.formGroup.value[key]).forEach((levelId: any) => {
 						if (levelId) {
