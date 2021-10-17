@@ -8,6 +8,8 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 	styleUrls: ['./status-approvals-list.component.scss'],
 })
 export class StatusApprovalsListComponent implements OnInit {
+	documentObj = document;
+
 	constructor(public translateService: TranslateService) {}
 
 	@Input() activeOffer!: HiringOfferModel;
