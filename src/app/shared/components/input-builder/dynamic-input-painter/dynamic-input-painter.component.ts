@@ -158,33 +158,12 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
+			case this.inputBuilderTypes.VISA_DROPDOWN:
 			case this.inputBuilderTypes.DROPDOWN_LIST:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
-					config: {
-						isReadOnly: this.disabled,
-						isSearchable: true,
-					},
-					validation: {
-						required: this.inputData?.validations?.exists,
-					},
-					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
-						return {
-							id: index,
-							key: option1._id,
-							value: option1.option,
-						};
-					}),
-				});
-				this.addSchemaControl();
-				break;
-			case this.inputBuilderTypes.VISA_DROPDOWN:
-				this.inputSchema = new Dropdown({
-					key: this.inputData.label,
-					label: this.inputData.label,
-					value: '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
