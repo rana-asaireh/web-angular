@@ -188,11 +188,11 @@ export const apiPaths = {
 				delete: environment.apiPath + '/branches/{id}?type={type}',
 			},
 			locations: {
-				get: environment.apiPath + '/locations/{id}',
-				list: environment.apiPath + '/locations',
-				create: environment.apiPath + '/locations',
-				update: environment.apiPath + '/locations/{id}',
-				delete: environment.apiPath + '/locations/{id}',
+				get: `${environment.apiPath}/locations/{id}`,
+				list: `${environment.apiPath}/locations`,
+				create: `${environment.apiPath}/locations`,
+				update: `${environment.apiPath}/locations/{id}`,
+				delete: `${environment.apiPath}/locations/{id}`,
 			},
 		},
 		jobTemplates: {
