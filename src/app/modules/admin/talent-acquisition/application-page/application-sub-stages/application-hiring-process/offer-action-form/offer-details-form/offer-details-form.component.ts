@@ -558,11 +558,9 @@ export class OfferDetailsFormComponent implements OnInit {
 
                             float: left;
                           }
-                          .offer-container {
-                              padding:5px;
-                              figure {
-                                margin: auto;
-                              }
+                          .offer-container figure {
+                            	padding:5px;
+                            	margin: auto;  
                           }
                           .total-benefit,
                           .table-header {
