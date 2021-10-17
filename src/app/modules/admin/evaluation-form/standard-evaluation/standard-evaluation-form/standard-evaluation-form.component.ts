@@ -164,7 +164,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 
 	formatSubmitEvaluationData(formValue: any): EvaluationSubmitModel {
 		let recommendationValues: RecommendationOption[] = [];
-		if (this.recommendationOptions && this.recommendationOptions.length) {
+		if (this.recommendationOptions?.length) {
 			recommendationValues = this.recommendationOptions.map(option => {
 				return {
 					name: option.name,
