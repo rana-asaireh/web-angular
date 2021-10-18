@@ -131,7 +131,7 @@ export class SettingsFormComponent implements OnInit {
 			{ id: 3, key: 'age', value: 'age' },
 			{ id: 4, key: 'gender', value: 'gender' },
 			{ id: 5, key: 'maritalStatus', value: 'maritalStatus' },
-			{ id: 5, key: 'birthday', value: 'birthday' },
+			{ id: 6, key: 'birthday', value: 'birthday' },
 		],
 	});
 	constructor(
