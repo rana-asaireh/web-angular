@@ -114,7 +114,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Checkbox({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					value: false,
+					value: this.inputData.value ? this.inputData.value : false,
 					config: {
 						isReadOnly: this.disabled,
 						checkedValues: this.inputData?.answer,
@@ -132,7 +132,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 				});
 
-				this.addSchemaControl('array');
+				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				this.inputSchema = new Dropdown({

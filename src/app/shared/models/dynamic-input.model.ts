@@ -11,7 +11,15 @@ export interface DynamicInput {
 	comment?: string;
 	multi_select?: boolean;
 	dropdown_values_key?: DROPDOWN_VALUES;
-	config?: any;
+	config?: DynamicInputConfigs;
+	value?: any;
+}
+
+export interface DynamicInputConfigs {
+	hideTopLabel?: boolean;
+	labelClasses: string;
+	isSwitch: boolean;
+	switchSize: string;
 }
 
 export interface Validations {

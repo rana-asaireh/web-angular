@@ -11,8 +11,6 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-reminder-submit-form',
@@ -83,9 +81,14 @@ export class ReminderSubmitFormComponent implements OnInit {
 		}),
 	};
 
-	enabled = new Checkbox({
+	enabled: DynamicInput = {
 		key: 'enabled',
+		placeholder: 'settings.reminders.limit',
 		label: 'settings.reminders.enabled',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: true,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -93,7 +96,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 			isSwitch: true,
 			switchSize: 'sm',
 		},
-	});
+	};
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -104,11 +107,9 @@ export class ReminderSubmitFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
-		private inputGeneratorService: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup.addControl('enabled', this.inputGeneratorService.generateFormControl(this.enabled));
 		this.getRemindersActions();
 
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {

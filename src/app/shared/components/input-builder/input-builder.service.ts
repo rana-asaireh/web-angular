@@ -25,7 +25,6 @@ export class InputBuilderService {
 					with_comment: option.withComment || false,
 				};
 			}),
-			config: {},
 			dropdown_values_key: formValues.dropdownValues,
 		};
 	}
