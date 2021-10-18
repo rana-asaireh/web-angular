@@ -99,6 +99,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	canApplyCandidate = new Checkbox({
+		key: 'can_apply_candidate',
+		label: 'technical_settings.can_apply_candidate',
+		value: true,
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	scriptsTextArea = new TextArea({
 		key: 'script',
 		label: '',
@@ -107,7 +115,17 @@ export class SettingsFormComponent implements OnInit {
 			rows: 7,
 		},
 	});
-
+	hiddenFields: InputBase<string> = new Dropdown({
+		key: 'hidden_fields',
+		label: 'technical_settings.hidden_fields',
+		value: '',
+		config: {
+			multiple: true,
+			isSearchable: true,
+			addTag: true,
+			canClearAll: false,
+		},
+	});
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -131,7 +149,9 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostNationality,
 			this.jobPostSector,
 			this.addNationalId,
+			this.canApplyCandidate,
 			this.scriptsTextArea,
+			this.hiddenFields,
 		]);
 
 		combineLatest([
@@ -231,7 +251,11 @@ export class SettingsFormComponent implements OnInit {
 						jobseeker_sector: this.formGroup.value.jobseeker_sector,
 					}),
 				},
+				hidden_fields: this.formGroup.value.hidden_fields.map((item: any) => {
+					return item.label;
+				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
+				can_apply_candidates: this.formGroup.value.can_appy_candidate,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),

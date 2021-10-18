@@ -17,6 +17,7 @@ import { CandidateSearchService } from '../../../candidate-search/services/candi
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -33,6 +34,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private filesService: FilesService,
 		private candidateSearchService: CandidateSearchService,
 		private agencyService: AgencyService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 	@Input() actions: any[] = [];
 	@Output() tagsAdded = new EventEmitter<any>();
@@ -220,6 +222,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.downloadApplicantCV();
 				break;
 			default:
+				console.log(action);
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
 					() => {},
 					() => {},

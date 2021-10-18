@@ -2153,7 +2153,10 @@
 		"submitted_successfully": "Submitted successfully",
 		"scripts": "Scripts",
 		"landing_page_updated_successfully": "Landing page updated successfully",
-		"update_landing_page_theme": "Update Landing Page Theme"
+		"update_landing_page_theme": "Update Landing Page Theme",
+        "hidden_fields": "Hidden Fields",
+        "job_application": "Job Application",
+        "can_apply_candidate": "Can Apply Candidate to Job"
 	},
 	"data_translations": {}
 }

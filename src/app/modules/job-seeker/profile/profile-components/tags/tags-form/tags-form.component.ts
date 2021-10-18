@@ -23,6 +23,13 @@ export class TagsFormComponent implements OnInit {
 		validation: {
 			required: true,
 		},
+		options: [
+			{ id: 1, key: 'nationalities', value: 'nationalities' },
+			{ id: 1, key: 'nationality', value: 'nationality' },
+			{ id: 1, key: 'gender', value: 'gender' },
+			{ id: 1, key: 'age', value: 'age' },
+			{ id: 1, key: 'birthday', value: 'birthday' },
+		],
 		config: {
 			multiple: true,
 			isSearchable: true,
