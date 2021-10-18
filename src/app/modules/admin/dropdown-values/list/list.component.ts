@@ -93,6 +93,7 @@ export class ListComponent implements OnInit {
 					status: this.searchQuery.status,
 					startWith: this.startWith,
 					sortBy: this.isDragAndDrop ? 'order:asc' : '',
+					limit: this.isDragAndDrop ? 1000 : 10,
 				},
 				this.type,
 				this.hasTranslations,
