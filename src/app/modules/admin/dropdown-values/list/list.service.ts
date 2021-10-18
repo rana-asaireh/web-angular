@@ -22,7 +22,7 @@ export class ListService {
 			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
 			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}
 			${'&exact_match=' + options.exact_match}
-			${'&limit=' + options.limit || 10}`,
+			${'&limit=' + (options.limit || 10)}`,
 			)
 			.pipe(
 				map((data: any) => {
