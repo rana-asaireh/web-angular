@@ -108,7 +108,8 @@ export class DashboardWrapperComponent implements OnInit {
 				})?.count || 0;
 
 			// convert the value to percentage
-			item.percentage = (Number(item.value) / Number(this.analytics.total_published_jobs)) * 100;
+			const percentage = (Number(item.value) / Number(this.analytics.total_published_jobs)) * 100;
+			item.percentage = isNaN(percentage) ? 0 : percentage;
 		});
 	}
 
@@ -120,7 +121,8 @@ export class DashboardWrapperComponent implements OnInit {
 				})?.count || 0;
 
 			// convert the value to percentage
-			item.percentage = (Number(item.value) / Number(this.analytics.total_job_applications)) * 100;
+			const percentage = (Number(item.value) / Number(this.analytics.total_job_applications)) * 100;
+			item.percentage = isNaN(percentage) ? 0 : percentage;
 		});
 	}
 

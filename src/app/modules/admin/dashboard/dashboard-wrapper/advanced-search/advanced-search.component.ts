@@ -73,20 +73,6 @@ export class AdvancedSearchComponent implements OnInit {
 			isDisabled: true,
 		},
 	});
-	hiringSource: InputBase<string> = new Dropdown({
-		key: 'hiring_source',
-		label: 'dashboard.hiring_source',
-		config: {
-			isSearchable: true,
-		},
-	});
-	hiringType: InputBase<string> = new Dropdown({
-		key: 'hiring_type',
-		label: 'dashboard.hiring_type',
-		config: {
-			isSearchable: true,
-		},
-	});
 	orgStructure: InputBase<string> = new Dropdown({
 		key: 'org_structure',
 		label: 'dashboard.org_structure',
@@ -117,8 +103,6 @@ export class AdvancedSearchComponent implements OnInit {
 		this.loadAdmins();
 		this.getCountriesList();
 		this.getOrgStructureList();
-		this.getHiringTypesList();
-		this.getHiringSourceList();
 	}
 
 	initializeForm(): void {
@@ -131,8 +115,6 @@ export class AdvancedSearchComponent implements OnInit {
 			this.country,
 			this.city,
 			this.orgStructure,
-			this.hiringType,
-			this.hiringSource,
 		]);
 	}
 
@@ -177,30 +159,6 @@ export class AdvancedSearchComponent implements OnInit {
 			)
 			.subscribe((data: any) => {
 				this.city.options = populateDropDownItems(data.docs);
-			});
-	}
-
-	getHiringTypesList(searchQuery: any = ''): void {
-		this.listService
-			.getList(
-				apiPaths.admin.dropdownValues.hiringTypes,
-				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
-			.subscribe((data: any) => {
-				this.hiringType.options = populateDropDownItems(data.docs);
-			});
-	}
-
-	getHiringSourceList(searchQuery: any = ''): void {
-		this.listService
-			.getList(
-				apiPaths.admin.dropdownValues.hiringSources,
-				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
-			.subscribe((data: any) => {
-				this.hiringSource.options = populateDropDownItems(data.docs);
 			});
 	}
 

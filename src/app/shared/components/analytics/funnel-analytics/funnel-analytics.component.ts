@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AnalysisItem, AnalysisItemValue } from '@shared/models/dashboard-data.model';
@@ -9,7 +9,7 @@ import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants';
 	templateUrl: './funnel-analytics.component.html',
 	styleUrls: ['./funnel-analytics.component.scss'],
 })
-export class FunnelAnalyticsComponent implements OnInit {
+export class FunnelAnalyticsComponent implements OnChanges {
 	@Input() analysisItem!: AnalysisItem;
 	@Input() title = '';
 	@Output() barClicked = new EventEmitter<any>();
@@ -21,7 +21,7 @@ export class FunnelAnalyticsComponent implements OnInit {
 
 	constructor(private currentUserService: CurrentUserService, private translateService: TranslateService) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		this.getLimitedValues();
 
 		if (this.analysisItem?.values?.length) {
@@ -30,7 +30,7 @@ export class FunnelAnalyticsComponent implements OnInit {
 	}
 
 	orderBarsAscending(): void {
-		this.valuesToPopulate.sort((a: any, b: any) => {
+		this.valuesToPopulate?.sort((a: any, b: any) => {
 			return b.count ? b.count : b.total_applications - a.count ? a.count : a.total_applications;
 		});
 	}
@@ -44,7 +44,8 @@ export class FunnelAnalyticsComponent implements OnInit {
 	}
 
 	getLimitedValues(): void {
-		this.valuesToPopulate = this.analysisItem.values.slice(0, this.limit);
+		this.noResultsFound = false;
+		this.valuesToPopulate = this.analysisItem?.values.slice(0, this.limit);
 		this.orderBarsAscending();
 
 		if (this.valuesToPopulate && !this.valuesToPopulate.length) {

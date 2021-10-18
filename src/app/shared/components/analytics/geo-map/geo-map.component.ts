@@ -1,22 +1,21 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ListService } from '../../../../modules/admin/dropdown-values/list/list.service';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-geo-map',
 	templateUrl: './geo-map.component.html',
 	styleUrls: ['./geo-map.component.scss'],
 })
-export class GeoMapComponent implements OnInit {
+export class GeoMapComponent implements OnChanges {
 	@Input() countriesData: any[] = [];
 	@Output() mapClicked = new EventEmitter<any>();
-	analyticsDetailsModalReference: NgbModalRef | null = null;
 
 	constructor(private listService: ListService, public modalService: NgbModal) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		// load himaps inside component just when needed to enhance the performance
 		if (!document.getElementById('highmaps-js')) {
 			const highmaps = document.createElement('script');

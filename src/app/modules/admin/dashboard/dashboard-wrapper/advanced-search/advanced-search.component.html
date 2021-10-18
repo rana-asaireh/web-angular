@@ -54,24 +54,6 @@
 			<div class="w-100 px-2 mb-3">
 				<hyr-form-input
 					[form]="formGroup"
-					[input]="hiringSource"
-					(dropDownSearch)="getHiringSourceList($event)"
-					(dropdownCleared)="getHiringSourceList()"
-				>
-				</hyr-form-input>
-			</div>
-			<div class="w-100 px-2 mb-3">
-				<hyr-form-input
-					[form]="formGroup"
-					[input]="hiringType"
-					(dropDownSearch)="getHiringTypesList($event)"
-					(dropdownCleared)="getHiringTypesList()"
-				>
-				</hyr-form-input>
-			</div>
-			<div class="w-100 px-2 mb-3">
-				<hyr-form-input
-					[form]="formGroup"
 					[input]="orgStructure"
 					(dropDownSearch)="getOrgStructureList()"
 					(dropdownChanged)="onOrgStructureChange($event)"
