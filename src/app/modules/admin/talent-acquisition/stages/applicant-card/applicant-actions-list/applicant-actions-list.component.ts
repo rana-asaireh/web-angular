@@ -231,7 +231,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				this.downloadApplicantCV();
 				break;
 			default:
-				console.log(action);
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
 					() => {},
 					() => {},

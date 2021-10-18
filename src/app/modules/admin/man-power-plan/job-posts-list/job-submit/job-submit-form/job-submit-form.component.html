@@ -194,12 +194,12 @@
 								(textBoxUpdated)="textBoxUpdated($event)"
 								(dateUpdated)="dateUpdated($event, field)"
 								(jobExpiryDateSchemaCreated)="jobExpiryDateSchemaCreated($event)"
-								*ngIf="!websiteSettingsService.isHiddenField(field.key)"
+								*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
 							>
 							</hyr-job-post-field>
 							<div
 								class="d-flex mt-1 visibility-input-container"
-								*ngIf="!websiteSettingsService.isHiddenField(field.key)"
+								*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
 							>
 								<hyr-form-input
 									*ngIf="field.visibilityField"

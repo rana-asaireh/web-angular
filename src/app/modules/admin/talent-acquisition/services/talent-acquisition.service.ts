@@ -249,11 +249,18 @@ export class TalentAcquisitionService {
 	}
 
 	inviteCandidateToApplyJob(params: any): Observable<any> {
-		return this.http.post(`${apiPaths.admin.talentAcquisition.inviteCandidateToApply}`, params).pipe(
-			map((result: any) => {
-				return result;
-			}),
-		);
+		return this.http
+			.get(
+				`${apiPaths.admin.talentAcquisition.inviteCandidateToApply
+					.replace('{job_post_id}', params.job_post)
+					.replace('{job_seeker_id}', params.job_seeker)}`,
+				{},
+			)
+			.pipe(
+				map((result: any) => {
+					return result;
+				}),
+			);
 	}
 
 	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
