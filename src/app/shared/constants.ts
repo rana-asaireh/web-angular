@@ -145,10 +145,10 @@ export const ADMIN_ROLES = {
 	HIRING_SOURCES_CREATE: 'hiringSources_create',
 	HIRING_SOURCES_DELETE: 'hiringSources_delete',
 	HIRING_SOURCES_UPDATE: 'hiringSources_update',
-	VISA_MANAGEMENT_LIST: 'management_list',
-	VISA_MANAGEMENT_CREATE: 'management_create',
-	VISA_MANAGEMENT_DELETE: 'management_delete',
-	VISA_MANAGEMENT_UPDATE: 'management_update',
+	VISA_MANAGEMENT_LIST: 'visaManagement_list',
+	VISA_MANAGEMENT_CREATE: 'visaManagement_create',
+	VISA_MANAGEMENT_UPDATE: 'visaManagement_update',
+	VISA_MANAGEMENT_DELETE: 'visaManagement_delete',
 	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
 	WEBSITE_SETTINGS_CREATE_UPDATE: 'websiteSettings_create_update',
 	EVALUATION_FORM_LAYOUTS_LIST: 'evaluation_form_layouts_list',
@@ -426,21 +426,13 @@ export const WEBSITE_FAV_ICONS = {
 	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
 };
 export const INPUT_BUILDER_TYPES = {
-	FREE_TEXT: { key: 'free_text', value: 'Free Text' },
-	MULTIPLE_CHOICES: { key: 'multiple_choices', value: 'Multiple Choices' },
-	SINGLE_CHOICES: { key: 'single_choices', value: 'Single Choices' },
-	DROPDOWN_VALUES: {
-		key: 'dropdown_values',
-		value: 'Dropdown Values',
-	},
-	DROPDOWN_LIST: {
-		key: 'dropdown_list',
-		value: 'Dropdown List',
-	},
-	UPLOAD: {
-		key: 'upload',
-		value: 'Upload',
-	},
+	FREE_TEXT: 'free_text',
+	MULTIPLE_CHOICES: 'multiple_choices',
+	SINGLE_CHOICES: 'single_choices',
+	DROPDOWN_VALUES: 'dropdown_values',
+	DROPDOWN_LIST: 'dropdown_list',
+	UPLOAD: 'upload',
+	VISA_DROPDOWN: 'visa_management',
 };
 
 export enum DROPDOWN_VALUES {

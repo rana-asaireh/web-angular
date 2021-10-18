@@ -51,6 +51,7 @@
 
 	<div class="w-100 border-top mt-4 pt-4" *ngIf="jobItem && activeOffer">
 		<div
+			class="d-flex"
 			*ngIf="
 				(activeOffer.shared_with_approvers &&
 					activeOffer.approved_by_approvers === 1 &&

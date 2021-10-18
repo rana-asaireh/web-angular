@@ -6,7 +6,12 @@
 		</div>
 		<div class="mb-3 mr-5 pr-5 w-100 d-flex align-items-center" *ngIf="!criterion.display_name">
 			<div class="mr-2 text-headings">{{ 'settings.evaluation_form.question' | translate }} {{ index + 1 }}:</div>
-			<hyr-form-input [input]="criterionName" [form]="form" class="flex-grow-1"></hyr-form-input>
+			<hyr-form-input
+				[input]="criterionName"
+				[form]="form"
+				class="flex-grow-1"
+				(textBoxUpdated)="criterionNameChanged($event)"
+			></hyr-form-input>
 			<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">({{ criterion.weight }}%)</h6>
 		</div>
 	</div>

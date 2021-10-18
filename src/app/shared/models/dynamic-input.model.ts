@@ -1,29 +1,26 @@
 import { DROPDOWN_VALUES } from '@shared/constants';
 
 export interface DynamicInput {
-	placeholder: string;
+	placeholder?: string;
 	key?: string;
 	label: string;
 	type: string;
 	validations: Validations;
-	options: Option[];
+	options?: Option[];
 	answer?: string[];
 	comment?: string;
 	multi_select?: boolean;
 	dropdown_values_key?: DROPDOWN_VALUES;
-	config?: DynamicInputConfigs;
-}
-
-export interface DynamicInputConfigs {
-	hideTopLabel?: boolean;
+	config?: any;
 }
 
 export interface Validations {
-	exists: boolean;
+	exists?: boolean;
 }
 
 export interface Option {
 	_id: string;
 	option: string;
+	label?: string;
 	with_comment?: boolean;
 }

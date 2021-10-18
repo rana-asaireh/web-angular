@@ -6,6 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { FIXED_ROLES } from '@shared/constants';
 import { ChecklistActionService } from '../checklist-action.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-checklist-category',
@@ -16,7 +17,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() category!: ActionCategory;
 	@Input() currentStage: Stage | null = null;
-	@Input() applicationId = '';
+	@Input() application!: Applicant;
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();

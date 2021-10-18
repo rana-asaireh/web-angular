@@ -4,13 +4,15 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { RemindersService } from '../reminders.service';
 import { ReminderActionModel } from '@shared/models/reminder-action.model';
-import { Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { Reminder } from '@shared/models/reminders.model';
 import { Location } from '@angular/common';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-reminder-submit-form',
@@ -23,22 +25,22 @@ export class ReminderSubmitFormComponent implements OnInit {
 	selectedAction: ReminderActionModel | undefined;
 	actionsList: ReminderActionModel[] = [];
 	reminderId = '';
-	action = {
+	action: DynamicInput = {
 		placeholder: 'settings.reminders.action',
 		key: 'action',
 		label: 'settings.reminders.action',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: true,
 		},
 		options: [] as Option[],
 	};
 
-	timeValue = {
+	timeValue: DynamicInput = {
 		key: 'time_value',
 		placeholder: 'settings.reminders.time_value',
 		label: 'settings.reminders.time_value',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: true,
 		},
@@ -50,11 +52,11 @@ export class ReminderSubmitFormComponent implements OnInit {
 		}),
 	};
 
-	timeUnit = {
+	timeUnit: DynamicInput = {
 		key: 'time_unit',
 		placeholder: 'settings.reminders.time_unit',
 		label: 'settings.reminders.time_unit',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: true,
 		},
@@ -65,11 +67,11 @@ export class ReminderSubmitFormComponent implements OnInit {
 		],
 	};
 
-	limit = {
+	limit: DynamicInput = {
 		key: 'limit',
 		placeholder: 'settings.reminders.limit',
 		label: 'settings.reminders.limit',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: true,
 		},
@@ -81,6 +83,18 @@ export class ReminderSubmitFormComponent implements OnInit {
 		}),
 	};
 
+	enabled = new Checkbox({
+		key: 'enabled',
+		label: 'settings.reminders.enabled',
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	});
+
 	constructor(
 		public modal: NgbActiveModal,
 		private remindersService: RemindersService,
@@ -90,9 +104,11 @@ export class ReminderSubmitFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
+		private inputGeneratorService: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
+		this.formGroup.addControl('enabled', this.inputGeneratorService.generateFormControl(this.enabled));
 		this.getRemindersActions();
 
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
@@ -101,19 +117,6 @@ export class ReminderSubmitFormComponent implements OnInit {
 				this.getReminder();
 			}
 		});
-	}
-
-	submit(): void {
-		this.formGroup.markAllAsTouched();
-		if (this.formGroup.valid) {
-			this.modal.close({
-				action: this.formGroup.value.action,
-				time: {
-					unit: this.formGroup.value.time_unit,
-					value: this.formGroup.value.time_value,
-				},
-			});
-		}
 	}
 
 	actionChanged(event: any): void {
@@ -148,6 +151,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 				time_value: data.time.value,
 				time_unit: data.time.unit,
 				limit: data.limit,
+				enabled: data.enabled,
 			});
 		});
 	}
@@ -157,6 +161,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 			.addNewReminder({
 				action: this.formGroup.value.action,
 				limit: this.formGroup.value.limit,
+				enabled: this.formGroup.value.enabled,
 				time: {
 					value: this.formGroup.value.time_value,
 					unit: this.formGroup.value.time_unit,
@@ -183,6 +188,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 				id: this.reminderId,
 				action: this.formGroup.value.action,
 				limit: this.formGroup.value.limit,
+				enabled: this.formGroup.value.enabled,
 				time: {
 					value: this.formGroup.value.time_value,
 					unit: this.formGroup.value.time_unit,

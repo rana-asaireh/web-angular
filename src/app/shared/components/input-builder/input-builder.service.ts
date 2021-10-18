@@ -15,7 +15,7 @@ export class InputBuilderService {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder : '',
 			key: formValues.inputLabel ? formValues.inputLabel : formValues.inputKey,
 			label: formValues.inputLabel,
-			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT.key,
+			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			validations: {
 				exists: !!formValues.isRequired,
 			},

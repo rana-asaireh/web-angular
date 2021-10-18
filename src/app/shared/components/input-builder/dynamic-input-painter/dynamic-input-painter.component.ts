@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output} from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -19,7 +19,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
 	@Input() disabled = false;
-    @Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
+	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -58,7 +58,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 			if (
 				this.inputData.comment &&
-				this.inputData.options.find((option: Option) => option.with_comment)?.with_comment
+				this.inputData.options?.find((option: Option) => option.with_comment)?.with_comment
 			) {
 				this.addCommentControl();
 				this.isCommentBoxShown = true;
@@ -70,7 +70,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	generateInputSchema(): void {
 		switch (this.inputData?.type) {
-			case this.inputBuilderTypes.FREE_TEXT.key:
+			case this.inputBuilderTypes.FREE_TEXT:
 				this.inputSchema = new TextArea({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
@@ -88,7 +88,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addSchemaControl();
 				break;
 
-			case this.inputBuilderTypes.SINGLE_CHOICES.key:
+			case this.inputBuilderTypes.SINGLE_CHOICES:
 				this.inputSchema = new Radio({
 					key: this.inputData.key || this.inputData.label,
 					label: '',
@@ -98,7 +98,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
 						radioListClasses: 'flex-column',
-						values: this.inputData.options.map((inputOption: any) => {
+						values: this.inputData.options?.map((inputOption: any) => {
 							return { value: inputOption.option, label: inputOption.option };
 						}),
 						...this.inputData?.config,
@@ -110,7 +110,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addSchemaControl();
 				break;
 
-			case this.inputBuilderTypes.MULTIPLE_CHOICES.key:
+			case this.inputBuilderTypes.MULTIPLE_CHOICES:
 				this.inputSchema = new Checkbox({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
@@ -118,10 +118,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						isReadOnly: this.disabled,
 						checkedValues: this.inputData?.answer,
-						values: this.inputData?.options.map((option: any) => {
+						values: this.inputData?.options?.map((option: any) => {
 							return {
 								key: option._id,
 								value: option.option,
+								label: option.label,
 							};
 						}),
 						...this.inputData?.config,
@@ -133,7 +134,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 				this.addSchemaControl('array');
 				break;
-			case this.inputBuilderTypes.DROPDOWN_VALUES.key:
+			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
@@ -149,7 +150,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
-			case this.inputBuilderTypes.DROPDOWN_LIST.key:
+			case this.inputBuilderTypes.DROPDOWN_LIST:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
@@ -162,7 +163,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
-					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
+					options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
 						return {
 							id: index,
 							key: option1._id,
@@ -195,7 +196,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	// when answer option selected we need to check if at least one option has with comment to show comment box
 	optionSelected($event: any, inputData: DynamicInput): void {
 		// get selected item data to get with comment value
-		const item = inputData.options.find((option: Option) => {
+		const item = inputData.options?.find((option: Option) => {
 			return option.option === $event.targetValue || $event.value;
 		});
 

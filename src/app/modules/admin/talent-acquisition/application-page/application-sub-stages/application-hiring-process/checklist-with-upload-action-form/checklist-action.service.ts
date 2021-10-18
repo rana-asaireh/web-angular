@@ -4,6 +4,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { CheckListItem } from '@shared/models/stages.model';
 import { User } from '@shared/models/user.model';
+import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
+import { map } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
@@ -71,5 +73,35 @@ export class ChecklistActionService {
 		}
 		// if no nationality, then show him all items 🤔
 		return true;
+	}
+
+	getSuitableVisas(jobSeekerId: string, jobPostId: string): Observable<VisaManagementItemGetModel[]> {
+		return this.http
+			.get(
+				apiPaths.admin.talentAcquisition.suitableVisa
+					.replace('{jobSeekerId}', jobSeekerId)
+					.replace('{jobPostId}', jobPostId),
+			)
+			.pipe(
+				map((data: any) => {
+					return data as VisaManagementItemGetModel[];
+				}),
+			);
+	}
+
+	/**
+	 * set visa status to used
+	 * @param visaId string | visa id
+	 * @param applicationId string | job application id
+	 * @returns Observable
+	 */
+	useVisa(visaId: string, applicationId: string): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.useVisa.replace('{id}', visaId), { job_application: applicationId })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }
