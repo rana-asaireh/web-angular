@@ -115,6 +115,11 @@ export class EducationFormComponent implements OnInit, OnChanges {
 		if (changes.initialCountry?.currentValue) {
 			this.countryChanged({ id: this.initialCountry }, this.index);
 		}
+
+		if (changes.grade?.currentValue) {
+			// copy the grade input object so that each education form has its own grade object, with its own validations
+			this.grade = JSON.parse(JSON.stringify(this.grade));
+		}
 	}
 
 	fillDropDownOptions(list: any, dropDown: string): void {
@@ -240,14 +245,10 @@ export class EducationFormComponent implements OnInit, OnChanges {
 
 	// match grade value when grading changed
 	gradingChanged(): void {
-		this.educationForms.controls.forEach((_, index: number) => {
-			if (this.grade.validation) {
-				this.grade.validation.max = this.educationFormGroup(index).controls.grading_system?.value;
-			}
-			this.educationFormGroup(index).controls.grade.patchValue(
-				this.educationFormGroup(index).controls.grading_system.value,
-			);
-		});
+		if (this.grade.validation) {
+			this.grade.validation.max = this.educationForm.controls.grading_system?.value;
+		}
+		this.educationForm.controls.grade.patchValue(this.educationForm.controls.grading_system.value);
 	}
 
 	removeEducationFrom(index: number): void {
