@@ -83,7 +83,6 @@ export class ReminderSubmitFormComponent implements OnInit {
 
 	enabled: DynamicInput = {
 		key: 'enabled',
-		placeholder: 'settings.reminders.limit',
 		label: 'settings.reminders.enabled',
 		validations: {
 			exists: true,
