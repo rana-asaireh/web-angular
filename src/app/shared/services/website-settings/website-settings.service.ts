@@ -42,8 +42,7 @@ export class WebsiteSettingsService {
 						].name;
 				}
 
-				this.hiddenFields = ['nationalities', 'gender', 'nationality', 'age', 'ageRange'];
-				data.can_apply_candidate_to_job = false;
+				this.hiddenFields = data.hidden_fields;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.propagateWebsiteObservable(data);
 				this.updateTheme({

@@ -1211,7 +1211,8 @@
 		"editor_reset_direction": "Reset Direction",
 		"editor_direction": "Direction",
 		"editor_rtl": "RTL",
-		"editor_ltr": "LTR"
+		"editor_ltr": "LTR",
+        "invite": "Invite"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -1823,7 +1824,7 @@
 		"notice_period.3 weeks": "3 Weeks",
 		"notice_period.1 month": "1 Month",
 		"notice_period.2 months": "2 Months",
-        "invite_candidate_to_apply": "Invite Candidate To Apply For This Job"
+        "invite_candidate_to_apply": "Invite Candidate To Apply For a Job"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
@@ -1839,7 +1840,7 @@
 		"candidate_search": "Candidate Search",
 		"job_id": "Job ID",
 		"org_name": "Org. Name",
-        "invite_candidate_to_apply": "Invite Candidate To Apply For This Job"
+        "invite_candidate_to_apply": "Invite Candidate To Apply For a Job"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "No. Of Jobs Assigned",
@@ -2159,7 +2160,7 @@
 		"update_landing_page_theme": "Update Landing Page Theme",
         "hidden_fields": "Hidden Fields",
         "job_application": "Job Application",
-        "can_apply_candidate": "Can Apply Candidate to Job"
+        "can_apply_candidate_to_job": "Can Apply Candidate to Job"
 	},
 	"data_translations": {}
 }

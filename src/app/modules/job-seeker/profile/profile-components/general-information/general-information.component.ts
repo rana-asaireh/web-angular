@@ -9,6 +9,7 @@ import { FilesService } from '@shared/services/files.service';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -22,8 +23,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		private filesService: FilesService,
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {
-		super(modalService, schemaGeneratorService, currentUserService);
+		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
 	}
 
 	@Input() fullHeight = true;

@@ -47,6 +47,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
 	@ViewChild('applyToJobModal') applyToJobModal: any;
+	@ViewChild('inviteCandidateToJobModal') inviteCandidateToJobModal: any;
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
@@ -59,7 +60,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		shortlist: () => this.moveToShortList(),
 		shareToHiringManager: () => this.shareToHiringManager(),
 		removeFromFolder: () => this.removeFromFolder(),
-		inviteCandidateToApply: () => this.inviteCandidateToApply(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
@@ -185,14 +185,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
 				key: 'apply_applicant',
 				icon: 'fact_check',
-				type: settings.can_apply_candidate_to_job ? '' : 'confirmation',
 				title: settings.can_apply_candidate_to_job
 					? 'candidate_search.apply'
 					: 'candidate_search.invite_candidate_to_apply',
 				message: settings.can_apply_candidate_to_job
 					? 'supre_to_move_this_candidate_to_applied'
 					: 'invite_candidate_to_apply',
-				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : '',
+				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
 				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
 			});
 		});
@@ -387,6 +386,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			});
 	}
 
+	// invite candidate to apply to the job
+	inviteCandidateToApply(selectedJob: string): void {
+		this.talentAcquisitionService
+			.inviteCandidateToApplyJob({ job_post: selectedJob, job_seeker: this.applicantData?.jobseeker?._id })
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.candidate_invited_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			});
+	}
+
 	createFolder(event: any): void {
 		this.talentAcquisitionService.createFolder(event).subscribe(() => {
 			this.getAllFolders().subscribe(() => {});
@@ -477,17 +491,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				);
 				this.removedFromFolder.emit();
 			});
-	}
-
-	// invite candidate to apply to the job
-	inviteCandidateToApply(): void {
-		this.talentAcquisitionService.inviteCandidateToApplyJob(this.applicantData._id).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_invited_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.removedFromFolder.emit();
-		});
 	}
 
 	rankApplication(event: any): void {

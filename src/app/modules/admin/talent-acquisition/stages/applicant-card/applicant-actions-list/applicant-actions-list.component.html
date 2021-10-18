@@ -75,6 +75,15 @@
 		></hyr-apply-to-job-modal>
 	</ng-template>
 
+	<!--invite candidate to apply job modal-->
+	<ng-template #inviteCandidateToJobModal>
+		<hyr-invite-candidate-to-job-modal
+			[currentJobPost]="applicantData?.job_post?._id"
+			(closeModal)="closeModal()"
+			(invitedToJob)="inviteCandidateToApply($event)"
+		></hyr-invite-candidate-to-job-modal>
+	</ng-template>
+
 	<!--reject a candidate modal-->
 	<ng-template #rejectCandidateModal>
 		<hyr-reason-input-modal

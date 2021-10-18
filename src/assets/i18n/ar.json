@@ -1135,7 +1135,8 @@
 		"share_on_social_media": "شارك على وسائل التواصل الاجتماعي",
 		"more_than_max": "أكثر من {{max}}",
 		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
-		"press_enter_to_add": "اضغط إدخال لإضافة قيمة"
+		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
+        "invite": "دعوة"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1737,7 +1738,7 @@
 		"save_item": "Save Item",
 		"questionnaire": "استبيان",
 		"current_stage": "المرحلة الحالية",
-        "invite_candidate_to_apply": "دعوة المرشح للتقدم للوظيفة"
+        "invite_candidate_to_apply": "دعوة المرشح للتقدم لوظيفة"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -1756,7 +1757,7 @@
 		"questionnaire": "استبيان",
 		"job_id": "معرّف الوظيفة",
 		"org_name": "اسم الهيكل التنظيمي",
-        "invite_candidate_to_apply": "دعوة المرشح للتقدم للوظيفة"
+        "invite_candidate_to_apply": "دعوة المرشح لتقدم للوظيفة"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",
@@ -2041,7 +2042,7 @@
 		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
         "hidden_fields": "الحقول المخفية",
         "job_application": "طلب الوظيفة",
-        "can_apply_candidate": "تقديم مرشح للوظيفة"
+        "can_apply_candidate_to_job": "تقديم مرشح للوظيفة"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

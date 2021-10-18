@@ -100,8 +100,8 @@ export class SettingsFormComponent implements OnInit {
 		},
 	});
 	canApplyCandidate = new Checkbox({
-		key: 'can_apply_candidate',
-		label: 'technical_settings.can_apply_candidate',
+		key: 'can_apply_candidate_to_job',
+		label: 'technical_settings.can_apply_candidate_to_job',
 		value: true,
 		config: {
 			hideTopLabel: true,
@@ -125,6 +125,14 @@ export class SettingsFormComponent implements OnInit {
 			addTag: true,
 			canClearAll: false,
 		},
+		options: [
+			{ id: 1, key: 'nationalities', value: 'nationalities' },
+			{ id: 2, key: 'nationality', value: 'nationality' },
+			{ id: 3, key: 'age', value: 'age' },
+			{ id: 4, key: 'gender', value: 'gender' },
+			{ id: 5, key: 'maritalStatus', value: 'maritalStatus' },
+			{ id: 5, key: 'birthday', value: 'birthday' },
+		],
 	});
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -184,6 +192,8 @@ export class SettingsFormComponent implements OnInit {
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.script = websiteSettings.script;
+			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
+			formValue.hidden_fields = websiteSettings.hidden_fields;
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
 		});
@@ -251,11 +261,11 @@ export class SettingsFormComponent implements OnInit {
 						jobseeker_sector: this.formGroup.value.jobseeker_sector,
 					}),
 				},
-				hidden_fields: this.formGroup.value.hidden_fields.map((item: any) => {
-					return item.label;
+				hidden_fields: this.formGroup.value.hidden_fields?.map((item: any) => {
+					return item.label || item;
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
-				can_apply_candidates: this.formGroup.value.can_appy_candidate,
+				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),

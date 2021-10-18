@@ -248,14 +248,12 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	inviteCandidateToApplyJob(candidateId: string, jobseekers: string[]): Observable<any> {
-		return this.http
-			.put(apiPaths.admin.talentAcquisition.inviteCandidateToApply.replace('{id}', ''), { jobseekers })
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	inviteCandidateToApplyJob(params: any): Observable<any> {
+		return this.http.post(`${apiPaths.admin.talentAcquisition.inviteCandidateToApply}`, params).pipe(
+			map((result: any) => {
+				return result;
+			}),
+		);
 	}
 
 	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
