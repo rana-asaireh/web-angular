@@ -12,6 +12,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -120,6 +121,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
 		private listService: ListService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {

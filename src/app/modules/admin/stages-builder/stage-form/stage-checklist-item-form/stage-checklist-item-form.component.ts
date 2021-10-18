@@ -16,6 +16,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -135,6 +136,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		private inputsGeneratorService: InputsGeneratorService,
 		private inputBuilderService: InputBuilderService,
 		private listService: ListService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {

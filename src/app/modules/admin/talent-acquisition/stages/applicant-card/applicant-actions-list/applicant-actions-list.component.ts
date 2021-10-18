@@ -59,6 +59,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		shortlist: () => this.moveToShortList(),
 		shareToHiringManager: () => this.shareToHiringManager(),
 		removeFromFolder: () => this.removeFromFolder(),
+		inviteCandidateToApply: () => this.inviteCandidateToApply(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
@@ -162,15 +163,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction('remove_from_folder'),
 			},
 			{
-				actionName: 'apply',
-				key: 'apply_applicant',
-				icon: 'fact_check',
-				title: `candidate_search.apply`,
-				message: 'supre_to_move_this_candidate_to_applied',
-				modal: this.applyToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
-			},
-			{
 				actionName: 'shareToAgency',
 				key: 'share_with_agency',
 				icon: 'ios_share',
@@ -186,6 +178,24 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				}),
 			},
 		];
+
+		// check from settings if we able to apply candidate or invite him to the job
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.actionsList.push({
+				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
+				key: 'apply_applicant',
+				icon: 'fact_check',
+				type: settings.can_apply_candidate_to_job ? '' : 'confirmation',
+				title: settings.can_apply_candidate_to_job
+					? 'candidate_search.apply'
+					: 'candidate_search.invite_candidate_to_apply',
+				message: settings.can_apply_candidate_to_job
+					? 'supre_to_move_this_candidate_to_applied'
+					: 'invite_candidate_to_apply',
+				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : '',
+				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
+			});
+		});
 
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
@@ -467,6 +477,17 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				);
 				this.removedFromFolder.emit();
 			});
+	}
+
+	// invite candidate to apply to the job
+	inviteCandidateToApply(): void {
+		this.talentAcquisitionService.inviteCandidateToApplyJob(this.applicantData._id).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_invited_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.removedFromFolder.emit();
+		});
 	}
 
 	rankApplication(event: any): void {

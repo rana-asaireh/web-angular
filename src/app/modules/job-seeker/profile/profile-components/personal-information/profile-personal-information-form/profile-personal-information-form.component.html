@@ -5,18 +5,21 @@
 			[form]="personalInformationForm"
 			[input]="nationality"
 			(dropDownSearch)="getNationalitiesList($event)"
+			*ngIf="!websiteSettingsService.isHiddenField('nationality')"
 		></hyr-form-input>
 		<hyr-form-input
 			class="col-lg-4 mb-2"
 			[form]="personalInformationForm"
 			[input]="maritalStatus"
 			(dropDownSearch)="getMaritalStatusList($event)"
+			*ngIf="!websiteSettingsService.isHiddenField('maritalStatus')"
 		></hyr-form-input>
 		<hyr-form-input
 			class="col-lg-4 mb-2"
 			[form]="personalInformationForm"
 			[input]="gender"
 			(dropDownSearch)="getGenderList($event)"
+			*ngIf="!websiteSettingsService.isHiddenField('gender')"
 		></hyr-form-input>
 		<hyr-form-input
 			class="col-lg-4 mb-2"
@@ -26,7 +29,12 @@
 		></hyr-form-input>
 
 		<hyr-form-input class="col-lg-4 mb-2" [form]="personalInformationForm" [input]="residencyId"></hyr-form-input>
-		<hyr-form-input class="col-lg-4 mb-2" [form]="personalInformationForm" [input]="dateOfBirth"></hyr-form-input>
+		<hyr-form-input
+			class="col-lg-4 mb-2"
+			[form]="personalInformationForm"
+			[input]="dateOfBirth"
+			*ngIf="!websiteSettingsService.isHiddenField('birthday')"
+		></hyr-form-input>
 	</div>
 	<div class="row w-100 mt-3">
 		<hyr-form-input
@@ -35,7 +43,7 @@
 			[input]="drivingLicense"
 		></hyr-form-input>
 	</div>
-	<div class="row">
+	<div class="d-flex">
 		<hyr-languages-form
 			*ngIf="languagesData"
 			[formGroup]="personalInformationForm"

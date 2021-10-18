@@ -281,6 +281,7 @@ export const apiPaths = {
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
+			inviteCandidateToApply: `${environment.apiPath}`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,

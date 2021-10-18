@@ -1788,6 +1788,7 @@
 		"remove_from_folder": "Remove from folder",
 		"confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
 		"job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
+        "candidate_invited_successfully": "Candidate invited successfully",
 		"waiting_to_be_handled": "this item should be handled by {{incharge}}",
 		"first": "first",
 		"waiting_to_submit": "this field should be submitted by {{incharge}}",
@@ -1821,7 +1822,8 @@
 		"notice_period.2 weeks": "2 Weeks",
 		"notice_period.3 weeks": "3 Weeks",
 		"notice_period.1 month": "1 Month",
-		"notice_period.2 months": "2 Months"
+		"notice_period.2 months": "2 Months",
+        "invite_candidate_to_apply": "Invite Candidate To Apply For This Job"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
@@ -1836,7 +1838,8 @@
 		"candidate_added_to_job_successfully": "Candidate added to job successfully",
 		"candidate_search": "Candidate Search",
 		"job_id": "Job ID",
-		"org_name": "Org. Name"
+		"org_name": "Org. Name",
+        "invite_candidate_to_apply": "Invite Candidate To Apply For This Job"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "No. Of Jobs Assigned",

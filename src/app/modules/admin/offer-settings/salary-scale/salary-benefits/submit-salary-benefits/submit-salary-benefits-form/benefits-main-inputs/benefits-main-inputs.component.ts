@@ -5,10 +5,10 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
-// import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -19,7 +19,8 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
-		private countriesAndCitiesService: CountriesAndCitiesService, // private orgStructureService: OrgStructureService,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	@Input() formGroup: FormGroup = new FormGroup({});

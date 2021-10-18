@@ -19,6 +19,7 @@ import { Theme } from '@shared/models/theme.model';
 export class WebsiteSettingsService {
 	private websiteSettingsObservable = new BehaviorSubject<any>({});
 	websiteSettingsObservable$ = this.websiteSettingsObservable.asObservable();
+	hiddenFields: string[] = [];
 
 	constructor(
 		private http: HttpClient,
@@ -41,6 +42,8 @@ export class WebsiteSettingsService {
 						].name;
 				}
 
+				this.hiddenFields = ['nationalities', 'gender', 'nationality', 'age', 'ageRange'];
+				data.can_apply_candidate_to_job = false;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.propagateWebsiteObservable(data);
 				this.updateTheme({
@@ -96,5 +99,9 @@ export class WebsiteSettingsService {
 		(document.querySelector('#appIcon') as HTMLLinkElement).href = websiteSettings.favicon
 			? apiPaths.files.getFile.replace('{file_key}', websiteSettings.favicon)
 			: '';
+	}
+
+	isHiddenField(field: string): boolean {
+		return this.hiddenFields.includes(field);
 	}
 }

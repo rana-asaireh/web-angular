@@ -1710,6 +1710,7 @@
 		"remove_from_folder": "إزالة من المجلد",
 		"confirm_remove_from_folder": "هل أنت متأكد أنك تريد إزالة هذا المرشح من المجلد الحالي؟",
 		"job_seeker_removed_from_folder": "تمت إزالة الباحث عن عمل من المجلد بنجاح",
+        "candidate_invited_successfully": "تمت دعوة المرشح بنجاح",
 		"waiting_to_be_handled": "يجب معالجة هذا العنصر بواسطة {{incharge}}",
 		"first": "أول",
 		"waiting_to_submit": "يجب إرسال هذا الحقل بواسطة {{incharge}}",
@@ -1735,7 +1736,8 @@
 		"rank_application": "تقييم الطلب",
 		"save_item": "Save Item",
 		"questionnaire": "استبيان",
-		"current_stage": "المرحلة الحالية"
+		"current_stage": "المرحلة الحالية",
+        "invite_candidate_to_apply": "دعوة المرشح للتقدم للوظيفة"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -1753,7 +1755,8 @@
 		"reference_id": "Reference ID",
 		"questionnaire": "استبيان",
 		"job_id": "معرّف الوظيفة",
-		"org_name": "اسم الهيكل التنظيمي"
+		"org_name": "اسم الهيكل التنظيمي",
+        "invite_candidate_to_apply": "دعوة المرشح للتقدم للوظيفة"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",

@@ -43,6 +43,7 @@ import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.mo
 import { Stage } from '@shared/models/stages.model';
 import { SkillsService } from '../../../../dropdown-values/skills/skills.service';
 import { SkillsList } from '@shared/models/skills.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -774,6 +775,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private formBuilder: FormBuilder,
 		private jobPostFieldService: JobPostFieldService,
 		private skillsService: SkillsService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
