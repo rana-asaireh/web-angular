@@ -31,12 +31,13 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	}
 
 	initDatesSchema(): void {
+		const currentDate = new Date();
 		let startDate = {};
 		if (this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists) {
 			startDate = {
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDate() - 2,
+				year: currentDate.getFullYear(),
+				month: currentDate.getMonth() + 1,
+				day: currentDate.getDate() - 1,
 			};
 		}
 
@@ -49,9 +50,22 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 			'end_date',
 			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || true,
 			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists
-				? generateDateObject(new Date())
+				? generateDateObject(currentDate)
 				: null,
 		);
+		if (this.startDateInputSchema.validation && this.endDateInputSchema.validation) {
+			// add validation for max value even if the field is not required
+			this.startDateInputSchema.validation.max = {
+				year: currentDate.getFullYear(),
+				month: currentDate.getMonth() + 1,
+				day: currentDate.getDate() - 1,
+			};
+			this.endDateInputSchema.validation.max = {
+				year: currentDate.getFullYear(),
+				month: currentDate.getMonth() + 1,
+				day: currentDate.getDate(),
+			};
+		}
 	}
 
 	ngOnChanges(): void {
@@ -63,12 +77,6 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	}
 
 	validateDates(): void {
-		if (this.startDateInputSchema.validation && !isNaN(this.endDateValue.day) && this.endDateValue) {
-			const endDate = new Date(fromNgbDateToDate(this.endDateValue));
-			endDate.setDate(endDate.getDate());
-			this.startDateInputSchema.validation.max = generateDateObject(endDate);
-		}
-
 		if (this.endDateInputSchema.validation && !isNaN(this.endDateValue.day) && this.startDateValue) {
 			const startDate = new Date(fromNgbDateToDate(this.startDateValue));
 			startDate.setDate(startDate.getDate() + 2);
@@ -81,18 +89,13 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	}
 
 	dateUpdated(event: any): void {
-		const date = new Date(fromNgbDateToDate(event.date));
-
-		// update min max for start / end dates
+		// update min for end date
 		if (event.input.key === 'start_date') {
+			const date = new Date(fromNgbDateToDate(event.date));
 			date.setDate(date.getDate() + 2);
 			if (this.endDateInputSchema.validation) {
 				this.endDateInputSchema.validation.min = generateDateObject(date);
-				this.endDateInputSchema.validation.max = generateDateObject(new Date());
 			}
-		} else if (event.input.key === 'end_date') {
-			date.setDate(date.getDate());
-			this.startDateInputSchema.validation = { max: generateDateObject(date) };
 		}
 	}
 
