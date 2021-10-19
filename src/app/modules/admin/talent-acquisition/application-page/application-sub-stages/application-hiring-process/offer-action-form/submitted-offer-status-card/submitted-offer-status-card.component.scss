@@ -1,5 +1,5 @@
-::ng-deep {
-	.offer-card {
+.offer-card {
+	::ng-deep {
 		.tooltip {
 			// this is necessary to make the tooltip look properly
 			direction: ltr;

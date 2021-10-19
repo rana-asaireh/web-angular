@@ -8,7 +8,7 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 	styleUrls: ['./submitted-offer-status-card.component.scss'],
 })
 export class SubmittedOfferStatusCardComponent implements OnInit {
-	documentObj = document;
+	document = document;
 
 	constructor(public translateService: TranslateService) {}
 

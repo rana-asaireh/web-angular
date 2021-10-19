@@ -467,7 +467,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Monthly_Salary}')
 				.join(this.totalBenefitsValue.toFixed(2) + ' ' + this.defaultCurrency)
 				.split('${Yearly_Salary}')
-				.join(String((this.totalBenefitsValue * 12).toFixed(2)) + ' ' + this.defaultCurrency)
+				.join((this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.defaultCurrency)
 				.split('${Candidate_Nationality}')
 				.join(this.application.jobseeker?.nationality?.job_seeker)
 				.split('${Candidate_ID_Number}')

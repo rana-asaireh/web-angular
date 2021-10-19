@@ -42,7 +42,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	sharedWithHiringManager: any[] = [];
 	currentLang = '';
 	evaluationFormLayoutContent = '';
-	documentObj = document;
+	document = document;
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
