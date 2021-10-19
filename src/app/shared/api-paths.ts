@@ -325,6 +325,8 @@ export const apiPaths = {
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
+			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,
+			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -377,6 +379,13 @@ export const apiPaths = {
 			update: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
+		},
+		visaManagement: {
+			create: `${environment.apiPath}/visa-management`,
+			getAll: `${environment.apiPath}/visa-management`,
+			delete: `${environment.apiPath}/visa-management/{id}`,
+			update: `${environment.apiPath}/visa-management/{id}`,
+			getItem: `${environment.apiPath}/visa-management/{id}`,
 		},
 	},
 	jobSeeker: {

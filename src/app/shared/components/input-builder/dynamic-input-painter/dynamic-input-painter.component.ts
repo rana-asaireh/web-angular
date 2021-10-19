@@ -69,7 +69,7 @@ export class DynamicInputPainterComponent implements OnInit {
 
 	generateInputSchema(): void {
 		switch (this.inputData?.type) {
-			case this.inputBuilderTypes.FREE_TEXT.key:
+			case this.inputBuilderTypes.FREE_TEXT:
 				this.inputSchema = new TextArea({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -86,7 +86,7 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.addSchemaControl();
 				break;
 
-			case this.inputBuilderTypes.SINGLE_CHOICES.key:
+			case this.inputBuilderTypes.SINGLE_CHOICES:
 				this.inputSchema = new Radio({
 					key: this.inputData.label,
 					label: '',
@@ -107,7 +107,7 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.addSchemaControl();
 				break;
 
-			case this.inputBuilderTypes.MULTIPLE_CHOICES.key:
+			case this.inputBuilderTypes.MULTIPLE_CHOICES:
 				this.inputSchema = new Checkbox({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -129,7 +129,7 @@ export class DynamicInputPainterComponent implements OnInit {
 
 				this.addSchemaControl('array');
 				break;
-			case this.inputBuilderTypes.DROPDOWN_VALUES.key:
+			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
@@ -144,7 +144,7 @@ export class DynamicInputPainterComponent implements OnInit {
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
-			case this.inputBuilderTypes.DROPDOWN_LIST.key:
+			case this.inputBuilderTypes.DROPDOWN_LIST:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,

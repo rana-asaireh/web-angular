@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
-import { DatepickerComponent } from './time-picker.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { DatepickerComponent } from '..';
 
 describe('DatepickerComponent', () => {
 	let component: DatepickerComponent;

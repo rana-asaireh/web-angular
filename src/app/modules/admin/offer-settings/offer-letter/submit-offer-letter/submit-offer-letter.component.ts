@@ -103,4 +103,12 @@ export class SubmitOfferLetterComponent implements OnInit {
 			);
 		}
 	}
+
+	goBack(): void {
+		if (this.mode === 'edit') {
+			this.router.navigate(['/admin/offer-settings/offer-letter']);
+		} else {
+			this.exitPreview();
+		}
+	}
 }

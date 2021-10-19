@@ -42,6 +42,7 @@ export class EditorComponent implements OnInit, OnChanges {
 				'insertTable',
 				'alignment',
 				'imageUpload',
+				'pageBreak',
 			],
 		},
 		table: {
@@ -51,6 +52,7 @@ export class EditorComponent implements OnInit, OnChanges {
 				'mergeTableCells',
 				'tableCellProperties',
 				'tableWidth',
+				'tableProperties',
 				'insertTableColumnLeft',
 				'insertTableColumnRight',
 			],

@@ -397,8 +397,8 @@ export class OfferDetailsFormComponent implements OnInit {
 			this.previewDocumentBasedOffer();
 			return;
 		}
-		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
-		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate());
+		const modal = this.modalService.open(ModalComponent, { size: 'xl' });
+		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate(true));
 		modal.result
 			.then(
 				() => {},
@@ -436,7 +436,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 					return item.name;
 				}),
-				offer_letter_content: this.generateTemplate(),
+				offer_letter_content: this.generateTemplate(false),
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
 				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 			});
@@ -493,7 +493,8 @@ export class OfferDetailsFormComponent implements OnInit {
 		return '';
 	}
 
-	generateTemplate(): any {
+	generateTemplate(preview: boolean): any {
+		const arabicFont = preview ? 'FS-Albert-Arabic-Web' : 'FS Albert Arabic Web';
 		return `
                     <!doctype html>
                     <html lang="en">
@@ -502,7 +503,7 @@ export class OfferDetailsFormComponent implements OnInit {
                         <title>Offer</title>
                         <style>
                         body {
-                            font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+                            font-family: 'Ubuntu', ${arabicFont}, sans-serif;
                         }
                         p {
                         text-align: left;

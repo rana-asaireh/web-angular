@@ -1,5 +1,5 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnDestroy } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { FormGroup, Validators } from '@angular/forms';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -12,28 +12,22 @@ import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation
 	templateUrl: './standard-evaluation-form-criteria.component.html',
 	styleUrls: ['./standard-evaluation-form-criteria.component.scss'],
 })
-export class StandardEvaluationFormCriteriaComponent implements OnInit, OnDestroy {
+export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() criterion!: Criterion;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() index = 0;
 	@Output() criterionValueChanged = new EventEmitter<any>();
+	@Output() freeQuestionNameChanged = new EventEmitter<any>();
+	isFreeQuestion = false;
 	criterionValue!: InputBase<string | boolean>;
-	criterionName: InputBase<string> = new TextBox({
-		key: 'display_name',
-		label: '',
-		validation: {
-			required: true,
-		},
-		config: {
-			hideTopLabel: true,
-		},
-	});
+	criterionName!: InputBase<string>;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
+		this.isFreeQuestion = this.criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
 		if (!this.criterion.display_name) {
 			this.addCriterionNameToForm();
 		}
@@ -56,12 +50,22 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit, OnDestro
 				isNgbRadio: true,
 				values: this.getValues(this.criterion.type),
 			},
-			validation: { required: true },
+			validation: { required: !this.isFreeQuestion },
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criterionValue));
 	}
 
 	addCriterionNameToForm(): void {
+		this.criterionName = new TextBox({
+			key: 'display_name',
+			label: '',
+			validation: {
+				required: !this.isFreeQuestion,
+			},
+			config: {
+				hideTopLabel: true,
+			},
+		});
 		if (this.isPreview) {
 			this.criterionName.key = 'display_name_' + this.index;
 		} else {
@@ -74,7 +78,11 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit, OnDestro
 	}
 
 	criterionValueUpdated(event: any): void {
-		this.criterionValueChanged.emit({ id: this.criterion._id, value: event.value });
+		if (this.isFreeQuestion) {
+			this.form.get(this.criterionName.key)?.setValidators(Validators.required);
+			this.form.get(this.criterionName.key)?.updateValueAndValidity();
+		}
+		this.criterionValueChanged.emit({ criterion: this.criterion, value: event.value });
 	}
 
 	getValues(type: string): any[] {
@@ -95,13 +103,16 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit, OnDestro
 		return values;
 	}
 
-	ngOnDestroy(): void {
-		if (this.isPreview) {
-			this.form.removeControl(this.criterion.display_name || this.index.toString());
-			this.form.removeControl('display_name_' + this.index);
-		} else {
-			this.form.removeControl(this.criterion._id);
-			this.form.removeControl('display_name_' + this.criterion._id);
+	criterionNameChanged(event: any): void {
+		if (this.isFreeQuestion) {
+			if (event.control.value) {
+				this.form.get(this.criterionValue.key)?.setValidators(Validators.required);
+				this.form.get(this.criterionValue.key)?.updateValueAndValidity();
+			} else {
+				this.form.get(this.criterionValue.key)?.clearValidators();
+				this.form.get(this.criterionValue.key)?.updateValueAndValidity();
+			}
+			this.freeQuestionNameChanged.emit({ id: this.criterion?._id, value: event.control.value });
 		}
 	}
 }
