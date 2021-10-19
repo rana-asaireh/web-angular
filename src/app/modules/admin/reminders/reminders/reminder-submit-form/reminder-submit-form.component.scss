@@ -2,8 +2,12 @@
 @import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 
 @include media-breakpoint-up('md') {
-    .label-container {
-        height: 40px;
-        background-color: $light-blue-300;
-    }
+	.label-container {
+		height: 40px;
+		background-color: $light-blue-300;
+	}
+}
+
+.label-container {
+	background-color: $light-blue-300;
 }
