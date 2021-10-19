@@ -190,13 +190,18 @@ export class DynamicInputPainterComponent implements OnInit {
 	optionSelected($event: any, inputData: DynamicInput): void {
 		// get selected item data to get with comment value
 		const item = inputData.options.find((option: Option) => {
-			return option.option === $event.targetValue || $event.value;
+			return option.option === ($event.targetValue || $event.value);
 		});
 
-		if (item) {
+		if (item && inputData.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+			if (item.with_comment) {
+				this.addCommentControl();
+			}
+			this.isCommentBoxShown = item.with_comment;
+		} else if (item && inputData.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			// check if already selected option
 			const itemIndex = this.selectedWithCommentOptions.findIndex((option: string) => {
-				return option === $event.targetValue || $event.value;
+				return option === ($event.targetValue || $event.value);
 			});
 
 			if (itemIndex < 0 && item.with_comment) {
