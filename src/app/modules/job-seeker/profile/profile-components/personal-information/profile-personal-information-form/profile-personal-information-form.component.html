@@ -5,21 +5,21 @@
 			[form]="personalInformationForm"
 			[input]="nationality"
 			(dropDownSearch)="getNationalitiesList($event)"
-			*ngIf="!websiteSettingsService.isHiddenField('nationality')"
+			*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.NATIONALITY)"
 		></hyr-form-input>
 		<hyr-form-input
 			class="col-lg-4 mb-2"
 			[form]="personalInformationForm"
 			[input]="maritalStatus"
 			(dropDownSearch)="getMaritalStatusList($event)"
-			*ngIf="!websiteSettingsService.isHiddenField('maritalStatus')"
+			*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.MARITAL_STATUS)"
 		></hyr-form-input>
 		<hyr-form-input
 			class="col-lg-4 mb-2"
 			[form]="personalInformationForm"
 			[input]="gender"
 			(dropDownSearch)="getGenderList($event)"
-			*ngIf="!websiteSettingsService.isHiddenField('gender')"
+			*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.GENDER)"
 		></hyr-form-input>
 		<hyr-form-input
 			class="col-lg-4 mb-2"
@@ -33,7 +33,7 @@
 			class="col-lg-4 mb-2"
 			[form]="personalInformationForm"
 			[input]="dateOfBirth"
-			*ngIf="!websiteSettingsService.isHiddenField('birthday')"
+			*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.BIRTHDAY)"
 		></hyr-form-input>
 	</div>
 	<div class="row w-100 mt-3">

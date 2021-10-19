@@ -3,7 +3,7 @@ import { SalaryBenefitsService } from '../../../service/salary-benefits.service'
 import { FormArray, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -29,6 +29,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	@Input() benefitDetails!: BenefitItem;
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	selectedCountryId = '';
+	hiddenFields = HIDDEN_FIELDS;
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
 		label: 'settings.offer_settings.organization_structure',
