@@ -4,7 +4,6 @@ import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.mode
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES } from '@shared/constants';
-import { ChecklistActionService } from '../checklist-action.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 
@@ -22,10 +21,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
 
-	constructor(
-		private currentUserService: CurrentUserService,
-		private checklistActionService: ChecklistActionService,
-	) {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		if (this.category) {
@@ -90,15 +86,9 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 				return item.incharge.includes(USER_TYPES.AGENCY);
 			}
-			// check if candidate and do country restrictions
-			if (
-				this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
-				item.incharge.includes(IN_CHARGE.CANDIDATE)
-			) {
-				return this.checklistActionService.isCheckListItemVisibleForUser(
-					item,
-					this.currentUserService.getUserData()?.user,
-				);
+			// check if candidate
+			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+				return item.incharge.includes(IN_CHARGE.CANDIDATE);
 			}
 		}
 		return false;
