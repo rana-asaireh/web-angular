@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, REMINDERS_LIST, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { RemindersService } from '../reminders.service';
 import { ReminderActionModel } from '@shared/models/reminder-action.model';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
@@ -58,11 +58,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
-		options: [
-			{ _id: 'hour', option: 'settings.reminders.hour/s' },
-			{ _id: 'day', option: 'settings.reminders.day/s' },
-			{ _id: 'month', option: 'settings.reminders.month/s' },
-		],
+		options: REMINDERS_LIST,
 	};
 
 	limit: DynamicInput = {
@@ -209,6 +205,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 			});
 	}
 
+	// TODO:: to be implemented later
 	showEmailTemplate(): void {
 		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
 		modal.componentInstance.body = '';

@@ -496,3 +496,9 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	FREE_QUESTION: 'free_question',
 };
 export const DEBOUNCE_TIME = 1000;
+
+export const REMINDERS_LIST = [
+	{ _id: 'hour', option: 'settings.reminders.hour/s' },
+	{ _id: 'day', option: 'settings.reminders.day/s' },
+	{ _id: 'month', option: 'settings.reminders.month/s' },
+];
