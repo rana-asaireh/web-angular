@@ -96,6 +96,10 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	filterSubmit(formGroupValue: any, isOnLoad = false): void {
 		this.filterSchema = [
 			{
+				name: 'registration_form',
+				control: formGroupValue?.registration_form,
+			},
+			{
 				name: 'country',
 				control: formGroupValue?.location?.country,
 			},

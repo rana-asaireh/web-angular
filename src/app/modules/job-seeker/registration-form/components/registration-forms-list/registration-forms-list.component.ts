@@ -10,7 +10,7 @@ import { RegistrationFormItemModel } from '@shared/models/registration-form-item
 })
 export class RegistrationFormsListComponent implements OnInit {
 	@Input() title = 'registration.select_registration_form';
-	registrationFormList!: RegistrationFormItemModel;
+	registrationFormList!: RegistrationFormItemModel[];
 
 	constructor(private registrationFormService: RegistrationFormService, public router: Router) {}
 

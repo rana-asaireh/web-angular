@@ -899,6 +899,7 @@
 		}
 	},
 	"job_seeker": {
+        "registration_form": "نموذج التسجيل",
 		"work_experiences": "خبرة في العمل",
 		"company": "شركة",
 		"first_name": "الاسم الاول",

@@ -1,3 +1,4 @@
+import { RegistrationFormService } from '../../../job-seeker/registration-form/services/registration-form.service';
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -20,13 +21,14 @@ import { UniversitiesList } from '@shared/models/universities.model';
 })
 export class TalentAcquisitionFiltersServiceService {
 	defulatFiltersSubject = new Subject<any>();
-
+	hasMultipleRegestrationForms = false;
 	constructor(
 		private translate: TranslateService,
 		private departmentsService: DepartmentsService,
 		private listService: ListService,
 		private universitiesService: UniversitiesService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	getDefaultFilters(): Observable<any> {
@@ -44,6 +46,7 @@ export class TalentAcquisitionFiltersServiceService {
 			this.loadGendersList(),
 			this.loadMaritalStatusesList(),
 			this.websiteSettingsService.getWebsiteSettings(),
+			this.registrationFormService.getRegistrationFormList(),
 		]).subscribe(
 			([
 				countriesList,
@@ -59,8 +62,10 @@ export class TalentAcquisitionFiltersServiceService {
 				gendersList,
 				maritalStatusList,
 				websiteSettings,
+				registrationForms,
 			]) => {
-				const filterSections = [
+				this.hasMultipleRegestrationForms = (registrationForms as any[])?.length > 1 ? true : false;
+				const filterSections: FilterAccordionSection[] = [
 					{
 						type: 'custom',
 						key: 'location',
@@ -335,6 +340,15 @@ export class TalentAcquisitionFiltersServiceService {
 						],
 					},
 				];
+				if (this.hasMultipleRegestrationForms) {
+					filterSections.unshift({
+						type: 'accordion',
+						key: 'registration_form',
+						title: this.translate.instant('job_seeker.registration_form'),
+						children: this.getSectionChildren({ docs: registrationForms }),
+						hideSearchBar: true,
+					});
+				}
 				this.defulatFiltersSubject.next(filterSections);
 			},
 		);
@@ -342,7 +356,7 @@ export class TalentAcquisitionFiltersServiceService {
 	}
 
 	getFilterFacets(filters: Filters, webSiteSettings?: WebsiteSettings): FilterAccordionSection[] {
-		return [
+		const facets: FilterAccordionSection[] = [
 			{
 				type: 'custom',
 				key: 'location',
@@ -611,6 +625,16 @@ export class TalentAcquisitionFiltersServiceService {
 				],
 			},
 		];
+		if (this.hasMultipleRegestrationForms) {
+			facets.unshift({
+				type: 'accordion',
+				key: 'registration_form',
+				hideSearchBar: true,
+				title: this.translate.instant('job_seeker.registration_form'),
+				children: this.getSectionCheckboxesList(filters.registration_form, 'registration_form'),
+			});
+		}
+		return facets;
 	}
 
 	getCountriesList(query: string = ''): any {
@@ -725,7 +749,7 @@ export class TalentAcquisitionFiltersServiceService {
 		return list.docs.map((item: any) => {
 			return {
 				id: item._id || item.value,
-				name: item.job_seeker || item.job_post || item.value,
+				name: item.job_seeker || item.job_post || item.value || item.name,
 			};
 		});
 	}
@@ -750,6 +774,7 @@ export class TalentAcquisitionFiltersServiceService {
 							(item.value?.job_seeker ||
 								item[fieldKey]?.job_seeker ||
 								item[fieldKey]?.job_post ||
+								item.value ||
 								item._id) + ` <span class="text-primary">(${item.count})</span>`,
 					};
 				})) ||

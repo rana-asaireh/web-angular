@@ -955,6 +955,7 @@
 		}
 	},
 	"job_seeker": {
+        "registration_form": "Registration form",
 		"insert_languages": "Insert Languages",
 		"cvs": "Upload CV",
 		"education_levels": "Education Levels",
