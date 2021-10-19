@@ -128,9 +128,10 @@ const declarations = [
 	ChecklistModalComponent,
 	AddRankModalComponent,
 	ConfirmRankModalComponent,
+	InviteCandidateToJobModalComponent,
 ];
 @NgModule({
-	declarations: [declarations, InviteCandidateToJobModalComponent],
+	declarations: [declarations],
 	imports: [
 		CommonModule,
 		TalentAcquisitionRoutingModule,

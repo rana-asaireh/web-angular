@@ -47,6 +47,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
 	@ViewChild('applyToJobModal') applyToJobModal: any;
+	//  TODO:: should be same with apply modal
 	@ViewChild('inviteCandidateToJobModal') inviteCandidateToJobModal: any;
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
