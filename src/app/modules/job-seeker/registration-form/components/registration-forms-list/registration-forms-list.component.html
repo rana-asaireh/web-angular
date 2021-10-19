@@ -1,0 +1,12 @@
+<div class="d-flex flex-column">
+	<h4 class="text-center my-3">{{ title | translate }}</h4>
+	<div class="row justify-content-center no-gutters">
+		<div
+			*ngFor="let form of registrationFormList"
+			class="card-container d-flex justify-content-center align-items-center bg-white m-2 p-1 cursor-pointer"
+			(click)="registrationFormClicked(router.url, form._id)"
+		>
+			<h5 class="text-capitalize text-center p-2">{{ form.name }}</h5>
+		</div>
+	</div>
+</div>

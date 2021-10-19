@@ -389,6 +389,8 @@ export const apiPaths = {
 		},
 	},
 	jobSeeker: {
+		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-from`,
+		getActiveRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',

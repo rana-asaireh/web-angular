@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../auth.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-jobseeker-signup',
@@ -18,12 +19,24 @@ export class JobseekerSignupComponent implements OnInit {
 		private router: Router,
 		private toastService: ToastService,
 		private translationService: TranslateService,
+		private route: ActivatedRoute,
+		private localStorageService: LocalStorageService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getSelectedRegistrationForm();
+	}
+
+	getSelectedRegistrationForm(): void {
+		const formId = this.route.snapshot.queryParamMap.get('id');
+		if (formId) {
+			this.localStorageService.setLocalStorageItem('formId', formId);
+		}
+	}
 
 	submitSignup = (signupData: any) => {
 		this.isLoading = true;
+		signupData.registration_form = this.localStorageService.getLocalStorageItem('formId') || '';
 		this.authService.signupJobseeker(signupData).subscribe(
 			() => {
 				this.toastService.show(this.translationService.instant('signup.created_successfully'), {

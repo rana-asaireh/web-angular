@@ -1283,7 +1283,9 @@
 	"centre": {},
 	"employees": {},
 	"interview": {},
-	"registration": {},
+	"registration": {
+        "select_registration_form": "Select Registration Form"
+    },
 	"page": {},
 	"page_not_found": {
 		"head": "عفوا هذه الصفحة غير موجودة",

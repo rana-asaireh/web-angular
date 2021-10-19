@@ -1208,7 +1208,9 @@
 	"centre": {},
 	"employees": {},
 	"interview": {},
-	"registration": {},
+	"registration": {
+        "select_registration_form": "اختر نموذج التسجيل"
+    },
 	"page": {},
 	"page_not_found": {
 		"head": "عفوا هذه الصفحة غير موجودة",
