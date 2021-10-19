@@ -54,16 +54,17 @@
 						classes="btn-outline-primary btn-sm"
 						(clicked)="onSaveClicked()"
 						label="talent_acquisition.save"
+						[disabled]="isVisaDropdown && isCandidate"
 					></hyr-button>
 				</div>
 				<div
 					class="my-1 text-warning fs-12"
-					*ngIf="isVisaDropdown && needsVisa && !item.input_definition?.options?.length"
+					*ngIf="isVisaDropdown && needsVisa && !isCandidate && !item.input_definition?.options?.length"
 				>
 					{{ 'settings.visa_management.no_suitable_visas_for_application' | translate }}
 				</div>
 			</div>
-			<div class="my-1" *ngIf="isVisaDropdown && !needsVisa && isAdmin">
+			<div class="my-1" *ngIf="isVisaDropdown && !needsVisa">
 				{{ 'settings.visa_management.no_visa_needed_for_application' | translate }}
 			</div>
 		</form>
@@ -71,7 +72,9 @@
 	<!-- STATUS -->
 	<label
 		class="font-weight-bold text-warning mb-0 align-self-end"
-		*ngIf="((item.document && !isFileUploaded()) || !lastAction) && (!isVisaDropdown || needsVisa)"
+		*ngIf="
+			((item.document && !isFileUploaded()) || !lastAction) && (!isVisaDropdown || (needsVisa && !isCandidate))
+		"
 	>
 		{{ 'talent_acquisition.pending' | translate }}
 		<span class="fs-12 font-italic">

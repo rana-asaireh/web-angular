@@ -67,7 +67,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isVisaDropdown = false;
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
-	isAdmin = false;
+	isCandidate = false;
 	inputPainterData: any = undefined;
 
 	constructor(
@@ -85,7 +85,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.currentUserObject = this.currentUserService.getUserData().user;
-		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
+		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.prepareForm();
 		this.prepareVisaConditions();
 	}
@@ -99,8 +99,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// reload visa after answer change
 				this.getSelectedVisa(this.item.input_definition?.answer[0]);
 				this.formGroup?.get(this.item.input_definition?.label)?.reset();
-				// reload visa dropdown options
-				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+				if (!this.isCandidate) {
+					// reload visa dropdown options
+					this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+				}
 			}
 		}
 	}
@@ -111,7 +113,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.inputPainterData = this.item.input_definition;
 		}
 		this.needsVisa =
-			this.isAdmin &&
 			this.isVisaDropdown &&
 			// if jobseeker current country of residence is not same as job location
 			(this.application.jobseeker.current_country_of_residence?._id !==
@@ -124,7 +125,23 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			// if jobseeker nationality is not same as job location
 			this.application.jobseeker.nationality._id !== this.application.job_post.extra_details.job_country._id;
 		if (this.needsVisa) {
-			this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+			if (this.isCandidate) {
+				this.prepareInputPainterDataForVisaItem(true);
+			} else {
+				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+			}
+		}
+	}
+
+	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
+		this.inputPainterData = { ...this.item.input_definition };
+		// show as a dropdown list using dynamic-input-painter
+		this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+		// do not show any selected values on the dropdown
+		this.inputPainterData.answer = '';
+		this.ref.detectChanges();
+		if (disableForm) {
+			this.formGroup?.disable();
 		}
 	}
 
@@ -137,12 +154,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					with_comment: false,
 				};
 			});
-			this.inputPainterData = { ...this.item.input_definition };
-			// show as a dropdown list using dynamic-input-painter
-			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
-			// do not show any selected values on the dropdown
-			this.inputPainterData.answer = '';
-			this.ref.detectChanges();
+			this.prepareInputPainterDataForVisaItem(false);
 		});
 	}
 
