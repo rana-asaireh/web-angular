@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -14,7 +14,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 	templateUrl: './dynamic-input-painter.component.html',
 	styleUrls: ['./dynamic-input-painter.component.scss'],
 })
-export class DynamicInputPainterComponent implements OnInit, OnChanges {
+export class DynamicInputPainterComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
@@ -64,20 +64,6 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 			}
 
 			this.generateInputSchema();
-		}
-	}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.inputData?.currentValue && this.inputData?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN) {
-			this.inputSchema.options = this.inputData?.options.map(
-				(option1: { _id: string; option: string }, index) => {
-					return {
-						id: index,
-						key: option1._id,
-						value: option1.option,
-					};
-				},
-			);
 		}
 	}
 
@@ -158,7 +144,6 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
-			case this.inputBuilderTypes.VISA_DROPDOWN:
 			case this.inputBuilderTypes.DROPDOWN_LIST:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
