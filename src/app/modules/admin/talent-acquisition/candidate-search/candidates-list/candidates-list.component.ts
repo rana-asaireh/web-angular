@@ -53,6 +53,14 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 			});
 			this.submitSearch(this.searchBarForm.value);
 		}
+
+		const sidebar = new (window as any).StickySidebar('.sidebar', {
+			containerSelector: false,
+			innerWrapperSelector: '.sidebar__inner',
+			topSpacing: 20,
+			bottomSpacing: 20,
+		});
+		console.log('sidebar', sidebar);
 	}
 
 	ngOnInit(): void {
