@@ -1,6 +1,6 @@
 <div class="card light-shadow" *ngIf="sectionExisted && fields">
 	<div class="card-body d-flex flex-column p-3">
-		<div class="row">
+		<div class="row border-bottom">
 			<div class="col-lg-4 d-flex justify-content-center justify-content-md-start">
 				<img *ngIf="profileImage" [src]="profileImage" class="profile-image rounded" alt="profile image" />
 				<div
@@ -36,13 +36,22 @@
 					</hyr-button>
 				</div>
 			</div>
-			<div *ngIf="fields.total_rating" class="mx-3 w-100 w-md-auto text-center text-md-left">
-				<hyr-rating [rate]="fields.total_rating"></hyr-rating>
+			<div *ngIf="fields?.total_rating" class="mx-4 w-100 w-md-auto text-center text-md-left">
+				<hyr-rating [rate]="fields?.total_rating"></hyr-rating>
 			</div>
 		</div>
 		<div class="row pt-2 pb-3 px-2 px-lg-0">
-			<div class="col-8">
-				<div class="d-flex flex-column fs-14">
+			<div class="col-12">
+				<div class="d-flex flex-column fs-14 align-items-center align-items-md-start">
+					<span class="fs-16 text-headings">{{ 'job_seeker.contact_information' | translate }}</span>
+					<span
+						class="text-body"
+						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
+						>{{ fields?.current_city_of_residence?.job_seeker }},
+						{{ fields?.current_country_of_residence?.job_seeker }}</span
+					>
+					<span class="text-body" *ngIf="schema.email">{{ fields.email }}</span>
+					<span class="text-body" *ngIf="schema.mobile_number">{{ fields?.mobile_number }}</span>
 					<div class="d-flex social-links mt-2">
 						<div *ngFor="let social of socialLinks()">
 							<a
