@@ -336,7 +336,6 @@ export const STAGE_FIXED_NAMES = {
 	INTERVIEW: 'Interview',
 	UNSUCCESSFUL: 'Unsuccessful',
 	JUNK: 'Junk',
-	SUCCESSFUL: 'Successful',
 };
 
 export const DAYS_OF_WEEK = [
@@ -409,6 +408,7 @@ export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 export const STAGE_ORDER = {
 	UNSUCCESSFUL: 1000,
 	JUNK: 2000,
+	SUCCESSFUL: 999,
 };
 
 export const MEETING_LINK_TYPES = {
