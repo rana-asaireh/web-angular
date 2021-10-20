@@ -18,10 +18,7 @@ import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-sch
 export class SharedJobsListComponent implements OnInit {
 	filterSections: FilterAccordionSection[] = [];
 	sharedJobsList!: AgencySharedJobsGetModel;
-	pagination: Pagination = {
-		...getPaginationInitials(),
-		pageSize: 10,
-	};
+	pagination: Pagination = getPaginationInitials();
 	noResultsFound = false;
 	params: { name: string; value: string }[] = [];
 	filters: any;

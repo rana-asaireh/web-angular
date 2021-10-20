@@ -28,10 +28,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
 	applicationList!: Applicants;
 	filterSections: FilterAccordionSection[] = [];
-	pagination: Pagination = {
-		...getPaginationInitials(),
-		pageSize: 10,
-	};
+	pagination: Pagination = getPaginationInitials();
 	filterParams: { name: string; value: string }[] = [];
 	params = {};
 	formGroup: FormGroup = new FormGroup({});

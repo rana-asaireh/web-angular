@@ -28,10 +28,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	jobPostsList: any = {};
 	filterSections: any[] = [];
-	pagination: Pagination = {
-		...getPaginationInitials(),
-		pageSize: 10,
-	};
+	pagination: Pagination = getPaginationInitials();
 	postCount = 0;
 	statuses: any[] = [];
 	reloadSubscription: any;

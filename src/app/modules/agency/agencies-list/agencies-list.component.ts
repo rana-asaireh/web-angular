@@ -28,10 +28,7 @@ export class AgenciesListComponent implements OnInit {
 	agenciesList!: AgencyModel;
 	filterSections: FilterAccordionSection[] = [];
 	addAgencyModalReference: NgbModalRef | null = null;
-	pagination: Pagination = {
-		...getPaginationInitials(),
-		pageSize: 10,
-	};
+	pagination: Pagination = getPaginationInitials();
 	formGroup: FormGroup = new FormGroup({});
 	filtersFormGroup: FormGroup = new FormGroup({});
 	searchLoading = false;

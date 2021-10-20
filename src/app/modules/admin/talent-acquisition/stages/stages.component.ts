@@ -33,10 +33,7 @@ export class StagesComponent implements OnInit {
 	jobDetails!: JobPost;
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
-	pagination: Pagination = {
-		...getPaginationInitials(),
-		pageSize: 10,
-	};
+	pagination: Pagination = getPaginationInitials();
 	activeStage: Stage = {
 		_id: '',
 		name: APPLICATION_STAGES.APPLICATION,

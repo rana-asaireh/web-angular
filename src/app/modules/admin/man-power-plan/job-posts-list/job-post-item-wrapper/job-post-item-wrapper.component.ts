@@ -33,10 +33,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	private reloadSubscription: Subscription | undefined;
 	jobPostList: any = {};
-	pagination: Pagination = {
-		...getPaginationInitials(),
-		pageSize: 10,
-	};
+	pagination: Pagination = getPaginationInitials();
 	form: FormGroup = new FormGroup({});
 	filtersForm: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});

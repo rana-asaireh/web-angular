@@ -17,10 +17,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./candidate-search.component.scss'],
 })
 export class CandidateSearchComponent implements OnInit {
-	pagination: Pagination = {
-		...getPaginationInitials(),
-		pageSize: 10,
-	};
+	pagination: Pagination = getPaginationInitials();
 	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN };
 	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;

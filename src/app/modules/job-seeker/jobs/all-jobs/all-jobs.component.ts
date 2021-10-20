@@ -28,10 +28,7 @@ export class AllJobsComponent implements OnInit {
 		limit: 0,
 	};
 	searchTerm = '';
-	pagination: Pagination = {
-		...getPaginationInitials(),
-		pageSize: 10,
-	};
+	pagination: Pagination = getPaginationInitials();
 	filterSections: FilterAccordionSection[] = [];
 	filters = {};
 	formGroup: FormGroup = new FormGroup({});
