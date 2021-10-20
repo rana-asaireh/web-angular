@@ -34,6 +34,10 @@
 		</hyr-talent-acquisition-filters>
 	</div>
 
+	<div *ngIf="!applicantsList" class="col-lg-9">
+		<hyr-spinner></hyr-spinner>
+	</div>
+
 	<div class="col-lg-9" *ngIf="applicantsList">
 		<div class="mb-3">
 			<hyr-applicants-top-bar
