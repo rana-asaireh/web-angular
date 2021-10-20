@@ -45,6 +45,6 @@ export class LocationsService {
 	}
 
 	getLocationById(id: string): Observable<LocationGetModel> {
-		return this.http.get<LocationGetModel>(apiPaths.admin.dropdownValues.locations.getItem.replace('{id}', id));
+		return this.http.get<LocationGetModel>(apiPaths.admin.dropdownValues.locations.get.replace('{id}', id));
 	}
 }
