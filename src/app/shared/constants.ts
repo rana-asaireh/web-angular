@@ -336,6 +336,7 @@ export const STAGE_FIXED_NAMES = {
 	INTERVIEW: 'Interview',
 	UNSUCCESSFUL: 'Unsuccessful',
 	JUNK: 'Junk',
+	SUCCESSFUL: 'Successful',
 };
 
 export const DAYS_OF_WEEK = [

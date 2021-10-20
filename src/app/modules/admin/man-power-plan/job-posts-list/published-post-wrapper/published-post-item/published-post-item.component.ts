@@ -1,3 +1,4 @@
+import { Stage } from '@shared/models/stages.model';
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -9,7 +10,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, LANGUAGE, STAGE_FIXED_NAMES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -220,5 +221,12 @@ export class PublishedPostItemComponent implements OnInit {
 			arr.push(agency.agency.name);
 		});
 		return arr.join(', ');
+	}
+
+	get closedVacancies(): number {
+		return (
+			this.jobPost?.stages_clone?.find((stage: Stage) => stage.name === STAGE_FIXED_NAMES.SUCCESSFUL)
+				?.applications_count || 0
+		);
 	}
 }
