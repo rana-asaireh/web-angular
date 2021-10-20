@@ -204,7 +204,7 @@ export class StagesComponent implements OnInit {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
-			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			scrollTo();
 		});
 	}

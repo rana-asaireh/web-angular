@@ -194,7 +194,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
 				this.filters = response.filters;
 				this.jobPostList = response.responseData;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				this.fillFilterSections(isOnLoad);
 				scrollTo();
 			});

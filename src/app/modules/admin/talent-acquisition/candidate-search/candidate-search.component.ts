@@ -54,7 +54,7 @@ export class CandidateSearchComponent implements OnInit {
 				});
 				this.candidates = response.responseData;
 				this.filters = response.filters;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				scrollTo();
 			}),
 		);

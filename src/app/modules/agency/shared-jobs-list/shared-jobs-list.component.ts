@@ -128,7 +128,7 @@ export class SharedJobsListComponent implements OnInit {
 			this.setPagination({
 				page: this.pagination?.page,
 				collectionSize: data?.hits?.total?.value,
-				pageSize: data?.hits?.hits?.length,
+				pageSize: this.pagination.pageSize,
 			});
 			this.fillFilterSections(filters, isOnLoad);
 			this.noResultsFound = !data?.hits?.hits?.length;

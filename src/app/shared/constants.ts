@@ -160,7 +160,7 @@ export const ADMIN_ROLES = {
 export function getPaginationInitials(): Pagination {
 	return {
 		page: 1,
-		pageSize: 4,
+		pageSize: 10,
 		collectionSize: 1,
 		maxSize: 100,
 	};

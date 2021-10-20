@@ -37,7 +37,7 @@
 				</div>
 			</div>
 			<div *ngIf="fields?.total_rating" class="mx-4 w-100 w-md-auto text-center text-md-left">
-				<hyr-rating [rate]="fields?.total_rating"></hyr-rating>
+				<hyr-rating [rate]="fields?.total_rating || 0"></hyr-rating>
 			</div>
 		</div>
 		<div class="row pt-2 pb-3 px-2 px-lg-0">

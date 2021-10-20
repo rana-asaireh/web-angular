@@ -69,7 +69,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				this.filters = response.filters;
 				this.postCount = data?.hits?.total?.value;
 				this.fillFilterSections(isOnLoad);
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				scrollTo();
 			});
 	}
