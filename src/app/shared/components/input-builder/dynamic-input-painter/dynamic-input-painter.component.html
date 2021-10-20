@@ -15,7 +15,7 @@
 	(dropDownCleared)="countryCleared()"
 ></hyr-dropdown-values-renderer>
 <hyr-dropdown-values-renderer
-	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES.key"
+	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES"
 	[inputSchema]="inputSchema"
 	[form]="formGroup"
 	[dropdownKey]="inputData.dropdown_values_key || null"
