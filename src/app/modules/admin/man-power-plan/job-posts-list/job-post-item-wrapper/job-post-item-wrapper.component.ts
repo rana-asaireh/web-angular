@@ -98,8 +98,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (this.type === 'job_requisitions') {
 			this.checkPermissions();
 		}
-		this.filterFormSubmitted({}, true);
-		this.initUserOrgStructuresDropdown();
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterFormSubmitted({}, true);
+			this.initUserOrgStructuresDropdown();
+		});
 		if (this.events !== undefined) {
 			this.reloadSubscription = this.events.subscribe(() => this.loadPosts());
 		}
