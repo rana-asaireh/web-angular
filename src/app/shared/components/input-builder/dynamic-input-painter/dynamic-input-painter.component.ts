@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormGroup } from '@angular/forms';
@@ -14,7 +14,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 	templateUrl: './dynamic-input-painter.component.html',
 	styleUrls: ['./dynamic-input-painter.component.scss'],
 })
-export class DynamicInputPainterComponent implements OnInit, OnChanges {
+export class DynamicInputPainterComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
@@ -31,11 +31,16 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 		validation: undefined,
 		value: undefined,
 	};
+	countrySchema: InputBase<any> | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	comment!: InputBase<string>;
 	DROPDOWN_VALUES_SECTION_TYPES = DROPDOWN_VALUES_SECTION_TYPES;
 	isCommentBoxShown = false;
 	selectedWithCommentOptions: string[] = [];
+	DROPDOWN_VALUES = DROPDOWN_VALUES;
+	// this is used for loading cities and universities when a country is selected
+	selectedCountry = '';
+	isCityOrUniversity = false;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
@@ -54,7 +59,6 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 					classes: 'mt-2',
 				},
 			});
-
 			if (
 				this.inputData.comment &&
 				this.inputData.options.find((option: Option) => option.with_comment)?.with_comment
@@ -62,22 +66,10 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				this.addCommentControl();
 				this.isCommentBoxShown = true;
 			}
-
+			this.isCityOrUniversity =
+				this.inputData.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+				this.inputData.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES;
 			this.generateInputSchema();
-		}
-	}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.inputData?.currentValue && this.inputData?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN) {
-			this.inputSchema.options = this.inputData?.options.map(
-				(option1: { _id: string; option: string }, index) => {
-					return {
-						id: index,
-						key: option1._id,
-						value: option1.option,
-					};
-				},
-			);
 		}
 	}
 
@@ -144,10 +136,30 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				this.addSchemaControl('array');
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
+				let answer = this.inputData.answer ? this.inputData.answer[0] : '';
+				if (this.isCityOrUniversity) {
+					if (answer) {
+						const answerArr = answer.split(',');
+						this.selectedCountry = answerArr[0];
+						answer = answerArr[1];
+					}
+					this.countrySchema = new Dropdown({
+						key: 'countryForCityOrUniversity',
+						label: 'talent_acquisition.country',
+						value: this.selectedCountry,
+						config: {
+							isReadOnly: this.disabled,
+							isSearchable: true,
+						},
+						validation: {
+							required: this.inputData?.validations?.exists,
+						},
+					});
+				}
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
-					value: this.inputData.answer ? this.inputData.answer[0] : '',
+					value: answer,
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
@@ -163,28 +175,6 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 					key: this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
-					config: {
-						isReadOnly: this.disabled,
-						isSearchable: true,
-					},
-					validation: {
-						required: this.inputData?.validations?.exists,
-					},
-					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
-						return {
-							id: index,
-							key: option1._id,
-							value: option1.option,
-						};
-					}),
-				});
-				this.addSchemaControl();
-				break;
-			case this.inputBuilderTypes.VISA_DROPDOWN:
-				this.inputSchema = new Dropdown({
-					key: this.inputData.label,
-					label: this.inputData.label,
-					value: '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
@@ -261,5 +251,13 @@ export class DynamicInputPainterComponent implements OnInit, OnChanges {
 				this.inputsGenerator.generateFormControl(this.comment),
 			);
 		}
+	}
+
+	countryChanged(event: any): void {
+		this.selectedCountry = event.id;
+	}
+
+	countryCleared(): void {
+		this.selectedCountry = '';
 	}
 }

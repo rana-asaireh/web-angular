@@ -24,6 +24,7 @@
 		<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [hideFilter]="true" [form]="form"></hyr-search-bar>
 	</div>
 	<div class="p-3 border-top">
+		<hyr-spinner *ngIf="!dictionaryItemsList"></hyr-spinner>
 		<table class="table" *ngIf="dictionaryItemsList">
 			<tr>
 				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
@@ -66,7 +67,7 @@
 				</tr>
 			</tbody>
 		</table>
-		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
 			(valueChange)="changePage($event)"

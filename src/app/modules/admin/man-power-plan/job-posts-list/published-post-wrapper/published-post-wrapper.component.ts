@@ -12,10 +12,12 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
-import { ProcessFiltersService } from '../../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { scrollTo } from '@shared/utilities/scroll-to';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -45,14 +47,17 @@ export class PublishedPostWrapperComponent implements OnInit {
 		private filterService: FiltersSchemaService,
 		private changeRef: ChangeDetectorRef,
 		private processFilterService: ProcessFiltersService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.filterFormSubmitted({}, true);
-		if (this.events) {
-			this.filterSections = this.getFiltersSchema();
-			this.reloadSubscription = this.events?.subscribe(() => this.filterFormSubmitted({}));
-		}
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterFormSubmitted({}, true);
+			if (this.events) {
+				this.filterSections = this.getFiltersSchema();
+				this.reloadSubscription = this.events?.subscribe(() => this.filterFormSubmitted({}));
+			}
+		});
 	}
 
 	loadPublishedPosts(params = [], isOnLoad = false): void {
@@ -64,7 +69,8 @@ export class PublishedPostWrapperComponent implements OnInit {
 				this.filters = response.filters;
 				this.postCount = data?.hits?.total?.value;
 				this.fillFilterSections(isOnLoad);
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				scrollTo();
 			});
 	}
 

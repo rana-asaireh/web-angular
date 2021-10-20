@@ -59,6 +59,7 @@
 			</div>
 			<hyr-no-results-found
 				[noResultsFound]="!applicationList || !applicationList.docs.length"
+				wraperClasses="min-vh-100"
 			></hyr-no-results-found>
 			<hyr-pagination
 				*ngIf="applicationList && applicationList.totalPages > 1"

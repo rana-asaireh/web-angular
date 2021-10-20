@@ -1,4 +1,4 @@
-import { ADMIN_ROLES } from './../../../../shared/constants';
+import { ADMIN_ROLES } from '@shared/constants';
 import { JobTemplateResponse } from '@shared/models/job-template.model';
 import { Router } from '@angular/router';
 import { JobTemplateService } from './../services/job-template.service';

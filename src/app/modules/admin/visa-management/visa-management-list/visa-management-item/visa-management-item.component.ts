@@ -21,7 +21,7 @@ export class VisaManagementItemComponent implements OnInit {
 
 	constructor(
 		private modalService: NgbModal,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private toastService: ToastService,
 		private visaManagementService: VisaManagementService,
 	) {}

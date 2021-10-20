@@ -17,11 +17,7 @@ export class ApplicationStagesComponent implements OnInit {
 
 	getActiveStageIndex(): number {
 		return this.stages.findIndex((stage: any) => {
-			return this.application.current_stage.stage.name === stage.name;
+			return this.application.current_stage.stage._id === stage._id;
 		});
-	}
-
-	stepSelected(step: number): void {
-		console.log(step);
 	}
 }
