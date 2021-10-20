@@ -18,7 +18,10 @@ import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-sch
 export class SharedJobsListComponent implements OnInit {
 	filterSections: FilterAccordionSection[] = [];
 	sharedJobsList!: AgencySharedJobsGetModel;
-	pagination: Pagination = getPaginationInitials();
+	pagination: Pagination = {
+		...getPaginationInitials(),
+		pageSize: 10,
+	};
 	noResultsFound = false;
 	params: { name: string; value: string }[] = [];
 	filters: any;
@@ -122,7 +125,7 @@ export class SharedJobsListComponent implements OnInit {
 			this.setPagination({
 				page: this.pagination?.page,
 				collectionSize: data?.hits?.total?.value,
-				pageSize: data?.hits?.hits?.length,
+				pageSize: this.pagination.pageSize,
 			});
 			this.fillFilterSections(filters, isOnLoad);
 			this.noResultsFound = !data?.hits?.hits?.length;

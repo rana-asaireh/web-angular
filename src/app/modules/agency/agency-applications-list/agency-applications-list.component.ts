@@ -28,7 +28,10 @@ export class AgencyApplicationsListComponent implements OnInit {
 	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
 	applicationList!: Applicants;
 	filterSections: FilterAccordionSection[] = [];
-	pagination: Pagination = getPaginationInitials();
+	pagination: Pagination = {
+		...getPaginationInitials(),
+		pageSize: 10,
+	};
 	filterParams: { name: string; value: string }[] = [];
 	params = {};
 	formGroup: FormGroup = new FormGroup({});
@@ -94,7 +97,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 				this.setPagination({
 					page,
 					collectionSize: data?.hits?.total?.value,
-					pageSize: data?.hits?.hits?.length,
+					pageSize: this.pagination.pageSize,
 				});
 			});
 	}

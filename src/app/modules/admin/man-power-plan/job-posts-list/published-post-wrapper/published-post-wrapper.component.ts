@@ -28,7 +28,10 @@ export class PublishedPostWrapperComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	jobPostsList: any = {};
 	filterSections: any[] = [];
-	pagination: Pagination = getPaginationInitials();
+	pagination: Pagination = {
+		...getPaginationInitials(),
+		pageSize: 10,
+	};
 	postCount = 0;
 	statuses: any[] = [];
 	reloadSubscription: any;
@@ -64,7 +67,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				this.filters = response.filters;
 				this.postCount = data?.hits?.total?.value;
 				this.fillFilterSections(isOnLoad);
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			});
 	}
 

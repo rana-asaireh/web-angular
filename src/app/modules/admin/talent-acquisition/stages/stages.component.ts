@@ -33,7 +33,10 @@ export class StagesComponent implements OnInit {
 	jobDetails!: JobPost;
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
-	pagination: Pagination = getPaginationInitials();
+	pagination: Pagination = {
+		...getPaginationInitials(),
+		pageSize: 10,
+	};
 	activeStage: Stage = {
 		_id: '',
 		name: APPLICATION_STAGES.APPLICATION,
@@ -203,7 +206,7 @@ export class StagesComponent implements OnInit {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
-			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 		});
 	}
 

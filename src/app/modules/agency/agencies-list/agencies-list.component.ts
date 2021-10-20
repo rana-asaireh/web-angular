@@ -28,7 +28,10 @@ export class AgenciesListComponent implements OnInit {
 	agenciesList!: AgencyModel;
 	filterSections: FilterAccordionSection[] = [];
 	addAgencyModalReference: NgbModalRef | null = null;
-	pagination: Pagination = getPaginationInitials();
+	pagination: Pagination = {
+		...getPaginationInitials(),
+		pageSize: 10,
+	};
 	formGroup: FormGroup = new FormGroup({});
 	filtersFormGroup: FormGroup = new FormGroup({});
 	searchLoading = false;
@@ -146,7 +149,7 @@ export class AgenciesListComponent implements OnInit {
 			this.filters = response.filters;
 			this.fillFilterSections(isOnLoad);
 
-			this.setPagination(page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
 		});
 	}
 

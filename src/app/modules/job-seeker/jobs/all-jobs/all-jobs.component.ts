@@ -28,7 +28,10 @@ export class AllJobsComponent implements OnInit {
 		limit: 0,
 	};
 	searchTerm = '';
-	pagination: Pagination = getPaginationInitials();
+	pagination: Pagination = {
+		...getPaginationInitials(),
+		pageSize: 10,
+	};
 	filterSections: FilterAccordionSection[] = [];
 	filters = {};
 	formGroup: FormGroup = new FormGroup({});
@@ -137,7 +140,7 @@ export class AllJobsComponent implements OnInit {
 			}
 
 			this.jobPosts = response.responseData;
-			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			this.fillFilterSections(isOnLoad);
 		});
 	}

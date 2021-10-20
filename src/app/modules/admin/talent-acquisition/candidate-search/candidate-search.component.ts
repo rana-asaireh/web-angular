@@ -17,7 +17,10 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./candidate-search.component.scss'],
 })
 export class CandidateSearchComponent implements OnInit {
-	pagination: Pagination = getPaginationInitials();
+	pagination: Pagination = {
+		...getPaginationInitials(),
+		pageSize: 10,
+	};
 	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN };
 	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;
@@ -53,7 +56,7 @@ export class CandidateSearchComponent implements OnInit {
 				});
 				this.candidates = response.responseData;
 				this.filters = response.filters;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			}),
 		);
 	}
