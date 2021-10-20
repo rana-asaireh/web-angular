@@ -53,8 +53,10 @@ export class AgenciesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.filterSections = this.getFiltersSchema();
-		this.filterChanged(null, true);
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterSections = this.getFiltersSchema();
+			this.filterChanged(null, true);
+		});
 		this.initRoles();
 		this.getWebsiteSettings();
 	}
