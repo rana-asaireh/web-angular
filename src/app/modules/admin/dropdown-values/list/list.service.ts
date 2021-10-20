@@ -19,9 +19,12 @@ export class ListService {
 	) {}
 
 	getList(apiPathsObject: ApiPaths, options: FilterOptions, type: string, hasTranslations = true): Observable<List> {
+		const path = options.selectedCountry
+			? apiPathsObject.list.replace('{type}', type).replace('{country_id}', options.selectedCountry)
+			: apiPathsObject.list.replace('{type}', type);
 		return this.http
 			.get<List>(
-				`${apiPathsObject.list.replace('{type}', type)}&page=${options?.page || '1'}
+				`${path}&page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
 			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
