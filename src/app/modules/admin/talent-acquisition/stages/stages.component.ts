@@ -15,10 +15,11 @@ import { APPLICATION_STAGES } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Filters } from '@shared/models/filterAccordionSection.model';
-import { ProcessFiltersService } from '../candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-stages',
@@ -204,6 +205,7 @@ export class StagesComponent implements OnInit {
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			scrollTo();
 		});
 	}
 

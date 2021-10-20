@@ -3,17 +3,31 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { LocationModel, LocationList, LocationGetModel } from '@shared/models/locations.model';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { map } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class LocationsService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private processFilterService: ProcessFiltersService) {}
 
 	getLocationsList(options: any): Observable<LocationList> {
-		return this.http.get<LocationList>(`${apiPaths.admin.dropdownValues.locations.list}?page=${options?.page || '1'}
+		return this.http
+			.get<LocationList>(
+				`${apiPaths.admin.dropdownValues.locations.list}?page=${options?.page || '1'}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`);
+			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
+			)
+			.pipe(
+				map((data: any) => {
+					const response = this.processFilterService.parseResponse({
+						data,
+						page: options?.page || 1,
+					});
+					return response.responseData;
+				}),
+			);
 	}
 
 	createLocation(location: LocationModel): Observable<any> {
