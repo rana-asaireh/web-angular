@@ -1757,16 +1757,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 			} else {
 				// i have to use splice to maintain options array reference
-				this.extraDetailsFields[fieldIndex].options?.splice(
+				this.extraDetailsFields?.[fieldIndex]?.options?.splice(
 					0,
 					this.extraDetailsFields[fieldIndex].options?.length || 0,
-					...response.docs.map((fieldObject: any, index: number) => {
+					...(response?.docs?.map((fieldObject: any, index: number) => {
 						return {
 							id: index,
 							key: fieldObject._id,
 							value: fieldObject.job_post || fieldObject.name,
 						};
-					}),
+					}) || []),
 				);
 			}
 

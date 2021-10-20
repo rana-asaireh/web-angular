@@ -12,6 +12,7 @@ export class SharedApplicationItemStatusComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() sharedItem: any;
 	hiringManagerName = '';
+	document = document;
 
 	constructor(public translateService: TranslateService) {}
 

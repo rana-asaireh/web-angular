@@ -13,6 +13,7 @@ export interface FilterOptions {
 	limit?: number;
 	max_order?: string;
 	exact_match?: boolean;
+	selectedCountry?: string;
 }
 
 export interface Item {
