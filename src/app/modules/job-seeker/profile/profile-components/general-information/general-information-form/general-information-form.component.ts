@@ -226,7 +226,9 @@ export class GeneralInformationFormComponent implements OnInit {
 
 	countryChanged(event: any): void {
 		this.generalInformationForm.get('current_city_of_residence')?.patchValue('');
-		this.getCititesList(event.id, null, false);
+		if (event.id) {
+			this.getCititesList(event.id, null, false);
+		}
 	}
 
 	fillFormValues(): void {
