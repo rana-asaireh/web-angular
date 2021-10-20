@@ -38,6 +38,7 @@ import { Applicant } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -68,7 +69,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
 	isCandidate = false;
-	inputPainterData: any = undefined;
+	inputPainterData: DynamicInput | undefined;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -138,7 +139,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// show as a dropdown list using dynamic-input-painter
 		this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 		// do not show any selected values on the dropdown
-		this.inputPainterData.answer = '';
+		this.inputPainterData.answer = undefined;
 		this.ref.detectChanges();
 		if (disableForm) {
 			this.formGroup?.disable();
