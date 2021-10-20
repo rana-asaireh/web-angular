@@ -2075,5 +2075,8 @@
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
 		"Afghanistan": "افغانستان"
+	},
+	"internal_database": {
+		"internal_database": "قاعدة البيانات الداخلية"
 	}
 }

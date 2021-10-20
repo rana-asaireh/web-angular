@@ -2189,5 +2189,8 @@
 		"landing_page_updated_successfully": "Landing page updated successfully",
 		"update_landing_page_theme": "Update Landing Page Theme"
 	},
-	"data_translations": {}
+	"data_translations": {},
+	"internal_database": {
+		"internal_database": "Internal Database"
+	}
 }

@@ -110,6 +110,13 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/visa-management/visa-management.module').then(m => m.VisaManagementModule),
 			},
+			{
+				path: 'internal-database',
+				loadChildren: () =>
+					import('./modules/admin/internal-database/internal-database.module').then(
+						m => m.InternalDatabaseModule,
+					),
+			},
 		],
 	},
 	{

@@ -111,9 +111,20 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
 			},
 			{
+				section: 'internal-database',
+				title: 'internal_database.internal_database',
+				id: '9',
+				icon: '<span class="material-icons">group</span>',
+				children: [],
+				link: '/admin/internal-database/list',
+				userType: USER_TYPES.ADMIN,
+				// TODO : use permissions
+				hasPermission: true,
+			},
+			{
 				section: 'settings',
 				title: 'others.settings',
-				id: '9',
+				id: '10',
 				icon: '<span class="material-icons">settings</span>',
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
@@ -429,7 +440,7 @@ export class LeftNavService {
 			{
 				section: 'home-page-edit',
 				title: 'technical_settings.default_values',
-				id: '10',
+				id: '11',
 				icon: '<span class="material-icons">add_task</span>',
 				children: [],
 				link: '/system-admin',
@@ -439,7 +450,7 @@ export class LeftNavService {
 			{
 				section: 'home-page-edit',
 				title: 'landing.edit_landing_page',
-				id: '11',
+				id: '12',
 				icon: '<span class="material-icons">auto_fix_high</span>',
 				children: [],
 				link: '/system-admin/landing',
