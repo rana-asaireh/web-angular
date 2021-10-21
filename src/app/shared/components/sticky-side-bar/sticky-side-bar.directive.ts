@@ -2,7 +2,7 @@ import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
 import { StickyBareOptions } from '@shared/models/sticky-bare-options.model';
 
 @Directive({
-	selector: '[hyrStickySideBare]',
+	selector: '[hyrStickySideBar]',
 })
 export class StickySideBareDirective {
 	private hasView = false;
@@ -10,9 +10,10 @@ export class StickySideBareDirective {
 
 	constructor(private templateRef: TemplateRef<any>, private viewContainer: ViewContainerRef) {}
 
-	@Input() set hyrStickySideBare(stickyOptions: StickyBareOptions) {
+	@Input() set hyrStickySideBar(stickyOptions: StickyBareOptions) {
 		if (!this.hasView) {
 			const sideBarWrapper = document.createElement('div');
+			sideBarWrapper.classList.add('sidebar');
 			const sideBarInnerWrapper = document.createElement('div');
 			sideBarInnerWrapper.classList.add('sidebar__inner');
 			sideBarWrapper.appendChild(sideBarInnerWrapper);
@@ -25,7 +26,7 @@ export class StickySideBareDirective {
 			this.sideBare = new (window as any).StickySidebar(sideBarWrapper, {
 				containerSelector: stickyOptions?.containerSelector || false,
 				innerWrapperSelector: stickyOptions?.innerWrapperSelector || false,
-				topSpacing: stickyOptions?.topSpacing || 0,
+				topSpacing: stickyOptions?.topSpacing || 100,
 				bottomSpacing: stickyOptions?.bottomSpacing || 0,
 				minWidth: stickyOptions?.minWidth || 1025,
 			});
