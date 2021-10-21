@@ -1,0 +1,33 @@
+import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
+import { StickyBareOptions } from '@shared/models/sticky-bare-options.model';
+
+@Directive({
+	selector: '[hyrStickySideBare]',
+})
+export class StickySideBareDirective {
+	private hasView = false;
+
+	constructor(private templateRef: TemplateRef<any>, private viewContainer: ViewContainerRef) {}
+
+	@Input() set hyrStickySideBare(stickyOptions: StickyBareOptions) {
+		if (!this.hasView) {
+			const sideBarWrapper = document.createElement('div');
+			const sideBarInnerWrapper = document.createElement('div');
+			sideBarInnerWrapper.classList.add('sidebar__inner');
+			sideBarWrapper.appendChild(sideBarInnerWrapper);
+			const embeddedViewRef = this.viewContainer.createEmbeddedView(this.templateRef);
+			embeddedViewRef.rootNodes.forEach(element => {
+				sideBarInnerWrapper.append(element);
+			});
+			this.hasView = true;
+			this.viewContainer.element.nativeElement.parentElement.appendChild(sideBarWrapper);
+			(window as any).StickySidebar(sideBarWrapper, {
+				containerSelector: stickyOptions?.containerSelector || false,
+				innerWrapperSelector: stickyOptions?.innerWrapperSelector || false,
+				topSpacing: stickyOptions?.topSpacing || 0,
+				bottomSpacing: stickyOptions?.bottomSpacing || 0,
+				minWidth: stickyOptions?.minWidth || 1025,
+			});
+		}
+	}
+}

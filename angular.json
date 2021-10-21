@@ -37,6 +37,7 @@
 						],
 						"scripts": [
 							"node_modules/intl-tel-input/build/js/utils.js",
+							"src/app/shared/scripts/ResizeSensor.js",
 							"node_modules/sticky-sidebar/dist/sticky-sidebar.min.js"
 						]
 					},
