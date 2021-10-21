@@ -1,6 +1,7 @@
 <div class="row my-3">
 	<div class="col-md-3">
 		<hyr-left-side-filter
+			*hyrStickySideBar="{}"
 			[sections]="filterSections"
 			(formSubmitted)="filterChanged($event)"
 			(filterChanged)="filterChanged($event)"

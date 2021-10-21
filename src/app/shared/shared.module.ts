@@ -71,7 +71,7 @@ import { LanguageSelectorComponent } from './components/language-selector/langua
 import { DropdownValuesRendererComponent } from './components/dropdown-values-renderer/dropdown-values-renderer.component';
 import { MapComponent } from './components/map/map.component';
 import { LocalizedDatePipe } from './pipes/localized-date.pipe';
-import { StickySideBareDirective } from './components/sticky-side-bare/sticky-side-bare.directive';
+import { StickySideBareDirective } from './components/sticky-side-bar/sticky-side-bar.directive';
 
 const components = [
 	TextBoxComponent,
