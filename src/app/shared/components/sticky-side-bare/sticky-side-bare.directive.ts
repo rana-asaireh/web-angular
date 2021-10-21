@@ -25,7 +25,7 @@ export class StickySideBareDirective {
 			this.sideBare = new (window as any).StickySidebar(sideBarWrapper, {
 				containerSelector: stickyOptions?.containerSelector || false,
 				innerWrapperSelector: stickyOptions?.innerWrapperSelector || false,
-				topSpacing: stickyOptions?.topSpacing || 0,
+				topSpacing: stickyOptions?.topSpacing || 100,
 				bottomSpacing: stickyOptions?.bottomSpacing || 0,
 				minWidth: stickyOptions?.minWidth || 1025,
 			});
