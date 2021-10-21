@@ -6,6 +6,7 @@ import { StickyBareOptions } from '@shared/models/sticky-bare-options.model';
 })
 export class StickySideBareDirective {
 	private hasView = false;
+	sideBare: any | undefined;
 
 	constructor(private templateRef: TemplateRef<any>, private viewContainer: ViewContainerRef) {}
 
@@ -21,7 +22,7 @@ export class StickySideBareDirective {
 			});
 			this.hasView = true;
 			this.viewContainer.element.nativeElement.parentElement.appendChild(sideBarWrapper);
-			(window as any).StickySidebar(sideBarWrapper, {
+			this.sideBare = new (window as any).StickySidebar(sideBarWrapper, {
 				containerSelector: stickyOptions?.containerSelector || false,
 				innerWrapperSelector: stickyOptions?.innerWrapperSelector || false,
 				topSpacing: stickyOptions?.topSpacing || 0,
