@@ -77,7 +77,7 @@ export class DashboardWrapperComponent implements OnInit {
 				: 'N/A';
 		this.averageApplicantsPerJobPost =
 			this.analytics.average_application_ratio !== 'N/A'
-				? Number(this.analytics.average_application_ratio).toFixed()
+				? Number(this.analytics.average_application_ratio).toFixed(2)
 				: 'N/A';
 		this.averageViewsPerJobPost =
 			this.analytics.avg_views_per_job_post !== 'N/A'
