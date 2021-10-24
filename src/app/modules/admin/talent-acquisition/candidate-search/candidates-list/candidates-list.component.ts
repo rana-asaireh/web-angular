@@ -1,5 +1,5 @@
 import { FormGroup } from '@angular/forms';
-import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';

@@ -18,6 +18,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() content = '';
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] = [];
+	@Input() evaluationFormName = '';
+	@Input() interviewId = '';
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 
@@ -45,6 +47,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					totalScore: this.totalScore,
 					markingCriteria: this.markingCriteria,
 					recommendationOptions: this.recommendationOptions,
+					evaluationFormName: this.evaluationFormName,
+					interviewId: this.interviewId,
 				},
 			};
 		});

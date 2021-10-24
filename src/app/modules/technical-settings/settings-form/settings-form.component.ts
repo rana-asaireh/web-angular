@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -115,6 +115,7 @@ export class SettingsFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private listService: ListService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -164,6 +165,7 @@ export class SettingsFormComponent implements OnInit {
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.script = websiteSettings.script;
+			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
 		});
