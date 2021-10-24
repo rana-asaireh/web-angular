@@ -112,7 +112,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'internal-database',
-				title: 'internal_database.internal_database',
+				title: 'internal_database.employees',
 				id: '9',
 				icon: '<span class="material-icons">group</span>',
 				children: [],

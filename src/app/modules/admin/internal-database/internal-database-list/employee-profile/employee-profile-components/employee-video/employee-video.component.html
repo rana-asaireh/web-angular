@@ -1,0 +1,12 @@
+<div class="bg-white light-shadow fs-15 p-4">
+	<div class="text-headings mb-2">
+		{{ 'internal_database.video_30_seconds' | translate }}
+	</div>
+	<div class="w-100 profile-video">
+		<video *ngIf="profileVideo" class="w-100" [src]="profileVideo" controls></video>
+		<div *ngIf="!profileVideo" class="d-flex flex-column justify-content-center align-items-center">
+			<span class="material-icons fs-65"> video_camera_back </span>
+			<span class="fs-14">{{ 'internal_database.no_profile_video_uploaded' | translate }}</span>
+		</div>
+	</div>
+</div>

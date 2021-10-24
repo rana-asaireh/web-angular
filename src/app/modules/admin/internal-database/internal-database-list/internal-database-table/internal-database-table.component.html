@@ -43,7 +43,7 @@
 			</tr>
 			<tbody>
 				<tr class="border-bottom" *ngFor="let item of [1, 2, 3, 4]">
-					<td class="fs-16">
+					<td class="fs-16 cursor-pointer" routerLink="/admin/internal-database/profile">
 						<div class="text-body">Chris Bradley</div>
 						Riyadh, Saudi Arabia
 					</td>
@@ -61,11 +61,13 @@
 							type="button"
 							classes="p-1 mr-1 text-body border-body btn-sm"
 							icon="delete"
+							(clicked)="onDelete()"
 						></hyr-button>
 						<hyr-button
 							type="button"
 							classes="p-1 mr-1 text-body border-body btn-sm"
 							icon="visibility"
+							routerLink="/admin/internal-database/profile"
 						></hyr-button>
 					</td>
 				</tr>
