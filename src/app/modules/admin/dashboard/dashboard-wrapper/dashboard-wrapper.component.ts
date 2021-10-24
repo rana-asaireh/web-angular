@@ -73,7 +73,7 @@ export class DashboardWrapperComponent implements OnInit {
 		});
 		this.averageApplicationRatio =
 			this.analytics.average_application_ratio !== 'N/A'
-				? String((parseFloat(String(this.analytics.average_application_ratio)) * 100).toFixed())
+				? String((parseFloat(String(this.analytics.average_application_ratio)) * 100).toFixed(2))
 				: 'N/A';
 		this.averageApplicantsPerJobPost =
 			this.analytics.average_application_ratio !== 'N/A'
@@ -81,12 +81,11 @@ export class DashboardWrapperComponent implements OnInit {
 				: 'N/A';
 		this.averageViewsPerJobPost =
 			this.analytics.avg_views_per_job_post !== 'N/A'
-				? Number(this.analytics.avg_views_per_job_post).toFixed()
+				? Number(this.analytics.avg_views_per_job_post).toFixed(2)
 				: 'N/A';
 		this.averageCostPerHire =
 			this.analytics.avg_cost_per_hire !== 'N/A'
-				? this.defaultCurrency + ' ' + this.decimalPipe.transform(this.analytics.avg_cost_per_hire, '1.0-0') ||
-				  ''
+				? this.defaultCurrency + ' ' + Number(this.analytics.avg_cost_per_hire).toFixed(2)
 				: 'N/A';
 		this.processRequisitionStatistics(this.analytics.job_analysis.total);
 		this.processPublishedJobsStatistics(this.analytics.job_analysis);
