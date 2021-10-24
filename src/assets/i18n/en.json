@@ -2191,6 +2191,17 @@
 	},
 	"data_translations": {},
 	"internal_database": {
-		"internal_database": "Internal Database"
+		"internal_database": "Internal Database",
+		"all_employees": "All Employees",
+		"name_country": "Name & Country",
+		"projects": "Projects",
+		"function": "Function",
+		"grade": "Grade",
+		"status": "Status",
+		"action": "Action",
+		"free": "Free",
+		"occupied": "Occupied",
+		"download_template": "Download Template",
+		"import_excel_file": "Import Excel File"
 	}
 }

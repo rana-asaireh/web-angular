@@ -2077,6 +2077,17 @@
 		"Afghanistan": "افغانستان"
 	},
 	"internal_database": {
-		"internal_database": "قاعدة البيانات الداخلية"
+		"internal_database": "قاعدة البيانات الداخلية",
+		"all_employees": "كل الموظفين",
+		"name_country": "الاسم والبلد",
+		"projects": "المشاريع",
+		"function": "الوظيفة",
+		"grade": "الدرجة",
+		"status": "الحالة",
+		"action": "الإجراء",
+		"free": "متوفر",
+		"occupied": "مشغول",
+		"download_template": "تنزيل النموذج",
+		"import_excel_file": "استيراد ملف Excel"
 	}
 }
