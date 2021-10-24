@@ -112,12 +112,28 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {}
 
+	formatBulletDirection(): void {
+		const ckContentBullets = (document
+			.getElementsByClassName('ck-content')[0]
+			.getElementsByTagName('ul') as unknown) as HTMLElement;
+		for (const ckContentBulletsKey in ckContentBullets) {
+			if (ckContentBullets.hasOwnProperty(ckContentBulletsKey)) {
+				if (ckContentBullets[ckContentBulletsKey].getElementsByTagName('li')[0].style.textAlign === 'right') {
+					ckContentBullets[ckContentBulletsKey].style.direction = 'rtl';
+				} else {
+					ckContentBullets[ckContentBulletsKey].style.direction = 'ltr';
+				}
+			}
+		}
+	}
+
 	onReady(editor: ClassicEditor): void {
 		this.editor = editor;
 	}
 
 	// emit change input event with the new content
 	inputChanged({ editor }: ChangeEvent): void {
-		this.changed.emit(editor.getData());
+		this.changed.emit(editor?.getData());
+		this.formatBulletDirection();
 	}
 }
