@@ -1,3 +1,4 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
 import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup } from '@angular/forms';
@@ -44,6 +45,8 @@ export class AgencyApplicationsListComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private processFilterService: ProcessFiltersService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -70,7 +73,9 @@ export class AgencyApplicationsListComponent implements OnInit {
 			},
 		});
 		this.bulkCVFormGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
-		this.loadApplicationList();
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.loadApplicationList();
+		});
 	}
 
 	loadApplicationList(page = 1, params: { name: string; value: string }[] = []): void {
@@ -94,7 +99,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 				this.setPagination({
 					page,
 					collectionSize: data?.hits?.total?.value,
-					pageSize: data?.hits?.hits?.length,
+					pageSize: this.pagination.pageSize,
 				});
 				scrollTo();
 			});

@@ -53,8 +53,10 @@ export class AgenciesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.filterSections = this.getFiltersSchema();
-		this.filterChanged(null, true);
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterSections = this.getFiltersSchema();
+			this.filterChanged(null, true);
+		});
 		this.initRoles();
 		this.getWebsiteSettings();
 	}
@@ -146,8 +148,8 @@ export class AgenciesListComponent implements OnInit {
 			this.agenciesList = response.responseData;
 			this.filters = response.filters;
 			this.fillFilterSections(isOnLoad);
+			this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
 			scrollTo();
-			this.setPagination(page, data?.hits?.total?.value, data?.hits?.hits?.length);
 		});
 	}
 

@@ -160,7 +160,7 @@ export const ADMIN_ROLES = {
 export function getPaginationInitials(): Pagination {
 	return {
 		page: 1,
-		pageSize: 4,
+		pageSize: 10,
 		collectionSize: 1,
 		maxSize: 100,
 	};
@@ -408,6 +408,7 @@ export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 export const STAGE_ORDER = {
 	UNSUCCESSFUL: 1000,
 	JUNK: 2000,
+	SUCCESSFUL: 999,
 };
 
 export const MEETING_LINK_TYPES = {

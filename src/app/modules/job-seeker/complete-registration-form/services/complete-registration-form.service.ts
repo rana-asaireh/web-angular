@@ -184,14 +184,18 @@ export class CompleteRegistrationFormService {
 	fillDropDownOption(listArray: any): Promise<any> {
 		this.optionsList = [];
 		return new Promise(resolve => {
-			listArray.map((item: any, index: number) => {
-				this.optionsList.push({
-					id: index,
-					key: item._id || item.toString(),
-					value: item.job_seeker || item.toString(),
+			if (listArray.length) {
+				listArray.map((item: any, index: number) => {
+					this.optionsList.push({
+						id: index,
+						key: item._id || item.toString(),
+						value: item.job_seeker || item.toString(),
+					});
+					resolve(this.optionsList);
 				});
-				resolve(this.optionsList);
-			});
+			} else {
+				resolve([]);
+			}
 		});
 	}
 

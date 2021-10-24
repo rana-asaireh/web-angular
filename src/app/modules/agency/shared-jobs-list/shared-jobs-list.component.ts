@@ -1,3 +1,4 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
@@ -30,11 +31,15 @@ export class SharedJobsListComponent implements OnInit {
 		private processFilterService: ProcessFiltersService,
 		private translateService: TranslateService,
 		private ref: ChangeDetectorRef,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadFilterSchema();
-		this.filterChanged(undefined, true);
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.loadFilterSchema();
+			this.filterChanged(undefined, true);
+		});
 	}
 
 	downloadBulkCvTemplate(): void {
@@ -123,7 +128,7 @@ export class SharedJobsListComponent implements OnInit {
 			this.setPagination({
 				page: this.pagination?.page,
 				collectionSize: data?.hits?.total?.value,
-				pageSize: data?.hits?.hits?.length,
+				pageSize: this.pagination.pageSize,
 			});
 			this.fillFilterSections(filters, isOnLoad);
 			this.noResultsFound = !data?.hits?.hits?.length;
