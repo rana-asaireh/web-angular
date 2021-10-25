@@ -5,7 +5,7 @@
 	(change)="inputChanged($event)"
 	[data]="editorData"
 	(ready)="onReady($event)"
-	(click)="formatBulletDirection()"
-	(keyup.enter)="formatBulletDirection()"
+	(click)="editorService.formatBulletDirection()"
+	(keyup.enter)="editorService.formatBulletDirection()"
 >
 </ckeditor>
