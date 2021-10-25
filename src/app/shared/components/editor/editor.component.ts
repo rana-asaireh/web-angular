@@ -125,7 +125,5 @@ export class EditorComponent implements OnInit, OnChanges {
 		setTimeout(() => {
 			this.editorService.formatBulletDirection();
 		});
-		if (editor) {
-		}
 	}
 }
