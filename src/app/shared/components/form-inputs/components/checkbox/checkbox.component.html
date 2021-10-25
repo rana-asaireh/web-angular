@@ -23,7 +23,7 @@
 			>
 				<img
 					*ngIf="!imageLoadError"
-					[src]="apiPaths.files.getFile.replace('{file_key}', input.config?.image)"
+					[src]="input.config?.imageSrc || apiPaths.files.getFile.replace('{file_key}', input.config?.image)"
 					alt=""
 					(error)="imageLoadError = true"
 				/>

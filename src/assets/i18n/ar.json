@@ -1163,7 +1163,8 @@
 		"share_on_social_media": "شارك على وسائل التواصل الاجتماعي",
 		"more_than_max": "أكثر من {{max}}",
 		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
-		"press_enter_to_add": "اضغط إدخال لإضافة قيمة"
+		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
+		"share": "مشاركة"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1400,7 +1401,9 @@
 		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
 		"application_stages": "مراحل التقديم للوظيفة",
 		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
-		"units": "الوحدات"
+		"units": "الوحدات",
+		"share_with_job_posting_services": "مشاركة مع موفري الوظائف",
+		"select_job_posting_service_error_msg": "يرجى تحديد موفري الوظائف"
 	},
 	"talent_acquisition": {
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",

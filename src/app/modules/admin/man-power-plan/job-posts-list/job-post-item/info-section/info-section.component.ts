@@ -16,6 +16,7 @@ import { formatDate } from '@angular/common';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -145,6 +146,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.openExpiryDateModal(action);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
 			this.jobPostListService.copyJobPostAction(this.jobPost._id);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER) {
+			this.shareWithJobProvider();
 		} else {
 			this.openConfirmation(action);
 		}
@@ -163,6 +166,15 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				});
 			})
 			.catch(() => {});
+	}
+
+	shareWithJobProvider(): void {
+		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { centered: true });
+		modalReference.componentInstance.jobPostId = this.jobPost._id;
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
 	}
 
 	openExpiryDateModal(action: any): void {

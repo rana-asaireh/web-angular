@@ -364,6 +364,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	REJECT_JOB: 'reject_job',
 	SHARE_TO_AGENCY: 'share_to_agency',
 	COPY_JOB_POST: 'copy_job_post',
+	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [

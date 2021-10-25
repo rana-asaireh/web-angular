@@ -18,6 +18,7 @@ import { getDifferenceInDays } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -115,6 +116,15 @@ export class PublishedPostItemComponent implements OnInit {
 		);
 	}
 
+	shareWithJobProvider(): void {
+		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { centered: true });
+		modalReference.componentInstance.jobPostId = this.jobPost._id;
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
 	makeModalFullWidth(): void {
 		// i have to do so, there is no way to change modal size after creating it
 		const modalWindowElement = document.querySelector('.jop-post-modal')?.querySelector("[role='document']");
@@ -151,6 +161,8 @@ export class PublishedPostItemComponent implements OnInit {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
 			this.jobPostListService.copyJobPostAction(this.id);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER) {
+			this.shareWithJobProvider();
 		} else {
 			this.openConfirmation(action);
 		}

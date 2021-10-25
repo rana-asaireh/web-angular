@@ -11,6 +11,7 @@ import { map } from 'rxjs/operators';
 import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/copy-job-post-modal.component';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { upperCase } from '@shared/utilities/string';
+import { JobPostingService, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -38,6 +39,13 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.share_with_agency',
 			icon: 'ios_share',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER,
+			label: 'man_power_plan.share_with_job_posting_services',
+			roles: [FIXED_ROLES.recruiter.key], // TODO: use permission
+			confirmationLabel: 'man_power_plan.share_with_job_posting_services',
+			icon: 'share',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
@@ -255,7 +263,8 @@ export class JobPostListService {
 					action.key === 'put_on_hold' ||
 					action.key === 'details' ||
 					action.key === 'share_to_agency' ||
-					action.key === 'copy_job_post'
+					action.key === 'copy_job_post' ||
+					action.key === 'share_with_job_provider'
 				);
 			});
 		} else if (status === 'Published - Expired') {
@@ -364,9 +373,26 @@ export class JobPostListService {
 			queryParams: params,
 		});
 	}
+
 	uploadBulkJobPosts(posts: any, statusOnImport = ''): Observable<any> {
 		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, posts, {
 			params: new HttpParams().append('status_on_import', statusOnImport),
 		});
+	}
+
+	getJobPostingServices(): Observable<JobPostingService[]> {
+		return this.http.get(apiPaths.admin.jobPosting.getJobPostingServices).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	shareWithJobPostingService(payload: ShareJobRequestModel[]): Observable<any> {
+		return this.http.post(apiPaths.admin.jobPosting.shareWithJobPostingService, payload).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }
