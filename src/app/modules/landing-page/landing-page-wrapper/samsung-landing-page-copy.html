@@ -1,0 +1,1116 @@
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap');
+
+	@keyframes header-animation {
+		from {
+			background-color: transparent;
+		}
+
+		to {
+			background-color: white;
+		}
+	}
+
+	.home.samsung h1,
+	.home.samsung h2,
+	.home.samsung h3,
+	.home.samsung h4,
+	.home.samsung h5,
+	.home.samsung h6,
+	.home.samsung span,
+	.home.samsung i,
+	.home.samsung div,
+	.home.samsung p {
+		font-family: 'Raleway', sans-serif;
+	}
+
+	.home.samsung ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.home.samsung a {
+		text-decoration: none !important;
+	}
+
+	.home.samsung .close-menu {
+		display: none;
+		padding-right: 20px !important;
+	}
+
+	.home.samsung .close-menu img {
+		width: 40px !important;
+	}
+
+	.home.samsung .close-menu i {
+		font-size: 32px;
+	}
+
+	.home.samsung .page-wrap {
+		float: right;
+		width: 100%;
+		transition: width 0.1s ease;
+	}
+
+	.home.samsung .header-side-menu {
+		width: 100%;
+		height: 69px;
+		background: #f2f4fd;
+	}
+
+	.home.samsung .header-side-menu img {
+		width: 150px;
+		margin-left: 20px;
+	}
+
+	.home.samsung .header-fixed {
+		background-color: #fff;
+		box-shadow: 0 3px 30px #000 12;
+		position: fixed;
+	}
+
+	.home.samsung #main-nav:target {
+		width: 80vw;
+	}
+
+	.home.samsung #main-nav:target + .page-wrap {
+		width: 100%;
+	}
+
+	.home.samsung #main-nav:target + .page-wrap .open-menu {
+		display: none;
+	}
+
+	.home.samsung #main-nav:target + .page-wrap .close-menu {
+		display: block;
+		left: 0px !important;
+		width: 55vw !important;
+		top: 30px !important;
+	}
+
+	.home.samsung #main-nav:target + .page-wrap .main-header {
+		width: 100%;
+		left: 0px;
+	}
+
+	.home.samsung .sm-menu {
+		display: none;
+		background: var(--white);
+		height: 70px;
+		position: -webkit-sticky;
+		position: sticky;
+		z-index: 999;
+		top: 0;
+		box-shadow: 0px 3px 90px #d1d1d1;
+	}
+
+	.home.samsung .main-nav {
+		position: fixed;
+		top: 0;
+		width: 0;
+		right: 0px;
+		height: 100%;
+		background: var(--white);
+		overflow-y: auto;
+		transition: width 0.1s ease;
+		box-shadow: 0px 3px 90px #d1d1d1;
+		z-index: 9;
+	}
+
+	.home.samsung .main-nav a {
+		display: block;
+		padding: 10px 0px;
+	}
+
+	.home.samsung .main-nav:after {
+		content: '';
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 100%;
+		width: 34px;
+	}
+
+	.home.samsung .main-header {
+		position: relative;
+	}
+
+	.home.samsung .main-header .sm-logo {
+		position: absolute;
+		top: 20px;
+		text-align: left;
+		left: 20px;
+	}
+
+	.home.samsung .main-header .open-menu {
+		position: absolute;
+		right: 20px;
+		top: 10px;
+		color: var(--primary);
+		font-size: 32px;
+	}
+
+	.home.samsung .text-secondary {
+		color: #666 !important;
+	}
+
+	.home.samsung .btn-language {
+		border: 1px solid #e1e1e1;
+	}
+
+	.home.samsung .bg-samsung {
+		background-image: url(../../../../assets/images/home-page/samsung/banner-sms.jpg) !important;
+		background-attachment: fixed;
+		background-size: cover;
+		background-repeat: no-repeat;
+	}
+
+	.home.samsung .section-padding-top {
+		padding-top: 80px;
+	}
+
+	.home.samsung .section-padding-bottom {
+		padding-bottom: 80px;
+	}
+
+	.home.samsung .btn-primary {
+		background-color: var(--primary);
+		border-color: var(--primary);
+	}
+
+	.home.samsung .btn-primary:hover {
+		background-color: var(--hover);
+		border-color: var(--hover);
+	}
+
+	.home.samsung .btn-primary-outline {
+		border: 1px solid var(--primary);
+		color: var(--primary);
+	}
+
+	.home.samsung .btn {
+		transition: 0.1s;
+	}
+
+	.home.samsung .btn:hover {
+		opacity: 0.5;
+	}
+
+	.home.samsung .btn-lg {
+		font-size: 18px;
+	}
+
+	.home.samsung .btn-dark {
+		background-color: #000;
+		border-color: #000;
+		color: var(--white) !important;
+	}
+
+	.home.samsung .btn-white {
+		background-color: var(--white);
+		border-color: var(--white);
+		color: #000;
+	}
+
+	.home.samsung .btn-white:hover {
+		background-color: var(--white) !important;
+		border-color: var(--white);
+		color: #000;
+		opacity: 0.8;
+	}
+
+	.home.samsung .home-header {
+		height: 100px;
+		animation-name: header-animation;
+		animation-duration: 1s;
+		z-index: 9;
+		top: 0;
+	}
+
+	.home.samsung .home-header .home-menu {
+		width: 450px;
+	}
+
+	.home.samsung .home-header .home-menu ul li {
+		padding-left: 20px;
+	}
+
+	.home.samsung .home-header .register-login ul li .btn {
+		width: 110px;
+		margin-left: 6px;
+	}
+
+	.home.samsung .home-header .toggle {
+		display: none;
+	}
+
+	.home.samsung .home-header [id^='drop'] {
+		display: none;
+	}
+
+	.home.samsung .home-header #logo {
+		display: block;
+		padding: 0 30px;
+		float: left;
+		font-size: 20px;
+		line-height: 60px;
+	}
+
+	.home.samsung .home-header #logo img {
+		width: 235px;
+		object-fit: contain;
+	}
+
+	.home.samsung .home-header nav:after {
+		content: '';
+		display: table;
+		clear: both;
+	}
+
+	.home.samsung .home-header nav ul {
+		float: right;
+		padding: 0;
+		margin: 0;
+		list-style: none;
+		position: relative;
+	}
+
+	.home.samsung .home-header nav ul li {
+		margin: 0;
+		display: inline-block;
+	}
+
+	.home.samsung .home-header nav ul li:hover > ul {
+		display: inherit;
+	}
+
+	.home.samsung .home-header nav ul ul {
+		display: none;
+		position: absolute;
+		box-shadow: 0 3px 20px rgba(0, 0, 0, 0.09);
+		border-radius: 4px;
+		z-index: 9;
+		background-color: #fff;
+	}
+
+	.home.samsung .home-header nav ul ul li {
+		width: 170px;
+		float: none;
+		display: list-item;
+		position: relative;
+	}
+
+	.home.samsung .home-header nav ul ul ul li {
+		position: relative;
+		top: -60px;
+		left: 170px;
+	}
+
+	.home.samsung .home-header nav a {
+		display: block;
+		padding: 14px 10px;
+		color: #000 !important;
+		font-size: 16px;
+		text-decoration: none;
+	}
+
+	.home.samsung .home-header nav a:hover {
+		color: #000;
+	}
+
+	.home.samsung .home-header li > a:after {
+		content: '>';
+		transform: rotate(90deg);
+		margin-left: 5px;
+		display: inline-block;
+	}
+
+	.home.samsung .home-header li > a:only-child:after {
+		content: '';
+	}
+
+	.home.samsung .home-banner-sams {
+		padding: 100px 0;
+		height: 100vh;
+	}
+
+	.home.samsung .home-banner-sams h1 {
+		font-size: 95px;
+		margin-top: 120px;
+		font-weight: 400;
+		margin-bottom: 30px;
+		color: #000;
+	}
+
+	.home.samsung .home-banner-sams .social-media-stick {
+		right: 30px;
+		top: 40%;
+		z-index: 9;
+	}
+
+	.home.samsung .home-banner-sams .social-media-stick a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 50px;
+		height: 50px;
+		border-radius: 160px;
+		color: var(--white) !important;
+		text-align: center;
+		background-color: #000;
+		margin-bottom: 10px;
+		font-size: 24px;
+		flex: 0 0 auto;
+	}
+
+	.home.samsung .home-banner-sams .social-media-stick a i {
+		font-family: 'Material-Design-Iconic-Font';
+	}
+
+	.home.samsung .video-bio .video-header {
+		text-align: center;
+		width: 100%;
+		height: 100%;
+		width: 100%;
+		height: 100%;
+	}
+
+	.home.samsung .video-bio .video-header video {
+		width: 100%;
+		height: 100%;
+		background: brown;
+		object-fit: cover;
+	}
+
+	.home.samsung .video-bio .video-header .viewport-header {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.home.samsung .video-bio .bio-conent {
+		width: 100%;
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	.home.samsung .video-bio .bio-conent .dark-box {
+		background-color: #000;
+		padding: 40px;
+	}
+
+	.home.samsung .video-bio .bio-conent .dark-box h2 {
+		color: var(--white);
+		font-weight: 400;
+		display: block;
+		border-left: 4px solid var(--white);
+		padding-left: 20px;
+		font-size: 42px;
+	}
+
+	.home.samsung .video-bio .bio-conent .dark-box p {
+		font-size: 18px;
+	}
+
+	.home.samsung .testimonial-content h2 {
+		font-size: 34px;
+	}
+
+	.home.samsung .testimonial-content span {
+		font-size: 24px;
+		margin-bottom: 40px;
+		display: block;
+	}
+
+	.home.samsung .testimonial-content p {
+		font-size: 18px;
+	}
+
+	.home.samsung .img-testimonial img {
+		width: 100%;
+		height: 590px;
+		object-fit: cover;
+	}
+
+	.home.samsung .carousel-item img {
+		width: 100%;
+		height: 570px;
+		object-fit: cover;
+	}
+
+	.home.samsung .why-sec-box {
+		width: 100%;
+		height: 600px;
+		overflow: hidden;
+	}
+
+	.home.samsung .why-sec-box img {
+		width: 100%;
+		height: 600px;
+		object-fit: cover;
+	}
+
+	.home.samsung .why-sec-box .content-section {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		text-align: center;
+		color: var(--white);
+	}
+
+	.home.samsung .why-sec-box .content-section h2 {
+		margin-top: 180px;
+		margin-bottom: 120px;
+	}
+
+	.home.samsung .box-black {
+		background-color: #000;
+		padding: 30px;
+	}
+
+	.home.samsung .box-black .icon-leadership {
+		height: 90px;
+		margin: 40px 0;
+	}
+
+	.home.samsung .box-black h2 {
+		color: var(--white);
+		display: block;
+		margin-bottom: 30px;
+		font-size: 20px;
+	}
+
+	.home.samsung .talent-community .talent-img {
+		width: 100%;
+		height: 700px;
+	}
+
+	.home.samsung .talent-community .talent-img img {
+		width: 100%;
+		height: 700px;
+		object-fit: cover;
+	}
+
+	.home.samsung .talent-community .talent-box {
+		background-color: #000;
+		padding: 50px;
+		height: 700px;
+		color: var(--white);
+	}
+
+	.home.samsung .footer {
+		background-color: #000;
+		padding: 30px 0;
+	}
+
+	.home.samsung .footer .btn-orange {
+		background-color: #c45308;
+		color: var(--white) !important;
+	}
+
+	.home.samsung .carousel img {
+		object-fit: cover;
+	}
+
+	.home.samsung::ng-deep .carousel-inner {
+		background-color: #fff;
+	}
+
+	@media all and (max-width: 1199px) {
+		.home.samsung #main-nav:target {
+			width: 30vw;
+		}
+
+		.home.samsung .sm-menu {
+			display: block;
+		}
+
+		.home.samsung .main-menu-hyrdd {
+			display: none;
+			display: none;
+		}
+
+		.home.samsung .sm-logo {
+			text-align: left;
+			left: 20px;
+		}
+
+		.home.samsung .sm-logo img {
+			max-width: 270px;
+		}
+
+		.home.samsung .main-header {
+			height: 80px;
+		}
+	}
+
+	@media all and (max-width: 991px) {
+		.home.samsung #main-nav:target {
+			width: 50vw;
+		}
+	}
+
+	@media all and (max-width: 767px) {
+		.home.samsung #main-nav:target {
+			width: 80vw;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.home.samsung .section-padding-top {
+			padding-top: 50px;
+		}
+
+		.home.samsung .section-padding-bottom {
+			padding-bottom: 50px;
+		}
+
+		.home.samsung .home-banner-sams {
+			padding: 100px 0;
+			height: auto;
+		}
+
+		.home.samsung .home-banner-sams h1 {
+			font-size: 35px;
+			margin-top: 0;
+		}
+
+		.home.samsung .home-banner-sams .social-media-stick {
+			bottom: 0px;
+			top: inherit;
+			background-color: #000;
+			padding: 10px 0px;
+			left: 0px;
+			width: 100%;
+			display: flex !important;
+			justify-content: center;
+		}
+
+		.home.samsung .home-banner-sams .social-media-stick a {
+			margin: 0 3px;
+		}
+
+		.home.samsung .video-bio {
+			padding-bottom: 50px;
+		}
+
+		.home.samsung .video-bio .video-header {
+			height: 100vh;
+		}
+
+		.home.samsung .video-bio .video-header video {
+			height: 100vh;
+		}
+
+		.home.samsung .video-bio .video-header .viewport-header {
+			height: 100vh;
+		}
+
+		.home.samsung .video-bio .bio-conent .dark-box h2 {
+			font-size: 22px;
+		}
+
+		.home.samsung .img-testimonial img {
+			height: 490px;
+		}
+
+		.home.samsung .footer {
+			padding-bottom: 140px;
+		}
+	}
+
+	@media (max-width: 1199px) {
+		.home.samsung .home-header {
+			display: none !important;
+		}
+
+		.home.samsung .home-banner-sams {
+			padding: 200px 0;
+			height: auto;
+		}
+
+		.home.samsung .home-banner-sams h1 {
+			font-size: 55px;
+			margin-top: 0;
+		}
+
+		.home.samsung .video-bio .video-header {
+			height: 80vw;
+		}
+
+		.home.samsung .video-bio .video-header video {
+			height: 80vw;
+		}
+
+		.home.samsung .video-bio .video-header .viewport-header {
+			height: 80vw;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.home.samsung .logo-menu-action {
+			display: flex;
+		}
+	}
+
+	@media (max-width: 991px) {
+		.home.samsung .home-banner-sams {
+			padding: 200px 0;
+			height: auto;
+		}
+
+		.home.samsung .home-banner-sams h1 {
+			font-size: 45px;
+			margin-top: 0;
+		}
+
+		.home.samsung .video-bio .video-header {
+			height: 100vh;
+		}
+
+		.home.samsung .video-bio .video-header video {
+			height: 100vh;
+		}
+
+		.home.samsung .video-bio .video-header .viewport-header {
+			height: 100vh;
+		}
+
+		.home.samsung .video-bio .bio-conent .dark-box h2 {
+			font-size: 22px;
+		}
+
+		.home.samsung .img-testimonial img {
+			height: 690px;
+		}
+	}
+</style>
+<div class="home samsung">
+	<section class="bg-samsung">
+		<div class="sm-menu">
+			<nav class="main-nav" id="main-nav">
+				<div class="header-side-menu d-flex justify-content-between align-items-center">
+					<div class="font-weight-bold text-headings fs-20 pl-3">Menus</div>
+					<a href="#" class="close-menu">
+						<img src="../../../../assets/images/home-page/samsung/close.svg" alt="" />
+					</a>
+				</div>
+				<div class="p-3">
+					<a href="https://samsungengineering.com/index" class="text-secondary" target="_blank"
+						>Headquarters</a
+					>
+					<hr />
+					<div class="font-weight-bold text-primary f-20">Projects</div>
+					<a
+						href="https://www.samsungengineering.com/business/majorProject/common/mpList"
+						target="_blank"
+						class="text-secondary"
+						>Completed</a
+					>
+					<hr />
+					<div class="font-weight-bold text-primary f-20">Business</div>
+					<a
+						href="https://samsungengineering.com/business/services/common/svView"
+						class="text-secondary"
+						target="_blank"
+						>Services</a
+					>
+					<a
+						href="https://www.samsungengineering.com/business/unit/common/buView"
+						class="text-secondary"
+						target="_blank"
+						>Portfolio</a
+					>
+					<hr />
+					<a
+						href="https://samsungengineering.com/mediaCenter/news/common/list"
+						class="text-secondary"
+						target="_blank"
+						>Media Center</a
+					>
+					<a href="/jobs" class="text-secondary" target="_blank">Careers</a>
+					<hr />
+
+					<hyr-login-bar></hyr-login-bar>
+					<div class="text-center d-flex justify-content-center btn-language">
+						<hyr-language-selector></hyr-language-selector>
+					</div>
+				</div>
+			</nav>
+
+			<div class="page-wrap">
+				<header class="main-header">
+					<a href="index.html" class="sm-logo"
+						><img src="../../../../assets/images/home-page/samsung/logo.png"
+					/></a>
+					<a href="#main-nav" class="open-menu">☰</a>
+				</header>
+			</div>
+		</div>
+
+		<header class="d-none d-md-block">
+			<div
+				class="container-fluid align-items-center logo-menu-action d-md-flex align-items-center home-header stick"
+				id="header"
+			>
+				<div id="logo">
+					<img src="../../../../assets/images/home-page/samsung/logo.png" alt="" />
+				</div>
+				<nav class="w-100 mb-2 mb-lg-0">
+					<label for="drop" class="toggle main-menu">Menu</label>
+					<input type="checkbox" id="drop" />
+					<ul class="menu">
+						<li><a href="https://samsungengineering.com/index" target="_blank">Headquarters</a></li>
+						<li>
+							<label for="drop-1" class="toggle"
+								>Projects&nbsp;<i class="zmdi zmdi-chevron-down"></i
+							></label>
+							<a href="#">Projects</a>
+							<input type="checkbox" id="drop-1" />
+							<ul>
+								<li>
+									<a
+										href="https://www.samsungengineering.com/business/majorProject/common/mpList"
+										target="_blank"
+										>Completed</a
+									>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<label for="drop-2" class="toggle"
+								>Business&nbsp;<i class="zmdi zmdi-chevron-down"></i
+							></label>
+							<a href="#">Business</a>
+							<input type="checkbox" id="drop-2" />
+							<ul>
+								<li>
+									<a
+										href="https://samsungengineering.com/business/services/common/svView"
+										target="_blank"
+										>Services</a
+									>
+								</li>
+								<li>
+									<a
+										href="https://www.samsungengineering.com/business/unit/common/buView"
+										target="_blank"
+										>Portfolio</a
+									>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<a href="https://samsungengineering.com/mediaCenter/news/common/list" target="_blank"
+								>Media Center</a
+							>
+						</li>
+						<li><a href="/jobs" target="_blank">Careers</a></li>
+					</ul>
+				</nav>
+				<div class="register-login d-flex align-items-center justify-content-md-end flex-wrap flex-md-nowrap">
+					<hyr-login-bar></hyr-login-bar>
+					<hyr-language-selector></hyr-language-selector>
+				</div>
+			</div>
+		</header>
+
+		<section class="home-banner-sams position-relative">
+			<div class="container">
+				<div class="row sm-reverse">
+					<div class="col-md-12 flex-column text-center text-md-left">
+						<h1>UNLEASH YOUR <br />REAL POTENTIAL.</h1>
+						<a href="/jobs" class="btn btn-dark btn-lg"> Explore Jobs </a>
+					</div>
+				</div>
+			</div>
+			<div class="social-media-stick d-flex flex-md-column position-fixed">
+				<a href="http://facebook.com/samsungengineeringmena" target="_blank"
+					><img src="../../../../assets/images/home-page/samsung/facebook.svg" alt=""
+				/></a>
+				<a href="#"><img src="../../../../assets/images/home-page/samsung/twitter.svg" alt="" /></a>
+				<a href="http://www.linkedin.com/in/samsungengineering-mena" target="_blank"
+					><img src="../../../../assets/images/home-page/samsung/linkedin-in.svg" alt=""
+				/></a>
+			</div>
+		</section>
+
+		<section class="video-bio position-relative">
+			<header class="video-header">
+				<video
+					autoplay
+					muted
+					loop
+					playsinline
+					poster="../../../../assets/images/home-page/samsung/video-cover.png"
+				>
+					<source
+						src="https://careers.samsungengineering-mena.com/api/files?fileKey=407414_file.mp4"
+						type="video/mp4"
+					/>
+				</video>
+			</header>
+			<div class="bio-conent section-padding-top section-padding-bottom">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-7">
+							<div class="dark-box">
+								<h2 class="mb-5">
+									WE’RE ON A MISSION TO BE THE GLOBAL TOP ENGINEERING BASED PROJECT MANAGEMENT COMPANY
+								</h2>
+								<p class="text-white">
+									by pairing with disruptive innovation, digital transformation, excellent engineering
+									and proven extensive project management, samsung engineering is able to delivery
+									superior values to clients.
+								</p>
+								<p class="text-white">
+									We sincerely believe that Great People make Great Organizations.
+								</p>
+								<p class="text-white">
+									We will devote our human capital and technology to create superior products and
+									services, thereby contributing to a better global society.
+								</p>
+							</div>
+							<div class="clearfix"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="testimonial section-padding-top section-padding-bottom">
+			<div class="container">
+				<div class="row flex-lg-row-reverse">
+					<div class="col-md-6 p-0 img-testimonial">
+						<img src="../../../../assets/images/home-page/samsung/testimonails/kevin-lee.jpg" alt="" />
+					</div>
+					<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+						<div class="p-5 testimonial-content">
+							<h2>KEVIN LEE</h2>
+							<span>Vice - President/ Managing Director <br />UAE Office</span>
+							<p class="font-italic fs-16">
+								‘’I have joined Samsung Engineering in 1995 as a Project Engineer. In 26 years with
+								Samsung Engineering, I was involved in many overseas project management activities and
+								also had a chance to work for overseas marketing and risk management strategies for
+								several years.
+							</p>
+							<p class="font-italic fs-16">
+								Let’s further deep dive into projects execution to enable us to lead projects for
+								success. With my team and 20+ years of extensive project experience, we will certainly
+								be a strong asset to achieve success.’’
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<hyr-carousel
+						carousel-data='[{
+							"img": "/assets/images/home-page/samsung/testimonails/mazin.jpg",
+							"title": "MAZIN ALTAYEB",
+							"subTitle": "Sr. Project Engineer",
+							"desc": "&#39;&#39;Engineering, Innovation, Agility, Diversity, Accountability,\n Inquisitiveness, Passion, Team Work, Prosperity and Impossible is nothing,\n this is my world in Samsung Engineering.&#39;&#39; asset to achieve success.’’"
+						},
+						{
+							"img": "/assets/images/home-page/samsung/testimonails/neeraj.png",
+							"title": "NEERAJ KUMAR",
+							"subTitle": "Sr. Contract Engineer",
+							"desc": "&#39;&#39;As Contract/Subcontract engineer have been given all liberty to take right\npath and decide what the best in the interest of Company is all the times.\nIt has been 14 years in continuity with this organization and it proves what\nan Employee expects from any organization to whom one works for. I have been\ngiven all opportunities to sharpen my skill with in house learning module\nand workshops time to time. Though past year was tough due to outbreak of\nCOVID-19 and still continue but Company has always facilitates its employees\nto be stress free to deliver one best by all means feasible and always stand\nby with employee in difficult time.&#39;&#39;"
+						},
+						{
+							"img": "/assets/images/home-page/samsung/testimonails/duane.png",
+							"title": "DUANE ALT M. ESTOPIN",
+							"subTitle": "Instrument Supervisor",
+							"desc": "&#39;&#39;The Vision and Mission of Samsung Engineering upholds us to overcome any\nprofessional challenge and with the support from Management. Even Covid-19\nscare did not hinder us in\ncompleting our project, making our job less of a\nworkplace but more of a home.&#39;&#39;"
+						},
+						{
+							"img": "/assets/images/home-page/samsung/testimonails/arun.png",
+							"title": "ARUN RAJ KUMAR",
+							"subTitle": "QA ENGINEER",
+							"desc": "&#39;&#39;Its all about starting your journey, once you buckle up with Samsung the\nprospective awaits you will be amelioration of individual and professional\ngrowth. I started of in Quality Inspection group and two Mega projects down\nthe line, I am assigned as Quality Assurance Engineer. Being one among the\ntop EPC company, career in Samsung will prep you to face multitude of\nindustry challenges that will fuel your innovations and expand your\nprofessional portfolio to be up to date with the industry developments.\nPresently I am pursuing my aim to get accredited by International Welding\ninstitute as Welding Engineer, the experience which I continue to gain from\nSamsung is key to successfully achieving my future goals&#39;&#39;"
+						},
+						{
+							"img": "/assets/images/home-page/samsung/testimonails/shoaib.png",
+							"title": "SHOAIB ANWAR",
+							"subTitle": "Senior Scheduler",
+							"desc": "&#39;&#39;I started my journey with Samsung Engineering back in 2014. Behind my\nsuccessful journey is the work environment, the professionalism, and the\nteamwork that exists at Samsung Engineering. Samsung Engineering has\nsupported me along my journey, giving me the support, encouragement, and\ncamaraderie I needed to pursue my goals. The opportunity to get involved\nwith complex projects and work with the support of team and manager makes\nSamsung Engineering an organization where you can really build a long-term\ncareer.&#39;&#39;"
+						},
+						{
+							"img": "/assets/images/home-page/samsung/testimonails/jerome.png",
+							"title": "JEROME J. CRESINI",
+							"subTitle": "HSE Manager",
+							"desc": "&#39;&#39;I am proud to work and be a part of Samsung Engineering because of the\ndiverse culture and opportunity to become part of a professional and dynamic\nteam composed of competent and project goal -oriented colleagues willing to\nextend a helping hand for you to grow both personally and professionally.\nVarious challenges offers opportunities to learn new things and motivates\nme. It is a place that empowers employees and values employee’s\ndevelopment.&#39;&#39;"
+						},
+						{
+							"img": "/assets/images/home-page/samsung/testimonails/venkata.png",
+							"title": "M. VENKATA RAMANAN",
+							"subTitle": "Instrumentation Superintendent",
+							"desc": "&#39;&#39;Samsung Engineering gave me an opportunity to work as a Lead Engineer for\none of Instrumentation Design project which was the pilot project for the\nClient. Due to the nature of the project, engineering and Construction team\nwas duly followed till the commissioning stage to achieve the progress. As a\nresult, we achieved Client satisfaction reorganizing our performance. With\nthe same courage I continue to work for the ongoing and forthcoming\nprojects.&#39;&#39;"
+						}]'
+						class="w-100"
+					></hyr-carousel>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-padding-bottom">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-4 p-0">
+						<div class="why-sec-box position-relative">
+							<div class="content-section d-flex align-items-center flex-column">
+								<h2 class="text-white">WHY SAMSUNG ENGINEERING?</h2>
+								<a
+									href="http://www.samsungengineering.com/careers/professions/common/view"
+									target="_blank"
+									class="btn btn-dark btn-lg"
+									>Learn More</a
+								>
+							</div>
+							<img src="../../../../assets/images/home-page/samsung/why-engineer.jpg" alt="" />
+						</div>
+					</div>
+					<div class="col-md-4 p-0">
+						<div class="why-sec-box position-relative">
+							<div class="content-section d-flex align-items-center flex-column">
+								<h2 class="text-white">LIFE AT SAMSUNG ENGINEERING</h2>
+								<a href="#" target="_blank" class="btn btn-dark btn-lg">Learn More</a>
+							</div>
+							<img src="../../../../assets/images/home-page/samsung/life-at-smasung.jpg" alt="" />
+						</div>
+					</div>
+					<div class="col-md-4 p-0">
+						<div class="why-sec-box position-relative">
+							<div class="content-section d-flex align-items-center flex-column">
+								<h2 class="text-white">PERKS AT SAMSUNG ENGINEERING</h2>
+								<a href="#" target="_blank" class="btn btn-dark btn-lg">Learn More</a>
+							</div>
+							<img src="../../../../assets/images/home-page/samsung/perks-at-samsung.jpg" alt="" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="leadership section-padding-bottom">
+			<div class="container">
+				<div class="row">
+					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
+						<img
+							src="../../../../assets/images/home-page/samsung/leadership.svg"
+							class="icon-leadership"
+							alt=""
+						/>
+						<h2>LEADERSHIP</h2>
+						<a
+							href="https://www.samsungengineering.com/aboutUs/leadership/common/view#vice"
+							target="_blank"
+							class="btn btn-primary btn-white btn-lg mb-5"
+							>Discover</a
+						>
+					</div>
+					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
+						<img
+							src="../../../../assets/images/home-page/samsung/awards.svg"
+							class="icon-leadership"
+							alt=""
+						/>
+						<h2>AWARDS</h2>
+						<a
+							href="https://www.samsungengineering.com/aboutUs/awards/common/view"
+							target="_blank"
+							class="btn btn-primary btn-white btn-lg mb-5"
+							>Discover</a
+						>
+					</div>
+					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
+						<img
+							src="../../../../assets/images/home-page/samsung/going-projects.svg"
+							class="icon-leadership"
+							alt=""
+						/>
+						<h2>ON - GOING PROJECTS</h2>
+						<a href="#" class="btn btn-primary btn-white btn-lg mb-5">Discover</a>
+					</div>
+					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
+						<img
+							src="../../../../assets/images/home-page/samsung/global-office.svg"
+							class="icon-leadership"
+							alt=""
+						/>
+						<h2>GLOBAL OFFICES</h2>
+						<a
+							href="https://www.samsungengineering.com/aboutUs/globalOffice/common/goView"
+							target="_blank"
+							class="btn btn-primary btn-white btn-lg mb-5"
+							>Discover</a
+						>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="talent-community section-padding-bottom">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6 p-0">
+						<div class="talent-img">
+							<img src="../../../../assets/images/home-page/samsung/talent.jpg" alt="" />
+						</div>
+					</div>
+					<div class="col-md-6 p-0">
+						<div
+							class="talent-box text-center d-flex flex-column align-items-center justify-content-center"
+						>
+							<h2 class="text-white">TALENT COMMUNITY</h2>
+							<p class="mb-3">Register your profile and get noticed by our Recruitment Experts!</p>
+							<p>
+								By joining our talent community, though you have not officially applied for any
+								particular position, our state-of-the-art AI matching technology will let our
+								Recruitment Experts know that<br />
+								you are interested in joining our team and will suggest your profile to the best
+								suitable available vacancies, increasing your possibilities to get hired.
+							</p>
+							<p class="mb-3">
+								Join our growing Talent Community to keep up to date with our company vacancies and be
+								the first to know about new opportunities.
+							</p>
+							<p>Join our Talent Community!</p>
+							<a href="/jobs" class="btn btn-primary btn-white btn-lg">Join us</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<footer class="footer">
+			<div class="container">
+				<div class="row d-flex align-items-center">
+					<div class="col-md-6 text-center text-md-left mb-2 mb-md-0">
+						<a href="#" class="btn btn-orange btn-lg" target="_blank">Report a fraud</a>
+					</div>
+					<div class="col-md-6 text-center text-md-right">
+						<p class="text-white m-0">Global HR Center Samsung Engineering United Arab Emirates</p>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</section>
+</div>
+<script>
+	let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+	function scrollEventListener() {
+		const st = window.pageYOffset || document.documentElement.scrollTop;
+		if (st > lastScrollTop) {
+			document.querySelector('#header')?.classList.add('header-fixed');
+		} else {
+			document.querySelector('#header')?.classList.remove('header-fixed');
+		}
+		lastScrollTop = st <= 0 ? 0 : st;
+	}
+
+	document.addEventListener('scroll', scrollEventListener);
+</script>

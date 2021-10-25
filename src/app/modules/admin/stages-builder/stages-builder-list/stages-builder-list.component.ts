@@ -3,13 +3,14 @@ import { Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { Stage, StagesList } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { StagesBuilderService } from '../stages-builder.service';
+import { upperCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-stages-builder-list',
@@ -21,10 +22,10 @@ export class StagesBuilderListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	selectedFilter = 'Active';
+	selectedFilter = 'active';
 	searchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: 'active',
 	};
 
 	pagination: Pagination = getPaginationInitials();
@@ -47,7 +48,7 @@ export class StagesBuilderListComponent implements OnInit {
 	initRoles(): void {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE);
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_DELETE);
 	}
 
 	submitSearch({ query, filter }: any): void {
@@ -66,6 +67,18 @@ export class StagesBuilderListComponent implements OnInit {
 			})
 			.subscribe(
 				(res: StagesList) => {
+					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+						res.docs.forEach((stage: Stage) => {
+							if (
+								stage.translations &&
+								stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
+							) {
+								stage.name =
+									stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
+							}
+						});
+					}
+
 					this.list = res;
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},

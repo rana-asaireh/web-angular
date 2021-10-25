@@ -1,20 +1,43 @@
-<div [formGroup]="form" class="d-flex" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
-	<div *ngFor="let radio of input?.config?.values; index as i" [ngClass]="radio.classes">
-		<input
-			type="radio"
-			[id]="input.key + i"
-			[formControlName]="input.key"
-			[value]="radio.value"
-			aria-label="radio"
-			(change)="inputChanged(radio.value)"
-		/>
-		<label class="form-check-label px-2" [for]="input.key + i">
-			<span>{{ input.label + radio.label | translate }}</span>
-			<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" [ngClass]="radio.imageClasses" />
-		</label>
-		<span class="checkmark"></span>
+<div [formGroup]="form" class="d-flex flex-column" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
+	<label class="mb-1" *ngIf="input?.config?.mainRadioLabel">
+		{{ input?.config?.mainRadioLabel }}
+		<span
+			*ngIf="input?.validation?.required"
+			[ngbTooltip]="'validation.is_required' | translate"
+			class="text-danger fs-13"
+			>*</span
+		>
+	</label>
+	<div class="d-flex" [ngClass]="input.config?.radioListClasses">
+		<div
+			*ngFor="let radio of input?.config?.values; index as i"
+			[ngClass]="radio.classes"
+			class="custom-control custom-radio mx-2"
+		>
+			<input
+				type="radio"
+				[id]="input.key + i"
+				[formControlName]="input.key"
+				[value]="radio.value"
+				aria-label="radio"
+				(change)="inputChanged(radio.value)"
+				[attr.disabled]="input?.config?.isReadOnly ? false : null"
+				class="custom-control-input"
+			/>
+			<label
+				[ngClass]="input?.config?.isReadOnly ? '' : 'clickable'"
+				[for]="input.key + i"
+				*ngIf="radio.label || radio.imageSrc"
+				class="custom-control-label"
+			>
+				<span>{{ input.label + radio.label | translate }}</span>
+				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" [ngClass]="radio.imageClasses" />
+			</label>
+			<span class="checkmark"></span>
+		</div>
 	</div>
 </div>
+
 <!-- ngb radio -->
 <div [formGroup]="form" *ngIf="input.config?.isNgbRadio">
 	<div

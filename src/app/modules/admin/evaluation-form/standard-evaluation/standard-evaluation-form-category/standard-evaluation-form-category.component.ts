@@ -3,6 +3,8 @@ import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
+import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-category',
@@ -13,23 +15,32 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	@Input() public category: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
+	@Input() formValue: any;
 	@Output() categoryScoreChanged = new EventEmitter<any>();
 	comments!: InputBase<string>;
 	categoryInformation: {
 		categoryId: string;
 		categoryWeight: number;
-		criteria: { id: string; weight: number; value: number }[];
+		criteria: { id: string; weight: number; value: number; type: string }[];
 	} = {
 		categoryId: '',
 		categoryWeight: 0,
 		criteria: [],
 	};
 	categoryScore = 0;
+	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
+	categoryFreeQuestions: Criterion[] = [];
+	weightedQuestionsWeightSum = 0;
+	weightsRestored = false;
+	showFreeQuestionNamesErrorMsg = false;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.addCommentsToCategoryForm();
+		this.weightedQuestionsWeightSum = this.getSumOfWeightedQuestionsWeights(this.category.criteria);
+		this.getAllFreeQuestions(this.category.criteria);
 		this.prepareCategoryInformation();
 	}
 
@@ -53,17 +64,74 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	prepareCategoryInformation(): void {
 		this.categoryInformation.categoryId = this.category._id;
 		this.categoryInformation.categoryWeight = this.category.weight;
-		this.categoryInformation.criteria = (this.category.criteria as any[]).map(criterion => {
-			return { id: criterion._id, weight: criterion.weight, value: 0 };
-		});
+		this.categoryInformation.criteria = (this.category.criteria as any[])
+			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
+			.map(criterion => {
+				return {
+					id: criterion._id,
+					weight:
+						this.categoryFreeQuestions.length && this.weightedQuestionsWeightSum
+							? criterion.weight * (100.0 / this.weightedQuestionsWeightSum)
+							: criterion.weight,
+					value: 0,
+					type: criterion.type,
+				};
+			});
 	}
 
-	criterionValueChanged(event: { id: string; value: number }): void {
-		const criterionToUpdate = this.categoryInformation.criteria.find(criterion => criterion.id === event.id);
+	criterionValueChanged(event: { criterion: Criterion; value: number }): void {
+		if (event.criterion.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION) {
+			// Yes/No questions' values are not part of the score calculation
+			return;
+		}
+		const criterionToUpdate = this.categoryInformation.criteria.find(
+			criterion => criterion.id === event.criterion._id,
+		);
 		if (criterionToUpdate) {
 			criterionToUpdate.value = event.value;
 			this.calculateCategoryScore();
+		} else {
+			// if it's not found then it's a free question that is answered for the first time
+			this.addFreeQuestionToCategoryInfo(event);
 		}
+	}
+
+	addFreeQuestionToCategoryInfo(event: { criterion: Criterion; value: number }): void {
+		const criterionToAdd = {
+			id: event.criterion._id,
+			weight: 0,
+			value: event.value,
+			type: event.criterion.type,
+		};
+		const freeQuestions = this.categoryInformation.criteria.filter(
+			criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+		);
+		if (!freeQuestions.length) {
+			// if there are no other free questions the this new question will take 100 - weightedQuestionsWeightSum
+			criterionToAdd.weight = 100 - this.weightedQuestionsWeightSum;
+		} else {
+			// 100 - weightedQuestionsWeightSum will be divided on all of the free questions equally
+			const newWeight = (100 - this.weightedQuestionsWeightSum) / (freeQuestions.length + 1);
+			freeQuestions.forEach(freeQuestion => {
+				freeQuestion.weight = newWeight;
+			});
+			criterionToAdd.weight = newWeight;
+		}
+		this.categoryInformation.criteria.push(criterionToAdd);
+		if (!this.weightsRestored) {
+			// restore weighted questions' original weights if not restored
+			this.restoreWeightedQuestionsWeights(this.category.criteria);
+		}
+		this.calculateCategoryScore();
+	}
+
+	restoreWeightedQuestionsWeights(criteria: Criterion[]): void {
+		this.categoryInformation.criteria
+			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
+			.forEach(criterion => {
+				criterion.weight = criteria.find(item => item._id === criterion.id)?.weight || 0;
+			});
+		this.weightsRestored = true;
 	}
 
 	calculateCategoryScore(): void {
@@ -73,5 +141,29 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 		});
 		this.categoryScore = (this.categoryScore * this.categoryInformation.categoryWeight) / 100.0;
 		this.categoryScoreChanged.emit({ id: this.categoryInformation.categoryId, score: this.categoryScore });
+	}
+
+	getAllFreeQuestions(criteria: Criterion[]): void {
+		if (this.formValue) {
+			this.categoryFreeQuestions = [];
+		} else {
+			this.categoryFreeQuestions = criteria.filter(
+				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+			);
+		}
+	}
+
+	getSumOfWeightedQuestionsWeights(criteria: Criterion[]): number {
+		return criteria
+			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
+			.reduce((total, criterion) => total + criterion.weight, 0);
+	}
+
+	freeQuestionNameChanged(): void {
+		// a;; names must be unique
+		const freeQuestionNames = Object.entries(this.form.value)
+			.filter(([objKey, objValue]) => objKey.includes('display_name_') && objValue)
+			.map(([, objValue]) => objValue);
+		this.showFreeQuestionNamesErrorMsg = new Set(freeQuestionNames).size !== freeQuestionNames.length;
 	}
 }

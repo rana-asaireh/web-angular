@@ -25,68 +25,16 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 		},
 	});
 
-	weights: InputBase<string | boolean>[] = [
-		new TextBox({
-			key: 'excellent',
-			label: '',
-			placeholder: 'settings.evaluation_form.excellent',
-			config: {
-				isReadOnly: true,
-				addonLabel: '100%',
-				hideTopLabel: true,
-			},
-		}),
-		new TextBox({
-			key: 'very_good',
-			label: '',
-			placeholder: 'settings.evaluation_form.good',
-			config: {
-				isReadOnly: true,
-				addonLabel: '80%',
-				hideTopLabel: true,
-			},
-		}),
-		new TextBox({
-			key: 'good',
-			label: ' ',
-			placeholder: 'settings.evaluation_form.moderate',
-			config: {
-				isReadOnly: true,
-				addonLabel: '60%',
-				hideTopLabel: true,
-			},
-		}),
-		new TextBox({
-			key: 'fair',
-			label: '',
-			placeholder: 'settings.evaluation_form.marginal',
-			config: {
-				isReadOnly: true,
-				addonLabel: '40%',
-				hideTopLabel: true,
-			},
-		}),
-		new TextBox({
-			key: 'poor',
-			label: '',
-			placeholder: 'settings.evaluation_form.poor',
-			config: {
-				isReadOnly: true,
-				addonLabel: '20%',
-				hideTopLabel: true,
-			},
-		}),
-	];
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	get weightsGroup(): any {
 		return this.formGroup.get('weights') as FormGroup;
 	}
+
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {
 		this.formGroup.addControl('evaluationName', this.inputsGenerator.generateFormControl(this.evaluationName));
-		this.formGroup.addControl('weights', this.inputsGenerator.generateFormGroup(this.weights));
 
 		// fill name for update
 		if (this.evaluationNameVal) {

@@ -13,6 +13,7 @@ import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
+import { UsedRanks } from '@shared/models/used-rank.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -154,19 +155,17 @@ export class TalentAcquisitionService {
 	}
 
 	// fill options list of drop down
-	// we need to return it as promise to wait the the drop schema before init values
-	fillDropDownOption(listArray: any): Promise<any> {
+	fillDropDownOption(listArray: any): any {
 		this.optionsList = [];
-		return new Promise(resolve => {
-			listArray.map((item: any, index: number) => {
-				this.optionsList.push({
-					id: index,
-					key: item._id,
-					value: item.job_seeker || item.name,
-				});
-				resolve(this.optionsList);
+		listArray.map((item: any, index: number) => {
+			this.optionsList.push({
+				id: index,
+				key: item._id,
+				value: item.job_seeker || item.name,
 			});
 		});
+
+		return this.optionsList;
 	}
 
 	getJobseekersInFolder(id: string = '', options: any = {}): Observable<FolderJobseekers> {
@@ -463,7 +462,7 @@ export class TalentAcquisitionService {
 
 	getSharedApplications(options: any): Observable<SharedApplicationsList> {
 		return this.http.get<SharedApplicationsList>(
-			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${options?.page || '1'}`,
+			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${options?.page || '1'}&sort=updatedAt:-1`,
 		);
 	}
 
@@ -508,6 +507,36 @@ export class TalentAcquisitionService {
 			.pipe(
 				map((data: any) => {
 					return data as SuggestedCandidates;
+				}),
+			);
+	}
+
+	getJobseekersWithSameRank(applicationId: string, rank: number, page: number): Observable<UsedRanks> {
+		return this.http
+			.get(
+				`${apiPaths.admin.talentAcquisition.rankUsed
+					.replace('{id}', applicationId)
+					.replace('{rank}', rank.toString())}?page=${page}`,
+			)
+			.pipe(
+				map((data: any) => {
+					return data as UsedRanks;
+				}),
+			);
+	}
+
+	// add a rank to the application
+	rankApplication(applicationId: string, rank: number): Observable<any> {
+		return this.http
+			.put(
+				apiPaths.admin.talentAcquisition.rankApplication
+					.replace('{id}', applicationId)
+					.replace('{rank}', rank.toString()),
+				{},
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
 				}),
 			);
 	}

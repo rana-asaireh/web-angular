@@ -26,7 +26,7 @@
 				<div class="d-flex">
 					<div class="col-md-5">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
 					<span *ngIf="evaluationResult.created_at">{{
-						evaluationResult.created_at | date: 'd MMMM, y'
+						evaluationResult.created_at | localizedDate: 'd MMMM, y':undefined:translateService.currentLang
 					}}</span>
 					<span *ngIf="!evaluationResult.created_at">-</span>
 				</div>
@@ -45,7 +45,14 @@
 						class="w-100"
 						classes="btn-primary w-100"
 						label="talent_acquisition.view_evaluation_form"
-						(clicked)="evaluationResultsService.viewEvaluationForm(evaluationResult, false, true)"
+						(clicked)="
+							evaluationResultsService.viewEvaluationForm(
+								evaluationResult,
+								false,
+								true,
+								evaluationFormLayoutContent
+							)
+						"
 					>
 					</hyr-button>
 				</div>

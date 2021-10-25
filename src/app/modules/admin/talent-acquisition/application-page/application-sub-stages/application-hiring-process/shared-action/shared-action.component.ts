@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
+import { EvaluationFormLayoutService } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 
 @Component({
@@ -40,6 +41,8 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	evaluationResults: EvaluationResult[] = [];
 	sharedWithHiringManager: any[] = [];
 	currentLang = '';
+	evaluationFormLayoutContent = '';
+	document = document;
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
@@ -47,7 +50,8 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
+		private evaluationFormLayoutService: EvaluationFormLayoutService,
 	) {}
 
 	ngOnInit(): void {
@@ -60,6 +64,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 			});
 		}
 		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
+		this.getActiveLayout();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -68,6 +73,12 @@ export class SharedActionComponent implements OnInit, OnChanges {
 				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
 			);
 		}
+	}
+
+	getActiveLayout(): void {
+		this.evaluationFormLayoutService.getActiveLayout().subscribe(layout => {
+			this.evaluationFormLayoutContent = layout ? layout.content : '';
+		});
 	}
 
 	getHiringManagerString(jobPost: JobPostGETModel): string {
@@ -149,5 +160,6 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
 		modalReference.componentInstance.activeInterview = this.activeInterview;
 		modalReference.componentInstance.evaluationResults = this.evaluationResults;
+		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
 	}
 }

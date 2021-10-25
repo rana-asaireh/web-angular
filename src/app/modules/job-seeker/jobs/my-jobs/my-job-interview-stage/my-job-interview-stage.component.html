@@ -3,11 +3,15 @@
 		<h6>{{ 'job_seeker.interview_call' | translate }}</h6>
 		<ul class="list-unstyled fs-14">
 			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_date' | translate }}: {{ interview.details.time | date: 'd MMM, y' }}
+				{{ 'job_seeker.interview_date' | translate }}:
+				{{ interview.details.time | localizedDate: 'd MMM, y':undefined:translate.currentLang }}
 			</li>
 			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_time' | translate }}: {{ interview.details.time | date: 'h:mm a' }} -
-				{{ interviewEndTime | date: 'h:mm a' }} ({{ interview.details.timezone }})
+				{{ 'job_seeker.interview_time' | translate }}:
+				{{ interview.details.time | localizedDate: 'h:mm a':undefined:translate.currentLang }} -
+				{{ interviewEndTime | localizedDate: 'h:mm a':undefined:translate.currentLang }} ({{
+					interview.details.timezone
+				}})
 			</li>
 			<li class="mb-1">
 				<div class="mb-1">
@@ -31,8 +35,19 @@
 						{{ interview.details.online_meetings[0].passcode }}
 					</div>
 				</div>
-				<div class="mb-1" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
-					{{ 'talent_acquisition.interview_venue' | translate }}: {{ interview.details.address }}
+				<div class="mb-1 d-flex" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
+					{{ 'talent_acquisition.interview_venue' | translate }}:
+					<span *ngIf="!interviewLocation" class="ml-1">{{ interview.details.address }}</span>
+					<span *ngIf="interviewLocation && !interviewLocation.show_on_map" class="ml-1">{{
+						interviewLocation.address
+					}}</span>
+					<a
+						*ngIf="interviewLocation && interviewLocation.show_on_map"
+						class="text-primary text-decoration-underline-hover cursor-pointer mx-1"
+						(click)="openLocationOnMap(interviewLocation)"
+					>
+						{{ interviewLocation.address }}
+					</a>
 				</div>
 			</li>
 		</ul>
@@ -52,7 +67,7 @@
 			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
 		</div>
 	</div>
-	<div *ngIf="!interview.details.response" class="w-100 border-top mt-4 pt-4">
+	<div *ngIf="!interview.details.response" class="w-100 d-flex border-top mt-4 pt-4">
 		<hyr-button
 			type="button"
 			classes="btn-outline-primary"
@@ -83,12 +98,12 @@
 </div>
 
 <ng-template #reasonForRejection let-modal>
-	<div class="modal-header p-4">
+	<div class="modal-header">
 		<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
 			{{ 'job_seeker.reason_for_rejection_title' | translate }}
 		</h6>
 	</div>
-	<div class="modal-body pt-0 px-4">
+	<div class="modal-body">
 		<div class="form-group">
 			<hyr-form-input [input]="reason" [form]="reasonForm"></hyr-form-input>
 		</div>

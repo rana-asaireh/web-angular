@@ -2,8 +2,8 @@
 	<div class="col-12 mb-3">
 		<div class="d-flex justify-content-between border-bottom py-2">
 			<div class="d-flex flex-column">
-				<h2 class="fs-18 mb-0">{{ jobDetails?.basic_details?.title }}</h2>
-				<span class="fs-14 mt-3 text-headings"
+				<h2 class="fs-18 mb-0 text-headings">{{ jobDetails?.basic_details?.title }}</h2>
+				<span class="fs-14 text-body mt-3"
 					>{{ 'man_power_plan.org_structure' | translate }}:
 					{{ jobDetails?.basic_details?.org_structure?.name }}</span
 				>
@@ -23,21 +23,27 @@
 			</hyr-button>
 		</div>
 	</div>
+
 	<div class="col-12 mb-4">
-		<hyr-stages-list
-			[activeStage]="activeStage"
-			[stagesList]="stagesList"
-			(stageSelected)="stageSelected($event)"
-		></hyr-stages-list>
+		<hyr-stages-list [activeStage]="activeStage" [stagesList]="stagesList" (stageSelected)="stageSelected($event)">
+		</hyr-stages-list>
 	</div>
-	<div class="col-md-3">
+
+	<div class="col-lg-3">
 		<hyr-talent-acquisition-filters
+			*hyrStickySideBar="{}"
 			(filter)="filter($event)"
 			(searchReset)="reset()"
 			[filters]="filters || null"
-		></hyr-talent-acquisition-filters>
+		>
+		</hyr-talent-acquisition-filters>
 	</div>
-	<div class="col-md-9" *ngIf="applicantsList">
+
+	<div *ngIf="!applicantsList" class="col-lg-9">
+		<hyr-spinner></hyr-spinner>
+	</div>
+
+	<div class="col-lg-9" *ngIf="applicantsList">
 		<div class="mb-3">
 			<hyr-applicants-top-bar
 				[jobId]="jobId"
@@ -45,6 +51,7 @@
 				(cvUploaded)="cvUploaded($event)"
 				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
 				[stagesList]="stagesList"
+				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>
 		</div>
 		<hyr-applicant-card
@@ -57,9 +64,11 @@
 			*ngFor="let applicantData of applicantsList.docs"
 		></hyr-applicant-card>
 
-		<div class="no-results-msg text-capitalize" *ngIf="!applicantsList?.totalDocs">
-			<span class="material-icons fs-60"> plagiarism </span>
-			{{ 'talent_acquisition.no_applicants_in_this_stage' | translate }}
+		<div class="no-results-msg text-capitalize bg-white py-5" *ngIf="!applicantsList?.totalDocs">
+			<img src="/assets/images/no-result/no-result.svg" class="w-12_5" alt="" />
+			<span class="mt-2 fs-16 text-body">
+				{{ 'talent_acquisition.no_applicants_in_this_stage' | translate }}
+			</span>
 		</div>
 
 		<hyr-pagination

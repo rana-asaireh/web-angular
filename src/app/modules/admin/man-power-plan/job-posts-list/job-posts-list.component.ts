@@ -30,14 +30,13 @@ export class JobPostsListComponent implements OnInit {
 	reloadBudgetedVacanciesPostsSubject: Subject<void> = new Subject<void>();
 	reloadJobRequisitionsPostsSubject: Subject<void> = new Subject<void>();
 	reloadPublishedPostsSubject: Subject<void> = new Subject<void>();
-	statusList!: Status[];
+	statusList: Status[] = [];
 	userOrgStructures!: OrgStructure[];
 	websiteSettings: any;
 	isBudgetedVacanciesTabVisible = false;
 	isPublishedJobsTabVisible = false;
 	isInterviewTabVisible = false;
 	isSharedTabVisible = false;
-	isSharedOffersTabVisible = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -63,7 +62,7 @@ export class JobPostsListComponent implements OnInit {
 			this.statusList = data;
 		});
 		this.loadOrganizationStructures();
-		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: any) => {
 			this.websiteSettings = data;
 		});
 
@@ -82,11 +81,6 @@ export class JobPostsListComponent implements OnInit {
 
 		this.isSharedTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.isSuperAdmin();
-
-		this.isSharedOffersTabVisible =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin();
 
 		this.setActiveTab();
@@ -108,7 +102,7 @@ export class JobPostsListComponent implements OnInit {
 			this.activeTab = 'interviews';
 		} else if (currentRoute.includes('shared_profiles') && this.isSharedTabVisible) {
 			this.activeTab = 'shared_profiles';
-		} else if (currentRoute.includes('shared_offers') && this.isSharedOffersTabVisible) {
+		} else if (currentRoute.includes('shared_offers')) {
 			this.activeTab = 'shared_offers';
 		} else if (this.isBudgetedVacanciesTabVisible) {
 			this.activeTab = 'budgeted_vacancies';
@@ -167,10 +161,16 @@ export class JobPostsListComponent implements OnInit {
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
+		const params = {};
+		Object.keys(this.activatedRoute.snapshot.queryParams).forEach((key: string) => {
+			params[key] = null;
+		});
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
-			queryParams: { 'selected-tab': tabId },
+			queryParams: { ...params, 'selected-tab': tabId },
 			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
 		});
 	}
 }

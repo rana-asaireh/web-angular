@@ -1,11 +1,11 @@
 <div class="d-flex">
 	<ng-container *ngFor="let item of actions">
-		<div class="mr-1">
+		<div class="">
 			<hyr-button
 				*ngIf="item.isAllowed"
 				[icon]="item.icon"
 				[disabled]="!item.isAllowed"
-				classes="primary-border px-1 fs-16 btn-sm"
+				classes="px-1 mr-1 fs-16 btn-sm btn-outline-primary"
 				(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
 				[ngbTooltip]="item.title | translate"
 			></hyr-button>
@@ -77,12 +77,22 @@
 		></hyr-apply-to-job-modal>
 	</ng-template>
 
-	<!--reject candidate modal-->
+	<!--reject a candidate modal-->
 	<ng-template #rejectCandidateModal>
 		<hyr-reason-input-modal
 			[config]="rejectModalConfigInput"
 			(confirm)="rejectCandidate($event)"
 			(closeModal)="closeModal()"
 		></hyr-reason-input-modal>
+	</ng-template>
+
+	<!--rank an application modal-->
+	<ng-template #rankApplicationModal>
+		<hyr-add-rank-modal
+			[applicationId]="applicantData._id"
+			[applicationRank]="applicantData.rank"
+			(rankSubmitted)="rankApplication($event)"
+			(closeModal)="closeModal()"
+		></hyr-add-rank-modal>
 	</ng-template>
 </div>

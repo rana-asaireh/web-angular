@@ -1,6 +1,6 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="h-100 pb-4 border-bottom">
 	<div class="row no-gutters justify-content-between h-100">
-		<div class="col-12 col-xl-3 py-3 border-right">
+		<div class="col-12 col-xl-3 py-3 border-right border-bottom">
 			<div class="mx-3">
 				<h5 class="pb-3 border-bottom fs-16">{{ 'talent_acquisition.offer_details' | translate }}</h5>
 				<hyr-form-input
@@ -101,12 +101,17 @@
 			<div class="d-flex justify-content-end mt-2 px-4">
 				<hyr-logo></hyr-logo>
 			</div>
-			<h4 class="text-center my-5 mx-2 fs-20">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
+			<h4 class="text-center my-5 mx-2 fs-18">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
 			<div class="mb-3 mx-4 height-md d-flex flex-column h-100">
-				<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
-				<label class="text-danger fs-13 my-2" *ngIf="!editorContent && submitted">
-					{{ 'validation.is_required' | translate }}
-				</label>
+				<div *ngIf="!currentOfferLetter?.is_document">
+					<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
+					<label class="text-danger fs-13 my-2" *ngIf="!editorContent && submitted">
+						{{ 'validation.is_required' | translate }}
+					</label>
+				</div>
+				<div *ngIf="currentOfferLetter?.is_document" class="text-center">
+					{{ 'talent_acquisition.word_document_hint' | translate }}
+				</div>
 				<h6 class="my-3">
 					{{ 'settings.offer_settings.benefits_list' | translate }}
 				</h6>

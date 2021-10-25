@@ -38,6 +38,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() applicationRated = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
+	@Output() applicationRanked = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -46,6 +47,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('applyToJobModal') applyToJobModal: any;
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
+	@ViewChild('rankApplicationModal') rankApplicationModal: any;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost;
 	shareToAgencyModalReference: NgbModalRef | null = null;
@@ -75,6 +77,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
+			{
+				key: 'rank_application',
+				icon: 'trending_up',
+				modal: this.rankApplicationModal,
+				title: 'talent_acquisition.rank_application',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
 			{
 				key: 'show_profile',
 				icon: 'person',
@@ -157,7 +166,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: `candidate_search.apply`,
 				message: 'supre_to_move_this_candidate_to_applied',
 				modal: this.applyToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
 			},
 			{
 				actionName: 'shareToAgency',
@@ -436,8 +445,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			});
 			return;
 		}
+		const fileExtension = fileKey.split('.');
 		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName + '.' + fileKey.split('.')[1], data);
+			downloadFile(fileName + '.' + fileExtension[fileExtension.length - 1], data);
 		});
 	}
 
@@ -454,5 +464,19 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				);
 				this.removedFromFolder.emit();
 			});
+	}
+
+	rankApplication(event: any): void {
+		this.talentAcquisitionService.rankApplication(this.applicantData._id, event.rank).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.application_ranked_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			this.applicationRanked.emit();
+			this.closeModal();
+		});
 	}
 }

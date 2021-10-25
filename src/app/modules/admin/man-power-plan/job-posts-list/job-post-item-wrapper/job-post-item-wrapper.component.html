@@ -1,6 +1,7 @@
-<div class="row">
-	<div class="col-3">
+<div class="row mx-n1">
+	<div class="col-md-12 col-lg-3 px-1">
 		<hyr-left-side-filter
+			*hyrStickySideBar="{}"
 			[showSubmitButton]="false"
 			[sections]="filterSections"
 			[formGroup]="filtersForm"
@@ -11,10 +12,10 @@
 		>
 		</hyr-left-side-filter>
 	</div>
-	<div class="col-9">
-		<div class="w-100 pb-2 border-bottom d-flex justify-content-between align-items-center">
-			<div class="d-flex align-items-center">
-				<div class="d-flex justify-content-center align-items-center mx-2">
+	<div class="col-md-12 col-lg-9">
+		<div class="d-xl-flex justify-content-xl-between align-items-xl-center mt-3 mt-m-0 mb-2">
+			<div class="w-100 d-md-flex align-items-md-center">
+				<div class="d-md-flex justify-content-md-center align-items-md-center mr-md-1 mt-1 mt-md-0">
 					<hyr-form-input
 						[input]="orgStructDropdown"
 						[form]="form"
@@ -29,16 +30,20 @@
 					(dropdownChanged)="jobRequisitionTypeChange($event)"
 				></hyr-form-input>
 			</div>
-			<hyr-button
-				*ngIf="type === 'budgeted_vacancies' && canCreate"
-				classes="btn btn-primary mt-4"
-				label="man_power_plan.add_new_job"
-				(clicked)="addBudgetedVacancies()"
-			></hyr-button>
+			<div class="w-100 d-lg-flex justify-content-xl-end mt-4">
+				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
+				<hyr-button
+					*ngIf="type === 'budgeted_vacancies' && canCreate"
+					classes="btn-primary mt-2 mt-xl-0"
+					label="man_power_plan.add_new_job"
+					(clicked)="addBudgetedVacancies()"
+				></hyr-button>
+			</div>
 		</div>
 		<div class="w-100">
 			<hyr-no-results-found
 				[noResultsFound]="jobPostList.docs && jobPostList.docs.length === 0"
+				wraperClasses="min-vh-100"
 				[icon]="{ name: 'work_outline', size: 'fs-40' }"
 				label="man_power_plan.no_budgeted_vacancies_found"
 			>

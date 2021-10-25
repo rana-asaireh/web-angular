@@ -1,5 +1,15 @@
 @import '../../../styles/variables.scss';
 .left-side-filter {
+	will-change: min-height;
+}
+
+.left-side-filter-form {
+	transform: translate(0, 0); /* For browsers don't support translate3d. */
+	transform: translate3d(0, 0, 0);
+	will-change: position, transform;
+}
+.left-side-filter {
+	top: 90px;
 	::ng-deep {
 		.card {
 			border-radius: 0 !important;

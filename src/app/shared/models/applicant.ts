@@ -7,6 +7,7 @@ import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
 import { JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
+import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 
 export interface JobSeeker {
@@ -80,6 +81,7 @@ export interface JobSeeker {
 	folder?: string;
 	score?: number;
 	jobseekers_skills?: DropdownListItem[];
+	national_id: string;
 }
 
 export interface DocumentDetailRequested {
@@ -161,6 +163,8 @@ export interface Applicant {
 	__v: number;
 	by?: any[];
 	uploaded_by?: UploadedBy;
+	rank?: number;
+	questionnaire: JobQuestionsGroup;
 }
 
 export interface UploadedBy {

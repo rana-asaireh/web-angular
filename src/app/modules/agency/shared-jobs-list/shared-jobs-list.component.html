@@ -1,6 +1,7 @@
 <div class="row my-3">
 	<div class="col-md-3">
 		<hyr-left-side-filter
+			*hyrStickySideBar="{}"
 			[sections]="filterSections"
 			(formSubmitted)="filterChanged($event)"
 			(filterChanged)="filterChanged($event)"
@@ -13,19 +14,21 @@
 		<div class="d-flex justify-content-end">
 			<hyr-button
 				type="button"
+				class="w-100 w-sm-auto mt-2 mt-md-0"
 				classes="btn-outline-primary"
 				label="agency.download_cv_template"
 				fontIcon="icomoon-export-to-excel fs-20"
 				(clicked)="downloadBulkCvTemplate()"
 			></hyr-button>
 		</div>
+		<hyr-spinner *ngIf="!sharedJobsList"></hyr-spinner>
 		<div *ngIf="sharedJobsList" class="my-3">
 			<hyr-shared-job-item
 				*ngFor="let sharedJob of sharedJobsList.docs"
 				[sharedJob]="sharedJob"
 			></hyr-shared-job-item>
 		</div>
-		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="h-100"></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="sharedJobsList && sharedJobsList.totalPages && sharedJobsList.totalPages > 1"
 			(valueChange)="changePage($event)"

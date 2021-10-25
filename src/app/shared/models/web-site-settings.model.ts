@@ -1,3 +1,5 @@
+import { DropdownListItem } from './dropdown-list-item.model';
+
 export interface WebsiteSettings {
 	_id: string;
 	company_name: string;
@@ -12,4 +14,27 @@ export interface WebsiteSettings {
 	employer_registration: boolean;
 	job_approval: boolean;
 	default_currency: string;
+	default_values?: WebsiteSettingsDefaultValues;
+	show_national_id?: boolean;
+	script?: string;
+	default_social_sharing_image?: string;
+	main_site_title?: string;
+	site_description?: string;
+	site_keywords?: string[];
+	logo: string;
+	primary_color: string;
+	secondary_color: string;
+	heading_color: string;
+	text_color: string;
+	favicon: string;
+}
+
+export interface WebsiteSettingsDefaultValues {
+	_id: string;
+	job_post_country_of_residence?: DropdownListItem;
+	job_post_nationality?: DropdownListItem;
+	job_post_sector?: DropdownListItem;
+	jobseeker_country_of_residence?: DropdownListItem;
+	jobseeker_nationality?: DropdownListItem;
+	jobseeker_sector?: DropdownListItem;
 }

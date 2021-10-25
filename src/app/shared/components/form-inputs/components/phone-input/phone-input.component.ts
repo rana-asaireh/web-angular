@@ -1,29 +1,25 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { FormGroup, NgForm } from '@angular/forms';
-import { PHONE_INPUT_INITIALS } from '@shared/constants';
+import { PhoneInputService } from './phone-input.service';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
+import * as intlTelInput from 'intl-tel-input';
+
 @Component({
 	selector: 'hyr-phone-input',
 	templateUrl: './phone-input.component.html',
 	styleUrls: ['./phone-input.component.scss'],
 })
-export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
+export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() public options: intlTelInput.Options = {};
+	@Input() public E164PhoneNumber!: string | null;
 	@Output() inputUpdated = new EventEmitter<any>();
+	@ViewChild('intlTelInput') private inputElement!: ElementRef;
+	@ViewChild('containerDiv') private containerDiv!: ElementRef;
+	private privateIntlTelInput!: intlTelInput.Plugin;
 
-	@ViewChild('phoneDiv') phoneDiv: any;
-	@ViewChild('ngF') ngF: NgForm | null = null;
-
-	separateDialCode = PHONE_INPUT_INITIALS.separateDialCode;
-	preferredCountries: any[] = PHONE_INPUT_INITIALS.preferredCountries;
-	selectFirstCountry = PHONE_INPUT_INITIALS.selectFirstCountry;
-	phoneValidation = PHONE_INPUT_INITIALS.phoneValidation;
-	enableAutoCountrySelect = PHONE_INPUT_INITIALS.enableAutoCountrySelect;
-	enablePlaceholder = PHONE_INPUT_INITIALS.enablePlaceholder;
-	searchCountryFlag = PHONE_INPUT_INITIALS.searchCountryFlag;
-
-	constructor() {
+	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -36,53 +32,47 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 			placeholder: '',
 		};
 	}
-	ngOnInit(): void {}
-	ngAfterViewInit(): void {
-		if (this.ngF?.form) {
-			this.ngF.form.valueChanges.subscribe(newValue => {
-				if (
-					this.ngF?.form?.controls[this.input.key]?.dirty &&
-					newValue[this.input.key] !== this.form.controls[this.input.key].value &&
-					this.tellInputInstance
-				) {
-					this.form.controls[this.input.key].markAsTouched();
-					this.tellInputInstance.isValidNumber();
-					this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
-					this.inputUpdated.emit(this.tellInputInstance.getNumber());
-					if (this.tellInputInstance && newValue[this.input.key]) {
-						if (!this.tellInputInstance.isValidNumber()) {
-							this.form.controls[this.input.key].setErrors({
-								phone: true,
-							});
-						}
-					}
-				}
-			});
-		}
 
+	ngOnInit(): void {}
+
+	ngAfterViewInit(): void {
+		this.privateIntlTelInput = intlTelInput(this.inputElement.nativeElement, this.options);
 		if (this.form.controls) {
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {
-				if (this.ngF?.form?.controls[this.input.key]?.value !== value) {
-					this.ngF?.form?.controls[this.input.key]?.setValue(value);
-					Promise.resolve().then(() => {
-						if (value && this.tellInputInstance) {
-							this.tellInputInstance.setNumber(value);
-						}
-					});
+				this.syncValueWithNationalNumberValue(value);
+			});
+		}
+		this.containerDiv.nativeElement.querySelectorAll('.iti__country')?.forEach((element: any) => {
+			element.addEventListener('click', () => {
+				// reset the input on country change
+				this.form.controls[this.input.key].setValue('');
+				this.syncValueWithNationalNumberValue();
+			});
+		});
+		this.lookupCountry();
+	}
+
+	get intlTelInput(): intlTelInput.Plugin {
+		return this.privateIntlTelInput;
+	}
+
+	syncValueWithNationalNumberValue(value?: string): void {
+		value = value || this.form.controls[this.input.key].value;
+		const nationalNumber = this.privateIntlTelInput.getNumber();
+		// use set number to trigger country detection
+		this.privateIntlTelInput.setNumber(nationalNumber);
+		if (this.privateIntlTelInput && value !== nationalNumber) {
+			this.form.controls[this.input.key].setValue(nationalNumber);
+		}
+	}
+	lookupCountry(): void {
+		if (!this.form.controls[this.input.key].value) {
+			this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
+				if (!this.form.controls[this.input.key].value) {
+					this.intlTelInput.setCountry(result.country);
+					this.syncValueWithNationalNumberValue();
 				}
 			});
 		}
-		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
-		input?.addEventListener('countrychange', () => {
-			this.form.controls[this.input.key].setValue('');
-		});
-	}
-	get tellInputInstance(): any {
-		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
-		return (window as any).intlTelInputGlobals.getInstance(input);
-	}
-
-	ngOnDestroy(): void {
-		this.tellInputInstance.destroy();
 	}
 }

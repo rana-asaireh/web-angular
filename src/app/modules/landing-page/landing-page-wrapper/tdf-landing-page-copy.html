@@ -1,0 +1,770 @@
+<style>
+	:root {
+		/* Colors: */
+		--black: #000000;
+		--white: #ffffff;
+		--text: #666666;
+		--primary: #0f6cb3;
+		--hover: #0abcb1;
+	}
+
+	@font-face {
+		font-family: 'Proxima Nova Rg';
+		src: url('/assets/fonts/tdf-fonts/ProximaNova-Regular.eot');
+		src: url('/assets/fonts/tdf-fonts/ProximaNova-Regular.eot?#iefix') format('embedded-opentype'),
+			url('/assets/fonts/tdf-fonts/ProximaNova-Regular.woff2') format('woff2'),
+			url('/assets/fonts/tdf-fonts/ProximaNova-Regular.woff') format('woff'),
+			url('/assets/fonts/tdf-fonts/ProximaNova-Regular.ttf') format('truetype'),
+			url('/assets/fonts/tdf-fonts/ProximaNova-Regular.svg#ProximaNova-Regular') format('svg');
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Proxima Nova Alt Lt';
+		src: url('/assets/fonts/tdf-fonts/ProximaNovaA-Light.eot');
+		src: url('/assets/fonts/tdf-fonts/ProximaNovaA-Light.eot?#iefix') format('embedded-opentype'),
+			url('/assets/fonts/tdf-fonts/ProximaNovaA-Light.woff2') format('woff2'),
+			url('/assets/fonts/tdf-fonts/ProximaNovaA-Light.woff') format('woff'),
+			url('/assets/fonts/tdf-fonts/ProximaNovaA-Light.ttf') format('truetype'),
+			url('/assets/fonts/tdf-fonts/ProximaNovaA-Light.svg#ProximaNovaA-Light') format('svg');
+		font-weight: 300;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Proxima Nova Th';
+		src: url('/assets/fonts/tdf-fonts/ProximaNovaT-Thin.eot');
+		src: url('/assets/fonts/tdf-fonts/ProximaNovaT-Thin.eot?#iefix') format('embedded-opentype'),
+			url('/assets/fonts/tdf-fonts/ProximaNovaT-Thin.woff2') format('woff2'),
+			url('/assets/fonts/tdf-fonts/ProximaNovaT-Thin.woff') format('woff'),
+			url('/assets/fonts/tdf-fonts/ProximaNovaT-Thin.ttf') format('truetype'),
+			url('/assets/fonts/tdf-fonts/ProximaNovaT-Thin.svg#ProximaNovaT-Thin') format('svg');
+		font-weight: 100;
+		font-style: normal;
+		font-display: swap;
+	}
+	.fs-16 {
+		font-size: 14px !important;
+	}
+	@media (min-width: 768px) {
+		.fs-16 {
+			font-size: 16px !important;
+		}
+	}
+
+	.fs-20 {
+		font-size: 16px !important;
+	}
+	@media (min-width: 768px) {
+		.fs-20 {
+			font-size: 20px !important;
+		}
+	}
+
+	.fs-24 {
+		font-size: 20px !important;
+	}
+	@media (min-width: 768px) {
+		.fs-24 {
+			font-size: 24px !important;
+		}
+	}
+
+	.fs-26 {
+		font-size: 24px !important;
+	}
+	@media (min-width: 768px) {
+		.fs-26 {
+			font-size: 26px !important;
+		}
+	}
+
+	.fs-40 {
+		font-size: 26px !important;
+	}
+	@media (min-width: 768px) {
+		.fs-40 {
+			font-size: 40px !important;
+		}
+	}
+
+	.fs-65 {
+		font-size: 30px !important;
+	}
+	@media (min-width: 768px) {
+		.fs-65 {
+			font-size: 65px !important;
+		}
+	}
+
+	/************ BOOTSTRAP CUSTOMIZATION STYLES ***************/
+	.btn-primary {
+		background-color: var(--primary);
+		border-color: var(--primary);
+		border-radius: 0px;
+		height: 40px;
+		min-width: 100px;
+	}
+	.btn-primary:hover {
+		background-color: var(--primary);
+		border-color: var(--primary);
+		background: none !important;
+	}
+
+	.btn-primary-outline {
+		border: 1px solid var(--primary);
+		color: var(--primary);
+		border-radius: 0px;
+		height: 40px;
+		min-width: 100px;
+	}
+	.btn-primary-outline:hover {
+		color: var(--primary);
+		background: none !important;
+	}
+
+	.btn-lg {
+		font-size: 18px;
+	}
+
+	.font-weight-light {
+		font-family: 'Proxima Nova Th';
+		font-weight: 100;
+	}
+
+	.opacity-1 {
+		opacity: 0.5;
+	}
+
+	@media (min-width: 1025px) {
+		.border-lg-right {
+			border-right: 1px solid #000f33 !important;
+		}
+	}
+	.arabic .text-lg-left,
+	.arabic .text-lg-right {
+		text-align: right !important;
+	}
+	@media (min-width: 1025px) {
+		.arabic .text-lg-left {
+			text-align: right !important;
+		}
+	}
+	@media (min-width: 1025px) {
+		.arabic .text-lg-right {
+			text-align: left !important;
+		}
+	}
+	@media (min-width: 1025px) {
+		.arabic .border-lg-right {
+			border-right: none !important;
+			border-left: 1px solid #000f33 !important;
+		}
+	}
+
+	/************ END BOOTSTRAP CUSTOMIZATION STYLES ***************/
+	.tdf {
+		background-color: #000f33;
+		font-family: 'Proxima Nova Rg';
+		/* header */
+		/* menu */
+		/* menu icon */
+		/* menu btn */
+		/* 48em = 768px */
+	}
+	.tdf .btn-primary:hover {
+		color: var(--primary) !important;
+	}
+	.tdf .container-tdf {
+		max-width: 1600px;
+		margin: 0px auto;
+	}
+	.tdf .tdf-shape-3 {
+		width: 40px;
+	}
+	.tdf header .language-btn-container button {
+		border: 1px solid var(--white);
+		height: 40px;
+		border-radius: 0px;
+		color: var(--white);
+		min-width: 75px !important;
+	}
+	@media (max-width: 767px) {
+		.tdf header .language-btn-container a {
+			min-width: 40px !important;
+		}
+	}
+	.tdf header .language-btn-container a:hover {
+		background: none !important;
+	}
+	.tdf header .tdf-logo img {
+		height: 60px;
+	}
+	@media (max-width: 767px) {
+		.tdf header .tdf-logo img {
+			height: 40px;
+		}
+	}
+	.tdf .header {
+		box-shadow: 1px 1px 4px 0 rgba(0, 0, 0, 0.1);
+		position: fixed;
+		width: 100%;
+		z-index: 3;
+	}
+	@media (max-width: 767px) {
+		.tdf .header {
+			background-color: #000f33;
+		}
+	}
+	.tdf .header .mobile-menu {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (max-width: 767px) {
+		.tdf .header .mobile-menu {
+			overflow: hidden;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.tdf .header .mobile-menu {
+			background-color: #000f33;
+		}
+	}
+	.tdf .header li a {
+		display: block;
+		text-decoration: none;
+	}
+	.tdf .header li a:hover,
+	.tdf .header .menu-btn:hover {
+		background-color: #f4f4f4;
+	}
+	.tdf .header .logo {
+		display: block;
+		font-size: 2em;
+		padding: 10px 20px;
+		text-decoration: none;
+	}
+	.tdf .header .mobile-menu {
+		clear: both;
+		max-height: 0;
+		transition: max-height 0.2s ease-out;
+	}
+	.tdf .menu-icon {
+		float: right;
+	}
+	.arabic .tdf .menu-icon {
+		float: left;
+	}
+	.tdf .header .menu-icon {
+		cursor: pointer;
+		display: inline-block;
+		padding: 15px 20px;
+		position: relative;
+		-webkit-user-select: none;
+		-moz-user-select: none;
+		-ms-user-select: none;
+		user-select: none;
+	}
+	.tdf .header .menu-icon .navicon {
+		background: var(--white);
+		display: block;
+		height: 2px;
+		position: relative;
+		transition: background 0.2s ease-out;
+		width: 18px;
+	}
+	.tdf .header .menu-icon .navicon:before,
+	.tdf .header .menu-icon .navicon:after {
+		background: var(--white);
+		content: '';
+		display: block;
+		height: 100%;
+		position: absolute;
+		transition: all 0.2s ease-out;
+		width: 100%;
+	}
+	.tdf .header .menu-icon .navicon:before {
+		top: 5px;
+	}
+	.tdf .header .menu-icon .navicon:after {
+		top: -5px;
+	}
+	.tdf .header .menu-btn {
+		display: none;
+	}
+	.tdf .header .menu-btn:checked ~ .menu {
+		max-height: 240px;
+	}
+	.tdf .header .menu-btn:checked ~ .menu-icon .navicon {
+		background: transparent;
+	}
+	.tdf .header .menu-btn:checked ~ .menu-icon .navicon:before {
+		transform: rotate(-45deg);
+	}
+	.tdf .header .menu-btn:checked ~ .menu-icon .navicon:after {
+		transform: rotate(45deg);
+	}
+	.tdf .header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:before,
+	.tdf .header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:after {
+		top: 0;
+	}
+	@media (min-width: 768px) {
+		.tdf .header .mobile-menu {
+			clear: none;
+			float: right;
+			max-height: none;
+		}
+		.tdf .header .menu-icon {
+			display: none;
+		}
+	}
+	.tdf .tdf-banner {
+		background-image: url(/assets/images/home-page/tdf/tdf-banner.jpg);
+		background-size: cover;
+		background-position: bottom;
+		min-height: 530px;
+	}
+	@media (min-width: 768px) {
+		.tdf .tdf-banner {
+			min-height: 768px;
+		}
+	}
+	.tdf .tdf-banner .banner-shape-1 {
+		margin-top: 250px;
+	}
+	.tdf .abt-tdf .shape-2 {
+		height: 140px;
+		margin-bottom: 80px;
+	}
+	.tdf .abt-tdf .abt-image {
+		max-width: 640px;
+		height: 290px;
+		overflow: hidden;
+	}
+	@media (min-width: 768px) {
+		.tdf .abt-tdf .abt-image {
+			height: 480px;
+		}
+	}
+	.tdf .abt-tdf .abt-image img {
+		width: 100%;
+		height: 480px;
+		-o-object-fit: cover;
+		object-fit: cover;
+	}
+	.tdf .abt-tdf .abt-image .overlay-box {
+		top: 0;
+		left: 0;
+	}
+	.tdf .jobs-tdf {
+		background: #0e1e40;
+	}
+	.tdf .sector-tdf .tdf-sector-box {
+		border-radius: 33px;
+		background: #3c3cf0;
+		background: linear-gradient(58deg, #3c3cf0 0%, #01dca5 100%);
+		min-height: 770px;
+	}
+	.tdf .sector-tdf .tdf-sector-box .sector-icon-box {
+		width: 100px;
+	}
+	.tdf .sector-tdf .shade-bottom {
+		background: #000f33;
+		background: linear-gradient(0deg, #000f33 0%, rgba(0, 15, 51, 0) 100%);
+		min-height: 280px;
+		bottom: 0px;
+		left: 0px;
+	}
+	.tdf .join-tdf {
+		background-image: url(/assets/images/home-page/tdf/bg-end.jpg);
+		background-position: center;
+		background-attachment: fixed;
+		background-repeat: no-repeat;
+		background-size: cover;
+		min-height: 768px;
+	}
+	@media (min-width: 768px) {
+		.tdf .join-tdf {
+			background-size: 100%;
+		}
+	}
+	.tdf .footer-tdf .logo {
+		height: 60px;
+	}
+	.tdf .footer-tdf .border-top {
+		border-color: #443b4e !important;
+	}
+
+	.arabic {
+		direction: rtl;
+	}
+	.arabic .tdf .mr-4 {
+		margin-right: inherit !important;
+		margin-left: 1.5rem !important;
+	}
+	@media (min-width: 768px) {
+		.arabic .tdf .mr-md-5 {
+			margin-right: inherit !important;
+			margin-left: 3rem !important;
+		}
+	}
+	@media (min-width: 1025px) {
+		.arabic .tdf .ml-lg-5 {
+			margin-left: inherit !important;
+			margin-right: 3rem !important;
+		}
+	}
+	@media (min-width: 768px) {
+		.arabic .tdf .mr-md-2 {
+			margin-right: inherit !important;
+			margin-left: 0.5rem !important;
+		}
+	} /*# sourceMappingURL=main.css.map */
+
+	.darkHeader {
+		background-color: #000f33;
+	}
+</style>
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+<div class="tdf">
+	<header class="header" id="header">
+		<div class="container-tdf p-3 d-md-flex justify-content-md-between align-items-md-center">
+			<a href="" class="tdf-logo float-left">
+				<hyr-logo></hyr-logo>
+			</a>
+			<input class="menu-btn" type="checkbox" id="menu-btn" />
+			<label class="menu-icon" for="menu-btn"><span class="navicon"></span></label>
+			<ul class="menu d-flex align-items-md-center justify-content-between justify-content-md-end mobile-menu">
+				<li class="d-none d-md-block">
+					<a href="#work" class="mr-4"><img src="/assets/images/home-page/tdf/home.svg" /></a>
+				</li>
+				<li>
+					<hyr-language-selector selector-type="button"></hyr-language-selector>
+				</li>
+				<li class="d-flex mt-3 mt-md-0">
+					<hyr-login-bar></hyr-login-bar>
+				</li>
+			</ul>
+		</div>
+	</header>
+
+	<!-- banner -->
+	<section class="tdf-banner">
+		<div class="container-tdf">
+			<div class="d-flex flex-column justify-content-center align-items-center">
+				<img
+					id="scene"
+					src="/assets/images/home-page/tdf/tdf-shape.svg"
+					class="banner-shape-1 mb-4"
+					alt="TDF shape"
+				/>
+				<h2 class="text-white fs-20 text-uppercase translate">home_page.tdf.work_at_tdf</h2>
+				<h1 class="text-white text-uppercase fs-65 text-center font-weight-light translate py-5">
+					home_page.tdf.join_a_team_and_inspire
+				</h1>
+				<a href="" class="fs-16 text-white text-decoration-none text-uppercase translate">
+					home_page.tdf.click_to_explore
+				</a>
+				<div class="mt-5" data-aos="fade-up">
+					<a href="#about"><img src="/assets/images/home-page/tdf/arrow-down.svg" alt="" /></a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- about -->
+	<section class="abt-tdf py-5">
+		<div class="d-flex justify-content-center" data-aos="fade-in">
+			<img src="/assets/images/home-page/tdf/tdf-shape-2.svg" class="shape-2" />
+		</div>
+		<div class="container-tdf d-md-flex align-items-md-center p-3">
+			<div class="w-100">
+				<h2
+					class="text-uppercase text-white mb-4 fs-40 font-weight-light translate"
+					data-aos="fade-up"
+					data-aos-easing="ease-out-cubic"
+					data-aos-duration="500"
+				>
+					home_page.tdf.about_tdf
+				</h2>
+				<p
+					class="font-weight-bold text-white fs-24 translate"
+					data-aos="fade-up"
+					data-aos-easing="ease-out-cubic"
+					data-aos-duration="800"
+				>
+					home_page.tdf.saudi_presents_some_of
+				</p>
+				<p
+					class="text-white font-weight-light fs-24 translate"
+					data-aos="fade-up"
+					data-aos-easing="ease-out-cubic"
+					data-aos-duration="900"
+				>
+					home_page.tdf.pristine_beaches_and_majestic
+				</p>
+			</div>
+			<div class="w-100 d-flex justify-content-end">
+				<div class="abt-image position-relative">
+					<div
+						class="overlay-box w-100 h-100 position-absolute d-flex align-items-end p-5 fs-40 font-weight-light text-white text-uppercase translate"
+					>
+						home_page.tdf.driving_growth_by
+					</div>
+					<img src="/assets/images/home-page/tdf/abt-tdf.jpg" alt="" />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Find your perfect role. -->
+	<section class="jobs-tdf py-5">
+		<div class="container-tdf p-3 d-flex justify-content-center flex-column text-center">
+			<i class="mb-4" data-aos="fade-up" data-aos-easing="ease-out-cubic" data-aos-duration="500"
+				><img src="/assets/images/home-page/tdf/tdf-shape.svg" class="tdf-shape-3" alt=""
+			/></i>
+			<div
+				class="tdf-title text-center"
+				data-aos="fade-up"
+				data-aos-easing="ease-out-cubic"
+				data-aos-duration="700"
+			>
+				<h2 class="fs-40 font-weight-light text-uppercase text-white translate">
+					home_page.tdf.find_your_perfect_role
+				</h2>
+				<p class="text-white text-center fs-20 font-weight-light opacity-1 translate">
+					home_page.tdf.explore_a_collaborate_culture
+				</p>
+			</div>
+
+			<div class="py-5">
+				<hyr-job-post-small-card
+					limit="4"
+					wrapper-classes="d-md-flex flex-wrap"
+					item-classes="col-md-6 mb-4"
+				></hyr-job-post-small-card>
+			</div>
+			<a href="" class="text-white text-uppercase fs-16 translate"> home_page.tdf.click_to_explore_more </a>
+		</div>
+	</section>
+
+	<!-- SECTORS OF OPPORTUNITIES -->
+	<section class="sector-tdf py-5">
+		<div class="container-tdf p-3 d-flex flex-column position-relative">
+			<div class="tdf-title text-center mb-4">
+				<i class="mb-4 d-block" data-aos="fade-in" data-aos-easing="ease-out-cubic" data-aos-duration="500"
+					><img src="/assets/images/home-page/tdf/tdf-shape.svg" class="tdf-shape-3" alt=""
+				/></i>
+				<h2
+					class="fs-40 font-weight-light text-uppercase text-white translate"
+					data-aos="fade-up"
+					data-aos-easing="ease-out-cubic"
+					data-aos-duration="700"
+				>
+					home_page.tdf.scector_of_opportunities
+				</h2>
+			</div>
+
+			<div class="tdf-sector-box w-100 h-vh-100 d-lg-flex p-5 p-lg-0">
+				<div class="w-100 border-lg-right p-lg-5">
+					<div class="d-lg-flex py-3 py-lg-5">
+						<div
+							class="sector-icon-box mr-md-5"
+							data-aos="fade-up"
+							data-aos-easing="ease-out-cubic"
+							data-aos-duration="500"
+						>
+							<img src="/assets/images/home-page/tdf/sectors/tourism.svg" alt="" />
+						</div>
+						<div class="text-lg-left">
+							<h3 class="text-white text-uppercase fs-24 font-weight-light translate">
+								home_page.tdf.turism_destination_and_attractions
+							</h3>
+							<p class="fs-16 text-white font-weight-light translate">
+								home_page.tdf.recreational_amenities_that
+							</p>
+						</div>
+					</div>
+					<div class="d-lg-flex py-3 py-lg-5">
+						<div
+							class="sector-icon-box mr-md-5"
+							data-aos="fade-up"
+							data-aos-easing="ease-out-cubic"
+							data-aos-duration="600"
+						>
+							<img src="/assets/images/home-page/tdf/sectors/accommodation.svg" alt="" />
+						</div>
+						<div class="text-lg-left">
+							<h3 class="text-white text-uppercase fs-24 font-weight-light translate">
+								home_page.tdf.accommodation
+							</h3>
+							<p class="fs-16 text-white font-weight-light">home_page.tdf.luxurious</p>
+						</div>
+					</div>
+					<div class="d-lg-flex py-3 py-lg-5">
+						<div
+							class="sector-icon-box mr-md-5"
+							data-aos="fade-up"
+							data-aos-easing="ease-out-cubic"
+							data-aos-duration="700"
+						>
+							<img src="/assets/images/home-page/tdf/sectors/restaurants.svg" alt="" />
+						</div>
+						<div class="text-lg-left">
+							<h3 class="text-white text-uppercase fs-24 font-weight-light">home_page.tdf.restaurants</h3>
+							<p class="fs-16 text-white font-weight-light translate">
+								home_page.tdf.establishment_that_curate_authentic
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="w-100 p-lg-5">
+					<div class="d-flex flex-column flex-lg-row flex-lg-row-reverse py-3 py-lg-5">
+						<div
+							class="sector-icon-box ml-lg-5"
+							data-aos="fade-up"
+							data-aos-easing="ease-out-cubic"
+							data-aos-duration="500"
+						>
+							<img src="/assets/images/home-page/tdf/sectors/travel.svg" alt="" />
+						</div>
+						<div class="text-lg-right">
+							<h3 class="text-white text-uppercase fs-24 font-weight-light translate">
+								home_page.tdf.tourism_and_travel_services
+							</h3>
+							<p class="fs-16 text-white font-weight-light translate">
+								home_page.tdf.companies_that_plan_and
+							</p>
+						</div>
+					</div>
+					<div class="d-flex flex-column flex-lg-row flex-lg-row-reverse py-3 py-lg-5">
+						<div
+							class="sector-icon-box ml-lg-5"
+							data-aos="fade-up"
+							data-aos-easing="ease-out-cubic"
+							data-aos-duration="600"
+						>
+							<img src="/assets/images/home-page/tdf/sectors/activity.svg" alt="" />
+						</div>
+						<div class="text-lg-right">
+							<h3 class="text-white text-uppercase fs-24 font-weight-light translate">
+								home_page.tdf.tourism_experiences_and_activities
+							</h3>
+							<p class="fs-16 text-white font-weight-light translate">
+								home_page.tdf.unique_experience_and_interactions
+							</p>
+						</div>
+					</div>
+					<div class="d-flex flex-column flex-lg-row flex-lg-row-reverse py-3 py-lg-5">
+						<div
+							class="sector-icon-box ml-lg-5"
+							data-aos="fade-up"
+							data-aos-easing="ease-out-cubic"
+							data-aos-duration="700"
+						>
+							<img src="/assets/images/home-page/tdf/sectors/retail.svg" alt="" />
+						</div>
+						<div class="text-lg-right">
+							<h3 class="text-white text-uppercase fs-24 font-weight-light translate">
+								home_page.tdf.tourism_retail
+							</h3>
+							<p class="fs-16 text-white font-weight-light translate">
+								home_page.tdf.establishment_ranging_from
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="shade-bottom w-100 position-absolute"></div>
+		</div>
+	</section>
+
+	<!-- Join our community  -->
+	<section class="join-tdf py-5 d-flex align-items-center">
+		<div class="container-tdf p-3 d-flex justify-content-center flex-column text-center">
+			<i class="mb-4" data-aos="fade-in" data-aos-easing="ease-out-cubic" data-aos-duration="500"
+				><img src="/assets/images/home-page/tdf/tdf-shape.svg" class="tdf-shape-3" alt=""
+			/></i>
+			<div class="tdf-title text-center">
+				<strong class="text-uppercase text-white fs-16 mb-4 d-block translate">
+					home_page.tdf.life_at_tdf
+				</strong>
+				<h2 class="fs-40 font-weight-light text-uppercase text-white translate">
+					home_page.tdf.join_our_community_and_help_define_it
+				</h2>
+				<p class="text-white text-center fs-20 font-weight-light opacity-1 mb-5 translate">
+					home_page.tdf.explore_a_collaborative_culture_of_inclusion
+				</p>
+				<a href="" class="text-white text-uppercase fs-16 translate"> home_page.tdf.click_to_explore </a>
+			</div>
+		</div>
+	</section>
+
+	<footer class="footer-tdf py-3">
+		<div class="container-tdf p-3 d-md-flex justify-content-md-between">
+			<div class="text-center text-md-left mb-4 mb-md-0">
+				<img src="/assets/images/home-page/tdf/logo.svg" class="logo" alt="tdf logo" />
+			</div>
+			<div class="d-flex flex-column justify-content-end text-center text-md-right">
+				<div class="fs-20 text-white mb-3 translate">home_page.tdf.relevent_websites</div>
+				<div class="d-flex justify-content-around justify-content-md-end">
+					<a href="https://mt.gov.sa/en/Pages/default.aspx" target="_blank" class="mr-md-4"
+						><img src="/assets/images/home-page/tdf/ministry_of_tourism.svg"
+					/></a>
+					<a href="https://sta.gov.sa/en/" target="_blank" class="mr-md-4"
+						><img src="/assets/images/home-page/tdf/saudi_tourism_authority.svg"
+					/></a>
+					<a href="https://misa.gov.sa/en/" target="_blank"
+						><img src="/assets/images/home-page/tdf/ST-Saudi-W-EN.png"
+					/></a>
+				</div>
+			</div>
+		</div>
+		<div class="container-tdf p-3 mt-3">
+			<div
+				class="border-top d-flex justify-content-center justify-content-md-between align-items-center flex-column flex-md-row pt-4"
+			>
+				<div class="fs-16 font-weight-light text-white translate">home_page.tdf.all_rights_reserved</div>
+				<div class="py-4 py-md-0">
+					<a href=""><img src="/assets/images/home-page/tdf/hyrdd.svg" /></a>
+				</div>
+				<div class="d-flex">
+					<a href="https://www.linkedin.com/company/tdf-sa/" class="mr-4" target="_blank"
+						><img src="/assets/images/home-page/tdf/linkedin.svg" alt=""
+					/></a>
+					<a href="https://twitter.com/TDF_SA" target="_blank"
+						><img src="/assets/images/home-page/tdf/twitter.svg" alt=""
+					/></a>
+				</div>
+			</div>
+		</div>
+	</footer>
+</div>
+
+<script>
+	const aos = document.createElement('script');
+	aos.setAttribute('src', 'https://unpkg.com/aos@2.3.1/dist/aos.js');
+	aos.defer = true;
+	document.body.appendChild(aos);
+
+	aos.addEventListener('load', () => {
+		// The script is loaded completely
+		AOS.init();
+	});
+	let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+	document.addEventListener('scroll', scrollEventListener);
+	function scrollEventListener() {
+		const st = window.pageYOffset || document.documentElement.scrollTop;
+		if (st > lastScrollTop) {
+			document.querySelector('#header')?.classList.add('darkHeader');
+		} else {
+			document.querySelector('#header')?.classList.remove('darkHeader');
+		}
+		lastScrollTop = st <= 0 ? 0 : st;
+	}
+</script>

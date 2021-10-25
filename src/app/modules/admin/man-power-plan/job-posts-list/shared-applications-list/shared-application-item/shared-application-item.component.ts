@@ -19,6 +19,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 })
 export class SharedApplicationItemComponent implements OnInit {
 	@Input() application: Applicant | null = null;
+	@Input() evaluationFormLayoutContent = '';
 	@Output() applicationUpdated = new EventEmitter<any>();
 	@ViewChild('reasonModal') reasonModal: any;
 	isActionButtonsShown: boolean | undefined;
@@ -38,14 +39,13 @@ export class SharedApplicationItemComponent implements OnInit {
 	activeInterview: InterviewGETModel | undefined;
 	evaluationResults: EvaluationResult[] = [];
 	shared: any[] = [];
-	currentLang = '';
 	actionSubmitted = false;
 
 	constructor(
 		private modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,7 +62,6 @@ export class SharedApplicationItemComponent implements OnInit {
 			}
 		});
 		this.getSharedWithHiringManagerArray();
-		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 	}
 
 	getSharedWithHiringManagerArray(): void {
@@ -170,5 +169,6 @@ export class SharedApplicationItemComponent implements OnInit {
 		const modalReference = this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
 		modalReference.componentInstance.activeInterview = this.activeInterview;
 		modalReference.componentInstance.evaluationResults = this.evaluationResults;
+		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
 	}
 }

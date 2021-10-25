@@ -21,6 +21,9 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FilesService } from '@shared/services/files.service';
+import { downloadFile } from '@shared/utilities/download-file';
+import { DEBOUNCE_TIME } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -37,6 +40,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
+		private fileService: FilesService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -95,10 +99,11 @@ export class OfferDetailsFormComponent implements OnInit {
 	logoFullPath: any;
 	submitted = false;
 	totalBenefitsValue = 0;
+	currentOfferLetter!: any;
+
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
-		this.getSalaryScaleUnits();
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
@@ -136,17 +141,16 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	getOfferLetters(name = ''): void {
 		this.applicationDetailService.getOfferLetters({ name }).subscribe((data: any) => {
-			this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
-				this.offerLettersList = data.docs;
-				this.offerLettersInput.options = list;
+			const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
+			this.offerLettersList = data.docs;
+			this.offerLettersInput.options = dropDownList;
 
-				// preselect first offer
-				if (data.docs && data.docs[0]) {
-					this.selectedOfferId = data.docs[0]._id;
-					this.offerLetters.patchValue(data.docs[0]._id);
-					this.offerLetterChanged({ id: this.selectedOfferId });
-				}
-			});
+			// preselect first offer
+			if (data.docs && data.docs[0]) {
+				this.selectedOfferId = data.docs[0]._id;
+				this.offerLetters.patchValue(data.docs[0]._id);
+				this.offerLetterChanged({ id: this.selectedOfferId });
+			}
 		});
 	}
 
@@ -156,7 +160,7 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	salaryToBeOfferUpdated(filterText: any): void {
 		if (this.salaryChanged.observers.length === 0) {
-			this.salaryChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(filterQuery => {
+			this.salaryChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
 				this.calculateBenefits(filterQuery);
 			});
 		}
@@ -274,13 +278,13 @@ export class OfferDetailsFormComponent implements OnInit {
 		return this.formGroup.controls.benefitsInput as FormControl;
 	}
 
-	getSalaryScaleUnits(): void {
+	getSalaryScaleUnits(unitsList: any): void {
 		this.applicationDetailService.getSalaryScaleUnits().subscribe((scalesLevelsList: SalaryScaleLevel[]) => {
-			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList);
+			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList, unitsList);
 		});
 	}
 
-	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[]): void {
+	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[], unitsList: any): void {
 		scalesLevelsList.forEach((scaleLevel: SalaryScaleLevel, index: number) => {
 			this.salaryScaleLevels.push(
 				new FormGroup({
@@ -288,64 +292,65 @@ export class OfferDetailsFormComponent implements OnInit {
 				}),
 			);
 
-			this.talentAcquisitionService.fillDropDownOption(scaleLevel.units).then((list: any) => {
-				this.salaryScaleLevelInputs.push(
-					new Dropdown({
-						key: 'salaryScaleLevel',
-						label: scaleLevel.name,
-						value: '',
-						placeholder: '',
-						validation: {
-							required: true,
-						},
-						options: list.map((unit: any) => {
-							return {
-								id: index,
-								key: unit.key,
-								value: unit.value,
-							};
-						}),
-						config: {
-							hideTopLabel: true,
-						},
-					}),
-				);
+			const dropDownList = this.talentAcquisitionService.fillDropDownOption(scaleLevel.units);
+
+			// to preselect value
+			const item = dropDownList.find((unit1: any) => {
+				return unitsList.some((unit2: any) => {
+					return unit2._id === unit1.key;
+				});
 			});
+
+			this.salaryScaleLevelInputs.push(
+				new Dropdown({
+					key: 'salaryScaleLevel',
+					label: scaleLevel.name,
+					value: item ? item.key : '',
+					placeholder: '',
+					validation: {
+						required: true,
+					},
+					options: dropDownList.map((unit: any) => {
+						return {
+							id: index,
+							key: unit.key,
+							value: unit.value,
+						};
+					}),
+					config: {
+						hideTopLabel: true,
+					},
+				}),
+			);
+		});
+
+		setTimeout(() => {
+			this.generateSalaryScale();
 		});
 	}
 
 	getOfferInformation(): void {
 		this.applicationDetailService.getOfferInformation(this.applicationId).subscribe((data: any) => {
 			this.offerInformation = data;
-			this.fillPreselectedLevelsUnits(data.job_post.extra_details.salary_scale_units);
+			this.getSalaryScaleUnits(data.job_post.extra_details.salary_scale_units);
 		});
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.defaultCurrency = settings.default_currency;
 		});
-	}
-
-	fillPreselectedLevelsUnits(unitsList: any): void {
-		unitsList.forEach((unit: any, index: number) => {
-			if (this.levelGroup(index)) {
-				this.levelGroup(index).patchValue({ name: unit._id });
-			}
-		});
-
-		this.generateSalaryScale();
 	}
 
 	offerLetterChanged($event: any): void {
 		const offer = this.offerLettersList.find((offerLetter: OfferLetter) => {
 			return offerLetter._id === $event.id;
 		});
-
-		if (offer) {
-			this.editorContent = offer.content
-				.split('${Logo}')
-				.join(`<img src="${this.logoFullPath}" alt="company logo"/>`);
+		this.currentOfferLetter = offer;
+		if (!offer?.is_document) {
+			this.editorContent =
+				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
+		} else {
 		}
 	}
 
@@ -354,28 +359,33 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	generateSalaryScale(): void {
-		this.formGroup.value.salaryScaleLevels.forEach((selectedUnit: any, index: number) => {
+		let first = true;
+		this.formGroup.value.salaryScaleLevels.forEach((selectedUnit: any) => {
 			if (selectedUnit.name) {
-				if (index === 0) {
+				if (first) {
 					this.scaleRangeParam = `?units=${selectedUnit.name}`;
+					first = false;
 				} else {
 					this.scaleRangeParam += `&units=${selectedUnit.name}`;
 				}
 			}
 		});
-
-		this.applicationDetailService.generateSalaryScale(this.scaleRangeParam).subscribe(
-			(data: any) => {
-				if (data.range_from && data.range_to) {
-					this.salaryScale = `${data.range_from} - ${data.range_to}`;
-				} else {
+		if (this.scaleRangeParam) {
+			this.applicationDetailService.generateSalaryScale(this.scaleRangeParam).subscribe(
+				(data: any) => {
+					if (data.range_from && data.range_to) {
+						this.salaryScale = `${data.range_from} - ${data.range_to}`;
+					} else {
+						this.salaryScale = '-';
+					}
+				},
+				() => {
 					this.salaryScale = '-';
-				}
-			},
-			() => {
-				this.salaryScale = '-';
-			},
-		);
+				},
+			);
+		} else {
+			this.salaryScale = ' -';
+		}
 	}
 
 	editorInputChanged(editorContent: string): void {
@@ -383,8 +393,12 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	previewOffer(): void {
-		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
-		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate());
+		if (this.currentOfferLetter?.is_document) {
+			this.previewDocumentBasedOffer();
+			return;
+		}
+		const modal = this.modalService.open(ModalComponent, { size: 'xl' });
+		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate(true));
 		modal.result
 			.then(
 				() => {},
@@ -394,18 +408,37 @@ export class OfferDetailsFormComponent implements OnInit {
 			.finally();
 	}
 
+	previewDocumentBasedOffer(): void {
+		this.applicationDetailService
+			.previewOfferLetterDocument(this.applicationId, {
+				document: this.currentOfferLetter?.document,
+				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
+				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
+			})
+			.subscribe((response: any) => {
+				this.fileService.getFile(response.file).subscribe(buffer => {
+					downloadFile(response.file, buffer);
+				});
+			});
+	}
+
 	onSubmit(): void {
 		this.submitted = true;
 		this.formGroup.markAllAsTouched();
-		if (this.editorContent && this.formGroup.controls.salaryToBeOffer.value) {
-			this.editorContent = this.replaceOfferVariables(this.editorContent);
+		if (this.formGroup.controls.salaryToBeOffer.value) {
+			if (this.editorContent) {
+				this.editorContent = this.replaceOfferVariables(this.editorContent);
+			}
 			this.formSubmitted.emit({
+				is_document: this.currentOfferLetter?.is_document || false,
+				document: this.currentOfferLetter?.document,
 				offer_letter: this.formGroup.value.offerLetters,
 				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 					return item.name;
 				}),
-				offer_letter_content: this.generateTemplate(),
-				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
+				offer_letter_content: this.generateTemplate(false),
+				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
+				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 			});
 		}
 	}
@@ -432,15 +465,36 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Logo}')
 				.join(`<img src="${this.logoFullPath}"/>`)
 				.split('${Monthly_Salary}')
-				.join(this.totalBenefitsValue + ' ' + this.defaultCurrency)
+				.join(this.totalBenefitsValue.toFixed(2) + ' ' + this.defaultCurrency)
 				.split('${Yearly_Salary}')
-				.join(String(this.totalBenefitsValue * 12) + ' ' + this.defaultCurrency);
+				.join((this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.defaultCurrency)
+				.split('${Candidate_Nationality}')
+				.join(this.application.jobseeker?.nationality?.job_seeker)
+				.split('${Candidate_ID_Number}')
+				.join(this.application.jobseeker.national_id || '')
+				.split('${Candidate_Address}')
+				.join(
+					`${this.application.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application.jobseeker?.current_country_of_residence?.job_seeker}`,
+				)
+				.split('${Candidate_Phone_Number}')
+				.join(this.application.jobseeker.mobile_number)
+				.split('${Joining_Date}')
+				.join(
+					this.application.job_post?.extra_details?.immediately
+						? this.translateService.instant('settings.offer_settings.immediately')
+						: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
+				)
+				.split('${The_City_Of_Work}')
+				.join(this.application.job_post?.extra_details?.job_city?.job_post)
+				.split('${Candidate_Email}')
+				.join(this.application.jobseeker?.email);
 		}
 
 		return '';
 	}
 
-	generateTemplate(): any {
+	generateTemplate(preview: boolean): any {
+		const arabicFont = preview ? 'FS-Albert-Arabic-Web' : 'FS Albert Arabic Web';
 		return `
                     <!doctype html>
                     <html lang="en">
@@ -449,8 +503,7 @@ export class OfferDetailsFormComponent implements OnInit {
                         <title>Offer</title>
                         <style>
                         body {
-                            font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
-                            margin: 5px;
+                            font-family: 'Ubuntu', ${arabicFont}, sans-serif;
                         }
                         p {
                         text-align: left;
@@ -468,7 +521,6 @@ export class OfferDetailsFormComponent implements OnInit {
                         th, td {
                             border: 1px solid #f4f7fc;
                             padding: 12px 5px 4px;
-                            display: inline-block;
                             font-weight: normal;
                             text-align: left;
                             height: 43px;

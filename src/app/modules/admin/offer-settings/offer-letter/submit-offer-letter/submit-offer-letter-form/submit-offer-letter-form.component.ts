@@ -1,10 +1,14 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OfferLetterService } from '../../service/offer-letter.service';
 import { OfferLetter, OfferLetterVariables } from '@shared/models/offer-letter';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { FilesService } from '@shared/services/files.service';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -18,7 +22,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() action = 'create';
 	editorContent = '';
-	offerLetterVariables: OfferLetterVariables[] = [{ _id: '', name: '', description: '' }];
+	offerLetterVariables!: OfferLetterVariables[];
 	// will be available on update
 	@Input() offerLetterNameVal = '';
 	@Input() offerLetterItemDetails: OfferLetter = {
@@ -35,20 +39,72 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	constructor(private inputsGenerator: InputsGeneratorService, private offerLetterService: OfferLetterService) {}
+
+	templateType = new Radio({
+		key: 'is_document',
+		label: 'settings.offer_settings.offer_type',
+		value: false,
+		config: {
+			classes: 'align-items-baseline',
+			values: [
+				{
+					value: false,
+					label: '.text',
+				},
+				{
+					value: true,
+					label: '.document',
+				},
+			],
+		},
+		validation: { required: true },
+	});
+
+	upload: InputBase = new FileUpload({
+		key: 'document',
+		label: 'settings.offer_settings.offer_letter_document',
+		validation: { required: false },
+		config: {
+			persist: true,
+			hideInnerLabel: true,
+			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+			extensions: ['docx'],
+			icon: 'upload_file',
+			classes: 'text-primary fs-40',
+			subHint: 'job_seeker.maximum_upload_3_mb',
+			fileMaxSize: 3,
+			showPreviewContainer: true,
+			showPreviewFile: true,
+		},
+	});
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private offerLetterService: OfferLetterService,
+		private fileService: FilesService,
+	) {}
 
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {
-		this.getVariables();
+		if (!this.offerLetterVariables) {
+			this.getVariables();
+		}
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
+		this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
+		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.upload));
 		// fill data in update case
 		if (this.offerLetterItemDetails.name) {
 			this.formGroup.controls.name.patchValue(this.offerLetterItemDetails.name);
+			this.formGroup.patchValue(this.offerLetterItemDetails);
 		}
 		// fill data in update case
 		if (this.offerLetterItemDetails.content) {
 			this.editorContent = this.offerLetterItemDetails.content;
+		}
+
+		if (!this.offerLetterItemDetails.is_document) {
+			this.formGroup.get('is_document')?.patchValue(false);
 		}
 	}
 
@@ -69,13 +125,29 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
+		if (this.type?.value) {
+			if (this.formGroup?.value?.document) {
+				this.fileService.getFile(this.formGroup?.value?.document).subscribe(file => {
+					downloadFile(this.formGroup?.value?.document || '', file);
+				});
+			}
+			return;
+		}
 		this.offerLetterItemDetails.name = this.formGroup.value.name;
 		this.offerLetterItemDetails.content = this.editorContent;
 		this.previewClicked.emit();
 	}
 
 	onSubmit(): void {
-		this.formGroup.value.content = this.editorContent;
+		if (!this.type?.value) {
+			this.formGroup.value.content = this.editorContent;
+		} else if (this.type?.value) {
+			delete this.formGroup.value.content;
+		}
 		this.formSubmitted.emit(this.formGroup.value);
+	}
+
+	get type(): FormControl {
+		return this.formGroup.get('is_document') as FormControl;
 	}
 }

@@ -27,7 +27,10 @@
 						<div class="fs-13">
 							<span>{{ 'job_seeker.shared_at' | translate }}: </span>
 							<span>
-								{{ activeOffer.approved_by_jobseeker.shared_at | date: 'd MMM, y h:mm a' }}
+								{{
+									activeOffer.approved_by_jobseeker.shared_at
+										| localizedDate: 'd MMM, y h:mm a':undefined:translateService.currentLang
+								}}
 							</span>
 						</div>
 					</div>
@@ -48,6 +51,7 @@
 
 	<div class="w-100 border-top mt-4 pt-4" *ngIf="jobItem && activeOffer">
 		<div
+			class="d-flex"
 			*ngIf="
 				(activeOffer.shared_with_approvers &&
 					activeOffer.approved_by_approvers === 1 &&

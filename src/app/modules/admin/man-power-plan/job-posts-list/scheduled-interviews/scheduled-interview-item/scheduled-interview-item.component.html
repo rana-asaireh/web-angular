@@ -1,11 +1,11 @@
-<div class="bg-white p-4 primary-border primary-radius mb-3">
-	<div class="d-flex justify-content-between">
+<div class="bg-white primary-border primary-radius">
+	<div class="d-md-flex justify-content-between p-3 border-bottom">
 		<hyr-applicant-main-info
 			[jobSeekerData]="interview.job_application.jobseeker"
 			[applicationDate]="interview.job_application.createdAt"
 		></hyr-applicant-main-info>
 
-		<div class="col-md-4 d-flex flex-column align-items-md-end">
+		<div class="col-md-4 d-flex flex-column align-items-md-end px-0">
 			<label class="fs-14 font-weight-bold text-success" *ngIf="evaluationFilled">{{
 				'talent_acquisition.completed' | translate
 			}}</label>
@@ -13,7 +13,13 @@
 				>{{ 'talent_acquisition.pending' | translate }}
 			</label>
 			<span class="fs-14" *ngIf="daysUntilInterview"
-				>({{ 'talent_acquisition.in_number_of_days' | translate: { days: daysUntilInterview } }})</span
+				>({{
+					'talent_acquisition.in_number_of_days'
+						| translate
+							: {
+									days: daysUntilInterview
+							  }
+				}})</span
 			>
 			<hyr-button
 				*ngIf="evaluationFilled && hasPermission"
@@ -30,46 +36,55 @@
 		</div>
 	</div>
 
-	<div class="row mt-4">
-		<div class="row w-100" *ngIf="!evaluationFilled">
-			<div class="col-12 m-2">
-				<h6 class="fs-16">{{ 'talent_acquisition.interview_details' | translate }}</h6>
-			</div>
-			<div class="col-12 d-flex flex-column fs-13">
+	<div class="p-3">
+		<div *ngIf="!evaluationFilled">
+			<div class="d-flex flex-column fs-14 mx-n1">
 				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.interview_date_time' | translate }}:</div>
+					<h6 class="fs-16">{{ 'talent_acquisition.interview_details' | translate }}</h6>
+				</div>
+				<div class="d-flex mx-n1">
+					<div class="px-1 text-headings">{{ 'talent_acquisition.interview_date_time' | translate }}:</div>
 					<span>{{ interviewTimeStr }}</span>
 				</div>
-				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.interviewer' | translate }}:</div>
+
+				<div class="d-flex mx-n1">
+					<div class="px-1 text-headings">{{ 'talent_acquisition.interviewer' | translate }}:</div>
 					<span>{{ interviewerStr }}</span>
 				</div>
-				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.duration' | translate }}:</div>
+
+				<div class="d-flex mx-n1">
+					<div class="px-1 text-headings">{{ 'talent_acquisition.duration' | translate }}:</div>
 					<span>{{ interview.details.duration }} {{ 'talent_acquisition.min' | translate }}</span>
 				</div>
-				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.type' | translate }}:</div>
+
+				<div class="d-flex mx-n1">
+					<div class="px-1 text-headings">{{ 'talent_acquisition.type' | translate }}:</div>
 					<span>{{ interview.details.type }}</span>
 				</div>
-				<div
-					class="d-flex"
-					*ngIf="interview.details.type === interviewChannel.FACE_TO_FACE && interview.details.address"
-				>
-					<div class="col-lg-4">{{ 'job_seeker.interview_venue' | translate }}:</div>
-					<span>
-						{{ interview.details.address }}
-					</span>
+				<div class="d-flex mx-n1" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
+					<div class="px-1 text-headings">{{ 'job_seeker.interview_venue' | translate }}:</div>
+					<span *ngIf="!interviewLocation">{{ interview.details.address }}</span>
+					<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{
+						interviewLocation.address
+					}}</span>
+					<a
+						*ngIf="interviewLocation && interviewLocation.show_on_map"
+						class="text-primary text-decoration-underline-hover cursor-pointer"
+						(click)="openLocationOnMap(interviewLocation)"
+					>
+						{{ interviewLocation.address }}
+					</a>
 				</div>
+
 				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
-					<div class="d-flex">
-						<div class="col-lg-4">{{ 'talent_acquisition.interview_link' | translate }}:</div>
+					<div class="d-flex mx-n1">
+						<div class="px-1 text-headings">{{ 'talent_acquisition.interview_link' | translate }}:</div>
 						<a [href]="interview.details.online_meetings[0].link" target="_blank">
 							{{ 'talent_acquisition.click_here' | translate }}
 						</a>
 					</div>
-					<div class="d-flex" *ngIf="interview.details.online_meetings[0].passcode">
-						<div class="col-lg-4">{{ 'talent_acquisition.interview_passcode' | translate }}:</div>
+					<div class="d-flex mx-n1" *ngIf="interview.details.online_meetings[0].passcode">
+						<div class="px-1 text-headings">{{ 'talent_acquisition.interview_passcode' | translate }}:</div>
 						<span>
 							{{ interview.details.online_meetings[0].passcode }}
 						</span>
@@ -77,26 +92,29 @@
 				</div>
 			</div>
 		</div>
-		<div class="row w-100" *ngIf="evaluationFilled && currentEvaluation">
-			<div class="col-12 m-2">
+
+		<div class="d-flex flex-column mx-n1" *ngIf="evaluationFilled && currentEvaluation">
+			<div class="d-flex">
 				<h6 class="fs-16">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
 			</div>
-			<div class="col-12 d-flex flex-column fs-13">
-				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
+			<div class="d-flex flex-column fs-14">
+				<div class="d-flex mx-n1">
+					<div class="px-1 text-headings">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
 					<span>{{ evaluator }}</span>
 				</div>
-				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.score' | translate }}:</div>
+				<div class="d-flex mx-n1">
+					<div class="px-1 text-headings">{{ 'talent_acquisition.score' | translate }}:</div>
 					<span> {{ currentEvaluation.score / 20 | number: '1.2-2' }}/{{ scoreFullMark }} </span>
 				</div>
-				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.date_shared' | translate }}:</div>
-					<span>{{ interview.created_at | date: 'd MMMM, y' }}</span>
+				<div class="d-flex mx-n1">
+					<div class="px-1 text-headings">{{ 'talent_acquisition.date_shared' | translate }}:</div>
+					<span>{{ interview.created_at | localizedDate: 'd MMMM, y':undefined:translate.currentLang }}</span>
 				</div>
-				<div class="d-flex" *ngIf="evaluationForm">
-					<div class="col-lg-4">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
-					<span>{{ evaluationForm.createdAt | date: 'd MMMM, y' }}</span>
+				<div class="d-flex mx-n1" *ngIf="evaluationForm">
+					<div class="px-1 text-headings">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
+					<span>{{
+						evaluationForm.createdAt | localizedDate: 'd MMMM, y':undefined:translate.currentLang
+					}}</span>
 				</div>
 
 				<div class="mx-md-3 mt-3 bg-body px-2 pt-2" *ngIf="evaluationForm && evaluationForm.comment">

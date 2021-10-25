@@ -1,8 +1,11 @@
+import { TranslateService } from '@ngx-translate/core';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 // @ts-ignore
 import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
-
+interface Window {
+	CKEDITOR_TRANSLATIONS?: any;
+}
 @Component({
 	selector: 'hyr-editor',
 	templateUrl: './editor.component.html',
@@ -13,14 +16,46 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() editorConfig = {
+		language: {
+			textPartLanguage: [
+				{
+					title: this.translateService.instant('others.editor_rtl'),
+					languageCode: 'ar',
+				},
+				{
+					title: this.translateService.instant('others.editor_ltr'),
+					languageCode: 'en',
+				},
+			],
+		},
 		fontSize: {
 			options: [9, 11, 13, 'default', 17, 19, 21],
 		},
 		toolbar: {
-			items: ['fontSize', 'bold', 'italic', 'underline', 'bulletedList', 'insertTable', 'alignment'],
+			items: [
+				'textPartLanguage',
+				'fontSize',
+				'bold',
+				'italic',
+				'underline',
+				'bulletedList',
+				'insertTable',
+				'alignment',
+				'imageUpload',
+				'pageBreak',
+			],
 		},
 		table: {
-			contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
+			contentToolbar: [
+				'tableColumn',
+				'tableRow',
+				'mergeTableCells',
+				'tableCellProperties',
+				'tableWidth',
+				'tableProperties',
+				'insertTableColumnLeft',
+				'insertTableColumnRight',
+			],
 		},
 		alignment: {
 			options: ['left', 'right', 'center', 'justify'],
@@ -62,9 +97,19 @@ export class EditorComponent implements OnInit, OnChanges {
 	data = '';
 	editor: ClassicEditor;
 
-	constructor() {}
+	constructor(private translateService: TranslateService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		const context = window as Window;
+		if (context?.CKEDITOR_TRANSLATIONS?.en?.dictionary) {
+			context.CKEDITOR_TRANSLATIONS.en.dictionary = {
+				...context.CKEDITOR_TRANSLATIONS.en.dictionary,
+				'Remove language': this.translateService.instant('others.editor_reset_direction'),
+				'Choose language': this.translateService.instant('others.editor_direction'),
+			};
+		}
+	}
+
 	ngOnChanges(): void {}
 
 	onReady(editor: ClassicEditor): void {

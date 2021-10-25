@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
@@ -9,13 +9,13 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, VISA_STATUSES_KEYS } from '@shared/constants';
 import { Certificate } from '@shared/models/certificate.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { VisaStatus } from '@shared/models/visa-status.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
-import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
-import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 
 @Component({
@@ -29,6 +29,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() isAgency = true;
 	@Input() formValue: any;
 	@Input() certificates: Certificate[] = [];
+	@Input() websiteSettings!: WebsiteSettings;
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -206,15 +207,14 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		}),
 	];
 	selectedCountry = '';
+	citizenVisaStatusObj: VisaStatus | undefined;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private listService: ListService,
-		private visaStatusesService: VisaStatusesService,
-		private sectorService: SectorsService,
-		private genderService: GendersService,
 		public modalService: NgbModal,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -222,9 +222,49 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		this.loadCountries(1, 'current_country_of_residence');
 		this.loadCountries(1, 'nationality');
 		this.loadEducationalQualification(1);
-		this.loadVisaStatus(1);
+		this.loadVisaStatus(1, '', true);
 		this.loadExperienceSector(1);
 		this.loadGenders(1);
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values) {
+			this.form.patchValue({
+				nationality: websiteSettings.default_values?.jobseeker_nationality?._id,
+				current_country_of_residence: websiteSettings.default_values?.jobseeker_country_of_residence?._id,
+			});
+			if (websiteSettings.default_values.jobseeker_country_of_residence) {
+				this.selectedCountry = websiteSettings.default_values.jobseeker_country_of_residence._id;
+				this.loadCountryCities(1);
+			}
+			this.setupDefaultFieldsCurrentOptions(websiteSettings);
+		}
+	}
+
+	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
+		// nationality
+		const nationalityInput = this.schemas.find(schema => schema.key === 'nationality');
+		if (websiteSettings.default_values?.jobseeker_nationality && nationalityInput) {
+			this.setupFieldCurrentOption(nationalityInput, websiteSettings.default_values.jobseeker_nationality);
+		}
+		// country of residence
+		const countryOfResidenceInput = this.schemas.find(schema => schema.key === 'current_country_of_residence');
+		if (websiteSettings.default_values?.jobseeker_country_of_residence && countryOfResidenceInput) {
+			this.setupFieldCurrentOption(
+				countryOfResidenceInput,
+				websiteSettings.default_values.jobseeker_country_of_residence,
+			);
+		}
+	}
+
+	setupFieldCurrentOption(input: InputBase<string>, valueFromSettings: DropdownListItem): void {
+		if (!input.options?.some(option => option.key === valueFromSettings._id)) {
+			input.options?.push({
+				id: -1,
+				key: valueFromSettings._id,
+				value: valueFromSettings.job_seeker,
+			});
+		}
 	}
 
 	initializeForm(): void {
@@ -241,14 +281,22 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			// profile_picture is not required, if uploaded make sure the upload is completed before submission
 			this.filesUploaded.profilePictureUploaded = !this.filesUploaded.profilePictureUploaded;
 		});
+		this.ref.detectChanges();
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
+		}
+		if (this.websiteSettings) {
+			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 
 	loadCountries(page: number, fieldName: string, term?: string): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe(response => {
 				this.populateDropdownValues(response, fieldName);
 			});
@@ -282,25 +330,46 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			});
 	}
 
-	loadVisaStatus(page: number, term?: string): void {
-		this.visaStatusesService
-			.getVisaStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+	loadVisaStatus(page: number, term?: string, firstCall = false): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.visaStatuses,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe(response => {
+				const citizenVisaStatus = response.docs.find(visaStatus => {
+					return visaStatus.key === VISA_STATUSES_KEYS.CITIZEN;
+				});
+				if (citizenVisaStatus) {
+					this.citizenVisaStatusObj = citizenVisaStatus;
+				}
 				this.populateDropdownValues(response, 'visa_status');
+				if (firstCall) {
+					this.checkCountryAndNationality();
+				}
 			});
 	}
 
 	loadExperienceSector(page: number, term?: string): void {
-		this.sectorService
-			.getSectorsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((response: any) => {
 				this.populateDropdownValues(response, 'sector_experience');
 			});
 	}
 
 	loadGenders(page: number, term?: string): void {
-		this.genderService
-			.getGendersList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.genders,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((response: any) => {
 				this.populateDropdownValues(response, 'gender');
 			});
@@ -359,6 +428,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			this.selectedCountry = event.id || '';
 			this.form.get('current_city_of_residence')?.reset();
 			this.loadCountryCities(1);
+			this.checkCountryAndNationality();
+		} else if (schema.key === 'nationality') {
+			this.checkCountryAndNationality();
 		}
 	}
 
@@ -394,5 +466,18 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	checkCountryAndNationality(): void {
+		if (this.citizenVisaStatusObj && this.form.value.nationality === this.form.value.current_country_of_residence) {
+			this.form.get('visa_status')?.patchValue(this.citizenVisaStatusObj._id);
+			this.form.get('visa_status')?.disable();
+			const visaStatusInput = this.schemas.find(schema => schema.key === 'visa_status');
+			if (visaStatusInput) {
+				this.setupFieldCurrentOption(visaStatusInput, this.citizenVisaStatusObj as any);
+			}
+		} else {
+			this.form.get('visa_status')?.enable();
+		}
 	}
 }

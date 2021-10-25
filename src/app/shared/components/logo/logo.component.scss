@@ -1,17 +1,19 @@
 a {
+	height: 45px;
 	img {
 		//to be discussed
-		max-height: 50px;
-		max-width: 200px;
-		min-width: 100px;
+		max-height: 100%;
+		width: 100%;
+		object-fit: contain;
 	}
 }
 
 span {
+	height: 45px;
 	img {
 		//to be discussed
-		max-height: 50px;
-		max-width: 200px;
-		min-width: 100px;
+		max-height: 100%;
+		width: 100%;
+		object-fit: contain;
 	}
 }

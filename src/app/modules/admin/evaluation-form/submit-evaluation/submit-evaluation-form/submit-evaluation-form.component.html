@@ -1,11 +1,14 @@
 <section class="bg-white p-4">
 	<form [formGroup]="formGroup">
 		<div class="row">
-			<div class="col-12 fs-10 mb-4">
-				<hyr-form-top-section [evaluationNameVal]="evaluationFormDetails.name" [formGroup]="formGroup">
-				</hyr-form-top-section>
-			</div>
-			<div class="col-md-4">
+			<div class="col-lg-4 fs-10">
+				<div class="mb-xl-4">
+					<hyr-form-top-section
+						[evaluationNameVal]="evaluationFormDetails?.name || ''"
+						[formGroup]="formGroup"
+					>
+					</hyr-form-top-section>
+				</div>
 				<hyr-select-category
 					[categoriesList]="categoriesList"
 					[preselectedCategories]="[criteriaFormsList.categories]"
@@ -16,7 +19,13 @@
 				>
 				</hyr-select-category>
 			</div>
-			<div class="col-md-8">
+			<div class="col-lg-8">
+				<hyr-marking-criteria-form
+					[formGroup]="formGroup"
+					[evaluationFormDetails]="$any(evaluationFormDetails)"
+					[namesDuplicated]="markingCriteriaNamesDuplicated"
+					[valuesDuplicated]="markingCriteriaValuesDuplicated"
+				></hyr-marking-criteria-form>
 				<hyr-criteria-form
 					[evaluationFormDetails]="evaluationFormDetails"
 					[formGroup]="formGroup"
@@ -24,8 +33,13 @@
 					*ngFor="let criteriaForm of criteriaFormsList.categories"
 					[criteriaFormItem]="criteriaForm"
 				></hyr-criteria-form>
+				<hyr-evaluation-recommendation
+					[formGroup]="formGroup"
+					[evaluationFormDetails]="evaluationFormDetails"
+					[namesDuplicated]="recommendationOptionsNamesDuplicated"
+				></hyr-evaluation-recommendation>
 			</div>
-			<div class="d-flex col-12 justify-content-end">
+			<div class="d-md-flex col-12 justify-content-md-end">
 				<hyr-button
 					[label]="
 						action === 'create' ? 'settings.evaluation_form.create' : 'settings.evaluation_form.update'
@@ -39,7 +53,7 @@
 
 				<hyr-button
 					[label]="'settings.evaluation_form.evaluation_form_preview'"
-					classes="btn-primary mt-2 px-3 ml-2"
+					classes="btn-primary mt-2 px-3 ml-md-2"
 					type="button"
 					(clicked)="previewEvaluationForm()"
 					*ngIf="criteriaFormsList.categories.length"

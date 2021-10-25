@@ -10,9 +10,10 @@ import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
 import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
 import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.component';
 import { IsAgencyGuard } from './modules/agency/guards/isAgency.guard';
-import { DefaultPathGuard } from './guards/default-path.guard';
 import { PublicPagesLayoutComponent } from './layout/public-pages-layout/public-pages-layout.component';
 import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing-page-layout.component';
+import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
+import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 
 const routes: Routes = [
 	{
@@ -89,6 +90,13 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'job-question-builder',
+				loadChildren: () =>
+					import('./modules/admin/job-questions-builder/job-questions-builder.module').then(
+						m => m.JobQuestionsBuilderModule,
+					),
+			},
+			{
 				path: 'dictionary',
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),
@@ -96,6 +104,11 @@ const routes: Routes = [
 			{
 				path: 'agency',
 				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
+			},
+			{
+				path: 'visa-management',
+				loadChildren: () =>
+					import('./modules/admin/visa-management/visa-management.module').then(m => m.VisaManagementModule),
 			},
 		],
 	},
@@ -129,8 +142,28 @@ const routes: Routes = [
 		],
 	},
 	{
+		path: 'system-admin',
+		canActivate: [AuthenticatedGuard, IsSystemUserGuard],
+		component: TechnicalSettingsLayoutComponent,
+		children: [
+			{
+				path: '',
+				loadChildren: () =>
+					import('./modules/technical-settings/technical-settings.module').then(
+						m => m.TechnicalSettingsModule,
+					),
+			},
+			{
+				path: 'landing',
+				loadChildren: () =>
+					import('./modules/technical-settings/technical-settings.module').then(
+						m => m.TechnicalSettingsModule,
+					),
+			},
+		],
+	},
+	{
 		path: '',
-		canActivate: [DefaultPathGuard],
 		component: LandingPageLayoutComponent,
 		children: [
 			{

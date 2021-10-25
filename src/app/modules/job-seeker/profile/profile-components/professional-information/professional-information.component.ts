@@ -4,6 +4,8 @@ import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-professional-information',
@@ -14,7 +16,7 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 	schema = {
 		sector_experience: { existed: false, type: 'dropdown' },
 		functional_area: { existed: false, type: 'dropdown' },
-		years_of_experience: { existed: false, type: 'text' },
+		years_of_experience: { existed: false, type: 'number' },
 		experience_level: { existed: false, type: 'dropdown' },
 		highest_education: { existed: false, type: 'dropdown' },
 		current_job_type: { existed: false, type: 'dropdown' },
@@ -25,13 +27,18 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 
 	currency = '';
 
-	constructor(modalService: NgbModal, private websiteSettings: WebsiteSettingsService) {
-		super(modalService);
+	constructor(
+		modalService: NgbModal,
+		private websiteSettings: WebsiteSettingsService,
+		public schemaGeneratorService: SchemaGeneratorService,
+		public currentUserService: CurrentUserService,
+	) {
+		super(modalService, schemaGeneratorService, currentUserService);
 	}
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
+		this.websiteSettings.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
 			this.currency = result.default_currency;
 		});
 	}

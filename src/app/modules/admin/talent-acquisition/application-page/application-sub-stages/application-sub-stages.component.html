@@ -1,10 +1,10 @@
 <div class="mb-3 p-2">
-	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16" [(activeId)]="activeTab">
+	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16 mx-n1" [(activeId)]="activeTab">
 		<li [ngbNavItem]="HIRING_PROCESS" (click)="changeTab(HIRING_PROCESS)" *ngIf="isHiringProcessTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.hiring_process' | translate }}
 			</a>
-			<span class="separator font-weight-normal">|</span>
+			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-hiring-process
 					*ngIf="application && jobPost && stages"
@@ -19,7 +19,7 @@
 			<a ngbNavLink>
 				{{ 'talent_acquisition.profile' | translate }}
 			</a>
-			<span class="separator font-weight-normal">|</span>
+			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-profile [fields]="profileFields"></hyr-application-profile>
 			</ng-template>
@@ -28,7 +28,7 @@
 			<a ngbNavLink>
 				{{ 'talent_acquisition.process_logs' | translate }}
 			</a>
-			<span class="separator font-weight-normal">|</span>
+			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-process-logs [application]="application"></hyr-application-process-logs>
 			</ng-template>
@@ -37,7 +37,7 @@
 			<a ngbNavLink>
 				{{ 'talent_acquisition.team_feeds' | translate }}
 			</a>
-			<span class="separator font-weight-normal">|</span>
+			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-team-feeds [applicationId]="application._id"></hyr-application-team-feeds>
 			</ng-template>
@@ -46,13 +46,36 @@
 			<a ngbNavLink>
 				{{ 'talent_acquisition.rating' | translate }}
 			</a>
-			<span class="separator font-weight-normal">|</span>
+			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-rating
 					*ngIf="profileFields"
 					[profileFields]="profileFields"
 					(ratingSubmitted)="emitRefreshApplicant()"
 				></hyr-application-rating>
+			</ng-template>
+		</li>
+		<li
+			[ngbNavItem]="QUESTIONNAIRE"
+			(click)="changeTab(QUESTIONNAIRE)"
+			*ngIf="isQuestionnaireTabVisible && application.questionnaire"
+		>
+			<a ngbNavLink>
+				{{ 'talent_acquisition.questionnaire' | translate }}
+			</a>
+			<span class="separator font-weight-normal opacity-2">|</span>
+			<ng-template ngbNavContent>
+				<div class="bg-white p-3">
+					<h5 class="border-bottom pb-3">{{ application.questionnaire.name }}</h5>
+					<div class="mb-3" *ngFor="let input of questionsList; index as i">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[disabled]="true"
+							[inputData]="input"
+							[index]="i"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
 			</ng-template>
 		</li>
 	</ul>

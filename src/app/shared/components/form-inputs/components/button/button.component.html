@@ -1,4 +1,4 @@
-<div class="d-flex btn-container">
+<div class="d-flex btn-container mb-1 mb-md-0 mt-md-0">
 	<button
 		class="d-flex align-items-center justify-content-center btn text-capitalize"
 		(click)="onClick($event)"
@@ -7,7 +7,7 @@
 		[disabled]="disabled"
 	>
 		<span [ngClass]="fontIcon" *ngIf="fontIcon"></span>
-		<span class="icon material-icons" [ngClass]="font" *ngIf="icon || font">
+		<span class="icon material-icons fs-19" [ngClass]="font" *ngIf="icon || font">
 			{{ icon }}
 		</span>
 		<span class="mx-1 label text-capitalize fs-14" *ngIf="label">

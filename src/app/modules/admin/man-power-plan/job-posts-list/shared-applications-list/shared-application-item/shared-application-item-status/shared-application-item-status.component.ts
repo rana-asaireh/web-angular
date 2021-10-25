@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
@@ -10,10 +11,10 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 export class SharedApplicationItemStatusComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() sharedItem: any;
-	@Input() currentLang = '';
 	hiringManagerName = '';
+	document = document;
 
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.hiringManagerName = this.getHiringManagerName(this.sharedItem.by);

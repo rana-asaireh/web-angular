@@ -3,16 +3,18 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
+import { MapComponent } from '@shared/components/map/map.component';
+import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL } from '@shared/constants';
+import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
+import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
+import { isObjectId } from '@shared/utilities/object-id';
+import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
-import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -22,6 +24,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 })
 export class ScheduledInterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
+	@Input() evaluationFormLayoutContent = '';
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewerStr = '';
 	interviewTimeStr = '';
@@ -36,21 +39,29 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	fullNamePipe = new FullNamePipe();
 	interviewChannel = INTERVIEW_CHANNEL;
 	scoreFullMark = 5;
+	interviewLocation: LocationGetModel | undefined;
 
 	constructor(
 		private datePipe: DatePipe,
-		private translate: TranslateService,
+		public translate: TranslateService,
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
-		private talentAcquisitionService: TalentAcquisitionService,
-		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private locationsService: LocationsService,
 	) {}
 
 	ngOnInit(): void {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
+		if (
+			this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+			this.interview.details.address &&
+			isObjectId(this.interview.details.address)
+		) {
+			// if this is an id, then load location else it's old data
+			this.loadLocation(this.interview.details.address);
+		}
 	}
 
 	formatInterviewerStr(): void {
@@ -118,15 +129,20 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	openEvaluationFormModal(formValue?: any, score?: number): void {
 		const form: FormGroup = new FormGroup({});
-		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
 			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.categories = this.evaluationForm?.categories;
+		modal.componentInstance.markingCriteria = this.evaluationForm?.evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = this.evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
+		modal.componentInstance.content = this.evaluationFormLayoutContent;
+		modal.componentInstance.evaluationFormName = this.evaluationForm?.name;
+		modal.componentInstance.interviewId = this.interview._id;
 		if (formValue && score) {
 			modal.componentInstance.formValue = formValue;
 			modal.componentInstance.disableForm = true;
@@ -135,9 +151,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.result
 			.then(
 				() => {
-					// submit evaluation form
-					const evaluationData = this.formatSubmitEvaluationData(form.value);
-					this.submitEvaluation(this.interview._id, evaluationData);
+					this.evaluationFormSubmitted.emit();
 				},
 				() => {},
 			)
@@ -145,46 +159,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			.finally();
 	}
 
-	formatSubmitEvaluationData(formValue: any): EvaluationSubmitModel {
-		return {
-			evaluation_form: {
-				name: this.evaluationForm?.name || '',
-				comment: formValue.general_comments || '',
-				categories:
-					this.evaluationForm?.categories.map(category => {
-						return {
-							_id: category._id,
-							name: category.name,
-							weight: category.weight,
-							comment: formValue[category._id][category._id + 'Comments'] || '',
-							criteria: category.criteria.map(criterion => {
-								return {
-									_id: criterion._id,
-									display_name: criterion.display_name,
-									weight: criterion.weight,
-									value: formValue[category._id][criterion._id],
-								};
-							}),
-						};
-					}) || [],
-			},
-		};
-	}
-
-	submitEvaluation(interviewId: string, evaluationData: any): void {
-		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(() => {
-			this.toastService.show(this.translate.instant('talent_acquisition.evaluation_submitted_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.evaluationFormSubmitted.emit();
-		});
-	}
-
 	viewEvaluation(): void {
 		if (this.evaluationForm) {
 			const formValue: any = {
 				general_comments: this.evaluationForm.comment || '',
+				recommendation_options: this.evaluationForm.recommendation_options || [],
+				interviewer_information: this.evaluationForm.interviewer_information,
 			};
 			this.evaluationForm.categories.forEach(category => {
 				formValue[category._id] = {};
@@ -200,5 +180,22 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	checkPermissions(): void {
 		this.hasPermission =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
+	}
+
+	loadLocation(id: string): void {
+		this.locationsService.getLocationById(id).subscribe(data => {
+			this.interviewLocation = data;
+		});
+	}
+
+	openLocationOnMap(location: LocationGetModel): void {
+		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
+		modalReference.componentInstance.placeToSearchFor = location.address;
+		modalReference.componentInstance.width = '100%';
+		modalReference.componentInstance.height = '500';
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
 	}
 }

@@ -45,12 +45,13 @@
 				>
 				</hyr-slider-range>
 			</div>
-			<div *ngIf="child.type === 'subSection'" class="w-100 border-bottom px-3">
+			<div *ngIf="child.type === 'subSection'" class="w-100 border-bottom">
 				<label class="font-weight-bold text-headings">{{ child.title }}</label>
 				<hyr-form-input
 					*ngIf="child.showSearchBar"
 					[input]="child.searchInputSchema"
 					[form]="getSubSectionFormGroup(child)"
+					class="mb-2 d-block"
 				>
 				</hyr-form-input>
 				<div *ngFor="let item of child.children; index as i">
@@ -58,9 +59,9 @@
 						*ngIf="i < (child.itemLimit || itemLimit) || child.showMore"
 						class="d-flex justify-content-between align-items-baseline"
 					>
-						<label [for]="child.checkboxes[i].key" class="text-headings text-capitalize opacity-3">{{
-							item.name
-						}}</label>
+						<label [for]="child.checkboxes[i].key" class="fs-14 text-capitalize text-body">
+							<span [innerHtml]="item.name"></span>
+						</label>
 						<hyr-form-input
 							[input]="child.checkboxes[i]"
 							[form]="getSubSectionFormGroup(child)"
@@ -72,7 +73,7 @@
 				</div>
 				<hyr-button
 					type="button"
-					classes="btn btn-link text-headings p-0 mx-n1"
+					classes="btn text-headings p-0 mx-n1"
 					(clicked)="child.showMore = !child.showMore"
 					*ngIf="child.children.length > (child.itemLimit || itemLimit)"
 					[label]="child.showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
@@ -95,14 +96,14 @@
 				<label
 					[for]="checkboxes[i].key"
 					*ngIf="!isStatus && checkboxes[i]"
-					class="text-headings text-capitalize opacity-3"
+					class="text-capitalize fs-14 txt-dark"
 				>
-					{{ item.name }}
+					<span [innerHtml]="item.name"></span>
 				</label>
 				<label
 					[for]="checkboxes[i].key"
 					*ngIf="isStatus && checkboxes[i]"
-					class="text-headings text-capitalize opacity-3"
+					class="text-capitalize fs-14 txt-dark"
 				>
 					{{ statusInfo[i].name }}
 					<span [class]="statusInfo[i].color">{{ statusInfo[i].coloredName }}</span>

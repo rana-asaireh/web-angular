@@ -1,7 +1,9 @@
-<div class="row no-gutters flex-row mb-2 bg-white primary-radius light-shadow py-4 px-3">
-	<div class="d-flex flex-row justify-content-between w-100 pb-4 mx-2">
-		<div class="d-flex flex-column mx-3">
-			<h6 class="font-weight-bold fs-15 text-capitalize">{{ jobItem.job_post.basic_details.title }}</h6>
+<div class="row no-gutters flex-row mb-2 bg-white primary-radius light-shadow p-4" *ngIf="jobItem && jobItem.job_post">
+	<div class="d-flex flex-row justify-content-between w-100">
+		<div class="d-flex flex-column">
+			<a href="/jobs/details/{{ jobItem.job_post._id }}"
+				><h6 class="font-weight-bold fs-16 text-capitalize">{{ jobItem.job_post.basic_details.title }}</h6></a
+			>
 			<span class="fs-14">
 				{{ jobItem.job_post.extra_details.job_city.job_post
 				}}<span *ngIf="jobItem.job_post.extra_details.job_country.job_post">,</span>
@@ -9,16 +11,21 @@
 			</span>
 			<span class="fs-14"
 				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{ jobItem.job_post.publishing_date | date: 'd MMM, y' }}</span
+				{{
+					jobItem.job_post.publishing_date | localizedDate: 'd MMM, y':undefined:translateService.currentLang
+				}}</span
 			>
 			<span class="fs-14"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobItem.job_post.extra_details.expiry_date | date: 'd MMM, y' }}</span
+				{{
+					jobItem.job_post.extra_details.expiry_date
+						| localizedDate: 'd MMM, y':undefined:translateService.currentLang
+				}}</span
 			>
 		</div>
 		<div class="d-flex flex-column align-items-end">
 			<label class="text-primary text-capitalize fs-14 font-weight-bold">{{
-				jobItem.current_stage.stage.name
+				currentStage && currentStage.name
 			}}</label>
 			<hyr-button
 				*ngIf="
@@ -35,21 +42,13 @@
 			></hyr-button>
 		</div>
 	</div>
-	<div class="px-4 py-3 w-100 border-bottom">
+	<div class="py-3 w-100 border-bottom">
 		<hyr-arrow-stepper
-			[steps]="stages"
+			[steps]="jobItem.job_post.stages_clone"
 			size="sm"
 			[activatePrevious]="true"
 			[activeStepIndex]="getActiveStageIndex()"
 		></hyr-arrow-stepper>
-		<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
-			<hyr-checklist-with-upload-action-form
-				*ngIf="stages[getActiveStageIndex()]"
-				[currentStage]="stages[getActiveStageIndex()]"
-				[applicationId]="jobItem._id"
-				[jobPost]="jobItem.job_post"
-			></hyr-checklist-with-upload-action-form>
-		</div>
 		<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="px-4 w-100">
 			<div class="py-3" *ngIf="isStage(stageActions.TEST)">
 				<hyr-button classes="btn-primary px-4" label="job_seeker.take_test"></hyr-button>
@@ -63,6 +62,30 @@
 			<div class="py-3" *ngIf="isStage(stageActions.OFFER_CYCLE)">
 				<hyr-my-job-offer-stage [jobItem]="jobItem"></hyr-my-job-offer-stage>
 			</div>
+			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
+				<hyr-checklist-with-upload-action-form
+					*ngIf="jobItem.job_post.stages_clone"
+					[currentStage]="currentStage"
+					[application]="jobItem"
+					[jobPost]="jobItem.job_post"
+				></hyr-checklist-with-upload-action-form>
+			</div>
 		</div>
+	</div>
+	<div class="d-flex justify-content-end flex-fill mt-3">
+		<hyr-button
+			*ngIf="this.jobItem?.current_stage?.stage?.order === 1"
+			label="job_seeker.withdraw_button_title"
+			icon="cancel"
+			classes="btn-outline-danger"
+			class="mr-0 mr-sm-2"
+			(clicked)="withdrawJobApplication()"
+		></hyr-button>
+		<hyr-button
+			label="job_seeker.view_job_details_button"
+			icon="visibility"
+			classes="btn-primary"
+			[routerLink]="'/jobs/details/' + jobItem.job_post._id"
+		></hyr-button>
 	</div>
 </div>

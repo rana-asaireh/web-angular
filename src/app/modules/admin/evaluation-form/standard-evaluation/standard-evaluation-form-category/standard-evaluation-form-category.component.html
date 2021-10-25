@@ -6,12 +6,31 @@
 
 	<div *ngFor="let criterion of category.criteria">
 		<hyr-standard-evaluation-form-criteria
-			[criteria]="criterion"
+			*ngIf="formValue || criterion.type !== isFreeQuestion"
+			[criterion]="criterion"
 			[form]="form"
 			[isPreview]="isPreview"
+			[markingCriteria]="markingCriteria"
 			(criterionValueChanged)="criterionValueChanged($event)"
 		>
 		</hyr-standard-evaluation-form-criteria>
+	</div>
+
+	<div *ngFor="let freeQuestion of categoryFreeQuestions; index as i">
+		<hyr-standard-evaluation-form-criteria
+			[criterion]="freeQuestion"
+			[form]="form"
+			[isPreview]="isPreview"
+			[markingCriteria]="markingCriteria"
+			[index]="i"
+			(criterionValueChanged)="criterionValueChanged($event)"
+			(freeQuestionNameChanged)="freeQuestionNameChanged()"
+		>
+		</hyr-standard-evaluation-form-criteria>
+	</div>
+
+	<div class="text-danger fs-12 my-1" *ngIf="showFreeQuestionNamesErrorMsg">
+		{{ 'settings.evaluation_form.free_questions_names_error_msg' | translate }}
 	</div>
 
 	<div>

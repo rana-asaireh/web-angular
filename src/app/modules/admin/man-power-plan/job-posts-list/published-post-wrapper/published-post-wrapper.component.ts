@@ -12,9 +12,12 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
-import { ProcessFiltersService } from '../../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { scrollTo } from '@shared/utilities/scroll-to';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -24,6 +27,7 @@ import { FilterAccordionSection } from '@shared/models/filterAccordionSection.mo
 export class PublishedPostWrapperComponent implements OnInit {
 	@Input() events: Observable<void> | undefined;
 	@Input() userOrgStructures: OrgStructure[] = [];
+	@Input() websiteSettings!: WebsiteSettings;
 	jobPostsList: any = {};
 	filterSections: any[] = [];
 	pagination: Pagination = getPaginationInitials();
@@ -43,17 +47,20 @@ export class PublishedPostWrapperComponent implements OnInit {
 		private filterService: FiltersSchemaService,
 		private changeRef: ChangeDetectorRef,
 		private processFilterService: ProcessFiltersService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadPublishedPosts();
-		if (this.events) {
-			this.filterSections = this.getFiltersSchema();
-			this.reloadSubscription = this.events?.subscribe(() => this.loadPublishedPosts());
-		}
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterFormSubmitted({}, true);
+			if (this.events) {
+				this.filterSections = this.getFiltersSchema();
+				this.reloadSubscription = this.events?.subscribe(() => this.filterFormSubmitted({}));
+			}
+		});
 	}
 
-	loadPublishedPosts(params = []): void {
+	loadPublishedPosts(params = [], isOnLoad = false): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({ page: this.pagination.page, ...params, activity_status: 'published' })
 			.subscribe((data: any) => {
@@ -61,26 +68,25 @@ export class PublishedPostWrapperComponent implements OnInit {
 				this.jobPostsList = response.responseData;
 				this.filters = response.filters;
 				this.postCount = data?.hits?.total?.value;
-				this.fillFilterSections();
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.fillFilterSections(isOnLoad);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				scrollTo();
 			});
 	}
 
-	fillFilterSections(): void {
+	fillFilterSections(isOnLoad = false): void {
 		if (this.filters) {
 			// make a copy of teh previous selected filters
 			const preFilters = { ...this.formGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
-			// give some time for left-side-filter to re-render
-			setTimeout(() => {
-				this.formGroup.patchValue(preFilters);
-			}, 0);
+			// patch pre selected values
+			this.processFilterService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, isOnLoad);
 		}
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadPublishedPosts();
+		this.loadPublishedPosts(this.params);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -91,7 +97,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		}
 	}
 
-	filterFormSubmitted(event: any): void {
+	filterFormSubmitted(event: any, isOnLoad = false, reset = false): void {
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
@@ -134,8 +140,11 @@ export class PublishedPostWrapperComponent implements OnInit {
 				single: true,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema);
-		this.loadPublishedPosts(this.params);
+		if (reset) {
+			this.processFilterService.resetUrlFilters(filterSchema);
+		}
+		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
+		this.loadPublishedPosts(this.params, isOnLoad);
 	}
 
 	getFiltersSchema(): FilterAccordionSection[] {

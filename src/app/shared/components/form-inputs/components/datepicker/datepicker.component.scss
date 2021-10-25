@@ -1,3 +1,32 @@
+@import 'src/app/styles/variables';
 input[readonly] {
 	background-color: #fff;
+	height: 40px;
+}
+.calendar {
+	border: 1px solid #ccc;
+}
+
+::ng-deep {
+	.dropdown-menu {
+		box-shadow: $card-box-shadow;
+	}
+	.ngb-dp-header {
+		background-color: var(--primary) !important;
+	}
+	.small {
+		background-color: var(--primary) !important;
+	}
+	.ngb-dp-weekday {
+		color: $white !important;
+	}
+	.btn-link {
+		color: $white !important;
+	}
+	.ngb-dp-month:first-child .ngb-dp-week {
+		padding-left: 0px !important;
+	}
+	.ngb-dp-month:last-child .ngb-dp-week {
+		padding-right: 0px !important;
+	}
 }

@@ -23,8 +23,8 @@ div {
 }
 
 .btn-primary {
-	background-color: var(--primary);
-	border-color: var(--primary);
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
 	opacity: 0.9;
 	&:hover,
 	&:not(:disabled):not(.disabled):active,
@@ -41,7 +41,7 @@ div {
 	&:focus,
 	&.focus {
 		background-color: var(--primary) !important;
-		border-color: var(--primary);
+		border-color: var(--primary) !important;
 		box-shadow: none;
 	}
 }
@@ -80,5 +80,13 @@ div {
 
 a:not(.btn-primary, .text-white),
 .btn-link {
-	color: var(--primary) !important;
+	color: var(--primary);
+}
+
+.card-header {
+	background-color: $body-bg;
+}
+
+.border-primary {
+	border-color: var(--primary) !important;
 }

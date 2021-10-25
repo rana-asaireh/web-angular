@@ -2,6 +2,8 @@ import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
+import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-video-profile',
@@ -14,8 +16,12 @@ export class VideoProfileComponent extends ProfileBaseComponent implements OnIni
 	};
 	profileVideo: any;
 
-	constructor(modalService: NgbModal) {
-		super(modalService);
+	constructor(
+		modalService: NgbModal,
+		public schemaGeneratorService: SchemaGeneratorService,
+		public currentUserService: CurrentUserService,
+	) {
+		super(modalService, schemaGeneratorService, currentUserService);
 	}
 
 	ngOnInit(): void {

@@ -5,13 +5,16 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
+import { LANGUAGE } from '@shared/constants';
+import { upperCase } from '@shared/utilities/string';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -72,6 +75,8 @@ export class UserDetailComponent implements OnInit {
 		public route: ActivatedRoute,
 		public userService: UsersService,
 		private router: Router,
+		private ref: ChangeDetectorRef,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -96,10 +101,7 @@ export class UserDetailComponent implements OnInit {
 				if (this.email.config) {
 					this.email.config.isReadOnly = true;
 				}
-				// TODO fix change detection without using setTimeout
-				setTimeout(() => {
-					this.setUserData(userData);
-				}, 0);
+				this.setUserData(userData);
 			});
 		} else {
 			rolesServiceCall.subscribe((result: any) => {
@@ -117,6 +119,7 @@ export class UserDetailComponent implements OnInit {
 			this.mobileNumber,
 			this.roles,
 		]);
+		this.ref.detectChanges();
 	}
 
 	get selectedRoles(): FormControl {
@@ -124,6 +127,17 @@ export class UserDetailComponent implements OnInit {
 	}
 
 	setRolesOptions(roles: Role[]): void {
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			roles.forEach((role: Role) => {
+				if (
+					role.translations &&
+					role.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
+				) {
+					role.name = role.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
+				}
+			});
+		}
+
 		this.roles.options = roles.map((role: any) => {
 			return {
 				id: role._id,

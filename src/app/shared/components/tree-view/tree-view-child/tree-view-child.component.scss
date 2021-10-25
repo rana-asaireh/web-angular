@@ -1,7 +1,13 @@
 @import 'src/app/styles/variables';
+@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 
 .item-container {
 	min-height: 80px;
-	width: 370px;
 	background-color: $body-bg;
+}
+
+@include media-breakpoint-up('md') {
+	.item-container {
+		min-width: 400px;
+	}
 }

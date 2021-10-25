@@ -4,6 +4,10 @@ export const apiPaths = {
 	translation: {
 		sync: environment.apiPath + '/translation/sync',
 	},
+	landing: {
+		getActiveLanding: environment.apiPath + '/landing-page',
+		update: environment.apiPath + '/landing-page',
+	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
@@ -24,6 +28,7 @@ export const apiPaths = {
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
 			sectors: {
+				get: environment.apiPath + '/sectors/{id}?type={type}',
 				list: environment.apiPath + '/sectors?type={type}',
 				find: environment.apiPath + '/sectors?type={type}',
 				create: environment.apiPath + '/sectors?type={type}',
@@ -31,6 +36,7 @@ export const apiPaths = {
 				update: environment.apiPath + '/sectors/{id}?type={type}',
 			},
 			functionalAreas: {
+				get: environment.apiPath + '/functional-areas/{id}?type={type}',
 				list: environment.apiPath + '/functional-areas?type={type}',
 				find: environment.apiPath + '/functional-areas?type={type}',
 				create: environment.apiPath + '/functional-areas?type={type}',
@@ -38,6 +44,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/functional-areas/{id}?type={type}',
 			},
 			countries: {
+				get: environment.apiPath + '/countries/{id}?type={type}',
 				list: environment.apiPath + '/countries?type={type}',
 				find: environment.apiPath + '/countries/{country_id}?type={type}',
 				create: environment.apiPath + '/countries?type={type}',
@@ -45,24 +52,23 @@ export const apiPaths = {
 				delete: environment.apiPath + '/countries/{id}?type={type}',
 			},
 			cities: {
-				// TODO: use countries api
+				get: environment.apiPath + '/cities/{id}?type={type}',
 				list: environment.apiPath + '/countries/{country_id}/cities?type={type}',
-				// list: environment.apiPath + '/cities?type={type}',
 				find: environment.apiPath + '/cities/{city_id}?type={type}',
 				create: environment.apiPath + '/cities?type={type}',
 				update: environment.apiPath + '/cities/{id}?type={type}',
 				delete: environment.apiPath + '/cities/{id}?type={type}',
 			},
 			universities: {
-				// TODO: use countries api
+				get: environment.apiPath + '/universities/{id}?type={type}',
 				list: environment.apiPath + '/countries/{country_id}/universities?type={type}',
-				// list: environment.apiPath + '/cities?type={type}',
 				find: environment.apiPath + '/universities/{university_id}?type={type}',
 				create: environment.apiPath + '/universities?type={type}',
 				update: environment.apiPath + '/universities/{id}?type={type}',
 				delete: environment.apiPath + '/universities/{id}?type={type}',
 			},
 			educationLevels: {
+				get: environment.apiPath + '/educational-levels/{id}?type={type}',
 				list: environment.apiPath + '/educational-levels?type={type}',
 				find: environment.apiPath + '/educational-levels?type={type}',
 				create: environment.apiPath + '/educational-levels?type={type}',
@@ -70,6 +76,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/educational-levels/{id}?type={type}',
 			},
 			studyMajors: {
+				get: environment.apiPath + '/study-majors/{id}?type={type}',
 				list: environment.apiPath + '/study-majors?type={type}',
 				find: environment.apiPath + '/study-majors?type={type}',
 				create: environment.apiPath + '/study-majors?type={type}',
@@ -77,6 +84,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/study-majors/{id}?type={type}',
 			},
 			experienceLevels: {
+				get: environment.apiPath + '/experience-levels/{id}?type={type}',
 				list: environment.apiPath + '/experience-levels?type={type}',
 				find: environment.apiPath + '/experience-levels?type={type}',
 				create: environment.apiPath + '/experience-levels?type={type}',
@@ -84,6 +92,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/experience-levels/{id}?type={type}',
 			},
 			genders: {
+				get: environment.apiPath + '/gender/{id}?type={type}',
 				list: environment.apiPath + '/gender?type={type}',
 				find: environment.apiPath + '/gender?type={type}',
 				create: environment.apiPath + '/gender?type={type}',
@@ -91,6 +100,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/gender/{id}?type={type}',
 			},
 			maritalStatuses: {
+				get: environment.apiPath + '/marital-statuses/{id}?type={type}',
 				list: environment.apiPath + '/marital-statuses?type={type}',
 				find: environment.apiPath + '/marital-statuses?type={type}',
 				create: environment.apiPath + '/marital-statuses?type={type}',
@@ -98,6 +108,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/marital-statuses/{id}?type={type}',
 			},
 			visaStatuses: {
+				get: environment.apiPath + '/visa-statuses/{id}?type={type}',
 				list: environment.apiPath + '/visa-statuses?type={type}',
 				find: environment.apiPath + '/visa-statuses?type={type}',
 				create: environment.apiPath + '/visa-statuses?type={type}',
@@ -105,6 +116,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/visa-statuses/{id}?type={type}',
 			},
 			skills: {
+				get: environment.apiPath + '/skills/{id}?type={type}',
 				list: environment.apiPath + '/skills?type={type}',
 				find: environment.apiPath + '/skills?type={type}',
 				create: environment.apiPath + '/skills?type={type}',
@@ -112,6 +124,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/skills/{id}?type={type}',
 			},
 			languages: {
+				get: environment.apiPath + '/languages/{id}?type={type}',
 				list: environment.apiPath + '/languages?type={type}',
 				find: environment.apiPath + '/languages?type={type}',
 				create: environment.apiPath + '/languages?type={type}',
@@ -119,6 +132,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/languages/{id}?type={type}',
 			},
 			benefits: {
+				get: environment.apiPath + '/benefits/{id}?type={type}',
 				list: environment.apiPath + '/benefits?type={type}',
 				find: environment.apiPath + '/benefits?type={type}',
 				create: environment.apiPath + '/benefits?type={type}',
@@ -126,6 +140,7 @@ export const apiPaths = {
 				delete: environment.apiPath + '/benefits/{id}?type={type}',
 			},
 			jobTypes: {
+				get: environment.apiPath + '/job-types/{id}?type={type}',
 				list: environment.apiPath + '/job-types?type={type}',
 				find: environment.apiPath + '/job-types?type={type}',
 				create: environment.apiPath + '/job-types?type={type}',
@@ -133,11 +148,51 @@ export const apiPaths = {
 				delete: environment.apiPath + '/job-types/{id}?type={type}',
 			},
 			departments: {
+				get: environment.apiPath + '/departments/{id}?type={type}',
 				list: environment.apiPath + '/departments?type={type}',
 				find: environment.apiPath + '/departments?type={type}',
 				create: environment.apiPath + '/departments?type={type}',
 				update: environment.apiPath + '/departments/{id}?type={type}',
 				delete: environment.apiPath + '/departments/{id}?type={type}',
+			},
+			hiringSources: {
+				get: environment.apiPath + '/hiring-sources/{id}?type={type}',
+				list: environment.apiPath + '/hiring-sources?type={type}',
+				find: environment.apiPath + '/hiring-sources?type={type}',
+				create: environment.apiPath + '/hiring-sources?type={type}',
+				update: environment.apiPath + '/hiring-sources/{id}?type={type}',
+				delete: environment.apiPath + '/hiring-sources/{id}?type={type}',
+			},
+			hiringTypes: {
+				get: environment.apiPath + '/hiring-types/{id}?type={type}',
+				list: environment.apiPath + '/hiring-types?type={type}',
+				find: environment.apiPath + '/hiring-types?type={type}',
+				create: environment.apiPath + '/hiring-types?type={type}',
+				update: environment.apiPath + '/hiring-types/{id}?type={type}',
+				delete: environment.apiPath + '/hiring-types/{id}?type={type}',
+			},
+			visaManagement: {
+				get: environment.apiPath + '/visa-management/{id}?type={type}',
+				list: environment.apiPath + '/visa-management?type={type}',
+				find: environment.apiPath + '/visa-management?type={type}',
+				create: environment.apiPath + '/visa-management?type={type}',
+				update: environment.apiPath + '/visa-management/{id}?type={type}',
+				delete: environment.apiPath + '/visa-management/{id}?type={type}',
+			},
+			branches: {
+				get: environment.apiPath + '/branches/{id}?type={type}',
+				list: environment.apiPath + '/branches?type={type}',
+				find: environment.apiPath + '/branches?type={type}',
+				create: environment.apiPath + '/branches?type={type}',
+				update: environment.apiPath + '/branches/{id}?type={type}',
+				delete: environment.apiPath + '/branches/{id}?type={type}',
+			},
+			locations: {
+				get: `${environment.apiPath}/locations/{id}`,
+				list: `${environment.apiPath}/locations`,
+				create: `${environment.apiPath}/locations`,
+				update: `${environment.apiPath}/locations/{id}`,
+				delete: `${environment.apiPath}/locations/{id}`,
 			},
 		},
 		jobTemplates: {
@@ -145,6 +200,14 @@ export const apiPaths = {
 			create: `${environment.apiPath}/job-templates/`,
 			update: `${environment.apiPath}/job-templates/{id}`,
 			delete: `${environment.apiPath}/job-templates/{id}`,
+			getSuggested: `${environment.apiPath}/job-templates/job-code-suggestion`,
+		},
+		jobQuestions: {
+			getAll: `${environment.apiPath}/questionnaires/`,
+			getItem: `${environment.apiPath}/questionnaires/{id}`,
+			create: `${environment.apiPath}/questionnaires/`,
+			update: `${environment.apiPath}/questionnaires/{id}`,
+			delete: `${environment.apiPath}/questionnaires/{id}`,
 		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
@@ -242,6 +305,7 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
+			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
@@ -258,6 +322,10 @@ export const apiPaths = {
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
+			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
+			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
+			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,
+			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -270,6 +338,10 @@ export const apiPaths = {
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
 			inviteNominatedCandidate: `${environment.apiPath}/job-post/{id}/invite-nominated-candidate`,
+			copy: `${environment.apiPath}/job-post/{id}/copy`,
+			getBulkJobPostsTemplate: `${environment.apiPath}/job-post/bulk-job-posts-template`,
+			uploadBulkJobPosts: `${environment.apiPath}/job-post/bulk-job-posts-import`,
+			getStages: `${environment.apiPath}/application-stages/for-job-post`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -299,6 +371,21 @@ export const apiPaths = {
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
 		},
+		evaluationFormLayouts: {
+			create: `${environment.apiPath}/evaluation-from-layouts`,
+			getAll: `${environment.apiPath}/evaluation-from-layouts`,
+			delete: `${environment.apiPath}/evaluation-from-layouts/{id}`,
+			update: `${environment.apiPath}/evaluation-from-layouts/{id}`,
+			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
+			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
+		},
+		visaManagement: {
+			create: `${environment.apiPath}/visa-management`,
+			getAll: `${environment.apiPath}/visa-management`,
+			delete: `${environment.apiPath}/visa-management/{id}`,
+			update: `${environment.apiPath}/visa-management/{id}`,
+			getItem: `${environment.apiPath}/visa-management/{id}`,
+		},
 	},
 	jobSeeker: {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
@@ -326,6 +413,7 @@ export const apiPaths = {
 		uploadDocument: `${environment.apiPath}/job-applications/{applicationId}/document`,
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
 		suggestedJobs: `${environment.apiPath}/job-post/suggested`,
+		withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -337,7 +425,9 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
-		getWebsiteSettings: environment.apiPath + '/website-settings',
+		getWebsiteSettings: environment.apiPath + '/settings',
+		updateWebsiteSettings: environment.apiPath + '/website-settings/site-settings',
+		currentCountryLookup: `https://ipinfo.io`,
 	},
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
@@ -363,5 +453,8 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+	},
+	technical_settings: {
+		technicalSettings: `${environment.apiPath}/technical-settings`,
 	},
 };

@@ -1,0 +1,15 @@
+import { Injectable } from '@angular/core';
+import { CanActivate, UrlTree } from '@angular/router';
+import { USER_TYPES } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Observable } from 'rxjs';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class IsSystemUserGuard implements CanActivate {
+	constructor(private currentUserService: CurrentUserService) {}
+	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+		return this.currentUserService.getUserType() === USER_TYPES.SYSTEM;
+	}
+}

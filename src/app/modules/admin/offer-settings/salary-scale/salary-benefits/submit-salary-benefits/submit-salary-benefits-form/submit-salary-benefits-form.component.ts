@@ -8,6 +8,8 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { BenefitItem } from '@shared/models/job-benefit.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -20,6 +22,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	formGroup: FormGroup = new FormGroup({});
@@ -31,6 +34,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	atLeastOneUnitRequired = false;
+	websiteSettings: WebsiteSettings | undefined;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.offer_settings.name_of_benefit',
@@ -65,6 +69,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			this.getBenefitDetails(this.benefitId);
 		} else {
 			this.initializeForm();
+			this.getWebsiteSettings();
 		}
 	}
 
@@ -182,5 +187,11 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		}
 
 		this.formSubmitted.emit(this.formGroup.value);
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

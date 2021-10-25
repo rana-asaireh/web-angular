@@ -4,7 +4,7 @@
 			<hyr-button
 				*ngFor="let action of actions"
 				[label]="(action.icon ? '' : action.label) | translate"
-				classes="p-1 m-1 text-body border-body"
+				classes="mr-1 px-1 text-headings bg-white btn-sm btn-outline-primary"
 				[ngbTooltip]="action.label | translate"
 				placement="bottom"
 				[icon]="action.icon"
@@ -12,36 +12,36 @@
 			></hyr-button>
 		</div>
 	</div>
-	<div class="d-flex justify-content-between mb-3 p-3">
+	<div class="d-md-flex justify-content-md-between p-3">
 		<div class="w-50 fs-14">
-			<div class="text-headings opacity-4">{{ '#' + jobPost.job_post_number }}</div>
-			<div class="text-headings font-weight-bold fs-15">{{ jobPost.basic_details.title }}</div>
-			<div class="text-headings opacity-4">
+			<div class="text-body">{{ '#' + jobPost.job_post_number }}</div>
+			<div class="text-headings font-weight-bold fs-16">{{ jobPost.basic_details.title }}</div>
+			<div class="text-body fs-14">
 				{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
 			</div>
 			<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
-				<span class="text-headings opacity-4">{{ 'man_power_plan.units' | translate }}:</span>
+				<span class="text-headings fs-14">{{ 'man_power_plan.units' | translate }}:</span>
 				<span
-					class="mr-2 text-headings opacity-4"
+					class="mr-2 text-body fs-14"
 					*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 				>
 					{{ unit.name }}
 					<span *ngIf="!last">,</span>
 				</span>
 			</div>
-			<div *ngIf="jobPost.extra_details" class="text-headings opacity-4">
+			<div *ngIf="jobPost.extra_details" class="text-body fs-14">
 				{{ jobPost.extra_details.sector.job_post }}
 			</div>
-			<div *ngIf="jobPost.extra_details" class="text-headings opacity-4">
+			<div *ngIf="jobPost.extra_details" class="text-body fs-14">
 				{{ jobPost.extra_details.job_city.job_post + ', ' + jobPost.extra_details.job_country.job_post }}
 			</div>
 			<div class="d-flex">
-				<span class="text-headings opacity-4 mr-1">{{ 'man_power_plan.job_posted_by' | translate }}:</span>
-				<span class="text-headings opacity-4">{{ jobPost.created_by | fullName }}</span>
+				<span class="text-headings mr-1">{{ 'man_power_plan.job_posted_by' | translate }}:</span>
+				<span class="text-body fs-14">{{ jobPost.created_by | fullName }}</span>
 			</div>
 			<div class="d-flex" *ngIf="jobPost.shared_with && jobPost.shared_with.length">
-				<span class="text-headings opacity-4 mr-1">{{ 'agency.agencies' | translate }}:</span>
-				<span class="text-headings opacity-4">{{ agenciesString }}</span>
+				<span class="text-headings mr-1">{{ 'agency.agencies' | translate }}:</span>
+				<span class="text-body fs-14">{{ agenciesString }}</span>
 			</div>
 		</div>
 		<div>
@@ -49,51 +49,58 @@
 		</div>
 	</div>
 	<div
-		class="d-flex justify-content-between align-items-center border-top p-3"
+		class="d-flex justify-content-between align-items-center border-top border-bottom p-3"
 		*ngIf="jobPost.nominated_candidates.length"
 	>
-		<div class="font-weight-bold">{{ 'man_power_plan.nominated_candidates' | translate }}</div>
+		<div class="font-weight-bold fs-14">{{ 'man_power_plan.nominated_candidates' | translate }}</div>
 		<hyr-button
 			[icon]="nominationSectionCollapsed ? 'add' : 'remove'"
-			classes="fs-18 btn-sm"
+			classes="fs-18 btn-sm btn-outline-primary"
 			(click)="collapse.toggle()"
 			[attr.aria-expanded]="!nominationSectionCollapsed"
 			aria-controls="collapseExample"
 		></hyr-button>
 	</div>
-	<div #collapse="ngbCollapse" [(ngbCollapse)]="nominationSectionCollapsed" class="px-4 w-100">
+	<div #collapse="ngbCollapse" [(ngbCollapse)]="nominationSectionCollapsed" class="w-100">
 		<hyr-nominated-candidate-item
 			*ngFor="let nominatedCandidate of jobPost.nominated_candidates"
 			[nominatedCandidate]="nominatedCandidate"
 			[jobPostId]="jobPost._id"
+			[websiteSettings]="websiteSettings"
 			(nominatedCandidateUpdate)="reloadJobPost.emit()"
 		></hyr-nominated-candidate-item>
 	</div>
-	<div class="d-flex mt-4 p-3">
-		<div class="primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4">
-			<div class="text-headings font-weight-bold">{{ jobPost.views }}</div>
-			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_views' | translate }}</div>
+	<div class="d-md-flex p-3 mx-n1">
+		<div
+			class="primary-border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
+		>
+			<div class="text-headings font-weight-bold fs-20">{{ jobPost.views }}</div>
+			<div class="text-body f-14">{{ 'man_power_plan.no_of_views' | translate }}</div>
 		</div>
 		<div
-			class="border border-primary flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4 cursor-pointer"
+			class="border border-primary mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center cursor-pointer rounded w-100"
 			[routerLink]="'/admin/talent-acquisition/application/' + jobPost._id"
 		>
-			<div class="text-primary font-weight-bold">{{ jobPost.applicants_count }}</div>
-			<div class="text-primary opacity-4">{{ 'man_power_plan.no_of_applications' | translate }}</div>
-		</div>
-		<div class="primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4">
-			<div class="text-headings font-weight-bold">{{ jobPost.basic_details.number_of_vacancies }}</div>
-			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_vacancies' | translate }}</div>
+			<div class="text-primary font-weight-bold fs-20">{{ jobPost.applicants_count }}</div>
+			<div class="text-body fs-14">{{ 'man_power_plan.no_of_applications' | translate }}</div>
 		</div>
 		<div
-			class="text-heading primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4"
+			class="primary-border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
 		>
-			<div class="font-weight-bold"></div>
-			<div class="opacity-4">{{ 'man_power_plan.closed_vacancies' | translate }}</div>
+			<div class="text-headings font-weight-bold fs-20">{{ jobPost.basic_details.number_of_vacancies }}</div>
+			<div class="text-body fs-14">{{ 'man_power_plan.no_of_vacancies' | translate }}</div>
 		</div>
-		<div class="primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4">
-			<div class="text-headings font-weight-bold">{{ numberOfDaysOpen }}</div>
-			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_days_open' | translate }}</div>
+		<div
+			class="text-heading primary-border mx-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
+		>
+			<div class="font-weight-bold fs-20">{{ closedVacancies }}</div>
+			<div class="text-body fs-14">{{ 'man_power_plan.closed_vacancies' | translate }}</div>
+		</div>
+		<div
+			class="primary-border mx-md-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
+		>
+			<div class="text-headings font-weight-bold fs-20">{{ numberOfDaysOpen }}</div>
+			<div class="text-body fs-14">{{ 'man_power_plan.no_of_days_open' | translate }}</div>
 		</div>
 	</div>
 </div>

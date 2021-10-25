@@ -1,10 +1,17 @@
 @import 'src/app/styles/variables';
+
 .btn-container {
 	min-height: inherit;
 }
 
+.btn:not(.btn-sm) {
+	min-height: 40px;
+	min-width: 40px;
+}
+
 button {
 	min-height: inherit;
+
 	&:active {
 		-moz-transform: scale(0.95);
 		-webkit-transform: scale(0.95);
@@ -25,4 +32,10 @@ button {
 
 .label {
 	font-weight: inherit;
+}
+
+.btn-primary.disabled,
+.btn-primary:disabled {
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
 }

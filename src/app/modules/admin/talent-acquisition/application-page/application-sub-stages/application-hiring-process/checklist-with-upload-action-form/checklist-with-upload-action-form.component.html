@@ -1,12 +1,12 @@
 <div class="d-flex flex-wrap" *ngIf="loaded">
 	<div
-		class=" w-100 p-4 {{ categoriesIndex ? 'mt-2' : '' }}"
-		*ngFor="let category of stage.categories; let categoriesIndex = index"
+		class=" w-100 {{ categoriesIndex ? 'mt-1' : '' }}"
+		*ngFor="let category of currentStage?.categories; let categoriesIndex = index"
 	>
 		<hyr-checklist-category
 			[category]="category"
-			[currentStage]="stage"
-			[applicationId]="applicationId"
+			[currentStage]="currentStage"
+			[application]="application"
 			[checklistValues]="getChecklistValueByCategory(category._id)"
 			(checklistItemUpdated)="loadChecklistValues()"
 			[jobPost]="jobPost"

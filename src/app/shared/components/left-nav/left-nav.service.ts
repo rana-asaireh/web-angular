@@ -17,7 +17,12 @@ export class LeftNavService {
 	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
 
 	dictionaryCategories: string[] = [];
-	getLeftNavSections(dictionaryCategories: string[]): LeftNavItem[] {
+	getLeftNavSections(
+		dictionaryCategories: {
+			link: string;
+			title: string;
+		}[],
+	): LeftNavItem[] {
 		return [
 			{
 				section: 'dashboard',
@@ -33,7 +38,7 @@ export class LeftNavService {
 				section: 'man_power_plane',
 				title: 'man_power_plan.jobs',
 				id: '2',
-				icon: '<span class="material-icons">work_outline</span>',
+				icon: '<span class="material-icons">business_center</span>',
 				children: [],
 				link: '/admin/man-power-plan',
 				userType: USER_TYPES.ADMIN,
@@ -57,7 +62,7 @@ export class LeftNavService {
 				section: 'man_power_plane',
 				title: 'man_power_plan.jobs',
 				id: '4',
-				icon: '<span class="material-icons">work_outline</span>',
+				icon: '<span class="material-icons">business_center</span>',
 				children: [],
 				link: '/job-seeker/jobs',
 				userType: USER_TYPES.JOB_SEEKER,
@@ -77,7 +82,7 @@ export class LeftNavService {
 				section: 'folders',
 				title: 'talent_acquisition.folders',
 				id: '6',
-				icon: '<span class="material-icons">folder_open</span>',
+				icon: '<span class="material-icons">folder</span>',
 				children: [],
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
@@ -87,12 +92,11 @@ export class LeftNavService {
 				section: 'agency',
 				title: 'agency.agencies',
 				id: '7',
-				icon: '<span class="material-icons">apps</span>',
+				icon: '<span class="material-icons">business</span>',
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
-				// TODO: :: give it agency show permession
-				hasPermission: true,
+				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
 				section: 'candidate-saerch',
@@ -202,6 +206,25 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/languages',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.hiring_sources',
+										link: '/admin/dropdown-values/job-seeker/hiring-sources',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.hiring_types',
+										link: '/admin/dropdown-values/job-seeker/hiring-types',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.visa_management',
+										link: '/admin/dropdown-values/job-seeker/visa-management',
+									},
+									{
+										title: 'settings.dropdown_values.locations',
+										link: '/admin/dropdown-values/job-seeker/locations',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -235,14 +258,14 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									/* 									{
-                                        title: 'settings.dropdown_values.universities',
-                                        link: '/admin/dropdown-values/job-post/universities',
-                                    },
-                                    {
-                                        title: 'settings.dropdown_values.study_major',
-                                        link: '/admin/dropdown-values/job-post/study-majors',
-                                    },
-                                    */
+										title: 'settings.dropdown_values.universities',
+										link: '/admin/dropdown-values/job-post/universities',
+									},
+									{
+										title: 'settings.dropdown_values.study_major',
+										link: '/admin/dropdown-values/job-post/study-majors',
+									},
+									*/
 									{
 										title: 'settings.dropdown_values.experience_level',
 										link: '/admin/dropdown-values/job-post/experience-level',
@@ -367,9 +390,16 @@ export class LeftNavService {
 						hasPermission: true,
 					},
 					{
-						title: 'settings.theme.logo_theme',
+						title: 'settings.theme.branding_theme',
 						link: '/admin/settings/theme',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST),
+					},
+					{
+						title: 'settings.questions_builder.questions_builder',
+						link: '/admin/job-question-builder',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
 					},
 					{
 						title: 'settings.evaluation_form.evaluation_forms',
@@ -377,19 +407,44 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
 					{
+						title: 'settings.visa_management.visa_management',
+						link: '/admin/visa-management',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.VISA_MANAGEMENT_LIST),
+					},
+					{
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 						children: dictionaryCategories.map(category => {
 							return {
-								title: category,
-								link: `/admin/dictionary/${category}`,
+								title: `${category.title}`,
+								link: `/admin/dictionary/${category.link}`,
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 								isDictionaryCategory: true,
 							};
 						}),
 					},
 				],
+			},
+			{
+				section: 'home-page-edit',
+				title: 'technical_settings.default_values',
+				id: '10',
+				icon: '<span class="material-icons">add_task</span>',
+				children: [],
+				link: '/system-admin',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'home-page-edit',
+				title: 'landing.edit_landing_page',
+				id: '11',
+				icon: '<span class="material-icons">auto_fix_high</span>',
+				children: [],
+				link: '/system-admin/landing',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 		];
 	}

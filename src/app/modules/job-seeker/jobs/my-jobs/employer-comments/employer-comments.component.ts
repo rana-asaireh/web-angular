@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { TeamFeed } from '@shared/models/team-feeds.model';
 import { JobsService } from '../../services/jobs.service';
 
@@ -11,7 +12,7 @@ export class EmployerCommentsComponent implements OnInit {
 	@Input() applicationId = '';
 	feeds: TeamFeed[] = [];
 
-	constructor(private jobsService: JobsService) {}
+	constructor(private jobsService: JobsService, public translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.loadTeamFeeds(this.applicationId);

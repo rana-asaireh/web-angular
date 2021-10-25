@@ -4,6 +4,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from '../../../services/profile.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-work-experience-modal',
@@ -14,19 +16,25 @@ export class WorkExperienceModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	@Input() fields = [];
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getWebsiteSettings();
+	}
+
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
 				this.formGroup.value.work_experiences.map((item: any) => {
-					item.currently_studying = !!item.currently_studying;
+					item.currently_working = !!item.currently_working;
 					item.default = !!item.default;
 				});
 				this.profileService.submitWorkExpereiences(this.formGroup.value).subscribe(() => {
@@ -38,5 +46,11 @@ export class WorkExperienceModalComponent implements OnInit {
 				});
 			}
 		}
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

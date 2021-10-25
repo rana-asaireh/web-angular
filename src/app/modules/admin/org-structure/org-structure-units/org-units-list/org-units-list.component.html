@@ -1,5 +1,5 @@
 <div class="h-100 dark-shadow">
-	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between">
+	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between mb-2">
 		<hyr-arrow-stepper
 			[highlightedStep]="selectedLevelIndex"
 			[clickable]="true"
@@ -17,14 +17,6 @@
 				>
 				</hyr-button>
 			</div>
-			<div class="mx-1">
-				<hyr-button
-					[routerLink]="'/admin/org-structure/preview/' + orgStructureId"
-					font="icomoon-org-view"
-					classes="w-100 fs-14 px-1 light-shadow text-primary"
-				>
-				</hyr-button>
-			</div>
 		</div>
 	</div>
 	<header class="page-head text-capitalize">
@@ -34,11 +26,11 @@
 			classes="btn-primary text-capitalize p-2"
 			label="settings.org_structure.unit.create_new"
 			(clicked)="openCreateOrgUnitPopup()"
-			*ngIf="canCreate"
+			*ngIf="canUpdate"
 		>
 		</hyr-button>
 	</header>
-	<div class="d-flex flex-wrap flex-column p-4 bg-white">
+	<div class="d-flex flex-wrap flex-column px-3 bg-white">
 		<hyr-tree-view
 			(toggleBtnClicked)="unitItemToggled($event)"
 			(editBtnClicked)="openEditUnit($event)"

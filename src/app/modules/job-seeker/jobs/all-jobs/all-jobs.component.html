@@ -1,6 +1,7 @@
 <div class="d-flex flex-column flex-md-row">
 	<div class="col-md-4 col-lg-3">
 		<hyr-left-side-filter
+			*hyrStickySideBar="{}"
 			class="pr-3"
 			[searchTerm]="searchTerm"
 			[sections]="filterSections"
@@ -13,13 +14,19 @@
 	<div class="col-md-8 col-lg-9">
 		<h6 class="border-bottom py-2 mb-3">{{ 'job_seeker.all_jobs' | translate }}</h6>
 		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">
-			<hyr-job-list-item [jobPost]="jobPost" class="d-flex w-100" *ngFor="let jobPost of jobPosts.docs">
+			<hyr-job-list-item
+				[isPublic]="isPublic"
+				[jobPost]="jobPost"
+				class="d-flex w-100"
+				*ngFor="let jobPost of jobPosts.docs"
+			>
 			</hyr-job-list-item>
 		</div>
-		<div class="no-results-msg" *ngIf="!jobPosts?.docs?.length">
-			<span class="material-icons fs-40"> plagiarism </span>
-			{{ 'others.no_results' | translate }}
-		</div>
+		<hyr-no-results-found
+			[noResultsFound]="!jobPosts?.docs?.length"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
+
 		<hyr-pagination
 			*ngIf="jobPosts && jobPosts.totalPages > 1"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"

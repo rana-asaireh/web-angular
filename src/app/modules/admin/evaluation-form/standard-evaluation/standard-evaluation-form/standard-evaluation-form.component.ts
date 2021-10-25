@@ -7,6 +7,18 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import {
+	Category,
+	EvaluationMarkingCriterion,
+	EvaluationSubmitModel,
+	InterviewerInformation,
+	RecommendationOption,
+} from '@shared/models/evaluation-forms.model';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -14,12 +26,17 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 	styleUrls: ['./standard-evaluation-form.component.scss'],
 })
 export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
-	@Input() categories: any;
+	@Input() categories: Category[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() formValue: any;
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
+	@Input() showTitle = false;
+	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
+	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
+	@Input() evaluationFormName = '';
+	@Input() interviewId = '';
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -28,7 +45,18 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 			rows: 7,
 		},
 	});
-	evaluationInformation: { categoryId: string; score: number }[] = [];
+	recommendationOptionsInput = new Radio({
+		key: 'recommendation_options',
+		label: '',
+		config: {
+			classes: 'w-100',
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [],
+		},
+		validation: { required: true },
+	});
+	evaluationInformation: { categoryId: string; score: number; allFreeQuestions: boolean; weight: number }[] = [];
 	scoreFullMark = 5;
 
 	constructor(
@@ -37,16 +65,28 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		private ref: ChangeDetectorRef,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeFormGroup();
 		this.prepareEvaluationInformation();
+		if (this.recommendationOptions && this.recommendationOptionsInput.config) {
+			this.recommendationOptionsInput.config.values = this.recommendationOptions.map(recommendationOption => {
+				return {
+					value: recommendationOption.name,
+					label: recommendationOption.name,
+				};
+			});
+		}
 	}
 
 	ngAfterViewInit(): void {
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
+			this.setRecommendationOptionsValue(this.formValue);
+			this.setInterviewerDate(this.formValue);
 			this.ref.detectChanges();
 		}
 		if (this.disableForm) {
@@ -55,8 +95,36 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		}
 	}
 
+	setRecommendationOptionsValue(formValue: any): void {
+		if (formValue.recommendation_options && formValue.recommendation_options.length) {
+			const selectedOption = (formValue.recommendation_options as RecommendationOption[]).find(
+				option => option.selected,
+			);
+			this.form.patchValue({
+				recommendation_options: selectedOption?.name,
+			});
+		}
+	}
+
+	setInterviewerDate(formValue: any): void {
+		if (formValue.interviewer_information) {
+			this.form.patchValue({
+				interviewer_information: { date: generateDateObject(formValue.interviewer_information.date) },
+			});
+		}
+	}
+
 	initializeFormGroup(): void {
-		this.form.addControl('general_comments', this.inputsGeneratorService.generateFormControl(this.generalComments));
+		this.form.addControl(
+			this.generalComments.key,
+			this.inputsGeneratorService.generateFormControl(this.generalComments),
+		);
+		if (this.recommendationOptions && this.recommendationOptions.length) {
+			this.form.addControl(
+				this.recommendationOptionsInput.key,
+				this.inputsGeneratorService.generateFormControl(this.recommendationOptionsInput),
+			);
+		}
 		if (this.categories) {
 			for (const category of this.categories) {
 				const catFormGroup = new FormGroup({});
@@ -73,7 +141,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	submitEvaluationForm(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.form.valid) {
+		if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
 			const modalReference = this.modalService.open(ModalComponent);
 			modalReference.componentInstance.header = this.translateService.instant(
 				'talent_acquisition.submit_evaluation_confirmation_header',
@@ -83,31 +151,132 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 			);
 			modalReference.result.then(
 				() => {
-					this.modal.close();
+					if (this.interviewId && this.evaluationFormName) {
+						// submit evaluation form
+						const evaluationData = this.formatSubmitEvaluationData(this.form.value);
+						this.submitEvaluation(this.interviewId, evaluationData);
+					}
 				},
 				() => {},
 			);
 		}
 	}
 
+	formatSubmitEvaluationData(formValue: any): EvaluationSubmitModel {
+		let recommendationValues: RecommendationOption[] = [];
+		if (this.recommendationOptions?.length) {
+			recommendationValues = this.recommendationOptions.map(option => {
+				return {
+					name: option.name,
+					selected: false,
+				};
+			});
+			const selectedOption = recommendationValues.find(
+				option => option.name === formValue.recommendation_options,
+			);
+			if (selectedOption) {
+				selectedOption.selected = true;
+			}
+		}
+		const interviewerInformation: InterviewerInformation = {
+			name: `${formValue.interviewer_information.first_name} ${formValue.interviewer_information.last_name}`,
+			date: yearMonthDay(formValue.interviewer_information.date),
+			role: formValue.interviewer_information.role,
+		};
+
+		return {
+			evaluation_form: {
+				name: this.evaluationFormName || '',
+				comment: formValue.general_comments || '',
+				categories:
+					this.categories.map(category => {
+						return {
+							_id: category._id,
+							name: category.name,
+							weight: category.weight,
+							comment: formValue[category._id][category._id + 'Comments'] || '',
+							criteria: category.criteria
+								.filter(criterion => formValue[category._id][criterion._id])
+								.map(criterion => {
+									return {
+										_id: criterion._id,
+										display_name:
+											criterion.display_name ||
+											formValue[category._id]['display_name_' + criterion._id],
+										weight: criterion.weight,
+										value: formValue[category._id][criterion._id],
+										type: criterion.type,
+									};
+								}),
+							number_of_free_questions: category.number_of_free_questions,
+						};
+					}) || [],
+				evaluation_marking_criteria: this.markingCriteria || [],
+				recommendation_options: recommendationValues,
+				interviewer_information: interviewerInformation,
+			},
+		};
+	}
+
+	submitEvaluation(interviewId: string, evaluationData: any): void {
+		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.evaluation_submitted_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			this.modal.close();
+		});
+	}
+
+	freeQuestionsNamesValid(categories: Category[]): boolean {
+		let valid = true;
+		const categoryValues = Object.entries(this.form.value)
+			.filter(([key]) => categories.find(category => category._id === key))
+			.map(([, value]) => value);
+		categoryValues.forEach(categoryValue => {
+			const displayNamesValues = Object.entries(categoryValue as any)
+				.filter(([key, value]) => key.includes('display_name_') && value)
+				.map(([, value]) => value);
+			valid = valid && new Set(displayNamesValues).size === displayNamesValues.length;
+		});
+		return valid;
+	}
+
 	prepareEvaluationInformation(): void {
-		this.evaluationInformation = (this.categories as any[]).map(category => {
-			return { categoryId: category._id, score: 0 };
+		this.evaluationInformation = (this.categories as Category[]).map(category => {
+			const numberOfFreeQuestions = category.criteria.filter(
+				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+			).length;
+			return {
+				categoryId: category._id,
+				score: 0,
+				allFreeQuestions: numberOfFreeQuestions === category.criteria.length,
+				weight: category.weight,
+			};
 		});
 	}
 
 	categoryScoreChanged(event: { id: string; score: number }): void {
+		const sum = this.evaluationInformation
+			.filter(info => info.score || !info.allFreeQuestions)
+			.reduce((total, info) => total + info.weight, 0);
 		const categoryToUpdate = this.evaluationInformation.find(category => category.categoryId === event.id);
 		if (categoryToUpdate) {
 			categoryToUpdate.score = event.score;
-			this.calculateTotalScore();
+			const reWeight = !!this.evaluationInformation.filter(info => !info.score && info.allFreeQuestions).length;
+			this.calculateTotalScore(reWeight, sum);
 		}
 	}
 
-	calculateTotalScore(): void {
+	calculateTotalScore(reWeight: boolean, weightSum: number): void {
 		this.totalScore = 0;
 		this.evaluationInformation.forEach(evaluationInformationItem => {
-			this.totalScore += evaluationInformationItem.score;
+			this.totalScore += reWeight
+				? (evaluationInformationItem.score * 100.0) / weightSum
+				: evaluationInformationItem.score;
 		});
 		// the calculated score is out of 100, convert it to out of 5
 		this.totalScore = this.totalScore / 20.0;

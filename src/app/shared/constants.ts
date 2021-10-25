@@ -113,6 +113,7 @@ export const ADMIN_ROLES = {
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
+	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
@@ -125,16 +126,41 @@ export const ADMIN_ROLES = {
 	DICTIONARY_CREATE: 'dictionary_create',
 	DICTIONARY_UPDATE: 'dictionary_update',
 	DICTIONARY_DELETE: 'dictionary_delete',
-	AGENCY_CREATE: 'agency_create',
-	AGENCY_UPDATE: 'agency_update',
-	AGENCY_DELETE: 'agency_delete',
-	AGENCY_LIST: 'agency_list',
+	AGENCY_CREATE: 'agencies_create',
+	AGENCY_UPDATE: 'agencies_update',
+	AGENCY_DELETE: 'agencies_delete',
+	AGENCY_LIST: 'agencies_list',
+	LOCATIONS_UPDATE: 'locations_update',
+	LOCATIONS_DELETE: 'locations_delete',
+	LOCATIONS_CREATE: 'locations_create',
+	QUESTIONNAIRE_LIST: 'questionnaire_list',
+	QUESTIONNAIRE_CREATE: 'questionnaire_create',
+	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
+	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
+	HIRING_TYPES_LIST: 'hiringTypes_list',
+	HIRING_TYPES_CREATE: 'hiringTypes_create',
+	HIRING_TYPES_DELETE: 'hiringTypes_delete',
+	HIRING_TYPES_UPDATE: 'hiringTypes_update',
+	HIRING_SOURCES_LIST: 'hiringSources_list',
+	HIRING_SOURCES_CREATE: 'hiringSources_create',
+	HIRING_SOURCES_DELETE: 'hiringSources_delete',
+	HIRING_SOURCES_UPDATE: 'hiringSources_update',
+	VISA_MANAGEMENT_LIST: 'visaManagement_list',
+	VISA_MANAGEMENT_CREATE: 'visaManagement_create',
+	VISA_MANAGEMENT_UPDATE: 'visaManagement_update',
+	VISA_MANAGEMENT_DELETE: 'visaManagement_delete',
+	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
+	WEBSITE_SETTINGS_CREATE_UPDATE: 'websiteSettings_create_update',
+	EVALUATION_FORM_LAYOUTS_LIST: 'evaluation_form_layouts_list',
+	EVALUATION_FORM_LAYOUTS_CREATE: 'evaluation_form_layouts_create',
+	EVALUATION_FORM_LAYOUTS_UPDATE: 'evaluation_form_layouts_update',
+	EVALUATION_FORM_LAYOUTS_DELETE: 'evaluation_form_layouts_delete',
 };
 
 export function getPaginationInitials(): Pagination {
 	return {
 		page: 1,
-		pageSize: 4,
+		pageSize: 10,
 		collectionSize: 1,
 		maxSize: 100,
 	};
@@ -157,7 +183,7 @@ export const COLORS = {
 	bodyColor: '--body-color',
 };
 
-export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
+export const DEFAULT_USER_LOGO_CLASS = 'person_outline';
 
 export const LANGUAGE = {
 	AR: 'ar',
@@ -178,6 +204,7 @@ export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
 	AGENCY: 'Agency',
+	SYSTEM: 'SystemUser',
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -336,6 +363,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	APPROVE_JOB: 'approve_job',
 	REJECT_JOB: 'reject_job',
 	SHARE_TO_AGENCY: 'share_to_agency',
+	COPY_JOB_POST: 'copy_job_post',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [
@@ -343,14 +371,6 @@ export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 2, key: 'active', value: 'active' },
 	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
-
-export const EVALUATION_FORM_VALUES = {
-	EXCELLENT: 100,
-	GOOD: 80,
-	MODERATE: 60,
-	MARGINAL: 40,
-	POOR: 20,
-};
 
 export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
 
@@ -388,6 +408,7 @@ export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 export const STAGE_ORDER = {
 	UNSUCCESSFUL: 1000,
 	JUNK: 2000,
+	SUCCESSFUL: 999,
 };
 
 export const MEETING_LINK_TYPES = {
@@ -396,3 +417,79 @@ export const MEETING_LINK_TYPES = {
 	GOOGLE_MEET: 'Google Meet',
 	OTHER: 'Other',
 };
+
+export const WEBSITE_FAV_ICONS = {
+	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
+	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
+};
+export const INPUT_BUILDER_TYPES = {
+	FREE_TEXT: 'free_text',
+	MULTIPLE_CHOICES: 'multiple_choices',
+	SINGLE_CHOICES: 'single_choices',
+	DROPDOWN_VALUES: 'dropdown_values',
+	DROPDOWN_LIST: 'dropdown_list',
+	UPLOAD: 'upload',
+	VISA_DROPDOWN: 'visa_management',
+};
+
+export enum DROPDOWN_VALUES {
+	SECTORS = 'sectors',
+	FUNCTIONAL_AREAS = 'functionalAreas',
+	COUNTRIES = 'countries',
+	CITIES = 'cities',
+	UNIVERSITIES = 'universities',
+	EDUCATION_LEVELS = 'educationLevels',
+	STUDY_MAJORS = 'studyMajors',
+	EXPERIENCE_LEVELS = 'experienceLevels',
+	GENDERS = 'genders',
+	MARITAL_STATUSES = 'maritalStatuses',
+	VISA_STATUSES = 'visaStatuses',
+	SKILLS = 'skills',
+	LANGUAGES = 'languages',
+	BENEFITS = 'benefits',
+	JOB_TYPES = 'jobTypes',
+	DEPARTMENTS = 'departments',
+	LOCATIONS = 'locations',
+	HIRING_TYPES = 'hiringTypes',
+	HIRING_SOURCES = 'hiringSources',
+}
+export const WEBSITE_TITLES = {
+	SAMSUNG: 'Samsung Engineering',
+	COOLINC: 'COOL INC',
+};
+
+export const COPY_JOB_POST_TYPES = {
+	NEW_VACANCY: 'new_vacancy',
+	REPLACEMENT: 'replacement',
+};
+
+export const BULK_JOB_POST_IMPORT_TYPE = {
+	REQUESTED: 'requested',
+	APPROVED: 'approved',
+};
+
+export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;
+export const META_TAGS_NAMES = {
+	TITLE: 'title',
+	DESCRIPTION: 'description',
+	TYPE: 'type',
+	IMAGE: 'image',
+	URL: 'url',
+	KEYWORDS: 'keywords',
+};
+export const VISA_STATUSES_KEYS = {
+	ANY: 'any',
+	NO_VISA: 'no_visa',
+	TOURIST: 'tourist',
+	RESIDENT_VISA_TRANSFERABLE: 'residant_visa_transferable',
+	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
+	CITIZEN: 'citizen',
+};
+
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills'];
+export const EVALUATION_FORM_QUESTION_TYPES = {
+	WEIGHTED_QUESTION: 'weighted_question',
+	YES_NO_QUESTION: 'yes_or_no_question',
+	FREE_QUESTION: 'free_question',
+};
+export const DEBOUNCE_TIME = 1000;

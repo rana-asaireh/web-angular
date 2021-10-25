@@ -71,8 +71,8 @@ export class OrgStructureService {
 		);
 	}
 
-	getCurrentUserOrgStructures(): Observable<OrgStructure[]> {
-		return this.http.get(apiPaths.admin.orgStructure.currentUser).pipe(
+	getCurrentUserOrgStructures(limit = 1000): Observable<OrgStructure[]> {
+		return this.http.get(apiPaths.admin.orgStructure.currentUser + `?limit=${limit}`).pipe(
 			map((data: any) => {
 				return data;
 			}),

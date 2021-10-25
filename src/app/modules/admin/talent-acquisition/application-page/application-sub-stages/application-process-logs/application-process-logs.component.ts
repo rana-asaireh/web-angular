@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
 import { ProcessLogs } from '@shared/models/process-logs.model';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
@@ -12,7 +13,10 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	@Input() application!: Applicant;
 	logs!: ProcessLogs;
 
-	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
+	constructor(
+		private talentAcquisitionService: TalentAcquisitionService,
+		public translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.getProcessLogs(this.application._id);

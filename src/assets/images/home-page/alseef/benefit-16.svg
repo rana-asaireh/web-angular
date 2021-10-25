@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g id="Group_34013" data-name="Group 34013" transform="translate(-1378 -4291)">
+    <circle id="Ellipse_92" data-name="Ellipse 92" cx="30" cy="30" r="30" transform="translate(1378 4291)" fill="#1f5fa0" opacity="0.1"/>
+    <g id="newspaper" transform="translate(1396 4309)">
+      <path id="Path_36226" data-name="Path 36226" d="M452,128.324a1.465,1.465,0,1,0,2.93,0V121H452Z" transform="translate(-429.93 -115.092)" fill="#1f5fa0"/>
+      <path id="Path_36227" data-name="Path 36227" d="M22.07,131.254H10.3a2.933,2.933,0,0,1-2.93-2.93V121H0v14.7H22.07Z" transform="translate(0 -115.092)" fill="#1f5fa0"/>
+      <path id="Path_36228" data-name="Path 36228" d="M123.158,452l-.488,1.465H121v1.465h10.254v-1.465h-1.67L129.1,452Z" transform="translate(-115.092 -429.93)" fill="#1f5fa0"/>
+      <path id="Path_36229" data-name="Path 36229" d="M256,76h4.395v1.465H256Z" transform="translate(-243.5 -72.289)" fill="#1f5fa0"/>
+      <path id="Path_36230" data-name="Path 36230" d="M181,0V13.232a1.465,1.465,0,0,0,1.465,1.465h10.71a2.9,2.9,0,0,1-.407-1.465V0Zm9.521,12.5H183.2V11.035h7.324Zm0-2.93H183.2V8.105h7.324Zm0-2.93H183.2V2.246h7.324Z" transform="translate(-172.162)" fill="#1f5fa0"/>
+    </g>
+  </g>
+</svg>

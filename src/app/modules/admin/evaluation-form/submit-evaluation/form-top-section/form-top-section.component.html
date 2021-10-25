@@ -1,22 +1,6 @@
-<div class="row justify-content-between">
-	<div class="col-md-4 gray-text-600 font-weight-bold fs-14 mb-3 mb-md-0 evaluation-name">
-		<label class="gray-text-600 font-weight-bold mt-3 mb-3 mt-md-0 mb-md-1">{{
-			'settings.evaluation_form.name_interview_evaluation_form' | translate
-		}}</label>
-		<hyr-form-input [input]="evaluationName" [form]="formGroup"></hyr-form-input>
-	</div>
-	<div class="col-md-8 fs-14">
-		<label class="gray-text-600 font-weight-bold mt-3 mb-3 mt-md-0 mb-md-1">{{
-			'settings.evaluation_form.marking_criteria' | translate
-		}}</label>
-		<div class="d-flex flex-sm-wrap flex-md-wrap flex-lg-nowrap gray-text-600 font-weight-bold">
-			<div
-				class="flex-grow-1 fs-14 mb-2 mb-xl-0"
-				[ngClass]="{ 'mr-1': !last }"
-				*ngFor="let weight of weights; let last = last"
-			>
-				<hyr-form-input [input]="weight" [form]="weightsGroup"></hyr-form-input>
-			</div>
-		</div>
-	</div>
+<div class="gray-text-600 font-weight-bold fs-14">
+	<label class="gray-text-600 font-weight-bold my-3 mt-md-0 mb-md-1">
+		{{ 'settings.evaluation_form.name_interview_evaluation_form' | translate }}
+	</label>
+	<hyr-form-input [input]="evaluationName" [form]="formGroup"></hyr-form-input>
 </div>

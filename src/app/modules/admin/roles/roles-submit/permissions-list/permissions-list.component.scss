@@ -1,16 +1,24 @@
 @import 'src/app/styles/variables';
 
-.nav {
-	li {
-		a {
-			color: $headings-color;
-			&.active {
-				color: var(--primary);
+.permission {
+	overflow-wrap: anywhere;
+}
+
+.category {
+	&.active {
+		::ng-deep {
+			label {
+				border: $border-width solid;
 			}
 		}
 	}
-}
-
-.permission {
-	overflow-wrap: anywhere;
+	&:not(.active) {
+		::ng-deep {
+			label {
+				&.checked {
+					border: none;
+				}
+			}
+		}
+	}
 }

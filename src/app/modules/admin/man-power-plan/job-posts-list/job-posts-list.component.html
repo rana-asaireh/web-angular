@@ -5,12 +5,13 @@
 			(click)="changeTab('budgeted_vacancies')"
 			*ngIf="isBudgetedVacanciesTabVisible"
 		>
-			<a ngbNavLink class="text-body">
+			<a ngbNavLink class="text-body px-0">
 				{{ 'man_power_plan.budgeted_vacancies' | translate }}
 			</a>
 			<ng-template ngbNavContent>
+				<hyr-spinner *ngIf="!statusList.length"></hyr-spinner>
 				<hyr-job-post-item-wrapper
-					*ngIf="statusList && userOrgStructures"
+					*ngIf="statusList && statusList.length && userOrgStructures"
 					[type]="'budgeted_vacancies'"
 					[events]="reloadBudgetedVacanciesPostsSubject.asObservable()"
 					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
@@ -26,13 +27,15 @@
 				{{ 'man_power_plan.job_requisitions' | translate }}
 			</a>
 			<ng-template ngbNavContent>
+				<hyr-spinner *ngIf="!statusList.length"></hyr-spinner>
 				<hyr-job-post-item-wrapper
-					*ngIf="statusList && userOrgStructures"
+					*ngIf="statusList && statusList.length && userOrgStructures"
 					[type]="'job_requisitions'"
 					[events]="reloadJobRequisitionsPostsSubject.asObservable()"
 					[statusList]="statusList"
 					[userOrgStructures]="userOrgStructures"
 					[websiteSettings]="websiteSettings"
+					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
@@ -45,6 +48,7 @@
 					*ngIf="statusList && userOrgStructures"
 					[userOrgStructures]="userOrgStructures"
 					[events]="reloadPublishedPostsSubject.asObservable()"
+					[websiteSettings]="websiteSettings"
 				></hyr-published-post-wrapper>
 			</ng-template>
 		</li>
@@ -64,7 +68,7 @@
 				<hyr-shared-applications-list></hyr-shared-applications-list>
 			</ng-template>
 		</li>
-		<li ngbNavItem="shared_offers" (click)="changeTab('shared_offers')" *ngIf="isSharedOffersTabVisible">
+		<li ngbNavItem="shared_offers" (click)="changeTab('shared_offers')">
 			<a ngbNavLink class="text-body">
 				{{ 'talent_acquisition.shared_offers' | translate }}
 			</a>

@@ -1,7 +1,8 @@
+import { Stage } from '@shared/models/stages.model';
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -9,11 +10,14 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, LANGUAGE, STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -23,10 +27,11 @@ import { getDifferenceInDays } from '@shared/utilities/dates';
 export class PublishedPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
-	status = '';
+	status!: Status;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	id = '';
 	actions: any[] = [];
@@ -45,6 +50,7 @@ export class PublishedPostItemComponent implements OnInit {
 		private translate: TranslateService,
 		private agencyService: AgencyService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -55,24 +61,29 @@ export class PublishedPostItemComponent implements OnInit {
 				new Date(this.jobPost.extra_details.start_date),
 			);
 		}
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			this.translateCardFields();
+		}
 		this.init();
 	}
 
 	init(): void {
 		this.getStatus();
-		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
+		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		this.agenciesString = this.getAgenciesString(this.jobPost);
+	}
+
+	translateCardFields(): void {
+		translateDropDownField(this.jobPost.extra_details?.experience_level);
+		translateDropDownField(this.jobPost.extra_details?.job_country);
+		translateDropDownField(this.jobPost.extra_details?.job_city);
+		translateDropDownField(this.jobPost.extra_details?.sector);
 	}
 
 	getStatus(): void {
 		const status_history = this.jobPost.status_history;
 		if (status_history.length !== 0) {
-			this.status = status_history[status_history.length - 1].status.name;
-		}
-		// check for expiry date
-		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
-		if (this.jobPost.extra_details?.expiry_date && expiryDate < new Date()) {
-			this.status = this.status?.split(' - ')[0] + ' - Expired';
+			this.status = status_history[status_history.length - 1].status;
 		}
 	}
 
@@ -139,6 +150,8 @@ export class PublishedPostItemComponent implements OnInit {
 			this.openJobPostSubmit();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
+			this.jobPostListService.copyJobPostAction(this.id);
 		} else {
 			this.openConfirmation(action);
 		}
@@ -209,5 +222,12 @@ export class PublishedPostItemComponent implements OnInit {
 			arr.push(agency.agency.name);
 		});
 		return arr.join(', ');
+	}
+
+	get closedVacancies(): number {
+		return (
+			this.jobPost?.stages_clone?.find((stage: Stage) => stage.order === STAGE_ORDER.SUCCESSFUL)
+				?.applications_count || 0
+		);
 	}
 }

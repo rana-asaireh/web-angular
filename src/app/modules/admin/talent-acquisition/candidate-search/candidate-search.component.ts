@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { getPaginationInitials } from '@shared/constants';
+import { DEBOUNCE_TIME, getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -8,7 +8,9 @@ import { Observable, Subject } from 'rxjs';
 import { debounceTime, map, switchMap } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CandidateSearchService } from './services/candidate-search.service';
-import { ProcessFiltersService } from './candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-candidate-search',
@@ -17,7 +19,7 @@ import { ProcessFiltersService } from './candidates-list/process-filters.service
 })
 export class CandidateSearchComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	searchQuery = { page: 1, term: '' };
+	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN };
 	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;
 	loadCandidateSubject = new Subject<any>();
@@ -29,12 +31,13 @@ export class CandidateSearchComponent implements OnInit {
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.loadCandidateSubject
 			.pipe(
-				debounceTime(1000),
+				debounceTime(DEBOUNCE_TIME),
 				switchMap(() => this.loadCandidates()),
 			)
 			.subscribe(() => {});
@@ -51,7 +54,8 @@ export class CandidateSearchComponent implements OnInit {
 				});
 				this.candidates = response.responseData;
 				this.filters = response.filters;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				scrollTo();
 			}),
 		);
 	}
@@ -68,14 +72,15 @@ export class CandidateSearchComponent implements OnInit {
 		}
 	}
 
-	searchForCandidate($event?: any): void {
+	searchForCandidate($event?: any, page = 1): void {
 		if ($event) {
 			this.term = $event?.query || '';
 		}
-		this.pagination.page = 1;
+		this.pagination.page = page;
 		this.searchQuery = {
 			page: this.pagination.page,
 			term: this.term,
+			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
 		};
 		if (this.filterFormGroupValue) {
@@ -94,7 +99,12 @@ export class CandidateSearchComponent implements OnInit {
 	reset(): void {
 		this.filters = null;
 		this.candidates = undefined;
-		this.searchQuery = { page: 1, term: '', ...this.customParams };
+		this.searchQuery = {
+			page: 1,
+			term: '',
+			lang: this.currentUserService.getCurrentLanguage(),
+			...this.customParams,
+		};
 		this.term = '';
 		this.filterFormGroupValue = '';
 	}

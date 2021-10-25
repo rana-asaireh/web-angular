@@ -9,6 +9,7 @@ import {
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
 	ADMIN_ROLES,
+	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
 } from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
@@ -16,6 +17,7 @@ import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DictionaryService } from '../../dictionary/services/dictionary.service';
 
 @Component({
 	selector: 'hyr-list',
@@ -25,6 +27,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class ListComponent implements OnInit {
 	@Input() apiPathsObject: ApiPaths = {
 		create: '',
+		get: '',
 		delete: '',
 		list: '',
 		update: '',
@@ -40,12 +43,13 @@ export class ListComponent implements OnInit {
 		status: 'Active',
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	selectedFilter = 'Active';
+	selectedFilter = 'active';
 	startWith = '';
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-
+	languages: any[] = [];
+	hasTranslations = false;
 	constructor(
 		private listService: ListService,
 		private route: Router,
@@ -53,14 +57,22 @@ export class ListComponent implements OnInit {
 		private translate: TranslateService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.hasTranslations = true;
+		DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.forEach(dropdownValue => {
+			this.hasTranslations = this.hasTranslations && !this.route.url.includes(dropdownValue);
+		});
 		this.loadItems();
 		this.initRoles();
+		this.dictionaryService.getAllLanguages().subscribe(result => {
+			this.languages = result;
+		});
 	}
 
 	initRoles(): void {
@@ -83,6 +95,7 @@ export class ListComponent implements OnInit {
 					sortBy: this.isDragAndDrop ? 'order:asc' : '',
 				},
 				this.type,
+				this.hasTranslations,
 			)
 			.subscribe(
 				(res: List) => {
@@ -103,6 +116,25 @@ export class ListComponent implements OnInit {
 	}
 
 	createNew(): void {
+		let nameFields: any;
+		if (this.hasTranslations) {
+			const translationFields = this.languages?.map((language: any) => {
+				return {
+					inputName: language.abbreviation,
+					inputValue: '',
+				};
+			});
+			nameFields = {
+				inputName: 'translations',
+				inputValue: '',
+				fields: translationFields,
+			};
+		} else {
+			nameFields = {
+				inputName: 'name',
+				inputValue: '',
+			};
+		}
 		const extraInputFields =
 			this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
 				? [
@@ -117,20 +149,31 @@ export class ListComponent implements OnInit {
 				  ]
 				: [];
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
-				{
-					inputName: 'name',
-					inputValue: '',
-				},
-				...extraInputFields,
-			])
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [...extraInputFields, nameFields])
 			.result.then(
 				(result: any) => {
-					const objectToSave = {
-						name: result.name,
-						experience_from: result.experienceFrom || undefined,
-						experience_to: result.experienceTo || undefined,
-					};
+					let objectToSave = {};
+					if (this.hasTranslations) {
+						const translations = {};
+						Object.keys(result.translations)?.forEach((key: string) => {
+							translations[key] = {
+								[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+								[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+							};
+						});
+						objectToSave = {
+							name: result.translations?.EN || result.name,
+							experience_from: result.experienceFrom || undefined,
+							experience_to: result.experienceTo || undefined,
+							translations,
+						};
+					} else {
+						objectToSave = {
+							name: result.name,
+							experience_from: result.experienceFrom || undefined,
+							experience_to: result.experienceTo || undefined,
+						};
+					}
 					this.listService.createItem(this.apiPathsObject, objectToSave, this.type, 0).subscribe(
 						() => {
 							this.toastService.show(
@@ -165,20 +208,59 @@ export class ListComponent implements OnInit {
 						},
 				  ]
 				: [];
+		let nameFields: any;
+		if (this.hasTranslations) {
+			const translationFields = this.languages?.map((language: any) => {
+				return {
+					inputName: language.abbreviation,
+					inputValue: item?.translations?.[language.abbreviation]?.[this.type] || item?.[this.type] || '',
+				};
+			});
+			nameFields = {
+				inputName: 'translations',
+				inputValue: '',
+				fields: translationFields,
+			};
+		} else {
+			nameFields = {
+				inputName: 'name',
+				inputValue: item[this.type] || item.name,
+			};
+		}
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
-				{
-					inputName: 'name',
-					inputValue: item[this.type] || item.name,
-				},
 				...extraInputFields,
+				nameFields,
 			])
 			.result.then(
 				(result: any) => {
-					const objectToSave = { ...item };
-					objectToSave.name = result.name;
-					(objectToSave as any).experience_from = result.experienceFrom || undefined;
-					(objectToSave as any).experience_to = result.experienceTo || undefined;
+					let objectToSave = { ...item };
+					if (this.hasTranslations) {
+						objectToSave.name = result.translations?.EN || item.name;
+						const translations = {};
+						Object.keys(result.translations).forEach((key: string) => {
+							if (!objectToSave.translations) {
+								translations[key] = {
+									[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+									[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+								};
+							} else {
+								objectToSave.translations[key][this.type] = result.translations?.[key];
+							}
+						});
+						if (!objectToSave.translations) {
+							objectToSave = {
+								...objectToSave,
+								translations,
+							};
+						}
+						(objectToSave as any).experience_from = result.experienceFrom || undefined;
+						(objectToSave as any).experience_to = result.experienceTo || undefined;
+					} else {
+						objectToSave.name = result.name;
+						(objectToSave as any).experience_from = result.experienceFrom || undefined;
+						(objectToSave as any).experience_to = result.experienceTo || undefined;
+					}
 
 					this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(
 						() => {
@@ -235,6 +317,7 @@ export class ListComponent implements OnInit {
 	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
+		this.pagination.page = 1;
 		this.loadItems();
 	}
 

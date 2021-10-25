@@ -14,8 +14,11 @@ import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -35,6 +38,8 @@ export class AgenciesListComponent implements OnInit {
 	canDelete = false;
 	filters: Filters | null = null;
 	params = {}; // search api query params
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private translateService: TranslateService,
 		public modalService: NgbModal,
@@ -44,12 +49,16 @@ export class AgenciesListComponent implements OnInit {
 		private processFilterService: ProcessFiltersService,
 		private translate: TranslateService,
 		private filterService: FiltersSchemaService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
-		this.filterSections = this.getFiltersSchema();
-		this.getAgenciesList();
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterSections = this.getFiltersSchema();
+			this.filterChanged(null, true);
+		});
 		this.initRoles();
+		this.getWebsiteSettings();
 	}
 
 	initRoles(): void {
@@ -73,7 +82,7 @@ export class AgenciesListComponent implements OnInit {
 				title: this.translateService.instant('agency.general_information'),
 				children: [
 					new TextBox({
-						key: 'agencyName',
+						key: 'name',
 						label: 'agency.agency_name',
 						value: '',
 						config: {
@@ -82,7 +91,7 @@ export class AgenciesListComponent implements OnInit {
 						placeholder: 'agency.enter_agency_name',
 					}),
 					new TextBox({
-						key: 'firstName',
+						key: 'first_name',
 						label: 'agency.first_name',
 						value: '',
 						config: {
@@ -91,7 +100,7 @@ export class AgenciesListComponent implements OnInit {
 						placeholder: 'agency.enter_first_name',
 					}),
 					new TextBox({
-						key: 'lastName',
+						key: 'last_name',
 						label: 'agency.last_name',
 						value: '',
 						config: {
@@ -100,7 +109,7 @@ export class AgenciesListComponent implements OnInit {
 						placeholder: 'agency.enter_last_name',
 					}),
 					new PhoneInput({
-						key: 'mobileNumber',
+						key: 'phone_number',
 						label: 'agency.mobile_number',
 						value: '',
 						config: {
@@ -128,6 +137,7 @@ export class AgenciesListComponent implements OnInit {
 		page: number = 1,
 		filters: any = '',
 		status: FilterStatusOptions = FilterStatusOptions.ACTIVE,
+		isOnLoad = false,
 	): void {
 		this.agencyService.searchAgencies({ page, ...filters, status }).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({
@@ -137,18 +147,23 @@ export class AgenciesListComponent implements OnInit {
 			this.searchLoading = false;
 			this.agenciesList = response.responseData;
 			this.filters = response.filters;
-			this.fillFilterSections();
-
-			this.setPagination(page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			this.fillFilterSections(isOnLoad);
+			this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
+			scrollTo();
 		});
 	}
 
-	fillFilterSections(): void {
+	fillFilterSections(isOnLoad = false): void {
 		if (this.filters) {
 			// make a copy of the previous selected filters
 			const preFilters = { ...this.filtersFormGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
-			// give some time for left-side-filter to re-render
+			this.processFilterService.patchPreviousFilters(
+				this.filtersFormGroup,
+				preFilters,
+				this.filterSections,
+				isOnLoad,
+			);
 			setTimeout(() => {
 				this.filtersFormGroup.patchValue(preFilters);
 			}, 0);
@@ -162,26 +177,12 @@ export class AgenciesListComponent implements OnInit {
 		});
 
 		this.addAgencyModalReference.componentInstance.agency = $event;
+		this.addAgencyModalReference.componentInstance.websiteSettings = this.websiteSettings;
 
 		this.addAgencyModalReference.result.then(
-			(value: any) => {
-				if (value.action === 'create') {
-					this.agencyService.addNewAgency(value.value).subscribe(() => {
-						this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.getAgenciesList();
-					});
-				} else if ($event) {
-					this.agencyService.updateAgency(value.value, $event._id).subscribe(() => {
-						this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.getAgenciesList();
-					});
-				}
+			() => {
+				// reload agencies after create/update
+				this.getAgenciesList();
 			},
 			() => {},
 		);
@@ -218,7 +219,7 @@ export class AgenciesListComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	filterChanged(event: any): void {
+	filterChanged(event: any, isOnLoad = false): void {
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
@@ -227,22 +228,22 @@ export class AgenciesListComponent implements OnInit {
 			},
 			{
 				name: 'phone_number',
-				control: formGroupValue?.generalInformation?.mobileNumber,
+				control: formGroupValue?.generalInformation?.phone_number,
 				single: true,
 			},
 			{
 				name: 'name',
-				control: formGroupValue.generalInformation.agencyName,
+				control: formGroupValue?.generalInformation?.name,
 				single: true,
 			},
 			{
 				name: 'first_name',
-				control: formGroupValue?.generalInformation.firstName,
+				control: formGroupValue?.generalInformation?.first_name,
 				single: true,
 			},
 			{
 				name: 'last_name',
-				control: formGroupValue?.generalInformation.lastName,
+				control: formGroupValue?.generalInformation?.last_name,
 				single: true,
 			},
 			{
@@ -252,12 +253,12 @@ export class AgenciesListComponent implements OnInit {
 			},
 			{
 				name: 'email',
-				control: formGroupValue.generalInformation.email,
+				control: formGroupValue?.generalInformation?.email,
 				single: true,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema);
-		this.getAgenciesList(1, this.params);
+		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
+		this.getAgenciesList(1, this.params, undefined, isOnLoad);
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
@@ -275,7 +276,7 @@ export class AgenciesListComponent implements OnInit {
 
 	changePage(page: any): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAgenciesList(page);
+		this.getAgenciesList(page, this.params);
 	}
 
 	reset(): void {
@@ -284,5 +285,11 @@ export class AgenciesListComponent implements OnInit {
 			filter: 'active',
 		});
 		this.filtersFormGroup.reset();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

@@ -5,8 +5,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateTestingModule } from 'ngx-translate-testing';
 import { SharedModule } from '@shared/shared.module';
-import { MockUsersService } from '../services/mock-users-service';
-import { UsersService } from '../services/users.service';
 
 import { UserDetailComponent } from './user-detail.component';
 
@@ -17,12 +15,7 @@ describe('UserDetailComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [UserDetailComponent],
-			providers: [
-				{
-					provide: UsersService,
-					useClass: MockUsersService,
-				},
-			],
+
 			imports: [
 				HttpClientModule,
 				SharedModule,

@@ -3,6 +3,7 @@
 @import 'app/styles/reboot-extend.scss';
 
 /* Importing Font files. */
+@import 'assets/fonts/arabic-fonts/arabic-font-faces.css';
 @import 'assets/fonts/ubuntu/ubuntu-font-faces.css';
 @import 'assets/fonts/material-icons/material-icons-font-face.css';
 @import 'assets/fonts/icomoon-fonts/style.css';
@@ -26,3 +27,4 @@
 @import 'app/styles/toast.scss';
 @import 'app/styles/ng-select.scss';
 @import 'app/styles/ngb-date.scss';
+@import 'app/styles/grecaptcha-badge.scss';

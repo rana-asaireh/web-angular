@@ -5,7 +5,7 @@
 				{{ 'man_power_plan.job_information' | translate }}
 			</h2>
 		</div>
-		<div class="d-flex flex-wrap w-100 px-2 pt-4">
+		<div class="d-flex flex-wrap w-100 px-2 pt-3">
 			<div class="col-md-6">
 				<hyr-form-input
 					[input]="jobTemplates"
@@ -28,6 +28,7 @@
 					[form]="form"
 					class="mb-3"
 					(dropdownChanged)="onOrgStructureChange($event)"
+					(dropdownCleared)="onOrgStructureChange($event)"
 				></hyr-form-input>
 			</div>
 
@@ -69,12 +70,9 @@
 									class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
 								>
 									{{ level.name }}
-									<span
-										*ngIf="jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level)"
-										class="text-black"
-									>
+									<span *ngIf="orgStructureLevelsObj[level._id].hiringManager" class="text-black">
 										<span class="mx-1">:</span>
-										{{ jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level) }}
+										{{ orgStructureLevelsObj[level._id].hiringManager }}
 									</span>
 								</label>
 							</div>
@@ -105,12 +103,9 @@
 							>
 								{{ level.name }}
 
-								<span
-									*ngIf="jobPostSubmitService.getLevelSelectedUnitApproves(form, level)"
-									class="text-black"
-								>
+								<span *ngIf="orgStructureLevelsObj[level._id].approver" class="text-black">
 									<span class="mx-1">:</span>
-									{{ jobPostSubmitService.getLevelSelectedUnitApproves(form, level) }}
+									{{ orgStructureLevelsObj[level._id].approver }}
 								</span>
 							</label>
 						</div>
@@ -282,14 +277,23 @@
 		</div>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<hyr-job-stage-list
+			*ngIf="stageList"
+			[form]="form"
+			[stageClone]="formInitialValue?.stages_clone || []"
+			[stageList]="stageList"
+			[numberOfApplications]="numberOfApplications"
+		></hyr-job-stage-list>
+	</div>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
 				{{ 'man_power_plan.job_description' | translate }}
 			</h2>
 		</div>
-		<div class="mt-3 w-100">
+		<div class="w-100">
 			<div class="d-flex">
-				<div class="col-12 px-4 py-3">
+				<div class="col-12 p-3">
 					<hyr-editor
 						[editorData]="(jobDescription && jobDescription.value) || ''"
 						(changed)="jobDescriptionChanged($event)"
@@ -304,9 +308,9 @@
 				{{ 'man_power_plan.job_requirements' | translate }}
 			</h2>
 		</div>
-		<div class="mt-3 w-100">
+		<div class="w-100">
 			<div class="d-flex">
-				<div class="col-12 px-4 py-3">
+				<div class="col-12 p-3">
 					<hyr-editor
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
 						(changed)="jobRequirementsChanged($event)"
@@ -322,7 +326,7 @@
 			</h2>
 		</div>
 		<div class="mt-3 w-100">
-			<div class="d-flex flex-wrap px-3 pb-3 mt-2">
+			<div class="d-flex flex-wrap px-3 pb-3 mt-2 row-cols-md-6">
 				<div *ngFor="let benefit of benefitsCheckBoxes" class="benefit-box">
 					<hyr-form-input [input]="benefit" [form]="benefitsFormGroup"> </hyr-form-input>
 				</div>

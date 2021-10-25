@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
@@ -23,6 +24,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Input() nominatedCandidateFormGroup: FormGroup | undefined;
 	@Input() jobPostId = '';
 	@Input() showActions = true;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
 
 	constructor(
@@ -64,8 +66,9 @@ export class NominatedCandidateItemComponent implements OnInit {
 		const fileName = `${this.nominatedCandidate.first_name}_${
 			this.nominatedCandidate.last_name
 		}_${this.translateService.instant('man_power_plan.cv')}`;
+		const fileExtension = fileKey.split('.');
 		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName + '.' + fileKey.split('.')[1], data);
+			downloadFile(fileName + '.' + fileExtension[fileExtension.length - 1], data);
 		});
 	}
 
@@ -78,6 +81,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 			email: this.nominatedCandidate.email,
 			cv: this.nominatedCandidate.cv,
 		};
+		modalReference.componentInstance.websiteSettings = this.websiteSettings;
 		modalReference.result.then(
 			formData => {
 				const candidateCvData = {

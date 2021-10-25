@@ -13,8 +13,9 @@ import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
-import { ProcessFiltersService } from '../../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -48,11 +49,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		key: 'jobRequisitionType',
 		label: '',
 		options: [
-			{ id: 0, key: 'sent', value: 'man_power_plan.sent' },
-			{ id: 1, key: 'received', value: 'man_power_plan.received' },
+			{ id: 0, key: 'sent', value: 'sent' },
+			{ id: 1, key: 'received', value: 'received' },
 		],
 		config: {
 			classes: 'mt-2',
+			translationsPrefix: 'man_power_plan',
 		},
 	});
 	selectFirstPage = new Checkbox({
@@ -96,8 +98,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (this.type === 'job_requisitions') {
 			this.checkPermissions();
 		}
-		this.loadPosts();
-		this.initUserOrgStructuresDropdown();
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterFormSubmitted({}, true);
+			this.initUserOrgStructuresDropdown();
+		});
 		if (this.events !== undefined) {
 			this.reloadSubscription = this.events.subscribe(() => this.loadPosts());
 		}
@@ -161,7 +165,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.resetSections();
 	}
 
-	loadPosts(): void {
+	loadPosts(isOnLoad = false): void {
 		if (this.selectedOrgStructId !== '') {
 			this.params = {
 				...this.params,
@@ -190,11 +194,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
 				this.filters = response.filters;
 				this.jobPostList = response.responseData;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
-				this.fillFilterSections();
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				this.fillFilterSections(isOnLoad);
+				scrollTo();
 			});
 	}
-	fillFilterSections(): void {
+	fillFilterSections(isOnLoad = false): void {
 		if (this.filters) {
 			// make a copy of the previous selected filters
 			const preFilters = { ...this.filtersForm.value };
@@ -229,10 +234,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				.filter((filterSection: any) => !filterSection.key.includes('_units'))
 				.concat(sections);
 
-			// give some time for left-side-filter to re-render
-			setTimeout(() => {
-				this.filtersForm.patchValue(preFilters);
-			}, 100);
+			// patch pre selected values
+			this.processFilterService.patchPreviousFilters(this.filtersForm, preFilters, this.filterSections, isOnLoad);
 		}
 	}
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -288,7 +291,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.resetSections();
 	}
 
-	filterFormSubmitted(event: any): void {
+	filterFormSubmitted(event: any, isOnLoad = false): void {
 		event = event.formGroupValue ? event.formGroupValue : event;
 		this.params = [];
 		const filterSchema = [
@@ -308,8 +311,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				control: event[level._id + '_units'],
 			}),
 		);
-		this.params = this.processFilterService.process(filterSchema);
-		this.loadPosts();
+		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
+		this.loadPosts(isOnLoad);
 	}
 
 	resetFormData(): void {

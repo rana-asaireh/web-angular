@@ -1,8 +1,9 @@
-import { ProcessFiltersService } from './process-filters.service';
+import { FormGroup } from '@angular/forms';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Component, Input, OnInit, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, OnChanges, AfterViewInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
@@ -10,14 +11,15 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Filters } from '@shared/models/filterAccordionSection.model';
+import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-candidates-list',
 	templateUrl: './candidates-list.component.html',
 	styleUrls: ['./candidates-list.component.scss'],
 })
-export class CandidatesListComponent implements OnInit, OnChanges {
+export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() candidates!: JobSeekers | undefined;
 	@Input() title = '';
 	@Input() hideStatus = false;
@@ -27,7 +29,10 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() filterSubmitted = new EventEmitter();
 	@Output() searchReset = new EventEmitter();
+
+	searchBarForm: FormGroup = new FormGroup({});
 	currency = '';
+	filterSchema!: FilterValueSchema[];
 
 	constructor(
 		private candidateSearchService: CandidateSearchService,
@@ -36,8 +41,19 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 		public talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private processFilterService: ProcessFiltersService,
+		private route: ActivatedRoute,
 	) {}
 	ngOnChanges(): void {}
+
+	ngAfterViewInit(): void {
+		const term = this.route.snapshot?.queryParams?.term;
+		if (term) {
+			this.searchBarForm.patchValue({
+				query: term,
+			});
+			this.submitSearch(this.searchBarForm.value);
+		}
+	}
 
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
@@ -80,165 +96,30 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 		this.modalService.dismissAll();
 	}
 
-	filter(formGroupValue: any): void {
-		const filterSchema = [
-			{
-				name: 'country',
-				control: formGroupValue.location?.country,
-			},
-			{
-				name: 'city',
-				control: formGroupValue.location?.city,
-			},
-			{
-				name: 'functional_area',
-				control: formGroupValue.professionalInformation?.functionalAreas,
-			},
-			{
-				name: 'sector',
-				control: formGroupValue.professionalInformation?.sectors,
-			},
-			{
-				name: 'highest_education',
-				control: formGroupValue.educationalInformation?.highestEducation,
-			},
-			{
-				name: 'current_job_type',
-				control: formGroupValue.professionalInformation?.jobTypes,
-			},
-			{
-				name: 'experience_level',
-				control: formGroupValue.professionalInformation?.experienceLevels,
-			},
-			{
-				name: 'notice_period',
-				control: formGroupValue.professionalInformation?.notice_period,
-			},
-			{
-				name: 'study_field',
-				control: formGroupValue.educationalInformation?.studyMajorsList,
-			},
-			{
-				name: 'languages',
-				control: formGroupValue.educationalInformation?.languages,
-			},
-			{
-				name: 'nationality',
-				control: formGroupValue.demographicallyInformation?.nationalities,
-			},
-			{
-				name: 'visa_status',
-				control: formGroupValue.demographicallyInformation?.visaStatuses,
-			},
-			{
-				name: 'gender',
-				control: formGroupValue.demographicallyInformation?.gender,
-			},
-			{
-				name: 'marital_status',
-				control: formGroupValue.demographicallyInformation?.maritalStatuses,
-			},
-			{
-				name: 'years_of_experience_from',
-				control: formGroupValue.professionalInformation?.yearsOfExperience?.from,
-				single: true,
-			},
-			{
-				name: 'years_of_experience_to',
-				control: formGroupValue.professionalInformation?.yearsOfExperience?.to,
-				single: true,
-				limit: formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax,
-			},
-			{
-				name: 'salary_from',
-				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.from,
-				single: true,
-			},
-			{
-				name: 'salary_to',
-				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.to,
-				single: true,
-				limit: formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax,
-			},
-			{
-				name: 'expected_salary_from',
-				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.from,
-				single: true,
-			},
-			{
-				name: 'expected_salary_to',
-				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.to,
-				single: true,
-				limit: formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax,
-			},
-			{
-				name: 'company_name',
-				control: formGroupValue.professionalInformation?.companyName,
-				single: true,
-			},
-			{
-				name: 'university',
-				control: formGroupValue.educationalInformation?.university,
-				single: true,
-			},
-			{
-				name: 'age_from',
-				control: formGroupValue.demographicallyInformation?.ageRange?.from,
-				single: true,
-			},
-			{
-				name: 'age_to',
-				control: formGroupValue.demographicallyInformation?.ageRange?.to,
-				single: true,
-				limit: formGroupValue.demographicallyInformation.ageRange.toEqualsMax,
-			},
-			{
-				name: 'name',
-				control: formGroupValue.personalInformation?.name,
-				single: true,
-			},
-			{
-				name: 'mobile',
-				control: formGroupValue.personalInformation?.mobileNumber,
-				single: true,
-			},
-			{
-				name: 'email',
-				control: formGroupValue.personalInformation?.email,
-				single: true,
-			},
-			{
-				name: 'national_id',
-				control: formGroupValue.personalInformation?.nationalNumber,
-				single: true,
-			},
-			{
-				name: 'reference_id',
-				control: formGroupValue.personalInformation?.referenceIdNumber,
-				single: true,
-			},
-			{
-				name: 'driving_license',
-				control: formGroupValue.otherInformation?.drivingLicense,
-				single: true,
-			},
-			{
-				name: 'elevator_pitch',
-				control: formGroupValue.otherInformation?.elevatorPitch,
-				single: true,
-			},
-			{
-				name: 'profile_pic',
-				control: formGroupValue.otherInformation?.profilePicture,
-				single: true,
-			},
-			{
-				name: 'last_active_in_days',
-				control: formGroupValue.otherInformation?.lastActive,
-				single: true,
-			},
-		];
+	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean }): void {
+		this.filterSchema = $event.filterSchema;
+		this.filterSubmitted.emit(this.processFilterService.processFilters($event.filterSchema, $event.isOnLoad));
+	}
 
-		this.filterSubmitted.emit(this.processFilterService.process(filterSchema));
+	reset(): void {
+		this.processFilterService.resetUrlFilters([
+			...(this.filterSchema || []),
+			// reset search bar term
+			{
+				name: 'term',
+				control: undefined,
+			},
+		]);
+		this.searchReset.emit();
+	}
+
+	submitSearch($event: any): void {
+		this.processFilterService.setupURLFilters(
+			{
+				term: $event.query,
+			},
+			this.filterSchema,
+		);
+		this.searchSubmitted.emit($event);
 	}
 }

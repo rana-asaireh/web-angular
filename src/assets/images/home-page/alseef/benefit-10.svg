@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g id="Group_34007" data-name="Group 34007" transform="translate(-592 -4197)">
+    <circle id="Ellipse_89" data-name="Ellipse 89" cx="30" cy="30" r="30" transform="translate(592 4197)" fill="#1f5fa0" opacity="0.1"/>
+    <g id="Icon_material-flight" data-name="Icon material-flight" transform="translate(607 4211)">
+      <path id="Path_36221" data-name="Path 36221" d="M15.27,13.5" transform="translate(-1.81 -1.549)" fill="#1f5fa0"/>
+      <path id="Path_36222" data-name="Path 36222" d="M27.3,20.9V18.345l-10.23-6.394V4.918a1.918,1.918,0,1,0-3.836,0v7.033L3,18.345V20.9l10.23-3.2v7.033l-2.558,1.918v1.918L15.148,27.3l4.476,1.279V26.657l-2.558-1.918V17.706Z" fill="#1f5fa0"/>
+    </g>
+  </g>
+</svg>

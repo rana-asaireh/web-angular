@@ -12,6 +12,8 @@ import { AgencyService } from '../../../services/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Certificate } from '@shared/models/certificate.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -20,6 +22,7 @@ import { Certificate } from '@shared/models/certificate.model';
 })
 export class UploadCvSubmitComponent implements OnInit {
 	@Input() formValue: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
@@ -36,6 +39,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		private agencyService: AgencyService,
 		private currentUserService: CurrentUserService,
 		public modal: NgbActiveModal,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -47,6 +51,9 @@ export class UploadCvSubmitComponent implements OnInit {
 		}
 		if (this.formValue && this.formValue.cv) {
 			this.filesUploaded.cvUploaded = true;
+		}
+		if (this.isAgency) {
+			this.getWebsiteSettings();
 		}
 	}
 
@@ -61,30 +68,31 @@ export class UploadCvSubmitComponent implements OnInit {
 			return;
 		}
 		if (this.form.valid) {
+			const submittedFormValue = this.form.getRawValue();
 			const candidateData: CandidateData = {
-				first_name: this.form.value.first_name,
-				last_name: this.form.value.last_name,
-				date_of_birth: yearMonthDay(this.form.value.date_of_birth),
-				nationality: this.form.value.nationality,
-				highest_education: this.form.value.highest_education,
+				first_name: submittedFormValue.first_name,
+				last_name: submittedFormValue.last_name,
+				date_of_birth: yearMonthDay(submittedFormValue.date_of_birth),
+				nationality: submittedFormValue.nationality,
+				highest_education: submittedFormValue.highest_education,
 				...(this.certificates.length && { certificates: this.certificates }),
-				current_country_of_residence: this.form.value.current_country_of_residence,
-				current_city_of_residence: this.form.value.current_city_of_residence,
-				years_of_experience: this.form.value.years_of_experience,
-				last_month_salary: this.form.value.current_salary,
-				expected_monthly_salary: this.form.value.expected_monthly_salary,
-				availability: yearMonthDay(this.form.value.availability),
-				mobile_number: this.form.value.mobile_number,
-				email: this.form.value.email,
-				visa_status: this.form.value.visa_status,
-				...(this.form.value.visa_expiry_date && {
-					visa_expiry_date: yearMonthDay(this.form.value.visa_expiry_date),
+				current_country_of_residence: submittedFormValue.current_country_of_residence,
+				current_city_of_residence: submittedFormValue.current_city_of_residence,
+				years_of_experience: submittedFormValue.years_of_experience,
+				last_month_salary: submittedFormValue.current_salary,
+				expected_monthly_salary: submittedFormValue.expected_monthly_salary,
+				availability: yearMonthDay(submittedFormValue.availability),
+				mobile_number: submittedFormValue.mobile_number,
+				email: submittedFormValue.email,
+				visa_status: submittedFormValue.visa_status,
+				...(submittedFormValue.visa_expiry_date && {
+					visa_expiry_date: yearMonthDay(submittedFormValue.visa_expiry_date),
 				}),
-				profile_picture: this.form.value.profile_picture,
-				cvs: [{ file: this.form.value.cv, default: true }],
-				job_title: this.form.value.job_title,
-				sector_experience: this.form.value.sector_experience,
-				gender: this.form.value.gender,
+				profile_picture: submittedFormValue.profile_picture,
+				cvs: [{ file: submittedFormValue.cv, default: true }],
+				job_title: submittedFormValue.job_title,
+				sector_experience: submittedFormValue.sector_experience,
+				gender: submittedFormValue.gender,
 			};
 			if (this.formValue) {
 				this.modal.close(candidateData);
@@ -118,6 +126,12 @@ export class UploadCvSubmitComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.location.back();
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettings = settings;
 		});
 	}
 }

@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-language-selector',
@@ -7,7 +8,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./language-selector.component.scss'],
 })
 export class LanguageSelectorComponent implements OnInit {
+	@Input() selectorType = 'dropdown';
 	isMenuActive = false;
+	languages = LANGUAGE;
 
 	constructor(public currentUserService: CurrentUserService) {}
 
@@ -15,9 +18,9 @@ export class LanguageSelectorComponent implements OnInit {
 
 	getNotSelectedLanguage(): string {
 		// TODO: change this to support more than 2 languages
-		if (this.currentUserService.getCurrentLanguage() === 'ar') {
-			return 'en';
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			return LANGUAGE.EN;
 		}
-		return 'ar';
+		return LANGUAGE.AR;
 	}
 }

@@ -47,6 +47,7 @@ export interface JobPostBasicDetails {
 	org_structure: any;
 	budgeted: boolean;
 	number_of_vacancies: number;
+	applicants_names?: string[];
 }
 
 export interface Status {
@@ -55,6 +56,7 @@ export interface Status {
 	__v: number;
 	createdAt: Date;
 	updatedAt: Date;
+	translations?: any;
 }
 
 export interface StatusHistory {

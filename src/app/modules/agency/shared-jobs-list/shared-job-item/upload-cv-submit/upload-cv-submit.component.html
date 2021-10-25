@@ -1,22 +1,26 @@
 <div class="light-shadow">
-	<div class="page-head p-3 fs-18" *ngIf="isAgency">
+	<div class="text-headings p-4 fs-18" *ngIf="isAgency">
 		{{ 'agency.upload_cv' | translate }}
 	</div>
-	<div class="d-flex justify-content-center align-items-center font-weight-bold my-2 p-3 fs-18" *ngIf="!isAgency">
+	<div
+		class="d-flex justify-content-center align-items-center font-weight-bold text-headings p-4 fs-18"
+		*ngIf="!isAgency"
+	>
 		{{ 'agency.upload_cv' | translate }}
 	</div>
-	<div class="bg-white" [ngClass]="{ 'p-3': isAgency, 'p-4': !isAgency }">
+	<div class="bg-white" [ngClass]="{ 'p-4': isAgency, 'p-5': !isAgency }">
 		<hyr-upload-cv-submit-form
+			*ngIf="websiteSettings"
 			[form]="form"
 			[filesUploaded]="filesUploaded"
 			[isAgency]="isAgency"
 			[formValue]="formValue"
 			[certificates]="certificates"
+			[websiteSettings]="websiteSettings"
 		></hyr-upload-cv-submit-form>
 	</div>
 </div>
-<div class="d-flex align-items-center my-3" [ngClass]="{ 'justify-content-center': !isAgency }">
-	<hyr-button type="button" classes="btn-outline-primary mr-3" label="agency.cancel" (clicked)="cancel()">
-	</hyr-button>
+<div class="modal-footer justify-content-center border-0 p-4" [ngClass]="{ 'justify-content-center': !isAgency }">
+	<hyr-button type="button" classes="btn-outline-primary" label="agency.cancel" (clicked)="cancel()"> </hyr-button>
 	<hyr-button type="button" classes="btn-primary" label="agency.upload_now" (clicked)="upload()"> </hyr-button>
 </div>

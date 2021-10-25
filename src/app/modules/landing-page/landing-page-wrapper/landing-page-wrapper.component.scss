@@ -1,0 +1,17 @@
+.arabic {
+	direction: rtl;
+	.social-media-stick {
+		left: 30px;
+		right: inherit !important;
+	}
+	@media (min-width: 768px) {
+		.text-md-left {
+			text-align: right !important;
+		}
+		.text-md-right {
+			text-align: left !important;
+		}
+	}
+}
+
+@import './general-landing-page-styles.scss';

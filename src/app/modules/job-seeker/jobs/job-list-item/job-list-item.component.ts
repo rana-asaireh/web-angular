@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 
 @Component({
@@ -10,8 +11,14 @@ import { SocialButtonsComponent } from '@shared/components/social-buttons/social
 })
 export class JobListItemComponent {
 	@Input() jobPost: any;
+	@Input() isPublic = false;
 
-	constructor(private router: Router, private activatedRoute: ActivatedRoute, private modalService: NgbModal) {}
+	constructor(
+		private router: Router,
+		private activatedRoute: ActivatedRoute,
+		private modalService: NgbModal,
+		public translateService: TranslateService,
+	) {}
 
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);

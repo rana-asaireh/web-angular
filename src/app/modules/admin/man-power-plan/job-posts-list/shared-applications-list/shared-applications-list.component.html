@@ -1,7 +1,9 @@
-<div class="row">
-	<div class="col-md-8 col-lg-9" *ngIf="sharedApplicationsList">
+<div class="d-flex flex-column">
+	<hyr-spinner *ngIf="!sharedApplicationsList"></hyr-spinner>
+	<div class="w-100 p-1" *ngIf="sharedApplicationsList">
 		<hyr-shared-application-item
 			[application]="sharedApplication"
+			[evaluationFormLayoutContent]="evaluationFormLayoutContent"
 			*ngFor="let sharedApplication of sharedApplicationsList.docs"
 			(applicationUpdated)="loadSharedApplications(1)"
 		></hyr-shared-application-item>
@@ -12,7 +14,7 @@
 		[page]="pagination.page"
 		[collectionSize]="pagination.collectionSize"
 		[pageSize]="pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill mt-3"
+		class="d-flex align-items-end justify-content-end flex-fill"
 		[maxSize]="2"
 	></hyr-pagination>
 </div>
@@ -20,5 +22,6 @@
 	class="no-results-msg"
 	label="talent_acquisition.no_shared_profiles"
 	[noResultsFound]="!sharedApplicationsList || !sharedApplicationsList.docs.length"
+	wraperClasses="min-vh-100"
 >
 </hyr-no-results-found>

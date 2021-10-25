@@ -11,8 +11,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { properCase, removeNonWord } from '@shared/utilities/string';
 import { combineLatest, Observable } from 'rxjs';
 import { StagesBuilderService } from '../stages-builder.service';
 import { StageActionCategoryFormComponent } from './stage-action-category-form/stage-action-category-form.component';
@@ -76,6 +76,7 @@ export class StageFormComponent implements OnInit {
 		private modalService: NgbModal,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -133,11 +134,15 @@ export class StageFormComponent implements OnInit {
 			...actions.map((item: StageAction, index: number) => {
 				return {
 					id: index + 1,
-					value: removeNonWord(properCase(item.name), ' '),
+					value: this.translateField(item),
 					key: item._id,
 				};
 			}),
 		);
+	}
+
+	translateField(item: StageAction): string {
+		return item.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || '';
 	}
 
 	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
@@ -167,6 +172,7 @@ export class StageFormComponent implements OnInit {
 							exclude_countries_of_residence: item.exclude_countries_of_residence,
 							two_way_upload: item.two_way_upload,
 							incharge: item.incharge,
+							input_definition: item.input_definition,
 						};
 					}),
 				};

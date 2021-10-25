@@ -1,6 +1,6 @@
 <div class="border-bottom pb-2 mb-3">
 	<header class="row no-gutters align-items-center fs-14 mb-3 px-3 py-3 py-md-2 mt-2">
-		<div class="col-md-2 col-lg-2">
+		<div class="col-md-2">
 			<hyr-form-input
 				[input]="totalCriteriaWeight"
 				[form]="criteriaForms"
@@ -8,8 +8,10 @@
 				(textBoxUpdated)="totalCriteriaWeightUpdated()"
 			></hyr-form-input>
 		</div>
-		<div class="col-md-3 col-lg-4 text-center">
-			<h6 class="fs-14 font-weight-bold pt-2 criteria-title">{{ criteriaFormItem.name }}</h6>
+		<div class="col-md-7">
+			<h6 class="fs-14 font-weight-bold criteria-title ml-md-3 py-3 py-md-0 m-0">
+				{{ criteriaFormItem.name }}
+			</h6>
 		</div>
 		<div class="col-md-3">
 			<hyr-form-input
@@ -25,8 +27,14 @@
 	<div class="criteria-form-body">
 		<div *ngFor="let criteria of criterias.controls; let index = index">
 			<div class="form-group">
-				<div class="row col-sm-12 d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
-					<div class="col-md-5">
+				<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
+					<div
+						*ngIf="criteria.get(criteriaName.key)"
+						[ngClass]="{
+							'col-lg-4': criteria.get(criteriaWeight.key),
+							'col-lg-7': !criteria.get(criteriaWeight.key)
+						}"
+					>
 						<label class="col-12 px-0">
 							{{ 'settings.evaluation_form.criteria' | translate }} {{ index + 1 }}
 						</label>
@@ -36,7 +44,7 @@
 							[form]="criteria"
 						></hyr-form-input>
 					</div>
-					<div class="col-md-4">
+					<div class="col-lg-3 mt-2 mt-lg-0" *ngIf="criteria.get(criteriaWeight.key)">
 						<label class="col-12 px-0 mt-2 mt-md-0">
 							{{ 'settings.evaluation_form.weight' | translate }}
 						</label>
@@ -44,12 +52,34 @@
 							[controlName]="'weight'"
 							[input]="criteriaWeight"
 							[form]="criteria"
-							(textBoxUpdated)="criteriaWeightUpdated($event)"
+							(textBoxUpdated)="validateInnerWeights()"
 						></hyr-form-input>
 					</div>
-					<div class="col-md-2" *ngIf="criterias.controls.length > 1">
+					<div
+						class="mt-2 mt-lg-0"
+						[ngClass]="{
+							'col-lg-3': criteria.value.type !== questionTypes.FREE_QUESTION,
+							'col-lg-10': criteria.value.type === questionTypes.FREE_QUESTION
+						}"
+					>
+						<label
+							class="col-12 px-0 mt-2 mt-md-0"
+							*ngIf="criteria.value.type !== questionTypes.FREE_QUESTION"
+						>
+							{{ 'settings.evaluation_form.type' | translate }}
+						</label>
+						<label class="col-12 px-0" *ngIf="criteria.value.type === questionTypes.FREE_QUESTION">
+							{{ 'settings.evaluation_form.criteria' | translate }} {{ index + 1 }}
+						</label>
+						<hyr-form-input
+							[input]="criterionType"
+							[form]="criteria"
+							(dropdownChanged)="criterionTypeChanged($event, criteria)"
+						></hyr-form-input>
+					</div>
+					<div class="col-lg-2 mt-2 mt-lg-0" *ngIf="criterias.controls.length > 1">
 						<hyr-button
-							classes="text-danger mt-4"
+							classes="text-danger mt-4 border"
 							type="button"
 							icon="delete"
 							(clicked)="removeCriteria(index)"
@@ -59,8 +89,14 @@
 				</div>
 			</div>
 		</div>
-		<div class="text-warning fs-12" *ngIf="showInnerCriteriasWeightWarningMessage">
-			{{ 'settings.evaluation_form.total_weight_should_equal_100' | translate }}
+		<div class="text-warning fs-12" *ngIf="showWeightShouldBe100">
+			{{ 'settings.evaluation_form.inner_weights_should_equal_100' | translate }}
+		</div>
+		<div class="text-warning fs-12" *ngIf="showWeightShouldBeLessThan100">
+			{{ 'settings.evaluation_form.inner_weights_should_be_less_than_100' | translate }}
+		</div>
+		<div class="text-warning fs-12" *ngIf="showCategoryWeightShouldBeZero">
+			{{ 'settings.evaluation_form.category_with_yes_no_questions_only_weight_error' | translate }}
 		</div>
 	</div>
 </div>

@@ -1,15 +1,20 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ListService } from '../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-submit-agency-modal',
@@ -18,6 +23,7 @@ import { Agency } from '@shared/models/agency.model';
 })
 export class SubmitAgencyModalComponent implements OnInit {
 	@Input() agency!: Agency;
+	@Input() websiteSettings!: WebsiteSettings;
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -92,6 +98,10 @@ export class SubmitAgencyModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		public activeModal: NgbActiveModal,
 		private agencyService: AgencyService,
+		private ref: ChangeDetectorRef,
+		private listService: ListService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -104,6 +114,9 @@ export class SubmitAgencyModalComponent implements OnInit {
 			}
 		} else {
 			this.initializeForm();
+			if (this.websiteSettings) {
+				this.setDefaultValues(this.websiteSettings);
+			}
 		}
 	}
 
@@ -146,15 +159,17 @@ export class SubmitAgencyModalComponent implements OnInit {
 		}
 
 		this.initializeForm();
-		// TODO: no need for this after fixing phone issue
-		setTimeout(() => {
-			this.formGroup.patchValue({ phone_number: this.agency.phone_number });
-		});
+		this.ref.detectChanges();
+		this.formGroup.patchValue({ phone_number: this.agency.phone_number });
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe((data: any) => {
 				this.country.options = this.agencyService.fillDropDownOption(data.docs);
 			});
@@ -192,5 +207,43 @@ export class SubmitAgencyModalComponent implements OnInit {
 
 	fillDropDownOptions(list: any, dropDown: string): void {
 		this[dropDown].options = this.agencyService.fillDropDownOption(list);
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values && websiteSettings.default_values.job_post_country_of_residence) {
+			this.country.value = websiteSettings.default_values.job_post_country_of_residence._id;
+			this.selectedCountryId = websiteSettings.default_values.job_post_country_of_residence._id;
+			this.getCitiesList();
+			// to populate country if selected not in countries page
+			if (this.country.config) {
+				this.country.config.currentOption = {
+					id: -1,
+					key: websiteSettings.default_values.job_post_country_of_residence._id,
+					value: websiteSettings.default_values.job_post_country_of_residence.job_post,
+				};
+				// to detect currentOption change
+				this.country = { ...this.country };
+			}
+		}
+	}
+
+	createOrUpdateAgency(): void {
+		if (this.action === 'create') {
+			this.agencyService.addNewAgency(this.formGroup.value).subscribe(() => {
+				this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.activeModal.close();
+			});
+		} else if (this.agency) {
+			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(() => {
+				this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.activeModal.close();
+			});
+		}
 	}
 }

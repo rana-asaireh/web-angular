@@ -2,10 +2,10 @@
 $modal-font-color: #2d2f39;
 
 .modal-header {
-	padding: 60px 90px 0 90px;
+	padding: 30px 60px 0 60px;
 }
 .modal-body {
-	padding: 30px 90px;
+	padding: 30px 60px;
 }
 .modal-footer {
 	background: $modal-footer-bg;
@@ -28,4 +28,10 @@ $modal-font-color: #2d2f39;
 	color: var(--primary);
 	font-weight: bold;
 	box-shadow: $light-shadow;
+}
+
+@media (max-width: 1440px) {
+	.modal-xl {
+		max-width: 90%;
+	}
 }

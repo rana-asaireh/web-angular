@@ -2,7 +2,7 @@
 	<ul
 		ngbNav
 		#nav="ngbNav"
-		class="px-4 py-5 flex-nowrap overflow-y-auto overflow-x-hidden top-ul"
+		class="px-3 flex-nowrap overflow-y-auto overflow-x-hidden top-ul"
 		orientation="vertical"
 		[activeId]="activeSection?.id"
 	>
@@ -27,7 +27,7 @@
 						class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
 						[innerHTML]="section.icon"
 						[ngbTooltip]="section.title || '' | translate"
-						placement="right"
+						[placement]="documentObj.dir === 'rtl' ? 'left' : 'right'"
 						tooltipClass="text-nowrap"
 					></span>
 				</a>
@@ -39,22 +39,13 @@
 				</ng-template>
 			</li>
 		</ng-container>
-		<li class="mt-3">
-			<span
-				class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
-				(click)="logout()"
-				[ngbTooltip]="'others.sign_out' | translate"
-				placement="right"
-			>
-				power_settings_new
-			</span>
-		</li>
 	</ul>
 	<div
-		*ngIf="isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
-		class="bg-body text-body sub-nav overflow-y-auto slider p-4 px-md-3 py-md-5 light-shadow"
-		[ngClass]="isMenuCollapsed ? 'slide-out' : 'slide-in'"
+		*ngIf="!isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
+		class="bg-body text-body sub-nav overflow-y-auto slider p-4 light-shadow bg-white border-left"
+		[ngClass]="isMenuCollapsed ? 'slide-in' : 'slide-out'"
 		(mouseleave)="subNavMouseleave()"
+		(mouseenter)="subNavMouseEnter()"
 	>
 		<div
 			class="mt-3"

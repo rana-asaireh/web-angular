@@ -54,7 +54,6 @@ import { AgePipe } from './pipes/age.pipe';
 import { PeriodPipe } from './pipes/period.pipe';
 import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
-import { IntlTelInputNgModule } from 'intl-tel-input-ng';
 import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
@@ -63,9 +62,16 @@ import { SocialButtonsComponent } from './components/social-buttons/social-butto
 import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 import { ReasonInputModalComponent } from './components/reason-input-modal/reason-input-modal.component';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
+import { InputBuilderFormComponent } from './components/input-builder/input-builder-form/input-builder-form.component';
+import { InputBuilderModalComponent } from './components/input-builder/input-builder-modal/input-builder-modal.component';
+import { DynamicInputPainterComponent } from './components/input-builder/dynamic-input-painter/dynamic-input-painter.component';
 import { TreeViewComponent } from './components/tree-view/tree-view.component';
 import { TreeViewChildComponent } from './components/tree-view/tree-view-child/tree-view-child.component';
 import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
+import { DropdownValuesRendererComponent } from './components/dropdown-values-renderer/dropdown-values-renderer.component';
+import { MapComponent } from './components/map/map.component';
+import { LocalizedDatePipe } from './pipes/localized-date.pipe';
+import { StickySideBareDirective } from './components/sticky-side-bar/sticky-side-bar.directive';
 
 const components = [
 	TextBoxComponent,
@@ -115,13 +121,22 @@ const components = [
 	SocialButtonsComponent,
 	TrailingZerosPipe,
 	ReasonInputModalComponent,
+	MapComponent,
+	InputBuilderModalComponent,
+	InputBuilderFormComponent,
+	DynamicInputPainterComponent,
 	TreeViewComponent,
 	TreeViewChildComponent,
 	LanguageSelectorComponent,
+	DropdownValuesRendererComponent,
+	MapComponent,
+	SafeHtmlPipe,
+	LocalizedDatePipe,
+	StickySideBareDirective,
 ];
 
 @NgModule({
-	declarations: [components, SafeHtmlPipe],
+	declarations: components,
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -135,7 +150,6 @@ const components = [
 		RouterModule,
 		DndModule,
 		CKEditorModule,
-		IntlTelInputNgModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

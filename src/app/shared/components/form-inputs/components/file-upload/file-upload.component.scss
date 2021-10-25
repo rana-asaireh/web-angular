@@ -10,6 +10,8 @@
 	height: 120px;
 	width: 120px;
 	cursor: pointer;
+	text-align: center;
+	text-transform: capitalize;
 }
 .progress {
 	width: 120px;
@@ -105,7 +107,7 @@
 		padding: 0 !important;
 		margin-bottom: 4px !important;
 		border: none !important;
-        overflow: hidden;
+		overflow: hidden;
 	}
 	.file-preview-actions {
 		margin: 0 10px;
@@ -114,5 +116,13 @@
 		background: none !important;
 		border: none !important;
 		padding: 2px !important;
+	}
+}
+
+:host-context([dir='rtl']) {
+	.file-upload-component {
+		.remove-btn {
+			left: auto;
+		}
 	}
 }

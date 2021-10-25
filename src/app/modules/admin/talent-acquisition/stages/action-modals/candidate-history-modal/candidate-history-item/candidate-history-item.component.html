@@ -2,20 +2,21 @@
 	<div class="d-flex flex-column">
 		<span class="fs-15 gray-text">{{ historyItem.job_post.basic_details.title }}</span>
 		<span class="fs-14">
-			{{ historyItem.job_post.extra_details?.job_city.job_post }}
+			{{ translateField(historyItem.job_post.extra_details?.job_city) }}
 			<span *ngIf="historyItem.job_post.extra_details?.job_country?.job_post">
-				, {{ historyItem.job_post.extra_details?.job_country?.job_post }}
+				, {{ translateField(historyItem.job_post.extra_details?.job_country) }}
 			</span>
 		</span>
 		<span class="fs-14"
-			>{{ 'talent_acquisition.applied_on' | translate }} {{ historyItem.createdAt | date: 'short' }}</span
+			>{{ 'talent_acquisition.applied_on' | translate }}
+			{{ historyItem.createdAt | localizedDate: 'short':undefined:translateService.currentLang }}</span
 		>
 	</div>
 	<div class="d-flex flex-column align-items-end">
 		<label
 			class="fs-13"
 			[ngClass]="dangerStages.includes(historyItem.current_stage?.stage?.name) ? 'text-danger' : 'text-success'"
-			>{{ historyItem.current_stage?.stage?.name }}</label
+			>{{ translateField(historyItem.current_stage?.stage) }}</label
 		>
 		<hyr-button
 			[label]="isCollapsed ? 'talent_acquisition.show_details' : 'talent_acquisition.hide_details'"
@@ -30,24 +31,26 @@
 	<div class="py-3">
 		<div>
 			<h6 class="">{{ 'talent_acquisition.communication_logs' | translate }}</h6>
-			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem.stages">
-				<label class="fs-13">{{ stage.at | date: 'short' }}</label>
-				<div [ngSwitch]="stage.stage.name">
+			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem?.stages">
+				<label class="fs-13">{{
+					stage?.at | localizedDate: 'short':undefined:translateService.currentLang
+				}}</label>
+				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
 						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
+						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
 							{{ comment.comment }}
 						</p>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
 						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }} {{ stage.by | fullName }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
+						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
 							{{ comment.comment }}
 						</p>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
-						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage.by | fullName }}
-						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
+						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage?.by | fullName }}
+						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
 							{{ comment.comment }}
 						</p>
 					</div>
@@ -66,7 +69,7 @@
 					</div>
 					<div *ngSwitchDefault>
 						{{ 'talent_acquisition.candidate_has_been_sent_to' | translate }}
-						{{ stage.stage.name }}
+						{{ translateField(stage.stage) }}
 						{{ 'talent_acquisition.by' | translate }}
 						{{ stage.by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">

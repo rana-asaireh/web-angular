@@ -1,18 +1,19 @@
 <div class="d-flex flex-column">
 	<!-- Search page header -->
 	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-dark mb-2">
+		<span class="font-weight-bold text-headings mb-2">
 			{{ title | translate }}
 		</span>
 		<hyr-search-bar
 			[hideFilter]="true"
 			searchLabel="candidate_search.search_by"
 			[hasReset]="true"
-			(searchReset)="searchReset.emit()"
-			(formSubmitted)="searchSubmitted.emit($event)"
+			(searchReset)="reset()"
+			(formSubmitted)="submitSearch($event)"
+			[form]="searchBarForm"
 			[ngbTooltip]="'others.search_bar_hint' | translate"
 		></hyr-search-bar>
-		<div *ngIf="candidates" class="text-dark mt-2">
+		<div *ngIf="candidates" class="text-headings mt-2">
 			<span>{{ 'candidate_search.results' | translate }}: </span>
 			<span>{{ candidates?.totalDocs }}</span>
 		</div>
@@ -20,14 +21,17 @@
 	<hr />
 	<!-- Search page content -->
 	<div class="row">
-		<div class="col-12 col-md-3 pl-3">
+		<div class="col-12 col-lg-3 pl-3">
 			<hyr-talent-acquisition-filters
+				*hyrStickySideBar="{}"
 				[hideSearchBar]="true"
 				[filters]="filters || null"
 				(filter)="filter($event)"
+				[loadDefaultValues]="true"
 			></hyr-talent-acquisition-filters>
 		</div>
-		<div class="col-12 col-md-9">
+
+		<div class="col-12 col-lg-9">
 			<ng-container *ngIf="candidates?.docs?.length">
 				<hyr-candidate-card
 					*ngFor="let candidate of candidates?.docs"
@@ -50,6 +54,7 @@
 			</ng-container>
 			<hyr-no-results-found
 				[noResultsFound]="!candidates || !candidates?.docs || !candidates?.docs?.length"
+				wraperClasses="min-vh-100"
 			></hyr-no-results-found>
 		</div>
 	</div>

@@ -1,14 +1,13 @@
-<div class="w-100 h-100 bg-white">
-	<div class="page-head">
+<div class="w-100 h-100">
+	<div class="page-head mb-2">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ title | translate }}
 		</h2>
-		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-search-bar
-				class="mr-1"
-				(formSubmitted)="submitSearch($event)"
-				[filter]="selectedFilter"
-			></hyr-search-bar>
+		<div
+			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
+		>
+			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" [filter]="selectedFilter">
+			</hyr-search-bar>
 			<hyr-button
 				type="button"
 				classes="btn-primary"
@@ -19,13 +18,13 @@
 			</hyr-button>
 		</div>
 	</div>
-
-	<div class="px-4 py-3 border-bottom border-top" *ngIf="showLettersFilter">
+	<div class="mb-2" *ngIf="showLettersFilter">
 		<hyr-letters-selector (letterSelected)="letterSelected($event)"></hyr-letters-selector>
 	</div>
-	<div class="p-4" *ngIf="list && list.docs && list.docs.length">
-		<div class="d-flex flex-wrap align-items-start row" *ngIf="!isDragAndDrop">
-			<div class="col-4 md-col-6" *ngFor="let item of list.docs; index as i">
+
+	<div *ngIf="list && list.docs && list.docs.length">
+		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1" *ngIf="!isDragAndDrop">
+			<div class="p-1" *ngFor="let item of list.docs; index as i">
 				<hyr-list-card
 					[label]="item[type] || item.name"
 					[id]="item._id"
@@ -38,9 +37,9 @@
 			</div>
 		</div>
 		<div class="row justify-content-between" *ngIf="isDragAndDrop">
-			<div class="col-6">
+			<div class="col-md-6">
 				<div
-					class="flex-column align-items-start row dnd-list"
+					class="flex-column align-items-start dnd-list"
 					[dndDropzone]
 					[dndHorizontal]="false"
 					dndEffectAllowed="move"
@@ -48,7 +47,7 @@
 				>
 					<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
 					<div
-						class="d-flex align-items-center w-100"
+						class="d-flex align-items-center w-100 bg-white mb-2 pl-3"
 						*ngFor="let item of list.docs; index as i"
 						dndEffectAllowed="move"
 						[dndDraggable]="item"
@@ -70,9 +69,9 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-3 drag-tip d-flex flex-column justify-content-center align-items-center">
+			<div class="col-md-6 drag-tip d-flex flex-column justify-content-center align-items-center h-auto">
 				<div class="w-100 d-flex justify-content-center align-items-center">
-					<span class="material-icons p-2 bg-white cursor-move"> drag_indicator </span>
+					<span class="material-icons p-2 mb-3 bg-white cursor-move">drag_indicator</span>
 				</div>
 				<span class="text-headings">
 					{{ 'settings.dropdown_values.drag_tip' | translate }}

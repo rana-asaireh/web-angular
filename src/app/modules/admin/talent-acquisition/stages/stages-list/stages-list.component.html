@@ -1,4 +1,4 @@
-<div class="row mx-n2">
+<div class="row mx-n2 d-flex">
 	<div
 		class="m-2 overflow-x-hidden"
 		[ngClass]="activeStage.name === stage.name ? 'active-stage' : ''"
@@ -7,7 +7,7 @@
 		<div [ngClass]="getStageHeadClass(stage.fixed_name || '')" class="stage-head float-right"></div>
 		<button
 			[ngClass]="getStageClass(stage.fixed_name || '')"
-			class="d-flex flex-column fs-13 btn align-items-center justify-content-center stage p-2"
+			class="d-flex flex-column fs-13 btn align-items-center justify-content-center stage p-2 rounded-left rounded-bottom"
 			(click)="stageSelected.emit(stage)"
 		>
 			<span class="font-weight-bold" [ngClass]="getTextClass(stage.fixed_name)">{{

@@ -15,7 +15,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	constructor(
 		public modalService: NgbModal,
 		private filesService: FilesService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 	) {}
 
 	@Output() offerShared = new EventEmitter<any>();
@@ -90,12 +90,12 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	canShareOfferToCandidate(): boolean {
 		return (
 			(!this.activeOffer.approvers_first &&
-			this.activeOffer.approved_by_jobseeker.approved === 3 &&
-			this.activeOffer.approved_by_approvers !== 0) || 
+				this.activeOffer.approved_by_jobseeker.approved === 3 &&
+				this.activeOffer.approved_by_approvers !== 0) ||
 			(this.activeOffer.approvers_first &&
-			this.activeOffer.shared_with_approvers === true &&
-			this.activeOffer.approved_by_approvers === 1 &&
-			this.activeOffer.approvers.length === 0)
+				this.activeOffer.shared_with_approvers === true &&
+				this.activeOffer.approved_by_approvers === 1 &&
+				this.activeOffer.approvers.length === 0)
 		);
 	}
 

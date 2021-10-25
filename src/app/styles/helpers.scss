@@ -8,6 +8,7 @@
 		font-size: $i + px !important;
 	}
 }
+
 /* Z index */
 @for $i from 1 to 20 {
 	.z-index-#{$i} {
@@ -19,27 +20,35 @@
 .primary-shadow {
 	box-shadow: $box-shadow;
 }
+
 .light-shadow {
 	box-shadow: $light-shadow;
 }
+
 .primary-border {
 	border: $border;
 }
+
 .primary-border-color {
 	border-color: var(--primary);
 }
+
 .primary-radius {
 	border-radius: 4px;
 }
+
 .overflow-y-auto {
 	overflow-y: auto;
 }
+
 .overflow-x-auto {
 	overflow-x: auto;
 }
+
 .overflow-y-hidden {
 	overflow-y: hidden;
 }
+
 .overflow-x-hidden {
 	overflow-x: hidden;
 }
@@ -54,39 +63,51 @@ ngb-pagination {
 		}
 	}
 }
+
 .gray-text {
 	color: $text-color;
 }
+
 .gray-text-600 {
 	color: $headings-color;
 }
+
 .bg-light {
 	background-color: $light;
 }
+
 .bg-light-danger {
 	background-color: $light-danger;
 }
+
 .bg-light-blue {
 	background-color: $light-blue;
 }
+
 .bg-light-blue-200 {
 	background-color: $light-blue-200;
 }
+
 .bg-light-blue-300 {
 	background-color: $light-blue-300;
 }
+
 .cursor-pointer {
 	cursor: pointer;
 }
+
 .page-heading-bg-color {
 	background-color: $page-heading-bg-color;
 }
+
 .cursor-move {
 	cursor: move;
 }
+
 .cursor-select {
 	cursor: auto;
 }
+
 .page-head {
 	display: flex;
 	align-items: center;
@@ -96,9 +117,10 @@ ngb-pagination {
 	font-weight: 500;
 	width: 100%;
 	font-size: 20px;
-	padding: 0.5rem 1.5rem;
+	padding: 1rem 1rem;
 	border-bottom: $border;
 }
+
 @include media-breakpoint-down('md') {
 	.page-head {
 		flex-direction: column;
@@ -124,9 +146,6 @@ ngb-pagination {
 			#{$prop}: $length !important;
 		}
 	}
-}
-.navbar {
-	padding: 10px 20px;
 }
 
 .iti--allow-dropdown {
@@ -167,15 +186,19 @@ ngb-pagination {
 	height: 6px;
 	background-color: var(--primary);
 }
+
 .flex-auto-basis {
 	flex-basis: auto;
 }
+
 .outline-none {
 	outline: none;
 }
+
 .clickable {
 	cursor: pointer;
 }
+
 .form-control {
 	font-size: 16px !important;
 }
@@ -183,14 +206,7 @@ ngb-pagination {
 .form-control-md {
 	input,
 	button {
-		height: 42px;
-	}
-}
-
-.form-control-sm {
-	input,
-	button {
-		height: 35px;
+		height: 40px;
 	}
 }
 
@@ -202,5 +218,14 @@ ngb-pagination {
 
 .default-avatar {
 	width: 110px;
-	height: 110px;
+	height: 100px;
+}
+
+.text-decoration-underline-hover:hover {
+	text-decoration: underline !important;
+}
+
+.py-10 {
+	padding-top: 10rem;
+	padding-bottom: 10rem;
 }

@@ -85,6 +85,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 					config: {
 						classes: 'w-100',
 						isReadOnly: !!index,
+						isSearchable: true,
 					},
 					options: level.units.map((unit, unitIndex) => {
 						return {
@@ -107,7 +108,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			salaryTo: salaryRange.range_to,
 		};
 		this.levels.forEach((level, index) => {
-			const levelUnitId = this.salaryRange?.units[index]?._id;
+			const levelUnitId = this.salaryRange?.units.find(unit => unit.level === level._id)?._id;
 			formData[this.getLevelControlName(level)] = levelUnitId;
 			if (
 				formData[this.getLevelControlName(level)] &&

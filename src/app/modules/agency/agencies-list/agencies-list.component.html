@@ -1,17 +1,19 @@
-<div class="d-flex flex-column flex-md-row">
-	<div class="col-md-4 col-lg-3">
-		<hyr-left-side-filter
-			class="pr-3"
-			*ngIf="filterSections"
-			[formGroup]="filtersFormGroup"
-			[sections]="filterSections"
-			(formSubmitted)="filterChanged($event)"
-			(filterChanged)="filterChanged($event)"
-			(searchReset)="reset()"
-		></hyr-left-side-filter>
+<div class="row mx-n1">
+	<div class="col-md-4 col-lg-3 p-1">
+		<ng-container *ngIf="filterSections">
+			<hyr-left-side-filter
+				*hyrStickySideBar="{}"
+				class="pr-3"
+				[formGroup]="filtersFormGroup"
+				[sections]="filterSections"
+				(formSubmitted)="filterChanged($event)"
+				(filterChanged)="filterChanged($event)"
+				(searchReset)="reset()"
+			></hyr-left-side-filter>
+		</ng-container>
 	</div>
-	<div class="col-md-8 col-lg-9">
-		<div class="d-flex justify-content-between border-bottom py-2">
+	<div class="col-md-8 col-lg-9 p-1">
+		<div class="d-md-flex justify-content-between border-bottom py-2">
 			<h6 class="py-2 mb-3 font-weight-bold">{{ 'agency.all_agencies' | translate }}</h6>
 			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 				<hyr-search-bar
@@ -23,7 +25,7 @@
 					[hideInputSearch]="true"
 				></hyr-search-bar>
 				<hyr-button
-					classes="btn-primary"
+					classes="btn-primary w-100 w-sm-auto"
 					label="agency.add_new_agency"
 					(clicked)="showAddNewAgencyModal()"
 					*ngIf="canCreate"
@@ -31,7 +33,7 @@
 				</hyr-button>
 			</div>
 		</div>
-		<div class="row no-gutters flex-column w-100 mt-4" *ngIf="agenciesList">
+		<div class="row no-gutters flex-column w-100 mt-3" *ngIf="agenciesList">
 			<hyr-agency-item
 				[agency]="agency"
 				[canUpdate]="canUpdate"
@@ -41,7 +43,10 @@
 				(deleteAgency)="deleteAgency($event)"
 			></hyr-agency-item>
 		</div>
-		<hyr-no-results-found [noResultsFound]="!agenciesList?.docs?.length"></hyr-no-results-found>
+		<hyr-no-results-found
+			[noResultsFound]="!agenciesList?.docs?.length"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="agenciesList && agenciesList.totalPages && agenciesList.totalPages > 1"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"

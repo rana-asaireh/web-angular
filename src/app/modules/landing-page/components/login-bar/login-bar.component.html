@@ -1,0 +1,14 @@
+<ul
+	class="d-flex justify-content-center justify-content-md-end align-items-center auth-buttons-container list-unstyled"
+	*ngIf="!isUserLoggedIn"
+>
+	<li class="mx-2">
+		<a [routerLink]="['/auth']" class="btn btn-primary login-btn">{{ 'login.login' | translate }}</a>
+	</li>
+	<li class="mx-2">
+		<a [routerLink]="['/auth/jobseeker/signup']" class="btn btn-primary-outline signup-btn">{{
+			'login.sign_up' | translate
+		}}</a>
+	</li>
+</ul>
+<hyr-user-card *ngIf="isUserLoggedIn"></hyr-user-card>

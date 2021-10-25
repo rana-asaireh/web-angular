@@ -34,4 +34,9 @@ export class JobTemplateService {
 	delete(id: string = '', restore = false): Observable<any> {
 		return this.http.delete(`${apiPaths.admin.jobTemplates.delete}?_restore=${restore}`.replace('{id}', id));
 	}
+
+	// get suggested job code
+	getSuggestedJobCode(): Observable<any> {
+		return this.http.get(`${apiPaths.admin.jobTemplates.getSuggested}`);
+	}
 }

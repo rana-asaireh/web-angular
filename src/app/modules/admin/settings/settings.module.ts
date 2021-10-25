@@ -8,9 +8,34 @@ import { ThemeFormComponent } from './theme/theme-form/theme-form.component';
 import { SettingsComponent } from './settings.component';
 import { RouterModule } from '@angular/router';
 import { AdminSettingsRoutingModule } from './admin-settings-routing.module';
+import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { WebsiteSocialMediaFormComponent } from './theme/website-social-media-form/website-social-media-form.component';
+import { EvaluationFormLayoutListComponent } from './theme/evaluation-form-layout-list/evaluation-form-layout-list.component';
+import { EvaluationFormLayoutEditorComponent } from './theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-editor.component';
+import { EvaluationFormLayoutPreviewComponent } from './theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { ContentViewerComponent } from './dynamic-content-viewer';
+import { EvaluationFormModule } from '../evaluation-form/evaluation-form.module';
 
 @NgModule({
-	declarations: [ThemeComponent, InputColorComponent, ThemeFormComponent, SettingsComponent],
-	imports: [CommonModule, SharedModule, ReactiveFormsModule, RouterModule, AdminSettingsRoutingModule],
+	declarations: [
+		ThemeComponent,
+		InputColorComponent,
+		ThemeFormComponent,
+		SettingsComponent,
+		WebsiteSocialMediaFormComponent,
+		EvaluationFormLayoutListComponent,
+		EvaluationFormLayoutEditorComponent,
+		EvaluationFormLayoutPreviewComponent,
+		ContentViewerComponent,
+	],
+	imports: [
+		CommonModule,
+		SharedModule,
+		ReactiveFormsModule,
+		RouterModule,
+		AdminSettingsRoutingModule,
+		NgbNavModule,
+		EvaluationFormModule,
+	],
 })
 export class SettingsModule {}

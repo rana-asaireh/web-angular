@@ -10,6 +10,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { FillFieldsService } from '../../services/fill-fields.service';
+import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-general-information-form',
@@ -95,6 +97,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
+			translationsPrefix: 'countries',
 		},
 		validation: { required: true },
 	});
@@ -105,6 +108,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
+			translationsPrefix: 'cities',
 		},
 		options: [],
 		validation: { required: true },
@@ -154,6 +158,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private countriesService: CountriesAndCitiesService,
+		private listService: ListService,
 		private fillFieldsService: FillFieldsService,
 	) {}
 
@@ -201,8 +206,12 @@ export class GeneralInformationFormComponent implements OnInit {
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
-		this.countriesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.country, this.sectionFormData, data.docs);
 			});
@@ -217,7 +226,9 @@ export class GeneralInformationFormComponent implements OnInit {
 
 	countryChanged(event: any): void {
 		this.generalInformationForm.get('current_city_of_residence')?.patchValue('');
-		this.getCititesList(event.id, null, false);
+		if (event.id) {
+			this.getCititesList(event.id, null, false);
+		}
 	}
 
 	fillFormValues(): void {

@@ -2,7 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ProfileService } from '../../../services/profile.service';
 
 @Component({
@@ -14,19 +16,31 @@ export class EducationModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	@Input() fields = [];
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getWebsiteSettings();
+	}
+
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
 				this.formGroup.value.education_information.map((item: any) => {
 					item.currently_studying = !!item.currently_studying;
+					if (item?.university_or_school?.length) {
+						item.university_or_school =
+							item.university_or_school[0]?.id ||
+							item.university_or_school[0]?.name ||
+							item.university_or_school[0];
+					}
 				});
 				this.profileService.submitEducation(this.formGroup.value).subscribe(() => {
 					this.toastService.show('job_seeker.education_update_success', {
@@ -37,5 +51,11 @@ export class EducationModalComponent implements OnInit {
 				});
 			}
 		}
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

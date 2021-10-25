@@ -1,15 +1,25 @@
 <div>
 	<div class="row">
 		<div class="col-12 col-lg-6 d-flex flex-column">
-			<span class="font-weight-bold">{{ field.job }}</span>
-			<span class="text-body-color">{{ field.company }}</span>
-			<span class="text-body-color">{{ field.sector?.job_seeker }}</span>
-			<span class="text-body-color">{{ field.city?.job_seeker }}, {{ field.country?.job_seeker }}</span>
+			<span class="font-weight-bold text-headings fs-14">{{ field.job }}</span>
+			<span class="text-body fs-14">{{ field.company }}</span>
+			<span class="text-body fs-14">{{
+				'sectors.' + field.sector?.job_seeker | translate: { Default: field.sector?.job_seeker }
+			}}</span>
+			<span class="text-body fs-14"
+				>{{ 'cities.' + field.city?.job_seeker | translate: { Default: field.city?.job_seeker } }},
+				{{ 'countries.' + field.country?.job_seeker | translate: { Default: field.country?.job_seeker } }}</span
+			>
 		</div>
 		<div class="col-12 col-lg-6 d-flex flex-column">
-			<span class="text-body-color"
-				>{{ field.start_date | date: 'mediumDate' }} {{ field.currently_working ? '' : ' - ' }}
-				{{ field.currently_working ? '' : (field.end_date | date: 'mediumDate') }}
+			<span class="text-body fs-14"
+				>{{ field.start_date | localizedDate: 'mediumDate':undefined:translateService.currentLang }}
+				{{ field.currently_working ? '' : ' - ' }}
+				{{
+					field.currently_working
+						? ''
+						: (field.end_date | localizedDate: 'mediumDate':undefined:translateService.currentLang)
+				}}
 				(<span *ngFor="let sec of field | period: (field.currently_working ? true : false)">
 					{{ sec | translate }} </span
 				>)
@@ -18,9 +28,11 @@
 	</div>
 	<div class="row mt-3">
 		<div class="col-12 d-flex flex-column">
-			<span class="font-weight-bold">{{ 'job_seeker.role_and_responsibilities' | translate }}</span>
+			<span class="font-weight-bold text-headings fs-14">{{
+				'job_seeker.role_and_responsibilities' | translate
+			}}</span>
 			<ul class="mx-0 px-3">
-				<li *ngFor="let role of field.roles_and_responsibilities" class="text-body-color">
+				<li *ngFor="let role of field.roles_and_responsibilities" class="text-body fs-14">
 					{{ role }}
 				</li>
 			</ul>

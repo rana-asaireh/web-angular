@@ -1,6 +1,19 @@
+@import 'src/app/styles/variables';
 @media (min-width: 768px) {
 	.navbar {
 		max-height: 75px;
 		min-height: 75px;
+	}
+}
+.seperator {
+	height: inherit;
+	width: 1px;
+	background-color: $border-color;
+}
+
+:host-context([dir='rtl']) {
+	.pl-3 {
+		padding-left: inherit !important;
+		padding-right: 1rem;
 	}
 }
