@@ -14,6 +14,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -26,10 +27,16 @@ export class AgencyService {
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {}
 
-	getAgenciesList(params: {}): Observable<any> {
-		return this.http.get(apiPaths.agency.getAll, { params }).pipe(
+	getAgenciesList(params: { [key: string]: any }): Observable<any> {
+		params = {
+			...params,
+			sort: '_id:-1',
+			lang: this.currentUserService.getCurrentLanguage(),
+		};
+		return this.http.get(`${apiPaths.agency.getAll}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

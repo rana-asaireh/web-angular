@@ -152,7 +152,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	shareToAgency(): void {
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
-
+		this.shareToAgencyModalReference.componentInstance.jobPostId = this.jobPost._id;
 		this.shareToAgencyModalReference.result
 			.then((data: any) => {
 				this.agencyService.shareJobToAgency(this.jobPost._id, data.agencies).subscribe(() => {

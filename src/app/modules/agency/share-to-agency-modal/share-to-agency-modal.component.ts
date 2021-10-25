@@ -45,7 +45,7 @@ export class ShareToAgencyModalComponent implements OnInit {
 			params.term = $event?.data?.term;
 		}
 		if (this.jobPostId) {
-			params.jobPost = this.jobPostId;
+			params.job_post = this.jobPostId;
 		}
 		this.agencyService.getAgenciesList(params).subscribe((data: any) => {
 			if (this.agencies) {
