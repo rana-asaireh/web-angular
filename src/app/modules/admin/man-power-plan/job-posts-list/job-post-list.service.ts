@@ -222,80 +222,90 @@ export class JobPostListService {
 		if (status === 'Requested - Pending') {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'cancel_job' || action.key === 'put_on_hold' || action.key === 'details';
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
+				);
 			});
 		} else if (status === 'Requested - Approved') {
 			// publish, cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'publish_job' ||
-					action.key === 'cancel_job' ||
-					action.key === 'put_on_hold' ||
-					action.key === 'details'
+					action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
 		} else if (status === 'Requested - Rejected') {
 			// details, cancel, put on hold, request again
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'details' ||
-					action.key === 'cancel_job' ||
-					action.key === 'put_on_hold' ||
-					action.key === 're_request_job'
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
+					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
 		} else if (status === 'Requested - On Hold') {
 			// request, cancel, details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'request_job' || action.key === 'cancel_job' || action.key === 'details';
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
+				);
 			});
 		} else if (status === 'Requested - Cancelled') {
 			// details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'details';
+				return action.key === JOB_POST_ITEM_ACTIONS.DETAILS;
 			});
 		} else if (status === 'Published - Active') {
 			// close, cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'close_job' ||
-					action.key === 'cancel_job' ||
-					action.key === 'put_on_hold' ||
-					action.key === 'details' ||
-					action.key === 'share_to_agency' ||
-					action.key === 'copy_job_post' ||
-					action.key === 'share_with_job_provider'
+					action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER
 				);
 			});
 		} else if (status === 'Published - Expired') {
 			// close, cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'cancel_job' ||
-					action.key === 're_open_job' ||
-					action.key === 'details' ||
-					action.key === 'copy_job_post'
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
 				);
 			});
 		} else if (status === 'Published - On Hold') {
 			// cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'cancel_job' ||
-					action.key === 're_open_job' ||
-					action.key === 'details' ||
-					action.key === 'copy_job_post'
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
 				);
 			});
 		} else if (status === 'Published - Cancelled') {
 			// details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'details' || action.key === 'copy_job_post';
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS || action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+				);
 			});
 		} else {
 			// request
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'request_job';
+				return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
 			});
 		}
 	}

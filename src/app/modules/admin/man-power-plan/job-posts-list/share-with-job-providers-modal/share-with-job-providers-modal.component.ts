@@ -1,9 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPostingService, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { JobPostListService } from '../job-post-list.service';
 
 @Component({
@@ -22,6 +25,8 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
 		private inputGeneratorService: InputsGeneratorService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -44,7 +49,9 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 				config: {
 					hideTopLabel: true,
 					withImage: true,
-					imageSrc: `/assets/job-posting-services-icons/${jobPostingService.icon}.svg`,
+					imageSrc: `/assets/job-posting-services-icons/${jobPostingService.icon}.png`,
+					isCard: true,
+					classes: 'benefit-box',
 				},
 			});
 			this.checkboxes.push(checkbox);
@@ -85,7 +92,10 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	shareJobPost(payload: ShareJobRequestModel[]): void {
 		this.jobPostListService.shareWithJobPostingService(payload).subscribe(() => {
-			console.log('success');
+			this.toastService.show(this.translateService.instant('man_power_plan.job_shared_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
 			this.activeModal.close();
 		});
 	}

@@ -1403,7 +1403,9 @@
 		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
 		"units": "الوحدات",
 		"share_with_job_posting_services": "مشاركة مع موفري الوظائف",
-		"select_job_posting_service_error_msg": "يرجى تحديد موفري الوظائف"
+		"select_job_posting_service_error_msg": "يرجى تحديد موفري الوظائف",
+		"job_shared_successfully": "تمت مشاركة الوظيفة بنجاح",
+		"last_shared_on": "آخر مشاركة في"
 	},
 	"talent_acquisition": {
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
