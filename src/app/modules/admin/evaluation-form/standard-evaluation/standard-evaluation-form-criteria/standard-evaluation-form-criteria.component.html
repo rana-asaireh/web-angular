@@ -2,7 +2,9 @@
 	<div class="mt-2">
 		<div class="d-flex align-items-center" *ngIf="criterion.display_name">
 			<h5>{{ criterion.display_name }}</h5>
-			<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">({{ criterion.weight | number: '1.2-2' }}%)</h6>
+			<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">
+				({{ criterion.weight | number: NUMBER_ROUND_2_DIGITS }}%)
+			</h6>
 		</div>
 		<div class="mb-3 w-100 d-flex align-items-center" *ngIf="!criterion.display_name">
 			<div class="mr-2 text-headings">{{ 'settings.evaluation_form.question' | translate }} {{ index + 1 }}:</div>

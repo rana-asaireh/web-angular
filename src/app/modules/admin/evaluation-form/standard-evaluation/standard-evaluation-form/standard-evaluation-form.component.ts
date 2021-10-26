@@ -10,7 +10,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { generateDateObject } from '@shared/utilities/dates';
-import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
+import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -48,6 +48,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	});
 	evaluationInformation: { categoryId: string; score: number; allFreeQuestions: boolean; weight: number }[] = [];
 	scoreFullMark = 5;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
 		public modal: NgbActiveModal,

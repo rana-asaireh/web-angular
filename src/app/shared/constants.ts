@@ -492,3 +492,8 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	FREE_QUESTION: 'free_question',
 };
 export const DEBOUNCE_TIME = 1000;
+
+export const LIMIT_10 = 10;
+export const LIMIT_1000 = 1000;
+
+export const NUMBER_ROUND_2_DIGITS = '1.2-2';
