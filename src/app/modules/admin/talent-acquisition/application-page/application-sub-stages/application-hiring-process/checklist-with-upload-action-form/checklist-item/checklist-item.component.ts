@@ -137,11 +137,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					with_comment: false,
 				};
 			});
-			this.inputPainterData = { ...this.item.input_definition };
-			// show as a dropdown list using dynamic-input-painter
-			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
-			// do not show any selected values on the dropdown
-			this.inputPainterData.answer = '';
+			this.inputPainterData = {
+				...this.item.input_definition,
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				answer: '',
+			};
 			this.ref.detectChanges();
 		});
 	}
