@@ -41,6 +41,7 @@ export class PublishedPostItemComponent implements OnInit {
 	public nominationSectionCollapsed = true;
 	numberOfDaysOpen = 0;
 	agenciesString = '';
+	document = document;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,

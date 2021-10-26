@@ -155,6 +155,7 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_LAYOUTS_CREATE: 'evaluation_form_layouts_create',
 	EVALUATION_FORM_LAYOUTS_UPDATE: 'evaluation_form_layouts_update',
 	EVALUATION_FORM_LAYOUTS_DELETE: 'evaluation_form_layouts_delete',
+	JOB_POST_SHARE: 'jobPost_share',
 };
 
 export function getPaginationInitials(): Pagination {

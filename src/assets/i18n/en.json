@@ -514,7 +514,8 @@
             "agencies_search": "Agencies - Search",
             "agencies_bulk_cv_upload": "Agencies - Bulk CV Upload",
             "agencies_apply_to_job": "Agencies - Apply To Job",
-            "agencies_download_cv_template": "Agencies - Download CV Template"
+            "agencies_download_cv_template": "Agencies - Download CV Template",
+            "jobPost_share": "Job Post - Share"
         },
         "evaluation_form": {
             "select_category": "Select Category",

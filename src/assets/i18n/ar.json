@@ -461,7 +461,8 @@
 			"agencies_bulk_cv_upload": "وكالات - تحميل سير ذاتية مجمعة",
 			"agencies_apply_to_job": "وكالات - تقديم لوظيفة",
 			"agencies_download_cv_template": "وكالات - تنزيل قالب السيرة الذاتية",
-			"visaManagement": "إدارة التأشيرات"
+			"visaManagement": "إدارة التأشيرات",
+			"jobPost_share": "وظيفة - مشاركة"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",

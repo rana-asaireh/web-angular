@@ -28,5 +28,12 @@
 		label="others.cancel"
 		(clicked)="activeModal.dismiss()"
 	></hyr-button>
-	<hyr-button type="button" classes="btn-primary" label="others.share" (clicked)="onShareClicked()"></hyr-button>
+	<hyr-button
+		type="button"
+		classes="btn-primary"
+		label="others.share"
+		[loading]="isLoading"
+		[disabled]="isLoading"
+		(clicked)="onShareClicked()"
+	></hyr-button>
 </div>

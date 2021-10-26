@@ -20,6 +20,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	jobPostingServices: JobPostingService[] = [];
 	checkboxes: Checkbox[] = [];
 	showErrorMsg = false;
+	isLoading = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -71,6 +72,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 			.map(([key]) => key);
 		this.showErrorMsg = !selectedServices.length;
 		if (selectedServices.length) {
+			this.isLoading = true;
 			const selectedServicesNames = this.jobPostingServices
 				.filter(service => selectedServices.includes(service._id))
 				.map(service => {
@@ -91,12 +93,18 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	shareJobPost(payload: ShareJobRequestModel[]): void {
-		this.jobPostListService.shareWithJobPostingService(payload).subscribe(() => {
-			this.toastService.show(this.translateService.instant('man_power_plan.job_shared_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.activeModal.close();
-		});
+		this.jobPostListService.shareWithJobPostingService(payload).subscribe(
+			() => {
+				this.toastService.show(this.translateService.instant('man_power_plan.job_shared_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.isLoading = false;
+				this.activeModal.close();
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 }

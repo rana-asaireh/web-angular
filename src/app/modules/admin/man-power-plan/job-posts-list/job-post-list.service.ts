@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -43,7 +43,8 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER,
 			label: 'man_power_plan.share_with_job_posting_services',
-			roles: [FIXED_ROLES.recruiter.key], // TODO: use permission
+			roles: [],
+			permission: ADMIN_ROLES.JOB_POST_SHARE,
 			confirmationLabel: 'man_power_plan.share_with_job_posting_services',
 			icon: 'share',
 		},
@@ -211,8 +212,11 @@ export class JobPostListService {
 		}
 		const roles = this.currentUserService.getUserRoles();
 		return this.allJobPostActions.filter(action => {
+			if (action.permission) {
+				return this.currentUserService.hasPermission(action.permission);
+			}
 			return roles.find(role => {
-				return action.roles.indexOf(role) > -1;
+				return (action.roles as string[]).indexOf(role) > -1;
 			});
 		});
 	}
