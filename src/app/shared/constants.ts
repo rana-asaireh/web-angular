@@ -160,7 +160,7 @@ export const ADMIN_ROLES = {
 export function getPaginationInitials(): Pagination {
 	return {
 		page: 1,
-		pageSize: 4,
+		pageSize: 10,
 		collectionSize: 1,
 		maxSize: 100,
 	};
@@ -408,6 +408,7 @@ export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 export const STAGE_ORDER = {
 	UNSUCCESSFUL: 1000,
 	JUNK: 2000,
+	SUCCESSFUL: 999,
 };
 
 export const MEETING_LINK_TYPES = {
@@ -485,7 +486,7 @@ export const VISA_STATUSES_KEYS = {
 	CITIZEN: 'citizen',
 };
 
-export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills', 'hiring-sources', 'hiring-types'];
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills'];
 export const EVALUATION_FORM_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',

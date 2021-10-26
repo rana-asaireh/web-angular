@@ -1,5 +1,6 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { getPaginationInitials } from '@shared/constants';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
@@ -9,6 +10,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { AgencyService } from '../services/agency.service';
 import { FormGroup } from '@angular/forms';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-shared-jobs-list',
@@ -29,11 +31,15 @@ export class SharedJobsListComponent implements OnInit {
 		private processFilterService: ProcessFiltersService,
 		private translateService: TranslateService,
 		private ref: ChangeDetectorRef,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadFilterSchema();
-		this.filterChanged(undefined, true);
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.loadFilterSchema();
+			this.filterChanged(undefined, true);
+		});
 	}
 
 	downloadBulkCvTemplate(): void {
@@ -122,10 +128,11 @@ export class SharedJobsListComponent implements OnInit {
 			this.setPagination({
 				page: this.pagination?.page,
 				collectionSize: data?.hits?.total?.value,
-				pageSize: data?.hits?.hits?.length,
+				pageSize: this.pagination.pageSize,
 			});
 			this.fillFilterSections(filters, isOnLoad);
 			this.noResultsFound = !data?.hits?.hits?.length;
+			scrollTo();
 		});
 	}
 
