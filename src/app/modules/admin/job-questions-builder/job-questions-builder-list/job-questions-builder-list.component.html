@@ -20,9 +20,11 @@
 			[noResultsFound]="jobQuestionGroupsList.docs.length === 0"
 			[icon]="{ name: 'quiz', size: 'fs-40' }"
 			label="settings.job_questions.no_questionnaires_found"
+			wraperClasses="min-vh-100"
 		>
 		</hyr-no-results-found>
 	</div>
+	<hyr-spinner *ngIf="!jobQuestionGroupsList.docs.length"></hyr-spinner>
 	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 		<hyr-list-card
 			class="w-100 p-1 d-block"

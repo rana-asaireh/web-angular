@@ -30,7 +30,7 @@ export class JobPostsListComponent implements OnInit {
 	reloadBudgetedVacanciesPostsSubject: Subject<void> = new Subject<void>();
 	reloadJobRequisitionsPostsSubject: Subject<void> = new Subject<void>();
 	reloadPublishedPostsSubject: Subject<void> = new Subject<void>();
-	statusList!: Status[];
+	statusList: Status[] = [];
 	userOrgStructures!: OrgStructure[];
 	websiteSettings: any;
 	isBudgetedVacanciesTabVisible = false;

@@ -1,4 +1,4 @@
-<div class="bg-body d-flex flex-column">
+<div class="bg-body d-flex flex-column shared-action-container">
 	<div *ngIf="sharedWithHiringManager[0]" class="card p-4">
 		<div
 			class="d-md-flex justify-content-between"
@@ -77,9 +77,12 @@
 			*ngIf="sharedWithHiringManager[1] && sharedWithHiringManager[1].reason"
 			class="fs-13 text-primary font-weight-bold"
 		>
-			<span class="cursor-pointer" placement="left" [ngbTooltip]="sharedWithHiringManager[1].reason">{{
-				'talent_acquisition.reason' | translate
-			}}</span>
+			<span
+				class="cursor-pointer"
+				[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+				[ngbTooltip]="sharedWithHiringManager[1].reason"
+				>{{ 'talent_acquisition.reason' | translate }}</span
+			>
 		</div>
 	</div>
 </div>

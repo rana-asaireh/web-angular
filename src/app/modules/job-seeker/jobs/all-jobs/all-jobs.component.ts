@@ -6,12 +6,13 @@ import { getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
-import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -137,8 +138,9 @@ export class AllJobsComponent implements OnInit {
 			}
 
 			this.jobPosts = response.responseData;
-			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			this.fillFilterSections(isOnLoad);
+			scrollTo();
 		});
 	}
 

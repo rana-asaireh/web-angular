@@ -19,7 +19,7 @@
 	{{ sharedItem.at | localizedDate: 'long':undefined:translateService.currentLang }}.
 	<span
 		class="mx-2 cursor-pointer fs-13 text-primary font-weight-bold"
-		placement="right"
+		[placement]="document.dir === 'rtl' ? 'left' : 'right'"
 		[ngbTooltip]="sharedItem.reason"
 		*ngIf="sharedItem.reason"
 	>
