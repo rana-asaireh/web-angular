@@ -4,7 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { Component, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../../candidate-search/services/candidate-search.service';
-import { ProcessFiltersService } from '../../candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({

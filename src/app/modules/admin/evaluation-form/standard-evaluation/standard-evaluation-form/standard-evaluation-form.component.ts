@@ -7,10 +7,18 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
+import {
+	Category,
+	EvaluationMarkingCriterion,
+	EvaluationSubmitModel,
+	InterviewerInformation,
+	RecommendationOption,
+} from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { generateDateObject } from '@shared/utilities/dates';
-import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -27,6 +35,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() showTitle = false;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
+	@Input() evaluationFormName = '';
+	@Input() interviewId = '';
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -56,6 +66,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		private ref: ChangeDetectorRef,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -140,11 +152,84 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 			);
 			modalReference.result.then(
 				() => {
-					this.modal.close();
+					if (this.interviewId && this.evaluationFormName) {
+						// submit evaluation form
+						const evaluationData = this.formatSubmitEvaluationData(this.form.value);
+						this.submitEvaluation(this.interviewId, evaluationData);
+					}
 				},
 				() => {},
 			);
 		}
+	}
+
+	formatSubmitEvaluationData(formValue: any): EvaluationSubmitModel {
+		let recommendationValues: RecommendationOption[] = [];
+		if (this.recommendationOptions?.length) {
+			recommendationValues = this.recommendationOptions.map(option => {
+				return {
+					name: option.name,
+					selected: false,
+				};
+			});
+			const selectedOption = recommendationValues.find(
+				option => option.name === formValue.recommendation_options,
+			);
+			if (selectedOption) {
+				selectedOption.selected = true;
+			}
+		}
+		const interviewerInformation: InterviewerInformation = {
+			name: `${formValue.interviewer_information.first_name} ${formValue.interviewer_information.last_name}`,
+			date: yearMonthDay(formValue.interviewer_information.date),
+			role: formValue.interviewer_information.role,
+		};
+
+		return {
+			evaluation_form: {
+				name: this.evaluationFormName || '',
+				comment: formValue.general_comments || '',
+				categories:
+					this.categories.map(category => {
+						return {
+							_id: category._id,
+							name: category.name,
+							weight: category.weight,
+							comment: formValue[category._id][category._id + 'Comments'] || '',
+							criteria: category.criteria
+								.filter(criterion => formValue[category._id][criterion._id])
+								.map(criterion => {
+									return {
+										_id: criterion._id,
+										display_name:
+											criterion.display_name ||
+											formValue[category._id]['display_name_' + criterion._id],
+										weight: criterion.weight,
+										value: formValue[category._id][criterion._id],
+										type: criterion.type,
+									};
+								}),
+							number_of_free_questions: category.number_of_free_questions,
+						};
+					}) || [],
+				evaluation_marking_criteria: this.markingCriteria || [],
+				recommendation_options: recommendationValues,
+				interviewer_information: interviewerInformation,
+			},
+		};
+	}
+
+	submitEvaluation(interviewId: string, evaluationData: any): void {
+		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.evaluation_submitted_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			this.modal.close();
+		});
 	}
 
 	freeQuestionsNamesValid(categories: Category[]): boolean {

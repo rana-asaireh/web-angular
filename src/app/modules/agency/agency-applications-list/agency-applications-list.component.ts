@@ -1,3 +1,4 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
 import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup } from '@angular/forms';
@@ -15,7 +16,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { AgencyService } from '../services/agency.service';
 
@@ -44,6 +45,8 @@ export class AgencyApplicationsListComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private processFilterService: ProcessFiltersService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -70,7 +73,9 @@ export class AgencyApplicationsListComponent implements OnInit {
 			},
 		});
 		this.bulkCVFormGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
-		this.loadApplicationList();
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.loadApplicationList();
+		});
 	}
 
 	loadApplicationList(page = 1, params: { name: string; value: string }[] = []): void {
@@ -94,8 +99,9 @@ export class AgencyApplicationsListComponent implements OnInit {
 				this.setPagination({
 					page,
 					collectionSize: data?.hits?.total?.value,
-					pageSize: data?.hits?.hits?.length,
+					pageSize: this.pagination.pageSize,
 				});
+				scrollTo();
 			});
 	}
 

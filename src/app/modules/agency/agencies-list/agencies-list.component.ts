@@ -14,10 +14,11 @@ import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -53,8 +54,10 @@ export class AgenciesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.filterSections = this.getFiltersSchema();
-		this.filterChanged(null, true);
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterSections = this.getFiltersSchema();
+			this.filterChanged(null, true);
+		});
 		this.initRoles();
 		this.getWebsiteSettings();
 	}
@@ -146,8 +149,8 @@ export class AgenciesListComponent implements OnInit {
 			this.agenciesList = response.responseData;
 			this.filters = response.filters;
 			this.fillFilterSections(isOnLoad);
-
-			this.setPagination(page, data?.hits?.total?.value, data?.hits?.hits?.length);
+			this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
+			scrollTo();
 		});
 	}
 

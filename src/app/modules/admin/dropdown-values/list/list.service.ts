@@ -6,17 +6,25 @@ import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ListService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private processFilterService: ProcessFiltersService,
+	) {}
 
 	getList(apiPathsObject: ApiPaths, options: FilterOptions, type: string, hasTranslations = true): Observable<List> {
+		const path = options.selectedCountry
+			? apiPathsObject.list.replace('{type}', type).replace('{country_id}', options.selectedCountry)
+			: apiPathsObject.list.replace('{type}', type);
 		return this.http
 			.get<List>(
-				`${apiPathsObject.list.replace('{type}', type)}&page=${options?.page || '1'}
+				`${path}&page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
 			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
@@ -25,6 +33,16 @@ export class ListService {
 			${'&limit=' + (options.limit || LIMIT_10)}`,
 			)
 			.pipe(
+				map((data: any) => {
+					if (!hasTranslations) {
+						return data;
+					}
+					const response = this.processFilterService.parseResponse({
+						data,
+						page: options?.page || 1,
+					});
+					return response.responseData;
+				}),
 				map((data: any) => {
 					if (hasTranslations && this.translateDropDown(data.docs).length) {
 						data.docs = this.translateDropDown(data.docs);

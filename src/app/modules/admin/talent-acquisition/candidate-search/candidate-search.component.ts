@@ -8,8 +8,9 @@ import { Observable, Subject } from 'rxjs';
 import { debounceTime, map, switchMap } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CandidateSearchService } from './services/candidate-search.service';
-import { ProcessFiltersService } from './candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-candidate-search',
@@ -53,7 +54,8 @@ export class CandidateSearchComponent implements OnInit {
 				});
 				this.candidates = response.responseData;
 				this.filters = response.filters;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				scrollTo();
 			}),
 		);
 	}

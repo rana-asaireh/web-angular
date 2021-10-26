@@ -5,6 +5,7 @@ import {
 	IN_CHARGE,
 	INPUT_BUILDER_TYPES,
 	VISA_STATUSES_KEYS,
+	DROPDOWN_VALUES,
 } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -68,6 +69,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
 	isAdmin = false;
+	inputPainterData: any = undefined;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -106,6 +108,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareVisaConditions(): void {
 		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
+		if (!this.isVisaDropdown) {
+			this.inputPainterData = this.item.input_definition;
+		}
 		this.needsVisa =
 			this.isAdmin &&
 			this.isVisaDropdown &&
@@ -133,7 +138,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					with_comment: false,
 				};
 			});
-			this.item.input_definition = { ...this.item.input_definition };
+			this.inputPainterData = { ...this.item.input_definition };
+			// show as a dropdown list using dynamic-input-painter
+			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+			// do not show any selected values on the dropdown
+			this.inputPainterData.answer = '';
 			this.ref.detectChanges();
 		});
 	}
@@ -430,6 +439,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const formValues = this.formGroup?.value;
 		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			return formValues[this.item.input_definition.label];
+		}
+		if (
+			this.item.input_definition.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+			(this.item.input_definition.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+				this.item.input_definition.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
+		) {
+			// save selected country + city
+			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
 		}
 		return [formValues[this.item.input_definition.label]];
 	}
