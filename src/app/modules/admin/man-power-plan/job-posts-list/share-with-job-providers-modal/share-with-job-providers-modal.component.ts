@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ExternalShare } from '@shared/models/job-post.model';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { JobPostListService } from '../job-post-list.service';
 
@@ -14,6 +15,8 @@ import { JobPostListService } from '../job-post-list.service';
 })
 export class ShareWithJobProvidersModalComponent implements OnInit {
 	@Input() jobPostId = '';
+	@Input() jobExternalShares: ExternalShare[] | undefined;
+
 	formGroup: FormGroup = new FormGroup({});
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	checkboxes: Checkbox[] = [];
@@ -40,6 +43,15 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	addJobPostingServicesToForm(jobPostingServices: JobPostingServiceGetModel[]): void {
 		jobPostingServices.forEach(jobPostingService => {
+			if (this.jobExternalShares) {
+				// set latest share date if shared before
+				const lastShare = this.jobExternalShares.find(
+					externalShare => externalShare.with === jobPostingService.name,
+				);
+				if (lastShare) {
+					jobPostingService.latest_share_at = lastShare.at;
+				}
+			}
 			const checkbox = new Checkbox({
 				key: jobPostingService._id,
 				label: jobPostingService.name,
