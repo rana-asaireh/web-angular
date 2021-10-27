@@ -17,4 +17,26 @@
 			min-height: 400px;
 		}
 	}
+
+	.ck-editor {
+		ul {
+			margin: 14px;
+		}
+	}
+
+	.separator-container {
+		position: absolute;
+		min-width: 100%;
+		height: 0;
+		display: block;
+		left: 0;
+		right: 0;
+		top: 38px;
+	}
+
+	.separator-item {
+		height: 1px;
+		width: 100%;
+		border: 1px dashed red;
+	}
 }

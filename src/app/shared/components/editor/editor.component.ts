@@ -4,6 +4,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
 import { EditorService } from '@shared/components/editor/editor.service';
+import { A4_SIZE, PX_TO_CM } from '@shared/constants';
 
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
@@ -116,6 +117,9 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	onReady(editor: ClassicEditor): void {
 		this.editor = editor;
+		const elm = document.createElement(`div`);
+		elm.className = 'separator-container';
+		document.querySelector('.ck-editor')?.prepend(elm);
 	}
 
 	// emit change input event with the new content
@@ -125,5 +129,36 @@ export class EditorComponent implements OnInit, OnChanges {
 		setTimeout(() => {
 			this.editorService.formatBulletDirection();
 		});
+
+		this.generatePageBreaks();
+	}
+
+	generatePageBreaks(): void {
+		const ckContent: HTMLElement | null = document.querySelector('.ck-content')
+			? document.querySelector('.ck-content')
+			: null;
+		const separatorContainer = document.querySelector('.separator-container');
+		if (ckContent) {
+			if (separatorContainer) {
+				separatorContainer.innerHTML = '';
+			}
+
+			// calculate how many page breaks
+			let breaks = 0;
+			breaks = Math.floor((ckContent?.offsetHeight * PX_TO_CM) / A4_SIZE.HEIGHT);
+
+			// add breaks at end of a4 page
+			for (let i = 1; i <= breaks; i++) {
+				// (document.querySelector('.editor-container') as HTMLElement ).style.minHeight = `${A4_SIZE.HEIGHT * i}cm`;
+				// (document.querySelector('.ck-editor') as HTMLElement ).style.minHeight = `${A4_SIZE.HEIGHT * i + 20}cm`;
+				// (document.querySelector('.ck-content') as HTMLElement ).style.minHeight = `${A4_SIZE.HEIGHT * i + 20}cm`;
+
+				const sep = document.createElement(`div`);
+				sep.className = 'separator-item';
+				sep.style.marginTop = `${A4_SIZE.HEIGHT}cm`;
+				console.log(i, A4_SIZE.HEIGHT * i);
+				document.querySelector('.separator-container')?.appendChild(sep);
+			}
+		}
 	}
 }

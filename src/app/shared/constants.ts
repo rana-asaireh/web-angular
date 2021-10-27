@@ -493,3 +493,9 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	FREE_QUESTION: 'free_question',
 };
 export const DEBOUNCE_TIME = 1000;
+export const PX_TO_CM = 0.026458;
+export const A4_SIZE = {
+	// in cm
+	WIDTH: 21,
+	HEIGHT: 29.7,
+};

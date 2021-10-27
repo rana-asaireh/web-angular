@@ -516,19 +516,12 @@ export class OfferDetailsFormComponent implements OnInit {
                         .benefits-container {
                           outline: none;
                         }
+                        table {
+                        display: block;
+                        width: 100%;
+                        }
                         tbody {
                             display: block;
-                        }
-                        th {
-                            text-align: left;
-                            font-size: 14px;
-                        }
-                        th, td {
-                            border: 1px solid #f4f7fc;
-                            padding: 12px 5px 4px;
-                            font-weight: normal;
-                            text-align: left;
-                            height: 43px;
                         }
                         .salary-benefit {
                             min-width: 200px;
@@ -563,11 +556,8 @@ export class OfferDetailsFormComponent implements OnInit {
 
                             float: left;
                           }
-                          .offer-container {
-                              padding:5px;
-                              figure {
+                          .offer-container  figure {
                                 margin: auto;
-                              }
                           }
                           .total-benefit,
                           .table-header {
