@@ -31,11 +31,11 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getJobPostingServices();
+		this.getJobPostingProviders();
 	}
 
-	getJobPostingServices(): void {
-		this.jobPostListService.getJobPostingServices().subscribe(data => {
+	getJobPostingProviders(): void {
+		this.jobPostListService.getJobPostingProviders().subscribe(data => {
 			this.jobPostingServices = data;
 			this.addJobPostingServicesToForm(this.jobPostingServices);
 		});
@@ -102,7 +102,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	shareJobPost(payload: ShareJobRequestModel[]): void {
-		this.jobPostListService.shareWithJobPostingService(payload).subscribe(
+		this.jobPostListService.shareWithJobPostingProviders(payload).subscribe(
 			data => {
 				this.isLoading = false;
 				this.activeModal.close(data);

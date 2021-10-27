@@ -394,16 +394,16 @@ export class JobPostListService {
 		});
 	}
 
-	getJobPostingServices(): Observable<JobPostingServiceGetModel[]> {
-		return this.http.get(apiPaths.admin.jobPosting.getJobPostingServices).pipe(
+	getJobPostingProviders(): Observable<JobPostingServiceGetModel[]> {
+		return this.http.get(apiPaths.admin.jobPosting.getJobPostingProviders).pipe(
 			map((data: any) => {
 				return data as JobPostingServiceGetModel[];
 			}),
 		);
 	}
 
-	shareWithJobPostingService(payload: ShareJobRequestModel[]): Observable<ShareJobRequestModel[]> {
-		return this.http.post(apiPaths.admin.jobPosting.shareWithJobPostingService, payload).pipe(
+	shareWithJobPostingProviders(payload: ShareJobRequestModel[]): Observable<ShareJobRequestModel[]> {
+		return this.http.post(apiPaths.admin.jobPosting.shareWithJobPostingProviders, payload).pipe(
 			map((data: any) => {
 				return data as ShareJobRequestModel[];
 			}),
