@@ -1405,8 +1405,12 @@
 		"units": "الوحدات",
 		"share_with_job_posting_services": "مشاركة مع موفري الوظائف",
 		"select_job_posting_service_error_msg": "يرجى تحديد موفري الوظائف",
-		"job_shared_successfully": "تمت مشاركة الوظيفة بنجاح",
-		"last_shared_on": "آخر مشاركة في"
+		"latest_share_on": "أحدث مشاركة في",
+		"share_with_job_posting_services_response": "إجابة المشاركة مع موفري الوظائف",
+		"service_name": "اسم الخدمة",
+        "response": "الإجابة",
+        "error": "الخطأ",
+        "field": "الحقل"
 	},
 	"talent_acquisition": {
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",

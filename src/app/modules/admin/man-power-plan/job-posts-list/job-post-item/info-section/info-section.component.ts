@@ -17,6 +17,8 @@ import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agen
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
+import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
+import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -171,6 +173,17 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	shareWithJobProvider(): void {
 		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { centered: true });
 		modalReference.componentInstance.jobPostId = this.jobPost._id;
+		modalReference.result.then(
+			responses => {
+				this.openShareWithJobProviderResponseModal(responses);
+			},
+			() => {},
+		);
+	}
+
+	openShareWithJobProviderResponseModal(responses: ShareJobRequestModel[]): void {
+		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, { centered: true });
+		modalReference.componentInstance.responses = responses;
 		modalReference.result.then(
 			() => {},
 			() => {},

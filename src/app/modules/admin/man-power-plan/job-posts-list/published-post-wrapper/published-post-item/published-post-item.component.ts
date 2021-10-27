@@ -19,6 +19,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
+import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
+import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -120,6 +122,17 @@ export class PublishedPostItemComponent implements OnInit {
 	shareWithJobProvider(): void {
 		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { centered: true });
 		modalReference.componentInstance.jobPostId = this.jobPost._id;
+		modalReference.result.then(
+			responses => {
+				this.openShareWithJobProviderResponseModal(responses);
+			},
+			() => {},
+		);
+	}
+
+	openShareWithJobProviderResponseModal(responses: ShareJobRequestModel[]): void {
+		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, { centered: true });
+		modalReference.componentInstance.responses = responses;
 		modalReference.result.then(
 			() => {},
 			() => {},

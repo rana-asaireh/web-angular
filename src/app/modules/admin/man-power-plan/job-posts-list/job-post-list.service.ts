@@ -11,7 +11,7 @@ import { map } from 'rxjs/operators';
 import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/copy-job-post-modal.component';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { upperCase } from '@shared/utilities/string';
-import { JobPostingService, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
+import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -394,18 +394,18 @@ export class JobPostListService {
 		});
 	}
 
-	getJobPostingServices(): Observable<JobPostingService[]> {
+	getJobPostingServices(): Observable<JobPostingServiceGetModel[]> {
 		return this.http.get(apiPaths.admin.jobPosting.getJobPostingServices).pipe(
 			map((data: any) => {
-				return data;
+				return data as JobPostingServiceGetModel[];
 			}),
 		);
 	}
 
-	shareWithJobPostingService(payload: ShareJobRequestModel[]): Observable<any> {
+	shareWithJobPostingService(payload: ShareJobRequestModel[]): Observable<ShareJobRequestModel[]> {
 		return this.http.post(apiPaths.admin.jobPosting.shareWithJobPostingService, payload).pipe(
 			map((data: any) => {
-				return data;
+				return data as ShareJobRequestModel[];
 			}),
 		);
 	}

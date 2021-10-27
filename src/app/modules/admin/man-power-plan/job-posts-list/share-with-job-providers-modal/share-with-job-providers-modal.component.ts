@@ -4,9 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { JobPostingService, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
-import { ToastService } from '@shared/services/toast/toast.service';
+import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { JobPostListService } from '../job-post-list.service';
 
 @Component({
@@ -17,7 +15,7 @@ import { JobPostListService } from '../job-post-list.service';
 export class ShareWithJobProvidersModalComponent implements OnInit {
 	@Input() jobPostId = '';
 	formGroup: FormGroup = new FormGroup({});
-	jobPostingServices: JobPostingService[] = [];
+	jobPostingServices: JobPostingServiceGetModel[] = [];
 	checkboxes: Checkbox[] = [];
 	showErrorMsg = false;
 	isLoading = false;
@@ -26,8 +24,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
 		private inputGeneratorService: InputsGeneratorService,
-		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,7 +38,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		});
 	}
 
-	addJobPostingServicesToForm(jobPostingServices: JobPostingService[]): void {
+	addJobPostingServicesToForm(jobPostingServices: JobPostingServiceGetModel[]): void {
 		jobPostingServices.forEach(jobPostingService => {
 			const checkbox = new Checkbox({
 				key: jobPostingService._id,
@@ -94,13 +91,9 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	shareJobPost(payload: ShareJobRequestModel[]): void {
 		this.jobPostListService.shareWithJobPostingService(payload).subscribe(
-			() => {
-				this.toastService.show(this.translateService.instant('man_power_plan.job_shared_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
+			data => {
 				this.isLoading = false;
-				this.activeModal.close();
+				this.activeModal.close(data);
 			},
 			() => {
 				this.isLoading = false;

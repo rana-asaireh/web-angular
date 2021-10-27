@@ -1487,8 +1487,12 @@
         "select_the_stages_you_want_to_use": "Select the stages you want to use:",
         "share_with_job_posting_services": "Share With Job Posting Services",
         "select_job_posting_service_error_msg": "Please select the job posting services",
-        "job_shared_successfully": "Job Shared Successfully",
-        "last_shared_on": "Last shared on"
+        "latest_share_on": "Latest Shared on",
+        "share_with_job_posting_services_response": "Share With Job Posting Services Response",
+        "service_name": "Service Name",
+        "response": "Response",
+        "error": "Error",
+        "field": "Field"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
