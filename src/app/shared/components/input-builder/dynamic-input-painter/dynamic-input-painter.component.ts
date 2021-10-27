@@ -222,6 +222,11 @@ export class DynamicInputPainterComponent implements OnInit {
 		if (item && inputData.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
 			if (item.with_comment) {
 				this.addCommentControl();
+			} else {
+				// remove comment
+				console.log(this.formGroup.get(this.inputData?.label + '_comment'));
+				this.formGroup.removeControl(this.inputData?.label + '_comment');
+				console.log(this.formGroup.get(this.inputData?.label + '_comment'));
 			}
 			this.isCommentBoxShown = item.with_comment;
 		} else if (item && inputData.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
@@ -240,6 +245,10 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.addCommentControl();
 				this.isCommentBoxShown = true;
 			} else {
+				// remove comment
+				console.log(this.formGroup.get(this.inputData?.label + '_comment'));
+				this.formGroup.removeControl(this.inputData?.label + '_comment');
+				console.log(this.formGroup.get(this.inputData?.label + '_comment'));
 				this.isCommentBoxShown = false;
 			}
 		}
