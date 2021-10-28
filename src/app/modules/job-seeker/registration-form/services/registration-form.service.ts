@@ -14,7 +14,6 @@ export class RegistrationFormService {
 	}
 
 	getActiveRegistrationForm(registrationFormId: string): Observable<any> {
-		// this should be in body when the backend ready
 		return this.http.put(apiPaths.jobSeeker.getActiveRegistrationForm, {
 			registration_form: registrationFormId,
 		});
