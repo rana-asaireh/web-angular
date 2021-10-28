@@ -957,7 +957,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	disableFieldsPopulatedByJobTemplate(template: JobTemplate): void {
-		// this.form.enable();
+		this.form.enable();
 		this.form.get('title')?.disable();
 		this.form.get('jobDescription')?.disable();
 		this.form.get('jobRequirements')?.disable();
