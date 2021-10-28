@@ -1,0 +1,92 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+
+@Component({
+	selector: 'hyr-employee-additional-information-section',
+	templateUrl: './employee-additional-information-section.component.html',
+	styleUrls: ['./employee-additional-information-section.component.scss'],
+})
+export class EmployeeAdditionalInformationSectionComponent implements OnInit {
+	@Input() form: FormGroup = new FormGroup({});
+
+	currentStatus: DynamicInput = {
+		placeholder: '',
+		label: 'internal_database.current_status',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: {
+			exists: false,
+		},
+		options: [
+			{
+				_id: 'active',
+				option: 'internal_database.active',
+				with_comment: false,
+			},
+			{
+				_id: 'inactive',
+				option: 'internal_database.inactive',
+				with_comment: false,
+			},
+			{
+				_id: 'standby',
+				option: 'internal_database.standby',
+				with_comment: false,
+			},
+		],
+	};
+	demobDate = new Datepicker({
+		key: 'demob_date',
+		label: 'internal_database.demob_date',
+		value: '',
+	});
+	newProjectName = new TextBox({
+		key: 'new_project_name',
+		label: 'internal_database.new_project_name',
+	});
+	plannedJoiningDate = new Datepicker({
+		key: 'planned_joining_date',
+		label: 'internal_database.planned_joining_date',
+		value: '',
+	});
+	lastGrade: DynamicInput = {
+		placeholder: '',
+		label: 'internal_database.last_grade',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: {
+			exists: false,
+		},
+		options: [],
+	};
+	remark: DynamicInput = {
+		placeholder: '',
+		label: 'internal_database.remark',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		validations: {
+			exists: false,
+		},
+		options: [],
+	};
+
+	constructor(private inputGeneratorService: InputsGeneratorService) {}
+
+	ngOnInit(): void {
+		this.addControlsToForm();
+	}
+
+	addControlsToForm(): void {
+		this.form.addControl(this.demobDate.key, this.inputGeneratorService.generateFormControl(this.demobDate));
+		this.form.addControl(
+			this.newProjectName.key,
+			this.inputGeneratorService.generateFormControl(this.newProjectName),
+		);
+		this.form.addControl(
+			this.plannedJoiningDate.key,
+			this.inputGeneratorService.generateFormControl(this.plannedJoiningDate),
+		);
+	}
+}

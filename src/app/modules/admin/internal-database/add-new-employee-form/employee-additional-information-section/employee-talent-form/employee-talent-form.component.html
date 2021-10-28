@@ -1,0 +1,41 @@
+<div class="row border-bottom pb-4 mb-4">
+	<div class="col-md-3">
+		<hyr-dynamic-input-painter [formGroup]="form" [inputData]="keyTalent"></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-3">
+		<hyr-dynamic-input-painter [formGroup]="form" [inputData]="performanceResult"></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-3">
+		<hyr-form-input [form]="form" [input]="year"></hyr-form-input>
+	</div>
+	<div class="col-md-3 d-flex flex-column justify-content-end p-0">
+		<hyr-button
+			type="button"
+			classes="btn-outline-primary"
+			label="internal_database.add_more"
+			(clicked)="addTalent()"
+		></hyr-button>
+	</div>
+</div>
+<div class="row px-3 mb-4">
+	<table class="col-md-9 table">
+		<tr class="bg-body">
+			<th scope="col" class="text-headings">
+				{{ 'internal_database.key_talent' | translate }}
+			</th>
+			<th scope="col" class="text-headings text-center">
+				{{ 'internal_database.performance_result' | translate }}
+			</th>
+			<th scope="col" class="text-headings text-right">
+				{{ 'internal_database.year' | translate }}
+			</th>
+		</tr>
+		<tbody>
+			<tr *ngFor="let item of [1, 2, 3, 4]">
+				<td>A</td>
+				<td class="text-center">Best</td>
+				<td class="text-right">2021</td>
+			</tr>
+		</tbody>
+	</table>
+</div>

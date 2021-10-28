@@ -1,0 +1,9 @@
+@import 'src/app/styles/variables.scss';
+
+tr:nth-child(even) {
+	background-color: $body-bg;
+}
+
+td {
+	width: 33%;
+}

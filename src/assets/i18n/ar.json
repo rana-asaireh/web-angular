@@ -2130,6 +2130,22 @@
 		"project_field": "مجال المشروع",
 		"project_sub_field": "المشروع الفرعي",
 		"sub_function": "وظيفة فرعية",
-		"roles_and_responsibilities": "الأدوار والمسؤوليات"
+		"roles_and_responsibilities": "الأدوار والمسؤوليات",
+		"add_new_employee": "إضافة موظف جديد",
+		"additional_information": "معلومة اضافية",
+		"inactive": "غير نشط",
+        "standby": "الاستعداد",
+		"demob_date": "تاريخ التسريح",
+		"new_project_name": "اسم المشروع الجديد",
+		"planned_joining_date": "تاريخ الالتحاق المخطط له",
+		"last_grade": "آخر درجة",
+		"remark": "ملاحظة",
+		"key_talent": "موهبة رئيسية",
+		"performance_result": "نتيجة الأداء",
+        "best": "الأفضل",
+        "excellent": "ممتاز",
+        "poor": "سيء",
+		"year": "السنة",
+		"add_more": "أضف المزيد"
 	}
 }

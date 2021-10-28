@@ -11,6 +11,9 @@ import { EmployeeGeneralInformationComponent } from './internal-database-list/em
 import { EmployeeVideoComponent } from './internal-database-list/employee-profile/employee-profile-components/employee-video/employee-video.component';
 import { EmployeePersonalInformationComponent } from './internal-database-list/employee-profile/employee-profile-components/employee-personal-information/employee-personal-information.component';
 import { EmployeeWorkExperienceComponent } from './internal-database-list/employee-profile/employee-profile-components/employee-work-experience/employee-work-experience.component';
+import { AddNewEmployeeFormComponent } from './add-new-employee-form/add-new-employee-form.component';
+import { EmployeeAdditionalInformationSectionComponent } from './add-new-employee-form/employee-additional-information-section/employee-additional-information-section.component';
+import { EmployeeTalentFormComponent } from './add-new-employee-form/employee-additional-information-section/employee-talent-form/employee-talent-form.component';
 
 @NgModule({
 	declarations: [
@@ -21,6 +24,9 @@ import { EmployeeWorkExperienceComponent } from './internal-database-list/employ
 		EmployeeVideoComponent,
 		EmployeePersonalInformationComponent,
 		EmployeeWorkExperienceComponent,
+		AddNewEmployeeFormComponent,
+		EmployeeAdditionalInformationSectionComponent,
+		EmployeeTalentFormComponent,
 	],
 	imports: [CommonModule, InternalDatabaseRoutingModule, SharedModule, ReactiveFormsModule],
 })

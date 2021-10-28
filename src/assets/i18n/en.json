@@ -2245,6 +2245,22 @@
 		"project_field": "Project Field",
 		"project_sub_field": "Project Sub-Field",
 		"sub_function": "Sub-Function",
-		"roles_and_responsibilities": "Roles & Responsibilities"
+		"roles_and_responsibilities": "Roles & Responsibilities",
+        "add_new_employee": "Add New Employee",
+        "additional_information": "Additional Information",
+        "inactive": "Inactive",
+        "standby": "Standby",
+        "demob_date": "Demob Date",
+        "new_project_name": "New Project Name",
+        "planned_joining_date": "Planned Joining Date",
+        "last_grade": "Last Grade",
+        "remark": "Remark",
+        "key_talent": "Key Talent",
+        "performance_result": "Performance Result",
+        "best": "Best",
+        "excellent": "Excellent",
+        "poor": "Poor",
+        "year": "Year",
+        "add_more": "Add More"
 	}
 }
