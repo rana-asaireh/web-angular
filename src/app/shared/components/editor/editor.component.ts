@@ -149,14 +149,9 @@ export class EditorComponent implements OnInit, OnChanges {
 
 			// add breaks at end of a4 page
 			for (let i = 1; i <= breaks; i++) {
-				// (document.querySelector('.editor-container') as HTMLElement ).style.minHeight = `${A4_SIZE.HEIGHT * i}cm`;
-				// (document.querySelector('.ck-editor') as HTMLElement ).style.minHeight = `${A4_SIZE.HEIGHT * i + 20}cm`;
-				// (document.querySelector('.ck-content') as HTMLElement ).style.minHeight = `${A4_SIZE.HEIGHT * i + 20}cm`;
-
 				const sep = document.createElement(`div`);
 				sep.className = 'separator-item';
 				sep.style.marginTop = `${A4_SIZE.HEIGHT}cm`;
-				console.log(i, A4_SIZE.HEIGHT * i);
 				document.querySelector('.separator-container')?.appendChild(sep);
 			}
 		}

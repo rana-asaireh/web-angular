@@ -510,9 +510,7 @@ export class OfferDetailsFormComponent implements OnInit {
                         body {
                             font-family: 'Ubuntu', ${arabicFont}, sans-serif;
                         }
-                        p,li {
-                        text-align: left;
-                        }
+
                         .benefits-container {
                           outline: none;
                         }
@@ -563,6 +561,38 @@ export class OfferDetailsFormComponent implements OnInit {
                           .table-header {
                                 font-weight: bold;
                           }
+                          ul {
+                          margin-left:14px;
+                          margin-right: 14px;
+                          }
+                          li {
+                            line-height: 24px!important;
+                            font-size: 15px;
+                            font-weight:400;
+                          }
+                          p,li {
+                        text-align: left;
+                        }
+                          p {
+
+
+                display: block!important;
+                margin-block-start: 4px;
+                margin-block-end: 4px;
+                margin-inline-start: 0px;
+                margin-inline-end: 0px;
+                line-height: 24px!important;
+                vertical-align: baseline;
+                margin: 0px;
+                margin-bottom: 4px!important;
+                padding: 0px;
+                border-width: 0px;
+                border-style: initial;
+                border-color: initial;
+                border-image: initial;
+                font-size: 15px;
+            }
+
                         </style>
                     </head>
                     <body>
