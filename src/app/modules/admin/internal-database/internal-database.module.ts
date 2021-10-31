@@ -14,6 +14,7 @@ import { EmployeeWorkExperienceComponent } from './internal-database-list/employ
 import { AddNewEmployeeFormComponent } from './add-new-employee-form/add-new-employee-form.component';
 import { EmployeeAdditionalInformationSectionComponent } from './add-new-employee-form/employee-additional-information-section/employee-additional-information-section.component';
 import { EmployeeTalentFormComponent } from './add-new-employee-form/employee-additional-information-section/employee-talent-form/employee-talent-form.component';
+import { EmployeeCompensationAndBenefitFormComponent } from './add-new-employee-form/employee-compensation-and-benefit-form/employee-compensation-and-benefit-form.component';
 
 @NgModule({
 	declarations: [
@@ -27,6 +28,7 @@ import { EmployeeTalentFormComponent } from './add-new-employee-form/employee-ad
 		AddNewEmployeeFormComponent,
 		EmployeeAdditionalInformationSectionComponent,
 		EmployeeTalentFormComponent,
+		EmployeeCompensationAndBenefitFormComponent,
 	],
 	imports: [CommonModule, InternalDatabaseRoutingModule, SharedModule, ReactiveFormsModule],
 })

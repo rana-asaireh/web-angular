@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -19,6 +19,7 @@ export class DynamicInputPainterComponent implements OnInit {
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
 	@Input() disabled = false;
+	@Output() dropdownValueChanged = new EventEmitter<any>();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
@@ -12,7 +13,9 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
-	talents: { talent: string; performanceResult: string; year: string }[] = [];
+	talentForm!: FormGroup;
+	talents: { talent: any; performanceResult: string; year: string }[] = [];
+	lastSelectedTalentName = '';
 
 	keyTalent: DynamicInput = {
 		placeholder: '',
@@ -62,14 +65,25 @@ export class EmployeeTalentFormComponent implements OnInit {
 	constructor(private inputGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.addControlsToForm();
+		this.initializeForm();
 	}
 
-	addControlsToForm(): void {
-		this.form.addControl(this.year.key, this.inputGeneratorService.generateFormControl(this.year));
+	initializeForm(): void {
+		this.talentForm = this.inputGeneratorService.generateFormGroup([this.year]);
+		this.form.addControl('talentForm', this.talentForm);
+	}
+
+	keyTalentChanged(event: { id: string; input: Dropdown }): void {
+		this.lastSelectedTalentName = event.input.options?.find(option => option.key === event.id)?.value || '';
 	}
 
 	addTalent(): void {
-		// this.talents.push();
+		console.log(this.talentForm.value);
+		this.talents.push({
+			talent: { _id: this.talentForm.value['internal_database.key_talent'], name: this.lastSelectedTalentName },
+			performanceResult: this.talentForm.value['internal_database.performance_result'],
+			year: this.talentForm.value.year,
+		});
+		this.talentForm.reset();
 	}
 }

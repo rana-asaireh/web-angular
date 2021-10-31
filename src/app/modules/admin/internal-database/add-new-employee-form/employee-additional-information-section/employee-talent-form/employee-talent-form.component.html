@@ -1,12 +1,16 @@
-<div class="row border-bottom pb-4 mb-4">
+<div class="row border-bottom pb-4 mb-4" *ngIf="talentForm">
 	<div class="col-md-3">
-		<hyr-dynamic-input-painter [formGroup]="form" [inputData]="keyTalent"></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			[formGroup]="talentForm"
+			[inputData]="keyTalent"
+			(dropdownValueChanged)="keyTalentChanged($event)"
+		></hyr-dynamic-input-painter>
 	</div>
 	<div class="col-md-3">
-		<hyr-dynamic-input-painter [formGroup]="form" [inputData]="performanceResult"></hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter [formGroup]="talentForm" [inputData]="performanceResult"></hyr-dynamic-input-painter>
 	</div>
 	<div class="col-md-3">
-		<hyr-form-input [form]="form" [input]="year"></hyr-form-input>
+		<hyr-form-input [form]="talentForm" [input]="year"></hyr-form-input>
 	</div>
 	<div class="col-md-3 d-flex flex-column justify-content-end p-0">
 		<hyr-button
@@ -17,7 +21,7 @@
 		></hyr-button>
 	</div>
 </div>
-<div class="row px-3 mb-4">
+<div class="row px-3 mb-4" *ngIf="talents.length">
 	<table class="col-md-9 table">
 		<tr class="bg-body">
 			<th scope="col" class="text-headings">
@@ -31,10 +35,10 @@
 			</th>
 		</tr>
 		<tbody>
-			<tr *ngFor="let item of [1, 2, 3, 4]">
-				<td>A</td>
-				<td class="text-center">Best</td>
-				<td class="text-right">2021</td>
+			<tr *ngFor="let selectedTalent of talents">
+				<td>{{ selectedTalent.talent.name }}</td>
+				<td class="text-center text-capitalize">{{ selectedTalent.performanceResult }}</td>
+				<td class="text-right">{{ selectedTalent.year }}</td>
 			</tr>
 		</tbody>
 	</table>

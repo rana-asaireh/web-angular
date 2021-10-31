@@ -486,7 +486,7 @@ export const VISA_STATUSES_KEYS = {
 	CITIZEN: 'citizen',
 };
 
-export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills'];
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS];
 export const EVALUATION_FORM_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',

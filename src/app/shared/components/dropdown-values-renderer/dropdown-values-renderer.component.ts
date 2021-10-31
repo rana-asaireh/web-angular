@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_WITHOUT_TRANSLATIONS } from '@shared/constants';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
@@ -43,6 +43,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
+	hasTranslations = true;
 
 	constructor(
 		private listService: ListService,
@@ -76,6 +77,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	initControl(): void {
 		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
+			this.hasTranslations = !DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.includes(this.dropdownKey as DROPDOWN_VALUES);
 			this.fieldSchema = new Dropdown({
 				...this.inputSchema,
 				options: [],
@@ -107,7 +109,12 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 					this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && { selectedCountry: this.selectedCountry }),
 			};
 			this.listService
-				.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
+				.getList(
+					apiPaths.admin.dropdownValues[this.dropdownKey],
+					options,
+					this.dropdownType,
+					this.hasTranslations,
+				)
 				.subscribe(data => {
 					this.setupDropDownOptions(data.docs);
 				});
