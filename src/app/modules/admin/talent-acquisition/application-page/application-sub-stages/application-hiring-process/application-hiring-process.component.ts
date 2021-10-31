@@ -97,7 +97,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					!this.activeInterview
 				) {
 					// load the active interview and its evaluation results
-					this.loadActiveInterviewAndEvaluationResults(this.application._id);
+					this.loadActiveInterviewAndEvaluationResults(this.application._id, this.application.current_stage.stage._id);
 				}
 			}
 		}
@@ -107,9 +107,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return this.talentAcquisitionService.getInterviews([{ key: 'page', value: page.toString() }], application._id);
 	}
 
-	loadActiveInterviewAndEvaluationResults(applicationId: string): void {
+	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
 		this.talentAcquisitionService
-			.getInterviews([{ key: 'active_interview', value: 'active' }], applicationId)
+			.getInterviews([{ key: 'active_interview', value: 'active' }], applicationId, '', stageId)
 			.subscribe(activeInterview => {
 				if (activeInterview.docs.length) {
 					this.activeInterview = activeInterview.docs[0];
@@ -240,7 +240,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					);
 					this.refreshApplicant.emit();
 					this.interviewActionFromEditMode = false;
-					this.loadActiveInterviewAndEvaluationResults(this.application._id);
+					this.loadActiveInterviewAndEvaluationResults(this.application._id, this.application.current_stage.stage._id);
 				});
 		}
 	}
