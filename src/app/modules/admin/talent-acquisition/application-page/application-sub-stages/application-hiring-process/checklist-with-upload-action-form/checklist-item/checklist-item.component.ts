@@ -424,6 +424,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				answer: this.getInputDefinitionAnswers(),
 			},
 		};
+		// multiple or single choice and comment exists send comment
 		if (
 			(this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
 				this.item.input_definition.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) &&
