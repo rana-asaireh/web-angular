@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -29,7 +30,11 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		validation: { required: true },
 	});
 
-	constructor(private inputGeneratorService: InputsGeneratorService, private translateService: TranslateService) {}
+	constructor(
+		private inputGeneratorService: InputsGeneratorService,
+		private translateService: TranslateService,
+		private router: Router,
+	) {}
 
 	ngOnInit(): void {}
 
@@ -37,7 +42,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		if (changes.stageClone?.currentValue) {
 			this.initializeStageListAndStagesDropdown();
 		}
-		if (changes.numberOfApplications && this.numberOfApplications) {
+		if (changes.numberOfApplications && this.numberOfApplications && !this.router.url.includes('copy_type')) {
 			this.form.get(this.stagesDropdown.key)?.disable();
 		}
 	}
@@ -82,10 +87,10 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			};
 		});
 		let selectedStagesIds: string[] = [];
-		if (this.stageClone.length) {
+		if (this.stageClone.length && !this.router.url.includes('copy_type')) {
 			selectedStagesIds = this.stageClone.map(stage => stage._id);
 		} else {
-			selectedStagesIds = this.stageList.filter(stage => stage.fixed).map(stage => stage._id);
+			selectedStagesIds = this.stageList.map(stage => stage._id);
 		}
 		this.initializeForm(selectedStagesIds);
 	}
