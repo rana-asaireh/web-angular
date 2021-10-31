@@ -1,0 +1,17 @@
+<div class="border-bottom pb-4 mb-4">
+	<div class="row mb-3">
+		<div class="col-md-3">
+			<hyr-form-input
+				[form]="form"
+				[input]="incentive"
+				(textBoxUpdated)="calculateTotalEarnings()"
+				(textBoxChange)="calculateTotalEarnings()"
+			></hyr-form-input>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-3">
+			<hyr-form-input [form]="form" [input]="totalEarnings"></hyr-form-input>
+		</div>
+	</div>
+</div>
