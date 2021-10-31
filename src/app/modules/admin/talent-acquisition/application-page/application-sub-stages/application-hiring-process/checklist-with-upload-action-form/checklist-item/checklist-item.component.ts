@@ -69,7 +69,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
 	isAdmin = false;
-	inputPainterData: any = undefined;
+	checklistItemInputDefinition: any = undefined;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -109,7 +109,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	prepareVisaConditions(): void {
 		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
 		if (!this.isVisaDropdown) {
-			this.inputPainterData = this.item.input_definition;
+			this.checklistItemInputDefinition = this.item.input_definition;
 		}
 		this.needsVisa =
 			this.isAdmin &&
@@ -138,7 +138,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					with_comment: false,
 				};
 			});
-			this.inputPainterData = {
+			this.checklistItemInputDefinition = {
 				...this.item.input_definition,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: '',
