@@ -6,7 +6,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { LANGUAGE } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { upperCase } from '@shared/utilities/string';
+import { camelCase, upperCase } from '@shared/utilities/string';
 import { META_TAGS_NAMES } from '@shared/constants';
 import { MetaService } from '../meta.service';
 import { Title } from '@angular/platform-browser';
@@ -101,6 +101,6 @@ export class WebsiteSettingsService {
 	}
 
 	isHiddenField(field: string): boolean {
-		return this.hiddenFields.includes(field);
+		return this.hiddenFields.includes(camelCase(field));
 	}
 }

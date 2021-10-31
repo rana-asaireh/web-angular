@@ -17,6 +17,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',
@@ -215,6 +216,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		private listService: ListService,
 		public modalService: NgbModal,
 		private ref: ChangeDetectorRef,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {

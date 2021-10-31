@@ -499,6 +499,8 @@ export const HIDDEN_FIELDS = {
 	GENDER: 'gender',
 	MARITAL_STATUS: 'maritalStatus',
 	BIRTHDAY: 'birthday',
+	DATE_OF_BIRTH: 'dateOfBirth',
+	CRITERIA_GENDER: 'criteriaGender',
 };
 
 export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills', 'hiring-sources', 'hiring-types'];
