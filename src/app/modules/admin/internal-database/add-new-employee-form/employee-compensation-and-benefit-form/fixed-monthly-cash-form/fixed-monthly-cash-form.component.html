@@ -4,24 +4,24 @@
 			<hyr-form-input
 				[form]="form"
 				[input]="siteAllowance"
-				(textBoxUpdated)="calculateFixedMonthlyCash()"
-				(textBoxChange)="calculateFixedMonthlyCash()"
+				(textBoxUpdated)="valuesChanged.emit()"
+				(textBoxChange)="valuesChanged.emit()"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-3">
 			<hyr-form-input
 				[form]="form"
 				[input]="positionAllowance"
-				(textBoxUpdated)="calculateFixedMonthlyCash()"
-				(textBoxChange)="calculateFixedMonthlyCash()"
+				(textBoxUpdated)="valuesChanged.emit()"
+				(textBoxChange)="valuesChanged.emit()"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-3">
 			<hyr-form-input
 				[form]="form"
 				[input]="certificationAllowance"
-				(textBoxUpdated)="calculateFixedMonthlyCash()"
-				(textBoxChange)="calculateFixedMonthlyCash()"
+				(textBoxUpdated)="valuesChanged.emit()"
+				(textBoxChange)="valuesChanged.emit()"
 			></hyr-form-input>
 		</div>
 	</div>

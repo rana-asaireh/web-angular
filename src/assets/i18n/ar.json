@@ -2147,6 +2147,26 @@
         "poor": "سيء",
 		"year": "السنة",
 		"add_more": "أضف المزيد",
-		"compensation_and_benefit": "التعويضات والفوائد"
+		"compensation_and_benefit": "التعويضات والفوائد",
+        "basic_salary": "الراتب الأساسي",
+        "fixed_ot": "ثابت بعد التمديد",
+        "monthly_fixed_allowance": "البدل الشهري الثابت",
+        "base_pay": "الدفع الأساسي",
+        "base_pay_description": "(الراتب الأساسي + الوقت الإضافي الثابت + البدل الشهري الثابت)",
+        "site_allowance": "مخصصات الموقع",
+        "position_allowance": "بدل المنصب",
+        "certification_allowance": "بدل الشهادة",
+        "fixed_monthly_cash": "النقد الشهري الثابت",
+        "fixed_monthly_cash_description": "(الراتب الأساسي + بدل الموقع + بدل الوظيفة + بدل الشهادة)",
+        "incentive": "حافز",
+        "total_earnings": "إجمالي الأرباح",
+        "total_earnings_description": "(الراتب الأساسي + بدل الموقع + بدل الوظيفة + بدل الشهادة + الحافز)",
+        "hardship_allowance": "بدل المشقة",
+        "accommodation_live_out_allowance": "بدل السكن / العيش في الخارج",
+        "signing_bonus": "مكافأة التوقيع",
+        "others": "آخرون",
+        "total_remuneration": "إجمالي الأجر",
+        "total_remuneration_description": "(السعر الأساسي + بدل الموقع + بدل الوظيفة + بدل الشهادة + الحافز + بدل المشقة + الإقامة / بدل العيش + مكافأة التوقيع)",
+        "vacation_rotation": "عطلة (تناوب)"
 	}
 }

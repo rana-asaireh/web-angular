@@ -4,8 +4,8 @@
 			<hyr-form-input
 				[form]="form"
 				[input]="incentive"
-				(textBoxUpdated)="calculateTotalEarnings()"
-				(textBoxChange)="calculateTotalEarnings()"
+				(textBoxUpdated)="valuesChanged.emit()"
+				(textBoxChange)="valuesChanged.emit()"
 			></hyr-form-input>
 		</div>
 	</div>

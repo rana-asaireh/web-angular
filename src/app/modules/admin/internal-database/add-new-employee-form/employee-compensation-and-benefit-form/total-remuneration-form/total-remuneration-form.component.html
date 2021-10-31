@@ -5,24 +5,24 @@
 				<hyr-form-input
 					[form]="form"
 					[input]="hardshipAllowance"
-					(textBoxUpdated)="calculateTotalRemuneration()"
-					(textBoxChange)="calculateTotalRemuneration()"
+					(textBoxUpdated)="valuesChanged.emit()"
+					(textBoxChange)="valuesChanged.emit()"
 				></hyr-form-input>
 			</div>
 			<div class="col-md-3">
 				<hyr-form-input
 					[form]="form"
 					[input]="accommodationLiveOutAllowance"
-					(textBoxUpdated)="calculateTotalRemuneration()"
-					(textBoxChange)="calculateTotalRemuneration()"
+					(textBoxUpdated)="valuesChanged.emit()"
+					(textBoxChange)="valuesChanged.emit()"
 				></hyr-form-input>
 			</div>
 			<div class="col-md-3">
 				<hyr-form-input
 					[form]="form"
 					[input]="signingBonus"
-					(textBoxUpdated)="calculateTotalRemuneration()"
-					(textBoxChange)="calculateTotalRemuneration()"
+					(textBoxUpdated)="valuesChanged.emit()"
+					(textBoxChange)="valuesChanged.emit()"
 				></hyr-form-input>
 			</div>
 			<div class="col-md-3">

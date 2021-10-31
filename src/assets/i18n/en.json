@@ -2262,6 +2262,26 @@
         "poor": "Poor",
         "year": "Year",
         "add_more": "Add More",
-        "compensation_and_benefit": "Compensation & Benefit"
+        "compensation_and_benefit": "Compensation & Benefit",
+        "basic_salary": "Basic Salary",
+        "fixed_ot": "Fixed OT",
+        "monthly_fixed_allowance": "Monthly Fixed Allowance",
+        "base_pay": "Base Pay",
+        "base_pay_description": "(Basic pay + Fixed OT + Monthly Fixed Allowance)",
+        "site_allowance": "Site Allowance",
+        "position_allowance": "Position Allowance",
+        "certification_allowance": "Certification Allowance",
+        "fixed_monthly_cash": "Fixed Monthly Cash",
+        "fixed_monthly_cash_description": "(Base Pay + Site Allowance + Position Allowance + Certification Allowance)",
+        "incentive": "Incentive",
+        "total_earnings": "Total Earnings",
+        "total_earnings_description": "(Base Pay + Site Allowance + Position Allowance + Certification Allowance + Incentive)",
+        "hardship_allowance": "Hardship Allowance",
+        "accommodation_live_out_allowance": "Accommodation / Live Out Allowance",
+        "signing_bonus": "Signing Bonus",
+        "others": "Others",
+        "total_remuneration": "Total Remuneration",
+        "total_remuneration_description": "(Base Pay + Site Allowance + Position Allowance + Certification Allowance + Incentive + Hardship Allowance + Accommodation / Live Out Allowance + Signing Bonus)",
+        "vacation_rotation": "Vacation (Rotation)"
 	}
 }

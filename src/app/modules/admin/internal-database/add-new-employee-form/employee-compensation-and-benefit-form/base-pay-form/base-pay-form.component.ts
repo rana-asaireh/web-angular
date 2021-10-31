@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,6 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class BasePayFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() valuesChanged = new EventEmitter<any>();
 
 	basicSalary = new TextBox({
 		key: 'basic_salary',
@@ -53,13 +54,5 @@ export class BasePayFormComponent implements OnInit {
 			this.inputGeneratorService.generateFormControl(this.monthlyFixedAllowance),
 		);
 		this.form.addControl(this.basePay.key, this.inputGeneratorService.generateFormControl(this.basePay));
-	}
-
-	calculateBasePay(): void {
-		const basePay =
-			Number(this.form.value[this.basicSalary.key]) +
-			Number(this.form.value[this.fixedOT.key]) +
-			Number(this.form.value[this.monthlyFixedAllowance.key]);
-		this.form.get(this.basePay.key)?.setValue(basePay);
 	}
 }

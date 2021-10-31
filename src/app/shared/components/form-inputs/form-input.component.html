@@ -8,6 +8,9 @@
 			class="text-danger fs-13"
 			>*</span
 		>
+		<div class="text-body opacity-3" *ngIf="input?.config?.description">
+			{{ input?.config?.description | translate }}
+		</div>
 	</label>
 
 	<div [ngSwitch]="input.controlType">

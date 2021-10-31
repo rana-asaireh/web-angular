@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,6 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class TotalRemunerationFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() valuesChanged = new EventEmitter<any>();
 
 	hardshipAllowance = new TextBox({
 		key: 'hardship_allowance',
@@ -18,7 +19,7 @@ export class TotalRemunerationFormComponent implements OnInit {
 		validation: { min: 0 },
 	});
 	accommodationLiveOutAllowance = new TextBox({
-		key: 'accommodation_love_out_allowance',
+		key: 'accommodation_live_out_allowance',
 		label: 'internal_database.accommodation_live_out_allowance',
 		type: 'number',
 		validation: { min: 0 },
@@ -74,14 +75,5 @@ export class TotalRemunerationFormComponent implements OnInit {
 			this.inputGeneratorService.generateFormControl(this.totalRemuneration),
 		);
 		this.form.addControl(this.vacation.key, this.inputGeneratorService.generateFormControl(this.vacation));
-	}
-
-	calculateTotalRemuneration(): void {
-		const totalRemuneration =
-			Number(this.form.value.total_earnings) +
-			Number(this.form.value[this.hardshipAllowance.key]) +
-			Number(this.form.value[this.accommodationLiveOutAllowance.key]) +
-			Number(this.form.value[this.signingBonus.key]);
-		this.form.get(this.totalRemuneration.key)?.setValue(totalRemuneration);
 	}
 }

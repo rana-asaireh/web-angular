@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,6 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class FixedMonthlyCashFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() valuesChanged = new EventEmitter<any>();
 
 	siteAllowance = new TextBox({
 		key: 'site_allowance',
@@ -63,14 +64,5 @@ export class FixedMonthlyCashFormComponent implements OnInit {
 			this.fixedMonthlyCash.key,
 			this.inputGeneratorService.generateFormControl(this.fixedMonthlyCash),
 		);
-	}
-
-	calculateFixedMonthlyCash(): void {
-		const fixedMonthlyCash =
-			Number(this.form.value.base_pay) +
-			Number(this.form.value[this.siteAllowance.key]) +
-			Number(this.form.value[this.positionAllowance.key]) +
-			Number(this.form.value[this.certificationAllowance.key]);
-		this.form.get(this.fixedMonthlyCash.key)?.setValue(fixedMonthlyCash);
 	}
 }

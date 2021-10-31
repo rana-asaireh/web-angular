@@ -1,3 +1,7 @@
 <div class="p-4 fs-15">
 	<h6 class="fs-17 mb-4">{{ 'internal_database.compensation_and_benefit' | translate }}</h6>
+	<hyr-base-pay-form [form]="form" (valuesChanged)="calculateTotals()"></hyr-base-pay-form>
+	<hyr-fixed-monthly-cash-form [form]="form" (valuesChanged)="calculateTotals()"></hyr-fixed-monthly-cash-form>
+	<hyr-total-earnings-form [form]="form" (valuesChanged)="calculateTotals()"></hyr-total-earnings-form>
+	<hyr-total-remuneration-form [form]="form" (valuesChanged)="calculateTotals()"></hyr-total-remuneration-form>
 </div>

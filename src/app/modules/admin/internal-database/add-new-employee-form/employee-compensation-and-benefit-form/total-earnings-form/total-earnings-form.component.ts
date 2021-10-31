@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,6 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class TotalEarningsFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() valuesChanged = new EventEmitter<any>();
 
 	incentive = new TextBox({
 		key: 'incentive',
@@ -40,10 +41,5 @@ export class TotalEarningsFormComponent implements OnInit {
 			this.totalEarnings.key,
 			this.inputGeneratorService.generateFormControl(this.totalEarnings),
 		);
-	}
-
-	calculateTotalEarnings(): void {
-		const totalEarnings = Number(this.form.value.fixed_monthly_cash) + Number(this.form.value[this.incentive.key]);
-		this.form.get(this.totalEarnings.key)?.setValue(totalEarnings);
 	}
 }
