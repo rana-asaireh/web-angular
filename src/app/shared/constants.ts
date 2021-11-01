@@ -155,6 +155,10 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_LAYOUTS_CREATE: 'evaluation_form_layouts_create',
 	EVALUATION_FORM_LAYOUTS_UPDATE: 'evaluation_form_layouts_update',
 	EVALUATION_FORM_LAYOUTS_DELETE: 'evaluation_form_layouts_delete',
+	SLA_REMINDER_LIST: 'slaReminders_list',
+	SLA_REMINDER_CREATE: 'slaReminders_create',
+	SLA_REMINDER_UPDATE: 'slaReminders_update',
+	SLA_REMINDER_DELETE: 'slaReminders_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -493,3 +497,9 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	FREE_QUESTION: 'free_question',
 };
 export const DEBOUNCE_TIME = 1000;
+
+export const REMINDERS_LIST = [
+	{ _id: 'hour', option: 'settings.reminders.hour/s' },
+	{ _id: 'day', option: 'settings.reminders.day/s' },
+	{ _id: 'month', option: 'settings.reminders.month/s' },
+];
