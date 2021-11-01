@@ -453,6 +453,9 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
+		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
+		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,

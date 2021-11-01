@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "total_count": "Total Count",
         "add_new_role": "Add new Role",
         "advanced_filter": "Advanced Filter",
         "export_as_excel": "Export as Excel",
@@ -71,7 +72,14 @@
         "month_oct": "Oct",
         "month_nov": "Nov",
         "month_dec": "Dec",
-        "Number Of Applications": "Number Of Applications"
+        "Number Of Applications": "Number Of Applications",
+        "hiring_source": "Hiring Source",
+        "hiring_type": "Hiring Type",
+        "org_structure": "Organization Structure",
+        "city": "City",
+        "applicants_names": "Applicants Names",
+        "applied_vacancies_titles": "Applied Vacancies Titles",
+        "analytics_details": "Analytics Details"
     },
     "signup": {
         "first_name": "First Name",
@@ -90,7 +98,9 @@
         "cancel": "cancel",
         "created_successfully": "your account has been created successfully, please check your email for the confirmation link",
         "national_id": "National ID",
-        "national_id_placeholder": "Enter National ID"
+        "national_id_placeholder": "Enter National ID",
+        "editor_ltr": "LTR",
+        "show_more": "Show More"
     },
     "login": {
         "email": "Email",
