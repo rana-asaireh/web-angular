@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -7,7 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './analysis-bars.component.html',
 	styleUrls: ['./analysis-bars.component.scss'],
 })
-export class AnalysisBarsComponent implements OnInit {
+export class AnalysisBarsComponent implements OnChanges {
 	@Input() analysisItem: any;
 	@Input() title = '';
 	valuesToPopulate: any;
@@ -16,7 +16,7 @@ export class AnalysisBarsComponent implements OnInit {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		this.getLimitedValues();
 	}
 

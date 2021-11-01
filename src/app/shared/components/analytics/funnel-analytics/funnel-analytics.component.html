@@ -1,4 +1,4 @@
-<div class="">
+<div class="" *ngIf="analysisItem">
 	<div class="page-head fs-16 font-weight-bold">
 		{{ (title | translate) || analysisItem.name }}
 	</div>
@@ -6,9 +6,9 @@
 		<div class="d-flex align-items-center my-1 h-100" *ngFor="let item of valuesToPopulate">
 			<div class="row w-100" *ngIf="item?.count || item.total_applications">
 				<div class="col-12">
-					<span class="text-center fs-12 text-headings mb-0">{{ translateField(item, 'dashboard') }}</span>
+					<span class="text-center fs-12 text-headings mb-0">{{ translateField(item) }}</span>
 				</div>
-				<div class="d-flex col-12">
+				<div class="d-flex col-12" (click)="barClicked.emit(item)">
 					<label
 						class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label"
 					>
