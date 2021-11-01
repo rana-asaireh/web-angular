@@ -1,5 +1,6 @@
 {
 	"dashboard": {
+        "total_count": "المجموع الكلي",
 		"add_new_role": "أضف دورًا جديدًا",
 		"advanced_filter": "تصفية متقدم",
 		"export_as_excel": "تصدير بتنسيق Excel",
@@ -71,7 +72,14 @@
 		"month_oct": "أكتوبر",
 		"month_nov": "نوفمبر",
 		"month_dec": "ديسمبر",
-		"Number Of Applications": "عدد الطلبات"
+		"Number Of Applications": "عدد الطلبات",
+        "hiring_source": "مصدر التوظيف",
+        "hiring_type": "نوع التوظيف",
+        "org_structure": "الهيكل التنظيمي",
+        "city": "المدينة",
+        "applicants_names": "اسماء المتقدمين",
+        "applied_vacancies_titles": "عنواين الوظائف المقدم لها",
+        "analytics_details": "تفاصيل تحليل البيانات"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",
@@ -1119,7 +1127,7 @@
 		"ok": "حسنا",
 		"cancel": "إلغاء",
 		"add": "يضيف",
-		"close": "يغلق",
+		"close": "اغلاق",
 		"shared.pagination.first": "أول",
 		"shared.pagination.last": "الاخير",
 		"shared.pagination.next": "التالي",
@@ -1163,7 +1171,8 @@
 		"share_on_social_media": "شارك على وسائل التواصل الاجتماعي",
 		"more_than_max": "أكثر من {{max}}",
 		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
-		"press_enter_to_add": "اضغط إدخال لإضافة قيمة"
+		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
+        "show_more": "عرض المزيد"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -2069,7 +2078,55 @@
 			"general": "General:",
 			"hr": "HR:",
 			"copy_info": "Copyright 2021 © Al Seef Hospital. All Rights Reserved."
-		}
+		},
+        "etisalat_misr": {
+            "find_your_dream_job": "Find Your Dream Job With Us",
+            "join_us": "Join us and be part of it",
+            "current_openings": "Current Openings",
+            "view_all_jobs": "View All Jobs",
+            "who_we_are": "Who We Are",
+            "be_part_of_something_greater": "Be part of something greater",
+            "who_we_are_desc": "Aliquam faucibus, odio nec commodo aliquam, neque felis placerat dui, a porta ante lectus dapibus est. Aliquam a bibendum mi, sed condimentum est. Mauris arcu odio, vestibulum quis dapibus sit amet, finibus id turpis. Aliquam semper fringilla semper. Sed nec velit.",
+            "working_with_us": "WORKING WITH US",
+            "find_your_true_calling": "Find your true calling",
+            "working_with_us_desc": "Aliquam faucibus, odio nec commodo aliquam, neque felis placerat dui, a porta ante lectus dapibus est. Aliquam a bibendum mi, sed condimentum est. Mauris arcu odio, vestibulum quis dapibus sit amet, finibus id turpis. Aliquam semper fringilla semper. Sed nec velit.",
+            "how_do_we_hire": "How Do We Hire?",
+            "application": "Application",
+            "initial_interview": "Initial Interview",
+            "final_interview": "Final Interview",
+            "assessment": "Assessment",
+            "decision": "Decision",
+            "offer": "Offer",
+            "interview_tips": "Interview Tips",
+            "interview_tips_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "get_to_know_about_us": "Get to Know About Us",
+            "get_to_know_about_us_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "make_a_list": "Make a List",
+            "make_a_list_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "tailor_your_cv": "Tailor Your CV",
+            "tailor_your_cv_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "prepare_for_interview": "Prepare for Interview",
+            "prepare_for_interview_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "ask_questions": "Ask Questions",
+            "ask_questions_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "be_your_best_self": "Be Your Best Self",
+            "be_your_best_self_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "get_to_know_us": "Get To Know Us",
+            "about_us": "About Us",
+            "coverage_map": "Coverage Map",
+            "vendor_management_office": "Vendor Management Office",
+            "needs_help": "Needs Help?",
+            "find_nearest_store": "Find Nearest Store",
+            "contact_us": "Contact Us",
+            "feedback": "Feedback",
+            "looking_for_more": "Looking For More?",
+            "emerald": "Emerald",
+            "demagh_tanya": "Demagh Tanya",
+            "hekaya": "Hekaya",
+            "el_kart_prepaid": "El Kart Prepaid",
+            "adsl": "ADSL",
+            "copy_info": "Copyright © 1998-2021 Etisalat Misr Company, All Rights Reserved"
+        }
 	},
 	"technical_settings": {
 		"add_national_id": "أضف الرقم الوطني",
