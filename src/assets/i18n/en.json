@@ -122,6 +122,29 @@
         "apply": "apply"
     },
     "settings": {
+        "reminders": {
+            "reminders": "Reminders",
+            "create_new_reminder": "Create New Reminder",
+            "update_reminder": "Update Reminder",
+            "time": "Time",
+            "action": "Action",
+            "Before": "Before",
+            "After": "After",
+            "show_email_template": "Show Email Template",
+            "delete_reminder": "Delete Reminder",
+            "are_you_sure_you_want_to_delete_this_reminder": "Are you sure you want to delete this reminder?",
+            "reminders_list": "Reminders List",
+            "new_reminder_added_successfully": "New reminder added successfully",
+            "reminder_updated_successfully": "Reminder updated successfully",
+            "reminder_deleted_successfully": "Reminder deleted successfully",
+            "time_unit": "Time Unit",
+            "time_value": "Time Value",
+            "limit": "Limit",
+            "hour/s": "Hour/s",
+            "day/s": "Day/s",
+            "month/s": "Month/s",
+            "enabled": "Enabled"
+        },
         "questions_builder": {
             "questions_builder": "Questions Builder"
         },
