@@ -3,6 +3,8 @@ import { DashboardService } from '../service/dashboard.service';
 import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DecimalPipe } from '@angular/common';
+import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -36,8 +38,13 @@ export class DashboardWrapperComponent implements OnInit {
 	defaultCurrency = '';
 	daysToHire = '';
 	decimalPipe = new DecimalPipe('en-Us');
+	searchQuery = '';
 
-	constructor(private dashboardService: DashboardService, private websiteSettingsService: WebsiteSettingsService) {}
+	constructor(
+		private dashboardService: DashboardService,
+		private websiteSettingsService: WebsiteSettingsService,
+		public modalService: NgbModal,
+	) {}
 
 	ngOnInit(): void {
 		this.getAdvancedFiltersData();
@@ -52,6 +59,7 @@ export class DashboardWrapperComponent implements OnInit {
 	}
 
 	getAdvancedFiltersData($event: any = ''): void {
+		this.searchQuery = $event;
 		this.dashboardService.getAdvancedFiltersData($event).subscribe((data: any) => {
 			this.analytics = data;
 			this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
@@ -73,20 +81,19 @@ export class DashboardWrapperComponent implements OnInit {
 		});
 		this.averageApplicationRatio =
 			this.analytics.average_application_ratio !== 'N/A'
-				? String((parseFloat(String(this.analytics.average_application_ratio)) * 100).toFixed())
+				? String((parseFloat(String(this.analytics.average_application_ratio)) * 100).toFixed(2))
 				: 'N/A';
 		this.averageApplicantsPerJobPost =
-			this.analytics.average_application_ratio !== 'N/A'
-				? Number(this.analytics.average_application_ratio).toFixed()
+			this.analytics.average_applicants_per_job_post !== 'N/A'
+				? Number(this.analytics.average_applicants_per_job_post).toFixed(2)
 				: 'N/A';
 		this.averageViewsPerJobPost =
 			this.analytics.avg_views_per_job_post !== 'N/A'
-				? Number(this.analytics.avg_views_per_job_post).toFixed()
+				? Number(this.analytics.avg_views_per_job_post).toFixed(2)
 				: 'N/A';
 		this.averageCostPerHire =
 			this.analytics.avg_cost_per_hire !== 'N/A'
-				? this.defaultCurrency + ' ' + this.decimalPipe.transform(this.analytics.avg_cost_per_hire, '1.0-0') ||
-				  ''
+				? this.defaultCurrency + ' ' + Number(this.analytics.avg_cost_per_hire).toFixed(2)
 				: 'N/A';
 		this.processRequisitionStatistics(this.analytics.job_analysis.total);
 		this.processPublishedJobsStatistics(this.analytics.job_analysis);
@@ -100,7 +107,8 @@ export class DashboardWrapperComponent implements OnInit {
 				})?.count || 0;
 
 			// convert the value to percentage
-			item.percentage = (Number(item.value) / Number(this.analytics.total_published_jobs)) * 100;
+			const percentage = (Number(item.value) / Number(this.analytics.total_published_jobs)) * 100;
+			item.percentage = isNaN(percentage) ? 0 : percentage;
 		});
 	}
 
@@ -112,7 +120,8 @@ export class DashboardWrapperComponent implements OnInit {
 				})?.count || 0;
 
 			// convert the value to percentage
-			item.percentage = (Number(item.value) / Number(this.analytics.total_job_applications)) * 100;
+			const percentage = (Number(item.value) / Number(this.analytics.total_job_applications)) * 100;
+			item.percentage = isNaN(percentage) ? 0 : percentage;
 		});
 	}
 
@@ -187,5 +196,25 @@ export class DashboardWrapperComponent implements OnInit {
 				},
 			],
 		};
+	}
+
+	openAnalyticsDetailsModal($event: any, api: string): void {
+		let analyticsDetailsModalReference: NgbModalRef | null;
+		analyticsDetailsModalReference = this.modalService.open(AnalyticsDetailsModalComponent, {
+			size: 'lg',
+			centered: true,
+		});
+
+		analyticsDetailsModalReference.componentInstance.id = $event._id?._id || $event._id;
+		analyticsDetailsModalReference.componentInstance.api = api;
+		analyticsDetailsModalReference.componentInstance.searchQuery = this.searchQuery;
+		analyticsDetailsModalReference.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	mapClicked($event: any): void {
+		this.openAnalyticsDetailsModal($event.docs[0], 'getApplicantsByCountryDetails');
 	}
 }

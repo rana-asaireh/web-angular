@@ -71,6 +71,7 @@ import { LanguageSelectorComponent } from './components/language-selector/langua
 import { DropdownValuesRendererComponent } from './components/dropdown-values-renderer/dropdown-values-renderer.component';
 import { MapComponent } from './components/map/map.component';
 import { LocalizedDatePipe } from './pipes/localized-date.pipe';
+import { StickySideBareDirective } from './components/sticky-side-bar/sticky-side-bar.directive';
 
 const components = [
 	TextBoxComponent,
@@ -131,10 +132,11 @@ const components = [
 	MapComponent,
 	SafeHtmlPipe,
 	LocalizedDatePipe,
+	StickySideBareDirective,
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: components,
 	imports: [
 		CommonModule,
 		FormsModule,

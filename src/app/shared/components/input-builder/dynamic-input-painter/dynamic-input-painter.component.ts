@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormGroup } from '@angular/forms';
@@ -32,11 +32,16 @@ export class DynamicInputPainterComponent implements OnChanges {
 		validation: undefined,
 		value: undefined,
 	};
+	countrySchema: InputBase<any> | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	comment!: InputBase<string>;
 	DROPDOWN_VALUES_SECTION_TYPES = DROPDOWN_VALUES_SECTION_TYPES;
 	isCommentBoxShown = false;
 	selectedWithCommentOptions: string[] = [];
+	DROPDOWN_VALUES = DROPDOWN_VALUES;
+	// this is used for loading cities and universities when a country is selected
+	selectedCountry = '';
+	isCityOrUniversity = false;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
@@ -55,7 +60,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 					classes: 'mt-2',
 				},
 			});
-
 			if (
 				this.inputData.comment &&
 				this.inputData.options?.find((option: Option) => option.with_comment)?.with_comment
@@ -63,7 +67,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addCommentControl();
 				this.isCommentBoxShown = true;
 			}
-
+			this.isCityOrUniversity =
+				this.inputData.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+				this.inputData.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES;
 			this.generateInputSchema();
 		}
 	}
@@ -135,10 +141,30 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
+				let answer = this.inputData.answer ? this.inputData.answer[0] : '';
+				if (this.isCityOrUniversity) {
+					if (answer) {
+						const answerArr = answer.split(',');
+						this.selectedCountry = answerArr[0];
+						answer = answerArr[1];
+					}
+					this.countrySchema = new Dropdown({
+						key: 'countryForCityOrUniversity',
+						label: 'talent_acquisition.country',
+						value: this.selectedCountry,
+						config: {
+							isReadOnly: this.disabled,
+							isSearchable: true,
+						},
+						validation: {
+							required: this.inputData?.validations?.exists,
+						},
+					});
+				}
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					value: this.inputData.answer ? this.inputData.answer[0] : '',
+					value: answer,
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
@@ -197,13 +223,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 	optionSelected($event: any, inputData: DynamicInput): void {
 		// get selected item data to get with comment value
 		const item = inputData.options?.find((option: Option) => {
-			return option.option === $event.targetValue || $event.value;
+			return option.option === ($event.targetValue || $event.value);
 		});
 
-		if (item) {
+		if (item && inputData.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+			if (item.with_comment) {
+				this.addCommentControl();
+			}
+			this.isCommentBoxShown = item.with_comment || false;
+		} else if (item && inputData.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			// check if already selected option
 			const itemIndex = this.selectedWithCommentOptions.findIndex((option: string) => {
-				return option === $event.targetValue || $event.value;
+				return option === ($event.targetValue || $event.value);
 			});
 
 			if (itemIndex < 0 && item.with_comment) {
@@ -232,5 +263,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputsGenerator.generateFormControl(this.comment),
 			);
 		}
+	}
+
+	countryChanged(event: any): void {
+		this.selectedCountry = event.id;
+	}
+
+	countryCleared(): void {
+		this.selectedCountry = '';
 	}
 }

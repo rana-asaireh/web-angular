@@ -44,8 +44,9 @@
 					>
 				</div>
 				<hyr-dynamic-input-painter
+					*ngIf="inputPainterData"
 					[formGroup]="formGroup"
-					[inputData]="item.input_definition"
+					[inputData]="inputPainterData"
 					[disabled]="!enabledChecklistItem"
 				></hyr-dynamic-input-painter>
 				<div class="d-flex justify-content-start my-2" *ngIf="enabledChecklistItem">

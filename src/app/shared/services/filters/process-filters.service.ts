@@ -1,5 +1,4 @@
 import { FormGroup } from '@angular/forms';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { Injectable } from '@angular/core';
 import { AggregationBucket, Aggregations, Hit } from '@shared/models/elastic.model';
 import { FilterAccordionSection, Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
@@ -114,7 +113,6 @@ export class ProcessFiltersService {
 			});
 		}
 		// scroll to top on filters response
-		scrollTo();
 		return {
 			// paginated response
 			responseData,

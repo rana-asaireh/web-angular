@@ -196,12 +196,11 @@ export const apiPaths = {
 				delete: environment.apiPath + '/branches/{id}?type={type}',
 			},
 			locations: {
-				get: environment.apiPath + '/locations/{id}?type={type}',
-				list: environment.apiPath + '/locations??type={type}',
-				create: environment.apiPath + '/locations??type={type}',
-				update: environment.apiPath + '/locations/{id}??type={type}',
-				delete: environment.apiPath + '/locations/{id}??type={type}',
-				getItem: environment.apiPath + '/locations/{id}??type={type}',
+				get: `${environment.apiPath}/locations/{id}`,
+				list: `${environment.apiPath}/locations`,
+				create: `${environment.apiPath}/locations`,
+				update: `${environment.apiPath}/locations/{id}`,
+				delete: `${environment.apiPath}/locations/{id}`,
 			},
 		},
 		jobTemplates: {
@@ -462,6 +461,9 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
+		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
+		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
