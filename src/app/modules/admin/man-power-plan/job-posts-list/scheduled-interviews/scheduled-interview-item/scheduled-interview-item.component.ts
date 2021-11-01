@@ -99,7 +99,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		if (this.interviewDate < now && !this.evaluationFilled) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
-			this.loadEvaluationForm(this.interview.details.evaluation_form);
 		} else if (this.interviewDate >= now) {
 			// if interview time hasn't passed yet set number of days until interview
 			this.daysUntilInterview = getDifferenceInDays(this.interviewDate, now);
@@ -121,13 +120,18 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		return false;
 	}
 
-	loadEvaluationForm(id: string): void {
-		this.evaluationFormService.getItem(id).subscribe(data => {
-			this.evaluationForm = data;
-		});
+	openEvaluationFormModal(formValue?: any, score?: number, evaluationForm?: any): void {
+		if (!evaluationForm) {
+			evaluationForm = this.interview.details.evaluation_form;
+			this.evaluationFormService.getItem(evaluationForm).subscribe(data => {
+				this.viewEvaluationFormContent(data);
+			});
+		} else {
+			this.viewEvaluationFormContent(evaluationForm, formValue, score);
+		}
 	}
 
-	openEvaluationFormModal(formValue?: any, score?: number): void {
+	viewEvaluationFormContent(evaluationForm: any, formValue?: any, score?: number): void {
 		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
@@ -135,13 +139,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			size: 'xl',
 			windowClass: 'modal-dialog-scrollable',
 		});
-		modal.componentInstance.categories = this.evaluationForm?.categories;
-		modal.componentInstance.markingCriteria = this.evaluationForm?.evaluation_marking_criteria;
-		modal.componentInstance.recommendationOptions = this.evaluationForm?.recommendation_options;
+		modal.componentInstance.categories = evaluationForm?.categories;
+		modal.componentInstance.markingCriteria = evaluationForm?.evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
-		modal.componentInstance.evaluationFormName = this.evaluationForm?.name;
+		modal.componentInstance.evaluationFormName = evaluationForm?.name;
 		modal.componentInstance.interviewId = this.interview._id;
 		if (formValue && score) {
 			modal.componentInstance.formValue = formValue;
@@ -173,7 +177,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					formValue[category._id][criterion._id] = criterion.value;
 				});
 			});
-			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score);
+			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score, this.evaluationForm);
 		}
 	}
 
