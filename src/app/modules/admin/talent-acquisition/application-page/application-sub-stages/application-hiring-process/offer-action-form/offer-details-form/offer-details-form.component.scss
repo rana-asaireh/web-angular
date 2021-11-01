@@ -3,54 +3,27 @@
 		figure {
 			margin: auto;
 		}
-	}
-	.benefits-container,
-	.benefits-area {
-		outline: none;
-		table {
-			display: block;
-			width: 100%;
+
+		p,
+		li {
+			text-align: left;
 		}
-		img {
-			max-width: 100%;
-		}
-		tbody {
-			display: block;
-		}
-	}
-	.benefits-area {
-		.yearly-benefit {
-			display: none;
-		}
-	}
-	.salary-benefit {
-		min-width: 200px;
-		padding-left: 5px;
-		font-size: 14px;
-		font-weight: normal;
-		box-sizing: border-box;
-	}
-	.sub-salary-benefit {
-		font-size: 14px;
-		font-weight: normal;
-		min-width: 200px;
-		padding: 12px 15px 4px;
-		box-sizing: border-box;
-	}
-	.benefit-percentage {
-		font-size: 13px;
-		font-weight: normal;
-	}
-	.benefits-container {
-		width: 100%;
-	}
-	.total-benefit,
-	.table-header {
-		font-weight: bold;
 	}
 
-	p,
-	li {
-		text-align: left;
+	.benefits-area,
+	.ck-content .table table {
+		border-collapse: collapse;
+		border-spacing: 0;
+		td,
+		th {
+			min-width: 3em;
+			padding: 4px 10px;
+			height: 30px;
+			border: 1px solid #bfbfbf;
+			font-size: 15px;
+			font-weight: normal;
+			background: none;
+			text-align: left;
+		}
 	}
 }

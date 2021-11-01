@@ -18,6 +18,7 @@ export class EditorComponent implements OnInit, OnChanges {
 	public Editor = ClassicEditor;
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
+	@Input() isDisabled = false;
 	@Input() editorConfig = {
 		language: {
 			textPartLanguage: [
@@ -45,7 +46,6 @@ export class EditorComponent implements OnInit, OnChanges {
 				'insertTable',
 				'alignment',
 				'imageUpload',
-				'pageBreak',
 			],
 		},
 		table: {

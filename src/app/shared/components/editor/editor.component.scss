@@ -42,12 +42,6 @@
 			font-size: 15px;
 		}
 	}
-	.ck-editor {
-		ul {
-			margin-left: 14px;
-			margin-right: 14px;
-		}
-	}
 
 	.separator-container {
 		position: absolute;
@@ -63,5 +57,9 @@
 		height: 1px;
 		width: 100%;
 		border: 1px dashed $black;
+	}
+
+	.ck-read-only {
+		background-color: $body-bg !important;
 	}
 }
