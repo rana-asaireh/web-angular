@@ -2275,13 +2275,13 @@
         "fixed_monthly_cash_description": "(Base Pay + Site Allowance + Position Allowance + Certification Allowance)",
         "incentive": "Incentive",
         "total_earnings": "Total Earnings",
-        "total_earnings_description": "(Base Pay + Site Allowance + Position Allowance + Certification Allowance + Incentive)",
+        "total_earnings_description": "(Fixed Monthly Cash + Incentive)",
         "hardship_allowance": "Hardship Allowance",
         "accommodation_live_out_allowance": "Accommodation / Live Out Allowance",
         "signing_bonus": "Signing Bonus",
         "others": "Others",
         "total_remuneration": "Total Remuneration",
-        "total_remuneration_description": "(Base Pay + Site Allowance + Position Allowance + Certification Allowance + Incentive + Hardship Allowance + Accommodation / Live Out Allowance + Signing Bonus)",
+        "total_remuneration_description": "(Total Earnings + Hardship Allowance + Accommodation / Live Out Allowance + Signing Bonus)",
         "vacation_rotation": "Vacation (Rotation)"
 	}
 }

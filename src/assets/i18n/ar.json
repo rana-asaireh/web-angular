@@ -2160,13 +2160,13 @@
         "fixed_monthly_cash_description": "(الراتب الأساسي + بدل الموقع + بدل الوظيفة + بدل الشهادة)",
         "incentive": "حافز",
         "total_earnings": "إجمالي الأرباح",
-        "total_earnings_description": "(الراتب الأساسي + بدل الموقع + بدل الوظيفة + بدل الشهادة + الحافز)",
+        "total_earnings_description": "(النقد الشهري الثابت + الحوافز)",
         "hardship_allowance": "بدل المشقة",
         "accommodation_live_out_allowance": "بدل السكن / العيش في الخارج",
         "signing_bonus": "مكافأة التوقيع",
         "others": "آخرون",
         "total_remuneration": "إجمالي الأجر",
-        "total_remuneration_description": "(السعر الأساسي + بدل الموقع + بدل الوظيفة + بدل الشهادة + الحافز + بدل المشقة + الإقامة / بدل العيش + مكافأة التوقيع)",
+        "total_remuneration_description": "(إجمالي الأرباح + بدل المشقة + الإقامة / بدل العيش + مكافأة التوقيع)",
         "vacation_rotation": "عطلة (تناوب)"
 	}
 }
