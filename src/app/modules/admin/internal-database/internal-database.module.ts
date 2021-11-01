@@ -19,6 +19,7 @@ import { BasePayFormComponent } from './add-new-employee-form/employee-compensat
 import { FixedMonthlyCashFormComponent } from './add-new-employee-form/employee-compensation-and-benefit-form/fixed-monthly-cash-form/fixed-monthly-cash-form.component';
 import { TotalEarningsFormComponent } from './add-new-employee-form/employee-compensation-and-benefit-form/total-earnings-form/total-earnings-form.component';
 import { TotalRemunerationFormComponent } from './add-new-employee-form/employee-compensation-and-benefit-form/total-remuneration-form/total-remuneration-form.component';
+import { EmployeeJobDetailsFormComponent } from './add-new-employee-form/employee-job-details-form/employee-job-details-form.component';
 
 @NgModule({
 	declarations: [
@@ -37,6 +38,7 @@ import { TotalRemunerationFormComponent } from './add-new-employee-form/employee
 		FixedMonthlyCashFormComponent,
 		TotalEarningsFormComponent,
 		TotalRemunerationFormComponent,
+		EmployeeJobDetailsFormComponent,
 	],
 	imports: [CommonModule, InternalDatabaseRoutingModule, SharedModule, ReactiveFormsModule],
 })

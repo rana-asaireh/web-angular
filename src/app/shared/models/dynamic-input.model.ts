@@ -10,6 +10,7 @@ export interface DynamicInput {
 	comment?: string;
 	multi_select?: boolean;
 	dropdown_values_key?: DROPDOWN_VALUES;
+	config?: any;
 }
 
 export interface Validations {

@@ -78,7 +78,6 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}
 
 	addTalent(): void {
-		console.log(this.talentForm.value);
 		this.talents.push({
 			talent: { _id: this.talentForm.value['internal_database.key_talent'], name: this.lastSelectedTalentName },
 			performanceResult: this.talentForm.value['internal_database.performance_result'],

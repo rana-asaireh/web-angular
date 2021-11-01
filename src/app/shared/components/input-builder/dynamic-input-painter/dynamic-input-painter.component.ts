@@ -102,7 +102,7 @@ export class DynamicInputPainterComponent implements OnInit {
 						isReadOnly: this.disabled,
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
-						radioListClasses: 'flex-column',
+						radioListClasses: this.inputData.config?.radioListClasses || 'flex-column',
 						values: this.inputData.options.map((inputOption: any) => {
 							return { value: inputOption.option, label: inputOption.option };
 						}),

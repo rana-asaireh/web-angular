@@ -2167,6 +2167,17 @@
         "others": "آخرون",
         "total_remuneration": "إجمالي الأجر",
         "total_remuneration_description": "(إجمالي الأرباح + بدل المشقة + الإقامة / بدل العيش + مكافأة التوقيع)",
-        "vacation_rotation": "عطلة (تناوب)"
+        "vacation_rotation": "عطلة (تناوب)",
+		"job_details": "تفاصيل الوظيفة",
+		"project_name": "اسم المشروع",
+        "project_location": "موقع المشروع",
+        "pjt_assigned_date": "التاريخ المحدد للمشروع",
+        "category": "الفئة",
+        "product": "المنتج",
+        "specialty": "التخصص",
+        "recommendation": "توصية",
+        "yes": "نعم",
+        "no": "لا",
+        "remark_recommendation": "ملاحظة (توصية)"
 	}
 }

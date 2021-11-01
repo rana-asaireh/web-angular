@@ -2282,6 +2282,17 @@
         "others": "Others",
         "total_remuneration": "Total Remuneration",
         "total_remuneration_description": "(Total Earnings + Hardship Allowance + Accommodation / Live Out Allowance + Signing Bonus)",
-        "vacation_rotation": "Vacation (Rotation)"
+        "vacation_rotation": "Vacation (Rotation)",
+        "job_details": "Job Details",
+        "project_name": "Project Name",
+        "project_location": "Project Location",
+        "pjt_assigned_date": "PJT. Assigned Date",
+        "category": "Category",
+        "product": "Product",
+        "specialty": "Specialty",
+        "recommendation": "Recommendation",
+        "yes": "Yes",
+        "no": "No",
+        "remark_recommendation": "Remark (Recommendation)"
 	}
 }
