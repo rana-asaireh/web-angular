@@ -31,7 +31,7 @@
 	</table>
 	<div class="w-100 d-flex justify-content-start">
 		<hyr-pagination
-			*ngIf="details?.docs && details?.totalDocs && details?.totalPages > 1"
+			*ngIf="details?.docs && details?.totalDocs && (details?.totalPages || 0) > 1"
 			(valueChange)="changePage($event)"
 			[page]="pagination.page"
 			[collectionSize]="pagination.collectionSize"
