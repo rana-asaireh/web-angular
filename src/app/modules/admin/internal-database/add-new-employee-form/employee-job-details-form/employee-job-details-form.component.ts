@@ -32,6 +32,9 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		key: 'project_assigned_date',
 		label: 'internal_database.pjt_assigned_date',
 		value: '',
+		config: {
+			defaultEmpty: true,
+		},
 	});
 	category: DynamicInput = {
 		placeholder: '',

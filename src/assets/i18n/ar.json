@@ -2178,6 +2178,7 @@
         "recommendation": "توصية",
         "yes": "نعم",
         "no": "لا",
-        "remark_recommendation": "ملاحظة (توصية)"
+        "remark_recommendation": "ملاحظة (توصية)",
+		"national_security_id": "معرف الأمن القومي"
 	}
 }

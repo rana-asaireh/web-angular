@@ -43,6 +43,9 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 		key: 'demob_date',
 		label: 'internal_database.demob_date',
 		value: '',
+		config: {
+			defaultEmpty: true,
+		},
 	});
 	newProjectName = new TextBox({
 		key: 'new_project_name',
@@ -52,6 +55,9 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 		key: 'planned_joining_date',
 		label: 'internal_database.planned_joining_date',
 		value: '',
+		config: {
+			defaultEmpty: true,
+		},
 	});
 	lastGrade: DynamicInput = {
 		placeholder: '',
