@@ -547,7 +547,8 @@
             "agencies_search": "Agencies - Search",
             "agencies_bulk_cv_upload": "Agencies - Bulk CV Upload",
             "agencies_apply_to_job": "Agencies - Apply To Job",
-            "agencies_download_cv_template": "Agencies - Download CV Template"
+            "agencies_download_cv_template": "Agencies - Download CV Template",
+            "jobPost_share": "Job Post - Share"
         },
         "evaluation_form": {
             "select_category": "Select Category",
@@ -1271,7 +1272,8 @@
         "editor_reset_direction": "Reset Direction",
         "editor_direction": "Direction",
         "editor_rtl": "RTL",
-        "editor_ltr": "LTR"
+        "editor_ltr": "LTR",
+        "share": "Share"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -1515,7 +1517,15 @@
         "copy_job_success": "job post copied and requested successfully",
         "is_visible_on_job_seeker_side": "Is visible on job seeker side",
         "application_stages": "Application Stages",
-        "select_the_stages_you_want_to_use": "Select the stages you want to use:"
+        "select_the_stages_you_want_to_use": "Select the stages you want to use:",
+        "share_with_job_posting_services": "Share With Job Posting Services",
+        "select_job_posting_service_error_msg": "Please select the job posting services",
+        "latest_share_on": "Latest Share on",
+        "share_with_job_posting_services_response": "Share With Job Posting Services Response",
+        "service_name": "Service Name",
+        "response": "Response",
+        "error": "Error",
+        "field": "Field"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
