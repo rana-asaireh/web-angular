@@ -350,6 +350,8 @@ export const apiPaths = {
 			getBulkJobPostsTemplate: `${environment.apiPath}/job-post/bulk-job-posts-template`,
 			uploadBulkJobPosts: `${environment.apiPath}/job-post/bulk-job-posts-import`,
 			getStages: `${environment.apiPath}/application-stages/for-job-post`,
+			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
+			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths

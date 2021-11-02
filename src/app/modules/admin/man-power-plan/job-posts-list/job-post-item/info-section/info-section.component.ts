@@ -16,6 +16,9 @@ import { formatDate } from '@angular/common';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
+import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
+import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -145,6 +148,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.openExpiryDateModal(action);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
 			this.jobPostListService.copyJobPostAction(this.jobPost._id);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER) {
+			this.shareWithJobProvider();
 		} else {
 			this.openConfirmation(action);
 		}
@@ -163,6 +168,31 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				});
 			})
 			.catch(() => {});
+	}
+
+	shareWithJobProvider(): void {
+		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { centered: true });
+		modalReference.componentInstance.jobPostId = this.jobPost._id;
+		modalReference.componentInstance.jobExternalShares = this.jobPost.external_shares;
+		modalReference.result.then(
+			responses => {
+				this.openShareWithJobProviderResponseModal(responses);
+			},
+			() => {},
+		);
+	}
+
+	openShareWithJobProviderResponseModal(responses: ShareJobRequestModel[]): void {
+		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, { centered: true });
+		modalReference.componentInstance.responses = responses;
+		modalReference.result.then(
+			() => {
+				this.jobPostUpdated.emit();
+			},
+			() => {
+				this.jobPostUpdated.emit();
+			},
+		);
 	}
 
 	openExpiryDateModal(action: any): void {
