@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -13,21 +13,21 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
-	talentForm!: FormGroup;
+	skillFormArray: FormArray = new FormArray([]);
 	talents: { talent: any; performanceResult: string; year: string }[] = [];
 	lastSelectedTalentName = '';
-
-	keyTalent: DynamicInput = {
+	skillLevel: DynamicInput = {
+		key: 'skill_level',
 		placeholder: '',
-		label: 'internal_database.key_talent',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		label: 'internal_database.skill_level',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: false,
 		},
 		options: [],
-		dropdown_values_key: DROPDOWN_VALUES.SKILLS,
 	};
 	performanceResult: DynamicInput = {
+		key: 'performance_result',
 		placeholder: '',
 		label: 'internal_database.performance_result',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -69,20 +69,23 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}
 
 	initializeForm(): void {
-		this.talentForm = this.inputGeneratorService.generateFormGroup([this.year]);
-		this.form.addControl('talentForm', this.talentForm);
+		this.form.addControl('skillFormArray', this.skillFormArray);
+		this.addTalent();
 	}
 
-	keyTalentChanged(event: { id: string; input: Dropdown }): void {
+	skillLevelChanged(event: { id: string; input: Dropdown }, index: number): void {
 		this.lastSelectedTalentName = event.input.options?.find(option => option.key === event.id)?.value || '';
+		console.log(index);
 	}
 
 	addTalent(): void {
-		this.talents.push({
-			talent: { _id: this.talentForm.value['internal_database.key_talent'], name: this.lastSelectedTalentName },
-			performanceResult: this.talentForm.value['internal_database.performance_result'],
-			year: this.talentForm.value.year,
-		});
-		this.talentForm.reset();
+		this.skillFormArray.push(this.inputGeneratorService.generateFormGroup([this.year]));
+		// console.log(this.skillFormArray.get(this.year.key));
+		// this.talents.push({
+		// 	talent: { _id: this.talentForm.value.skill_level, name: this.lastSelectedTalentName },
+		// 	performanceResult: this.talentForm.value.performance_result,
+		// 	year: this.talentForm.value.year,
+		// });
+		// this.talentForm.reset();
 	}
 }

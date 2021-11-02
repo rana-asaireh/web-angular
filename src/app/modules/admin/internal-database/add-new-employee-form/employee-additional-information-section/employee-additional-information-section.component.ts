@@ -15,6 +15,7 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 
 	currentStatus: DynamicInput = {
+		key: 'current_status',
 		placeholder: '',
 		label: 'internal_database.current_status',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -59,16 +60,12 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 			defaultEmpty: true,
 		},
 	});
-	lastGrade: DynamicInput = {
-		placeholder: '',
+	lastGrade = new TextBox({
+		key: 'last_grade',
 		label: 'internal_database.last_grade',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		validations: {
-			exists: false,
-		},
-		options: [],
-	};
+	});
 	remark: DynamicInput = {
+		key: 'remark',
 		placeholder: '',
 		label: 'internal_database.remark',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
@@ -94,5 +91,6 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 			this.plannedJoiningDate.key,
 			this.inputGeneratorService.generateFormControl(this.plannedJoiningDate),
 		);
+		this.form.addControl(this.lastGrade.key, this.inputGeneratorService.generateFormControl(this.lastGrade));
 	}
 }

@@ -45,7 +45,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	validateMin(): void {
 		if (
 			this.form.controls[this.input.key]?.value &&
-			this.form.controls[this.input.key]?.value < Number(this.input?.validation?.min)
+			Number(this.form.controls[this.input.key]?.value) < Number(this.input?.validation?.min)
 		) {
 			this.form.controls[this.input.key].setErrors({ minError: true });
 			this.minErrorMsg = true;
@@ -55,7 +55,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	validateMax(): void {
 		if (
 			this.form.controls[this.input.key]?.value &&
-			this.form.controls[this.input.key]?.value > Number(this.input?.validation?.max)
+			Number(this.form.controls[this.input.key]?.value) > Number(this.input?.validation?.max)
 		) {
 			this.form.controls[this.input.key].setErrors({ maxError: true });
 			this.maxErrorMsg = true;

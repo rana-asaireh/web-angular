@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -18,16 +18,10 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		key: 'project_name',
 		label: 'internal_database.project_name',
 	});
-	projectLocation: DynamicInput = {
-		placeholder: '',
+	projectLocation = new TextBox({
+		key: 'project_location',
 		label: 'internal_database.project_location',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-		validations: {
-			exists: false,
-		},
-		options: [],
-		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
-	};
+	});
 	projectAssignedDate = new Datepicker({
 		key: 'project_assigned_date',
 		label: 'internal_database.pjt_assigned_date',
@@ -46,6 +40,7 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		options: [],
 	};
 	product: DynamicInput = {
+		key: 'product',
 		placeholder: '',
 		label: 'internal_database.product',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -55,6 +50,7 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		options: [],
 	};
 	specialty: DynamicInput = {
+		key: 'specialty',
 		placeholder: '',
 		label: 'internal_database.specialty',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -64,6 +60,7 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		options: [],
 	};
 	recommendation: DynamicInput = {
+		key: 'recommendation',
 		placeholder: '',
 		label: 'internal_database.recommendation',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -87,6 +84,7 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		},
 	};
 	remark: DynamicInput = {
+		key: 'remark',
 		placeholder: '',
 		label: 'internal_database.remark_recommendation',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
@@ -104,6 +102,10 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 
 	addControlsToForm(): void {
 		this.form.addControl(this.projectName.key, this.inputGeneratorService.generateFormControl(this.projectName));
+		this.form.addControl(
+			this.projectLocation.key,
+			this.inputGeneratorService.generateFormControl(this.projectLocation),
+		);
 		this.form.addControl(
 			this.projectAssignedDate.key,
 			this.inputGeneratorService.generateFormControl(this.projectAssignedDate),
