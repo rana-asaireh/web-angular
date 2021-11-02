@@ -6,6 +6,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ProfileService } from '../../../services/profile.service';
+import { HighestEducation } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-education-modal',
@@ -16,6 +17,17 @@ export class EducationModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	@Input() fields = [];
+	@Input() selectedHighestEducation: HighestEducation = {
+		__v: 0,
+		_id: '',
+		job_post: '',
+		job_post_enabled: false,
+		job_seeker: '',
+		job_seeker_enabled: false,
+		order: 1,
+		id: 1,
+		key: '',
+	};
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
