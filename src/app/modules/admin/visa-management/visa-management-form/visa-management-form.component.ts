@@ -162,11 +162,7 @@ export class VisaManagementFormComponent implements OnInit {
 	initializeForm(): void {
 		const nextDate = new Date();
 		nextDate.setDate(nextDate.getDate() + 1);
-		const maxDate = {
-			day: nextDate.getDate(),
-			month: nextDate.getMonth() + 1,
-			year: nextDate.getFullYear(),
-		};
+		const maxDate = generateDateObject(nextDate, true);
 		(this.endDate.validation || {}).min = { ...maxDate };
 		this.endDate.value = { ...maxDate } as any;
 		this.form = this.inputGeneratorService.generateFormGroup([
