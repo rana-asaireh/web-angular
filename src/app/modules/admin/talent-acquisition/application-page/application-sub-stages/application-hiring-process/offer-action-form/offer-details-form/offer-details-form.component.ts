@@ -518,8 +518,8 @@ export class OfferDetailsFormComponent implements OnInit {
                         }
                         td, th {
                             min-width: 3em!important;
-                                padding: 4px 10px;
-                                border: 1px solid #bfbfbf!important;
+                               padding: 4px 10px!important;
+                                border: 1px solid #bfbfbf;
                                 font-size: 15px;
                                 height: 30px;
                                 font-weight: normal!important;
