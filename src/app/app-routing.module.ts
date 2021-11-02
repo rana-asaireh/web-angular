@@ -97,6 +97,10 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'reminders',
+				loadChildren: () => import('./modules/admin/reminders/reminders.module').then(m => m.RemindersModule),
+			},
+			{
 				path: 'dictionary',
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),

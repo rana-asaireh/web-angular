@@ -90,3 +90,10 @@ a:not(.btn-primary, .text-white),
 .border-primary {
 	border-color: var(--primary) !important;
 }
+
+.btn-outline-danger {
+	&:hover {
+		background-color: initial !important;
+		color: var(--danger) !important;
+	}
+}
