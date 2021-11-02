@@ -24,6 +24,14 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 		},
+		reminders: {
+			actionsList: `${environment.apiPath}/sla-reminders/actions`,
+			getAll: `${environment.apiPath}/sla-reminders`,
+			add: `${environment.apiPath}/sla-reminders`,
+			getReminder: `${environment.apiPath}/sla-reminders/{id}`,
+			update: `${environment.apiPath}/sla-reminders/{id}`,
+			delete: `${environment.apiPath}/sla-reminders/{id}`,
+		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
@@ -455,6 +463,9 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
+		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
+		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,

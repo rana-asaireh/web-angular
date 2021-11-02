@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -14,11 +14,12 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 	templateUrl: './dynamic-input-painter.component.html',
 	styleUrls: ['./dynamic-input-painter.component.scss'],
 })
-export class DynamicInputPainterComponent implements OnInit {
+export class DynamicInputPainterComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
 	@Input() disabled = false;
+	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -44,7 +45,7 @@ export class DynamicInputPainterComponent implements OnInit {
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		if (this.inputData) {
 			this.comment = new TextArea({
 				key: this.inputData.label + '_comment',
@@ -61,7 +62,7 @@ export class DynamicInputPainterComponent implements OnInit {
 			});
 			if (
 				this.inputData.comment &&
-				this.inputData.options.find((option: Option) => option.with_comment)?.with_comment
+				this.inputData.options?.find((option: Option) => option.with_comment)?.with_comment
 			) {
 				this.addCommentControl();
 				this.isCommentBoxShown = true;
@@ -77,12 +78,13 @@ export class DynamicInputPainterComponent implements OnInit {
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.FREE_TEXT:
 				this.inputSchema = new TextArea({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -94,7 +96,7 @@ export class DynamicInputPainterComponent implements OnInit {
 
 			case this.inputBuilderTypes.SINGLE_CHOICES:
 				this.inputSchema = new Radio({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: '',
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					config: {
@@ -102,9 +104,10 @@ export class DynamicInputPainterComponent implements OnInit {
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
 						radioListClasses: 'flex-column',
-						values: this.inputData.options.map((inputOption: any) => {
+						values: this.inputData.options?.map((inputOption: any) => {
 							return { value: inputOption.option, label: inputOption.option };
 						}),
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -115,25 +118,27 @@ export class DynamicInputPainterComponent implements OnInit {
 
 			case this.inputBuilderTypes.MULTIPLE_CHOICES:
 				this.inputSchema = new Checkbox({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					value: false,
+					value: this.inputData.value ? this.inputData.value : false,
 					config: {
 						isReadOnly: this.disabled,
 						checkedValues: this.inputData?.answer,
-						values: this.inputData?.options.map((option: any) => {
+						values: this.inputData?.options?.map((option: any) => {
 							return {
 								key: option._id,
 								value: option.option,
+								label: option.label,
 							};
 						}),
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
 				});
 
-				this.addSchemaControl('array');
+				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				let answer = this.inputData.answer ? this.inputData.answer[0] : '';
@@ -157,12 +162,13 @@ export class DynamicInputPainterComponent implements OnInit {
 					});
 				}
 				this.inputSchema = new Dropdown({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: answer,
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -172,17 +178,18 @@ export class DynamicInputPainterComponent implements OnInit {
 				break;
 			case this.inputBuilderTypes.DROPDOWN_LIST:
 				this.inputSchema = new Dropdown({
-					key: this.inputData.label,
+					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
-					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
+					options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
 						return {
 							id: index,
 							key: option1._id,
@@ -215,14 +222,19 @@ export class DynamicInputPainterComponent implements OnInit {
 	// when answer option selected we need to check if at least one option has with comment to show comment box
 	optionSelected($event: any, inputData: DynamicInput): void {
 		// get selected item data to get with comment value
-		const item = inputData.options.find((option: Option) => {
-			return option.option === $event.targetValue || $event.value;
+		const item = inputData.options?.find((option: Option) => {
+			return option.option === ($event.targetValue || $event.value);
 		});
 
-		if (item) {
+		if (item && inputData.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+			if (item.with_comment) {
+				this.addCommentControl();
+			}
+			this.isCommentBoxShown = item.with_comment || false;
+		} else if (item && inputData.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			// check if already selected option
 			const itemIndex = this.selectedWithCommentOptions.findIndex((option: string) => {
-				return option === $event.targetValue || $event.value;
+				return option === ($event.targetValue || $event.value);
 			});
 
 			if (itemIndex < 0 && item.with_comment) {

@@ -3,6 +3,8 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 // @ts-ignore
 import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
+import { EditorService } from '@shared/components/editor/editor.service';
+
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
 }
@@ -58,7 +60,7 @@ export class EditorComponent implements OnInit, OnChanges {
 			],
 		},
 		alignment: {
-			options: ['left', 'right', 'center', 'justify'],
+			options: ['left', 'right', 'center'],
 		},
 		image: {
 			resizeUnit: 'px',
@@ -97,7 +99,7 @@ export class EditorComponent implements OnInit, OnChanges {
 	data = '';
 	editor: ClassicEditor;
 
-	constructor(private translateService: TranslateService) {}
+	constructor(private translateService: TranslateService, public editorService: EditorService) {}
 
 	ngOnInit(): void {
 		const context = window as Window;
@@ -118,6 +120,10 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	// emit change input event with the new content
 	inputChanged({ editor }: ChangeEvent): void {
-		this.changed.emit(editor.getData());
+		this.changed.emit(editor?.getData());
+
+		setTimeout(() => {
+			this.editorService.formatBulletDirection();
+		});
 	}
 }
