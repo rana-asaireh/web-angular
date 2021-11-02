@@ -26,8 +26,18 @@ export class PersonalInformationModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
+				// remove nullable object properties
+				const objectWithoutEmptyData = {};
+				Object.keys(this.formGroup.value.personal_information)
+					.filter((key: string) => {
+						return this.formGroup.value.personal_information[key];
+					})
+					.forEach((itemKey: string) => {
+						objectWithoutEmptyData[itemKey] = this.formGroup.value.personal_information[itemKey];
+					});
+
 				const data = {
-					...this.formGroup.value.personal_information,
+					...objectWithoutEmptyData,
 					date_of_birth: yearMonthDay(this.formGroup.value.personal_information.date_of_birth),
 				};
 				this.profileService.submitPersonalInformation(data).subscribe(() => {

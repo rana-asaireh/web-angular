@@ -126,8 +126,29 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.convertHiddenFieldsIntoOptional();
 		this.initializeForm();
 	}
+
+	convertHiddenFieldsIntoOptional(): void {
+		this.nationality.validation = {
+			...this.nationality.validation,
+			required: !this.websiteSettingsService.isHiddenField('nationality'),
+		};
+		this.maritalStatus.validation = {
+			...this.maritalStatus.validation,
+			required: !this.websiteSettingsService.isHiddenField('maritalStatus'),
+		};
+		this.gender.validation = {
+			...this.gender.validation,
+			required: !this.websiteSettingsService.isHiddenField('gender'),
+		};
+		this.dateOfBirth.validation = {
+			...this.dateOfBirth.validation,
+			required: !this.websiteSettingsService.isHiddenField('dateOfBirth'),
+		};
+	}
+
 	initializeForm(): void {
 		this.getNationalitiesList();
 		this.getMaritalStatusList();
