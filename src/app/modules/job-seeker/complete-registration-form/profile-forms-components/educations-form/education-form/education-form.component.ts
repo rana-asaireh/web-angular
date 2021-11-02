@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { UniversitiesService } from '../../../../../admin/dropdown-values/universities/universities.service';
@@ -20,7 +20,7 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './education-form.component.html',
 	styleUrls: ['./education-form.component.scss'],
 })
-export class EducationFormComponent implements OnInit, OnChanges {
+export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() educationForm: any;
@@ -40,6 +40,7 @@ export class EducationFormComponent implements OnInit, OnChanges {
 	};
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() fieldsList = [];
+	@Input() educationFormValue: any;
 
 	// form inputs
 	@Input() country = this.schemaGeneratorService.generateSchema('country');
@@ -76,6 +77,12 @@ export class EducationFormComponent implements OnInit, OnChanges {
 		if (this.websiteSettings && !this.initialCountry) {
 			// set default values
 			this.setDefaultValues(this.websiteSettings);
+		}
+	}
+
+	ngAfterViewInit(): void {
+		if (this.grade.validation && this.educationFormValue?.grading_system) {
+			this.grade.validation.max = this.educationFormValue?.grading_system;
 		}
 	}
 

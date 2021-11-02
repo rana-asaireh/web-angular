@@ -165,10 +165,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 					},
 				],
 			});
-
-			if (this.grade.validation) {
-				this.grade.validation.max = item.grading_system;
-			}
 		});
 
 		this.ref.detectChanges();
