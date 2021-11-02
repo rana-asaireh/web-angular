@@ -135,8 +135,12 @@ export class PublishedPostItemComponent implements OnInit {
 		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, { centered: true });
 		modalReference.componentInstance.responses = responses;
 		modalReference.result.then(
-			() => {},
-			() => {},
+			() => {
+				this.reloadJobPost.emit();
+			},
+			() => {
+				this.reloadJobPost.emit();
+			},
 		);
 	}
 

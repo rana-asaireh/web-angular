@@ -186,8 +186,12 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, { centered: true });
 		modalReference.componentInstance.responses = responses;
 		modalReference.result.then(
-			() => {},
-			() => {},
+			() => {
+				this.jobPostUpdated.emit();
+			},
+			() => {
+				this.jobPostUpdated.emit();
+			},
 		);
 	}
 
