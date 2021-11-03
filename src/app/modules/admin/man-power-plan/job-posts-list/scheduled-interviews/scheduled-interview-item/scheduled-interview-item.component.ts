@@ -120,10 +120,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		return false;
 	}
 
-	openEvaluationFormModal(formValue?: any, score?: number, evaluationForm?: any): void {
+	openEvaluationFormModal(formValue?: any, score?: number, evaluationForm?: EvaluationFormGetModel): void {
 		if (!evaluationForm) {
-			evaluationForm = this.interview.details.evaluation_form;
-			this.evaluationFormService.getItem(evaluationForm).subscribe(data => {
+			const evaluationFormId = this.interview.details?.evaluation_form;
+			this.evaluationFormService.getItem(evaluationFormId).subscribe(data => {
 				this.viewEvaluationFormContent(data);
 			});
 		} else {
@@ -131,7 +131,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		}
 	}
 
-	viewEvaluationFormContent(evaluationForm: any, formValue?: any, score?: number): void {
+	viewEvaluationFormContent(evaluationForm: EvaluationFormGetModel, formValue?: any, score?: number): void {
 		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
