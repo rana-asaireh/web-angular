@@ -949,7 +949,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
 				this.selectedOrgStructure?.levels.forEach(level => {
-					this.onOrgStructureLevelUnitSelected(level, true);
+					this.onOrgStructureLevelUnitSelected(level, false);
 				});
 				this.disableFieldsPopulatedByJobTemplate(template);
 			});
@@ -978,6 +978,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				if (controlKey) {
 					// disable only the unit that has a value
 					orgStructureLevelsControl?.get(controlKey)?.disable();
+				}
+			});
+			const orgStructureLevelApprovers = this.form.get('orgStructureLevelApprovers') as FormGroup;
+			const orgStructureLevelHiringManagers = this.form.get('orgStructureLevelHiringManagers') as FormGroup;
+			// disable hiring managers and approvers controls with no values
+			Object.values(orgStructureLevelApprovers.controls).forEach(control => {
+				if (!control.value) {
+					control.disable();
+				}
+			});
+			Object.values(orgStructureLevelHiringManagers.controls).forEach(control => {
+				if (!control.value) {
+					control.disable();
 				}
 			});
 		}
