@@ -11,6 +11,9 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { downloadFile } from '@shared/utilities/download-file';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -39,6 +42,33 @@ export class JobTemplatesListComponent implements OnInit {
 	ngOnInit(): void {
 		this.initRoles();
 		this.getJobTemplates();
+	}
+
+	downloadBulkJobTemplate(): void {
+		this.jobTemplateService.getBulkJobTemplate().subscribe(fileData => {
+			const blob = new Blob([fileData], {
+				type: 'application/octet-stream',
+			});
+			downloadFile('template.xls', blob);
+		});
+	}
+
+	importBulkJobTemplate(): FileUpload {
+		return new FileUpload({
+			key: 'bulJobTemplates',
+			label: 'agency.import_bulk_cv',
+			validation: { required: false },
+			config: {
+				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				hideTopLabel: true,
+				asButton: true,
+				buttonClasses: 'btn-primary w-100',
+				showPreviewContainer: false,
+				customValidator: (file: File): Observable<boolean> => {
+					return this.jobTemplateService.validateJobTemplateFile(file);
+				},
+			},
+		});
 	}
 
 	initRoles(): void {
