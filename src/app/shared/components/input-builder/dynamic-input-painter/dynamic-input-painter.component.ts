@@ -132,8 +132,15 @@ export class DynamicInputPainterComponent implements OnInit {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-
 				this.addSchemaControl('array');
+				if (this.inputData?.answer) {
+					this.inputData?.answer.forEach(optionAnswer => {
+						const selectedOption = this.inputData?.options.find(option => option.option === optionAnswer);
+						if (selectedOption?.with_comment) {
+							this.selectedWithCommentOptions.push(optionAnswer);
+						}
+					});
+				}
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				let answer = this.inputData.answer ? this.inputData.answer[0] : '';
