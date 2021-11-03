@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "total_count": "Total Count",
         "add_new_role": "Add new Role",
         "advanced_filter": "Advanced Filter",
         "export_as_excel": "Export as Excel",
@@ -71,7 +72,14 @@
         "month_oct": "Oct",
         "month_nov": "Nov",
         "month_dec": "Dec",
-        "Number Of Applications": "Number Of Applications"
+        "Number Of Applications": "Number Of Applications",
+        "hiring_source": "Hiring Source",
+        "hiring_type": "Hiring Type",
+        "org_structure": "Organization Structure",
+        "city": "City",
+        "applicants_names": "Applicants Names",
+        "applied_vacancies_titles": "Applied Vacancies Titles",
+        "analytics_details": "Analytics Details"
     },
     "signup": {
         "first_name": "First Name",
@@ -90,7 +98,9 @@
         "cancel": "cancel",
         "created_successfully": "your account has been created successfully, please check your email for the confirmation link",
         "national_id": "National ID",
-        "national_id_placeholder": "Enter National ID"
+        "national_id_placeholder": "Enter National ID",
+        "editor_ltr": "LTR",
+        "show_more": "Show More"
     },
     "login": {
         "email": "Email",
@@ -112,6 +122,29 @@
         "apply": "apply"
     },
     "settings": {
+        "reminders": {
+            "reminders": "Reminders",
+            "create_new_reminder": "Create New Reminder",
+            "update_reminder": "Update Reminder",
+            "time": "Time",
+            "action": "Action",
+            "Before": "Before",
+            "After": "After",
+            "show_email_template": "Show Email Template",
+            "delete_reminder": "Delete Reminder",
+            "are_you_sure_you_want_to_delete_this_reminder": "Are you sure you want to delete this reminder?",
+            "reminders_list": "Reminders List",
+            "new_reminder_added_successfully": "New reminder added successfully",
+            "reminder_updated_successfully": "Reminder updated successfully",
+            "reminder_deleted_successfully": "Reminder deleted successfully",
+            "time_unit": "Time Unit",
+            "time_value": "Time Value",
+            "limit": "Limit",
+            "hour/s": "Hour/s",
+            "day/s": "Day/s",
+            "month/s": "Month/s",
+            "enabled": "Enabled"
+        },
         "questions_builder": {
             "questions_builder": "Questions Builder"
         },
@@ -514,7 +547,8 @@
             "agencies_search": "Agencies - Search",
             "agencies_bulk_cv_upload": "Agencies - Bulk CV Upload",
             "agencies_apply_to_job": "Agencies - Apply To Job",
-            "agencies_download_cv_template": "Agencies - Download CV Template"
+            "agencies_download_cv_template": "Agencies - Download CV Template",
+            "jobPost_share": "Job Post - Share"
         },
         "evaluation_form": {
             "select_category": "Select Category",
@@ -1238,7 +1272,8 @@
         "editor_reset_direction": "Reset Direction",
         "editor_direction": "Direction",
         "editor_rtl": "RTL",
-        "editor_ltr": "LTR"
+        "editor_ltr": "LTR",
+        "share": "Share"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -1482,7 +1517,15 @@
         "copy_job_success": "job post copied and requested successfully",
         "is_visible_on_job_seeker_side": "Is visible on job seeker side",
         "application_stages": "Application Stages",
-        "select_the_stages_you_want_to_use": "Select the stages you want to use:"
+        "select_the_stages_you_want_to_use": "Select the stages you want to use:",
+        "share_with_job_posting_services": "Share With Job Posting Services",
+        "select_job_posting_service_error_msg": "Please select the job posting services",
+        "latest_share_on": "Latest Share on",
+        "share_with_job_posting_services_response": "Share With Job Posting Services Response",
+        "service_name": "Service Name",
+        "response": "Response",
+        "error": "Error",
+        "field": "Field"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
@@ -2186,6 +2229,54 @@
             "general": "General:",
             "hr": "HR:",
             "copy_info": "Copyright 2021 © Al Seef Hospital. All Rights Reserved."
+        },
+        "etisalat_misr": {
+            "find_your_dream_job": "Find Your Dream Job With Us",
+            "join_us": "Join us and be part of it",
+            "current_openings": "Current Openings",
+            "view_all_jobs": "View All Jobs",
+            "who_we_are": "Who We Are",
+            "be_part_of_something_greater": "Be part of something greater",
+            "who_we_are_desc": "Aliquam faucibus, odio nec commodo aliquam, neque felis placerat dui, a porta ante lectus dapibus est. Aliquam a bibendum mi, sed condimentum est. Mauris arcu odio, vestibulum quis dapibus sit amet, finibus id turpis. Aliquam semper fringilla semper. Sed nec velit.",
+            "working_with_us": "WORKING WITH US",
+            "find_your_true_calling": "Find your true calling",
+            "working_with_us_desc": "Aliquam faucibus, odio nec commodo aliquam, neque felis placerat dui, a porta ante lectus dapibus est. Aliquam a bibendum mi, sed condimentum est. Mauris arcu odio, vestibulum quis dapibus sit amet, finibus id turpis. Aliquam semper fringilla semper. Sed nec velit.",
+            "how_do_we_hire": "How Do We Hire?",
+            "application": "Application",
+            "initial_interview": "Initial Interview",
+            "final_interview": "Final Interview",
+            "assessment": "Assessment",
+            "decision": "Decision",
+            "offer": "Offer",
+            "interview_tips": "Interview Tips",
+            "interview_tips_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "get_to_know_about_us": "Get to Know About Us",
+            "get_to_know_about_us_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "make_a_list": "Make a List",
+            "make_a_list_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "tailor_your_cv": "Tailor Your CV",
+            "tailor_your_cv_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "prepare_for_interview": "Prepare for Interview",
+            "prepare_for_interview_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "ask_questions": "Ask Questions",
+            "ask_questions_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "be_your_best_self": "Be Your Best Self",
+            "be_your_best_self_desc": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer.",
+            "get_to_know_us": "Get To Know Us",
+            "about_us": "About Us",
+            "coverage_map": "Coverage Map",
+            "vendor_management_office": "Vendor Management Office",
+            "needs_help": "Needs Help?",
+            "find_nearest_store": "Find Nearest Store",
+            "contact_us": "Contact Us",
+            "feedback": "Feedback",
+            "looking_for_more": "Looking For More?",
+            "emerald": "Emerald",
+            "demagh_tanya": "Demagh Tanya",
+            "hekaya": "Hekaya",
+            "el_kart_prepaid": "El Kart Prepaid",
+            "adsl": "ADSL",
+            "copy_info": "Copyright © 1998-2021 Etisalat Misr Company, All Rights Reserved"
         }
     },
     "technical_settings": {

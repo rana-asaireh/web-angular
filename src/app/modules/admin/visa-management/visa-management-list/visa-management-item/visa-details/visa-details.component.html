@@ -20,9 +20,7 @@
 	</div>
 	<div class="row my-1">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.end_date' | translate }}:</span>
-		<span class="col-md-7 fs-15">{{
-			visa.visa_end_date | localizedDate: 'd MMMM, y':undefined:translateService.currentLang
-		}}</span>
+		<span class="col-md-7 fs-15">{{ visa.visa_end_date | localizedDate: 'd MMMM, y' }}</span>
 	</div>
 	<div class="row my-1">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.visa_status' | translate }}:</span>

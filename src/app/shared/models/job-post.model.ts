@@ -251,6 +251,12 @@ export interface HiddenFields {
 	marital_status: boolean;
 }
 
+export interface ExternalShare {
+	_id: string;
+	with: string;
+	at: Date;
+}
+
 export interface JobPostGETModel {
 	deleted: boolean;
 	_id: string;
@@ -273,6 +279,7 @@ export interface JobPostGETModel {
 	hidden_fields?: HiddenFields;
 	stages_clone: Stage[];
 	applicants_count: number;
+	external_shares?: ExternalShare[];
 }
 
 export interface JobPosts {

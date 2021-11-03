@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -11,6 +11,7 @@ import { map } from 'rxjs/operators';
 import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/copy-job-post-modal.component';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { upperCase } from '@shared/utilities/string';
+import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -38,6 +39,14 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.share_with_agency',
 			icon: 'ios_share',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER,
+			label: 'man_power_plan.share_with_job_posting_services',
+			roles: [],
+			permission: ADMIN_ROLES.JOB_POST_SHARE,
+			confirmationLabel: 'man_power_plan.share_with_job_posting_services',
+			icon: 'share',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
@@ -203,8 +212,11 @@ export class JobPostListService {
 		}
 		const roles = this.currentUserService.getUserRoles();
 		return this.allJobPostActions.filter(action => {
+			if (action.permission) {
+				return this.currentUserService.hasPermission(action.permission);
+			}
 			return roles.find(role => {
-				return action.roles.indexOf(role) > -1;
+				return (action.roles as string[]).indexOf(role) > -1;
 			});
 		});
 	}
@@ -214,79 +226,90 @@ export class JobPostListService {
 		if (status === 'Requested - Pending') {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'cancel_job' || action.key === 'put_on_hold' || action.key === 'details';
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
+				);
 			});
 		} else if (status === 'Requested - Approved') {
 			// publish, cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'publish_job' ||
-					action.key === 'cancel_job' ||
-					action.key === 'put_on_hold' ||
-					action.key === 'details'
+					action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
 		} else if (status === 'Requested - Rejected') {
 			// details, cancel, put on hold, request again
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'details' ||
-					action.key === 'cancel_job' ||
-					action.key === 'put_on_hold' ||
-					action.key === 're_request_job'
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
+					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
 		} else if (status === 'Requested - On Hold') {
 			// request, cancel, details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'request_job' || action.key === 'cancel_job' || action.key === 'details';
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
+				);
 			});
 		} else if (status === 'Requested - Cancelled') {
 			// details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'details';
+				return action.key === JOB_POST_ITEM_ACTIONS.DETAILS;
 			});
 		} else if (status === 'Published - Active') {
 			// close, cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'close_job' ||
-					action.key === 'cancel_job' ||
-					action.key === 'put_on_hold' ||
-					action.key === 'details' ||
-					action.key === 'share_to_agency' ||
-					action.key === 'copy_job_post'
+					action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER
 				);
 			});
 		} else if (status === 'Published - Expired') {
 			// close, cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'cancel_job' ||
-					action.key === 're_open_job' ||
-					action.key === 'details' ||
-					action.key === 'copy_job_post'
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
 				);
 			});
 		} else if (status === 'Published - On Hold') {
 			// cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === 'cancel_job' ||
-					action.key === 're_open_job' ||
-					action.key === 'details' ||
-					action.key === 'copy_job_post'
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
 				);
 			});
 		} else if (status === 'Published - Cancelled') {
 			// details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'details' || action.key === 'copy_job_post';
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS || action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+				);
 			});
 		} else {
 			// request
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'request_job';
+				return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
 			});
 		}
 	}
@@ -364,9 +387,26 @@ export class JobPostListService {
 			queryParams: params,
 		});
 	}
+
 	uploadBulkJobPosts(posts: any, statusOnImport = ''): Observable<any> {
 		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, posts, {
 			params: new HttpParams().append('status_on_import', statusOnImport),
 		});
+	}
+
+	getJobPostingProviders(): Observable<JobPostingServiceGetModel[]> {
+		return this.http.get(apiPaths.admin.jobPosting.getJobPostingProviders).pipe(
+			map((data: any) => {
+				return data as JobPostingServiceGetModel[];
+			}),
+		);
+	}
+
+	shareWithJobPostingProviders(payload: ShareJobRequestModel[]): Observable<ShareJobRequestModel[]> {
+		return this.http.post(apiPaths.admin.jobPosting.shareWithJobPostingProviders, payload).pipe(
+			map((data: any) => {
+				return data as ShareJobRequestModel[];
+			}),
+		);
 	}
 }
