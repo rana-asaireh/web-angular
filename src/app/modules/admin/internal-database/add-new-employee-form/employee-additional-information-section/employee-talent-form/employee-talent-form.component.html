@@ -1,48 +1,60 @@
-<div class="row border-bottom pb-4 mb-4" *ngFor="let skillForm of skillFormArray.controls; index as i">
-	<div class="col-md-3">
-		<hyr-dynamic-input-painter
-			[formGroup]="$any(skillForm)"
-			[inputData]="skillLevel"
-			(dropDownChanged)="skillLevelChanged($event, i)"
-		></hyr-dynamic-input-painter>
-	</div>
-	<div class="col-md-3">
-		<hyr-dynamic-input-painter
-			[formGroup]="$any(skillForm)"
-			[inputData]="performanceResult"
-		></hyr-dynamic-input-painter>
-	</div>
-	<div class="col-md-3">
-		<hyr-form-input [form]="$any(skillForm)" [input]="year"></hyr-form-input>
-	</div>
-	<div class="col-md-3 d-flex flex-column justify-content-end p-0">
+<div class="border-bottom pb-4 mb-4" *ngFor="let skillForm of skillFormArray.controls; index as i; last as last">
+	<div class="d-flex justify-content-end" *ngIf="skillFormArray.length !== 1">
 		<hyr-button
 			type="button"
-			classes="btn-outline-primary"
-			label="internal_database.add_more"
-			(clicked)="addTalent()"
+			icon="close"
+			classes="text-danger btn-sm px-1"
+			(clicked)="removeSkillLevelForm(i)"
 		></hyr-button>
 	</div>
+	<div class="row">
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="$any(skillForm)"
+				[inputData]="skillLevel"
+				(dropDownChanged)="skillLevelChanged($event, i)"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="$any(skillForm)"
+				[inputData]="performanceResult"
+				(dropDownChanged)="performanceResultChanged($event, i)"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input
+				[form]="$any(skillForm)"
+				[input]="year"
+				(textBoxUpdated)="yearChanged($event, i)"
+				(textBoxChange)="yearChanged($event, i)"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-3 d-flex flex-column justify-content-end p-0" *ngIf="last">
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary"
+				label="internal_database.add_more"
+				(clicked)="addSkillLevelForm()"
+			></hyr-button>
+		</div>
+	</div>
 </div>
-<div class="row px-3 mb-4" *ngIf="talents.length">
-	<table class="col-md-9 table">
-		<tr class="bg-body">
-			<th scope="col" class="text-headings">
-				{{ 'internal_database.key_talent' | translate }}
-			</th>
-			<th scope="col" class="text-headings text-center">
-				{{ 'internal_database.performance_result' | translate }}
-			</th>
-			<th scope="col" class="text-headings text-right">
-				{{ 'internal_database.year' | translate }}
-			</th>
-		</tr>
-		<tbody>
-			<tr *ngFor="let selectedTalent of talents">
-				<td>{{ selectedTalent.talent.name }}</td>
-				<td class="text-center text-capitalize">{{ selectedTalent.performanceResult }}</td>
-				<td class="text-right">{{ selectedTalent.year }}</td>
-			</tr>
-		</tbody>
-	</table>
+<div class="mb-4 px-3" *ngIf="skills.length">
+	<div class="row">
+		<div class="col-md-3 text-headings bg-body py-2">
+			{{ 'internal_database.skill_level' | translate }}
+		</div>
+		<div class="col-md-3 text-headings bg-body py-2">
+			{{ 'internal_database.performance_result' | translate }}
+		</div>
+		<div class="col-md-3 text-headings bg-body py-2">
+			{{ 'internal_database.year' | translate }}
+		</div>
+	</div>
+	<div class="row" *ngFor="let skill of skills; odd as odd">
+		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.skillLevel }}</div>
+		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.performanceResult }}</div>
+		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.year }}</div>
+	</div>
 </div>

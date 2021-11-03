@@ -2338,9 +2338,6 @@
         "remark": "Remark",
         "skill_level": "Skill Level",
         "performance_result": "Performance Result",
-        "best": "Best",
-        "excellent": "Excellent",
-        "poor": "Poor",
         "year": "Year",
         "add_more": "Add More",
         "compensation_and_benefit": "Compensation & Benefit",
@@ -2375,6 +2372,7 @@
         "yes": "Yes",
         "no": "No",
         "remark_recommendation": "Remark (Recommendation)",
-        "national_security_id": "National Security ID"
+        "national_security_id": "National Security ID",
+        "remove_skill_confirmation": "Are you sure you want to remove this skill?"
 	}
 }

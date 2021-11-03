@@ -1,8 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -14,7 +17,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	skillFormArray: FormArray = new FormArray([]);
-	talents: { talent: any; performanceResult: string; year: string }[] = [];
+	skills: { skillLevel: string; performanceResult: string; year: string }[] = [];
 	lastSelectedTalentName = '';
 	skillLevel: DynamicInput = {
 		key: 'skill_level',
@@ -34,23 +37,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 		validations: {
 			exists: false,
 		},
-		options: [
-			{
-				_id: 'best',
-				option: 'internal_database.best',
-				with_comment: false,
-			},
-			{
-				_id: 'excellent',
-				option: 'internal_database.excellent',
-				with_comment: false,
-			},
-			{
-				_id: 'poor',
-				option: 'internal_database.poor',
-				with_comment: false,
-			},
-		],
+		options: [],
 	};
 	year = new TextBox({
 		key: 'year',
@@ -62,7 +49,11 @@ export class EmployeeTalentFormComponent implements OnInit {
 		},
 	});
 
-	constructor(private inputGeneratorService: InputsGeneratorService) {}
+	constructor(
+		private inputGeneratorService: InputsGeneratorService,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -70,22 +61,40 @@ export class EmployeeTalentFormComponent implements OnInit {
 
 	initializeForm(): void {
 		this.form.addControl('skillFormArray', this.skillFormArray);
-		this.addTalent();
+		this.addSkillLevelForm();
+	}
+
+	addSkillLevelForm(): void {
+		this.skillFormArray.push(this.inputGeneratorService.generateFormGroup([this.year]));
+		this.skills.push({
+			skillLevel: '',
+			performanceResult: '',
+			year: '',
+		});
+	}
+
+	removeSkillLevelForm(index: number): void {
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.body = this.translateService.instant('internal_database.remove_skill_confirmation');
+		modal.result.then(
+			() => {
+				this.skillFormArray.removeAt(index);
+				this.skills.splice(index, 1);
+			},
+			() => {},
+		);
 	}
 
 	skillLevelChanged(event: { id: string; input: Dropdown }, index: number): void {
-		this.lastSelectedTalentName = event.input.options?.find(option => option.key === event.id)?.value || '';
-		console.log(index);
+		this.skills[index].skillLevel = event.input.options?.find(option => option.key === event.id)?.value || '';
 	}
 
-	addTalent(): void {
-		this.skillFormArray.push(this.inputGeneratorService.generateFormGroup([this.year]));
-		// console.log(this.skillFormArray.get(this.year.key));
-		// this.talents.push({
-		// 	talent: { _id: this.talentForm.value.skill_level, name: this.lastSelectedTalentName },
-		// 	performanceResult: this.talentForm.value.performance_result,
-		// 	year: this.talentForm.value.year,
-		// });
-		// this.talentForm.reset();
+	performanceResultChanged(event: { id: string; input: Dropdown }, index: number): void {
+		this.skills[index].performanceResult =
+			event.input.options?.find(option => option.key === event.id)?.value || '';
+	}
+
+	yearChanged(event: any, index: number): void {
+		this.skills[index].year = event.control.value;
 	}
 }

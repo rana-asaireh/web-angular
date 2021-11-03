@@ -2222,9 +2222,6 @@
 		"remark": "ملاحظة",
 		"skill_level": "مستوى المهارة",
 		"performance_result": "نتيجة الأداء",
-        "best": "الأفضل",
-        "excellent": "ممتاز",
-        "poor": "سيء",
 		"year": "السنة",
 		"add_more": "أضف المزيد",
 		"compensation_and_benefit": "التعويضات والفوائد",
@@ -2259,6 +2256,7 @@
         "yes": "نعم",
         "no": "لا",
         "remark_recommendation": "ملاحظة (توصية)",
-		"national_security_id": "معرف الأمن القومي"
+		"national_security_id": "معرف الأمن القومي",
+		"remove_skill_confirmation": "هل أنت متأكد أنك تريد إزالة هذه المهارة؟"
 	}
 }
