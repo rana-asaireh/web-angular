@@ -96,7 +96,11 @@ export function removeSpaces(name: string): string {
 }
 
 // replace all string occurrences
-export function replaceAllOccurrences(content: string, stringToBeReplaced: string, valueToReplace: any): string {
+export function replaceAllTemplateVariablesOccurrences(
+	content: string,
+	stringToBeReplaced: string,
+	valueToReplace: any,
+): string {
 	if (stringToBeReplaced) {
 		return content.replace(
 			new RegExp(stringToBeReplaced.charAt(0) === '$' ? '\\' + stringToBeReplaced : stringToBeReplaced, 'g'),

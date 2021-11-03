@@ -33,7 +33,7 @@ export class EditorComponent implements OnInit, OnChanges {
 			],
 		},
 		fontSize: {
-			options: [9, 11, 13, 'default', 17, 19, 21],
+			options: [9, 11, 13, 14, 'default', 16, 17, 19, 21],
 		},
 		toolbar: {
 			items: [
@@ -117,6 +117,7 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	onReady(editor: ClassicEditor): void {
 		this.editor = editor;
+		// TODO:: make the separator for all instances in the page
 		const elm = document.createElement(`div`);
 		elm.className = 'separator-container';
 		document.querySelector('.ck-editor')?.prepend(elm);
@@ -134,6 +135,7 @@ export class EditorComponent implements OnInit, OnChanges {
 	}
 
 	generatePageBreaks(): void {
+		// TODO:: make the editor page break for all instances in the page
 		const ckContent: HTMLElement | null = document.querySelector('.ck-content')
 			? document.querySelector('.ck-content')
 			: null;

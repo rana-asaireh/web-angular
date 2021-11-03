@@ -24,7 +24,7 @@ import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DEBOUNCE_TIME } from '@shared/constants';
 import { EditorService } from '@shared/components/editor/editor.service';
-import { replaceAllOccurrences } from '@shared/utilities/string';
+import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -482,7 +482,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		if (offer) {
 			// replace offer variables
 			variablesToReplace.forEach((item: { name: string; value: any }) => {
-				offer = replaceAllOccurrences(offer, item.name, item.value);
+				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});
 			return offer;
 		}
@@ -555,7 +555,6 @@ export class OfferDetailsFormComponent implements OnInit {
                             margin-inline-start: 0px;
                             margin-inline-end: 0px;
                             line-height: 24px!important;
-                            vertical-align: baseline;
                             margin: 0px;
                             margin-bottom: 4px!important;
                             padding: 0px;

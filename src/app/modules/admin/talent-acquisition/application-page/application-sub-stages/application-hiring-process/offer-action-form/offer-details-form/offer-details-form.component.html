@@ -106,6 +106,12 @@
 					[disabled]="isGenerateNewOfferDisabled"
 				>
 				</hyr-button>
+				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
+					{{
+						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode'
+							| translate
+					}}
+				</label>
 			</div>
 		</div>
 		<div class="col-12 col-xl-9 pt-3 d-flex flex-column">
@@ -122,12 +128,6 @@
 					></hyr-editor>
 					<label class="text-danger fs-13 my-2" *ngIf="!editorContent && submitted">
 						{{ 'validation.is_required' | translate }}
-					</label>
-					<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
-						{{
-							'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode'
-								| translate
-						}}
 					</label>
 				</div>
 				<div *ngIf="currentOfferLetter?.is_document" class="text-center">
