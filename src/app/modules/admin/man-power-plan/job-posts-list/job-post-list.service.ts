@@ -409,4 +409,12 @@ export class JobPostListService {
 			}),
 		);
 	}
+
+	reShareWithJobPostingProviders(payload: ShareJobRequestModel[]): Observable<ShareJobRequestModel[]> {
+		return this.http.put(apiPaths.admin.jobPosting.reShareWithJobPostingProviders, payload).pipe(
+			map((data: any) => {
+				return data as ShareJobRequestModel[];
+			}),
+		);
+	}
 }

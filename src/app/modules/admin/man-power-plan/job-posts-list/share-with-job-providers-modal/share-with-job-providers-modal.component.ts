@@ -88,7 +88,12 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 					return { name: service.name };
 				});
 			const payload = this.formatShareJobPayload(this.jobPostId, selectedServicesNames);
-			this.shareJobPost(payload);
+			if (this.jobExternalShares && this.jobExternalShares.length) {
+				// reShare
+				this.reShareJobPost(payload);
+			} else {
+				this.shareJobPost(payload);
+			}
 		}
 	}
 
@@ -103,6 +108,18 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	shareJobPost(payload: ShareJobRequestModel[]): void {
 		this.jobPostListService.shareWithJobPostingProviders(payload).subscribe(
+			data => {
+				this.isLoading = false;
+				this.activeModal.close(data);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	reShareJobPost(payload: ShareJobRequestModel[]): void {
+		this.jobPostListService.reShareWithJobPostingProviders(payload).subscribe(
 			data => {
 				this.isLoading = false;
 				this.activeModal.close(data);
