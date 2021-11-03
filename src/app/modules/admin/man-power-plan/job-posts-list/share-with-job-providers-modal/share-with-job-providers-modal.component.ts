@@ -88,7 +88,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 					return { name: service.name };
 				});
 			const payload = this.formatShareJobPayload(this.jobPostId, selectedServicesNames);
-			if (this.jobExternalShares && this.jobExternalShares.length) {
+			if (this.jobExternalShares?.length) {
 				// reShare
 				this.reShareJobPost(payload);
 			} else {
