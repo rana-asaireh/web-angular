@@ -948,6 +948,8 @@
             "Visastatuses": "Visastatuses"
         },
         "job_templates": {
+            "download_job_templates": "Download Job Templates",
+            "import_job_templates": "Import Templates",
             "job_templates": "Job Templates",
             "job_code": "Job code",
             "job_title": "Job Title",

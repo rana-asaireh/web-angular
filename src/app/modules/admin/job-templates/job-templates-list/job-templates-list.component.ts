@@ -53,7 +53,7 @@ export class JobTemplatesListComponent implements OnInit {
 	initForm(): void {
 		this.bulkCvs = new FileUpload({
 			key: 'bulCvs',
-			label: 'agency.import_bulk_cv',
+			label: 'settings.job_templates.import_job_templates',
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				hideTopLabel: true,
