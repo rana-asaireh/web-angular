@@ -1,0 +1,10 @@
+@import 'src/app/styles/variables';
+
+.card-container {
+	min-height: 200px;
+	max-width: 200px;
+
+	&:hover {
+		box-shadow: $light-shadow;
+	}
+}

@@ -417,6 +417,12 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
 					},
 					{
+						title: 'settings.form_builder.reg_form_builder',
+						link: '/admin/form-builder',
+						// TODO:: add permession
+						hasPermission: true,
+					},
+					{
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),

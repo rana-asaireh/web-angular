@@ -1,0 +1,23 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto" id="modal-title">
+		{{ 'settings.form_builder.add_new_registration_form' | translate }}
+	</h5>
+</div>
+<div class="modal-body">
+	<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="formGroup">
+		<div class="d-flex flex-column w-100">
+			<hyr-form-input [input]="englishRegistrationFormName" [form]="formGroup" class="mb-3"></hyr-form-input>
+			<hyr-form-input [input]="arabicRegistrationFormName" [form]="formGroup" class="mb-3"></hyr-form-input>
+			<hyr-form-input [input]="icon" [form]="formGroup" class="mb-3"></hyr-form-input>
+		</div>
+	</form>
+</div>
+
+<div class="modal-footer justify-content-center border-0 py-3">
+	<button type="button" class="btn btn-outline-primary" (click)="activeModal.dismiss(false)">
+		{{ 'others.cancel' | translate }}
+	</button>
+	<button type="button" class="btn btn-primary" (click)="activeModal.dismiss()">
+		{{ 'others.ok' | translate }}
+	</button>
+</div>

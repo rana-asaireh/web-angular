@@ -851,7 +851,13 @@
 			"insert_choice": "ادرج خيار",
 			"answer_choice": "خيار الاجابة",
 			"with_comment": "مع تعليق",
-			"please_clarify_your_answer": "الرجاء توضيح اجابتك"
+			"please_clarify_your_answer": "الرجاء توضيح اجابتك",
+            "reg_form_builder":"صانع نماذج التسجيل",
+            "reg_form_builder_list": "قائمة نماذج التسجيل",
+            "add_new": "أضف جديد",
+            "add_new_registration_form": "اضف نموذج تسجيل جديد",
+            "update_registration_form": "تحديث نموذج التسجيل",
+            "form_name": "اسم النموذج"
 		},
 		"dictionary": {
 			"dictionary": "القاموس",
@@ -1197,7 +1203,9 @@
 		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
 		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
 		"share": "مشاركة",
-        "show_more": "عرض المزيد"
+        "show_more": "عرض المزيد",
+        "english_name": "الاسم بالانجليزية",
+        "arabic_name": "الاسم بالعربية"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

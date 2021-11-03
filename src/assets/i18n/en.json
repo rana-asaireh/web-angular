@@ -910,7 +910,13 @@
             "answer_choice": "Answer Choice",
             "with_comment": "With Comment",
             "please_clarify_your_answer": "Please clarify your Answer",
-            "dropdown_values": "Dropdown Values"
+            "dropdown_values": "Dropdown Values",
+            "reg_form_builder": "Registration Form Builder",
+            "reg_form_builder_list": "Registration Form Builder List",
+            "add_new": "Add New",
+            "add_new_registration_form": "Add New Registration Form",
+            "update_registration_form": "Update Registration Form ",
+            "form_name": "Form Name"
         },
         "dictionary": {
             "create_new": "Create New",
@@ -1273,7 +1279,9 @@
         "editor_direction": "Direction",
         "editor_rtl": "RTL",
         "editor_ltr": "LTR",
-        "share": "Share"
+        "share": "Share",
+        "english_name": "English Name",
+        "arabic_name": "Arabic Name"
     },
     "forget_password": {
         "forget_password": "Forget Password",

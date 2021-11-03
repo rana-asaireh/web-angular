@@ -60,6 +60,7 @@ import { WorkExperienceDateFormComponent } from './complete-registration-form/pr
 import { EmptyProfileSectionComponent } from './profile/profile-components/empty-profile-section/empty-profile-section.component';
 import { UploadCvFormComponent } from './complete-registration-form/profile-forms-components/upload-cv-form/upload-cv-form.component';
 import { EducationFormComponent } from './complete-registration-form/profile-forms-components/educations-form/education-form/education-form.component';
+import { RegistrationFormComponent } from './registration-form/registration-form.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -116,7 +117,7 @@ const components = [
 	UploadCvFormComponent,
 ];
 @NgModule({
-	declarations: [components, EducationFormComponent],
+	declarations: [components, EducationFormComponent, RegistrationFormComponent],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
 	exports: [components],
