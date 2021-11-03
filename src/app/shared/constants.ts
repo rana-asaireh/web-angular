@@ -155,6 +155,7 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_LAYOUTS_CREATE: 'evaluation_form_layouts_create',
 	EVALUATION_FORM_LAYOUTS_UPDATE: 'evaluation_form_layouts_update',
 	EVALUATION_FORM_LAYOUTS_DELETE: 'evaluation_form_layouts_delete',
+	JOB_POST_SHARE: 'jobPost_share',
 	SLA_REMINDER_LIST: 'slaReminders_list',
 	SLA_REMINDER_CREATE: 'slaReminders_create',
 	SLA_REMINDER_UPDATE: 'slaReminders_update',
@@ -368,6 +369,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	REJECT_JOB: 'reject_job',
 	SHARE_TO_AGENCY: 'share_to_agency',
 	COPY_JOB_POST: 'copy_job_post',
+	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [

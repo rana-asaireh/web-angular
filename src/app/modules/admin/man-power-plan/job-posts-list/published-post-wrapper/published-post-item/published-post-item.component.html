@@ -1,12 +1,12 @@
 <div class="bg-white light-shadow primary-radius m-2 text-headings fs-14">
 	<div class="page-head border-bottom p-2 justify-content-end">
-		<div class="d-flex">
+		<div class="d-flex action-container">
 			<hyr-button
-				*ngFor="let action of actions"
+				*ngFor="let action of actions; last as last"
 				[label]="(action.icon ? '' : action.label) | translate"
 				classes="mr-1 px-1 text-headings bg-white btn-sm btn-outline-primary"
 				[ngbTooltip]="action.label | translate"
-				placement="bottom"
+				[placement]="last ? (document.dir === 'rtl' ? 'right' : 'left') : 'bottom'"
 				[icon]="action.icon"
 				(clicked)="performAction(action)"
 			></hyr-button>

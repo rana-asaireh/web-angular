@@ -19,10 +19,7 @@
 					</div>
 					<span class="mt-1 fs-12 text-black">
 						{{ 'talent_acquisition.requested_at' | translate }}
-						{{
-							sharedOffer.updatedAt
-								| localizedDate: 'd MMM, y h:mm a':undefined:translateService.currentLang
-						}}
+						{{ sharedOffer.updatedAt | localizedDate: 'd MMM, y h:mm a' }}
 					</span>
 				</div>
 				<div
