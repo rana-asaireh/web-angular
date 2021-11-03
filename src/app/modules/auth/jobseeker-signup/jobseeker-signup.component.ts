@@ -36,7 +36,9 @@ export class JobseekerSignupComponent implements OnInit {
 
 	submitSignup = (signupData: any) => {
 		this.isLoading = true;
-		signupData.registration_form = this.localStorageService.getLocalStorageItem('formId') || '';
+		if (this.localStorageService.getLocalStorageItem('formId')) {
+			signupData.registration_form = this.localStorageService.getLocalStorageItem('formId');
+		}
 		this.authService.signupJobseeker(signupData).subscribe(
 			() => {
 				this.toastService.show(this.translationService.instant('signup.created_successfully'), {
