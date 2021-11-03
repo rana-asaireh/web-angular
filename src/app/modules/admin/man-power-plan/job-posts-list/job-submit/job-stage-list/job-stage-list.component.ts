@@ -94,7 +94,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		if (this.stageClone.length && !isCopy) {
 			selectedStagesIds = this.stageClone.map(stage => stage._id);
 		} else {
-			selectedStagesIds = this.stageList.filter(stage => stage.fixed).map(stage => stage._id);
+			selectedStagesIds = this.stageList.map(stage => stage._id);
 		}
 		this.initializeForm(selectedStagesIds);
 	}

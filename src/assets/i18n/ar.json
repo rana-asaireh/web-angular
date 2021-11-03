@@ -891,6 +891,8 @@
 		},
 		"job_templates": {
 			"job_templates": "قوالب الوظائف",
+			"download_job_templates": "تحميل قوالب الوظيفة",
+			"import_job_templates": "استرداد القوالب",
 			"job_code": "كود الوظيفة",
 			"job_title": "مسمى وظيفي",
 			"title": "عنوان النموذج",
