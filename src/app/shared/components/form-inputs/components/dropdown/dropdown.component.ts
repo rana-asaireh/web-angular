@@ -25,6 +25,8 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Input() controlName: any;
 	@ViewChild('select') select!: any;
 	searchChanged: Subject<string> = new Subject<string>();
+	maxTimeToHideLoader = 4000;
+	isLoaderHidden = false;
 
 	constructor() {
 		this.input = {
@@ -97,6 +99,11 @@ export class DropdownComponent implements OnInit, OnChanges {
 		if (this.input.value) {
 			this.menuModel = this.input.value;
 		}
+
+		// max time to hide loader if no options available
+		setTimeout(() => {
+			this.isLoaderHidden = true;
+		}, this.maxTimeToHideLoader);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
