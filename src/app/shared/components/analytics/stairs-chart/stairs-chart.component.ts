@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-stairs-chart',
@@ -6,6 +7,8 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./stairs-chart.component.scss'],
 })
 export class StairsChartComponent implements OnInit {
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+
 	constructor() {}
 
 	@Input() analysisItem: any;

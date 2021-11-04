@@ -39,6 +39,7 @@ export class AgenciesListComponent implements OnInit {
 	filters: Filters | null = null;
 	params = {}; // search api query params
 	websiteSettings!: WebsiteSettings;
+	selectedFilter = FilterStatusOptions.ACTIVE;
 
 	constructor(
 		private translateService: TranslateService,
@@ -263,6 +264,7 @@ export class AgenciesListComponent implements OnInit {
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.searchLoading = true;
+		this.selectedFilter = $event.filter;
 		this.getAgenciesList(1, this.params, $event.filter);
 	}
 
@@ -276,7 +278,7 @@ export class AgenciesListComponent implements OnInit {
 
 	changePage(page: any): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAgenciesList(page, this.params);
+		this.getAgenciesList(page, this.params, this.selectedFilter);
 	}
 
 	reset(): void {

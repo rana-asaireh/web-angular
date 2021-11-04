@@ -8,7 +8,7 @@
 		>
 			{{ item.count }} {{ item.name }}
 			<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
-			<span *ngIf="item.percentage">({{ item.percentage | number: '1.2-2' }}%)</span>
+			<span *ngIf="item.percentage">({{ item.percentage | number: NUMBER_ROUND_2_DIGITS }}%)</span>
 		</div>
 	</div>
 </div>
