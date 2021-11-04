@@ -4,7 +4,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
+import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
@@ -23,6 +23,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	isFreeQuestion = false;
 	criterionValue!: InputBase<string | boolean>;
 	criterionName!: InputBase<string>;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 

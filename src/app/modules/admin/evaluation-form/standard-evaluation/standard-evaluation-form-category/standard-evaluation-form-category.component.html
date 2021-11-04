@@ -1,7 +1,7 @@
 <div class="mb-4 border-bottom pb-4">
 	<div class="d-flex justify-content-center align-items-center">
 		<h4 class="my-2">{{ category.name }}</h4>
-		<h5 class="my-2 mx-2 opacity-3">({{ category.weight }}%)</h5>
+		<h5 class="my-2 mx-2 opacity-3">({{ category.weight | number: NUMBER_ROUND_2_DIGITS }}%)</h5>
 	</div>
 
 	<div *ngFor="let criterion of category.criteria">
@@ -34,7 +34,9 @@
 	</div>
 
 	<div>
-		<h5 class="text-headings fs-18">{{ 'settings.evaluation_form.comments' | translate }}</h5>
+		<h5 class="text-headings fs-18 d-flex justify-content-start">
+			{{ 'settings.evaluation_form.comments' | translate }}
+		</h5>
 		<hyr-form-input [input]="comments" [form]="form"></hyr-form-input>
 	</div>
 </div>

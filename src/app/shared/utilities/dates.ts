@@ -17,12 +17,12 @@ export function hoursMinutesSeconds(timeObject: NgbTimeStruct): string {
 	return `${timeObject.hour}:${timeObject.minute}:${timeObject.second}`;
 }
 
-export function generateDateObject(dateObject: any): any {
+export function generateDateObject(dateObject: any, local = false): any {
 	const date = new Date(dateObject);
 	return {
-		day: date.getUTCDate(),
-		month: date.getUTCMonth() + 1,
-		year: date.getUTCFullYear(),
+		day: local ? date.getDate() : date.getUTCDate(),
+		month: local ? date.getMonth() + 1 : date.getUTCMonth() + 1,
+		year: local ? date.getFullYear() : date.getUTCFullYear(),
 	};
 }
 
