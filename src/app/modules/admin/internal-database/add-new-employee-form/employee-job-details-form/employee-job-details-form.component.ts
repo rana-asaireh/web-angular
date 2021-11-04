@@ -93,6 +93,34 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		},
 		options: [],
 	};
+	jobDetailsTimeFrameFrom = new Datepicker({
+		key: 'job_details_time_frame_from',
+		label: 'internal_database.time_frame',
+		placeholder: 'internal_database.from',
+		value: '',
+		config: {
+			defaultEmpty: true,
+		},
+	});
+	jobDetailsTimeFrameTo = new Datepicker({
+		key: 'job_details_time_frame_to',
+		label: 'internal_database.time_frame',
+		placeholder: 'internal_database.to',
+		value: '',
+		config: {
+			defaultEmpty: true,
+		},
+	});
+	projectCode = new TextBox({
+		key: 'project_code',
+		label: 'internal_database.project_code',
+	});
+	vacation = new TextBox({
+		key: 'vacation',
+		label: 'internal_database.vacation_rotation',
+		type: 'number',
+		validation: { min: 0 },
+	});
 
 	constructor(private inputGeneratorService: InputsGeneratorService) {}
 
@@ -110,5 +138,15 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 			this.projectAssignedDate.key,
 			this.inputGeneratorService.generateFormControl(this.projectAssignedDate),
 		);
+		this.form.addControl(
+			this.jobDetailsTimeFrameFrom.key,
+			this.inputGeneratorService.generateFormControl(this.jobDetailsTimeFrameFrom),
+		);
+		this.form.addControl(
+			this.jobDetailsTimeFrameTo.key,
+			this.inputGeneratorService.generateFormControl(this.jobDetailsTimeFrameTo),
+		);
+		this.form.addControl(this.projectCode.key, this.inputGeneratorService.generateFormControl(this.projectCode));
+		this.form.addControl(this.vacation.key, this.inputGeneratorService.generateFormControl(this.vacation));
 	}
 }

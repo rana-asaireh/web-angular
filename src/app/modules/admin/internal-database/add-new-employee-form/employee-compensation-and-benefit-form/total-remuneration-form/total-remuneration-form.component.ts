@@ -46,12 +46,6 @@ export class TotalRemunerationFormComponent implements OnInit {
 		},
 		validation: { min: 0 },
 	});
-	vacation = new TextBox({
-		key: 'vacation',
-		label: 'internal_database.vacation_rotation',
-		type: 'number',
-		validation: { min: 0 },
-	});
 
 	constructor(private inputGeneratorService: InputsGeneratorService) {}
 
@@ -74,6 +68,5 @@ export class TotalRemunerationFormComponent implements OnInit {
 			this.totalRemuneration.key,
 			this.inputGeneratorService.generateFormControl(this.totalRemuneration),
 		);
-		this.form.addControl(this.vacation.key, this.inputGeneratorService.generateFormControl(this.vacation));
 	}
 }

@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-employee-compensation-and-benefit-form',
@@ -9,9 +11,41 @@ import { FormGroup } from '@angular/forms';
 export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 
-	constructor() {}
+	benefitTimeFrameFrom = new Datepicker({
+		key: 'benefit_time_frame_from',
+		label: 'internal_database.time_frame',
+		placeholder: 'internal_database.from',
+		value: '',
+		config: {
+			defaultEmpty: true,
+		},
+	});
+	benefitTimeFrameTo = new Datepicker({
+		key: 'benefit_time_frame_to',
+		label: '',
+		placeholder: 'internal_database.to',
+		value: '',
+		config: {
+			defaultEmpty: true,
+		},
+	});
 
-	ngOnInit(): void {}
+	constructor(private inputGeneratorService: InputsGeneratorService) {}
+
+	ngOnInit(): void {
+		this.addControlsToForm();
+	}
+
+	addControlsToForm(): void {
+		this.form.addControl(
+			this.benefitTimeFrameFrom.key,
+			this.inputGeneratorService.generateFormControl(this.benefitTimeFrameFrom),
+		);
+		this.form.addControl(
+			this.benefitTimeFrameTo.key,
+			this.inputGeneratorService.generateFormControl(this.benefitTimeFrameTo),
+		);
+	}
 
 	calculateTotals(): void {
 		this.calculateBasePay();

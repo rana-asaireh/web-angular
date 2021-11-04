@@ -2341,7 +2341,9 @@
         "additional_information": "Additional Information",
         "inactive": "Inactive",
         "standby": "Standby",
-        "demob_date": "Demob Date",
+        "ecl_joining_date": "ECL Joining Date",
+        "demob_date_planned": "Demob Date Planned",
+        "demob_date_confirmed": "Demob Date Confirmed",
         "new_project_name": "New Project Name",
         "planned_joining_date": "Planned Joining Date",
         "last_grade": "Last Grade",
@@ -2383,6 +2385,10 @@
         "no": "No",
         "remark_recommendation": "Remark (Recommendation)",
         "national_security_id": "National Security ID",
-        "remove_skill_confirmation": "Are you sure you want to remove this skill?"
+        "remove_skill_confirmation": "Are you sure you want to remove this skill?",
+        "from": "From",
+        "to": "To",
+        "time_frame": "Time Frame",
+        "project_code": "Project Code"
 	}
 }

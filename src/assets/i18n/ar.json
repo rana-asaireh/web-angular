@@ -2225,7 +2225,9 @@
 		"additional_information": "معلومة اضافية",
 		"inactive": "غير نشط",
         "standby": "الاستعداد",
-		"demob_date": "تاريخ التسريح",
+		"ecl_joining_date": "تاريخ الانضمام إلى ECL",
+        "demob_date_planned": "تاريخ التسريح المخطط له",
+        "demob_date_confirmed": "تاريخ التسريح المؤكد",
 		"new_project_name": "اسم المشروع الجديد",
 		"planned_joining_date": "تاريخ الالتحاق المخطط له",
 		"last_grade": "آخر درجة",
@@ -2267,6 +2269,10 @@
         "no": "لا",
         "remark_recommendation": "ملاحظة (توصية)",
 		"national_security_id": "معرف الأمن القومي",
-		"remove_skill_confirmation": "هل أنت متأكد أنك تريد إزالة هذه المهارة؟"
+		"remove_skill_confirmation": "هل أنت متأكد أنك تريد إزالة هذه المهارة؟",
+		"from": "من",
+        "to": "إلى",
+		"time_frame": "الإطار الزمني",
+		"project_code": "رمز المشروع"
 	}
 }

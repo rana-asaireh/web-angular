@@ -40,9 +40,25 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 			},
 		],
 	};
-	demobDate = new Datepicker({
-		key: 'demob_date',
-		label: 'internal_database.demob_date',
+	eclJoiningDate = new Datepicker({
+		key: 'ecl_joining_date',
+		label: 'internal_database.ecl_joining_date',
+		value: '',
+		config: {
+			defaultEmpty: true,
+		},
+	});
+	demobDatePlanned = new Datepicker({
+		key: 'demob_date_planned',
+		label: 'internal_database.demob_date_planned',
+		value: '',
+		config: {
+			defaultEmpty: true,
+		},
+	});
+	demobDateConfirmed = new Datepicker({
+		key: 'demob_date_confirmed',
+		label: 'internal_database.demob_date_confirmed',
 		value: '',
 		config: {
 			defaultEmpty: true,
@@ -82,7 +98,18 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 	}
 
 	addControlsToForm(): void {
-		this.form.addControl(this.demobDate.key, this.inputGeneratorService.generateFormControl(this.demobDate));
+		this.form.addControl(
+			this.eclJoiningDate.key,
+			this.inputGeneratorService.generateFormControl(this.eclJoiningDate),
+		);
+		this.form.addControl(
+			this.demobDatePlanned.key,
+			this.inputGeneratorService.generateFormControl(this.demobDatePlanned),
+		);
+		this.form.addControl(
+			this.demobDateConfirmed.key,
+			this.inputGeneratorService.generateFormControl(this.demobDateConfirmed),
+		);
 		this.form.addControl(
 			this.newProjectName.key,
 			this.inputGeneratorService.generateFormControl(this.newProjectName),
