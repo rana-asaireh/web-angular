@@ -17,7 +17,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	skillFormArray: FormArray = new FormArray([]);
-	skills: { skillLevel: string; performanceResult: string; year: string }[] = [];
+	skills: { skillLevel: string; performanceResult: string; year: string; remark: string }[] = [];
 	lastSelectedTalentName = '';
 	skillLevel: DynamicInput = {
 		key: 'skill_level',
@@ -48,6 +48,16 @@ export class EmployeeTalentFormComponent implements OnInit {
 			max: 2040,
 		},
 	});
+	remark: DynamicInput = {
+		key: 'remark',
+		placeholder: '',
+		label: 'internal_database.remark',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		validations: {
+			exists: false,
+		},
+		options: [],
+	};
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -70,6 +80,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 			skillLevel: '',
 			performanceResult: '',
 			year: '',
+			remark: '',
 		});
 	}
 
@@ -96,5 +107,9 @@ export class EmployeeTalentFormComponent implements OnInit {
 
 	yearChanged(event: any, index: number): void {
 		this.skills[index].year = event.control.value;
+	}
+
+	remarkChanged(event: any, index: number): void {
+		this.skills[index].remark = event.control.value;
 	}
 }

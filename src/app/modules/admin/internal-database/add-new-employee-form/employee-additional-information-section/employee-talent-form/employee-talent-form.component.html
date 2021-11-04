@@ -7,7 +7,7 @@
 			(clicked)="removeSkillLevelForm(i)"
 		></hyr-button>
 	</div>
-	<div class="row">
+	<div class="row mb-2">
 		<div class="col-md-3">
 			<hyr-dynamic-input-painter
 				[formGroup]="$any(skillForm)"
@@ -39,6 +39,15 @@
 			></hyr-button>
 		</div>
 	</div>
+	<div class="row">
+		<div class="col-md-6">
+			<hyr-dynamic-input-painter
+				[formGroup]="$any(skillForm)"
+				[inputData]="remark"
+				(textAreaUpdated)="remarkChanged($event, i)"
+			></hyr-dynamic-input-painter>
+		</div>
+	</div>
 </div>
 <div class="mb-4 px-3" *ngIf="skills.length">
 	<div class="row">
@@ -51,10 +60,14 @@
 		<div class="col-md-3 text-headings bg-body py-2">
 			{{ 'internal_database.year' | translate }}
 		</div>
+		<div class="col-md-3 text-headings bg-body py-2">
+			{{ 'internal_database.remark' | translate }}
+		</div>
 	</div>
 	<div class="row" *ngFor="let skill of skills; odd as odd">
 		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.skillLevel }}</div>
 		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.performanceResult }}</div>
 		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.year }}</div>
+		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.remark }}</div>
 	</div>
 </div>
