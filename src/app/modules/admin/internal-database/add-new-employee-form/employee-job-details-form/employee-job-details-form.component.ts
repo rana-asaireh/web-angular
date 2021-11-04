@@ -104,7 +104,7 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	});
 	jobDetailsTimeFrameTo = new Datepicker({
 		key: 'job_details_time_frame_to',
-		label: 'internal_database.time_frame',
+		label: '',
 		placeholder: 'internal_database.to',
 		value: '',
 		config: {
