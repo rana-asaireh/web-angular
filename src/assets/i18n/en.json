@@ -247,7 +247,13 @@
             "study_majors": "Study Majors",
             "experience_levels": "Experience Levels",
             "marital_statuses": "Marital Statuses",
-            "visa_statuses": "Visa Statuses"
+            "visa_statuses": "Visa Statuses",
+            "current_statuses": "Current Statuses",
+            "performance_results": "Performance Results",
+            "skill_levels": "Skill Levels",
+            "categories": "Categories",
+            "products": "Products",
+            "specialties": "Specialties"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",

@@ -238,7 +238,13 @@
 			"locations.restored_successfully": "تم استرجاع الموقع بنجاح",
 			"locations.delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا الموقع؟",
 			"locations.restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا الموقع؟",
-			"locations.show_on_map": "أظهر على الخريطة"
+			"locations.show_on_map": "أظهر على الخريطة",
+			"current_statuses": "الحالات الحالية",
+            "performance_results": "نتائج الأداء",
+            "skill_levels": "مستويات المهارة",
+            "categories": "الفئات",
+            "products": "المنتجات",
+            "specialties": "التخصصات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",

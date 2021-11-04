@@ -319,6 +319,36 @@ export class LeftNavService {
 									},
 								],
 							},
+							{
+								title: 'settings.dropdown_values.current_statuses',
+								link: '/admin/dropdown-values/current-statuses',
+								hasPermission: true,
+							},
+							{
+								title: 'settings.dropdown_values.performance_results',
+								link: '/admin/dropdown-values/performance-results',
+								hasPermission: true,
+							},
+							{
+								title: 'settings.dropdown_values.skill_levels',
+								link: '/admin/dropdown-values/skill-levels',
+								hasPermission: true,
+							},
+							{
+								title: 'settings.dropdown_values.categories',
+								link: '/admin/dropdown-values/categories',
+								hasPermission: true,
+							},
+							{
+								title: 'settings.dropdown_values.products',
+								link: '/admin/dropdown-values/products',
+								hasPermission: true,
+							},
+							{
+								title: 'settings.dropdown_values.specialties',
+								link: '/admin/dropdown-values/specialties',
+								hasPermission: true,
+							},
 						],
 					},
 					{
