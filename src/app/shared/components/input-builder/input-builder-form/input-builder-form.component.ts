@@ -25,8 +25,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		multiple_options: true,
 		dropdown_values: true,
 		dropdown_list: true,
-		visa_dropdown: true,
 	};
+	@Input() additionalInputOptions: { key: string; value: string }[] = [];
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	inputTypes: InputBase<string> = new Dropdown({
@@ -235,16 +235,18 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			}
 			if (this.availableInputTypes.dropdown_list) {
 				this.inputTypes.options.push({
-					id: 3,
+					id: 5,
 					key: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					value: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				});
 			}
-			if (this.availableInputTypes.visa_dropdown) {
-				this.inputTypes.options.push({
-					id: 5,
-					key: INPUT_BUILDER_TYPES.VISA_DROPDOWN,
-					value: INPUT_BUILDER_TYPES.VISA_DROPDOWN,
+			if (this.additionalInputOptions.length) {
+				this.additionalInputOptions.forEach((additionalOption, index) => {
+					this.inputTypes.options?.push({
+						id: index + 6,
+						key: additionalOption.key,
+						value: additionalOption.value,
+					});
 				});
 			}
 		}

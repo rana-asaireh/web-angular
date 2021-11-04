@@ -6,7 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { IN_CHARGE } from '@shared/constants';
+import { IN_CHARGE, VISA_MANAGEMENT } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Observable } from 'rxjs';
@@ -129,6 +129,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
 	selectedCountryOfResidence: any[] = [];
+	additionalInputOptions = [
+		{
+			key: VISA_MANAGEMENT,
+			value: VISA_MANAGEMENT,
+		},
+	];
 
 	constructor(
 		public modal: NgbActiveModal,

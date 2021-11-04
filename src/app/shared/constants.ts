@@ -435,7 +435,6 @@ export const INPUT_BUILDER_TYPES = {
 	DROPDOWN_VALUES: 'dropdown_values',
 	DROPDOWN_LIST: 'dropdown_list',
 	UPLOAD: 'upload',
-	VISA_DROPDOWN: 'visa_management',
 };
 
 export enum DROPDOWN_VALUES {
@@ -505,3 +504,5 @@ export const REMINDERS_LIST = [
 	{ _id: 'day', option: 'settings.reminders.day/s' },
 	{ _id: 'month', option: 'settings.reminders.month/s' },
 ];
+
+export const VISA_MANAGEMENT = 'visa_management';

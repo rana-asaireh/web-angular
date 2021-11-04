@@ -20,7 +20,6 @@ export class InputBuilderModalComponent implements OnInit {
 		multiple_options: true,
 		dropdown_values: true,
 		dropdown_list: true,
-		visa_dropdown: false,
 	};
 	@Input() action = 'create';
 	@Output() formSubmitted = new EventEmitter<any>();
