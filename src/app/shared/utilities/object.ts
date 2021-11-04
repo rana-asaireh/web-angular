@@ -11,7 +11,5 @@ export function objectWithoutNullableData(object: any): any {
 		.forEach((itemKey: string) => {
 			objectWithoutEmptyData[itemKey] = object[itemKey];
 		});
-
-	console.log(objectWithoutEmptyData);
 	return objectWithoutEmptyData;
 }

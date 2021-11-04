@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { objectWithoutNullableData } from '@shared/utilities/object';
 import { ProfileService } from '../../../services/profile.service';
 
 @Component({
@@ -26,18 +27,8 @@ export class PersonalInformationModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
-				// remove nullable object properties
-				const objectWithoutEmptyData = {};
-				Object.keys(this.formGroup.value.personal_information)
-					.filter((key: string) => {
-						return this.formGroup.value.personal_information[key];
-					})
-					.forEach((itemKey: string) => {
-						objectWithoutEmptyData[itemKey] = this.formGroup.value.personal_information[itemKey];
-					});
-
 				const data = {
-					...objectWithoutEmptyData,
+					...objectWithoutNullableData(this.formGroup.value.personal_information),
 					date_of_birth: yearMonthDay(this.formGroup.value.personal_information.date_of_birth),
 				};
 				this.profileService.submitPersonalInformation(data).subscribe(() => {
