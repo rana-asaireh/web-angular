@@ -1,6 +1,6 @@
 import { Admin } from './admin.model';
 import { Unit } from './org-structure';
-import { ExtraDetails } from './job-post.model';
+import { ExternalShare, ExtraDetails } from './job-post.model';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
@@ -87,6 +87,7 @@ export interface JobPost {
 	visible_to_jobseeker: boolean;
 	stages_clone: Stage[];
 	shared_with: SharedWith[];
+	external_shares?: ExternalShare[];
 }
 
 export interface EditJobPostEvent {

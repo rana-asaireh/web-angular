@@ -4,14 +4,11 @@
 		<ul class="list-unstyled fs-14">
 			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
 				{{ 'job_seeker.interview_date' | translate }}:
-				{{ interview.details.time | localizedDate: 'd MMM, y':undefined:translate.currentLang }}
+				{{ interview.details.time | localizedDate: 'd MMM, y' }}
 			</li>
 			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_time' | translate }}:
-				{{ interview.details.time | localizedDate: 'h:mm a':undefined:translate.currentLang }} -
-				{{ interviewEndTime | localizedDate: 'h:mm a':undefined:translate.currentLang }} ({{
-					interview.details.timezone
-				}})
+				{{ 'job_seeker.interview_time' | translate }}: {{ interview.details.time | localizedDate: 'h:mm a' }} -
+				{{ interviewEndTime | localizedDate: 'h:mm a' }} ({{ interview.details.timezone }})
 			</li>
 			<li class="mb-1">
 				<div class="mb-1">
@@ -67,7 +64,7 @@
 			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
 		</div>
 	</div>
-	<div *ngIf="!interview.details.response" class="w-100 border-top mt-4 pt-4">
+	<div *ngIf="!interview.details.response" class="w-100 d-flex border-top mt-4 pt-4">
 		<hyr-button
 			type="button"
 			classes="btn-outline-primary"

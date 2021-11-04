@@ -1,4 +1,4 @@
-import { CurrentUserService } from './../../../../../shared/services/current-user/current-user.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostImportModalComponent } from './job-post-import-modal/job-post-import-modal.component';
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';

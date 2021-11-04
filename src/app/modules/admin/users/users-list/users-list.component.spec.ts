@@ -3,8 +3,6 @@ import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testin
 import { By } from '@angular/platform-browser';
 
 import { TranslateTestingModule } from 'ngx-translate-testing';
-import { UsersService } from '../services/users.service';
-import { MockUsersService } from '../services/mock-users-service';
 
 import { UsersListComponent } from './users-list.component';
 import { SharedModule } from '@shared/shared.module';
@@ -17,12 +15,7 @@ describe('UsersListComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [UsersListComponent],
-			providers: [
-				{
-					provide: UsersService,
-					useClass: MockUsersService,
-				},
-			],
+
 			imports: [
 				HttpClientModule,
 				SharedModule,

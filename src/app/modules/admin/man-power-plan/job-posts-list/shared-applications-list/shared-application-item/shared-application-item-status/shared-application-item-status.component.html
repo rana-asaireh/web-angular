@@ -16,10 +16,10 @@
 		<span class="ml-1">{{ 'talent_acquisition.profile' | translate }}</span>
 	</a>
 	{{ 'talent_acquisition.on' | translate }}
-	{{ sharedItem.at | localizedDate: 'long':undefined:translateService.currentLang }}.
+	{{ sharedItem.at | localizedDate: 'long' }}.
 	<span
 		class="mx-2 cursor-pointer fs-13 text-primary font-weight-bold"
-		placement="right"
+		[placement]="document.dir === 'rtl' ? 'left' : 'right'"
 		[ngbTooltip]="sharedItem.reason"
 		*ngIf="sharedItem.reason"
 	>
@@ -46,5 +46,5 @@
 	</a>
 	<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span>
 	{{ 'talent_acquisition.on' | translate }}
-	{{ sharedItem.at | localizedDate: 'long':undefined:translateService.currentLang }}.
+	{{ sharedItem.at | localizedDate: 'long' }}.
 </div>

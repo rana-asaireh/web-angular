@@ -1,12 +1,12 @@
 <div class="bg-white light-shadow primary-radius m-2 text-headings fs-14">
 	<div class="page-head border-bottom p-2 justify-content-end">
-		<div class="d-flex">
+		<div class="d-flex action-container">
 			<hyr-button
-				*ngFor="let action of actions"
+				*ngFor="let action of actions; last as last"
 				[label]="(action.icon ? '' : action.label) | translate"
 				classes="mr-1 px-1 text-headings bg-white btn-sm btn-outline-primary"
 				[ngbTooltip]="action.label | translate"
-				placement="bottom"
+				[placement]="last ? (document.dir === 'rtl' ? 'right' : 'left') : 'bottom'"
 				[icon]="action.icon"
 				(clicked)="performAction(action)"
 			></hyr-button>
@@ -93,7 +93,7 @@
 		<div
 			class="text-heading primary-border mx-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
 		>
-			<div class="font-weight-bold fs-20"></div>
+			<div class="font-weight-bold fs-20">{{ closedVacancies }}</div>
 			<div class="text-body fs-14">{{ 'man_power_plan.closed_vacancies' | translate }}</div>
 		</div>
 		<div

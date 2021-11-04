@@ -43,10 +43,7 @@
 						</a>
 					</div>
 					<div class="mb-2" *ngIf="activeInterview.slots.length === 1">
-						{{
-							activeInterview.slots[0].time
-								| localizedDate: 'd MMM, y  h:mm a':undefined:translateService.currentLang
-						}}
+						{{ activeInterview.slots[0].time | localizedDate: 'd MMM, y  h:mm a' }}
 					</div>
 					<div class="mb-2" *ngIf="getInterviewersList(activeInterview)">
 						{{ getInterviewersList(activeInterview) }}
@@ -183,10 +180,7 @@
 										ngbPanelToggle
 									>
 										<div class="mx-2 d-flex justify-content-center align-items-center">
-											{{
-												fromNgbDateToDate(dateObject)
-													| localizedDate: 'd MMM, y':undefined:translateService.currentLang
-											}}
+											{{ fromNgbDateToDate(dateObject) | localizedDate: 'd MMM, y' }}
 										</div>
 										<span class="material-icons" *ngIf="!opened"> add </span>
 										<span class="material-icons" *ngIf="opened"> remove </span>
@@ -277,6 +271,7 @@
 			[input]="evaluationFormsDropdown"
 			[form]="interviewForm"
 			class="mt-3 px-0 col-md-6"
+			(dropDownSearch)="searchEvaluationForms($event)"
 		></hyr-form-input>
 	</div>
 </div>

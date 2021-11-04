@@ -1,0 +1,167 @@
+import { FormGroup } from '@angular/forms';
+import { Injectable } from '@angular/core';
+import { AggregationBucket, Aggregations, Hit } from '@shared/models/elastic.model';
+import { FilterAccordionSection, Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
+import { ActivatedRoute, Router } from '@angular/router';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class ProcessFiltersService {
+	constructor(private route: ActivatedRoute, private router: Router) {}
+
+	processFilters(schema: FilterValueSchema[], onLoad = false): any {
+		let queryParams = {};
+		schema?.forEach((item: FilterValueSchema) => {
+			const value = this.setupFilterValue(item.control, item.single, item.limit);
+			if (value) {
+				queryParams[item.name] = value;
+			}
+		});
+		if (onLoad) {
+			queryParams = {
+				...queryParams,
+				...this.route.snapshot.queryParams,
+			};
+		} else {
+			this.setupURLFilters(queryParams, schema);
+		}
+
+		return queryParams;
+	}
+
+	// assign filters values to the url above
+	setupURLFilters(queryParams = {}, schema: FilterValueSchema[]): void {
+		const params = {};
+		// detect url query parameter that not still existed in filter
+		Object.keys(this.route.snapshot.queryParams).forEach((key: string) => {
+			if (schema?.find((schemaItem: FilterValueSchema) => schemaItem?.name === key) && !queryParams[key]) {
+				params[key] = null;
+			}
+		});
+
+		// merge null paramters with existed ones in one object
+		queryParams = {
+			...params,
+			...queryParams,
+		};
+
+		// manipulate url query paramters
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams,
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
+	}
+
+	setupFilterValue(control: any, single = false, limit = false): any {
+		if (single) {
+			if (control && !limit) {
+				return control;
+			}
+		} else {
+			if (control) {
+				const controlValues = Object.keys(control).filter(
+					(key: string) => control[key] && !key.includes('selectAll') && !key.includes('searchInput'),
+				);
+				if (controlValues?.length) {
+					return controlValues;
+				}
+			}
+		}
+		return null;
+	}
+
+	parseResponse(params: { data: any; page: number; customFields?: {} }): any {
+		const { data, page, customFields } = params;
+		// flatten elastic response
+		const applicantsList = data?.hits?.hits?.map((item: Hit) => {
+			return {
+				...item._source,
+				_id: item._id,
+				// append custom fields to response
+				...customFields,
+			};
+		});
+		// mimic paginated response from elastic response
+		const responseData = {
+			docs: applicantsList?.length ? applicantsList : [],
+			page: page || 1,
+			limit: 10,
+			// TODO: convert limit to dynamic
+			totalPages: (data?.hits?.total?.value || 10) / 10,
+			totalDocs: data?.hits?.total?.value,
+		};
+
+		const filters: Filters = {};
+		if (data?.aggregations) {
+			// prepare filters aggregations
+			Object.keys(data?.aggregations).forEach(key => {
+				const item: Aggregations = data.aggregations[key];
+				filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
+					return {
+						_id: bucket.key,
+						count: bucket.doc_count,
+						value: {
+							_id: bucket.key,
+							job_seeker: bucket.value?.buckets[0]?.key,
+						},
+					};
+				});
+			});
+		}
+		// scroll to top on filters response
+		return {
+			// paginated response
+			responseData,
+			// aggregation filters data
+			filters,
+		};
+	}
+
+	patchPreviousFilters(
+		formGroup: FormGroup,
+		filters: any,
+		filterSections: FilterAccordionSection[],
+		isOnLoad = false,
+	): void {
+		setTimeout(() => {
+			formGroup.patchValue(filters);
+			if (isOnLoad) {
+				// filter initial url paramters in case of all jobs
+				Object.keys(formGroup.controls).forEach((key: string) => {
+					const section = filterSections.find(
+						(filterSection: FilterAccordionSection) => filterSection.key === key,
+					);
+					if (section) {
+						if (this.route.snapshot.queryParams[section.key]) {
+							if (section.type === 'accordion' || section.type === 'subSection') {
+								formGroup.get(key)?.get(this.route.snapshot.queryParams[section.key])?.patchValue(true);
+							} else {
+								formGroup.get(key)?.patchValue(this.route.snapshot.queryParams[section.key]);
+							}
+						}
+
+						if (section.type === 'custom') {
+							this.patchPreviousFilters(
+								formGroup.get(key) as FormGroup,
+								filters,
+								filterSections?.find(
+									(filterSection: FilterAccordionSection) => filterSection.key === key,
+								)?.children as FilterAccordionSection[],
+								true,
+							);
+						}
+					}
+				});
+				formGroup.get('query')?.patchValue(this.route.snapshot.queryParams?.term || '');
+			}
+		}, 0);
+	}
+
+	resetUrlFilters(schema: FilterValueSchema[]): void {
+		this.setupURLFilters({}, schema);
+	}
+}

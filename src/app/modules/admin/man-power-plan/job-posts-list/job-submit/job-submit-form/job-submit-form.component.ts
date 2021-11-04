@@ -951,7 +951,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
 				this.selectedOrgStructure?.levels.forEach(level => {
-					this.onOrgStructureLevelUnitSelected(level, true);
+					this.onOrgStructureLevelUnitSelected(level, false);
 				});
 				this.disableFieldsPopulatedByJobTemplate(template);
 			});
@@ -980,6 +980,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				if (controlKey) {
 					// disable only the unit that has a value
 					orgStructureLevelsControl?.get(controlKey)?.disable();
+				}
+			});
+			const orgStructureLevelApprovers = this.form.get('orgStructureLevelApprovers') as FormGroup;
+			const orgStructureLevelHiringManagers = this.form.get('orgStructureLevelHiringManagers') as FormGroup;
+			// disable hiring managers and approvers controls with no values
+			Object.values(orgStructureLevelApprovers.controls).forEach(control => {
+				if (!control.value) {
+					control.disable();
+				}
+			});
+			Object.values(orgStructureLevelHiringManagers.controls).forEach(control => {
+				if (!control.value) {
+					control.disable();
 				}
 			});
 		}
@@ -1759,16 +1772,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 			} else {
 				// i have to use splice to maintain options array reference
-				this.extraDetailsFields[fieldIndex].options?.splice(
+				this.extraDetailsFields?.[fieldIndex]?.options?.splice(
 					0,
 					this.extraDetailsFields[fieldIndex].options?.length || 0,
-					...response.docs.map((fieldObject: any, index: number) => {
+					...(response?.docs?.map((fieldObject: any, index: number) => {
 						return {
 							id: index,
 							key: fieldObject._id,
 							value: fieldObject.job_post || fieldObject.name,
 						};
-					}),
+					}) || []),
 				);
 			}
 

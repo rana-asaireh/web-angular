@@ -24,6 +24,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DEBOUNCE_TIME } from '@shared/constants';
+import { EditorService } from '@shared/components/editor/editor.service';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -41,6 +42,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private fileService: FilesService,
+		private editorService: EditorService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -350,7 +352,6 @@ export class OfferDetailsFormComponent implements OnInit {
 		if (!offer?.is_document) {
 			this.editorContent =
 				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
-		} else {
 		}
 	}
 
@@ -397,8 +398,8 @@ export class OfferDetailsFormComponent implements OnInit {
 			this.previewDocumentBasedOffer();
 			return;
 		}
-		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
-		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate());
+		const modal = this.modalService.open(ModalComponent, { size: 'xl' });
+		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate(true));
 		modal.result
 			.then(
 				() => {},
@@ -436,7 +437,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 					return item.name;
 				}),
-				offer_letter_content: this.generateTemplate(),
+				offer_letter_content: this.generateTemplate(false),
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
 				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 			});
@@ -465,9 +466,9 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Logo}')
 				.join(`<img src="${this.logoFullPath}"/>`)
 				.split('${Monthly_Salary}')
-				.join(this.totalBenefitsValue + ' ' + this.defaultCurrency)
+				.join(this.totalBenefitsValue.toFixed(2) + ' ' + this.defaultCurrency)
 				.split('${Yearly_Salary}')
-				.join(String(this.totalBenefitsValue * 12) + ' ' + this.defaultCurrency)
+				.join((this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.defaultCurrency)
 				.split('${Candidate_Nationality}')
 				.join(this.application.jobseeker?.nationality?.job_seeker)
 				.split('${Candidate_ID_Number}')
@@ -493,7 +494,12 @@ export class OfferDetailsFormComponent implements OnInit {
 		return '';
 	}
 
-	generateTemplate(): any {
+	generateTemplate(preview: boolean): any {
+		const editorContent = document.createElement('div');
+		editorContent.innerHTML = this.editorContent;
+		this.editorService.formatBulletDirection(editorContent);
+
+		const arabicFont = preview ? 'FS-Albert-Arabic-Web' : 'FS Albert Arabic Web';
 		return `
                     <!doctype html>
                     <html lang="en">
@@ -502,9 +508,9 @@ export class OfferDetailsFormComponent implements OnInit {
                         <title>Offer</title>
                         <style>
                         body {
-                            font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+                            font-family: 'Ubuntu', ${arabicFont}, sans-serif;
                         }
-                        p {
+                        p,li {
                         text-align: left;
                         }
                         .benefits-container {
@@ -571,7 +577,7 @@ export class OfferDetailsFormComponent implements OnInit {
                     </head>
                     <body>
                         <div class="offer-container">
-                            ${this.editorContent
+                            ${editorContent.innerHTML
 								.split('${Benefits}')
 								.join(!this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '')}
                         </div>

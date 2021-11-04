@@ -11,6 +11,7 @@
 	>
 	</hyr-button>
 </div>
+<hyr-spinner *ngIf="!folderList"></hyr-spinner>
 <div *ngIf="folderList" class="row mx-n1">
 	<div class="p-1 col-md-6" [class.bg-body]="selectedFolderId === folder._id" *ngFor="let folder of folderList.docs">
 		<div class="d-flex justify-content-between align-items-center p-3 bg-white">

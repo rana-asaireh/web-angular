@@ -24,6 +24,14 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 		},
+		reminders: {
+			actionsList: `${environment.apiPath}/sla-reminders/actions`,
+			getAll: `${environment.apiPath}/sla-reminders`,
+			add: `${environment.apiPath}/sla-reminders`,
+			getReminder: `${environment.apiPath}/sla-reminders/{id}`,
+			update: `${environment.apiPath}/sla-reminders/{id}`,
+			delete: `${environment.apiPath}/sla-reminders/{id}`,
+		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
@@ -188,12 +196,11 @@ export const apiPaths = {
 				delete: environment.apiPath + '/branches/{id}?type={type}',
 			},
 			locations: {
-				get: environment.apiPath + '/locations/{id}?type={type}',
-				list: environment.apiPath + '/locations??type={type}',
-				create: environment.apiPath + '/locations??type={type}',
-				update: environment.apiPath + '/locations/{id}??type={type}',
-				delete: environment.apiPath + '/locations/{id}??type={type}',
-				getItem: environment.apiPath + '/locations/{id}??type={type}',
+				get: `${environment.apiPath}/locations/{id}`,
+				list: `${environment.apiPath}/locations`,
+				create: `${environment.apiPath}/locations`,
+				update: `${environment.apiPath}/locations/{id}`,
+				delete: `${environment.apiPath}/locations/{id}`,
 			},
 		},
 		jobTemplates: {
@@ -202,6 +209,8 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-templates/{id}`,
 			delete: `${environment.apiPath}/job-templates/{id}`,
 			getSuggested: `${environment.apiPath}/job-templates/job-code-suggestion`,
+			bulkDownloadJobTemplate: `${environment.apiPath}/job-templates/bulk-job-template-download`,
+			bulkUploadJobTemplate: `${environment.apiPath}/job-templates/bulk-job-template-upload`,
 		},
 		jobQuestions: {
 			getAll: `${environment.apiPath}/questionnaires/`,
@@ -326,6 +335,8 @@ export const apiPaths = {
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
+			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,
+			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -342,6 +353,8 @@ export const apiPaths = {
 			getBulkJobPostsTemplate: `${environment.apiPath}/job-post/bulk-job-posts-template`,
 			uploadBulkJobPosts: `${environment.apiPath}/job-post/bulk-job-posts-import`,
 			getStages: `${environment.apiPath}/application-stages/for-job-post`,
+			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
+			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -378,6 +391,13 @@ export const apiPaths = {
 			update: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
+		},
+		visaManagement: {
+			create: `${environment.apiPath}/visa-management`,
+			getAll: `${environment.apiPath}/visa-management`,
+			delete: `${environment.apiPath}/visa-management/{id}`,
+			update: `${environment.apiPath}/visa-management/{id}`,
+			getItem: `${environment.apiPath}/visa-management/{id}`,
 		},
 	},
 	jobSeeker: {
@@ -446,6 +466,9 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
+		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
+		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,

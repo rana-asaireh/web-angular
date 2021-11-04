@@ -407,6 +407,16 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
 					{
+						title: 'settings.visa_management.visa_management',
+						link: '/admin/visa-management',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.VISA_MANAGEMENT_LIST),
+					},
+					{
+						title: 'settings.reminders.reminders',
+						link: '/admin/reminders',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
+					},
+					{
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),

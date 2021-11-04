@@ -97,6 +97,10 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'reminders',
+				loadChildren: () => import('./modules/admin/reminders/reminders.module').then(m => m.RemindersModule),
+			},
+			{
 				path: 'dictionary',
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),
@@ -104,6 +108,11 @@ const routes: Routes = [
 			{
 				path: 'agency',
 				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
+			},
+			{
+				path: 'visa-management',
+				loadChildren: () =>
+					import('./modules/admin/visa-management/visa-management.module').then(m => m.VisaManagementModule),
 			},
 		],
 	},

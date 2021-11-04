@@ -8,9 +8,9 @@ import { TranslateService } from '@ngx-translate/core';
 export class LocalizedDatePipe implements PipeTransform {
 	constructor(private translateService: TranslateService) {}
 
-	transform(value: any, pattern: string = 'mediumDate', timezone?: string, locale = 'en'): unknown {
-		const datePipe: DatePipe = new DatePipe(locale);
-		const formattedDate = datePipe.transform(value, pattern, timezone, locale);
+	transform(value: any, pattern: string = 'mediumDate', timezone?: string): unknown {
+		const datePipe: DatePipe = new DatePipe(this.translateService.currentLang);
+		const formattedDate = datePipe.transform(value, pattern, timezone, this.translateService.currentLang);
 		return this.translateService.currentLang === 'ar' ? formattedDate?.replace(',', '،') : formattedDate;
 	}
 }

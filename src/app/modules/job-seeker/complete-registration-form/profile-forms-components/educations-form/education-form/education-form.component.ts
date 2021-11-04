@@ -53,7 +53,6 @@ export class EducationFormComponent implements OnInit, OnChanges {
 	@Input() endDate = this.schemaGeneratorService.generateSchema('end_date');
 	@Input() currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
 	@Input() initialCountry = '';
-	currentSelectedHighEducation = '';
 	selectedCountryId = '';
 	selectedEducationQualification = '';
 
@@ -87,7 +86,7 @@ export class EducationFormComponent implements OnInit, OnChanges {
 			// update education qualifications based on highest education
 			this.getEducationQualificationsList();
 			// TODO:: get highest education value on change to hide university_or_school and field_of_study and later this should be dynamic from backend
-			this.currentSelectedHighEducation = changes.selectedHighestEducation?.currentValue?.value;
+			this.selectedEducationQualification = changes.selectedHighestEducation?.currentValue?.value;
 			this.educationForms.controls.forEach((_, index: number) => {
 				setTimeout(() => {
 					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);
@@ -170,6 +169,11 @@ export class EducationFormComponent implements OnInit, OnChanges {
 						return (education && education.order) <= order;
 					});
 				}
+
+				// get current selected educations qualifications
+				this.selectedEducationQualification = educationsLessThanHighestEducation.find((educationLevel: any) => {
+					return educationLevel._id === this.educationForms?.value[this.index]?.educational_qualification;
+				})?.job_seeker;
 
 				this.fillDropDownOptions(educationsLessThanHighestEducation, 'educationalQualification');
 			});

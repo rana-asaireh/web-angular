@@ -18,16 +18,11 @@
 			>
 			<span *ngIf="jobDetails?.publishing_date"
 				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{
-					jobDetails?.publishing_date | localizedDate: 'd MMM, y':undefined:translateService.currentLang
-				}}</span
+				{{ jobDetails?.publishing_date | localizedDate: 'd MMM, y' }}</span
 			>
 			<span *ngIf="jobDetails?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{
-					jobDetails?.extra_details?.expiry_date
-						| localizedDate: 'd MMM, y':undefined:translateService.currentLang
-				}}</span
+				{{ jobDetails?.extra_details?.expiry_date | localizedDate: 'd MMM, y' }}</span
 			>
 			<div class="d-flex align-items-center mt-3">
 				<hyr-button
@@ -61,7 +56,7 @@
 					>
 					<span class="fs-14" *ngIf="item.label === 'joining_date'">{{
 						item.value
-							? (item.value | localizedDate: 'd MMM, y':undefined:translateService.currentLang)
+							? (item.value | localizedDate: 'd MMM, y')
 							: ('man_power_plan.immediately' | translate)
 					}}</span>
 					<span class="fs-14" *ngIf="item.label === 'driving_license'">

@@ -1,10 +1,28 @@
-import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE, INPUT_BUILDER_TYPES } from '@shared/constants';
+import {
+	USER_TYPES,
+	CHECKLIST_STATUS,
+	CHECKLIST_STATUS_CODE,
+	IN_CHARGE,
+	INPUT_BUILDER_TYPES,
+	VISA_STATUSES_KEYS,
+	DROPDOWN_VALUES,
+} from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Component, Input, Output, EventEmitter, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import {
+	Component,
+	Input,
+	Output,
+	EventEmitter,
+	OnChanges,
+	OnInit,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	SimpleChanges,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -17,6 +35,10 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
+import { Applicant } from '@shared/models/applicant';
+import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
+import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
+import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -29,7 +51,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;
 	@Input() itemValue: ChecklistResponse | undefined;
-	@Input() applicationId = '';
+	@Input() application!: Applicant;
 	@Output() checklistItemUpdated = new EventEmitter();
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	formGroup: FormGroup | undefined;
@@ -43,6 +65,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		[IN_CHARGE.CANDIDATE]: 1,
 	};
 	inchargeSortedByPriority: string[] = [];
+	isVisaDropdown = false;
+	needsVisa = false;
+	visa: VisaManagementItemGetModel | undefined;
+	isAdmin = false;
+	inputPainterData: any = undefined;
+
 	constructor(
 		private checklistItemService: ChecklistItemService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -52,15 +80,78 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private checklistAction: ChecklistActionService,
 		private filesService: FilesService,
 		private modalService: NgbModal,
+		private ref: ChangeDetectorRef,
+		private visaManagementService: VisaManagementService,
 	) {}
 
 	ngOnInit(): void {
 		this.currentUserObject = this.currentUserService.getUserData().user;
+		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
 		this.prepareForm();
+		this.prepareVisaConditions();
 	}
 
-	ngOnChanges(): void {
-		this.prepareForm();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.itemValue?.currentValue && this.isVisaDropdown && this.needsVisa) {
+			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+			// update item answer
+			this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+			if (this.item.input_definition?.answer && this.item.input_definition?.answer[0]) {
+				// reload visa after answer change
+				this.getSelectedVisa(this.item.input_definition?.answer[0]);
+				this.formGroup?.get(this.item.input_definition?.label)?.reset();
+				// reload visa dropdown options
+				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+			}
+		}
+	}
+
+	prepareVisaConditions(): void {
+		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
+		if (!this.isVisaDropdown) {
+			this.inputPainterData = this.item.input_definition;
+		}
+		this.needsVisa =
+			this.isAdmin &&
+			this.isVisaDropdown &&
+			// if jobseeker current country of residence is not same as job location
+			(this.application.jobseeker.current_country_of_residence?._id !==
+				this.application.job_post.extra_details.job_country._id ||
+				// if jobseeker current country of residence is same as job location and visa is not transferable
+				(this.application.jobseeker.current_country_of_residence._id ===
+					this.application.job_post.extra_details.job_country._id &&
+					(this.application.jobseeker.visa_status as any).key !==
+						VISA_STATUSES_KEYS.RESIDENT_VISA_TRANSFERABLE)) &&
+			// if jobseeker nationality is not same as job location
+			this.application.jobseeker.nationality._id !== this.application.job_post.extra_details.job_country._id;
+		if (this.needsVisa) {
+			this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+		}
+	}
+
+	getSuitableVisas(jobSeekerId: string, jobPostId: string): void {
+		this.checklistAction.getSuitableVisas(jobSeekerId, jobPostId).subscribe(visaList => {
+			this.item.input_definition.options = visaList.map(visa => {
+				return {
+					_id: visa._id,
+					option: visa.visa_number.toString(),
+					with_comment: false,
+				};
+			});
+			this.inputPainterData = { ...this.item.input_definition };
+			// show as a dropdown list using dynamic-input-painter
+			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+			// do not show any selected values on the dropdown
+			this.inputPainterData.answer = '';
+			this.ref.detectChanges();
+		});
+	}
+
+	getSelectedVisa(id: string): void {
+		this.visaManagementService.getVisa(id, true).subscribe(visa => {
+			this.visa = visa;
+			this.ref.detectChanges();
+		});
 	}
 
 	prepareForm(): void {
@@ -109,13 +200,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		} else {
 			updateChecklistItemPayload.checked = event?.control?.value || false;
 		}
-		this.checklistAction.updateChecklistItemValue(this.applicationId, updateChecklistItemPayload).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
+		this.checklistAction
+			.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
+			.subscribe(() => {
+				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.checklistItemUpdated.emit();
 			});
-			this.checklistItemUpdated.emit();
-		});
 	}
 
 	showChecklistItemRejectionModal(): void {
@@ -137,7 +230,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			reason,
 		};
 
-		this.checklistAction.checklistDocumentApproval(this.applicationId, checklistApprovalPayload).subscribe(() => {
+		this.checklistAction.checklistDocumentApproval(this.application._id, checklistApprovalPayload).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant(
 					`talent_acquisition.${accepted ? 'approved_done_successfully' : 'rejection_done_successfully'}`,
@@ -150,6 +243,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.checklistItemUpdated.emit();
 		});
 	}
+
 	isFileUploaded(): boolean {
 		return !!(this.item.document && this.itemValue?.actions?.length);
 	}
@@ -231,6 +325,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		return false;
 	}
+
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
@@ -239,6 +334,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			});
 		}
 	}
+
 	getFieldStatus(): string {
 		const lastActionResponse = this.getLastItem(this.itemValue?.actions || [])?.response;
 		if (lastActionResponse) {
@@ -304,6 +400,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		);
 	}
 
+	onSaveClicked(): void {
+		this.formGroup?.markAllAsTouched();
+		if (this.formGroup?.valid) {
+			if (this.isVisaDropdown) {
+				this.useVisa(this.formGroup.value[this.item.input_definition?.label], this.application._id);
+			} else {
+				this.saveItem();
+			}
+		}
+	}
+
 	saveItem(): void {
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
@@ -317,20 +424,48 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				answer: this.getInputDefinitionAnswers(),
 			},
 		};
-		this.checklistAction.updateChecklistItemValue(this.applicationId, updateChecklistItemPayload).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
+		this.checklistAction
+			.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
+			.subscribe(() => {
+				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.checklistItemUpdated.emit();
 			});
-			this.checklistItemUpdated.emit();
-		});
 	}
 
 	getInputDefinitionAnswers(): any[] {
 		const formValues = this.formGroup?.value;
-		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key) {
+		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			return formValues[this.item.input_definition.label];
 		}
+		if (
+			this.item.input_definition.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+			(this.item.input_definition.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+				this.item.input_definition.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
+		) {
+			// save selected country + city
+			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
+		}
 		return [formValues[this.item.input_definition.label]];
+	}
+
+	useVisa(visaId: string, applicationId: string): void {
+		this.checklistAction.useVisa(visaId, applicationId).subscribe(() => {
+			this.saveItem();
+		});
+	}
+
+	openVisaDetailsModal(visa: VisaManagementItemGetModel): void {
+		const modal = this.modalService.open(VisaDetailsComponent);
+		modal.componentInstance.visa = visa;
+		modal.result
+			.then(
+				() => {},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
 	}
 }
