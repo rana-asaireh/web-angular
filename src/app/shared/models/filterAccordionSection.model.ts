@@ -36,6 +36,7 @@ export interface FilterAccordionSection {
 	isStatus?: boolean;
 	scope?: any[];
 	step?: number;
+	skip?: boolean;
 }
 
 export interface Country {
