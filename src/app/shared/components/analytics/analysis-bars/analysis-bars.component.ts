@@ -38,7 +38,7 @@ export class AnalysisBarsComponent implements OnChanges {
 		return (
 			item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_seeker ||
 			item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_post ||
-			item
+			item[this.currentUserService.getCurrentLanguage().toUpperCase()]
 		);
 	}
 }

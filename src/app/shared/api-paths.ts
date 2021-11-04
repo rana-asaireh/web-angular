@@ -209,6 +209,8 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-templates/{id}`,
 			delete: `${environment.apiPath}/job-templates/{id}`,
 			getSuggested: `${environment.apiPath}/job-templates/job-code-suggestion`,
+			bulkDownloadJobTemplate: `${environment.apiPath}/job-templates/bulk-job-template-download`,
+			bulkUploadJobTemplate: `${environment.apiPath}/job-templates/bulk-job-template-upload`,
 		},
 		jobQuestions: {
 			getAll: `${environment.apiPath}/questionnaires/`,
