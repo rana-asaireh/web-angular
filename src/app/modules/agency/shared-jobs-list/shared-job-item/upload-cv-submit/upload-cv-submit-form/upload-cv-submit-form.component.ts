@@ -220,6 +220,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.convertHiddenFieldsIntoOptional();
 		this.initializeForm();
 		this.loadCountries(1, 'current_country_of_residence');
 		this.loadCountries(1, 'nationality');
@@ -227,6 +228,17 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		this.loadVisaStatus(1, '', true);
 		this.loadExperienceSector(1);
 		this.loadGenders(1);
+	}
+
+	convertHiddenFieldsIntoOptional(): void {
+		this.schemas.forEach((schema: InputBase<string>, index: number) => {
+			if (this.websiteSettingsService.isHiddenField(schema.key)) {
+				this.schemas[index].validation = {
+					...this.schemas[index].validation,
+					required: false,
+				};
+			}
+		});
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
