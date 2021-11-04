@@ -20,6 +20,7 @@ export class ShareToAgencyModalComponent implements OnInit {
 	) {}
 
 	@Input() isMultiple = true;
+	@Input() jobPostId: string | undefined;
 	formGroup!: FormGroup;
 	agencies: InputBase<string> | null = null;
 
@@ -39,11 +40,14 @@ export class ShareToAgencyModalComponent implements OnInit {
 	}
 
 	getAgenciesList($event: any = ''): void {
-		let searchKey = '';
+		const params: any = { page: 1 };
 		if ($event) {
-			searchKey = `term=${$event?.data?.term}`;
+			params.term = $event?.data?.term;
 		}
-		this.agencyService.getAgenciesList(1, searchKey).subscribe((data: any) => {
+		if (this.jobPostId) {
+			params.job_post = this.jobPostId;
+		}
+		this.agencyService.getAgenciesList(params).subscribe((data: any) => {
 			if (this.agencies) {
 				this.agencies.options = data.docs.map((agency: Agency, index: number) => {
 					return {
