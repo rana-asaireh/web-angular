@@ -44,6 +44,16 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		// activate next step to already completed one
 		this.getFormValues();
 		this.getWebsiteSettings();
+
+		// TODO:: will implemnted when the backend ready
+		// const userData = this.currentUserService.getUserData();
+		// if (!userData?.user?.registration_form) {
+		//     this.redirectToSelectRegistrationForm();
+		// }
+	}
+
+	redirectToSelectRegistrationForm(): void {
+		this.router.navigate(['/registration-forms-list']);
 	}
 
 	getFormValues(): any {

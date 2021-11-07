@@ -13,6 +13,7 @@ export class RegistrationFormsListComponent implements OnInit {
 	@Input() title = 'registration.select_registration_form';
 	registrationFormList!: RegistrationFormItemModel[];
 	isUserLoggedIn = false;
+	currentUrl = '';
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -23,6 +24,7 @@ export class RegistrationFormsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.getRegistrationFormsList();
+		this.currentUrl = this.router.url;
 	}
 
 	getRegistrationFormsList(): void {
