@@ -36,6 +36,7 @@ import { SkillLevelsComponent } from './skill-levels/skill-levels.component';
 import { CategoriesComponent } from './categories/categories.component';
 import { ProductsComponent } from './products/products.component';
 import { SpecialtiesComponent } from './specialties/specialties.component';
+import { DropdownListComponent } from './dropdown-list/dropdown-list.component';
 
 @NgModule({
 	declarations: [
@@ -70,6 +71,7 @@ import { SpecialtiesComponent } from './specialties/specialties.component';
 		CategoriesComponent,
 		ProductsComponent,
 		SpecialtiesComponent,
+		DropdownListComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule, DropdownValuesRoutingModule],
 })

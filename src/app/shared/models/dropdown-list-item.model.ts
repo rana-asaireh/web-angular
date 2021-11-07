@@ -12,3 +12,18 @@ export interface DropdownListItem {
 	name?: string;
 	translations?: Translation;
 }
+
+export interface Translations {
+	AR: { name: string };
+	EN: { name: string };
+}
+
+export interface DropdownItem {
+	deleted: boolean;
+	type: string;
+	name: string;
+	created_at: Date;
+	updated_at: Date;
+	translations: Translations;
+	__v: number;
+}
