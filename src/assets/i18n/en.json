@@ -214,6 +214,7 @@
             "are_you_sure_you_want_to_restore": "Are you sure you want to restore?",
             "update": "Update",
             "delete": "Delete",
+            "restore": "Restore",
             "created_successfully": "Created Successfully",
             "updated_successfully": "Updated Successfully",
             "deleted_successfully": "Deleted Successfully",
@@ -554,7 +555,12 @@
             "agencies_bulk_cv_upload": "Agencies - Bulk CV Upload",
             "agencies_apply_to_job": "Agencies - Apply To Job",
             "agencies_download_cv_template": "Agencies - Download CV Template",
-            "jobPost_share": "Job Post - Share"
+            "jobPost_share": "Job Post - Share",
+            "dropdowns_create": "Dropdown - Create",
+            "dropdowns_update": "Dropdown - Update",
+            "dropdowns_delete": "Dropdown - Delete",
+            "dropdowns_list": "Dropdown - List",
+            "Internal Database": "Internal Database"
         },
         "evaluation_form": {
             "select_category": "Select Category",

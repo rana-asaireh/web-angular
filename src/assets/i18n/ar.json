@@ -214,6 +214,7 @@
 			"are_you_sure_you_want_to_restore": "هل أنت متأكد أنك تريد الاستعادة؟",
 			"update": "تحديث",
 			"delete": "حذف",
+            "restore": "استرجاع",
 			"created_successfully": "تم إنشاؤه بنجاح",
 			"updated_successfully": "تم التحديث بنجاح",
 			"deleted_successfully": "حذف بنجاح",
@@ -499,7 +500,12 @@
 			"agencies_apply_to_job": "وكالات - تقديم لوظيفة",
 			"agencies_download_cv_template": "وكالات - تنزيل قالب السيرة الذاتية",
 			"visaManagement": "إدارة التأشيرات",
-			"jobPost_share": "وظيفة - مشاركة"
+			"jobPost_share": "وظيفة - مشاركة",
+			"dropdowns_create": "القائمة المنسدلة - إنشاء",
+            "dropdowns_update": "القائمة المنسدلة - تحديث",
+            "dropdowns_delete": "القائمة المنسدلة - حذف",
+            "dropdowns_list": "القائمة المنسدلة - قائمة",
+			"Internal Database": "قاعدة البيانات الداخلية"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",

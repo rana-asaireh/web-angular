@@ -8,23 +8,27 @@
 		>
 			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"> </hyr-search-bar>
 			<hyr-button
+				*ngIf="canCreate"
 				type="button"
 				classes="btn-primary"
 				label="settings.dropdown_values.create_new"
-				*ngIf="canCreate"
+				(clicked)="openCreatePopup()"
 			>
 			</hyr-button>
 		</div>
 	</div>
+	<hyr-no-results-found [noResultsFound]="!list || !list.docs || !list.docs.length"></hyr-no-results-found>
 	<div *ngIf="list && list.docs && list.docs.length">
 		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 			<div class="p-1" *ngFor="let item of list.docs; index as i">
 				<hyr-list-card
-					[label]="item.name"
+					[label]="item.translations[translateService.currentLang.toUpperCase()]?.name"
 					[id]="item._id"
 					[canDelete]="canDelete"
-					[canEdit]="canUpdate"
+					[canEdit]="canUpdate && !item.deleted"
 					[deleted]="item.deleted"
+					(delete)="onDelete(item)"
+					(edit)="openCreatePopup(item)"
 				></hyr-list-card>
 			</div>
 		</div>

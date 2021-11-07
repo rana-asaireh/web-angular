@@ -1,4 +1,5 @@
 import { Translation } from '@shared/models/translations.model';
+import { PaginatedResponse } from './paginated.model';
 
 export interface DropdownListItem {
 	_id: string;
@@ -19,6 +20,7 @@ export interface Translations {
 }
 
 export interface DropdownItem {
+	_id: string;
 	deleted: boolean;
 	type: string;
 	name: string;
@@ -26,4 +28,8 @@ export interface DropdownItem {
 	updated_at: Date;
 	translations: Translations;
 	__v: number;
+}
+
+export interface DropdownItems extends PaginatedResponse {
+	docs: DropdownItem[];
 }
