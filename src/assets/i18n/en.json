@@ -1916,7 +1916,20 @@
         "candidate_search": "Candidate Search",
         "job_id": "Job ID",
         "org_name": "Org. Name",
-        "internal_database": "Internal Database"
+        "internal_database": "Internal Database",
+        "internal_database_fields": "Internal Database Fields",
+        "current_last_project": "Current/Last Project",
+        "function": "Function",
+        "sub_function": "Sub-Function",
+        "position": "Position",
+        "grade": "Grade",
+        "latest_key_talent": "Latest Key Talent",
+        "latest_evaluation_rating": "Latest Evaluation Rating",
+        "base_salary": "Base Salary",
+        "recommendation_yes_no": "Recommendation (Yes/No)",
+        "demob_date": "Demob Date",
+        "new_project_nomination_assignment": "New Project Nomination/Assignment",
+        "status": "Status"
     },
     "agency": {
         "no_of_jobs_assigned": "No. Of Jobs Assigned",

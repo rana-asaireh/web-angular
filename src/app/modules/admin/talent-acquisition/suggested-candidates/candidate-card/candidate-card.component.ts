@@ -49,6 +49,7 @@ export class CandidateCardComponent implements OnInit {
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
 	isInternalDatabaseCandidate = false;
+	public internalDatabaseSectionCollapsed = true;
 
 	constructor(
 		private filesService: FilesService,

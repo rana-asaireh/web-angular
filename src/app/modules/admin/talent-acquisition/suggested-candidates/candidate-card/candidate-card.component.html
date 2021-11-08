@@ -79,6 +79,21 @@
 				></hyr-job-applicant-looking-status>
 			</div>
 		</div>
+		<div class="col-12" *ngIf="isInternalDatabaseCandidate">
+			<div class="d-flex justify-content-between align-items-center border-top border-bottom p-3">
+				<div class="font-weight-bold fs-14">{{ 'candidate_search.internal_database_fields' | translate }}</div>
+				<hyr-button
+					classes="fs-18 btn-sm btn-outline-primary"
+					aria-controls="collapseExample"
+					[attr.aria-expanded]="!internalDatabaseSectionCollapsed"
+					[icon]="internalDatabaseSectionCollapsed ? 'add' : 'remove'"
+					(clicked)="collapse.toggle()"
+				></hyr-button>
+			</div>
+			<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100">
+				<hyr-internal-database-section></hyr-internal-database-section>
+			</div>
+		</div>
 		<div class="row no-gutters w-100 py-3 px-2 page-heading-bg-color border-top">
 			<div class="col-md-3">
 				<div
