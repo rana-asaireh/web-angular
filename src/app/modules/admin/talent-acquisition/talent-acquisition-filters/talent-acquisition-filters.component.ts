@@ -1,3 +1,5 @@
+import { RegistrationFormService } from '../../../job-seeker/registration-form/services/registration-form.service';
+import { combineLatest } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionFiltersServiceService } from './talent-acquisition-filters-service.service';
@@ -8,6 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -25,7 +28,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	searchTerm = '';
 	webSiteSettings: WebsiteSettings | null = null;
 	filterSchema: any[] = [];
-
+	registrationForms!: RegistrationFormItemModel[];
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
@@ -33,11 +36,16 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		private route: ActivatedRoute,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(webSiteSettings => {
+		combineLatest([
+			this.websiteSettingsService.websiteSettingsObservable$,
+			this.registrationFormService.getRegistrationFormList(),
+		]).subscribe(([webSiteSettings, registrationForms]) => {
 			this.webSiteSettings = webSiteSettings;
+			this.registrationForms = registrationForms;
 			this.filterSubmit(this.formGroup.value, true);
 		});
 	}
@@ -60,6 +68,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			this.filterSections = this.talentAcquisitionFilterService.getFilterFacets(
 				this.filters,
 				this.webSiteSettings || undefined,
+				this.registrationForms || undefined,
 			);
 			// attach selected values to the form
 			this.processFiltersService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, true);
@@ -101,6 +110,10 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 
 	filterSubmit(formGroupValue: any, isOnLoad = false): void {
 		this.filterSchema = [
+			{
+				name: 'registration_form',
+				control: formGroupValue?.registration_form,
+			},
 			{
 				name: 'country',
 				control: formGroupValue?.location?.country,
