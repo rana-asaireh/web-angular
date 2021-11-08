@@ -1,8 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DropdownItem, DropdownItems } from '@shared/models/dropdown-list-item.model';
 import { Pagination } from '@shared/models/pagination.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
@@ -34,6 +35,7 @@ export class DropdownListComponent implements OnInit {
 		public translateService: TranslateService,
 		private toastService: ToastService,
 		private dictionaryService: DictionaryService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -45,10 +47,9 @@ export class DropdownListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		// TODO: use permissions
-		this.canCreate = true;
-		this.canUpdate = true;
-		this.canDelete = true;
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_DELETE);
 	}
 
 	loadItems(page = 1): void {

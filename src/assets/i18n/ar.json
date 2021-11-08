@@ -245,7 +245,8 @@
             "skill_levels": "مستويات المهارة",
             "categories": "الفئات",
             "products": "المنتجات",
-            "specialties": "التخصصات"
+            "specialties": "التخصصات",
+			"internal_database": "قاعدة البيانات الداخلية"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -505,7 +506,8 @@
             "dropdowns_update": "القائمة المنسدلة - تحديث",
             "dropdowns_delete": "القائمة المنسدلة - حذف",
             "dropdowns_list": "القائمة المنسدلة - قائمة",
-			"Internal Database": "قاعدة البيانات الداخلية"
+			"Internal Database": "قاعدة البيانات الداخلية",
+			"dropdowns": "القائمة المنسدلة"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",

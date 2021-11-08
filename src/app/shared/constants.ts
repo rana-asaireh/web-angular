@@ -160,6 +160,10 @@ export const ADMIN_ROLES = {
 	SLA_REMINDER_CREATE: 'slaReminders_create',
 	SLA_REMINDER_UPDATE: 'slaReminders_update',
 	SLA_REMINDER_DELETE: 'slaReminders_delete',
+	DROPDOWN_CREATE: 'dropdowns_create',
+	DROPDOWN_UPDATE: 'dropdowns_update',
+	DROPDOWN_DELETE: 'dropdowns_delete',
+	DROPDOWN_LIST: 'dropdowns_list',
 };
 
 export function getPaginationInitials(): Pagination {

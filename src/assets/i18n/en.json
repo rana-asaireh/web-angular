@@ -254,7 +254,8 @@
             "skill_levels": "Skill Levels",
             "categories": "Categories",
             "products": "Products",
-            "specialties": "Specialties"
+            "specialties": "Specialties",
+            "internal_database": "Internal Database"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -560,7 +561,8 @@
             "dropdowns_update": "Dropdown - Update",
             "dropdowns_delete": "Dropdown - Delete",
             "dropdowns_list": "Dropdown - List",
-            "Internal Database": "Internal Database"
+            "Internal Database": "Internal Database",
+            "dropdowns": "Dropdown"
         },
         "evaluation_form": {
             "select_category": "Select Category",
