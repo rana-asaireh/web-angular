@@ -9,6 +9,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
+import { EditorService } from '@shared/components/editor/editor.service';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -68,7 +69,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 			persist: true,
 			hideInnerLabel: true,
 			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-			extensions: ['.docx'],
+			extensions: ['docx'],
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			subHint: 'job_seeker.maximum_upload_3_mb',
@@ -82,6 +83,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
 		private fileService: FilesService,
+		public editorService: EditorService,
 	) {}
 
 	ngOnInit(): void {}
@@ -134,7 +136,12 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		this.offerLetterItemDetails.name = this.formGroup.value.name;
-		this.offerLetterItemDetails.content = this.editorContent;
+
+		// format preview before to fix bullets directions
+		const editorContent = document.createElement('div');
+		editorContent.innerHTML = this.editorContent;
+		this.editorService.formatBulletDirection(editorContent);
+		this.offerLetterItemDetails.content = editorContent.innerHTML;
 		this.previewClicked.emit();
 	}
 

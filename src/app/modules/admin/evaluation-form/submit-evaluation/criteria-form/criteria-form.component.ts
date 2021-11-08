@@ -282,6 +282,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			}),
 		);
 		this.criteriaListCount.patchValue(this.criterias.length);
+		this.validateInnerWeights();
 	}
 
 	addCriteria(): void {

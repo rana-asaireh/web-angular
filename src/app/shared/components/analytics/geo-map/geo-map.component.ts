@@ -1,16 +1,21 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { ListService } from '../../../../modules/admin/dropdown-values/list/list.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-geo-map',
 	templateUrl: './geo-map.component.html',
 	styleUrls: ['./geo-map.component.scss'],
 })
-export class GeoMapComponent implements OnInit {
+export class GeoMapComponent implements OnChanges {
 	@Input() countriesData: any[] = [];
+	@Output() mapClicked = new EventEmitter<any>();
 
-	constructor() {}
+	constructor(private listService: ListService, public modalService: NgbModal) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		// load himaps inside component just when needed to enhance the performance
 		if (!document.getElementById('highmaps-js')) {
 			const highmaps = document.createElement('script');
@@ -34,6 +39,8 @@ export class GeoMapComponent implements OnInit {
 	}
 
 	loadHiChars(): void {
+		const thisRef = this;
+
 		(window as any).Highcharts.mapChart('geo-map-container', {
 			chart: {
 				map: 'custom/world-palestine',
@@ -63,6 +70,23 @@ export class GeoMapComponent implements OnInit {
 					name: 'Num. of Applicants',
 				},
 			],
+			plotOptions: {
+				series: {
+					events: {
+						click(e: any): void {
+							thisRef.listService
+								.getList(
+									apiPaths.admin.dropdownValues.countries,
+									{ name: e.point.name },
+									DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+								)
+								.subscribe((data: any) => {
+									thisRef.mapClicked.emit(data);
+								});
+						},
+					},
+				},
+			},
 		});
 	}
 }

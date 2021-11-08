@@ -1,0 +1,42 @@
+<div class="modal-header">
+	<h6 class="modal-title w-100 fs-20 mb-3 text-center">
+		{{ 'man_power_plan.share_with_job_posting_services' | translate }}
+	</h6>
+</div>
+<div class="modal-body">
+	<div class="row">
+		<div
+			class="col-md-6 d-flex flex-column justify-content-start align-items-center mb-1"
+			*ngFor="let checkbox of checkboxes; index as i"
+		>
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="checkbox"
+				(checkboxUpdated)="checkboxUpdated($event)"
+			></hyr-form-input>
+			<div class="fs-11" *ngIf="jobPostingServices[i].latest_share_at">
+				{{ 'man_power_plan.latest_share_on' | translate }}
+				{{ jobPostingServices[i].latest_share_at | localizedDate: 'd MMMM, y' }}
+			</div>
+		</div>
+	</div>
+	<div class="text-danger fs-12" *ngIf="showErrorMsg">
+		{{ 'man_power_plan.select_job_posting_service_error_msg' | translate }}
+	</div>
+</div>
+<div class="modal-footer d-flex justify-content-center">
+	<hyr-button
+		type="button"
+		classes="btn-outline-primary"
+		label="others.cancel"
+		(clicked)="activeModal.dismiss()"
+	></hyr-button>
+	<hyr-button
+		type="button"
+		classes="btn-primary"
+		label="others.share"
+		[loading]="isLoading"
+		[disabled]="isLoading"
+		(clicked)="onShareClicked()"
+	></hyr-button>
+</div>

@@ -24,6 +24,14 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 		},
+		reminders: {
+			actionsList: `${environment.apiPath}/sla-reminders/actions`,
+			getAll: `${environment.apiPath}/sla-reminders`,
+			add: `${environment.apiPath}/sla-reminders`,
+			getReminder: `${environment.apiPath}/sla-reminders/{id}`,
+			update: `${environment.apiPath}/sla-reminders/{id}`,
+			delete: `${environment.apiPath}/sla-reminders/{id}`,
+		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
@@ -188,12 +196,11 @@ export const apiPaths = {
 				delete: environment.apiPath + '/branches/{id}?type={type}',
 			},
 			locations: {
-				get: environment.apiPath + '/locations/{id}?type={type}',
-				list: environment.apiPath + '/locations??type={type}',
-				create: environment.apiPath + '/locations??type={type}',
-				update: environment.apiPath + '/locations/{id}??type={type}',
-				delete: environment.apiPath + '/locations/{id}??type={type}',
-				getItem: environment.apiPath + '/locations/{id}??type={type}',
+				get: `${environment.apiPath}/locations/{id}`,
+				list: `${environment.apiPath}/locations`,
+				create: `${environment.apiPath}/locations`,
+				update: `${environment.apiPath}/locations/{id}`,
+				delete: `${environment.apiPath}/locations/{id}`,
 			},
 		},
 		jobTemplates: {
@@ -202,6 +209,8 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-templates/{id}`,
 			delete: `${environment.apiPath}/job-templates/{id}`,
 			getSuggested: `${environment.apiPath}/job-templates/job-code-suggestion`,
+			bulkDownloadJobTemplate: `${environment.apiPath}/job-templates/bulk-job-template-download`,
+			bulkUploadJobTemplate: `${environment.apiPath}/job-templates/bulk-job-template-upload`,
 		},
 		jobQuestions: {
 			getAll: `${environment.apiPath}/questionnaires/`,
@@ -343,6 +352,8 @@ export const apiPaths = {
 			getBulkJobPostsTemplate: `${environment.apiPath}/job-post/bulk-job-posts-template`,
 			uploadBulkJobPosts: `${environment.apiPath}/job-post/bulk-job-posts-import`,
 			getStages: `${environment.apiPath}/application-stages/for-job-post`,
+			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
+			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -457,6 +468,9 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
+		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
+		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,

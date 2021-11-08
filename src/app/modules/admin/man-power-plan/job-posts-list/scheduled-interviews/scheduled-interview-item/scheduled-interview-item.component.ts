@@ -4,24 +4,17 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
-import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import {
-	EvaluationFormGetModel,
-	EvaluationSubmitModel,
-	InterviewerInformation,
-	RecommendationOption,
-} from '@shared/models/evaluation-forms.model';
+import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { getDifferenceInDays, yearMonthDay } from '@shared/utilities/dates';
+import { getDifferenceInDays } from '@shared/utilities/dates';
 import { isObjectId } from '@shared/utilities/object-id';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -47,14 +40,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	interviewChannel = INTERVIEW_CHANNEL;
 	scoreFullMark = 5;
 	interviewLocation: LocationGetModel | undefined;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
 		private datePipe: DatePipe,
 		public translate: TranslateService,
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
-		private talentAcquisitionService: TalentAcquisitionService,
-		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private locationsService: LocationsService,
 	) {}
@@ -108,7 +100,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		if (this.interviewDate < now && !this.evaluationFilled) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
-			this.loadEvaluationForm(this.interview.details.evaluation_form);
 		} else if (this.interviewDate >= now) {
 			// if interview time hasn't passed yet set number of days until interview
 			this.daysUntilInterview = getDifferenceInDays(this.interviewDate, now);
@@ -130,13 +121,18 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		return false;
 	}
 
-	loadEvaluationForm(id: string): void {
-		this.evaluationFormService.getItem(id).subscribe(data => {
-			this.evaluationForm = data;
-		});
+	openEvaluationFormModal(formValue?: any, score?: number, evaluationForm?: EvaluationFormGetModel): void {
+		if (!evaluationForm) {
+			const evaluationFormId = this.interview.details?.evaluation_form;
+			this.evaluationFormService.getItem(evaluationFormId).subscribe(data => {
+				this.viewEvaluationFormContent(data);
+			});
+		} else {
+			this.viewEvaluationFormContent(evaluationForm, formValue, score);
+		}
 	}
 
-	openEvaluationFormModal(formValue?: any, score?: number): void {
+	viewEvaluationFormContent(evaluationForm: EvaluationFormGetModel, formValue?: any, score?: number): void {
 		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
@@ -144,12 +140,14 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			size: 'xl',
 			windowClass: 'modal-dialog-scrollable',
 		});
-		modal.componentInstance.categories = this.evaluationForm?.categories;
-		modal.componentInstance.markingCriteria = this.evaluationForm?.evaluation_marking_criteria;
-		modal.componentInstance.recommendationOptions = this.evaluationForm?.recommendation_options;
+		modal.componentInstance.categories = evaluationForm?.categories;
+		modal.componentInstance.markingCriteria = evaluationForm?.evaluation_marking_criteria;
+		modal.componentInstance.recommendationOptions = evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
+		modal.componentInstance.evaluationFormName = evaluationForm?.name;
+		modal.componentInstance.interviewId = this.interview._id;
 		if (formValue && score) {
 			modal.componentInstance.formValue = formValue;
 			modal.componentInstance.disableForm = true;
@@ -158,84 +156,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.result
 			.then(
 				() => {
-					// submit evaluation form
-					const evaluationData = this.formatSubmitEvaluationData(form.value);
-					this.submitEvaluation(this.interview._id, evaluationData);
+					this.evaluationFormSubmitted.emit();
 				},
 				() => {},
 			)
 			.catch(() => {})
 			.finally();
-	}
-
-	formatSubmitEvaluationData(formValue: any): EvaluationSubmitModel {
-		let recommendationValues: RecommendationOption[] = [];
-		if (
-			this.evaluationForm &&
-			this.evaluationForm.recommendation_options &&
-			this.evaluationForm.recommendation_options.length
-		) {
-			recommendationValues = this.evaluationForm.recommendation_options.map(option => {
-				return {
-					name: option.name,
-					selected: false,
-				};
-			});
-			const selectedOption = recommendationValues.find(
-				option => option.name === formValue.recommendation_options,
-			);
-			if (selectedOption) {
-				selectedOption.selected = true;
-			}
-		}
-		const interviewerInformation: InterviewerInformation = {
-			name: `${formValue.interviewer_information.first_name} ${formValue.interviewer_information.last_name}`,
-			date: yearMonthDay(formValue.interviewer_information.date),
-			role: formValue.interviewer_information.role,
-		};
-
-		return {
-			evaluation_form: {
-				name: this.evaluationForm?.name || '',
-				comment: formValue.general_comments || '',
-				categories:
-					this.evaluationForm?.categories.map(category => {
-						return {
-							_id: category._id,
-							name: category.name,
-							weight: category.weight,
-							comment: formValue[category._id][category._id + 'Comments'] || '',
-							criteria: category.criteria
-								.filter(criterion => formValue[category._id][criterion._id])
-								.map(criterion => {
-									return {
-										_id: criterion._id,
-										display_name:
-											criterion.display_name ||
-											formValue[category._id]['display_name_' + criterion._id],
-										weight: criterion.weight,
-										value: formValue[category._id][criterion._id],
-										type: criterion.type,
-									};
-								}),
-							number_of_free_questions: category.number_of_free_questions,
-						};
-					}) || [],
-				evaluation_marking_criteria: this.evaluationForm?.evaluation_marking_criteria || [],
-				recommendation_options: recommendationValues,
-				interviewer_information: interviewerInformation,
-			},
-		};
-	}
-
-	submitEvaluation(interviewId: string, evaluationData: any): void {
-		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(() => {
-			this.toastService.show(this.translate.instant('talent_acquisition.evaluation_submitted_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.evaluationFormSubmitted.emit();
-		});
 	}
 
 	viewEvaluation(): void {
@@ -252,7 +178,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					formValue[category._id][criterion._id] = criterion.value;
 				});
 			});
-			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score);
+			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score, this.evaluationForm);
 		}
 	}
 

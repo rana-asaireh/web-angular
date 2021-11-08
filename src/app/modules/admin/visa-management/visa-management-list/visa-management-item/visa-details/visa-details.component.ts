@@ -13,7 +13,7 @@ export class VisaDetailsComponent implements OnInit {
 	@Input() visa!: VisaManagementItemGetModel;
 	formattedAllowedNationalities = '';
 
-	constructor(public modal: NgbActiveModal, private translateService: TranslateService) {}
+	constructor(public modal: NgbActiveModal, public translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.formattedAllowedNationalities = this.formatAllowedNationalities(this.visa.allowed_nationality);

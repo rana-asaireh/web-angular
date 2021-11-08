@@ -23,7 +23,7 @@
 			>
 				<img
 					*ngIf="!imageLoadError"
-					[src]="apiPaths.files.getFile.replace('{file_key}', input.config?.image)"
+					[src]="input.config?.imageSrc || apiPaths.files.getFile.replace('{file_key}', input.config?.image)"
 					alt=""
 					(error)="imageLoadError = true"
 				/>
@@ -105,7 +105,7 @@
 				[ngClass]="input.config?.classes"
 			/>
 			<span class="fs-14 label mt-1 mx-1" [ngClass]="'px-2' + ' ' + input.config?.labelClasses">
-				{{ checkBox.value | translate }}
+				{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
 			</span>
 			<span class="checkmark"></span>
 		</label>

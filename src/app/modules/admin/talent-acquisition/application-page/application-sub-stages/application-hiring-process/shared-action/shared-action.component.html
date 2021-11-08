@@ -1,4 +1,4 @@
-<div class="bg-body d-flex flex-column">
+<div class="bg-body d-flex flex-column shared-action-container">
 	<div *ngIf="sharedWithHiringManager[0]" class="card p-4">
 		<div
 			class="d-md-flex justify-content-between"
@@ -17,7 +17,7 @@
 				</span>
 				<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span>
 				{{ 'talent_acquisition.on' | translate }}
-				{{ sharedWithHiringManager[0].at | localizedDate: 'long':undefined:translateService.currentLang }}.
+				{{ sharedWithHiringManager[0].at | localizedDate: 'long' }}.
 			</div>
 			<div class="d-md-flex flex-md-column align-items-end w-md-25">
 				<div class="d-flex justify-content-md-end">
@@ -52,7 +52,7 @@
 				{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }}
 				(<span class="text-primary mx-1"> {{ getHiringManagerString(jobPost) }} </span>)
 				{{ 'talent_acquisition.on' | translate }}
-				{{ sharedWithHiringManager[0].at | localizedDate: 'long':undefined:translateService.currentLang }}
+				{{ sharedWithHiringManager[0].at | localizedDate: 'long' }}
 				{{ 'talent_acquisition.by_recruiter' | translate }}
 				<span class="text-primary mx-1"> ({{ sharedWithHiringManager[0].by | fullName }}) </span>
 			</div>
@@ -71,15 +71,18 @@
 			</span>
 			(<span class="text-primary mx-1"> {{ sharedWithHiringManager[1].by | fullName }} </span>)
 			{{ 'talent_acquisition.on' | translate }}
-			{{ sharedWithHiringManager[1].at | localizedDate: 'long':undefined:translateService.currentLang }}
+			{{ sharedWithHiringManager[1].at | localizedDate: 'long' }}
 		</div>
 		<div
 			*ngIf="sharedWithHiringManager[1] && sharedWithHiringManager[1].reason"
 			class="fs-13 text-primary font-weight-bold"
 		>
-			<span class="cursor-pointer" placement="left" [ngbTooltip]="sharedWithHiringManager[1].reason">{{
-				'talent_acquisition.reason' | translate
-			}}</span>
+			<span
+				class="cursor-pointer"
+				[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+				[ngbTooltip]="sharedWithHiringManager[1].reason"
+				>{{ 'talent_acquisition.reason' | translate }}</span
+			>
 		</div>
 	</div>
 </div>

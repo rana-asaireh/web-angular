@@ -24,6 +24,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DEBOUNCE_TIME } from '@shared/constants';
+import { EditorService } from '@shared/components/editor/editor.service';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -41,6 +42,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private fileService: FilesService,
+		private editorService: EditorService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -350,7 +352,6 @@ export class OfferDetailsFormComponent implements OnInit {
 		if (!offer?.is_document) {
 			this.editorContent =
 				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
-		} else {
 		}
 	}
 
@@ -465,9 +466,9 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Logo}')
 				.join(`<img src="${this.logoFullPath}"/>`)
 				.split('${Monthly_Salary}')
-				.join(this.totalBenefitsValue + ' ' + this.defaultCurrency)
+				.join(this.totalBenefitsValue.toFixed(2) + ' ' + this.defaultCurrency)
 				.split('${Yearly_Salary}')
-				.join(String(this.totalBenefitsValue * 12) + ' ' + this.defaultCurrency)
+				.join((this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.defaultCurrency)
 				.split('${Candidate_Nationality}')
 				.join(this.application.jobseeker?.nationality?.job_seeker)
 				.split('${Candidate_ID_Number}')
@@ -494,6 +495,10 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	generateTemplate(preview: boolean): any {
+		const editorContent = document.createElement('div');
+		editorContent.innerHTML = this.editorContent;
+		this.editorService.formatBulletDirection(editorContent);
+
 		const arabicFont = preview ? 'FS-Albert-Arabic-Web' : 'FS Albert Arabic Web';
 		return `
                     <!doctype html>
@@ -505,7 +510,7 @@ export class OfferDetailsFormComponent implements OnInit {
                         body {
                             font-family: 'Ubuntu', ${arabicFont}, sans-serif;
                         }
-                        p {
+                        p,li {
                         text-align: left;
                         }
                         .benefits-container {
@@ -558,11 +563,9 @@ export class OfferDetailsFormComponent implements OnInit {
 
                             float: left;
                           }
-                          .offer-container {
-                              padding:5px;
-                              figure {
-                                margin: auto;
-                              }
+                          .offer-container figure {
+                            	padding:5px;
+                            	margin: auto;  
                           }
                           .total-benefit,
                           .table-header {
@@ -572,7 +575,7 @@ export class OfferDetailsFormComponent implements OnInit {
                     </head>
                     <body>
                         <div class="offer-container">
-                            ${this.editorContent
+                            ${editorContent.innerHTML
 								.split('${Benefits}')
 								.join(!this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '')}
                         </div>

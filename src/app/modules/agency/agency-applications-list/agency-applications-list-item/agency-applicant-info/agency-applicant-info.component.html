@@ -23,7 +23,7 @@
 		</span>
 		<span class="fs-14" *ngIf="applicant.uploaded_by">
 			{{ 'talent_acquisition.upload_date' | translate }}:
-			{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y':undefined:translateService.currentLang }}
+			{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y' }}
 		</span>
 		<span class="fs-14">
 			<span *ngIf="applicant.uploaded_by">

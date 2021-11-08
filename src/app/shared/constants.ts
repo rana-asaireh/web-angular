@@ -155,12 +155,17 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_LAYOUTS_CREATE: 'evaluation_form_layouts_create',
 	EVALUATION_FORM_LAYOUTS_UPDATE: 'evaluation_form_layouts_update',
 	EVALUATION_FORM_LAYOUTS_DELETE: 'evaluation_form_layouts_delete',
+	JOB_POST_SHARE: 'jobPost_share',
+	SLA_REMINDER_LIST: 'slaReminders_list',
+	SLA_REMINDER_CREATE: 'slaReminders_create',
+	SLA_REMINDER_UPDATE: 'slaReminders_update',
+	SLA_REMINDER_DELETE: 'slaReminders_delete',
 };
 
 export function getPaginationInitials(): Pagination {
 	return {
 		page: 1,
-		pageSize: 4,
+		pageSize: 10,
 		collectionSize: 1,
 		maxSize: 100,
 	};
@@ -364,6 +369,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	REJECT_JOB: 'reject_job',
 	SHARE_TO_AGENCY: 'share_to_agency',
 	COPY_JOB_POST: 'copy_job_post',
+	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [
@@ -408,6 +414,7 @@ export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 export const STAGE_ORDER = {
 	UNSUCCESSFUL: 1000,
 	JUNK: 2000,
+	SUCCESSFUL: 999,
 };
 
 export const MEETING_LINK_TYPES = {
@@ -485,10 +492,20 @@ export const VISA_STATUSES_KEYS = {
 	CITIZEN: 'citizen',
 };
 
-export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills', 'hiring-sources', 'hiring-types'];
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills'];
 export const EVALUATION_FORM_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
 export const DEBOUNCE_TIME = 1000;
+
+export const REMINDERS_LIST = [
+	{ _id: 'hour', option: 'settings.reminders.hour/s' },
+	{ _id: 'day', option: 'settings.reminders.day/s' },
+	{ _id: 'month', option: 'settings.reminders.month/s' },
+];
+export const LIMIT_10 = 10;
+export const LIMIT_1000 = 1000;
+
+export const NUMBER_ROUND_2_DIGITS = '1.2-2';

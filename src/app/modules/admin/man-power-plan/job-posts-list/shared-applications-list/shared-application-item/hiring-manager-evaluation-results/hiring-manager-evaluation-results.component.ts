@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { EvaluationResultsService } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.service';
@@ -17,6 +18,7 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 	allEvaluationResults: EvaluationResult[] = [];
 	averageScore = 0;
 	scoreFullMark = 5;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
 		public modal: NgbActiveModal,

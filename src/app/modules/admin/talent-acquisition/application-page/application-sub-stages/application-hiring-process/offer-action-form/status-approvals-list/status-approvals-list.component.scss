@@ -1,0 +1,8 @@
+.offer-approver-container {
+	::ng-deep {
+		.tooltip {
+			// this is necessary to make the tooltip look properly
+			direction: ltr;
+		}
+	}
+}

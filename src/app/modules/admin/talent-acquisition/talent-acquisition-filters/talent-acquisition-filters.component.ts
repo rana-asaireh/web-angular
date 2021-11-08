@@ -1,3 +1,5 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionFiltersServiceService } from './talent-acquisition-filters-service.service';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
@@ -5,7 +7,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { ProcessFiltersService } from '../candidate-search/candidates-list/process-filters.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -29,6 +31,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
 		public processFiltersService: ProcessFiltersService,
 		private route: ActivatedRoute,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -39,11 +43,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.filters?.currentValue && this.filters && this.webSiteSettings) {
-			this.fillFilterSections();
-		} else {
-			this.setupDefaultFiltersData();
-		}
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			if (simpleChanges.filters?.currentValue && this.filters && this.webSiteSettings) {
+				this.fillFilterSections();
+			} else {
+				this.setupDefaultFiltersData();
+			}
+		});
 	}
 
 	fillFilterSections(): void {

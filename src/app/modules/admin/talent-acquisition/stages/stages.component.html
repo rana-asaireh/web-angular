@@ -30,8 +30,17 @@
 	</div>
 
 	<div class="col-lg-3">
-		<hyr-talent-acquisition-filters (filter)="filter($event)" (searchReset)="reset()" [filters]="filters || null">
+		<hyr-talent-acquisition-filters
+			*hyrStickySideBar="{}"
+			(filter)="filter($event)"
+			(searchReset)="reset()"
+			[filters]="filters || null"
+		>
 		</hyr-talent-acquisition-filters>
+	</div>
+
+	<div *ngIf="!applicantsList" class="col-lg-9">
+		<hyr-spinner></hyr-spinner>
 	</div>
 
 	<div class="col-lg-9" *ngIf="applicantsList">

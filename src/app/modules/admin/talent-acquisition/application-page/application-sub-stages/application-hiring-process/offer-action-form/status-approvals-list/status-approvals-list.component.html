@@ -1,10 +1,10 @@
-<div class="d-flex flex-wrap">
+<div class="d-flex flex-wrap offer-approver-container">
 	<div class="w-100 p-3 border-bottom" *ngIf="activeOffer">
 		<div class="d-flex justify-content-between w-100 mb-4" *ngFor="let approver of activeOffer?.Approvers">
 			<div>
 				<h6 class="mb-0">{{ approver | fullName }}</h6>
 				<span class="fs-13">
-					{{ approver.shared_at | localizedDate: 'd MMM, y h:mm a':undefined:translateService.currentLang }}
+					{{ approver.shared_at | localizedDate: 'd MMM, y h:mm a' }}
 				</span>
 			</div>
 			<div class="d-flex flex-wrap">
@@ -21,7 +21,7 @@
 					<span
 						*ngIf="approver.reason"
 						class="fs-12 text-primary px-3"
-						placement="left"
+						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
 						[ngbTooltip]="approver.reason"
 						>{{ 'talent_acquisition.reason' | translate }}</span
 					>
@@ -34,7 +34,7 @@
 					<span
 						*ngIf="approver.reason"
 						class="fs-12 text-primary px-3"
-						placement="left"
+						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
 						[ngbTooltip]="approver.reason"
 						>{{ 'talent_acquisition.reason' | translate }}</span
 					>

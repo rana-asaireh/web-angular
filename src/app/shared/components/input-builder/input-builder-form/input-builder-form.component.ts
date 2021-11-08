@@ -111,21 +111,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 				value: this.translateService.instant('settings.dropdown_values.languages'),
 			},
 			{
-				id: 14,
-				key: DROPDOWN_VALUES.BENEFITS,
-				value: this.translateService.instant('settings.dropdown_values.benefits'),
-			},
-			{
-				id: 15,
-				key: DROPDOWN_VALUES.JOB_TYPES,
-				value: this.translateService.instant('settings.dropdown_values.job_types'),
-			},
-			{
-				id: 16,
-				key: DROPDOWN_VALUES.DEPARTMENTS,
-				value: this.translateService.instant('settings.dropdown_values.departments'),
-			},
-			{
 				id: 17,
 				key: DROPDOWN_VALUES.LOCATIONS,
 				value: this.translateService.instant('settings.dropdown_values.locations'),
@@ -326,6 +311,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.inputValues.push(
 			new FormGroup({
 				choice: this.inputsGenerator.generateFormControl(this.choice),
+				withComment: this.inputsGenerator.generateFormControl(this.withComment),
 			}),
 		);
 	}

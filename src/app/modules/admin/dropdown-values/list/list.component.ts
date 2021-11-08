@@ -10,6 +10,8 @@ import {
 	TOAST_DEFAULT_DELAY,
 	ADMIN_ROLES,
 	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
+	LIMIT_1000,
+	LIMIT_10,
 } from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
@@ -93,6 +95,7 @@ export class ListComponent implements OnInit {
 					status: this.searchQuery.status,
 					startWith: this.startWith,
 					sortBy: this.isDragAndDrop ? 'order:asc' : '',
+					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
 				},
 				this.type,
 				this.hasTranslations,
@@ -213,7 +216,7 @@ export class ListComponent implements OnInit {
 			const translationFields = this.languages?.map((language: any) => {
 				return {
 					inputName: language.abbreviation,
-					inputValue: item.translations[language.abbreviation][this.type] || '',
+					inputValue: item?.translations?.[language.abbreviation]?.[this.type] || item?.[this.type] || '',
 				};
 			});
 			nameFields = {
@@ -234,12 +237,26 @@ export class ListComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-					const objectToSave = { ...item };
+					let objectToSave = { ...item };
 					if (this.hasTranslations) {
 						objectToSave.name = result.translations?.EN || item.name;
+						const translations = {};
 						Object.keys(result.translations).forEach((key: string) => {
-							objectToSave.translations[key][this.type] = result.translations[key];
+							if (!objectToSave.translations) {
+								translations[key] = {
+									[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+									[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+								};
+							} else {
+								objectToSave.translations[key][this.type] = result.translations?.[key];
+							}
 						});
+						if (!objectToSave.translations) {
+							objectToSave = {
+								...objectToSave,
+								translations,
+							};
+						}
 						(objectToSave as any).experience_from = result.experienceFrom || undefined;
 						(objectToSave as any).experience_to = result.experienceTo || undefined;
 					} else {
