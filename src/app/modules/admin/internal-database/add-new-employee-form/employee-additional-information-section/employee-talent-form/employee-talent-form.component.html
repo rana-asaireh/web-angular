@@ -1,73 +1,89 @@
-<div class="border-bottom pb-4 mb-4" *ngFor="let skillForm of skillFormArray.controls; index as i; last as last">
-	<div class="d-flex justify-content-end" *ngIf="skillFormArray.length !== 1">
-		<hyr-button
-			type="button"
-			icon="close"
-			classes="text-danger btn-sm px-1"
-			(clicked)="removeSkillLevelForm(i)"
-		></hyr-button>
-	</div>
+<div class="border-bottom pb-4 mb-4">
 	<div class="row mb-2">
 		<div class="col-md-3">
 			<hyr-dynamic-input-painter
-				[formGroup]="$any(skillForm)"
-				[inputData]="skillLevel"
-				(dropDownChanged)="skillLevelChanged($event, i)"
+				[formGroup]="talentFormGroup"
+				[inputData]="keyTalent"
+				(dropDownChanged)="keyTalentChanged($event)"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="col-md-3">
 			<hyr-dynamic-input-painter
-				[formGroup]="$any(skillForm)"
+				[formGroup]="talentFormGroup"
+				[inputData]="keyTalentRemark"
+				(textAreaUpdated)="keyTalentRemarkChanged($event)"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="talentFormGroup"
 				[inputData]="performanceResult"
-				(dropDownChanged)="performanceResultChanged($event, i)"
+				(dropDownChanged)="performanceResultChanged($event)"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="talentFormGroup"
+				[inputData]="performanceResultRemark"
+				(textAreaUpdated)="performanceResultRemarkChanged($event)"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="col-md-3">
 			<hyr-form-input
-				[form]="$any(skillForm)"
+				[form]="talentFormGroup"
 				[input]="year"
-				(textBoxUpdated)="yearChanged($event, i)"
-				(textBoxChange)="yearChanged($event, i)"
+				(textBoxUpdated)="yearChanged($event)"
+				(textBoxChange)="yearChanged($event)"
 			></hyr-form-input>
 		</div>
-		<div class="col-md-3 d-flex flex-column justify-content-end p-0" *ngIf="last">
+		<div class="col-md-3 d-flex flex-column justify-content-end p-0">
 			<hyr-button
 				type="button"
 				classes="btn-outline-primary"
 				label="internal_database.add_more"
-				(clicked)="addSkillLevelForm()"
+				(clicked)="addMore()"
 			></hyr-button>
 		</div>
 	</div>
-	<div class="row">
-		<div class="col-md-6">
-			<hyr-dynamic-input-painter
-				[formGroup]="$any(skillForm)"
-				[inputData]="remark"
-				(textAreaUpdated)="remarkChanged($event, i)"
-			></hyr-dynamic-input-painter>
-		</div>
-	</div>
 </div>
-<div class="mb-4 px-3" *ngIf="skills.length">
-	<div class="row">
-		<div class="col-md-3 text-headings bg-body py-2">
-			{{ 'internal_database.skill_level' | translate }}
-		</div>
-		<div class="col-md-3 text-headings bg-body py-2">
-			{{ 'internal_database.performance_result' | translate }}
-		</div>
-		<div class="col-md-3 text-headings bg-body py-2">
-			{{ 'internal_database.year' | translate }}
-		</div>
-		<div class="col-md-3 text-headings bg-body py-2">
+<table class="table border-0 text-headings mb-4" *ngIf="selectedTalents.length">
+	<tr class="bg-body">
+		<th scope="col">
+			{{ 'internal_database.key_talent' | translate }}
+		</th>
+		<th scope="col">
 			{{ 'internal_database.remark' | translate }}
-		</div>
-	</div>
-	<div class="row" *ngFor="let skill of skills; odd as odd">
-		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.skillLevel }}</div>
-		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.performanceResult }}</div>
-		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.year }}</div>
-		<div class="col-md-3 py-2" [class.bg-body]="odd">{{ skill.remark }}</div>
-	</div>
-</div>
+		</th>
+		<th scope="col">
+			{{ 'internal_database.performance_result' | translate }}
+		</th>
+		<th scope="col">
+			{{ 'internal_database.remark' | translate }}
+		</th>
+		<th scope="col">
+			{{ 'internal_database.year' | translate }}
+		</th>
+		<th scope="col" class="text-right">
+			{{ 'internal_database.action' | translate }}
+		</th>
+	</tr>
+	<tbody>
+		<tr *ngFor="let selectedTalent of selectedTalents; index as i">
+			<td>{{ selectedTalent.keyTalent.name }}</td>
+			<td>{{ selectedTalent.keyTalentRemark }}</td>
+			<td>{{ selectedTalent.performanceResult.name }}</td>
+			<td>{{ selectedTalent.performanceResultRemark }}</td>
+			<td>{{ selectedTalent.year }}</td>
+			<td class="d-flex justify-content-end px-0">
+				<hyr-button type="button" classes="text-headings mr-1" icon="edit" (clicked)="onEditTalent(i)">
+				</hyr-button>
+				<hyr-button
+					type="button"
+					classes="text-headings"
+					icon="delete"
+					(clicked)="removeTalent(i)"
+				></hyr-button>
+			</td>
+		</tr>
+	</tbody>
+</table>

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -16,18 +16,48 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
-	skillFormArray: FormArray = new FormArray([]);
-	skills: { skillLevel: string; performanceResult: string; year: string; remark: string }[] = [];
-	lastSelectedTalentName = '';
-	skillLevel: DynamicInput = {
-		key: 'skill_level',
+	talentFormGroup: FormGroup = new FormGroup({});
+	selectedTalents: {
+		keyTalent: { _id: string; name: string };
+		keyTalentRemark: string;
+		performanceResult: { _id: string; name: string };
+		performanceResultRemark: string;
+		year: string;
+	}[] = [];
+	lastSelectedKeyTalentName = '';
+	lastSelectedPerformanceResultName = '';
+	selectedIndex = -1;
+	keyTalent: DynamicInput = {
+		key: 'key_talent',
 		placeholder: '',
-		label: 'internal_database.skill_level',
+		label: 'internal_database.key_talent',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: false,
 		},
-		options: [],
+		options: [
+			{
+				_id: '1',
+				option: 'talent 1',
+			},
+			{
+				_id: '2',
+				option: 'talent 2',
+			},
+			{
+				_id: '3',
+				option: 'talent 3',
+			},
+		],
+	};
+	keyTalentRemark: DynamicInput = {
+		key: 'key_talent_remark',
+		placeholder: '',
+		label: 'internal_database.remark',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		validations: {
+			exists: false,
+		},
 	};
 	performanceResult: DynamicInput = {
 		key: 'performance_result',
@@ -37,7 +67,29 @@ export class EmployeeTalentFormComponent implements OnInit {
 		validations: {
 			exists: false,
 		},
-		options: [],
+		options: [
+			{
+				_id: '1',
+				option: 'performance result 1',
+			},
+			{
+				_id: '2',
+				option: 'performance result 2',
+			},
+			{
+				_id: '3',
+				option: 'performance result 3',
+			},
+		],
+	};
+	performanceResultRemark: DynamicInput = {
+		key: 'performance_result_remark',
+		placeholder: '',
+		label: 'internal_database.remark',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		validations: {
+			exists: false,
+		},
 	};
 	year = new TextBox({
 		key: 'year',
@@ -48,21 +100,11 @@ export class EmployeeTalentFormComponent implements OnInit {
 			max: 2040,
 		},
 	});
-	remark: DynamicInput = {
-		key: 'remark',
-		placeholder: '',
-		label: 'internal_database.remark',
-		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		validations: {
-			exists: false,
-		},
-		options: [],
-	};
 
 	constructor(
-		private inputGeneratorService: InputsGeneratorService,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
+		private inputGeneratorService: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
@@ -70,46 +112,72 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}
 
 	initializeForm(): void {
-		this.form.addControl('skillFormArray', this.skillFormArray);
-		this.addSkillLevelForm();
+		this.talentFormGroup.addControl(this.year.key, this.inputGeneratorService.generateFormControl(this.year));
+		this.form.addControl('talentFormGroup', this.talentFormGroup);
 	}
 
-	addSkillLevelForm(): void {
-		this.skillFormArray.push(this.inputGeneratorService.generateFormGroup([this.year]));
-		this.skills.push({
-			skillLevel: '',
-			performanceResult: '',
-			year: '',
-			remark: '',
+	addMore(): void {
+		this.selectedTalents.push({
+			keyTalent: { _id: this.talentFormGroup.value.key_talent, name: this.lastSelectedKeyTalentName },
+			keyTalentRemark: this.talentFormGroup.value.key_talent_remark,
+			performanceResult: {
+				_id: this.talentFormGroup.value.performance_result,
+				name: this.lastSelectedPerformanceResultName,
+			},
+			performanceResultRemark: this.talentFormGroup.value.performance_result_remark,
+			year: this.talentFormGroup.value.year,
 		});
+		this.lastSelectedKeyTalentName = '';
+		this.lastSelectedPerformanceResultName = '';
+		this.talentFormGroup.reset();
+		console.log(this.selectedTalents);
 	}
 
-	removeSkillLevelForm(index: number): void {
+	removeTalent(index: number): void {
 		const modal = this.modalService.open(ModalComponent);
-		modal.componentInstance.body = this.translateService.instant('internal_database.remove_skill_confirmation');
+		modal.componentInstance.body = this.translateService.instant('internal_database.remove_talent_confirmation');
 		modal.result.then(
 			() => {
-				this.skillFormArray.removeAt(index);
-				this.skills.splice(index, 1);
+				this.selectedTalents.splice(index, 1);
 			},
 			() => {},
 		);
 	}
 
-	skillLevelChanged(event: { id: string; input: Dropdown }, index: number): void {
-		this.skills[index].skillLevel = event.input.options?.find(option => option.key === event.id)?.value || '';
+	onEditTalent(index: number): void {
+		this.selectedIndex = index;
+		this.talentFormGroup.patchValue({
+			key_talent: this.selectedTalents[index].keyTalent._id,
+			key_talent_remark: this.selectedTalents[index].keyTalentRemark,
+			performance_result: this.selectedTalents[index].performanceResult._id,
+			performance_result_remark: this.selectedTalents[index].performanceResultRemark,
+			year: this.selectedTalents[index].year,
+		});
+		this.lastSelectedKeyTalentName = this.selectedTalents[index].keyTalent.name;
+		this.lastSelectedPerformanceResultName = this.selectedTalents[index].performanceResult.name;
 	}
 
-	performanceResultChanged(event: { id: string; input: Dropdown }, index: number): void {
-		this.skills[index].performanceResult =
+	keyTalentChanged(event: { id: string; input: Dropdown }): void {
+		this.lastSelectedKeyTalentName = event.input.options?.find(option => option.key === event.id)?.value || '';
+	}
+
+	performanceResultChanged(event: { id: string; input: Dropdown }): void {
+		this.lastSelectedPerformanceResultName =
 			event.input.options?.find(option => option.key === event.id)?.value || '';
 	}
 
-	yearChanged(event: any, index: number): void {
-		this.skills[index].year = event.control.value;
+	yearChanged(event: any): void {
+		console.log(event);
+		// this.selectedTalents[this.selectedIndex].year = event.control.value;
 	}
 
-	remarkChanged(event: any, index: number): void {
-		this.skills[index].remark = event.control.value;
+	keyTalentRemarkChanged(event: any): void {
+		console.log(event);
+		// this.selectedTalents[this.selectedIndex].remark = event.control.value;
+	}
+
+	performanceResultRemarkChanged(event: any): void {
+		console.log(event);
+		// this.selectedTalents[this.selectedIndex].remark = event.control.value;
 	}
 }

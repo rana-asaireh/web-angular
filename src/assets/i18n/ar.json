@@ -2301,7 +2301,7 @@
 		"planned_joining_date": "تاريخ الالتحاق المخطط له",
 		"last_grade": "آخر درجة",
 		"remark": "ملاحظة",
-		"skill_level": "مستوى المهارة",
+		"key_talent": "الموهبة الرئيسية",
 		"performance_result": "نتيجة الأداء",
 		"year": "السنة",
 		"add_more": "أضف المزيد",
@@ -2337,10 +2337,11 @@
         "yes": "نعم",
         "no": "لا",
         "remark_recommendation": "ملاحظة (توصية)",
-		"remove_skill_confirmation": "هل أنت متأكد أنك تريد إزالة هذه المهارة؟",
+		"remove_talent_confirmation": "هل أنت متأكد أنك تريد إزالة هذه الموهبة؟",
 		"from": "من",
         "to": "إلى",
 		"time_frame": "الإطار الزمني",
-		"project_code": "رمز المشروع"
+		"project_code": "رمز المشروع",
+		"action": "إجراء"
 	}
 }

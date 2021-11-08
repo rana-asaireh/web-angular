@@ -2417,7 +2417,7 @@
         "planned_joining_date": "Planned Joining Date",
         "last_grade": "Last Grade",
         "remark": "Remark",
-        "skill_level": "Skill Level",
+        "key_talent": "Key-Talent",
         "performance_result": "Performance Result",
         "year": "Year",
         "add_more": "Add More",
@@ -2453,10 +2453,11 @@
         "yes": "Yes",
         "no": "No",
         "remark_recommendation": "Remark (Recommendation)",
-        "remove_skill_confirmation": "Are you sure you want to remove this skill?",
+        "remove_talent_confirmation": "Are you sure you want to remove this talent?",
         "from": "From",
         "to": "To",
         "time_frame": "Time Frame",
-        "project_code": "Project Code"
+        "project_code": "Project Code",
+        "action": "Action"
 	}
 }
