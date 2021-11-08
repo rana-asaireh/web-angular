@@ -29,6 +29,7 @@ import { AgencyService } from '../services/agency.service';
 })
 export class AgencyApplicationsListComponent implements OnInit {
 	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
+	@Input() agencyId!: string;
 	applicationList!: Applicants;
 	filterSections: FilterAccordionSection[] = [];
 	pagination: Pagination = getPaginationInitials();
@@ -92,6 +93,12 @@ export class AgencyApplicationsListComponent implements OnInit {
 	}
 
 	loadSharedApplicationsList(page: number): void {
+		if (this.agencyId) {
+			this.params = {
+				...this.params,
+				agency: this.agencyId,
+			};
+		}
 		combineLatest([
 			this.agencyService.getSharedApplicationsWithAgency({ page, sort: 'createdAt:-1', ...this.params }),
 			this.registrationFormService.getRegistrationFormList(),
