@@ -1,3 +1,5 @@
+import { RegistrationFormItemModel } from './../../../shared/models/registration-form-item.model';
+import { RegistrationFormService } from './../../job-seeker/registration-form/services/registration-form.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
 import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
@@ -14,7 +16,7 @@ import { FilterAccordionSection } from '@shared/models/filterAccordionSection.mo
 import { Pagination } from '@shared/models/pagination.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { Observable } from 'rxjs';
+import { Observable, combineLatest } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
@@ -35,7 +37,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	bulkCVFormGroup: FormGroup = new FormGroup({});
 	bulkCvs!: FileUpload;
-
+	registrationForms!: RegistrationFormItemModel[];
 	constructor(
 		private location: Location,
 		private translateService: TranslateService,
@@ -47,6 +49,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 		private inputsGeneratorService: InputsGeneratorService,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -89,20 +92,22 @@ export class AgencyApplicationsListComponent implements OnInit {
 	}
 
 	loadSharedApplicationsList(page: number): void {
-		this.agencyService
-			.getSharedApplicationsWithAgency({ page, sort: 'createdAt:-1', ...this.params })
-			.subscribe(data => {
-				const response = this.processFilterService.parseResponse({ data, page });
-				const filters = response.filters;
-				this.fillFilterSections(filters);
-				this.applicationList = response.responseData;
-				this.setPagination({
-					page,
-					collectionSize: data?.hits?.total?.value,
-					pageSize: this.pagination.pageSize,
-				});
-				scrollTo();
+		combineLatest([
+			this.agencyService.getSharedApplicationsWithAgency({ page, sort: 'createdAt:-1', ...this.params }),
+			this.registrationFormService.getRegistrationFormList(),
+		]).subscribe(([data, registrationForms]) => {
+			this.registrationForms = registrationForms;
+			const response = this.processFilterService.parseResponse({ data, page });
+			const filters = response.filters;
+			this.fillFilterSections(filters);
+			this.applicationList = response.responseData;
+			this.setPagination({
+				page,
+				collectionSize: data?.hits?.total?.value,
+				pageSize: this.pagination.pageSize,
 			});
+			scrollTo();
+		});
 	}
 
 	loadUploadedCVsList(jobPostId: string, page: number, params: { name: string; value: string }[]): void {
@@ -196,7 +201,14 @@ export class AgencyApplicationsListComponent implements OnInit {
 				children: this.filterService.getSectionCheckboxesList(filters.gender, 'gender'),
 			},
 		];
-
+		if (this.registrationForms && this.registrationForms?.length > 1) {
+			filterSections.unshift({
+				type: 'accordion',
+				key: 'registration_form',
+				title: this.translate.instant('job_seeker.registration_form'),
+				children: this.filterService.getSectionCheckboxesList(filters.registration_form, 'registration_form'),
+			});
+		}
 		// make a copy of the previous selected filters
 		const preFilters = { ...this.formGroup.value };
 
