@@ -1,3 +1,4 @@
+import { RegistrationFormItemModel } from './../../../../shared/models/registration-form-item.model';
 import { RegistrationFormService } from '../../../job-seeker/registration-form/services/registration-form.service';
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
@@ -355,7 +356,11 @@ export class TalentAcquisitionFiltersServiceService {
 		return this.defulatFiltersSubject.asObservable();
 	}
 
-	getFilterFacets(filters: Filters, webSiteSettings?: WebsiteSettings): FilterAccordionSection[] {
+	getFilterFacets(
+		filters: Filters,
+		webSiteSettings?: WebsiteSettings,
+		registrationForms?: RegistrationFormItemModel[],
+	): FilterAccordionSection[] {
 		const facets: FilterAccordionSection[] = [
 			{
 				type: 'custom',
@@ -625,7 +630,7 @@ export class TalentAcquisitionFiltersServiceService {
 				],
 			},
 		];
-		if (this.hasMultipleRegestrationForms) {
+		if (registrationForms && registrationForms?.length > 1) {
 			facets.unshift({
 				type: 'accordion',
 				key: 'registration_form',
