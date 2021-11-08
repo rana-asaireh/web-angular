@@ -111,17 +111,6 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
 			},
 			{
-				section: 'internal-database',
-				title: 'internal_database.employees',
-				id: '9',
-				icon: '<span class="material-icons">group</span>',
-				children: [],
-				link: '/admin/internal-database/list',
-				userType: USER_TYPES.ADMIN,
-				// TODO : use permissions
-				hasPermission: true,
-			},
-			{
 				section: 'settings',
 				title: 'others.settings',
 				id: '10',
