@@ -4,11 +4,12 @@ import { Component, OnInit, OnChanges, Input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -73,9 +74,8 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 	getCv(): void {
 		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
-			this.filesService.getFile(this.fields.cvs.find(item => item.default).file).subscribe(res => {
-				downloadFile(this.fields?.cvs.find(item => item.default)?.file, res);
-			});
+			const fileKey = this.fields.cvs.find(item => item.default).file;
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
 		}
 	}
 	socialLinks(): any[] {

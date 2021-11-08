@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FilesService } from '@shared/services/files.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-preview-link',
@@ -18,7 +18,7 @@ export class PreviewLinkComponent implements OnInit {
 	ngOnInit(): void {}
 	getCertificate(): void {
 		this.filesService.getFile(this.fileName).subscribe(res => {
-			downloadFile(this.fileName, res);
+			downloadFileUsingBlob(this.fileName, res);
 		});
 	}
 }

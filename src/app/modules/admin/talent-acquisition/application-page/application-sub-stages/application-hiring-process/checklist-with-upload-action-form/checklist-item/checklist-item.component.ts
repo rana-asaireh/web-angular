@@ -31,7 +31,6 @@ import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilesService } from '@shared/services/files.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
@@ -40,6 +39,7 @@ import { VisaManagementItemGetModel } from '@shared/models/visa-management.model
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -343,7 +343,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
 			this.filesService.getFile(fileName).subscribe(res => {
-				downloadFile(fileName, res);
+				downloadFileUsingBlob(fileName, res);
 			});
 		}
 	}

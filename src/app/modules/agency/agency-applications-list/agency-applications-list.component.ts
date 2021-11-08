@@ -12,7 +12,7 @@ import { getPaginationInitials } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -268,7 +268,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 			const blob = new Blob([fileData], {
 				type: 'application/octet-stream',
 			});
-			downloadFile('template.xls', blob);
+			downloadFileUsingBlob('template.xls', blob);
 		});
 	}
 }
