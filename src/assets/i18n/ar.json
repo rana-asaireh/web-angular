@@ -933,6 +933,7 @@
 		}
 	},
 	"job_seeker": {
+        "registration_form": "نموذج التسجيل",
 		"work_experiences": "خبرة في العمل",
 		"company": "شركة",
 		"first_name": "الاسم الاول",
@@ -1244,7 +1245,9 @@
 	"centre": {},
 	"employees": {},
 	"interview": {},
-	"registration": {},
+	"registration": {
+        "select_registration_form": "اختر نموذج التسجيل"
+    },
 	"page": {},
 	"page_not_found": {
 		"head": "عفوا هذه الصفحة غير موجودة",

@@ -6,9 +6,11 @@ import { IsRegistrationCompletedGuard } from './guards/is-registration-completed
 import { JobsComponent } from './jobs/jobs.component';
 import { ProfileComponent } from './profile/profile.component';
 import { SettingsComponent } from './settings/settings.component';
+import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 
 const routes: Routes = [
 	{ path: '', component: CompleteRegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
+	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
 	{
 		path: 'jobs',
 		component: JobsComponent,

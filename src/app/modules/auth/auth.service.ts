@@ -108,4 +108,13 @@ export class AuthService {
 	signupJobseeker(params: {}): Observable<any> {
 		return this.http.post(apiPaths.auth.signupJobseeker, params);
 	}
+
+	// TODO:: this should be moved to the new registration form module after finishing it
+	/**
+	 * Get registration form data
+	 * @return Observable
+	 */
+	getRegistrationFormMainData(formId: string): Observable<any> {
+		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
+	}
 }
