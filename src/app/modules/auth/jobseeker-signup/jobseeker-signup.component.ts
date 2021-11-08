@@ -4,7 +4,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../auth.service';
-import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 
 @Component({
 	selector: 'hyr-jobseeker-signup',
@@ -14,30 +15,34 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 export class JobseekerSignupComponent implements OnInit {
 	errorMsg = '';
 	isLoading = false;
+	registrationFormId: string | null = '';
+	registrationFormData: RegistrationFormItemModel | undefined;
+
 	constructor(
 		private authService: AuthService,
 		private router: Router,
 		private toastService: ToastService,
 		private translationService: TranslateService,
 		private route: ActivatedRoute,
-		private localStorageService: LocalStorageService,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.getSelectedRegistrationForm();
-	}
+		this.registrationFormId = this.route.snapshot.queryParamMap.get('id');
 
-	getSelectedRegistrationForm(): void {
-		const formId = this.route.snapshot.queryParamMap.get('id');
-		if (formId) {
-			this.localStorageService.setLocalStorageItem('formId', formId);
+		if (this.currentUserService.isCurrentUserLoggedIn()) {
+			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+		}
+
+		if (this.registrationFormId) {
+			this.getRegistrationFormMainData(this.registrationFormId);
 		}
 	}
 
 	submitSignup = (signupData: any) => {
 		this.isLoading = true;
-		if (this.localStorageService.getLocalStorageItem('formId')) {
-			signupData.registration_form = this.localStorageService.getLocalStorageItem('formId');
+		if (this.registrationFormId) {
+			signupData.registration_form = this.registrationFormId;
 		}
 		this.authService.signupJobseeker(signupData).subscribe(
 			() => {
@@ -57,4 +62,12 @@ export class JobseekerSignupComponent implements OnInit {
 			},
 		);
 	};
+
+	getRegistrationFormMainData(registrationFormId: string): void {
+		this.authService
+			.getRegistrationFormMainData(registrationFormId)
+			.subscribe((data: RegistrationFormItemModel) => {
+				this.registrationFormData = data;
+			});
+	}
 }

@@ -3,6 +3,7 @@ import { RegistrationFormService } from '../../services/registration-form.servic
 import { Router } from '@angular/router';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -13,7 +14,7 @@ export class RegistrationFormsListComponent implements OnInit {
 	@Input() title = 'registration.select_registration_form';
 	registrationFormList!: RegistrationFormItemModel[];
 	isUserLoggedIn = false;
-	currentUrl = '';
+	apiPaths = apiPaths;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -24,7 +25,6 @@ export class RegistrationFormsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.getRegistrationFormsList();
-		this.currentUrl = this.router.url;
 	}
 
 	getRegistrationFormsList(): void {
@@ -42,7 +42,12 @@ export class RegistrationFormsListComponent implements OnInit {
 				},
 			});
 		} else {
-			this.registrationFormService.getActiveRegistrationForm(id).subscribe(() => {
+			this.registrationFormService.activateRegistrationForm(id).subscribe(() => {
+				// update user data in local storage
+				const userData = JSON.parse(localStorage.getItem('user') as string);
+				userData.user.registration_form = id;
+				localStorage.setItem('user', JSON.stringify(userData));
+
 				this.router.navigate(['/job-seeker'], {
 					queryParams: {
 						id,

@@ -61,6 +61,7 @@ import { EmptyProfileSectionComponent } from './profile/profile-components/empty
 import { UploadCvFormComponent } from './complete-registration-form/profile-forms-components/upload-cv-form/upload-cv-form.component';
 import { EducationFormComponent } from './complete-registration-form/profile-forms-components/educations-form/education-form/education-form.component';
 import { RegistrationFormsListComponent } from './registration-form/components/registration-forms-list/registration-forms-list.component';
+import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -117,6 +118,7 @@ const components = [
 	UploadCvFormComponent,
 	EducationFormComponent,
 	RegistrationFormsListComponent,
+	RegistrationFormsListContainerComponent,
 ];
 @NgModule({
 	declarations: [components],

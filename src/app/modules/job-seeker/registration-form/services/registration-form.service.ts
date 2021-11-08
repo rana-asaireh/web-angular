@@ -13,8 +13,8 @@ export class RegistrationFormService {
 		return this.http.get(`${apiPaths.jobSeeker.getRegistrationFormsList}`);
 	}
 
-	getActiveRegistrationForm(registrationFormId: string): Observable<any> {
-		return this.http.put(apiPaths.jobSeeker.getActiveRegistrationForm, {
+	activateRegistrationForm(registrationFormId: string): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.activateRegistrationForm, {
 			registration_form: registrationFormId,
 		});
 	}
