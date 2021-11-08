@@ -8,7 +8,7 @@ import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { JobPostListService } from '../../../job-post-list.service';
@@ -68,7 +68,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 		}_${this.translateService.instant('man_power_plan.cv')}`;
 		const fileExtension = fileKey.split('.');
 		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName + '.' + fileExtension[fileExtension.length - 1], data);
+			downloadFileUsingBlob(fileName + '.' + fileExtension[fileExtension.length - 1], data);
 		});
 	}
 
