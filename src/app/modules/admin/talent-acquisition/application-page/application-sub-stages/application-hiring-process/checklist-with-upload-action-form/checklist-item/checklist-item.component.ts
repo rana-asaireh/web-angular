@@ -71,6 +71,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	visa: VisaManagementItemGetModel | undefined;
 	isCandidate = false;
 	inputPainterData: DynamicInput | undefined;
+	isAdmin = false;
+	checklistItemInputDefinition: any = undefined;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -112,7 +114,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	prepareVisaConditions(): void {
 		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
 		if (!this.isVisaDropdown) {
-			this.inputPainterData = this.item.input_definition;
+			this.checklistItemInputDefinition = this.item.input_definition;
 		}
 		this.needsVisa =
 			this.isVisaDropdown &&
