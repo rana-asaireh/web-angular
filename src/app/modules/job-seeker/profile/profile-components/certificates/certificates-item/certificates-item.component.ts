@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-certificates-item',
@@ -13,7 +13,7 @@ export class CertificatesItemComponent implements OnInit {
 
 	constructor(public translateService: TranslateService) {}
 	getCertificate(): void {
-		downloadFileUsingBlob(apiPaths.files.getFile.replace('{file_key}', this.field.document), this.field.document);
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', this.field.document), this.field.document);
 	}
 	ngOnInit(): void {}
 }
