@@ -9,6 +9,7 @@ import { ProfileSkill } from '@shared/models/profile.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -47,12 +48,14 @@ export class CandidateCardComponent implements OnInit {
 	];
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
+	isInternalDatabaseCandidate = false;
 
 	constructor(
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -71,6 +74,8 @@ export class CandidateCardComponent implements OnInit {
 			translateDropDownField(this.profile?.current_country_of_residence);
 			translateDropDownField(this.profile?.current_city_of_residence);
 		}
+		// TODO: replace this with data from BE
+		this.isInternalDatabaseCandidate = this.router.url.includes('candidate-search');
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {

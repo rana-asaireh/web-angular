@@ -1832,7 +1832,8 @@
 		"reference_id": "Reference ID",
 		"questionnaire": "استبيان",
 		"job_id": "معرّف الوظيفة",
-		"org_name": "اسم الهيكل التنظيمي"
+		"org_name": "اسم الهيكل التنظيمي",
+		"internal_database": "قاعدة البيانات الداخلية"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",

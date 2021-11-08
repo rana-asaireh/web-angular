@@ -41,6 +41,7 @@ export class CandidateSearchComponent implements OnInit {
 				switchMap(() => this.loadCandidates()),
 			)
 			.subscribe(() => {});
+		this.searchForCandidate();
 	}
 
 	loadCandidates(): Observable<any> {

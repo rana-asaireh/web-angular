@@ -66,8 +66,15 @@
 				<hyr-circle-progress-bar [value]="score || 0"></hyr-circle-progress-bar>
 				<span class="text-black font-weight-bold">{{ 'talent_acquisition.matching_score' | translate }}</span>
 			</div>
-			<div class="py-4 pl-4" *ngIf="!hideStatus && profile.last_login_date">
+			<div class="pl-4 d-flex flex-column h-100" [class.justify-content-center]="!isInternalDatabaseCandidate">
+				<div
+					*ngIf="isInternalDatabaseCandidate"
+					class="mb-3 align-self-end fs-13 text-primary font-weight-bold"
+				>
+					{{ 'candidate_search.internal_database' | translate }}
+				</div>
 				<hyr-job-applicant-looking-status
+					*ngIf="!hideStatus && profile.last_login_date"
 					[loginDate]="profile.last_login_date"
 				></hyr-job-applicant-looking-status>
 			</div>
