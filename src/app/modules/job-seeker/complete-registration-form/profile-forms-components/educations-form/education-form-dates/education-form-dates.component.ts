@@ -31,13 +31,12 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	}
 
 	initDatesSchema(): void {
+		const currentDate = new Date();
+		const previousDate = new Date();
+		previousDate.setDate(previousDate.getDate() - 1);
 		let startDate = {};
 		if (this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists) {
-			startDate = {
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDate() - 2,
-			};
+			startDate = generateDateObject(previousDate, true);
 		}
 
 		this.startDateInputSchema = this.schemaGeneratorService.generateSchema(
@@ -49,9 +48,14 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 			'end_date',
 			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || true,
 			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists
-				? generateDateObject(new Date())
+				? generateDateObject(currentDate, true)
 				: null,
 		);
+		if (this.startDateInputSchema.validation && this.endDateInputSchema.validation) {
+			// add validation for max value even if the field is not required
+			this.startDateInputSchema.validation.max = generateDateObject(previousDate, true);
+			this.endDateInputSchema.validation.max = generateDateObject(currentDate, true);
+		}
 	}
 
 	ngOnChanges(): void {
@@ -63,12 +67,6 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	}
 
 	validateDates(): void {
-		if (this.startDateInputSchema.validation && !isNaN(this.endDateValue.day) && this.endDateValue) {
-			const endDate = new Date(fromNgbDateToDate(this.endDateValue));
-			endDate.setDate(endDate.getDate());
-			this.startDateInputSchema.validation.max = generateDateObject(endDate);
-		}
-
 		if (this.endDateInputSchema.validation && !isNaN(this.endDateValue.day) && this.startDateValue) {
 			const startDate = new Date(fromNgbDateToDate(this.startDateValue));
 			startDate.setDate(startDate.getDate() + 2);
@@ -81,46 +79,32 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	}
 
 	dateUpdated(event: any): void {
-		const date = new Date(fromNgbDateToDate(event.date));
-
-		// update min max for start / end dates
+		// update min for end date
 		if (event.input.key === 'start_date') {
+			const date = new Date(fromNgbDateToDate(event.date));
 			date.setDate(date.getDate() + 2);
 			if (this.endDateInputSchema.validation) {
 				this.endDateInputSchema.validation.min = generateDateObject(date);
-				this.endDateInputSchema.validation.max = generateDateObject(new Date());
 			}
-		} else if (event.input.key === 'end_date') {
-			date.setDate(date.getDate());
-			this.startDateInputSchema.validation = { max: generateDateObject(date) };
 		}
 	}
 
 	currentlyStudyingUpdated(index: number): void {
 		if (this.educationFormGroup(index).controls.currently_studying.value) {
+			const currentDate = new Date();
+			const previousDate = new Date();
+			previousDate.setDate(previousDate.getDate() - 1);
 			// fill end date value with date of today
-			this.educationFormGroup(index).controls.end_date.patchValue({
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDate(),
-			});
+			this.educationFormGroup(index).controls.end_date.patchValue(generateDateObject(currentDate, true));
 
 			// add max validation to start date
 			if (this.startDateInputSchema && this.startDateInputSchema.validation) {
-				this.startDateInputSchema.validation.max = {
-					year: new Date().getFullYear(),
-					month: new Date().getMonth() + 1,
-					day: new Date().getDate() - 1,
-				};
+				this.startDateInputSchema.validation.max = generateDateObject(previousDate, true);
 			}
 
 			// add max validation to end datekill.validation.isRequired" [ngbTooltip]="'validation.is_
 			if (this.endDateInputSchema && this.endDateInputSchema.validation) {
-				this.endDateInputSchema.validation.max = {
-					year: new Date().getFullYear(),
-					month: new Date().getMonth() + 1,
-					day: new Date().getDate(),
-				};
+				this.endDateInputSchema.validation.max = generateDateObject(currentDate, true);
 			}
 		}
 	}

@@ -4,11 +4,11 @@ import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { Pagination } from '@shared/models/pagination.model';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -61,7 +61,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	previewOffer(fileName: string): void {
 		this.filesService.getFile(fileName).subscribe(res => {
-			downloadFile(fileName, res);
+			downloadFileUsingBlob(fileName, res);
 		});
 	}
 

@@ -2,9 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { ApplicationDetailService } from '../../../../../application-detail.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { TranslateService } from '@ngx-translate/core';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-offers-list-history',
@@ -39,7 +39,7 @@ export class OffersListHistoryComponent implements OnInit {
 	previewOffer(fileName: any): void {
 		if (fileName && fileName.offer_file) {
 			this.filesService.getFile(fileName.offer_file).subscribe(res => {
-				downloadFile(fileName.offer_file, res);
+				downloadFileUsingBlob(fileName.offer_file, res);
 			});
 		}
 	}

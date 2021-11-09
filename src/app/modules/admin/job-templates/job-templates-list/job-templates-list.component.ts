@@ -11,7 +11,7 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -78,7 +78,7 @@ export class JobTemplatesListComponent implements OnInit {
 			const blob = new Blob([fileData], {
 				type: 'application/octet-stream',
 			});
-			downloadFile('template.xls', blob);
+			downloadFileUsingBlob('template.xls', blob);
 		});
 	}
 
