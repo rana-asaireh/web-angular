@@ -1,0 +1,13 @@
+<div
+	*ngFor="let item of availableInputsList"
+	[dndDraggable]="item"
+	[dndEffectAllowed]="item?.effectAllowed"
+	class="primary-border primary-radius mt-3 p-3"
+>
+	<h6 class="font-weight-bold">{{ item.content }}</h6>
+	<div class="list-container mt-3" *ngIf="item?.isSection">
+		<div *ngFor="let subSection of item?.subSections" class="primary-border primary-radius p-2 mt-2">
+			<h6 class="mt-3 fs-14 text-black-50">{{ subSection.content }}</h6>
+		</div>
+	</div>
+</div>

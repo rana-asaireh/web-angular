@@ -1,1 +1,17 @@
-<p>registration-form-steps-generator works!</p>
+<div class="d-flex flex-row mx-n1">
+	<a
+		class="d-flex align-items-center justify-content-center mx-1 bg-light-blue rounded-circle font-weight-bold"
+		[ngClass]="{ 'cursor-pointer': isClickable }"
+		*ngFor="let step of formSteps"
+		(click)="stepClicked.emit({ stepNumber: step + 1 })"
+	>
+		{{ step + 1 }}
+	</a>
+	<a
+		class="d-flex align-items-center justify-content-center cursor-pointer mx-1 bg-light-blue rounded-circle font-weight-bold"
+		(click)="addNewStep()"
+		*ngIf="stepsNumber < stepsLimit"
+	>
+		<i class="material-icons fs-30">add</i>
+	</a>
+</div>

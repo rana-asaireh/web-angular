@@ -17,9 +17,11 @@ export interface DynamicInput {
 
 export interface DynamicInputConfigs {
 	hideTopLabel?: boolean;
-	labelClasses: string;
-	isSwitch: boolean;
-	switchSize: string;
+	classes?: string;
+	labelClasses?: string;
+	isSwitch?: boolean;
+	switchSize?: string;
+	focus?: boolean;
 }
 
 export interface Validations {

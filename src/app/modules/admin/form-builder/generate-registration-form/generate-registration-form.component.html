@@ -4,17 +4,39 @@
 			{{ 'settings.form_builder.update_registration_form' | translate }}
 		</h2>
 	</div>
-	<div class="row no-gutters flex-column pt-1">
-		<div class="bg-white d-flex flex-column">
-			<hyr-form-input [form]="mainRegistrationFormGroup"></hyr-form-input>
-		</div>
-		<div class="row flex-column flex-md-row pt-1">
-			<div class="col-md-8">
-				<hyr-registration-form-template></hyr-registration-form-template>
+	<form class="row no-gutters flex-column flex-md-row pt-1">
+		<div class="col-md-9">
+			<div class="-flex flex-column px-2 mt-2 mb-3">
+				<div class="col-lg-5">
+					<hyr-dynamic-input-painter
+						[formGroup]="mainRegistrationFormGroup"
+						[inputData]="formName"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="m-3">
+					<hyr-registration-form-steps-generator
+						[stepsNumber]="stepsNumber"
+						[isClickable]="true"
+						(addStepClicked)="addNewStep()"
+						(stepClicked)="stepClicked($event)"
+					>
+					</hyr-registration-form-steps-generator>
+				</div>
 			</div>
-			<div class="col-md-4">
-				<hyr-form-components-list></hyr-form-components-list>
+			<div class="list-container bg-white mx-4">
+				<hyr-form-builder-steps-container
+					[templateSections]="templateSections"
+					(itemMoved)="moveItem($event)"
+					(itemDroppedInMainFormTemplate)="onDropInFormTemplate($event)"
+					(itemDroppedInFormTemplateSection)="onDropInFormTemplateSection($event)"
+				>
+				</hyr-form-builder-steps-container>
 			</div>
 		</div>
-	</div>
+
+		<div class="col-md-3 bg-white list-container available-inputs-list p-3 mt-2">
+			<hyr-form-builder-available-inputs-list [availableInputsList]="availableInputsList">
+			</hyr-form-builder-available-inputs-list>
+		</div>
+	</form>
 </div>

@@ -424,11 +424,8 @@ export const MEETING_LINK_TYPES = {
 	OTHER: 'Other',
 };
 
-export const WEBSITE_FAV_ICONS = {
-	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
-	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
-};
 export const INPUT_BUILDER_TYPES = {
+	TEXT_INPUT: 'text_input',
 	FREE_TEXT: 'free_text',
 	MULTIPLE_CHOICES: 'multiple_choices',
 	SINGLE_CHOICES: 'single_choices',
@@ -505,3 +502,8 @@ export const REMINDERS_LIST = [
 	{ _id: 'day', option: 'settings.reminders.day/s' },
 	{ _id: 'month', option: 'settings.reminders.month/s' },
 ];
+export const DRAG_DROP_EFFECTS = {
+	MOVE: 'move',
+	COPY: 'copy',
+	COPY_MOVE: 'copyMove',
+};

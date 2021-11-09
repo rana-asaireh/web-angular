@@ -16,6 +16,7 @@
 			[min]="input?.validation?.min"
 			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"
+			#inputElement
 		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
 			{{ input.config?.addonLabel }}

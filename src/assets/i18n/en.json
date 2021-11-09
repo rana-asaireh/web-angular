@@ -914,9 +914,11 @@
             "reg_form_builder": "Registration Form Builder",
             "reg_form_builder_list": "Registration Form Builder List",
             "add_new": "Add New",
+            "add_new_section": "Add New Section",
             "add_new_registration_form": "Add New Registration Form",
             "update_registration_form": "Update Registration Form ",
-            "form_name": "Form Name"
+            "form_name": "Form Name",
+            "you_cant_add_input_directly_without_section": "You Can't add input directly without section"
         },
         "dictionary": {
             "create_new": "Create New",

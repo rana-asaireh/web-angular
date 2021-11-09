@@ -1,0 +1,8 @@
+<div>
+	<hyr-form-builder-step-template
+		[templateSections]="templateSections"
+		(itemMoved)="itemMoved.emit($event)"
+		(itemDroppedInMainFormTemplate)="itemDroppedInMainFormTemplate.emit($event)"
+		(itemDroppedInFormTemplateSection)="itemDroppedInFormTemplateSection.emit($event)"
+	></hyr-form-builder-step-template>
+</div>

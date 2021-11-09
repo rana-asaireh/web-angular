@@ -8,6 +8,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -76,8 +77,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	generateInputSchema(): void {
 		switch (this.inputData?.type) {
-			case this.inputBuilderTypes.FREE_TEXT:
-				this.inputSchema = new TextArea({
+			case this.inputBuilderTypes.TEXT_INPUT || this.inputBuilderTypes.FREE_TEXT:
+				const inputObject = {
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
@@ -89,7 +90,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
-				});
+				};
+				this.inputSchema =
+					this.inputData?.type === this.inputBuilderTypes.TEXT_INPUT
+						? new TextBox(inputObject)
+						: new TextArea(inputObject);
 
 				this.addSchemaControl();
 				break;

@@ -855,9 +855,11 @@
             "reg_form_builder":"صانع نماذج التسجيل",
             "reg_form_builder_list": "قائمة نماذج التسجيل",
             "add_new": "أضف جديد",
+            "add_new_section": "أضف قسم جديد",
             "add_new_registration_form": "اضف نموذج تسجيل جديد",
             "update_registration_form": "تحديث نموذج التسجيل",
-            "form_name": "اسم النموذج"
+            "form_name": "اسم النموذج",
+            "you_cant_add_input_directly_without_section": "لا يمكنك إضافة مدخل بدون قسم رئيسي "
 		},
 		"dictionary": {
 			"dictionary": "القاموس",

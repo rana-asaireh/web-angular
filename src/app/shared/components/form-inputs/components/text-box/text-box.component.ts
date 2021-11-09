@@ -7,6 +7,9 @@ import {
 	KeyValueDiffer,
 	KeyValueDiffers,
 	DoCheck,
+	ElementRef,
+	ViewChild,
+	AfterViewInit,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
@@ -15,7 +18,7 @@ import { InputBase } from '../../input-base';
 	templateUrl: './text-box.component.html',
 	styleUrls: ['./text-box.component.scss'],
 })
-export class TextBoxComponent implements OnInit, DoCheck {
+export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -23,6 +26,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	@Output() inputBlur = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
+	@ViewChild('inputElement') private inputElement: ElementRef | undefined;
 	minErrorMsg = false;
 	maxErrorMsg = false;
 	// to detect changes in min and max properties inside this.input.validation
@@ -86,6 +90,12 @@ export class TextBoxComponent implements OnInit, DoCheck {
 		if (this.input.validation) {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
+		}
+	}
+
+	ngAfterViewInit(): void {
+		if (this.input.config?.focus) {
+			this.inputElement?.nativeElement.focus();
 		}
 	}
 
