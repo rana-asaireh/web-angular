@@ -2342,6 +2342,7 @@
         "to": "إلى",
 		"time_frame": "الإطار الزمني",
 		"project_code": "رمز المشروع",
-		"action": "إجراء"
+		"action": "إجراء",
+		"remove_compensation_and_benefit_confirmation": "هل أنت متأكد أنك تريد إزالة هذا العنصر؟"
 	}
 }

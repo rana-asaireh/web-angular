@@ -2,14 +2,55 @@
 	<h6 class="fs-17 mb-4">{{ 'internal_database.compensation_and_benefit' | translate }}</h6>
 	<div class="row mb-3">
 		<div class="col-md-3">
-			<hyr-form-input [form]="form" [input]="benefitTimeFrameFrom"></hyr-form-input>
+			<hyr-form-input [form]="compensationAndBenefitForm" [input]="benefitTimeFrameFrom"></hyr-form-input>
 		</div>
 		<div class="col-md-3 d-flex align-items-end">
-			<hyr-form-input class="flex-fill" [form]="form" [input]="benefitTimeFrameTo"></hyr-form-input>
+			<hyr-form-input
+				class="flex-fill"
+				[form]="compensationAndBenefitForm"
+				[input]="benefitTimeFrameTo"
+			></hyr-form-input>
 		</div>
 	</div>
-	<hyr-base-pay-form [form]="form" (valuesChanged)="calculateTotals()"></hyr-base-pay-form>
-	<hyr-fixed-monthly-cash-form [form]="form" (valuesChanged)="calculateTotals()"></hyr-fixed-monthly-cash-form>
-	<hyr-total-earnings-form [form]="form" (valuesChanged)="calculateTotals()"></hyr-total-earnings-form>
-	<hyr-total-remuneration-form [form]="form" (valuesChanged)="calculateTotals()"></hyr-total-remuneration-form>
+	<hyr-base-pay-form [form]="compensationAndBenefitForm" (valuesChanged)="calculateTotals()"></hyr-base-pay-form>
+	<hyr-fixed-monthly-cash-form
+		[form]="compensationAndBenefitForm"
+		(valuesChanged)="calculateTotals()"
+	></hyr-fixed-monthly-cash-form>
+	<hyr-total-earnings-form
+		[form]="compensationAndBenefitForm"
+		(valuesChanged)="calculateTotals()"
+	></hyr-total-earnings-form>
+	<hyr-total-remuneration-form
+		[form]="compensationAndBenefitForm"
+		(valuesChanged)="calculateTotals()"
+	></hyr-total-remuneration-form>
+	<div class="d-flex">
+		<hyr-button
+			type="button"
+			classes="btn-outline-primary mr-2 px-4"
+			label="others.reset"
+			(clicked)="resetCompensationAndBenefitForm()"
+		></hyr-button>
+		<hyr-button
+			*ngIf="!compensationAndBenefitItemToEdit"
+			type="button"
+			classes="btn-primary px-3"
+			label="internal_database.add_more"
+			(clicked)="addMore()"
+		></hyr-button>
+		<hyr-button
+			*ngIf="compensationAndBenefitItemToEdit"
+			type="button"
+			classes="btn-primary px-3"
+			label="others.edit"
+			(clicked)="updateItem()"
+		></hyr-button>
+	</div>
+	<hyr-compensation-and-benefit-card
+		*ngFor="let compensationAndBenefitItem of compensationAndBenefitItems; index as i"
+		[compensationAndBenefitItem]="compensationAndBenefitItem"
+		(edit)="onEdit(i)"
+		(delete)="onDelete(i)"
+	></hyr-compensation-and-benefit-card>
 </div>

@@ -26,7 +26,15 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}[] = [];
 	lastSelectedKeyTalentName = '';
 	lastSelectedPerformanceResultName = '';
-	selectedIndex = -1;
+	selectedTalentForEdit:
+		| {
+				keyTalent: { _id: string; name: string };
+				keyTalentRemark: string;
+				performanceResult: { _id: string; name: string };
+				performanceResultRemark: string;
+				year: string;
+		  }
+		| undefined;
 	keyTalent: DynamicInput = {
 		key: 'key_talent',
 		placeholder: '',
@@ -127,10 +135,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 			performanceResultRemark: this.talentFormGroup.value.performance_result_remark,
 			year: this.talentFormGroup.value.year,
 		});
-		this.lastSelectedKeyTalentName = '';
-		this.lastSelectedPerformanceResultName = '';
-		this.talentFormGroup.reset();
-		console.log(this.selectedTalents);
+		this.resetTalentForm();
 	}
 
 	removeTalent(index: number): void {
@@ -138,6 +143,9 @@ export class EmployeeTalentFormComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant('internal_database.remove_talent_confirmation');
 		modal.result.then(
 			() => {
+				if (this.selectedTalentForEdit === this.selectedTalents[index]) {
+					this.resetTalentForm();
+				}
 				this.selectedTalents.splice(index, 1);
 			},
 			() => {},
@@ -145,7 +153,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}
 
 	onEditTalent(index: number): void {
-		this.selectedIndex = index;
+		this.selectedTalentForEdit = this.selectedTalents[index];
 		this.talentFormGroup.patchValue({
 			key_talent: this.selectedTalents[index].keyTalent._id,
 			key_talent_remark: this.selectedTalents[index].keyTalentRemark,
@@ -166,18 +174,27 @@ export class EmployeeTalentFormComponent implements OnInit {
 			event.input.options?.find(option => option.key === event.id)?.value || '';
 	}
 
-	yearChanged(event: any): void {
-		console.log(event);
-		// this.selectedTalents[this.selectedIndex].year = event.control.value;
+	updateSelectedTalent(): void {
+		if (this.selectedTalentForEdit) {
+			this.selectedTalentForEdit.keyTalent._id = this.talentFormGroup.value.key_talent;
+			this.selectedTalentForEdit.keyTalent.name = this.lastSelectedKeyTalentName;
+
+			this.selectedTalentForEdit.keyTalentRemark = this.talentFormGroup.value.key_talent_remark;
+
+			this.selectedTalentForEdit.performanceResult._id = this.talentFormGroup.value.performance_result;
+			this.selectedTalentForEdit.performanceResult.name = this.lastSelectedPerformanceResultName;
+
+			this.selectedTalentForEdit.performanceResultRemark = this.talentFormGroup.value.performance_result_remark;
+			this.selectedTalentForEdit.year = this.talentFormGroup.value.year;
+
+			this.resetTalentForm();
+		}
 	}
 
-	keyTalentRemarkChanged(event: any): void {
-		console.log(event);
-		// this.selectedTalents[this.selectedIndex].remark = event.control.value;
-	}
-
-	performanceResultRemarkChanged(event: any): void {
-		console.log(event);
-		// this.selectedTalents[this.selectedIndex].remark = event.control.value;
+	resetTalentForm(): void {
+		this.lastSelectedKeyTalentName = '';
+		this.lastSelectedPerformanceResultName = '';
+		this.selectedTalentForEdit = undefined;
+		this.talentFormGroup.reset();
 	}
 }

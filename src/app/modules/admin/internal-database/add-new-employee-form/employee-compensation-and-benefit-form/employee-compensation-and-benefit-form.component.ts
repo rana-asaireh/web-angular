@@ -1,7 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-employee-compensation-and-benefit-form',
@@ -10,6 +14,9 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	compensationAndBenefitForm: FormGroup = new FormGroup({});
+	compensationAndBenefitItems: any[] = [];
+	compensationAndBenefitItemToEdit: any;
 
 	benefitTimeFrameFrom = new Datepicker({
 		key: 'benefit_time_frame_from',
@@ -30,21 +37,26 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 		},
 	});
 
-	constructor(private inputGeneratorService: InputsGeneratorService) {}
+	constructor(
+		private inputGeneratorService: InputsGeneratorService,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.addControlsToForm();
 	}
 
 	addControlsToForm(): void {
-		this.form.addControl(
+		this.compensationAndBenefitForm.addControl(
 			this.benefitTimeFrameFrom.key,
 			this.inputGeneratorService.generateFormControl(this.benefitTimeFrameFrom),
 		);
-		this.form.addControl(
+		this.compensationAndBenefitForm.addControl(
 			this.benefitTimeFrameTo.key,
 			this.inputGeneratorService.generateFormControl(this.benefitTimeFrameTo),
 		);
+		this.form.addControl('compensationAndBenefitForm', this.compensationAndBenefitForm);
 	}
 
 	calculateTotals(): void {
@@ -56,32 +68,116 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 
 	calculateBasePay(): void {
 		const basePay =
-			Number(this.form.value.basic_salary) +
-			Number(this.form.value.fixed_ot) +
-			Number(this.form.value.monthly_fixed_allowance);
-		this.form.get('base_pay')?.setValue(basePay);
+			Number(this.compensationAndBenefitForm.value.basic_salary) +
+			Number(this.compensationAndBenefitForm.value.fixed_ot) +
+			Number(this.compensationAndBenefitForm.value.monthly_fixed_allowance);
+		this.compensationAndBenefitForm.get('base_pay')?.setValue(basePay);
 	}
 
 	calculateFixedMonthlyCash(): void {
 		const fixedMonthlyCash =
-			Number(this.form.value.base_pay) +
-			Number(this.form.value.site_allowance) +
-			Number(this.form.value.position_allowance) +
-			Number(this.form.value.certification_allowance);
-		this.form.get('fixed_monthly_cash')?.setValue(fixedMonthlyCash);
+			Number(this.compensationAndBenefitForm.value.base_pay) +
+			Number(this.compensationAndBenefitForm.value.site_allowance) +
+			Number(this.compensationAndBenefitForm.value.position_allowance) +
+			Number(this.compensationAndBenefitForm.value.certification_allowance);
+		this.compensationAndBenefitForm.get('fixed_monthly_cash')?.setValue(fixedMonthlyCash);
 	}
 
 	calculateTotalEarnings(): void {
-		const totalEarnings = Number(this.form.value.fixed_monthly_cash) + Number(this.form.value.incentive);
-		this.form.get('total_earnings')?.setValue(totalEarnings);
+		const totalEarnings =
+			Number(this.compensationAndBenefitForm.value.fixed_monthly_cash) +
+			Number(this.compensationAndBenefitForm.value.incentive);
+		this.compensationAndBenefitForm.get('total_earnings')?.setValue(totalEarnings);
 	}
 
 	calculateTotalRemuneration(): void {
 		const totalRemuneration =
-			Number(this.form.value.total_earnings) +
-			Number(this.form.value.hardship_allowance) +
-			Number(this.form.value.accommodation_live_out_allowance) +
-			Number(this.form.value.signing_bonus);
-		this.form.get('total_remuneration')?.setValue(totalRemuneration);
+			Number(this.compensationAndBenefitForm.value.total_earnings) +
+			Number(this.compensationAndBenefitForm.value.hardship_allowance) +
+			Number(this.compensationAndBenefitForm.value.accommodation_live_out_allowance) +
+			Number(this.compensationAndBenefitForm.value.signing_bonus);
+		this.compensationAndBenefitForm.get('total_remuneration')?.setValue(totalRemuneration);
+	}
+
+	resetCompensationAndBenefitForm(): void {
+		this.compensationAndBenefitForm.reset();
+	}
+
+	addMore(): void {
+		const timeFrameFrom = this.compensationAndBenefitForm.value.benefit_time_frame_from;
+		const timeFrameTo = this.compensationAndBenefitForm.value.benefit_time_frame_to;
+		this.compensationAndBenefitItems.push({
+			...this.compensationAndBenefitForm.value,
+			...(timeFrameFrom && { benefit_time_frame_from: fromNgbDateToDate(timeFrameFrom) }),
+			...(timeFrameTo && { benefit_time_frame_to: fromNgbDateToDate(timeFrameTo) }),
+		});
+		this.compensationAndBenefitForm.reset();
+	}
+
+	onEdit(index: number): void {
+		this.compensationAndBenefitItemToEdit = this.compensationAndBenefitItems[index];
+		const timeFrameFrom = this.compensationAndBenefitItemToEdit.benefit_time_frame_from;
+		const timeFrameTo = this.compensationAndBenefitItemToEdit.benefit_time_frame_to;
+		this.compensationAndBenefitForm.patchValue({
+			...this.compensationAndBenefitItemToEdit,
+			...(timeFrameFrom && { benefit_time_frame_from: generateDateObject(timeFrameFrom, true) }),
+			...(timeFrameTo && { benefit_time_frame_to: generateDateObject(timeFrameTo, true) }),
+		});
+	}
+
+	onDelete(index: number): void {
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.body = this.translateService.instant(
+			'internal_database.remove_compensation_and_benefit_confirmation',
+		);
+		modal.result.then(
+			() => {
+				if (this.compensationAndBenefitItemToEdit === this.compensationAndBenefitItems[index]) {
+					this.compensationAndBenefitItemToEdit = undefined;
+					this.resetCompensationAndBenefitForm();
+				}
+				this.compensationAndBenefitItems.splice(index, 1);
+			},
+			() => {},
+		);
+	}
+
+	updateItem(): void {
+		if (this.compensationAndBenefitItemToEdit) {
+			const formValue = this.compensationAndBenefitForm.value;
+			const timeFrameFrom = formValue.benefit_time_frame_from;
+			const timeFrameTo = formValue.benefit_time_frame_to;
+
+			this.compensationAndBenefitItemToEdit.accommodation_live_out_allowance =
+				formValue.accommodation_live_out_allowance;
+			this.compensationAndBenefitItemToEdit.base_pay = formValue.base_pay;
+			this.compensationAndBenefitItemToEdit.basic_salary = formValue.basic_salary;
+
+			this.compensationAndBenefitItemToEdit.benefit_time_frame_from = timeFrameFrom
+				? fromNgbDateToDate(timeFrameFrom)
+				: null;
+			this.compensationAndBenefitItemToEdit.benefit_time_frame_to = timeFrameTo
+				? fromNgbDateToDate(timeFrameTo)
+				: null;
+
+			this.compensationAndBenefitItemToEdit.certification_allowance = formValue.certification_allowance;
+			this.compensationAndBenefitItemToEdit.fixed_monthly_cash = formValue.fixed_monthly_cash;
+			this.compensationAndBenefitItemToEdit.fixed_ot = formValue.fixed_ot;
+			this.compensationAndBenefitItemToEdit.hardship_allowance = formValue.hardship_allowance;
+
+			this.compensationAndBenefitItemToEdit.incentive = formValue.incentive;
+			this.compensationAndBenefitItemToEdit.monthly_fixed_allowance = formValue.monthly_fixed_allowance;
+			this.compensationAndBenefitItemToEdit.others = formValue.others;
+
+			this.compensationAndBenefitItemToEdit.position_allowance = formValue.position_allowance;
+			this.compensationAndBenefitItemToEdit.signing_bonus = formValue.signing_bonus;
+			this.compensationAndBenefitItemToEdit.site_allowance = formValue.site_allowance;
+
+			this.compensationAndBenefitItemToEdit.total_earnings = formValue.total_earnings;
+			this.compensationAndBenefitItemToEdit.total_remuneration = formValue.total_remuneration;
+
+			this.compensationAndBenefitItemToEdit = undefined;
+			this.resetCompensationAndBenefitForm();
+		}
 	}
 }

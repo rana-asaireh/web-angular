@@ -11,7 +11,6 @@
 			<hyr-dynamic-input-painter
 				[formGroup]="talentFormGroup"
 				[inputData]="keyTalentRemark"
-				(textAreaUpdated)="keyTalentRemarkChanged($event)"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="col-md-3">
@@ -25,45 +24,47 @@
 			<hyr-dynamic-input-painter
 				[formGroup]="talentFormGroup"
 				[inputData]="performanceResultRemark"
-				(textAreaUpdated)="performanceResultRemarkChanged($event)"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="col-md-3">
-			<hyr-form-input
-				[form]="talentFormGroup"
-				[input]="year"
-				(textBoxUpdated)="yearChanged($event)"
-				(textBoxChange)="yearChanged($event)"
-			></hyr-form-input>
+			<hyr-form-input [form]="talentFormGroup" [input]="year"></hyr-form-input>
 		</div>
 		<div class="col-md-3 d-flex flex-column justify-content-end p-0">
 			<hyr-button
+				*ngIf="!selectedTalentForEdit"
 				type="button"
 				classes="btn-outline-primary"
 				label="internal_database.add_more"
 				(clicked)="addMore()"
+			></hyr-button>
+			<hyr-button
+				*ngIf="selectedTalentForEdit"
+				type="button"
+				classes="btn-outline-primary"
+				label="others.edit"
+				(clicked)="updateSelectedTalent()"
 			></hyr-button>
 		</div>
 	</div>
 </div>
 <table class="table border-0 text-headings mb-4" *ngIf="selectedTalents.length">
 	<tr class="bg-body">
-		<th scope="col">
+		<th>
 			{{ 'internal_database.key_talent' | translate }}
 		</th>
-		<th scope="col">
+		<th>
 			{{ 'internal_database.remark' | translate }}
 		</th>
-		<th scope="col">
+		<th>
 			{{ 'internal_database.performance_result' | translate }}
 		</th>
-		<th scope="col">
+		<th>
 			{{ 'internal_database.remark' | translate }}
 		</th>
-		<th scope="col">
+		<th>
 			{{ 'internal_database.year' | translate }}
 		</th>
-		<th scope="col" class="text-right">
+		<th class="text-right">
 			{{ 'internal_database.action' | translate }}
 		</th>
 	</tr>
@@ -75,8 +76,12 @@
 			<td>{{ selectedTalent.performanceResultRemark }}</td>
 			<td>{{ selectedTalent.year }}</td>
 			<td class="d-flex justify-content-end px-0">
-				<hyr-button type="button" classes="text-headings mr-1" icon="edit" (clicked)="onEditTalent(i)">
-				</hyr-button>
+				<hyr-button
+					type="button"
+					classes="text-headings mr-1"
+					icon="edit"
+					(clicked)="onEditTalent(i)"
+				></hyr-button>
 				<hyr-button
 					type="button"
 					classes="text-headings"
