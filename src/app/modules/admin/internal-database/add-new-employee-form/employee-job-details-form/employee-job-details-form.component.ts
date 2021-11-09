@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
@@ -13,6 +14,11 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class EmployeeJobDetailsFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	jobDetailsForm: FormGroup = new FormGroup({});
+	jobDetailsItems: any[] = [];
+	lastSelectedCategoryName = '';
+	lastSelectedProductName = '';
+	lastSelectedSpecialtyName = '';
 
 	projectName = new TextBox({
 		key: 'project_name',
@@ -31,6 +37,7 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		},
 	});
 	category: DynamicInput = {
+		key: 'category',
 		placeholder: '',
 		label: 'internal_database.category',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -129,24 +136,74 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	}
 
 	addControlsToForm(): void {
-		this.form.addControl(this.projectName.key, this.inputGeneratorService.generateFormControl(this.projectName));
-		this.form.addControl(
+		this.jobDetailsForm.addControl(
+			this.projectName.key,
+			this.inputGeneratorService.generateFormControl(this.projectName),
+		);
+		this.jobDetailsForm.addControl(
 			this.projectLocation.key,
 			this.inputGeneratorService.generateFormControl(this.projectLocation),
 		);
-		this.form.addControl(
+		this.jobDetailsForm.addControl(
 			this.projectAssignedDate.key,
 			this.inputGeneratorService.generateFormControl(this.projectAssignedDate),
 		);
-		this.form.addControl(
+		this.jobDetailsForm.addControl(
 			this.jobDetailsTimeFrameFrom.key,
 			this.inputGeneratorService.generateFormControl(this.jobDetailsTimeFrameFrom),
 		);
-		this.form.addControl(
+		this.jobDetailsForm.addControl(
 			this.jobDetailsTimeFrameTo.key,
 			this.inputGeneratorService.generateFormControl(this.jobDetailsTimeFrameTo),
 		);
-		this.form.addControl(this.projectCode.key, this.inputGeneratorService.generateFormControl(this.projectCode));
-		this.form.addControl(this.vacation.key, this.inputGeneratorService.generateFormControl(this.vacation));
+		this.jobDetailsForm.addControl(
+			this.projectCode.key,
+			this.inputGeneratorService.generateFormControl(this.projectCode),
+		);
+		this.jobDetailsForm.addControl(
+			this.vacation.key,
+			this.inputGeneratorService.generateFormControl(this.vacation),
+		);
+
+		this.form.addControl('jobDetailsForm', this.jobDetailsForm);
+	}
+
+	resetJobDetailsForm(): void {
+		this.lastSelectedCategoryName = '';
+		this.lastSelectedProductName = '';
+		this.lastSelectedSpecialtyName = '';
+		this.jobDetailsForm.reset();
+	}
+
+	addMore(): void {
+		console.log(this.jobDetailsForm.value);
+		const formValue = this.jobDetailsForm.value;
+		this.jobDetailsItems.push({
+			category: null,
+			job_details_time_frame_from: null,
+			job_details_time_frame_to: null,
+			product: null,
+			project_assigned_date: null,
+			project_code: formValue.project_code,
+			project_location: formValue.project_location,
+			project_name: formValue.project_name,
+			recommendation: formValue.recommendation,
+			remark: formValue.remark,
+			specialty: null,
+			vacation: formValue.vacation,
+		});
+		this.resetJobDetailsForm();
+	}
+
+	categoryChanged(event: { id: string; input: Dropdown }): void {
+		this.lastSelectedCategoryName = event.input.options?.find(option => option.key === event.id)?.value || '';
+	}
+
+	productChanged(event: { id: string; input: Dropdown }): void {
+		this.lastSelectedProductName = event.input.options?.find(option => option.key === event.id)?.value || '';
+	}
+
+	specialtyChanged(event: { id: string; input: Dropdown }): void {
+		this.lastSelectedSpecialtyName = event.input.options?.find(option => option.key === event.id)?.value || '';
 	}
 }

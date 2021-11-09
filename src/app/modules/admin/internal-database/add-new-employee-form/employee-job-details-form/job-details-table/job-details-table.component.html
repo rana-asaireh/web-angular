@@ -1,0 +1,68 @@
+<table class="table fs-14">
+	<tr class="bg-body text-headings">
+		<th>
+			{{ 'internal_database.from' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.to' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.project_details' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.pjt_assigned_date' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.category' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.product' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.specialty' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.recommendation' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.remark' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.vacation_rotation' | translate }}
+		</th>
+		<th class="text-right">
+			{{ 'internal_database.action' | translate }}
+		</th>
+	</tr>
+	<tbody>
+		<tr *ngFor="let item of [1, 2, 3, 4, 5]; index as i">
+			<td>2 November, 2021</td>
+			<td>3 November, 2021</td>
+			<td>
+				<div>
+					<span class="mr-1 text-uppercase">{{ 'internal_database.code' | translate }}:</span>
+					1234
+				</div>
+				<div>
+					<span class="mr-1">{{ 'internal_database.project_name' | translate }}:</span>
+					ABCD
+				</div>
+				<div>
+					<span class="mr-1">{{ 'internal_database.project_location' | translate }}:</span>
+					United Arab Emirates
+				</div>
+			</td>
+			<td>value here</td>
+			<td>value here</td>
+			<td>value here</td>
+			<td class="text-primary">value here</td>
+			<td>value here</td>
+			<td>value here</td>
+			<td>value here</td>
+			<td class="d-flex justify-content-end px-0">
+				<hyr-button type="button" classes="text-primary mr-1" icon="edit"></hyr-button>
+				<hyr-button type="button" classes="text-danger" icon="delete"></hyr-button>
+			</td>
+		</tr>
+	</tbody>
+</table>
