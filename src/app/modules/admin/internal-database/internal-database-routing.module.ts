@@ -1,8 +1,11 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { AddNewEmployeeFormComponent } from './add-new-employee-form/add-new-employee-form.component';
+import { EditEmployeeFormComponent } from './edit-employee-form/edit-employee-form.component';
 
-const routes: Routes = [{ path: 'add-employee', component: AddNewEmployeeFormComponent }];
+const routes: Routes = [
+	{ path: 'edit/:id', component: EditEmployeeFormComponent },
+	{ path: 'view/:id', component: EditEmployeeFormComponent },
+];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],

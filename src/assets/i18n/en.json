@@ -2455,7 +2455,7 @@
 		"current_status": "Current Status",
 		"project": "Project",
 		"active": "Active",
-        "add_new_employee": "Add New Employee",
+        "edit_employee": "Edit Employee",
         "additional_information": "Additional Information",
         "inactive": "Inactive",
         "standby": "Standby",
