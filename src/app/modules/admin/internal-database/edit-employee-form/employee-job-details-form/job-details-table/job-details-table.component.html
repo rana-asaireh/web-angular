@@ -30,7 +30,7 @@
 		<th>
 			{{ 'internal_database.vacation_rotation' | translate }}
 		</th>
-		<th>
+		<th *ngIf="isEditMode">
 			{{ 'internal_database.action' | translate }}
 		</th>
 	</tr>
@@ -73,7 +73,7 @@
 			</td>
 			<td>{{ item.remark }}</td>
 			<td>{{ item.vacation }}</td>
-			<td>
+			<td *ngIf="isEditMode">
 				<hyr-button type="button" classes="text-primary mr-1" icon="edit" (clicked)="edit.emit(i)"></hyr-button>
 				<hyr-button type="button" classes="text-danger" icon="delete" (clicked)="delete.emit(i)"></hyr-button>
 			</td>

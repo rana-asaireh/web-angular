@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { InternalDatabaseRoutingModule } from './internal-database-routing.module';
 import { SharedModule } from '@shared/shared.module';
@@ -29,6 +30,6 @@ import { JobDetailsTableComponent } from './edit-employee-form/employee-job-deta
 		CompensationAndBenefitCardComponent,
 		JobDetailsTableComponent,
 	],
-	imports: [CommonModule, InternalDatabaseRoutingModule, SharedModule, ReactiveFormsModule],
+	imports: [CommonModule, InternalDatabaseRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
 })
 export class InternalDatabaseModule {}

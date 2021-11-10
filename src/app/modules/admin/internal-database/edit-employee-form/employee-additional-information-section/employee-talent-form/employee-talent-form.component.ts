@@ -16,6 +16,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() isEditMode = false;
 	talentFormGroup: FormGroup = new FormGroup({});
 	selectedTalents: {
 		keyTalent: { _id: string; name: string };
@@ -35,6 +36,8 @@ export class EmployeeTalentFormComponent implements OnInit {
 				year: string;
 		  }
 		| undefined;
+	public tableCollapsed = false;
+
 	keyTalent: DynamicInput = {
 		key: 'key_talent',
 		placeholder: '',
@@ -94,7 +97,9 @@ export class EmployeeTalentFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.initializeForm();
+		if (this.isEditMode) {
+			this.initializeForm();
+		}
 	}
 
 	initializeForm(): void {

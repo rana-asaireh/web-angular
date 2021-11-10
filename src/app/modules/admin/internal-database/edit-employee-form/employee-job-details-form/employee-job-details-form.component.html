@@ -1,84 +1,109 @@
 <div class="p-4 fs-15">
 	<h6 class="fs-17 mb-4">{{ 'internal_database.job_details' | translate }}</h6>
-	<div class="row mb-3">
-		<div class="col-md-3">
-			<hyr-form-input [form]="jobDetailsForm" [input]="jobDetailsTimeFrameFrom"></hyr-form-input>
+	<div *ngIf="isEditMode">
+		<div class="row mb-3">
+			<div class="col-md-3">
+				<hyr-form-input [form]="jobDetailsForm" [input]="jobDetailsTimeFrameFrom"></hyr-form-input>
+			</div>
+			<div class="col-md-3 d-flex align-items-end">
+				<hyr-form-input
+					class="flex-fill"
+					[form]="jobDetailsForm"
+					[input]="jobDetailsTimeFrameTo"
+				></hyr-form-input>
+			</div>
 		</div>
-		<div class="col-md-3 d-flex align-items-end">
-			<hyr-form-input class="flex-fill" [form]="jobDetailsForm" [input]="jobDetailsTimeFrameTo"></hyr-form-input>
+		<div class="row mb-3">
+			<div class="col-md-3">
+				<hyr-form-input [form]="jobDetailsForm" [input]="projectName"></hyr-form-input>
+			</div>
+			<div class="col-md-3">
+				<hyr-form-input [form]="jobDetailsForm" [input]="projectLocation"></hyr-form-input>
+			</div>
+			<div class="col-md-3">
+				<hyr-form-input [form]="jobDetailsForm" [input]="projectAssignedDate"></hyr-form-input>
+			</div>
+			<div class="col-md-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="jobDetailsForm"
+					[inputData]="category"
+					(dropDownChanged)="categoryChanged($event)"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<div class="row mb-3">
+			<div class="col-md-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="jobDetailsForm"
+					[inputData]="product"
+					(dropDownChanged)="productChanged($event)"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-md-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="jobDetailsForm"
+					[inputData]="specialty"
+					(dropDownChanged)="specialtyChanged($event)"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="col-md-3">
+				<hyr-form-input [form]="jobDetailsForm" [input]="projectCode"></hyr-form-input>
+			</div>
+			<div class="col-md-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="jobDetailsForm"
+					[inputData]="recommendation"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<div class="row mb-3">
+			<div class="col-md-9">
+				<hyr-dynamic-input-painter
+					[formGroup]="jobDetailsForm"
+					[inputData]="remark"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-3">
+				<hyr-form-input [form]="jobDetailsForm" [input]="vacation"></hyr-form-input>
+			</div>
+		</div>
+		<hyr-button
+			*ngIf="!jobDetailsItemToEdit"
+			type="button"
+			classes="btn-outline-primary px-3 my-4"
+			label="internal_database.add_more"
+			(clicked)="addMore()"
+		></hyr-button>
+		<hyr-button
+			*ngIf="jobDetailsItemToEdit"
+			type="button"
+			classes="btn-outline-primary px-3 my-4"
+			label="others.edit"
+			(clicked)="updateSelectedItem()"
+		></hyr-button>
+	</div>
+	<div *ngIf="jobDetailsItems.length">
+		<div class="d-flex justify-content-end border-top border-bottom p-3">
+			<hyr-button
+				[icon]="tableCollapsed ? 'add' : 'remove'"
+				classes="fs-18 btn-sm btn-outline-primary"
+				(click)="collapse.toggle()"
+				[attr.aria-expanded]="!tableCollapsed"
+				aria-controls="collapseExample"
+			></hyr-button>
+		</div>
+		<div #collapse="ngbCollapse" [(ngbCollapse)]="tableCollapsed" class="w-100">
+			<hyr-job-details-table
+				[jobDetailsItems]="jobDetailsItems"
+				[isEditMode]="isEditMode"
+				(edit)="onEdit($event)"
+				(delete)="onDelete($event)"
+			></hyr-job-details-table>
 		</div>
 	</div>
-	<div class="row mb-3">
-		<div class="col-md-3">
-			<hyr-form-input [form]="jobDetailsForm" [input]="projectName"></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input [form]="jobDetailsForm" [input]="projectLocation"></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input [form]="jobDetailsForm" [input]="projectAssignedDate"></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-dynamic-input-painter
-				[formGroup]="jobDetailsForm"
-				[inputData]="category"
-				(dropDownChanged)="categoryChanged($event)"
-			></hyr-dynamic-input-painter>
-		</div>
+	<div class="text-warning fs-14" *ngIf="!isEditMode && !jobDetailsItems.length">
+		{{ 'internal_database.no_items_added' | translate }}
 	</div>
-	<div class="row mb-3">
-		<div class="col-md-3">
-			<hyr-dynamic-input-painter
-				[formGroup]="jobDetailsForm"
-				[inputData]="product"
-				(dropDownChanged)="productChanged($event)"
-			></hyr-dynamic-input-painter>
-		</div>
-		<div class="col-md-3">
-			<hyr-dynamic-input-painter
-				[formGroup]="jobDetailsForm"
-				[inputData]="specialty"
-				(dropDownChanged)="specialtyChanged($event)"
-			></hyr-dynamic-input-painter>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input [form]="jobDetailsForm" [input]="projectCode"></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-dynamic-input-painter
-				[formGroup]="jobDetailsForm"
-				[inputData]="recommendation"
-			></hyr-dynamic-input-painter>
-		</div>
-	</div>
-	<div class="row mb-3">
-		<div class="col-md-9">
-			<hyr-dynamic-input-painter [formGroup]="jobDetailsForm" [inputData]="remark"></hyr-dynamic-input-painter>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-md-3">
-			<hyr-form-input [form]="jobDetailsForm" [input]="vacation"></hyr-form-input>
-		</div>
-	</div>
-	<hyr-button
-		*ngIf="!jobDetailsItemToEdit"
-		type="button"
-		classes="btn-outline-primary px-3 my-4"
-		label="internal_database.add_more"
-		(clicked)="addMore()"
-	></hyr-button>
-	<hyr-button
-		*ngIf="jobDetailsItemToEdit"
-		type="button"
-		classes="btn-outline-primary px-3 my-4"
-		label="others.edit"
-		(clicked)="updateSelectedItem()"
-	></hyr-button>
-	<hyr-job-details-table
-		*ngIf="jobDetailsItems.length"
-		[jobDetailsItems]="jobDetailsItems"
-		(edit)="onEdit($event)"
-		(delete)="onDelete($event)"
-	></hyr-job-details-table>
 </div>

@@ -7,6 +7,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class CompensationAndBenefitCardComponent implements OnInit {
 	@Input() compensationAndBenefitItem: any;
+	@Input() isEditMode = false;
 	@Output() edit = new EventEmitter<any>();
 	@Output() delete = new EventEmitter<any>();
 

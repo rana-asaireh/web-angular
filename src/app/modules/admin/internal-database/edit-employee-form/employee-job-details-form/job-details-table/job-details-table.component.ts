@@ -7,6 +7,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class JobDetailsTableComponent implements OnInit {
 	@Input() jobDetailsItems: any[] = [];
+	@Input() isEditMode = false;
 	@Output() edit = new EventEmitter<any>();
 	@Output() delete = new EventEmitter<any>();
 

@@ -18,12 +18,14 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 })
 export class EmployeeJobDetailsFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() isEditMode = false;
 	jobDetailsForm: FormGroup = new FormGroup({});
 	jobDetailsItems: any[] = [];
 	lastSelectedCategoryName = '';
 	lastSelectedProductName = '';
 	lastSelectedSpecialtyName = '';
 	jobDetailsItemToEdit: any;
+	public tableCollapsed = false;
 
 	projectName = new TextBox({
 		key: 'project_name',
@@ -147,7 +149,9 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.addControlsToForm();
+		if (this.isEditMode) {
+			this.addControlsToForm();
+		}
 	}
 
 	addControlsToForm(): void {

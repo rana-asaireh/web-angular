@@ -2510,6 +2510,8 @@
         "action": "Action",
         "remove_item_confirmation": "Are you sure you want to remove this item?",
         "project_details": "Project Details",
-        "code": "code"
+        "code": "code",
+        "no_items_added": "No items added",
+        "no_key_talents_added": "No key talents added"
 	}
 }

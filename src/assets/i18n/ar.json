@@ -2396,6 +2396,8 @@
 		"action": "إجراء",
 		"remove_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا العنصر؟",
 		"project_details": "تفاصيل المشروع",
-        "code": "الرمز"
+        "code": "الرمز",
+		"no_items_added": "لا توجد عناصر مضافة",
+		"no_key_talents_added": "لم يتم إضافة مواهب رئيسية"
 	}
 }

@@ -2,10 +2,16 @@
 	<div class="page-head p-4 fs-18">
 		{{ 'internal_database.edit_employee' | translate }}
 	</div>
-	<hyr-employee-additional-information-section [form]="form"></hyr-employee-additional-information-section>
-	<hyr-employee-compensation-and-benefit-form [form]="form"></hyr-employee-compensation-and-benefit-form>
-	<hyr-employee-job-details-form [form]="form"></hyr-employee-job-details-form>
-	<div class="d-flex justify-content-end p-4">
+	<hyr-employee-additional-information-section
+		[form]="form"
+		[isEditMode]="isEditMode"
+	></hyr-employee-additional-information-section>
+	<hyr-employee-compensation-and-benefit-form
+		[form]="form"
+		[isEditMode]="isEditMode"
+	></hyr-employee-compensation-and-benefit-form>
+	<hyr-employee-job-details-form [form]="form" [isEditMode]="isEditMode"></hyr-employee-job-details-form>
+	<div class="d-flex justify-content-end p-4" *ngIf="isEditMode">
 		<hyr-button label="others.submit" classes="btn-primary"></hyr-button>
 	</div>
 </div>

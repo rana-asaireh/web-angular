@@ -13,6 +13,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() isEditMode = false;
 
 	currentStatus: DynamicInput = {
 		key: 'current_status',

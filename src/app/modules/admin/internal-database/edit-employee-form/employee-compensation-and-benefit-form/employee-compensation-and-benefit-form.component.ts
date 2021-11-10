@@ -14,9 +14,11 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 })
 export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() isEditMode = false;
 	compensationAndBenefitForm: FormGroup = new FormGroup({});
 	compensationAndBenefitItems: any[] = [];
 	compensationAndBenefitItemToEdit: any;
+	public cardsCollapsed = false;
 
 	benefitTimeFrameFrom = new Datepicker({
 		key: 'benefit_time_frame_from',
@@ -44,7 +46,9 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.addControlsToForm();
+		if (this.isEditMode) {
+			this.addControlsToForm();
+		}
 	}
 
 	addControlsToForm(): void {
