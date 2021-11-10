@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-registration-forms-list-container',
@@ -6,7 +8,12 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./registration-forms-list-container.component.scss'],
 })
 export class RegistrationFormsListContainerComponent implements OnInit {
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService, private router: Router) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		const userData = this.currentUserService.getUserData();
+		if (userData?.user?.registration_form) {
+			this.router.navigate(['/job-seeker']);
+		}
+	}
 }
