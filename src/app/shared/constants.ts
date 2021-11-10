@@ -208,6 +208,7 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_POST: 'job_post',
 	JOB_POST_ENABLED: 'job_post_enabled',
 	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
+	INTERNAL_DATABASE: 'internal_database',
 };
 export const USER_TYPES = {
 	ADMIN: 'Admin',

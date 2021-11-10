@@ -6,7 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -39,7 +39,9 @@ export class EmployeeTalentFormComponent implements OnInit {
 		key: 'key_talent',
 		placeholder: '',
 		label: 'internal_database.key_talent',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.KEY_TALENT,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 		validations: {
 			exists: false,
 		},
@@ -58,7 +60,9 @@ export class EmployeeTalentFormComponent implements OnInit {
 		key: 'performance_result',
 		placeholder: '',
 		label: 'internal_database.performance_result',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.PERFORMANCE_RESULT,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 		validations: {
 			exists: false,
 		},

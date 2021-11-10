@@ -1,7 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { DropdownItems } from '@shared/models/dropdown-list-item.model';
+import { LANGUAGE } from '@shared/constants';
+import { DropdownItem, DropdownItems } from '@shared/models/dropdown-list-item.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -10,9 +12,13 @@ import { map } from 'rxjs/operators';
 	providedIn: 'root',
 })
 export class DropdownListService {
-	constructor(private http: HttpClient, private processFilterService: ProcessFiltersService) {}
+	constructor(
+		private http: HttpClient,
+		private processFilterService: ProcessFiltersService,
+		private currentUserService: CurrentUserService,
+	) {}
 
-	getList(type: string, params: any): Observable<DropdownItems> {
+	getList(type: string, params: any, translateResponse = false): Observable<DropdownItems> {
 		const path = apiPaths.admin.dropdownValues.list.replace('{type}', type);
 		return this.http.get(path, { params }).pipe(
 			map((data: any) => {
@@ -21,6 +27,13 @@ export class DropdownListService {
 					page: params?.page || 1,
 				});
 				return response.responseData;
+			}),
+			map((data: any) => {
+				if (translateResponse && this.translateDropDown(data.docs).length) {
+					data.docs = this.translateDropDown(data.docs);
+				}
+
+				return data;
 			}),
 		);
 	}
@@ -49,5 +62,29 @@ export class DropdownListService {
 				restore ? `&restore=${restore}` : ''
 			}`,
 		);
+	}
+
+	getItem(id: string, type: string): Observable<DropdownItem> {
+		return this.http.get(apiPaths.admin.dropdownValues.get.replace('{id}', id).replace('{type}', type)).pipe(
+			map((data: any) => {
+				return data as DropdownItem;
+			}),
+		);
+	}
+
+	translateDropDown(list: any): any {
+		const lang = this.currentUserService.getCurrentLanguage();
+		let formattedData = [];
+
+		if (lang !== LANGUAGE.EN) {
+			formattedData = list.map((item: DropdownItem) => {
+				return {
+					...item,
+					name: item.translations?.AR.name,
+				};
+			});
+		}
+
+		return formattedData;
 	}
 }

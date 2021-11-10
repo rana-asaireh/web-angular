@@ -206,6 +206,7 @@ export const apiPaths = {
 			create: `${environment.apiPath}/drop-downs?q={type}`,
 			update: `${environment.apiPath}/drop-downs/{id}?q={type}`,
 			delete: `${environment.apiPath}/drop-downs/{id}?q={type}`,
+			get: `${environment.apiPath}/drop-downs/{id}?q={type}`,
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,

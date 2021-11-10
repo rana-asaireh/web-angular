@@ -7,7 +7,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
@@ -45,70 +45,37 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		key: 'category',
 		placeholder: '',
 		label: 'internal_database.category',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.CATEGORY,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 		validations: {
 			exists: false,
 		},
-		options: [
-			{
-				_id: '1',
-				option: 'category 1',
-			},
-			{
-				_id: '2',
-				option: 'category 2',
-			},
-			{
-				_id: '3',
-				option: 'category 3',
-			},
-		],
+		options: [],
 	};
 	product: DynamicInput = {
 		key: 'product',
 		placeholder: '',
 		label: 'internal_database.product',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.PRODUCT,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 		validations: {
 			exists: false,
 		},
-		options: [
-			{
-				_id: '1',
-				option: 'product 1',
-			},
-			{
-				_id: '2',
-				option: 'product 2',
-			},
-			{
-				_id: '3',
-				option: 'product 3',
-			},
-		],
+		options: [],
 	};
 	specialty: DynamicInput = {
 		key: 'specialty',
 		placeholder: '',
 		label: 'internal_database.specialty',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.SPECIALTY,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 		validations: {
 			exists: false,
 		},
-		options: [
-			{
-				_id: '1',
-				option: 'specialty 1',
-			},
-			{
-				_id: '2',
-				option: 'specialty 2',
-			},
-			{
-				_id: '3',
-				option: 'specialty 3',
-			},
-		],
+		options: [],
 	};
 	recommendation: DynamicInput = {
 		key: 'recommendation',

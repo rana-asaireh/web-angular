@@ -9,8 +9,14 @@ import {
 	SimpleChanges,
 } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_WITHOUT_TRANSLATIONS } from '@shared/constants';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
+} from '@shared/constants';
+import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
@@ -47,8 +53,10 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 
 	constructor(
 		private listService: ListService,
+		private dropdownListService: DropdownListService,
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -102,7 +110,11 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	loadList(term: string = ''): void {
-		if (this.dropdownKey) {
+		if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+			this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
+				this.setupDropDownOptions(data.docs);
+			});
+		} else if (this.dropdownKey) {
 			const options = {
 				name: term,
 				...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
@@ -147,19 +159,31 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				return false;
 			});
 			if (!currentOption && this.form && this.dropdownKey) {
-				this.listService
-					.getItem(
-						apiPaths.admin.dropdownValues[this.dropdownKey],
-						this.form.value[this.fieldSchema.key],
-						this.dropdownType,
-					)
-					.subscribe(data => {
-						this.fieldSchema.options?.unshift({
-							id: this.fieldSchema.options.length,
-							key: data._id,
-							value: data[this.dropdownType],
+				if (this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+					this.dropdownListService
+						.getItem(this.form.value[this.fieldSchema.key], this.dropdownKey)
+						.subscribe(data => {
+							this.fieldSchema.options?.unshift({
+								id: this.fieldSchema.options.length,
+								key: data._id,
+								value: data.translations[this.translateService.currentLang.toUpperCase()]?.name,
+							});
 						});
-					});
+				} else {
+					this.listService
+						.getItem(
+							apiPaths.admin.dropdownValues[this.dropdownKey],
+							this.form.value[this.fieldSchema.key],
+							this.dropdownType,
+						)
+						.subscribe(data => {
+							this.fieldSchema.options?.unshift({
+								id: this.fieldSchema.options.length,
+								key: data._id,
+								value: data[this.dropdownType],
+							});
+						});
+				}
 			}
 		}
 	}

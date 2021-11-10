@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -18,27 +18,13 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 		key: 'current_status',
 		placeholder: '',
 		label: 'internal_database.current_status',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.CURRENT_STATUS,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 		validations: {
 			exists: false,
 		},
-		options: [
-			{
-				_id: 'active',
-				option: 'internal_database.active',
-				with_comment: false,
-			},
-			{
-				_id: 'inactive',
-				option: 'internal_database.inactive',
-				with_comment: false,
-			},
-			{
-				_id: 'standby',
-				option: 'internal_database.standby',
-				with_comment: false,
-			},
-		],
+		options: [],
 	};
 	eclJoiningDate = new Datepicker({
 		key: 'ecl_joining_date',
