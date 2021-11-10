@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
 	selector: 'hyr-job-details-table',
@@ -6,6 +6,10 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./job-details-table.component.scss'],
 })
 export class JobDetailsTableComponent implements OnInit {
+	@Input() jobDetailsItems: any[] = [];
+	@Output() edit = new EventEmitter<any>();
+	@Output() delete = new EventEmitter<any>();
+
 	constructor() {}
 
 	ngOnInit(): void {}

@@ -43,20 +43,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 		validations: {
 			exists: false,
 		},
-		options: [
-			{
-				_id: '1',
-				option: 'talent 1',
-			},
-			{
-				_id: '2',
-				option: 'talent 2',
-			},
-			{
-				_id: '3',
-				option: 'talent 3',
-			},
-		],
+		options: [],
 	};
 	keyTalentRemark: DynamicInput = {
 		key: 'key_talent_remark',
@@ -75,20 +62,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 		validations: {
 			exists: false,
 		},
-		options: [
-			{
-				_id: '1',
-				option: 'performance result 1',
-			},
-			{
-				_id: '2',
-				option: 'performance result 2',
-			},
-			{
-				_id: '3',
-				option: 'performance result 3',
-			},
-		],
+		options: [],
 	};
 	performanceResultRemark: DynamicInput = {
 		key: 'performance_result_remark',

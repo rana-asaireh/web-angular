@@ -127,9 +127,7 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 
 	onDelete(index: number): void {
 		const modal = this.modalService.open(ModalComponent);
-		modal.componentInstance.body = this.translateService.instant(
-			'internal_database.remove_compensation_and_benefit_confirmation',
-		);
+		modal.componentInstance.body = this.translateService.instant('internal_database.remove_item_confirmation');
 		modal.result.then(
 			() => {
 				if (this.compensationAndBenefitItemToEdit === this.compensationAndBenefitItems[index]) {

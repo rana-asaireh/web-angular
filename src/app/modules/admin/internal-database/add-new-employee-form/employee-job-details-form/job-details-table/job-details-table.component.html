@@ -30,38 +30,52 @@
 		<th>
 			{{ 'internal_database.vacation_rotation' | translate }}
 		</th>
-		<th class="text-right">
+		<th>
 			{{ 'internal_database.action' | translate }}
 		</th>
 	</tr>
 	<tbody>
-		<tr *ngFor="let item of [1, 2, 3, 4, 5]; index as i">
-			<td>2 November, 2021</td>
-			<td>3 November, 2021</td>
+		<tr *ngFor="let item of jobDetailsItems; index as i">
 			<td>
-				<div>
+				<span *ngIf="item.job_details_time_frame_from">
+					{{ item.job_details_time_frame_from | localizedDate: 'd MMM, y' }}
+				</span>
+			</td>
+			<td>
+				<span *ngIf="item.job_details_time_frame_to">
+					{{ item.job_details_time_frame_to | localizedDate: 'd MMM, y' }}
+				</span>
+			</td>
+			<td>
+				<div *ngIf="item.project_code">
 					<span class="mr-1 text-uppercase">{{ 'internal_database.code' | translate }}:</span>
-					1234
+					{{ item.project_code }}
 				</div>
-				<div>
+				<div *ngIf="item.project_name">
 					<span class="mr-1">{{ 'internal_database.project_name' | translate }}:</span>
-					ABCD
+					{{ item.project_name }}
 				</div>
-				<div>
+				<div *ngIf="item.project_location">
 					<span class="mr-1">{{ 'internal_database.project_location' | translate }}:</span>
-					United Arab Emirates
+					{{ item.project_location }}
 				</div>
 			</td>
-			<td>value here</td>
-			<td>value here</td>
-			<td>value here</td>
-			<td class="text-primary">value here</td>
-			<td>value here</td>
-			<td>value here</td>
-			<td>value here</td>
-			<td class="d-flex justify-content-end px-0">
-				<hyr-button type="button" classes="text-primary mr-1" icon="edit"></hyr-button>
-				<hyr-button type="button" classes="text-danger" icon="delete"></hyr-button>
+			<td>
+				<span *ngIf="item.project_assigned_date">
+					{{ item.project_assigned_date | localizedDate: 'd MMM, y' }}
+				</span>
+			</td>
+			<td>{{ item.category.name }}</td>
+			<td>{{ item.product.name }}</td>
+			<td class="text-primary">{{ item.specialty.name }}</td>
+			<td>
+				<span *ngIf="item.recommendation">{{ 'internal_database.' + item.recommendation | translate }}</span>
+			</td>
+			<td>{{ item.remark }}</td>
+			<td>{{ item.vacation }}</td>
+			<td>
+				<hyr-button type="button" classes="text-primary mr-1" icon="edit" (clicked)="edit.emit(i)"></hyr-button>
+				<hyr-button type="button" classes="text-danger" icon="delete" (clicked)="delete.emit(i)"></hyr-button>
 			</td>
 		</tr>
 	</tbody>

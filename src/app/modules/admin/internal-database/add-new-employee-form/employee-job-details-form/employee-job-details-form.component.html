@@ -62,11 +62,23 @@
 		</div>
 	</div>
 	<hyr-button
+		*ngIf="!jobDetailsItemToEdit"
 		type="button"
 		classes="btn-outline-primary px-3 my-4"
 		label="internal_database.add_more"
 		(clicked)="addMore()"
-	>
-	</hyr-button>
-	<hyr-job-details-table></hyr-job-details-table>
+	></hyr-button>
+	<hyr-button
+		*ngIf="jobDetailsItemToEdit"
+		type="button"
+		classes="btn-outline-primary px-3 my-4"
+		label="others.edit"
+		(clicked)="updateSelectedItem()"
+	></hyr-button>
+	<hyr-job-details-table
+		*ngIf="jobDetailsItems.length"
+		[jobDetailsItems]="jobDetailsItems"
+		(edit)="onEdit($event)"
+		(delete)="onDelete($event)"
+	></hyr-job-details-table>
 </div>

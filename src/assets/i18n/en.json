@@ -2508,7 +2508,7 @@
         "time_frame": "Time Frame",
         "project_code": "Project Code",
         "action": "Action",
-        "remove_compensation_and_benefit_confirmation": "Are you sure you want to remove this item?",
+        "remove_item_confirmation": "Are you sure you want to remove this item?",
         "project_details": "Project Details",
         "code": "code"
 	}

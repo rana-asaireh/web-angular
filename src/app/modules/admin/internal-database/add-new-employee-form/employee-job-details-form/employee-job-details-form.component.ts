@@ -1,11 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-employee-job-details-form',
@@ -19,6 +23,7 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	lastSelectedCategoryName = '';
 	lastSelectedProductName = '';
 	lastSelectedSpecialtyName = '';
+	jobDetailsItemToEdit: any;
 
 	projectName = new TextBox({
 		key: 'project_name',
@@ -44,7 +49,20 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		validations: {
 			exists: false,
 		},
-		options: [],
+		options: [
+			{
+				_id: '1',
+				option: 'category 1',
+			},
+			{
+				_id: '2',
+				option: 'category 2',
+			},
+			{
+				_id: '3',
+				option: 'category 3',
+			},
+		],
 	};
 	product: DynamicInput = {
 		key: 'product',
@@ -54,7 +72,20 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		validations: {
 			exists: false,
 		},
-		options: [],
+		options: [
+			{
+				_id: '1',
+				option: 'product 1',
+			},
+			{
+				_id: '2',
+				option: 'product 2',
+			},
+			{
+				_id: '3',
+				option: 'product 3',
+			},
+		],
 	};
 	specialty: DynamicInput = {
 		key: 'specialty',
@@ -64,7 +95,20 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		validations: {
 			exists: false,
 		},
-		options: [],
+		options: [
+			{
+				_id: '1',
+				option: 'specialty 1',
+			},
+			{
+				_id: '2',
+				option: 'specialty 2',
+			},
+			{
+				_id: '3',
+				option: 'specialty 3',
+			},
+		],
 	};
 	recommendation: DynamicInput = {
 		key: 'recommendation',
@@ -76,14 +120,14 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		},
 		options: [
 			{
-				_id: 'yes',
-				option: 'internal_database.yes',
-				with_comment: false,
+				_id: '1',
+				option: 'yes',
+				label: 'internal_database.yes',
 			},
 			{
-				_id: 'no',
-				option: 'internal_database.no',
-				with_comment: false,
+				_id: '2',
+				option: 'no',
+				label: 'internal_database.no',
 			},
 		],
 		config: {
@@ -129,7 +173,11 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		validation: { min: 0 },
 	});
 
-	constructor(private inputGeneratorService: InputsGeneratorService) {}
+	constructor(
+		private inputGeneratorService: InputsGeneratorService,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.addControlsToForm();
@@ -172,24 +220,27 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		this.lastSelectedCategoryName = '';
 		this.lastSelectedProductName = '';
 		this.lastSelectedSpecialtyName = '';
+		this.jobDetailsItemToEdit = undefined;
 		this.jobDetailsForm.reset();
 	}
 
 	addMore(): void {
-		console.log(this.jobDetailsForm.value);
 		const formValue = this.jobDetailsForm.value;
+		const timeFrameFrom = formValue.job_details_time_frame_from;
+		const timeFrameTo = formValue.job_details_time_frame_to;
+		const projectAssignedDate = formValue.project_assigned_date;
 		this.jobDetailsItems.push({
-			category: null,
-			job_details_time_frame_from: null,
-			job_details_time_frame_to: null,
-			product: null,
-			project_assigned_date: null,
+			category: { _id: formValue.category, name: this.lastSelectedCategoryName },
+			job_details_time_frame_from: timeFrameFrom ? fromNgbDateToDate(timeFrameFrom) : null,
+			job_details_time_frame_to: timeFrameTo ? fromNgbDateToDate(timeFrameTo) : null,
+			product: { _id: formValue.product, name: this.lastSelectedProductName },
+			project_assigned_date: projectAssignedDate ? fromNgbDateToDate(projectAssignedDate) : null,
 			project_code: formValue.project_code,
 			project_location: formValue.project_location,
 			project_name: formValue.project_name,
 			recommendation: formValue.recommendation,
 			remark: formValue.remark,
-			specialty: null,
+			specialty: { _id: formValue.specialty, name: this.lastSelectedSpecialtyName },
 			vacation: formValue.vacation,
 		});
 		this.resetJobDetailsForm();
@@ -205,5 +256,78 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 
 	specialtyChanged(event: { id: string; input: Dropdown }): void {
 		this.lastSelectedSpecialtyName = event.input.options?.find(option => option.key === event.id)?.value || '';
+	}
+
+	onEdit(index: number): void {
+		this.jobDetailsItemToEdit = this.jobDetailsItems[index];
+		const timeFrameFrom = this.jobDetailsItemToEdit.job_details_time_frame_from;
+		const timeFrameTo = this.jobDetailsItemToEdit.job_details_time_frame_to;
+		const projectAssignedDate = this.jobDetailsItemToEdit.project_assigned_date;
+		this.jobDetailsForm.patchValue({
+			category: this.jobDetailsItemToEdit.category._id,
+			job_details_time_frame_from: timeFrameFrom ? generateDateObject(timeFrameFrom, true) : null,
+			job_details_time_frame_to: timeFrameTo ? generateDateObject(timeFrameTo, true) : null,
+			product: this.jobDetailsItemToEdit.product._id,
+			project_assigned_date: projectAssignedDate ? generateDateObject(projectAssignedDate, true) : null,
+			project_code: this.jobDetailsItemToEdit.project_code,
+			project_location: this.jobDetailsItemToEdit.project_location,
+			project_name: this.jobDetailsItemToEdit.project_name,
+			recommendation: this.jobDetailsItemToEdit.recommendation,
+			remark: this.jobDetailsItemToEdit.remark,
+			specialty: this.jobDetailsItemToEdit.specialty._id,
+			vacation: this.jobDetailsItemToEdit.vacation,
+		});
+		this.lastSelectedCategoryName = this.jobDetailsItemToEdit.category.name;
+		this.lastSelectedProductName = this.jobDetailsItemToEdit.product.name;
+		this.lastSelectedSpecialtyName = this.jobDetailsItemToEdit.specialty.name;
+	}
+
+	onDelete(index: number): void {
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.body = this.translateService.instant('internal_database.remove_item_confirmation');
+		modal.result.then(
+			() => {
+				if (this.jobDetailsItemToEdit === this.jobDetailsItems[index]) {
+					this.resetJobDetailsForm();
+				}
+				this.jobDetailsItems.splice(index, 1);
+			},
+			() => {},
+		);
+	}
+
+	updateSelectedItem(): void {
+		if (this.jobDetailsItemToEdit) {
+			const formValue = this.jobDetailsForm.value;
+			const timeFrameFrom = formValue.job_details_time_frame_from;
+			const timeFrameTo = formValue.job_details_time_frame_to;
+			const projectAssignedDate = formValue.project_assigned_date;
+
+			this.jobDetailsItemToEdit.category._id = formValue.category;
+			this.jobDetailsItemToEdit.category.name = this.lastSelectedCategoryName;
+
+			this.jobDetailsItemToEdit.job_details_time_frame_from = timeFrameFrom
+				? fromNgbDateToDate(timeFrameFrom)
+				: null;
+			this.jobDetailsItemToEdit.job_details_time_frame_to = timeFrameTo ? fromNgbDateToDate(timeFrameTo) : null;
+
+			this.jobDetailsItemToEdit.product._id = formValue.product;
+			this.jobDetailsItemToEdit.product.name = this.lastSelectedProductName;
+
+			this.jobDetailsItemToEdit.project_assigned_date = projectAssignedDate
+				? fromNgbDateToDate(projectAssignedDate)
+				: null;
+			this.jobDetailsItemToEdit.project_code = formValue.project_code;
+			this.jobDetailsItemToEdit.project_location = formValue.project_location;
+			this.jobDetailsItemToEdit.project_name = formValue.project_name;
+			this.jobDetailsItemToEdit.recommendation = formValue.recommendation;
+			this.jobDetailsItemToEdit.remark = formValue.remark;
+			this.jobDetailsItemToEdit.vacation = formValue.vacation;
+
+			this.jobDetailsItemToEdit.specialty._id = formValue.specialty;
+			this.jobDetailsItemToEdit.specialty.name = this.lastSelectedSpecialtyName;
+
+			this.resetJobDetailsForm();
+		}
 	}
 }
