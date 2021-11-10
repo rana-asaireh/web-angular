@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { DROPDOWN_VALUES } from '@shared/constants';
 
 @Component({
-	selector: 'hyr-skill-levels',
-	templateUrl: './skill-levels.component.html',
-	styleUrls: ['./skill-levels.component.scss'],
+	selector: 'hyr-key-talents',
+	templateUrl: './key-talents.component.html',
+	styleUrls: ['./key-talents.component.scss'],
 })
-export class SkillLevelsComponent implements OnInit {
+export class KeyTalentsComponent implements OnInit {
 	dropdownValues = DROPDOWN_VALUES;
 
 	constructor() {}

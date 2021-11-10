@@ -20,7 +20,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() index = 0;
 	@Input() disabled = false;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
-	@Output() textAreaUpdated: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,

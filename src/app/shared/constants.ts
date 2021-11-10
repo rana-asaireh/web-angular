@@ -464,7 +464,7 @@ export enum DROPDOWN_VALUES {
 	HIRING_SOURCES = 'hiringSources',
 	CURRENT_STATUS = 'current_status',
 	PERFORMANCE_RESULT = 'performance_result',
-	SKILL_LEVEL = 'key_talent',
+	KEY_TALENT = 'key_talent',
 	CATEGORY = 'category',
 	PRODUCT = 'product',
 	SPECIALTY = 'specialty',

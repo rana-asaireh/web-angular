@@ -324,8 +324,8 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
-										title: 'settings.dropdown_values.skill_levels',
-										link: '/admin/dropdown-values/internal-database/skill-levels',
+										title: 'settings.dropdown_values.key_talents',
+										link: '/admin/dropdown-values/internal-database/key-talents',
 										hasPermission: true,
 									},
 									{
