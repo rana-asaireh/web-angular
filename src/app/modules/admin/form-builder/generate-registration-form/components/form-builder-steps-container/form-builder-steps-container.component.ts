@@ -8,6 +8,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 export class FormBuilderStepsContainerComponent implements OnInit {
 	// TODO:: give a type
 	@Input() templateSections: any;
+	@Input() activeStepNumber = 1;
+	@Input() formStepsNumbers: number[] = [];
 	@Output() itemMoved = new EventEmitter<any>();
 	@Output() itemDroppedInMainFormTemplate = new EventEmitter<any>();
 	@Output() itemDroppedInFormTemplateSection = new EventEmitter<any>();

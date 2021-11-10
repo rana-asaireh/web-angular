@@ -502,8 +502,3 @@ export const REMINDERS_LIST = [
 	{ _id: 'day', option: 'settings.reminders.day/s' },
 	{ _id: 'month', option: 'settings.reminders.month/s' },
 ];
-export const DRAG_DROP_EFFECTS = {
-	MOVE: 'move',
-	COPY: 'copy',
-	COPY_MOVE: 'copyMove',
-};

@@ -1,8 +1,11 @@
-<div>
-	<hyr-form-builder-step-template
-		[templateSections]="templateSections"
-		(itemMoved)="itemMoved.emit($event)"
-		(itemDroppedInMainFormTemplate)="itemDroppedInMainFormTemplate.emit($event)"
-		(itemDroppedInFormTemplateSection)="itemDroppedInFormTemplateSection.emit($event)"
-	></hyr-form-builder-step-template>
-</div>
+<ng-container *ngFor="let step of formStepsNumbers">
+	<div *ngIf="step === activeStepNumber" class="animated animatedFadeInUp fadeInUp">
+		<hyr-form-builder-step-template
+			[templateSections]="templateSections"
+			[activeStepNumber]="activeStepNumber"
+			(itemMoved)="itemMoved.emit($event)"
+			(itemDroppedInMainFormTemplate)="itemDroppedInMainFormTemplate.emit($event)"
+			(itemDroppedInFormTemplateSection)="itemDroppedInFormTemplateSection.emit($event)"
+		></hyr-form-builder-step-template>
+	</div>
+</ng-container>

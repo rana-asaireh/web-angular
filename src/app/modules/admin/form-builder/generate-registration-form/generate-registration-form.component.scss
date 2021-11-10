@@ -9,30 +9,3 @@
 		}
 	}
 }
-
-.dnd-placeholder {
-	background-color: $body-bg;
-	min-height: 50px;
-	border: 1px dashed green;
-}
-
-.template-wrapper {
-	min-height: 600px;
-}
-
-.add-new-section-btn-section {
-	min-height: inherit;
-	.add-new-section-btn {
-		min-height: 200px;
-		min-width: 200px;
-
-		&:hover {
-			box-shadow: $light-shadow;
-		}
-	}
-}
-
-.available-inputs-list {
-	max-height: 90vh;
-	overflow-y: auto;
-}

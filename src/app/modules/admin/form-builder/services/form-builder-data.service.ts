@@ -1,12 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { DRAG_DROP_EFFECTS } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class FormBuilderDataService {
-	dragDropEffects = DRAG_DROP_EFFECTS;
 	constructor() {}
 
 	/**
@@ -24,7 +22,7 @@ export class FormBuilderDataService {
 			},
 			{
 				content: 'Section',
-				effectAllowed: this.dragDropEffects.MOVE,
+				effectAllowed: 'move',
 				disable: false,
 				handle: false,
 				isSection: true,
@@ -32,14 +30,14 @@ export class FormBuilderDataService {
 				subSections: [
 					{
 						content: 'Sub 1',
-						effectAllowed: this.dragDropEffects.MOVE,
+						effectAllowed: 'move',
 						disable: false,
 						handle: false,
 						isSection: false,
 					},
 					{
 						content: 'Sub 2',
-						effectAllowed: this.dragDropEffects.MOVE,
+						effectAllowed: 'move',
 						disable: false,
 						handle: false,
 						isSection: false,
@@ -47,8 +45,40 @@ export class FormBuilderDataService {
 				],
 			},
 			{
+				content: 'Education experience',
+				effectAllowed: 'move',
+				disable: false,
+				handle: false,
+				isSection: true,
+				_id: '131234412312',
+				subSections: [
+					{
+						content: 'Sub 1',
+						effectAllowed: 'move',
+						disable: false,
+						handle: false,
+						isSection: false,
+					},
+					{
+						content: 'Sub 2',
+						effectAllowed: 'move',
+						disable: false,
+						handle: false,
+						isSection: false,
+					},
+				],
+			},
+			{
+				content: 'skills',
+				effectAllowed: 'move',
+				disable: false,
+				handle: false,
+				isSection: true,
+				_id: '131234412312',
+			},
+			{
 				content: 'Work Experience ',
-				effectAllowed: this.dragDropEffects.MOVE,
+				effectAllowed: 'move',
 				disable: false,
 				handle: false,
 				isSection: true,
@@ -56,21 +86,21 @@ export class FormBuilderDataService {
 				subSections: [
 					{
 						content: 'Sub Work Experience 1',
-						effectAllowed: this.dragDropEffects.MOVE,
+						effectAllowed: 'move',
 						disable: false,
 						handle: false,
 						isSection: false,
 					},
 					{
 						content: 'Sub 2 Work Experience',
-						effectAllowed: this.dragDropEffects.MOVE,
+						effectAllowed: 'move',
 						disable: false,
 						handle: false,
 						isSection: false,
 					},
 					{
 						content: 'Sub 3 Work Experience',
-						effectAllowed: this.dragDropEffects.MOVE,
+						effectAllowed: 'move',
 						disable: false,
 						handle: false,
 						isSection: false,
@@ -79,19 +109,19 @@ export class FormBuilderDataService {
 			},
 			{
 				content: 'Righter',
-				effectAllowed: this.dragDropEffects.MOVE,
+				effectAllowed: 'move',
 				disable: false,
 				handle: false,
 			},
 			{
 				content: 'Rightest',
-				effectAllowed: this.dragDropEffects.COPY_MOVE,
+				effectAllowed: 'copyMove',
 				disable: false,
 				handle: false,
 			},
 			{
 				content: 'Right move',
-				effectAllowed: this.dragDropEffects.MOVE,
+				effectAllowed: 'move',
 				disable: false,
 				handle: true,
 			},

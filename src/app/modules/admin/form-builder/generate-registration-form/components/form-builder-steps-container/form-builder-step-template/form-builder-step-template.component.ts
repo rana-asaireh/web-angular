@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { DRAG_DROP_EFFECTS } from '@shared/constants';
+import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',
@@ -9,14 +10,31 @@ import { DRAG_DROP_EFFECTS } from '@shared/constants';
 export class FormBuilderStepTemplateComponent implements OnInit {
 	// TODO:: give a type
 	@Input() templateSections: any;
+	@Input() activeStepNumber = 1;
 	@Output() itemMoved = new EventEmitter<any>();
 	@Output() itemDroppedInMainFormTemplate = new EventEmitter<any>();
 	@Output() itemDroppedInFormTemplateSection = new EventEmitter<any>();
-	dragDropEffects = DRAG_DROP_EFFECTS;
-	constructor() {}
+	showEditItems = false;
+
+	constructor(public modalService: NgbModal) {}
 
 	ngOnInit(): void {}
-	move(): void {
-		console.log('mpoooooooooooooooooooooooooove');
+
+	showInputConfigModal(): void {
+		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
+			size: 'lg',
+			centered: true,
+			backdrop: 'static',
+		});
+
+		inputConfigModalReference.componentInstance.showValidations = true;
+	}
+
+	showSectionConfigModal(): void {
+		const sectionConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
+			size: 'lg',
+			centered: true,
+			backdrop: 'static',
+		});
 	}
 }

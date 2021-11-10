@@ -15,7 +15,7 @@
 				</div>
 				<div class="m-3">
 					<hyr-registration-form-steps-generator
-						[stepsNumber]="stepsNumber"
+						[formStepsNumbers]="formStepsNumbers"
 						[isClickable]="true"
 						(addStepClicked)="addNewStep()"
 						(stepClicked)="stepClicked($event)"
@@ -23,9 +23,11 @@
 					</hyr-registration-form-steps-generator>
 				</div>
 			</div>
-			<div class="list-container bg-white mx-4">
+			<div class="list-container bg-white mx-4 py-2">
 				<hyr-form-builder-steps-container
 					[templateSections]="templateSections"
+					[activeStepNumber]="activeStepNumber"
+					[formStepsNumbers]="formStepsNumbers"
 					(itemMoved)="moveItem($event)"
 					(itemDroppedInMainFormTemplate)="onDropInFormTemplate($event)"
 					(itemDroppedInFormTemplateSection)="onDropInFormTemplateSection($event)"
@@ -34,7 +36,7 @@
 			</div>
 		</div>
 
-		<div class="col-md-3 bg-white list-container available-inputs-list p-3 mt-2">
+		<div class="col-md-3 bg-white list-container p-3 mt-2">
 			<hyr-form-builder-available-inputs-list [availableInputsList]="availableInputsList">
 			</hyr-form-builder-available-inputs-list>
 		</div>

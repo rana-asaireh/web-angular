@@ -11,6 +11,8 @@ import { DndModule } from 'ngx-drag-drop';
 import { FormBuilderStepsContainerComponent } from './generate-registration-form/components/form-builder-steps-container/form-builder-steps-container.component';
 import { FormBuilderStepTemplateComponent } from './generate-registration-form/components/form-builder-steps-container/form-builder-step-template/form-builder-step-template.component';
 import { FormBuilderAvailableInputsListComponent } from './generate-registration-form/components/form-builder-available-inputs-list/form-builder-available-inputs-list.component';
+import { FormBuilderInputConfigModalComponent } from './generate-registration-form/components/form-builder-input-config-modal/form-builder-input-config-modal.component';
+import { FormBuilderSectionConfigModalComponent } from './generate-registration-form/components/form-builder-section-config-modal/form-builder-section-config-modal.component';
 
 @NgModule({
 	declarations: [
@@ -21,6 +23,8 @@ import { FormBuilderAvailableInputsListComponent } from './generate-registration
 		FormBuilderStepsContainerComponent,
 		FormBuilderStepTemplateComponent,
 		FormBuilderAvailableInputsListComponent,
+		FormBuilderInputConfigModalComponent,
+		FormBuilderSectionConfigModalComponent,
 	],
 	imports: [CommonModule, FormBuilderRoutingModule, SharedModule, ReactiveFormsModule, DndModule],
 })

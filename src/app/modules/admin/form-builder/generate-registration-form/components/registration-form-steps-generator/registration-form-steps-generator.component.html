@@ -2,8 +2,8 @@
 	<a
 		class="d-flex align-items-center justify-content-center mx-1 bg-light-blue rounded-circle font-weight-bold"
 		[ngClass]="{ 'cursor-pointer': isClickable }"
-		*ngFor="let step of formSteps"
-		(click)="stepClicked.emit({ stepNumber: step + 1 })"
+		*ngFor="let step of formStepsNumbers"
+		(click)="stepClicked.emit({ stepNumber: step })"
 	>
 		{{ step + 1 }}
 	</a>

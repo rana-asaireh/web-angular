@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { DRAG_DROP_EFFECTS, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -15,11 +15,56 @@ import { FormBuilderDataService } from '../services/form-builder-data.service';
 })
 export class GenerateRegistrationFormComponent implements OnInit {
 	stepsNumber = 1;
-	activeStepNumber = 1;
-	templates = [1, 2, 3];
-	dragDropEffects = DRAG_DROP_EFFECTS;
+	activeStepNumber = 0;
+	formStepsNumbers: number[] = [];
 	mainRegistrationFormGroup: FormGroup = new FormGroup({});
-	templateSections = [];
+	templateSections = [
+		[
+			{
+				content: 'Section',
+				effectAllowed: 'move',
+				disable: false,
+				handle: false,
+				isSection: true,
+				_id: '1312312312',
+				subSections: [
+					{
+						content: 'Sub 1',
+						effectAllowed: 'move',
+						disable: false,
+						handle: false,
+						isSection: false,
+					},
+					{
+						content: 'Sub 2',
+						effectAllowed: 'move',
+						disable: false,
+						handle: false,
+						isSection: false,
+					},
+				],
+			},
+		],
+		[
+			{
+				content: 'Section 1',
+				effectAllowed: 'move',
+				disable: false,
+				handle: false,
+				isSection: true,
+				_id: '1312312312',
+				subSections: [
+					{
+						content: 'Sub 24444',
+						effectAllowed: 'move',
+						disable: false,
+						handle: false,
+						isSection: false,
+					},
+				],
+			},
+		],
+	];
 	availableInputsList = [];
 	formName: DynamicInput = {
 		key: 'formName',
@@ -45,6 +90,7 @@ export class GenerateRegistrationFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getAvailableInputsList();
+		this.formStepsNumbers = [...Array(this.templateSections.length).keys()];
 	}
 
 	getAvailableInputsList(): void {
@@ -56,14 +102,19 @@ export class GenerateRegistrationFormComponent implements OnInit {
 
 	addNewStep(): void {
 		this.stepsNumber++;
+		this.templateSections.push([]);
+		this.formStepsNumbers = [...Array(this.templateSections.length).keys()];
+		console.log('add');
+		console.log(this.formStepsNumbers);
 	}
 
 	stepClicked($event: any): void {
 		this.activeStepNumber = $event.stepNumber;
+		console.log(this.templateSections);
 	}
 
 	moveItem($event: any): void {
-		if ($event.effect === this.dragDropEffects.MOVE) {
+		if ($event.effect === 'move') {
 			const index = $event.list.indexOf($event.item);
 			$event.list.splice(index, 1);
 		}
@@ -75,14 +126,17 @@ export class GenerateRegistrationFormComponent implements OnInit {
 	// }
 
 	onDropInFormTemplate($event: any): void {
+		console.log($event);
+		if ($event.list === undefined) {
+			$event.list = [];
+			console.log($event);
+		}
 		if ($event.event.data.isSection) {
-			if (
-				$event.list &&
-				($event.event.dropEffect === this.dragDropEffects.COPY ||
-					$event.event.dropEffect === this.dragDropEffects.MOVE)
-			) {
+			if ($event.list && ($event.event.dropEffect === 'copy' || $event.event.dropEffect === 'move')) {
 				this.addItemInDestinationArea($event);
 				this.removeItemFromAvailableInputsList($event.event.data?._id);
+
+				console.log($event.list);
 			}
 		} else {
 			this.showAlertModal('settings.form_builder.you_cant_add_input_directly_without_section');
@@ -104,18 +158,31 @@ export class GenerateRegistrationFormComponent implements OnInit {
 		console.log('on drop drag sub item ');
 
 		$event.event.index = $event.event.index ? $event.event.index - 1 : $event.event.index;
-		if ($event.list && $event.event.dropEffect === this.dragDropEffects.MOVE) {
+		if ($event.list && $event.event.dropEffect === 'move') {
 			this.addItemInDestinationArea($event);
 		}
 	}
 
 	addItemInDestinationArea($event: any): void {
+		console.log($event);
 		let index = $event.event.index;
 		if (typeof index === 'undefined') {
 			index = $event.list?.length;
 		}
 
 		$event.list?.splice(index, 0, $event.event.data);
+
+		// this.templateSections[this.activeStepNumber] = $event.list;
+		// if (this.activeStepNumber > this.templateSections.length) {
+		//     this.templateSections[this.activeStepNumber] = $event.list;
+		// }
+		// else {
+		//     this.templateSections.push($event.list)
+		// }
+		console.log(this.activeStepNumber);
+		console.log($event.list);
+		// this.templateSections.push($event.list)
+		console.log(this.templateSections);
 	}
 
 	showAlertModal(text: string): void {

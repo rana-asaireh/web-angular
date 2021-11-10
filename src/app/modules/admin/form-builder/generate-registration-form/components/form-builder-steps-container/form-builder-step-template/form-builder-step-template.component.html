@@ -1,14 +1,13 @@
 <div
-	dndDropzone
+	[dndDropzone]
 	dndEffectAllowed="copyMove"
-	(dndDrop)="itemDroppedInMainFormTemplate.emit({ event: $event, list: templateSections })"
-	class="template-wrapper primary-border"
+	(dndDrop)="itemDroppedInMainFormTemplate.emit({ event: $event, list: templateSections[activeStepNumber] })"
+	class="template-wrapper"
 >
 	<div dndPlaceholderRef class="dnd-placeholder"></div>
-
 	<section
 		class="add-new-section-btn-section d-flex align-items-center justify-content-center w-100"
-		*ngIf="!templateSections.length"
+		*ngIf="!templateSections[activeStepNumber]?.length"
 	>
 		<a
 			class="add-new-section-btn d-flex flex-column align-items-center justify-content-center bg-body primary-radius primary-radius cursor-pointer text-primary"
@@ -19,65 +18,34 @@
 	</section>
 
 	<div
-		dndDropzone
-		*ngFor="let item of templateSections"
+		[dndDropzone]
+		*ngFor="let item of templateSections[activeStepNumber]"
 		[dndDraggable]="item"
 		(dndDrop)="itemDroppedInFormTemplateSection.emit({ event: $event, list: item?.subSections })"
-		[dndEffectAllowed]="dragDropEffects.MOVE"
-		(dndMoved)="itemMoved.emit({ item: item, list: templateSections, effect: 'move' })"
+		dndEffectAllowed="move"
+		(dndMoved)="itemMoved.emit({ item: item, list: templateSections[activeStepNumber], effect: 'move' })"
 		class="d-flex flex-column primary-radius primary-border m-3 p-3"
+		(mouseenter)="showEditItems = true"
+		(mouseleave)="showEditItems = false"
 	>
 		<div dndPlaceholderRef class="dnd-placeholder"></div>
-		<h6 class="font-weight-bold">{{ item.content }}</h6>
+		<div class="d-flex flex-row col-12">
+			<h6 class="font-weight-bold col-md-11">{{ item.content }}</h6>
+			<hyr-button classes="btn-none btn-sm" type="button" icon="edit" (clicked)="showSectionConfigModal()">
+			</hyr-button>
+		</div>
 		<div
 			*ngFor="let subItem of item.subSections"
 			[dndDraggable]="subItem"
 			(dndMoved)="itemMoved.emit({ item: subItem, list: item.subSections, effect: 'move' })"
-			[dndEffectAllowed]="item.effectAllowed"
+			dndEffectAllowed="move"
 			class="d-flex flex-column primary-radius primary-border m-2 p-3"
 		>
-			<h6 class="fs-14 text-black-50">{{ subItem.content }}</h6>
+			<div class="d-flex flex-row">
+				<h6 class="fs-14 text-black-50 col-md-11">{{ subItem.content }}</h6>
+				<hyr-button classes="btn-none btn-sm" type="button" icon="edit" (clicked)="showInputConfigModal()">
+				</hyr-button>
+			</div>
 		</div>
 	</div>
 </div>
-
-<!--                <div-->
-<!--                    dndDropzone-->
-<!--                    dndEffectAllowed="copyMove"-->
-<!--                    (dndDrop)="onDropInFormTemplate($event, templateSections)"-->
-<!--                    class="list-container template-wrapper primary-border"-->
-<!--                >-->
-<!--                    <div dndPlaceholderRef class="dnd-placeholder"></div>-->
-
-<!--                    <section class="add-new-section-btn-section d-flex align-items-center justify-content-center w-100"-->
-<!--                             *ngIf="!templateSections.length">-->
-<!--                        <a-->
-<!--                            class="add-new-section-btn d-flex flex-column align-items-center justify-content-center bg-body primary-radius primary-radius cursor-pointer text-primary"-->
-<!--                        >-->
-<!--                            <i class="material-icons fs-44">add</i>-->
-<!--                            <span class="fs-20">{{ 'settings.form_builder.add_new_section' | translate }}</span>-->
-<!--                        </a>-->
-<!--                    </section>-->
-
-<!--                    <div-->
-<!--                        dndDropzone-->
-<!--                        *ngFor="let item of templateSections"-->
-<!--                        [dndDraggable]="item"-->
-<!--                        (dndDrop)="onDropInFormTemplateSection($event, item?.subSections)"-->
-<!--                        [dndEffectAllowed]="dragDropEffects.MOVE"-->
-<!--                        (dndMoved)="moveItem(item, templateSections, 'move')"-->
-<!--                        class="d-flex flex-column primary-radius primary-border m-3 p-3"-->
-<!--                    >-->
-<!--                        <div dndPlaceholderRef class="dnd-placeholder"></div>-->
-<!--                        <h6 class="font-weight-bold">{{ item.content }}</h6>-->
-<!--                        <div-->
-<!--                            *ngFor="let subItem of item.subSections"-->
-<!--                            [dndDraggable]="subItem"-->
-<!--                            (dndMoved)="moveItem(subItem, item.subSections, 'move')"-->
-<!--                            [dndEffectAllowed]="item.effectAllowed"-->
-<!--                            class="d-flex flex-column primary-radius primary-border m-2 p-3"-->
-<!--                        >-->
-<!--                            <h6 class="fs-14 text-black-50">{{ subItem.content }}</h6>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
