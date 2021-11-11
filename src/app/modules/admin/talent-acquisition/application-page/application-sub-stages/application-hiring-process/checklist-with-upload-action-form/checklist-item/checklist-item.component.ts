@@ -99,6 +99,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			// update item answer
 			this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+			this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 			if (this.item.input_definition?.answer && this.item.input_definition?.answer[0]) {
 				// reload visa after answer change
 				this.getSelectedVisa(this.item.input_definition?.answer[0]);
@@ -190,6 +191,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}
 			} else {
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 			}
 			// special case for checkboxes that was built in the old way
 			if (this.itemValue && this.formGroup && !this.item?.document && !this.item.input_definition?.type) {
@@ -439,6 +441,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				answer: this.getInputDefinitionAnswers(),
 			},
 		};
+		// multiple or single choice and comment exists send comment
+		if (
+			this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+			this.item.input_definition.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
+		) {
+			const commentControl = this.formGroup?.get(this.inputPainterData?.label + '_comment');
+			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
+		}
 		this.checklistAction
 			.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
 			.subscribe(() => {

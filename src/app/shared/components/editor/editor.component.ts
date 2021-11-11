@@ -45,6 +45,7 @@ export class EditorComponent implements OnInit, OnChanges {
 				'alignment',
 				'imageUpload',
 				'pageBreak',
+				'sourceEditing',
 			],
 		},
 		table: {
