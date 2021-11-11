@@ -48,7 +48,7 @@ export class CandidateCardComponent implements OnInit {
 	];
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
-	isInternalDatabaseCandidate = false;
+	canShowInternalDatabaseFields = false;
 	public internalDatabaseSectionCollapsed = true;
 
 	constructor(
@@ -75,8 +75,8 @@ export class CandidateCardComponent implements OnInit {
 			translateDropDownField(this.profile?.current_country_of_residence);
 			translateDropDownField(this.profile?.current_city_of_residence);
 		}
-		// TODO: replace this with data from BE
-		this.isInternalDatabaseCandidate = this.router.url.includes('candidate-search');
+		// TODO: get this info from website settings
+		this.canShowInternalDatabaseFields = this.router.url.includes('candidate-search');
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {

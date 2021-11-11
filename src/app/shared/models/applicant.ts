@@ -9,6 +9,7 @@ import { JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
+import { InternalDatabaseFields } from './internal-database.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -82,6 +83,7 @@ export interface JobSeeker {
 	score?: number;
 	jobseekers_skills?: DropdownListItem[];
 	national_id: string;
+	internal_database_fields?: InternalDatabaseFields;
 }
 
 export interface DocumentDetailRequested {
