@@ -33,7 +33,7 @@ export class EditorComponent implements OnInit, OnChanges {
 			],
 		},
 		fontSize: {
-			options: [9, 11, 13, 14, 'default', 16, 17, 19, 21],
+			options: [5, 6, 7, 7.5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
 		},
 		toolbar: {
 			items: [
@@ -125,13 +125,15 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	// emit change input event with the new content
 	inputChanged({ editor }: ChangeEvent): void {
-		this.changed.emit(editor?.getData());
+		if (editor?.getData()) {
+			this.changed.emit(editor?.getData());
 
-		setTimeout(() => {
-			this.editorService.formatBulletDirection();
-		});
+			setTimeout(() => {
+				this.editorService.formatBulletDirection();
+			});
 
-		this.generatePageBreaks();
+			this.generatePageBreaks();
+		}
 	}
 
 	generatePageBreaks(): void {
