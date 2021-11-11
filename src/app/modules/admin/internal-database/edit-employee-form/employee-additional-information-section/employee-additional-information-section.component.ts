@@ -14,6 +14,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
+	@Input() selectedTalents: any[] = [];
 
 	currentStatus: DynamicInput = {
 		key: 'current_status',
@@ -36,7 +37,7 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 		},
 	});
 	demobDatePlanned = new Datepicker({
-		key: 'demob_date_planned',
+		key: 'demobilization_date_planned',
 		label: 'internal_database.demob_date_planned',
 		value: '',
 		config: {
@@ -44,7 +45,7 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 		},
 	});
 	demobDateConfirmed = new Datepicker({
-		key: 'demob_date_confirmed',
+		key: 'demobilization_date_confirmed',
 		label: 'internal_database.demob_date_confirmed',
 		value: '',
 		config: {

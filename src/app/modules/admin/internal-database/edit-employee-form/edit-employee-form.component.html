@@ -5,13 +5,19 @@
 	<hyr-employee-additional-information-section
 		[form]="form"
 		[isEditMode]="isEditMode"
+		[selectedTalents]="selectedTalents"
 	></hyr-employee-additional-information-section>
 	<hyr-employee-compensation-and-benefit-form
 		[form]="form"
 		[isEditMode]="isEditMode"
+		[compensationAndBenefitItems]="compensationAndBenefitItems"
 	></hyr-employee-compensation-and-benefit-form>
-	<hyr-employee-job-details-form [form]="form" [isEditMode]="isEditMode"></hyr-employee-job-details-form>
+	<hyr-employee-job-details-form
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[jobDetailsItems]="jobDetailsItems"
+	></hyr-employee-job-details-form>
 	<div class="d-flex justify-content-end p-4" *ngIf="isEditMode">
-		<hyr-button label="others.submit" classes="btn-primary"></hyr-button>
+		<hyr-button label="others.submit" type="button" classes="btn-primary" (clicked)="onSubmit()"></hyr-button>
 	</div>
 </div>

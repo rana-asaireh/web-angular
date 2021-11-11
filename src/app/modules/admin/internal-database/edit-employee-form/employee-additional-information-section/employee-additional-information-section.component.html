@@ -30,5 +30,9 @@
 			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="remark"></hyr-dynamic-input-painter>
 		</div>
 	</div>
-	<hyr-employee-talent-form [form]="form" [isEditMode]="isEditMode"></hyr-employee-talent-form>
+	<hyr-employee-talent-form
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[selectedTalents]="selectedTalents"
+	></hyr-employee-talent-form>
 </div>

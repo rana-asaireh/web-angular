@@ -17,14 +17,14 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
-	talentFormGroup: FormGroup = new FormGroup({});
-	selectedTalents: {
+	@Input() selectedTalents: {
 		keyTalent: { _id: string; name: string };
 		keyTalentRemark: string;
 		performanceResult: { _id: string; name: string };
 		performanceResultRemark: string;
 		year: string;
 	}[] = [];
+	talentFormGroup: FormGroup = new FormGroup({});
 	lastSelectedKeyTalentName = '';
 	lastSelectedPerformanceResultName = '';
 	selectedTalentForEdit:

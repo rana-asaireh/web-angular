@@ -19,8 +19,8 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 export class EmployeeJobDetailsFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
+	@Input() jobDetailsItems: any[] = [];
 	jobDetailsForm: FormGroup = new FormGroup({});
-	jobDetailsItems: any[] = [];
 	lastSelectedCategoryName = '';
 	lastSelectedProductName = '';
 	lastSelectedSpecialtyName = '';

@@ -403,6 +403,9 @@ export const apiPaths = {
 			update: `${environment.apiPath}/visa-management/{id}`,
 			getItem: `${environment.apiPath}/visa-management/{id}`,
 		},
+		internalDatabase: {
+			update: `${environment.apiPath}/job-seeker/internal-database`,
+		},
 	},
 	jobSeeker: {
 		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-from`,

@@ -15,8 +15,8 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
+	@Input() compensationAndBenefitItems: any[] = [];
 	compensationAndBenefitForm: FormGroup = new FormGroup({});
-	compensationAndBenefitItems: any[] = [];
 	compensationAndBenefitItemToEdit: any;
 	public cardsCollapsed = false;
 
