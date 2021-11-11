@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { InternalDatabaseFields } from '@shared/models/internal-database.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { TalentAcquisitionService } from '../../talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-edit-employee-form',
@@ -14,11 +16,21 @@ export class EditEmployeeFormComponent implements OnInit {
 	selectedTalents: any[] = [];
 	compensationAndBenefitItems: any[] = [];
 	jobDetailsItems: any[] = [];
+	jobsSeekerId = '';
+	internalDatabaseFields: InternalDatabaseFields | undefined;
 
-	constructor(private router: Router) {}
+	constructor(
+		private router: Router,
+		private route: ActivatedRoute,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
 	ngOnInit(): void {
 		this.isEditMode = this.router.url.includes('edit');
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.jobsSeekerId = params.get('id') as string;
+			this.loadJobSeekerProfile(this.jobsSeekerId);
+		});
 	}
 
 	onSubmit(): void {
@@ -110,6 +122,104 @@ export class EditEmployeeFormComponent implements OnInit {
 				specialty: item.specialty._id,
 				recommendation: item.recommendation ? item.recommendation === 'yes' : null,
 				recommendation_remark: item.remark,
+				vacation: item.vacation,
+			};
+		});
+	}
+
+	loadJobSeekerProfile(id: string): void {
+		this.talentAcquisitionService.getApplicantProfile(id).subscribe(profile => {
+			this.internalDatabaseFields = profile.internal_database_fields;
+			if (this.internalDatabaseFields) {
+				this.fillInternalDatabaseFields(this.internalDatabaseFields);
+			}
+		});
+	}
+
+	fillInternalDatabaseFields(internalDatabaseFields: InternalDatabaseFields): void {
+		if (!this.isEditMode) {
+			this.form.disable();
+		}
+		this.fillAdditionalInformation(internalDatabaseFields);
+		this.fillKeyTalents(internalDatabaseFields);
+		this.fillCompensationAndBenefits(internalDatabaseFields);
+		this.fillJobDetails(internalDatabaseFields);
+	}
+
+	fillAdditionalInformation(internalDatabaseFields: InternalDatabaseFields): void {
+		this.form.patchValue({
+			...internalDatabaseFields.additional_info,
+			ecl_joining_date: internalDatabaseFields.additional_info.ecl_joining_date
+				? generateDateObject(internalDatabaseFields.additional_info.ecl_joining_date, true)
+				: null,
+			demobilization_date_planned: internalDatabaseFields.additional_info.demobilization_date_planned
+				? generateDateObject(internalDatabaseFields.additional_info.demobilization_date_planned, true)
+				: null,
+			demobilization_date_confirmed: internalDatabaseFields.additional_info.demobilization_date_confirmed
+				? generateDateObject(internalDatabaseFields.additional_info.demobilization_date_confirmed, true)
+				: null,
+			planned_joining_date: internalDatabaseFields.additional_info.planned_joining_date
+				? generateDateObject(internalDatabaseFields.additional_info.planned_joining_date, true)
+				: null,
+		});
+	}
+
+	fillKeyTalents(internalDatabaseFields: InternalDatabaseFields): void {
+		this.selectedTalents = internalDatabaseFields.key_talents.map(keyTalent => {
+			// TODO: get names with translations
+			return {
+				keyTalent: { _id: keyTalent.key_talent, name: '' },
+				keyTalentRemark: keyTalent.key_talent_remark,
+				performanceResult: {
+					_id: keyTalent.performance_result,
+					name: '',
+				},
+				performanceResultRemark: keyTalent.performance_result_remark,
+				year: keyTalent.year,
+			};
+		});
+	}
+
+	fillCompensationAndBenefits(internalDatabaseFields: InternalDatabaseFields): void {
+		this.compensationAndBenefitItems = internalDatabaseFields.compensations_benefits.map(item => {
+			// TODO: add the missing fields
+			return {
+				benefit_time_frame_from: item.time?.from,
+				benefit_time_frame_to: item.time?.to,
+				accommodation_live_out_allowance: item.accommodation,
+				base_pay: item.base_pay,
+				basic_salary: item.basic_salary,
+				certification_allowance: '',
+				fixed_monthly_cash: item.fixed_monthly_cash,
+				fixed_ot: item.fixed_ot,
+				hardship_allowance: item.hardship_allowance,
+				incentive: item.incentive,
+				monthly_fixed_allowance: item.monthly_fixed_allowance,
+				others: item.others,
+				position_allowance: item.position_allowance,
+				signing_bonus: item.signing_bonus,
+				site_allowance: item.site_allowance,
+				total_earnings: item.total_earnings,
+				total_remuneration: '',
+			};
+		});
+	}
+
+	fillJobDetails(internalDatabaseFields: InternalDatabaseFields): void {
+		this.jobDetailsItems = internalDatabaseFields.job_details.map(item => {
+			// TODO: get names with translations and fix recommendation value
+			return {
+				category: { _id: item.category, name: '' },
+				job_details_time_frame_from: item.time?.from,
+				job_details_time_frame_to: item.time?.to,
+				product: { _id: item.product, name: '' },
+				project_assigned_date: item.pjt_assigning_date,
+				project_code: item.project_code,
+				project_location: item.project_location,
+				project_name: item.project_name,
+				recommendation: item.recommendation,
+				remark: item.recommendation_remark,
+				specialty: { _id: item.specialty, name: '' },
 				vacation: item.vacation,
 			};
 		});

@@ -44,6 +44,7 @@ export class CandidateCardComponent implements OnInit {
 		'profile_video',
 		'show_applicant_history',
 		'apply_applicant',
+		'view_internal_database_fields',
 	];
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];

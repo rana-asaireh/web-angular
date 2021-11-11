@@ -1831,7 +1831,8 @@
 		"dropdown_values": "قيم قائمة منسدلة",
 		"dropdown_list": "قائمة منسدلة",
 		"upload": "تحميل",
-		"visa_management": "قائمة تأشيرات منسدلة"
+		"visa_management": "قائمة تأشيرات منسدلة",
+		"view_internal_database_fields": "عرض حقول قاعدة البيانات الداخلية"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

@@ -1915,7 +1915,8 @@
         "dropdown_values": "Dropdown Values",
         "dropdown_list": "Dropdown List",
         "upload": "Upload",
-        "visa_management": "Visa Dropdown"
+        "visa_management": "Visa Dropdown",
+        "view_internal_database_fields": "View Internal Database Fields"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
