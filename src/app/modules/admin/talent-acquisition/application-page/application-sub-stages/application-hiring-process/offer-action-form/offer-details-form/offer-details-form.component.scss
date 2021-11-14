@@ -13,10 +13,21 @@
 		p,
 		ul,
 		li {
-			margin-bottom: 0;
+			margin: 0;
+			padding: 0;
+		}
+		span {
+			line-height: 20px !important;
 		}
 	}
 
+	.ck-editor {
+		max-width: 21cm;
+	}
+
+	.ck-content .table {
+		margin: 0 !important;
+	}
 	.benefits-area,
 	.ck-content .table table {
 		border-collapse: collapse;

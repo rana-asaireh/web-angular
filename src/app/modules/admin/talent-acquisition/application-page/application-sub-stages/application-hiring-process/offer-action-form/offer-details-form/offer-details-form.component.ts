@@ -540,20 +540,19 @@ export class OfferDetailsFormComponent implements OnInit {
                                 margin: auto;
                           }
                           li {
-                            line-height: 24px!important;
                             font-size: 15px;
                             font-weight:400;
-                            margin-bottom: 0;
+                            margin:0;
+                            padding: 0;
                           }
                           p,li {
                         text-align: left;
-                        line-height: 1;
+                        line-height: 20px!important;
                         }
-                        p,
+                        span {
+                        line-height: 20px!important;
+                        }
                             ul,
-                     li {
-                     margin-bottom: 0;
-                     }
                           p {
                             display: block!important;
                             margin-block-start: 4px;
@@ -568,6 +567,10 @@ export class OfferDetailsFormComponent implements OnInit {
                             border-color: initial;
                             border-image: initial;
                             font-size: 15px;
+                        }
+
+                        .ck-content .table {
+                            margin: 0!important;
                         }
                         </style>
                     </head>

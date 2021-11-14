@@ -21,11 +21,13 @@
 	.ck-content {
 		ul,
 		p {
-			margin-bottom: 0;
+			margin: 0;
 		}
-
-		li {
+		li,
+		span {
 			line-height: 20px !important;
+		}
+		li {
 			font-size: 15px;
 			font-weight: 400;
 			margin-bottom: 0;
