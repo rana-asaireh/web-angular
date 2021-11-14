@@ -1,0 +1,82 @@
+<table class="table fs-14">
+	<tr class="bg-body text-headings">
+		<th>
+			{{ 'internal_database.from' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.to' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.project_details' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.pjt_assigned_date' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.category' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.product' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.specialty' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.recommendation' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.remark' | translate }}
+		</th>
+		<th>
+			{{ 'internal_database.vacation_rotation' | translate }}
+		</th>
+		<th *ngIf="isEditMode">
+			{{ 'internal_database.action' | translate }}
+		</th>
+	</tr>
+	<tbody>
+		<tr *ngFor="let item of jobDetailsItems; index as i">
+			<td>
+				<span *ngIf="item.job_details_time_frame_from">
+					{{ item.job_details_time_frame_from | localizedDate: 'd MMM, y' }}
+				</span>
+			</td>
+			<td>
+				<span *ngIf="item.job_details_time_frame_to">
+					{{ item.job_details_time_frame_to | localizedDate: 'd MMM, y' }}
+				</span>
+			</td>
+			<td>
+				<div *ngIf="item.project_code">
+					<span class="mr-1 text-uppercase">{{ 'internal_database.code' | translate }}:</span>
+					{{ item.project_code }}
+				</div>
+				<div *ngIf="item.project_name">
+					<span class="mr-1">{{ 'internal_database.project_name' | translate }}:</span>
+					{{ item.project_name }}
+				</div>
+				<div *ngIf="item.project_location">
+					<span class="mr-1">{{ 'internal_database.project_location' | translate }}:</span>
+					{{ item.project_location }}
+				</div>
+			</td>
+			<td>
+				<span *ngIf="item.project_assigned_date">
+					{{ item.project_assigned_date | localizedDate: 'd MMM, y' }}
+				</span>
+			</td>
+			<td>{{ item.category.name }}</td>
+			<td>{{ item.product.name }}</td>
+			<td class="text-primary">{{ item.specialty.name }}</td>
+			<td>
+				<span *ngIf="item.recommendation">{{ 'internal_database.' + item.recommendation | translate }}</span>
+			</td>
+			<td>{{ item.remark }}</td>
+			<td>{{ item.vacation }}</td>
+			<td *ngIf="isEditMode">
+				<hyr-button type="button" classes="text-primary mr-1" icon="edit" (clicked)="edit.emit(i)"></hyr-button>
+				<hyr-button type="button" classes="text-danger" icon="delete" (clicked)="delete.emit(i)"></hyr-button>
+			</td>
+		</tr>
+	</tbody>
+</table>

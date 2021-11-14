@@ -1,0 +1,190 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DropdownItem, DropdownItems } from '@shared/models/dropdown-list-item.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { DictionaryService } from '../../dictionary/services/dictionary.service';
+import { DropdownValuesPopupService } from '../popups/popup.service';
+import { DropdownListService } from './dropdown-list.service';
+
+@Component({
+	selector: 'hyr-dropdown-list',
+	templateUrl: './dropdown-list.component.html',
+	styleUrls: ['./dropdown-list.component.scss'],
+})
+export class DropdownListComponent implements OnInit {
+	@Input() dropdownType = '';
+	@Input() title = '';
+
+	pagination: Pagination = getPaginationInitials();
+	list!: DropdownItems;
+	searchQuery: any = {
+		name: '',
+		status: 'active',
+	};
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
+	languages: any[] = [];
+
+	constructor(
+		private dropdownListService: DropdownListService,
+		private dropdownValuesPopupService: DropdownValuesPopupService,
+		public translateService: TranslateService,
+		private toastService: ToastService,
+		private dictionaryService: DictionaryService,
+		private currentUserService: CurrentUserService,
+	) {}
+
+	ngOnInit(): void {
+		this.initRoles();
+		this.loadItems();
+		this.dictionaryService.getAllLanguages().subscribe(result => {
+			this.languages = result;
+		});
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_DELETE);
+	}
+
+	loadItems(page = 1): void {
+		this.dropdownListService
+			.getList(this.dropdownType, {
+				page,
+				name: this.searchQuery.name,
+				status: this.searchQuery.status,
+			})
+			.subscribe(
+				data => {
+					this.list = data;
+					this.setPagination(data.page || 1, data.totalDocs, data.limit);
+				},
+				() => {},
+				() => {},
+			);
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	openCreatePopup(item?: DropdownItem): void {
+		let nameFields: any;
+		const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: item ? item?.translations?.[language.abbreviation]?.name : '',
+			};
+		});
+		nameFields = {
+			inputName: 'translations',
+			inputValue: '',
+			fields: translationFields,
+		};
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translateService.instant('settings.dropdown_values.' + (item ? 'update' : 'add')), [
+				nameFields,
+			])
+			.result.then(
+				(result: any) => {
+					// create or update
+					const payload: any = {};
+					Object.keys(result.translations).forEach(key => {
+						result.translations[key] = { name: result.translations[key] };
+					});
+					payload.translations = result.translations;
+					payload.name = item ? item.name : payload.translations.EN.name;
+					if (item) {
+						this.updateItem(item._id, payload);
+					} else {
+						this.createItem(payload);
+					}
+				},
+				() => {},
+			);
+	}
+
+	updateItem(id: string, payload: any): void {
+		this.dropdownListService.updateItem(id, this.dropdownType, payload).subscribe(
+			() => {
+				this.toastService.show(this.translateService.instant('settings.dropdown_values.updated_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.loadItems();
+			},
+			_ => {},
+			() => {},
+		);
+	}
+
+	createItem(payload: any): void {
+		this.dropdownListService.createItem(this.dropdownType, payload).subscribe(
+			() => {
+				this.toastService.show(this.translateService.instant('settings.dropdown_values.created_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.loadItems();
+			},
+			() => {},
+		);
+	}
+
+	onDelete(item: DropdownItem): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation(
+				item.deleted
+					? this.translateService.instant('settings.dropdown_values.restore')
+					: this.translateService.instant('settings.dropdown_values.delete'),
+				item.deleted
+					? this.translateService.instant('settings.dropdown_values.are_you_sure_you_want_to_restore')
+					: this.translateService.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+			)
+			.result.then(
+				() => {
+					this.deleteItem(item);
+				},
+				() => {},
+			);
+	}
+
+	deleteItem(item: DropdownItem): void {
+		this.dropdownListService.deleteItem(item._id, this.dropdownType, item.deleted).subscribe(
+			() => {
+				this.toastService.show(
+					item.deleted
+						? this.translateService.instant('settings.dropdown_values.restored_successfully')
+						: this.translateService.instant('settings.dropdown_values.deleted_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				this.loadItems();
+			},
+			() => {},
+		);
+	}
+
+	submitSearch({ query, filter }: any): void {
+		this.searchQuery.name = query;
+		this.searchQuery.status = filter;
+		this.pagination.page = 1;
+		this.loadItems();
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadItems(event);
+	}
+}

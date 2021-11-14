@@ -1,0 +1,45 @@
+<div class="w-100 h-100">
+	<div class="page-head mb-2">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ title | translate }}
+		</h2>
+		<div
+			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
+		>
+			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"> </hyr-search-bar>
+			<hyr-button
+				*ngIf="canCreate"
+				type="button"
+				classes="btn-primary"
+				label="settings.dropdown_values.create_new"
+				(clicked)="openCreatePopup()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!list || !list.docs || !list.docs.length"></hyr-no-results-found>
+	<div *ngIf="list && list.docs && list.docs.length">
+		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
+			<div class="p-1" *ngFor="let item of list.docs; index as i">
+				<hyr-list-card
+					[label]="item.translations[translateService.currentLang.toUpperCase()]?.name"
+					[id]="item._id"
+					[canDelete]="canDelete"
+					[canEdit]="canUpdate && !item.deleted"
+					[deleted]="item.deleted"
+					(delete)="onDelete(item)"
+					(edit)="openCreatePopup(item)"
+				></hyr-list-card>
+			</div>
+		</div>
+		<hyr-pagination
+			*ngIf="list.docs && list.totalDocs"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>

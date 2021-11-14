@@ -30,6 +30,13 @@ import { VisaManagementComponent } from './visa-management/visa-management.compo
 import { HiringTypesComponent } from './hiring-types/hiring-types.component';
 import { LocationsComponent } from './locations/locations.component';
 import { LocationFormComponent } from './locations/location-form/location-form.component';
+import { CurrentStatusesComponent } from './current-statuses/current-statuses.component';
+import { PerformanceResultsComponent } from './performance-results/performance-results.component';
+import { KeyTalentsComponent } from './key-talents/key-talents.component';
+import { CategoriesComponent } from './categories/categories.component';
+import { ProductsComponent } from './products/products.component';
+import { SpecialtiesComponent } from './specialties/specialties.component';
+import { DropdownListComponent } from './dropdown-list/dropdown-list.component';
 
 @NgModule({
 	declarations: [
@@ -58,6 +65,13 @@ import { LocationFormComponent } from './locations/location-form/location-form.c
 		VisaManagementComponent,
 		LocationsComponent,
 		LocationFormComponent,
+		CurrentStatusesComponent,
+		PerformanceResultsComponent,
+		KeyTalentsComponent,
+		CategoriesComponent,
+		ProductsComponent,
+		SpecialtiesComponent,
+		DropdownListComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule, DropdownValuesRoutingModule],
 })

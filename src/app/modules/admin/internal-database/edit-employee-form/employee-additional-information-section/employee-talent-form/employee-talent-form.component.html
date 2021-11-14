@@ -1,0 +1,111 @@
+<div class="border-bottom pb-3" *ngIf="isEditMode">
+	<div class="row mb-2">
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="talentFormGroup"
+				[inputData]="keyTalent"
+				(dropDownChanged)="keyTalentChanged($event)"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="talentFormGroup"
+				[inputData]="keyTalentRemark"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="talentFormGroup"
+				[inputData]="performanceResult"
+				(dropDownChanged)="performanceResultChanged($event)"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="talentFormGroup"
+				[inputData]="performanceResultRemark"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input [form]="talentFormGroup" [input]="year"></hyr-form-input>
+		</div>
+		<div class="col-md-3 d-flex flex-column justify-content-end p-0">
+			<hyr-button
+				*ngIf="!selectedTalentForEdit"
+				type="button"
+				classes="btn-outline-primary"
+				label="internal_database.add_more"
+				(clicked)="addMore()"
+			></hyr-button>
+			<hyr-button
+				*ngIf="selectedTalentForEdit"
+				type="button"
+				classes="btn-outline-primary"
+				label="others.edit"
+				(clicked)="updateSelectedTalent()"
+			></hyr-button>
+		</div>
+	</div>
+</div>
+<div *ngIf="selectedTalents.length">
+	<div class="d-flex justify-content-between align-items-center border-bottom p-3">
+		<div class="font-weight-bold fs-15">{{ 'internal_database.key_talents' | translate }}</div>
+		<hyr-button
+			[icon]="tableCollapsed ? 'add' : 'remove'"
+			classes="fs-18 btn-sm btn-outline-primary"
+			(click)="collapse.toggle()"
+			[attr.aria-expanded]="!tableCollapsed"
+			aria-controls="collapseExample"
+		></hyr-button>
+	</div>
+	<div #collapse="ngbCollapse" [(ngbCollapse)]="tableCollapsed" class="w-100">
+		<table class="table text-headings">
+			<tr class="bg-body">
+				<th>
+					{{ 'internal_database.key_talent' | translate }}
+				</th>
+				<th>
+					{{ 'internal_database.remark' | translate }}
+				</th>
+				<th>
+					{{ 'internal_database.performance_result' | translate }}
+				</th>
+				<th>
+					{{ 'internal_database.remark' | translate }}
+				</th>
+				<th>
+					{{ 'internal_database.year' | translate }}
+				</th>
+				<th class="text-right" *ngIf="isEditMode">
+					{{ 'internal_database.action' | translate }}
+				</th>
+			</tr>
+			<tbody>
+				<tr *ngFor="let selectedTalent of selectedTalents; index as i">
+					<td>{{ selectedTalent.keyTalent.name }}</td>
+					<td>{{ selectedTalent.keyTalentRemark }}</td>
+					<td>{{ selectedTalent.performanceResult.name }}</td>
+					<td>{{ selectedTalent.performanceResultRemark }}</td>
+					<td>{{ selectedTalent.year }}</td>
+					<td class="d-flex justify-content-end px-0" *ngIf="isEditMode">
+						<hyr-button
+							type="button"
+							classes="text-primary mr-1"
+							icon="edit"
+							(clicked)="onEditTalent(i)"
+						></hyr-button>
+						<hyr-button
+							type="button"
+							classes="text-danger"
+							icon="delete"
+							(clicked)="removeTalent(i)"
+						></hyr-button>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+<div class="text-warning fs-14" *ngIf="!isEditMode && !selectedTalents.length">
+	{{ 'internal_database.no_key_talents_added' | translate }}
+</div>
