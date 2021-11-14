@@ -554,10 +554,9 @@ export class OfferDetailsFormComponent implements OnInit {
                             margin-block-end: 4px;
                             margin-inline-start: 0px;
                             margin-inline-end: 0px;
-                            line-height: 24px!important;
-                            margin: 0px;
-                            margin-bottom: 4px!important;
-                            padding: 0px;
+                            line-height: 15px!important;
+                            margin: 0!important;
+                            padding: 0;
                             border-width: 0px;
                             border-style: initial;
                             border-color: initial;
