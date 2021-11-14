@@ -1814,7 +1814,10 @@
 		"dropdown_values": "قيم قائمة منسدلة",
 		"dropdown_list": "قائمة منسدلة",
 		"upload": "تحميل",
-		"visa_management": "قائمة تأشيرات منسدلة"
+		"visa_management": "قائمة تأشيرات منسدلة",
+		"active_complete": "نشط - مكتمل",
+        "active_incomplete": "نشط - غير مكتمل",
+        "internal_database": "قاعدة البيانات الداخلية"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

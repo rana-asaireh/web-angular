@@ -1900,7 +1900,10 @@
         "dropdown_values": "Dropdown Values",
         "dropdown_list": "Dropdown List",
         "upload": "Upload",
-        "visa_management": "Visa Dropdown"
+        "visa_management": "Visa Dropdown",
+        "active_complete": "Active - Complete",
+        "active_incomplete": "Active - Incomplete",
+        "internal_database": "Internal Database"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

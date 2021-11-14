@@ -14,6 +14,7 @@ import { UniversitiesService } from '../../dropdown-values/universities/universi
 import { ListService } from '../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { UniversitiesList } from '@shared/models/universities.model';
+import { Router } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,6 +28,7 @@ export class TalentAcquisitionFiltersServiceService {
 		private listService: ListService,
 		private universitiesService: UniversitiesService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
 	) {}
 
 	getDefaultFilters(): Observable<any> {
@@ -334,6 +336,7 @@ export class TalentAcquisitionFiltersServiceService {
 							}),
 						],
 					},
+					...this.getInternalDatabaseFilters(),
 				];
 				this.defulatFiltersSubject.next(filterSections);
 			},
@@ -608,6 +611,28 @@ export class TalentAcquisitionFiltersServiceService {
 							hideTopLabel: true,
 						},
 					}),
+				],
+			},
+			...this.getInternalDatabaseFilters(),
+		];
+	}
+
+	getInternalDatabaseFilters(): any[] {
+		// TODO: use website settings
+		if (!this.router.url.includes('candidate-search')) {
+			return [];
+		}
+		return [
+			{
+				type: 'accordion',
+				key: 'status',
+				title: this.translate.instant('talent_acquisition.status'),
+				hideSearchBar: true,
+				children: [
+					{ id: 'activeComplete', name: this.translate.instant('talent_acquisition.active_complete') },
+					{ id: 'activeIncomplete', name: this.translate.instant('talent_acquisition.active_incomplete') },
+					{ id: 'inactive', name: this.translate.instant('talent_acquisition.inactive') },
+					{ id: 'internalDatabase', name: this.translate.instant('talent_acquisition.internal_database') },
 				],
 			},
 		];
