@@ -207,7 +207,15 @@ export class EditEmployeeFormComponent implements OnInit {
 
 	fillJobDetails(internalDatabaseFields: InternalDatabaseFields): void {
 		this.jobDetailsItems = internalDatabaseFields.job_details.map(item => {
-			// TODO: get names with translations and fix recommendation value
+			let recommendationValue = null;
+			if (item.recommendation) {
+				recommendationValue = 'yes';
+			} else if (item.recommendation === false) {
+				// if it's false then the recommendation is no
+				// if it's not false then the recommendation was not filled
+				recommendationValue = 'no';
+			}
+			// TODO: get names with translations
 			return {
 				category: { _id: item.category, name: '' },
 				job_details_time_frame_from: item.time?.from,
@@ -217,7 +225,7 @@ export class EditEmployeeFormComponent implements OnInit {
 				project_code: item.project_code,
 				project_location: item.project_location,
 				project_name: item.project_name,
-				recommendation: item.recommendation,
+				recommendation: recommendationValue,
 				remark: item.recommendation_remark,
 				specialty: { _id: item.specialty, name: '' },
 				vacation: item.vacation,

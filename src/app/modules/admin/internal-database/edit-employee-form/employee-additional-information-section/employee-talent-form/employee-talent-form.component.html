@@ -48,7 +48,8 @@
 	</div>
 </div>
 <div *ngIf="selectedTalents.length">
-	<div class="d-flex justify-content-end border-bottom p-3">
+	<div class="d-flex justify-content-between align-items-center border-bottom p-3">
+		<div class="font-weight-bold fs-15">{{ 'internal_database.key_talents' | translate }}</div>
 		<hyr-button
 			[icon]="tableCollapsed ? 'add' : 'remove'"
 			classes="fs-18 btn-sm btn-outline-primary"

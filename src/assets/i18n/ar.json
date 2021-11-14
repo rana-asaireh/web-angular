@@ -2399,6 +2399,7 @@
 		"project_details": "تفاصيل المشروع",
         "code": "الرمز",
 		"no_items_added": "لا توجد عناصر مضافة",
-		"no_key_talents_added": "لم يتم إضافة مواهب رئيسية"
+		"no_key_talents_added": "لم يتم إضافة مواهب رئيسية",
+        "key_talents": "المواهب الرئيسية"
 	}
 }

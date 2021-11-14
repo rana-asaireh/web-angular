@@ -86,6 +86,12 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit {
 	}
 
 	addControlsToForm(): void {
+		if (!this.isEditMode) {
+			(this.eclJoiningDate.config || {}).isDisabled = true;
+			(this.demobDatePlanned.config || {}).isDisabled = true;
+			(this.demobDateConfirmed.config || {}).isDisabled = true;
+			(this.plannedJoiningDate.config || {}).isDisabled = true;
+		}
 		this.form.addControl(
 			this.eclJoiningDate.key,
 			this.inputGeneratorService.generateFormControl(this.eclJoiningDate),
