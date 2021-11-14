@@ -544,6 +544,7 @@ export class OfferDetailsFormComponent implements OnInit {
                             line-height: 24px!important;
                             font-size: 15px;
                             font-weight:400;
+                            margin-bottom: 0;
                           }
                           p,li {
                         text-align: left;
