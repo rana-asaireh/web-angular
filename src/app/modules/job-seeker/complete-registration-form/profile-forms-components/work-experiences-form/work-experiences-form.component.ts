@@ -27,13 +27,13 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() fields: any;
 	@Input() sectionFormData: any;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isProfile = false;
 	fieldsList = [];
 	workExperiencesList: any = [];
 	company = this.schemaGeneratorService.generateSchema('company');
 	job = this.schemaGeneratorService.generateSchema('job');
 	sector = this.schemaGeneratorService.generateSchema('sector');
 	country = this.schemaGeneratorService.generateSchema('country');
-	// city = this.schemaGeneratorService.generateSchema('city');
 	rolesAndResponsibilities = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');

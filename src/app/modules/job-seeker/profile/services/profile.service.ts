@@ -59,7 +59,7 @@ export class ProfileService {
 	}
 
 	// submit work experiences modal data
-	submitWorkExpereiences(data: { work_experiences: any[] }): Observable<any> {
+	submitWorkExperiences(data: { work_experiences: any[] }): Observable<any> {
 		data.work_experiences = data.work_experiences.map((experience: any) => {
 			experience.start_date = yearMonthDay(experience.start_date);
 			experience.end_date = yearMonthDay(experience.end_date);

@@ -23,6 +23,10 @@ export class WorkExperienceComponent extends ProfileBaseComponent {
 				{ name: 'currently_working' },
 				{ name: 'roles_and_responsibilities' },
 				{ name: 'default' },
+				// TODO: add only if internal database is enabled
+				{ name: 'project_sub_field' },
+				{ name: 'project_product' },
+				{ name: 'remark' },
 			],
 		},
 	};

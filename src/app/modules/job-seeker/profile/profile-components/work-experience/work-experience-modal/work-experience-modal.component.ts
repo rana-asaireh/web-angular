@@ -37,7 +37,7 @@ export class WorkExperienceModalComponent implements OnInit {
 					item.currently_working = !!item.currently_working;
 					item.default = !!item.default;
 				});
-				this.profileService.submitWorkExpereiences(this.formGroup.value).subscribe(() => {
+				this.profileService.submitWorkExperiences(this.formGroup.value).subscribe(() => {
 					this.toastService.show('job_seeker.education_update_success', {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
