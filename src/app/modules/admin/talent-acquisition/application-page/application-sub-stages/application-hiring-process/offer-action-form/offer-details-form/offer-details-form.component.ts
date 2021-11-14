@@ -518,10 +518,9 @@ export class OfferDetailsFormComponent implements OnInit {
                         }
                         td, th {
                             min-width: 3em!important;
-                               padding: 4px 10px!important;
+                               padding: 0 10px!important;
                                 border: 1px solid #bfbfbf;
                                 font-size: 15px;
-                                height: 30px;
                                 font-weight: normal!important;
                                 background: none!important;
                                 text-align: left;
@@ -548,14 +547,20 @@ export class OfferDetailsFormComponent implements OnInit {
                           }
                           p,li {
                         text-align: left;
+                        line-height: 1;
                         }
+                        p,
+                            ul,
+                     li {
+                     margin-bottom: 0;
+                     }
                           p {
                             display: block!important;
                             margin-block-start: 4px;
                             margin-block-end: 4px;
                             margin-inline-start: 0px;
                             margin-inline-end: 0px;
-                            line-height: 15px!important;
+                            line-height: 20px !important;
                             margin: 0!important;
                             padding: 0;
                             border-width: 0px;
