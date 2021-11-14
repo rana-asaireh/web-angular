@@ -17,6 +17,14 @@ export class PersonalInformationComponent extends ProfileBaseComponent {
 		visa_status: { existed: false, type: 'dropdown' },
 		driving_license: { existed: false, type: 'boolean' },
 		languages: { existed: false, type: 'dropdown' },
+		// TODO: add based on website settings
+		second_email: { existed: false, type: 'text' },
+		middle_name: { existed: false, type: 'text' },
+		home_address: { existed: false, type: 'text' },
+		second_nationality: { existed: false, type: 'dropdown' },
+		home_number: { existed: false, type: 'text' },
+		national_security_id: { existed: false, type: 'text' },
+		joining_date: { existed: false, type: 'date' },
 	};
 	openModal(): void {
 		super.openModal(PersonalInformationModalComponent, 'personal_information');

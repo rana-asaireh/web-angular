@@ -1140,7 +1140,13 @@
 		"suggested_jobs": "الوظائف المقترحة",
 		"job_title": "المسمى الوظيفي",
 		"driving_license.false": "لا",
-		"driving_license.true": "نعم"
+		"driving_license.true": "نعم",
+		"second_email": "البريد الإلكتروني الثاني",
+        "middle_name": "الاسم الأوسط",
+        "home_address": "عنوان المنزل",
+        "second_nationality": "الجنسية الثانية",
+        "home_number": "رقم المنزل",
+        "national_security_id": "رقم تعريف الأمن القومي"
 	},
 	"others": {
 		"to_the_system": "الى النظام",

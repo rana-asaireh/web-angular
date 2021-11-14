@@ -148,7 +148,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 
 	fillFormValues(): void {
 		if (this.sectionFormData) {
-			const data: any[] = [];
+			const data: any = {};
 			this.sectionFormData.forEach((item: any) => {
 				if (this.personalInformationForm.controls[item.name]) {
 					if (item.value instanceof Object) {
@@ -159,9 +159,9 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 							});
 						}
 					} else {
-						data[item.name] = item.value;
-						if (item.name === 'date_of_birth') {
-							data[item.name] = generateDateObject(item.value);
+						data[item.name] = item.value === '' ? null : item.value;
+						if (item.name === 'date_of_birth' || item.name === 'joining_date') {
+							data[item.name] = item.value ? generateDateObject(item.value) : null;
 						}
 						if (item.name === 'driving_license') {
 							data[item.name] = item.value || false;

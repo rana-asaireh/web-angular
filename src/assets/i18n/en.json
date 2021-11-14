@@ -1208,7 +1208,13 @@
         "job": "Job",
         "job_title": "Job Title",
         "driving_license.false": "No",
-        "driving_license.true": "Yes"
+        "driving_license.true": "Yes",
+        "second_email": "Second Email",
+        "middle_name": "Middle Name",
+        "home_address": "Home Address",
+        "second_nationality": "Second Nationality",
+        "home_number": "Home Number",
+        "national_security_id": "National Security ID"
     },
     "others": {
         "to_the_system": "To The System",

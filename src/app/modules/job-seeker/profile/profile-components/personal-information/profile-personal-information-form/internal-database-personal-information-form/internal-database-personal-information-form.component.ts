@@ -1,0 +1,89 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+
+@Component({
+	selector: 'hyr-internal-database-personal-information-form',
+	templateUrl: './internal-database-personal-information-form.component.html',
+	styleUrls: ['./internal-database-personal-information-form.component.scss'],
+})
+export class InternalDatabasePersonalInformationFormComponent implements OnInit {
+	@Input() formGroup: FormGroup = new FormGroup({});
+
+	secondEmail = new TextBox({
+		key: 'second_email',
+		type: 'email',
+		label: 'job_seeker.second_email',
+	});
+	middleName = new TextBox({
+		key: 'middle_name',
+		label: 'job_seeker.middle_name',
+	});
+	homeAddress = new TextBox({
+		key: 'home_address',
+		label: 'job_seeker.home_address',
+	});
+	secondNationality: DynamicInput = {
+		key: 'second_nationality',
+		label: 'job_seeker.second_nationality',
+		placeholder: 'others.shared.select.placeholder',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		validations: {
+			exists: false,
+		},
+		options: [],
+		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+	};
+	homeNumber = new PhoneInput({
+		key: 'home_number',
+		label: 'job_seeker.home_number',
+	});
+	nationalSecurityId = new TextBox({
+		key: 'national_security_id',
+		type: 'number',
+		label: 'job_seeker.national_security_id',
+	});
+	joiningDate = new Datepicker({
+		key: 'joining_date',
+		label: 'job_seeker.joining_date',
+	});
+
+	constructor(private inputGeneratorService: InputsGeneratorService) {}
+
+	ngOnInit(): void {
+		this.addControlsToForm();
+	}
+
+	addControlsToForm(): void {
+		this.formGroup.addControl(
+			this.secondEmail.key,
+			this.inputGeneratorService.generateFormControl(this.secondEmail),
+		);
+		this.formGroup.addControl(this.middleName.key, this.inputGeneratorService.generateFormControl(this.middleName));
+		this.formGroup.addControl(
+			this.homeAddress.key,
+			this.inputGeneratorService.generateFormControl(this.homeAddress),
+		);
+		this.formGroup.addControl(this.homeNumber.key, this.inputGeneratorService.generateFormControl(this.homeNumber));
+		this.formGroup.addControl(
+			this.nationalSecurityId.key,
+			this.inputGeneratorService.generateFormControl(this.nationalSecurityId),
+		);
+		this.formGroup.addControl(
+			this.joiningDate.key,
+			this.inputGeneratorService.generateFormControl(this.joiningDate),
+		);
+	}
+
+	nationalSecurityIdUpdated(event: any): void {
+		const value = event.control.value;
+		if (value.includes('.')) {
+			event.control.setValue(value.replace('.', ''));
+		}
+	}
+}

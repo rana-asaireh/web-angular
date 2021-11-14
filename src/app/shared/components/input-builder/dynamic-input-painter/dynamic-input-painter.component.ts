@@ -158,6 +158,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					this.countrySchema = new Dropdown({
 						key: 'countryForCityOrUniversity',
 						label: 'talent_acquisition.country',
+						placeholder: this.inputData.placeholder || '',
 						value: this.selectedCountry,
 						config: {
 							isReadOnly: this.disabled,
@@ -171,6 +172,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
+					placeholder: this.inputData.placeholder || '',
 					value: answer,
 					config: {
 						isReadOnly: this.disabled,

@@ -1,4 +1,4 @@
-<form [formGroup]="formGroup" class="row">
+<form [formGroup]="formGroup">
 	<div class="row">
 		<hyr-form-input
 			class="col-lg-4 mb-2"
@@ -35,7 +35,10 @@
 			[input]="drivingLicense"
 		></hyr-form-input>
 	</div>
-	<div class="row">
+	<hyr-internal-database-personal-information-form
+		[formGroup]="personalInformationForm"
+	></hyr-internal-database-personal-information-form>
+	<div class="row px-3">
 		<hyr-languages-form
 			*ngIf="languagesData"
 			[formGroup]="personalInformationForm"
