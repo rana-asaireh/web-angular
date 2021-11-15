@@ -82,10 +82,12 @@
 			>
 			</hyr-form-input>
 		</div>
-		<hyr-internal-database-work-experience-form
-			*ngIf="isProfile"
-			[formGroup]="$any(workExperiencesForm)"
-		></hyr-internal-database-work-experience-form>
+		<div class="col-12 mt-2">
+			<hyr-internal-database-work-experience-form
+				*ngIf="isProfile"
+				[formGroup]="$any(workExperiencesForm)"
+			></hyr-internal-database-work-experience-form>
+		</div>
 	</div>
 
 	<div class="col-12 px-0 mt-3">

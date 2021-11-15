@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -21,6 +21,7 @@ export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 		},
 		options: [],
 		dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 	};
 	projectProduct: DynamicInput = {
 		key: 'project_product',
@@ -32,6 +33,7 @@ export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 		},
 		options: [],
 		dropdown_values_key: DROPDOWN_VALUES.PRODUCT,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 	};
 	remark: DynamicInput = {
 		key: 'remark',

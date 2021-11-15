@@ -19,7 +19,6 @@ export class ListService {
 	) {}
 
 	getList(apiPathsObject: ApiPaths, options: FilterOptions, type: string, hasTranslations = true): Observable<List> {
-		console.log(apiPathsObject);
 		const path = options.selectedCountry
 			? apiPathsObject.list.replace('{type}', type).replace('{country_id}', options.selectedCountry)
 			: apiPathsObject.list.replace('{type}', type);

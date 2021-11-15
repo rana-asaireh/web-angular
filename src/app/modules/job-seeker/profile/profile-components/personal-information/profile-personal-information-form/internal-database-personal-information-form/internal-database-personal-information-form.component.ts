@@ -4,7 +4,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -38,6 +38,7 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 		},
 		options: [],
 		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 	};
 	homeNumber = new PhoneInput({
 		key: 'home_number',
