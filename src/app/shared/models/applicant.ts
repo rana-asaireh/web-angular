@@ -84,6 +84,7 @@ export interface JobSeeker {
 	jobseekers_skills?: DropdownListItem[];
 	national_id: string;
 	internal_database_fields?: InternalDatabaseFields;
+	from_internal_database?: boolean;
 }
 
 export interface DocumentDetailRequested {
