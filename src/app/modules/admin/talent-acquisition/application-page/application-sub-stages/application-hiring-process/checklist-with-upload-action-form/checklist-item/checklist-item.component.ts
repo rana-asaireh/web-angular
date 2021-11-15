@@ -31,7 +31,6 @@ import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilesService } from '@shared/services/files.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
@@ -40,6 +39,7 @@ import { VisaManagementItemGetModel } from '@shared/models/visa-management.model
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -71,6 +71,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	visa: VisaManagementItemGetModel | undefined;
 	isCandidate = false;
 	inputPainterData: DynamicInput | undefined;
+	isAdmin = false;
+	checklistItemInputDefinition: any = undefined;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -97,6 +99,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			// update item answer
 			this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+			this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 			if (this.item.input_definition?.answer && this.item.input_definition?.answer[0]) {
 				// reload visa after answer change
 				this.getSelectedVisa(this.item.input_definition?.answer[0]);
@@ -112,7 +115,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	prepareVisaConditions(): void {
 		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
 		if (!this.isVisaDropdown) {
-			this.inputPainterData = this.item.input_definition;
+			this.checklistItemInputDefinition = this.item.input_definition;
 		}
 		this.needsVisa =
 			this.isVisaDropdown &&
@@ -188,6 +191,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}
 			} else {
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 			}
 			// special case for checkboxes that was built in the old way
 			if (this.itemValue && this.formGroup && !this.item?.document && !this.item.input_definition?.type) {
@@ -343,7 +347,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
 			this.filesService.getFile(fileName).subscribe(res => {
-				downloadFile(fileName, res);
+				downloadFileUsingBlob(fileName, res);
 			});
 		}
 	}
@@ -437,6 +441,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				answer: this.getInputDefinitionAnswers(),
 			},
 		};
+		// multiple or single choice and comment exists send comment
+		if (
+			this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+			this.item.input_definition.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
+		) {
+			const commentControl = this.formGroup?.get(this.inputPainterData?.label + '_comment');
+			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
+		}
 		this.checklistAction
 			.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
 			.subscribe(() => {

@@ -25,6 +25,7 @@ export interface User {
 	last_sign_in_ip: string;
 	preferred_lang: string;
 	nationality?: string;
+	registration_form?: string;
 	__v: number;
 }
 export interface UsersList {

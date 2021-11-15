@@ -8,8 +8,8 @@ import { OfferLetter, OfferLetterVariables } from '@shared/models/offer-letter';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { FilesService } from '@shared/services/files.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { EditorService } from '@shared/components/editor/editor.service';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -130,7 +130,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		if (this.type?.value) {
 			if (this.formGroup?.value?.document) {
 				this.fileService.getFile(this.formGroup?.value?.document).subscribe(file => {
-					downloadFile(this.formGroup?.value?.document || '', file);
+					downloadFileUsingBlob(this.formGroup?.value?.document || '', file);
 				});
 			}
 			return;

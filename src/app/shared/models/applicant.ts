@@ -10,6 +10,7 @@ import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
+import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -85,6 +86,7 @@ export interface JobSeeker {
 	national_id: string;
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
+	registration_form: RegistrationFormItemModel;
 }
 
 export interface DocumentDetailRequested {

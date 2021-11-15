@@ -38,7 +38,9 @@
 					}}{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}
 					{{ profile?.current_country_of_residence?.job_seeker }}
 				</span>
-
+				<span class="fs-14">
+					{{ profile?.registration_form?.name }}
+				</span>
 				<span class="fs-14"
 					>{{ 'talent_acquisition.last_seen' | translate }}:
 					{{ profile.last_activity_date | localizedDate: 'd MMMM, y' }}</span
