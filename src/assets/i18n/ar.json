@@ -141,7 +141,12 @@
             "hour/s": "ساعة",
             "day/s": "يوم",
             "month/s": "شهر",
-            "enabled": "فعال"
+            "enabled": "فعال",
+			"start_from_value": "وقت البدء",
+			"will_start": "سوف يبدأ",
+			"will_repeat": "سوف تتكر",
+			"every": "كل",
+			"will_run_only": "سوف تعمل فقط"
         },
 		"questions_builder": {
 			"questions_builder": "صانع الأسئلة"

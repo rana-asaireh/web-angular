@@ -143,7 +143,12 @@
             "hour/s": "Hour/s",
             "day/s": "Day/s",
             "month/s": "Month/s",
-            "enabled": "Enabled"
+            "enabled": "Enabled",
+			"start_from_value": "Start From Value",
+            "will_start": "Will Start",
+            "will_repeat": "ًWill Repeat",
+            "every": "Every",
+            "will_run_only": "Will Run Only"
         },
         "questions_builder": {
             "questions_builder": "Questions Builder"
