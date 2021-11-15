@@ -82,11 +82,26 @@
 			</tr>
 			<tbody>
 				<tr *ngFor="let selectedTalent of selectedTalents; index as i">
-					<td>{{ selectedTalent.keyTalent.name }}</td>
-					<td>{{ selectedTalent.keyTalentRemark }}</td>
-					<td>{{ selectedTalent.performanceResult.name }}</td>
-					<td>{{ selectedTalent.performanceResultRemark }}</td>
-					<td>{{ selectedTalent.year }}</td>
+					<td>
+						{{ selectedTalent.keyTalent.name }}
+						<span *ngIf="!selectedTalent.keyTalent.name">-</span>
+					</td>
+					<td>
+						{{ selectedTalent.keyTalentRemark }}
+						<span *ngIf="!selectedTalent.keyTalentRemark">-</span>
+					</td>
+					<td>
+						{{ selectedTalent.performanceResult.name }}
+						<span *ngIf="!selectedTalent.performanceResult.name">-</span>
+					</td>
+					<td>
+						{{ selectedTalent.performanceResultRemark }}
+						<span *ngIf="!selectedTalent.performanceResultRemark">-</span>
+					</td>
+					<td>
+						{{ selectedTalent.year }}
+						<span *ngIf="!selectedTalent.year">-</span>
+					</td>
 					<td class="d-flex justify-content-end px-0" *ngIf="isEditMode">
 						<hyr-button
 							type="button"

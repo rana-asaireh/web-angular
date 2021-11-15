@@ -49,7 +49,7 @@ export class PermissionsService {
 			// TODO: change this to is in candidate search && is internal database candidate && allowed in website settings
 			return (
 				this.router.url.includes('candidate-search') &&
-				additionalData?.applicationData?.jobseeker?.internal_database_fields
+				additionalData?.applicationData?.jobseeker?.from_internal_database
 			);
 		}
 		return true;
