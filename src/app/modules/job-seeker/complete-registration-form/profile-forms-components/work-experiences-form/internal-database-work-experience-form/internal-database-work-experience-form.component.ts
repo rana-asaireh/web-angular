@@ -11,17 +11,25 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 
-	projectSubField: DynamicInput = {
-		key: 'project_sub_field',
-		label: 'job_seeker.project_sub_field',
+	projectField: DynamicInput = {
+		key: 'project_field',
+		label: 'job_seeker.project_field',
 		placeholder: 'others.shared.select.placeholder',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
 			exists: false,
 		},
 		options: [],
-		dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+	};
+	projectSubField: DynamicInput = {
+		key: 'project_sub_field',
+		label: 'job_seeker.project_sub_field',
+		placeholder: 'others.shared.select.placeholder',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: {
+			exists: false,
+		},
+		options: [],
 	};
 	projectProduct: DynamicInput = {
 		key: 'project_product',

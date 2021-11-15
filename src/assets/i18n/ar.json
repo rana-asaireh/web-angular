@@ -1161,6 +1161,7 @@
         "second_nationality": "الجنسية الثانية",
         "home_number": "رقم المنزل",
         "national_security_id": "رقم تعريف الأمن القومي",
+		"project_field": "مجال المشروع",
 		"project_sub_field": "المشروع الفرعي",
         "project_product": "منتج المشروع",
         "remark": "ملاحظة"

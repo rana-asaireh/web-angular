@@ -1229,6 +1229,7 @@
         "second_nationality": "Second Nationality",
         "home_number": "Home Number",
         "national_security_id": "National Security ID",
+        "project_field": "Project Field",
         "project_sub_field": "Project Sub-Field",
         "project_product": "Project Product",
         "remark": "Remark"
