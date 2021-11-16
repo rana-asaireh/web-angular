@@ -26,27 +26,34 @@ export class InternalDatabaseSectionComponent implements OnInit {
 	}
 
 	prepareInternalDatabaseInformation(): void {
+		const currentLang = this.translateService.currentLang.toUpperCase();
 		const jobDetails = this.candidateData.internal_database_fields?.job_details;
 		if (jobDetails && jobDetails.length) {
 			jobDetails.sort(
-				(item1, item2) => new Date(item2.time.from).getTime() - new Date(item1.time.from).getTime(),
+				(item1, item2) =>
+					new Date(item2.time?.from as any).getTime() - new Date(item1.time?.from as any).getTime(),
 			);
 			const latestJobDetailsItem = jobDetails[0];
-			this.latestProject = latestJobDetailsItem.project_name;
+			this.latestProject = latestJobDetailsItem.project_name || '';
 			this.latestRecommendation = latestJobDetailsItem.recommendation;
 		}
 
 		const keyTalents = this.candidateData.internal_database_fields?.key_talents;
 		if (keyTalents && keyTalents.length) {
-			keyTalents.sort((talent1, talent2) => talent2.year - talent1.year);
-			this.latestKeyTalent = keyTalents[0].key_talent;
-			this.latestPerformanceResult = keyTalents[0].performance_result;
+			keyTalents.sort((talent1, talent2) => (talent2.year as any) - (talent1.year as any));
+			this.latestKeyTalent = keyTalents[0].key_talent?.translations
+				? keyTalents[0].key_talent?.translations[currentLang].name
+				: '';
+			this.latestPerformanceResult = keyTalents[0].performance_result?.translations
+				? keyTalents[0].performance_result?.translations[currentLang].name
+				: '';
 		}
 
 		const compensationAndBenefits = this.candidateData.internal_database_fields?.compensations_benefits;
 		if (compensationAndBenefits && compensationAndBenefits.length) {
 			compensationAndBenefits.sort(
-				(item1, item2) => new Date(item2.time.from).getTime() - new Date(item1.time.from).getTime(),
+				(item1, item2) =>
+					new Date(item2.time?.from as any).getTime() - new Date(item1.time?.from as any).getTime(),
 			);
 			const latestCompensationAndBenefit = compensationAndBenefits[0];
 			this.latestBaseSalary = latestCompensationAndBenefit.basic_salary;

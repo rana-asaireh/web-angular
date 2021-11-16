@@ -10,8 +10,8 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -25,6 +25,8 @@ export class CandidateCardComponent implements OnInit {
 	@Input() hideStatus = false;
 	@Input() score: number | undefined;
 	@Input() showScore = false;
+	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isCandidateSearch = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;
@@ -47,6 +49,7 @@ export class CandidateCardComponent implements OnInit {
 		'profile_video',
 		'show_applicant_history',
 		'apply_applicant',
+		'view_internal_database_fields',
 	];
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
@@ -115,7 +118,7 @@ export class CandidateCardComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.canShowInternalDatabaseFields =
-				this.router.url.includes('candidate-search') && settings.internal_database;
+				this.router.url.includes('candidate-search') && !!settings.internal_database;
 		});
 	}
 }

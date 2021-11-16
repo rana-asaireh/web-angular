@@ -17,6 +17,8 @@ import { AgencyService } from '../../../../../agency/services/agency.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { Router } from '@angular/router';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -32,8 +34,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private toastService: ToastService,
 		private candidateSearchService: CandidateSearchService,
 		private agencyService: AgencyService,
+		private router: Router,
 	) {}
 	@Input() actions: any[] = [];
+	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() applicationRated = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
@@ -180,6 +184,19 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction('share_to_agency', {
 					applicationData: this.applicantData,
 					jobDetails: this.jobDetails,
+				}),
+			},
+			{
+				key: 'view_internal_database_fields',
+				icon: 'visibility',
+				title: `talent_acquisition.view_internal_database_fields`,
+				type: 'custom',
+				action: () => {
+					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
+				},
+				isAllowed: this.permissionsService.isAllowedAction('view_internal_database_fields', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
 				}),
 			},
 		];

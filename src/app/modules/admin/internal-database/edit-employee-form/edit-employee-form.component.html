@@ -1,0 +1,26 @@
+<div class="bg-white">
+	<div class="page-head p-4 fs-18" *ngIf="isEditMode">
+		{{ 'internal_database.edit_employee' | translate }}
+	</div>
+	<div class="page-head p-4 fs-18" *ngIf="!isEditMode">
+		{{ 'internal_database.view_employee' | translate }}
+	</div>
+	<hyr-employee-additional-information-section
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[selectedTalents]="selectedTalents"
+	></hyr-employee-additional-information-section>
+	<hyr-employee-compensation-and-benefit-form
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[compensationAndBenefitItems]="compensationAndBenefitItems"
+	></hyr-employee-compensation-and-benefit-form>
+	<hyr-employee-job-details-form
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[jobDetailsItems]="jobDetailsItems"
+	></hyr-employee-job-details-form>
+	<div class="d-flex justify-content-end p-4" *ngIf="isEditMode">
+		<hyr-button label="others.submit" type="button" classes="btn-primary" (clicked)="onSubmit()"></hyr-button>
+	</div>
+</div>

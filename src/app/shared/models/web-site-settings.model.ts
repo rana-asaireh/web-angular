@@ -27,7 +27,7 @@ export interface WebsiteSettings {
 	heading_color: string;
 	text_color: string;
 	favicon: string;
-	internal_database: boolean;
+	internal_database?: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

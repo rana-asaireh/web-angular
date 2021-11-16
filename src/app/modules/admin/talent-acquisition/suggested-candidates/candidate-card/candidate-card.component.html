@@ -2,9 +2,10 @@
 	<div class="justify-content-end page-head px-2 py-2">
 		<div class="d-flex flex-row align-items-center">
 			<hyr-applicant-actions-list
-				*ngIf="applicantObject"
+				*ngIf="applicantObject && (websiteSettings || !isCandidateSearch)"
 				[applicantData]="applicantObject"
 				[actions]="actions"
+				[websiteSettings]="websiteSettings"
 				(tagsAdded)="tagsAdded.emit($event)"
 				(removedFromFolder)="removedFromFolder.emit()"
 			></hyr-applicant-actions-list>

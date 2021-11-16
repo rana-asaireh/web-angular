@@ -45,6 +45,12 @@ export class PermissionsService {
 		} else if (action === 'apply_applicant' && this.router.url.includes('candidate-search')) {
 			// if we're in candidate search, show this action only for users with apply permission
 			return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY);
+		} else if (action === 'view_internal_database_fields') {
+			return (
+				this.router.url.includes('candidate-search') &&
+				additionalData?.websiteSettings?.internal_database &&
+				additionalData?.applicationData?.jobseeker?.from_internal_database
+			);
 		}
 		return true;
 	}
