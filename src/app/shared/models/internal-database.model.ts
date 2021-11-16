@@ -67,3 +67,47 @@ export interface InternalDatabaseFields {
 	compensations_benefits: CompensationsBenefit[];
 	job_details: JobDetail[];
 }
+
+export interface SelectedTalent {
+	keyTalent: { _id?: string; name?: string };
+	keyTalentRemark?: string;
+	performanceResult: { _id?: string; name?: string };
+	performanceResultRemark?: string;
+	year?: string;
+}
+
+export interface CompensationAndBenefitItem {
+	benefit_time_frame_from?: Date;
+	benefit_time_frame_to?: Date;
+	basic_salary?: number;
+	fixed_ot?: number;
+	monthly_fixed_allowance?: number;
+	base_pay?: number;
+	site_allowance?: number;
+	position_allowance?: number;
+	fixed_monthly_cash?: number;
+	incentive?: number;
+	total_earnings?: number;
+	hardship_allowance?: number;
+	accommodation?: number;
+	signing_bonus?: number;
+	others?: number;
+	certification_allowance?: number;
+	total_remuneration?: number;
+	accommodation_live_out_allowance?: number;
+}
+
+export interface JobDetailsItem {
+	category?: { _id?: string; name?: string };
+	job_details_time_frame_from?: Date | null;
+	job_details_time_frame_to?: Date | null;
+	product?: { _id?: string; name?: string };
+	project_assigned_date?: Date | null;
+	project_code?: string;
+	project_location?: string;
+	project_name?: string;
+	recommendation: string | null;
+	remark?: string;
+	specialty?: { _id?: string; name?: string };
+	vacation?: number;
+}

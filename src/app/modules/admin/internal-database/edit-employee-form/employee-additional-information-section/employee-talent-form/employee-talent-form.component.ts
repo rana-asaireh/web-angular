@@ -8,6 +8,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { SelectedTalent } from '@shared/models/internal-database.model';
 
 @Component({
 	selector: 'hyr-employee-talent-form',
@@ -17,25 +18,11 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
-	@Input() selectedTalents: {
-		keyTalent: { _id: string; name: string };
-		keyTalentRemark: string;
-		performanceResult: { _id: string; name: string };
-		performanceResultRemark: string;
-		year: string;
-	}[] = [];
+	@Input() selectedTalents: SelectedTalent[] = [];
 	talentFormGroup: FormGroup = new FormGroup({});
 	lastSelectedKeyTalentName = '';
 	lastSelectedPerformanceResultName = '';
-	selectedTalentForEdit:
-		| {
-				keyTalent: { _id: string; name: string };
-				keyTalentRemark: string;
-				performanceResult: { _id: string; name: string };
-				performanceResultRemark: string;
-				year: string;
-		  }
-		| undefined;
+	selectedTalentForEdit: SelectedTalent | undefined;
 	public tableCollapsed = false;
 
 	keyTalent: DynamicInput = {
@@ -144,8 +131,8 @@ export class EmployeeTalentFormComponent implements OnInit {
 			performance_result_remark: this.selectedTalents[index].performanceResultRemark,
 			year: this.selectedTalents[index].year,
 		});
-		this.lastSelectedKeyTalentName = this.selectedTalents[index].keyTalent.name;
-		this.lastSelectedPerformanceResultName = this.selectedTalents[index].performanceResult.name;
+		this.lastSelectedKeyTalentName = this.selectedTalents[index].keyTalent.name || '';
+		this.lastSelectedPerformanceResultName = this.selectedTalents[index].performanceResult.name || '';
 	}
 
 	keyTalentChanged(event: { id: string; input: Dropdown }): void {

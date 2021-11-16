@@ -12,11 +12,7 @@ export class InternalDatabaseService {
 	constructor(private http: HttpClient) {}
 
 	updateInternalDatabaseFields(id: string, payload: any): Observable<any> {
-		return this.http.put(apiPaths.admin.internalDatabase.update.replace('{id}', id), payload).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+		return this.http.put(apiPaths.admin.internalDatabase.update.replace('{id}', id), payload);
 	}
 
 	getInternalDatabaseFields(id: string): Observable<InternalDatabaseFields> {

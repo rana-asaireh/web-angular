@@ -71,9 +71,9 @@
 				</span>
 				<span *ngIf="!item.project_assigned_date">-</span>
 			</td>
-			<td>{{ item.category.name }}<span *ngIf="!item.category.name">-</span></td>
-			<td>{{ item.product.name }}<span *ngIf="!item.product.name">-</span></td>
-			<td class="text-primary">{{ item.specialty.name }}<span *ngIf="!item.specialty.name">-</span></td>
+			<td>{{ item.category?.name }}<span *ngIf="!item.category?.name">-</span></td>
+			<td>{{ item.product?.name }}<span *ngIf="!item.product?.name">-</span></td>
+			<td class="text-primary">{{ item.specialty?.name }}<span *ngIf="!item.specialty?.name">-</span></td>
 			<td>
 				<span *ngIf="item.recommendation">{{ 'internal_database.' + item.recommendation | translate }}</span>
 				<span *ngIf="!item.recommendation">-</span>

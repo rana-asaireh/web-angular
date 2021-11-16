@@ -5,8 +5,8 @@ import JobSeekerRoutes from './job-seeker/job-seeker-routes';
 import JobPostRoutes from './job-post/job-post-routes';
 import InternalDatabaseRoutes from './internal-database-routes';
 import { NgModule } from '@angular/core';
-import { ListGuard } from './internal-database-guards/list.guard';
 import { InternalDatabaseGuard } from '../internal-database/guards/internal-database.guard';
+import { DropdownListGuard } from './dropdown-list.guard';
 
 const routes: Routes = [
 	{ path: 'job-seeker', component: JobSeekerComponent, children: JobSeekerRoutes },
@@ -15,7 +15,7 @@ const routes: Routes = [
 		path: 'internal-database',
 		component: JobPostComponent,
 		children: InternalDatabaseRoutes,
-		canActivate: [ListGuard, InternalDatabaseGuard],
+		canActivate: [DropdownListGuard, InternalDatabaseGuard],
 	},
 ];
 
