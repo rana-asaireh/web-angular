@@ -632,7 +632,7 @@ export class TalentAcquisitionFiltersServiceService {
 					}),
 				],
 			},
-			...this.getInternalDatabaseFilters(),
+			...this.getInternalDatabaseFilters(webSiteSettings),
 		];
 		if (registrationForms && registrationForms?.length > 1) {
 			facets.unshift({
@@ -646,9 +646,8 @@ export class TalentAcquisitionFiltersServiceService {
 		return facets;
 	}
 
-	getInternalDatabaseFilters(): any[] {
-		// TODO: use website settings
-		if (!this.router.url.includes('candidate-search')) {
+	getInternalDatabaseFilters(webSiteSettings?: WebsiteSettings): any[] {
+		if (!this.router.url.includes('candidate-search') || !webSiteSettings?.internal_database) {
 			return [];
 		}
 		return [

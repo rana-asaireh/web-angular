@@ -10,6 +10,8 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -57,6 +59,7 @@ export class CandidateCardComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
 		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -75,8 +78,7 @@ export class CandidateCardComponent implements OnInit {
 			translateDropDownField(this.profile?.current_country_of_residence);
 			translateDropDownField(this.profile?.current_city_of_residence);
 		}
-		// TODO: get this info from website settings
-		this.canShowInternalDatabaseFields = this.router.url.includes('candidate-search');
+		this.getWebsiteSettings();
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {
@@ -107,6 +109,13 @@ export class CandidateCardComponent implements OnInit {
 					level: skill.level,
 				} as any);
 			}
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.canShowInternalDatabaseFields =
+				this.router.url.includes('candidate-search') && settings.internal_database;
 		});
 	}
 }
