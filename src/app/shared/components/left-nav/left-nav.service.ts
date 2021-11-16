@@ -4,6 +4,7 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -22,6 +23,7 @@ export class LeftNavService {
 			link: string;
 			title: string;
 		}[],
+		websiteSettings: WebsiteSettings,
 	): LeftNavItem[] {
 		return [
 			{
@@ -311,7 +313,9 @@ export class LeftNavService {
 							{
 								title: 'settings.dropdown_values.internal_database',
 								link: '/admin/dropdown-values/internal-database',
-								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_LIST),
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_LIST) &&
+									websiteSettings.internal_database,
 								children: [
 									{
 										title: 'settings.dropdown_values.current_statuses',

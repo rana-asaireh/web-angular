@@ -10,6 +10,7 @@
 	>
 		<div
 			class="text-headings fs-16"
+			[class.mb-1]="!isEditMode"
 			*ngIf="
 				compensationAndBenefitItem.benefit_time_frame_from || compensationAndBenefitItem.benefit_time_frame_to
 			"

@@ -404,7 +404,8 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/visa-management/{id}`,
 		},
 		internalDatabase: {
-			update: `${environment.apiPath}/job-seeker/internal-database`,
+			get: `${environment.apiPath}/job-seeker/{id}/internal-database`,
+			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
 		},
 	},
 	jobSeeker: {

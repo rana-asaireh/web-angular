@@ -9,6 +9,7 @@ import { ProfileSkill } from '@shared/models/profile.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -22,6 +23,8 @@ export class CandidateCardComponent implements OnInit {
 	@Input() hideStatus = false;
 	@Input() score: number | undefined;
 	@Input() showScore = false;
+	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isCandidateSearch = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;

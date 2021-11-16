@@ -2457,6 +2457,7 @@
 		"project": "Project",
 		"active": "Active",
         "edit_employee": "Edit Employee",
+        "view_employee": "View Employee",
         "additional_information": "Additional Information",
         "inactive": "Inactive",
         "standby": "Standby",
@@ -2514,6 +2515,7 @@
         "code": "code",
         "no_items_added": "No items added",
         "no_key_talents_added": "No key talents added",
-        "key_talents": "Key Talents"
+        "key_talents": "Key Talents",
+        "employee_updated_successfully": "Employee updated successfully"
 	}
 }

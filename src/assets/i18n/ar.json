@@ -2343,6 +2343,7 @@
 		"project": "المشروع",
 		"active": "نشط",
 		"edit_employee": "تعديل الموظف",
+		"view_employee": "عرض الموظف",
 		"additional_information": "معلومة اضافية",
 		"inactive": "غير نشط",
         "standby": "الاستعداد",
@@ -2400,6 +2401,7 @@
         "code": "الرمز",
 		"no_items_added": "لا توجد عناصر مضافة",
 		"no_key_talents_added": "لم يتم إضافة مواهب رئيسية",
-        "key_talents": "المواهب الرئيسية"
+        "key_talents": "المواهب الرئيسية",
+		"employee_updated_successfully": "تم تحديث الموظف بنجاح"
 	}
 }

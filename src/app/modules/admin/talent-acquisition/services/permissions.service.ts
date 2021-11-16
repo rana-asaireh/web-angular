@@ -46,9 +46,9 @@ export class PermissionsService {
 			// if we're in candidate search, show this action only for users with apply permission
 			return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY);
 		} else if (action === 'view_internal_database_fields') {
-			// TODO: change this to is in candidate search && is internal database candidate && allowed in website settings
 			return (
 				this.router.url.includes('candidate-search') &&
+				additionalData?.websiteSettings?.internal_database &&
 				additionalData?.applicationData?.jobseeker?.from_internal_database
 			);
 		}
