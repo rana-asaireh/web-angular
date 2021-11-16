@@ -80,9 +80,7 @@
 		<div class="row">
 			<div class="col-md-7 text-headings">{{ 'candidate_search.status' | translate }}:</div>
 			<div class="col-md-5">
-				<hyr-internal-database-item
-					[item]="candidateData.internal_database_fields?.additional_info?.current_status"
-				></hyr-internal-database-item>
+				<hyr-internal-database-item [item]="status"></hyr-internal-database-item>
 			</div>
 		</div>
 	</div>

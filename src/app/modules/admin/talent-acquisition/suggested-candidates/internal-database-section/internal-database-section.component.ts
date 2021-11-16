@@ -17,6 +17,7 @@ export class InternalDatabaseSectionComponent implements OnInit {
 	latestRecommendation: boolean | undefined;
 	sector = '';
 	functionalArea = '';
+	status = '';
 
 	constructor(private translateService: TranslateService) {}
 
@@ -42,10 +43,10 @@ export class InternalDatabaseSectionComponent implements OnInit {
 		if (keyTalents && keyTalents.length) {
 			keyTalents.sort((talent1, talent2) => (talent2.year as any) - (talent1.year as any));
 			this.latestKeyTalent = keyTalents[0].key_talent?.translations
-				? keyTalents[0].key_talent?.translations[currentLang].name
+				? keyTalents[0].key_talent?.translations[currentLang]?.name
 				: '';
 			this.latestPerformanceResult = keyTalents[0].performance_result?.translations
-				? keyTalents[0].performance_result?.translations[currentLang].name
+				? keyTalents[0].performance_result?.translations[currentLang]?.name
 				: '';
 		}
 
@@ -58,23 +59,27 @@ export class InternalDatabaseSectionComponent implements OnInit {
 			const latestCompensationAndBenefit = compensationAndBenefits[0];
 			this.latestBaseSalary = latestCompensationAndBenefit.basic_salary;
 		}
+
+		const statusTranslations = this.candidateData.internal_database_fields?.additional_info.current_status
+			?.translations;
+		this.status = statusTranslations ? statusTranslations[currentLang]?.name : '';
 	}
 
 	prepareSectorAndFunctionalAreaInformation(): void {
 		const currentLang = this.translateService.currentLang.toUpperCase();
 
 		const sectorExperience = (this.candidateData.sector_experience as any) as DropdownListItem;
-		if (sectorExperience.translations) {
+		if (sectorExperience?.translations) {
 			this.sector =
-				sectorExperience.translations[currentLang].job_seeker ||
-				sectorExperience.translations[currentLang].job_post;
+				sectorExperience.translations[currentLang]?.job_seeker ||
+				sectorExperience.translations[currentLang]?.job_post;
 		}
 
 		const functionalArea = (this.candidateData.functional_area as any) as DropdownListItem;
-		if (functionalArea.translations) {
+		if (functionalArea?.translations) {
 			this.functionalArea =
-				functionalArea.translations[currentLang].job_seeker ||
-				functionalArea.translations[currentLang].job_post;
+				functionalArea.translations[currentLang]?.job_seeker ||
+				functionalArea.translations[currentLang]?.job_post;
 		}
 	}
 }

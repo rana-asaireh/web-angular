@@ -657,10 +657,13 @@ export class TalentAcquisitionFiltersServiceService {
 				title: this.translate.instant('talent_acquisition.status'),
 				hideSearchBar: true,
 				children: [
-					{ id: 'activeComplete', name: this.translate.instant('talent_acquisition.active_complete') },
-					{ id: 'activeIncomplete', name: this.translate.instant('talent_acquisition.active_incomplete') },
+					{ id: 'active_complete', name: this.translate.instant('talent_acquisition.active_complete') },
+					{ id: 'active_incomplete', name: this.translate.instant('talent_acquisition.active_incomplete') },
 					{ id: 'inactive', name: this.translate.instant('talent_acquisition.inactive') },
-					{ id: 'internalDatabase', name: this.translate.instant('talent_acquisition.internal_database') },
+					{
+						id: 'from_internal_database',
+						name: this.translate.instant('talent_acquisition.internal_database'),
+					},
 				],
 			},
 		];
