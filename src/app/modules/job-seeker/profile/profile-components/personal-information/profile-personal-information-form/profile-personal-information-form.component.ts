@@ -12,6 +12,8 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -22,6 +24,8 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() fields: any;
 	@Input() sectionFormData: any;
+	languagesData: any;
+	websiteSettings!: WebsiteSettings;
 	nationality: InputBase<string> = new Dropdown({
 		key: 'nationality',
 		value: '',
@@ -78,7 +82,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
-
 	residencyId: InputBase<string> = new TextBox({
 		key: 'residency_id',
 		value: '',
@@ -89,7 +92,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
-
 	dateOfBirth: InputBase<string> = new Datepicker({
 		key: 'date_of_birth',
 		label: 'job_seeker.date_of_birth',
@@ -100,7 +102,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			max: generateDateObject(new Date()),
 		},
 	});
-
 	drivingLicense: InputBase<string | boolean> = new Radio({
 		key: 'driving_license',
 		value: false,
@@ -113,18 +114,20 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		},
 	});
 
-	languagesData: any;
 	constructor(
 		private fb: FormBuilder,
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
 		private listService: ListService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
+		this.getWebsiteSettings();
 	}
+
 	initializeForm(): void {
 		this.getNationalitiesList();
 		this.getMaritalStatusList();
@@ -224,5 +227,11 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.visaStatus, this.sectionFormData, data.docs);
 			});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
+			this.websiteSettings = settings;
+		});
 	}
 }

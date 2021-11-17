@@ -84,7 +84,7 @@
 		</div>
 		<div class="col-12 mt-2">
 			<hyr-internal-database-work-experience-form
-				*ngIf="isProfile"
+				*ngIf="isProfile && websiteSettings?.internal_database"
 				[formGroup]="$any(workExperiencesForm)"
 			></hyr-internal-database-work-experience-form>
 		</div>

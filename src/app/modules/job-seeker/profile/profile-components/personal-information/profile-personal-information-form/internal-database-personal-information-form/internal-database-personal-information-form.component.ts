@@ -52,6 +52,9 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 	joiningDate = new Datepicker({
 		key: 'joining_date',
 		label: 'job_seeker.joining_date',
+		config: {
+			defaultEmpty: true,
+		},
 	});
 
 	constructor(private inputGeneratorService: InputsGeneratorService) {}
