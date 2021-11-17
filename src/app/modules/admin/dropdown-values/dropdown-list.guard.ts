@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 @Injectable({
 	providedIn: 'root',
 })
-export class ListGuard implements CanActivate {
+export class DropdownListGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_LIST);

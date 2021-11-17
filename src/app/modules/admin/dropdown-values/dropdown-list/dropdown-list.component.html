@@ -22,7 +22,11 @@
 		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 			<div class="p-1" *ngFor="let item of list.docs; index as i">
 				<hyr-list-card
-					[label]="item.translations[translateService.currentLang.toUpperCase()]?.name"
+					[label]="
+						item.translations
+							? item.translations[translateService.currentLang.toUpperCase()]?.name
+							: item.name
+					"
 					[id]="item._id"
 					[canDelete]="canDelete"
 					[canEdit]="canUpdate && !item.deleted"

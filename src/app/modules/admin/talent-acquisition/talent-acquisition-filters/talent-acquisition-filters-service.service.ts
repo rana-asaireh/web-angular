@@ -16,6 +16,7 @@ import { UniversitiesService } from '../../dropdown-values/universities/universi
 import { ListService } from '../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { UniversitiesList } from '@shared/models/universities.model';
+import { Router } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -29,6 +30,7 @@ export class TalentAcquisitionFiltersServiceService {
 		private listService: ListService,
 		private universitiesService: UniversitiesService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
 		private registrationFormService: RegistrationFormService,
 	) {}
 
@@ -340,6 +342,7 @@ export class TalentAcquisitionFiltersServiceService {
 							}),
 						],
 					},
+					...this.getInternalDatabaseFilters(),
 				];
 				if (this.hasMultipleRegestrationForms) {
 					filterSections.unshift({
@@ -629,6 +632,7 @@ export class TalentAcquisitionFiltersServiceService {
 					}),
 				],
 			},
+			...this.getInternalDatabaseFilters(webSiteSettings),
 		];
 		if (registrationForms && registrationForms?.length > 1) {
 			facets.unshift({
@@ -640,6 +644,29 @@ export class TalentAcquisitionFiltersServiceService {
 			});
 		}
 		return facets;
+	}
+
+	getInternalDatabaseFilters(webSiteSettings?: WebsiteSettings): any[] {
+		if (!this.router.url.includes('candidate-search') || !webSiteSettings?.internal_database) {
+			return [];
+		}
+		return [
+			{
+				type: 'accordion',
+				key: 'status',
+				title: this.translate.instant('talent_acquisition.status'),
+				hideSearchBar: true,
+				children: [
+					{ id: 'active_complete', name: this.translate.instant('talent_acquisition.active_complete') },
+					{ id: 'active_incomplete', name: this.translate.instant('talent_acquisition.active_incomplete') },
+					{ id: 'inactive', name: this.translate.instant('talent_acquisition.inactive') },
+					{
+						id: 'from_internal_database',
+						name: this.translate.instant('talent_acquisition.internal_database'),
+					},
+				],
+			},
+		];
 	}
 
 	getCountriesList(query: string = ''): any {

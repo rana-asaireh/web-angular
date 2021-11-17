@@ -59,14 +59,10 @@ export class DropdownListComponent implements OnInit {
 				name: this.searchQuery.name,
 				status: this.searchQuery.status,
 			})
-			.subscribe(
-				data => {
-					this.list = data;
-					this.setPagination(data.page || 1, data.totalDocs, data.limit);
-				},
-				() => {},
-				() => {},
-			);
+			.subscribe(data => {
+				this.list = data;
+				this.setPagination(data.page || 1, data.totalDocs, data.limit);
+			});
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -97,7 +93,7 @@ export class DropdownListComponent implements OnInit {
 			.result.then(
 				(result: any) => {
 					// create or update
-					const payload: any = {};
+					const payload: { name: string; translations: any } = { name: '', translations: {} };
 					Object.keys(result.translations).forEach(key => {
 						result.translations[key] = { name: result.translations[key] };
 					});
@@ -114,30 +110,23 @@ export class DropdownListComponent implements OnInit {
 	}
 
 	updateItem(id: string, payload: any): void {
-		this.dropdownListService.updateItem(id, this.dropdownType, payload).subscribe(
-			() => {
-				this.toastService.show(this.translateService.instant('settings.dropdown_values.updated_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.loadItems();
-			},
-			_ => {},
-			() => {},
-		);
+		this.dropdownListService.updateItem(id, this.dropdownType, payload).subscribe(() => {
+			this.toastService.show(this.translateService.instant('settings.dropdown_values.updated_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.loadItems();
+		});
 	}
 
 	createItem(payload: any): void {
-		this.dropdownListService.createItem(this.dropdownType, payload).subscribe(
-			() => {
-				this.toastService.show(this.translateService.instant('settings.dropdown_values.created_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.loadItems();
-			},
-			() => {},
-		);
+		this.dropdownListService.createItem(this.dropdownType, payload).subscribe(() => {
+			this.toastService.show(this.translateService.instant('settings.dropdown_values.created_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.loadItems();
+		});
 	}
 
 	onDelete(item: DropdownItem): void {

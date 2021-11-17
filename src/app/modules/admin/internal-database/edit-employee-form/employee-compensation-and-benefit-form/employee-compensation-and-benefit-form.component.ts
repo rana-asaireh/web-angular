@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { CompensationAndBenefitItem } from '@shared/models/internal-database.model';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
@@ -15,7 +16,7 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
-	@Input() compensationAndBenefitItems: any[] = [];
+	@Input() compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
 	compensationAndBenefitForm: FormGroup = new FormGroup({});
 	compensationAndBenefitItemToEdit: any;
 	public cardsCollapsed = false;

@@ -1,9 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { InternalDatabaseFields } from '@shared/models/internal-database.model';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import {
+	CompensationAndBenefitItem,
+	InternalDatabaseFields,
+	JobDetailsItem,
+	SelectedTalent,
+} from '@shared/models/internal-database.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { TalentAcquisitionService } from '../../talent-acquisition/services/talent-acquisition.service';
+import { InternalDatabaseService } from '../service/internal-database.service';
 
 @Component({
 	selector: 'hyr-edit-employee-form',
@@ -13,23 +22,25 @@ import { TalentAcquisitionService } from '../../talent-acquisition/services/tale
 export class EditEmployeeFormComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	isEditMode = false;
-	selectedTalents: any[] = [];
-	compensationAndBenefitItems: any[] = [];
-	jobDetailsItems: any[] = [];
+	selectedTalents: SelectedTalent[] = [];
+	compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
+	jobDetailsItems: JobDetailsItem[] = [];
 	jobsSeekerId = '';
 	internalDatabaseFields: InternalDatabaseFields | undefined;
 
 	constructor(
 		private router: Router,
 		private route: ActivatedRoute,
-		private talentAcquisitionService: TalentAcquisitionService,
+		private internalDatabaseService: InternalDatabaseService,
+		private translateService: TranslateService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
 		this.isEditMode = this.router.url.includes('edit');
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobsSeekerId = params.get('id') as string;
-			this.loadJobSeekerProfile(this.jobsSeekerId);
+			this.loadInternalDatabaseFields(this.jobsSeekerId);
 		});
 	}
 
@@ -40,8 +51,16 @@ export class EditEmployeeFormComponent implements OnInit {
 			compensations_benefits: this.prepareCompensationAndBenefitsPayload(),
 			job_details: this.prepareJobDetailsPayload(),
 		};
-		console.log(payload);
-		console.log(JSON.stringify(payload));
+		this.updateInternalDatabaseFields(this.jobsSeekerId, payload);
+	}
+
+	updateInternalDatabaseFields(id: string, payload: any): void {
+		this.internalDatabaseService.updateInternalDatabaseFields(id, payload).subscribe(() => {
+			this.toastService.show(this.translateService.instant('internal_database.employee_updated_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
 	}
 
 	prepareAdditionalInformationPayload(): any {
@@ -73,6 +92,7 @@ export class EditEmployeeFormComponent implements OnInit {
 	prepareCompensationAndBenefitsPayload(): any {
 		return this.compensationAndBenefitItems.map(item => {
 			return {
+				...item,
 				time: {
 					from: item.benefit_time_frame_from
 						? yearMonthDay(generateDateObject(item.benefit_time_frame_from, true))
@@ -81,21 +101,7 @@ export class EditEmployeeFormComponent implements OnInit {
 						? yearMonthDay(generateDateObject(item.benefit_time_frame_to, true))
 						: null,
 				},
-				basic_salary: item.basic_salary,
-				fixed_ot: item.fixed_ot,
-				monthly_fixed_allowance: item.monthly_fixed_allowance,
-				base_pay: item.base_pay,
-				site_allowance: item.site_allowance,
-				position_allowance: item.position_allowance,
-				fixed_monthly_cash: item.fixed_monthly_cash,
-				incentive: item.incentive,
-				total_earnings: item.total_earnings,
-				hardship_allowance: item.hardship_allowance,
 				accommodation: item.accommodation_live_out_allowance,
-				signing_bonus: item.signing_bonus,
-				others: item.others,
-				certification_allowance: item.certification_allowance,
-				total_remuneration: item.total_remuneration,
 			};
 		});
 	}
@@ -117,9 +123,9 @@ export class EditEmployeeFormComponent implements OnInit {
 				pjt_assigning_date: item.project_assigned_date
 					? yearMonthDay(generateDateObject(item.project_assigned_date, true))
 					: null,
-				category: item.category._id,
-				product: item.product._id,
-				specialty: item.specialty._id,
+				category: item.category?._id,
+				product: item.product?._id,
+				specialty: item.specialty?._id,
 				recommendation: item.recommendation ? item.recommendation === 'yes' : null,
 				recommendation_remark: item.remark,
 				vacation: item.vacation,
@@ -127,9 +133,9 @@ export class EditEmployeeFormComponent implements OnInit {
 		});
 	}
 
-	loadJobSeekerProfile(id: string): void {
-		this.talentAcquisitionService.getApplicantProfile(id).subscribe(profile => {
-			this.internalDatabaseFields = profile.internal_database_fields;
+	loadInternalDatabaseFields(id: string): void {
+		this.internalDatabaseService.getInternalDatabaseFields(id).subscribe(data => {
+			this.internalDatabaseFields = data;
 			if (this.internalDatabaseFields) {
 				this.fillInternalDatabaseFields(this.internalDatabaseFields);
 			}
@@ -149,6 +155,7 @@ export class EditEmployeeFormComponent implements OnInit {
 	fillAdditionalInformation(internalDatabaseFields: InternalDatabaseFields): void {
 		this.form.patchValue({
 			...internalDatabaseFields.additional_info,
+			current_status: internalDatabaseFields.additional_info.current_status?._id,
 			ecl_joining_date: internalDatabaseFields.additional_info.ecl_joining_date
 				? generateDateObject(internalDatabaseFields.additional_info.ecl_joining_date, true)
 				: null,
@@ -166,30 +173,28 @@ export class EditEmployeeFormComponent implements OnInit {
 
 	fillKeyTalents(internalDatabaseFields: InternalDatabaseFields): void {
 		this.selectedTalents = internalDatabaseFields.key_talents.map(keyTalent => {
-			// TODO: get names with translations
 			return {
-				keyTalent: { _id: keyTalent.key_talent, name: '' },
+				keyTalent: { _id: keyTalent.key_talent?._id, name: this.getItemName(keyTalent.key_talent) },
 				keyTalentRemark: keyTalent.key_talent_remark,
 				performanceResult: {
-					_id: keyTalent.performance_result,
-					name: '',
+					_id: keyTalent.performance_result?._id,
+					name: this.getItemName(keyTalent.performance_result),
 				},
 				performanceResultRemark: keyTalent.performance_result_remark,
-				year: keyTalent.year,
+				year: keyTalent.year?.toString(),
 			};
 		});
 	}
 
 	fillCompensationAndBenefits(internalDatabaseFields: InternalDatabaseFields): void {
 		this.compensationAndBenefitItems = internalDatabaseFields.compensations_benefits.map(item => {
-			// TODO: add the missing fields
 			return {
 				benefit_time_frame_from: item.time?.from,
 				benefit_time_frame_to: item.time?.to,
 				accommodation_live_out_allowance: item.accommodation,
 				base_pay: item.base_pay,
 				basic_salary: item.basic_salary,
-				certification_allowance: '',
+				certification_allowance: item.certification_allowance,
 				fixed_monthly_cash: item.fixed_monthly_cash,
 				fixed_ot: item.fixed_ot,
 				hardship_allowance: item.hardship_allowance,
@@ -200,7 +205,7 @@ export class EditEmployeeFormComponent implements OnInit {
 				signing_bonus: item.signing_bonus,
 				site_allowance: item.site_allowance,
 				total_earnings: item.total_earnings,
-				total_remuneration: '',
+				total_remuneration: item.total_remuneration,
 			};
 		});
 	}
@@ -215,21 +220,25 @@ export class EditEmployeeFormComponent implements OnInit {
 				// if it's not false then the recommendation was not filled
 				recommendationValue = 'no';
 			}
-			// TODO: get names with translations
 			return {
-				category: { _id: item.category, name: '' },
+				category: { _id: item.category?._id, name: this.getItemName(item.category) },
 				job_details_time_frame_from: item.time?.from,
 				job_details_time_frame_to: item.time?.to,
-				product: { _id: item.product, name: '' },
+				product: { _id: item.product?._id, name: this.getItemName(item.product) },
 				project_assigned_date: item.pjt_assigning_date,
 				project_code: item.project_code,
 				project_location: item.project_location,
 				project_name: item.project_name,
 				recommendation: recommendationValue,
 				remark: item.recommendation_remark,
-				specialty: { _id: item.specialty, name: '' },
+				specialty: { _id: item.specialty?._id, name: this.getItemName(item.specialty) },
 				vacation: item.vacation,
 			};
 		});
+	}
+
+	getItemName(item?: DropdownItem): string {
+		const currentLang = this.translateService.currentLang.toUpperCase();
+		return item?.translations ? item?.translations[currentLang]?.name : '';
 	}
 }

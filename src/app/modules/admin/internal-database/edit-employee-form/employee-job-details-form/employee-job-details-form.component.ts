@@ -9,6 +9,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { JobDetailsItem } from '@shared/models/internal-database.model';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
@@ -19,7 +20,7 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 export class EmployeeJobDetailsFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
-	@Input() jobDetailsItems: any[] = [];
+	@Input() jobDetailsItems: JobDetailsItem[] = [];
 	jobDetailsForm: FormGroup = new FormGroup({});
 	lastSelectedCategoryName = '';
 	lastSelectedProductName = '';
