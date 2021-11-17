@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Profile } from '@shared/models/profile.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ProfileService } from '../../../services/profile.service';
@@ -14,12 +15,14 @@ import { ProfileService } from '../../../services/profile.service';
 export class PersonalInformationModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
+	@Input() profile!: Profile;
 
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
 		private toastService: ToastService,
 	) {}
+
 	ngOnInit(): void {}
 
 	submit(): void {

@@ -36,8 +36,9 @@
 		></hyr-form-input>
 	</div>
 	<hyr-internal-database-personal-information-form
-		*ngIf="websiteSettings?.internal_database"
+		*ngIf="websiteSettings?.internal_database && profile"
 		[formGroup]="personalInformationForm"
+		[profile]="profile"
 	></hyr-internal-database-personal-information-form>
 	<div class="row px-3">
 		<hyr-languages-form

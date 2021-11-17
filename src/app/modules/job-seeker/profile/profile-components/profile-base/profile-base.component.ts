@@ -122,6 +122,7 @@ export class ProfileBaseComponent implements OnInit {
 				modal.componentInstance.fields = fields;
 				modal.componentInstance.selectedHighestEducation = this.fields.highest_education;
 			}
+			modal.componentInstance.profile = this.fields;
 			modal.result.then(
 				result => {
 					if (result) {

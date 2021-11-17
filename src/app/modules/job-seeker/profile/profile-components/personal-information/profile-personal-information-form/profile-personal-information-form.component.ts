@@ -7,7 +7,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { Language } from '@shared/models/profile.model';
+import { Language, Profile } from '@shared/models/profile.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
@@ -22,7 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class ProfilePersonalInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() fields: any;
+	@Input() profile!: Profile;
 	@Input() sectionFormData: any;
 	languagesData: any;
 	websiteSettings!: WebsiteSettings;

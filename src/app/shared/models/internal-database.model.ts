@@ -9,6 +9,7 @@ export interface AdditionalInfo {
 	planned_joining_date?: Date;
 	last_grade?: string;
 	remark?: string;
+	national_security_id?: string;
 }
 
 export interface KeyTalent {

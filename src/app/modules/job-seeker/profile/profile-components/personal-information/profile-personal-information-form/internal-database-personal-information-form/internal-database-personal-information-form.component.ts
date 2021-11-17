@@ -6,6 +6,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Profile } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-internal-database-personal-information-form',
@@ -14,6 +15,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class InternalDatabasePersonalInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() profile!: Profile;
 
 	secondEmail = new TextBox({
 		key: 'second_email',
@@ -46,7 +48,6 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 	});
 	nationalSecurityId = new TextBox({
 		key: 'national_security_id',
-		type: 'number',
 		label: 'job_seeker.national_security_id',
 	});
 	joiningDate = new Datepicker({
@@ -61,6 +62,7 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 
 	ngOnInit(): void {
 		this.addControlsToForm();
+		this.fillFormValues();
 	}
 
 	addControlsToForm(): void {
@@ -84,10 +86,9 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 		);
 	}
 
-	nationalSecurityIdUpdated(event: any): void {
-		const value = event.control.value;
-		if (value.includes('.')) {
-			event.control.setValue(value.replace('.', ''));
-		}
+	fillFormValues(): void {
+		this.formGroup.patchValue({
+			national_security_id: this.profile.internal_database_fields?.additional_info?.national_security_id,
+		});
 	}
 }
