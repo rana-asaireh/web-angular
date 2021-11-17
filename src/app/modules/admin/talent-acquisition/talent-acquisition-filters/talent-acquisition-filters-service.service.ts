@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -663,6 +663,139 @@ export class TalentAcquisitionFiltersServiceService {
 					{
 						id: 'from_internal_database',
 						name: this.translate.instant('talent_acquisition.internal_database'),
+					},
+				],
+			},
+			{
+				type: 'custom',
+				key: 'internalDatabase',
+				title: this.translate.instant('talent_acquisition.internal_database'),
+				children: [
+					{
+						isDynamicInput: true,
+						dynamicInput: {
+							key: 'current_project',
+							placeholder: '',
+							label: 'candidate_search.current_project',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							validations: {
+								exists: false,
+							},
+							options: [],
+						},
+					},
+					{
+						isDynamicInput: true,
+						dynamicInput: {
+							key: 'last_project',
+							placeholder: '',
+							label: 'candidate_search.last_project',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							validations: {
+								exists: false,
+							},
+							options: [],
+						},
+					},
+					{
+						isDynamicInput: true,
+						dynamicInput: {
+							key: 'function',
+							placeholder: '',
+							label: 'candidate_search.function',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.SECTORS,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: false,
+							},
+							options: [],
+						},
+					},
+					new TextBox({
+						key: 'position',
+						label: 'candidate_search.position',
+						config: {
+							classes: 'w-100',
+						},
+					}),
+					new TextBox({
+						key: 'grade',
+						label: 'candidate_search.grade',
+						config: {
+							classes: 'w-100',
+						},
+					}),
+					{
+						isDynamicInput: true,
+						dynamicInput: {
+							key: 'latest_key_talent',
+							placeholder: '',
+							label: 'candidate_search.latest_key_talent',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.KEY_TALENT,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+							validations: {
+								exists: false,
+							},
+							options: [],
+						},
+					},
+					{
+						isDynamicInput: true,
+						dynamicInput: {
+							key: 'latest_evaluation_rating',
+							placeholder: '',
+							label: 'candidate_search.latest_evaluation_rating',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.PERFORMANCE_RESULT,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+							validations: {
+								exists: false,
+							},
+							options: [],
+						},
+					},
+					{
+						isRange: true,
+						min: 0,
+						max: 50000,
+						step: 1,
+						key: 'base_salary',
+						label: 'candidate_search.base_salary',
+					},
+					{
+						isDynamicInput: true,
+						classes: 'mt-2',
+						dynamicInput: {
+							key: 'recommendation',
+							placeholder: '',
+							label: 'candidate_search.recommendation',
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+							validations: {
+								exists: false,
+							},
+							options: [
+								{
+									_id: '1',
+									option: 'yes',
+									label: 'others.yes',
+								},
+								{
+									_id: '2',
+									option: 'no',
+									label: 'others.no',
+								},
+							],
+							config: {
+								radioListClasses: 'flex-row mt-2',
+							},
+						},
+					},
+					{
+						key: 'demob_date',
+						isDateRange: true,
+						title: this.translate.instant('candidate_search.demob_date'),
 					},
 				],
 			},

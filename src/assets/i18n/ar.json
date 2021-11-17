@@ -1214,7 +1214,9 @@
 		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
 		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
 		"share": "مشاركة",
-		"show_more": "عرض المزيد"
+		"show_more": "عرض المزيد",
+		"from": "من",
+        "to": "إلى"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1867,7 +1869,11 @@
         "recommendation_yes_no": "توصية (نعم / لا)",
         "demob_date": "تاريخ التسريح",
         "new_project_nomination_assignment": "ترشيح / تعيين مشروع جديد",
-        "status": "الحالة"
+        "status": "الحالة",
+		"current_project": "المشروع الحالي",
+        "last_project": "آخر مشروع",
+        "sector": "القطاع",
+        "recommendation": "التوصية"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",

@@ -79,6 +79,15 @@
 					[label]="child.showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
 				></hyr-button>
 			</div>
+			<div *ngIf="child.isDynamicInput" class="w-100" [ngClass]="child.classes">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="child.dynamicInput"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div *ngIf="child.isDateRange" class="w-100">
+				<hyr-date-range [form]="formGroup" [dateRangeInfo]="child"></hyr-date-range>
+			</div>
 		</div>
 	</div>
 </div>

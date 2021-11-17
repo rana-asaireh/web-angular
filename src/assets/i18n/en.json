@@ -1290,7 +1290,9 @@
         "editor_direction": "Direction",
         "editor_rtl": "RTL",
         "editor_ltr": "LTR",
-        "share": "Share"
+        "share": "Share",
+        "from": "From",
+        "to": "To"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -1948,7 +1950,11 @@
         "recommendation_yes_no": "Recommendation (Yes/No)",
         "demob_date": "Demob Date",
         "new_project_nomination_assignment": "New Project Nomination/Assignment",
-        "status": "Status"
+        "status": "Status",
+        "current_project": "Current Project",
+        "last_project": "Last Project",
+        "sector": "Sector",
+        "recommendation": "Recommendation"
     },
     "agency": {
         "no_of_jobs_assigned": "No. Of Jobs Assigned",
