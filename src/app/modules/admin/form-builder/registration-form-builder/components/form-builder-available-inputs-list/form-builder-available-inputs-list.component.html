@@ -3,25 +3,49 @@
 		*ngFor="let item of availableInputsList; let index = index"
 		[dndDraggable]="item"
 		[dndEffectAllowed]="item?.allowed_effect ? item.allowed_effect : 'none'"
-		class="primary-border primary-radius mt-3 px-3 pt-1 position-relative"
+		class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100"
 	>
-		<div class="remove-btn position-absolute" *ngIf="!item.pre_defined">
-			<hyr-button
-				icon="delete"
-				type="button"
-				classes="btn-sm primary-border p-1 text-danger"
-				(clicked)="removeCustomFieldClicked.emit({ id: item._id, index: index })"
-			></hyr-button>
-		</div>
-		<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="item"></hyr-dynamic-input-painter>
-
 		<!--Composite field type-->
-		<div class="list-container mt-3" *ngIf="item?.children">
-			<div *ngFor="let subSection of item?.children" class="primary-border primary-radius p-2 mt-2">
-				<!--                <hyr-dynamic-input-painter [formGroup]="formGroup" ></hyr-dynamic-input-painter>-->
+		<div
+			class="d-flex list-container text-black-50 cursor-move col-md-9 col-lg-10 px-0"
+			*ngIf="item?.children?.length"
+		>
+			<i
+				class="d-flex align-items-center material-icons composite-icon"
+				placement="right"
+				[ngbTooltip]="'settings.form_builder.composite_field' | translate"
+				>view_comfy_alt</i
+			>
+			<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">{{ item.label }}</h6>
+		</div>
+
+		<div class="d-flex flex-column justify-content-between flex-md-row w-100 mb-2">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="item"
+				class="cursor-move col-md-9 col-lg-10 px-0"
+				*ngIf="!item?.children?.length"
+			></hyr-dynamic-input-painter>
+			<div class="d-flex">
+				<hyr-button
+					*ngIf="!item.pre_defined"
+					icon="delete"
+					type="button"
+					font="fs-15"
+					classes="btn-sm primary-border p-1 text-danger mx-1"
+					(clicked)="removeCustomFieldClicked.emit({ formGroup: formGroup, id: item._id, index: index })"
+				></hyr-button>
+				<hyr-button
+					icon="edit"
+					type="button"
+					font="fs-15"
+					classes="btn-sm primary-border p-1 text-primary mx-1"
+					(clicked)="editCustomFieldClicked.emit({ item: item, index: index })"
+				></hyr-button>
 			</div>
 		</div>
 	</div>
+	<!-- TODO fix pagination-->
 	<div class="my-3 p-2" *ngIf="totalDocs > 10 && availableInputsList.length < totalDocs">
 		<hyr-button
 			classes="btn-primary"

@@ -876,9 +876,13 @@
             "new_custom_field_added_successfully": "تم اضافة حقل مخصص جديد",
             "composite_title": "عنوان الحقول المركبة",
             "new_composite_field_added_successfully": "تم اضافة حقل مركب بنجاح",
+            "field_updated_successfully": "تم تحديث الحقل بنجاح",
             "manage_registration_form_fields": "إدارة حقول نموذج التسجيل",
             "drag_drop_fields_here": "اسحب و ضع حقولك هنا",
-            "field_with_same_key_already_added": "حقل بنفس المفتاح مضاف مسبقا"
+            "field_with_same_key_already_added": "حقل بنفس المفتاح مضاف مسبقا",
+            "composite_field": "حقل مركب",
+            "are_you_sure_want_to_delete_this_field": "هل انت متأكد انك تريد ازالة هذا الحقل ؟ ",
+            "cant_add_composite_inside_composite": "لا يمكن اضافة حقل مركب بداخل حقل مركب"
         },
 		"dictionary": {
 			"dictionary": "القاموس",
@@ -1227,8 +1231,7 @@
 		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
 		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
 		"share": "مشاركة",
-		"show_more": "عرض المزيد"
-        "show_more": "عرض المزيد",
+		"show_more": "عرض المزيد",
         "english_name": "الاسم بالانجليزية",
         "arabic_name": "الاسم بالعربية",
         "load_more": "تحميل المزيد"

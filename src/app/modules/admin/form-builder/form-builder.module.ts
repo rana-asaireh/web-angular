@@ -16,7 +16,7 @@ import { FieldsBuilderComponent } from './fields-builder/fields-builder.componen
 import { CompositeFieldBuilderSubmitFormComponent } from './fields-builder/components/composite-field-builder-submit-form/composite-field-builder-submit-form.component';
 import { CustomSingleFieldBuilderFormComponent } from './fields-builder/components/custom-single-field-builder-form/custom-single-field-builder-form.component';
 import { RegistrationFormBuilderComponent } from './registration-form-builder/registration-form-builder.component';
-import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [
@@ -33,6 +33,14 @@ import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 		CompositeFieldBuilderSubmitFormComponent,
 		CustomSingleFieldBuilderFormComponent,
 	],
-	imports: [CommonModule, FormBuilderRoutingModule, SharedModule, ReactiveFormsModule, DndModule, NgbNavModule],
+	imports: [
+		CommonModule,
+		FormBuilderRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		DndModule,
+		NgbNavModule,
+		NgbTooltipModule,
+	],
 })
 export class FormBuilderModule {}

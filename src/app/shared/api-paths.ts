@@ -35,6 +35,8 @@ export const apiPaths = {
 		formBuilder: {
 			availableInputFieldsList: `${environment.apiPath}/job-seeker-from-fields`,
 			addCustomField: `${environment.apiPath}/job-seeker-from-fields`,
+			updateField: `${environment.apiPath}/job-seeker-from-fields/{id}`,
+			getFieldDetails: `${environment.apiPath}/job-seeker-from-fields/{id}`,
 			removeCustomField: `${environment.apiPath}/job-seeker-from-fields/{id}`,
 		},
 		roles: `${environment.apiPath}/roles`,

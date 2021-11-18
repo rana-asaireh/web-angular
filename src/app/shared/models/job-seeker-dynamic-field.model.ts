@@ -19,11 +19,11 @@ export interface Translations {
 
 export interface JobSeekerDynamicInput extends DynamicInput {
 	multiple: boolean;
-	children: any[];
+	children: JobSeekerDynamicInput[];
 	pre_defined: boolean;
-	_id: string;
-	translations: Translations;
-	allowed_effect: EffectAllowed;
+	_id?: string;
+	translations?: Translations;
+	allowed_effect?: EffectAllowed;
 }
 
 export interface JobSeekerDynamicModel extends PaginatedResponse {

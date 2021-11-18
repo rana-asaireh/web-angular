@@ -22,7 +22,8 @@
 				<hyr-composite-field-builder-submit-form
 					*ngIf="createFieldTypeShown === fieldsType.composite"
 					(showInputConfigModalClicked)="showInputConfigModal()"
-					(formSubmitted)="createCompositeField($event)"
+					(formSubmitted)="submitCompositeForm($event)"
+					[compositeFields]="selectedFieldDetails"
 				>
 				</hyr-composite-field-builder-submit-form>
 			</div>
@@ -33,6 +34,7 @@
 				[availableInputsList]="availableInputsList"
 				[totalDocs]="totalDocs"
 				[canRemoveCustomFields]="true"
+				(editCustomFieldClicked)="editField($event)"
 				(removeCustomFieldClicked)="removeCustomField($event)"
 				(loadMoreClicked)="loadMoreInputs()"
 			>

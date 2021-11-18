@@ -124,7 +124,6 @@ const components = [
 ];
 @NgModule({
 	declarations: [components],
-	declarations: [components],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
 	exports: [components],

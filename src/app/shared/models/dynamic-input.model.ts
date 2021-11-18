@@ -5,7 +5,7 @@ export interface DynamicInput {
 	key?: string;
 	label: string;
 	type: string;
-	validations: Validations;
+	validations?: Validations;
 	options?: Option[];
 	answer?: string[];
 	comment?: string;

@@ -14,7 +14,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	@Output() itemMoved = new EventEmitter<any>();
 	@Output() itemDroppedInMainFormTemplate = new EventEmitter<any>();
 	@Output() itemDroppedInFormTemplateSection = new EventEmitter<any>();
-	showEditItems = false;
 
 	constructor(public modalService: NgbModal) {}
 

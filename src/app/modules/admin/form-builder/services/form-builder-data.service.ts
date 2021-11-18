@@ -60,6 +60,42 @@ export class FormBuilderDataService {
 	}
 
 	/**
+	 * update job seeker composite field
+	 * @return Observable
+	 */
+	updateCompositeField(payload: {
+		formGroup: FormGroup;
+		list: JobSeekerDynamicInput[];
+		id: string | undefined;
+	}): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.formBuilder.updateField.replace('{id}', payload.id ? payload.id : ''), {
+				key: payload.formGroup.value.compositeTitle,
+				label: payload.formGroup.value.compositeTitle,
+				type: 'composite',
+				allowed_effect: 'move',
+				children: [...payload.list],
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * remove job seeker custom field
+	 * @return Observable
+	 */
+	getFieldDetails(id: string): Observable<JobSeekerDynamicInput> {
+		return this.http.get(apiPaths.admin.formBuilder.getFieldDetails.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
 	 * remove job seeker custom field
 	 * @return Observable
 	 */

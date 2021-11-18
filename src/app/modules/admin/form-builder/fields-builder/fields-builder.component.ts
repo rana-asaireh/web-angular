@@ -8,7 +8,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
-import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
@@ -23,6 +22,15 @@ export class FieldsBuilderComponent implements OnInit {
 	};
 	createFieldTypeShown = this.fieldsType.single;
 	availableInputsList: JobSeekerDynamicInput[] = [];
+	selectedFieldDetails: JobSeekerDynamicInput | undefined = {
+		children: [],
+		key: '',
+		label: '',
+		multiple: false,
+		placeholder: '',
+		pre_defined: false,
+		type: '',
+	};
 	page = 1;
 	totalDocs = 0;
 
@@ -31,7 +39,6 @@ export class FieldsBuilderComponent implements OnInit {
 		private modalService: NgbModal,
 		public translateService: TranslateService,
 		private toastService: ToastService,
-		private inputBuilderService: InputBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -50,6 +57,7 @@ export class FieldsBuilderComponent implements OnInit {
 	}
 
 	createCustomSingleField($event: FormGroup): void {
+		console.log($event);
 		this.formBuilderDataService.addCustomField($event).subscribe((dynamicField: JobSeekerDynamicInput) => {
 			this.availableInputsList.unshift(dynamicField);
 			$event.reset();
@@ -63,12 +71,50 @@ export class FieldsBuilderComponent implements OnInit {
 		});
 	}
 
-	createCompositeField($event: { formGroup: FormGroup; list: JobSeekerDynamicInput[] }): void {
+	submitCompositeForm($event: { formGroup: FormGroup; list: JobSeekerDynamicInput[]; id: string | undefined }): void {
+		if ($event.id) {
+			this.updateCompositeField($event);
+		} else {
+			this.createCompositeField($event);
+		}
+	}
+
+	createCompositeField($event: {
+		formGroup: FormGroup;
+		list: JobSeekerDynamicInput[];
+		id: string | undefined;
+	}): void {
 		if ($event.formGroup.value.compositeTitle) {
 			this.formBuilderDataService.addCompositeField($event).subscribe((dynamicField: JobSeekerDynamicInput) => {
+				$event.formGroup.reset();
+				this.selectedFieldDetails = undefined;
 				this.availableInputsList.unshift(dynamicField);
 				this.toastService.show(
 					this.translateService.instant('settings.form_builder.new_composite_field_added_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			});
+		} else {
+			scrollToFirstInvalidControl();
+		}
+	}
+
+	updateCompositeField($event: {
+		formGroup: FormGroup;
+		list: JobSeekerDynamicInput[];
+		id: string | undefined;
+	}): void {
+		if ($event.formGroup.value.compositeTitle) {
+			this.formBuilderDataService.updateCompositeField($event).subscribe(() => {
+				$event.formGroup.reset();
+				this.selectedFieldDetails = undefined;
+
+				// TODO :: reflect the update to UI
+				this.toastService.show(
+					this.translateService.instant('settings.form_builder.field_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
@@ -90,7 +136,22 @@ export class FieldsBuilderComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showValidations = true;
 	}
 
-	removeCustomField($event: { id: string; index: number }): void {
+	getFieldDetails(id: string): void {
+		this.formBuilderDataService.getFieldDetails(id).subscribe((fieldDetails: JobSeekerDynamicInput) => {
+			console.log(fieldDetails);
+			this.selectedFieldDetails = fieldDetails;
+		});
+	}
+
+	editField($event: { item: JobSeekerDynamicInput; index: number }): void {
+		// determine which form to show [composite, single]
+		this.createFieldTypeShown = $event.item.children?.length ? this.fieldsType.composite : this.fieldsType.single;
+		if ($event.item._id) {
+			this.getFieldDetails($event.item._id);
+		}
+	}
+
+	removeCustomField($event: { formGroup: FormGroup; id: string; index: number }): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
@@ -102,6 +163,7 @@ export class FieldsBuilderComponent implements OnInit {
 			.then(() => {
 				this.formBuilderDataService.removeCustomField($event.id).subscribe(() => {
 					this.availableInputsList.splice($event.index, 1);
+					this.selectedFieldDetails = undefined;
 					this.toastService.show(
 						this.translateService.instant('settings.form_builder.field_deleted_successfully'),
 						{

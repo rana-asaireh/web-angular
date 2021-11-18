@@ -8,19 +8,19 @@
 	<div
 		[dndDropzone]
 		dndEffectAllowed="move"
-		(dndDrop)="onDropInFormTemplate({ event: $event, list: compositeFields })"
+		(dndDrop)="onDropInFormTemplate({ event: $event, list: compositeFieldsChildren })"
 		class="template-wrapper"
 	>
 		<div dndPlaceholderRef class="dnd-placeholder"></div>
-		<h5 class="text-black-50 text-center mt-5 pt-5" *ngIf="!compositeFields.length">
+		<h5 class="text-black-50 text-center mt-5 pt-5" *ngIf="!compositeFieldsChildren.length">
 			{{ 'settings.form_builder.drag_drop_fields_here' | translate }}
 		</h5>
 		<div
-			*ngFor="let item of compositeFields"
+			*ngFor="let item of compositeFieldsChildren; let index = index"
 			[dndDraggable]="item"
 			dndEffectAllowed="move"
 			(dndStart)="updateMoveFieldType(moveTypes.INTERNAL)"
-			(dndMoved)="moveItem({ item: item, list: compositeFields, effect: 'move' })"
+			(dndMoved)="moveItem({ item: item, list: compositeFieldsChildren, effect: 'move' })"
 			class="d-flex flex-column my-3"
 		>
 			<div class="d-flex flex-row w-100">
@@ -37,13 +37,26 @@
 					(clicked)="showInputConfigModalClicked.emit()"
 				>
 				</hyr-button>
+				<hyr-button
+					classes="btn-none btn-sm"
+					type="button"
+					icon="delete"
+					(clicked)="removeFieldFromComposite(index)"
+				>
+				</hyr-button>
 			</div>
 		</div>
 	</div>
 	<hyr-button
-		(clicked)="formSubmitted.emit({ formGroup: compositeFormGroup, list: compositeFields })"
+		(clicked)="
+			formSubmitted.emit({
+				formGroup: compositeFormGroup,
+				list: compositeFieldsChildren,
+				id: this.compositeFields?._id
+			})
+		"
 		type="button"
 		classes="btn-primary mt-2 px-3"
-		label="others.create"
+		[label]="this.compositeFields?._id ? 'others.update' : 'others.create'"
 	></hyr-button>
 </form>
