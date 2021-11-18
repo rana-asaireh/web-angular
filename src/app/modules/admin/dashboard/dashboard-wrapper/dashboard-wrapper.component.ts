@@ -5,6 +5,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DecimalPipe } from '@angular/common';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -63,7 +64,7 @@ export class DashboardWrapperComponent implements OnInit {
 		this.dashboardService.getAdvancedFiltersData($event).subscribe((data: any) => {
 			this.analytics = data;
 			this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
-				? this.decimalPipe.transform(this.analytics.days_to_hire, '1.2-2') || ''
+				? this.decimalPipe.transform(this.analytics.days_to_hire, NUMBER_ROUND_2_DIGITS) || ''
 				: this.analytics.days_to_hire;
 			this.processAnalytics();
 		});

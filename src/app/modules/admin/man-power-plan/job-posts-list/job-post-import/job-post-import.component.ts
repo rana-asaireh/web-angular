@@ -2,7 +2,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobPostImportModalComponent } from './job-post-import-modal/job-post-import-modal.component';
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { JobPostListService } from '../job-post-list.service';
 import { ADMIN_ROLES } from '@shared/constants';
 
@@ -30,7 +30,7 @@ export class JobPostImportComponent implements OnInit {
 			const blob = new Blob([fileData], {
 				type: 'application/octet-stream',
 			});
-			downloadFile('template.xls', blob);
+			downloadFileUsingBlob('template.xls', blob);
 		});
 	}
 

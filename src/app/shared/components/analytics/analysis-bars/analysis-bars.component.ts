@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges } from '@angular/core';
-import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants';
+import { ANALYTICS_BARS_DEFAULT_LIMIT, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -13,6 +13,7 @@ export class AnalysisBarsComponent implements OnChanges {
 	valuesToPopulate: any;
 	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -38,7 +39,7 @@ export class AnalysisBarsComponent implements OnChanges {
 		return (
 			item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_seeker ||
 			item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_post ||
-			item
+			item[this.currentUserService.getCurrentLanguage().toUpperCase()]
 		);
 	}
 }

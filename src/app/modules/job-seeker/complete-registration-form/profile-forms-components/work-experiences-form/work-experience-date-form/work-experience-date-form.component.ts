@@ -31,13 +31,15 @@ export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	initDatesSchema(): void {
+		const previousDate = new Date();
+		previousDate.setDate(previousDate.getDate() - 1);
 		this.startDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'start_date',
 			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || false,
 			{
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDate() - 1,
+				year: previousDate.getFullYear(),
+				month: previousDate.getMonth() + 1,
+				day: previousDate.getDate(),
 			},
 		);
 		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(
@@ -82,28 +84,31 @@ export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, O
 
 	currentlyWorkingUpdated(index: number): void {
 		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
+			const currentDate = new Date();
+			const previousDate = new Date();
+			previousDate.setDate(previousDate.getDate() - 1);
 			// fill end date value with date of today
 			this.workExperiencesFormGroup(index).controls.end_date.patchValue({
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDate(),
+				year: currentDate.getFullYear(),
+				month: currentDate.getMonth() + 1,
+				day: currentDate.getDate(),
 			});
 
 			// add max validation to start date
 			if (this.startDateInputSchema && this.startDateInputSchema.validation) {
 				this.startDateInputSchema.validation.max = {
-					year: new Date().getFullYear(),
-					month: new Date().getMonth() + 1,
-					day: new Date().getDate() - 1,
+					year: previousDate.getFullYear(),
+					month: previousDate.getMonth() + 1,
+					day: previousDate.getDate(),
 				};
 			}
 
 			// add max validation to end date
 			if (this.endDateInputSchema && this.endDateInputSchema.validation) {
 				this.endDateInputSchema.validation.max = {
-					year: new Date().getFullYear(),
-					month: new Date().getMonth() + 1,
-					day: new Date().getDate(),
+					year: currentDate.getFullYear(),
+					month: currentDate.getMonth() + 1,
+					day: currentDate.getDate(),
 				};
 			}
 		} else {

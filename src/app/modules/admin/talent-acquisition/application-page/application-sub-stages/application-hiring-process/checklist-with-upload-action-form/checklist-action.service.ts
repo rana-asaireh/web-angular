@@ -2,8 +2,6 @@ import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { CheckListItem } from '@shared/models/stages.model';
-import { User } from '@shared/models/user.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { map } from 'rxjs/operators';
 
@@ -51,28 +49,6 @@ export class ChecklistActionService {
 			apiPaths.admin.talentAcquisition.checklistItemApproval.replace('{id}', applicationId),
 			params,
 		);
-	}
-
-	isCheckListItemVisibleForUser(checkListItem: CheckListItem, user: User): boolean {
-		const userNationality = user?.nationality;
-		if (userNationality) {
-			const matchedNationality = checkListItem?.candidate_nationalities?.find(
-				(nationality: any) => nationality._id === userNationality,
-			);
-			const matchedCountryOfResidence = checkListItem?.countries_of_residence?.find(
-				(countryOfResidence: any) => countryOfResidence._id === (user as any)?.current_country_of_residence,
-			);
-			return (
-				((checkListItem.exclude_candidate_nationalities && !matchedNationality) ||
-					(!checkListItem.exclude_candidate_nationalities && !!matchedNationality) ||
-					!checkListItem?.candidate_nationalities?.length) &&
-				((checkListItem.exclude_countries_of_residence && !matchedCountryOfResidence) ||
-					(!checkListItem.exclude_countries_of_residence && !!matchedCountryOfResidence) ||
-					!checkListItem?.countries_of_residence?.length)
-			);
-		}
-		// if no nationality, then show him all items 🤔
-		return true;
 	}
 
 	getSuitableVisas(jobSeekerId: string, jobPostId: string): Observable<VisaManagementItemGetModel[]> {

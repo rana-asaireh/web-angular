@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -23,6 +23,7 @@ export class EvaluationResultsComponent implements OnInit {
 	averageScore = 0;
 	scoreFullMark = 5;
 	evaluationFormLayoutContent = '';
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
 		private currentUserService: CurrentUserService,

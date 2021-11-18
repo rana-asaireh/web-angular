@@ -72,6 +72,7 @@ import { DropdownValuesRendererComponent } from './components/dropdown-values-re
 import { MapComponent } from './components/map/map.component';
 import { LocalizedDatePipe } from './pipes/localized-date.pipe';
 import { StickySideBareDirective } from './components/sticky-side-bar/sticky-side-bar.directive';
+import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
 
 const components = [
 	TextBoxComponent,
@@ -133,6 +134,7 @@ const components = [
 	SafeHtmlPipe,
 	LocalizedDatePipe,
 	StickySideBareDirective,
+	SkeletonLoaderComponent,
 ];
 
 @NgModule({

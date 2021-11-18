@@ -22,9 +22,9 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { DEBOUNCE_TIME } from '@shared/constants';
 import { EditorService } from '@shared/components/editor/editor.service';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -418,7 +418,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			})
 			.subscribe((response: any) => {
 				this.fileService.getFile(response.file).subscribe(buffer => {
-					downloadFile(response.file, buffer);
+					downloadFileUsingBlob(response.file, buffer);
 				});
 			});
 	}
@@ -563,11 +563,9 @@ export class OfferDetailsFormComponent implements OnInit {
 
                             float: left;
                           }
-                          .offer-container {
-                              padding:5px;
-                              figure {
-                                margin: auto;
-                              }
+                          .offer-container figure {
+                            	padding:5px;
+                            	margin: auto;  
                           }
                           .total-benefit,
                           .table-header {

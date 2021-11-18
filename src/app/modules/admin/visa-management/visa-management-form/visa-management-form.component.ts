@@ -26,7 +26,6 @@ import { VisaManagementService } from '../service/visa-management.service';
 })
 export class VisaManagementFormComponent implements OnInit {
 	form = new FormGroup({});
-	today = new Date();
 	visaNumber = new TextBox({
 		key: 'visa_number',
 		type: 'number',
@@ -64,11 +63,6 @@ export class VisaManagementFormComponent implements OnInit {
 	});
 	endDate = new Datepicker({
 		key: 'visa_end_date',
-		value: {
-			day: this.today.getDate() + 1,
-			month: this.today.getMonth() + 1,
-			year: this.today.getFullYear(),
-		} as any,
 		label: 'settings.visa_management.end_date',
 		validation: {
 			required: true,
@@ -166,11 +160,11 @@ export class VisaManagementFormComponent implements OnInit {
 	}
 
 	initializeForm(): void {
-		(this.endDate.validation || {}).min = {
-			day: this.today.getDate() + 1,
-			month: this.today.getMonth() + 1,
-			year: this.today.getFullYear(),
-		};
+		const nextDate = new Date();
+		nextDate.setDate(nextDate.getDate() + 1);
+		const maxDate = generateDateObject(nextDate, true);
+		(this.endDate.validation || {}).min = { ...maxDate };
+		this.endDate.value = { ...maxDate } as any;
 		this.form = this.inputGeneratorService.generateFormGroup([
 			this.visaNumber,
 			this.visaJob,

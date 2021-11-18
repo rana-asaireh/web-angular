@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { UniversitiesService } from '../../../../../admin/dropdown-values/universities/universities.service';
@@ -20,7 +20,7 @@ import { apiPaths } from '@shared/api-paths';
 	templateUrl: './education-form.component.html',
 	styleUrls: ['./education-form.component.scss'],
 })
-export class EducationFormComponent implements OnInit, OnChanges {
+export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() educationForm: any;
@@ -40,6 +40,7 @@ export class EducationFormComponent implements OnInit, OnChanges {
 	};
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() fieldsList = [];
+	@Input() educationFormValue: any;
 
 	// form inputs
 	@Input() country = this.schemaGeneratorService.generateSchema('country');
@@ -53,7 +54,6 @@ export class EducationFormComponent implements OnInit, OnChanges {
 	@Input() endDate = this.schemaGeneratorService.generateSchema('end_date');
 	@Input() currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
 	@Input() initialCountry = '';
-	currentSelectedHighEducation = '';
 	selectedCountryId = '';
 	selectedEducationQualification = '';
 
@@ -79,6 +79,12 @@ export class EducationFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	ngAfterViewInit(): void {
+		if (this.grade.validation && this.educationFormValue?.grading_system) {
+			this.grade.validation.max = this.educationFormValue?.grading_system;
+		}
+	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
 		if (changes.fields?.currentValue) {
@@ -87,7 +93,7 @@ export class EducationFormComponent implements OnInit, OnChanges {
 			// update education qualifications based on highest education
 			this.getEducationQualificationsList();
 			// TODO:: get highest education value on change to hide university_or_school and field_of_study and later this should be dynamic from backend
-			this.currentSelectedHighEducation = changes.selectedHighestEducation?.currentValue?.value;
+			this.selectedEducationQualification = changes.selectedHighestEducation?.currentValue?.value;
 			this.educationForms.controls.forEach((_, index: number) => {
 				setTimeout(() => {
 					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);
@@ -114,6 +120,11 @@ export class EducationFormComponent implements OnInit, OnChanges {
 
 		if (changes.initialCountry?.currentValue) {
 			this.countryChanged({ id: this.initialCountry }, this.index);
+		}
+
+		if (changes.grade?.currentValue) {
+			// copy the grade input object so that each education form has its own grade object, with its own validations
+			this.grade = JSON.parse(JSON.stringify(this.grade));
 		}
 	}
 
@@ -172,7 +183,7 @@ export class EducationFormComponent implements OnInit, OnChanges {
 				}
 
 				// get current selected educations qualifications
-				this.currentSelectedHighEducation = educationsLessThanHighestEducation.find((educationLevel: any) => {
+				this.selectedEducationQualification = educationsLessThanHighestEducation.find((educationLevel: any) => {
 					return educationLevel._id === this.educationForms?.value[this.index]?.educational_qualification;
 				})?.job_seeker;
 
@@ -245,14 +256,10 @@ export class EducationFormComponent implements OnInit, OnChanges {
 
 	// match grade value when grading changed
 	gradingChanged(): void {
-		this.educationForms.controls.forEach((_, index: number) => {
-			if (this.grade.validation) {
-				this.grade.validation.max = this.educationFormGroup(index).controls.grading_system?.value;
-			}
-			this.educationFormGroup(index).controls.grade.patchValue(
-				this.educationFormGroup(index).controls.grading_system.value,
-			);
-		});
+		if (this.grade.validation) {
+			this.grade.validation.max = this.educationForm.controls.grading_system?.value;
+		}
+		this.educationForm.controls.grade.patchValue(this.educationForm.controls.grading_system.value);
 	}
 
 	removeEducationFrom(index: number): void {

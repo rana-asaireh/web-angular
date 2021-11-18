@@ -16,7 +16,7 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 
@@ -58,6 +58,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	});
 	evaluationInformation: { categoryId: string; score: number; allFreeQuestions: boolean; weight: number }[] = [];
 	scoreFullMark = 5;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
 		public modal: NgbActiveModal,

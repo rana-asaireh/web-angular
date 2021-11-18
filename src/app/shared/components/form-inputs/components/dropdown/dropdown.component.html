@@ -1,8 +1,12 @@
 <div [formGroup]="form">
 	<div class="input-group" *ngIf="!input?.config?.isTagMenu && !input?.config?.withCheckboxes">
+		<div class="w-100 primary-radius overflow-hidden" *ngIf="!input.options?.length && !isLoaderHidden">
+			<hyr-skeleton-loader></hyr-skeleton-loader>
+		</div>
 		<ng-select
 			#select
-			class="select-menu w-100"
+			[class.d-block]="input.options?.length || isLoaderHidden"
+			class="select-menu w-100 d-none"
 			[multiple]="input?.config?.multiple"
 			[(ngModel)]="menuModel"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"

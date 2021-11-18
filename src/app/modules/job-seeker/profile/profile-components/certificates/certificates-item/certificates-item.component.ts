@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { downloadFile } from '@shared/utilities/download-file';
-import { FilesService } from '@shared/services/files.service';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-certificates-item',
@@ -11,11 +11,9 @@ import { TranslateService } from '@ngx-translate/core';
 export class CertificatesItemComponent implements OnInit {
 	@Input() field = { certificate: '', institute_name: '', start_date: '', end_date: '', document: '' };
 
-	constructor(private filesService: FilesService, public translateService: TranslateService) {}
+	constructor(public translateService: TranslateService) {}
 	getCertificate(): void {
-		this.filesService.getFile(this.field.document).subscribe(res => {
-			downloadFile(this.field.document, res);
-		});
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', this.field.document), this.field.document);
 	}
 	ngOnInit(): void {}
 }

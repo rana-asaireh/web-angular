@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { DROPDOWN_VALUES_SECTION_TYPES, LANGUAGE } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, LANGUAGE, LIMIT_10 } from '@shared/constants';
 import { ApiPaths, FilterOptions, Item, List } from '@shared/models/dropdown-values.model';
 import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -29,7 +29,8 @@ export class ListService {
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
 			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
 			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}
-			${options.exact_match ? '&exact_match=' + options.exact_match : ''}`,
+			${options.exact_match ? '&exact_match=' + options.exact_match : ''}
+			${'&limit=' + (options.limit || LIMIT_10)}`,
 			)
 			.pipe(
 				map((data: any) => {

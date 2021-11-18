@@ -214,6 +214,8 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-templates/{id}`,
 			delete: `${environment.apiPath}/job-templates/{id}`,
 			getSuggested: `${environment.apiPath}/job-templates/job-code-suggestion`,
+			bulkDownloadJobTemplate: `${environment.apiPath}/job-templates/bulk-job-template-download`,
+			bulkUploadJobTemplate: `${environment.apiPath}/job-templates/bulk-job-template-upload`,
 		},
 		jobQuestions: {
 			getAll: `${environment.apiPath}/questionnaires/`,
@@ -403,6 +405,9 @@ export const apiPaths = {
 		},
 	},
 	jobSeeker: {
+		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-from`,
+		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-from/{id}`,
+		activateRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',

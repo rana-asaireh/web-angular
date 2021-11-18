@@ -145,8 +145,15 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-
 				this.addSchemaControl(this.inputData?.options ? 'array' : 'control');
+				if (this.inputData?.answer) {
+					this.inputData?.answer.forEach(optionAnswer => {
+						const selectedOption = this.inputData?.options?.find(option => option.option === optionAnswer);
+						if (selectedOption?.with_comment) {
+							this.selectedWithCommentOptions.push(optionAnswer);
+						}
+					});
+				}
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				let answer = this.inputData.answer ? this.inputData.answer[0] : '';
@@ -276,6 +283,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 		if (item && inputData.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
 			if (item.with_comment) {
 				this.addCommentControl();
+			} else {
+				// remove comment
+				this.formGroup.removeControl(this.inputData?.label + '_comment');
 			}
 			this.isCommentBoxShown = item.with_comment || false;
 		} else if (item && inputData.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
@@ -294,6 +304,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addCommentControl();
 				this.isCommentBoxShown = true;
 			} else {
+				// remove comment
+				this.formGroup.removeControl(this.inputData?.label + '_comment');
 				this.isCommentBoxShown = false;
 			}
 		}
