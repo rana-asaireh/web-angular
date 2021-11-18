@@ -1,0 +1,12 @@
+.available-inputs-list {
+	max-height: 85vh;
+	overflow-y: auto;
+	.remove-btn {
+		right: 16px;
+	}
+	:host-context([dir='rtl']) {
+		.remove-btn {
+			left: 16px;
+		}
+	}
+}

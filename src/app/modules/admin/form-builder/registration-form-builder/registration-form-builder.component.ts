@@ -7,13 +7,14 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FormBuilderDataService } from '../services/form-builder-data.service';
+import { JobSeekerDynamicInput, JobSeekerDynamicModel } from '@shared/models/job-seeker-dynamic-field.model';
 
 @Component({
-	selector: 'hyr-generate-registration-form',
-	templateUrl: './generate-registration-form.component.html',
-	styleUrls: ['./generate-registration-form.component.scss'],
+	selector: 'hyr-registration-form-builder',
+	templateUrl: './registration-form-builder.component.html',
+	styleUrls: ['./registration-form-builder.component.scss'],
 })
-export class GenerateRegistrationFormComponent implements OnInit {
+export class RegistrationFormBuilderComponent implements OnInit {
 	stepsNumber = 1;
 	activeStepNumber = 0;
 	formStepsNumbers: number[] = [];
@@ -65,7 +66,9 @@ export class GenerateRegistrationFormComponent implements OnInit {
 			},
 		],
 	];
-	availableInputsList = [];
+	availableInputsList: JobSeekerDynamicInput[] = [];
+	page = 1;
+	totalDocs = 0;
 	formName: DynamicInput = {
 		key: 'formName',
 		label: '',
@@ -93,11 +96,15 @@ export class GenerateRegistrationFormComponent implements OnInit {
 		this.formStepsNumbers = [...Array(this.templateSections.length).keys()];
 	}
 
-	getAvailableInputsList(): void {
-		// TODO:: change any to type
-		this.formBuilderDataService.getAvailableInputsList().subscribe((data: any) => {
-			this.availableInputsList = data;
+	getAvailableInputsList(page: number = 1): void {
+		this.formBuilderDataService.getAvailableInputsList({ page }).subscribe((data: JobSeekerDynamicModel) => {
+			this.totalDocs = data.totalDocs;
+			this.availableInputsList = [...this.availableInputsList, ...data?.docs];
 		});
+	}
+
+	loadMoreInputsClicked(): void {
+		this.getAvailableInputsList(++this.page);
 	}
 
 	addNewStep(): void {

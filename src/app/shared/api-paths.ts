@@ -32,6 +32,11 @@ export const apiPaths = {
 			update: `${environment.apiPath}/sla-reminders/{id}`,
 			delete: `${environment.apiPath}/sla-reminders/{id}`,
 		},
+		formBuilder: {
+			availableInputFieldsList: `${environment.apiPath}/job-seeker-from-fields`,
+			addCustomField: `${environment.apiPath}/job-seeker-from-fields`,
+			removeCustomField: `${environment.apiPath}/job-seeker-from-fields/{id}`,
+		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {

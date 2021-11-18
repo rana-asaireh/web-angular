@@ -1,0 +1,33 @@
+<div class="available-inputs-list pb-5">
+	<div
+		*ngFor="let item of availableInputsList; let index = index"
+		[dndDraggable]="item"
+		[dndEffectAllowed]="item?.allowed_effect ? item.allowed_effect : 'none'"
+		class="primary-border primary-radius mt-3 px-3 pt-1 position-relative"
+	>
+		<div class="remove-btn position-absolute" *ngIf="!item.pre_defined">
+			<hyr-button
+				icon="delete"
+				type="button"
+				classes="btn-sm primary-border p-1 text-danger"
+				(clicked)="removeCustomFieldClicked.emit({ id: item._id, index: index })"
+			></hyr-button>
+		</div>
+		<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="item"></hyr-dynamic-input-painter>
+
+		<!--Composite field type-->
+		<div class="list-container mt-3" *ngIf="item?.children">
+			<div *ngFor="let subSection of item?.children" class="primary-border primary-radius p-2 mt-2">
+				<!--                <hyr-dynamic-input-painter [formGroup]="formGroup" ></hyr-dynamic-input-painter>-->
+			</div>
+		</div>
+	</div>
+	<div class="my-3 p-2" *ngIf="totalDocs > 10 && availableInputsList.length < totalDocs">
+		<hyr-button
+			classes="btn-primary"
+			type="button"
+			label="others.load_more"
+			(clicked)="loadMoreClicked.emit()"
+		></hyr-button>
+	</div>
+</div>

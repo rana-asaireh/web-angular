@@ -1,0 +1,42 @@
+<div class="h-100 d-flex flex-column">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
+			{{ 'settings.form_builder.manage_registration_form_fields' | translate }}
+		</h2>
+	</div>
+	<form class="row no-gutters flex-column flex-md-row pt-1">
+		<div class="col-md-9">
+			<ul ngbNav [(activeId)]="createFieldTypeShown" class="nav-links fs-13 px-2">
+				<li [ngbNavItem]="fieldsType.single">
+					<a ngbNavLink>{{ 'settings.form_builder.create_custom_single_field' | translate }}</a>
+				</li>
+				<li [ngbNavItem]="fieldsType.composite">
+					<a ngbNavLink>{{ 'settings.form_builder.create_composite_fields' | translate }}</a>
+				</li>
+			</ul>
+			<div class="list-container bg-white mx-4 p-4">
+				<hyr-custom-single-field-builder-form
+					*ngIf="createFieldTypeShown === fieldsType.single"
+					(formSubmitted)="createCustomSingleField($event)"
+				></hyr-custom-single-field-builder-form>
+				<hyr-composite-field-builder-submit-form
+					*ngIf="createFieldTypeShown === fieldsType.composite"
+					(showInputConfigModalClicked)="showInputConfigModal()"
+					(formSubmitted)="createCompositeField($event)"
+				>
+				</hyr-composite-field-builder-submit-form>
+			</div>
+		</div>
+
+		<div class="col-md-3 bg-white list-container p-3 mt-2">
+			<hyr-form-builder-available-inputs-list
+				[availableInputsList]="availableInputsList"
+				[totalDocs]="totalDocs"
+				[canRemoveCustomFields]="true"
+				(removeCustomFieldClicked)="removeCustomField($event)"
+				(loadMoreClicked)="loadMoreInputs()"
+			>
+			</hyr-form-builder-available-inputs-list>
+		</div>
+	</form>
+</div>

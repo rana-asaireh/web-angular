@@ -433,6 +433,8 @@ export const INPUT_BUILDER_TYPES = {
 	DROPDOWN_LIST: 'dropdown_list',
 	UPLOAD: 'upload',
 	VISA_DROPDOWN: 'visa_management',
+	DATE: 'date',
+	PHONE: 'phone',
 };
 
 export enum DROPDOWN_VALUES {
@@ -456,10 +458,6 @@ export enum DROPDOWN_VALUES {
 	HIRING_TYPES = 'hiringTypes',
 	HIRING_SOURCES = 'hiringSources',
 }
-export const WEBSITE_TITLES = {
-	SAMSUNG: 'Samsung Engineering',
-	COOLINC: 'COOL INC',
-};
 
 export const COPY_JOB_POST_TYPES = {
 	NEW_VACANCY: 'new_vacancy',

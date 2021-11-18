@@ -1,0 +1,15 @@
+@import 'src/app/styles/variables';
+
+.template-wrapper {
+	min-height: 300px;
+}
+
+.dnd-placeholder {
+	background-color: $body-bg;
+	min-height: 50px;
+	border: 1px dashed green;
+}
+
+.input-item {
+	width: inherit;
+}

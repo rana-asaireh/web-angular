@@ -1,130 +1,73 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import { FormGroup } from '@angular/forms';
+import { JobSeekerDynamicInput } from '@shared/models/job-seeker-dynamic-field.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class FormBuilderDataService {
-	constructor() {}
+	constructor(private http: HttpClient, private inputBuilderService: InputBuilderService) {}
 
 	/**
-	 * get available inputs list
+	 * get available job seekers inputs list
 	 * @return Observable
 	 */
-	getAvailableInputsList(): Observable<any> {
-		return of([
-			{
-				content: 'I was originally right',
-				effectAllowed: 'move',
-				disable: false,
-				handle: false,
-				isSection: false,
-			},
-			{
-				content: 'Section',
-				effectAllowed: 'move',
-				disable: false,
-				handle: false,
-				isSection: true,
-				_id: '1312312312',
-				subSections: [
-					{
-						content: 'Sub 1',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-					{
-						content: 'Sub 2',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-				],
-			},
-			{
-				content: 'Education experience',
-				effectAllowed: 'move',
-				disable: false,
-				handle: false,
-				isSection: true,
-				_id: '131234412312',
-				subSections: [
-					{
-						content: 'Sub 1',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-					{
-						content: 'Sub 2',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-				],
-			},
-			{
-				content: 'skills',
-				effectAllowed: 'move',
-				disable: false,
-				handle: false,
-				isSection: true,
-				_id: '131234412312',
-			},
-			{
-				content: 'Work Experience ',
-				effectAllowed: 'move',
-				disable: false,
-				handle: false,
-				isSection: true,
-				_id: '123123123312',
-				subSections: [
-					{
-						content: 'Sub Work Experience 1',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-					{
-						content: 'Sub 2 Work Experience',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-					{
-						content: 'Sub 3 Work Experience',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-				],
-			},
-			{
-				content: 'Righter',
-				effectAllowed: 'move',
-				disable: false,
-				handle: false,
-			},
-			{
-				content: 'Rightest',
-				effectAllowed: 'copyMove',
-				disable: false,
-				handle: false,
-			},
-			{
-				content: 'Right move',
-				effectAllowed: 'move',
-				disable: false,
-				handle: true,
-			},
-		]);
+	getAvailableInputsList(query: { page: number } = { page: 1 }): Observable<any> {
+		return this.http.get(`${apiPaths.admin.formBuilder.availableInputFieldsList}?page=${query.page}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * add new job seeker custom field
+	 * @return Observable
+	 */
+	addCustomField(payload: FormGroup): Observable<any> {
+		return this.http
+			.post(apiPaths.admin.formBuilder.addCustomField, this.inputBuilderService.formatPayLoad(payload))
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * add new job seeker composite field
+	 * @return Observable
+	 */
+	addCompositeField(payload: { formGroup: FormGroup; list: JobSeekerDynamicInput[] }): Observable<any> {
+		return this.http
+			.post(apiPaths.admin.formBuilder.addCustomField, {
+				key: payload.formGroup.value.compositeTitle,
+				label: payload.formGroup.value.compositeTitle,
+				type: 'composite',
+				allowed_effect: 'move',
+				children: [...payload.list],
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * remove job seeker custom field
+	 * @return Observable
+	 */
+	removeCustomField(id: string): Observable<any> {
+		return this.http.delete(apiPaths.admin.formBuilder.removeCustomField.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }

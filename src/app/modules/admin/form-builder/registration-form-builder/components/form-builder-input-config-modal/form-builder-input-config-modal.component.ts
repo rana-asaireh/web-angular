@@ -14,14 +14,6 @@ export class FormBuilderInputConfigModalComponent implements OnInit {
 	@Input() inputData: DynamicInput | undefined;
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
-	// @Input() availableInputTypes = {
-	//     text_box: true,
-	//     single_option: true,
-	//     multiple_options: true,
-	//     dropdown_values: true,
-	//     dropdown_list: true,
-	//     visa_dropdown: false,
-	// };
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 

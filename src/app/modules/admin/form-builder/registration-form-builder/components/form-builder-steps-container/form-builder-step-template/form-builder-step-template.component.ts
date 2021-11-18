@@ -31,7 +31,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	}
 
 	showSectionConfigModal(): void {
-		const sectionConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
+		this.modalService.open(InputBuilderModalComponent, {
 			size: 'lg',
 			centered: true,
 			backdrop: 'static',

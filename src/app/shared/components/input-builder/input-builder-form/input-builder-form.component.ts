@@ -19,26 +19,19 @@ import { TranslateService } from '@ngx-translate/core';
 export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
-	@Input() availableInputTypes = {
-		text_box: true,
-		single_option: true,
-		multiple_options: true,
-		dropdown_values: true,
-		dropdown_list: true,
-		visa_dropdown: true,
-	};
+	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
-		value: 'free_text',
+		value: 'text_input',
 		options: [],
 		validation: {
 			required: true,
 		},
 		config: {
-			translationsPrefix: 'talent_acquisition',
+			translationsPrefix: 'settings.form_builder',
 		},
 	});
 	dropdownValues: InputBase<string> = new Dropdown({
@@ -175,6 +168,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: 'settings.form_builder.length',
 		config: { hideTopLabel: true },
 	});
+	maxLength: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'maxLength',
+		type: 'number',
+		label: 'settings.form_builder.maxLength',
+		config: { hideTopLabel: true },
+	});
 	choice: InputBase<string> = new TextArea({
 		key: 'choice',
 		label: 'settings.form_builder.answer_choice',
@@ -198,56 +198,15 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.initializeForm();
 	}
 
-	ngOnDestroy(): void {
-		// on destroy remove controls
-		this.removeAllControls();
-	}
-
 	initializeForm(): void {
-		if (this.inputTypes && this.inputTypes.options) {
-			if (this.availableInputTypes.text_box) {
-				this.inputTypes.options.push({
-					id: 1,
-					key: INPUT_BUILDER_TYPES.FREE_TEXT,
-					value: INPUT_BUILDER_TYPES.FREE_TEXT,
-				});
-			}
-			if (this.availableInputTypes.multiple_options) {
-				this.inputTypes.options.push({
-					id: 2,
-					key: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-					value: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				});
-			}
-			if (this.availableInputTypes.single_option) {
-				this.inputTypes.options.push({
-					id: 3,
-					key: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-					value: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-				});
-			}
-			if (this.availableInputTypes.dropdown_values) {
-				this.inputTypes.options.push({
-					id: 4,
-					key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-					value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				});
-			}
-			if (this.availableInputTypes.dropdown_list) {
-				this.inputTypes.options.push({
-					id: 3,
-					key: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					value: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				});
-			}
-			if (this.availableInputTypes.visa_dropdown) {
-				this.inputTypes.options.push({
-					id: 5,
-					key: INPUT_BUILDER_TYPES.VISA_DROPDOWN,
-					value: INPUT_BUILDER_TYPES.VISA_DROPDOWN,
-				});
-			}
-		}
+		// show sub/all input types options
+		this.inputTypes.options = this.availableInputTypes.map((inputType: string, index: number) => {
+			return {
+				id: index,
+				key: inputType,
+				value: inputType,
+			};
+		});
 
 		// in update case init the values
 		if (this.inputData) {
@@ -266,8 +225,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
 		this.formGroup.addControl('isNumber', this.inputsGenerator.generateFormControl(this.isNumber));
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
+		this.formGroup.addControl('maxLength', this.inputsGenerator.generateFormControl(this.maxLength));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
+
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
 			this.choice.value = option.option;
@@ -286,15 +247,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	removeAllControls(): void {
-		this.formGroup.removeControl('inputTypes');
-		this.formGroup.removeControl('inputLabel');
-		this.formGroup.removeControl('inputPlaceHolder');
-		this.formGroup.removeControl('dropdownValues');
-		this.formGroup.removeControl('isRequired');
-		this.formGroup.removeControl('isNumber');
-		this.formGroup.removeControl('inputLength');
-		this.formGroup.removeControl('withComment');
-		this.formGroup.removeControl('inputValues');
+		Object.keys(this.formGroup.controls).forEach((controlName: string) => {
+			this.formGroup.removeControl(controlName);
+		});
 	}
 
 	// list of answer options
@@ -329,5 +284,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		} else {
 			this.formGroup.removeControl('dropdownValues');
 		}
+	}
+
+	ngOnDestroy(): void {
+		// on destroy remove controls
+		this.removeAllControls();
 	}
 }

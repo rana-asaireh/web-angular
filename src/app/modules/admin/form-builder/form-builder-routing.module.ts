@@ -1,12 +1,15 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { RegistrationFormBuilderListComponent } from './registration-form-builder-list/registration-form-builder-list.component';
-import { GenerateRegistrationFormComponent } from './generate-registration-form/generate-registration-form.component';
+import { FieldsBuilderComponent } from './fields-builder/fields-builder.component';
+import { RegistrationFormBuilderComponent } from './registration-form-builder/registration-form-builder.component';
 
 // TODO :: update guards
 const routes: Routes = [
 	{ path: '', component: RegistrationFormBuilderListComponent },
-	{ path: 'update/:id', component: GenerateRegistrationFormComponent },
+	{ path: 'create', component: RegistrationFormBuilderComponent },
+	{ path: 'update/:id', component: RegistrationFormBuilderComponent },
+	{ path: 'fields-builder', component: FieldsBuilderComponent },
 ];
 
 @NgModule({

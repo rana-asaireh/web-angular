@@ -853,14 +853,33 @@
 			"with_comment": "مع تعليق",
 			"please_clarify_your_answer": "الرجاء توضيح اجابتك",
             "reg_form_builder":"صانع نماذج التسجيل",
+            "fields_builder": "صانع الحقول",
             "reg_form_builder_list": "قائمة نماذج التسجيل",
             "add_new": "أضف جديد",
             "add_new_section": "أضف قسم جديد",
             "add_new_registration_form": "اضف نموذج تسجيل جديد",
             "update_registration_form": "تحديث نموذج التسجيل",
             "form_name": "اسم النموذج",
-            "you_cant_add_input_directly_without_section": "لا يمكنك إضافة مدخل بدون قسم رئيسي "
-		},
+            "you_cant_add_input_directly_without_section": "لا يمكنك إضافة مدخل بدون قسم رئيسي ",
+            "create_composite_fields": "انشاء حقول مركبة",
+            "create_custom_single_field": "انشاء حقل مخصص",
+            "text_input": "مدخل نص",
+            "free_text": "نص حر",
+            "multiple_choices": "خيارات متعددة",
+            "single_choices": "خيار واحد",
+            "dropdown_values": "قيم قائمة منسدلة",
+            "dropdown_list": "قائمة منسدلة",
+            "upload": "تحميل",
+            "date": "التاريخ",
+            "are_you_sure_want_to_delete_this_custom_field": "هل أنت متأكد انك تريد حذف هذا الحقل المخصص؟",
+            "field_deleted_successfully": "تم حذف الحقل بنجاح",
+            "new_custom_field_added_successfully": "تم اضافة حقل مخصص جديد",
+            "composite_title": "عنوان الحقول المركبة",
+            "new_composite_field_added_successfully": "تم اضافة حقل مركب بنجاح",
+            "manage_registration_form_fields": "إدارة حقول نموذج التسجيل",
+            "drag_drop_fields_here": "اسحب و ضع حقولك هنا",
+            "field_with_same_key_already_added": "حقل بنفس المفتاح مضاف مسبقا"
+        },
 		"dictionary": {
 			"dictionary": "القاموس",
 			"create_new": "خلق جديد إبداع جديد",
@@ -1207,7 +1226,8 @@
 		"share": "مشاركة",
         "show_more": "عرض المزيد",
         "english_name": "الاسم بالانجليزية",
-        "arabic_name": "الاسم بالعربية"
+        "arabic_name": "الاسم بالعربية",
+        "load_more": "تحميل المزيد"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1816,12 +1836,6 @@
 		"save_item": "Save Item",
 		"questionnaire": "استبيان",
 		"current_stage": "المرحلة الحالية",
-		"free_text": "نص حر",
-		"multiple_choices": "خيارات متعددة",
-		"single_choices": "خيار واحد",
-		"dropdown_values": "قيم قائمة منسدلة",
-		"dropdown_list": "قائمة منسدلة",
-		"upload": "تحميل",
 		"visa_management": "قائمة تأشيرات منسدلة"
 	},
 	"candidate_search": {

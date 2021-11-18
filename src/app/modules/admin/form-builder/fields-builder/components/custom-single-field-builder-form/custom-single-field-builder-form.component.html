@@ -1,0 +1,12 @@
+<hyr-input-builder-form
+	[formGroup]="formGroup"
+	[inputData]="inputData"
+	[showValidations]="true"
+	[isInputRequired]="isInputRequired"
+></hyr-input-builder-form>
+<hyr-button
+	(clicked)="formSubmitted.emit(formGroup)"
+	type="button"
+	classes="btn-primary mt-2 px-3"
+	label="others.create"
+></hyr-button>

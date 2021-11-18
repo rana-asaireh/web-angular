@@ -9,6 +9,9 @@ import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -77,7 +80,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	generateInputSchema(): void {
 		switch (this.inputData?.type) {
-			case this.inputBuilderTypes.TEXT_INPUT || this.inputBuilderTypes.FREE_TEXT:
+			case this.inputBuilderTypes.TEXT_INPUT:
+			case this.inputBuilderTypes.FREE_TEXT:
 				const inputObject = {
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
@@ -120,7 +124,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 				});
 				this.addSchemaControl();
 				break;
-
 			case this.inputBuilderTypes.MULTIPLE_CHOICES:
 				this.inputSchema = new Checkbox({
 					key: this.inputData.key || this.inputData.label,
@@ -201,6 +204,45 @@ export class DynamicInputPainterComponent implements OnChanges {
 							value: option1.option,
 						};
 					}),
+				});
+				this.addSchemaControl();
+				break;
+			case this.inputBuilderTypes.UPLOAD:
+				this.inputSchema = new FileUpload({
+					key: this.inputData.key || this.inputData.label,
+					label: this.inputData.label,
+					config: {
+						...this.inputData?.config,
+					},
+					validation: {
+						required: this.inputData?.validations?.exists,
+					},
+				});
+				this.addSchemaControl();
+				break;
+			case this.inputBuilderTypes.DATE:
+				this.inputSchema = new Datepicker({
+					key: this.inputData.key || this.inputData.label,
+					label: this.inputData.label,
+					config: {
+						...this.inputData?.config,
+					},
+					validation: {
+						required: this.inputData?.validations?.exists,
+					},
+				});
+				this.addSchemaControl();
+				break;
+			case this.inputBuilderTypes.PHONE:
+				this.inputSchema = new PhoneInput({
+					key: this.inputData.key || this.inputData.label,
+					type: 'phone-input',
+					label: 'others.input.label.mobile',
+					config: {
+						...this.inputData?.config,
+					},
+					value: '',
+					validation: { required: this.inputData?.validations?.exists },
 				});
 				this.addSchemaControl();
 				break;

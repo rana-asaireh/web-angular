@@ -421,6 +421,20 @@ export class LeftNavService {
 						link: '/admin/form-builder',
 						// TODO:: add permession
 						hasPermission: true,
+						children: [
+							{
+								title: 'settings.form_builder.fields_builder',
+								link: '/admin/form-builder/fields-builder',
+								// TODO:: add permession
+								hasPermission: true,
+							},
+							{
+								title: 'settings.form_builder.reg_form_builder',
+								link: '/admin/form-builder',
+								// TODO:: add permession
+								hasPermission: true,
+							},
+						],
 					},
 					{
 						title: 'settings.dictionary.dictionary',
