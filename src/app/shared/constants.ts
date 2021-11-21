@@ -509,3 +509,9 @@ export const LIMIT_10 = 10;
 export const LIMIT_1000 = 1000;
 
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
+export const PX_TO_CM = 0.026458;
+export const A4_SIZE = {
+	// in cm
+	WIDTH: 21,
+	HEIGHT: 29.7,
+};
