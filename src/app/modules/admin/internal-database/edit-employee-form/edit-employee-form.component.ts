@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -34,6 +35,7 @@ export class EditEmployeeFormComponent implements OnInit {
 		private internalDatabaseService: InternalDatabaseService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -240,5 +242,9 @@ export class EditEmployeeFormComponent implements OnInit {
 	getItemName(item?: DropdownItem): string {
 		const currentLang = this.translateService.currentLang.toUpperCase();
 		return item?.translations ? item?.translations[currentLang]?.name : '';
+	}
+
+	goBack(): void {
+		this.location.back();
 	}
 }

@@ -342,7 +342,7 @@ export class TalentAcquisitionFiltersServiceService {
 							}),
 						],
 					},
-					...this.getInternalDatabaseFilters(),
+					...this.getInternalDatabaseFilters(websiteSettings as WebsiteSettings),
 				];
 				if (this.hasMultipleRegestrationForms) {
 					filterSections.unshift({
