@@ -269,6 +269,19 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				control: formGroupValue?.otherInformation?.lastActive,
 				single: true,
 			},
+			...this.getInternalDatabaseFilterValues(formGroupValue),
+		];
+		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name]) || !isOnLoad) {
+			this.filter.emit({
+				filterSchema: this.filterSchema,
+				isOnLoad,
+				formValue: this.formGroup.value,
+			});
+		}
+	}
+
+	getInternalDatabaseFilterValues(formGroupValue: any): any[] {
+		return [
 			{
 				name: 'active_complete',
 				control: formGroupValue?.status?.active_complete,
@@ -289,13 +302,69 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				control: formGroupValue?.status?.from_internal_database,
 				single: true,
 			},
+			{
+				name: 'current_project',
+				control: formGroupValue?.internalDatabase?.current_project,
+				single: true,
+			},
+			{
+				name: 'last_project',
+				control: formGroupValue?.internalDatabase?.last_project,
+				single: true,
+			},
+			{
+				name: 'function',
+				control: formGroupValue?.internalDatabase?.function,
+				single: true,
+			},
+			{
+				name: 'position',
+				control: formGroupValue?.internalDatabase?.position,
+				single: true,
+			},
+			{
+				name: 'grade',
+				control: formGroupValue?.internalDatabase?.grade,
+				single: true,
+			},
+			{
+				name: 'latest_key_talent',
+				control: formGroupValue?.internalDatabase?.latest_key_talent,
+				single: true,
+			},
+			{
+				name: 'latest_evaluation_rating',
+				control: formGroupValue?.internalDatabase?.latest_evaluation_rating,
+				single: true,
+			},
+			{
+				name: 'base_salary_from',
+				control: formGroupValue?.internalDatabase?.base_salary?.from,
+				single: true,
+			},
+			{
+				name: 'base_salary_to',
+				control: formGroupValue?.internalDatabase?.base_salary?.to,
+				single: true,
+				limit: formGroupValue?.internalDatabase?.base_salary?.toEqualsMax,
+			},
+			{
+				name: 'recommendation',
+				control: formGroupValue?.internalDatabase?.recommendation,
+				single: true,
+			},
+			{
+				name: 'demob_date_from',
+				control: formGroupValue?.internalDatabase?.demob_date?.from,
+				isDate: true,
+				single: true,
+			},
+			{
+				name: 'demob_date_to',
+				control: formGroupValue?.internalDatabase?.demob_date?.to,
+				isDate: true,
+				single: true,
+			},
 		];
-		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name]) || !isOnLoad) {
-			this.filter.emit({
-				filterSchema: this.filterSchema,
-				isOnLoad,
-				formValue: this.formGroup.value,
-			});
-		}
 	}
 }

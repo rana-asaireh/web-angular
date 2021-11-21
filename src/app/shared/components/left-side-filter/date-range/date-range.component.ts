@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -16,6 +16,7 @@ export class DateRangeComponent implements OnInit {
 		isDateRange: true,
 		title: '',
 	};
+	@Output() dateChanged = new EventEmitter<any>();
 	dateFormGroup!: FormGroup;
 
 	dateFrom = new Datepicker({

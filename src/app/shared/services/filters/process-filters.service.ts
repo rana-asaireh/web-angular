@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { AggregationBucket, Aggregations, Hit } from '@shared/models/elastic.model';
 import { FilterAccordionSection, Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -14,7 +15,9 @@ export class ProcessFiltersService {
 		let queryParams = {};
 		schema?.forEach((item: FilterValueSchema) => {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
-			if (value) {
+			if (value && item.isDate) {
+				queryParams[item.name] = yearMonthDay(value);
+			} else if (value) {
 				queryParams[item.name] = value;
 			}
 		});

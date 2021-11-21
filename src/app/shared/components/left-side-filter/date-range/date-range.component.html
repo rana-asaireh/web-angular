@@ -1,7 +1,7 @@
 {{ dateRangeInfo.title | translate }}
 <div class="mt-2">
-	<hyr-form-input [input]="dateFrom" [form]="dateFormGroup"></hyr-form-input>
+	<hyr-form-input [input]="dateFrom" [form]="dateFormGroup" (dateUpdated)="dateChanged.emit($event)"></hyr-form-input>
 </div>
 <div class="mt-2">
-	<hyr-form-input [input]="dateTo" [form]="dateFormGroup"></hyr-form-input>
+	<hyr-form-input [input]="dateTo" [form]="dateFormGroup" (dateUpdated)="dateChanged.emit($event)"></hyr-form-input>
 </div>

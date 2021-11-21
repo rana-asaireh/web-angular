@@ -171,4 +171,5 @@ export interface FilterValueSchema {
 	single?: boolean;
 	limit?: boolean;
 	type?: string;
+	isDate?: boolean;
 }

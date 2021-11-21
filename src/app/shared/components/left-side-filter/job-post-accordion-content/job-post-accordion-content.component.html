@@ -83,10 +83,16 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="child.dynamicInput"
+					(dropDownChanged)="filterChanged.emit()"
+					(radioChanged)="filterChanged.emit()"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div *ngIf="child.isDateRange" class="w-100">
-				<hyr-date-range [form]="formGroup" [dateRangeInfo]="child"></hyr-date-range>
+				<hyr-date-range
+					[form]="formGroup"
+					[dateRangeInfo]="child"
+					(dateChanged)="filterChanged.emit()"
+				></hyr-date-range>
 			</div>
 		</div>
 	</div>
