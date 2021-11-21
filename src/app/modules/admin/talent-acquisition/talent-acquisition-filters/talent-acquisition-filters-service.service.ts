@@ -672,6 +672,7 @@ export class TalentAcquisitionFiltersServiceService {
 				title: this.translate.instant('talent_acquisition.internal_database'),
 				children: [
 					{
+						key: 'current_project',
 						isDynamicInput: true,
 						dynamicInput: {
 							key: 'current_project',
@@ -685,6 +686,7 @@ export class TalentAcquisitionFiltersServiceService {
 						},
 					},
 					{
+						key: 'last_project',
 						isDynamicInput: true,
 						dynamicInput: {
 							key: 'last_project',
@@ -698,6 +700,7 @@ export class TalentAcquisitionFiltersServiceService {
 						},
 					},
 					{
+						key: 'function',
 						isDynamicInput: true,
 						dynamicInput: {
 							key: 'function',
@@ -727,6 +730,7 @@ export class TalentAcquisitionFiltersServiceService {
 						},
 					}),
 					{
+						key: 'latest_key_talent',
 						isDynamicInput: true,
 						dynamicInput: {
 							key: 'latest_key_talent',
@@ -742,6 +746,7 @@ export class TalentAcquisitionFiltersServiceService {
 						},
 					},
 					{
+						key: 'latest_evaluation_rating',
 						isDynamicInput: true,
 						dynamicInput: {
 							key: 'latest_evaluation_rating',
@@ -765,6 +770,7 @@ export class TalentAcquisitionFiltersServiceService {
 						label: 'candidate_search.base_salary',
 					},
 					{
+						key: 'recommendation',
 						isDynamicInput: true,
 						classes: 'mt-2',
 						dynamicInput: {

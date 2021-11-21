@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { AggregationBucket, Aggregations, Hit } from '@shared/models/elastic.model';
 import { FilterAccordionSection, Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,6 +17,8 @@ export class ProcessFiltersService {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
 			if (value && item.isDate) {
 				queryParams[item.name] = yearMonthDay(value);
+			} else if (value && item.name === 'recommendation') {
+				queryParams[item.name] = value === 'yes' ? true : false;
 			} else if (value) {
 				queryParams[item.name] = value;
 			}
@@ -139,11 +141,30 @@ export class ProcessFiltersService {
 						(filterSection: FilterAccordionSection) => filterSection.key === key,
 					);
 					if (section) {
-						if (this.route.snapshot.queryParams[section.key]) {
+						if (section.isDateRange) {
+							const dateFromValue = this.route.snapshot.queryParams[`${section.key}_from`];
+							const dateToValue = this.route.snapshot.queryParams[`${section.key}_to`];
+							if (dateFromValue) {
+								formGroup
+									.get(section.key)
+									?.get('from')
+									?.patchValue(generateDateObject(new Date(dateFromValue), true));
+							}
+							if (dateToValue) {
+								formGroup
+									.get(section.key)
+									?.get('to')
+									?.patchValue(generateDateObject(new Date(dateToValue), true));
+							}
+						} else if (this.route.snapshot.queryParams[section.key]) {
 							if (section.type === 'accordion' || section.type === 'subSection') {
 								formGroup.get(key)?.get(this.route.snapshot.queryParams[section.key])?.patchValue(true);
 							} else {
-								formGroup.get(key)?.patchValue(this.route.snapshot.queryParams[section.key]);
+								let value = this.route.snapshot.queryParams[section.key];
+								if (section.key === 'recommendation') {
+									value = value === 'true' ? 'yes' : 'no';
+								}
+								formGroup.get(key)?.patchValue(value);
 							}
 						}
 
