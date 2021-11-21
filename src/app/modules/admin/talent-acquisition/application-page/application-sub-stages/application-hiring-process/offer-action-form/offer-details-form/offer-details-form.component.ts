@@ -507,23 +507,19 @@ export class OfferDetailsFormComponent implements OnInit {
                             font-family: 'Ubuntu', ${arabicFont}, sans-serif;
                         }
                         table {
-                        display: block;
                         width: 100%;
                          border-collapse: collapse;
                         border-spacing: 0;
                         }
                         tbody {
                             width: 100%;
-                            display: block;
                         }
                         td, th {
                             min-width: 3em!important;
                                padding: 0 10px!important;
                                 border: 1px solid #bfbfbf;
                                 font-size: 15px;
-                                font-weight: normal!important;
-                                background: none!important;
-                                text-align: left;
+                                font-weight: normal!important;                                text-align: left;
                         }
                         img {
                             max-width: 100%;
