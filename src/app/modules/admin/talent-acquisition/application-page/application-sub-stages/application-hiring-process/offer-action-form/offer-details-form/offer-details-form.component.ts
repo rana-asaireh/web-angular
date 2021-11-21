@@ -519,7 +519,8 @@ export class OfferDetailsFormComponent implements OnInit {
                                padding: 0 10px!important;
                                 border: 1px solid #bfbfbf;
                                 font-size: 15px;
-                                font-weight: normal!important;                                text-align: left;
+                                font-weight: normal!important;
+                                text-align: left;
                         }
                         img {
                             max-width: 100%;
