@@ -141,7 +141,18 @@ export class ProcessFiltersService {
 						(filterSection: FilterAccordionSection) => filterSection.key === key,
 					);
 					if (section) {
-						if (section.isDateRange) {
+						if ((section as any).isRange) {
+							// console.log(section);
+							const fromValue = this.route.snapshot.queryParams[`${section.key}_from`];
+							const toValue = this.route.snapshot.queryParams[`${section.key}_to`];
+							const rangeControl = formGroup.get(section.key);
+							if (fromValue && rangeControl) {
+								rangeControl.setValue({ from: fromValue, to: rangeControl.value?.to });
+							}
+							if (toValue && rangeControl) {
+								rangeControl.setValue({ from: rangeControl.value?.from, to: toValue });
+							}
+						} else if (section.isDateRange) {
 							const dateFromValue = this.route.snapshot.queryParams[`${section.key}_from`];
 							const dateToValue = this.route.snapshot.queryParams[`${section.key}_to`];
 							if (dateFromValue) {
