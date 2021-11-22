@@ -31,6 +31,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() datepickerUpdated = new EventEmitter<any>();
 	@Output() timePickerUpdated = new EventEmitter<any>();
+	@Output() textAreaUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 
@@ -84,6 +85,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	dateInputUpdated(event: any): void {
 		this.dateUpdated.emit(event);
+	}
+
+	textAreaInputUpdated(event: any): void {
+		this.textAreaUpdated.emit(event);
 	}
 
 	counterInputIncremented(): void {

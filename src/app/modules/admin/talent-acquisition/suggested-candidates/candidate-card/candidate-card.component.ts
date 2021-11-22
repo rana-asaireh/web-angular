@@ -9,6 +9,9 @@ import { ProfileSkill } from '@shared/models/profile.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -22,6 +25,8 @@ export class CandidateCardComponent implements OnInit {
 	@Input() hideStatus = false;
 	@Input() score: number | undefined;
 	@Input() showScore = false;
+	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isCandidateSearch = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;
@@ -44,15 +49,21 @@ export class CandidateCardComponent implements OnInit {
 		'profile_video',
 		'show_applicant_history',
 		'apply_applicant',
+		'view_internal_database_fields',
+		'edit_internal_database_fields',
 	];
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
+	canShowInternalDatabaseFields = false;
+	public internalDatabaseSectionCollapsed = true;
 
 	constructor(
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
+		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -71,6 +82,7 @@ export class CandidateCardComponent implements OnInit {
 			translateDropDownField(this.profile?.current_country_of_residence);
 			translateDropDownField(this.profile?.current_city_of_residence);
 		}
+		this.getWebsiteSettings();
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {
@@ -101,6 +113,13 @@ export class CandidateCardComponent implements OnInit {
 					level: skill.level,
 				} as any);
 			}
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.canShowInternalDatabaseFields =
+				this.router.url.includes('candidate-search') && !!settings.internal_database;
 		});
 	}
 }

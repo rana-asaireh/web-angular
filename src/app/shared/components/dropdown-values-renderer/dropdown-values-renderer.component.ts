@@ -9,8 +9,14 @@ import {
 	SimpleChanges,
 } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES } from '@shared/constants';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
+} from '@shared/constants';
+import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
@@ -43,11 +49,15 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
+	hasTranslations = true;
+	checkValueExistsOnChange = false;
 
 	constructor(
 		private listService: ListService,
+		private dropdownListService: DropdownListService,
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -76,6 +86,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	initControl(): void {
 		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
+			this.hasTranslations = !DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.includes(this.dropdownKey as DROPDOWN_VALUES);
 			this.fieldSchema = new Dropdown({
 				...this.inputSchema,
 				options: [],
@@ -92,6 +103,12 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			) {
 				this.loadList();
 			}
+			this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
+				if (value && this.checkValueExistsOnChange) {
+					console.log('check');
+					this.checkIfCurrentValueExist(value);
+				}
+			});
 		}
 	}
 
@@ -100,14 +117,23 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	loadList(term: string = ''): void {
-		if (this.dropdownKey) {
+		if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+			this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
+				this.setupDropDownOptions(data.docs);
+			});
+		} else if (this.dropdownKey) {
 			const options = {
 				name: term,
 				...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
 					this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && { selectedCountry: this.selectedCountry }),
 			};
 			this.listService
-				.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
+				.getList(
+					apiPaths.admin.dropdownValues[this.dropdownKey],
+					options,
+					this.dropdownType,
+					this.hasTranslations,
+				)
 				.subscribe(data => {
 					this.setupDropDownOptions(data.docs);
 				});
@@ -131,29 +157,42 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		this.ref.detectChanges();
 	}
 
-	checkIfCurrentValueExist(): void {
-		if (this.form?.value[this.fieldSchema.key]) {
+	checkIfCurrentValueExist(value?: string): void {
+		const valueToLookFor = this.form?.value[this.fieldSchema.key] || value;
+		if (valueToLookFor) {
 			const currentOption = this.fieldSchema.options?.find(option => {
 				if (this.form) {
-					return option.key === this.form.value[this.fieldSchema.key];
+					return option.key === valueToLookFor;
 				}
 				return false;
 			});
 			if (!currentOption && this.form && this.dropdownKey) {
-				this.listService
-					.getItem(
-						apiPaths.admin.dropdownValues[this.dropdownKey],
-						this.form.value[this.fieldSchema.key],
-						this.dropdownType,
-					)
-					.subscribe(data => {
+				if (this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+					this.dropdownListService.getItem(valueToLookFor, this.dropdownKey).subscribe(data => {
 						this.fieldSchema.options?.unshift({
 							id: this.fieldSchema.options.length,
 							key: data._id,
-							value: data[this.dropdownType],
+							value: data.translations[this.translateService.currentLang.toUpperCase()]?.name,
 						});
+						this.checkValueExistsOnChange = true;
 					});
+				} else {
+					this.listService
+						.getItem(apiPaths.admin.dropdownValues[this.dropdownKey], valueToLookFor, this.dropdownType)
+						.subscribe(data => {
+							this.fieldSchema.options?.unshift({
+								id: this.fieldSchema.options.length,
+								key: data._id,
+								value: data[this.dropdownType],
+							});
+							this.checkValueExistsOnChange = true;
+						});
+				}
+			} else if (currentOption) {
+				this.checkValueExistsOnChange = true;
 			}
+		} else {
+			this.checkValueExistsOnChange = true;
 		}
 	}
 }

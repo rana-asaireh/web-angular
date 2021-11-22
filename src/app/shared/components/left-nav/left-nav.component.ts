@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { removeNonWord, sentenceCase } from '@shared/utilities/string';
 import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
 import { LeftNavItem } from '../../models/left-nav.model';
@@ -25,6 +26,7 @@ export class LeftNavComponent implements OnInit {
 		public router: Router,
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -74,11 +76,13 @@ export class LeftNavComponent implements OnInit {
 			title: string;
 		}[],
 	): void {
-		this.leftNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories);
-		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
-		if (activeSection) {
-			this.activeSection = activeSection;
-		}
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
+			this.leftNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories, settings);
+			const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
+			if (activeSection) {
+				this.activeSection = activeSection;
+			}
+		});
 	}
 
 	getSelectedSection(leftNav: any, currentRout: string): any {
