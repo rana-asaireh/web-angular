@@ -2471,7 +2471,9 @@
         "submitted_successfully": "Submitted successfully",
         "scripts": "Scripts",
         "landing_page_updated_successfully": "Landing page updated successfully",
-        "update_landing_page_theme": "Update Landing Page Theme"
+        "update_landing_page_theme": "Update Landing Page Theme",
+        "job_seeker_settings": "Job Seeker Settings",
+        "can_see_stages": "Can see stages"
     },
     "data_translations": {}
 }

@@ -99,6 +99,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	canSeeStages = new Checkbox({
+		key: 'job_seeker_can_see_stages',
+		label: 'technical_settings.can_see_stages',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	scriptsTextArea = new TextArea({
 		key: 'script',
 		label: '',
@@ -132,6 +140,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostNationality,
 			this.jobPostSector,
 			this.addNationalId,
+			this.canSeeStages,
 			this.scriptsTextArea,
 		]);
 
@@ -165,6 +174,7 @@ export class SettingsFormComponent implements OnInit {
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.script = websiteSettings.script;
+			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
@@ -234,6 +244,7 @@ export class SettingsFormComponent implements OnInit {
 					}),
 				},
 				show_national_id: this.formGroup.value.show_national_id || false,
+				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),
