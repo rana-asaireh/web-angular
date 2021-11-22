@@ -42,7 +42,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
-	salaryScaleLevelsSchemas: any[] = [];
+	salaryScaleLevelsSchemas: Dropdown[] = [];
 
 	title: InputBase<string> = new TextBox({
 		key: 'title',
