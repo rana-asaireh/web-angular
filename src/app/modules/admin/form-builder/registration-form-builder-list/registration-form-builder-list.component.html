@@ -7,32 +7,99 @@
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
 			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				routerLink="./create"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</div>
 	</div>
+	<div class="row mt-2">
+		<section class="col-md-3 custom-scroll-bar p-3">
+			<h5>{{ 'settings.form_builder.available' | translate }}</h5>
+			<div
+				[dndDropzone]
+				dndEffectAllowed="move"
+				(dndDrop)="dropInAllAvailableForms({ event: $event, list: availableForms })"
+				class="template-wrapper bg-white p-3"
+			>
+				<div dndPlaceholderRef class="dnd-placeholder"></div>
+				<div
+					*ngFor="let item of availableForms; let index = index"
+					[dndDraggable]="item"
+					dndEffectAllowed="move"
+					(dndMoved)="moveItem({ item: item, list: availableForms, effect: 'move' })"
+					class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100 registration-form-card"
+				>
+					<div class="d-flex text-black-50 cursor-move col-md-9 col-lg-10 px-0">
+						<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">{{ item.name }}</h6>
+					</div>
 
-	<!--    <hyr-spinner *ngIf="!templates?.docs"></hyr-spinner>-->
-	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
-		<div
-			class="card-container d-flex flex-column align-items-center justify-content-center bg-white col-md-3 cursor-pointer m-1"
-			routerLink="update/dddd"
-		></div>
-		<div
-			class="card-container d-flex flex-column align-items-center justify-content-center bg-white col-md-3 cursor-pointer text-primary m-1"
-			(click)="openAddNewRegistrationFormModal()"
-		>
-			<i class="material-icons fs-44">add</i>
-			<span class="fs-20">{{ 'settings.form_builder.add_new' | translate }}</span>
-		</div>
-		<!--        <hyr-box-card containerClasses="bg-white font-weight-bold col-md-4" label="Fresh"></hyr-box-card>-->
+					<div class="d-flex flex-column justify-content-between flex-md-row w-100 mb-2">
+						<div class="d-flex">
+							<hyr-button
+								icon="delete"
+								type="button"
+								font="fs-15"
+								classes="btn-sm primary-border p-1 text-danger mx-1"
+								*ngIf="canDelete"
+							></hyr-button>
+							<hyr-button
+								icon="edit"
+								type="button"
+								font="fs-15"
+								classes="btn-sm primary-border p-1 text-primary mx-1"
+								*ngIf="canEdit"
+								routerLink="update/dddd"
+							></hyr-button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="col-md-3 custom-scroll-bar p-3">
+			<h5>{{ 'settings.form_builder.selected' | translate }}</h5>
+			<div
+				[dndDropzone]
+				dndEffectAllowed="move"
+				(dndDrop)="dropInSelectedForms({ event: $event, list: selectedForms })"
+				class="template-wrapper bg-white p-3"
+			>
+				<div dndPlaceholderRef class="dnd-placeholder"></div>
+				<div
+					*ngFor="let item of selectedForms; let index = index"
+					[dndDraggable]="item"
+					dndEffectAllowed="move"
+					(dndMoved)="moveItem({ item: item, list: selectedForms, effect: 'move' })"
+					class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100 registration-form-card"
+				>
+					<div class="d-flex text-black-50 cursor-move col-md-9 col-lg-10 px-0">
+						<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">{{ item.name }}</h6>
+					</div>
+
+					<div class="d-flex flex-column justify-content-between flex-md-row w-100 mb-2">
+						<div class="d-flex">
+							<!--                        <hyr-button-->
+							<!--                            *ngIf="!item.pre_defined"-->
+							<!--                            icon="delete"-->
+							<!--                            type="button"-->
+							<!--                            font="fs-15"-->
+							<!--                            classes="btn-sm primary-border p-1 text-danger mx-1"-->
+							<!--                            (clicked)="removeCustomFieldClicked.emit({ formGroup: formGroup, id: item._id, index: index })"-->
+							<!--                        ></hyr-button>-->
+							<!--                        <hyr-button-->
+							<!--                            icon="edit"-->
+							<!--                            type="button"-->
+							<!--                            font="fs-15"-->
+							<!--                            classes="btn-sm primary-border p-1 text-primary mx-1"-->
+							<!--                            (clicked)="editCustomFieldClicked.emit({ item: item, index: index })"-->
+							<!--                        ></hyr-button>-->
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 	</div>
-	<!--    <hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>-->
-	<!--    <hyr-pagination-->
-	<!--        *ngIf="templates?.docs && templates?.totalDocs"-->
-	<!--        class="d-flex align-items-end justify-content-end text-capitalize flex-fill"-->
-	<!--        (valueChange)="changePage($event)"-->
-	<!--        [page]="pagination.page"-->
-	<!--        [collectionSize]="pagination.collectionSize"-->
-	<!--        [pageSize]="pagination.pageSize"-->
-	<!--        [maxSize]="5"-->
-	<!--    ></hyr-pagination>-->
 </div>

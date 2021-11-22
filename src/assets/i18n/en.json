@@ -940,7 +940,12 @@
             "field_with_same_key_already_added": "Field with the same key already added",
             "composite_field": "Composite Field",
             "are_you_sure_want_to_delete_this_field": "Are you sure you want to remove this field?",
-            "cant_add_composite_inside_composite": "Can't Add Composite Inside Composite"
+            "cant_add_composite_inside_composite": "Can't Add Composite Inside Composite",
+            "selected": "Selected",
+            "available": "Available",
+            "advanced_settings": "Advanced Settings",
+            "registration_form_builder": "Registration Form Builder"
+
         },
         "dictionary": {
             "create_new": "Create New",
@@ -1309,7 +1314,9 @@
         "share": "Share",
         "english_name": "English Name",
         "arabic_name": "Arabic Name",
-        "load_more": "Load More"
+        "load_more": "Load More",
+        "active": "Active",
+        "in_active": "InActive"
     },
     "forget_password": {
         "forget_password": "Forget Password",

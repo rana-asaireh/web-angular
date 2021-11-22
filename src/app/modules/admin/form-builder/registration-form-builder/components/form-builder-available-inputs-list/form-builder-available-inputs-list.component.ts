@@ -14,7 +14,6 @@ export class FormBuilderAvailableInputsListComponent implements OnInit {
 	@Input() totalDocs = 0;
 	@Output() removeCustomFieldClicked = new EventEmitter<any>();
 	@Output() editCustomFieldClicked = new EventEmitter<any>();
-	@Output() loadMoreClicked = new EventEmitter<any>();
 
 	constructor() {}
 

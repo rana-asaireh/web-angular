@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilderDataService } from '../services/form-builder-data.service';
+import { FieldsBuilderService } from '../services/fields-builder.service';
 import { JobSeekerDynamicInput, JobSeekerDynamicModel } from '@shared/models/job-seeker-dynamic-field.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -31,11 +31,9 @@ export class FieldsBuilderComponent implements OnInit {
 		pre_defined: false,
 		type: '',
 	};
-	page = 1;
-	totalDocs = 0;
 
 	constructor(
-		private formBuilderDataService: FormBuilderDataService,
+		private fieldsBuilderService: FieldsBuilderService,
 		private modalService: NgbModal,
 		public translateService: TranslateService,
 		private toastService: ToastService,
@@ -45,20 +43,15 @@ export class FieldsBuilderComponent implements OnInit {
 		this.getAvailableInputsList();
 	}
 
-	getAvailableInputsList(page: number = 1): void {
-		this.formBuilderDataService.getAvailableInputsList({ page }).subscribe((data: JobSeekerDynamicModel) => {
-			this.totalDocs = data.totalDocs;
+	getAvailableInputsList(): void {
+		this.fieldsBuilderService.getAvailableInputsList().subscribe((data: JobSeekerDynamicModel) => {
 			this.availableInputsList = [...this.availableInputsList, ...data?.docs];
 		});
 	}
 
-	loadMoreInputs(): void {
-		this.getAvailableInputsList(++this.page);
-	}
-
 	createCustomSingleField($event: FormGroup): void {
 		console.log($event);
-		this.formBuilderDataService.addCustomField($event).subscribe((dynamicField: JobSeekerDynamicInput) => {
+		this.fieldsBuilderService.addCustomField($event).subscribe((dynamicField: JobSeekerDynamicInput) => {
 			this.availableInputsList.unshift(dynamicField);
 			$event.reset();
 			this.toastService.show(
@@ -85,7 +78,7 @@ export class FieldsBuilderComponent implements OnInit {
 		id: string | undefined;
 	}): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.formBuilderDataService.addCompositeField($event).subscribe((dynamicField: JobSeekerDynamicInput) => {
+			this.fieldsBuilderService.addCompositeField($event).subscribe((dynamicField: JobSeekerDynamicInput) => {
 				$event.formGroup.reset();
 				this.selectedFieldDetails = undefined;
 				this.availableInputsList.unshift(dynamicField);
@@ -108,7 +101,7 @@ export class FieldsBuilderComponent implements OnInit {
 		id: string | undefined;
 	}): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.formBuilderDataService.updateCompositeField($event).subscribe(() => {
+			this.fieldsBuilderService.updateCompositeField($event).subscribe(() => {
 				$event.formGroup.reset();
 				this.selectedFieldDetails = undefined;
 
@@ -137,7 +130,7 @@ export class FieldsBuilderComponent implements OnInit {
 	}
 
 	getFieldDetails(id: string): void {
-		this.formBuilderDataService.getFieldDetails(id).subscribe((fieldDetails: JobSeekerDynamicInput) => {
+		this.fieldsBuilderService.getFieldDetails(id).subscribe((fieldDetails: JobSeekerDynamicInput) => {
 			console.log(fieldDetails);
 			this.selectedFieldDetails = fieldDetails;
 		});
@@ -161,7 +154,7 @@ export class FieldsBuilderComponent implements OnInit {
 		);
 		modalReference.result
 			.then(() => {
-				this.formBuilderDataService.removeCustomField($event.id).subscribe(() => {
+				this.fieldsBuilderService.removeCustomField($event.id).subscribe(() => {
 					this.availableInputsList.splice($event.index, 1);
 					this.selectedFieldDetails = undefined;
 					this.toastService.show(

@@ -1,6 +1,9 @@
+@import 'src/app/styles/variables.scss';
+
 .available-inputs-list {
-	max-height: 85vh;
+	max-height: 76vh;
 	overflow-y: auto;
+	overflow-x: hidden;
 	.remove-btn {
 		right: 16px;
 	}
@@ -12,5 +15,10 @@
 
 	.composite-icon {
 		max-width: 24px;
+	}
+	.item-container {
+		&:hover {
+			box-shadow: $light-shadow;
+		}
 	}
 }

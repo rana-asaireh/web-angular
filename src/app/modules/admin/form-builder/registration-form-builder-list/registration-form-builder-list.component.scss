@@ -1,10 +1,23 @@
 @import 'src/app/styles/variables';
 
-.card-container {
-	min-height: 200px;
-	max-width: 200px;
+.registration-form-card {
+	min-height: 80px;
 
 	&:hover {
 		box-shadow: $light-shadow;
 	}
+}
+
+section {
+	overflow-y: auto;
+	max-height: 75vh;
+}
+
+.template-wrapper {
+	min-height: 200px;
+}
+.dnd-placeholder {
+	background-color: $body-bg;
+	min-height: 50px;
+	border: 1px dashed green;
 }

@@ -4,7 +4,6 @@ import { FormBuilderRoutingModule } from './form-builder-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RegistrationFormBuilderListComponent } from './registration-form-builder-list/registration-form-builder-list.component';
-import { AddRegistrationFormModalComponent } from './add-registration-form-modal/add-registration-form-modal.component';
 import { RegistrationFormStepsGeneratorComponent } from './registration-form-builder/components/registration-form-steps-generator/registration-form-steps-generator.component';
 import { DndModule } from 'ngx-drag-drop';
 import { FormBuilderStepsContainerComponent } from './registration-form-builder/components/form-builder-steps-container/form-builder-steps-container.component';
@@ -17,11 +16,11 @@ import { CompositeFieldBuilderSubmitFormComponent } from './fields-builder/compo
 import { CustomSingleFieldBuilderFormComponent } from './fields-builder/components/custom-single-field-builder-form/custom-single-field-builder-form.component';
 import { RegistrationFormBuilderComponent } from './registration-form-builder/registration-form-builder.component';
 import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { RegistrationFormSettingsModalComponent } from './registration-form-builder/components/registration-form-settings-modal/registration-form-settings-modal.component';
 
 @NgModule({
 	declarations: [
 		RegistrationFormBuilderListComponent,
-		AddRegistrationFormModalComponent,
 		RegistrationFormStepsGeneratorComponent,
 		RegistrationFormBuilderComponent,
 		FormBuilderStepsContainerComponent,
@@ -32,6 +31,7 @@ import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 		FieldsBuilderComponent,
 		CompositeFieldBuilderSubmitFormComponent,
 		CustomSingleFieldBuilderFormComponent,
+		RegistrationFormSettingsModalComponent,
 	],
 	imports: [
 		CommonModule,

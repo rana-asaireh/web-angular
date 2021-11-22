@@ -29,14 +29,12 @@
 			</div>
 		</div>
 
-		<div class="col-md-3 bg-white list-container p-3 mt-2">
+		<div class="col-md-3 bg-white list-container p-1 mt-2">
 			<hyr-form-builder-available-inputs-list
 				[availableInputsList]="availableInputsList"
-				[totalDocs]="totalDocs"
 				[canRemoveCustomFields]="true"
 				(editCustomFieldClicked)="editField($event)"
 				(removeCustomFieldClicked)="removeCustomField($event)"
-				(loadMoreClicked)="loadMoreInputs()"
 			>
 			</hyr-form-builder-available-inputs-list>
 		</div>

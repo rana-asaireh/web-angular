@@ -1,17 +1,26 @@
 <div class="h-100 d-flex flex-column">
 	<div class="page-head">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
-			{{ 'settings.form_builder.update_registration_form' | translate }}
+			{{ 'settings.form_builder.registration_form_builder' | translate }}
 		</h2>
+		<hyr-back></hyr-back>
 	</div>
 	<form class="row no-gutters flex-column flex-md-row pt-1">
 		<div class="col-md-9">
 			<div class="-flex flex-column px-2 mt-2 mb-3">
-				<div class="col-lg-5">
+				<div class="d-flex justify-content-between">
 					<hyr-dynamic-input-painter
 						[formGroup]="mainRegistrationFormGroup"
 						[inputData]="formName"
+						class="col-md-6"
 					></hyr-dynamic-input-painter>
+					<hyr-button
+						(clicked)="openAdvancedRegistrationFormSettingsModal()"
+						type="button"
+						classes="btn-outline-primary btn-sm"
+						icon="settings"
+						label="settings.form_builder.advanced_settings"
+					></hyr-button>
 				</div>
 				<div class="m-3">
 					<hyr-registration-form-steps-generator
@@ -37,10 +46,7 @@
 		</div>
 
 		<div class="col-md-3 bg-white list-container p-3 mt-2">
-			<hyr-form-builder-available-inputs-list
-				[availableInputsList]="availableInputsList"
-				(loadMoreClicked)="loadMoreInputsClicked()"
-			>
+			<hyr-form-builder-available-inputs-list [availableInputsList]="availableInputsList">
 			</hyr-form-builder-available-inputs-list>
 		</div>
 	</form>

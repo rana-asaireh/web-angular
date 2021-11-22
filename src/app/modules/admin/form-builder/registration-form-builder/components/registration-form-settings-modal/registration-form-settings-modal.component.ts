@@ -2,16 +2,16 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
-	selector: 'hyr-add-registration-form-modal',
-	templateUrl: './add-registration-form-modal.component.html',
-	styleUrls: ['./add-registration-form-modal.component.scss'],
+	selector: 'hyr-registration-form-settings-modal',
+	templateUrl: './registration-form-settings-modal.component.html',
+	styleUrls: ['./registration-form-settings-modal.component.scss'],
 })
-export class AddRegistrationFormModalComponent implements OnInit {
+export class RegistrationFormSettingsModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	englishRegistrationFormName: InputBase<string> = new TextBox({
 		key: 'englishRegistrationFormName',

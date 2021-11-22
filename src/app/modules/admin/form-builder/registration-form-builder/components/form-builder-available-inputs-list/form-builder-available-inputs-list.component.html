@@ -1,9 +1,9 @@
-<div class="available-inputs-list pb-5">
+<div class="available-inputs-list p-2 pb-md-5 custom-scroll-bar">
 	<div
 		*ngFor="let item of availableInputsList; let index = index"
 		[dndDraggable]="item"
 		[dndEffectAllowed]="item?.allowed_effect ? item.allowed_effect : 'none'"
-		class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100"
+		class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100 item-container"
 	>
 		<!--Composite field type-->
 		<div
@@ -44,14 +44,5 @@
 				></hyr-button>
 			</div>
 		</div>
-	</div>
-	<!-- TODO fix pagination-->
-	<div class="my-3 p-2" *ngIf="totalDocs > 10 && availableInputsList.length < totalDocs">
-		<hyr-button
-			classes="btn-primary"
-			type="button"
-			label="others.load_more"
-			(clicked)="loadMoreClicked.emit()"
-		></hyr-button>
 	</div>
 </div>

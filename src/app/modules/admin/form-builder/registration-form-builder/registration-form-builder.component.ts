@@ -6,8 +6,9 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { FormBuilderDataService } from '../services/form-builder-data.service';
+import { FieldsBuilderService } from '../services/fields-builder.service';
 import { JobSeekerDynamicInput, JobSeekerDynamicModel } from '@shared/models/job-seeker-dynamic-field.model';
+import { RegistrationFormSettingsModalComponent } from './components/registration-form-settings-modal/registration-form-settings-modal.component';
 
 @Component({
 	selector: 'hyr-registration-form-builder',
@@ -67,8 +68,6 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		],
 	];
 	availableInputsList: JobSeekerDynamicInput[] = [];
-	page = 1;
-	totalDocs = 0;
 	formName: DynamicInput = {
 		key: 'formName',
 		label: '',
@@ -88,7 +87,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		private location: Location,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private formBuilderDataService: FormBuilderDataService,
+		private fieldsBuilderService: FieldsBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -96,15 +95,10 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		this.formStepsNumbers = [...Array(this.templateSections.length).keys()];
 	}
 
-	getAvailableInputsList(page: number = 1): void {
-		this.formBuilderDataService.getAvailableInputsList({ page }).subscribe((data: JobSeekerDynamicModel) => {
-			this.totalDocs = data.totalDocs;
+	getAvailableInputsList(): void {
+		this.fieldsBuilderService.getAvailableInputsList().subscribe((data: JobSeekerDynamicModel) => {
 			this.availableInputsList = [...this.availableInputsList, ...data?.docs];
 		});
-	}
-
-	loadMoreInputsClicked(): void {
-		this.getAvailableInputsList(++this.page);
 	}
 
 	addNewStep(): void {
@@ -127,10 +121,19 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		}
 	}
 
-	// onDragEnd(event: DragEvent, test:any): void {
-	//     // console.log(event);
-	//     // console.log(test);
-	// }
+	openAdvancedRegistrationFormSettingsModal(): void {
+		const modalReference = this.modalService.open(RegistrationFormSettingsModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant(
+			'settings.form_builder.add_new_registration_form',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.submit_evaluation_confirmation_body',
+		);
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
+	}
 
 	onDropInFormTemplate($event: any): void {
 		console.log($event);
