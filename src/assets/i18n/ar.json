@@ -1835,7 +1835,8 @@
 		"active_complete": "نشط - مكتمل",
         "active_incomplete": "نشط - غير مكتمل",
         "internal_database": "قاعدة البيانات الداخلية",
-		"view_internal_database_fields": "عرض حقول قاعدة البيانات الداخلية"
+		"view_internal_database_fields": "عرض حقول قاعدة البيانات الداخلية",
+		"edit_internal_database_fields": "تعديل حقول قاعدة البيانات الداخلية"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

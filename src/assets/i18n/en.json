@@ -1919,7 +1919,8 @@
         "active_complete": "Active - Complete",
         "active_incomplete": "Active - Incomplete",
         "internal_database": "Internal Database",
-        "view_internal_database_fields": "View Internal Database Fields"
+        "view_internal_database_fields": "View Internal Database Fields",
+        "edit_internal_database_fields": "Edit Internal Database Fields"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

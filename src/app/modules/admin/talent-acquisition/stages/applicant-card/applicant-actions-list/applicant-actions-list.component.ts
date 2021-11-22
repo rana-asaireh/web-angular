@@ -199,6 +199,19 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					websiteSettings: this.websiteSettings,
 				}),
 			},
+			{
+				key: 'edit_internal_database_fields',
+				icon: 'edit',
+				title: `talent_acquisition.edit_internal_database_fields`,
+				type: 'custom',
+				action: () => {
+					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
+				},
+				isAllowed: this.permissionsService.isAllowedAction('edit_internal_database_fields', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			},
 		];
 
 		// show only the required icons if actions input is passed
