@@ -1916,6 +1916,9 @@
         "dropdown_list": "Dropdown List",
         "upload": "Upload",
         "visa_management": "Visa Dropdown",
+        "active_complete": "Active - Complete",
+        "active_incomplete": "Active - Incomplete",
+        "internal_database": "Internal Database",
         "view_internal_database_fields": "View Internal Database Fields"
     },
     "candidate_search": {
@@ -1931,7 +1934,21 @@
         "candidate_added_to_job_successfully": "Candidate added to job successfully",
         "candidate_search": "Candidate Search",
         "job_id": "Job ID",
-        "org_name": "Org. Name"
+        "org_name": "Org. Name",
+        "internal_database": "Internal Database",
+        "internal_database_fields": "Internal Database Fields",
+        "current_last_project": "Current/Last Project",
+        "function": "Function",
+        "sub_function": "Sub-Function",
+        "position": "Position",
+        "grade": "Grade",
+        "latest_key_talent": "Latest Key Talent",
+        "latest_evaluation_rating": "Latest Evaluation Rating",
+        "base_salary": "Base Salary",
+        "recommendation_yes_no": "Recommendation (Yes/No)",
+        "demob_date": "Demob Date",
+        "new_project_nomination_assignment": "New Project Nomination/Assignment",
+        "status": "Status"
     },
     "agency": {
         "no_of_jobs_assigned": "No. Of Jobs Assigned",

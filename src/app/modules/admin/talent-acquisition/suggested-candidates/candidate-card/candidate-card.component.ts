@@ -9,6 +9,8 @@ import { ProfileSkill } from '@shared/models/profile.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
@@ -51,12 +53,16 @@ export class CandidateCardComponent implements OnInit {
 	];
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
+	canShowInternalDatabaseFields = false;
+	public internalDatabaseSectionCollapsed = true;
 
 	constructor(
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
+		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -75,6 +81,7 @@ export class CandidateCardComponent implements OnInit {
 			translateDropDownField(this.profile?.current_country_of_residence);
 			translateDropDownField(this.profile?.current_city_of_residence);
 		}
+		this.getWebsiteSettings();
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {
@@ -105,6 +112,13 @@ export class CandidateCardComponent implements OnInit {
 					level: skill.level,
 				} as any);
 			}
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.canShowInternalDatabaseFields =
+				this.router.url.includes('candidate-search') && !!settings.internal_database;
 		});
 	}
 }
