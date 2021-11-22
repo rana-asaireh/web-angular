@@ -142,7 +142,6 @@ export class ProcessFiltersService {
 					);
 					if (section) {
 						if ((section as any).isRange) {
-							// console.log(section);
 							const fromValue = this.route.snapshot.queryParams[`${section.key}_from`];
 							const toValue = this.route.snapshot.queryParams[`${section.key}_to`];
 							const rangeControl = formGroup.get(section.key);
@@ -175,7 +174,7 @@ export class ProcessFiltersService {
 								if (section.key === 'recommendation') {
 									value = value === 'true' ? 'yes' : 'no';
 								}
-								formGroup.get(key)?.patchValue(value);
+								formGroup.get(key)?.patchValue(value === 'true' ? true : value);
 							}
 						}
 

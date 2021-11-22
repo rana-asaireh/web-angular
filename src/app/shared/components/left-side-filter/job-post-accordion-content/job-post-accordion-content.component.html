@@ -35,8 +35,6 @@
 				<label [attr.for]="child.key" *ngIf="child?.label" class="w-100"
 					>{{ child['label'] | translate }}
 				</label>
-				{{ form.get(section.key)?.get(child.key || '')?.value?.from }}
-				{{ form.get(section.key)?.get(child.key || '')?.value?.to }}
 				<hyr-slider-range
 					[step]="child.step"
 					[min]="child.min"

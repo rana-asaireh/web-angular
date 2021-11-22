@@ -172,36 +172,36 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			},
 			{
 				name: 'years_of_experience_from',
-				control: formGroupValue?.professionalInformation?.yearsOfExperience?.from,
+				control: formGroupValue?.professionalInformation?.years_of_experience?.from,
 				single: true,
 			},
 			{
 				name: 'years_of_experience_to',
-				control: formGroupValue?.professionalInformation?.yearsOfExperience?.to,
+				control: formGroupValue?.professionalInformation?.years_of_experience?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.yearsOfExperience?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.years_of_experience?.toEqualsMax,
 			},
 			{
 				name: 'salary_from',
-				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.salary?.from,
 				single: true,
 			},
 			{
 				name: 'salary_to',
-				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.salary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.salary?.toEqualsMax,
 			},
 			{
 				name: 'expected_salary_from',
-				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.expected_salary?.from,
 				single: true,
 			},
 			{
 				name: 'expected_salary_to',
-				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.expected_salary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.expected_salary?.toEqualsMax,
 			},
 			{
 				name: 'company_name',
@@ -215,14 +215,14 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			},
 			{
 				name: 'age_from',
-				control: formGroupValue?.demographicallyInformation?.ageRange?.from,
+				control: formGroupValue?.demographicallyInformation?.age?.from,
 				single: true,
 			},
 			{
 				name: 'age_to',
-				control: formGroupValue?.demographicallyInformation?.ageRange?.to,
+				control: formGroupValue?.demographicallyInformation?.age?.to,
 				single: true,
-				limit: formGroupValue?.demographicallyInformation?.ageRange?.toEqualsMax,
+				limit: formGroupValue?.demographicallyInformation?.age?.toEqualsMax,
 			},
 			{
 				name: 'name',

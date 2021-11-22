@@ -123,7 +123,7 @@ export class TalentAcquisitionFiltersServiceService {
 								min: 0,
 								max: 50,
 								step: 1,
-								key: 'yearsOfExperience',
+								key: 'years_of_experience',
 								label: 'talent_acquisition.years_of_experience',
 							},
 							{
@@ -143,7 +143,7 @@ export class TalentAcquisitionFiltersServiceService {
 								min: 0,
 								step: 100,
 								max: 50000,
-								key: 'currentlyMonthlySalary',
+								key: 'salary',
 								label:
 									this.translate.instant('talent_acquisition.currently_monthly_salary') +
 									' (' +
@@ -155,7 +155,7 @@ export class TalentAcquisitionFiltersServiceService {
 								min: 0,
 								step: 100,
 								max: 50000,
-								key: 'expectedMonthlySalary',
+								key: 'expected_salary',
 								label:
 									this.translate.instant('talent_acquisition.expected_monthly_salary') +
 									' (' +
@@ -237,7 +237,7 @@ export class TalentAcquisitionFiltersServiceService {
 								min: 0,
 								step: 10,
 								max: 100,
-								key: 'ageRange',
+								key: 'age',
 								label: 'talent_acquisition.age',
 							},
 							{
@@ -416,7 +416,7 @@ export class TalentAcquisitionFiltersServiceService {
 						min: 0,
 						max: 50,
 						step: 1,
-						key: 'yearsOfExperience',
+						key: 'years_of_experience',
 						label: 'talent_acquisition.years_of_experience',
 					},
 					{
@@ -436,7 +436,7 @@ export class TalentAcquisitionFiltersServiceService {
 						min: 0,
 						step: 100,
 						max: 50000,
-						key: 'currentlyMonthlySalary',
+						key: 'salary',
 						label:
 							this.translate.instant('talent_acquisition.currently_monthly_salary') +
 							' (' +
@@ -448,7 +448,7 @@ export class TalentAcquisitionFiltersServiceService {
 						min: 0,
 						step: 100,
 						max: 50000,
-						key: 'expectedMonthlySalary',
+						key: 'expected_salary',
 						label:
 							this.translate.instant('talent_acquisition.expected_monthly_salary') +
 							' (' +
@@ -527,7 +527,7 @@ export class TalentAcquisitionFiltersServiceService {
 						min: 0,
 						step: 10,
 						max: 100,
-						key: 'ageRange',
+						key: 'age',
 						label: 'talent_acquisition.age',
 					},
 					{
@@ -652,18 +652,42 @@ export class TalentAcquisitionFiltersServiceService {
 		}
 		return [
 			{
-				type: 'accordion',
+				type: 'custom',
 				key: 'status',
 				title: this.translate.instant('talent_acquisition.status'),
-				hideSearchBar: true,
 				children: [
-					{ id: 'active_complete', name: this.translate.instant('talent_acquisition.active_complete') },
-					{ id: 'active_incomplete', name: this.translate.instant('talent_acquisition.active_incomplete') },
-					{ id: 'inactive', name: this.translate.instant('talent_acquisition.inactive') },
-					{
-						id: 'from_internal_database',
-						name: this.translate.instant('talent_acquisition.internal_database'),
-					},
+					new Checkbox({
+						key: 'active_complete',
+						label: 'talent_acquisition.active_complete',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
+					new Checkbox({
+						key: 'active_incomplete',
+						label: 'talent_acquisition.active_incomplete',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
+					new Checkbox({
+						key: 'inactive',
+						label: 'talent_acquisition.inactive',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
+					new Checkbox({
+						key: 'from_internal_database',
+						label: 'talent_acquisition.internal_database',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
 				],
 			},
 			{
