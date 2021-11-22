@@ -175,6 +175,10 @@ export class CurrentUserService {
 		return this.getUserData()?.user?.completed;
 	}
 
+	getRegistrationForm(): string | undefined {
+		return this.getUserData()?.user?.registration_form;
+	}
+
 	getCompleteRegistrationStep(): number {
 		return this.getUserData()?.user?.complete_step;
 	}
@@ -210,7 +214,12 @@ export class CurrentUserService {
 				if (this.isProfileCompleted()) {
 					return '/job-seeker/profile';
 				} else {
-					return '/job-seeker';
+					if (this.getRegistrationForm()) {
+						return '/job-seeker';
+					} else {
+						// show registration forms list to select from in case upload CV
+						return '/job-seeker/registration-forms-list';
+					}
 				}
 			case USER_TYPES.AGENCY:
 				return '/agency';

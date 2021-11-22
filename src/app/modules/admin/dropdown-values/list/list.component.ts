@@ -10,6 +10,8 @@ import {
 	TOAST_DEFAULT_DELAY,
 	ADMIN_ROLES,
 	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
+	LIMIT_1000,
+	LIMIT_10,
 } from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
@@ -93,6 +95,7 @@ export class ListComponent implements OnInit {
 					status: this.searchQuery.status,
 					startWith: this.startWith,
 					sortBy: this.isDragAndDrop ? 'order:asc' : '',
+					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
 				},
 				this.type,
 				this.hasTranslations,

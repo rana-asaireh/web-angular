@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90">
+  <g id="Group_33991" data-name="Group 33991" transform="translate(-528 -837)">
+    <circle id="Ellipse_3" data-name="Ellipse 3" cx="45" cy="45" r="45" transform="translate(528 837)" fill="#fff" opacity="0.1"/>
+    <path id="Icon_material-directions-bus" data-name="Icon material-directions-bus" d="M6,25.88a4.88,4.88,0,0,0,1.634,3.628v2.909a1.639,1.639,0,0,0,1.634,1.634H10.9a1.639,1.639,0,0,0,1.634-1.634V30.782H25.611v1.634a1.639,1.639,0,0,0,1.634,1.634H28.88a1.639,1.639,0,0,0,1.634-1.634V29.508a4.88,4.88,0,0,0,1.634-3.628V9.537C32.148,3.817,26.3,3,19.074,3S6,3.817,6,9.537Zm5.72,1.634a2.451,2.451,0,1,1,2.451-2.451A2.448,2.448,0,0,1,11.72,27.514Zm14.708,0a2.451,2.451,0,1,1,2.451-2.451A2.448,2.448,0,0,1,26.428,27.514Zm2.451-9.806H9.269V9.537H28.88Z" transform="translate(554 863)" fill="#f5ffff"/>
+  </g>
+</svg>

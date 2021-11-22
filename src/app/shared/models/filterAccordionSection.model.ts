@@ -1,3 +1,4 @@
+import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Item } from './dropdown-values.model';
@@ -37,6 +38,7 @@ export interface FilterAccordionSection {
 	scope?: any[];
 	step?: number;
 	skip?: boolean;
+	hideSearchBar?: boolean;
 }
 
 export interface Country {
@@ -135,6 +137,7 @@ export interface Filters {
 	fields_of_study?: FieldsOfStudy[];
 	languages?: Language[];
 	nationalities?: Nationality[];
+	registration_form?: RegistrationFormItemModel[];
 	visa_statuses?: VisaStatus[];
 	gender?: Gender[];
 	marital_statuses?: MaritalStatus[];

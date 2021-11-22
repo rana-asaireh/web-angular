@@ -6,11 +6,11 @@ import { getPaginationInitials } from '@shared/constants';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
-import { downloadFile } from '@shared/utilities/download-file';
 import { AgencyService } from '../services/agency.service';
 import { FormGroup } from '@angular/forms';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-shared-jobs-list',
@@ -47,7 +47,7 @@ export class SharedJobsListComponent implements OnInit {
 			const blob = new Blob([fileData], {
 				type: 'application/octet-stream',
 			});
-			downloadFile('template.xls', blob);
+			downloadFileUsingBlob('template.xls', blob);
 		});
 	}
 

@@ -9,15 +9,15 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { downloadFile } from '@shared/utilities/download-file';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { FilesService } from '@shared/services/files.service';
 import { Rating } from '@shared/models/ratings.model';
 import { CandidateSearchService } from '../../../candidate-search/services/candidate-search.service';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -31,7 +31,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private translateService: TranslateService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
-		private filesService: FilesService,
 		private candidateSearchService: CandidateSearchService,
 		private agencyService: AgencyService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -473,9 +472,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			return;
 		}
 		const fileExtension = fileKey.split('.');
-		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName + '.' + fileExtension[fileExtension.length - 1], data);
-		});
+		downloadFile(
+			apiPaths.files.getFile.replace('{file_key}', fileKey),
+			fileName + '.' + fileExtension[fileExtension.length - 1],
+		);
 	}
 
 	removeFromFolder(): void {

@@ -324,6 +324,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
+		if (currentStage.stage.final_stage) {
+			return false;
+		}
 		if (this.currentUserService.isSuperAdmin() || currentStage.stage.skippable) {
 			return true;
 		}

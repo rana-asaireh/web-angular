@@ -29,6 +29,7 @@
 			[selectedCountry]="educationForm.value?.country"
 			[websiteSettings]="websiteSettings"
 			[initialCountry]="educationsList[index]?.country || ''"
+			[educationFormValue]="sectionFormData?.value ? sectionFormData?.value[index] : undefined"
 		></hyr-education-form>
 	</div>
 

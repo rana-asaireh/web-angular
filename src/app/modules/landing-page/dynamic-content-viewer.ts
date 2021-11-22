@@ -18,6 +18,7 @@ import { camelCase } from '@shared/utilities/string';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { ButtonComponent } from '@shared/components/form-inputs';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
+import { RegistrationFormsListComponent } from '../job-seeker/registration-form/components/registration-forms-list/registration-forms-list.component';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
@@ -35,6 +36,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		LoginBarComponent,
 		ButtonComponent,
 		BurgerMenuComponent,
+		RegistrationFormsListComponent,
 	];
 	xmlDoc: Document | null = null;
 
@@ -80,9 +82,9 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 			}
 		});
 
-		setTimeout(() =>{
+		setTimeout(() => {
 			this.translatePage();
-		})
+		});
 		this.compileCustomJavascript();
 	}
 

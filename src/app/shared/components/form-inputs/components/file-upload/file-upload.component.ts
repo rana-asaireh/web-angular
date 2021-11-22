@@ -8,7 +8,7 @@ import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
 import { FILE_MAX_SIZE } from '@shared/constants';
 import { Observable, of } from 'rxjs';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -92,7 +92,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 
 	downloadFile(): void {
 		this.uploadService.loadFile(this.fileName).subscribe((data: any) => {
-			downloadFile(this.fileName, data);
+			downloadFileUsingBlob(this.fileName, data);
 		});
 	}
 

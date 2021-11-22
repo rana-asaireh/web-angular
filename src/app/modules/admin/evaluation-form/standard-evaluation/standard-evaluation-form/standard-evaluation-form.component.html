@@ -23,11 +23,11 @@
 		</div>
 	</div>
 	<div class="w-100 px-5">
-		<h5>{{ 'settings.evaluation_form.general_comments' | translate }}</h5>
+		<h5 class="d-flex justify-content-start">{{ 'settings.evaluation_form.general_comments' | translate }}</h5>
 		<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
 	</div>
 	<div class="w-100 px-5 mt-4" *ngIf="recommendationOptions && recommendationOptions.length">
-		<h5 class="mb-3">{{ 'settings.evaluation_form.recommendation' | translate }}</h5>
+		<h5 class="mb-3 d-flex justify-content-start">{{ 'settings.evaluation_form.recommendation' | translate }}</h5>
 		<hyr-form-input [input]="recommendationOptionsInput" [form]="form"></hyr-form-input>
 	</div>
 	<div class="w-100 px-5 mt-4">
@@ -39,7 +39,7 @@
 	</div>
 	<div class="px-5 mt-4 align-self-start d-flex" *ngIf="!isPreview">
 		<h5 class="mr-2">{{ 'talent_acquisition.score' | translate }}:</h5>
-		<span class="fs-18">{{ totalScore | number: '1.2-2' }}/{{ scoreFullMark }}</span>
+		<span class="fs-18">{{ totalScore | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark }}</span>
 	</div>
 	<div class="d-flex justify-content-center align-items-center my-3" *ngIf="!isPreview && !disableForm">
 		<hyr-button

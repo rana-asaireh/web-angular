@@ -4,10 +4,10 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -55,7 +55,7 @@ export class MyJobOfferStageComponent implements OnInit {
 		if (this.activeOffer && this.activeOffer.offer_file) {
 			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
 				if (this.activeOffer) {
-					downloadFile(this.activeOffer.offer_file, res);
+					downloadFileUsingBlob(this.activeOffer.offer_file, res);
 				}
 			});
 		}
