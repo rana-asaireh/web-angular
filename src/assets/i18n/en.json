@@ -944,8 +944,9 @@
             "selected": "Selected",
             "available": "Available",
             "advanced_settings": "Advanced Settings",
-            "registration_form_builder": "Registration Form Builder"
-
+            "registration_form_builder": "Registration Form Builder",
+            "are_you_sure_you_want_to_delete_this_form": "Are you sure you want to delete this form",
+            "registration_form_deleted_successfully": "Registration Form Deleted Successfully"
         },
         "dictionary": {
             "create_new": "Create New",

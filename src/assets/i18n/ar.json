@@ -886,7 +886,9 @@
             "selected": "المختار",
             "available": "المتوفر",
             "advanced_settings": "إعدادات متقدمه",
-            "registration_form_builder": "منشيء نماذج التسجيل"
+            "registration_form_builder": "منشيء نماذج التسجيل",
+            "are_you_sure_you_want_to_delete_this_form": "هل انت متأكد انك تريد حذف هذا النموذج",
+            "registration_form_deleted_successfully": "تم حذف نموذج التسجيل بنجاح"
         },
 		"dictionary": {
 			"dictionary": "القاموس",

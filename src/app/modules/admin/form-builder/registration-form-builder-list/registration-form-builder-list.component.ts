@@ -2,10 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { AddRegistrationFormModalComponent } from '../add-registration-form-modal/add-registration-form-modal.component';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RegistrationFormBuilderService } from '../services/registration-form-builder.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-registration-form-builder-list',
@@ -22,6 +23,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 
 	constructor(
 		private modalService: NgbModal,
+		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private registrationFormBuilderService: RegistrationFormBuilderService,
@@ -46,19 +48,27 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
 	}
 
-	// openAddNewRegistrationFormModal(): void {
-	// 	const modalReference = this.modalService.open(AddRegistrationFormModalComponent);
-	// 	modalReference.componentInstance.header = this.translateService.instant(
-	// 		'settings.form_builder.add_new_registration_form',
-	// 	);
-	// 	modalReference.componentInstance.body = this.translateService.instant(
-	// 		'talent_acquisition.submit_evaluation_confirmation_body',
-	// 	);
-	// 	modalReference.result.then(
-	// 		() => {},
-	// 		() => {},
-	// 	);
-	// }
+	// TODO :: update the type
+	deleteRegistrationForm(item: any): void {
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
+		modalReference.componentInstance.body = this.translateService.instant(
+			'settings.form_builder.are_you_sure_you_want_to_delete_this_form',
+		);
+		modalReference.result.then(
+			() => {
+				this.registrationFormBuilderService.deleteRegistrationForm(item).subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('settings.form_builder.registration_form_deleted_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				});
+			},
+			() => {},
+		);
+	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		console.log($event);

@@ -22,4 +22,17 @@ export class RegistrationFormBuilderService {
 			}),
 		);
 	}
+
+	/**
+	 * Delete registration form
+	 * @return Observable
+	 */
+	// TODO:: add type
+	deleteRegistrationForm(item: any): Observable<any> {
+		return this.http.delete(apiPaths.admin.fieldsBuilder.removeCustomField.replace('{id}', item)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
