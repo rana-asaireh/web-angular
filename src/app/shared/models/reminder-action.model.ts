@@ -1,3 +1,5 @@
+import { Translation } from './translations.model';
+
 export interface ReminderActionModel {
 	_id: string;
 	action: string;
@@ -6,4 +8,5 @@ export interface ReminderActionModel {
 	incharge: string;
 	createdAt: Date;
 	updatedAt: Date;
+	translations?: Translation;
 }

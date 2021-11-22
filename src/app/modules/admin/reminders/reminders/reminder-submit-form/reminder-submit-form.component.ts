@@ -1,3 +1,4 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -102,6 +103,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -129,11 +131,16 @@ export class ReminderSubmitFormComponent implements OnInit {
 				options: data.map((action: ReminderActionModel) => {
 					return {
 						_id: action._id,
-						option: action.action,
+						option: this.translateField(action, 'action'),
 					};
 				}),
 			};
 		});
+	}
+
+	translateField(item: ReminderActionModel, key: string): string {
+		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		return item.translations?.[language]?.[key] || item?.[key];
 	}
 
 	getReminder(): void {
