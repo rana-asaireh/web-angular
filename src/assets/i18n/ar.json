@@ -2361,7 +2361,18 @@
 		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
         "hidden_fields": "الحقول المخفية",
         "job_application": "طلب الوظيفة",
-        "can_apply_candidate_to_job": "تقديم مرشح للوظيفة"
+        "can_apply_candidate_to_job": "تقديم مرشح للوظيفة",
+		"nationalities": "الجنسيات",
+        "nationality": "الجنسية",
+        "age": "العمر",
+        "gender": "الجنس",
+        "maritalStatus": "الحالة الزوجية",
+        "birthday": "يوم الميلاد",
+        "dateOfBirth": "تاريخ الميلاد",
+        "criteriaGender": "معايير الجنس",
+        "criteriaApplicantNationality": "معايير جنسية مقدم الطلب",
+		"date_of_birth": "تاريخ_الميلاد",
+        "marital_status": "الحالة_الزوجبة"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

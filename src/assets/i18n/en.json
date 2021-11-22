@@ -2471,7 +2471,21 @@
         "submitted_successfully": "Submitted successfully",
         "scripts": "Scripts",
         "landing_page_updated_successfully": "Landing page updated successfully",
-        "update_landing_page_theme": "Update Landing Page Theme"
+        "update_landing_page_theme": "Update Landing Page Theme",
+        "hidden_fields": "Hidden Fields",
+        "job_application": "Job Application",
+        "can_apply_candidate_to_job": "Can Apply Candidate To Job",
+        "nationalities": "nationalities",
+        "nationality": "nationality",
+        "age": "age",
+        "gender": "gender",
+        "maritalStatus": "maritalStatus",
+        "birthday": "birthday",
+        "dateOfBirth": "dateOfBirth",
+        "criteriaGender": "criteriaGender",
+        "criteriaApplicantNationality": "criteriaApplicantNationality",
+		"date_of_birth": "date_of_birth",
+        "marital_status": "marital_status"
     },
     "data_translations": {}
 }
