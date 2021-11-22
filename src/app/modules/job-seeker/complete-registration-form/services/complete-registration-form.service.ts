@@ -44,10 +44,19 @@ export class CompleteRegistrationFormService {
 		return {
 			order: activeStep + 1,
 			sections: sections.map((section: any): any => {
-				if (section.label === 'languages' || section.label === 'skills') {
+				if (section.label === 'languages') {
 					return {
 						name: section.label,
 						fields: { [section.label]: formGroup[section.label] },
+					};
+				} else if (section.label === 'skills') {
+					return {
+						name: section.label,
+						fields: {
+							[section.label]: formGroup[section.label].map((skill: any) => {
+								return { level: skill.level, skill: skill?.skill?.label || skill?.skill };
+							}),
+						},
 					};
 				} else if (section.label === 'cvs') {
 					return {
