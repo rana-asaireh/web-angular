@@ -3,6 +3,7 @@ import { Skill } from '@shared/models/skills.model';
 import { Tag } from '@shared/models/tag.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { InternalDatabaseFields } from './internal-database.model';
 
 export interface ProfileSkill {
 	_id: string;
@@ -146,4 +147,5 @@ export interface Profile {
 	createdAt: Date;
 	updatedAt: Date;
 	registration_form: RegistrationFormItemModel;
+	internal_database_fields?: InternalDatabaseFields;
 }

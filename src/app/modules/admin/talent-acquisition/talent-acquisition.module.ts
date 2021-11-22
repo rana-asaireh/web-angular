@@ -66,6 +66,8 @@ import { AgencyModule } from 'src/app/modules/agency/agency.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AddRankModalComponent } from './stages/action-modals/add-rank-modal/add-rank-modal.component';
 import { ConfirmRankModalComponent } from './stages/action-modals/add-rank-modal/confirm-rank-modal/confirm-rank-modal.component';
+import { InternalDatabaseSectionComponent } from './suggested-candidates/internal-database-section/internal-database-section.component';
+import { InternalDatabaseItemComponent } from './suggested-candidates/internal-database-section/internal-database-item/internal-database-item.component';
 
 const declarations = [
 	StagesComponent,
@@ -127,6 +129,8 @@ const declarations = [
 	ChecklistModalComponent,
 	AddRankModalComponent,
 	ConfirmRankModalComponent,
+	InternalDatabaseSectionComponent,
+	InternalDatabaseItemComponent,
 ];
 @NgModule({
 	declarations,

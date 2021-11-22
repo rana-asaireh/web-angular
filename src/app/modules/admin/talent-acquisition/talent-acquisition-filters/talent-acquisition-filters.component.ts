@@ -269,6 +269,26 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				control: formGroupValue?.otherInformation?.lastActive,
 				single: true,
 			},
+			{
+				name: 'active_complete',
+				control: formGroupValue?.status?.active_complete,
+				single: true,
+			},
+			{
+				name: 'active_incomplete',
+				control: formGroupValue?.status?.active_incomplete,
+				single: true,
+			},
+			{
+				name: 'inactive',
+				control: formGroupValue?.status?.inactive,
+				single: true,
+			},
+			{
+				name: 'from_internal_database',
+				control: formGroupValue?.status?.from_internal_database,
+				single: true,
+			},
 		];
 		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name]) || !isOnLoad) {
 			this.filter.emit({
