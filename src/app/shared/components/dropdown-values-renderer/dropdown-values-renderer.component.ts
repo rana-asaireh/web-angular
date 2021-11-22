@@ -105,7 +105,6 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			}
 			this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
 				if (value && this.checkValueExistsOnChange) {
-					console.log('check');
 					this.checkIfCurrentValueExist(value);
 				}
 			});
