@@ -69,6 +69,15 @@
 				<hyr-form-input [form]="jobDetailsForm" [input]="vacation"></hyr-form-input>
 			</div>
 		</div>
+		<div class="fs-12 text-danger mt-2" *ngIf="showFormEmptyMsg">
+			{{ 'internal_database.at_least_one_field_should_be_filled' | translate }}
+		</div>
+		<div class="fs-12 text-danger mt-2" *ngIf="showStartDateShouldBeLessThanEndDateMsg">
+			{{ 'internal_database.start_date_should_be_less_than_end_date' | translate }}
+		</div>
+		<div class="fs-12 text-danger mt-2" *ngIf="showFillBothDatesMsg">
+			{{ 'internal_database.please_fill_both_dates' | translate }}
+		</div>
 		<hyr-button
 			*ngIf="!jobDetailsItemToEdit"
 			type="button"

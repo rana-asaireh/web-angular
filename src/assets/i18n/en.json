@@ -2534,6 +2534,9 @@
         "no_items_added": "No items added",
         "no_key_talents_added": "No key talents added",
         "key_talents": "Key Talents",
-        "employee_updated_successfully": "Employee updated successfully"
+        "employee_updated_successfully": "Employee updated successfully",
+        "at_least_one_field_should_be_filled": "At least one field should be filled",
+        "start_date_should_be_less_than_end_date": "Start date should be less than end date",
+        "please_fill_both_dates": "Please fill in both dates"
 	}
 }
