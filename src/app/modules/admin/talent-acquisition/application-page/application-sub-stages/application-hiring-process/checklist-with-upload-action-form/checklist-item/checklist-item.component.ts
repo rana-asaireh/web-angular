@@ -102,12 +102,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 
-				if (
-					this.item?.input_definition?.answer &&
-					this.item?.input_definition?.answer[0] &&
-					this.isVisaDropdown &&
-					this.needsVisa
-				) {
+				if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
 					// reload visa after answer change
 					this.getSelectedVisa(this.item.input_definition?.answer[0]);
 					this.formGroup?.get(this.item.input_definition?.label)?.reset();
