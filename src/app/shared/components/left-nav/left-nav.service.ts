@@ -362,7 +362,7 @@ export class LeftNavService {
 										),
 									},
 									{
-										title: 'settings.offer_settings.benefits',
+										title: 'settings.offer_settings.benefits_and_deductions',
 										link: '/admin/offer-settings/salary-scale/benefits',
 										// TODO:: should implement correct permession
 										hasPermission: this.currentUserService.hasPermission(
