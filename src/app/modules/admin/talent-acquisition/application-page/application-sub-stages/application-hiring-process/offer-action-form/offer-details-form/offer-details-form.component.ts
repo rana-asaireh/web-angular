@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
@@ -381,7 +381,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 		if (this.scaleRangeParam) {
 			this.applicationDetailService.generateSalaryScale(this.scaleRangeParam).subscribe(
-				(data: any) => {
+				(data: SalaryRange) => {
 					if (data.range_from && data.range_to) {
 						this.salaryScale = `${data.range_from} - ${data.range_to}`;
 					} else {
