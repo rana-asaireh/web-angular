@@ -50,6 +50,7 @@ export class CandidateCardComponent implements OnInit {
 		'show_applicant_history',
 		'apply_applicant',
 		'view_internal_database_fields',
+		'edit_internal_database_fields',
 	];
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];

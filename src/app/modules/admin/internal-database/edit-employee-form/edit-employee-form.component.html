@@ -1,9 +1,8 @@
 <div class="bg-white">
-	<div class="page-head p-4 fs-18" *ngIf="isEditMode">
-		{{ 'internal_database.edit_employee' | translate }}
-	</div>
-	<div class="page-head p-4 fs-18" *ngIf="!isEditMode">
-		{{ 'internal_database.view_employee' | translate }}
+	<div class="page-head p-4 fs-18">
+		<span class="text-headings" *ngIf="isEditMode">{{ 'internal_database.edit_employee' | translate }}</span>
+		<span class="text-headings" *ngIf="!isEditMode">{{ 'internal_database.view_employee' | translate }}</span>
+		<hyr-button type="button" classes="btn-primary btn-sm" label="others.back" (clicked)="goBack()"></hyr-button>
 	</div>
 	<hyr-employee-additional-information-section
 		[form]="form"

@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { LANGUAGE } from '@shared/constants';
 import { DropdownItem, DropdownItems } from '@shared/models/dropdown-list-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -73,18 +72,14 @@ export class DropdownListService {
 	}
 
 	translateDropDown(list: any): any {
-		const lang = this.currentUserService.getCurrentLanguage();
+		const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		let formattedData = [];
-
-		if (lang !== LANGUAGE.EN) {
-			formattedData = list.map((item: DropdownItem) => {
-				return {
-					...item,
-					name: item.translations?.AR.name,
-				};
-			});
-		}
-
+		formattedData = list.map((item: DropdownItem) => {
+			return {
+				...item,
+				name: item.translations && item.translations[lang] ? item.translations[lang].name : item.name,
+			};
+		});
 		return formattedData;
 	}
 }
