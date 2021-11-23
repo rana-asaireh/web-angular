@@ -12,7 +12,7 @@ import {
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -160,7 +160,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'jobRequestStartDate',
 		label: 'man_power_plan.from',
 		placeholder: '',
-		validation: { required: true, min: generateDateObject(new Date().setDate(this.today.getDate())) },
+		validation: { min: generateDateObject(new Date()) },
 		config: {
 			isDisabled: !this.jobPostSubmitService.canEditJobRequestTimeFrame,
 		},
@@ -169,7 +169,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'jobRequestEndDate',
 		label: 'man_power_plan.to',
 		placeholder: '',
-		validation: { required: true, min: generateDateObject(new Date().setDate(this.today.getDate() + 1)) },
 		config: {
 			isDisabled: !this.jobPostSubmitService.canEditJobRequestTimeFrame,
 			defaultEmpty: true,
@@ -786,6 +785,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobTemplatesList: any;
 	jobQuestionsInfo!: { jobQuestionsList: JobQuestions; term: string };
 	jobExpiryDateSchema: InputBase | undefined;
+	jobRequestEndDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
 	stageList!: Stage[];
@@ -1055,6 +1055,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
+			this.setJobRequestEndDateValidators(changes?.formInitialValue?.currentValue?.isJobRequestLimited);
+		}
 		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
 				return {
@@ -1867,8 +1870,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.jobDescription.setValue(event);
 	}
 
+	setJobRequestEndDateValidators(enabled: boolean, minDate: Date = new Date()): void {
+		if (!enabled) {
+			this.form.controls.jobRequestStartDate.clearValidators();
+			this.form.controls.jobRequestStartDate.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate.clearValidators();
+			this.form.controls.jobRequestEndDate.updateValueAndValidity();
+		} else {
+			this.form.controls.jobRequestStartDate.setValidators(Validators.required);
+			this.form.controls.jobRequestStartDate.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate.setValidators([Validators.required]);
+			if (this.jobRequestEndDateSchema) {
+				this.jobRequestEndDateSchema.validation = {
+					min: generateDateObject(minDate.setDate(this.today.getDate() + 1)),
+				};
+			}
+			this.form.controls.jobRequestEndDate.updateValueAndValidity();
+		}
+	}
 	checkboxUpdated(event: any, field: JobPostField): void {
-		if (field?.groupLabel === 'joining_date') {
+		if (field?.key === 'isJobRequestLimited') {
+			this.setJobRequestEndDateValidators(event.control.value);
+		} else if (field?.groupLabel === 'joining_date') {
 			if (event.control.value) {
 				field.disabled = true;
 				this.form.controls.joiningDate.disable();
@@ -1922,7 +1945,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	dateFromUpdated(event: any): void {
-		this.jobRequestEndDate.validation = { min: event.date };
+		this.setJobRequestEndDateValidators(true, event.date);
 	}
 
 	dateUpdated(event: any, field: JobPostField): void {
@@ -1956,6 +1979,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	jobExpiryDateSchemaCreated(event: any): void {
 		this.jobExpiryDateSchema = event;
+	}
+
+	jobRequestEndDateSchemaCreated(event: any): void {
+		this.jobRequestEndDateSchema = event;
 	}
 
 	get jobDescription(): AbstractControl {

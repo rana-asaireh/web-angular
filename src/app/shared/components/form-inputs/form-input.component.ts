@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
 
@@ -32,6 +32,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() datepickerUpdated = new EventEmitter<any>();
 	@Output() timePickerUpdated = new EventEmitter<any>();
 	@Output() textAreaUpdated = new EventEmitter<any>();
+	@Output() DateSchemaCreated = new EventEmitter();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 
@@ -121,7 +122,13 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 
-	ngOnChanges(): void {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.input?.currentValue) {
+			if (this.input.key === 'jobRequestEndDate') {
+				this.DateSchemaCreated.emit(this.input);
+			}
+		}
+	}
 
 	get field(): any {
 		return this.form.get(this.input.key);

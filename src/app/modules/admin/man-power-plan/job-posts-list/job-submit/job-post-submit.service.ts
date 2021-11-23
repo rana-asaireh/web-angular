@@ -317,7 +317,7 @@ export class JobPostSubmitService {
 					criteriaLanguage: !!jobPost.selection_criteria.language,
 			  }
 			: null;
-		const jobRequestLimited = jobPost.basic_details?.job_request_limited?.from ? true : false;
+		const jobRequestLimited = !!jobPost.basic_details?.job_request_limited?.from;
 		const jobPostFormModel = {
 			job_code: jobPost.job_code,
 			job_template: jobPost.job_template,
