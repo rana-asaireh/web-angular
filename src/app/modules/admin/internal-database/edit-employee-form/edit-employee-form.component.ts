@@ -138,6 +138,9 @@ export class EditEmployeeFormComponent implements OnInit {
 	loadInternalDatabaseFields(id: string): void {
 		this.internalDatabaseService.getInternalDatabaseFields(id).subscribe(data => {
 			this.internalDatabaseFields = data;
+			if (!this.isEditMode) {
+				this.form.disable();
+			}
 			if (this.internalDatabaseFields) {
 				this.fillInternalDatabaseFields(this.internalDatabaseFields);
 			}
@@ -145,9 +148,6 @@ export class EditEmployeeFormComponent implements OnInit {
 	}
 
 	fillInternalDatabaseFields(internalDatabaseFields: InternalDatabaseFields): void {
-		if (!this.isEditMode) {
-			this.form.disable();
-		}
 		this.fillAdditionalInformation(internalDatabaseFields);
 		this.fillKeyTalents(internalDatabaseFields);
 		this.fillCompensationAndBenefits(internalDatabaseFields);

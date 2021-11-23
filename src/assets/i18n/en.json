@@ -1927,7 +1927,10 @@
         "active_incomplete": "Active - Incomplete",
         "internal_database": "Internal Database",
         "view_internal_database_fields": "View Internal Database Fields",
-        "edit_internal_database_fields": "Edit Internal Database Fields"
+        "edit_internal_database_fields": "Edit Internal Database Fields",
+        "move_to_internal_database": "Move to internal database",
+        "confirm_move_to_internal_database": "Are you sure you want to move this candidate to the internal database?",
+        "moved_to_internal_database_successfully": "Moved to internal database successfully"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

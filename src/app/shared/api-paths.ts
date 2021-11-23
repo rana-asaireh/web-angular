@@ -406,6 +406,7 @@ export const apiPaths = {
 		internalDatabase: {
 			get: `${environment.apiPath}/job-seeker/{id}/internal-database`,
 			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
+			moveToInternalDatabase: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-database`,
 		},
 	},
 	jobSeeker: {

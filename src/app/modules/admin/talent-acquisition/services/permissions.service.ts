@@ -51,6 +51,12 @@ export class PermissionsService {
 				additionalData?.websiteSettings?.internal_database &&
 				additionalData?.applicationData?.jobseeker?.from_internal_database
 			);
+		} else if (action === 'move_to_internal_database') {
+			return (
+				this.router.url.includes('candidate-search') &&
+				additionalData?.websiteSettings?.internal_database &&
+				!additionalData?.applicationData?.jobseeker?.from_internal_database
+			);
 		}
 		return true;
 	}

@@ -1843,7 +1843,10 @@
 		"active_incomplete": "نشط - غير مكتمل",
 		"internal_database": "قاعدة البيانات الداخلية",
 		"view_internal_database_fields": "عرض حقول قاعدة البيانات الداخلية",
-		"edit_internal_database_fields": "تعديل حقول قاعدة البيانات الداخلية"
+		"edit_internal_database_fields": "تعديل حقول قاعدة البيانات الداخلية",
+		"move_to_internal_database": "نقل إلى قاعدة البيانات الداخلية",
+		"confirm_move_to_internal_database": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى قاعدة البيانات الداخلية؟",
+		"moved_to_internal_database_successfully": "تم النقل إلى قاعدة البيانات الداخلية بنجاح"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
