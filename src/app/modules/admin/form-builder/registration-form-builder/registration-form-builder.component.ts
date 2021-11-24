@@ -1,14 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { Location } from '@angular/common';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FieldsBuilderService } from '../services/fields-builder.service';
 import { JobSeekerDynamicInput, JobSeekerDynamicModel } from '@shared/models/job-seeker-dynamic-field.model';
 import { RegistrationFormSettingsModalComponent } from './components/registration-form-settings-modal/registration-form-settings-modal.component';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { RegistrationFormBuilderService } from '../services/registration-form-builder.service';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
 	selector: 'hyr-registration-form-builder',
@@ -16,57 +19,12 @@ import { RegistrationFormSettingsModalComponent } from './components/registratio
 	styleUrls: ['./registration-form-builder.component.scss'],
 })
 export class RegistrationFormBuilderComponent implements OnInit {
-	stepsNumber = 1;
 	activeStepNumber = 0;
-	formStepsNumbers: number[] = [];
+	isCreateBtnDisabled = false;
+	registrationFormId = '';
 	mainRegistrationFormGroup: FormGroup = new FormGroup({});
-	templateSections = [
-		[
-			{
-				content: 'Section',
-				effectAllowed: 'move',
-				disable: false,
-				handle: false,
-				isSection: true,
-				_id: '1312312312',
-				subSections: [
-					{
-						content: 'Sub 1',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-					{
-						content: 'Sub 2',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-				],
-			},
-		],
-		[
-			{
-				content: 'Section 1',
-				effectAllowed: 'move',
-				disable: false,
-				handle: false,
-				isSection: true,
-				_id: '1312312312',
-				subSections: [
-					{
-						content: 'Sub 24444',
-						effectAllowed: 'move',
-						disable: false,
-						handle: false,
-						isSection: false,
-					},
-				],
-			},
-		],
-	];
+	// TODO:: update type
+	formSteps: any = [];
 	availableInputsList: JobSeekerDynamicInput[] = [];
 	formName: DynamicInput = {
 		key: 'formName',
@@ -84,15 +42,36 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	};
 
 	constructor(
-		private location: Location,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private fieldsBuilderService: FieldsBuilderService,
+		private registrationFormBuilderService: RegistrationFormBuilderService,
+		private toastService: ToastService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
 		this.getAvailableInputsList();
-		this.formStepsNumbers = [...Array(this.templateSections.length).keys()];
+		this.defineStepsFormArray();
+		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+			this.registrationFormId = params.get('id') as string;
+		});
+		// TODO:: remove selected items in update case from available inputs
+
+		// TODO:: check for create case
+		this.addNewStep();
+	}
+
+	get formStepsArray(): FormArray {
+		return this.mainRegistrationFormGroup.get('formSteps') as FormArray;
+	}
+
+	get formSectionArray(): FormArray {
+		return this.formStepsArray.controls[this.activeStepNumber] as FormArray;
+	}
+
+	defineStepsFormArray(): void {
+		this.mainRegistrationFormGroup.addControl('formSteps', new FormArray([]));
 	}
 
 	getAvailableInputsList(): void {
@@ -102,16 +81,17 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	}
 
 	addNewStep(): void {
-		this.stepsNumber++;
-		this.templateSections.push([]);
-		this.formStepsNumbers = [...Array(this.templateSections.length).keys()];
-		console.log('add');
-		console.log(this.formStepsNumbers);
+		this.formSteps.push({ sections: [{ fields: [] }] });
+		this.formStepsArray.push(new FormArray([new FormGroup({ label: new FormControl() })]));
+	}
+
+	addNewSection(): void {
+		this.formSectionArray.push(new FormGroup({ label: new FormControl() }));
+		this.formSteps[this.activeStepNumber].sections.push({ fields: [] });
 	}
 
 	stepClicked($event: any): void {
 		this.activeStepNumber = $event.stepNumber;
-		console.log(this.templateSections);
 	}
 
 	moveItem($event: any): void {
@@ -135,24 +115,6 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		);
 	}
 
-	onDropInFormTemplate($event: any): void {
-		console.log($event);
-		if ($event.list === undefined) {
-			$event.list = [];
-			console.log($event);
-		}
-		if ($event.event.data.isSection) {
-			if ($event.list && ($event.event.dropEffect === 'copy' || $event.event.dropEffect === 'move')) {
-				this.addItemInDestinationArea($event);
-				this.removeItemFromAvailableInputsList($event.event.data?._id);
-
-				console.log($event.list);
-			}
-		} else {
-			this.showAlertModal('settings.form_builder.you_cant_add_input_directly_without_section');
-		}
-	}
-
 	// TODO:: should check this on update to remove sections already selected
 	removeItemFromAvailableInputsList(id: string): void {
 		const itemIndex = this.availableInputsList.findIndex((section: any) => {
@@ -165,34 +127,21 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	}
 
 	onDropInFormTemplateSection($event: any): void {
-		console.log('on drop drag sub item ');
-
-		$event.event.index = $event.event.index ? $event.event.index - 1 : $event.event.index;
+		// $event.event.index = $event.event.index ? $event.event.index - 1 : $event.event.index;
 		if ($event.list && $event.event.dropEffect === 'move') {
 			this.addItemInDestinationArea($event);
+			// TODO:: remove on edit
+			this.removeItemFromAvailableInputsList($event.event.data?._id);
 		}
 	}
 
 	addItemInDestinationArea($event: any): void {
-		console.log($event);
 		let index = $event.event.index;
 		if (typeof index === 'undefined') {
 			index = $event.list?.length;
 		}
 
 		$event.list?.splice(index, 0, $event.event.data);
-
-		// this.templateSections[this.activeStepNumber] = $event.list;
-		// if (this.activeStepNumber > this.templateSections.length) {
-		//     this.templateSections[this.activeStepNumber] = $event.list;
-		// }
-		// else {
-		//     this.templateSections.push($event.list)
-		// }
-		console.log(this.activeStepNumber);
-		console.log($event.list);
-		// this.templateSections.push($event.list)
-		console.log(this.templateSections);
 	}
 
 	showAlertModal(text: string): void {
@@ -201,7 +150,82 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(text);
 	}
 
-	goBack(): void {
-		this.location.back();
+	moveSectionUp(index: number): void {
+		const sectionToMove = this.formSteps[this.activeStepNumber].sections?.splice(index, 1);
+		this.formSteps[this.activeStepNumber].sections?.splice(index - 1, 0, sectionToMove[0]);
+		const currentGroup = this.formSectionArray.at(index);
+		this.formSectionArray.removeAt(index);
+		this.formSectionArray.insert(index - 1, currentGroup);
+	}
+
+	moveSectionDown(index: number): void {
+		const sectionToMove = this.formSteps[this.activeStepNumber].sections?.splice(index, 1);
+		this.formSteps[this.activeStepNumber].sections?.splice(index + 1, 0, sectionToMove[0]);
+		const currentGroup = this.formSectionArray.at(index);
+		this.formSectionArray.removeAt(index);
+		this.formSectionArray.insert(index + 1, currentGroup);
+	}
+
+	submitRegistrationForm(): void {
+		this.isCreateBtnDisabled = true;
+		this.mainRegistrationFormGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		const formSchema = {
+			name: this.mainRegistrationFormGroup.value.formName,
+			icon: '',
+			image: '',
+			// TODO:: add type
+			steps: this.formSteps.map((step: any, stepIndex: number) => {
+				return {
+					// TODO:: add type
+					order: stepIndex,
+					sections: step.sections.map((section: any, index: number) => {
+						return {
+							title: this.formStepsArray.value[stepIndex][index]?.sectionTitle,
+							fields: section.fields,
+						};
+					}),
+				};
+			}),
+		};
+
+		this.registrationFormBuilderService.createRegistrationForm(formSchema).subscribe(
+			() => {
+				this.isCreateBtnDisabled = false;
+				this.toastService.show(
+					this.translateService.instant('settings.form_builder.new_registration_form_added_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			},
+			() => {
+				this.isCreateBtnDisabled = false;
+			},
+		);
+	}
+
+	removeSection(index: number): void {
+		const removeSectionModalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		removeSectionModalReference.componentInstance.body = this.translateService.instant(
+			'settings.form_builder.are_you_sure_want_to_delete_this_section',
+		);
+		removeSectionModalReference.result
+			.then(() => {
+				this.formSectionArray.removeAt(index);
+				this.formSteps[this.activeStepNumber].sections.splice(index, 1);
+				this.toastService.show(
+					this.translateService.instant('settings.form_builder.section_deleted_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			})
+			.catch(() => {});
 	}
 }

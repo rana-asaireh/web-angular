@@ -888,7 +888,17 @@
             "advanced_settings": "إعدادات متقدمه",
             "registration_form_builder": "منشيء نماذج التسجيل",
             "are_you_sure_you_want_to_delete_this_form": "هل انت متأكد انك تريد حذف هذا النموذج",
-            "registration_form_deleted_successfully": "تم حذف نموذج التسجيل بنجاح"
+            "registration_form_deleted_successfully": "تم حذف نموذج التسجيل بنجاح",
+            "are_you_sure_you_want_to_restore_this_form": "هل انت متأكد انك سوف تقوم باسترداد هذا النموذج?",
+            "registration_form_restored_successfully": "تم استرداد النموذج بنجاح",
+            "you_cant_select_deleted_registration_form": "لا يمكنك اختيار نموذج تسجيل محذوف",
+            "move_below": "تحريك للأسفل",
+            "move_up": "تحريك للأعلى",
+            "delete_section": "حذف قسم",
+            "section_title": "عنوان القسم",
+            "are_you_sure_want_to_delete_this_section": "هل انت متأكد انك تريد حذف هذا القسم؟",
+            "section_deleted_successfully": "تم حذف القسم بنجاح",
+            "new_registration_form_added_successfully": "تم اضافة نموذج تسجيل جديد"
         },
 		"dictionary": {
 			"dictionary": "القاموس",

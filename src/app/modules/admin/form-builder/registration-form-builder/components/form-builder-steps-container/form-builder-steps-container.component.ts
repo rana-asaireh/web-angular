@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormArray, FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-form-builder-steps-container',
@@ -7,12 +8,18 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class FormBuilderStepsContainerComponent implements OnInit {
 	// TODO:: give a type
-	@Input() templateSections: any;
+	@Input() formSteps: any;
+	@Input() formSectionArray!: FormArray;
+	@Input() mainRegistrationFormGroup: FormGroup = new FormGroup({});
 	@Input() activeStepNumber = 1;
-	@Input() formStepsNumbers: number[] = [];
+	// @Input() formStepsNumbers: number[] = [];
 	@Output() itemMoved = new EventEmitter<any>();
 	@Output() itemDroppedInMainFormTemplate = new EventEmitter<any>();
 	@Output() itemDroppedInFormTemplateSection = new EventEmitter<any>();
+	@Output() addNewSectionButtonClicked = new EventEmitter<any>();
+	@Output() removeSectionClicked = new EventEmitter<any>();
+	@Output() moveUpSectionClicked = new EventEmitter<any>();
+	@Output() moveDownSectionClicked = new EventEmitter<any>();
 
 	constructor() {}
 

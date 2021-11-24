@@ -14,12 +14,12 @@ import { ToastService } from '@shared/services/toast/toast.service';
 	styleUrls: ['./registration-form-builder-list.component.scss'],
 })
 export class RegistrationFormBuilderListComponent implements OnInit {
-	// TODO:: update the permsiion to default false
+	// TODO:: update the permession to default false
 	canCreate = true;
 	canEdit = true;
 	canDelete = true;
-	availableForms = [];
-	selectedForms = [];
+	availableForms: any = [];
+	selectedForms: any = [];
 
 	constructor(
 		private modalService: NgbModal,
@@ -33,14 +33,6 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		this.getRegistrationFormList();
 	}
 
-	getRegistrationFormList(): void {
-		// TODO:: update the type
-		this.registrationFormBuilderService.getRegistrationFormsList().subscribe((registrationFormsList: any) => {
-			this.availableForms = registrationFormsList.docs;
-			console.log(registrationFormsList);
-		});
-	}
-
 	// TODO:: update the permission
 	initRoles(): void {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_CREATE);
@@ -48,62 +40,82 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
 	}
 
+	getRegistrationFormList(
+		$event: { query: string; filter: FilterStatusOptions } = { query: '', filter: FilterStatusOptions.ACTIVE },
+	): void {
+		// TODO:: update the type
+		this.registrationFormBuilderService.getRegistrationFormsList($event).subscribe((registrationFormsList: any) => {
+			// TODO:: update the type
+			this.availableForms = registrationFormsList.filter((form: any) => {
+				return !form.selected;
+			});
+
+			this.selectedForms = registrationFormsList.filter((form: any) => {
+				return form.selected;
+			});
+			console.log(registrationFormsList);
+		});
+	}
+
+	// TODO:: enable user to reorder list
+
+	updateFormSelectStatus(payload: { id: string; action: string }): void {
+		this.registrationFormBuilderService.updateRegistrationFormSelectStatus(payload).subscribe(() => {});
+	}
+
 	// TODO :: update the type
-	deleteRegistrationForm(item: any): void {
+	deleteOrRestoreRegistrationForm(item: any): void {
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.body = this.translateService.instant(
-			'settings.form_builder.are_you_sure_you_want_to_delete_this_form',
+			item.deleted
+				? 'settings.form_builder.are_you_sure_you_want_to_restore_this_form'
+				: 'settings.form_builder.are_you_sure_you_want_to_delete_this_form',
 		);
 		modalReference.result.then(
 			() => {
 				this.registrationFormBuilderService.deleteRegistrationForm(item).subscribe(() => {
 					this.toastService.show(
-						this.translateService.instant('settings.form_builder.registration_form_deleted_successfully'),
+						this.translateService.instant(
+							item.deleted
+								? 'settings.form_builder.registration_form_restored_successfully'
+								: 'settings.form_builder.registration_form_deleted_successfully',
+						),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
+					this.getRegistrationFormList();
 				});
 			},
 			() => {},
 		);
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+	submitSearch($event: { query: string; filter: FilterStatusOptions }): void {
 		console.log($event);
-		// this.searchQuery = {
-		//     name: $event.query,
-		//     status: $event.filter,
-		// };
-		// this.getFormsList();
+		this.getRegistrationFormList($event);
 	}
 
-	dropInAllAvailableForms($event: any): void {
-		if ($event.list === undefined) {
-			$event.list = [];
-		}
-		if ($event.list && $event.event.dropEffect === 'move') {
-			this.addItemInDestinationArea($event);
+	dropInListColumn($event: any): void {
+		if (!$event.event.data.deleted) {
+			if ($event.list === undefined) {
+				$event.list = [];
+			}
+			if ($event.list && $event.event.dropEffect === 'move') {
+				this.addItemInDestinationArea($event);
+			}
 		}
 	}
 
 	moveItem($event: any): void {
-		if ($event.effect === 'move') {
+		if ($event.effect === 'move' && !$event.item.deleted) {
 			const index = $event.list.indexOf($event.item);
 			$event.list.splice(index, 1);
+			this.updateFormSelectStatus({ id: $event.item._id, action: $event.action });
+		} else {
+			this.showAlertModal('settings.form_builder.you_cant_select_deleted_registration_form');
 		}
-	}
-
-	dropInSelectedForms($event: any): void {
-		if ($event.list === undefined) {
-			$event.list = [];
-		}
-		if ($event.list && $event.event.dropEffect === 'move') {
-			this.addItemInDestinationArea($event);
-		}
-
-		console.log(this.selectedForms);
 	}
 
 	addItemInDestinationArea($event: any): void {
@@ -111,8 +123,12 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		if (typeof index === 'undefined') {
 			index = $event.list?.length;
 		}
-
-		console.log($event);
 		$event.list?.splice(index, 0, $event.event.data);
+	}
+
+	showAlertModal(text: string): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.type = 'alert';
+		modal.componentInstance.body = this.translateService.instant(text);
 	}
 }

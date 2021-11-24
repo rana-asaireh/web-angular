@@ -2,6 +2,9 @@
 
 .list-container {
 	transition: all 300ms ease;
+	min-height: 600px;
+	max-height: 78vh;
+	overflow-y: auto;
 
 	& > div {
 		&:hover {

@@ -9,7 +9,8 @@ export class RegistrationFormStepsGeneratorComponent implements OnInit {
 	@Input() stepsNumber = 1;
 	@Input() isClickable = false;
 	@Input() canAdd = false;
-	@Input() formStepsNumbers: number[] = [];
+	// TODO :: add type
+	@Input() formSteps: any = [];
 	@Output() stepClicked = new EventEmitter<any>();
 	@Output() addStepClicked = new EventEmitter<any>();
 	stepsLimit = 10;

@@ -1,8 +1,6 @@
 @import 'src/app/styles/variables.scss';
 
 .available-inputs-list {
-	max-height: 76vh;
-	overflow-y: auto;
 	overflow-x: hidden;
 	.remove-btn {
 		right: 16px;

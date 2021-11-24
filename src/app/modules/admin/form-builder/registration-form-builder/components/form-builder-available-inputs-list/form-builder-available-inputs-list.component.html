@@ -1,8 +1,8 @@
-<div class="available-inputs-list p-2 pb-md-5 custom-scroll-bar">
+<div class="available-inputs-list p-2 pb-md-5">
 	<div
 		*ngFor="let item of availableInputsList; let index = index"
 		[dndDraggable]="item"
-		[dndEffectAllowed]="item?.allowed_effect ? item.allowed_effect : 'none'"
+		dndEffectAllowed="move"
 		class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100 item-container"
 	>
 		<!--Composite field type-->
@@ -28,7 +28,7 @@
 			></hyr-dynamic-input-painter>
 			<div class="d-flex">
 				<hyr-button
-					*ngIf="!item.pre_defined"
+					*ngIf="!item.pre_defined && !item?.children?.length"
 					icon="delete"
 					type="button"
 					font="fs-15"
@@ -36,6 +36,7 @@
 					(clicked)="removeCustomFieldClicked.emit({ formGroup: formGroup, id: item._id, index: index })"
 				></hyr-button>
 				<hyr-button
+					*ngIf="!item?.children?.length"
 					icon="edit"
 					type="button"
 					font="fs-15"

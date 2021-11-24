@@ -1,21 +1,7 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EffectAllowed } from 'ngx-drag-drop';
-
-export interface AR {
-	label: string;
-	placeholder: string;
-}
-
-export interface EN {
-	label: string;
-	placeholder: string;
-}
-
-export interface Translations {
-	AR: AR;
-	EN: EN;
-}
+import { Translations } from '@shared/models/job-seeker-translation-field.model';
 
 export interface JobSeekerDynamicInput extends DynamicInput {
 	multiple: boolean;

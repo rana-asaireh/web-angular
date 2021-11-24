@@ -10,7 +10,6 @@ import { FormBuilderStepsContainerComponent } from './registration-form-builder/
 import { FormBuilderStepTemplateComponent } from './registration-form-builder/components/form-builder-steps-container/form-builder-step-template/form-builder-step-template.component';
 import { FormBuilderAvailableInputsListComponent } from './registration-form-builder/components/form-builder-available-inputs-list/form-builder-available-inputs-list.component';
 import { FormBuilderInputConfigModalComponent } from './registration-form-builder/components/form-builder-input-config-modal/form-builder-input-config-modal.component';
-import { FormBuilderSectionConfigModalComponent } from './registration-form-builder/components/form-builder-section-config-modal/form-builder-section-config-modal.component';
 import { FieldsBuilderComponent } from './fields-builder/fields-builder.component';
 import { CompositeFieldBuilderSubmitFormComponent } from './fields-builder/components/composite-field-builder-submit-form/composite-field-builder-submit-form.component';
 import { CustomSingleFieldBuilderFormComponent } from './fields-builder/components/custom-single-field-builder-form/custom-single-field-builder-form.component';
@@ -27,7 +26,6 @@ import { RegistrationFormSettingsModalComponent } from './registration-form-buil
 		FormBuilderStepTemplateComponent,
 		FormBuilderAvailableInputsListComponent,
 		FormBuilderInputConfigModalComponent,
-		FormBuilderSectionConfigModalComponent,
 		FieldsBuilderComponent,
 		CompositeFieldBuilderSubmitFormComponent,
 		CustomSingleFieldBuilderFormComponent,

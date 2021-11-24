@@ -41,6 +41,11 @@ export const apiPaths = {
 		},
 		registrationForm: {
 			registrationFormsList: `${environment.apiPath}/job-seeker-registration-from`,
+			createRegistrationForm: `${environment.apiPath}/job-seeker-registration-from`,
+			RegistrationFormDetails: `${environment.apiPath}/job-seeker-registration-from/{id}`,
+			updateRegistrationForm: `${environment.apiPath}/job-seeker-registration-from/{id}`,
+			deleteRegistrationForm: `${environment.apiPath}/job-seeker-registration-from/{id}`,
+			updateRegistrationFormSelectionStatus: `${environment.apiPath}/job-seeker-registration-from/{id}/action/{action}`,
 		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,

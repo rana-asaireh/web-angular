@@ -11,3 +11,8 @@
 		color: $black !important;
 	}
 }
+
+.list-container {
+	max-height: 78vh;
+	overflow-y: auto;
+}
