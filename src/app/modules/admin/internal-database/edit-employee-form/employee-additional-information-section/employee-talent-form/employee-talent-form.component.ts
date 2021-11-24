@@ -73,8 +73,8 @@ export class EmployeeTalentFormComponent implements OnInit {
 		label: 'internal_database.year',
 		type: 'number',
 		validation: {
-			min: 1940,
-			max: 2040,
+			min: 1970,
+			max: new Date().getFullYear(),
 		},
 	});
 

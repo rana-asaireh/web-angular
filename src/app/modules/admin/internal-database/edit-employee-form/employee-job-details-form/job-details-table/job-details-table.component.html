@@ -49,17 +49,17 @@
 				<span *ngIf="!item.job_details_time_frame_to">-</span>
 			</td>
 			<td>
-				<div *ngIf="item.project_code">
+				<div>
 					<span class="mr-1 text-uppercase">{{ 'internal_database.code' | translate }}:</span>
 					{{ item.project_code }}
 					<span *ngIf="!item.project_code">-</span>
 				</div>
-				<div *ngIf="item.project_name">
+				<div>
 					<span class="mr-1">{{ 'internal_database.project_name' | translate }}:</span>
 					{{ item.project_name }}
 					<span *ngIf="!item.project_name">-</span>
 				</div>
-				<div *ngIf="item.project_location">
+				<div>
 					<span class="mr-1">{{ 'internal_database.project_location' | translate }}:</span>
 					{{ item.project_location }}
 					<span *ngIf="!item.project_location">-</span>
@@ -79,7 +79,7 @@
 				<span *ngIf="!item.recommendation">-</span>
 			</td>
 			<td>{{ item.remark }}<span *ngIf="!item.remark">-</span></td>
-			<td>{{ item.vacation }}<span *ngIf="item.vacation === null || item.vacation === undefined">-</span></td>
+			<td>{{ item.vacation }}<span *ngIf="!item.vacation && item.vacation !== 0">-</span></td>
 			<td *ngIf="isEditMode">
 				<hyr-button type="button" classes="text-primary mr-1" icon="edit" (clicked)="edit.emit(i)"></hyr-button>
 				<hyr-button type="button" classes="text-danger" icon="delete" (clicked)="delete.emit(i)"></hyr-button>

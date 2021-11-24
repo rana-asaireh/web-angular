@@ -86,53 +86,71 @@ export class EditEmployeeFormComponent implements OnInit {
 				key_talent_remark: selectedTalent.keyTalentRemark,
 				performance_result: selectedTalent.performanceResult._id,
 				performance_result_remark: selectedTalent.performanceResultRemark,
-				year: selectedTalent.year,
+				year: selectedTalent.year === '' ? null : selectedTalent.year,
 			};
 		});
 	}
 
 	prepareCompensationAndBenefitsPayload(): any {
-		return this.compensationAndBenefitItems.map(item => {
-			return {
-				...item,
-				time: {
-					from: item.benefit_time_frame_from
-						? yearMonthDay(generateDateObject(item.benefit_time_frame_from, true))
-						: null,
-					to: item.benefit_time_frame_to
-						? yearMonthDay(generateDateObject(item.benefit_time_frame_to, true))
-						: null,
-				},
-				accommodation: item.accommodation_live_out_allowance,
-			};
-		});
+		return this.compensationAndBenefitItems
+			.map(item => {
+				return {
+					...item,
+					time: {
+						from: item.benefit_time_frame_from
+							? yearMonthDay(generateDateObject(item.benefit_time_frame_from, true))
+							: null,
+						to: item.benefit_time_frame_to
+							? yearMonthDay(generateDateObject(item.benefit_time_frame_to, true))
+							: null,
+					},
+					accommodation: item.accommodation_live_out_allowance,
+				};
+			})
+			.map(item => {
+				Object.keys(item).forEach(key => {
+					if (item[key] === '') {
+						item[key] = null;
+					}
+				});
+				return item;
+			});
 	}
 
 	prepareJobDetailsPayload(): any {
-		return this.jobDetailsItems.map(item => {
-			return {
-				time: {
-					from: item.job_details_time_frame_from
-						? yearMonthDay(generateDateObject(item.job_details_time_frame_from, true))
+		return this.jobDetailsItems
+			.map(item => {
+				return {
+					time: {
+						from: item.job_details_time_frame_from
+							? yearMonthDay(generateDateObject(item.job_details_time_frame_from, true))
+							: null,
+						to: item.job_details_time_frame_to
+							? yearMonthDay(generateDateObject(item.job_details_time_frame_to, true))
+							: null,
+					},
+					project_name: item.project_name,
+					project_location: item.project_location,
+					project_code: item.project_code,
+					pjt_assigning_date: item.project_assigned_date
+						? yearMonthDay(generateDateObject(item.project_assigned_date, true))
 						: null,
-					to: item.job_details_time_frame_to
-						? yearMonthDay(generateDateObject(item.job_details_time_frame_to, true))
-						: null,
-				},
-				project_name: item.project_name,
-				project_location: item.project_location,
-				project_code: item.project_code,
-				pjt_assigning_date: item.project_assigned_date
-					? yearMonthDay(generateDateObject(item.project_assigned_date, true))
-					: null,
-				category: item.category?._id,
-				product: item.product?._id,
-				specialty: item.specialty?._id,
-				recommendation: item.recommendation ? item.recommendation === 'yes' : null,
-				recommendation_remark: item.remark,
-				vacation: item.vacation,
-			};
-		});
+					category: item.category?._id,
+					product: item.product?._id,
+					specialty: item.specialty?._id,
+					recommendation: item.recommendation ? item.recommendation === 'yes' : null,
+					recommendation_remark: item.remark,
+					vacation: item.vacation,
+				};
+			})
+			.map(item => {
+				Object.keys(item).forEach(key => {
+					if (item[key] === '') {
+						item[key] = null;
+					}
+				});
+				return item;
+			});
 	}
 
 	loadInternalDatabaseFields(id: string): void {
