@@ -26,10 +26,6 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 		key: 'middle_name',
 		label: 'job_seeker.middle_name',
 	});
-	homeAddress = new TextBox({
-		key: 'home_address',
-		label: 'job_seeker.home_address',
-	});
 	secondNationality: DynamicInput = {
 		key: 'second_nationality',
 		label: 'job_seeker.second_nationality',
@@ -71,10 +67,6 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 			this.inputGeneratorService.generateFormControl(this.secondEmail),
 		);
 		this.formGroup.addControl(this.middleName.key, this.inputGeneratorService.generateFormControl(this.middleName));
-		this.formGroup.addControl(
-			this.homeAddress.key,
-			this.inputGeneratorService.generateFormControl(this.homeAddress),
-		);
 		this.formGroup.addControl(this.homeNumber.key, this.inputGeneratorService.generateFormControl(this.homeNumber));
 		this.formGroup.addControl(
 			this.nationalSecurityId.key,

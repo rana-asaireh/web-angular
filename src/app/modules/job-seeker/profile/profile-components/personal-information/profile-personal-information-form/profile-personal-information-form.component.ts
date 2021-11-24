@@ -107,11 +107,16 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		value: false,
 		label: 'job_seeker.driving_license',
 		config: {
+			classes: 'mt-2',
 			values: [
 				{ value: true, label: 'yes' },
 				{ value: false, label: 'no' },
 			],
 		},
+	});
+	homeAddress = new TextBox({
+		key: 'home_address',
+		label: 'job_seeker.home_address',
 	});
 
 	constructor(
@@ -143,6 +148,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 				residency_id: this.inputsGenerator.generateFormControl(this.residencyId),
 				date_of_birth: this.inputsGenerator.generateFormControl(this.dateOfBirth),
 				driving_license: this.inputsGenerator.generateFormControl(this.drivingLicense),
+				home_address: this.inputsGenerator.generateFormControl(this.homeAddress),
 			}),
 		);
 		this.ref.detectChanges();
