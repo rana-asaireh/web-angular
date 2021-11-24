@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
+import { OrgStructure, OrgStructureDocs, OrgStructurePatch } from '@shared/models/org-structure';
 
 @Injectable({
 	providedIn: 'root',
@@ -53,6 +53,18 @@ export class OrgStructureService {
 	 */
 	update(evaluationFormData: any, id: string | null): Observable<any> {
 		return this.http.put(apiPaths.admin.orgStructure.update.replace('{id}', id as string), evaluationFormData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * update org structure
+	 * @return Observable
+	 */
+	patch(subData: OrgStructurePatch, id: string): Observable<any> {
+		return this.http.patch(apiPaths.admin.orgStructure.update.replace('{id}', id as string), subData).pipe(
 			map((data: any) => {
 				return data;
 			}),

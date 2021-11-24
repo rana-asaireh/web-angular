@@ -1,0 +1,11 @@
+@import 'src/app/styles/variables.scss';
+
+.custom-scroll-bar::-webkit-scrollbar-track {
+	background: $white;
+}
+
+.scroll {
+	max-height: 400px;
+	min-height: 350px;
+	overflow-y: auto;
+}

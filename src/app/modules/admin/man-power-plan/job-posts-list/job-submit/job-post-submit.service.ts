@@ -328,7 +328,7 @@ export class JobPostSubmitService {
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,
 			title: jobPost.basic_details.title,
-			orgStructure: jobPost.basic_details.org_structure._id,
+			orgStructure: jobPost.basic_details.org_structure?._id,
 			recruiters: jobPost.basic_details.recruiters?.map((unit: any) => unit._id),
 			recruitersItem: jobPost.basic_details.recruiters,
 			levelsApprovers: jobPost.basic_details.approvers?.map((unit: any) => unit._id),

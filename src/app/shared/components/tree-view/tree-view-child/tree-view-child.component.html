@@ -10,14 +10,14 @@
 		(mouseover)="activateItemsRoute('._' + listItem._id)"
 		(mouseout)="unActivateItemsRoute('._' + listItem._id)"
 	>
-		<div class="d-flex">
+		<div class="d-lg-flex">
 			<hyr-button
 				[icon]="listItem.children?.length ? 'remove' : 'add'"
-				classes="btn btn-outline-primary"
+				classes="btn btn-outline-primary listItem.children?.length ? 'd-block' : 'd-none'"
 				(click)="toggleItem($event, listItem)"
-				[ngClass]="listItem.number_of_children ? 'visible' : 'invisible'"
+				[ngClass]="listItem.number_of_children ? 'visible d-block mr-2' : 'invisible d-none'"
 			></hyr-button>
-			<div class="d-md-flex flex-md-column item-container p-3 mx-2 primary-radius">
+			<div class="d-md-flex flex-md-column item-container p-3 mr-lg-3 primary-radius">
 				<div class="d-md-flex justify-content-md-between w-100 mb-3">
 					<label class="fs-14 font-weight-bold text-primary">
 						{{ listItem.name }}
@@ -70,7 +70,7 @@
 			</div>
 		</div>
 
-		<ul class="mx-5 px-2" *ngIf="listItem.children?.length > 0">
+		<ul class="mx-lg-5 px-0 px-lg-2 pl-lg-4" *ngIf="listItem.children?.length > 0">
 			<ng-container *ngTemplateOutlet="recursiveListTmpl; context: { list: listItem.children }"></ng-container>
 		</ul>
 	</li>

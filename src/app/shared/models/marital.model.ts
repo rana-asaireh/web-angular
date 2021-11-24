@@ -27,3 +27,9 @@ export interface FilterOptions {
 	name?: string;
 	status?: string;
 }
+
+export interface DropDownValue {
+	id: number;
+	key: string;
+	value: string;
+}

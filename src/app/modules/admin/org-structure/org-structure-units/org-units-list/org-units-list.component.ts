@@ -7,9 +7,10 @@ import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Level, OrgStructure, OrgStructureUnitModel, Unit } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
-import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
+import { OrgUnitExtraApproversComponent } from '../org-struct-approvers/org-struct-approvers.component';
 
 @Component({
 	selector: 'hyr-org-units-list',
@@ -61,6 +62,21 @@ export class OrgUnitsListComponent implements OnInit {
 		});
 	}
 
+	openExtraApproversPopup(): void {
+		const modalReference = this.modalService.open(OrgUnitExtraApproversComponent, {
+			ariaLabelledBy: 'modal-basic-title123',
+		});
+		modalReference.componentInstance.currentFinalApprovers = this.orgStructure?.final_approvers;
+		modalReference.componentInstance.orgStructureId = this.orgStructureId;
+		modalReference.result.then(
+			() => {
+				if (this?.orgStructure?.final_approvers) {
+					this.orgStructure.final_approvers = modalReference.componentInstance.currentFinalApprovers;
+				}
+			},
+			() => {},
+		);
+	}
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.organization = this.orgStructure;

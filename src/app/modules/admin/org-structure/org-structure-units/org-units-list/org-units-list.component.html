@@ -21,14 +21,25 @@
 	</div>
 	<header class="page-head text-capitalize">
 		{{ 'settings.org_structure.organization' | translate }}
-		<hyr-button
-			type="button"
-			classes="btn-primary text-capitalize p-2"
-			label="settings.org_structure.unit.create_new"
-			(clicked)="openCreateOrgUnitPopup()"
-			*ngIf="canUpdate"
-		>
-		</hyr-button>
+		<div class="d-flex flex-wrap flex-row mt-2 mt-md-0">
+			<hyr-button
+				type="button"
+				classes="btn-primary text-capitalize p-2"
+				class="pr-2 px-lg-2"
+				label="settings.org_structure.unit.add_extra_approvers"
+				(clicked)="openExtraApproversPopup()"
+				*ngIf="canUpdate && units?.docs?.length"
+			>
+			</hyr-button>
+			<hyr-button
+				type="button"
+				classes="btn-primary text-capitalize p-2"
+				label="settings.org_structure.unit.create_new"
+				(clicked)="openCreateOrgUnitPopup()"
+				*ngIf="canUpdate"
+			>
+			</hyr-button>
+		</div>
 	</header>
 	<div class="d-flex flex-wrap flex-column px-3 bg-white">
 		<hyr-tree-view

@@ -648,6 +648,8 @@
 			"new_org_structure_form_added_successfully": "تم إضافة نموذج المنظمة الجديد بنجاح.",
 			"org_structure_form_updated_successfully": "تم تحديث نموذج المنظمة بنجاح.",
 			"unit.create_new": "أضف وحدة جديدة",
+            "unit.add_extra_approvers": "اضف موافق جديد ",
+			"unit.edit_extra_approvers": "تعديل الموافقين",
 			"unit.edit_unit": "تحرير الوحدة",
 			"unit.name": "اسم",
 			"unit.ogr_structure": "هيكل الغول",
