@@ -32,6 +32,7 @@ export class PersonalInformationModalComponent implements OnInit {
 				const data = {
 					...this.formGroup.value.personal_information,
 					date_of_birth: yearMonthDay(this.formGroup.value.personal_information.date_of_birth),
+					joining_date: yearMonthDay(this.formGroup.value.personal_information.joining_date),
 				};
 				this.profileService.submitPersonalInformation(data).subscribe(() => {
 					this.toastService.show('job_seeker.personal_information_update_success', {

@@ -61,7 +61,7 @@ export class WorkExperienceComponent extends ProfileBaseComponent implements OnI
 	addInternalDatabaseFields(): void {
 		// internal database fields
 		this.schema.work_experiences.fields.push({ name: 'project_field' });
-		this.schema.work_experiences.fields.push({ name: 'project_subfield' });
+		this.schema.work_experiences.fields.push({ name: 'project_sub_field' });
 		this.schema.work_experiences.fields.push({ name: 'project_product' });
 		this.schema.work_experiences.fields.push({ name: 'remark' });
 	}

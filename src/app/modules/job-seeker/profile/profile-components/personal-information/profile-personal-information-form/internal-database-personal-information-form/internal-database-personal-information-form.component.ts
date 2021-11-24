@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -7,6 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-internal-database-personal-information-form',
@@ -17,8 +18,8 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() profile!: Profile;
 
-	secondEmail = new TextBox({
-		key: 'second_email',
+	employeeEmail = new TextBox({
+		key: 'employee_email',
 		type: 'email',
 		label: 'job_seeker.second_email',
 	});
@@ -54,7 +55,7 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 		},
 	});
 
-	constructor(private inputGeneratorService: InputsGeneratorService) {}
+	constructor(private inputGeneratorService: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
 		this.addControlsToForm();
@@ -63,8 +64,8 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 
 	addControlsToForm(): void {
 		this.formGroup.addControl(
-			this.secondEmail.key,
-			this.inputGeneratorService.generateFormControl(this.secondEmail),
+			this.employeeEmail.key,
+			this.inputGeneratorService.generateFormControl(this.employeeEmail),
 		);
 		this.formGroup.addControl(this.middleName.key, this.inputGeneratorService.generateFormControl(this.middleName));
 		this.formGroup.addControl(this.homeNumber.key, this.inputGeneratorService.generateFormControl(this.homeNumber));
@@ -79,8 +80,15 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 	}
 
 	fillFormValues(): void {
+		this.ref.detectChanges();
 		this.formGroup.patchValue({
+			employee_email: this.profile.internal_database_fields?.additional_info?.employee_email,
+			middle_name: this.profile.middle_name,
+			home_address: this.profile.address1,
+			second_nationality: this.profile.second_nationality,
+			home_number: this.profile.home_number,
 			national_security_id: this.profile.internal_database_fields?.additional_info?.national_security_id,
+			joining_date: this.profile.joining_date ? generateDateObject(this.profile.joining_date, true) : null,
 		});
 	}
 }

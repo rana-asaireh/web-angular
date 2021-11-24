@@ -145,7 +145,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				for (const [key] of Object.entries(item)) {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
-
 				this.workExperiencesList.push({
 					city: item.city?._id,
 					company: item.company,
@@ -157,6 +156,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					roles_and_responsibilities: item.roles_and_responsibilities,
 					sector: item.sector?._id,
 					default: item.default,
+					// internal database fields
+					project_field: item.project_field,
+					project_sub_field: item.project_sub_field,
+					project_product: item.project_product,
+					remark: item.remark,
 				});
 			});
 

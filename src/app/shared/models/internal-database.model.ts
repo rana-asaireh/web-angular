@@ -10,6 +10,7 @@ export interface AdditionalInfo {
 	last_grade?: string;
 	remark?: string;
 	national_security_id?: string;
+	employee_email?: string;
 }
 
 export interface KeyTalent {

@@ -24,7 +24,7 @@ export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
 	};
 	projectSubField: DynamicInput = {
-		key: 'project_subfield',
+		key: 'project_sub_field',
 		label: 'job_seeker.project_subfield',
 		placeholder: 'others.shared.select.placeholder',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,

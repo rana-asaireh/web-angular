@@ -148,4 +148,9 @@ export interface Profile {
 	updatedAt: Date;
 	registration_form: RegistrationFormItemModel;
 	internal_database_fields?: InternalDatabaseFields;
+	middle_name?: string;
+	address1?: string;
+	second_nationality?: string;
+	home_number?: string;
+	joining_date?: Date;
 }
