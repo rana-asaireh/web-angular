@@ -47,13 +47,11 @@ export class PermissionsService {
 			return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY);
 		} else if (action === 'view_internal_database_fields' || action === 'edit_internal_database_fields') {
 			return (
-				this.router.url.includes('candidate-search') &&
 				additionalData?.websiteSettings?.internal_database &&
 				additionalData?.applicationData?.jobseeker?.from_internal_database
 			);
 		} else if (action === 'move_to_internal_database') {
 			return (
-				this.router.url.includes('candidate-search') &&
 				additionalData?.websiteSettings?.internal_database &&
 				!additionalData?.applicationData?.jobseeker?.from_internal_database
 			);

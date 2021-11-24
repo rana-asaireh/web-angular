@@ -198,10 +198,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed: this.permissionsService.isAllowedAction('view_internal_database_fields', {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed:
+					this.router.url.includes('candidate-search') &&
+					this.permissionsService.isAllowedAction('view_internal_database_fields', {
+						applicationData: this.applicantData,
+						websiteSettings: this.websiteSettings,
+					}),
 			},
 			{
 				key: 'edit_internal_database_fields',
@@ -211,10 +213,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed: this.permissionsService.isAllowedAction('edit_internal_database_fields', {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed:
+					this.router.url.includes('candidate-search') &&
+					this.permissionsService.isAllowedAction('edit_internal_database_fields', {
+						applicationData: this.applicantData,
+						websiteSettings: this.websiteSettings,
+					}),
 			},
 			{
 				key: 'move_to_internal_database',
@@ -223,10 +227,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_database',
 				actionName: 'moveToInternalDatabase',
-				isAllowed: this.permissionsService.isAllowedAction('move_to_internal_database', {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed:
+					this.router.url.includes('candidate-search') &&
+					this.permissionsService.isAllowedAction('move_to_internal_database', {
+						applicationData: this.applicantData,
+						websiteSettings: this.websiteSettings,
+					}),
 			},
 		];
 
