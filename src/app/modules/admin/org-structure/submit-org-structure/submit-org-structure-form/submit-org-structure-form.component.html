@@ -3,45 +3,43 @@
 		<hyr-arrow-stepper subTitle="settings.org_structure.level" [steps]="levels.value"></hyr-arrow-stepper>
 	</div>
 
-	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-		<div class="row flex-column no-gutters">
-			<div class="col-md-6 col-lg-3">
-				<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
-			</div>
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="row flex-column no-gutters">
+		<div class="col-md-6 col-lg-3">
+			<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+		</div>
 
-			<div class="col-md-6 col-lg-3 my-4">
-				<hyr-form-input
-					[input]="orgLevelsCounter"
-					(decrement)="removeLastLevel()"
-					(increment)="addLevel()"
-					[form]="formGroup"
-					classes="bg-white"
-				></hyr-form-input>
-			</div>
+		<div class="col-md-6 col-lg-3 my-4">
+			<hyr-form-input
+				[input]="orgLevelsCounter"
+				(decrement)="removeLastLevel()"
+				(increment)="addLevel()"
+				[form]="formGroup"
+				classes="bg-white"
+			></hyr-form-input>
+		</div>
 
-			<div class="col-md-6 col-lg-3">
-				<div *ngFor="let level of levels.controls; let index = index">
-					<div class="form-group">
-						<label class="col-12 px-0">
-							{{ 'settings.org_structure.level' | translate }} {{ index + 1 }}
-						</label>
-						<hyr-form-input
-							[controlName]="'name'"
-							[input]="levelName"
-							[form]="levelGroup(index)"
-						></hyr-form-input>
-					</div>
+		<div class="col-md-6 col-lg-3">
+			<div *ngFor="let level of levels.controls; let index = index">
+				<div class="form-group">
+					<label class="col-12 px-0">
+						{{ 'settings.org_structure.level' | translate }} {{ index + 1 }}
+					</label>
+					<hyr-form-input
+						[controlName]="'name'"
+						[input]="levelName"
+						[form]="levelGroup(index)"
+					></hyr-form-input>
 				</div>
 			</div>
+		</div>
 
-			<div class="d-flex col-12">
-				<hyr-button
-					[label]="action === 'create' ? 'settings.org_structure.create' : 'settings.org_structure.update'"
-					classes="btn-primary px-3 mt-3"
-					[loading]="isLoading"
-				>
-				</hyr-button>
-			</div>
+		<div class="d-flex col-12">
+			<hyr-button
+				[label]="action === 'create' ? 'settings.org_structure.create' : 'settings.org_structure.update'"
+				classes="btn-primary px-3 mt-3"
+				[loading]="isLoading"
+			>
+			</hyr-button>
 		</div>
 	</form>
 </section>

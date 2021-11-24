@@ -1,8 +1,8 @@
 <div class="modal-header border-0">
-	<h5 class="modal-title m-auto" id="modal-title" *ngIf="!currentFinalApprovers!.length">
+	<h5 class="modal-title m-auto" *ngIf="!currentFinalApprovers!.length">
 		{{ 'settings.org_structure.unit.add_extra_approvers' | translate }}
 	</h5>
-	<h5 class="modal-title m-auto" id="modal-title" *ngIf="currentFinalApprovers!.length">
+	<h5 class="modal-title m-auto" *ngIf="currentFinalApprovers!.length">
 		{{ 'settings.org_structure.unit.edit_extra_approvers' | translate }}
 	</h5>
 </div>

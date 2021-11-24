@@ -63,9 +63,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	openExtraApproversPopup(): void {
-		const modalReference = this.modalService.open(OrgUnitExtraApproversComponent, {
-			ariaLabelledBy: 'modal-basic-title123',
-		});
+		const modalReference = this.modalService.open(OrgUnitExtraApproversComponent);
 		modalReference.componentInstance.currentFinalApprovers = this.orgStructure?.final_approvers;
 		modalReference.componentInstance.orgStructureId = this.orgStructureId;
 		modalReference.result.then(

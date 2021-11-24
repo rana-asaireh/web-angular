@@ -22,8 +22,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() currentFinalApprovers: FinalApprovers[] = [];
-
-	options: DropDownValue[] = [];
+	adminsOptions: DropDownValue[] = [];
 	selectedUsers: string[] = [];
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
@@ -49,7 +48,6 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			hideTopLabel: true,
 			multiple: true,
 			isSearchable: true,
-			currentOption: [],
 		},
 	});
 
@@ -63,25 +61,29 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadUsers();
+		this.getUsersList();
 		this.approversLevelsCounter.value = this.currentFinalApprovers.length || 1;
 		this.addFields();
 		setTimeout(() => {
-			this.currentFinalApprovers.forEach((level: FinalApprovers) => {
-				const currentSelected = level.admins.map(admin => admin._id).filter(admin => admin);
-				this.selectedUsers.push(...currentSelected);
-				this.levelGroup(level.order - 1).patchValue({
-					admins: currentSelected,
-				});
-			});
-			const approvers = this.options.filter(option => !this.selectedUsers.includes(option?.key));
-			this.admins.options = approvers;
+			this.patchDropDownMenues();
 		});
 	}
 
-	loadUsers(searchQuery: any = ''): void {
+	patchDropDownMenues(): void {
+		this.currentFinalApprovers.forEach((level: FinalApprovers) => {
+			const currentSelected = level.admins.map(admin => admin._id).filter(admin => admin);
+			this.selectedUsers.push(...currentSelected);
+			this.levelGroup(level.order - 1).patchValue({
+				admins: currentSelected,
+			});
+		});
+		const approvers = this.adminsOptions.filter(option => !this.selectedUsers.includes(option?.key));
+		this.admins.options = approvers;
+	}
+
+	getUsersList(searchQuery: any = ''): void {
 		this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: { docs: User[] }) => {
-			this.options = users.docs.map((user: User, index: number) => {
+			this.adminsOptions = users.docs.map((user: User, index: number) => {
 				return {
 					id: index,
 					key: user._id,
@@ -89,13 +91,13 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 				};
 			});
 			// set default options for approver
-			this.admins.options = this.options;
+			this.admins.options = this.adminsOptions;
 		});
 	}
 
 	addFields(): void {
 		const fields: FormGroup[] = [];
-		this.currentFinalApprovers.map(() => {
+		this.currentFinalApprovers.forEach(() => {
 			fields.push(
 				new FormGroup({
 					admins: this.inputsGenerator.generateFormControl(this.admins),
@@ -111,15 +113,13 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	updateSelectedUsers(): void {
 		this.selectedUsers = [];
 		this.formGroup.value.currentFinalApprovers?.forEach((level: { admins: string[] }) => {
-			if (level.admins) {
-				level.admins?.forEach(approver => {
-					if (approver) {
-						this.selectedUsers.push(approver);
-					}
-				});
-			}
+			level.admins?.forEach(approver => {
+				if (approver) {
+					this.selectedUsers.push(approver);
+				}
+			});
 		});
-		const approvers = this.options.filter(option => !this.selectedUsers.includes(option?.key));
+		const approvers = this.adminsOptions.filter(option => !this.selectedUsers.includes(option?.key));
 		this.admins.options = approvers;
 	}
 
@@ -132,7 +132,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	}
 
 	addLevel(): void {
-		if (this.selectedUsers.length !== this.options?.length) {
+		if (this.selectedUsers.length !== this.adminsOptions?.length) {
 			this.levels.push(
 				new FormGroup({
 					admins: this.inputsGenerator.generateFormControl(this.admins),
