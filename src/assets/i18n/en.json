@@ -260,7 +260,9 @@
             "categories": "Categories",
             "products": "Products",
             "specialties": "Specialties",
-            "internal_database": "Internal Database"
+            "internal_database": "Internal Database",
+            "project_fields": "Project Fields",
+            "project_subfields": "Project Subfields"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -1235,7 +1237,7 @@
         "home_number": "Home Number",
         "national_security_id": "National Security ID",
         "project_field": "Project Field",
-        "project_sub_field": "Project Sub-Field",
+        "project_subfield": "Project Subfield",
         "project_product": "Project Product",
         "remark": "Remark"
     },
@@ -1787,7 +1789,6 @@
         "move_to_under_offer": "Move to under offer",
         "offer_details": "Offer Details",
         "function": "Function",
-        "sub_function": "Sub-Function",
         "level": "Level",
         "internal_benchmark": "Internal Benchmark",
         "salary_structure": "Salary Structure",
@@ -1957,7 +1958,7 @@
         "internal_database_fields": "Internal Database Fields",
         "current_last_project": "Current/Last Project",
         "function": "Function",
-        "sub_function": "Sub-Function",
+        "subfunction": "Subfunction",
         "position": "Position",
         "grade": "Grade",
         "latest_key_talent": "Latest Key Talent",

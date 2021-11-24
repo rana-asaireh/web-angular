@@ -469,6 +469,8 @@ export enum DROPDOWN_VALUES {
 	CATEGORY = 'category',
 	PRODUCT = 'product',
 	SPECIALTY = 'specialty',
+	PROJECT_FIELD = 'project_field',
+	PROJECT_SUBFIELD = 'project_subfield',
 }
 
 export const COPY_JOB_POST_TYPES = {
