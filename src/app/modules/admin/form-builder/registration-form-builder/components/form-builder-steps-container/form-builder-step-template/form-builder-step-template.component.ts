@@ -40,9 +40,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 
 	constructor(public modalService: NgbModal) {}
 
-	ngOnInit(): void {
-		console.log(this.formSectionArray);
-	}
+	ngOnInit(): void {}
 
 	showInputConfigModal(): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
@@ -53,12 +51,4 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 
 		inputConfigModalReference.componentInstance.showValidations = true;
 	}
-
-	// showSectionConfigModal(): void {
-	// 	this.modalService.open(InputBuilderModalComponent, {
-	// 		size: 'lg',
-	// 		centered: true,
-	// 		backdrop: 'static',
-	// 	});
-	// }
 }

@@ -1,4 +1,4 @@
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Item } from './dropdown-values.model';
@@ -136,7 +136,7 @@ export interface Filters {
 	fields_of_study?: FieldsOfStudy[];
 	languages?: Language[];
 	nationalities?: Nationality[];
-	registration_form?: RegistrationFormItemModel[];
+	registration_form?: RegistrationForm[];
 	visa_statuses?: VisaStatus[];
 	gender?: Gender[];
 	marital_statuses?: MaritalStatus[];

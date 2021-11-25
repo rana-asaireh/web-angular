@@ -6,14 +6,13 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 	styleUrls: ['./registration-form-steps-generator.component.scss'],
 })
 export class RegistrationFormStepsGeneratorComponent implements OnInit {
-	@Input() stepsNumber = 1;
 	@Input() isClickable = false;
 	@Input() canAdd = false;
 	// TODO :: add type
 	@Input() formSteps: any = [];
+	@Input() activeStepNumber = 1;
 	@Output() stepClicked = new EventEmitter<any>();
 	@Output() addStepClicked = new EventEmitter<any>();
-	stepsLimit = 10;
 
 	constructor() {}
 

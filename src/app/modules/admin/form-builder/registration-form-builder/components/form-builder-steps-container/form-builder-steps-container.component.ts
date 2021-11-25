@@ -12,7 +12,6 @@ export class FormBuilderStepsContainerComponent implements OnInit {
 	@Input() formSectionArray!: FormArray;
 	@Input() mainRegistrationFormGroup: FormGroup = new FormGroup({});
 	@Input() activeStepNumber = 1;
-	// @Input() formStepsNumbers: number[] = [];
 	@Output() itemMoved = new EventEmitter<any>();
 	@Output() itemDroppedInMainFormTemplate = new EventEmitter<any>();
 	@Output() itemDroppedInFormTemplateSection = new EventEmitter<any>();

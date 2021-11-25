@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { User } from '../models/user.model';
+import { User } from '@shared/models/user.model';
 import { JobSeeker } from '@shared/models/applicant';
 import { Admin } from '@shared/models/admin.model';
 import { WithFullName } from '@shared/models/with-full-name.model';

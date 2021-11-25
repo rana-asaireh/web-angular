@@ -1,4 +1,4 @@
-import { RegistrationFormItemModel } from './../../../shared/models/registration-form-item.model';
+import { RegistrationForm } from './../../../shared/models/registration-form.model';
 import { RegistrationFormService } from './../../job-seeker/registration-form/services/registration-form.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
@@ -38,7 +38,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	bulkCVFormGroup: FormGroup = new FormGroup({});
 	bulkCvs!: FileUpload;
-	registrationForms!: RegistrationFormItemModel[];
+	registrationForms!: RegistrationForm[];
 	constructor(
 		private location: Location,
 		private translateService: TranslateService,

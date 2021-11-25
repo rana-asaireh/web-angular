@@ -2,7 +2,7 @@ import { Rating } from './ratings.model';
 import { Skill } from '@shared/models/skills.model';
 import { Tag } from '@shared/models/tag.model';
 import { DropdownListItem } from './dropdown-list-item.model';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 
 export interface ProfileSkill {
 	_id: string;
@@ -145,5 +145,5 @@ export interface Profile {
 	total_rating?: number;
 	createdAt: Date;
 	updatedAt: Date;
-	registration_form: RegistrationFormItemModel;
+	registration_form: RegistrationForm;
 }

@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { RegistrationFormService } from '../../services/registration-form.service';
 import { Router } from '@angular/router';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
 
@@ -12,7 +12,7 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class RegistrationFormsListComponent implements OnInit {
 	@Input() title = 'registration.select_registration_form';
-	registrationFormList!: RegistrationFormItemModel[];
+	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;
 	apiPaths = apiPaths;
 

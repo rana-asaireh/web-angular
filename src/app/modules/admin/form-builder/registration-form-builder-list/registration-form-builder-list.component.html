@@ -16,18 +16,17 @@
 			</hyr-button>
 		</div>
 	</div>
-	<div class="row mt-2">
-		<section
-			class="col-md-3 custom-scroll-bar p-3"
-			*ngFor="let form of [availableForms, selectedForms]; let index = index"
-		>
-			<h5 *ngIf="index === 0">{{ 'settings.form_builder.available' | translate }}</h5>
-			<h5 *ngIf="index === 1">{{ 'settings.form_builder.selected' | translate }}</h5>
+	<div class="row mt-2 bg-white no-gutters">
+		<section class="col-md-5 col-xl-4 p-3" *ngFor="let form of [availableForms, selectedForms]; let index = index">
+			<h5 class="fs-16 text-uppercase" *ngIf="index === 0">
+				{{ 'settings.form_builder.available' | translate }}
+			</h5>
+			<h5 class="fs-16 text-uppercase" *ngIf="index === 1">{{ 'settings.form_builder.selected' | translate }}</h5>
 			<div
 				[dndDropzone]
 				dndEffectAllowed="move"
 				(dndDrop)="dropInListColumn({ event: $event, list: form })"
-				class="template-wrapper bg-white p-3"
+				class="template-wrapper bg-body p-3 custom-scroll-bar"
 			>
 				<div dndPlaceholderRef class="dnd-placeholder"></div>
 				<div
@@ -42,7 +41,7 @@
 							action: item.selected ? 'deselect' : 'select'
 						})
 					"
-					class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100 registration-form-card"
+					class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mb-2 p-2 w-100 bg-white registration-form-card"
 				>
 					<div class="d-flex text-black-50 cursor-move col-md-9 col-lg-10 px-0">
 						<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">{{ item?.name }}</h6>

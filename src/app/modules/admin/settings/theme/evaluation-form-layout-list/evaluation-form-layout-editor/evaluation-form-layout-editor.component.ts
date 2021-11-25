@@ -14,7 +14,6 @@ import { EvaluationFormLayout } from '@shared/models/evaluation-form-layout.mode
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { RegistrationFormBuilderService } from '../../../../form-builder/services/registration-form-builder.service';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-editor',
@@ -49,7 +48,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		private location: Location,
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
-		private registrationFormBuilderService: RegistrationFormBuilderService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
@@ -66,12 +64,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		});
 	}
 
-	getRegistrationFormDetails(id: string): void {
-		// TODO:: add type
-		this.registrationFormBuilderService.getRegistrationFormDetails(id).subscribe((data: any) => {
-			console.log(data);
-		});
-	}
 	initializeForm(): void {
 		this.formGroup.addControl(this.layoutName.key, this.inputsGenerator.generateFormControl(this.layoutName));
 		this.formGroup.addControl(

@@ -5,7 +5,7 @@ import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../auth.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-jobseeker-signup',
@@ -16,7 +16,7 @@ export class JobseekerSignupComponent implements OnInit {
 	errorMsg = '';
 	isLoading = false;
 	registrationFormId: string | null = '';
-	registrationFormData: RegistrationFormItemModel | undefined;
+	registrationFormData: RegistrationForm | undefined;
 
 	constructor(
 		private authService: AuthService,
@@ -64,10 +64,8 @@ export class JobseekerSignupComponent implements OnInit {
 	};
 
 	getRegistrationFormMainData(registrationFormId: string): void {
-		this.authService
-			.getRegistrationFormMainData(registrationFormId)
-			.subscribe((data: RegistrationFormItemModel) => {
-				this.registrationFormData = data;
-			});
+		this.authService.getRegistrationFormMainData(registrationFormId).subscribe((data: RegistrationForm) => {
+			this.registrationFormData = data;
+		});
 	}
 }

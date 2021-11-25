@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { LANGUAGE } from '@shared/constants';
 import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
-import { UserData } from '../../models/user.model';
+import { UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 

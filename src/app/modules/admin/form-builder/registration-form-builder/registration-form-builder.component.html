@@ -26,6 +26,7 @@
 				<div class="m-3">
 					<hyr-registration-form-steps-generator
 						[formSteps]="formSteps"
+						[activeStepNumber]="activeStepNumber"
 						[isClickable]="true"
 						(addStepClicked)="addNewStep()"
 						(stepClicked)="stepClicked($event)"
@@ -55,7 +56,7 @@
 					(clicked)="submitRegistrationForm()"
 					type="button"
 					classes="btn-primary px-4"
-					label="others.create"
+					[label]="registrationFormId ? 'others.update' : 'others.create'"
 					[disabled]="isCreateBtnDisabled"
 				></hyr-button>
 			</div>

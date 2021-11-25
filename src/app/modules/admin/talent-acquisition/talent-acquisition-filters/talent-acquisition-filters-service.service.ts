@@ -1,4 +1,4 @@
-import { RegistrationFormItemModel } from './../../../../shared/models/registration-form-item.model';
+import { RegistrationForm } from './../../../../shared/models/registration-form.model';
 import { RegistrationFormService } from '../../../job-seeker/registration-form/services/registration-form.service';
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
@@ -359,7 +359,7 @@ export class TalentAcquisitionFiltersServiceService {
 	getFilterFacets(
 		filters: Filters,
 		webSiteSettings?: WebsiteSettings,
-		registrationForms?: RegistrationFormItemModel[],
+		registrationForms?: RegistrationForm[],
 	): FilterAccordionSection[] {
 		const facets: FilterAccordionSection[] = [
 			{

@@ -55,11 +55,14 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		this.defineStepsFormArray();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.registrationFormId = params.get('id') as string;
+			console.log(this.registrationFormId);
+			if (this.registrationFormId) {
+				this.getRegistrationFormDetails(params.get('id') as string);
+			} else {
+				this.addNewStep();
+			}
 		});
 		// TODO:: remove selected items in update case from available inputs
-
-		// TODO:: check for create case
-		this.addNewStep();
 	}
 
 	get formStepsArray(): FormArray {
@@ -76,17 +79,45 @@ export class RegistrationFormBuilderComponent implements OnInit {
 
 	getAvailableInputsList(): void {
 		this.fieldsBuilderService.getAvailableInputsList().subscribe((data: JobSeekerDynamicModel) => {
-			this.availableInputsList = [...this.availableInputsList, ...data?.docs];
+			this.availableInputsList = data.docs;
 		});
 	}
 
-	addNewStep(): void {
-		this.formSteps.push({ sections: [{ fields: [] }] });
-		this.formStepsArray.push(new FormArray([new FormGroup({ label: new FormControl() })]));
+	getRegistrationFormDetails(id: string): void {
+		// TODO:: add type
+		this.registrationFormBuilderService.getRegistrationFormDetails(id).subscribe((data: any) => {
+			console.log(data);
+			this.mainRegistrationFormGroup.patchValue({ formName: data.name });
+
+			// TODO:: type
+			data.steps.forEach((step: any) => {
+				this.addNewStep(step);
+			});
+		});
+	}
+
+	addNewStep(step: any | null = { sections: [{ fields: [] }] }): void {
+		// when add new step if the step don't have data[sections] we need to init new section
+		this.formSteps.push(step);
+
+		// this.formSteps.push({ sections: [{ fields: [] }] });
+		// generate section form items based on how many in the step
+		let sectionsGroups: FormGroup[] = [];
+		if (step) {
+			// TODO:: add types
+			step.sections.map((section: any) => {
+				sectionsGroups.push(new FormGroup({ sectionTitle: new FormControl(section.title) }));
+			});
+		} else {
+			sectionsGroups = [new FormGroup({ sectionTitle: new FormControl() })];
+		}
+
+		this.formStepsArray.push(new FormArray([...sectionsGroups]));
 	}
 
 	addNewSection(): void {
-		this.formSectionArray.push(new FormGroup({ label: new FormControl() }));
+		console.log(this.mainRegistrationFormGroup);
+		this.formSectionArray.push(new FormGroup({ sectionTitle: new FormControl() }));
 		this.formSteps[this.activeStepNumber].sections.push({ fields: [] });
 	}
 
@@ -127,6 +158,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	}
 
 	onDropInFormTemplateSection($event: any): void {
+		console.log($event.event.data);
 		// $event.event.index = $event.event.index ? $event.event.index - 1 : $event.event.index;
 		if ($event.list && $event.event.dropEffect === 'move') {
 			this.addItemInDestinationArea($event);
@@ -171,6 +203,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		this.mainRegistrationFormGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		const formSchema = {
+			_id: this.registrationFormId,
 			name: this.mainRegistrationFormGroup.value.formName,
 			icon: '',
 			image: '',
@@ -189,6 +222,11 @@ export class RegistrationFormBuilderComponent implements OnInit {
 			}),
 		};
 
+		this.registrationFormId ? this.updateRegistrationForm(formSchema) : this.createRegistrationForm(formSchema);
+	}
+
+	// TODO:: type
+	createRegistrationForm(formSchema: any): void {
 		this.registrationFormBuilderService.createRegistrationForm(formSchema).subscribe(
 			() => {
 				this.isCreateBtnDisabled = false;
@@ -205,7 +243,24 @@ export class RegistrationFormBuilderComponent implements OnInit {
 			},
 		);
 	}
-
+	// TODO:: type
+	updateRegistrationForm(formSchema: any): void {
+		this.registrationFormBuilderService.updateRegistrationForm(formSchema).subscribe(
+			() => {
+				this.isCreateBtnDisabled = false;
+				this.toastService.show(
+					this.translateService.instant('settings.form_builder.new_registration_form_added_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			},
+			() => {
+				this.isCreateBtnDisabled = false;
+			},
+		);
+	}
 	removeSection(index: number): void {
 		const removeSectionModalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',

@@ -10,7 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -28,7 +28,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	searchTerm = '';
 	webSiteSettings: WebsiteSettings | null = null;
 	filterSchema: any[] = [];
-	registrationForms!: RegistrationFormItemModel[];
+	registrationForms!: RegistrationForm[];
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,

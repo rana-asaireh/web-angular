@@ -4,8 +4,6 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
-import { FormGroup } from '@angular/forms';
-import { JobSeekerDynamicInput } from '@shared/models/job-seeker-dynamic-field.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,7 +34,7 @@ export class RegistrationFormBuilderService {
 	 */
 	// TODO:: add type
 	getRegistrationFormDetails(id: string): Observable<any> {
-		return this.http.get(apiPaths.admin.registrationForm.registrationFormsList.replace('{id}', id)).pipe(
+		return this.http.get(apiPaths.admin.registrationForm.RegistrationFormDetails.replace('{id}', id)).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -60,16 +58,10 @@ export class RegistrationFormBuilderService {
 	 * update registration form
 	 * @return Observable
 	 */
-	updateRegistrationForm(payload: {
-		formGroup: FormGroup;
-		list: JobSeekerDynamicInput[];
-		id: string | undefined;
-	}): Observable<any> {
+	// TODO:: change any
+	updateRegistrationForm(payload: any): Observable<any> {
 		return this.http
-			.put(
-				apiPaths.admin.registrationForm.updateRegistrationForm.replace('{id}', payload.id ? payload.id : ''),
-				{},
-			)
+			.put(apiPaths.admin.registrationForm.updateRegistrationForm.replace('{id}', payload._id), payload)
 			.pipe(
 				map((data: any) => {
 					return data;

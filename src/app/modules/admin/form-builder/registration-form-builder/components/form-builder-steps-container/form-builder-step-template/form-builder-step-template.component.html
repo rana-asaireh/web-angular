@@ -50,22 +50,33 @@
 			dndEffectAllowed="move"
 			class="d-flex flex-column px-3 py-2"
 		>
-			<div class="d-flex flex-row">
+			<section class="d-flex flex-row" *ngIf="!item?.children?.length">
 				<hyr-dynamic-input-painter
 					[disabled]="true"
 					[formGroup]="mainRegistrationFormGroup"
 					[inputData]="subItem"
 					class="cursor-move w-100"
-					*ngIf="!item?.children?.length"
 				></hyr-dynamic-input-painter>
 				<!--                    <hyr-button classes="btn-none btn-sm" type="button" icon="edit" (clicked)="showInputConfigModal()">-->
 				<!--                    </hyr-button>-->
-			</div>
+			</section>
+
+			<section class="d-flex flex-column w-100" *ngIf="subItem?.children?.length">
+				<h6 class="mb-2">{{ subItem.label }}</h6>
+				<div class="cursor-move w-100 mx-1">
+					<hyr-dynamic-input-painter
+						*ngFor="let compositeField of subItem?.children"
+						[disabled]="true"
+						[formGroup]="mainRegistrationFormGroup"
+						[inputData]="compositeField"
+					></hyr-dynamic-input-painter>
+				</div>
+			</section>
 		</div>
 	</div>
 </section>
 
-<div class="d-flex justify-content-end w-100 px-3 my-4" *ngIf="formStepSections.length">
+<div class="d-flex justify-content-end w-100 px-3 my-4" *ngIf="formStepSections?.length">
 	<hyr-button
 		classes="btn-outline-primary btn-sm"
 		type="button"

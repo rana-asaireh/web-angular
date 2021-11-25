@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
 import { removeNonWord, sentenceCase } from '@shared/utilities/string';
 import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
-import { LeftNavItem } from '../../models/left-nav.model';
+import { LeftNavItem } from '@shared/models/left-nav.model';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LeftNavService } from './left-nav.service';
 @Component({
