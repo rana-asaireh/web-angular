@@ -28,25 +28,29 @@ export class WorkExperienceComponent extends ProfileBaseComponent implements OnI
 				{ name: 'currently_working' },
 				{ name: 'roles_and_responsibilities' },
 				{ name: 'default' },
+				// internal database fields
+				{ name: 'project_field' },
+				{ name: 'project_sub_field' },
+				{ name: 'project_product' },
+				{ name: 'remark' },
 			],
 		},
 	};
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		modalService: NgbModal,
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
-		private websiteSettings: WebsiteSettingsService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		super(modalService, schemaGeneratorService, currentUserService);
 	}
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.websiteSettings.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			if (settings.internal_database) {
-				this.addInternalDatabaseFields();
-			}
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettings = settings;
 		});
 	}
 
@@ -56,13 +60,5 @@ export class WorkExperienceComponent extends ProfileBaseComponent implements OnI
 
 	openModal(): void {
 		super.openModal(WorkExperienceModalComponent, 'work_experiences', this.currentFields);
-	}
-
-	addInternalDatabaseFields(): void {
-		// internal database fields
-		this.schema.work_experiences.fields.push({ name: 'project_field' });
-		this.schema.work_experiences.fields.push({ name: 'project_sub_field' });
-		this.schema.work_experiences.fields.push({ name: 'project_product' });
-		this.schema.work_experiences.fields.push({ name: 'remark' });
 	}
 }

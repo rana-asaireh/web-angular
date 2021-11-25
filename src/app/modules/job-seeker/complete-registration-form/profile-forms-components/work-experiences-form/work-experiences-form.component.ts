@@ -157,9 +157,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					sector: item.sector?._id,
 					default: item.default,
 					// internal database fields
-					project_field: item.project_field,
-					project_sub_field: item.project_sub_field,
-					project_product: item.project_product,
+					project_field: item.project_field?._id,
+					project_sub_field: item.project_sub_field?._id,
+					project_product: item.project_product?._id,
 					remark: item.remark,
 				});
 			});

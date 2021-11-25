@@ -84,8 +84,7 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 		this.formGroup.patchValue({
 			employee_email: this.profile.internal_database_fields?.additional_info?.employee_email,
 			middle_name: this.profile.middle_name,
-			home_address: this.profile.address1,
-			second_nationality: this.profile.second_nationality,
+			second_nationality: this.profile.second_nationality?._id,
 			home_number: this.profile.home_number,
 			national_security_id: this.profile.internal_database_fields?.additional_info?.national_security_id,
 			joining_date: this.profile.joining_date ? generateDateObject(this.profile.joining_date, true) : null,

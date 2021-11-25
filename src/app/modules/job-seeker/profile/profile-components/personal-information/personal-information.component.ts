@@ -1,6 +1,6 @@
 import { PersonalInformationModalComponent } from './personal-information-modal/personal-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -12,7 +12,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './personal-information.component.html',
 	styleUrls: ['./personal-information.component.scss'],
 })
-export class PersonalInformationComponent extends ProfileBaseComponent implements OnInit {
+export class PersonalInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
 	schema: any = {
 		nationality: { existed: false, type: 'dropdown' },
 		marital_status: { existed: false, type: 'dropdown' },
@@ -23,40 +23,40 @@ export class PersonalInformationComponent extends ProfileBaseComponent implement
 		driving_license: { existed: false, type: 'boolean' },
 		languages: { existed: false, type: 'dropdown' },
 		home_address: { existed: false, type: 'text' },
+		// internal database fields
+		employee_email: { existed: false, type: 'text', isInternalDatabaseField: true },
+		middle_name: { existed: false, type: 'text', isInternalDatabaseField: true },
+		second_nationality: { existed: false, type: 'dropdown', isInternalDatabaseField: true },
+		home_number: { existed: false, type: 'text', isInternalDatabaseField: true },
+		national_security_id: { existed: false, type: 'text', isInternalDatabaseField: true },
+		joining_date: { existed: false, type: 'date', isInternalDatabaseField: true },
 	};
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		modalService: NgbModal,
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
-		private websiteSettings: WebsiteSettingsService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		super(modalService, schemaGeneratorService, currentUserService);
 	}
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.websiteSettings.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			if (settings.internal_database) {
-				this.addInternalDatabaseFields();
-			}
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettings = settings;
 		});
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.fields) {
+			[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);
+			this.schema = { ...this.schema };
+		}
 	}
 
 	openModal(): void {
 		super.openModal(PersonalInformationModalComponent, 'personal_information');
-	}
-
-	addInternalDatabaseFields(): void {
-		this.schema = {
-			...this.schema,
-			// internal database fields
-			second_email: { existed: false, type: 'text' },
-			middle_name: { existed: false, type: 'text' },
-			second_nationality: { existed: false, type: 'dropdown' },
-			home_number: { existed: false, type: 'text' },
-			national_security_id: { existed: false, type: 'text' },
-			joining_date: { existed: false, type: 'date' },
-		};
 	}
 }
