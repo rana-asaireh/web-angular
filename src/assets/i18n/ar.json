@@ -2392,7 +2392,9 @@
 		"sign_up": "الاشتراك",
 		"submitted_successfully": "تم الإرسال بنجاح",
 		"scripts": "نصوص",
-		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
+		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
+		"job_seeker_settings": "إعدادات الباحثين عن العمل",
+        "can_see_stages": "يستطيع رؤية المراحل"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
