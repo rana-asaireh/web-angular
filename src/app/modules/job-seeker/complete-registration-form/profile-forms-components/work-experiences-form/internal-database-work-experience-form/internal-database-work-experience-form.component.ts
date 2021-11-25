@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
-import { DropdownItems } from '@shared/models/dropdown-list-item.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -11,9 +10,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() projectFieldsList!: DropdownItems;
-	@Input() projectSubfieldsList!: DropdownItems;
-	@Input() projectProductsList!: DropdownItems;
 
 	projectField: DynamicInput = {
 		key: 'project_field',
@@ -26,7 +22,6 @@ export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 		options: [],
 		dropdown_values_key: DROPDOWN_VALUES.PROJECT_FIELD,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
-		dropdown_values_options_exist: true,
 	};
 	projectSubField: DynamicInput = {
 		key: 'project_sub_field',
@@ -39,7 +34,6 @@ export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 		options: [],
 		dropdown_values_key: DROPDOWN_VALUES.PROJECT_SUBFIELD,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
-		dropdown_values_options_exist: true,
 	};
 	projectProduct: DynamicInput = {
 		key: 'project_product',
@@ -52,7 +46,6 @@ export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 		options: [],
 		dropdown_values_key: DROPDOWN_VALUES.PRODUCT,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
-		dropdown_values_options_exist: true,
 	};
 	remark: DynamicInput = {
 		key: 'remark',
@@ -65,39 +58,5 @@ export class InternalDatabaseWorkExperienceFormComponent implements OnInit {
 
 	constructor() {}
 
-	ngOnInit(): void {
-		this.fillProjectFieldOptions(this.projectFieldsList);
-		this.fillProjectSubfieldOptions(this.projectSubfieldsList);
-		this.fillProjectProductOptions(this.projectProductsList);
-	}
-
-	fillProjectFieldOptions(projectFieldsList: DropdownItems): void {
-		this.projectField.options = projectFieldsList.docs.map(projectField => {
-			return {
-				_id: projectField._id,
-				option: projectField.name,
-			};
-		});
-		this.projectField = { ...this.projectField };
-	}
-
-	fillProjectSubfieldOptions(projectSubfieldsList: DropdownItems): void {
-		this.projectSubField.options = projectSubfieldsList.docs.map(projectSubfield => {
-			return {
-				_id: projectSubfield._id,
-				option: projectSubfield.name,
-			};
-		});
-		this.projectSubField = { ...this.projectSubField };
-	}
-
-	fillProjectProductOptions(projectProductsList: DropdownItems): void {
-		this.projectProduct.options = projectProductsList.docs.map(projectProduct => {
-			return {
-				_id: projectProduct._id,
-				option: projectProduct.name,
-			};
-		});
-		this.projectProduct = { ...this.projectProduct };
-	}
+	ngOnInit(): void {}
 }
