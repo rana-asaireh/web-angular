@@ -14,6 +14,7 @@ import { ListService } from '../../../../../admin/dropdown-values/list/list.serv
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -26,6 +27,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 	@Input() sectionFormData: any;
 	languagesData: any;
 	websiteSettings!: WebsiteSettings;
+	nationalitiesList!: List;
 	nationality: InputBase<string> = new Dropdown({
 		key: 'nationality',
 		value: '',
@@ -195,6 +197,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe((data: any) => {
+				this.nationalitiesList = data;
 				this.fillFieldsService.fillDropDownValues(this.nationality, this.sectionFormData, data.docs);
 			});
 	}

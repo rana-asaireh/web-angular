@@ -10,11 +10,13 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DropdownItems } from '@shared/models/dropdown-list-item.model';
+import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -41,6 +43,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	default = this.schemaGeneratorService.generateSchema('default');
 	citiesInputArray: InputBase[] = [];
 	selectedCountries: string[] = [];
+	projectFieldsList!: DropdownItems;
+	projectSubfieldsList!: DropdownItems;
+	projectProductsList!: DropdownItems;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -52,12 +57,18 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		private ref: ChangeDetectorRef,
 		private schemaGeneratorService: SchemaGeneratorService,
 		private completeRegistrationFormService: CompleteRegistrationFormService,
+		private dropdownListService: DropdownListService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeSchema();
 		this.getCountriesList();
 		this.getSectorsList();
+		if (this.isProfile) {
+			this.getProjectFields();
+			this.getProjectSubfields();
+			this.getProjectProducts();
+		}
 	}
 
 	initializeSchema(): void {
@@ -361,5 +372,23 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				currentOption,
 			},
 		};
+	}
+
+	getProjectFields(): void {
+		this.dropdownListService.getList(DROPDOWN_VALUES.PROJECT_FIELD, {}, true).subscribe(data => {
+			this.projectFieldsList = data;
+		});
+	}
+
+	getProjectSubfields(): void {
+		this.dropdownListService.getList(DROPDOWN_VALUES.PROJECT_SUBFIELD, {}, true).subscribe(data => {
+			this.projectSubfieldsList = data;
+		});
+	}
+
+	getProjectProducts(): void {
+		this.dropdownListService.getList(DROPDOWN_VALUES.PRODUCT, {}, true).subscribe(data => {
+			this.projectProductsList = data;
+		});
 	}
 }

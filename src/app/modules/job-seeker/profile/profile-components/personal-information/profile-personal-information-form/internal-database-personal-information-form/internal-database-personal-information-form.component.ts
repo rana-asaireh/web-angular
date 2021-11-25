@@ -5,6 +5,7 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { List } from '@shared/models/dropdown-values.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { generateDateObject } from '@shared/utilities/dates';
@@ -17,6 +18,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 export class InternalDatabasePersonalInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() profile!: Profile;
+	@Input() nationalitiesList!: List;
 
 	employeeEmail = new TextBox({
 		key: 'employee_email',
@@ -38,6 +40,7 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 		options: [],
 		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		dropdown_values_options_exist: true,
 	};
 	homeNumber = new PhoneInput({
 		key: 'home_number',
@@ -58,6 +61,7 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 	constructor(private inputGeneratorService: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
+		this.fillSecondNationalityOptions(this.nationalitiesList);
 		this.addControlsToForm();
 		this.fillFormValues();
 	}
@@ -89,5 +93,15 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 			national_security_id: this.profile.internal_database_fields?.additional_info?.national_security_id,
 			joining_date: this.profile.joining_date ? generateDateObject(this.profile.joining_date, true) : null,
 		});
+	}
+
+	fillSecondNationalityOptions(nationalitiesList: List): void {
+		this.secondNationality.options = nationalitiesList.docs.map(nationality => {
+			return {
+				_id: nationality._id,
+				option: nationality.job_seeker || nationality.job_post,
+			};
+		});
+		this.secondNationality = { ...this.secondNationality };
 	}
 }

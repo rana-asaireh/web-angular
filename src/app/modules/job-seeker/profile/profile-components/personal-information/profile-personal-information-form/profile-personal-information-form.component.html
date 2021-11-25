@@ -33,9 +33,10 @@
 		<hyr-form-input class="col-lg-4" [form]="personalInformationForm" [input]="drivingLicense"></hyr-form-input>
 	</div>
 	<hyr-internal-database-personal-information-form
-		*ngIf="websiteSettings?.internal_database && profile"
+		*ngIf="websiteSettings?.internal_database && profile && nationalitiesList"
 		[formGroup]="personalInformationForm"
 		[profile]="profile"
+		[nationalitiesList]="nationalitiesList"
 	></hyr-internal-database-personal-information-form>
 	<div class="row px-3">
 		<hyr-languages-form

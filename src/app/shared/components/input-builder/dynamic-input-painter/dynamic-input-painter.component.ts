@@ -182,6 +182,15 @@ export class DynamicInputPainterComponent implements OnChanges {
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
+					...(this.inputData?.dropdown_values_options_exist && {
+						options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
+							return {
+								id: index,
+								key: option1._id,
+								value: option1.option,
+							};
+						}),
+					}),
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
