@@ -160,19 +160,19 @@
 					</hyr-form-input>
 				</div>
 				<div class="d-flex my-1 mb-2" *ngIf="form.value?.isJobRequestLimited">
-					<hyr-form-input
+					<hyr-job-post-field
 						class="pr-4"
-						[input]="jobRequestStartDate"
-						[form]="form"
-						(dateUpdated)="dateFromUpdated($event)"
+						[field]="jobRequestStartDate"
+						[formGroup]="form"
+						(dateUpdated)="dateFromUpdated()"
 					>
-					</hyr-form-input>
-					<hyr-form-input
-						(DateSchemaCreated)="jobRequestEndDateSchemaCreated($event)"
-						[input]="jobRequestEndDate"
-						[form]="form"
+					</hyr-job-post-field>
+					<hyr-job-post-field
+						[field]="jobRequestEndDate"
+						[formGroup]="form"
+						(jobRequestEndDateSchemaCreated)="jobRequestEndDateSchemaCreated($event)"
 					>
-					</hyr-form-input>
+					</hyr-job-post-field>
 				</div>
 			</div>
 			<div class="row px-3" *ngIf="isFullDetails">

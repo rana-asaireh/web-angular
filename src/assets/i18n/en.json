@@ -144,7 +144,7 @@
             "day/s": "Day/s",
             "month/s": "Month/s",
             "enabled": "Enabled",
-			"start_from_value": "Start From Value",
+            "start_from_value": "Start From Value",
             "will_start": "Will Start",
             "will_repeat": "ًWill Repeat",
             "every": "Every",
@@ -1540,7 +1540,7 @@
         "applicants_names": "Applicants names",
         "copy_job_success": "job post copied and requested successfully",
         "is_visible_on_job_seeker_side": "Is visible on job seeker side",
-		"is_job_request_limited": "Is job request limited within a date range",
+        "is_job_request_limited": "Is job request limited within a date range",
         "job_request_limitation_title": "Job Request Limitations",
         "application_stages": "Application Stages",
         "select_the_stages_you_want_to_use": "Select the stages you want to use:",
@@ -1551,7 +1551,8 @@
         "service_name": "Service Name",
         "response": "Response",
         "error": "Error",
-        "field": "Field"
+        "field": "Field",
+        "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
@@ -2516,10 +2517,10 @@
         "update_landing_page_theme": "Update Landing Page Theme"
     },
     "data_translations": {},
-	"internal_database": {
-		"current_status": "Current Status",
-		"project": "Project",
-		"active": "Active",
+    "internal_database": {
+        "current_status": "Current Status",
+        "project": "Project",
+        "active": "Active",
         "edit_employee": "Edit Employee",
         "view_employee": "View Employee",
         "additional_information": "Additional Information",
@@ -2581,5 +2582,5 @@
         "no_key_talents_added": "No key talents added",
         "key_talents": "Key Talents",
         "employee_updated_successfully": "Employee updated successfully"
-	}
+    }
 }

@@ -158,7 +158,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	});
 	jobRequestStartDate = new Datepicker({
 		key: 'jobRequestStartDate',
-		label: 'man_power_plan.from',
+		label: 'from',
 		placeholder: '',
 		validation: { min: generateDateObject(new Date()) },
 		config: {
@@ -167,7 +167,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	});
 	jobRequestEndDate = new Datepicker({
 		key: 'jobRequestEndDate',
-		label: 'man_power_plan.to',
+		label: 'to',
 		placeholder: '',
 		config: {
 			isDisabled: !this.jobPostSubmitService.canEditJobRequestTimeFrame,
@@ -1870,21 +1870,38 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.jobDescription.setValue(event);
 	}
 
-	setJobRequestEndDateValidators(enabled: boolean, minDate: Date = new Date()): void {
-		if (!enabled) {
-			this.form.controls.jobRequestStartDate.clearValidators();
-			this.form.controls.jobRequestStartDate.updateValueAndValidity();
-			this.form.controls.jobRequestEndDate.clearValidators();
-			this.form.controls.jobRequestEndDate.updateValueAndValidity();
-		} else {
+	setJobRequestEndDateValidators(enabled: boolean): void {
+		if (enabled) {
 			this.form.controls.jobRequestStartDate.setValidators(Validators.required);
 			this.form.controls.jobRequestStartDate.updateValueAndValidity();
 			this.form.controls.jobRequestEndDate.setValidators([Validators.required]);
-			if (this.jobRequestEndDateSchema) {
-				this.jobRequestEndDateSchema.validation = {
-					min: generateDateObject(minDate.setDate(this.today.getDate() + 1)),
-				};
-			}
+			this.form.controls.jobRequestEndDate.setValidators((c: AbstractControl): {
+				[key: string]: any;
+			} | null => {
+				const value = c.value;
+				const minDate = fromNgbDateToDate(
+					this.form.controls.jobRequestStartDate.value || generateDateObject(new Date(), true),
+				);
+				minDate.setDate(minDate.getDate() + 1);
+				if (value) {
+					const date = fromNgbDateToDate(value);
+					return date.getTime() >= minDate.getTime()
+						? null
+						: {
+								custom: {
+									jobRequestEndDate:
+										'man_power_plan.job_request_end_date_greater_than_job_request_start',
+								},
+						  };
+				}
+				return null;
+			});
+			this.form.controls.jobRequestEndDate.markAsTouched();
+			this.form.controls.jobRequestEndDate.updateValueAndValidity();
+		} else {
+			this.form.controls.jobRequestStartDate.clearValidators();
+			this.form.controls.jobRequestStartDate.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate.clearValidators();
 			this.form.controls.jobRequestEndDate.updateValueAndValidity();
 		}
 	}
@@ -1944,8 +1961,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	dateFromUpdated(event: any): void {
-		this.setJobRequestEndDateValidators(true, event.date);
+	dateFromUpdated(): void {
+		this.setJobRequestEndDateValidators(true);
 	}
 
 	dateUpdated(event: any, field: JobPostField): void {
