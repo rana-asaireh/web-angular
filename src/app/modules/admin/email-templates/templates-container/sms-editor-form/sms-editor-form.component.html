@@ -1,0 +1,44 @@
+<div class="px-4 pb-4 pt-0">
+	<div class="mb-4">
+		<div class="row justify-content-between">
+			<div class="col-6">
+				<h5 class="mb-4">{{ 'settings.email_templates.template_editor' | translate }}</h5>
+			</div>
+		</div>
+		<p class="fs-14">{{ 'settings.email_templates.template_editor_hint' | translate }}</p>
+		<div class="variables-list">
+			<div
+				class="d-inline-block gray-text primary-radius py-1 px-2 mr-2 fs-13"
+				*ngFor="let variable of emailTemplateVariables"
+			>
+				{{ variable }}
+			</div>
+		</div>
+	</div>
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="bg-body p-3 p-lg-5">
+		<div class="bg-white m-md-3 p-2 p-md-4 primary-radius primary-border">
+			<div class="my-2 height-md">
+				<div>
+					<hyr-form-input [input]="smsEnabled" [form]="formGroup"></hyr-form-input>
+				</div>
+				<div class="mb-4">
+					<hyr-form-input [input]="smsContent" [form]="formGroup"></hyr-form-input>
+				</div>
+			</div>
+		</div>
+
+		<div class="px-md-3 my-4">
+			<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+		</div>
+		<div class="d-flex col-12 justify-content-end border-top mt-4">
+			<hyr-button
+				*ngIf="canUpdate"
+				label="settings.sms_templates.update"
+				classes="btn-primary mt-3 px-3"
+				[loading]="isLoading"
+				[disabled]="!formGroup.valid"
+			>
+			</hyr-button>
+		</div>
+	</form>
+</div>

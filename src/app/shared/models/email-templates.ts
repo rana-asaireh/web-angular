@@ -5,6 +5,8 @@ export interface EmailTemplate {
 	lang?: string;
 	subject: string;
 	content: string;
+	sms_content?: string;
+	sms_enabled?: boolean;
 	createdAt?: Date;
 	updatedAt?: Date;
 }

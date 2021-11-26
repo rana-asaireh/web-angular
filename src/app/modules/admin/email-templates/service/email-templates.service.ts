@@ -51,4 +51,20 @@ export class EmailTemplatesService {
 				}),
 			);
 	}
+
+	/**
+	 * Updates SMS template data
+	 */
+	updateSms(smsTemplateData: EmailTemplate): Observable<any> {
+		return this.http
+			.put(
+				apiPaths.admin.emailTemplates.updateSms.replace('{id}', smsTemplateData._id as string),
+				smsTemplateData,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }

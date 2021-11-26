@@ -304,6 +304,7 @@
 		"heading_color": "لون العنوان",
 		"text_color": "لون الخط",
 		"change_logo": "تغيير الشعار",
+		"templates": "القوالب",
 		"roles": {
 			"list.header_text": "قائمة الأدوار",
 			"create_label": "قائمة الأدوار",
@@ -756,6 +757,13 @@
 			"approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
 			"notification_on_publish": "إعلام عند النشرh"
 		},
+		"sms_templates": {
+            "sms_templates": "قوالب رسائل الموبايل",
+            "sms_content": "محتوى الرسالة",
+            "sms_enabled": "تفعيل إشعار الهاتف",
+            "update": "تعديل",
+            "sms_template_updated_successfully": "تم تحديث قالب الرسالة بنجاح!"
+        },
 		"internal_benchmarking": {
 			"internal_benchmarking": "المقارنة المعيارية الداخلية",
 			"basic": "الأساسي ({{currency}})",
@@ -2409,7 +2417,12 @@
 		"scripts": "نصوص",
 		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
 		"job_seeker_settings": "إعدادات الباحثين عن العمل",
-        "can_see_stages": "يستطيع رؤية المراحل"
+        "can_see_stages": "يستطيع رؤية المراحل",
+		"sms_settings": "إعدادات SMS",
+        "sms_enabled": "تفعيل SMS",
+        "sms_api_service": "موزد خدمة الSMS",
+        "sms_api_sid": "رقم حساب المزود",
+        "sms_api_username": "اسم مستخدم مزود الSMS"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

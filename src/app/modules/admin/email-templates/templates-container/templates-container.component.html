@@ -1,6 +1,6 @@
 <div class="bg-white light-shadow">
 	<header class="page-head text-headings font-weight-bold">
-		{{ 'settings.email_templates.email_templates' | translate }}
+		{{ 'settings.templates' | translate }}
 	</header>
 	<div class="row no-gutters justify-content-between h-100" *ngIf="mode === 'edit'">
 		<div class="col-12 col-md-4 border-right">
@@ -12,15 +12,42 @@
 			</hyr-email-templates-side-menu>
 		</div>
 		<div class="col-12 col-md-8 px-0 pt-3">
-			<hyr-email-templates-editor-form
-				[formGroup]="formGroup"
-				[emailData]="selectedEmailData"
-				[isLoading]="isLoading"
-				[alertMessage]="alertMessage"
-				[alertType]="alertType"
-				(previewEmailClicked)="preview($event)"
-				(formSubmitted)="submitEmailTemplate($event)"
-			></hyr-email-templates-editor-form>
+			<ul ngbNav #nav="ngbNav" class="nav-tabs mb-4 border-bottom">
+				<li ngbNavItem>
+					<a ngbNavLink>
+						{{ 'settings.email_templates.email_templates' | translate }}
+					</a>
+					<ng-template ngbNavContent>
+						<hyr-email-templates-editor-form
+							[formGroup]="formGroup"
+							[emailData]="selectedEmailData"
+							[isLoading]="isLoading"
+							[alertMessage]="alertMessage"
+							[alertType]="alertType"
+							(previewEmailClicked)="preview($event)"
+							(formSubmitted)="submitEmailTemplate($event)"
+						>
+						</hyr-email-templates-editor-form>
+					</ng-template>
+				</li>
+				<li ngbNavItem *ngIf="smsEnabled">
+					<a ngbNavLink>
+						{{ 'settings.sms_templates.sms_templates' | translate }}
+					</a>
+					<ng-template ngbNavContent>
+						<hyr-sms-template-editor-form
+							[formGroup]="smsFormGroup"
+							[emailData]="selectedEmailData"
+							[isLoading]="isLoading"
+							[alertMessage]="alertMessage"
+							[alertType]="alertType"
+							(formSubmitted)="submitSmsTemplate($event)"
+						>
+						</hyr-sms-template-editor-form>
+					</ng-template>
+				</li>
+			</ul>
+			<div [ngbNavOutlet]="nav"></div>
 		</div>
 	</div>
 

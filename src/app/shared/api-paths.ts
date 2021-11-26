@@ -280,6 +280,7 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/email-templates/`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
+			updateSms: `${environment.apiPath}/email-templates/{id}/sms`,
 		},
 		internalBenchmarking: {
 			getAll: `${environment.apiPath}/internal-benchmark`,

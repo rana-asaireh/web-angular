@@ -312,6 +312,7 @@
         "heading_color": "Heading Color",
         "text_color": "Text Color",
         "change_logo": "Change Logo",
+        "templates": "Templates",
         "roles": {
             "list.header_text": "Roles List",
             "create_label": "Roles list",
@@ -813,6 +814,13 @@
             "recruiter_assignment_email": "Recruiter Assignment Email",
             "approver_approval_email": "Approver Approval Email",
             "notification_on_publish": "Notification On Publish"
+        },
+        "sms_templates": {
+            "sms_templates": "SMS Templates",
+            "sms_content": "SMS Content",
+            "sms_enabled": "SMS Enabled",
+            "update": "Update",
+            "sms_template_updated_successfully": "SMS Template updated successfully!"
         },
         "internal_benchmarking": {
             "internal_benchmarking": "Internal Benchmarking",
@@ -2526,7 +2534,12 @@
         "landing_page_updated_successfully": "Landing page updated successfully",
         "update_landing_page_theme": "Update Landing Page Theme",
         "job_seeker_settings": "Job Seeker Settings",
-        "can_see_stages": "Can see stages"
+        "can_see_stages": "Can see stages",
+        "sms_settings": "SMS Settings",
+        "sms_enabled": "SMS Enabled",
+        "sms_api_service": "SMS API Service",
+        "sms_api_sid": "SMS API SID",
+        "sms_api_username": "SMS API Username"
     },
     "data_translations": {},
 	"internal_database": {
