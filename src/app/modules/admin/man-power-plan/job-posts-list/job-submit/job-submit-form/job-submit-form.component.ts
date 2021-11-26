@@ -439,13 +439,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
 					placeHolder: 'expected_monthly_salary_from',
-					validation: { min: 0 },
+					validation: { min: 1 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'expected_monthly_salary_to',
-					validation: { min: 0 },
+					validation: { min: 1 },
 				},
 			],
 		},
@@ -1869,12 +1869,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				Number(value) + 1,
 				event.schema as InputBase[],
 			);
-		} else if (inputObj.key === 'expectedMonthlySalaryFrom') {
-			this.jobPostSubmitService.validateFromToFields(
-				'expectedMonthlySalaryTo',
-				Number(value) + 1,
-				event.schema as InputBase[],
-			);
 		} else if (inputObj.key === 'yearsOfExperienceTo') {
 			this.jobPostSubmitService.validateFromToFields(
 				'yearsOfExperienceTo',
@@ -1882,11 +1876,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				event.schema as InputBase[],
 			);
 		} else if (inputObj.key === 'expectedMonthlySalaryTo') {
-			this.jobPostSubmitService.validateFromToFields(
-				'expectedMonthlySalaryTo',
-				Number(this.form.value.expectedMonthlySalaryFrom) + 1,
-				event.schema as InputBase[],
-			);
+			const salaryFrom = Number(this.form.value.expectedMonthlySalaryFrom);
+			if (salaryFrom) {
+				this.jobPostSubmitService.validateFromToFields(
+					'expectedMonthlySalaryTo',
+					salaryFrom,
+					event.schema as InputBase[],
+				);
+			}
 		}
 	}
 
