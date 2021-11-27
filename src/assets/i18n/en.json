@@ -2526,7 +2526,21 @@
         "landing_page_updated_successfully": "Landing page updated successfully",
         "update_landing_page_theme": "Update Landing Page Theme",
         "job_seeker_settings": "Job Seeker Settings",
-        "can_see_stages": "Can see stages"
+        "can_see_stages": "Can see stages",
+        "hidden_fields": "Hidden Fields",
+        "job_application": "Job Application",
+        "can_apply_candidate_to_job": "Can Apply Candidate To Job",
+        "nationalities": "nationalities",
+        "nationality": "nationality",
+        "age": "age",
+        "gender": "gender",
+        "maritalStatus": "maritalStatus",
+        "birthday": "birthday",
+        "dateOfBirth": "dateOfBirth",
+        "criteriaGender": "criteriaGender",
+        "criteriaApplicantNationality": "criteriaApplicantNationality",
+        "date_of_birth": "date_of_birth",
+        "marital_status": "marital_status"
     },
     "internal_database": {
         "current_status": "Current Status",

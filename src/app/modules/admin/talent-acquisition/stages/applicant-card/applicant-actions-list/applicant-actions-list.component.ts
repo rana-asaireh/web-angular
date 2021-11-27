@@ -15,11 +15,11 @@ import { CandidateSearchService } from '../../../candidate-search/services/candi
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
 import { Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',

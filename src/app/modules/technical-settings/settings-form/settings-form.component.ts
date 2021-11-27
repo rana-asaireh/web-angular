@@ -132,6 +132,7 @@ export class SettingsFormComponent implements OnInit {
 			isSearchable: true,
 			addTag: true,
 			canClearAll: false,
+			translationsPrefix: 'technical_settings',
 		},
 		options: [
 			{ id: 1, key: 'nationalities', value: 'nationalities' },
