@@ -177,39 +177,35 @@
 						[ngClass]="{ 'bg-body': selectedOrgStructure, 'px-0': !selectedOrgStructure }"
 						class="d-flex flex-wrap w-100 pt-3"
 					>
-						<div
-							class="d-flex flex-column align-items-start"
-							[ngClass]="field.classes || field.groupClasses || ''"
-							(dropdownChanged)="dropdownChanged($event, field)"
-							(dropDownSearch)="dropDownSearch($event, field)"
-							(checkboxUpdated)="checkboxUpdated($event, field)"
-							(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
-							(dropdownScrolled)="dropdownScrolled($event, field)"
-							(textBoxUpdated)="textBoxUpdated($event)"
-							(dateUpdated)="dateUpdated($event, field)"
-							(jobExpiryDateSchemaCreated)="jobExpiryDateSchemaCreated($event)"
-							*ngFor="let field of extraDetailsFields"
-						>
-							<hyr-job-post-field
-								[formGroup]="form"
-								[field]="field"
-								class="w-100"
-								(dropdownChanged)="dropdownChanged($event, field)"
-								(dropDownSearch)="dropDownSearch($event, field)"
-								(checkboxUpdated)="checkboxUpdated($event, field)"
-								(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
-								(dropdownScrolled)="dropdownScrolled($event, field)"
-								(textBoxUpdated)="textBoxUpdated($event)"
+						<ng-container *ngFor="let field of extraDetailsFields">
+							<div
+								class="d-flex flex-column align-items-start"
+								[ngClass]="field.classes || field.groupClasses || ''"
+								*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
 							>
-							</hyr-job-post-field>
-							<div class="d-flex mt-1 visibility-input-container">
-								<hyr-form-input
-									*ngIf="field.visibilityField"
-									[input]="visibilityOnJobSeekersFields[field.visibilityField]"
-									[form]="form"
-								></hyr-form-input>
+								<hyr-job-post-field
+									[formGroup]="form"
+									[field]="field"
+									class="w-100"
+									(dropdownChanged)="dropdownChanged($event, field)"
+									(dropDownSearch)="dropDownSearch($event, field)"
+									(checkboxUpdated)="checkboxUpdated($event, field)"
+									(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
+									(dropdownScrolled)="dropdownScrolled($event, field)"
+									(textBoxUpdated)="textBoxUpdated($event)"
+									(dateUpdated)="dateUpdated($event, field)"
+									(jobExpiryDateSchemaCreated)="jobExpiryDateSchemaCreated($event)"
+								>
+								</hyr-job-post-field>
+								<div class="d-flex mt-1 visibility-input-container">
+									<hyr-form-input
+										*ngIf="field.visibilityField"
+										[input]="visibilityOnJobSeekersFields[field.visibilityField]"
+										[form]="form"
+									></hyr-form-input>
+								</div>
 							</div>
-						</div>
+						</ng-container>
 					</div>
 					<div class="row mt-3 w-100">
 						<!-- <div class="col-6">
@@ -356,13 +352,15 @@
 			</h2>
 		</div>
 		<div class="d-flex flex-column flex-md-row flex-wrap mt-2">
-			<hyr-job-post-field
-				*ngFor="let field of selectionCriteria"
-				[formGroup]="form"
-				[field]="field"
-				[ngClass]="field.classes || field.groupClasses || ''"
-			>
-			</hyr-job-post-field>
+			<ng-container *ngFor="let field of selectionCriteria">
+				<hyr-job-post-field
+					*ngIf="!websiteSettingsService.isHiddenField(field.key ? field.key : '')"
+					[formGroup]="form"
+					[field]="field"
+					[ngClass]="field.classes || field.groupClasses || ''"
+				>
+				</hyr-job-post-field>
+			</ng-container>
 		</div>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">

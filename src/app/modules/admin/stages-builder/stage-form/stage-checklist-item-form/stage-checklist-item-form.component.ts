@@ -6,7 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { IN_CHARGE } from '@shared/constants';
+import { HIDDEN_FIELDS, IN_CHARGE } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Observable } from 'rxjs';
@@ -16,6 +16,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -26,6 +27,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	@Input() itemObject: CheckListItem | null = null;
 	@Input() editMode = false;
 	form: FormGroup | null = null;
+	hiddenFields = HIDDEN_FIELDS;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.stages_builder.item_name',
@@ -135,6 +137,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		private inputsGeneratorService: InputsGeneratorService,
 		private inputBuilderService: InputBuilderService,
 		private listService: ListService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
