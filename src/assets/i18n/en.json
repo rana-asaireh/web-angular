@@ -2538,8 +2538,10 @@
         "sms_settings": "SMS Settings",
         "sms_enabled": "SMS Enabled",
         "sms_api_service": "SMS API Service",
-        "sms_api_sid": "SMS API SID",
-        "sms_api_username": "SMS API Username"
+        "sms_api_information": {
+            "api_sid": "API SID",
+            "api_username": "API Username"
+        }
     },
     "data_translations": {},
 	"internal_database": {

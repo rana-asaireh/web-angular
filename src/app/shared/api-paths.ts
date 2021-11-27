@@ -484,5 +484,6 @@ export const apiPaths = {
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
+		services: `${environment.apiPath}/services/{group}`,
 	},
 };

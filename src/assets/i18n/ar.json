@@ -2421,8 +2421,10 @@
 		"sms_settings": "إعدادات SMS",
         "sms_enabled": "تفعيل SMS",
         "sms_api_service": "موزد خدمة الSMS",
-        "sms_api_sid": "رقم حساب المزود",
-        "sms_api_username": "اسم مستخدم مزود الSMS"
+		"sms_api_information": {
+            "api_sid": "رقم حساب المزود",
+            "api_username": "اسم مستخدم مزود الSMS"
+        }
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
