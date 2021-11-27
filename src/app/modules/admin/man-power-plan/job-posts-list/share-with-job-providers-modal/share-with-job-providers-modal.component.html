@@ -1,27 +1,33 @@
 <div class="modal-header">
 	<h6 class="modal-title w-100 fs-20 mb-3 text-center">
-		{{ 'man_power_plan.share_with_job_posting_services' | translate }}
+		{{ 'man_power_plan.share' | translate }}
 	</h6>
 </div>
-<div class="modal-body">
-	<div class="row">
-		<div
-			class="col-md-6 d-flex flex-column justify-content-start align-items-center mb-1"
-			*ngFor="let checkbox of checkboxes; index as i"
-		>
-			<hyr-form-input
-				[form]="formGroup"
-				[input]="checkbox"
-				(checkboxUpdated)="checkboxUpdated($event)"
-			></hyr-form-input>
-			<div class="fs-11" *ngIf="jobPostingServices[i].latest_share_at">
-				{{ 'man_power_plan.latest_share_on' | translate }}
-				{{ jobPostingServices[i].latest_share_at | localizedDate: 'd MMMM, y' }}
+<div class="d-flex flex-column modal-body text-center">
+	<div class="border-bottom pb-2 mb-4" *ngIf="jobPostingServices?.length">
+		<span class="fs-16">{{ 'man_power_plan.share_with_job_posting_services' | translate }}</span>
+		<div class="row mt-3 justify-content-center">
+			<div
+				class="d-flex flex-column justify-content-start align-items-center mb-1 mx-2"
+				*ngFor="let service of jobPostingServices"
+			>
+				<a
+					(click)="onShareClicked(service.name)"
+					class="cursor-pointer border rounded p-2"
+					[ngbTooltip]="service.name"
+				>
+					<img class="service-image" [src]="'/assets/job-posting-services-icons/' + service.icon + '.png'" />
+				</a>
+				<div class="fs-11" *ngIf="service?.latest_share_at">
+					{{ 'man_power_plan.latest_share_on' | translate }}
+					{{ service.latest_share_at | localizedDate: 'd MMMM, y' }}
+				</div>
 			</div>
 		</div>
 	</div>
-	<div class="text-danger fs-12" *ngIf="showErrorMsg">
-		{{ 'man_power_plan.select_job_posting_service_error_msg' | translate }}
+	<div class="d-flex flex-column">
+		<span class="fs-16 mb-2">{{ 'others.share_on_social_media' | translate }}</span>
+		<hyr-social-buttons-content [url]="url"></hyr-social-buttons-content>
 	</div>
 </div>
 <div class="modal-footer d-flex justify-content-center">
@@ -30,13 +36,5 @@
 		classes="btn-outline-primary"
 		label="others.cancel"
 		(clicked)="activeModal.dismiss()"
-	></hyr-button>
-	<hyr-button
-		type="button"
-		classes="btn-primary"
-		label="others.share"
-		[loading]="isLoading"
-		[disabled]="isLoading"
-		(clicked)="onShareClicked()"
 	></hyr-button>
 </div>
