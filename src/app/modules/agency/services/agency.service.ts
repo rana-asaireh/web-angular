@@ -265,7 +265,7 @@ export class AgencyService {
 			if (key === 'job_post') {
 				newRow[key] = jobPostId;
 			} else if (key === 'cvs' || key === 'certificates') {
-				newRow[key] = newRow[key].split(',');
+				newRow[key] = newRow[key]?.split(',');
 			} else if (key === 'date_of_birth' || key === 'availability' || key === 'visa_expiry_date') {
 				const value = this.getCellValue(firstRow, row, key)?.value || undefined;
 				newRow[key] = yearMonthDay(generateDateObject(value));
