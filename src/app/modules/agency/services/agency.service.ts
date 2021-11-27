@@ -203,9 +203,10 @@ export class AgencyService {
 				const rows: BulkCVObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(1);
+					const firstRow = sheet.getRow(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
-							rows.push(this.parseRow(row, jobPostId));
+							rows.push(this.parseRow(firstRow, row, jobPostId));
 						}
 					});
 					if (rows.length) {
@@ -231,33 +232,225 @@ export class AgencyService {
 		return subject.asObservable();
 	}
 
-	parseRow(row: Excel.Row, jobPostId: string): any {
+	parseRow(firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
 		return {
-			first_name: row.getCell(1).text || undefined,
-			last_name: row.getCell(2).text || undefined,
-			email: row.getCell(3).text || undefined,
-			mobile_number: row.getCell(4).text || undefined,
-			job_title: row.getCell(5).text || undefined,
-			sector_experience: row.getCell(6).text || undefined,
-			current_country_of_residence: row.getCell(7).text || undefined,
-			current_city_of_residence: row.getCell(8).text || undefined,
-			gender: row.getCell(9).text || undefined,
-			profile_picture: row.getCell(10).text || undefined,
-			cvs: (row.getCell(11).text ? row.getCell(11).text.split(',') : undefined) || undefined,
-			date_of_birth: yearMonthDay(generateDateObject(row.getCell(12).value)) || undefined,
-			nationality: row.getCell(13).text || undefined,
-			highest_education: row.getCell(14).text || undefined,
-			certificates: (row.getCell(15).text ? row.getCell(15).text.split(',') : undefined) || undefined,
-			years_of_experience: row.getCell(16).text || undefined,
-			last_month_salary: row.getCell(17).text || undefined,
-			expected_monthly_salary: row.getCell(18).text || undefined,
-			availability: row.getCell(19).value ? yearMonthDay(generateDateObject(row.getCell(19).value)) : undefined,
-			visa_status: row.getCell(20).text || undefined,
-			visa_expiry_date: row.getCell(21).value
-				? yearMonthDay(generateDateObject(row.getCell(21).value))
+			first_name: this.getCellValue(firstRow, row, 'first_name')?.text,
+			last_name: this.getCellValue(firstRow, row, 'last_name')?.text,
+			email: this.getCellValue(firstRow, row, 'email')?.text,
+			mobile_number: this.getCellValue(firstRow, row, 'mobile_number')?.text,
+			job_title: this.getCellValue(firstRow, row, 'job_title')?.text,
+			sector_experience: this.getCellValue(firstRow, row, 'sector_experience')?.text,
+			current_country_of_residence: this.getCellValue(firstRow, row, 'current_country_of_residence')?.text,
+			undefined,
+			current_city_of_residence: this.getCellValue(firstRow, row, 'current_city_of_residence')?.text,
+			gender: this.getCellValue(firstRow, row, 'gender')?.text,
+			profile_picture: this.getCellValue(firstRow, row, 'profile_picture')?.text,
+			cvs:
+				(this.getCellValue(firstRow, row, 'cvs')?.text
+					? this.getCellValue(firstRow, row, 'cvs')?.text.split(',')
+					: undefined) || undefined,
+			date_of_birth:
+				yearMonthDay(generateDateObject(this.getCellValue(firstRow, row, 'date_of_birth')?.value)) || undefined,
+			nationality: this.getCellValue(firstRow, row, 'nationality')?.text || undefined,
+			highest_education: this.getCellValue(firstRow, row, 'highest_education')?.text || undefined,
+			certificates:
+				(this.getCellValue(firstRow, row, 'certificates')?.text
+					? this.getCellValue(firstRow, row, 'certificates')?.text.split(',')
+					: undefined) || undefined,
+			years_of_experience: this.getCellValue(firstRow, row, 'years_of_experience')?.text || undefined,
+			last_month_salary: this.getCellValue(firstRow, row, 'last_month_salary')?.text || undefined,
+			expected_monthly_salary: this.getCellValue(firstRow, row, 'expected_monthly_salary')?.text || undefined,
+			availability: this.getCellValue(firstRow, row, 'availability').value
+				? yearMonthDay(generateDateObject(this.getCellValue(firstRow, row, 'availability').value))
+				: undefined,
+			visa_status: this.getCellValue(firstRow, row, 'visa_status')?.text || undefined,
+			visa_expiry_date: this.getCellValue(firstRow, row, 'visa_expiry_date').value
+				? yearMonthDay(generateDateObject(this.getCellValue(firstRow, row, 'visa_expiry_date').value))
 				: undefined,
 			job_post: jobPostId,
 		};
+	}
+
+	getCellValue(firstRow: Excel.Row, row: Excel.Row, field: string): any {
+		return this.getColumnIndex(field, firstRow) > -1
+			? row.getCell(this.getColumnIndex(field, firstRow))
+			: undefined;
+	}
+
+	getColumnIndex(key: string, firstRow: Excel.Row): number {
+		let columnIndex = -1;
+		switch (key) {
+			case 'first_name':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'First Name') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'last_name':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Last Name') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'email':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Email') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'mobile_number':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Mobile Number') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'job_title':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Job Title') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'sector_experience':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Sector Experience') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'current_country_of_residence':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Country of Residence') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'current_city_of_residence':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'City of Residence') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'gender':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Gender') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'profile_picture':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Profile Picture / Optional') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'cvs':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Cvs (comma separated)') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'date_of_birth':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Date of Birth') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'nationality':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Nationality') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'highest_education':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Highest Education') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'certificates':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Certificates (comma separated) / Optional') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'years_of_experience':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Years of Experience') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'last_month_salary':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Last Month Salary') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'expected_monthly_salary':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Expected Monthly Salary') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'availability':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Availability') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'visa_status':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Visa Status') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			case 'visa_expiry_date':
+				firstRow.eachCell((cell, columnNumber) => {
+					if (cell.value === 'Visa Expiry Date / Optional') {
+						columnIndex = columnNumber;
+					}
+				});
+				return columnIndex;
+
+			default:
+				return columnIndex;
+		}
 	}
 
 	showErrorsListPopup(errorResponse: ErrorResponse): void {
