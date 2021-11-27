@@ -30,6 +30,31 @@ export class AgencyService {
 		private currentUserService: CurrentUserService,
 	) {}
 
+	fieldsMap: any = {
+		first_name: 'First Name',
+		last_name: 'Last Name',
+		email: 'Email',
+		mobile_number: 'Mobile Number',
+		job_title: 'Job Title',
+		sector_experience: 'Sector Experience',
+		current_country_of_residence: 'Country of Residence',
+		current_city_of_residence: 'City of Residence',
+		gender: 'Gender',
+		profile_picture: 'Profile Picture / Optional',
+		cvs: 'Cvs (comma separated)',
+		date_of_birth: 'Date of Birth',
+		nationality: 'Nationality',
+		highest_education: 'Highest Education',
+		certificates: 'Certificates (comma separated) / Optional',
+		years_of_experience: 'Years of Experience',
+		last_month_salary: 'Last Month Salary',
+		expected_monthly_salary: 'Expected Monthly Salary',
+		availability: 'Availability',
+		visa_status: 'Visa Status',
+		visa_expiry_date: 'Visa Expiry Date / Optional',
+		job_post: 'Job Post',
+	};
+
 	getAgenciesList(params: { [key: string]: any }): Observable<any> {
 		params = {
 			...params,
@@ -233,43 +258,20 @@ export class AgencyService {
 	}
 
 	parseRow(firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
-		return {
-			first_name: this.getCellValue(firstRow, row, 'first_name')?.text,
-			last_name: this.getCellValue(firstRow, row, 'last_name')?.text,
-			email: this.getCellValue(firstRow, row, 'email')?.text,
-			mobile_number: this.getCellValue(firstRow, row, 'mobile_number')?.text,
-			job_title: this.getCellValue(firstRow, row, 'job_title')?.text,
-			sector_experience: this.getCellValue(firstRow, row, 'sector_experience')?.text,
-			current_country_of_residence: this.getCellValue(firstRow, row, 'current_country_of_residence')?.text,
-			undefined,
-			current_city_of_residence: this.getCellValue(firstRow, row, 'current_city_of_residence')?.text,
-			gender: this.getCellValue(firstRow, row, 'gender')?.text,
-			profile_picture: this.getCellValue(firstRow, row, 'profile_picture')?.text,
-			cvs:
-				(this.getCellValue(firstRow, row, 'cvs')?.text
-					? this.getCellValue(firstRow, row, 'cvs')?.text.split(',')
-					: undefined) || undefined,
-			date_of_birth: this.getCellValue(firstRow, row, 'date_of_birth')?.value
-				? yearMonthDay(generateDateObject(this.getCellValue(firstRow, row, 'date_of_birth')?.value))
-				: undefined,
-			nationality: this.getCellValue(firstRow, row, 'nationality')?.text || undefined,
-			highest_education: this.getCellValue(firstRow, row, 'highest_education')?.text || undefined,
-			certificates:
-				(this.getCellValue(firstRow, row, 'certificates')?.text
-					? this.getCellValue(firstRow, row, 'certificates')?.text.split(',')
-					: undefined) || undefined,
-			years_of_experience: this.getCellValue(firstRow, row, 'years_of_experience')?.text || undefined,
-			last_month_salary: this.getCellValue(firstRow, row, 'last_month_salary')?.text || undefined,
-			expected_monthly_salary: this.getCellValue(firstRow, row, 'expected_monthly_salary')?.text || undefined,
-			availability: this.getCellValue(firstRow, row, 'availability').value
-				? yearMonthDay(generateDateObject(this.getCellValue(firstRow, row, 'availability').value))
-				: undefined,
-			visa_status: this.getCellValue(firstRow, row, 'visa_status')?.text || undefined,
-			visa_expiry_date: this.getCellValue(firstRow, row, 'visa_expiry_date').value
-				? yearMonthDay(generateDateObject(this.getCellValue(firstRow, row, 'visa_expiry_date').value))
-				: undefined,
-			job_post: jobPostId,
-		};
+		const newRow = {};
+		Object.keys(this.fieldsMap).map(key => {
+			const text = this.getCellValue(firstRow, row, key)?.text || undefined;
+			newRow[key] = text;
+			if (key === 'job_post') {
+				newRow[key] = jobPostId;
+			} else if (key === 'cvs' || key === 'certificates') {
+				newRow[key] = newRow[key].split(',');
+			} else if (key === 'date_of_birth' || key === 'availability' || key === 'visa_expiry_date') {
+				const value = this.getCellValue(firstRow, row, key)?.value || undefined;
+				newRow[key] = yearMonthDay(generateDateObject(value));
+			}
+		});
+		return newRow;
 	}
 
 	getCellValue(firstRow: Excel.Row, row: Excel.Row, field: string): any {
@@ -279,32 +281,9 @@ export class AgencyService {
 	}
 
 	getColumnIndex(key: string, firstRow: Excel.Row): number {
-		const fieldsMap = {
-			first_name: 'First Name',
-			last_name: 'Last Name',
-			email: 'Email',
-			mobile_number: 'Mobile Number',
-			job_title: 'Job Title',
-			sector_experience: 'Sector Experience',
-			current_country_of_residence: 'Country of Residence',
-			current_city_of_residence: 'City of Residence',
-			gender: 'Gender',
-			profile_picture: 'Profile Picture / Optional',
-			cvs: 'Cvs (comma separated)',
-			date_of_birth: 'Date of Birth',
-			nationality: 'Nationality',
-			highest_education: 'Highest Education',
-			certificates: 'Certificates (comma separated) / Optional',
-			years_of_experience: 'Years of Experience',
-			last_month_salary: 'Last Month Salary',
-			expected_monthly_salary: 'Expected Monthly Salary',
-			availability: 'Availability',
-			visa_status: 'Visa Status',
-			visa_expiry_date: 'Visa Expiry Date / Optional',
-		};
 		let columnIndex = -1;
 		firstRow.eachCell((cell, columnNumber) => {
-			if (cell.value === fieldsMap[key]) {
+			if (cell.value === this.fieldsMap[key]) {
 				columnIndex = columnNumber;
 			}
 		});
