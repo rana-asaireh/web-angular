@@ -144,7 +144,7 @@
             "day/s": "Day/s",
             "month/s": "Month/s",
             "enabled": "Enabled",
-			"start_from_value": "Start From Value",
+            "start_from_value": "Start From Value",
             "will_start": "Will Start",
             "will_repeat": "ًWill Repeat",
             "every": "Every",
@@ -2528,11 +2528,10 @@
         "job_seeker_settings": "Job Seeker Settings",
         "can_see_stages": "Can see stages"
     },
-    "data_translations": {},
-	"internal_database": {
-		"current_status": "Current Status",
-		"project": "Project",
-		"active": "Active",
+    "internal_database": {
+        "current_status": "Current Status",
+        "project": "Project",
+        "active": "Active",
         "edit_employee": "Edit Employee",
         "view_employee": "View Employee",
         "additional_information": "Additional Information",
@@ -2594,5 +2593,5 @@
         "no_key_talents_added": "No key talents added",
         "key_talents": "Key Talents",
         "employee_updated_successfully": "Employee updated successfully"
-	}
+    }
 }

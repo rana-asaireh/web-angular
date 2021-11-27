@@ -43,6 +43,7 @@ import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.mo
 import { Stage } from '@shared/models/stages.model';
 import { SkillsService } from '../../../../dropdown-values/skills/skills.service';
 import { SkillsList } from '@shared/models/skills.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -615,7 +616,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			key: 'martialStatus',
+			key: 'maritalStatus',
 			label: 'marital_status',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
@@ -774,6 +775,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private formBuilder: FormBuilder,
 		private jobPostFieldService: JobPostFieldService,
 		private skillsService: SkillsService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -1660,7 +1662,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			)
 			.subscribe(response => {
 				this.maritalStatusInfo = { maritalStatusList: response, term: term || '' };
-				this.populateDropdownValues(response, 'martialStatus', keepOldValues);
+				this.populateDropdownValues(response, 'maritalStatus', keepOldValues);
 			});
 	}
 	loadJobTypes(page: number, keepOldValues: boolean, term?: string): void {
