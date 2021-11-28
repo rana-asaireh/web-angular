@@ -11,16 +11,4 @@ export class SocialButtonsContentComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {}
-
-	getFacebookUrl(): string {
-		return 'https://www.facebook.com/sharer/sharer.php?u=' + this.url;
-	}
-
-	getTwitterUrl(): string {
-		return 'https://twitter.com/intent/tweet?url=' + this.url;
-	}
-
-	getLinkedinUrl(): string {
-		return 'https://www.linkedin.com/sharing/share-offsite/?url=' + this.url;
-	}
 }
