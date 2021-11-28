@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants';
+import { SuggestionItem } from '@shared/models/suggestion-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -54,6 +55,16 @@ export class CandidateSearchService {
 					title || ''
 				}&current_job_post=${currentJobPost || ''}`,
 			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getSuggestions(term: string, field: string): Observable<SuggestionItem[]> {
+		return this.http
+			.get(apiPaths.candidate_search.getSuggestions.replace('{term}', term).replace('{field}', field))
 			.pipe(
 				map((data: any) => {
 					return data;

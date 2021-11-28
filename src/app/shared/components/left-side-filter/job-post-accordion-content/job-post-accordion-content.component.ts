@@ -8,11 +8,16 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
-import { Observable } from 'rxjs';
+import {
+	FilterAccordionSection,
+	FilterAccordionSectionBasicChild,
+	FilterAccordionSectionChild,
+} from '@shared/models/filterAccordionSection.model';
+import { Observable, Subject } from 'rxjs';
 import { TalentAcquisitionFiltersServiceService } from 'src/app/modules/admin/talent-acquisition/talent-acquisition-filters/talent-acquisition-filters-service.service';
 import { DEBOUNCE_TIME } from '@shared/constants';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',
@@ -53,7 +58,6 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			defaultEmpty: true,
 		},
 	});
-
 	sectionSearch = new TextBox({
 		key: 'searchInput',
 		label: '',
@@ -61,10 +65,13 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			hideTopLabel: true,
 		},
 	});
+	textBoxChangedSubject: Subject<any> = new Subject<string>();
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private candidateSearchService: CandidateSearchService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -322,5 +329,23 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		if (this.isPhoneInput(input) || this.isTextBox(input)) {
 			this.emitFilterChanged();
 		}
+	}
+
+	textBoxUpdated(event: any, child: FilterAccordionSectionChild): void {
+		if ((child as TextBox).config?.isAutocomplete) {
+			if (this.textBoxChangedSubject.observers.length === 0) {
+				this.textBoxChangedSubject.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(data => {
+					this.getSuggestions(data.term, data.input);
+				});
+			}
+			this.textBoxChangedSubject.next({ term: event.control.value, input: child });
+		}
+	}
+
+	getSuggestions(term: string, input: TextBox): void {
+		const field = input.key === 'grade' ? 'last_grade' : input.key;
+		this.candidateSearchService.getSuggestions(term, field).subscribe(data => {
+			(input.config || {}).autoCompleteOptions = data.map(option => option.key);
+		});
 	}
 }

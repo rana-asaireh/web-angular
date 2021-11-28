@@ -709,55 +709,22 @@ export class TalentAcquisitionFiltersServiceService {
 				key: 'internalDatabase',
 				title: this.translate.instant('talent_acquisition.internal_database'),
 				children: [
-					{
-						key: 'current_project',
-						isDynamicInput: true,
-						dynamicInput: {
-							key: 'current_project',
-							placeholder: '',
-							label: 'candidate_search.current_project',
-							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-							validations: {
-								exists: false,
-							},
-							options: [],
+					new TextBox({
+						key: 'project_name',
+						label: 'candidate_search.current_project',
+						config: {
+							classes: 'w-100',
+							isAutocomplete: true,
+							autoCompleteOptions: [],
 						},
-					},
-					{
-						key: 'last_project',
-						isDynamicInput: true,
-						dynamicInput: {
-							key: 'last_project',
-							placeholder: '',
-							label: 'candidate_search.last_project',
-							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-							validations: {
-								exists: false,
-							},
-							options: [],
-						},
-					},
-					{
-						key: 'function',
-						isDynamicInput: true,
-						dynamicInput: {
-							key: 'function',
-							placeholder: '',
-							label: 'candidate_search.function',
-							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-							dropdown_values_key: DROPDOWN_VALUES.SECTORS,
-							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-							validations: {
-								exists: false,
-							},
-							options: [],
-						},
-					},
+					}),
 					new TextBox({
 						key: 'position',
 						label: 'candidate_search.position',
 						config: {
 							classes: 'w-100',
+							isAutocomplete: true,
+							autoCompleteOptions: [],
 						},
 					}),
 					new TextBox({
@@ -765,13 +732,15 @@ export class TalentAcquisitionFiltersServiceService {
 						label: 'candidate_search.grade',
 						config: {
 							classes: 'w-100',
+							isAutocomplete: true,
+							autoCompleteOptions: [],
 						},
 					}),
 					{
-						key: 'latest_key_talent',
+						key: 'key_talent',
 						isDynamicInput: true,
 						dynamicInput: {
-							key: 'latest_key_talent',
+							key: 'key_talent',
 							placeholder: '',
 							label: 'candidate_search.latest_key_talent',
 							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -784,10 +753,10 @@ export class TalentAcquisitionFiltersServiceService {
 						},
 					},
 					{
-						key: 'latest_evaluation_rating',
+						key: 'performance_result',
 						isDynamicInput: true,
 						dynamicInput: {
-							key: 'latest_evaluation_rating',
+							key: 'performance_result',
 							placeholder: '',
 							label: 'candidate_search.latest_evaluation_rating',
 							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -808,11 +777,11 @@ export class TalentAcquisitionFiltersServiceService {
 						label: 'candidate_search.base_salary',
 					},
 					{
-						key: 'recommendation',
+						key: 'recommended',
 						isDynamicInput: true,
 						classes: 'mt-2',
 						dynamicInput: {
-							key: 'recommendation',
+							key: 'recommended',
 							placeholder: '',
 							label: 'candidate_search.recommendation',
 							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,

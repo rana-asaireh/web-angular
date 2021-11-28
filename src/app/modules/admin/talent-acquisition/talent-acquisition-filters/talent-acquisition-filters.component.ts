@@ -303,18 +303,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				single: true,
 			},
 			{
-				name: 'current_project',
-				control: formGroupValue?.internalDatabase?.current_project,
-				single: true,
-			},
-			{
-				name: 'last_project',
-				control: formGroupValue?.internalDatabase?.last_project,
-				single: true,
-			},
-			{
-				name: 'function',
-				control: formGroupValue?.internalDatabase?.function,
+				name: 'project_name',
+				control: formGroupValue?.internalDatabase?.project_name,
 				single: true,
 			},
 			{
@@ -328,13 +318,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				single: true,
 			},
 			{
-				name: 'latest_key_talent',
-				control: formGroupValue?.internalDatabase?.latest_key_talent,
+				name: 'key_talent',
+				control: formGroupValue?.internalDatabase?.key_talent,
 				single: true,
 			},
 			{
-				name: 'latest_evaluation_rating',
-				control: formGroupValue?.internalDatabase?.latest_evaluation_rating,
+				name: 'performance_result',
+				control: formGroupValue?.internalDatabase?.performance_result,
 				single: true,
 			},
 			{
@@ -349,8 +339,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				limit: formGroupValue?.internalDatabase?.base_salary?.toEqualsMax,
 			},
 			{
-				name: 'recommendation',
-				control: formGroupValue?.internalDatabase?.recommendation,
+				name: 'recommended',
+				control: formGroupValue?.internalDatabase?.recommended,
 				single: true,
 			},
 			{

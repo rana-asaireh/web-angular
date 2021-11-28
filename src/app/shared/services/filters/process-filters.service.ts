@@ -17,7 +17,7 @@ export class ProcessFiltersService {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
 			if (value && item.isDate) {
 				queryParams[item.name] = yearMonthDay(value);
-			} else if (value && item.name === 'recommendation') {
+			} else if (value && item.name === 'recommended') {
 				queryParams[item.name] = value === 'yes' ? true : false;
 			} else if (value) {
 				queryParams[item.name] = value;
@@ -171,7 +171,7 @@ export class ProcessFiltersService {
 								formGroup.get(key)?.get(this.route.snapshot.queryParams[section.key])?.patchValue(true);
 							} else {
 								let value = this.route.snapshot.queryParams[section.key];
-								if (section.key === 'recommendation') {
+								if (section.key === 'recommended') {
 									value = value === 'true' ? 'yes' : 'no';
 								}
 								formGroup.get(key)?.patchValue(value === 'true' ? true : value);
