@@ -35,9 +35,10 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	emailTemplateVariables: string[] = [];
 	smsEnabled: InputBase<boolean> = new Checkbox({
 		key: 'sms_enabled',
-		label: 'settings.sms_templates.sms_enabled',
+		label: '',
 		config: {
 			hideTopLabel: true,
+			isSwitch: true,
 		},
 	});
 	smsContent: InputBase<string> = new TextArea({
