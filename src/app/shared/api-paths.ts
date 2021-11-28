@@ -37,7 +37,7 @@ export const apiPaths = {
 			addCustomField: `${environment.apiPath}/job-seeker-from-fields`,
 			updateField: `${environment.apiPath}/job-seeker-from-fields/{id}`,
 			getFieldDetails: `${environment.apiPath}/job-seeker-from-fields/{id}`,
-			removeCustomField: `${environment.apiPath}/job-seeker-from-fields/{id}`,
+			deleteCustomField: `${environment.apiPath}/job-seeker-from-fields/{id}`,
 		},
 		registrationForm: {
 			registrationFormsList: `${environment.apiPath}/job-seeker-registration-from`,

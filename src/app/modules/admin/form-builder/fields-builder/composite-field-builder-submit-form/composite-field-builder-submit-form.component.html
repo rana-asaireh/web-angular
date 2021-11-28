@@ -1,0 +1,85 @@
+<div class="h-100 d-flex flex-column">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
+			{{ 'settings.form_builder.manage_composite_fields' | translate }}
+		</h2>
+		<hyr-back></hyr-back>
+	</div>
+	<form class="row no-gutters flex-column flex-md-row pt-1">
+		<div class="col-md-9">
+			<div class="list-container bg-white mx-4 p-4">
+				<form class="row no-gutters flex-column pt-1">
+					<div class="col-md-5">
+						<hyr-dynamic-input-painter
+							[formGroup]="compositeFormGroup"
+							[inputData]="compositeTitle"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div
+						[dndDropzone]
+						dndEffectAllowed="move"
+						(dndDrop)="onDropInFormTemplate({ event: $event, list: compositeFieldsChildren.children })"
+						class="template-wrapper"
+					>
+						<div dndPlaceholderRef class="dnd-placeholder"></div>
+						<h5
+							class="text-black-50 text-center mt-5 pt-5"
+							*ngIf="!compositeFieldsChildren?.children.length"
+						>
+							{{ 'settings.form_builder.drag_drop_fields_here' | translate }}
+						</h5>
+						<div
+							*ngFor="let item of compositeFieldsChildren?.children; let index = index"
+							[dndDraggable]="item"
+							dndEffectAllowed="move"
+							(dndStart)="updateMoveFieldType(moveTypes.INTERNAL)"
+							(dndMoved)="
+								moveItem({ item: item, list: compositeFieldsChildren.children, effect: 'move' })
+							"
+							class="d-flex flex-column my-3"
+						>
+							<div class="d-flex flex-row w-100">
+								<hyr-dynamic-input-painter
+									[formGroup]="compositeFormGroup"
+									[inputData]="item"
+									[disabled]="true"
+									class="input-item"
+								></hyr-dynamic-input-painter>
+								<!--                                <hyr-button-->
+								<!--                                    classes="btn-none btn-sm"-->
+								<!--                                    type="button"-->
+								<!--                                    icon="edit"-->
+								<!--                                    (clicked)="showInputConfigModalClicked.emit()"-->
+								<!--                                >-->
+								<!--                                </hyr-button>-->
+								<hyr-button
+									classes="btn-none btn-sm"
+									type="button"
+									icon="delete"
+									(clicked)="removeFieldFromComposite(index)"
+								>
+								</hyr-button>
+							</div>
+						</div>
+					</div>
+					<!--                    formSubmitted.emit({-->
+					<!--                    formGroup: compositeFormGroup,-->
+					<!--                    list: compositeFieldsChildren,-->
+					<!--                    id: this.compositeFields?._id-->
+					<!--                    })-->
+					<hyr-button
+						(clicked)="submitCompositeForm()"
+						type="button"
+						classes="btn-primary mt-2 px-3"
+						[label]="this.compositeFieldId ? 'others.update' : 'others.create'"
+					></hyr-button>
+				</form>
+			</div>
+		</div>
+
+		<div class="col-md-3 bg-white list-container p-1 mt-2 custom-scroll-bar">
+			<hyr-form-builder-available-inputs-list [availableInputsList]="availableInputsList">
+			</hyr-form-builder-available-inputs-list>
+		</div>
+	</form>
+</div>

@@ -7,6 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { RegistrationFormBuilderService } from '../services/registration-form-builder.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-registration-form-builder-list',
@@ -20,6 +21,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	canDelete = true;
 	availableForms: any = [];
 	selectedForms: any = [];
+	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
 
 	constructor(
 		private modalService: NgbModal,
@@ -41,7 +43,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	}
 
 	getRegistrationFormList(
-		$event: { query: string; filter: FilterStatusOptions } = { query: '', filter: FilterStatusOptions.ACTIVE },
+		$event: { query: string; filter: FilterStatusOptions } = { query: '', filter: this.filterStatus },
 	): void {
 		// TODO:: update the type
 		this.registrationFormBuilderService.getRegistrationFormsList($event).subscribe((registrationFormsList: any) => {
@@ -64,7 +66,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	}
 
 	// TODO :: update the type
-	deleteOrRestoreRegistrationForm(item: any): void {
+	deleteOrRestoreRegistrationForm(item: RegistrationForm): void {
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.body = this.translateService.instant(
 			item.deleted
@@ -93,7 +95,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: string; filter: FilterStatusOptions }): void {
-		console.log($event);
+		this.filterStatus = $event.filter;
 		this.getRegistrationFormList($event);
 	}
 

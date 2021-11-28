@@ -1,32 +1,26 @@
-import { JobSeekerDynamicInput } from '@shared/models/job-seeker-dynamic-field.model';
-
-export interface Validations {
-	exists: boolean;
-	minLength: number;
-	maxLength: number;
-}
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 export interface RegistrationFormSection {
-	_id: string;
+	_id?: string;
 	title: string;
-	fields: JobSeekerDynamicInput[];
+	fields?: DynamicInput[];
 }
 
 export interface RegistrationFormStep {
-	_id: string;
+	_id?: string;
 	order: number;
 	sections: RegistrationFormSection[];
 }
 
 export interface RegistrationForm {
 	_id: string;
-	main: boolean;
-	selected: boolean;
-	deleted: boolean;
+	main?: boolean;
+	selected?: boolean;
+	deleted?: boolean;
 	name: string;
 	icon: string;
 	image: string;
 	steps: RegistrationFormStep[];
-	createdAt: Date;
-	updatedAt: Date;
+	createdAt?: Date;
+	updatedAt?: Date;
 }

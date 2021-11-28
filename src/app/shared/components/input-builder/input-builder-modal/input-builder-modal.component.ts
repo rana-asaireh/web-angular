@@ -4,6 +4,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { InputBuilderService } from '../input-builder.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-input-builder-modal',
@@ -14,14 +15,22 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() inputData: DynamicInput | undefined;
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
-	@Input() availableInputTypes: string[] = [];
+	@Input() availableInputTypes: string[] = [
+		INPUT_BUILDER_TYPES.TEXT_INPUT,
+		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+	];
 	@Input() action = 'create';
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 
 	constructor(public activeModal: NgbActiveModal, private inputBuilderService: InputBuilderService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.inputData && this.inputData._id) {
+			this.action = 'update';
+		}
+	}
 
 	submitInput(): void {
 		this.formGroup.markAllAsTouched();

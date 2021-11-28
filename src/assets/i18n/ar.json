@@ -872,12 +872,14 @@
             "upload": "تحميل",
             "date": "التاريخ",
             "are_you_sure_want_to_delete_this_custom_field": "هل أنت متأكد انك تريد حذف هذا الحقل المخصص؟",
+            "are_you_sure_want_to_restore_this_custom_field": "هل أنت متأكد انك تريد استرجاع هذا الحقل المخصص؟",
             "field_deleted_successfully": "تم حذف الحقل بنجاح",
+            "field_restored_successfully": "تم استرجاع الحقل بنجاح",
             "new_custom_field_added_successfully": "تم اضافة حقل مخصص جديد",
             "composite_title": "عنوان الحقول المركبة",
             "new_composite_field_added_successfully": "تم اضافة حقل مركب بنجاح",
             "field_updated_successfully": "تم تحديث الحقل بنجاح",
-            "manage_registration_form_fields": "إدارة حقول نموذج التسجيل",
+            "manage_composite_fields": "إدارة الحقول المركب",
             "drag_drop_fields_here": "اسحب و ضع حقولك هنا",
             "field_with_same_key_already_added": "حقل بنفس المفتاح مضاف مسبقا",
             "composite_field": "حقل مركب",
@@ -898,7 +900,9 @@
             "section_title": "عنوان القسم",
             "are_you_sure_want_to_delete_this_section": "هل انت متأكد انك تريد حذف هذا القسم؟",
             "section_deleted_successfully": "تم حذف القسم بنجاح",
-            "new_registration_form_added_successfully": "تم اضافة نموذج تسجيل جديد"
+            "new_registration_form_added_successfully": "تم اضافة نموذج تسجيل جديد",
+            "job_seeker_fields_list": "قائمة مدخلات الباحث عن عمل",
+            "single_field_added_successfully": "تم تحديث الحقل بنجاح"
         },
 		"dictionary": {
 			"dictionary": "القاموس",

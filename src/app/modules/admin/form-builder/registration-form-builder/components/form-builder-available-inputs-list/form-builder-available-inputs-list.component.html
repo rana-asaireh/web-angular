@@ -26,24 +26,6 @@
 				class="cursor-move col-md-9 col-lg-10 px-0"
 				*ngIf="!item?.children?.length"
 			></hyr-dynamic-input-painter>
-			<div class="d-flex">
-				<hyr-button
-					*ngIf="!item.pre_defined && !item?.children?.length"
-					icon="delete"
-					type="button"
-					font="fs-15"
-					classes="btn-sm primary-border p-1 text-danger mx-1"
-					(clicked)="removeCustomFieldClicked.emit({ formGroup: formGroup, id: item._id, index: index })"
-				></hyr-button>
-				<hyr-button
-					*ngIf="!item?.children?.length"
-					icon="edit"
-					type="button"
-					font="fs-15"
-					classes="btn-sm primary-border p-1 text-primary mx-1"
-					(clicked)="editCustomFieldClicked.emit({ item: item, index: index })"
-				></hyr-button>
-			</div>
 		</div>
 	</div>
 </div>

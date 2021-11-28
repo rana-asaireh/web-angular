@@ -1,6 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { JobSeekerDynamicInput } from '@shared/models/job-seeker-dynamic-field.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-form-builder-available-inputs-list',
@@ -9,10 +9,7 @@ import { JobSeekerDynamicInput } from '@shared/models/job-seeker-dynamic-field.m
 })
 export class FormBuilderAvailableInputsListComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() availableInputsList: JobSeekerDynamicInput[] = [];
-	@Input() canRemoveCustomFields = false;
-	@Output() removeCustomFieldClicked = new EventEmitter<any>();
-	@Output() editCustomFieldClicked = new EventEmitter<any>();
+	@Input() availableInputsList: DynamicInput[] = [];
 
 	constructor() {}
 

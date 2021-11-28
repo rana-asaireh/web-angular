@@ -13,3 +13,8 @@
 .input-item {
 	width: inherit;
 }
+
+.list-container {
+	max-height: 78vh;
+	overflow-y: auto;
+}

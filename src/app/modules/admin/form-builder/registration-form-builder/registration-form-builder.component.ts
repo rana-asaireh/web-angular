@@ -6,12 +6,17 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FieldsBuilderService } from '../services/fields-builder.service';
-import { JobSeekerDynamicInput, JobSeekerDynamicModel } from '@shared/models/job-seeker-dynamic-field.model';
+import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 import { RegistrationFormSettingsModalComponent } from './components/registration-form-settings-modal/registration-form-settings-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { RegistrationFormBuilderService } from '../services/registration-form-builder.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap } from '@angular/router';
+import {
+	RegistrationForm,
+	RegistrationFormSection,
+	RegistrationFormStep,
+} from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-registration-form-builder',
@@ -24,8 +29,8 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	registrationFormId = '';
 	mainRegistrationFormGroup: FormGroup = new FormGroup({});
 	// TODO:: update type
-	formSteps: any = [];
-	availableInputsList: JobSeekerDynamicInput[] = [];
+	formSteps: RegistrationFormStep[] = [];
+	availableInputsList: DynamicInput[] = [];
 	formName: DynamicInput = {
 		key: 'formName',
 		label: '',
@@ -55,7 +60,6 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		this.defineStepsFormArray();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.registrationFormId = params.get('id') as string;
-			console.log(this.registrationFormId);
 			if (this.registrationFormId) {
 				this.getRegistrationFormDetails(params.get('id') as string);
 			} else {
@@ -78,39 +82,33 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	}
 
 	getAvailableInputsList(): void {
-		this.fieldsBuilderService.getAvailableInputsList().subscribe((data: JobSeekerDynamicModel) => {
+		this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }).subscribe((data: JobSeekerDynamicField) => {
 			this.availableInputsList = data.docs;
 		});
 	}
 
 	getRegistrationFormDetails(id: string): void {
 		// TODO:: add type
-		this.registrationFormBuilderService.getRegistrationFormDetails(id).subscribe((data: any) => {
+		this.registrationFormBuilderService.getRegistrationFormDetails(id).subscribe((data: RegistrationForm) => {
 			console.log(data);
 			this.mainRegistrationFormGroup.patchValue({ formName: data.name });
 
 			// TODO:: type
-			data.steps.forEach((step: any) => {
+			data.steps.forEach((step: RegistrationFormStep) => {
 				this.addNewStep(step);
 			});
 		});
 	}
 
-	addNewStep(step: any | null = { sections: [{ fields: [] }] }): void {
+	addNewStep(step: RegistrationFormStep = { order: 0, sections: [{ title: '', fields: [] }] }): void {
 		// when add new step if the step don't have data[sections] we need to init new section
 		this.formSteps.push(step);
 
-		// this.formSteps.push({ sections: [{ fields: [] }] });
 		// generate section form items based on how many in the step
-		let sectionsGroups: FormGroup[] = [];
-		if (step) {
-			// TODO:: add types
-			step.sections.map((section: any) => {
-				sectionsGroups.push(new FormGroup({ sectionTitle: new FormControl(section.title) }));
-			});
-		} else {
-			sectionsGroups = [new FormGroup({ sectionTitle: new FormControl() })];
-		}
+		const sectionsGroups: FormGroup[] = [];
+		step.sections.map((section: RegistrationFormSection) => {
+			sectionsGroups.push(new FormGroup({ sectionTitle: new FormControl(section.title) }));
+		});
 
 		this.formStepsArray.push(new FormArray([...sectionsGroups]));
 	}
@@ -118,7 +116,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	addNewSection(): void {
 		console.log(this.mainRegistrationFormGroup);
 		this.formSectionArray.push(new FormGroup({ sectionTitle: new FormControl() }));
-		this.formSteps[this.activeStepNumber].sections.push({ fields: [] });
+		this.formSteps[this.activeStepNumber].sections.push({ title: '', fields: [] });
 	}
 
 	stepClicked($event: any): void {
@@ -140,6 +138,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		modalReference.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.submit_evaluation_confirmation_body',
 		);
+		// TODO:: implement this
 		modalReference.result.then(
 			() => {},
 			() => {},
@@ -176,11 +175,11 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		$event.list?.splice(index, 0, $event.event.data);
 	}
 
-	showAlertModal(text: string): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.type = 'alert';
-		modal.componentInstance.body = this.translateService.instant(text);
-	}
+	// showAlertModal(text: string): void {
+	// 	const modal = this.modalService.open(ModalComponent, { centered: true });
+	// 	modal.componentInstance.type = 'alert';
+	// 	modal.componentInstance.body = this.translateService.instant(text);
+	// }
 
 	moveSectionUp(index: number): void {
 		const sectionToMove = this.formSteps[this.activeStepNumber].sections?.splice(index, 1);
@@ -202,17 +201,16 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		this.isCreateBtnDisabled = true;
 		this.mainRegistrationFormGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		const formSchema = {
+		const formSchema: RegistrationForm = {
 			_id: this.registrationFormId,
 			name: this.mainRegistrationFormGroup.value.formName,
 			icon: '',
 			image: '',
-			// TODO:: add type
-			steps: this.formSteps.map((step: any, stepIndex: number) => {
+			steps: this.formSteps.map((step: RegistrationFormStep, stepIndex: number) => {
 				return {
 					// TODO:: add type
 					order: stepIndex,
-					sections: step.sections.map((section: any, index: number) => {
+					sections: step.sections.map((section: RegistrationFormSection, index: number) => {
 						return {
 							title: this.formStepsArray.value[stepIndex][index]?.sectionTitle,
 							fields: section.fields,
@@ -225,8 +223,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		this.registrationFormId ? this.updateRegistrationForm(formSchema) : this.createRegistrationForm(formSchema);
 	}
 
-	// TODO:: type
-	createRegistrationForm(formSchema: any): void {
+	createRegistrationForm(formSchema: RegistrationForm): void {
 		this.registrationFormBuilderService.createRegistrationForm(formSchema).subscribe(
 			() => {
 				this.isCreateBtnDisabled = false;
@@ -243,8 +240,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 			},
 		);
 	}
-	// TODO:: type
-	updateRegistrationForm(formSchema: any): void {
+	updateRegistrationForm(formSchema: RegistrationForm): void {
 		this.registrationFormBuilderService.updateRegistrationForm(formSchema).subscribe(
 			() => {
 				this.isCreateBtnDisabled = false;

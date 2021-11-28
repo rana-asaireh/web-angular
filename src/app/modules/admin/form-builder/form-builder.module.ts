@@ -10,12 +10,11 @@ import { FormBuilderStepsContainerComponent } from './registration-form-builder/
 import { FormBuilderStepTemplateComponent } from './registration-form-builder/components/form-builder-steps-container/form-builder-step-template/form-builder-step-template.component';
 import { FormBuilderAvailableInputsListComponent } from './registration-form-builder/components/form-builder-available-inputs-list/form-builder-available-inputs-list.component';
 import { FormBuilderInputConfigModalComponent } from './registration-form-builder/components/form-builder-input-config-modal/form-builder-input-config-modal.component';
-import { FieldsBuilderComponent } from './fields-builder/fields-builder.component';
-import { CompositeFieldBuilderSubmitFormComponent } from './fields-builder/components/composite-field-builder-submit-form/composite-field-builder-submit-form.component';
-import { CustomSingleFieldBuilderFormComponent } from './fields-builder/components/custom-single-field-builder-form/custom-single-field-builder-form.component';
+import { CompositeFieldBuilderSubmitFormComponent } from './fields-builder/composite-field-builder-submit-form/composite-field-builder-submit-form.component';
 import { RegistrationFormBuilderComponent } from './registration-form-builder/registration-form-builder.component';
 import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { RegistrationFormSettingsModalComponent } from './registration-form-builder/components/registration-form-settings-modal/registration-form-settings-modal.component';
+import { JobSeekerFieldsListComponent } from './fields-builder/job-seeker-fields-list/job-seeker-fields-list.component';
 
 @NgModule({
 	declarations: [
@@ -26,10 +25,9 @@ import { RegistrationFormSettingsModalComponent } from './registration-form-buil
 		FormBuilderStepTemplateComponent,
 		FormBuilderAvailableInputsListComponent,
 		FormBuilderInputConfigModalComponent,
-		FieldsBuilderComponent,
 		CompositeFieldBuilderSubmitFormComponent,
-		CustomSingleFieldBuilderFormComponent,
 		RegistrationFormSettingsModalComponent,
+		JobSeekerFieldsListComponent,
 	],
 	imports: [
 		CommonModule,
