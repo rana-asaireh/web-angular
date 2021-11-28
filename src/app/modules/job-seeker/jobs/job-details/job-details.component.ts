@@ -35,6 +35,7 @@ export class JobDetailsComponent implements OnInit {
 		private metaService: MetaService,
 		private titleService: Title,
 		public translateService: TranslateService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';

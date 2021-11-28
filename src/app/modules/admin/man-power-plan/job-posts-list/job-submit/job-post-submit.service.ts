@@ -170,7 +170,7 @@ export class JobPostSubmitService {
 				driving_license: !!formData.drivingLicense,
 				country: formData.country,
 				...(formData.gender && { gender: formData.gender }),
-				...(formData.martialStatus && { marital_status: formData.martialStatus }),
+				...(formData.maritalStatus && { marital_status: formData.maritalStatus }),
 			},
 			selection_criteria: {
 				applicant_location: !!formData.criteriaApplicantLocation,
@@ -285,7 +285,7 @@ export class JobPostSubmitService {
 					countryItem: jobPost.preferable.country,
 					gender: jobPost.preferable.gender?._id,
 					genderItem: jobPost.preferable.gender,
-					martialStatus: jobPost.preferable.marital_status?._id,
+					maritalStatus: jobPost.preferable.marital_status?._id,
 					martialStatusItem: jobPost.preferable.marital_status,
 			  }
 			: null;

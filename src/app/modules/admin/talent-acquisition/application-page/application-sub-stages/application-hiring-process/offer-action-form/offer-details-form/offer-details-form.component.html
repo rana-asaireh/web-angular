@@ -71,7 +71,7 @@
 						></hyr-form-input>
 					</div>
 				</div>
-				<div class="d-flex mt-3">
+				<div class="d-flex mt-3" *ngIf="!isOfferEditModeActive && formGroup?.value?.salaryToBeOffer">
 					<hyr-form-input
 						[input]="showYearlyBenefits"
 						[form]="formGroup"
@@ -79,12 +79,23 @@
 					></hyr-form-input>
 				</div>
 				<hyr-button
+					*ngIf="currentOfferLetter?.is_document"
 					label="talent_acquisition.preview"
 					class="w-100"
 					classes="btn-outline-primary mt-3 px-3 w-100"
 					type="button"
 					[disabled]="isGenerateNewOfferDisabled"
-					(clicked)="previewOffer()"
+					(clicked)="previewDocumentBasedOffer()"
+				>
+				</hyr-button>
+				<hyr-button
+					*ngIf="!isOfferEditModeActive"
+					label="talent_acquisition.replace_variables_preview"
+					class="w-100"
+					classes="btn-outline-primary mt-3 px-3 w-100"
+					type="button"
+					[disabled]="!formGroup?.value?.salaryToBeOffer"
+					(clicked)="replaceOfferVariablesAndPreview()"
 				>
 				</hyr-button>
 				<hyr-button
@@ -95,6 +106,12 @@
 					[disabled]="isGenerateNewOfferDisabled"
 				>
 				</hyr-button>
+				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
+					{{
+						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode'
+							| translate
+					}}
+				</label>
 			</div>
 		</div>
 		<div class="col-12 col-xl-9 pt-3 d-flex flex-column">
@@ -102,9 +119,13 @@
 				<hyr-logo></hyr-logo>
 			</div>
 			<h4 class="text-center my-5 mx-2 fs-18">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
-			<div class="mb-3 mx-4 height-md d-flex flex-column h-100">
+			<div class="mb-3 mx-4 d-flex flex-column h-100">
 				<div *ngIf="!currentOfferLetter?.is_document">
-					<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
+					<hyr-editor
+						(changed)="editorInputChanged($event)"
+						[editorData]="editorContent"
+						[isDisabled]="!isOfferEditModeActive"
+					></hyr-editor>
 					<label class="text-danger fs-13 my-2" *ngIf="!editorContent && submitted">
 						{{ 'validation.is_required' | translate }}
 					</label>
@@ -112,13 +133,14 @@
 				<div *ngIf="currentOfferLetter?.is_document" class="text-center">
 					{{ 'talent_acquisition.word_document_hint' | translate }}
 				</div>
-				<h6 class="my-3">
+				<h6 class="my-3" *ngIf="!isOfferEditModeActive">
 					{{ 'settings.offer_settings.benefits_list' | translate }}
 				</h6>
 				<span class="text-warning fs-14 my-2" *ngIf="noBenefits">
 					{{ 'settings.offer_settings.no_matched_benefits_found' | translate }}
 				</span>
 				<div
+					*ngIf="!isOfferEditModeActive"
 					#benefitsEditor
 					class="p-4 primary-border primary-radius benefits-area"
 					contenteditable

@@ -7,5 +7,6 @@
 	(ready)="onReady($event)"
 	(click)="editorService.formatBulletDirection()"
 	(keyup.enter)="editorService.formatBulletDirection()"
+	[disabled]="isDisabled"
 >
 </ckeditor>

@@ -7,6 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
 import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-my-job-item',
@@ -18,12 +19,14 @@ export class MyJobItemComponent implements OnInit {
 	public isCollapsed = true;
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
+	canSeeStages = true;
 
 	constructor(
 		private modalService: NgbModal,
 		private jobSeekerJobService: JobSeekerJobsService,
 		private toastService: ToastService,
 		public translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -32,6 +35,13 @@ export class MyJobItemComponent implements OnInit {
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage._id === this.jobItem.current_stage.stage._id;
 			}) || null;
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.canSeeStages = settings.job_seeker_can_see_stages;
+		});
 	}
 
 	getActiveStageIndex(): number {

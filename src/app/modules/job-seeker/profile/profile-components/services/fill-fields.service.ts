@@ -9,10 +9,10 @@ export class FillFieldsService {
 	constructor() {}
 
 	fillDropDownValues(inputField: InputBase, formData: any[], dropDownValues: any[], keepSelected = true): void {
-		inputField.options?.splice(
+		inputField?.options?.splice(
 			0,
 			inputField.options?.length || 0,
-			...dropDownValues?.map((item: any, index: number) => populateDropDownItem(item, index)),
+			...(dropDownValues?.map((item: any, index: number) => populateDropDownItem(item, index)) || []),
 		);
 		if (keepSelected) {
 			this.pushPreSelectedItemToOptions(inputField, formData);

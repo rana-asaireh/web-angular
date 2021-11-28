@@ -19,12 +19,12 @@ import { apiPaths } from '@shared/api-paths';
 import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
 import { DEBOUNCE_TIME } from '@shared/constants';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -55,6 +55,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	editorContent = '';
 	selectedOfferId = '';
 	benefitsList = '';
+	isOfferEditModeActive = false;
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
 		label: 'talent_acquisition.select_offer_letter',
@@ -170,110 +171,117 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	toggleYearlyBenefits(): void {
-		const yearlyBenefit = (document.querySelectorAll('.yearly-benefit') as unknown) as HTMLElement;
-		const updateYearlyDisplayStyles = (style: string) => {
-			for (const yearlyBenefitKey in yearlyBenefit) {
-				if (yearlyBenefit.hasOwnProperty(yearlyBenefitKey)) {
-					yearlyBenefit[yearlyBenefitKey].style.display = style;
-				}
-			}
-		};
-
-		if (yearlyBenefit && this.formGroup.value.showYearlyBenefits) {
-			updateYearlyDisplayStyles('inline-block');
-		} else {
-			updateYearlyDisplayStyles('none');
-		}
+		this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
 	}
 
 	calculateBenefits(event: any): void {
-		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
-			const benefits = data.benefits;
-			this.totalBenefitsValue = data.sum;
-			this.noBenefits = !benefits.length;
-			this.totalBenefitsValue = data.sum;
-			if (!this.noBenefits) {
-				this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
+		this.applicationDetailService
+			.calculateBenefits(event?.control?.value || event, this.applicationId)
+			.subscribe(data => {
+				const benefits = data.benefits;
+				this.totalBenefitsValue = data.sum;
+				this.noBenefits = !benefits.length;
+				this.totalBenefitsValue = data.sum;
+				if (!this.noBenefits) {
+					const mainHeaders = `<table> <tbody>
                                 <tr>
-                                <th class="salary-benefit table-header">${this.translateService.instant(
+                                <th><strong>${this.translateService.instant(
 									'settings.offer_settings.salary_benefits',
-								)}</th>
-                                <th class="salary-benefit table-header">${this.translateService.instant(
+								)}</strong></th>
+                                <th><strong>${this.translateService.instant(
 									'settings.offer_settings.monthly',
-								)}</th>
-                                <th class="salary-benefit yearly-benefit table-header">${this.translateService.instant(
-									'settings.offer_settings.yearly',
-								)}</th>
-                                </tr>`;
+								)}</strong></th>`;
 
-				benefits.forEach((benefit: any) => {
-					this.benefitsList += `<tr><td class="item salary-benefit">${benefit?.name}</td>
-                        <td class="salary-benefit"> ${
+					// show yearly header
+					let yearlyHeader = '';
+					if (this.formGroup.value.showYearlyBenefits) {
+						yearlyHeader = `<th><strong>${this.translateService.instant(
+							'settings.offer_settings.yearly',
+						)}</strong></th>`;
+					}
+
+					this.benefitsList = mainHeaders + yearlyHeader + '</tr>';
+
+					benefits.forEach((benefit: any) => {
+						const salaryBenefits = `<tr><td><strong>${benefit?.name}</strong></td>
+                        <td> ${
 							benefit.value
 								? parseFloat(benefit?.value).toFixed(2) +
 								  ' ' +
 								  this.defaultCurrency +
-								  '<span class="benefit-percentage">' +
+								  '<span>' +
 								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
 								  '</span>'
 								: ''
 						}
-                    </td>
-                    <td class="salary-benefit yearly-benefit"> ${
-						benefit.value
-							? parseFloat(String(benefit?.value * 12)).toFixed(2) +
-							  ' ' +
-							  this.defaultCurrency +
-							  '<span class="benefit-percentage">' +
-							  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
-							  '</span>'
-							: ''
-					}
-                    </td>
-                    </tr>`;
+                    </td>`;
 
-					if (benefit.sub_benefits && benefit.sub_benefits.length) {
-						benefit.sub_benefits.forEach((info: any) => {
-							this.benefitsList += `<tr>
-                        <td class="sub-salary-benefit">${info.name}</td>  <td class="sub-salary-benefit">${parseFloat(
-								info?.value,
-							).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
-								info?.percentage
-							})</span></td>
-                            <td class="sub-salary-benefit yearly-benefit">${parseFloat(
-								String(info?.value * 12),
-							).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
-								info?.percentage
-							})</span></td>
-                        </tr>
-                        `;
-						});
-					}
-				});
+						let yearlyBenefits = '';
+						// show yearly benefits
+						if (this.formGroup.value.showYearlyBenefits) {
+							yearlyBenefits = `
+                        <td> ${
+							benefit.value
+								? parseFloat(String(benefit?.value * 12)).toFixed(2) +
+								  ' ' +
+								  this.defaultCurrency +
+								  '<span>' +
+								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
+								  '</span>'
+								: ''
+						}
+                    </td>`;
+						}
 
-				if (this.totalBenefitsValue) {
-					this.benefitsList += `<tr>
-                <td class="salary-benefit total-benefit"> ${this.translateService.instant(
+						this.benefitsList += salaryBenefits + yearlyBenefits + '</tr>';
+
+						// sub benefits
+						if (benefit.sub_benefits && benefit.sub_benefits.length) {
+							benefit.sub_benefits.forEach((info: any) => {
+								const subBenefit = `<tr>
+                        <td>${info.name}</td>  <td>${parseFloat(info?.value).toFixed(2)} ${
+									this.defaultCurrency
+								} <span>(${info?.percentage})</span></td>`;
+
+								let yearlySubBenefit = '';
+								// show sub yearly Benefits
+								if (this.formGroup.value.showYearlyBenefits) {
+									yearlySubBenefit = `<td> ${parseFloat(String(info?.value * 12)).toFixed(2)} ${
+										this.defaultCurrency
+									} <span>(${info?.percentage})</span></td>`;
+								}
+
+								this.benefitsList += subBenefit + yearlySubBenefit + '</tr>';
+							});
+						}
+					});
+
+					if (this.totalBenefitsValue) {
+						const totalBenefits = `<tr>
+                <td> <strong>${this.translateService.instant(
 					'settings.offer_settings.salary_to_be_offered',
-				)}</td>
-                <td class="salary-benefit total-benefit">${
+				)}</strong></td>
+                <td><strong>${
 					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
-				}</td>
-                <td class="salary-benefit yearly-benefit total-benefit">${
-					parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
-				}</td>
-                </tr>`;
+				}</td></strong>`;
+
+						let totalYearlyBenefits = '';
+						// show total yearly Benefits
+						if (this.formGroup.value.showYearlyBenefits) {
+							totalYearlyBenefits = ` <td><strong>${
+								parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
+							}</strong></td>`;
+						}
+
+						this.benefitsList += totalBenefits + totalYearlyBenefits + '</tr>';
+					}
+
+					this.benefitsList += `</tbody>
+                </tbody></table>`;
 				}
 
-				this.benefitsList += `</tbody>
-                </table>`;
-			}
-
-			this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
-			setTimeout(() => {
-				this.toggleYearlyBenefits();
+				this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
 			});
-		});
 	}
 
 	get benefits(): FormControl {
@@ -393,34 +401,25 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.editorContent = editorContent;
 	}
 
-	previewOffer(): void {
-		if (this.currentOfferLetter?.is_document) {
-			this.previewDocumentBasedOffer();
-			return;
-		}
-		const modal = this.modalService.open(ModalComponent, { size: 'xl' });
-		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate(true));
-		modal.result
-			.then(
-				() => {},
-				() => {},
-			)
-			.catch(() => {})
-			.finally();
+	replaceOfferVariablesAndPreview(): void {
+		this.isOfferEditModeActive = true;
+		this.editorContent = this.replaceOfferVariables(this.editorContent);
 	}
 
 	previewDocumentBasedOffer(): void {
-		this.applicationDetailService
-			.previewOfferLetterDocument(this.applicationId, {
-				document: this.currentOfferLetter?.document,
-				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
-				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
-			})
-			.subscribe((response: any) => {
-				this.fileService.getFile(response.file).subscribe(buffer => {
-					downloadFileUsingBlob(response.file, buffer);
+		if (this.currentOfferLetter?.is_document) {
+			this.applicationDetailService
+				.previewOfferLetterDocument(this.applicationId, {
+					document: this.currentOfferLetter?.document,
+					salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
+					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
+				})
+				.subscribe((response: any) => {
+					this.fileService.getFile(response.file).subscribe(buffer => {
+						downloadFileUsingBlob(response.file, buffer);
+					});
 				});
-			});
+		}
 	}
 
 	onSubmit(): void {
@@ -445,56 +444,53 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	replaceOfferVariables(offer: string): string {
-		if (offer) {
-			return offer
-				.split('${Job_Title}')
-				.join(this.jobPost.basic_details.title)
-				.split('${Company_Name}')
-				.join(
-					this.jobPost.basic_details.org_structure?.name
-						? this.jobPost.basic_details.org_structure?.name
-						: '${Company_Name}',
-				)
-				.split('${Applicant_Name}')
-				.join(this.application.jobseeker.full_name)
-				.split('${Project_Location}')
-				.join(
-					`${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
-				)
-				.split('${Date}')
-				.join(yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)))
-				.split('${Logo}')
-				.join(`<img src="${this.logoFullPath}"/>`)
-				.split('${Monthly_Salary}')
-				.join(this.totalBenefitsValue.toFixed(2) + ' ' + this.defaultCurrency)
-				.split('${Yearly_Salary}')
-				.join((this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.defaultCurrency)
-				.split('${Candidate_Nationality}')
-				.join(this.application.jobseeker?.nationality?.job_seeker)
-				.split('${Candidate_ID_Number}')
-				.join(this.application.jobseeker.national_id || '')
-				.split('${Candidate_Address}')
-				.join(
-					`${this.application.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application.jobseeker?.current_country_of_residence?.job_seeker}`,
-				)
-				.split('${Candidate_Phone_Number}')
-				.join(this.application.jobseeker.mobile_number)
-				.split('${Joining_Date}')
-				.join(
-					this.application.job_post?.extra_details?.immediately
-						? this.translateService.instant('settings.offer_settings.immediately')
-						: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
-				)
-				.split('${The_City_Of_Work}')
-				.join(this.application.job_post?.extra_details?.job_city?.job_post)
-				.split('${Candidate_Email}')
-				.join(this.application.jobseeker?.email);
-		}
+		const variablesToReplace = [
+			{ name: '${Job_Title}', value: this.jobPost.basic_details.title },
+			{
+				name: '${Company_Name}',
+				value: this.jobPost.basic_details.org_structure?.name
+					? this.jobPost.basic_details.org_structure?.name
+					: '${Company_Name}',
+			},
+			{ name: '${Applicant_Name}', value: this.application.jobseeker.full_name },
+			{
+				name: '${Project_Location}',
+				value: `${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
+			},
+			{ name: '${Date}', value: yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)) },
+			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
+			{ name: '${Monthly_Salary}', value: this.totalBenefitsValue.toFixed(2) + ' ' + this.defaultCurrency },
+			{ name: '${Yearly_Salary}', value: (this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.defaultCurrency },
+			{ name: '${Candidate_Nationality}', value: this.application.jobseeker?.nationality?.job_seeker },
+			{ name: '${Candidate_ID_Number}', value: this.application.jobseeker.national_id || '' },
+			{
+				name: '${Candidate_Address}',
+				value: `${this.application.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application.jobseeker?.current_country_of_residence?.job_seeker}`,
+			},
+			{ name: '${Candidate_Phone_Number}', value: this.application.jobseeker.mobile_number },
+			{
+				name: '${Joining_Date}',
+				value: this.application.job_post?.extra_details?.immediately
+					? this.translateService.instant('settings.offer_settings.immediately')
+					: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
+			},
+			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
+			{ name: '${Candidate_Email}', value: this.application.jobseeker?.email },
+			{ name: '${Benefits}', value: this.benefitsList },
+		];
 
+		if (offer) {
+			// replace offer variables
+			variablesToReplace.forEach((item: { name: string; value: any }) => {
+				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
+			});
+			return offer;
+		}
 		return '';
 	}
 
 	generateTemplate(preview: boolean): any {
+		this.isOfferEditModeActive = true;
 		const editorContent = document.createElement('div');
 		editorContent.innerHTML = this.editorContent;
 		this.editorService.formatBulletDirection(editorContent);
@@ -510,52 +506,26 @@ export class OfferDetailsFormComponent implements OnInit {
                         body {
                             font-family: 'Ubuntu', ${arabicFont}, sans-serif;
                         }
-                        p,li {
-                        text-align: left;
-                        }
-                        .benefits-container {
-                          outline: none;
+                        table {
+                        width: 100%;
+                         border-collapse: collapse;
+                        border-spacing: 0;
                         }
                         tbody {
-                            display: block;
-                        }
-                        th {
-                            text-align: left;
-                            font-size: 14px;
-                        }
-                        th, td {
-                            border: 1px solid #f4f7fc;
-                            padding: 12px 5px 4px;
-                            font-weight: normal;
-                            text-align: left;
-                            height: 43px;
-                        }
-                        .salary-benefit {
-                            min-width: 200px;
-                            padding-left: 5px;
-                             font-size: 14px;
-                             box-sizing: border-box;
-                        }
-                        .sub-salary-benefit {
-                            font-size: 13px;
-                            padding: 12px 15px 4px;
-                            font-weight: normal;
-                            min-width: 200px;
-                            box-sizing: border-box;
-                        }
-                        .benefit-percentage {
-                            font-size: 13px;
-                            font-weight: normal;
-                        }
-                        .benefits-container {
                             width: 100%;
+                        }
+                        td, th {
+                            min-width: 3em!important;
+                               padding: 0 10px!important;
+                                border: 1px solid #bfbfbf;
+                                font-size: 15px;
+                                font-weight: normal!important;
+                                text-align: left;
                         }
                         img {
                             max-width: 100%;
                         }
-                        .yearly-benefit {
-                            display: none;
-                        }
+
                          .image-style-align-right{
                          float: right;
                          }
@@ -563,21 +533,47 @@ export class OfferDetailsFormComponent implements OnInit {
 
                             float: left;
                           }
-                          .offer-container figure {
-                            	padding:5px;
-                            	margin: auto;  
+                          .offer-container  figure {
+                                margin: auto;
                           }
-                          .total-benefit,
-                          .table-header {
-                                font-weight: bold;
+                          li {
+                            font-size: 15px;
+                            font-weight:400;
+                            margin:0;
+                            padding: 0;
                           }
+                          p,li {
+                        text-align: left;
+                        line-height: 20px!important;
+                        }
+                        span {
+                        line-height: 20px!important;
+                        }
+                            ul,
+                          p {
+                            display: block!important;
+                            margin-block-start: 4px;
+                            margin-block-end: 4px;
+                            margin-inline-start: 0px;
+                            margin-inline-end: 0px;
+                            line-height: 20px !important;
+                            margin: 0!important;
+                            padding: 0;
+                            border-width: 0px;
+                            border-style: initial;
+                            border-color: initial;
+                            border-image: initial;
+                            font-size: 15px;
+                        }
+
+                        .ck-content .table {
+                            margin: 0!important;
+                        }
                         </style>
                     </head>
                     <body>
                         <div class="offer-container">
-                            ${editorContent.innerHTML
-								.split('${Benefits}')
-								.join(!this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '')}
+                            ${editorContent.innerHTML}
                         </div>
                     </body>
                     </html>`;

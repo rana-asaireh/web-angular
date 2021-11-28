@@ -6,7 +6,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { LANGUAGE } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { upperCase } from '@shared/utilities/string';
+import { camelCase, upperCase } from '@shared/utilities/string';
 import { META_TAGS_NAMES } from '@shared/constants';
 import { MetaService } from '../meta.service';
 import { Title } from '@angular/platform-browser';
@@ -19,6 +19,7 @@ import { Theme } from '@shared/models/theme.model';
 export class WebsiteSettingsService {
 	private websiteSettingsObservable = new BehaviorSubject<any>({});
 	websiteSettingsObservable$ = this.websiteSettingsObservable.asObservable();
+	hiddenFields: string[] = [];
 
 	constructor(
 		private http: HttpClient,
@@ -41,6 +42,7 @@ export class WebsiteSettingsService {
 						].name;
 				}
 
+				this.hiddenFields = data.hidden_fields;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.propagateWebsiteObservable(data);
 				this.updateTheme({
@@ -96,5 +98,9 @@ export class WebsiteSettingsService {
 		(document.querySelector('#appIcon') as HTMLLinkElement).href = websiteSettings.favicon
 			? apiPaths.files.getFile.replace('{file_key}', websiteSettings.favicon)
 			: '';
+	}
+
+	isHiddenField(field: string): boolean {
+		return this.hiddenFields.includes(camelCase(field));
 	}
 }

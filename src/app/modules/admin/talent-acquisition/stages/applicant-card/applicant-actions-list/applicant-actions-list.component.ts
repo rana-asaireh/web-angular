@@ -15,10 +15,11 @@ import { CandidateSearchService } from '../../../candidate-search/services/candi
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { downloadFile } from '@shared/utilities/download-file';
-import { apiPaths } from '@shared/api-paths';
 import { Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -35,6 +36,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private candidateSearchService: CandidateSearchService,
 		private agencyService: AgencyService,
 		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -48,6 +50,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
 	@ViewChild('applyToJobModal') applyToJobModal: any;
+	//  TODO:: should be same with apply modal
+	@ViewChild('inviteCandidateToJobModal') inviteCandidateToJobModal: any;
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
@@ -163,15 +167,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction('remove_from_folder'),
 			},
 			{
-				actionName: 'apply',
-				key: 'apply_applicant',
-				icon: 'fact_check',
-				title: `candidate_search.apply`,
-				message: 'supre_to_move_this_candidate_to_applied',
-				modal: this.applyToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
-			},
-			{
 				actionName: 'shareToAgency',
 				key: 'share_with_agency',
 				icon: 'ios_share',
@@ -213,6 +208,23 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				}),
 			},
 		];
+
+		// check from settings if we able to apply candidate or invite him to the job
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.actionsList.push({
+				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
+				key: 'apply_applicant',
+				icon: 'fact_check',
+				title: settings.can_apply_candidate_to_job
+					? 'candidate_search.apply'
+					: 'candidate_search.invite_candidate_to_apply',
+				message: settings.can_apply_candidate_to_job
+					? 'supre_to_move_this_candidate_to_applied'
+					: 'invite_candidate_to_apply',
+				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
+				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
+			});
+		});
 
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
@@ -400,6 +412,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.closeModal();
+			});
+	}
+
+	// invite candidate to apply to the job
+	inviteCandidateToApply(selectedJob: string): void {
+		this.talentAcquisitionService
+			.inviteCandidateToApplyJob({ job_post: selectedJob, job_seeker: this.applicantData?.jobseeker?._id })
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.candidate_invited_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
 			});
 	}
 
