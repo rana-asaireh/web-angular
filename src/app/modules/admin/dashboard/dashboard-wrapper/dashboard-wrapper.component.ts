@@ -6,6 +6,7 @@ import { DecimalPipe } from '@angular/common';
 import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/analytics-details-modal/analytics-details-modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { HIDDEN_FIELDS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -40,10 +41,11 @@ export class DashboardWrapperComponent implements OnInit {
 	daysToHire = '';
 	decimalPipe = new DecimalPipe('en-Us');
 	searchQuery = '';
+	hiddenFields = HIDDEN_FIELDS;
 
 	constructor(
 		private dashboardService: DashboardService,
-		private websiteSettingsService: WebsiteSettingsService,
+		public websiteSettingsService: WebsiteSettingsService,
 		public modalService: NgbModal,
 	) {}
 

@@ -130,10 +130,10 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe((data: any) => {
-				this.languagesList.forEach((selectedLanguage: any) => {
-					data.docs.forEach((item: any, index: number) => {
-						if (selectedLanguage.language === item._id) {
-							data.docs.splice(index, 1);
+				this.languagesList?.forEach((selectedLanguage: any) => {
+					data?.docs?.forEach((item: any, index: number) => {
+						if (selectedLanguage?.language === item._id) {
+							data?.docs?.splice(index, 1);
 							return;
 						}
 					});
@@ -145,7 +145,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 	fillLanguagesList(languagesList: Language[]): void {
 		this.ref.detectChanges();
 
-		this.language.options = languagesList.map((language, index) => {
+		this.language.options = languagesList?.map((language, index) => {
 			return {
 				id: index,
 				key: language._id || '',

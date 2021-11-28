@@ -30,7 +30,7 @@ export class JobPostFieldService {
 		'experienceLevel',
 		'country',
 		'gender',
-		'martialStatus',
+		'maritalStatus',
 		'nationalities',
 		'assessmentTestForCandidates',
 		'jobQuestionsGroups',

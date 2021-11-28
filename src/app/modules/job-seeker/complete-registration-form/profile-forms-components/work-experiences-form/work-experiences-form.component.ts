@@ -118,28 +118,27 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.workExperiencesForms.length < 1) {
 			this.addNewForm();
 		} else {
+			this.workExperiencesForms.controls.forEach((_, index: number) => {
+				if (!this.citiesInputArray[index]) {
+					// add city control if it doesn't exist
+					const cityInput = this.schemaGeneratorService.generateSchema(
+						'city',
+						this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists || false,
+					);
+					this.citiesInputArray.push(cityInput);
+					this.selectedCountries.push('');
+					this.workExperiencesFormGroup(index)?.addControl(
+						'city',
+						this.inputsGenerator.generateFormControl(cityInput),
+					);
+				}
+			});
+
 			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
 				// in update case dont init more forms than number of already saved
 				if (this.workExperiencesForms.length < changes?.sectionFormData?.currentValue?.value?.length) {
 					this.addNewForm();
 				}
-
-				this.workExperiencesForms.controls.forEach((_, index: number) => {
-					if (!this.citiesInputArray[index]) {
-						// add city control if it doesn't exist
-						const cityInput = this.schemaGeneratorService.generateSchema(
-							'city',
-							this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists ||
-								false,
-						);
-						this.citiesInputArray.push(cityInput);
-						this.selectedCountries.push('');
-						this.workExperiencesFormGroup(index)?.addControl(
-							'city',
-							this.inputsGenerator.generateFormControl(cityInput),
-						);
-					}
-				});
 
 				// if selected option not available in response page then push it
 				for (const [key] of Object.entries(item)) {
