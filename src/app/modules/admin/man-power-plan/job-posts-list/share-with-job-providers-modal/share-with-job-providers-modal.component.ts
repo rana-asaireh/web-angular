@@ -76,17 +76,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		return window.location.origin + '/jobs/details/' + this.jobPostId;
 	}
 
-	getLastestShare(jobPostingService: JobPostingServiceGetModel): string | Date {
-		if (this.jobExternalShares) {
-			// set latest share date if shared before
-			const lastShare = this.jobExternalShares.find(
-				externalShare => externalShare.with === jobPostingService.name,
-			);
-			if (lastShare) {
-				jobPostingService.latest_share_at = lastShare.at;
-			}
-			return lastShare?.at || '';
-		}
-		return '';
+	getLastestShare(service: JobPostingServiceGetModel): string | Date {
+		return this.jobExternalShares?.find(share => share.with === service.name)?.at || '';
 	}
 }
