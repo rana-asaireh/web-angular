@@ -38,8 +38,21 @@
 					[userOrgStructures]="userOrgStructures"
 				></hyr-job-post-details>
 			</div>
-			<div class="col-xl-4 border-right px-2" *ngIf="showApproversComponent">
-				<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
+			<div class="d-flex w-100" *ngIf="showApproversComponent || jobPost.basic_details?.final_approvers?.length">
+				<div class="col-md-6 border-right px-2" *ngIf="showApproversComponent">
+					<div class="page-head p-3 fs-14">{{ 'man_power_plan.approvers' | translate }}</div>
+					<div class="p-3">
+						<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
+					</div>
+				</div>
+				<div class="col-md-6 border-right px-2" *ngIf="jobPost.basic_details?.final_approvers?.length">
+					<div class="page-head p-3 fs-14">{{ 'man_power_plan.extra_approvers' | translate }}</div>
+					<div class="p-3">
+						<hyr-job-post-approvers
+							[approvers]="jobPost.basic_details.final_approvers"
+						></hyr-job-post-approvers>
+					</div>
+				</div>
 			</div>
 			<div class="col-xl-4 px-2 mt-2 mt-xl-0 pt-2 pt-xl-0">
 				<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>

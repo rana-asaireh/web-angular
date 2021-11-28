@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { FinalApprovers, OrgStructure } from '@shared/models/org-structure';
+import { FinalApprovers } from '@shared/models/job-post.model';
+import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
 

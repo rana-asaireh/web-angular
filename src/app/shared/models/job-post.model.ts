@@ -15,14 +15,35 @@ import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
+import { User } from './user.model';
 
 export interface UnitApprover {
 	unit_id: string;
 	admins: string[];
+	status?: Status;
 }
 export interface JobRequestLimited {
 	from: string;
 	to: string;
+}
+export interface Translations {
+	AR: { name: string };
+	EN: { name: string };
+}
+export interface JobPostStatus {
+	name: string;
+	translations?: Translations;
+}
+export interface Status {
+	status: JobPostStatus;
+	reason: string;
+	by: User;
+	at: Date;
+}
+export interface FinalApprovers {
+	admins: Admin[];
+	order: number;
+	status?: Status;
 }
 export interface BasicDetails {
 	title: string;
@@ -30,6 +51,7 @@ export interface BasicDetails {
 	org_structure_units: string[];
 	recruiters?: string[];
 	approvers?: UnitApprover[];
+	final_approvers?: FinalApprovers[];
 	hiring_managers?: string[];
 	budgeted: boolean;
 	number_of_vacancies: number;

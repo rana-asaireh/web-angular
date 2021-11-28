@@ -1449,6 +1449,7 @@
         "add_budgeted_vacancy": "Add Budgeted Vacancy",
         "hiring_managers": "Hiring Managers",
         "approvers": "Approvers",
+        "extra_approvers": "Extra Approvers",
         "recruiters": "Recruiters",
         "no_budgeted_vacancies_found": "No Budgeted Vacancies Found",
         "salary_scale_levels": "Salary Scale Levels",

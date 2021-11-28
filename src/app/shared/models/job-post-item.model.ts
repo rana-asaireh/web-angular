@@ -48,6 +48,7 @@ export interface JobPostBasicDetails {
 	budgeted: boolean;
 	number_of_vacancies: number;
 	applicants_names?: string[];
+	final_approvers?: Approver[];
 }
 
 export interface Status {

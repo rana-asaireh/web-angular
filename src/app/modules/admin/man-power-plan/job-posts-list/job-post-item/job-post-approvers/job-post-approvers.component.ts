@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { Approver } from '@shared/models/approver.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
@@ -8,7 +9,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 	styleUrls: ['./job-post-approvers.component.scss'],
 })
 export class JobPostApproversComponent implements OnInit {
-	@Input() approvers: any[] = [];
+	@Input() approvers: Approver[] | undefined;
 
 	constructor(public translateService: TranslateService) {}
 
