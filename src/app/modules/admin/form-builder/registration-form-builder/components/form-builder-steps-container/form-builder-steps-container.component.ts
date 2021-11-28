@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
+import { RegistrationFormStep } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-form-builder-steps-container',
@@ -7,8 +8,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 	styleUrls: ['./form-builder-steps-container.component.scss'],
 })
 export class FormBuilderStepsContainerComponent implements OnInit {
-	// TODO:: give a type
-	@Input() formSteps: any;
+	@Input() formSteps: RegistrationFormStep[] = [];
 	@Input() formSectionArray!: FormArray;
 	@Input() mainRegistrationFormGroup: FormGroup = new FormGroup({});
 	@Input() activeStepNumber = 1;

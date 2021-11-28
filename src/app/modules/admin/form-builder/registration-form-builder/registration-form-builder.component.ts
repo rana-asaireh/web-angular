@@ -28,7 +28,6 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	isCreateBtnDisabled = false;
 	registrationFormId = '';
 	mainRegistrationFormGroup: FormGroup = new FormGroup({});
-	// TODO:: update type
 	formSteps: RegistrationFormStep[] = [];
 	availableInputsList: DynamicInput[] = [];
 	formName: DynamicInput = {
@@ -88,12 +87,8 @@ export class RegistrationFormBuilderComponent implements OnInit {
 	}
 
 	getRegistrationFormDetails(id: string): void {
-		// TODO:: add type
 		this.registrationFormBuilderService.getRegistrationFormDetails(id).subscribe((data: RegistrationForm) => {
-			console.log(data);
 			this.mainRegistrationFormGroup.patchValue({ formName: data.name });
-
-			// TODO:: type
 			data.steps.forEach((step: RegistrationFormStep) => {
 				this.addNewStep(step);
 			});
@@ -119,7 +114,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		this.formSteps[this.activeStepNumber].sections.push({ title: '', fields: [] });
 	}
 
-	stepClicked($event: any): void {
+	stepClicked($event: { stepNumber: number }): void {
 		this.activeStepNumber = $event.stepNumber;
 	}
 
@@ -147,7 +142,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 
 	// TODO:: should check this on update to remove sections already selected
 	removeItemFromAvailableInputsList(id: string): void {
-		const itemIndex = this.availableInputsList.findIndex((section: any) => {
+		const itemIndex = this.availableInputsList.findIndex((section: DynamicInput) => {
 			return section._id === id;
 		});
 
@@ -208,7 +203,6 @@ export class RegistrationFormBuilderComponent implements OnInit {
 			image: '',
 			steps: this.formSteps.map((step: RegistrationFormStep, stepIndex: number) => {
 				return {
-					// TODO:: add type
 					order: stepIndex,
 					sections: step.sections.map((section: RegistrationFormSection, index: number) => {
 						return {

@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,10 +16,9 @@ export class RegistrationFormBuilderService {
 	 * get registration forms list
 	 * @return Observable
 	 */
-	// TODO:: add type
 	getRegistrationFormsList(
 		query: { query: string; filter: FilterStatusOptions } = { query: '', filter: FilterStatusOptions.ALL },
-	): Observable<any> {
+	): Observable<RegistrationForm[]> {
 		return this.http
 			.get(`${apiPaths.admin.registrationForm.registrationFormsList}?name=${query.query}&status=${query.filter}`)
 			.pipe(
@@ -33,7 +33,7 @@ export class RegistrationFormBuilderService {
 	 * @return Observable
 	 */
 	// TODO:: add type
-	getRegistrationFormDetails(id: string): Observable<any> {
+	getRegistrationFormDetails(id: string): Observable<RegistrationForm> {
 		return this.http.get(apiPaths.admin.registrationForm.RegistrationFormDetails.replace('{id}', id)).pipe(
 			map((data: any) => {
 				return data;
@@ -46,7 +46,7 @@ export class RegistrationFormBuilderService {
 	 * @return Observable
 	 */
 	// TODO:: change any
-	createRegistrationForm(payload: any): Observable<any> {
+	createRegistrationForm(payload: RegistrationForm): Observable<RegistrationForm> {
 		return this.http.post(apiPaths.admin.registrationForm.createRegistrationForm, payload).pipe(
 			map((data: any) => {
 				return data;
@@ -59,7 +59,7 @@ export class RegistrationFormBuilderService {
 	 * @return Observable
 	 */
 	// TODO:: change any
-	updateRegistrationForm(payload: any): Observable<any> {
+	updateRegistrationForm(payload: RegistrationForm): Observable<RegistrationForm> {
 		return this.http
 			.put(apiPaths.admin.registrationForm.updateRegistrationForm.replace('{id}', payload._id), payload)
 			.pipe(
@@ -73,7 +73,7 @@ export class RegistrationFormBuilderService {
 	 * update registration form select status
 	 * @return Observable
 	 */
-	updateRegistrationFormSelectStatus(payload: { id: string; action: string }): Observable<any> {
+	updateRegistrationFormSelectStatus(payload: { id: string; action: string }): Observable<RegistrationForm> {
 		console.log(payload);
 
 		return this.http
@@ -94,8 +94,7 @@ export class RegistrationFormBuilderService {
 	 * Delete registration form
 	 * @return Observable
 	 */
-	// TODO:: add type
-	deleteRegistrationForm(item: any): Observable<any> {
+	deleteRegistrationForm(item: RegistrationForm): Observable<RegistrationForm> {
 		return this.http
 			.delete(
 				`${apiPaths.admin.registrationForm.deleteRegistrationForm.replace(

@@ -4,9 +4,10 @@
 >
 	<div class="d-flex justify-content-between bg-body py-2">
 		<hyr-dynamic-input-painter
-			[formGroup]="formSectionArray?.controls[index]"
+			[formGroup]="sectionsArray(index)"
 			[inputData]="sectionTitle"
 			class="cursor-move col-md-5"
+			*ngIf="formSectionArray?.controls[index]"
 		></hyr-dynamic-input-painter>
 		<div class="d-flex justify-content-end col-md-3">
 			<hyr-button
@@ -50,7 +51,7 @@
 			dndEffectAllowed="move"
 			class="d-flex flex-column px-3 py-2"
 		>
-			<section class="d-flex flex-row" *ngIf="!item?.children?.length">
+			<section class="d-flex flex-row" *ngIf="!subItem?.children?.length">
 				<hyr-dynamic-input-painter
 					[disabled]="true"
 					[formGroup]="mainRegistrationFormGroup"

@@ -7,6 +7,7 @@ import { InputBuilderService } from '@shared/components/input-builder/input-buil
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -20,7 +21,7 @@ export class FieldsBuilderService {
 	 */
 	getAvailableInputsList(
 		payload: { page?: number; limit?: number; query?: string; filter?: FilterStatusOptions } = {},
-	): Observable<any> {
+	): Observable<JobSeekerDynamicField> {
 		return this.http
 			.get(
 				`${apiPaths.admin.fieldsBuilder.availableInputFieldsList}?page=${
@@ -40,7 +41,7 @@ export class FieldsBuilderService {
 	 * add new job seeker custom field
 	 * @return Observable
 	 */
-	addCustomField(payload: { formGroup: FormGroup; field: DynamicInput }): Observable<any> {
+	addCustomField(payload: FormGroup): Observable<DynamicInput> {
 		return this.http
 			.post(apiPaths.admin.fieldsBuilder.addCustomField, this.inputBuilderService.formatPayLoad(payload))
 			.pipe(
@@ -54,12 +55,10 @@ export class FieldsBuilderService {
 	 * update single field
 	 * @return Observable
 	 */
-	updateSingleField(payload: { formGroup: FormGroup; field: DynamicInput }): Observable<any> {
-		console.log(payload);
-		// payload
+	updateSingleField(payload: { formGroup: FormGroup; field: DynamicInput }): Observable<DynamicInput> {
 		return this.http
 			.put(
-				apiPaths.admin.fieldsBuilder.updateField.replace('{id}', payload.field._id as string),
+				apiPaths.admin.fieldsBuilder.updateField.replace('{id}', payload.field._id ? payload.field._id : ''),
 				payload.formGroup,
 			)
 			.pipe(
@@ -73,7 +72,7 @@ export class FieldsBuilderService {
 	 * add new job seeker composite field
 	 * @return Observable
 	 */
-	addCompositeField(payload: { formGroup: FormGroup; list: DynamicInput[] }): Observable<any> {
+	addCompositeField(payload: { formGroup: FormGroup; list: DynamicInput[] }): Observable<DynamicInput> {
 		return this.http
 			.post(apiPaths.admin.fieldsBuilder.addCustomField, {
 				key: payload.formGroup.value.compositeTitle,
@@ -97,7 +96,7 @@ export class FieldsBuilderService {
 		formGroup: FormGroup;
 		list: DynamicInput[];
 		id: string | undefined;
-	}): Observable<any> {
+	}): Observable<DynamicInput> {
 		return this.http
 			.put(apiPaths.admin.fieldsBuilder.updateField.replace('{id}', payload.id ? payload.id : ''), {
 				key: payload.formGroup.value.compositeTitle,
@@ -129,12 +128,12 @@ export class FieldsBuilderService {
 	 * remove job seeker custom field
 	 * @return Observable
 	 */
-	deleteCustomField(field: DynamicInput): Observable<any> {
+	deleteCustomField(field: DynamicInput): Observable<DynamicInput> {
 		return this.http
 			.delete(
 				`${apiPaths.admin.fieldsBuilder.deleteCustomField.replace(
 					'{id}',
-					field._id,
+					field._id ? field._id : '',
 				)}?_restore=${!!field.deleted}`,
 			)
 			.pipe(

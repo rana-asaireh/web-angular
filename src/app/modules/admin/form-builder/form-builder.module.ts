@@ -3,13 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormBuilderRoutingModule } from './form-builder-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
-import { RegistrationFormBuilderListComponent } from './registration-form-builder-list/registration-form-builder-list.component';
+import { RegistrationFormBuilderListComponent } from './registration-form-builder/registration-form-builder-list/registration-form-builder-list.component';
 import { RegistrationFormStepsGeneratorComponent } from './registration-form-builder/components/registration-form-steps-generator/registration-form-steps-generator.component';
 import { DndModule } from 'ngx-drag-drop';
 import { FormBuilderStepsContainerComponent } from './registration-form-builder/components/form-builder-steps-container/form-builder-steps-container.component';
 import { FormBuilderStepTemplateComponent } from './registration-form-builder/components/form-builder-steps-container/form-builder-step-template/form-builder-step-template.component';
 import { FormBuilderAvailableInputsListComponent } from './registration-form-builder/components/form-builder-available-inputs-list/form-builder-available-inputs-list.component';
-import { FormBuilderInputConfigModalComponent } from './registration-form-builder/components/form-builder-input-config-modal/form-builder-input-config-modal.component';
 import { CompositeFieldBuilderSubmitFormComponent } from './fields-builder/composite-field-builder-submit-form/composite-field-builder-submit-form.component';
 import { RegistrationFormBuilderComponent } from './registration-form-builder/registration-form-builder.component';
 import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
@@ -24,7 +23,6 @@ import { JobSeekerFieldsListComponent } from './fields-builder/job-seeker-fields
 		FormBuilderStepsContainerComponent,
 		FormBuilderStepTemplateComponent,
 		FormBuilderAvailableInputsListComponent,
-		FormBuilderInputConfigModalComponent,
 		CompositeFieldBuilderSubmitFormComponent,
 		RegistrationFormSettingsModalComponent,
 		JobSeekerFieldsListComponent,

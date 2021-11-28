@@ -106,10 +106,8 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 
 	createCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.fieldsBuilderService.addCompositeField($event).subscribe((dynamicField: DynamicInput) => {
-				// $event.formGroup.reset();
-				// this.selectedFieldDetails = undefined;
-				this.availableInputsList.unshift(dynamicField);
+			this.fieldsBuilderService.addCompositeField($event).subscribe(() => {
+				// this.availableInputsList.unshift(dynamicField);
 				this.toastService.show(
 					this.translateService.instant('settings.form_builder.new_composite_field_added_successfully'),
 					{
@@ -126,10 +124,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	updateCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
 			this.fieldsBuilderService.updateCompositeField($event).subscribe(() => {
-				// $event.formGroup.reset();
-				// this.selectedFieldDetails = undefined;
-
-				// TODO :: reflect the update to UI
 				this.toastService.show(
 					this.translateService.instant('settings.form_builder.field_updated_successfully'),
 					{

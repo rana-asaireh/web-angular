@@ -432,7 +432,6 @@ export const INPUT_BUILDER_TYPES = {
 	DROPDOWN_VALUES: 'dropdown_values',
 	DROPDOWN_LIST: 'dropdown_list',
 	UPLOAD: 'upload',
-	VISA_DROPDOWN: 'visa_management',
 	DATE: 'date',
 	PHONE: 'phone',
 };

@@ -4,7 +4,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { RegistrationFormBuilderService } from '../services/registration-form-builder.service';
+import { RegistrationFormBuilderService } from '../../services/registration-form-builder.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
@@ -19,8 +19,8 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	canCreate = true;
 	canEdit = true;
 	canDelete = true;
-	availableForms: any = [];
-	selectedForms: any = [];
+	availableForms: RegistrationForm[] = [];
+	selectedForms: RegistrationForm[] = [];
 	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
 
 	constructor(
@@ -45,18 +45,18 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	getRegistrationFormList(
 		$event: { query: string; filter: FilterStatusOptions } = { query: '', filter: this.filterStatus },
 	): void {
-		// TODO:: update the type
-		this.registrationFormBuilderService.getRegistrationFormsList($event).subscribe((registrationFormsList: any) => {
-			// TODO:: update the type
-			this.availableForms = registrationFormsList.filter((form: any) => {
-				return !form.selected;
-			});
+		this.registrationFormBuilderService
+			.getRegistrationFormsList($event)
+			.subscribe((registrationFormsList: RegistrationForm[]) => {
+				this.availableForms = registrationFormsList.filter((form: RegistrationForm) => {
+					return !form.selected;
+				});
 
-			this.selectedForms = registrationFormsList.filter((form: any) => {
-				return form.selected;
+				this.selectedForms = registrationFormsList.filter((form: RegistrationForm) => {
+					return form.selected;
+				});
+				console.log(registrationFormsList);
 			});
-			console.log(registrationFormsList);
-		});
 	}
 
 	// TODO:: enable user to reorder list
@@ -65,7 +65,6 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		this.registrationFormBuilderService.updateRegistrationFormSelectStatus(payload).subscribe(() => {});
 	}
 
-	// TODO :: update the type
 	deleteOrRestoreRegistrationForm(item: RegistrationForm): void {
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.body = this.translateService.instant(

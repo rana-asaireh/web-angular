@@ -56,7 +56,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			filter: this.filterStatus,
 		},
 	): void {
-		console.log($event);
 		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {
 			this.jobSeekerFieldsList = data;
 			this.setPagination(this.pagination.page, data.totalDocs, data.limit);
@@ -64,13 +63,11 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: string; filter: FilterStatusOptions }): void {
-		console.log($event);
 		this.filterStatus = $event.filter;
 		this.getJobSeekerFieldsList($event);
 	}
 
 	editFieldClicked(field: DynamicInput): void {
-		console.log(field);
 		// if composite
 		if (field.children?.length) {
 			this.router.navigate([`admin/form-builder/fields-builder/update/${field._id}`]);
@@ -79,13 +76,16 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		}
 	}
 
-	showInputConfigModal(field: DynamicInput): void {
+	showInputConfigModal(field: DynamicInput | null = null): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			size: 'lg',
 			centered: true,
 			backdrop: 'static',
 		});
-		inputConfigModalReference.componentInstance.inputData = field;
+		if (field) {
+			inputConfigModalReference.componentInstance.inputData = field;
+		}
+
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES).map(
 			(inputType: string) => {
@@ -94,15 +94,12 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		);
 		inputConfigModalReference.result.then(
 			(result: { value: FormGroup; action: string }) => {
-				console.log({ field, ...result.value });
-				console.log(result);
-				console.log(field);
 				switch (result.action) {
 					case 'create':
-						this.createCustomSingleField({ formGroup: result.value, field });
+						this.createCustomSingleField(result.value);
 						break;
 					case 'update':
-						this.updateSingleField({ formGroup: result.value, field });
+						this.updateSingleField({ formGroup: result.value, field: field as DynamicInput });
 						break;
 				}
 			},
@@ -117,7 +114,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	//     });
 	// }
 
-	createCustomSingleField($event: { formGroup: FormGroup; field: DynamicInput }): void {
+	createCustomSingleField($event: FormGroup): void {
 		console.log($event);
 		this.fieldsBuilderService.addCustomField($event).subscribe(() => {
 			this.getJobSeekerFieldsList();

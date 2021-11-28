@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { RegistrationFormStep } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-registration-form-steps-generator',
@@ -8,8 +9,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 export class RegistrationFormStepsGeneratorComponent implements OnInit {
 	@Input() isClickable = false;
 	@Input() canAdd = false;
-	// TODO :: add type
-	@Input() formSteps: any = [];
+	@Input() formSteps: RegistrationFormStep[] = [];
 	@Input() activeStepNumber = 1;
 	@Output() stepClicked = new EventEmitter<any>();
 	@Output() addStepClicked = new EventEmitter<any>();

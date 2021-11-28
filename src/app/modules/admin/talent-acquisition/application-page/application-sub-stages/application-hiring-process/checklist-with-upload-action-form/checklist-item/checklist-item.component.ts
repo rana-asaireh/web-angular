@@ -113,7 +113,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	prepareVisaConditions(): void {
-		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
 		if (!this.isVisaDropdown) {
 			this.checklistItemInputDefinition = this.item.input_definition;
 		}

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { RegistrationFormBuilderListComponent } from './registration-form-builder-list/registration-form-builder-list.component';
+import { RegistrationFormBuilderListComponent } from './registration-form-builder/registration-form-builder-list/registration-form-builder-list.component';
 import { RegistrationFormBuilderComponent } from './registration-form-builder/registration-form-builder.component';
 import { JobSeekerFieldsListComponent } from './fields-builder/job-seeker-fields-list/job-seeker-fields-list.component';
 import { CompositeFieldBuilderSubmitFormComponent } from './fields-builder/composite-field-builder-submit-form/composite-field-builder-submit-form.component';

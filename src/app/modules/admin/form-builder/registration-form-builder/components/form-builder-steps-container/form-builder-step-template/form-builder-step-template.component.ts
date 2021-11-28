@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormArray, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { RegistrationFormSection } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',
@@ -11,8 +11,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants';
 	styleUrls: ['./form-builder-step-template.component.scss'],
 })
 export class FormBuilderStepTemplateComponent implements OnInit {
-	// TODO:: give a type
-	@Input() formStepSections: any;
+	@Input() formStepSections!: RegistrationFormSection[];
 	@Input() mainRegistrationFormGroup: FormGroup = new FormGroup({});
 	@Input() formSectionArray!: FormArray;
 	@Input() activeStepNumber = 1;
@@ -40,15 +39,19 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 
 	constructor(public modalService: NgbModal) {}
 
+	sectionsArray(index: number): FormGroup {
+		return this.formSectionArray.controls[index] as FormGroup;
+	}
+
 	ngOnInit(): void {}
 
-	showInputConfigModal(): void {
-		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
-			size: 'lg',
-			centered: true,
-			backdrop: 'static',
-		});
-
-		inputConfigModalReference.componentInstance.showValidations = true;
-	}
+	// showInputConfigModal(): void {
+	// 	const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
+	// 		size: 'lg',
+	// 		centered: true,
+	// 		backdrop: 'static',
+	// 	});
+	//
+	// 	inputConfigModalReference.componentInstance.showValidations = true;
+	// }
 }

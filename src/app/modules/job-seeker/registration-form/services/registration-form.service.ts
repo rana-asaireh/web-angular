@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
+import { RegistrationForm } from '@shared/models/registration-form.model';
+import { map } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
@@ -9,8 +11,12 @@ import { HttpClient } from '@angular/common/http';
 export class RegistrationFormService {
 	constructor(private http: HttpClient) {}
 
-	getRegistrationFormList(): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.getRegistrationFormsList}`);
+	getRegistrationFormList(): Observable<RegistrationForm[]> {
+		return this.http.get(`${apiPaths.jobSeeker.getRegistrationFormsList}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	activateRegistrationForm(registrationFormId: string): Observable<any> {
