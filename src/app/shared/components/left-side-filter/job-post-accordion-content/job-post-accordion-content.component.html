@@ -8,7 +8,10 @@
 </div>
 <div *ngIf="section.type === 'custom'">
 	<div *ngFor="let child of section.children">
-		<div class="d-flex justify-content-between align-items-baseline w-100 mb-3">
+		<div
+			class="d-flex justify-content-between align-items-baseline w-100 mb-3"
+			*ngIf="!websiteSettingsService.isHiddenField(child.key) && !child?.skip"
+		>
 			<hyr-form-input
 				*ngIf="
 					isDatePicker(child) ||
@@ -31,7 +34,7 @@
 				(decrement)="filterChanged.emit()"
 				(datepickerUpdated)="filterChanged.emit()"
 			></hyr-form-input>
-			<div *ngIf="child.isRange" class="w-100">
+			<div *ngIf="child.isRange && !websiteSettingsService.isHiddenField(child.key)" class="w-100">
 				<label [attr.for]="child.key" *ngIf="child?.label" class="w-100"
 					>{{ child['label'] | translate }}
 				</label>

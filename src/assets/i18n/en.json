@@ -143,7 +143,12 @@
             "hour/s": "Hour/s",
             "day/s": "Day/s",
             "month/s": "Month/s",
-            "enabled": "Enabled"
+            "enabled": "Enabled",
+            "start_from_value": "Start From Value",
+            "will_start": "Will Start",
+            "will_repeat": "ًWill Repeat",
+            "every": "Every",
+            "will_run_only": "Will Run Only"
         },
         "questions_builder": {
             "questions_builder": "Questions Builder"
@@ -1781,6 +1786,8 @@
         "generate": "Generate",
         "generating": "Generating...",
         "preview": "Preview",
+        "replace_variables_preview": "Replace Variables and Preview",
+        "please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_mode": "Please fill the salary and click Replace Variables And Preview to enable edit offer mode",
         "submit_for_approvers": "Submit for Approvers",
         "generate_new_offer_letter": "Generate New Offer",
         "reason": "Reason",
@@ -1921,7 +1928,8 @@
         "active_complete": "Active - Complete",
         "active_incomplete": "Active - Incomplete",
         "internal_database": "Internal Database",
-        "view_internal_database_fields": "View Internal Database Fields"
+        "view_internal_database_fields": "View Internal Database Fields",
+        "edit_internal_database_fields": "Edit Internal Database Fields"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
@@ -2417,8 +2425,20 @@
         },
         "mls": {
             "home": "Home",
-            "join_our_team": "Join Our Team",
+            "about_us": "About Us",
+            "careers_at_mls": "Careers at MLS",
+            "why_mls": "why MLS?",
             "a_legacy_to_follow": "A Legacy To Follow",
+            "vision_and_objectives": "VISION AND OBJECTIVES",
+            "pricipal_blog": "PRINCIPAL’S BLOG",
+            "media": "MEDIA",
+            "photos": "PHOTOS",
+            "videos": "Videos",
+            "calendar": "CALENDAR",
+            "alumni": "ALUMNI",
+            "mls_board_of_directors": "MLS BOARD OF DIRECTORS",
+            "chairman_board_message": "CHAIRMAN OF THE BOARD MESSAGE",
+            "meet_board_directors": "MEET THE BOARD OF DIRECTORS",
             "mls_divisions": "MLS Divisions",
             "admission": "Admission",
             "contact_us": "Contact Us",
@@ -2459,6 +2479,9 @@
             "british_division": "British Division",
             "american_division": "American Division",
             "french_division": "French Division",
+            "online_application_form": "ONLINE APPLICATION FORM",
+            "admission_steps": "ADMISSION STEPS & CONDITIONS",
+            "fees_2021_2022": "FEES 2021-2022",
             "find_us": "Find Us",
             "copy_info": "Copyright All Right Reserved 2021."
         },
@@ -2507,13 +2530,28 @@
         "submitted_successfully": "Submitted successfully",
         "scripts": "Scripts",
         "landing_page_updated_successfully": "Landing page updated successfully",
-        "update_landing_page_theme": "Update Landing Page Theme"
+        "update_landing_page_theme": "Update Landing Page Theme",
+        "job_seeker_settings": "Job Seeker Settings",
+        "can_see_stages": "Can see stages",
+        "hidden_fields": "Hidden Fields",
+        "job_application": "Job Application",
+        "can_apply_candidate_to_job": "Can Apply Candidate To Job",
+        "nationalities": "nationalities",
+        "nationality": "nationality",
+        "age": "age",
+        "gender": "gender",
+        "maritalStatus": "maritalStatus",
+        "birthday": "birthday",
+        "dateOfBirth": "dateOfBirth",
+        "criteriaGender": "criteriaGender",
+        "criteriaApplicantNationality": "criteriaApplicantNationality",
+        "date_of_birth": "date_of_birth",
+        "marital_status": "marital_status"
     },
-    "data_translations": {},
-	"internal_database": {
-		"current_status": "Current Status",
-		"project": "Project",
-		"active": "Active",
+    "internal_database": {
+        "current_status": "Current Status",
+        "project": "Project",
+        "active": "Active",
         "edit_employee": "Edit Employee",
         "view_employee": "View Employee",
         "additional_information": "Additional Information",
@@ -2575,5 +2613,5 @@
         "no_key_talents_added": "No key talents added",
         "key_talents": "Key Talents",
         "employee_updated_successfully": "Employee updated successfully"
-	}
+    }
 }

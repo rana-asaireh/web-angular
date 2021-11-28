@@ -498,6 +498,16 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
 	CITIZEN: 'citizen',
 };
+export const HIDDEN_FIELDS = {
+	NATIONALITY: 'nationality',
+	NATIONALITIES: 'nationalities',
+	AGE: 'age',
+	GENDER: 'gender',
+	MARITAL_STATUS: 'maritalStatus',
+	BIRTHDAY: 'birthday',
+	DATE_OF_BIRTH: 'dateOfBirth',
+	CRITERIA_GENDER: 'criteriaGender',
+};
 
 export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS];
 export const EVALUATION_FORM_QUESTION_TYPES = {
@@ -516,3 +526,9 @@ export const LIMIT_10 = 10;
 export const LIMIT_1000 = 1000;
 
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
+export const PX_TO_CM = 0.026458;
+export const A4_SIZE = {
+	// in cm
+	WIDTH: 21,
+	HEIGHT: 29.7,
+};
