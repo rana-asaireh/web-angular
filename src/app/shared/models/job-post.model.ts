@@ -14,6 +14,7 @@ import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
+import { User } from './user.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 
