@@ -819,7 +819,6 @@
             "sms_templates": "SMS Templates",
             "sms_content": "SMS Content",
             "sms_enabled": "SMS Enabled",
-            "update": "Update",
             "sms_template_updated_successfully": "SMS Template updated successfully!"
         },
         "internal_benchmarking": {

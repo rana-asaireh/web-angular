@@ -18,7 +18,7 @@ import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { ServicesService } from '../services/services.service';
+import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -29,7 +29,7 @@ export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
 	smsFormGroup!: FormGroup;
 	websiteSettings: any = {};
-	servicesMap = {};
+	smsServiceProvidersMap = {};
 	smsInputs: InputBase[] = [];
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
@@ -145,7 +145,7 @@ export class SettingsFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private listService: ListService,
-		private servicesService: ServicesService,
+		private serviceProviderService: ServiceProviderService,
 		private ref: ChangeDetectorRef,
 	) {}
 
@@ -179,21 +179,23 @@ export class SettingsFormComponent implements OnInit {
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
-			this.servicesService.getSmsServices(),
-		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost, services]) => {
-			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
-			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
-			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
-			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
-			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
-			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
-			this.smsApiService.options = populateDropDownItems(services, 'name');
-			services.forEach((service: any) => {
-				this.servicesMap[service._id] = service;
-			});
-			this.setupSmsApiInformation(this.websiteSettings.sms_api_service);
-			this.onSmsEnabledChanged(this.websiteSettings.sms_enabled);
-		});
+			this.serviceProviderService.getSmsServiceProviders(),
+		]).subscribe(
+			([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost, smsServiceProviders]) => {
+				this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
+				this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
+				this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
+				this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
+				this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
+				this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
+				this.smsApiService.options = populateDropDownItems(smsServiceProviders, 'name');
+				smsServiceProviders.forEach((serviceProvider: any) => {
+					this.smsServiceProvidersMap[serviceProvider._id] = serviceProvider;
+				});
+				this.setupSmsApiInformation(this.websiteSettings.sms_api_service);
+				this.onSmsEnabledChanged(this.websiteSettings.sms_enabled);
+			},
+		);
 	}
 
 	getWebsiteSettings(): void {
@@ -230,8 +232,8 @@ export class SettingsFormComponent implements OnInit {
 		}
 
 		this.smsInputs = [];
-		if (value && this.servicesMap[value]) {
-			this.servicesMap[value].fields.map((field: any) => {
+		if (value && this.smsServiceProvidersMap[value]) {
+			this.smsServiceProvidersMap[value].fields.map((field: any) => {
 				const input = new TextBox({
 					key: `${field}`,
 					label: `technical_settings.sms_api_information.${field}`,

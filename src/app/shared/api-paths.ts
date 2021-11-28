@@ -280,7 +280,9 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/email-templates/`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
-			updateSms: `${environment.apiPath}/email-templates/{id}/sms`,
+		},
+		smsTemplates: {
+			update: `${environment.apiPath}/email-templates/{id}/sms`,
 		},
 		internalBenchmarking: {
 			getAll: `${environment.apiPath}/internal-benchmark`,
@@ -484,6 +486,6 @@ export const apiPaths = {
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
-		services: `${environment.apiPath}/services/{group}`,
+		service_providers: `${environment.apiPath}/service-providers/{group}`,
 	},
 };

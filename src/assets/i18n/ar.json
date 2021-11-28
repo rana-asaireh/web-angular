@@ -761,7 +761,6 @@
             "sms_templates": "قوالب رسائل الموبايل",
             "sms_content": "محتوى الرسالة",
             "sms_enabled": "تفعيل إشعار الهاتف",
-            "update": "تعديل",
             "sms_template_updated_successfully": "تم تحديث قالب الرسالة بنجاح!"
         },
 		"internal_benchmarking": {
@@ -2418,12 +2417,12 @@
 		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
 		"job_seeker_settings": "إعدادات الباحثين عن العمل",
         "can_see_stages": "يستطيع رؤية المراحل",
-		"sms_settings": "إعدادات SMS",
-        "sms_enabled": "تفعيل SMS",
-        "sms_api_service": "موزد خدمة الSMS",
+		"sms_settings": "إعدادات الرسائل",
+        "sms_enabled": "تفعيل الرسائل",
+        "sms_api_service": "موزد خدمة الرسائل",
 		"sms_api_information": {
             "api_sid": "رقم حساب المزود",
-            "api_username": "اسم مستخدم مزود الSMS"
+            "api_username": "اسم مستخدم مزود الرسائل"
         }
 	},
 	"data_translations": {
