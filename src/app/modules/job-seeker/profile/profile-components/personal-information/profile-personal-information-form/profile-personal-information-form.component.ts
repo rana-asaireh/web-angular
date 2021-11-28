@@ -6,15 +6,15 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { generateDateObject } from '@shared/utilities/dates';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Language, Profile } from '@shared/models/profile.model';
+import { DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS } from '@shared/constants';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { List } from '@shared/models/dropdown-values.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -28,6 +28,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 	languagesData: any;
 	websiteSettings!: WebsiteSettings;
 	nationalitiesList!: List;
+	hiddenFields = HIDDEN_FIELDS;
 	nationality: InputBase<string> = new Dropdown({
 		key: 'nationality',
 		value: '',
@@ -127,12 +128,32 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
 		private listService: ListService,
-		private websiteSettingsService: WebsiteSettingsService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.convertHiddenFieldsIntoOptional();
 		this.initializeForm();
 		this.getWebsiteSettings();
+	}
+
+	convertHiddenFieldsIntoOptional(): void {
+		this.nationality.validation = {
+			...this.nationality.validation,
+			required: !this.websiteSettingsService.isHiddenField('nationality'),
+		};
+		this.maritalStatus.validation = {
+			...this.maritalStatus.validation,
+			required: !this.websiteSettingsService.isHiddenField('maritalStatus'),
+		};
+		this.gender.validation = {
+			...this.gender.validation,
+			required: !this.websiteSettingsService.isHiddenField('gender'),
+		};
+		this.dateOfBirth.validation = {
+			...this.dateOfBirth.validation,
+			required: !this.websiteSettingsService.isHiddenField('dateOfBirth'),
+		};
 	}
 
 	initializeForm(): void {

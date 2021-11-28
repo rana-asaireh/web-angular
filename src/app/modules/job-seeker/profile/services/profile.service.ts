@@ -20,7 +20,10 @@ export class ProfileService {
 	}
 
 	// submit skills modal data
-	submitSkills(data: {}): Observable<any> {
+	submitSkills(data: any): Observable<any> {
+		data.skills.forEach((skill: any) => {
+			skill.skill = skill.skill?.label || skill.skill;
+		});
 		return this.http.put(apiPaths.jobSeeker.submitSkills, data);
 	}
 

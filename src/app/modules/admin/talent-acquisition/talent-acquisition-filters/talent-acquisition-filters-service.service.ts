@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS, NOTICE_PERIODS } from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -219,6 +219,7 @@ export class TalentAcquisitionFiltersServiceService {
 								title: this.translate.instant('talent_acquisition.nationality'),
 								children: this.getSectionChildren(countriesList),
 								showSearchBar: true,
+								skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.NATIONALITY),
 							},
 							{
 								type: 'subSection',
@@ -231,6 +232,7 @@ export class TalentAcquisitionFiltersServiceService {
 								key: 'gender',
 								title: this.translate.instant('talent_acquisition.gender'),
 								children: this.getSectionChildren(gendersList),
+								skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.GENDER),
 							},
 							{
 								isRange: true,
@@ -239,12 +241,14 @@ export class TalentAcquisitionFiltersServiceService {
 								max: 100,
 								key: 'ageRange',
 								label: 'talent_acquisition.age',
+								skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.AGE),
 							},
 							{
 								type: 'subSection',
 								key: 'maritalStatuses',
 								title: this.translate.instant('talent_acquisition.marital_status'),
 								children: this.getSectionChildren(maritalStatusList),
+								skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.MARITAL_STATUS),
 							},
 						],
 					},
@@ -509,6 +513,7 @@ export class TalentAcquisitionFiltersServiceService {
 						key: 'nationalities',
 						title: this.translate.instant('talent_acquisition.nationality'),
 						children: this.getSectionCheckboxesList(filters.nationalities, 'country'),
+						skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.NATIONALITY),
 					},
 					{
 						type: 'subSection',
@@ -521,6 +526,7 @@ export class TalentAcquisitionFiltersServiceService {
 						key: 'gender',
 						title: this.translate.instant('talent_acquisition.gender'),
 						children: this.getSectionCheckboxesList(filters.gender, 'gender'),
+						skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.GENDER),
 					},
 					{
 						isRange: true,
@@ -529,12 +535,14 @@ export class TalentAcquisitionFiltersServiceService {
 						max: 100,
 						key: 'ageRange',
 						label: 'talent_acquisition.age',
+						skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.AGE),
 					},
 					{
 						type: 'subSection',
 						key: 'maritalStatuses',
 						title: this.translate.instant('talent_acquisition.marital_status'),
 						children: this.getSectionCheckboxesList(filters.marital_statuses, 'marital_status'),
+						skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.MARITAL_STATUS),
 					},
 				],
 			},

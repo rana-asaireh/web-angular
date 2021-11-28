@@ -42,9 +42,9 @@ export class WorkExperienceComponent extends ProfileBaseComponent implements OnI
 		modalService: NgbModal,
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
-		private websiteSettingsService: WebsiteSettingsService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {
-		super(modalService, schemaGeneratorService, currentUserService);
+		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
 	}
 
 	ngOnInit(): void {

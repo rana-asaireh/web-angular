@@ -15,7 +15,7 @@ import { DatePipe } from '@angular/common';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object-id';
+import { isObjectId } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-my-job-interview-stage',

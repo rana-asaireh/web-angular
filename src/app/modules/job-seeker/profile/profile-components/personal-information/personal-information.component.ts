@@ -37,9 +37,9 @@ export class PersonalInformationComponent extends ProfileBaseComponent implement
 		modalService: NgbModal,
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
-		private websiteSettingsService: WebsiteSettingsService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {
-		super(modalService, schemaGeneratorService, currentUserService);
+		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
 	}
 
 	ngOnInit(): void {

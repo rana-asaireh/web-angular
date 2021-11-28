@@ -500,6 +500,16 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
 	CITIZEN: 'citizen',
 };
+export const HIDDEN_FIELDS = {
+	NATIONALITY: 'nationality',
+	NATIONALITIES: 'nationalities',
+	AGE: 'age',
+	GENDER: 'gender',
+	MARITAL_STATUS: 'maritalStatus',
+	BIRTHDAY: 'birthday',
+	DATE_OF_BIRTH: 'dateOfBirth',
+	CRITERIA_GENDER: 'criteriaGender',
+};
 
 export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS];
 export const EVALUATION_FORM_QUESTION_TYPES = {
