@@ -21,7 +21,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
-import { ExternalShare } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -261,9 +260,5 @@ export class PublishedPostItemComponent implements OnInit {
 			this.jobPost?.stages_clone?.find((stage: Stage) => stage.order === STAGE_ORDER.SUCCESSFUL)
 				?.applications_count || 0
 		);
-	}
-
-	get externalShares(): string {
-		return this.jobPost?.external_shares?.map((entity: ExternalShare) => entity.with)?.join(', ') || '';
 	}
 }
