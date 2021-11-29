@@ -29,15 +29,13 @@ export class RegistrationFormService {
 	 * get the selected registration form
 	 * @return Observable
 	 */
-	// getActiveRegistrationForm(order: number): Observable<any> {
-	//     return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/1`).pipe(
-	//         map((data: any) => {
-	//             data.sections.map((data: any) => {
-	//                 console.log(data);
-	//             });
-	//
-	//             // return { sectionSchema: data, stepSectionsValues: this.stepSectionsValues };
-	//         }),
-	//     );
-	// }
+	// TODO :: to enhance the name
+	getRegistrationFormStep(order: number): Observable<any> {
+		console.log(order);
+		return this.http.get(`${apiPaths.jobSeeker.registrationForm.getStepData}/0`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

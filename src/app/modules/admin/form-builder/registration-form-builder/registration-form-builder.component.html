@@ -25,9 +25,10 @@
 				</div>
 				<div class="m-3">
 					<hyr-registration-form-steps-generator
-						[formSteps]="formSteps"
+						[numberOfSteps]="formSteps.length"
 						[activeStepNumber]="activeStepNumber"
 						[isClickable]="true"
+						[canAdd]="true"
 						(addStepClicked)="addNewStep()"
 						(stepClicked)="stepClicked($event)"
 					>

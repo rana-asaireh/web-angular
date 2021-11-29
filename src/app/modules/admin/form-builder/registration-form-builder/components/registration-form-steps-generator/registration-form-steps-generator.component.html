@@ -2,7 +2,7 @@
 	<a
 		class="d-flex align-items-center justify-content-center mx-1 bg-light-blue rounded-circle font-weight-bold mb-1"
 		[ngClass]="{ 'cursor-pointer': isClickable, 'active-step': activeStepNumber === index }"
-		*ngFor="let step of formSteps; let index = index"
+		*ngFor="let step of stepsNumberArray; let index = index"
 		(click)="stepClicked.emit({ stepNumber: index })"
 	>
 		{{ index + 1 }}
@@ -10,6 +10,7 @@
 	<a
 		class="d-flex align-items-center justify-content-center cursor-pointer mx-1 bg-light-blue rounded-circle font-weight-bold mb-1"
 		(click)="addNewStep()"
+		*ngIf="canAdd"
 	>
 		<i class="material-icons fs-30">add</i>
 	</a>

@@ -101,7 +101,7 @@ export class RegistrationFormBuilderComponent implements OnInit {
 
 		// generate section form items based on how many in the step
 		const sectionsGroups: FormGroup[] = [];
-		step.sections.map((section: RegistrationFormSection) => {
+		step.sections.forEach((section: RegistrationFormSection) => {
 			sectionsGroups.push(new FormGroup({ sectionTitle: new FormControl(section.title) }));
 		});
 

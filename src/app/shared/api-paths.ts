@@ -444,6 +444,9 @@ export const apiPaths = {
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
 		suggestedJobs: `${environment.apiPath}/job-post/suggested`,
 		withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
+		registrationForm: {
+			getStepData: environment.apiPath + '/job-seeker/data',
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

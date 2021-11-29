@@ -1,4 +1,22 @@
 <!-- TODO:: link to open public jobs page-->
 <div class="d-flex flex-column">
-	<hyr-registration-form-steps-generator></hyr-registration-form-steps-generator>
+	<div class="d-flex justify-content-end">
+		<hyr-registration-form-steps-generator [numberOfSteps]="2"></hyr-registration-form-steps-generator>
+	</div>
+	<div *ngFor="let section of registrationFormStep?.sections; let index = index">
+		<div>
+			<h5>{{ section.title }}</h5>
+			<div *ngFor="let field of section.fields; let fieldIndex = index">
+				{{ fieldIndex }}
+				{{ field.key }}
+				<hyr-dynamic-input-painter
+					[formGroup]="fieldGroup(index, field.key)"
+					[inputData]="field"
+					class="col-md-6"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+	</div>
+
+	<hyr-button (clicked)="submit()" classes="btn-primary" type="button" label="submit"></hyr-button>
 </div>
