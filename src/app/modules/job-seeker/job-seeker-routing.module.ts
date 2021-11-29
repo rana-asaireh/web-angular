@@ -1,15 +1,15 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { CompleteRegistrationFormComponent } from './complete-registration-form/complete-registration-form.component';
 import { IsProfileCompletedGuard } from './guards/is-profile-completed.guard';
 import { IsRegistrationCompletedGuard } from './guards/is-registration-completed.guard';
 import { JobsComponent } from './jobs/jobs.component';
 import { ProfileComponent } from './profile/profile.component';
 import { SettingsComponent } from './settings/settings.component';
 import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
+import { RegistrationFormComponent } from './registration-form/registration-form.component';
 
 const routes: Routes = [
-	{ path: '', component: CompleteRegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
+	{ path: '', component: RegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
 	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
 	{
 		path: 'jobs',

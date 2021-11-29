@@ -36,5 +36,6 @@ import { JobSeekerFieldsListComponent } from './fields-builder/job-seeker-fields
 		NgbNavModule,
 		NgbTooltipModule,
 	],
+	exports: [RegistrationFormStepsGeneratorComponent],
 })
 export class FormBuilderModule {}

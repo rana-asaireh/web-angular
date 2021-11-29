@@ -24,4 +24,20 @@ export class RegistrationFormService {
 			registration_form: registrationFormId,
 		});
 	}
+
+	/**
+	 * get the selected registration form
+	 * @return Observable
+	 */
+	// getActiveRegistrationForm(order: number): Observable<any> {
+	//     return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/1`).pipe(
+	//         map((data: any) => {
+	//             data.sections.map((data: any) => {
+	//                 console.log(data);
+	//             });
+	//
+	//             // return { sectionSchema: data, stepSectionsValues: this.stepSectionsValues };
+	//         }),
+	//     );
+	// }
 }

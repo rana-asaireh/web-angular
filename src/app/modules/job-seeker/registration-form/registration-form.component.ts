@@ -8,5 +8,13 @@ import { Component, OnInit } from '@angular/core';
 export class RegistrationFormComponent implements OnInit {
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getActiveRegistrationForm();
+	}
+
+	getActiveRegistrationForm(): any {
+		// this.completeRegistrationFormService.getFormValues().subscribe(data => {
+		//
+		// });
+	}
 }

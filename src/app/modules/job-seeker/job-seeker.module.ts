@@ -63,6 +63,7 @@ import { EducationFormComponent } from './complete-registration-form/profile-for
 import { RegistrationFormsListComponent } from './registration-form/components/registration-forms-list/registration-forms-list.component';
 import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 import { RegistrationFormComponent } from './registration-form/registration-form.component';
+import { FormBuilderModule } from '../admin/form-builder/form-builder.module';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -124,7 +125,15 @@ const components = [
 ];
 @NgModule({
 	declarations: [components],
-	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
+	imports: [
+		CommonModule,
+		JobSeekerRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		NgbNavModule,
+		NgbModule,
+		FormBuilderModule,
+	],
 	providers: [AgePipe],
 	exports: [components],
 })
