@@ -268,7 +268,7 @@ export class AgencyService {
 				newRow[key] = newRow[key]?.split(',');
 			} else if (key === 'date_of_birth' || key === 'availability' || key === 'visa_expiry_date') {
 				const value = this.getCellValue(firstRow, row, key)?.value || undefined;
-				newRow[key] = yearMonthDay(generateDateObject(value));
+				newRow[key] = value ? yearMonthDay(generateDateObject(value)) : undefined;
 			}
 		});
 		return newRow;
