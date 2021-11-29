@@ -18,6 +18,7 @@ export class InternalDatabaseSectionComponent implements OnInit {
 	sector = '';
 	functionalArea = '';
 	status = '';
+	latestPosition = '';
 
 	constructor(private translateService: TranslateService) {}
 
@@ -81,5 +82,10 @@ export class InternalDatabaseSectionComponent implements OnInit {
 				functionalArea.translations[currentLang]?.job_seeker ||
 				functionalArea.translations[currentLang]?.job_post;
 		}
+
+		const workExperienceSorted = this.candidateData.work_experiences.sort(
+			(item1, item2) => new Date(item2.start_date).getTime() - new Date(item1.start_date).getTime(),
+		);
+		this.latestPosition = workExperienceSorted[0]?.job;
 	}
 }
