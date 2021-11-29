@@ -1927,7 +1927,10 @@
         "active_incomplete": "Active - Incomplete",
         "internal_database": "Internal Database",
         "view_internal_database_fields": "View Internal Database Fields",
-        "edit_internal_database_fields": "Edit Internal Database Fields"
+        "edit_internal_database_fields": "Edit Internal Database Fields",
+        "move_to_internal_database": "Move to internal database",
+        "confirm_move_to_internal_database": "Are you sure you want to move this candidate to the internal database?",
+        "moved_to_internal_database_successfully": "Moved to internal database successfully"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
@@ -2606,6 +2609,9 @@
         "no_items_added": "No items added",
         "no_key_talents_added": "No key talents added",
         "key_talents": "Key Talents",
-        "employee_updated_successfully": "Employee updated successfully"
-    }
+        "employee_updated_successfully": "Employee updated successfully",
+        "at_least_one_field_should_be_filled": "At least one field should be filled",
+        "start_date_should_be_less_than_end_date": "Start date should be less than end date",
+        "please_fill_both_dates": "Please fill in both dates"
+	}
 }

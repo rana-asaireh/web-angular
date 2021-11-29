@@ -1846,7 +1846,10 @@
 		"active_incomplete": "نشط - غير مكتمل",
 		"internal_database": "قاعدة البيانات الداخلية",
 		"view_internal_database_fields": "عرض حقول قاعدة البيانات الداخلية",
-		"edit_internal_database_fields": "تعديل حقول قاعدة البيانات الداخلية"
+		"edit_internal_database_fields": "تعديل حقول قاعدة البيانات الداخلية",
+		"move_to_internal_database": "نقل إلى قاعدة البيانات الداخلية",
+		"confirm_move_to_internal_database": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى قاعدة البيانات الداخلية؟",
+		"moved_to_internal_database_successfully": "تم النقل إلى قاعدة البيانات الداخلية بنجاح"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -2496,7 +2499,10 @@
 		"code": "الرمز",
 		"no_items_added": "لا توجد عناصر مضافة",
 		"no_key_talents_added": "لم يتم إضافة مواهب رئيسية",
-		"key_talents": "المواهب الرئيسية",
-		"employee_updated_successfully": "تم تحديث الموظف بنجاح"
+        "key_talents": "المواهب الرئيسية",
+		"employee_updated_successfully": "تم تحديث الموظف بنجاح",
+		"at_least_one_field_should_be_filled": "يجب ملء حقل واحد على الأقل",
+		"start_date_should_be_less_than_end_date": "يجب أن يكون تاريخ البدء أقل من تاريخ الانتهاء",
+		"please_fill_both_dates": "يرجى ملء كلا التاريخين"
 	}
 }
