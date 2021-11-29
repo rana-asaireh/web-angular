@@ -121,13 +121,11 @@ const components = [
 	EducationFormComponent,
 	RegistrationFormsListComponent,
 	RegistrationFormsListContainerComponent,
+	InternalDatabasePersonalInformationFormComponent,
+	InternalDatabaseWorkExperienceFormComponent,
 ];
 @NgModule({
-	declarations: [
-		components,
-		InternalDatabasePersonalInformationFormComponent,
-		InternalDatabaseWorkExperienceFormComponent,
-	],
+	declarations: [components],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
 	exports: [components],
