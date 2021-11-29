@@ -68,6 +68,8 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		// TODO:: remove selected items in update case from available inputs
 	}
 
+	// TODO :: Important make sure to trim titles
+
 	get formStepsArray(): FormArray {
 		return this.mainRegistrationFormGroup.get('formSteps') as FormArray;
 	}

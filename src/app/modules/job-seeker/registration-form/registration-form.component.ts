@@ -10,8 +10,10 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 })
 export class RegistrationFormComponent implements OnInit {
 	registrationFormStep: RegistrationFormStep | undefined;
-	registrationStepFormGroup = new FormArray([]);
-
+	registrationStepFormArray = new FormArray([]);
+	registrationStepFormGroup = new FormGroup({
+		registrationStepFormArray: new FormArray([]),
+	});
 	constructor(private registrationFormService: RegistrationFormService) {}
 
 	ngOnInit(): void {
@@ -26,12 +28,15 @@ export class RegistrationFormComponent implements OnInit {
 		});
 	}
 
+	get formGroup(): FormArray {
+		return this.registrationStepFormGroup.controls.registrationStepFormArray as FormArray;
+	}
+
 	stepSection(index: number): FormGroup {
-		return this.registrationStepFormGroup.controls[index] as FormGroup;
+		return this.formGroup.controls[index] as FormGroup;
 	}
 
 	sectionFields(sectionIndex: number): FormGroup {
-		// console.log(this.stepSection(sectionIndex).controls.section_fields);
 		return this.stepSection(sectionIndex).controls.section_fields as FormGroup;
 	}
 
@@ -46,18 +51,33 @@ export class RegistrationFormComponent implements OnInit {
 	renderForm(): void {}
 
 	initStepSectionsForm(stepSections: RegistrationFormSection[]): void {
-		// let sectionsGroups = new FormArray([]);
 		stepSections.forEach((section: RegistrationFormSection) => {
 			const group: any = {};
+			const composite: any = {};
 
+			console.log(section?.fields);
 			section?.fields?.forEach(field => {
 				// group[field.key as string]  =   new FormControl('');
-				group[field.key as string] = new FormArray([
-					new FormGroup({ [field.key as string]: new FormControl('') }),
-				]);
+				if (!field.children?.length) {
+					group[field.key?.trim() as string] = new FormArray([
+						new FormGroup({ [field.key as string]: new FormControl('') }),
+					]);
+				}
+				// composite case
+				else {
+					field?.children?.forEach(subGroupItem => {
+						composite[subGroupItem.key?.trim() as string] = new FormArray([
+							new FormGroup({ [subGroupItem.key as string]: new FormControl('') }),
+						]);
+					});
+
+					console.log(field.key);
+					group[field.key?.trim() as string] = new FormArray([new FormGroup(composite)]);
+				}
 			});
 
-			this.registrationStepFormGroup.controls.push(
+			console.log(group);
+			this.formGroup.push(
 				new FormGroup({
 					// this is section group
 

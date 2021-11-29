@@ -13,7 +13,16 @@
 					[formGroup]="fieldGroup(index, field.key)"
 					[inputData]="field"
 					class="col-md-6"
+					*ngIf="!field.children.length"
 				></hyr-dynamic-input-painter>
+				<div *ngIf="field.children.length">
+					<!--                    <hyr-dynamic-input-painter-->
+					<!--                        *ngFor="let subField of field.children"-->
+					<!--                        [formGroup]="fieldGroup(index, field.key)"-->
+					<!--                        [inputData]="subField"-->
+					<!--                        class="col-md-6"-->
+					<!--                    ></hyr-dynamic-input-painter>-->
+				</div>
 			</div>
 		</div>
 	</div>
