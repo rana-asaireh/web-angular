@@ -57,7 +57,7 @@ export class InternalDatabaseSectionComponent implements OnInit {
 					new Date(item2.time?.from as any).getTime() - new Date(item1.time?.from as any).getTime(),
 			);
 			const latestCompensationAndBenefit = compensationAndBenefits[0];
-			this.latestBaseSalary = latestCompensationAndBenefit.basic_salary;
+			this.latestBaseSalary = latestCompensationAndBenefit.base_pay;
 		}
 
 		const statusTranslations = this.candidateData.internal_database_fields?.additional_info.current_status

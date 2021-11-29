@@ -1,6 +1,7 @@
-<div *ngIf="!fGroupName">
+<div *ngIf="!fGroupName" class="textbox-wrapper">
 	<div class="input-group" [formGroup]="form">
 		<input
+			#textBox
 			class="form-control"
 			[readOnly]="input.config?.isReadOnly"
 			[name]="input.key"
@@ -13,9 +14,11 @@
 			(keyup)="keyup()"
 			(change)="onChange()"
 			(blur)="onBlur()"
+			(focus)="onFocus()"
 			[min]="input?.validation?.min"
 			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"
+			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
 			{{ input.config?.addonLabel }}

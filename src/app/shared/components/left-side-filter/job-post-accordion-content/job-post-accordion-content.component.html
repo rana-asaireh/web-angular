@@ -33,7 +33,6 @@
 				(increment)="filterChanged.emit()"
 				(decrement)="filterChanged.emit()"
 				(datepickerUpdated)="filterChanged.emit()"
-				(textBoxUpdated)="textBoxUpdated($event, child)"
 			></hyr-form-input>
 			<div *ngIf="child.isRange && !websiteSettingsService.isHiddenField(child.key)" class="w-100">
 				<label [attr.for]="child.key" *ngIf="child?.label" class="w-100"

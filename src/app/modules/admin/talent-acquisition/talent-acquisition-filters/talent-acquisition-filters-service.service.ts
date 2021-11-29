@@ -11,6 +11,7 @@ import {
 	INPUT_BUILDER_TYPES,
 	NOTICE_PERIODS,
 	HIDDEN_FIELDS,
+	DEBOUNCE_TIME,
 } from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
@@ -23,6 +24,8 @@ import { ListService } from '../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { UniversitiesList } from '@shared/models/universities.model';
 import { Router } from '@angular/router';
+import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs/operators';
+import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -38,6 +41,7 @@ export class TalentAcquisitionFiltersServiceService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 		private registrationFormService: RegistrationFormService,
+		private candidateSearchService: CandidateSearchService,
 	) {}
 
 	getDefaultFilters(): Observable<any> {
@@ -485,16 +489,16 @@ export class TalentAcquisitionFiltersServiceService {
 						children: this.getSectionCheckboxesList(filters.education, 'highest_education'),
 					},
 					/* new Dropdown({
-                    key: 'university',
-                    label: 'talent_acquisition.graduation_university',
-                    value: '',
-                    config: {
-                        isSearchable: true,
-                        classes: 'w-100',
-                    },
-                    placeholder: 'talent_acquisition.graduation_university',
-                    options: [],
-                }), */
+					key: 'university',
+					label: 'talent_acquisition.graduation_university',
+					value: '',
+					config: {
+						isSearchable: true,
+						classes: 'w-100',
+					},
+					placeholder: 'talent_acquisition.graduation_university',
+					options: [],
+				}), */
 					{
 						type: 'subSection',
 						key: 'studyMajorsList',
@@ -596,14 +600,14 @@ export class TalentAcquisitionFiltersServiceService {
 					}),
 					// TODO: should we should national_number
 					/* new TextBox({
-                    key: 'nationalNumber',
-                    label: 'talent_acquisition.national_number',
-                    value: '',
-                    config: {
-                        classes: 'w-100',
-                    },
-                    placeholder: 'talent_acquisition.enter_national_number',
-                }), */
+					key: 'nationalNumber',
+					label: 'talent_acquisition.national_number',
+					value: '',
+					config: {
+						classes: 'w-100',
+					},
+					placeholder: 'talent_acquisition.enter_national_number',
+				}), */
 				],
 			},
 			{
@@ -714,8 +718,18 @@ export class TalentAcquisitionFiltersServiceService {
 						label: 'candidate_search.current_project',
 						config: {
 							classes: 'w-100',
-							isAutocomplete: true,
-							autoCompleteOptions: [],
+							typeAheadOperatorFunction: (text$: Observable<string>) =>
+								text$.pipe(
+									debounceTime(DEBOUNCE_TIME),
+									distinctUntilChanged(),
+									switchMap(term => {
+										return this.candidateSearchService.getSuggestions(term, 'project_name').pipe(
+											map(data => {
+												return data.map(option => option.key);
+											}),
+										);
+									}),
+								),
 						},
 					}),
 					new TextBox({
@@ -723,8 +737,18 @@ export class TalentAcquisitionFiltersServiceService {
 						label: 'candidate_search.position',
 						config: {
 							classes: 'w-100',
-							isAutocomplete: true,
-							autoCompleteOptions: [],
+							typeAheadOperatorFunction: (text$: Observable<string>) =>
+								text$.pipe(
+									debounceTime(DEBOUNCE_TIME),
+									distinctUntilChanged(),
+									switchMap(term => {
+										return this.candidateSearchService.getSuggestions(term, 'position').pipe(
+											map(data => {
+												return data.map(option => option.key);
+											}),
+										);
+									}),
+								),
 						},
 					}),
 					new TextBox({
@@ -732,8 +756,18 @@ export class TalentAcquisitionFiltersServiceService {
 						label: 'candidate_search.grade',
 						config: {
 							classes: 'w-100',
-							isAutocomplete: true,
-							autoCompleteOptions: [],
+							typeAheadOperatorFunction: (text$: Observable<string>) =>
+								text$.pipe(
+									debounceTime(DEBOUNCE_TIME),
+									distinctUntilChanged(),
+									switchMap(term => {
+										return this.candidateSearchService.getSuggestions(term, 'last_grade').pipe(
+											map(data => {
+												return data.map(option => option.key);
+											}),
+										);
+									}),
+								),
 						},
 					}),
 					{
