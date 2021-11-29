@@ -40,8 +40,8 @@
 							{{ compensationAndBenefitItem.basic_salary | number: '1.2-2' }}
 							<span
 								*ngIf="
-									compensationAndBenefitItem.basic_salary === null ||
-									compensationAndBenefitItem.basic_salary === undefined
+									!compensationAndBenefitItem.basic_salary &&
+									compensationAndBenefitItem.basic_salary !== 0
 								"
 								>-</span
 							>
@@ -53,8 +53,7 @@
 							{{ compensationAndBenefitItem.fixed_ot | number: '1.2-2' }}
 							<span
 								*ngIf="
-									compensationAndBenefitItem.fixed_ot === null ||
-									compensationAndBenefitItem.fixed_ot === undefined
+									!compensationAndBenefitItem.fixed_ot && compensationAndBenefitItem.fixed_ot !== 0
 								"
 								>-</span
 							>
@@ -68,8 +67,8 @@
 							{{ compensationAndBenefitItem.monthly_fixed_allowance | number: '1.2-2' }}
 							<span
 								*ngIf="
-									compensationAndBenefitItem.monthly_fixed_allowance === null ||
-									compensationAndBenefitItem.monthly_fixed_allowance === undefined
+									!compensationAndBenefitItem.monthly_fixed_allowance &&
+									compensationAndBenefitItem.monthly_fixed_allowance !== 0
 								"
 								>-</span
 							>
@@ -80,11 +79,7 @@
 					<span class="col-md-8 font-weight-bold">{{ 'internal_database.base_pay' | translate }}</span>
 					<span class="col-md-4 font-weight-bold d-flex justify-content-end">
 						{{ compensationAndBenefitItem.base_pay | number: '1.2-2' }}
-						<span
-							*ngIf="
-								compensationAndBenefitItem.base_pay === null ||
-								compensationAndBenefitItem.base_pay === undefined
-							"
+						<span *ngIf="!compensationAndBenefitItem.base_pay && compensationAndBenefitItem.base_pay !== 0"
 							>-</span
 						>
 					</span>
@@ -98,8 +93,8 @@
 							{{ compensationAndBenefitItem.site_allowance | number: '1.2-2' }}
 							<span
 								*ngIf="
-									compensationAndBenefitItem.site_allowance === null ||
-									compensationAndBenefitItem.site_allowance === undefined
+									!compensationAndBenefitItem.site_allowance &&
+									compensationAndBenefitItem.site_allowance !== 0
 								"
 								>-</span
 							>
@@ -113,8 +108,8 @@
 							{{ compensationAndBenefitItem.position_allowance | number: '1.2-2' }}
 							<span
 								*ngIf="
-									compensationAndBenefitItem.position_allowance === null ||
-									compensationAndBenefitItem.position_allowance === undefined
+									!compensationAndBenefitItem.position_allowance &&
+									compensationAndBenefitItem.position_allowance !== 0
 								"
 								>-</span
 							>
@@ -128,8 +123,8 @@
 							{{ compensationAndBenefitItem.certification_allowance | number: '1.2-2' }}
 							<span
 								*ngIf="
-									compensationAndBenefitItem.certification_allowance === null ||
-									compensationAndBenefitItem.certification_allowance === undefined
+									!compensationAndBenefitItem.certification_allowance &&
+									compensationAndBenefitItem.certification_allowance !== 0
 								"
 								>-</span
 							>
@@ -144,8 +139,8 @@
 						{{ compensationAndBenefitItem.fixed_monthly_cash | number: '1.2-2' }}
 						<span
 							*ngIf="
-								compensationAndBenefitItem.fixed_monthly_cash === null ||
-								compensationAndBenefitItem.fixed_monthly_cash === undefined
+								!compensationAndBenefitItem.fixed_monthly_cash &&
+								compensationAndBenefitItem.fixed_monthly_cash !== 0
 							"
 							>-</span
 						>
@@ -158,10 +153,7 @@
 					<span class="col-md-4 d-flex justify-content-end">
 						{{ compensationAndBenefitItem.incentive | number: '1.2-2' }}
 						<span
-							*ngIf="
-								compensationAndBenefitItem.incentive === null ||
-								compensationAndBenefitItem.incentive === undefined
-							"
+							*ngIf="!compensationAndBenefitItem.incentive && compensationAndBenefitItem.incentive !== 0"
 							>-</span
 						>
 					</span>
@@ -172,8 +164,8 @@
 						{{ compensationAndBenefitItem.total_earnings | number: '1.2-2' }}
 						<span
 							*ngIf="
-								compensationAndBenefitItem.total_earnings === null ||
-								compensationAndBenefitItem.total_earnings === undefined
+								!compensationAndBenefitItem.total_earnings &&
+								compensationAndBenefitItem.total_earnings !== 0
 							"
 							>-</span
 						>
@@ -187,8 +179,8 @@
 						{{ compensationAndBenefitItem.hardship_allowance | number: '1.2-2' }}
 						<span
 							*ngIf="
-								compensationAndBenefitItem.hardship_allowance === null ||
-								compensationAndBenefitItem.hardship_allowance === undefined
+								!compensationAndBenefitItem.hardship_allowance &&
+								compensationAndBenefitItem.hardship_allowance !== 0
 							"
 							>-</span
 						>
@@ -202,8 +194,8 @@
 						{{ compensationAndBenefitItem.accommodation_live_out_allowance | number: '1.2-2' }}
 						<span
 							*ngIf="
-								compensationAndBenefitItem.accommodation_live_out_allowance === null ||
-								compensationAndBenefitItem.accommodation_live_out_allowance === undefined
+								!compensationAndBenefitItem.accommodation_live_out_allowance &&
+								compensationAndBenefitItem.accommodation_live_out_allowance !== 0
 							"
 							>-</span
 						>
@@ -215,8 +207,8 @@
 						{{ compensationAndBenefitItem.signing_bonus | number: '1.2-2' }}
 						<span
 							*ngIf="
-								compensationAndBenefitItem.signing_bonus === null ||
-								compensationAndBenefitItem.signing_bonus === undefined
+								!compensationAndBenefitItem.signing_bonus &&
+								compensationAndBenefitItem.signing_bonus !== 0
 							"
 							>-</span
 						>
@@ -226,11 +218,7 @@
 					<span class="col-md-8 text-headings">{{ 'internal_database.others' | translate }}</span>
 					<span class="col-md-4 d-flex justify-content-end">
 						{{ compensationAndBenefitItem.others | number: '1.2-2' }}
-						<span
-							*ngIf="
-								compensationAndBenefitItem.others === null ||
-								compensationAndBenefitItem.others === undefined
-							"
+						<span *ngIf="!compensationAndBenefitItem.others && compensationAndBenefitItem.others !== 0"
 							>-</span
 						>
 					</span>
@@ -243,8 +231,8 @@
 						{{ compensationAndBenefitItem.total_remuneration | number: '1.2-2' }}
 						<span
 							*ngIf="
-								compensationAndBenefitItem.total_remuneration === null ||
-								compensationAndBenefitItem.total_remuneration === undefined
+								!compensationAndBenefitItem.total_remuneration &&
+								compensationAndBenefitItem.total_remuneration !== 0
 							"
 							>-</span
 						>

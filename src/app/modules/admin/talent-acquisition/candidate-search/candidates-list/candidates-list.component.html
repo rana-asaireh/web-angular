@@ -42,6 +42,7 @@
 					[isCandidateSearch]="isCandidateSearch"
 					(tagsAdded)="addTags($event, candidate)"
 					(removedFromFolder)="removedFromFolder.emit()"
+					(movedToInternalDatabase)="searchSubmitted.emit()"
 				></hyr-candidate-card>
 				<hyr-pagination
 					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1"

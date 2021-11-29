@@ -17,6 +17,7 @@ import { AgencyService } from '../../../../../agency/services/agency.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InternalDatabaseService } from 'src/app/modules/admin/internal-database/service/internal-database.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
@@ -36,6 +37,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private candidateSearchService: CandidateSearchService,
 		private agencyService: AgencyService,
 		private router: Router,
+		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 	@Input() actions: any[] = [];
@@ -44,6 +46,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@Output() applicationRated = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() applicationRanked = new EventEmitter<any>();
+	@Output() movedToInternalDatabase = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -64,6 +67,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		shortlist: () => this.moveToShortList(),
 		shareToHiringManager: () => this.shareToHiringManager(),
 		removeFromFolder: () => this.removeFromFolder(),
+		moveToInternalDatabase: () => this.moveToInternalDatabase(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
@@ -120,7 +124,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'show_applicant_cv',
 				icon: 'attach_file',
-				title: `talent_acquisition.show_cv`,
+				title: 'talent_acquisition.show_cv',
 				actionName: 'showCV',
 				type: 'link',
 				isAllowed: this.permissionsService.isAllowedAction(),
@@ -128,7 +132,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'add_tag',
 				icon: 'local_offer',
-				title: `talent_acquisition.add_tags`,
+				title: 'talent_acquisition.add_tags',
 				modal: this.addTagModal,
 				actionName: 'addTag',
 				isAllowed: this.permissionsService.isAllowedAction(),
@@ -136,7 +140,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'rate_applicant',
 				icon: 'stars',
-				title: `talent_acquisition.rate_candidate`,
+				title: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
 				isAllowed: this.permissionsService.isAllowedAction(),
@@ -144,7 +148,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'show_applicant_history',
 				icon: 'format_align_justify',
-				title: `talent_acquisition.show_history`,
+				title: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				isAllowed: this.permissionsService.isAllowedAction(),
@@ -161,7 +165,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				key: 'remove_from_folder',
 				icon: 'unarchive',
 				type: 'confirmation',
-				title: `talent_acquisition.remove_from_folder`,
+				title: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
 				isAllowed: this.permissionsService.isAllowedAction('remove_from_folder'),
@@ -173,7 +177,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.shareToAgency();
 				},
-				title: `talent_acquisition.share_with_agency`,
+				title: 'talent_acquisition.share_with_agency',
 				message: 'share_with_agency',
 				type: 'custom',
 				isAllowed: this.permissionsService.isAllowedAction('share_to_agency', {
@@ -184,28 +188,46 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'view_internal_database_fields',
 				icon: 'visibility',
-				title: `talent_acquisition.view_internal_database_fields`,
+				title: 'talent_acquisition.view_internal_database_fields',
 				type: 'custom',
 				action: () => {
 					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed: this.permissionsService.isAllowedAction('view_internal_database_fields', {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed:
+					this.router.url.includes('candidate-search') &&
+					this.permissionsService.isAllowedAction('view_internal_database_fields', {
+						applicationData: this.applicantData,
+						websiteSettings: this.websiteSettings,
+					}),
 			},
 			{
 				key: 'edit_internal_database_fields',
 				icon: 'edit',
-				title: `talent_acquisition.edit_internal_database_fields`,
+				title: 'talent_acquisition.edit_internal_database_fields',
 				type: 'custom',
 				action: () => {
 					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed: this.permissionsService.isAllowedAction('edit_internal_database_fields', {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed:
+					this.router.url.includes('candidate-search') &&
+					this.permissionsService.isAllowedAction('edit_internal_database_fields', {
+						applicationData: this.applicantData,
+						websiteSettings: this.websiteSettings,
+					}),
+			},
+			{
+				key: 'move_to_internal_database',
+				icon: 'exit_to_app',
+				title: 'talent_acquisition.move_to_internal_database',
+				type: 'confirmation',
+				message: 'confirm_move_to_internal_database',
+				actionName: 'moveToInternalDatabase',
+				isAllowed:
+					this.router.url.includes('candidate-search') &&
+					this.permissionsService.isAllowedAction('move_to_internal_database', {
+						applicationData: this.applicantData,
+						websiteSettings: this.websiteSettings,
+					}),
 			},
 		];
 
@@ -534,6 +556,19 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			);
 			this.applicationRanked.emit();
 			this.closeModal();
+		});
+	}
+
+	moveToInternalDatabase(): void {
+		this.internalDatabaseService.moveToInternalDatabase(this.applicantData.jobseeker._id).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.moved_to_internal_database_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			this.movedToInternalDatabase.emit();
 		});
 	}
 }

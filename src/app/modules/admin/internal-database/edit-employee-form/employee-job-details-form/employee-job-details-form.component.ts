@@ -27,6 +27,9 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	lastSelectedSpecialtyName = '';
 	jobDetailsItemToEdit: any;
 	public tableCollapsed = false;
+	showFormEmptyMsg = false;
+	showStartDateShouldBeLessThanEndDateMsg = false;
+	showFillBothDatesMsg = false;
 
 	projectName = new TextBox({
 		key: 'project_name',
@@ -197,6 +200,10 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	}
 
 	addMore(): void {
+		this.showFormEmptyMsg = this.isFormEmpty();
+		if (this.showFormEmptyMsg || !this.jobDetailsForm.valid || !this.timeFrameDatesValid()) {
+			return;
+		}
 		const formValue = this.jobDetailsForm.value;
 		const timeFrameFrom = formValue.job_details_time_frame_from;
 		const timeFrameTo = formValue.job_details_time_frame_to;
@@ -216,6 +223,31 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 			vacation: formValue.vacation,
 		});
 		this.resetJobDetailsForm();
+	}
+
+	isFormEmpty(): boolean {
+		const formValue = this.jobDetailsForm.value;
+		return !!Object.values(formValue).reduce((total, value) => total && !value, true);
+	}
+
+	timeFrameDatesValid(): boolean {
+		const fromValue = this.jobDetailsForm.value.job_details_time_frame_from;
+		const toValue = this.jobDetailsForm.value.job_details_time_frame_to;
+		if (!fromValue && !toValue) {
+			this.showFillBothDatesMsg = false;
+			this.showStartDateShouldBeLessThanEndDateMsg = false;
+			return true;
+		}
+		if ((!fromValue && toValue) || (fromValue && !toValue)) {
+			this.showFillBothDatesMsg = true;
+			this.showStartDateShouldBeLessThanEndDateMsg = false;
+			return false;
+		}
+		this.showFillBothDatesMsg = false;
+		const timeFrameFrom = fromNgbDateToDate(fromValue);
+		const timeFrameTo = fromNgbDateToDate(toValue);
+		this.showStartDateShouldBeLessThanEndDateMsg = timeFrameFrom >= timeFrameTo;
+		return !this.showStartDateShouldBeLessThanEndDateMsg;
 	}
 
 	categoryChanged(event: { id: string; input: Dropdown }): void {
@@ -252,6 +284,9 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		this.lastSelectedCategoryName = this.jobDetailsItemToEdit.category.name;
 		this.lastSelectedProductName = this.jobDetailsItemToEdit.product.name;
 		this.lastSelectedSpecialtyName = this.jobDetailsItemToEdit.specialty.name;
+		this.showFormEmptyMsg = false;
+		this.showStartDateShouldBeLessThanEndDateMsg = false;
+		this.showFillBothDatesMsg = false;
 	}
 
 	onDelete(index: number): void {
@@ -269,6 +304,10 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	}
 
 	updateSelectedItem(): void {
+		this.showFormEmptyMsg = this.isFormEmpty();
+		if (this.showFormEmptyMsg || !this.jobDetailsForm.valid || !this.timeFrameDatesValid()) {
+			return;
+		}
 		if (this.jobDetailsItemToEdit) {
 			const formValue = this.jobDetailsForm.value;
 			const timeFrameFrom = formValue.job_details_time_frame_from;

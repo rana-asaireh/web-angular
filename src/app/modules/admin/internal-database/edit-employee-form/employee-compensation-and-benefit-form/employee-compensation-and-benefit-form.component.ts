@@ -20,6 +20,9 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	compensationAndBenefitForm: FormGroup = new FormGroup({});
 	compensationAndBenefitItemToEdit: any;
 	public cardsCollapsed = false;
+	showFormEmptyMsg = false;
+	showStartDateShouldBeLessThanEndDateMsg = false;
+	showFillBothDatesMsg = false;
 
 	benefitTimeFrameFrom = new Datepicker({
 		key: 'benefit_time_frame_from',
@@ -106,9 +109,16 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 
 	resetCompensationAndBenefitForm(): void {
 		this.compensationAndBenefitForm.reset();
+		this.showFormEmptyMsg = false;
+		this.showStartDateShouldBeLessThanEndDateMsg = false;
+		this.showFillBothDatesMsg = false;
 	}
 
 	addMore(): void {
+		this.showFormEmptyMsg = this.isFormEmpty();
+		if (this.showFormEmptyMsg || !this.compensationAndBenefitForm.valid || !this.timeFrameDatesValid()) {
+			return;
+		}
 		const timeFrameFrom = this.compensationAndBenefitForm.value.benefit_time_frame_from;
 		const timeFrameTo = this.compensationAndBenefitForm.value.benefit_time_frame_to;
 		this.compensationAndBenefitItems.push({
@@ -117,6 +127,31 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 			...(timeFrameTo && { benefit_time_frame_to: fromNgbDateToDate(timeFrameTo) }),
 		});
 		this.compensationAndBenefitForm.reset();
+	}
+
+	isFormEmpty(): boolean {
+		const formValue = this.compensationAndBenefitForm.value;
+		return !!Object.values(formValue).reduce((total, value) => total && !value, true);
+	}
+
+	timeFrameDatesValid(): boolean {
+		const fromValue = this.compensationAndBenefitForm.value.benefit_time_frame_from;
+		const toValue = this.compensationAndBenefitForm.value.benefit_time_frame_to;
+		if (!fromValue && !toValue) {
+			this.showFillBothDatesMsg = false;
+			this.showStartDateShouldBeLessThanEndDateMsg = false;
+			return true;
+		}
+		if ((!fromValue && toValue) || (fromValue && !toValue)) {
+			this.showFillBothDatesMsg = true;
+			this.showStartDateShouldBeLessThanEndDateMsg = false;
+			return false;
+		}
+		this.showFillBothDatesMsg = false;
+		const timeFrameFrom = fromNgbDateToDate(fromValue);
+		const timeFrameTo = fromNgbDateToDate(toValue);
+		this.showStartDateShouldBeLessThanEndDateMsg = timeFrameFrom >= timeFrameTo;
+		return !this.showStartDateShouldBeLessThanEndDateMsg;
 	}
 
 	onEdit(index: number): void {
@@ -128,6 +163,9 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 			...(timeFrameFrom && { benefit_time_frame_from: generateDateObject(timeFrameFrom, true) }),
 			...(timeFrameTo && { benefit_time_frame_to: generateDateObject(timeFrameTo, true) }),
 		});
+		this.showFormEmptyMsg = false;
+		this.showStartDateShouldBeLessThanEndDateMsg = false;
+		this.showFillBothDatesMsg = false;
 	}
 
 	onDelete(index: number): void {
@@ -146,6 +184,10 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	}
 
 	updateItem(): void {
+		this.showFormEmptyMsg = this.isFormEmpty();
+		if (this.showFormEmptyMsg || !this.compensationAndBenefitForm.valid || !this.timeFrameDatesValid()) {
+			return;
+		}
 		if (this.compensationAndBenefitItemToEdit) {
 			const formValue = this.compensationAndBenefitForm.value;
 			const timeFrameFrom = formValue.benefit_time_frame_from;

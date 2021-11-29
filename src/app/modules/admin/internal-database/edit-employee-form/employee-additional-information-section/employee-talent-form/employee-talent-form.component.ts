@@ -24,6 +24,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 	lastSelectedPerformanceResultName = '';
 	selectedTalentForEdit: SelectedTalent | undefined;
 	public tableCollapsed = false;
+	formEmpty = false;
 
 	keyTalent: DynamicInput = {
 		key: 'key_talent',
@@ -72,8 +73,8 @@ export class EmployeeTalentFormComponent implements OnInit {
 		label: 'internal_database.year',
 		type: 'number',
 		validation: {
-			min: 1940,
-			max: 2040,
+			min: 1970,
+			max: new Date().getFullYear(),
 		},
 	});
 
@@ -95,6 +96,10 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}
 
 	addMore(): void {
+		this.formEmpty = this.isFormEmpty();
+		if (this.formEmpty || !this.talentFormGroup.valid) {
+			return;
+		}
 		this.selectedTalents.push({
 			keyTalent: { _id: this.talentFormGroup.value.key_talent, name: this.lastSelectedKeyTalentName },
 			keyTalentRemark: this.talentFormGroup.value.key_talent_remark,
@@ -106,6 +111,11 @@ export class EmployeeTalentFormComponent implements OnInit {
 			year: this.talentFormGroup.value.year,
 		});
 		this.resetTalentForm();
+	}
+
+	isFormEmpty(): boolean {
+		const formValue = this.talentFormGroup.value;
+		return !!Object.values(formValue).reduce((total, value) => total && !value, true);
 	}
 
 	removeTalent(index: number): void {
@@ -145,6 +155,10 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}
 
 	updateSelectedTalent(): void {
+		this.formEmpty = this.isFormEmpty();
+		if (this.formEmpty || !this.talentFormGroup.valid) {
+			return;
+		}
 		if (this.selectedTalentForEdit) {
 			this.selectedTalentForEdit.keyTalent._id = this.talentFormGroup.value.key_talent;
 			this.selectedTalentForEdit.keyTalent.name = this.lastSelectedKeyTalentName;
