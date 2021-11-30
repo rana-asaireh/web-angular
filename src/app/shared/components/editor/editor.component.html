@@ -2,6 +2,7 @@
 	[config]="editorConfig"
 	[editor]="Editor"
 	[(ngModel)]="editorData"
+	[data]="editorData"
 	(change)="inputChanged($event)"
 	(ready)="onReady($event)"
 	(click)="editorService.formatBulletDirection()"

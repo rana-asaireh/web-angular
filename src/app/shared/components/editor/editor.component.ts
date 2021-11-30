@@ -134,13 +134,15 @@ export class EditorComponent implements OnInit, OnChanges {
 	// emit change input event with the new content
 	inputChanged({ editor }: ChangeEvent): void {
 		if (editor?.getData()) {
-			this.changed.emit(editor?.getData());
-
 			setTimeout(() => {
-				this.editorService.formatBulletDirection();
-			});
+				this.changed.emit(editor?.getData());
 
-			this.generatePageBreaks();
+				setTimeout(() => {
+					this.editorService.formatBulletDirection();
+				});
+
+				this.generatePageBreaks();
+			});
 		}
 	}
 
