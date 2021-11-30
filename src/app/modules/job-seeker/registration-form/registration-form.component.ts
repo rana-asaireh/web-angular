@@ -25,6 +25,7 @@ export class RegistrationFormComponent implements OnInit {
 	getRegistrationFormStep(): any {
 		this.registrationFormService.getRegistrationFormStep(1).subscribe((stepData: RegistrationFormStep) => {
 			this.registrationFormStep = stepData;
+			this.registrationStepFormGroup.patchValue({ id: stepData._id });
 			this.initStepSectionsForm(stepData.sections);
 			console.log(stepData);
 		});
@@ -39,8 +40,9 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	sectionFields(sectionIndex: number): FormGroup {
-		// console.log(this.stepSection(sectionIndex).controls.fields)
-		return this.stepSection(sectionIndex).controls.fields as FormGroup;
+		const fieldControl: FormArray = this.stepSection(sectionIndex).controls.fields as FormArray;
+		// console.log(fieldControl.controls[0])
+		return fieldControl.controls[0] as FormGroup;
 	}
 
 	sectionField(sectionIndex: number, fieldKey: string): FormGroup {
@@ -57,11 +59,6 @@ export class RegistrationFormComponent implements OnInit {
 
 	subFieldGroup(sectionIndex: number, fieldKey: string, subFieldKey: string): FormGroup {
 		const subFieldGroup: FormArray = this.fieldGroup(sectionIndex, fieldKey).controls[subFieldKey] as FormArray;
-
-		// console.log(subFieldKey)
-		// console.log(this.fieldGroup(sectionIndex, fieldKey).controls)
-		// console.log(test)
-		// console.log(test.controls[0])
 		return subFieldGroup.controls[0] as FormGroup;
 	}
 
@@ -77,14 +74,20 @@ export class RegistrationFormComponent implements OnInit {
 				// group[field.key as string]  =   new FormControl('');
 				if (!field.children?.length) {
 					group[field.key?.trim() as string] = new FormArray([
-						new FormGroup({ [field.key as string]: new FormControl('') }),
+						new FormGroup(
+							{ id: new FormControl(field._id) },
+							{ [field.key as string]: new FormControl('') },
+						),
 					]);
 				}
 				// composite case
 				else {
 					field?.children?.forEach(subGroupItem => {
 						composite[subGroupItem.key?.trim() as string] = new FormArray([
-							new FormGroup({ [subGroupItem.key as string]: new FormControl('') }),
+							new FormGroup(
+								{ id: new FormControl(subGroupItem._id) },
+								{ [subGroupItem.key as string]: new FormControl('') },
+							),
 						]);
 					});
 
@@ -99,8 +102,8 @@ export class RegistrationFormComponent implements OnInit {
 					// this is section group
 
 					id: new FormControl(section._id),
-					section_title: new FormControl(''),
-					fields: new FormGroup(group),
+					title: new FormControl(section.title),
+					fields: new FormArray([new FormGroup(group)]),
 				}),
 			);
 		});

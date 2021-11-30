@@ -9,18 +9,18 @@
 			<div *ngFor="let field of section.fields; let fieldIndex = index" class="p-3 bg-white primary-border">
 				<!--				{{ fieldIndex }}-->
 				<!--				{{ field.key }}-->
-				<!--				<hyr-dynamic-input-painter-->
-				<!--					[formGroup]="fieldGroup(index, field.key ? field.key : '')"-->
-				<!--					[inputData]="field"-->
-				<!--					*ngIf="!field.children?.length"-->
-				<!--				></hyr-dynamic-input-painter>-->
-				<!--				<div *ngIf="field.children?.length" class="bg-body p-3 mt-3 primary-border">-->
-				<!--                        <hyr-dynamic-input-painter-->
-				<!--                            *ngFor="let subField of field.children; let subIndex = index;"-->
-				<!--                            [formGroup]="subFieldGroup(index, field.key ? field.key : '', subField.key ? subField.key : '')"-->
-				<!--                            [inputData]="subField"-->
-				<!--                        ></hyr-dynamic-input-painter>-->
-				<!--				</div>-->
+				<hyr-dynamic-input-painter
+					[formGroup]="fieldGroup(index, field.key ? field.key : '')"
+					[inputData]="field"
+					*ngIf="!field.children?.length"
+				></hyr-dynamic-input-painter>
+				<div *ngIf="field.children?.length" class="bg-body p-3 mt-3 primary-border">
+					<hyr-dynamic-input-painter
+						*ngFor="let subField of field.children; let subIndex = index"
+						[formGroup]="subFieldGroup(index, field.key ? field.key : '', subField.key ? subField.key : '')"
+						[inputData]="subField"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 	</div>
