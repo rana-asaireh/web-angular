@@ -18,6 +18,8 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 })
 export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	// TODO :: check if should remove
+	// TODO :: prevent add city without country
+	// TODO trim fields
 	// fieldsType = {
 	// 	single: 'SINGLE',
 	// 	composite: 'COMPOSITE',

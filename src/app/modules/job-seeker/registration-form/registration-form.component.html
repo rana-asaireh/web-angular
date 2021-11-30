@@ -3,26 +3,24 @@
 	<div class="d-flex justify-content-end">
 		<hyr-registration-form-steps-generator [numberOfSteps]="2"></hyr-registration-form-steps-generator>
 	</div>
-	<div *ngFor="let section of registrationFormStep?.sections; let index = index">
+	<div *ngFor="let section of registrationFormStep?.sections; let index = index" class="mb-3">
 		<div>
 			<h5>{{ section.title }}</h5>
-			<div *ngFor="let field of section.fields; let fieldIndex = index">
-				{{ fieldIndex }}
-				{{ field.key }}
-				<hyr-dynamic-input-painter
-					[formGroup]="fieldGroup(index, field.key)"
-					[inputData]="field"
-					class="col-md-6"
-					*ngIf="!field.children.length"
-				></hyr-dynamic-input-painter>
-				<div *ngIf="field.children.length">
-					<!--                    <hyr-dynamic-input-painter-->
-					<!--                        *ngFor="let subField of field.children"-->
-					<!--                        [formGroup]="fieldGroup(index, field.key)"-->
-					<!--                        [inputData]="subField"-->
-					<!--                        class="col-md-6"-->
-					<!--                    ></hyr-dynamic-input-painter>-->
-				</div>
+			<div *ngFor="let field of section.fields; let fieldIndex = index" class="p-3 bg-white primary-border">
+				<!--				{{ fieldIndex }}-->
+				<!--				{{ field.key }}-->
+				<!--				<hyr-dynamic-input-painter-->
+				<!--					[formGroup]="fieldGroup(index, field.key ? field.key : '')"-->
+				<!--					[inputData]="field"-->
+				<!--					*ngIf="!field.children?.length"-->
+				<!--				></hyr-dynamic-input-painter>-->
+				<!--				<div *ngIf="field.children?.length" class="bg-body p-3 mt-3 primary-border">-->
+				<!--                        <hyr-dynamic-input-painter-->
+				<!--                            *ngFor="let subField of field.children; let subIndex = index;"-->
+				<!--                            [formGroup]="subFieldGroup(index, field.key ? field.key : '', subField.key ? subField.key : '')"-->
+				<!--                            [inputData]="subField"-->
+				<!--                        ></hyr-dynamic-input-painter>-->
+				<!--				</div>-->
 			</div>
 		</div>
 	</div>

@@ -70,6 +70,8 @@ export class RegistrationFormBuilderComponent implements OnInit {
 
 	// TODO :: Important make sure to trim titles
 
+	// TODO:: Check updated composite if reflected  after already added into reg form
+
 	get formStepsArray(): FormArray {
 		return this.mainRegistrationFormGroup.get('formSteps') as FormArray;
 	}
