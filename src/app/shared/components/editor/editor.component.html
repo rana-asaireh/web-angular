@@ -1,8 +1,8 @@
 <ckeditor
 	[config]="editorConfig"
 	[editor]="Editor"
+	[(ngModel)]="editorData"
 	(change)="inputChanged($event)"
-	[data]="editorData"
 	(ready)="onReady($event)"
 	(click)="editorService.formatBulletDirection()"
 	(keyup.enter)="editorService.formatBulletDirection()"
