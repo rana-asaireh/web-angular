@@ -18,7 +18,7 @@ export class ProcessFiltersService {
 			if (value && item.isDate) {
 				queryParams[item.name] = yearMonthDay(value);
 			} else if (value && item.name === 'recommended') {
-				queryParams[item.name] = value === 'yes' ? true : false;
+				queryParams[item.name] = value === 'yes';
 			} else if (value) {
 				queryParams[item.name] = value;
 			}
