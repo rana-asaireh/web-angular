@@ -1554,7 +1554,10 @@
         "response": "Response",
         "error": "Error",
         "field": "Field",
-        "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date"
+        "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date",
+        "send_regret_email_to_candidates": "Send regret email to candidates",
+        "close_job_post_hint": "All candidates will be moved to the unsuccessful stage.",
+        "note": "Note"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
@@ -2619,7 +2622,6 @@
         "employee_updated_successfully": "Employee updated successfully",
         "at_least_one_field_should_be_filled": "At least one field should be filled",
         "start_date_should_be_less_than_end_date": "Start date should be less than end date",
-        "please_fill_both_dates": "Please fill in both dates",
-        "employee_updated_successfully": "Employee updated successfully"
+        "please_fill_both_dates": "Please fill in both dates"
     }
 }

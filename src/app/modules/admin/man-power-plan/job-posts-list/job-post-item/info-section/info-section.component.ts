@@ -19,6 +19,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
+import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -102,14 +103,14 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, data?: string): void {
+	actOnJob(action: string, data?: string, sendEmail?: boolean): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			body = { reason: data };
 		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			body = { expiry_date: data };
 		}
-		this.jobPostListService.performAction(this.jobPost._id, action, body).subscribe(res => {
+		this.jobPostListService.performAction(this.jobPost._id, action, body, sendEmail).subscribe(res => {
 			this.jobPost = res;
 			if (
 				action === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
@@ -150,6 +151,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.jobPostListService.copyJobPostAction(this.jobPost._id);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER) {
 			this.shareWithJobProvider();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
+			this.openCloseJobPostModal();
 		} else {
 			this.openConfirmation(action);
 		}
@@ -177,6 +180,17 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		modalReference.result.then(
 			responses => {
 				this.openShareWithJobProviderResponseModal(responses);
+			},
+			() => {},
+		);
+	}
+
+	openCloseJobPostModal(): void {
+		const modalReference = this.modalService.open(CloseJobPostModalComponent);
+		modalReference.result.then(
+			sendEmail => {
+				// perform action on job
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, sendEmail);
 			},
 			() => {},
 		);

@@ -174,18 +174,20 @@ export class JobPostListService {
 		);
 	}
 
-	performAction(id: string, action: string, bodyInfo?: any): Observable<any> {
+	performAction(id: string, action: string, bodyInfo?: any, sendEmail?: boolean): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
 			body = bodyInfo;
 		}
-		return this.http
-			.put(`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`, body)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+		let path = `${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`;
+		if (action === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
+			path += `?send_email=${sendEmail || false}`;
+		}
+		return this.http.put(path, body).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	getAdminById(id: string): Observable<any> {
