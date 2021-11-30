@@ -446,6 +446,8 @@
             "jobBenefits_create": "Job Benefits/Deductions - Create",
             "jobBenefits_list": "Job Benefits/Deductions - List",
             "jobPost_delete": "Job Post - Delete",
+            "jobPost_requestLimit_update": "Job Post Request Limitation - Update",
+            "job_request_limitation_title": "Job Post Request is limited within timeframe",
             "jobApplication_stages_control": "Job Application - Stage Control",
             "jobOffer_update": "Job Offer - Update",
             "jobOffer_list": "Job Offer - List",
@@ -1540,6 +1542,8 @@
         "applicants_names": "Applicants names",
         "copy_job_success": "job post copied and requested successfully",
         "is_visible_on_job_seeker_side": "Is visible on job seeker side",
+        "is_job_request_limited": "Is job request limited within a date range",
+        "job_request_limitation_title": "Job Request Limitations",
         "application_stages": "Application Stages",
         "select_the_stages_you_want_to_use": "Select the stages you want to use:",
         "share_with_job_posting_services": "Share With Job Posting Services",
@@ -1549,7 +1553,8 @@
         "service_name": "Service Name",
         "response": "Response",
         "error": "Error",
-        "field": "Field"
+        "field": "Field",
+        "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
@@ -2614,6 +2619,7 @@
         "employee_updated_successfully": "Employee updated successfully",
         "at_least_one_field_should_be_filled": "At least one field should be filled",
         "start_date_should_be_less_than_end_date": "Start date should be less than end date",
-        "please_fill_both_dates": "Please fill in both dates"
-	}
+        "please_fill_both_dates": "Please fill in both dates",
+        "employee_updated_successfully": "Employee updated successfully"
+    }
 }
