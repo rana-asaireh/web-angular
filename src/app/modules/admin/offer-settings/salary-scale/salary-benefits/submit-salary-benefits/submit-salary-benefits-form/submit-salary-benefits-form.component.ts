@@ -58,7 +58,6 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		type: 'number',
 		validation: {
 			required: true,
-			min: 0,
 		},
 	});
 
@@ -148,7 +147,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 				return {
 					name: benefit.name,
 					percentage: benefit.details.percentage,
-					amount: benefit.details.amount,
+					amount: +benefit.details.amount,
 					subBenefits: benefit?.sub_benefits?.map((subBenefit: any) => {
 						return {
 							name: subBenefit.name,
