@@ -19,7 +19,10 @@ export interface UnitApprover {
 	unit_id: string;
 	admins: string[];
 }
-
+export interface JobRequestLimited {
+	from: string;
+	to: string;
+}
 export interface BasicDetails {
 	title: string;
 	org_structure: string;
@@ -29,6 +32,7 @@ export interface BasicDetails {
 	hiring_managers?: string[];
 	budgeted: boolean;
 	number_of_vacancies: number;
+	job_request_limited: JobRequestLimited;
 }
 
 export interface ExtraDetails {
@@ -195,6 +199,7 @@ export interface BasicDetailsPopulated {
 	org_structure: OrgStructure;
 	budgeted: boolean;
 	number_of_vacancies: number;
+	job_request_limited: JobRequestLimited;
 }
 
 export interface ExtraDetailsPopulated {

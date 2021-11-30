@@ -175,5 +175,15 @@
 		>
 			{{ 'validation.phone_should_be_valid_syntax' | translate }}
 		</div>
+		<div
+			*ngIf="field?.touched && form.controls[controlName ? controlName : input.key]?.errors?.custom"
+			class="my-1"
+		>
+			<ng-container
+				*ngFor="let item of form.controls[controlName ? controlName : input.key]?.errors?.custom | keyvalue"
+			>
+				{{ $any(item.value) | translate }}
+			</ng-container>
+		</div>
 	</div>
 </div>

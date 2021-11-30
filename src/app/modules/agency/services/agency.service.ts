@@ -30,6 +30,31 @@ export class AgencyService {
 		private currentUserService: CurrentUserService,
 	) {}
 
+	fieldsMap: any = {
+		first_name: 'First Name',
+		last_name: 'Last Name',
+		email: 'Email',
+		mobile_number: 'Mobile Number',
+		job_title: 'Job Title',
+		sector_experience: 'Sector Experience',
+		current_country_of_residence: 'Country of Residence',
+		current_city_of_residence: 'City of Residence',
+		gender: 'Gender',
+		profile_picture: 'Profile Picture / Optional',
+		cvs: 'Cvs (comma separated)',
+		date_of_birth: 'Date of Birth',
+		nationality: 'Nationality',
+		highest_education: 'Highest Education',
+		certificates: 'Certificates (comma separated) / Optional',
+		years_of_experience: 'Years of Experience',
+		last_month_salary: 'Last Month Salary',
+		expected_monthly_salary: 'Expected Monthly Salary',
+		availability: 'Availability',
+		visa_status: 'Visa Status',
+		visa_expiry_date: 'Visa Expiry Date / Optional',
+		job_post: 'Job Post',
+	};
+
 	getAgenciesList(params: { [key: string]: any }): Observable<any> {
 		params = {
 			...params,
@@ -203,9 +228,10 @@ export class AgencyService {
 				const rows: BulkCVObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(1);
+					const firstRow = sheet.getRow(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
-							rows.push(this.parseRow(row, jobPostId));
+							rows.push(this.parseRow(firstRow, row, jobPostId));
 						}
 					});
 					if (rows.length) {
@@ -231,33 +257,37 @@ export class AgencyService {
 		return subject.asObservable();
 	}
 
-	parseRow(row: Excel.Row, jobPostId: string): any {
-		return {
-			first_name: row.getCell(1).text || undefined,
-			last_name: row.getCell(2).text || undefined,
-			email: row.getCell(3).text || undefined,
-			mobile_number: row.getCell(4).text || undefined,
-			job_title: row.getCell(5).text || undefined,
-			sector_experience: row.getCell(6).text || undefined,
-			current_country_of_residence: row.getCell(7).text || undefined,
-			current_city_of_residence: row.getCell(8).text || undefined,
-			gender: row.getCell(9).text || undefined,
-			profile_picture: row.getCell(10).text || undefined,
-			cvs: (row.getCell(11).text ? row.getCell(11).text.split(',') : undefined) || undefined,
-			date_of_birth: yearMonthDay(generateDateObject(row.getCell(12).value)) || undefined,
-			nationality: row.getCell(13).text || undefined,
-			highest_education: row.getCell(14).text || undefined,
-			certificates: (row.getCell(15).text ? row.getCell(15).text.split(',') : undefined) || undefined,
-			years_of_experience: row.getCell(16).text || undefined,
-			last_month_salary: row.getCell(17).text || undefined,
-			expected_monthly_salary: row.getCell(18).text || undefined,
-			availability: row.getCell(19).value ? yearMonthDay(generateDateObject(row.getCell(19).value)) : undefined,
-			visa_status: row.getCell(20).text || undefined,
-			visa_expiry_date: row.getCell(21).value
-				? yearMonthDay(generateDateObject(row.getCell(21).value))
-				: undefined,
-			job_post: jobPostId,
-		};
+	parseRow(firstRow: Excel.Row, row: Excel.Row, jobPostId: string): any {
+		const newRow = {};
+		Object.keys(this.fieldsMap).map(key => {
+			const text = this.getCellValue(firstRow, row, key)?.text || undefined;
+			newRow[key] = text;
+			if (key === 'job_post') {
+				newRow[key] = jobPostId;
+			} else if (key === 'cvs' || key === 'certificates') {
+				newRow[key] = newRow[key]?.split(',');
+			} else if (key === 'date_of_birth' || key === 'availability' || key === 'visa_expiry_date') {
+				const value = this.getCellValue(firstRow, row, key)?.value || undefined;
+				newRow[key] = value ? yearMonthDay(generateDateObject(value)) : undefined;
+			}
+		});
+		return newRow;
+	}
+
+	getCellValue(firstRow: Excel.Row, row: Excel.Row, field: string): any {
+		return this.getColumnIndex(field, firstRow) > -1
+			? row.getCell(this.getColumnIndex(field, firstRow))
+			: undefined;
+	}
+
+	getColumnIndex(key: string, firstRow: Excel.Row): number {
+		let columnIndex = -1;
+		firstRow.eachCell((cell, columnNumber) => {
+			if (cell.value === this.fieldsMap[key]) {
+				columnIndex = columnNumber;
+			}
+		});
+		return columnIndex;
 	}
 
 	showErrorsListPopup(errorResponse: ErrorResponse): void {
