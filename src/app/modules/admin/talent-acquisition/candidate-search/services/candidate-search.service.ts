@@ -6,6 +6,7 @@ import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants';
 import { SuggestionItem } from '@shared/models/suggestion-item.model';
+import { InternalBenchmarkItem } from '@shared/models/internal-database.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -70,5 +71,13 @@ export class CandidateSearchService {
 					return data;
 				}),
 			);
+	}
+
+	calculateBenchmark(params: any): Observable<InternalBenchmarkItem[]> {
+		return this.http.get(apiPaths.candidate_search.internalBenchmark, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }

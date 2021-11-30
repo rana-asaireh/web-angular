@@ -3,10 +3,10 @@
 		{{ 'talent_acquisition.calculate_benchmark' | translate }}
 	</div>
 	<div class="my-2">
-		<hyr-form-input [form]="form" [input]="location"></hyr-form-input>
+		<hyr-form-input [form]="form" [input]="projectLocation"></hyr-form-input>
 	</div>
 	<div class="mb-2">
-		<hyr-form-input [form]="form" [input]="project"></hyr-form-input>
+		<hyr-form-input [form]="form" [input]="projectName"></hyr-form-input>
 	</div>
 	<div class="mb-2">
 		<hyr-dynamic-input-painter [formGroup]="form" [inputData]="functionalArea"></hyr-dynamic-input-painter>
@@ -21,19 +21,15 @@
 		type="button"
 		label="talent_acquisition.calculate"
 		classes="btn-outline-primary btn-block mt-2"
+		(clicked)="calculateBenchmark()"
 	></hyr-button>
-	<div class="d-flex fs-14 text-white mt-3">
-		<div class="flex-fill text-center bg-primary opacity-1 px-2 py-3">
-			25%
-			<div class="font-weight-bold">2,062.8</div>
-		</div>
-		<div class="flex-fill text-center bg-primary opacity-3 px-2 py-3">
-			50%
-			<div class="font-weight-bold">2,062.8</div>
-		</div>
-		<div class="flex-fill text-center bg-primary px-2 py-3">
-			75%
-			<div class="font-weight-bold">2,062.8</div>
+	<div class="d-flex fs-14 text-white mt-3" *ngIf="internalBenchmarkResult.length">
+		<div
+			class="flex-fill text-center bg-primary opacity-{{ 2 * i + 1 }} px-2 py-3"
+			*ngFor="let item of internalBenchmarkResult; index as i"
+		>
+			{{ item.percentage }}%
+			<div class="font-weight-bold">{{ item.value ? (item.value | number: NUMBER_ROUND_2_DIGITS) : '-' }}</div>
 		</div>
 	</div>
 </div>

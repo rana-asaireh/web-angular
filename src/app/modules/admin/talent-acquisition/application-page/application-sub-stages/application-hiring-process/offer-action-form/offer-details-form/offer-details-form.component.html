@@ -113,7 +113,10 @@
 					}}
 				</label>
 			</div>
-			<hyr-calculate-benchmark-form [candidate]="application.jobseeker"></hyr-calculate-benchmark-form>
+			<hyr-calculate-benchmark-form
+				*ngIf="websiteSettings?.internal_database && application.jobseeker?.from_internal_database"
+				[candidate]="application.jobseeker"
+			></hyr-calculate-benchmark-form>
 		</div>
 		<div class="col-12 col-xl-9 pt-3 d-flex flex-column">
 			<div class="d-flex justify-content-end mt-2 px-4">

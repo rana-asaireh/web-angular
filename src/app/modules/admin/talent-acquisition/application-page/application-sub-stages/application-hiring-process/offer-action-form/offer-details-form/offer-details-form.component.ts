@@ -25,6 +25,7 @@ import { DEBOUNCE_TIME } from '@shared/constants';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -103,6 +104,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	submitted = false;
 	totalBenefitsValue = 0;
 	currentOfferLetter!: any;
+	websiteSettings!: WebsiteSettings;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -349,6 +351,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.defaultCurrency = settings.default_currency;
+			this.websiteSettings = settings;
 		});
 	}
 
