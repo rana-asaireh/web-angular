@@ -27,7 +27,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CountriesAndCitiesService } from '../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ListService } from '../../../../dropdown-values/list/list.service';
 import { User } from '@shared/models/user.model';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
@@ -44,6 +44,7 @@ import { Stage } from '@shared/models/stages.model';
 import { SkillsService } from '../../../../dropdown-values/skills/skills.service';
 import { SkillsList } from '@shared/models/skills.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -432,7 +433,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			groupLabel: 'expected_monthly_salary',
+			groupLabel: 'monthly_salary_range',
 			groupClasses: 'col-md-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
@@ -776,6 +777,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private jobPostFieldService: JobPostFieldService,
 		private skillsService: SkillsService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private applicationDetailService: ApplicationDetailService,
 	) {}
 
 	ngOnInit(): void {
@@ -1111,6 +1113,33 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.websiteSettings?.currentValue) {
 			// this means this is a new job, set the default values according to website settings
 			this.setDefaultValues(this.websiteSettings);
+		}
+	}
+
+	salaryScaleUnitChanged(): void {
+		// get selected scale units from salaryScaleLevels control
+		const selectedScaleUnits: string[] = Object.values(this.form.value.salaryScaleLevels).filter(
+			selectedUnit => selectedUnit,
+		) as string[];
+		// if there is nothing selected, clear the fields
+		if (!selectedScaleUnits.length) {
+			this.form.get('expectedMonthlySalaryFrom')?.setValue('');
+			this.form.get('expectedMonthlySalaryTo')?.setValue('');
+		} else {
+			// formating the query params and fetch the correct salary range
+			const params = '?units=' + selectedScaleUnits.join('&units=');
+			this.applicationDetailService.generateSalaryScale(params).subscribe((data: SalaryRange) => {
+				if (data.range_from) {
+					this.form.get('expectedMonthlySalaryFrom')?.setValue(data.range_from);
+				} else {
+					this.form.get('expectedMonthlySalaryFrom')?.setValue('');
+				}
+				if (data.range_to) {
+					this.form.get('expectedMonthlySalaryTo')?.setValue(data.range_to);
+				} else {
+					this.form.get('expectedMonthlySalaryTo')?.setValue('');
+				}
+			});
 		}
 	}
 
