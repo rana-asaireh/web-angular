@@ -486,6 +486,8 @@ export const apiPaths = {
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
-		service_providers: `${environment.apiPath}/service-providers/{group}`,
+		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
+		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
+		updateSMS: `${environment.apiPath}/technical-settings/sms`,
 	},
 };

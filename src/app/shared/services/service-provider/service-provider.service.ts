@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { SERVICE_PROVIDER_GROUPS } from '@shared/constants';
-import { ServiceProvider } from '@shared/models/service-provider.model';
+import { ActiveService, ServiceProvider, SmsSettings } from '@shared/models/service-provider.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -14,11 +14,23 @@ export class ServiceProviderService {
 
 	getSmsServiceProviders(): Observable<ServiceProvider[]> {
 		return this.http
-			.get(apiPaths.technical_settings.service_providers.replace('{group}', SERVICE_PROVIDER_GROUPS.SMS_SERVICES))
+			.get(apiPaths.technical_settings.serviceProviders.replace('{group}', SERVICE_PROVIDER_GROUPS.SMS_SERVICES))
 			.pipe(
 				map((response: any) => {
 					return response;
 				}),
 			);
+	}
+
+	getActiveService(group: string): Observable<ActiveService> {
+		return this.http.get(apiPaths.technical_settings.getActiveService.replace('{group}', group)).pipe(
+			map((response: any) => {
+				return response;
+			}),
+		);
+	}
+
+	updateSmsSettings(payload: SmsSettings): Observable<any> {
+		return this.http.patch(apiPaths.technical_settings.updateSMS, payload);
 	}
 }

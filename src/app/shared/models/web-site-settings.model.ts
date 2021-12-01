@@ -28,9 +28,6 @@ export interface WebsiteSettings {
 	text_color: string;
 	favicon: string;
 	internal_database?: boolean;
-	sms_enabled?: boolean;
-	sms_api_service?: any;
-	sms_api_information?: any;
 }
 
 export interface WebsiteSettingsDefaultValues {
