@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { RegistrationFormService } from './services/registration-form.service';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -39,71 +40,72 @@ export class RegistrationFormComponent implements OnInit {
 		return this.formGroup.controls[index] as FormGroup;
 	}
 
-	sectionFields(sectionIndex: number): FormGroup {
+	sectionFields(sectionIndex: number, fieldIndex: number): FormGroup {
 		const fieldControl: FormArray = this.stepSection(sectionIndex).controls.fields as FormArray;
-		// console.log(fieldControl.controls[0])
-		return fieldControl.controls[0] as FormGroup;
+		return fieldControl.controls[fieldIndex] as FormGroup;
 	}
 
-	sectionField(sectionIndex: number, fieldKey: string): FormGroup {
-		// console.log(fieldKey)
-		// console.log(this.sectionFields(sectionIndex).controls)
-		// console.log(this.sectionFields(sectionIndex).controls[fieldKey])
-		return this.sectionFields(sectionIndex).controls[fieldKey] as FormGroup;
+	fieldGroup(sectionIndex: number, fieldIndex: number, fieldKey: string): FormGroup {
+		console.log(this.sectionFields(sectionIndex, fieldIndex).controls[fieldKey]);
+		return this.sectionFields(sectionIndex, fieldIndex).controls[fieldKey] as FormGroup;
 	}
 
-	fieldGroup(sectionIndex: number, fieldKey: string): FormGroup {
-		// console.log(this.sectionField(sectionIndex, fieldKey).controls[0])
-		return this.sectionField(sectionIndex, fieldKey).controls[0] as FormGroup;
+	subFieldGroup(sectionIndex: number, fieldIndex: number, fieldKey: string, subFieldKey: string): FormGroup {
+		const fg: FormGroup = this.fieldGroup(sectionIndex, fieldIndex, fieldKey).controls[0] as FormGroup;
+		return fg.controls[subFieldKey] as FormGroup;
 	}
 
-	subFieldGroup(sectionIndex: number, fieldKey: string, subFieldKey: string): FormGroup {
-		const subFieldGroup: FormArray = this.fieldGroup(sectionIndex, fieldKey).controls[subFieldKey] as FormArray;
-		return subFieldGroup.controls[0] as FormGroup;
-	}
+	// subFieldGroup(sectionIndex: number, fieldIndex: number, fieldKey: string, subFieldKey: string): FormGroup {
+	//     console.log(this.fieldGroup(sectionIndex, fieldIndex, fieldKey))
+	// 	const subFieldGroup: FormArray = this.fieldGroup(sectionIndex, fieldIndex, fieldKey) as FormArray;
+	// 	return subFieldGroup.controls[0] as FormGroup;
+	// }
 
 	renderForm(): void {}
 
 	initStepSectionsForm(stepSections: RegistrationFormSection[]): void {
 		stepSections.forEach((section: RegistrationFormSection) => {
-			const group: any = {};
-			const composite: any = {};
+			const groupArr: FormGroup[] = [];
 
-			// console.log(section?.fields);
-			section?.fields?.forEach(field => {
-				// group[field.key as string]  =   new FormControl('');
-				if (!field.children?.length) {
-					group[field.key?.trim() as string] = new FormArray([
-						new FormGroup(
-							{ id: new FormControl(field._id) },
-							{ [field.key as string]: new FormControl('') },
-						),
-					]);
-				}
-				// composite case
-				else {
-					field?.children?.forEach(subGroupItem => {
-						composite[subGroupItem.key?.trim() as string] = new FormArray([
-							new FormGroup(
-								{ id: new FormControl(subGroupItem._id) },
-								{ [subGroupItem.key as string]: new FormControl('') },
-							),
-						]);
+			section?.fields?.forEach((field: DynamicInput) => {
+				const fieldValue = [
+					{ first_name: 'ihab', last_name: 'hajii', date_of_birth: '12/3/2010', email: 'ihab@f.com' },
+					// {first_name: 'ahmad', last_name: 'saa', date_of_birth: '12/3/2010', email: 'ahmad@f.com'},
+				];
+
+				// TODO enhancements
+				function generateCompositeFields(value: any): any {
+					console.log(value);
+					const composite: any = {};
+					field?.children?.map(subGroupItem => {
+						composite[subGroupItem.key?.trim() as string] = new FormGroup({
+							id: new FormControl(subGroupItem._id),
+							[subGroupItem.key as string]: new FormControl(value[subGroupItem.key as string]),
+						});
 					});
 
-					// console.log(field.key);
-					group[field.key?.trim() as string] = new FormArray([new FormGroup(composite)]);
+					return composite;
 				}
+
+				groupArr.push(
+					new FormGroup({
+						id: new FormControl(field._id),
+						[field.key as string]: field.children?.length
+							? new FormArray(
+									fieldValue.map(value => {
+										return new FormGroup(generateCompositeFields(value));
+									}),
+							  )
+							: new FormControl(),
+					}),
+				);
 			});
 
-			// console.log(group);
 			this.formGroup.push(
 				new FormGroup({
-					// this is section group
-
 					id: new FormControl(section._id),
 					title: new FormControl(section.title),
-					fields: new FormArray([new FormGroup(group)]),
+					fields: new FormArray(groupArr),
 				}),
 			);
 		});
