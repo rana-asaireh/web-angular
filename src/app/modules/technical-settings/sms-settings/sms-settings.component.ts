@@ -66,16 +66,18 @@ export class SmsSettingsComponent implements OnInit {
 	getActiveService(): void {
 		this.serviceProviderService.getActiveService(SERVICE_PROVIDER_GROUPS.SMS_SERVICES).subscribe(activeService => {
 			this.activeService = activeService;
-			const formValue: any = {
-				sms_enabled: this.activeService?.enabled,
-				sms_api_service: this.activeService?._id,
-			};
-			this.formGroup.patchValue(formValue);
+			if (this.activeService) {
+				const formValue: any = {
+					sms_enabled: this.activeService.enabled,
+					sms_api_service: this.activeService._id,
+				};
+				this.formGroup.patchValue(formValue);
+			}
 			this.getSmsServiceProviders(this.activeService);
 		});
 	}
 
-	setupSmsApiInformation(value: any): void {
+	setupSmsApiInformation(value?: string): void {
 		if (this.smsFormGroup) {
 			for (const key of Object.keys(this.smsFormGroup.controls)) {
 				this.smsFormGroup.removeControl(key);
@@ -100,7 +102,7 @@ export class SmsSettingsComponent implements OnInit {
 		}
 	}
 
-	onSmsEnabledChanged(value: any): void {
+	onSmsEnabledChanged(value?: boolean): void {
 		const functionName: string = value ? 'enable' : 'disable';
 		this.formGroup.controls.sms_api_service[functionName]();
 		if (this.smsFormGroup) {
