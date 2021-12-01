@@ -5,7 +5,7 @@ import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { A4_SIZE, PX_TO_CM } from '@shared/constants';
-import { MyUploadAdapter } from './custom-upload-adatpter.service.js';
+import { CKCustomUploadAdapter } from './custom-upload-adapter.service.js';
 import { HttpClient } from '@angular/common/http';
 
 interface Window {
@@ -175,7 +175,7 @@ export class EditorComponent implements OnInit, OnChanges {
 		return function CustomUploadAdapterPlugin(editor: any): void {
 			editor.plugins.get('FileRepository').createUploadAdapter = (loader: any) => {
 				// Configure the URL to the upload script in your back-end here!
-				return new MyUploadAdapter(loader, httpClient);
+				return new CKCustomUploadAdapter(loader, httpClient);
 			};
 		};
 	}

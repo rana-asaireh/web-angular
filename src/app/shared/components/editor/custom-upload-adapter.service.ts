@@ -3,7 +3,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
-export class MyUploadAdapter {
+export class CKCustomUploadAdapter {
 	loader: any;
 	httpClient: HttpClient;
 	request!: Observable<HttpEvent<unknown>>;
