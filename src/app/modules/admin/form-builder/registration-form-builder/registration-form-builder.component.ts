@@ -196,6 +196,10 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		this.formSectionArray.insert(index + 1, currentGroup);
 	}
 
+	sectionUpdated(event: any): void {
+		this.formSteps[this.activeStepNumber].sections[event.sectionIndex] = { ...event.section };
+	}
+
 	submitRegistrationForm(): void {
 		this.isCreateBtnDisabled = true;
 		this.mainRegistrationFormGroup.markAllAsTouched();

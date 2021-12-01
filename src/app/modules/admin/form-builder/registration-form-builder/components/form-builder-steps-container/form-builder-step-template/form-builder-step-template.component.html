@@ -1,10 +1,10 @@
 <section
 	class="d-flex flex-column primary-radius primary-border m-3"
-	*ngFor="let item of formStepSections; let index = index"
+	*ngFor="let item of formStepSections; let sectionIndex = index"
 >
 	<div class="d-flex justify-content-between bg-body py-2">
 		<hyr-dynamic-input-painter
-			[formGroup]="sectionsArray(index)"
+			[formGroup]="sectionsArray(sectionIndex)"
 			[inputData]="sectionTitle"
 			class="cursor-move col-md-5"
 		></hyr-dynamic-input-painter>
@@ -14,23 +14,23 @@
 				icon="vertical_align_top"
 				classes="btn-light btn-sm primary-border mx-1"
 				[ngbTooltip]="'settings.form_builder.move_up' | translate"
-				(clicked)="moveUpSectionClicked.emit(index)"
-				*ngIf="formStepSections.length > 1 && index !== 0"
+				(clicked)="moveUpSectionClicked.emit(sectionIndex)"
+				*ngIf="formStepSections.length > 1 && sectionIndex !== 0"
 			></hyr-button>
 			<hyr-button
 				type="button"
 				icon="vertical_align_bottom"
 				classes="btn-light btn-sm primary-border mx-1"
 				[ngbTooltip]="'settings.form_builder.move_below' | translate"
-				(clicked)="moveDownSectionClicked.emit(index)"
-				*ngIf="formStepSections.length > 1 && index !== formStepSections.length - 1"
+				(clicked)="moveDownSectionClicked.emit(sectionIndex)"
+				*ngIf="formStepSections.length > 1 && sectionIndex !== formStepSections.length - 1"
 			></hyr-button>
 			<hyr-button
 				type="button"
 				icon="delete"
 				classes="btn-light btn-sm primary-border mx-1"
 				[ngbTooltip]="'settings.form_builder.delete_section' | translate"
-				(clicked)="removeSectionClicked.emit(index)"
+				(clicked)="removeSectionClicked.emit(sectionIndex)"
 			></hyr-button>
 		</div>
 	</div>
@@ -44,9 +44,10 @@
 	>
 		<div dndPlaceholderRef class="dnd-placeholder"></div>
 		<div
-			*ngFor="let subItem of item.fields"
+			*ngFor="let subItem of item.fields; let fieldIndex = index"
 			[dndDraggable]="subItem"
 			(dndMoved)="itemMoved.emit({ item: subItem, list: item.fields, effect: 'move' })"
+			(dndEnd)="dropITemInTemplateSection()"
 			dndEffectAllowed="move"
 			class="d-flex flex-column px-3 py-2"
 		>
@@ -62,7 +63,14 @@
 			</section>
 
 			<section class="d-flex flex-column w-100" *ngIf="subItem?.children?.length">
-				<h6 class="mb-2">{{ subItem.label }}</h6>
+				<div class="d-flex justify-content-between">
+					<h6 class="mb-2">{{ subItem.label }}</h6>
+					<hyr-dynamic-input-painter
+						[formGroup]="fieldGroup(sectionIndex, fieldIndex)"
+						[inputData]="multiple"
+						(checkboxUpdated)="multipleButtonUpdated($event, sectionIndex, fieldIndex)"
+					></hyr-dynamic-input-painter>
+				</div>
 				<div class="cursor-move w-100 mx-1">
 					<hyr-dynamic-input-painter
 						*ngFor="let compositeField of subItem?.children"

@@ -9,7 +9,7 @@ export class RegistrationFormStepsGeneratorComponent implements OnChanges {
 	@Input() isClickable = false;
 	@Input() canAdd = false;
 	@Input() numberOfSteps = 1;
-	@Input() activeStepNumber = 1;
+	@Input() activeStepNumber = 0;
 	@Output() stepClicked = new EventEmitter<any>();
 	@Output() addStepClicked = new EventEmitter<any>();
 	stepsNumberArray: number[] = [];

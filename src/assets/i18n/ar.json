@@ -902,7 +902,8 @@
             "section_deleted_successfully": "تم حذف القسم بنجاح",
             "new_registration_form_added_successfully": "تم اضافة نموذج تسجيل جديد",
             "job_seeker_fields_list": "قائمة مدخلات الباحث عن عمل",
-            "single_field_added_successfully": "تم تحديث الحقل بنجاح"
+            "single_field_added_successfully": "تم تحديث الحقل بنجاح",
+            "multiple": "متعدد"
         },
 		"dictionary": {
 			"dictionary": "القاموس",
@@ -1256,7 +1257,10 @@
         "arabic_name": "الاسم بالعربية",
         "load_more": "تحميل المزيد",
         "active": "فعال",
-        "in_active": "غير فعال"
+        "in_active": "غير فعال",
+        "next": "التالي",
+        "previous": "السابق",
+        "add_more": "أضف المزيد"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

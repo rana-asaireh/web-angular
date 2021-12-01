@@ -960,7 +960,8 @@
             "section_deleted_successfully": "Section Deleted Successfully",
             "new_registration_form_added_successfully": "New Registration Form Added Successfully",
             "job_seeker_fields_list": "Job Seeker Fields List",
-            "single_field_added_successfully": "Single Field Updated Successfully"
+            "single_field_added_successfully": "Single Field Updated Successfully",
+            "multiple": "Multiple"
 
         },
         "dictionary": {
@@ -1332,7 +1333,10 @@
         "arabic_name": "Arabic Name",
         "load_more": "Load More",
         "active": "Active",
-        "in_active": "InActive"
+        "in_active": "InActive",
+        "next": "Next",
+        "previous": "Previous",
+        "add_more": "Add More"
     },
     "forget_password": {
         "forget_password": "Forget Password",

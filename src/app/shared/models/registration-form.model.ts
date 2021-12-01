@@ -3,7 +3,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export interface RegistrationFormSection {
 	_id?: string;
 	title: string;
-	fields?: DynamicInput[];
+	fields: DynamicInput[];
 }
 
 export interface RegistrationFormStep {

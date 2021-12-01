@@ -1,17 +1,22 @@
 <!-- TODO:: link to open public jobs page-->
 <div class="d-flex flex-column">
 	<div class="d-flex justify-content-end">
-		<hyr-registration-form-steps-generator [numberOfSteps]="2"></hyr-registration-form-steps-generator>
+		<hyr-registration-form-steps-generator
+			[numberOfSteps]="2"
+			[activeStepNumber]="0"
+		></hyr-registration-form-steps-generator>
 	</div>
 	<div *ngFor="let section of registrationFormStep?.sections; let index = index" class="mb-3">
 		<div>
 			<h5>{{ section.title }}</h5>
 			<div *ngFor="let field of section.fields; let fieldIndex = index" class="p-3 bg-white primary-border">
-				<hyr-dynamic-input-painter
-					[formGroup]="sectionFields(index, fieldIndex)"
-					[inputData]="field"
-					*ngIf="!field.children?.length"
-				></hyr-dynamic-input-painter>
+				<div>
+					<hyr-dynamic-input-painter
+						[formGroup]="sectionFields(index, fieldIndex)"
+						[inputData]="field"
+						*ngIf="!field.children?.length"
+					></hyr-dynamic-input-painter>
+				</div>
 				<div *ngIf="field.children?.length" class="bg-body p-3 mt-3 primary-border">
 					<!--                    {{field.key}} ___-->
 					<ng-container *ngFor="let subField of field.children; let subIndex = index">
@@ -27,10 +32,25 @@
 							[inputData]="subField"
 						></hyr-dynamic-input-painter>
 					</ng-container>
+					<hyr-button
+						type="button"
+						classes="btn-outline-primary btn-sm mt-3"
+						label="others.add_more"
+						*ngIf="field.multiple"
+					></hyr-button>
 				</div>
 			</div>
 		</div>
 	</div>
 
-	<hyr-button (clicked)="submit()" classes="btn-primary" type="button" label="submit"></hyr-button>
+	<div class="d-flex">
+		<hyr-button
+			(clicked)="back()"
+			classes="btn-outline-primary px-4"
+			type="button"
+			label="other.previous"
+			*ngIf="activeStepNumber"
+		></hyr-button>
+		<hyr-button (clicked)="submit()" classes="btn-primary px-4 mx-2" type="button" label="others.next"></hyr-button>
+	</div>
 </div>

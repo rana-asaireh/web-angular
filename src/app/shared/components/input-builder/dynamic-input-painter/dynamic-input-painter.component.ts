@@ -24,6 +24,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() index = 0;
 	@Input() disabled = false;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
+	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -309,6 +310,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.isCommentBoxShown = false;
 			}
 		}
+
+		this.checkboxUpdated.emit({ event: $event, input: inputData });
 	}
 
 	addCommentControl(): void {
