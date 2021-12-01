@@ -43,7 +43,12 @@
 						</a>
 					</div>
 					<div class="mb-2" *ngIf="activeInterview.slots.length === 1">
-						{{ activeInterview.slots[0].time | localizedDate: 'd MMM, y  h:mm a' }}
+						{{
+							activeInterview.slots[0].time
+								| localizedDate
+									: 'd MMM, y  h:mm a'
+									: 'GMT+' + TIME_ZONES[activeInterview.slots[0].timezone]
+						}}
 					</div>
 					<div class="mb-2" *ngIf="getInterviewersList(activeInterview)">
 						{{ getInterviewersList(activeInterview) }}

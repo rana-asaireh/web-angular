@@ -12,6 +12,7 @@ import {
 	INTERVIEW_DURATIONS_CUSTOM,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
+	TIME_ZONES,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
@@ -98,6 +99,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
 	interviewLocation: LocationGetModel | undefined;
+	TIME_ZONES = TIME_ZONES;
 
 	constructor(
 		private usersService: UsersService,
@@ -395,6 +397,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 							slot.time,
 							'd MMM, y - h:m a',
 							this.translateService.currentLang || this.translateService.langs[0],
+							slot.timezone,
 						);
 					})
 					.join('<br>')) ||
