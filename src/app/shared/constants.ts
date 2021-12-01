@@ -1,4 +1,5 @@
 import { Pagination } from './models/pagination.model';
+import { TimeZones } from './models/time-zone.modle';
 
 // constants example
 export const USER_STATUS = {
@@ -532,4 +533,9 @@ export const A4_SIZE = {
 	// in cm
 	WIDTH: 21,
 	HEIGHT: 29.7,
+};
+export const TIME_ZONES: TimeZones = {
+	'Asia/Jerusalem': 2,
+	'Asia/Dubai': 4,
+	'Asia/Riyadh': 3,
 };
