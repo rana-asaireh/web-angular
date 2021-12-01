@@ -12,7 +12,7 @@ import {
 import { JobSeeker } from '@shared/models/applicant';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { InternalBenchmarkItem } from '@shared/models/internal-database.model';
-import { Observable } from 'rxjs';
+import { Observable, OperatorFunction } from 'rxjs';
 import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs/operators';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 
@@ -23,43 +23,21 @@ import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition
 })
 export class CalculateBenchmarkFormComponent implements OnInit {
 	@Input() candidate!: JobSeeker;
-	form: FormGroup = new FormGroup({});
+	form!: FormGroup;
 	internalBenchmarkResult: InternalBenchmarkItem[] = [];
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	projectLocation = new TextBox({
 		key: 'project_location',
 		label: 'talent_acquisition.location',
 		config: {
-			typeAheadOperatorFunction: (text$: Observable<string>) =>
-				text$.pipe(
-					debounceTime(DEBOUNCE_TIME),
-					distinctUntilChanged(),
-					switchMap(term => {
-						return this.candidateSearchService.getSuggestions(term, 'project_location').pipe(
-							map(data => {
-								return data.map(option => option.key);
-							}),
-						);
-					}),
-				),
+			typeAheadOperatorFunction: this.getTypeAheadOperatorFunction('project_location'),
 		},
 	});
 	projectName = new TextBox({
 		key: 'project_name',
 		label: 'talent_acquisition.project',
 		config: {
-			typeAheadOperatorFunction: (text$: Observable<string>) =>
-				text$.pipe(
-					debounceTime(DEBOUNCE_TIME),
-					distinctUntilChanged(),
-					switchMap(term => {
-						return this.candidateSearchService.getSuggestions(term, 'project_name').pipe(
-							map(data => {
-								return data.map(option => option.key);
-							}),
-						);
-					}),
-				),
+			typeAheadOperatorFunction: this.getTypeAheadOperatorFunction('project_name'),
 		},
 	});
 	functionalArea: DynamicInput = {
@@ -77,36 +55,14 @@ export class CalculateBenchmarkFormComponent implements OnInit {
 		key: 'job_title',
 		label: 'talent_acquisition.job_title',
 		config: {
-			typeAheadOperatorFunction: (text$: Observable<string>) =>
-				text$.pipe(
-					debounceTime(DEBOUNCE_TIME),
-					distinctUntilChanged(),
-					switchMap(term => {
-						return this.candidateSearchService.getSuggestions(term, 'position').pipe(
-							map(data => {
-								return data.map(option => option.key);
-							}),
-						);
-					}),
-				),
+			typeAheadOperatorFunction: this.getTypeAheadOperatorFunction('position'),
 		},
 	});
 	grade = new TextBox({
 		key: 'grade',
 		label: 'candidate_search.grade',
 		config: {
-			typeAheadOperatorFunction: (text$: Observable<string>) =>
-				text$.pipe(
-					debounceTime(DEBOUNCE_TIME),
-					distinctUntilChanged(),
-					switchMap(term => {
-						return this.candidateSearchService.getSuggestions(term, 'last_grade').pipe(
-							map(data => {
-								return data.map(option => option.key);
-							}),
-						);
-					}),
-				),
+			typeAheadOperatorFunction: this.getTypeAheadOperatorFunction('last_grade'),
 		},
 	});
 
@@ -117,18 +73,13 @@ export class CalculateBenchmarkFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.addFormControls();
+		this.form = this.inputGeneratorService.generateFormGroup([
+			this.projectLocation,
+			this.projectName,
+			this.jobTitle,
+			this.grade,
+		]);
 		this.fillForm();
-	}
-
-	addFormControls(): void {
-		this.form.addControl(
-			this.projectLocation.key,
-			this.inputGeneratorService.generateFormControl(this.projectLocation),
-		);
-		this.form.addControl(this.projectName.key, this.inputGeneratorService.generateFormControl(this.projectName));
-		this.form.addControl(this.jobTitle.key, this.inputGeneratorService.generateFormControl(this.jobTitle));
-		this.form.addControl(this.grade.key, this.inputGeneratorService.generateFormControl(this.grade));
 	}
 
 	fillForm(): void {
@@ -171,5 +122,20 @@ export class CalculateBenchmarkFormComponent implements OnInit {
 		this.candidateSearchService.calculateBenchmark(params).subscribe(data => {
 			this.internalBenchmarkResult = data;
 		});
+	}
+
+	getTypeAheadOperatorFunction(field: string): OperatorFunction<string, readonly string[]> {
+		return (text$: Observable<string>) =>
+			text$.pipe(
+				debounceTime(DEBOUNCE_TIME),
+				distinctUntilChanged(),
+				switchMap(term => {
+					return this.candidateSearchService.getSuggestions(term, field).pipe(
+						map(data => {
+							return data.map(option => option.key);
+						}),
+					);
+				}),
+			);
 	}
 }

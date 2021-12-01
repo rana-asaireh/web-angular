@@ -98,7 +98,6 @@ export class OfferDetailsFormComponent implements OnInit {
 	salaryScale = '';
 	offerLettersList!: OfferLetter[];
 	salaryChanged: Subject<string> = new Subject<string>();
-	defaultCurrency = '';
 	noBenefits = false;
 	logoFullPath: any;
 	submitted = false;
@@ -210,7 +209,7 @@ export class OfferDetailsFormComponent implements OnInit {
 							benefit.value
 								? parseFloat(benefit?.value).toFixed(2) +
 								  ' ' +
-								  this.defaultCurrency +
+								  this.websiteSettings.default_currency +
 								  '<span>' +
 								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
 								  '</span>'
@@ -226,7 +225,7 @@ export class OfferDetailsFormComponent implements OnInit {
 							benefit.value
 								? parseFloat(String(benefit?.value * 12)).toFixed(2) +
 								  ' ' +
-								  this.defaultCurrency +
+								  this.websiteSettings.default_currency +
 								  '<span>' +
 								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
 								  '</span>'
@@ -242,14 +241,14 @@ export class OfferDetailsFormComponent implements OnInit {
 							benefit.sub_benefits.forEach((info: any) => {
 								const subBenefit = `<tr>
                         <td>${info.name}</td>  <td>${parseFloat(info?.value).toFixed(2)} ${
-									this.defaultCurrency
+									this.websiteSettings.default_currency
 								} <span>(${info?.percentage})</span></td>`;
 
 								let yearlySubBenefit = '';
 								// show sub yearly Benefits
 								if (this.formGroup.value.showYearlyBenefits) {
 									yearlySubBenefit = `<td> ${parseFloat(String(info?.value * 12)).toFixed(2)} ${
-										this.defaultCurrency
+										this.websiteSettings.default_currency
 									} <span>(${info?.percentage})</span></td>`;
 								}
 
@@ -264,14 +263,16 @@ export class OfferDetailsFormComponent implements OnInit {
 					'settings.offer_settings.salary_to_be_offered',
 				)}</strong></td>
                 <td><strong>${
-					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
+					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
 				}</td></strong>`;
 
 						let totalYearlyBenefits = '';
 						// show total yearly Benefits
 						if (this.formGroup.value.showYearlyBenefits) {
 							totalYearlyBenefits = ` <td><strong>${
-								parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
+								parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) +
+								' ' +
+								this.websiteSettings.default_currency
 							}</strong></td>`;
 						}
 
@@ -350,7 +351,6 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.defaultCurrency = settings.default_currency;
 			this.websiteSettings = settings;
 		});
 	}
@@ -462,8 +462,14 @@ export class OfferDetailsFormComponent implements OnInit {
 			},
 			{ name: '${Date}', value: yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)) },
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
-			{ name: '${Monthly_Salary}', value: this.totalBenefitsValue.toFixed(2) + ' ' + this.defaultCurrency },
-			{ name: '${Yearly_Salary}', value: (this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.defaultCurrency },
+			{
+				name: '${Monthly_Salary}',
+				value: this.totalBenefitsValue.toFixed(2) + ' ' + this.websiteSettings.default_currency,
+			},
+			{
+				name: '${Yearly_Salary}',
+				value: (this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.websiteSettings.default_currency,
+			},
 			{ name: '${Candidate_Nationality}', value: this.application.jobseeker?.nationality?.job_seeker },
 			{ name: '${Candidate_ID_Number}', value: this.application.jobseeker.national_id || '' },
 			{
