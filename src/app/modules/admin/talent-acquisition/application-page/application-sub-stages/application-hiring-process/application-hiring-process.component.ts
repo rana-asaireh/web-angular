@@ -18,7 +18,6 @@ import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/in
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
@@ -266,16 +265,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
 							? formValue.customDuration
 							: formValue.interviewDuration,
-					time: this.UTCtoTimeZone(
-						new Date(
-							Date.UTC(
-								formValue.date.year,
-								formValue.date.month,
-								formValue.date.day,
-								formValue.time.hour,
-								formValue.time.minute,
-								formValue.time.second,
-							),
+					time: this.dateToTimeZoneUTC(
+						Date.UTC(
+							formValue.date.year,
+							formValue.date.month,
+							formValue.date.day,
+							formValue.time.hour,
+							formValue.time.minute,
+							formValue.time.second,
 						),
 						formValue.timeZone,
 					),
@@ -305,16 +302,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
 									? formValue.customDuration
 									: formValue.interviewDuration,
-							time: this.UTCtoTimeZone(
-								new Date(
-									Date.UTC(
-										selectedDates[selectedDateString]?.year || 0,
-										selectedDates[selectedDateString]?.month - 1 || 0,
-										selectedDates[selectedDateString]?.day || 0,
-										slotTime.time.hour,
-										slotTime.time.minute,
-										0,
-									),
+							time: this.dateToTimeZoneUTC(
+								Date.UTC(
+									selectedDates[selectedDateString]?.year || 0,
+									selectedDates[selectedDateString]?.month - 1 || 0,
+									selectedDates[selectedDateString]?.day || 0,
+									slotTime.time.hour,
+									slotTime.time.minute,
+									0,
 								),
 								formValue.timeZone,
 							),
@@ -397,11 +392,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	UTCtoTimeZone(utcDate: Date, timeZone: string): Date {
-		let time = utcDate.getTime();
+	dateToTimeZoneUTC(utcDate: number, timeZone: string): Date {
 		const difference = TIME_ZONES[timeZone] * 3600 * 1000;
-		time -= difference;
-		utcDate.setTime(time);
-		return utcDate;
+		utcDate -= difference;
+		return new Date(utcDate);
 	}
 }
