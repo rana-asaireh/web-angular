@@ -103,9 +103,10 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			) {
 				this.loadList();
 			}
+			// this is necessary when the value changes because of a setValue() pr patchValue() call
 			this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
 				if (value && this.checkValueExistsOnChange) {
-					console.log('check');
+					// check for the option if it in the first 10 items, else load its details from backend and add it to the list
 					this.checkIfCurrentValueExist(value);
 				}
 			});
@@ -174,6 +175,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 							key: data._id,
 							value: data.translations[this.translateService.currentLang.toUpperCase()]?.name,
 						});
+						// allow after the first check
 						this.checkValueExistsOnChange = true;
 					});
 				} else {
@@ -185,13 +187,16 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 								key: data._id,
 								value: data[this.dropdownType],
 							});
+							// allow after the first check
 							this.checkValueExistsOnChange = true;
 						});
 				}
 			} else if (currentOption) {
+				// allow after the first check
 				this.checkValueExistsOnChange = true;
 			}
 		} else {
+			// allow after the first check
 			this.checkValueExistsOnChange = true;
 		}
 	}

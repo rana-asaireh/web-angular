@@ -108,6 +108,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	canApplyCandidate = new Checkbox({
+		key: 'can_apply_candidate_to_job',
+		label: 'technical_settings.can_apply_candidate_to_job',
+		value: true,
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	scriptsTextArea = new TextArea({
 		key: 'script',
 		label: '',
@@ -116,7 +124,31 @@ export class SettingsFormComponent implements OnInit {
 			rows: 7,
 		},
 	});
-
+	hiddenFields: InputBase<string> = new Dropdown({
+		key: 'hidden_fields',
+		label: 'technical_settings.hidden_fields',
+		value: '',
+		config: {
+			multiple: true,
+			isSearchable: true,
+			addTag: true,
+			canClearAll: false,
+			translationsPrefix: 'technical_settings',
+		},
+		options: [
+			{ id: 1, key: 'nationalities', value: 'nationalities' },
+			{ id: 2, key: 'nationality', value: 'nationality' },
+			{ id: 3, key: 'age', value: 'age' },
+			{ id: 4, key: 'gender', value: 'gender' },
+			{ id: 5, key: 'maritalStatus', value: 'maritalStatus' },
+			{ id: 6, key: 'birthday', value: 'birthday' },
+			{ id: 7, key: 'dateOfBirth', value: 'dateOfBirth' },
+			{ id: 8, key: 'criteriaGender', value: 'criteriaGender' },
+			{ id: 9, key: 'criteriaApplicantNationality', value: 'criteriaApplicantNationality' },
+			{ id: 10, key: 'date_of_birth', value: 'date_of_birth' },
+			{ id: 11, key: 'marital_status', value: 'marital_status' },
+		],
+	});
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -142,7 +174,9 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostSector,
 			this.addNationalId,
 			this.canSeeStages,
+			this.canApplyCandidate,
 			this.scriptsTextArea,
+			this.hiddenFields,
 		]);
 
 		combineLatest([
@@ -177,6 +211,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.script = websiteSettings.script;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
+			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
+			formValue.hidden_fields = websiteSettings.hidden_fields;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
@@ -245,8 +281,12 @@ export class SettingsFormComponent implements OnInit {
 						jobseeker_sector: this.formGroup.value.jobseeker_sector,
 					}),
 				},
+				hidden_fields: this.formGroup.value.hidden_fields?.map((item: any) => {
+					return item.label || item;
+				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
+				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),

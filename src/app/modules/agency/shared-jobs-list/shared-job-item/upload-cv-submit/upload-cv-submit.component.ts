@@ -14,6 +14,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Certificate } from '@shared/models/certificate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { objectWithoutNullableData } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -69,7 +70,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		}
 		if (this.form.valid) {
 			const submittedFormValue = this.form.getRawValue();
-			const candidateData: CandidateData = {
+			let candidateData: CandidateData = {
 				first_name: submittedFormValue.first_name,
 				last_name: submittedFormValue.last_name,
 				date_of_birth: yearMonthDay(submittedFormValue.date_of_birth),
@@ -94,6 +95,10 @@ export class UploadCvSubmitComponent implements OnInit {
 				sector_experience: submittedFormValue.sector_experience,
 				gender: submittedFormValue.gender,
 			};
+
+			// remove nullable object properties
+			candidateData = objectWithoutNullableData(candidateData);
+
 			if (this.formValue) {
 				this.modal.close(candidateData);
 				return;
