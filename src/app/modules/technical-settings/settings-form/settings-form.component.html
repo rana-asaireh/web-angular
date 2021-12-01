@@ -72,18 +72,6 @@
 				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 			</div>
 		</div>
-		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.sms_settings' | translate }}:</h6>
-			<hyr-form-input [input]="smsEnabled" [form]="formGroup"></hyr-form-input>
-			<div class="row">
-				<div class="col-md-4">
-					<hyr-form-input [input]="smsApiService" [form]="formGroup"></hyr-form-input>
-				</div>
-				<div class="col-md-4" *ngFor="let input of smsInputs">
-					<hyr-form-input [input]="input" [form]="smsFormGroup"></hyr-form-input>
-				</div>
-			</div>
-		</div>
 		<hyr-button label="others.submit" classes="btn-primary" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

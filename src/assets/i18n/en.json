@@ -2540,7 +2540,9 @@
         "sms_api_information": {
             "api_sid": "API SID",
             "api_username": "API Username"
-        }
+        },
+        "website_settings": "Website Settings",
+        "edit_landing_page": "Edit Landing Page"
     },
     "data_translations": {},
 	"internal_database": {
