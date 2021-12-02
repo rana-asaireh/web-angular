@@ -103,14 +103,14 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, data?: string, sendEmail?: boolean): void {
+	actOnJob(action: string, data?: string, params?: any): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			body = { reason: data };
 		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			body = { expiry_date: data };
 		}
-		this.jobPostListService.performAction(this.jobPost._id, action, body, sendEmail).subscribe(res => {
+		this.jobPostListService.performAction(this.jobPost._id, action, body, params).subscribe(res => {
 			this.jobPost = res;
 			if (
 				action === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
@@ -190,7 +190,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		modalReference.result.then(
 			sendEmail => {
 				// perform action on job
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, sendEmail);
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, { send_email: sendEmail });
 			},
 			() => {},
 		);

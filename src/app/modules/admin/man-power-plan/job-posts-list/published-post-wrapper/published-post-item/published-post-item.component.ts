@@ -161,9 +161,9 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, expiryDate?: string, sendEmail?: boolean): void {
+	actOnJob(action: string, expiryDate?: string, params?: any): void {
 		this.jobPostListService
-			.performAction(this.jobPost._id, action, { expiry_date: expiryDate }, sendEmail)
+			.performAction(this.jobPost._id, action, { expiry_date: expiryDate }, params)
 			.subscribe(() => {
 				this.loadJobPost();
 			});
@@ -265,7 +265,7 @@ export class PublishedPostItemComponent implements OnInit {
 		modalReference.result.then(
 			sendEmail => {
 				// perform action on job
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, sendEmail);
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, { send_email: sendEmail });
 			},
 			() => {},
 		);
