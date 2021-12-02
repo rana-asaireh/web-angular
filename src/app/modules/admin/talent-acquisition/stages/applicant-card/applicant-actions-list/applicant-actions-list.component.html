@@ -1,16 +1,14 @@
 <div class="d-flex">
-	<ng-container *ngFor="let item of actions">
-		<div class="">
-			<hyr-button
-				*ngIf="item.isAllowed"
-				[icon]="item.icon"
-				[disabled]="!item.isAllowed"
-				classes="px-1 mr-1 fs-16 btn-sm btn-outline-primary"
-				(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
-				[ngbTooltip]="item.title | translate"
-			></hyr-button>
-		</div>
-	</ng-container>
+	<div *ngFor="let item of actions">
+		<hyr-button
+			*ngIf="item.isAllowed"
+			[icon]="item.icon"
+			[disabled]="!item.isAllowed"
+			classes="px-1 mr-1 fs-16 btn-sm btn-outline-primary"
+			(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
+			[ngbTooltip]="item.title | translate"
+		></hyr-button>
+	</div>
 	<!--Profile video modal-->
 	<ng-template #videoModal>
 		<hyr-profile-video-modal
@@ -75,6 +73,15 @@
 			(closeModal)="closeModal()"
 			(appliedToJob)="applyToJob($event)"
 		></hyr-apply-to-job-modal>
+	</ng-template>
+
+	<!--invite candidate to apply job modal-->
+	<ng-template #inviteCandidateToJobModal>
+		<hyr-invite-candidate-to-job-modal
+			[currentJobPost]="applicantData?.job_post?._id"
+			(closeModal)="closeModal()"
+			(invitedToJob)="inviteCandidateToApply($event)"
+		></hyr-invite-candidate-to-job-modal>
 	</ng-template>
 
 	<!--reject a candidate modal-->

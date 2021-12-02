@@ -27,10 +27,6 @@
 				<hyr-editor [editorData]="emailData.content" (changed)="editorContentChanged($event)"></hyr-editor>
 			</div>
 		</div>
-
-		<div class="px-md-3 my-4">
-			<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
-		</div>
 		<div class="d-flex col-12 justify-content-end border-top mt-4">
 			<hyr-button
 				label="settings.email_templates.preview"

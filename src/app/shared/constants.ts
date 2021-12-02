@@ -110,6 +110,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
+	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
@@ -498,6 +499,16 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
 	CITIZEN: 'citizen',
 };
+export const HIDDEN_FIELDS = {
+	NATIONALITY: 'nationality',
+	NATIONALITIES: 'nationalities',
+	AGE: 'age',
+	GENDER: 'gender',
+	MARITAL_STATUS: 'maritalStatus',
+	BIRTHDAY: 'birthday',
+	DATE_OF_BIRTH: 'dateOfBirth',
+	CRITERIA_GENDER: 'criteriaGender',
+};
 
 export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS];
 export const EVALUATION_FORM_QUESTION_TYPES = {
@@ -523,6 +534,6 @@ export const A4_SIZE = {
 	HEIGHT: 29.7,
 };
 
-export const SERVICE_GROUPS = {
+export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
 };

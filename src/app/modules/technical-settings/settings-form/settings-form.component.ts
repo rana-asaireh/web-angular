@@ -17,8 +17,6 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { ServicesService } from '../services/services.service';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -27,10 +25,7 @@ import { ServicesService } from '../services/services.service';
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
-	smsFormGroup!: FormGroup;
 	websiteSettings: any = {};
-	servicesMap = {};
-	smsInputs: InputBase[] = [];
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -113,21 +108,13 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-	smsEnabled = new Checkbox({
-		key: 'sms_enabled',
-		label: 'technical_settings.sms_enabled',
-		value: false,
+	canApplyCandidate = new Checkbox({
+		key: 'can_apply_candidate_to_job',
+		label: 'technical_settings.can_apply_candidate_to_job',
+		value: true,
 		config: {
 			hideTopLabel: true,
 		},
-	});
-	smsApiService = new Dropdown({
-		key: 'sms_api_service',
-		label: 'technical_settings.sms_api_service',
-		validation: {
-			required: true,
-		},
-		options: [],
 	});
 	scriptsTextArea = new TextArea({
 		key: 'script',
@@ -137,7 +124,31 @@ export class SettingsFormComponent implements OnInit {
 			rows: 7,
 		},
 	});
-
+	hiddenFields: InputBase<string> = new Dropdown({
+		key: 'hidden_fields',
+		label: 'technical_settings.hidden_fields',
+		value: '',
+		config: {
+			multiple: true,
+			isSearchable: true,
+			addTag: true,
+			canClearAll: false,
+			translationsPrefix: 'technical_settings',
+		},
+		options: [
+			{ id: 1, key: 'nationalities', value: 'nationalities' },
+			{ id: 2, key: 'nationality', value: 'nationality' },
+			{ id: 3, key: 'age', value: 'age' },
+			{ id: 4, key: 'gender', value: 'gender' },
+			{ id: 5, key: 'maritalStatus', value: 'maritalStatus' },
+			{ id: 6, key: 'birthday', value: 'birthday' },
+			{ id: 7, key: 'dateOfBirth', value: 'dateOfBirth' },
+			{ id: 8, key: 'criteriaGender', value: 'criteriaGender' },
+			{ id: 9, key: 'criteriaApplicantNationality', value: 'criteriaApplicantNationality' },
+			{ id: 10, key: 'date_of_birth', value: 'date_of_birth' },
+			{ id: 11, key: 'marital_status', value: 'marital_status' },
+		],
+	});
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -145,7 +156,6 @@ export class SettingsFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private listService: ListService,
-		private servicesService: ServicesService,
 		private ref: ChangeDetectorRef,
 	) {}
 
@@ -164,35 +174,23 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostSector,
 			this.addNationalId,
 			this.canSeeStages,
-			this.smsEnabled,
-			this.smsApiService,
+			this.canApplyCandidate,
 			this.scriptsTextArea,
+			this.hiddenFields,
 		]);
-
-		this.formGroup.controls.sms_enabled.valueChanges.subscribe(value => this.onSmsEnabledChanged(value));
-		this.formGroup.controls.sms_api_service.valueChanges.subscribe(value => {
-			this.setupSmsApiInformation(value);
-		});
 
 		combineLatest([
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
-			this.servicesService.getSmsServices(),
-		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost, services]) => {
+		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost]) => {
 			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
 			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
 			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
 			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
 			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
 			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
-			this.smsApiService.options = populateDropDownItems(services, 'name');
-			services.forEach((service: any) => {
-				this.servicesMap[service._id] = service;
-			});
-			this.setupSmsApiInformation(this.websiteSettings.sms_api_service);
-			this.onSmsEnabledChanged(this.websiteSettings.sms_enabled);
 		});
 	}
 
@@ -213,48 +211,12 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.script = websiteSettings.script;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
-			formValue.sms_enabled = websiteSettings.sms_enabled;
-			formValue.sms_api_service = websiteSettings.sms_api_service;
-			formValue.sms_api_information = websiteSettings.sms_api_information || {};
+			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
+			formValue.hidden_fields = websiteSettings.hidden_fields;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
 		});
-	}
-
-	setupSmsApiInformation(value: any): void {
-		if (this.smsFormGroup) {
-			for (const key of Object.keys(this.smsFormGroup.controls)) {
-				this.smsFormGroup.removeControl(key);
-			}
-		}
-
-		this.smsInputs = [];
-		if (value && this.servicesMap[value]) {
-			this.servicesMap[value].fields.map((field: any) => {
-				const input = new TextBox({
-					key: `${field}`,
-					label: `technical_settings.sms_api_information.${field}`,
-					value: (this.websiteSettings?.sms_api_information || {})[field] || '',
-					validation: {
-						required: true,
-					},
-				});
-				this.smsInputs.push(input);
-			});
-			this.smsFormGroup = this.inputGeneratorService.generateFormGroup(this.smsInputs);
-			this.formGroup.setControl('sms_api_information', this.smsFormGroup);
-		}
-	}
-
-	onSmsEnabledChanged(value: any): void {
-		const functionName: string = value ? 'enable' : 'disable';
-		this.formGroup.controls.sms_api_service[functionName]();
-		if (this.smsFormGroup) {
-			for (const key of Object.keys(this.smsFormGroup.controls)) {
-				this.smsFormGroup.controls[key][functionName]();
-			}
-		}
 	}
 
 	loadSectors(type: string, term?: string): Observable<List> {
@@ -319,11 +281,12 @@ export class SettingsFormComponent implements OnInit {
 						jobseeker_sector: this.formGroup.value.jobseeker_sector,
 					}),
 				},
+				hidden_fields: this.formGroup.value.hidden_fields?.map((item: any) => {
+					return item.label || item;
+				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
-				sms_enabled: this.formGroup.value.sms_enabled || false,
-				sms_api_service: this.formGroup.controls.sms_api_service.value,
-				sms_api_information: this.formGroup.controls.sms_api_information.value,
+				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),

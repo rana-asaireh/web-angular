@@ -61,6 +61,15 @@
 			</div>
 		</div>
 		<div class="my-3">
+			<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
+			<div>
+				<hyr-form-input [input]="canApplyCandidate" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
+		<div class="my-3">
+			<hyr-form-input [input]="hiddenFields" [form]="formGroup"></hyr-form-input>
+		</div>
+		<div class="my-3">
 			<h6 class="fs-16">{{ 'technical_settings.scripts' | translate }}:</h6>
 			<div>
 				<hyr-form-input [input]="scriptsTextArea" [form]="formGroup"></hyr-form-input>
@@ -70,20 +79,6 @@
 			<h6 class="fs-16">{{ 'technical_settings.job_seeker_settings' | translate }}:</h6>
 			<div>
 				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
-			</div>
-		</div>
-		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.sms_settings' | translate }}:</h6>
-			<div>
-				<hyr-form-input [input]="smsEnabled" [form]="formGroup"></hyr-form-input>
-			</div>
-			<div class="row">
-				<div class="col-md-4 col-sm-12">
-					<hyr-form-input [input]="smsApiService" [form]="formGroup"></hyr-form-input>
-				</div>
-				<div class="col-md-4 col-sm-12" *ngFor="let input of smsInputs">
-					<hyr-form-input [input]="input" [form]="smsFormGroup"></hyr-form-input>
-				</div>
 			</div>
 		</div>
 		<hyr-button label="others.submit" classes="btn-primary" (clicked)="formSubmitted()"></hyr-button>

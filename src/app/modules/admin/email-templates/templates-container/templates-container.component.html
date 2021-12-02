@@ -22,8 +22,6 @@
 							[formGroup]="formGroup"
 							[emailData]="selectedEmailData"
 							[isLoading]="isLoading"
-							[alertMessage]="alertMessage"
-							[alertType]="alertType"
 							(previewEmailClicked)="preview($event)"
 							(formSubmitted)="submitEmailTemplate($event)"
 						>
@@ -37,10 +35,8 @@
 					<ng-template ngbNavContent>
 						<hyr-sms-template-editor-form
 							[formGroup]="smsFormGroup"
-							[emailData]="selectedEmailData"
+							[smsData]="selectedEmailData"
 							[isLoading]="isLoading"
-							[alertMessage]="alertMessage"
-							[alertType]="alertType"
 							(formSubmitted)="submitSmsTemplate($event)"
 						>
 						</hyr-sms-template-editor-form>

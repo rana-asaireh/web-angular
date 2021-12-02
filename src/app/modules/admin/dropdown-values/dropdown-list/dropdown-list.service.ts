@@ -28,10 +28,12 @@ export class DropdownListService {
 				return response.responseData;
 			}),
 			map((data: any) => {
-				if (translateResponse && this.translateDropDown(data.docs).length) {
-					data.docs = this.translateDropDown(data.docs);
+				if (translateResponse) {
+					const translatedDropdown = this.translateDropDown(data.docs);
+					if (translatedDropdown.length) {
+						data.docs = translatedDropdown;
+					}
 				}
-
 				return data;
 			}),
 		);

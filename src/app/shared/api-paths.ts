@@ -280,7 +280,9 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/email-templates/`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
-			updateSms: `${environment.apiPath}/email-templates/{id}/sms`,
+		},
+		smsTemplates: {
+			update: `${environment.apiPath}/email-templates/{id}/sms`,
 		},
 		internalBenchmarking: {
 			getAll: `${environment.apiPath}/internal-benchmark`,
@@ -296,6 +298,7 @@ export const apiPaths = {
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
+			inviteCandidateToApply: `${environment.apiPath}/job-seeker/{job_seeker_id}/invite-to/{job_post_id}`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
@@ -407,6 +410,7 @@ export const apiPaths = {
 		internalDatabase: {
 			get: `${environment.apiPath}/job-seeker/{id}/internal-database`,
 			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
+			moveToInternalDatabase: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-database`,
 		},
 	},
 	jobSeeker: {
@@ -484,6 +488,8 @@ export const apiPaths = {
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
-		services: `${environment.apiPath}/services/{group}`,
+		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
+		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
+		updateSMS: `${environment.apiPath}/technical-settings/sms`,
 	},
 };

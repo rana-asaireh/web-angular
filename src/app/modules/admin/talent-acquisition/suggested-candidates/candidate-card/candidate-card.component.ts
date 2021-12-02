@@ -29,6 +29,7 @@ export class CandidateCardComponent implements OnInit {
 	@Input() isCandidateSearch = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
+	@Output() movedToInternalDatabase = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	selectApplicant = new Checkbox({
@@ -51,6 +52,7 @@ export class CandidateCardComponent implements OnInit {
 		'apply_applicant',
 		'view_internal_database_fields',
 		'edit_internal_database_fields',
+		'move_to_internal_database',
 	];
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
