@@ -123,6 +123,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}
 
+	// TODO: to be enhanced later
 	// this function just returns an empty array when we don't need the autocomplete functionality
 	typeAheadOperatorFunction: OperatorFunction<string, readonly string[]> = (text$: Observable<string>) => {
 		return text$.pipe(map(() => []));
