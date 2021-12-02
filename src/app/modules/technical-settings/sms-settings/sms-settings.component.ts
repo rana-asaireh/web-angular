@@ -83,14 +83,14 @@ export class SmsSettingsComponent implements OnInit {
 				this.smsFormGroup.removeControl(key);
 			}
 		}
-
 		this.smsInputs = [];
 		if (value && this.smsServiceProvidersMap[value]) {
-			this.smsServiceProvidersMap[value].required_fields.map((field: any) => {
+			const fields = this.smsServiceProvidersMap[value].required_fields;
+			Object.keys(fields).map((fieldKey: string) => {
 				const input = new TextBox({
-					key: field,
-					label: `technical_settings.sms_api_information.${field}`,
-					value: (this.activeSmsService?.required_fields || {})[field] || '',
+					key: fields[fieldKey],
+					label: `technical_settings.sms_api_information.${fieldKey}`,
+					value: (this.activeSmsService?.required_fields || {})[fieldKey] || '',
 					validation: {
 						required: true,
 					},
@@ -102,13 +102,13 @@ export class SmsSettingsComponent implements OnInit {
 		}
 	}
 
-	onSmsEnabledChanged(value?: boolean): void {
-		const functionName: string = value ? 'enable' : 'disable';
+	onSmsEnabledChanged(isEnabled?: boolean): void {
+		const functionName: string = isEnabled ? 'enable' : 'disable';
 		this.formGroup.controls.sms_api_service[functionName]();
 		if (this.smsFormGroup) {
-			for (const key of Object.keys(this.smsFormGroup.controls)) {
+			Object.keys(this.smsFormGroup.controls).map((key: string) => {
 				this.smsFormGroup.controls[key][functionName]();
-			}
+			});
 		}
 	}
 

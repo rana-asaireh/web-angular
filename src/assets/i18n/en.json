@@ -2549,7 +2549,8 @@
         "sms_api_service": "SMS API Service",
         "sms_api_information": {
             "api_sid": "API SID",
-            "api_username": "API Username"
+            "api_username": "API Username",
+            "api_link": "API Link"
         },
         "website_settings": "Website Settings",
         "edit_landing_page": "Edit Landing Page",
