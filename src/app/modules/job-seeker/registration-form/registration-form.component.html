@@ -1,30 +1,43 @@
 <!-- TODO:: link to open public jobs page-->
-<div class="d-flex flex-column">
+<div class="d-flex flex-column container-lg">
 	<div class="d-flex justify-content-end">
 		<hyr-registration-form-steps-generator
 			[numberOfSteps]="2"
 			[activeStepNumber]="0"
 		></hyr-registration-form-steps-generator>
 	</div>
-	<div *ngFor="let section of registrationFormStep?.sections; let index = index" class="mb-3">
-		<div>
-			<h5>{{ section.title }}</h5>
-			<div *ngFor="let field of section.fields; let fieldIndex = index" class="p-3 bg-white primary-border">
-				<div>
-					<hyr-dynamic-input-painter
-						[formGroup]="sectionFields(index, fieldIndex)"
-						[inputData]="field"
-						*ngIf="!field.children?.length"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div *ngIf="field.children?.length" class="bg-body p-3 mt-3 primary-border">
-					<!--                    {{field.key}} ___-->
+	<div class="my-3" *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
+		<h5 class="p-3 primary-border mb-0 border-bottom-0 section-title fs-18 font-weight-bold text-black-50">
+			{{ section.title }}
+		</h5>
+		<div *ngFor="let field of section.fields; let fieldIndex = index">
+			<div class="bg-white p-3" *ngIf="!field.children?.length">
+				<!-- single fields input -->
+				<hyr-dynamic-input-painter
+					[formGroup]="sectionFields(sectionIndex, fieldIndex)"
+					[inputData]="field"
+				></hyr-dynamic-input-painter>
+			</div>
+
+			<!-- composite fields input -->
+			<div *ngIf="field.children?.length" class="bg-white p-3 primary-border">
+				<h6 class="text-capitalize">{{ field.label }}</h6>
+				<!-- composite fields groups -->
+				<div
+					class="primary-radius primary-border p-3 mb-2"
+					*ngFor="
+						let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls;
+						let mainCompositeFieldIndex = index
+					"
+				>
+					<!-- composite group fields input -->
 					<ng-container *ngFor="let subField of field.children; let subIndex = index">
 						<hyr-dynamic-input-painter
 							[formGroup]="
 								subFieldGroup(
-									index,
+									sectionIndex,
 									fieldIndex,
+									mainCompositeFieldIndex,
 									field.key ? field.key : '',
 									subField.key ? subField.key : ''
 								)
@@ -32,13 +45,14 @@
 							[inputData]="subField"
 						></hyr-dynamic-input-painter>
 					</ng-container>
-					<hyr-button
-						type="button"
-						classes="btn-outline-primary btn-sm mt-3"
-						label="others.add_more"
-						*ngIf="field.multiple"
-					></hyr-button>
 				</div>
+				<hyr-button
+					type="button"
+					classes="btn-outline-primary btn-sm mt-3"
+					label="others.add_more"
+					(clicked)="addMoreFields(sectionIndex, fieldIndex, field.key)"
+					*ngIf="field.multiple"
+				></hyr-button>
 			</div>
 		</div>
 	</div>

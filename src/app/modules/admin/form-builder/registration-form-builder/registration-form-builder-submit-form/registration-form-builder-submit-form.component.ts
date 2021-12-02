@@ -1,17 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { FieldsBuilderService } from '../services/fields-builder.service';
+import { FieldsBuilderService } from '../../services/fields-builder.service';
 import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
-import { RegistrationFormSettingsModalComponent } from './components/registration-form-settings-modal/registration-form-settings-modal.component';
+import { RegistrationFormSettingsModalComponent } from '../components/registration-form-settings-modal/registration-form-settings-modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { RegistrationFormBuilderService } from '../services/registration-form-builder.service';
+import { RegistrationFormBuilderService } from '../../services/registration-form-builder.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import {
 	RegistrationForm,
 	RegistrationFormSection,
@@ -20,10 +20,10 @@ import {
 
 @Component({
 	selector: 'hyr-registration-form-builder',
-	templateUrl: './registration-form-builder.component.html',
-	styleUrls: ['./registration-form-builder.component.scss'],
+	templateUrl: './registration-form-builder-submit-form.component.html',
+	styleUrls: ['./registration-form-builder-submit-form.component.scss'],
 })
-export class RegistrationFormBuilderComponent implements OnInit {
+export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	activeStepNumber = 0;
 	isCreateBtnDisabled = false;
 	registrationFormId = '';
@@ -52,8 +52,9 @@ export class RegistrationFormBuilderComponent implements OnInit {
 		private registrationFormBuilderService: RegistrationFormBuilderService,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
+		private router: Router,
 	) {}
-
+	// TODO validate all fields before submit
 	ngOnInit(): void {
 		this.getAvailableInputsList();
 		this.defineStepsFormArray();
@@ -236,6 +237,10 @@ export class RegistrationFormBuilderComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
+
+				setTimeout(() => {
+					this.router.navigate(['/admin/form-builder']);
+				}, REDIRECT_AFTER_TIME);
 			},
 			() => {
 				this.isCreateBtnDisabled = false;
@@ -253,6 +258,9 @@ export class RegistrationFormBuilderComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/form-builder']);
+				}, REDIRECT_AFTER_TIME);
 			},
 			() => {
 				this.isCreateBtnDisabled = false;

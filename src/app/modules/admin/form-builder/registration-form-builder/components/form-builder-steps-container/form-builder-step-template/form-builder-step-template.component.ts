@@ -5,6 +5,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { RegistrationFormSection } from '@shared/models/registration-form.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',
@@ -63,12 +64,15 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	sectionFieldsArray(sectionIndex: number): FormArray {
 		// console.log(this.formSectionArray)
 		// console.log(this.formSectionArray.controls)
+		// console.log(this.sectionsArray(sectionIndex))
 		return this.sectionsArray(sectionIndex).controls.fieldsGroup as FormArray;
 	}
 
 	fieldGroup(sectionIndex: number, fieldIndex: number): FormGroup {
 		// console.log(this.formSectionArray)
 		// console.log(this.formSectionArray.controls)
+		// console.log(fieldIndex)
+		// console.log(this.sectionFieldsArray(sectionIndex))
 		return this.sectionFieldsArray(sectionIndex).controls[fieldIndex] as FormGroup;
 	}
 
@@ -80,21 +84,24 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	// TODO:: check what will happen form multiple array values if deleted section or field
 	// TODO:: update multiple array form on reorder and insert new composite or fields
 
-	dropITemInTemplateSection(): void {
-		console.log('ddddddddddddddddddddd');
+	dropItemInTemplateSection($event: any): void {
+		this.resetFieldFormGroupArray();
+		this.itemDroppedInFormTemplateSection.emit($event);
+		this.syncFieldData();
+	}
 
-		// this.syncFieldData();
-		// console.log()
+	resetFieldFormGroupArray(): void {
+		// Reset fieldsGroup array when action like [reorder, delete field, drop field]
+		this.formStepSections.forEach((_, sectionIndex: number) => {
+			if (this.sectionFieldsArray(sectionIndex)) {
+				this.sectionsArray(sectionIndex).removeControl('fieldsGroup');
+			}
+		});
 	}
 
 	syncFieldData(): void {
 		console.log(this.formStepSections);
 		this.formStepSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
-			console.log(this.sectionFieldsArray(sectionIndex));
-			// if (this.sectionFieldsArray(sectionIndex)) {
-			//     this.sectionFieldsArray(sectionIndex).reset();
-			// }
-
 			this.sectionsArray(sectionIndex).addControl('fieldsGroup', new FormArray([]));
 			console.log(this.sectionsArray(sectionIndex));
 			section.fields?.forEach((field: DynamicInput) => {
@@ -104,15 +111,15 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			});
 		});
 	}
-	// showInputConfigModal(): void {
-	// 	const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
-	// 		size: 'lg',
-	// 		centered: true,
-	// 		backdrop: 'static',
-	// 	});
-	//
-	// 	inputConfigModalReference.componentInstance.showValidations = true;
-	// }
+	showInputConfigModal(): void {
+		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
+			size: 'lg',
+			centered: true,
+			backdrop: 'static',
+		});
+
+		inputConfigModalReference.componentInstance.showValidations = true;
+	}
 
 	multipleButtonUpdated(
 		$event: { event: { control: FormControl; input: Checkbox; targetValue: string }; input: DynamicInput },

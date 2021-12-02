@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FieldsBuilderService } from '../../services/fields-builder.service';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
@@ -20,11 +20,9 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	// TODO :: check if should remove
 	// TODO :: prevent add city without country
 	// TODO trim fields
-	// fieldsType = {
-	// 	single: 'SINGLE',
-	// 	composite: 'COMPOSITE',
-	// };
-	// createFieldTypeShown = this.fieldsType.single;
+
+	// TODO validate all fields before submit
+
 	availableInputsList: DynamicInput[] = [];
 	compositeFormGroup: FormGroup = new FormGroup({});
 	compositeTitle: DynamicInput = {
@@ -47,15 +45,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	currentMoveType = this.moveTypes.EXTERNAL;
 	compositeFieldsChildren: DynamicInput = { label: '', type: '', children: [] };
 	compositeFieldId = '';
-	// selectedFieldDetails: DynamicInput | undefined = {
-	// 	children: [],
-	// 	key: '',
-	// 	label: '',
-	// 	multiple: false,
-	// 	placeholder: '',
-	// 	pre_defined: false,
-	// 	type: '',
-	// };
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -63,6 +52,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		public translateService: TranslateService,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -109,7 +99,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	createCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
 			this.fieldsBuilderService.addCompositeField($event).subscribe(() => {
-				// this.availableInputsList.unshift(dynamicField);
 				this.toastService.show(
 					this.translateService.instant('settings.form_builder.new_composite_field_added_successfully'),
 					{
@@ -117,6 +106,9 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/form-builder/fields-builder']);
+				}, REDIRECT_AFTER_TIME);
 			});
 		} else {
 			scrollToFirstInvalidControl();
@@ -133,6 +125,9 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/form-builder/fields-builder']);
+				}, REDIRECT_AFTER_TIME);
 			});
 		} else {
 			scrollToFirstInvalidControl();

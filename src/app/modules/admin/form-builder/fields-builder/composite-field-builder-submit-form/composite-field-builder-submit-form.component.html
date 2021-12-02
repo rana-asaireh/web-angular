@@ -45,13 +45,13 @@
 									[disabled]="true"
 									class="input-item"
 								></hyr-dynamic-input-painter>
-								<!--                                <hyr-button-->
-								<!--                                    classes="btn-none btn-sm"-->
-								<!--                                    type="button"-->
-								<!--                                    icon="edit"-->
-								<!--                                    (clicked)="showInputConfigModalClicked.emit()"-->
-								<!--                                >-->
-								<!--                                </hyr-button>-->
+								<hyr-button
+									classes="btn-none btn-sm"
+									type="button"
+									icon="edit"
+									(clicked)="showInputConfigModalClicked.emit()"
+								>
+								</hyr-button>
 								<hyr-button
 									classes="btn-none btn-sm"
 									type="button"
@@ -67,13 +67,15 @@
 					<!--                    list: compositeFieldsChildren,-->
 					<!--                    id: this.compositeFields?._id-->
 					<!--                    })-->
-					<hyr-button
-						(clicked)="submitCompositeForm()"
-						type="button"
-						classes="btn-primary mt-2 px-3"
-						[label]="this.compositeFieldId ? 'others.update' : 'others.create'"
-					></hyr-button>
 				</form>
+			</div>
+			<div class="d-flex justify-content-end w-100 mt-2 px-4">
+				<hyr-button
+					(clicked)="submitCompositeForm()"
+					type="button"
+					classes="btn-primary mt-2 px-3"
+					[label]="this.compositeFieldId ? 'others.update' : 'others.create'"
+				></hyr-button>
 			</div>
 		</div>
 

@@ -10,7 +10,7 @@ import { FormBuilderStepsContainerComponent } from './registration-form-builder/
 import { FormBuilderStepTemplateComponent } from './registration-form-builder/components/form-builder-steps-container/form-builder-step-template/form-builder-step-template.component';
 import { FormBuilderAvailableInputsListComponent } from './registration-form-builder/components/form-builder-available-inputs-list/form-builder-available-inputs-list.component';
 import { CompositeFieldBuilderSubmitFormComponent } from './fields-builder/composite-field-builder-submit-form/composite-field-builder-submit-form.component';
-import { RegistrationFormBuilderComponent } from './registration-form-builder/registration-form-builder.component';
+import { RegistrationFormBuilderSubmitFormComponent } from './registration-form-builder/registration-form-builder-submit-form/registration-form-builder-submit-form.component';
 import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { RegistrationFormSettingsModalComponent } from './registration-form-builder/components/registration-form-settings-modal/registration-form-settings-modal.component';
 import { JobSeekerFieldsListComponent } from './fields-builder/job-seeker-fields-list/job-seeker-fields-list.component';
@@ -19,7 +19,7 @@ import { JobSeekerFieldsListComponent } from './fields-builder/job-seeker-fields
 	declarations: [
 		RegistrationFormBuilderListComponent,
 		RegistrationFormStepsGeneratorComponent,
-		RegistrationFormBuilderComponent,
+		RegistrationFormBuilderSubmitFormComponent,
 		FormBuilderStepsContainerComponent,
 		FormBuilderStepTemplateComponent,
 		FormBuilderAvailableInputsListComponent,
