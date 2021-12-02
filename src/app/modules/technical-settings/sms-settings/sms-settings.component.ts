@@ -22,7 +22,7 @@ export class SmsSettingsComponent implements OnInit {
 	smsFormGroup!: FormGroup;
 	smsServiceProvidersMap = {};
 	smsInputs: InputBase[] = [];
-	activeService: ActiveService | undefined;
+	activeSmsService: ActiveService | undefined;
 	smsEnabled = new Checkbox({
 		key: 'sms_enabled',
 		label: 'technical_settings.sms_enabled',
@@ -65,15 +65,15 @@ export class SmsSettingsComponent implements OnInit {
 
 	getActiveService(): void {
 		this.serviceProviderService.getActiveService(SERVICE_PROVIDER_GROUPS.SMS_SERVICES).subscribe(activeService => {
-			this.activeService = activeService;
-			if (this.activeService) {
-				const formValue: any = {
-					sms_enabled: this.activeService.enabled,
-					sms_api_service: this.activeService._id,
+			this.activeSmsService = activeService;
+			if (this.activeSmsService) {
+				const formValue = {
+					sms_enabled: this.activeSmsService.enabled,
+					sms_api_service: this.activeSmsService._id,
 				};
 				this.formGroup.patchValue(formValue);
 			}
-			this.getSmsServiceProviders(this.activeService);
+			this.getSmsServiceProviders(this.activeSmsService);
 		});
 	}
 
@@ -90,7 +90,7 @@ export class SmsSettingsComponent implements OnInit {
 				const input = new TextBox({
 					key: field,
 					label: `technical_settings.sms_api_information.${field}`,
-					value: (this.activeService?.required_fields || {})[field] || '',
+					value: (this.activeSmsService?.required_fields || {})[field] || '',
 					validation: {
 						required: true,
 					},
