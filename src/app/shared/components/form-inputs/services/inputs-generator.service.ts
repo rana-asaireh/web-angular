@@ -18,10 +18,10 @@ export class InputsGeneratorService extends InputBase<string> {
 		if (input?.validation?.required) {
 			validators.push(Validators.required);
 		}
-		if (input?.validation?.min) {
+		if (input?.validation?.min && input?.type !== 'number') {
 			validators.push(Validators.minLength(input.validation?.min));
 		}
-		if (input?.validation?.max) {
+		if (input?.validation?.max && input?.type !== 'number') {
 			validators.push(Validators.maxLength(input.validation?.max));
 		}
 		if (input?.type === 'email') {

@@ -8,6 +8,9 @@
 			class="text-danger fs-13"
 			>*</span
 		>
+		<div class="text-body opacity-3" *ngIf="input?.config?.description">
+			{{ input?.config?.description | translate }}
+		</div>
 	</label>
 
 	<div [ngSwitch]="input.controlType">
@@ -81,7 +84,12 @@
 		>
 		</hyr-time-picker>
 
-		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"> </hyr-textarea>
+		<hyr-textarea
+			*ngSwitchCase="'textarea'"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="textAreaInputUpdated($event)"
+		></hyr-textarea>
 
 		<hyr-counter
 			*ngSwitchCase="'counter'"
@@ -166,6 +174,16 @@
 			class="my-1"
 		>
 			{{ 'validation.phone_should_be_valid_syntax' | translate }}
+		</div>
+		<div
+			*ngIf="field?.touched && form.controls[controlName ? controlName : input.key]?.errors?.custom"
+			class="my-1"
+		>
+			<ng-container
+				*ngFor="let item of form.controls[controlName ? controlName : input.key]?.errors?.custom | keyvalue"
+			>
+				{{ $any(item.value) | translate }}
+			</ng-container>
 		</div>
 	</div>
 </div>

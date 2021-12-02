@@ -105,7 +105,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						hideTopLabel: true,
 						radioListClasses: 'flex-column',
 						values: this.inputData.options?.map((inputOption: any) => {
-							return { value: inputOption.option, label: inputOption.option };
+							return { value: inputOption.option, label: inputOption.label || inputOption.option };
 						}),
 						...this.inputData?.config,
 					},

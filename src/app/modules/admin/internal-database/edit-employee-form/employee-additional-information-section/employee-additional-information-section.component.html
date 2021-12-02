@@ -1,0 +1,38 @@
+<div class="p-4 fs-15">
+	<h6 class="fs-17 mb-4">{{ 'internal_database.additional_information' | translate }}</h6>
+	<div class="row border-bottom pb-4 mb-4">
+		<div class="col-md-3">
+			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="currentStatus"></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input [form]="form" [input]="eclJoiningDate"></hyr-form-input>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input [form]="form" [input]="demobDatePlanned"></hyr-form-input>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input [form]="form" [input]="demobDateConfirmed"></hyr-form-input>
+		</div>
+	</div>
+	<div class="row mb-3">
+		<div class="col-md-3">
+			<hyr-form-input [form]="form" [input]="newProjectName"></hyr-form-input>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input [form]="form" [input]="plannedJoiningDate"></hyr-form-input>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input [form]="form" [input]="lastGrade"></hyr-form-input>
+		</div>
+	</div>
+	<div class="row border-bottom pb-4 mb-4">
+		<div class="col-md-9">
+			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="remark"></hyr-dynamic-input-painter>
+		</div>
+	</div>
+	<hyr-employee-talent-form
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[selectedTalents]="selectedTalents"
+	></hyr-employee-talent-form>
+</div>

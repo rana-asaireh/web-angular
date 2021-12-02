@@ -19,7 +19,13 @@ export class JobPostFieldService {
 		'yearsOfExperienceFrom',
 		'yearsOfExperienceTo',
 	];
-	public datePickerFields = ['jobStartDate', 'jobExpiryDate', 'joiningDate'];
+	public datePickerFields = [
+		'jobStartDate',
+		'jobExpiryDate',
+		'joiningDate',
+		'jobRequestStartDate',
+		'jobRequestEndDate',
+	];
 	public dropdownFields = [
 		'jobType',
 		'countryOfTheJob',
@@ -30,7 +36,7 @@ export class JobPostFieldService {
 		'experienceLevel',
 		'country',
 		'gender',
-		'martialStatus',
+		'maritalStatus',
 		'nationalities',
 		'assessmentTestForCandidates',
 		'jobQuestionsGroups',

@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { RemindersService } from './reminders.service';
-import { Reminders } from '@shared/models/reminders.model';
+import { Reminder, Reminders } from '@shared/models/reminders.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -82,5 +82,10 @@ export class RemindersComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.getRemindersList(this.pagination.page);
+	}
+
+	getReminderAction(reminder: Reminder): string {
+		const currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase();
+		return reminder.action?.translations?.[currentLanguage]?.action || reminder?.action?.action;
 	}
 }

@@ -202,6 +202,11 @@ export const apiPaths = {
 				update: `${environment.apiPath}/locations/{id}`,
 				delete: `${environment.apiPath}/locations/{id}`,
 			},
+			list: `${environment.apiPath}/drop-downs?q={type}`,
+			create: `${environment.apiPath}/drop-downs?q={type}`,
+			update: `${environment.apiPath}/drop-downs/{id}?q={type}`,
+			delete: `${environment.apiPath}/drop-downs/{id}?q={type}`,
+			get: `${environment.apiPath}/drop-downs/{id}?q={type}`,
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -290,6 +295,7 @@ export const apiPaths = {
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
+			inviteCandidateToApply: `${environment.apiPath}/job-seeker/{job_seeker_id}/invite-to/{job_post_id}`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
@@ -397,6 +403,11 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/visa-management/{id}`,
 			update: `${environment.apiPath}/visa-management/{id}`,
 			getItem: `${environment.apiPath}/visa-management/{id}`,
+		},
+		internalDatabase: {
+			get: `${environment.apiPath}/job-seeker/{id}/internal-database`,
+			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
+			moveToInternalDatabase: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-database`,
 		},
 	},
 	jobSeeker: {

@@ -39,6 +39,7 @@
 	</div>
 	<div class="py-3 w-100 border-bottom">
 		<hyr-arrow-stepper
+			*ngIf="canSeeStages"
 			[steps]="jobItem.job_post.stages_clone"
 			size="sm"
 			[activatePrevious]="true"

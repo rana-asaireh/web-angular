@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
 
@@ -7,7 +7,7 @@ import { FormGroup } from '@angular/forms';
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent implements OnInit, OnChanges {
+export class FormInputComponent implements OnInit {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
@@ -31,6 +31,8 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() datepickerUpdated = new EventEmitter<any>();
 	@Output() timePickerUpdated = new EventEmitter<any>();
+	@Output() textAreaUpdated = new EventEmitter<any>();
+	@Output() DateSchemaCreated = new EventEmitter();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 
@@ -86,6 +88,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 		this.dateUpdated.emit(event);
 	}
 
+	textAreaInputUpdated(event: any): void {
+		this.textAreaUpdated.emit(event);
+	}
+
 	counterInputIncremented(): void {
 		this.increment.emit();
 	}
@@ -115,8 +121,6 @@ export class FormInputComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {}
-
-	ngOnChanges(): void {}
 
 	get field(): any {
 		return this.form.get(this.input.key);
