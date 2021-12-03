@@ -88,7 +88,7 @@ export class SmsSettingsComponent implements OnInit {
 			const fields = this.smsServiceProvidersMap[value].required_fields;
 			Object.keys(fields).map((fieldKey: string) => {
 				const input = new TextBox({
-					key: fields[fieldKey],
+					key: fieldKey,
 					label: `technical_settings.sms_api_information.${fieldKey}`,
 					value: (this.activeSmsService?.required_fields || {})[fieldKey] || '',
 					validation: {
