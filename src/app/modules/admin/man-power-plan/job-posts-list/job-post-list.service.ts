@@ -42,10 +42,10 @@ export class JobPostListService {
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER,
-			label: 'man_power_plan.share_with_job_posting_services',
+			label: 'man_power_plan.share',
 			roles: [],
 			permission: ADMIN_ROLES.JOB_POST_SHARE,
-			confirmationLabel: 'man_power_plan.share_with_job_posting_services',
+			confirmationLabel: 'man_power_plan.share',
 			icon: 'share',
 		},
 		{
@@ -174,13 +174,17 @@ export class JobPostListService {
 		);
 	}
 
-	performAction(id: string, action: string, bodyInfo?: any): Observable<any> {
+	performAction(id: string, action: string, bodyInfo?: any, params?: any): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
 			body = bodyInfo;
 		}
 		return this.http
-			.put(`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`, body)
+			.put(
+				`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`,
+				body,
+				params ? { params } : {},
+			)
 			.pipe(
 				map((data: any) => {
 					return data;
