@@ -304,6 +304,7 @@
 		"heading_color": "لون العنوان",
 		"text_color": "لون الخط",
 		"change_logo": "تغيير الشعار",
+		"templates": "القوالب",
 		"roles": {
 			"list.header_text": "قائمة الأدوار",
 			"create_label": "قائمة الأدوار",
@@ -759,6 +760,12 @@
 			"approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
 			"notification_on_publish": "إعلام عند النشرh"
 		},
+		"sms_templates": {
+            "sms_templates": "قوالب رسائل الموبايل",
+            "sms_content": "محتوى الرسالة",
+            "sms_enabled": "تفعيل إشعار الهاتف",
+            "sms_template_updated_successfully": "تم تحديث قالب الرسالة بنجاح!"
+        },
 		"internal_benchmarking": {
 			"internal_benchmarking": "المقارنة المعيارية الداخلية",
 			"basic": "الأساسي ({{currency}})",
@@ -2408,7 +2415,16 @@
 		"scripts": "نصوص",
 		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
 		"job_seeker_settings": "إعدادات الباحثين عن العمل",
-		"can_see_stages": "يستطيع رؤية المراحل",
+        "can_see_stages": "يستطيع رؤية المراحل",
+		"sms_settings": "إعدادات الرسائل",
+        "sms_enabled": "تفعيل الرسائل",
+        "sms_api_service": "موزد خدمة الرسائل",
+		"sms_api_information": {
+            "api_sid": "رقم حساب المزود",
+            "api_username": "اسم مستخدم مزود الرسائل"
+        },
+		"website_settings": "إعدادات الموقع",
+		"edit_landing_page": "تحرير الصفحة الرئيسية",
 		"hidden_fields": "الحقول المخفية",
 		"job_application": "طلب الوظيفة",
 		"can_apply_candidate_to_job": "تقديم مرشح للوظيفة",

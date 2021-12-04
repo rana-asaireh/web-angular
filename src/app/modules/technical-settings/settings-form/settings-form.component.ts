@@ -25,6 +25,7 @@ import { List } from '@shared/models/dropdown-values.model';
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
+	websiteSettings: any = {};
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -195,6 +196,7 @@ export class SettingsFormComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
+			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
 			if (websiteSettings.default_values) {
 				formValue = {
