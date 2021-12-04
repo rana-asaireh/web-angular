@@ -47,7 +47,7 @@ export class TemplatesContainerComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.smsEnabled = settings.sms_settings.enabled;
+			this.smsEnabled = settings.sms_settings?.enabled;
 		});
 	}
 
