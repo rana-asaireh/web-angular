@@ -816,7 +816,12 @@
             "jobseeker_offer_approval": "Job Seeker Offer Approval",
             "recruiter_assignment_email": "Recruiter Assignment Email",
             "approver_approval_email": "Approver Approval Email",
-            "notification_on_publish": "Notification On Publish"
+            "notification_on_publish": "Notification On Publish",
+            "job_post_emails": "Job post emails",
+            "share_profile": "Share profile",
+            "agency_emails": "Agency emails",
+            "job_applications": "Job applications",
+            "sla_reminders": "Sla reminders"
         },
         "internal_benchmarking": {
             "internal_benchmarking": "Internal Benchmarking",
