@@ -319,6 +319,7 @@
 			"super_admin": "المشرف المتميز",
 			"add_role": "أضف دورًا جديدًا",
 			"edit_role": "تحديث دور المستخدم",
+			"view_role": "عرض دور المستخدم",
 			"tabs": "علامات التبويب المتوفرة",
 			"tabs_content": "امتيازات الوصول",
 			"roles_list": "الأدوار - قائمة",
@@ -514,7 +515,8 @@
 			"dropdowns_delete": "القائمة المنسدلة - حذف",
 			"dropdowns_list": "القائمة المنسدلة - قائمة",
 			"Internal Database": "قاعدة البيانات الداخلية",
-			"dropdowns": "القائمة المنسدلة"
+			"dropdowns": "القائمة المنسدلة",
+			"description": "الوصف"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",

@@ -327,6 +327,7 @@
             "super_admin": "super admin",
             "add_role": "Add new role",
             "edit_role": "Update User Role",
+            "view_role": "View User Role",
             "tabs": "Available Tabs",
             "tabs_content": "Access Privileges",
             "roles_list": "Roles - List",
@@ -570,7 +571,8 @@
             "dropdowns_delete": "Dropdown - Delete",
             "dropdowns_list": "Dropdown - List",
             "Internal Database": "Internal Database",
-            "dropdowns": "Dropdown"
+            "dropdowns": "Dropdown",
+            "description": "Description"
         },
         "evaluation_form": {
             "select_category": "Select Category",
