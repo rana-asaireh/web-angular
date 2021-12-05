@@ -11,9 +11,10 @@ export class RadioComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
-
 	// unique value for each radio button in group
 	@Input() controlName: any;
+	// this is used to make sure we always get a unique id for the radio buttons
+	id = Date.now();
 
 	constructor() {
 		this.input = {
