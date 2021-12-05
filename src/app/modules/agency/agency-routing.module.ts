@@ -19,7 +19,7 @@ const routes: Routes = [
 		canActivate: [IsAgencyGuard],
 	},
 	{ path: 'upload-cv', component: UploadCvSubmitComponent, canActivate: [IsAgencyGuard] },
-	{ path: 'job-details/:jobPostId', component: JobDetailsComponent, canActivate: [IsAgencyGuard] },
+	{ path: 'job-details/:id', component: JobDetailsComponent, canActivate: [IsAgencyGuard] },
 	{ path: 'application-details/:applicationId', component: ApplicationPageComponent, canActivate: [IsAgencyGuard] },
 	{ path: '', component: AgencyComponent, canActivate: [IsAgencyGuard] },
 ];
