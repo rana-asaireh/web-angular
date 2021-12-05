@@ -1572,7 +1572,9 @@
         "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date",
         "send_regret_email_to_candidates": "Send regret email to candidates",
         "close_job_post_hint": "All candidates will be moved to the unsuccessful stage.",
-        "note": "Note"
+        "note": "Note",
+        "targeted_jobseeker_registration_forms": "Targeted Jobseeker Registration Forms",
+        "registration_forms": "Registration Forms"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
