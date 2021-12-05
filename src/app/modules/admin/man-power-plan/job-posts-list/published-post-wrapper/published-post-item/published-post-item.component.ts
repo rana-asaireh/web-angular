@@ -272,9 +272,6 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	get closedVacancies(): number {
-		return (
-			this.jobPost?.stages_clone?.find((stage: Stage) => stage.order === STAGE_ORDER.SUCCESSFUL)
-				?.applications_count || 0
-		);
+		return this.jobPost?.closed_vacancies || 0;
 	}
 }
