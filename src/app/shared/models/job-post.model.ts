@@ -224,6 +224,7 @@ export interface BasicDetailsPopulated {
 	budgeted: boolean;
 	number_of_vacancies: number;
 	job_request_limited: JobRequestLimited;
+	final_approvers?: Approver[];
 }
 
 export interface ExtraDetailsPopulated {

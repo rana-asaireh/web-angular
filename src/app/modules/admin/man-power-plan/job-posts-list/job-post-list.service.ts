@@ -361,6 +361,9 @@ export class JobPostListService {
 			(this.currentUserService.isSuperAdmin() ||
 				jobPost.basic_details.approvers.some(approver => {
 					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
+				}) ||
+				jobPost.basic_details?.final_approvers?.some(approver => {
+					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
 				}))
 		) {
 			return this.receivedJobActionsArr.filter(action => {
