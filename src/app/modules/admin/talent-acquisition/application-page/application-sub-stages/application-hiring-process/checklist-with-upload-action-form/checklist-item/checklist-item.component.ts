@@ -459,7 +459,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
 				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES)
 		) {
-			const commentControl = this.formGroup?.get(this.inputPainterData?.label + '_comment');
+			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
 		}
 		this.checklistAction
