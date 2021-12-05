@@ -304,6 +304,7 @@
 		"heading_color": "لون العنوان",
 		"text_color": "لون الخط",
 		"change_logo": "تغيير الشعار",
+		"templates": "القوالب",
 		"roles": {
 			"list.header_text": "قائمة الأدوار",
 			"create_label": "قائمة الأدوار",
@@ -759,6 +760,12 @@
 			"approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
 			"notification_on_publish": "إعلام عند النشرh"
 		},
+		"sms_templates": {
+            "sms_templates": "قوالب رسائل الموبايل",
+            "sms_content": "محتوى الرسالة",
+            "sms_enabled": "تفعيل إشعار الهاتف",
+            "sms_template_updated_successfully": "تم تحديث قالب الرسالة بنجاح!"
+        },
 		"internal_benchmarking": {
 			"internal_benchmarking": "المقارنة المعيارية الداخلية",
 			"basic": "الأساسي ({{currency}})",
@@ -1281,6 +1288,7 @@
 		"replacements": "الاستبدال",
 		"job_templates": "قوالب الوظائف",
 		"man_power_plan": "خطة الطاقة البشرية",
+        "external_shares": "المشاركة الخارجية",
 		"budgeted_vacancies": "الوظائف الشاغرة في الميزانية",
 		"published_jobs": "الوظائف المنشورة",
 		"job_requisitions": "طلبات العمل",
@@ -1465,6 +1473,7 @@
 		"application_stages": "مراحل التقديم للوظيفة",
 		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
 		"units": "الوحدات",
+        "share": "مشاركة",
 		"share_with_job_posting_services": "مشاركة مع موفري الوظائف",
 		"select_job_posting_service_error_msg": "يرجى تحديد موفري الوظائف",
 		"latest_share_on": "أحدث مشاركة في",
@@ -1472,7 +1481,10 @@
 		"service_name": "اسم الخدمة",
 		"response": "الإجابة",
 		"error": "الخطأ",
-		"field": "الحقل"
+		"field": "الحقل",
+		"send_regret_email_to_candidates": "إرسال بريد إلكتروني مع الأسف إلى المرشحين",
+		"close_job_post_hint": "سيتم نقل جميع المرشحين إلى مرحلة غير مؤهل.",
+		"note": "ملاحظة"
 	},
 	"talent_acquisition": {
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
@@ -2406,7 +2418,16 @@
 		"scripts": "نصوص",
 		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
 		"job_seeker_settings": "إعدادات الباحثين عن العمل",
-		"can_see_stages": "يستطيع رؤية المراحل",
+        "can_see_stages": "يستطيع رؤية المراحل",
+		"sms_settings": "إعدادات الرسائل",
+        "sms_enabled": "تفعيل الرسائل",
+        "sms_api_service": "موزد خدمة الرسائل",
+		"sms_api_information": {
+            "api_sid": "رقم حساب المزود",
+            "api_username": "اسم مستخدم مزود الرسائل"
+        },
+		"website_settings": "إعدادات الموقع",
+		"edit_landing_page": "تحرير الصفحة الرئيسية",
 		"hidden_fields": "الحقول المخفية",
 		"job_application": "طلب الوظيفة",
 		"can_apply_candidate_to_job": "تقديم مرشح للوظيفة",

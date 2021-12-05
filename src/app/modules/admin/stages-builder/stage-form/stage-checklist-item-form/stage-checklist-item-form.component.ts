@@ -362,13 +362,14 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.inChargeRequiredError = !this.isInChargeValid();
 		if (this.form?.valid && !this.inChargeRequiredError) {
 			const formValue = this.form.getRawValue();
+			const isDocument = !!formValue.document;
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,
-				document: !!formValue.document,
+				document: isDocument,
 				two_way_upload: !!formValue.two_way_upload,
 				incharge: this.getInCharge(formValue),
-				input_definition: this.getInputDefinition(),
+				...(!isDocument && { input_definition: this.getInputDefinition() }),
 				selectedProjectLocations: this.selectedProjectLocations,
 				exclude_project_locations: !!formValue.exclude_project_locations,
 				exclude_candidate_nationalities: !!formValue.exclude_candidate_nationalities,

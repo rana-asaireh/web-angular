@@ -1,10 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
-import { EmailTemplate } from '@shared/models/email-templates';
+import { EmailTemplate } from '@shared/models/templates';
 import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -15,11 +14,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class EditorFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() alertType = ALERT_TYPES.ERROR;
 	@Input() isLoading = false;
 	@Input() isDisabled = false;
-	@Input() alertMessage = '';
-	@Input() successMsg = '';
 	@Input() emailData: EmailTemplate = {
 		_id: '',
 		content: '',

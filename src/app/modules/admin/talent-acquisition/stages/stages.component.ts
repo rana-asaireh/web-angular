@@ -289,6 +289,14 @@ export class StagesComponent implements OnInit {
 		formGroupValue = formGroupValue.formValue;
 		const filterSchema = [
 			{
+				name: 'agency',
+				control: formGroupValue?.agency,
+			},
+			{
+				name: 'registration_form',
+				control: formGroupValue?.registration_form,
+			},
+			{
 				name: 'country',
 				control: formGroupValue.location?.country,
 			},

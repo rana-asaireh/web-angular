@@ -533,3 +533,7 @@ export const A4_SIZE = {
 	WIDTH: 21,
 	HEIGHT: 29.7,
 };
+
+export const SERVICE_PROVIDER_GROUPS = {
+	SMS_SERVICES: 'sms_services',
+};

@@ -281,6 +281,9 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
 		},
+		smsTemplates: {
+			update: `${environment.apiPath}/email-templates/{id}/sms`,
+		},
 		internalBenchmarking: {
 			getAll: `${environment.apiPath}/internal-benchmark`,
 			delete: `${environment.apiPath}/internal-benchmark/{id}`,
@@ -485,5 +488,8 @@ export const apiPaths = {
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
+		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
+		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
+		updateSMS: `${environment.apiPath}/technical-settings/sms`,
 	},
 };

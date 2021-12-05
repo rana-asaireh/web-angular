@@ -2,6 +2,7 @@ import { RegistrationFormItemModel } from '@shared/models/registration-form-item
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Item } from './dropdown-values.model';
+import { Agency } from './agency.model';
 export interface FilterAccordionSectionBasicChild {
 	name?: string;
 	id?: string;
@@ -144,6 +145,7 @@ export interface Filters {
 	type_of_user?: TypeOfUser[];
 	current_job_type?: CurrentJobType[];
 	notice_period?: any[];
+	agency?: Agency[];
 }
 
 export interface FilterValueSchema {
