@@ -1,4 +1,3 @@
-import { Stage } from '@shared/models/stages.model';
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,7 +9,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, LANGUAGE, STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
