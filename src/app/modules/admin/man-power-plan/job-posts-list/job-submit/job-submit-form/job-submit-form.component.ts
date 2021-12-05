@@ -46,7 +46,6 @@ import { SkillsList } from '@shared/models/skills.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
-
 @Component({
 	selector: 'hyr-job-submit-form',
 	templateUrl: './job-submit-form.component.html',
@@ -151,7 +150,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	isJobRequestLimited: InputBase<string | boolean> = new Checkbox({
 		key: 'isJobRequestLimited',
 		label: 'man_power_plan.is_job_request_limited',
-		value: true,
+		value: false,
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
@@ -1060,6 +1059,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
+			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
 			this.setJobRequestEndDateValidators(changes?.formInitialValue?.currentValue?.isJobRequestLimited);
 		}
 		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
@@ -1938,6 +1938,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 	checkboxUpdated(event: any, field: JobPostField): void {
 		if (field?.key === 'isJobRequestLimited') {
+			this.isJobRequestLimited.value = event.control.value;
 			this.setJobRequestEndDateValidators(event.control.value);
 		} else if (field?.groupLabel === 'joining_date') {
 			if (event.control.value) {
