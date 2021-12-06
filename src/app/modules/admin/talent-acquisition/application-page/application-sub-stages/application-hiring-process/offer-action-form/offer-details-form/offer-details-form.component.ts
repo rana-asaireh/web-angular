@@ -491,6 +491,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				value: yearMonthDay(generateDateObject(this.application.jobseeker?.date_of_birth)),
 			},
 			{ name: '${Candidate_Marital_Status}', value: this.application.jobseeker?.marital_status?.job_seeker },
+			{ name: '${Candidate_Marital_Status}', value: this.application.jobseeker?.marital_status?.job_seeker },
 			{
 				name: '${Org_Structure_Units}',
 				value: this.generateOrgStructureUnits(this.application.job_post.basic_details.org_structure_units),
@@ -511,16 +512,16 @@ export class OfferDetailsFormComponent implements OnInit {
 		return '';
 	}
 
-	generateOrgStructureUnits(OrgStructureUnits: OrgStructureUnit[]): string {
-		if (!OrgStructureUnits) {
+	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[]): string {
+		if (!orgStructureUnits) {
 			return '';
 		}
-		let OrgStructureUnitsString = '<table><tbody><tr>';
-		OrgStructureUnits.forEach(orgStructureUnit => {
-			OrgStructureUnitsString += '<td>' + orgStructureUnit.name + '</td>';
+		let orgStructureUnitsString = '<table><tbody><tr>';
+		orgStructureUnits.forEach(orgStructureUnit => {
+			orgStructureUnitsString += '<td>' + orgStructureUnit.name + '</td>';
 		});
-		OrgStructureUnitsString += '</tr></tbody></table>';
-		return OrgStructureUnitsString;
+		orgStructureUnitsString += '</tr></tbody></table>';
+		return orgStructureUnitsString;
 	}
 
 	generateSalaryScaleUnits(salaryScaleUnits: any[]): string {
