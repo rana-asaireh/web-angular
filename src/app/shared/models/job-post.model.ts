@@ -248,6 +248,7 @@ export interface SelectionCriteriaPopulated {
 	experience_level: boolean;
 	gender: boolean;
 	language: boolean;
+	jobseeker_registration_from: boolean;
 	_id: string;
 }
 
