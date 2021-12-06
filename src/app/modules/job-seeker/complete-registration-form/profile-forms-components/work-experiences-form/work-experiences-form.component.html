@@ -17,19 +17,18 @@
 			></hyr-button>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2">
-			<hyr-form-input [controlName]="'company'" [input]="company" [form]="workExperiencesFormGroup(index)">
+			<hyr-form-input [controlName]="'company'" [input]="company" [form]="$any(workExperiencesForm)">
 			</hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('job')">
-			<hyr-form-input [controlName]="'job'" [input]="job" [form]="workExperiencesFormGroup(index)">
-			</hyr-form-input>
+			<hyr-form-input [controlName]="'job'" [input]="job" [form]="$any(workExperiencesForm)"> </hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('sector')">
 			<hyr-form-input
 				[input]="sector"
 				[controlName]="'sector'"
 				(dropDownSearch)="getSectorsList($event)"
-				[form]="workExperiencesFormGroup(index)"
+				[form]="$any(workExperiencesForm)"
 			>
 			</hyr-form-input>
 		</div>
@@ -37,7 +36,7 @@
 			<hyr-form-input
 				[input]="country"
 				controlName="country"
-				[form]="workExperiencesFormGroup(index)"
+				[form]="$any(workExperiencesForm)"
 				(dropdownChanged)="countryChanged($event, index)"
 				(dropDownSearch)="getCountriesList($event)"
 				(dropdownCleared)="countryCleared(index)"
@@ -48,15 +47,15 @@
 				[input]="citiesInputArray[index]"
 				[controlName]="'city'"
 				(dropDownSearch)="getCitiesList(index, $event)"
-				[form]="workExperiencesFormGroup(index)"
+				[form]="$any(workExperiencesForm)"
 			>
 			</hyr-form-input>
 		</div>
 		<hyr-work-experience-date-form
-			[startDateValue]="workExperiencesForms.controls[index].value.start_date"
-			[endDateValue]="workExperiencesForms.controls[index].value.end_date"
+			[startDateValue]="workExperiencesForm.value.start_date"
+			[endDateValue]="workExperiencesForm.value.end_date"
 			[workExperiencesForms]="workExperiencesForms"
-			[form]="workExperiencesFormGroup(index)"
+			[form]="$any(workExperiencesForm)"
 			[currentlyWorking]="currentlyWorking"
 			[fieldsList]="fieldsList"
 			[index]="index"
@@ -65,12 +64,12 @@
 		</hyr-work-experience-date-form>
 		<div
 			class="col-12 my-2 d-flex justify-content-start"
-			*ngIf="checkFieldAvailable('default') && workExperiencesFormGroup(index).controls.currently_working.value"
+			*ngIf="checkFieldAvailable('default') && $any(workExperiencesForm).controls.currently_working.value"
 		>
 			<hyr-form-input
 				[input]="default"
 				[controlName]="'default'"
-				[form]="workExperiencesFormGroup(index)"
+				[form]="$any(workExperiencesForm)"
 				(checkboxUpdated)="defaultUpdated($event, index)"
 			>
 			</hyr-form-input>
@@ -79,9 +78,24 @@
 			<hyr-form-input
 				[input]="rolesAndResponsibilities"
 				[controlName]="'roles_and_responsibilities'"
-				[form]="workExperiencesFormGroup(index)"
+				[form]="$any(workExperiencesForm)"
 			>
 			</hyr-form-input>
+		</div>
+		<div class="col-12 mt-2">
+			<hyr-internal-database-work-experience-form
+				*ngIf="
+					isProfile &&
+					websiteSettings?.internal_database &&
+					projectFieldsList &&
+					projectSubfieldsList &&
+					projectProductsList
+				"
+				[formGroup]="$any(workExperiencesForm)"
+				[projectFieldsList]="projectFieldsList"
+				[projectSubfieldsList]="projectSubfieldsList"
+				[projectProductsList]="projectProductsList"
+			></hyr-internal-database-work-experience-form>
 		</div>
 	</div>
 

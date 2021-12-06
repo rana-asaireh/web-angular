@@ -158,6 +158,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					this.countrySchema = new Dropdown({
 						key: 'countryForCityOrUniversity',
 						label: 'talent_acquisition.country',
+						placeholder: this.inputData.placeholder || '',
 						value: this.selectedCountry,
 						config: {
 							isReadOnly: this.disabled,
@@ -171,6 +172,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
+					placeholder: this.inputData.placeholder || '',
 					value: answer,
 					config: {
 						isReadOnly: this.disabled,
@@ -180,6 +182,15 @@ export class DynamicInputPainterComponent implements OnChanges {
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
+					...(this.inputData?.dropdown_values_options_exist && {
+						options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
+							return {
+								id: index,
+								key: option1._id,
+								value: option1.option,
+							};
+						}),
+					}),
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
