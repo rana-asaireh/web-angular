@@ -34,4 +34,22 @@
 			</ul>
 		</div>
 	</div>
+	<div class="row" *ngIf="websiteSettings?.internal_database">
+		<div class="col-md-6 row" *ngIf="field.project_field?.translations">
+			<span class="col-md-6 text-headings">{{ 'job_seeker.project_field' | translate }}: </span>
+			{{ field.project_field?.translations[translateService.currentLang.toUpperCase()]?.name }}
+		</div>
+		<div class="col-md-6 row" *ngIf="field.project_sub_field?.translations">
+			<span class="col-md-6 text-headings">{{ 'job_seeker.project_subfield' | translate }}: </span>
+			{{ field.project_sub_field?.translations[translateService.currentLang.toUpperCase()]?.name }}
+		</div>
+		<div class="col-md-6 row" *ngIf="field.project_product?.translations">
+			<span class="col-md-6 text-headings">{{ 'job_seeker.project_product' | translate }}: </span>
+			{{ field.project_product?.translations[translateService.currentLang.toUpperCase()]?.name }}
+		</div>
+		<div class="col-md-6 row" *ngIf="field.remark">
+			<span class="col-md-6 text-headings">{{ 'job_seeker.remark' | translate }}: </span>
+			{{ field.remark }}
+		</div>
+	</div>
 </div>

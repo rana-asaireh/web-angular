@@ -69,6 +69,7 @@ import { ConfirmRankModalComponent } from './stages/action-modals/add-rank-modal
 import { InternalDatabaseSectionComponent } from './suggested-candidates/internal-database-section/internal-database-section.component';
 import { InternalDatabaseItemComponent } from './suggested-candidates/internal-database-section/internal-database-item/internal-database-item.component';
 import { InviteCandidateToJobModalComponent } from './stages/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
+import { CalculateBenchmarkFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/calculate-benchmark-form/calculate-benchmark-form.component';
 
 const declarations = [
 	StagesComponent,
@@ -135,7 +136,7 @@ const declarations = [
 	InviteCandidateToJobModalComponent,
 ];
 @NgModule({
-	declarations: [declarations],
+	declarations: [declarations, CalculateBenchmarkFormComponent],
 	imports: [
 		CommonModule,
 		TalentAcquisitionRoutingModule,

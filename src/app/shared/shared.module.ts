@@ -74,6 +74,7 @@ import { LocalizedDatePipe } from './pipes/localized-date.pipe';
 import { StickySideBareDirective } from './components/sticky-side-bar/sticky-side-bar.directive';
 import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
+import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 
 const components = [
 	TextBoxComponent,
@@ -137,6 +138,7 @@ const components = [
 	StickySideBareDirective,
 	SkeletonLoaderComponent,
 	SocialButtonsContentComponent,
+	DateRangeComponent,
 ];
 
 @NgModule({

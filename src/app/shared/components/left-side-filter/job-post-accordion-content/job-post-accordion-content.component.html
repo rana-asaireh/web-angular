@@ -43,6 +43,8 @@
 					[min]="child.min"
 					[max]="child.max"
 					[showPlusOnMax]="true"
+					[fromValue]="form.get(section.key)?.get(child.key || '')?.value?.from"
+					[toValue]="form.get(section.key)?.get(child.key || '')?.value?.to"
 					class="w-100"
 					(changed)="rangeChanged(child, $event)"
 				>
@@ -81,6 +83,21 @@
 					*ngIf="child.children.length > (child.itemLimit || itemLimit)"
 					[label]="child.showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
 				></hyr-button>
+			</div>
+			<div *ngIf="child.isDynamicInput" class="w-100" [ngClass]="child.classes">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="child.dynamicInput"
+					(dropDownChanged)="filterChanged.emit()"
+					(radioChanged)="filterChanged.emit()"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div *ngIf="child.isDateRange" class="w-100">
+				<hyr-date-range
+					[form]="formGroup"
+					[dateRangeInfo]="child"
+					(dateChanged)="filterChanged.emit()"
+				></hyr-date-range>
 			</div>
 		</div>
 	</div>

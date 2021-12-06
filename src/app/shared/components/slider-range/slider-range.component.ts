@@ -1,23 +1,42 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 
 @Component({
 	selector: 'hyr-slider-range',
 	templateUrl: './slider-range.component.html',
 	styleUrls: ['./slider-range.component.scss'],
 })
-export class SliderRangeComponent implements OnInit {
+export class SliderRangeComponent implements OnInit, OnChanges {
 	constructor() {}
 	@Output() changed = new EventEmitter();
 	@Input() step = 1;
 	@Input() min = 0;
 	@Input() max = 10000;
 	@Input() showPlusOnMax = false;
+	@Input() fromValue: number | undefined;
+	@Input() toValue: number | undefined;
 	from = 0;
 	to = 10000;
 
 	ngOnInit(): void {
 		this.from = this.min;
 		this.to = this.max;
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.fromValue && this.fromValue !== null && this.fromValue !== undefined) {
+			if (this.fromValue < this.min) {
+				this.from = this.min;
+			} else {
+				this.from = this.fromValue;
+			}
+		}
+		if (changes.toValue && this.toValue !== null && this.toValue !== undefined) {
+			if (this.toValue > this.max) {
+				this.to = this.max;
+			} else {
+				this.to = this.toValue;
+			}
+		}
 	}
 
 	sliderChanged(): void {

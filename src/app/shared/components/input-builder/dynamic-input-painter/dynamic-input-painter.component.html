@@ -22,6 +22,7 @@
 	[dropdownKey]="inputData.dropdown_values_key || null"
 	[dropdownType]="inputData?.dropdown_values_type || DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
 	[selectedCountry]="selectedCountry"
+	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownChanged.emit($event)"
 ></hyr-dropdown-values-renderer>
 <hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown"></hyr-form-input>

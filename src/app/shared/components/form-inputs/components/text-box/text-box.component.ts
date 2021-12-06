@@ -7,8 +7,12 @@ import {
 	KeyValueDiffer,
 	KeyValueDiffers,
 	DoCheck,
+	ViewChild,
+	ElementRef,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Observable, OperatorFunction } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
 @Component({
 	selector: 'hyr-text-box',
@@ -23,6 +27,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	@Output() inputBlur = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
+	@ViewChild('textBox') textBox!: ElementRef;
 	minErrorMsg = false;
 	maxErrorMsg = false;
 	// to detect changes in min and max properties inside this.input.validation
@@ -116,5 +121,18 @@ export class TextBoxComponent implements OnInit, DoCheck {
 
 	onBlur(): void {
 		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
+	}
+
+	// TODO: to be enhanced later
+	// this function just returns an empty array when we don't need the autocomplete functionality
+	typeAheadOperatorFunction: OperatorFunction<string, readonly string[]> = (text$: Observable<string>) => {
+		return text$.pipe(map(() => []));
+	};
+
+	onFocus(): void {
+		if (this.input.config?.typeAheadOperatorFunction && this.textBox) {
+			// fire an event to get a list of suggestions on focus
+			this.textBox.nativeElement.dispatchEvent(new Event('input'));
+		}
 	}
 }
