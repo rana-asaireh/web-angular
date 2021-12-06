@@ -263,8 +263,8 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
-		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
+	submitBulkFeedback(params: any, bulkFeedbackData: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

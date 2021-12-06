@@ -217,8 +217,6 @@ export class UploadCandidateCvModalComponent implements OnInit {
 	}
 
 	fillDropDownOptions(list: any, dropDown: string): void {
-		this.talentAcquisitionService.fillDropDownOption(list).then((arrayList: any) => {
-			this[dropDown].options = arrayList;
-		});
+		this[dropDown].options = this.talentAcquisitionService.fillDropDownOption(list);
 	}
 }

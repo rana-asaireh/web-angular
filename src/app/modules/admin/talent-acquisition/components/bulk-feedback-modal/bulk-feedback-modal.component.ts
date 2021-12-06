@@ -4,8 +4,9 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
-import { APPLICATION_STAGES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -13,11 +14,6 @@ import { Stage } from '@shared/models/stages.model';
 	styleUrls: ['./bulk-feedback-modal.component.scss'],
 })
 export class BulkFeedbackModalComponent implements OnInit {
-	constructor(
-		private inputsGenerator: InputsGeneratorService,
-		private talentAcquisitionService: TalentAcquisitionService,
-	) {}
-
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
 		_id: '',
@@ -34,9 +30,10 @@ export class BulkFeedbackModalComponent implements OnInit {
 		final_stage: false,
 		count: 0,
 	};
-	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+
+	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
 	stage: InputBase<string> = new Dropdown({
 		key: 'stage',
@@ -45,41 +42,83 @@ export class BulkFeedbackModalComponent implements OnInit {
 			hideTopLabel: false,
 			isSearchable: true,
 		},
-		validation: { required: true },
+		validation: {
+			required: true,
+		},
 	});
+	filter: DynamicInput = {
+		key: 'filter',
+		placeholder: '',
+		label: 'talent_acquisition.filter_by',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		validations: {
+			exists: true,
+		},
+		options: [
+			{
+				_id: 'age',
+				option: 'age',
+				label: 'talent_acquisition.age',
+			},
+			{
+				_id: 'years_of_experience',
+				option: 'years_of_experience',
+				label: 'talent_acquisition.years_of_experience',
+			},
+			{
+				_id: 'matching_score',
+				option: 'matching_score',
+				label: 'talent_acquisition.matching_score',
+			},
+			{
+				_id: 'expected_salary',
+				option: 'expected_salary',
+				label: 'talent_acquisition.expected_monthly_salary',
+			},
+		],
+	};
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
 		this.getDestinationStages();
 	}
 
-	// get destination stages wants to move into
+	// get destination stages to move to
 	getDestinationStages(): void {
-		// if in applied stage the destination stage will be reviewed, shortlisted, unsuccessful
-		if (this.activeStage.name === APPLICATION_STAGES.APPLIED) {
-			const stagesDestinationList = [
-				APPLICATION_STAGES.REVIEWED,
-				APPLICATION_STAGES.SHORTLISTED,
-				APPLICATION_STAGES.UNSUCCESSFUL,
-			];
-
-			this.stagesList = this.stagesList.filter((item: Stage) => {
-				return stagesDestinationList.includes(item.name);
-			});
+		const options = [];
+		if (!this.activeStage.actions?.length) {
+			// add next stage as an option
+			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
+			const nextStage = this.stagesList[currentStageIndex + 1];
+			if (nextStage) {
+				options.push(nextStage);
+			}
 		}
-		// if in shortlist stage or later the destination stage will be unsuccessful
-		else if (this.activeStage.order && this.activeStage.order >= 3) {
-			this.stagesList = this.stagesList.filter((item: Stage) => {
-				return item.name === APPLICATION_STAGES.UNSUCCESSFUL;
-			});
+		// unsuccessful should always be an option
+		const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
+		if (unsuccessfulStage) {
+			options.push(unsuccessfulStage);
 		}
-
-		this.talentAcquisitionService.fillDropDownOption(this.stagesList).then((arrayList: any) => {
-			this.stage.options = arrayList;
-		});
+		this.stage.options = this.talentAcquisitionService.fillDropDownOption(options);
 	}
 
 	sliderRangeChanged($event: any): void {
 		this.sliderRange = $event;
+	}
+
+	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			this.formSubmitted.emit({
+				selectedStage: this.formGroup.value.stage,
+				filter: this.formGroup.value.filter,
+				range: this.sliderRange,
+			});
+		}
 	}
 }
