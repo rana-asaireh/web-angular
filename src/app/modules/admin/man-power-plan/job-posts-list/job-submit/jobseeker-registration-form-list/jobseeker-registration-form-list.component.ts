@@ -15,7 +15,6 @@ export class JobseekerRegistrationFormListComponent implements OnInit {
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.registration_forms',
-		placeholder: 'job_seeker.select',
 		options: [],
 		config: {
 			isSearchable: true,
