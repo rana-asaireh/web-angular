@@ -4,7 +4,7 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'http://localhost:8001/api',
+	apiPath: 'https://career.samsungclone.prod.hyrdd.io/api',
 	recaptchaSiteKey: '6LeohQscAAAAAFtUJoQULM3SsN8UXK8J_0uKh9ew',
 	ipInfoKey: 'f4c2cd75d1c547',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
