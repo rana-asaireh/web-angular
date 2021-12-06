@@ -769,7 +769,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
-			key: 'criteriaJobseekerRegistrationFrom',
+			key: 'criteriaJobseekerRegistrationForm',
 			configs: {
 				hideTopLabel: true,
 			},

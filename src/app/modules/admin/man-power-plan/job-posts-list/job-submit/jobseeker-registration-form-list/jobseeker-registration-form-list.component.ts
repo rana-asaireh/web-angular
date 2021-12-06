@@ -13,7 +13,7 @@ export class JobseekerRegistrationFormListComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	registrationForms: { main: boolean; name: string; _id: string }[] = [];
 	registrationFormsDropdown = new Dropdown({
-		key: 'jobseeker_registration_from',
+		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.registration_forms',
 		placeholder: 'job_seeker.select',
 		options: [],
