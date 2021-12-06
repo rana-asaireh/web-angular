@@ -1902,6 +1902,7 @@
 		"invite_candidate_to_apply": "دعوة المرشح لتقدم للوظيفة"
 	},
 	"agency": {
+		"no_of_jobs_active": "عدد الوظائف الفعالة",
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",
 		"no_of_profiles_uploaded": "عدد الملفات الشخصية التي تم تحميلها",
 		"shared_jobs": "وظائف مشتركة",
