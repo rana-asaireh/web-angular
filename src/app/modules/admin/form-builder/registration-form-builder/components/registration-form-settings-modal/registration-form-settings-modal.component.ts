@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -12,21 +12,20 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./registration-form-settings-modal.component.scss'],
 })
 export class RegistrationFormSettingsModalComponent implements OnInit {
+	@Input() registrationFormConfigs: { english_name: string; arabic_name: string; icon: string } | undefined;
 	formGroup: FormGroup = new FormGroup({});
-	englishRegistrationFormName: InputBase<string> = new TextBox({
-		key: 'englishRegistrationFormName',
+	englishName: InputBase<string> = new TextBox({
+		key: 'english_name',
 		label: 'others.english_name',
 		validation: { required: true },
 	});
-	arabicRegistrationFormName: InputBase<string> = new TextBox({
-		key: 'arabicRegistrationFormName',
+	arabicName: InputBase<string> = new TextBox({
+		key: 'arabic_name',
 		label: 'others.arabic_name',
-		validation: { required: true },
 	});
 	icon: InputBase<string> = new FileUpload({
 		key: 'icon',
 		label: 'settings.dropdown_values.icon',
-		validation: { required: true },
 		config: {
 			accept: 'image/*',
 		},
@@ -35,12 +34,14 @@ export class RegistrationFormSettingsModalComponent implements OnInit {
 	constructor(public activeModal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsGeneratorService.generateFormGroup([
-			this.englishRegistrationFormName,
-			this.arabicRegistrationFormName,
-			this.icon,
-		]);
+		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.englishName, this.arabicName, this.icon]);
 	}
 
-	onSubmit(): void {}
+	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		console.log(this.formGroup.value);
+		if (this.formGroup.valid) {
+			this.activeModal.close(this.formGroup.value);
+		}
+	}
 }

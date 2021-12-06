@@ -42,7 +42,13 @@
 		dndEffectAllowed="move"
 		class="section-body py-2"
 	>
-		<div dndPlaceholderRef class="dnd-placeholder"></div>
+		<div
+			dndPlaceholderRef
+			class="dnd-placeholder d-flex justify-content-center align-items-center text-primary mx-3 font-weight-bold"
+		>
+			<i class="material-icons fs-30">widgets</i>
+			{{ 'others.drop_here' | translate }}
+		</div>
 		<div
 			*ngFor="let subItem of item.fields; let fieldIndex = index"
 			[dndDraggable]="subItem"
@@ -55,15 +61,16 @@
 					[disabled]="true"
 					[formGroup]="mainRegistrationFormGroup"
 					[inputData]="subItem"
+					[renderCountryWithCity]="false"
 					class="cursor-move w-100"
 				></hyr-dynamic-input-painter>
-				<div class="d-flex align-self-start bg-body p-2">
+				<div class="d-flex align-self-start bg-body">
 					<hyr-button
-						classes="btn-none btn-sm"
+						classes="btn-white btn-sm"
 						font="fs-14"
 						type="button"
 						icon="edit"
-						(clicked)="showInputConfigModal()"
+						(clicked)="showInputConfigModal(subItem, sectionIndex, fieldIndex)"
 					>
 					</hyr-button>
 					<hyr-button
@@ -71,7 +78,7 @@
 						font="fs-14"
 						type="button"
 						icon="delete"
-						(clicked)="showInputConfigModal()"
+						(clicked)="deleteField(sectionIndex, fieldIndex)"
 					>
 					</hyr-button>
 				</div>

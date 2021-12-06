@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { InputBuilderService } from '../input-builder.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 
@@ -27,14 +26,14 @@ export class InputBuilderModalComponent implements OnInit {
 	constructor(public activeModal: NgbActiveModal, private inputBuilderService: InputBuilderService) {}
 
 	ngOnInit(): void {
-		if (this.inputData && this.inputData._id) {
+		if (this.inputData && this.inputData.label) {
 			this.action = 'update';
 		}
 	}
 
 	submitInput(): void {
+		console.log(this.formGroup);
 		this.formGroup.markAllAsTouched();
-		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
 			this.activeModal.close({
 				value: this.inputBuilderService.formatPayLoad(this.formGroup),

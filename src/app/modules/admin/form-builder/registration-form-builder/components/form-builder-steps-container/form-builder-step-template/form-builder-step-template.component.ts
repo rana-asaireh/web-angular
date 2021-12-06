@@ -2,10 +2,12 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { RegistrationFormSection } from '@shared/models/registration-form.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',
@@ -54,33 +56,25 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-	constructor(public modalService: NgbModal) {}
+	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
 
 	sectionsArray(index: number): FormGroup {
-		// console.log(this.formSectionArray)
-		// console.log(this.formSectionArray.controls)
 		return this.formSectionArray.controls[index] as FormGroup;
 	}
+
 	sectionFieldsArray(sectionIndex: number): FormArray {
-		// console.log(this.formSectionArray)
-		// console.log(this.formSectionArray.controls)
-		// console.log(this.sectionsArray(sectionIndex))
 		return this.sectionsArray(sectionIndex).controls.fieldsGroup as FormArray;
 	}
 
 	fieldGroup(sectionIndex: number, fieldIndex: number): FormGroup {
-		// console.log(this.formSectionArray)
-		// console.log(this.formSectionArray.controls)
-		// console.log(fieldIndex)
-		// console.log(this.sectionFieldsArray(sectionIndex))
 		return this.sectionFieldsArray(sectionIndex).controls[fieldIndex] as FormGroup;
 	}
 
 	ngOnInit(): void {
-		// console.log(this.formStepSections)
 		this.syncFieldData();
 	}
 
+	// TODO:: handle multiple value for select field
 	// TODO:: check what will happen form multiple array values if deleted section or field
 	// TODO:: update multiple array form on reorder and insert new composite or fields
 
@@ -111,14 +105,59 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			});
 		});
 	}
-	showInputConfigModal(): void {
+
+	showInputConfigModal(field: DynamicInput, sectionIndex: number, fieldIndex: number): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			size: 'lg',
 			centered: true,
 			backdrop: 'static',
 		});
 
+		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = true;
+		inputConfigModalReference.result.then(
+			(data: DynamicInput) => {
+				console.log(data);
+				console.log(this.formStepSections[sectionIndex].fields);
+				console.log(this.formStepSections[sectionIndex].fields[fieldIndex]);
+				this.formStepSections[sectionIndex].fields[fieldIndex] = data.value;
+				console.log(this.formStepSections[sectionIndex].fields[fieldIndex]);
+			},
+			() => {},
+		);
+	}
+
+	deleteField(sectionIndex: number, fieldIndex: number): void {
+		// prevent delete country when have city
+		if (this.formStepSections[sectionIndex].fields[fieldIndex].dropdown_values_key === DROPDOWN_VALUES.COUNTRIES) {
+			let hasCity = false;
+			hasCity = this.formStepSections[sectionIndex].fields.some((field: DynamicInput) => {
+				return field.dropdown_values_key === DROPDOWN_VALUES.CITIES;
+			});
+
+			if (hasCity) {
+				this.showAlertModal('settings.form_builder.cant_delete_country_when_have_city');
+				return;
+			}
+		}
+
+		const deleteModalReference = this.modalService.open(ModalComponent, { centered: true });
+		deleteModalReference.componentInstance.body = this.translateService.instant(
+			'settings.form_builder.are_you_sure_you_want_to_delete_this_field',
+		);
+		deleteModalReference.result.then(
+			() => {
+				this.formStepSections[sectionIndex].fields.splice(fieldIndex, 1);
+				this.sectionUpdated.emit({ section: this.formStepSections[sectionIndex], sectionIndex });
+			},
+			() => {},
+		);
+	}
+
+	showAlertModal(text: string): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.type = 'alert';
+		modal.componentInstance.body = this.translateService.instant(text);
 	}
 
 	multipleButtonUpdated(

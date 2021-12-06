@@ -118,6 +118,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 				key: DROPDOWN_VALUES.HIRING_TYPES,
 				value: this.translateService.instant('settings.dropdown_values.hiring_types'),
 			},
+			{
+				id: 20,
+				key: DROPDOWN_VALUES.NATIONALITIES,
+				value: this.translateService.instant('settings.dropdown_values.nationalities'),
+			},
 		],
 		validation: {
 			required: true,
@@ -210,7 +215,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 		// in update case init the values
 		if (this.inputData) {
+			console.log(this.inputData?.validations);
 			this.isRequired.value = this.inputData?.validations?.exists;
+			// TODO :: check the values for validations
+			this.isNumber.value = this.inputData?.validations?.is_number;
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;

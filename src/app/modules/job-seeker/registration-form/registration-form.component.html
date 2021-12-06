@@ -6,16 +6,21 @@
 			[activeStepNumber]="0"
 		></hyr-registration-form-steps-generator>
 	</div>
-	<div class="my-3" *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
-		<h5 class="p-3 primary-border mb-0 border-bottom-0 section-title fs-18 font-weight-bold text-black-50">
+	<div class="row my-3 bg-white" *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
+		<h5 class="col-12 p-3 primary-border mb-0 border-bottom-0 section-title fs-18 font-weight-bold text-black-50">
 			{{ section.title }}
 		</h5>
-		<div *ngFor="let field of section.fields; let fieldIndex = index">
-			<div class="bg-white p-3" *ngIf="!field.children?.length">
+		<div
+			class="col-md-6"
+			[ngClass]="{ 'col-md-6': !field.children?.length, 'col-12': field.children?.length }"
+			*ngFor="let field of section.fields; let fieldIndex = index"
+		>
+			<div class="p-3" *ngIf="!field.children?.length">
 				<!-- single fields input -->
 				<hyr-dynamic-input-painter
 					[formGroup]="sectionFields(sectionIndex, fieldIndex)"
 					[inputData]="field"
+					[renderCountryWithCity]="false"
 				></hyr-dynamic-input-painter>
 			</div>
 
@@ -24,27 +29,53 @@
 				<h6 class="text-capitalize">{{ field.label }}</h6>
 				<!-- composite fields groups -->
 				<div
-					class="primary-radius primary-border p-3 mb-2"
+					class="d-flex"
 					*ngFor="
-						let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls;
+						let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
 						let mainCompositeFieldIndex = index
 					"
 				>
+					<div class="d-flex justify-content-center position-relative" *ngIf="field.multiple">
+						<div class="fields-line-link position-absolute"></div>
+						<label
+							class="d-flex justify-content-center align-items-center align-self-start z-index-1 primary-border rounded-circle px-2 bg-light-blue"
+						>
+							{{ mainCompositeFieldIndex + 1 }}
+						</label>
+					</div>
 					<!-- composite group fields input -->
-					<ng-container *ngFor="let subField of field.children; let subIndex = index">
-						<hyr-dynamic-input-painter
-							[formGroup]="
-								subFieldGroup(
-									sectionIndex,
-									fieldIndex,
-									mainCompositeFieldIndex,
-									field.key ? field.key : '',
-									subField.key ? subField.key : ''
-								)
-							"
-							[inputData]="subField"
-						></hyr-dynamic-input-painter>
-					</ng-container>
+					<div class="w-100 primary-radius primary-border p-3 mb-2 ml-2">
+						<div class="d-flex justify-content-end">
+							<hyr-button
+								type="button"
+								icon="delete"
+								(clicked)="
+									deleteCompositeField(
+										field,
+										sectionIndex,
+										fieldIndex,
+										mainCompositeFieldIndex,
+										field.key
+									)
+								"
+								*ngIf="subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls.length > 1"
+							></hyr-button>
+						</div>
+						<div *ngFor="let subField of field.children; let subIndex = index">
+							<hyr-dynamic-input-painter
+								[formGroup]="
+									subFieldGroup(
+										sectionIndex,
+										fieldIndex,
+										mainCompositeFieldIndex,
+										field.key ? field.key : '',
+										subField.key ? subField.key : ''
+									)
+								"
+								[inputData]="subField"
+							></hyr-dynamic-input-painter>
+						</div>
+					</div>
 				</div>
 				<hyr-button
 					type="button"

@@ -3,7 +3,6 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
@@ -13,7 +12,7 @@ import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.m
 	providedIn: 'root',
 })
 export class FieldsBuilderService {
-	constructor(private http: HttpClient, private inputBuilderService: InputBuilderService) {}
+	constructor(private http: HttpClient) {}
 
 	/**
 	 * get available job seekers inputs list
@@ -42,13 +41,11 @@ export class FieldsBuilderService {
 	 * @return Observable
 	 */
 	addCustomField(payload: FormGroup): Observable<DynamicInput> {
-		return this.http
-			.post(apiPaths.admin.fieldsBuilder.addCustomField, this.inputBuilderService.formatPayLoad(payload))
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+		return this.http.post(apiPaths.admin.fieldsBuilder.addCustomField, payload).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	/**

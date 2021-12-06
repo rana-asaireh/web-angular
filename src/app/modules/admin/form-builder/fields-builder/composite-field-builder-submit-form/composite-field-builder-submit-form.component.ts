@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,10 +17,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 	styleUrls: ['./composite-field-builder-submit-form.component.scss'],
 })
 export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
-	// TODO :: check if should remove
-	// TODO :: prevent add city without country
-	// TODO trim fields
-
+	// TODO trim fields from backend
 	// TODO validate all fields before submit
 
 	availableInputsList: DynamicInput[] = [];
@@ -43,7 +40,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		EXTERNAL: 'external',
 	};
 	currentMoveType = this.moveTypes.EXTERNAL;
-	compositeFieldsChildren: DynamicInput = { label: '', type: '', children: [] };
+	compositeFieldsChildren: DynamicInput = { key: '', label: '', type: '', children: [] };
 	compositeFieldId = '';
 
 	constructor(
@@ -65,19 +62,37 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		});
 	}
 
-	// TODO hide already selected fields
-	getAvailableInputsList(): void {
+	getAvailableInputsList(removeAlreadySelectedFields = false): void {
 		this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }).subscribe((data: JobSeekerDynamicField) => {
 			this.availableInputsList = data?.docs;
+			if (removeAlreadySelectedFields) {
+				// remove field from fields list if already selected
+				this.compositeFieldsChildren.children?.forEach((field: DynamicInput) => {
+					this.removeItemFromAvailableInputsList(field._id as string);
+				});
+			}
 		});
 	}
 
 	getFieldDetails(id: string): void {
 		this.fieldsBuilderService.getFieldDetails(id).subscribe((fieldDetails: DynamicInput) => {
-			console.log(fieldDetails);
 			this.compositeFormGroup.patchValue({ compositeTitle: fieldDetails.label });
 			this.compositeFieldsChildren = fieldDetails;
+			// remove field from fields list if already selected
+			fieldDetails.children?.forEach((field: DynamicInput) => {
+				this.removeItemFromAvailableInputsList(field._id as string);
+			});
 		});
+	}
+
+	removeItemFromAvailableInputsList(id: string): void {
+		const itemIndex = this.availableInputsList.findIndex((field: DynamicInput) => {
+			return field._id === id;
+		});
+
+		if (itemIndex > -1) {
+			this.availableInputsList.splice(itemIndex, 1);
+		}
 	}
 
 	submitCompositeForm(): void {
@@ -139,18 +154,41 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	}
 
 	moveItem($event: any): void {
-		console.log('move', $event);
 		if ($event.effect === 'move') {
 			const index = $event.list.indexOf($event.item);
 			$event.list.splice(index, 1);
 		}
 	}
 
-	// TODO :: hide composite from right list
+	// TODO"" enable add nationalty field type input builder
 	onDropInFormTemplate($event: any): void {
-		console.log($event);
 		if ($event.list === undefined) {
 			$event.list = [];
+		}
+
+		// prevent add city without country
+		if ($event.event.data.dropdown_values_key === DROPDOWN_VALUES.CITIES) {
+			let hasCountry = false;
+			hasCountry = $event.list.some((field: DynamicInput) => {
+				return field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES;
+			});
+
+			if (!hasCountry) {
+				this.showAlertModal('settings.form_builder.cant_add_city_without_country');
+				return;
+			}
+		}
+
+		if ($event.event.data.dropdown_values_key) {
+			let alreadyThereSamDropDownKey = false;
+			alreadyThereSamDropDownKey = $event.list.some((field: DynamicInput) => {
+				return field.dropdown_values_key === $event.event.data.dropdown_values_key;
+			});
+
+			if (alreadyThereSamDropDownKey) {
+				this.showAlertModal('settings.form_builder.already_there_field_with_same_dropdown_key');
+				return;
+			}
 		}
 
 		if ($event.list && ($event.event.dropEffect === 'copy' || $event.event.dropEffect === 'move')) {
@@ -158,20 +196,12 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			if ($event.event.data.children?.length) {
 				this.showAlertModal('settings.form_builder.cant_add_composite_inside_composite');
 			} else {
+				console.log($event.event.data);
+				this.removeItemFromAvailableInputsList($event.event.data?._id);
 				this.addItemInDestinationArea($event);
 			}
 		}
 	}
-
-	// checkIfFieldAlreadyAddedToComposite(droppedField: DynamicInput): boolean {
-	//     if (this.compositeFieldsChildren) {
-	//         return this.compositeFieldsChildren.children.some((inputField: DynamicInput) => {
-	//             return inputField.key === droppedField.key;
-	//         });
-	//     }
-	//
-	//     return false;
-	// }
 
 	addItemInDestinationArea($event: any): void {
 		let index = $event.event.index;
@@ -189,6 +219,22 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	}
 
 	removeFieldFromComposite(index: number): void {
+		// prevent delete country when have city
+		if (
+			this.compositeFieldsChildren?.children?.[index] &&
+			this.compositeFieldsChildren.children[index].dropdown_values_key === DROPDOWN_VALUES.COUNTRIES
+		) {
+			let hasCity = false;
+			hasCity = this.compositeFieldsChildren?.children.some((field: DynamicInput) => {
+				return field.dropdown_values_key === DROPDOWN_VALUES.CITIES;
+			});
+
+			if (hasCity) {
+				this.showAlertModal('settings.form_builder.cant_delete_country_when_have_city');
+				return;
+			}
+		}
+
 		const removeCompositeFieldModalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
@@ -199,6 +245,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		removeCompositeFieldModalReference.result
 			.then(() => {
 				this.compositeFieldsChildren?.children?.splice(index, 1);
+				this.getAvailableInputsList(true);
 				this.toastService.show(
 					this.translateService.instant('settings.form_builder.field_deleted_successfully'),
 					{
@@ -209,11 +256,4 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			})
 			.catch(() => {});
 	}
-	// editField($event: { item: DynamicInput; index: number }): void {
-	// 	// determine which form to show [composite, single]
-	// 	this.createFieldTypeShown = $event.item.children?.length ? this.fieldsType.composite : this.fieldsType.single;
-	// 	if ($event.item._id) {
-	// 		this.getFieldDetails($event.item._id);
-	// 	}
-	// }
 }

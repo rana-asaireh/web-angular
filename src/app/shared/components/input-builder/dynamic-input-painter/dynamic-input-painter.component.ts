@@ -23,6 +23,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
 	@Input() disabled = false;
+	@Input() renderCountryWithCity = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
@@ -164,18 +165,20 @@ export class DynamicInputPainterComponent implements OnChanges {
 						this.selectedCountry = answerArr[0];
 						answer = answerArr[1];
 					}
-					this.countrySchema = new Dropdown({
-						key: 'countryForCityOrUniversity',
-						label: 'talent_acquisition.country',
-						value: this.selectedCountry,
-						config: {
-							isReadOnly: this.disabled,
-							isSearchable: true,
-						},
-						validation: {
-							required: this.inputData?.validations?.exists,
-						},
-					});
+					if (this.renderCountryWithCity) {
+						this.countrySchema = new Dropdown({
+							key: 'countryForCityOrUniversity',
+							label: 'talent_acquisition.country',
+							value: this.selectedCountry,
+							config: {
+								isReadOnly: this.disabled,
+								isSearchable: true,
+							},
+							validation: {
+								required: this.inputData?.validations?.exists,
+							},
+						});
+					}
 				}
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,

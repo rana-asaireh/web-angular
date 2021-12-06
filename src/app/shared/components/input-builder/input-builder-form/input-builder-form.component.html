@@ -31,15 +31,15 @@
 				<hyr-form-input [form]="formGroup" [input]="isRequired"></hyr-form-input>
 			</div>
 			<!--TODO:: make advanced validation optional-->
-			<div class="col-12">
+			<div class="col-12" *ngIf="formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT">
 				<hyr-form-input [form]="formGroup" [input]="isNumber"></hyr-form-input>
 			</div>
-			<div class="d-flex col-12">
+			<div class="d-flex col-12" *ngIf="formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT">
 				<hyr-form-input [form]="formGroup" [input]="inputLength"></hyr-form-input>
 				<hyr-slider-range
 					*ngIf="formGroup.value?.inputLength"
 					[min]="0"
-					[max]="10000"
+					[max]="1000"
 					class="w-100"
 					(changed)="lengthSliderRangeChanged($event)"
 				></hyr-slider-range>

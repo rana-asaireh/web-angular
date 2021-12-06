@@ -4,7 +4,7 @@ import { EffectAllowed } from 'ngx-drag-drop';
 export interface DynamicInput {
 	_id?: string;
 	placeholder?: string;
-	key?: string;
+	key: string;
 	label: string;
 	type: string;
 	options?: Option[];
@@ -37,6 +37,7 @@ export interface Validations {
 	maxLength?: number;
 	email?: boolean;
 	max_date?: string;
+	is_number?: boolean;
 }
 
 export interface Option {

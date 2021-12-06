@@ -442,6 +442,7 @@ export enum DROPDOWN_VALUES {
 	COUNTRIES = 'countries',
 	CITIES = 'cities',
 	UNIVERSITIES = 'universities',
+	NATIONALITIES = 'nationalities',
 	EDUCATION_LEVELS = 'educationLevels',
 	STUDY_MAJORS = 'studyMajors',
 	EXPERIENCE_LEVELS = 'experienceLevels',

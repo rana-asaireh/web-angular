@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +27,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	activeStepNumber = 0;
 	isCreateBtnDisabled = false;
 	registrationFormId = '';
+	registrationFormData: RegistrationForm | undefined;
 	mainRegistrationFormGroup: FormGroup = new FormGroup({});
 	formSteps: RegistrationFormStep[] = [];
 	availableInputsList: DynamicInput[] = [];
@@ -54,6 +55,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
 	) {}
+
 	// TODO validate all fields before submit
 	ngOnInit(): void {
 		this.getAvailableInputsList();
@@ -85,18 +87,35 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		this.mainRegistrationFormGroup.addControl('formSteps', new FormArray([]));
 	}
 
-	getAvailableInputsList(): void {
+	getAvailableInputsList(removeAlreadySelectedFields = false): void {
 		this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }).subscribe((data: JobSeekerDynamicField) => {
 			this.availableInputsList = data.docs;
+			if (removeAlreadySelectedFields) {
+				this.loopAvailableFieldsToRemoveSelected();
+			}
+		});
+	}
+
+	loopAvailableFieldsToRemoveSelected(): void {
+		this.formSteps.forEach((step: RegistrationFormStep) => {
+			step.sections.forEach((section: RegistrationFormSection) => {
+				// remove field from fields list if already selected
+				section.fields?.forEach((field: DynamicInput) => {
+					this.removeItemFromAvailableInputsList(field._id as string);
+				});
+			});
 		});
 	}
 
 	getRegistrationFormDetails(id: string): void {
 		this.registrationFormBuilderService.getRegistrationFormDetails(id).subscribe((data: RegistrationForm) => {
+			this.registrationFormData = data;
 			this.mainRegistrationFormGroup.patchValue({ formName: data.name });
 			data.steps.forEach((step: RegistrationFormStep) => {
 				this.addNewStep(step);
 			});
+
+			this.loopAvailableFieldsToRemoveSelected();
 		});
 	}
 
@@ -135,6 +154,9 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.form_builder.add_new_registration_form',
 		);
+
+		// TODO:: in update case pass data
+		// console.log(this.registrationFormData)
 		modalReference.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.submit_evaluation_confirmation_body',
 		);
@@ -157,8 +179,31 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	onDropInFormTemplateSection($event: any): void {
-		console.log($event.event.data);
-		// $event.event.index = $event.event.index ? $event.event.index - 1 : $event.event.index;
+		// prevent add city without country
+		if ($event.event.data.dropdown_values_key === DROPDOWN_VALUES.CITIES) {
+			let hasCountry = false;
+			hasCountry = $event.list.some((field: DynamicInput) => {
+				return field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES;
+			});
+
+			if (!hasCountry) {
+				this.showAlertModal('settings.form_builder.cant_add_city_without_country');
+				return;
+			}
+		}
+
+		if ($event.event.data.dropdown_values_key) {
+			let alreadyThereSamDropDownKey = false;
+			alreadyThereSamDropDownKey = $event.list.some((field: DynamicInput) => {
+				return field.dropdown_values_key === $event.event.data.dropdown_values_key;
+			});
+
+			if (alreadyThereSamDropDownKey) {
+				this.showAlertModal('settings.form_builder.already_there_field_with_same_dropdown_key');
+				return;
+			}
+		}
+
 		if ($event.list && $event.event.dropEffect === 'move') {
 			this.addItemInDestinationArea($event);
 			// TODO:: remove on edit
@@ -175,11 +220,11 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		$event.list?.splice(index, 0, $event.event.data);
 	}
 
-	// showAlertModal(text: string): void {
-	// 	const modal = this.modalService.open(ModalComponent, { centered: true });
-	// 	modal.componentInstance.type = 'alert';
-	// 	modal.componentInstance.body = this.translateService.instant(text);
-	// }
+	showAlertModal(text: string): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.type = 'alert';
+		modal.componentInstance.body = this.translateService.instant(text);
+	}
 
 	moveSectionUp(index: number): void {
 		const sectionToMove = this.formSteps[this.activeStepNumber].sections?.splice(index, 1);
@@ -199,6 +244,8 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 	sectionUpdated(event: any): void {
 		this.formSteps[this.activeStepNumber].sections[event.sectionIndex] = { ...event.section };
+		console.log(this.formSteps[this.activeStepNumber].sections);
+		this.getAvailableInputsList(true);
 	}
 
 	submitRegistrationForm(): void {
@@ -247,6 +294,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			},
 		);
 	}
+
 	updateRegistrationForm(formSchema: RegistrationForm): void {
 		this.registrationFormBuilderService.updateRegistrationForm(formSchema).subscribe(
 			() => {
@@ -267,6 +315,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			},
 		);
 	}
+
 	removeSection(index: number): void {
 		const removeSectionModalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
@@ -279,6 +328,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			.then(() => {
 				this.formSectionArray.removeAt(index);
 				this.formSteps[this.activeStepNumber].sections.splice(index, 1);
+				this.getAvailableInputsList(true);
 				this.toastService.show(
 					this.translateService.instant('settings.form_builder.section_deleted_successfully'),
 					{

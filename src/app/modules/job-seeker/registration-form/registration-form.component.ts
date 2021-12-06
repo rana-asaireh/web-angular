@@ -3,6 +3,9 @@ import { RegistrationFormService } from './services/registration-form.service';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -17,7 +20,11 @@ export class RegistrationFormComponent implements OnInit {
 	});
 	activeStepNumber = 0;
 
-	constructor(private registrationFormService: RegistrationFormService) {}
+	constructor(
+		private registrationFormService: RegistrationFormService,
+		public modalService: NgbModal,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.getRegistrationFormStep();
@@ -53,26 +60,18 @@ export class RegistrationFormComponent implements OnInit {
 		const sectionFieldsGroup: FormGroup = this.sectionFields(sectionIndex, fieldIndex).controls[
 			fieldKey
 		] as FormGroup;
-		// console.log(this.sectionFields(sectionIndex, fieldIndex))
-		// console.log(subIndex)
-		// console.log(sectionFieldsGroup.controls[subIndex])
-		// console.log(sectionFieldsGroup.controls)
+
 		const fieldsGroup: FormGroup = sectionFieldsGroup.controls[mainCompositeFieldIndex] as FormGroup;
-		// console.log(subIndex)
-		// console.log(fieldsGroup)
+
 		return fieldsGroup.controls[subFieldKey] as FormGroup;
 	}
 
 	renderStepSectionsForm(stepSections: RegistrationFormSection[]): void {
-		// const values = { first_name: 'ihab', last_name: 'hajii', date_of_birth: '12/3/2010', email: 'ihab@f.com' };
 		stepSections.forEach((section: RegistrationFormSection) => {
 			let sectionFieldsGroup: FormGroup[] = [];
 
 			// loop on sections fields schema to generate the form
 			section?.fields?.forEach((field: DynamicInput) => {
-				// this.generateFieldFormControls(field, sectionFieldsGroup);
-
-				// console.log(this.generateFieldFormControls(field, sectionFieldsGroup))
 				sectionFieldsGroup = [...this.generateFieldFormControls(field, sectionFieldsGroup)];
 			});
 
@@ -95,9 +94,7 @@ export class RegistrationFormComponent implements OnInit {
 			email: 'ihab@f.com',
 			work_experience: [{ last_1name: 'composite last name' }],
 		};
-		console.log(sectionFieldsGroup);
-		console.log(field);
-		console.log(field.children?.length);
+
 		sectionFieldsGroup.push(
 			new FormGroup({
 				id: new FormControl(field._id),
@@ -132,27 +129,19 @@ export class RegistrationFormComponent implements OnInit {
 			});
 		});
 
-		console.log(compositeFieldsGroup);
 		return compositeFieldsGroup;
 	}
 
 	subFieldArrayOfGroup(sectionIndex: number, fieldIndex: number, fieldKey: string): FormArray {
 		return this.sectionFields(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
 	}
+
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
 		const fieldControl: FormArray = this.sectionFields(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
-		// get sub field compooo fields
-		console.log(fieldControl);
-		console.log(fieldControl.controls);
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
 		if (fieldSchema) {
 			fieldControl.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema)));
 		}
-		// console.log(this.registrationFormStep?.sections[sectionIndex].fields[fieldIndex])
-
-		// // console.log(this.registrationFormStep?.sections[sectionIndex].fields[fieldIndex])
-		// this.registrationFormStep?.sections[sectionIndex].fields[fieldIndex].children.push(this.registrationFormStep?.sections[sectionIndex].fields[fieldIndex].children[0])
-		console.log(this.registrationStepFormGroup);
 	}
 
 	submit(): void {
@@ -164,6 +153,29 @@ export class RegistrationFormComponent implements OnInit {
 		// this.registrationFormService
 		// 	.submitRegistrationFormStep(this.registrationStepFormGroup.value)
 		// 	.subscribe(() => {});
+	}
+
+	deleteCompositeField(
+		field: any,
+		sectionIndex: number,
+		fieldIndex: number,
+		mainCompositeFieldIndex: number,
+		fieldKey: string,
+	): void {
+		const fieldControl: FormArray = this.sectionFields(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
+		modalReference.componentInstance.body = this.translateService.instant(
+			'settings.form_builder.are_you_sure_you_want_to_delete',
+			{
+				label: field.label,
+			},
+		);
+		modalReference.result.then(
+			() => {
+				fieldControl.removeAt(mainCompositeFieldIndex);
+			},
+			() => {},
+		);
 	}
 
 	back(): void {

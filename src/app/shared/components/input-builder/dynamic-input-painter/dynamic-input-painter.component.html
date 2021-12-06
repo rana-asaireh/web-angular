@@ -7,7 +7,7 @@
 	(dropdownChanged)="dropDownChanged.emit($event)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
-	*ngIf="countrySchema"
+	*ngIf="countrySchema && renderCountryWithCity"
 	[inputSchema]="countrySchema"
 	[form]="formGroup"
 	[dropdownKey]="DROPDOWN_VALUES.COUNTRIES"
