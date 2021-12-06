@@ -22,3 +22,19 @@
 		border-left: 1px solid #ced4da;
 	}
 }
+
+.textbox-wrapper {
+	::ng-deep {
+		.dropdown-item.active,
+		.dropdown-item:active {
+			color: $black;
+		}
+		.dropdown-item:hover,
+		.dropdown-item:focus {
+			background-color: $body-bg !important;
+		}
+		.dropdown-menu {
+			width: 100%;
+		}
+	}
+}

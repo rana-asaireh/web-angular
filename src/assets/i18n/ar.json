@@ -253,7 +253,7 @@
 			"specialties": "التخصصات",
 			"internal_database": "قاعدة البيانات الداخلية",
 			"project_fields": "حقول المشروع",
-            "project_subfields": "الحقول الفرعية للمشروع"
+			"project_subfields": "الحقول الفرعية للمشروع"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -763,11 +763,11 @@
 			"notification_on_publish": "إعلام عند النشرh"
 		},
 		"sms_templates": {
-            "sms_templates": "قوالب رسائل الموبايل",
-            "sms_content": "محتوى الرسالة",
-            "sms_enabled": "تفعيل إشعار الهاتف",
-            "sms_template_updated_successfully": "تم تحديث قالب الرسالة بنجاح!"
-        },
+			"sms_templates": "قوالب رسائل الموبايل",
+			"sms_content": "محتوى الرسالة",
+			"sms_enabled": "تفعيل إشعار الهاتف",
+			"sms_template_updated_successfully": "تم تحديث قالب الرسالة بنجاح!"
+		},
 		"internal_benchmarking": {
 			"internal_benchmarking": "المقارنة المعيارية الداخلية",
 			"basic": "الأساسي ({{currency}})",
@@ -1173,15 +1173,15 @@
 		"driving_license.false": "لا",
 		"driving_license.true": "نعم",
 		"second_email": "البريد الإلكتروني الثاني",
-        "middle_name": "الاسم الأوسط",
-        "home_address": "عنوان المنزل",
-        "second_nationality": "الجنسية الثانية",
-        "home_number": "رقم المنزل",
-        "national_security_id": "رقم تعريف الأمن القومي",
+		"middle_name": "الاسم الأوسط",
+		"home_address": "عنوان المنزل",
+		"second_nationality": "الجنسية الثانية",
+		"home_number": "رقم المنزل",
+		"national_security_id": "رقم تعريف الأمن القومي",
 		"project_field": "مجال المشروع",
 		"project_subfield": "المشروع الفرعي",
-        "project_product": "منتج المشروع",
-        "remark": "ملاحظة"
+		"project_product": "منتج المشروع",
+		"remark": "ملاحظة"
 	},
 	"others": {
 		"to_the_system": "الى النظام",
@@ -1242,7 +1242,9 @@
 		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
 		"invite": "دعوة",
 		"share": "مشاركة",
-		"show_more": "عرض المزيد"
+		"show_more": "عرض المزيد",
+		"from": "من",
+		"to": "إلى"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1300,7 +1302,7 @@
 		"replacements": "الاستبدال",
 		"job_templates": "قوالب الوظائف",
 		"man_power_plan": "خطة الطاقة البشرية",
-        "external_shares": "المشاركة الخارجية",
+		"external_shares": "المشاركة الخارجية",
 		"budgeted_vacancies": "الوظائف الشاغرة في الميزانية",
 		"published_jobs": "الوظائف المنشورة",
 		"job_requisitions": "طلبات العمل",
@@ -1481,11 +1483,11 @@
 		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
 		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
 		"is_job_request_limited": "طلب الوظيفة محدود",
-        "job_request_limitation_title": "فترة السماح بطلب التوظيف",
+		"job_request_limitation_title": "فترة السماح بطلب التوظيف",
 		"application_stages": "مراحل التقديم للوظيفة",
 		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
 		"units": "الوحدات",
-        "share": "مشاركة",
+		"share": "مشاركة",
 		"share_with_job_posting_services": "مشاركة مع موفري الوظائف",
 		"select_job_posting_service_error_msg": "يرجى تحديد موفري الوظائف",
 		"latest_share_on": "أحدث مشاركة في",
@@ -1899,10 +1901,7 @@
 		"internal_database": "قاعدة البيانات الداخلية",
 		"internal_database_fields": "حقول قاعدة البيانات الداخلية",
 		"current_last_project": "المشروع الحالي / الأخير",
-		"function": "الوظيفة",
 		"subfunction": "الوظيفة الفرعية",
-		"position": "المنصب",
-		"grade": "الدرجة",
 		"latest_key_talent": "أحدث المواهب الرئيسية",
 		"latest_evaluation_rating": "أحدث تقييم",
 		"base_salary": "الراتب الأساسي",
@@ -1910,6 +1909,14 @@
 		"demob_date": "تاريخ التسريح",
 		"new_project_nomination_assignment": "ترشيح / تعيين مشروع جديد",
 		"status": "الحالة",
+		"function": "الوظيفة",
+		"sub_function": "الوظيفة الفرعية",
+		"position": "المنصب",
+		"grade": "الدرجة",
+		"current_project": "المشروع الحالي",
+		"last_project": "آخر مشروع",
+		"sector": "القطاع",
+		"recommendation": "التوصية",
 		"invite_candidate_to_apply": "دعوة المرشح لتقدم للوظيفة"
 	},
 	"agency": {
@@ -2430,14 +2437,14 @@
 		"scripts": "نصوص",
 		"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
 		"job_seeker_settings": "إعدادات الباحثين عن العمل",
-        "can_see_stages": "يستطيع رؤية المراحل",
+		"can_see_stages": "يستطيع رؤية المراحل",
 		"sms_settings": "إعدادات الرسائل",
-        "sms_enabled": "تفعيل الرسائل",
-        "sms_api_service": "موزد خدمة الرسائل",
+		"sms_enabled": "تفعيل الرسائل",
+		"sms_api_service": "موزد خدمة الرسائل",
 		"sms_api_information": {
-            "api_sid": "رقم حساب المزود",
-            "api_username": "اسم مستخدم مزود الرسائل"
-        },
+			"api_sid": "رقم حساب المزود",
+			"api_username": "اسم مستخدم مزود الرسائل"
+		},
 		"website_settings": "إعدادات الموقع",
 		"edit_landing_page": "تحرير الصفحة الرئيسية",
 		"hidden_fields": "الحقول المخفية",
