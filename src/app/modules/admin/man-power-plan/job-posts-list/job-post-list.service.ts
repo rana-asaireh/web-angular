@@ -100,19 +100,26 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
 			label: 'man_power_plan.approve_job',
+			labelAll: 'man_power_plan.approve_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
+			confirmationLabel2: 'man_power_plan.approve_job_posts_confirmation',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.REJECT_JOB,
 			label: 'man_power_plan.reject_job',
+			labelAll: 'man_power_plan.reject_selected_jobs',
+			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
+			confirmationLabel2: 'man_power_plan.reject_job_posts_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
 			label: 'man_power_plan.publish_job',
+			labelAll: 'man_power_plan.publish_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+			confirmationLabel2: 'man_power_plan.publish_job_posts_confirmation',
 		},
 	];
 
@@ -149,6 +156,9 @@ export class JobPostListService {
 			}),
 		);
 	}
+	get receivedJobActions(): any[] {
+		return this.receivedJobActionsArr;
+	}
 
 	getJobPosts(options: any): Observable<any> {
 		let params = new HttpParams();
@@ -174,7 +184,12 @@ export class JobPostListService {
 		);
 	}
 
-	performAction(id: string, action: string, bodyInfo?: any, params?: any): Observable<any> {
+	performAction(
+		id: string,
+		action: string,
+		bodyInfo?: { expiry_date?: string; reason?: string },
+		params?: { send_email: string },
+	): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
 			body = bodyInfo;
@@ -185,6 +200,26 @@ export class JobPostListService {
 				body,
 				params ? { params } : {},
 			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	performBulkAction(
+		ids: string[],
+		action: string,
+		bodyInfo?: { expiry_date?: string; reason?: string },
+		params?: { send_email: string },
+	): Observable<any> {
+		let body = {};
+		if (bodyInfo) {
+			body = bodyInfo;
+		}
+		body = { ...body, ids };
+		return this.http
+			.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body, params ? { params } : {})
 			.pipe(
 				map((data: any) => {
 					return data;

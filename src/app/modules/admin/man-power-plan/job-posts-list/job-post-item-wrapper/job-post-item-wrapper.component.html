@@ -40,6 +40,16 @@
 				></hyr-button>
 			</div>
 		</div>
+		<hyr-job-post-selection
+			*ngIf="received && jobPostList?.docs?.length > 0 && type === 'job_requisitions'"
+			[totalPages]="jobPostList.totalPages"
+			[selectedJobs]="selectedJobs"
+			[jobPostList]="jobPostList.docs"
+			(selectCurrentPage)="selectFirstPage($event)"
+			(SelectAllPagesEvent)="onSelectAllPages()"
+			(resetFormData)="resetFormData()"
+		>
+		</hyr-job-post-selection>
 		<div class="w-100">
 			<hyr-no-results-found
 				[noResultsFound]="jobPostList.docs && jobPostList.docs.length === 0"
@@ -57,6 +67,7 @@
 					(editJobPostItem)="editJobPostItem.emit($event)"
 					(deleteJobPostItem)="deleteJobPostItem.emit($event)"
 					(jobPostUpdated)="jobPostUpdated()"
+					(jobPostSelection)="jobPostSelection($event)"
 					[userOrgStructures]="userOrgStructures"
 					[websiteSettings]="websiteSettings"
 					[canUpdate]="canUpdate"

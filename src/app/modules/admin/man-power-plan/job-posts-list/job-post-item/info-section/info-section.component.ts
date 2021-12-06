@@ -20,6 +20,8 @@ import { ShareWithJobProvidersModalComponent } from '../../share-with-job-provid
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -31,9 +33,12 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() received = false;
 	@Input() showActions = true;
 	@Input() jobPost!: JobPost;
+	@Input() isSelected: boolean | undefined;
 	@Input() websiteSettings: any = null;
+	@Input() form: FormGroup = new FormGroup({});
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
+	@Output() selectedUpdated = new EventEmitter<any>();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	recruiterStr = '';
 	hiringMgrStr = '';
@@ -44,6 +49,16 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	expiryDate!: Datepicker;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	agenciesString = '';
+	jobSelected: InputBase<string | boolean> = new Checkbox({
+		key: 'jobSelected',
+		label: '',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: false,
+			switchSize: 'sm',
+		},
+	});
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -57,6 +72,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.jobPost?.latest_status?.status?.name === 'Requested - Pending') {
+			this.form?.controls?.jobSelected?.setValue(!!changes?.isSelected?.currentValue);
+		}
 		if (changes.jobPost) {
 			this.formatRecruiterStr();
 			this.formatHiringMgrStr();
@@ -77,6 +95,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		}
+		this.jobSelected.value = this.isSelected;
+		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
 	}
 
 	formatRecruiterStr(): void {
@@ -103,7 +123,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, data?: string, params?: any): void {
+	actOnJob(action: string, data?: string, params?: { send_email: string }): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			body = { reason: data };
@@ -297,5 +317,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			arr.push(agency.agency.name);
 		});
 		return arr.join(', ');
+	}
+
+	checkboxUpdated(): void {
+		this.selectedUpdated.emit(this.jobPost._id);
 	}
 }

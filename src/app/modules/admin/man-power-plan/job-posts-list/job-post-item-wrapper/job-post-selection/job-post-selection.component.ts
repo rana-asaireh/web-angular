@@ -1,0 +1,169 @@
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { JobPostListService } from '../../job-post-list.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
+import { JobAction, JobPost } from '@shared/models/job-post-item.model';
+
+@Component({
+	selector: 'hyr-job-post-selection',
+	templateUrl: './job-post-selection.component.html',
+	styleUrls: ['./job-post-selection.component.scss'],
+})
+export class JobPostSelectionComponent implements OnInit, OnChanges {
+	@Input() selectedJobs: string[] = [];
+	@Input() totalPages = 0;
+	@Input() jobPostList: JobPost[] = [];
+	@Input() received = false;
+	@Output() selectCurrentPage = new EventEmitter<boolean>();
+	@Output() SelectAllPagesEvent = new EventEmitter();
+	@Output() resetFormData = new EventEmitter();
+
+	form: FormGroup = new FormGroup({});
+	actions: JobAction[] = [];
+	selectedCount = 0;
+	allSelected = false;
+	selectFirstPage = new Checkbox({
+		key: 'selectFirstPage',
+		label: 'man_power_plan.select_first_page',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			classes: 'bg-white',
+		},
+	});
+	selectAllPages = new Checkbox({
+		key: 'selectAllPages',
+		label: '',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			classes: 'bg-white',
+		},
+	});
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private jobPostListService: JobPostListService,
+		private toastService: ToastService,
+		private modalService: NgbModal,
+		private translate: TranslateService,
+	) {}
+
+	ngOnInit(): void {
+		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
+		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
+		this.actions = this.jobPostListService.receivedJobActions;
+		this.actions = this.actions.filter(
+			(action: { key: string }) => action.key !== JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
+		);
+		this.selectedCount = this.jobPostList.filter(job => job.jobSelected).length;
+	}
+
+	ngOnChanges(): void {
+		this.selectedCount =
+			this.jobPostList?.filter(job => job?.jobSelected === true).length || this.selectedJobs.length;
+		if (!this.selectedCount) {
+			this.selectFirstPage.label = 'man_power_plan.select_first_page';
+		}
+	}
+
+	selectAllMsg(): void {
+		this.allSelected = true;
+		this.toastService.show(this.translate.instant('man_power_plan.select_all_pages'), {
+			classname: 'bg-success text-light',
+			delay: REDIRECT_AFTER_TIME,
+		});
+	}
+	performAction(action: JobAction): void {
+		if (action.key === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
+			this.openReasonForRejectionModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
+			this.openConfirmation(action);
+		}
+	}
+	// preform an action on job post like: approve, publish or cancel
+	actOnJob(action: string, data?: string, params?: any): void {
+		let body = {};
+		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
+			body = { reason: data };
+		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
+			body = { expiry_date: data };
+		}
+		this.jobPostListService.performBulkAction(this.selectedJobs, action, body, params).subscribe(responses => {
+			if (responses.some((response: { message?: string; code?: number }) => response?.code)) {
+				const messages = responses.map((response: { message?: string; code?: number }) => response.message);
+				this.toastService.show(messages.join(', '), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			} else {
+				this.toastService.show(this.translate.instant('man_power_plan.success'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			}
+			this.form?.controls?.selectFirstPage?.setValue(false);
+			this.selectFirstPage.value = false;
+			this.selectFirstPage.label = 'man_power_plan.select_first_page';
+			this.selectedJobs = [];
+			this.resetFormData.emit();
+		});
+	}
+	openConfirmation(action: JobAction): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel2);
+		modalReference.result
+			.then(() => {
+				// perform action on job
+				this.actOnJob(action.key);
+			})
+			.catch(() => {});
+	}
+
+	openReasonForRejectionModal(): void {
+		const form = new FormGroup({});
+		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
+		modal.componentInstance.form = form;
+		modal.result
+			.then(() => {
+				// save button clicked
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
+			})
+			.catch(() => {});
+	}
+
+	checkboxUpdated(event: any): void {
+		const checked = event.control.value;
+		if (checked) {
+			if (this.selectFirstPage.config) {
+				this.selectFirstPage.config.hideTopLabel = true;
+				this.selectFirstPage.label = '';
+			}
+		} else {
+			this.selectFirstPage.label = 'man_power_plan.select_first_page';
+		}
+		this.allSelected = false;
+		this.selectFirstPage.value = checked;
+		this.selectCurrentPage.emit(checked);
+	}
+
+	rejectSelected(): void {
+		const rejectAction = this.actions.filter((action: JobAction) =>
+			action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB),
+		);
+		this.performAction(rejectAction[0]);
+	}
+
+	approveSelected(): void {
+		const approveAction = this.actions.filter((action: JobAction) =>
+			action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB),
+		);
+		this.performAction(approveAction[0]);
+	}
+}

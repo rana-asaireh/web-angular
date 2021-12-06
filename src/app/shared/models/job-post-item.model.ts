@@ -66,6 +66,14 @@ export interface StatusHistory {
 	at: Date;
 }
 
+export interface JobAction {
+	key: string;
+	label: string;
+	labelAll: string;
+	roles: string[];
+	confirmationLabel: string;
+	confirmationLabel2: string;
+}
 export interface JobPost {
 	views: number;
 	deleted: boolean;
@@ -88,6 +96,7 @@ export interface JobPost {
 	stages_clone: Stage[];
 	shared_with: SharedWith[];
 	external_shares?: ExternalShare[];
+	jobSelected?: boolean;
 	closed_vacancies: number;
 }
 

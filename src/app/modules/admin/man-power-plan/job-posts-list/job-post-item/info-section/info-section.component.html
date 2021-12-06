@@ -1,6 +1,19 @@
 <div class="w-100 text-headings bg-white d-md-flex justify-content-between fs-14">
 	<div class="w-35 mr-3">
-		<h6 class="text-headings opacity-4 font-weight-normal">{{ '#' + jobPost.job_post_number }}</h6>
+		<h6 class="text-headings opacity-4 font-weight-normal">
+			<hyr-form-input
+				*ngIf="
+					received &&
+					type === 'job_requisitions' &&
+					jobPost?.latest_status?.status?.name === 'Requested - Pending'
+				"
+				(checkboxUpdated)="checkboxUpdated()"
+				[input]="jobSelected"
+				[form]="form"
+			>
+			</hyr-form-input>
+			{{ '#' + jobPost.job_post_number }}
+		</h6>
 		<h6 class="text-headings fs-16">{{ jobPost.basic_details.title }}</h6>
 		<div class="text-headings fs-14">
 			{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}

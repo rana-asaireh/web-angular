@@ -20,9 +20,12 @@
 	<div class="p-3">
 		<hyr-info-section
 			[jobPost]="jobPost"
+			[form]="form"
 			[type]="type"
+			[isSelected]="jobPost.jobSelected"
 			[received]="received"
 			(jobPostUpdated)="updateJobPost($event)"
+			(selectedUpdated)="selectedUpdated($event)"
 			[websiteSettings]="websiteSettings"
 			(editJobPostItem)="editJobPostItem.emit($event)"
 		></hyr-info-section>

@@ -6,7 +6,6 @@ import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Observable, Subscription } from 'rxjs';
 import { EditJobPostEvent } from '@shared/models/job-post-item.model';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
@@ -45,6 +44,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	received = false;
 	params = {};
 	filters: any;
+	selectedJobs: string[] = [];
+	selectAllJobs = false;
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
 		label: '',
@@ -55,24 +56,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		config: {
 			classes: 'mt-2',
 			translationsPrefix: 'man_power_plan',
-		},
-	});
-	selectFirstPage = new Checkbox({
-		key: 'selectFirstPage',
-		label: '',
-		value: false,
-		config: {
-			hideTopLabel: true,
-			classes: 'bg-white',
-		},
-	});
-	selectAllPages = new Checkbox({
-		key: 'selectAllPages',
-		label: '',
-		value: false,
-		config: {
-			hideTopLabel: true,
-			classes: 'bg-white',
 		},
 	});
 	canCreate = false;
@@ -92,8 +75,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
-		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
-		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
 		this.form.addControl('posts', this.postsFormGroup);
 		if (this.type === 'job_requisitions') {
 			this.checkPermissions();
@@ -194,6 +175,15 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
 				this.filters = response.filters;
 				this.jobPostList = response.responseData;
+				if (this.selectAllJobs) {
+					this.jobPostList.docs.map((job: JobPost) => {
+						if (job.latest_status.status.name === 'Requested - Pending') {
+							job.jobSelected = true;
+						}
+						return job;
+					});
+				}
+
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				this.fillFilterSections(isOnLoad);
 				scrollTo();
@@ -238,6 +228,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.processFilterService.patchPreviousFilters(this.filtersForm, preFilters, this.filterSections, isOnLoad);
 		}
 	}
+
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;
@@ -319,6 +310,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.params = [];
 		this.filtersForm.reset();
 		this.pagination.page = 1;
+		this.selectAllJobs = false;
 		this.loadPosts();
 	}
 
@@ -343,9 +335,51 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.loadPosts();
 	}
 
+	jobPostSelection(id: string): void {
+		if (this.selectAllJobs) {
+			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
+			id = 'EX-' + id;
+		}
+		const index = this.selectedJobs.indexOf(id);
+		if (index === -1) {
+			this.selectedJobs.push(id);
+		} else {
+			this.selectedJobs.splice(index, 1);
+		}
+	}
+
 	ngOnDestroy(): void {
 		if (this.events !== undefined && this.reloadSubscription !== undefined) {
 			this.reloadSubscription.unsubscribe();
+		}
+	}
+
+	onSelectAllPages(): void {
+		this.selectAllJobs = !this.selectAllJobs;
+		this.selectedJobs = [];
+		this.jobPostList.docs.map((job: JobPost) => {
+			if (job.latest_status.status.name === 'Requested - Pending') {
+				job.jobSelected = true;
+			}
+			return job;
+		});
+	}
+
+	selectFirstPage(event: boolean): void {
+		this.selectAllJobs = false;
+		this.selectedJobs = [];
+		this.jobPostList.docs.map((job: JobPost) => {
+			if (event && job.latest_status.status.name === 'Requested - Pending') {
+				job.jobSelected = event;
+				this.selectedJobs.push(job._id);
+			} else {
+				job.jobSelected = false;
+			}
+			return job;
+		});
+
+		if (!event) {
+			this.selectedJobs = [];
 		}
 	}
 }
