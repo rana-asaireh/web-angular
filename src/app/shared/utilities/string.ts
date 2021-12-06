@@ -17,6 +17,16 @@ export function snakeCase(str: string): string {
 }
 
 /**
+ * Convert camel case string to snake text.
+ */
+export function convertCamelToSnake(str: string): string {
+	return str
+		.split(/(?=[A-Z])/)
+		.join('_')
+		.toLowerCase();
+}
+
+/**
  * Convert string to camelCase text.
  */
 export function camelCase(str: string): string {

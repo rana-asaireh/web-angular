@@ -72,6 +72,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	// TODO :: Important make sure to trim titles
+	// TODO No delete option btn for composite field
 
 	// TODO:: Check updated composite if reflected  after already added into reg form
 
@@ -180,14 +181,17 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 	onDropInFormTemplateSection($event: any): void {
 		// prevent add city without country
-		if ($event.event.data.dropdown_values_key === DROPDOWN_VALUES.CITIES) {
+		if (
+			$event.event.data.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+			$event.event.data.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES
+		) {
 			let hasCountry = false;
 			hasCountry = $event.list.some((field: DynamicInput) => {
 				return field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES;
 			});
 
 			if (!hasCountry) {
-				this.showAlertModal('settings.form_builder.cant_add_city_without_country');
+				this.showAlertModal('settings.form_builder.cant_add_city_university_without_country');
 				return;
 			}
 		}

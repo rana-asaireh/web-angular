@@ -6,6 +6,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { Profile } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -13,6 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 	styleUrls: ['./registration-form.component.scss'],
 })
 export class RegistrationFormComponent implements OnInit {
+	profileData!: Profile;
 	registrationFormStep: RegistrationFormStep | undefined;
 	registrationStepFormGroup = new FormGroup({
 		id: new FormControl(''),
@@ -27,7 +29,15 @@ export class RegistrationFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getRegistrationFormStep();
+		this.getRegistrationFormData();
+	}
+
+	getRegistrationFormData(): any {
+		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
+			console.log(data);
+			this.profileData = data;
+			this.getRegistrationFormStep();
+		});
 	}
 
 	getRegistrationFormStep(): any {
@@ -44,8 +54,6 @@ export class RegistrationFormComponent implements OnInit {
 
 	sectionFields(sectionIndex: number, fieldIndex: number): FormGroup {
 		const stepSection: FormGroup = this.formGroup.controls[sectionIndex] as FormGroup;
-		// console.log(this.formGroup)
-		// console.log(sectionIndex)
 		const fieldControl: FormArray = stepSection.controls.fields as FormArray;
 		return fieldControl.controls[fieldIndex] as FormGroup;
 	}
@@ -72,6 +80,8 @@ export class RegistrationFormComponent implements OnInit {
 
 			// loop on sections fields schema to generate the form
 			section?.fields?.forEach((field: DynamicInput) => {
+				field.value = this.profileData[field.key];
+				field.answer = this.profileData[field.key];
 				sectionFieldsGroup = [...this.generateFieldFormControls(field, sectionFieldsGroup)];
 			});
 
@@ -85,24 +95,29 @@ export class RegistrationFormComponent implements OnInit {
 		});
 	}
 
-	generateFieldFormControls(field: DynamicInput, sectionFieldsGroup: FormGroup[] = []): FormGroup[] {
-		// TODO will read from api
-		const fieldValue = {
-			first_name: 'ihab',
-			last_name: 'hajii',
-			date_of_birth: '12/3/2010',
-			email: 'ihab@f.com',
-			work_experience: [{ last_1name: 'composite last name' }],
-		};
+	// to handle update case to fill values for composite fields
+	generateSubFieldInput(
+		subfield: DynamicInput,
+		fieldKey: string,
+		subFieldKey: string,
+		compositeIndex: number,
+	): DynamicInput {
+		subfield.answer = this.profileData[fieldKey]?.[compositeIndex]
+			? this.profileData[fieldKey][compositeIndex][subFieldKey]
+			: [];
+		return subfield;
+	}
 
+	generateFieldFormControls(field: DynamicInput, sectionFieldsGroup: FormGroup[] = []): FormGroup[] {
 		sectionFieldsGroup.push(
 			new FormGroup({
 				id: new FormControl(field._id),
 				[field.key as string]: field.children?.length
 					? // if composite then create form array of form group for the fields
 					  new FormArray(
-							fieldValue[field.key as string]
-								? fieldValue[field.key as string].map((compositeValue: any) => {
+							this.profileData[field.key as string]
+								? this.profileData[field.key as string].map((compositeValue: any) => {
+										// console.log(field.key)
 										return new FormGroup(
 											this.generateCompositeFieldsControls(field, compositeValue),
 										);
@@ -111,7 +126,11 @@ export class RegistrationFormComponent implements OnInit {
 								  [new FormGroup(this.generateCompositeFieldsControls(field))],
 					  )
 					: // if not composite generate form control
-					  new FormControl(fieldValue[field.key as string] ? fieldValue[field.key as string] : null),
+					field.type === 'multiple_choices'
+					? new FormArray([])
+					: new FormControl(
+							this.profileData[field.key as string] ? this.profileData[field.key as string] : '',
+					  ),
 			}),
 		);
 
@@ -120,12 +139,13 @@ export class RegistrationFormComponent implements OnInit {
 
 	generateCompositeFieldsControls(field: DynamicInput, compositeValue: any | null = null): any {
 		const compositeFieldsGroup: FormGroup | {} = {};
-		field?.children?.map(subGroupItem => {
+		field?.children?.forEach(subGroupItem => {
 			compositeFieldsGroup[subGroupItem.key?.trim() as string] = new FormGroup({
 				id: new FormControl(subGroupItem._id),
-				[subGroupItem.key as string]: new FormControl(
-					compositeValue ? compositeValue[subGroupItem.key as string] : '',
-				),
+				[subGroupItem.key as string]:
+					subGroupItem.type === 'multiple_choices'
+						? new FormArray([])
+						: new FormControl(compositeValue ? compositeValue[subGroupItem.key as string] : ''),
 			});
 		});
 
@@ -146,13 +166,10 @@ export class RegistrationFormComponent implements OnInit {
 
 	submit(): void {
 		console.log(this.registrationStepFormGroup);
-		setTimeout(() => {
-			console.log(this.registrationStepFormGroup.value);
-		});
-
-		// this.registrationFormService
-		// 	.submitRegistrationFormStep(this.registrationStepFormGroup.value)
-		// 	.subscribe(() => {});
+		console.log(this.registrationStepFormGroup.value);
+		this.registrationFormService
+			.submitRegistrationFormStep(this.registrationStepFormGroup.value)
+			.subscribe(() => {});
 	}
 
 	deleteCompositeField(

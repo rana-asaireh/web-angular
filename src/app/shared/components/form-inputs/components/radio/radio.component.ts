@@ -29,7 +29,18 @@ export class RadioComponent implements OnInit {
 		};
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		// generate random key to prevent groups of radio buttons to be affected by each others
+		if (this.input.config) {
+			this.input.config.values = this.input?.config?.values.map((item: any) => {
+				return {
+					value: item.value,
+					label: item.value,
+					key: Math.random(),
+				};
+			});
+		}
+	}
 
 	inputChanged(value: any): void {
 		this.inputUpdated.emit({ input: this.input, value });

@@ -10,6 +10,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
+import { convertCamelToSnake } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -37,93 +38,100 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
-		options: [
-			{
-				id: 1,
-				key: DROPDOWN_VALUES.SECTORS,
-				value: this.translateService.instant('settings.dropdown_values.sectors'),
-			},
-			{
-				id: 2,
-				key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-				value: this.translateService.instant('settings.dropdown_values.functional_areas'),
-			},
-			{
-				id: 3,
-				key: DROPDOWN_VALUES.COUNTRIES,
-				value: this.translateService.instant('settings.dropdown_values.countries'),
-			},
-			{
-				id: 4,
-				key: DROPDOWN_VALUES.CITIES,
-				value: this.translateService.instant('settings.dropdown_values.cities'),
-			},
-			{
-				id: 5,
-				key: DROPDOWN_VALUES.UNIVERSITIES,
-				value: this.translateService.instant('settings.dropdown_values.universities'),
-			},
-			{
-				id: 6,
-				key: DROPDOWN_VALUES.EDUCATION_LEVELS,
-				value: this.translateService.instant('settings.dropdown_values.education_levels'),
-			},
-			{
-				id: 7,
-				key: DROPDOWN_VALUES.STUDY_MAJORS,
-				value: this.translateService.instant('settings.dropdown_values.study_majors'),
-			},
-			{
-				id: 8,
-				key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
-				value: this.translateService.instant('settings.dropdown_values.experience_levels'),
-			},
-			{
-				id: 9,
-				key: DROPDOWN_VALUES.GENDERS,
-				value: this.translateService.instant('settings.dropdown_values.gender'),
-			},
-			{
-				id: 10,
-				key: DROPDOWN_VALUES.MARITAL_STATUSES,
-				value: this.translateService.instant('settings.dropdown_values.marital_statuses'),
-			},
-			{
-				id: 11,
-				key: DROPDOWN_VALUES.VISA_STATUSES,
-				value: this.translateService.instant('settings.dropdown_values.visa_statuses'),
-			},
-			{
-				id: 12,
-				key: DROPDOWN_VALUES.SKILLS,
-				value: this.translateService.instant('settings.dropdown_values.skills'),
-			},
-			{
-				id: 13,
-				key: DROPDOWN_VALUES.LANGUAGES,
-				value: this.translateService.instant('settings.dropdown_values.languages'),
-			},
-			{
-				id: 17,
-				key: DROPDOWN_VALUES.LOCATIONS,
-				value: this.translateService.instant('settings.dropdown_values.locations'),
-			},
-			{
-				id: 18,
-				key: DROPDOWN_VALUES.HIRING_SOURCES,
-				value: this.translateService.instant('settings.dropdown_values.hiring_sources'),
-			},
-			{
-				id: 19,
-				key: DROPDOWN_VALUES.HIRING_TYPES,
-				value: this.translateService.instant('settings.dropdown_values.hiring_types'),
-			},
-			{
-				id: 20,
-				key: DROPDOWN_VALUES.NATIONALITIES,
-				value: this.translateService.instant('settings.dropdown_values.nationalities'),
-			},
-		],
+		options: Object.entries(DROPDOWN_VALUES).map(([key, value]: [string, string], index: number) => {
+			return {
+				id: index,
+				key,
+				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(value)}`),
+			};
+		}),
+		// [
+		// {
+		// 	id: 1,
+		// 	key: DROPDOWN_VALUES.SECTORS,
+		// 	value: this.translateService.instant('settings.dropdown_values.sectors'),
+		// },
+		// {
+		// 	id: 2,
+		// 	key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+		// 	value: this.translateService.instant('settings.dropdown_values.functional_areas'),
+		// },
+		// {
+		// 	id: 3,
+		// 	key: DROPDOWN_VALUES.COUNTRIES,
+		// 	value: this.translateService.instant('settings.dropdown_values.countries'),
+		// },
+		// {
+		// 	id: 4,
+		// 	key: DROPDOWN_VALUES.CITIES,
+		// 	value: this.translateService.instant('settings.dropdown_values.cities'),
+		// },
+		// {
+		// 	id: 5,
+		// 	key: DROPDOWN_VALUES.UNIVERSITIES,
+		// 	value: this.translateService.instant('settings.dropdown_values.universities'),
+		// },
+		// {
+		// 	id: 6,
+		// 	key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+		// 	value: this.translateService.instant('settings.dropdown_values.education_levels'),
+		// },
+		// {
+		// 	id: 7,
+		// 	key: DROPDOWN_VALUES.STUDY_MAJORS,
+		// 	value: this.translateService.instant('settings.dropdown_values.study_majors'),
+		// },
+		// {
+		// 	id: 8,
+		// 	key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+		// 	value: this.translateService.instant('settings.dropdown_values.experience_levels'),
+		// },
+		// {
+		// 	id: 9,
+		// 	key: DROPDOWN_VALUES.GENDERS,
+		// 	value: this.translateService.instant('settings.dropdown_values.gender'),
+		// },
+		// {
+		// 	id: 10,
+		// 	key: DROPDOWN_VALUES.MARITAL_STATUSES,
+		// 	value: this.translateService.instant('settings.dropdown_values.marital_statuses'),
+		// },
+		// {
+		// 	id: 11,
+		// 	key: DROPDOWN_VALUES.VISA_STATUSES,
+		// 	value: this.translateService.instant('settings.dropdown_values.visa_statuses'),
+		// },
+		// {
+		// 	id: 12,
+		// 	key: DROPDOWN_VALUES.SKILLS,
+		// 	value: this.translateService.instant('settings.dropdown_values.skills'),
+		// },
+		// {
+		// 	id: 13,
+		// 	key: DROPDOWN_VALUES.LANGUAGES,
+		// 	value: this.translateService.instant('settings.dropdown_values.languages'),
+		// },
+		// {
+		// 	id: 17,
+		// 	key: DROPDOWN_VALUES.LOCATIONS,
+		// 	value: this.translateService.instant('settings.dropdown_values.locations'),
+		// },
+		// {
+		// 	id: 18,
+		// 	key: DROPDOWN_VALUES.HIRING_SOURCES,
+		// 	value: this.translateService.instant('settings.dropdown_values.hiring_sources'),
+		// },
+		// {
+		// 	id: 19,
+		// 	key: DROPDOWN_VALUES.HIRING_TYPES,
+		// 	value: this.translateService.instant('settings.dropdown_values.hiring_types'),
+		// },
+		// {
+		// 	id: 20,
+		// 	key: DROPDOWN_VALUES.NATIONALITIES,
+		// 	value: this.translateService.instant('settings.dropdown_values.nationalities'),
+		// },
+		// ],
 		validation: {
 			required: true,
 		},
@@ -201,6 +209,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.initializeForm();
+
+		const ff = Object.keys(DROPDOWN_VALUES).map((key: string, index: number) => {
+			return {
+				id: index,
+				key,
+				value: this.translateService.instant(`settings.dropdown_values.${key}`),
+			};
+		});
+
+		console.log(ff);
 	}
 
 	initializeForm(): void {

@@ -200,6 +200,7 @@
             "experience_from_should_be_less_than_to": "Experience From should be less than Experience To",
             "drag_tip": "Make Order Using Click Hold And Move",
             "gender": "Gender",
+            "genders": "Genders",
             "visa_status": "Visa Status",
             "marital_status": "Marital Status",
             "skills": "Skills",
@@ -966,7 +967,7 @@
             "are_you_sure_you_want_to_delete": "Are you sure you want to delete this {{label}}?",
             "are_you_sure_you_want_to_delete_this_field": "Are you sure you want to delete this field?",
             "registration_form_settings": "Registration Form Setting",
-            "cant_add_city_without_country": "You Can't Add City Without Country",
+            "cant_add_city_university_without_country": "You Can't Add City Or University Without Country",
             "cant_delete_country_when_have_city": "You Can't Delete Country When You Have City",
             "already_there_field_with_same_dropdown_key": "Already You Have a Field With Same Dropdown Key"
 

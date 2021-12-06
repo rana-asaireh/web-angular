@@ -58,7 +58,7 @@
 										field.key
 									)
 								"
-								*ngIf="subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls.length > 1"
+								*ngIf="subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length > 1"
 							></hyr-button>
 						</div>
 						<div *ngFor="let subField of field.children; let subIndex = index">
@@ -72,7 +72,9 @@
 										subField.key ? subField.key : ''
 									)
 								"
-								[inputData]="subField"
+								[inputData]="
+									generateSubFieldInput(subField, field.key, subField.key, mainCompositeFieldIndex)
+								"
 							></hyr-dynamic-input-painter>
 						</div>
 					</div>

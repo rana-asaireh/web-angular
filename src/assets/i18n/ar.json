@@ -238,7 +238,9 @@
 			"locations.restored_successfully": "تم استرجاع الموقع بنجاح",
 			"locations.delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا الموقع؟",
 			"locations.restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا الموقع؟",
-			"locations.show_on_map": "أظهر على الخريطة"
+			"locations.show_on_map": "أظهر على الخريطة",
+            "nationalities": "الجامعات",
+            "genders": "الجنس"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -907,7 +909,7 @@
             "are_you_sure_you_want_to_delete": "؟{{label}} هل أنت متأكد انك تريد حذف",
             "are_you_sure_you_want_to_delete_this_field": "هل أنت متأكد انك تريد حذف هذا الحقل؟",
             "registration_form_settings": "اعدادات نموذج التسجيل",
-            "cant_add_city_without_country": "لا يمكن اضافة مدينة بدون دولة",
+            "cant_add_city_university_without_country": "لا يمكن اضافة مدينة أو جامعة بدون دولة",
             "cant_delete_country_when_have_city": "لا يمكنك حذف دولة لوجود مدينة",
             "already_there_field_with_same_dropdown_key": "أنت تمتلك حقل من قبل بنفس مرجعية القائمة هذه"
         },

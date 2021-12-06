@@ -81,6 +81,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	generateInputSchema(): void {
+		// console.log(this.inputData?.answer)
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.TEXT_INPUT:
 			case this.inputBuilderTypes.FREE_TEXT:
@@ -127,6 +128,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.MULTIPLE_CHOICES:
+				// console.log(this.inputData)
 				this.inputSchema = new Checkbox({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
@@ -158,9 +160,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 				}
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
-				let answer = this.inputData.answer ? this.inputData.answer[0] : '';
+				let answer =
+					this.inputData.answer && Array.isArray(this.inputData.answer)
+						? this.inputData.answer[0]
+						: this.inputData.answer;
 				if (this.isCityOrUniversity) {
-					if (answer) {
+					if (answer && Array.isArray(answer)) {
 						const answerArr = answer.split(',');
 						this.selectedCountry = answerArr[0];
 						answer = answerArr[1];

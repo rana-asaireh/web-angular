@@ -41,6 +41,21 @@ export class RegistrationFormService {
 	}
 
 	/**
+	 * get job seeker data
+	 * @return Observable
+	 */
+	getRegistrationFormData(): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
+			map((data: any) => {
+				return {
+					...data,
+					...data.custom_fields,
+				};
+			}),
+		);
+	}
+
+	/**
 	 * Submit registration firm step
 	 * @return Observable
 	 */

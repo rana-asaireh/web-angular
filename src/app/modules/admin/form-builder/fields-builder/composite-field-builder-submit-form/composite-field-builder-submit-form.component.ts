@@ -20,6 +20,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	// TODO trim fields from backend
 	// TODO validate all fields before submit
 
+	// prevent delete country in reg form builder or compo if there is university
 	availableInputsList: DynamicInput[] = [];
 	compositeFormGroup: FormGroup = new FormGroup({});
 	compositeTitle: DynamicInput = {
@@ -167,14 +168,17 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		}
 
 		// prevent add city without country
-		if ($event.event.data.dropdown_values_key === DROPDOWN_VALUES.CITIES) {
+		if (
+			$event.event.data.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+			$event.event.data.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES
+		) {
 			let hasCountry = false;
 			hasCountry = $event.list.some((field: DynamicInput) => {
 				return field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES;
 			});
 
 			if (!hasCountry) {
-				this.showAlertModal('settings.form_builder.cant_add_city_without_country');
+				this.showAlertModal('settings.form_builder.cant_add_city_university_without_country');
 				return;
 			}
 		}
