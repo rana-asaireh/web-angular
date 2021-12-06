@@ -491,7 +491,6 @@ export class OfferDetailsFormComponent implements OnInit {
 				value: yearMonthDay(generateDateObject(this.application.jobseeker?.date_of_birth)),
 			},
 			{ name: '${Candidate_Marital_Status}', value: this.application.jobseeker?.marital_status?.job_seeker },
-			{ name: '${Candidate_Marital_Status}', value: this.application.jobseeker?.marital_status?.job_seeker },
 			{
 				name: '${Org_Structure_Units}',
 				value: this.generateOrgStructureUnits(this.application.job_post.basic_details.org_structure_units),
