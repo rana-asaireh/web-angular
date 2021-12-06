@@ -12,7 +12,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -477,6 +477,28 @@ export class OfferDetailsFormComponent implements OnInit {
 			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
 			{ name: '${Candidate_Email}', value: this.application.jobseeker?.email },
 			{ name: '${Benefits}', value: this.benefitsList },
+			{ name: '${Candidate_Gender}', value: this.application.jobseeker?.gender?.job_seeker },
+			{
+				name: '${Candidate_Country_Of_Residence}',
+				value: this.application.jobseeker.current_country_of_residence.job_seeker,
+			},
+			{
+				name: '${Candidate_City_Of_Residence}',
+				value: this.application.jobseeker.current_city_of_residence.job_seeker,
+			},
+			{
+				name: '${Candidate_Date_Of_Birth}',
+				value: yearMonthDay(generateDateObject(this.application.jobseeker?.date_of_birth)),
+			},
+			{ name: '${Candidate_Marital_Status}', value: this.application.jobseeker?.marital_status?.job_seeker },
+			{
+				name: '${Org_Structure_Units}',
+				value: this.generateOrgStructureUnits(this.application.job_post.basic_details.org_structure_units),
+			},
+			{
+				name: '${Salary_Scale_Units}',
+				value: this.generateSalaryScaleUnits(this.application.job_post.extra_details.salary_scale_units),
+			},
 		];
 
 		if (offer) {
@@ -487,6 +509,30 @@ export class OfferDetailsFormComponent implements OnInit {
 			return offer;
 		}
 		return '';
+	}
+
+	generateOrgStructureUnits(OrgStructureUnits: OrgStructureUnit[]): string {
+		if (!OrgStructureUnits) {
+			return '';
+		}
+		let OrgStructureUnitsString = '<table><tbody><tr>';
+		OrgStructureUnits.forEach(orgStructureUnit => {
+			OrgStructureUnitsString += '<td>' + orgStructureUnit.name + '</td>';
+		});
+		OrgStructureUnitsString += '</tr></tbody></table>';
+		return OrgStructureUnitsString;
+	}
+
+	generateSalaryScaleUnits(salaryScaleUnits: any[]): string {
+		if (!salaryScaleUnits) {
+			return '';
+		}
+		let salaryScaleUnitsString = '<table><tbody><tr>';
+		salaryScaleUnits.forEach((salaryScaleUnit: any) => {
+			salaryScaleUnitsString += '<td>' + salaryScaleUnit.name + '</td>';
+		});
+		salaryScaleUnitsString += '</tr></tbody></table>';
+		return salaryScaleUnitsString;
 	}
 
 	generateTemplate(preview: boolean): any {
