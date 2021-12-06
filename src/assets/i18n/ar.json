@@ -1879,7 +1879,11 @@
 		"edit_internal_database_fields": "تعديل حقول قاعدة البيانات الداخلية",
 		"move_to_internal_database": "نقل إلى قاعدة البيانات الداخلية",
 		"confirm_move_to_internal_database": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى قاعدة البيانات الداخلية؟",
-		"moved_to_internal_database_successfully": "تم النقل إلى قاعدة البيانات الداخلية بنجاح"
+		"moved_to_internal_database_successfully": "تم النقل إلى قاعدة البيانات الداخلية بنجاح",
+		"calculate_benchmark": "حساب المعيار",
+		"project": "المشروع",
+		"job_title": "المسمى الوظيفي",
+		"calculate": "احسب"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

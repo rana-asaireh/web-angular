@@ -1002,4 +1002,82 @@ export class TalentAcquisitionFiltersServiceService {
 			[]
 		);
 	}
+
+	getInternalDatabaseFilterValues(formGroupValue: any): any[] {
+		return [
+			{
+				name: 'active_complete',
+				control: formGroupValue?.status?.active_complete,
+				single: true,
+			},
+			{
+				name: 'active_incomplete',
+				control: formGroupValue?.status?.active_incomplete,
+				single: true,
+			},
+			{
+				name: 'inactive',
+				control: formGroupValue?.status?.inactive,
+				single: true,
+			},
+			{
+				name: 'from_internal_database',
+				control: formGroupValue?.status?.from_internal_database,
+				single: true,
+			},
+			{
+				name: 'project_name',
+				control: formGroupValue?.internalDatabase?.project_name,
+				single: true,
+			},
+			{
+				name: 'position',
+				control: formGroupValue?.internalDatabase?.position,
+				single: true,
+			},
+			{
+				name: 'grade',
+				control: formGroupValue?.internalDatabase?.grade,
+				single: true,
+			},
+			{
+				name: 'key_talent',
+				control: formGroupValue?.internalDatabase?.key_talent,
+				single: true,
+			},
+			{
+				name: 'performance_result',
+				control: formGroupValue?.internalDatabase?.performance_result,
+				single: true,
+			},
+			{
+				name: 'base_salary_from',
+				control: formGroupValue?.internalDatabase?.base_salary?.from,
+				single: true,
+			},
+			{
+				name: 'base_salary_to',
+				control: formGroupValue?.internalDatabase?.base_salary?.to,
+				single: true,
+				limit: formGroupValue?.internalDatabase?.base_salary?.toEqualsMax,
+			},
+			{
+				name: 'recommended',
+				control: formGroupValue?.internalDatabase?.recommended,
+				single: true,
+			},
+			{
+				name: 'demob_date_from',
+				control: formGroupValue?.internalDatabase?.demob_date?.from,
+				isDate: true,
+				single: true,
+			},
+			{
+				name: 'demob_date_to',
+				control: formGroupValue?.internalDatabase?.demob_date?.to,
+				isDate: true,
+				single: true,
+			},
+		];
+	}
 }

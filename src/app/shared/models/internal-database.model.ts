@@ -113,3 +113,8 @@ export interface JobDetailsItem {
 	specialty?: { _id?: string; name?: string };
 	vacation?: number;
 }
+
+export interface InternalBenchmarkItem {
+	percentage: number;
+	value?: number;
+}

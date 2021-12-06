@@ -18,10 +18,9 @@ export class DateRangeComponent implements OnInit {
 	};
 	@Output() dateChanged = new EventEmitter<any>();
 	dateFormGroup!: FormGroup;
-
 	dateFrom = new Datepicker({
 		key: 'from',
-		label: 'others.from',
+		label: '',
 		placeholder: 'others.from',
 		config: {
 			hideTopLabel: true,
@@ -30,7 +29,7 @@ export class DateRangeComponent implements OnInit {
 	});
 	dateTo = new Datepicker({
 		key: 'to',
-		label: 'others.to',
+		label: '',
 		placeholder: 'others.to',
 		validation: {},
 		config: {
