@@ -270,12 +270,12 @@ export class StagesComponent implements OnInit {
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
 		};
+		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.closeModal();
 			// refresh the stages
 			this.getJobDetails(this.jobId);
 			this.getApplicantsList(this.jobId, this.activeStage._id);

@@ -35,6 +35,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 
 	formGroup: FormGroup = new FormGroup({});
 	sliderRange = { from: 0, to: 100 };
+	sliderRangeMax = 100;
 	stage: InputBase<string> = new Dropdown({
 		key: 'stage',
 		label: 'talent_acquisition.move_to',
@@ -119,6 +120,14 @@ export class BulkFeedbackModalComponent implements OnInit {
 				filter: this.formGroup.value.filter,
 				range: this.sliderRange,
 			});
+		}
+	}
+
+	filterChanged(event: any): void {
+		if (event.$event.value === 'expected_salary') {
+			this.sliderRangeMax = 50000;
+		} else {
+			this.sliderRangeMax = 100;
 		}
 	}
 }
