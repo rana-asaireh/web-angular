@@ -73,7 +73,7 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-shared-jobs-list></hyr-shared-jobs-list>
+				<hyr-shared-jobs-list [agencyId]="agencyId"></hyr-shared-jobs-list>
 			</ng-template>
 		</li>
 		<li ngbNavItem="shared_applications" (click)="changeTab('shared_applications')">

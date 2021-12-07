@@ -37,8 +37,8 @@ export class FunnelAnalyticsComponent implements OnChanges {
 
 	translateField(field: any): void {
 		return (
-			field?.name[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
-			field?.name[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.job_post ||
+			field?.name?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			field?.name?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.job_post ||
 			this.translateService.instant(`dashboard.total_count`)
 		);
 	}
