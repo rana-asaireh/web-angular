@@ -197,6 +197,7 @@ export class JobPostSubmitService {
 				experience_level: !!formData.criteriaExperienceLevel,
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
+				age_group: !!formData.criteriaAgeGroup,
 			},
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
@@ -315,6 +316,7 @@ export class JobPostSubmitService {
 					criteriaExperienceLevel: !!jobPost.selection_criteria.experience_level,
 					criteriaGender: !!jobPost.selection_criteria.gender,
 					criteriaLanguage: !!jobPost.selection_criteria.language,
+					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
 			  }
 			: null;
 		const jobRequestLimited = !!jobPost.basic_details?.job_request_limited?.from;

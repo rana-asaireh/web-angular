@@ -53,6 +53,7 @@ export class JobPostFieldService {
 		'criteriaExperienceLevel',
 		'criteriaGender',
 		'criteriaLanguage',
+		'criteriaAgeGroup',
 	];
 	// TODO: make sure they render correctly after getting Ihab
 	public radioButtons: string[] = ['internalHiring', 'assessmentTestForCandidatesFlag', 'visibleToJobseeker'];

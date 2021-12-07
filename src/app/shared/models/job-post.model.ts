@@ -247,6 +247,7 @@ export interface SelectionCriteriaPopulated {
 	experience_level: boolean;
 	gender: boolean;
 	language: boolean;
+	age_group: boolean;
 	_id: string;
 }
 
