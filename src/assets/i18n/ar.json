@@ -202,7 +202,7 @@
 			"country": "دولة",
 			"study_major": "التخصصات الدراسية",
 			"experience_level": "مستوى الخبرة",
-			"experience_from_should_be_less_than_to": "يجب أن تكون الخبرة من أقل من الخبرة إلى",
+			"from_value_should_be_less_than_to_value": "يجب أن تكون قيمة من أقل من قيمة إلى",
 			"drag_tip": "قم بإجراء الطلب باستخدام انقر فوق Hold And Move",
 			"gender": "جنس تذكير أو تأنيث",
 			"visa_status": "حالة التأشيرة",
@@ -251,7 +251,8 @@
 			"categories": "الفئات",
 			"products": "المنتجات",
 			"specialties": "التخصصات",
-			"internal_database": "قاعدة البيانات الداخلية"
+			"internal_database": "قاعدة البيانات الداخلية",
+			"age_groups": "الفئات العمرية"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -1230,7 +1231,9 @@
 		"press_enter_to_add": "اضغط إدخال لإضافة قيمة",
 		"invite": "دعوة",
 		"share": "مشاركة",
-		"show_more": "عرض المزيد"
+		"show_more": "عرض المزيد",
+		"from": "من",
+        "to": "إلى"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

@@ -470,6 +470,7 @@ export enum DROPDOWN_VALUES {
 	CATEGORY = 'category',
 	PRODUCT = 'product',
 	SPECIALTY = 'specialty',
+	AGE_GROUPS = 'age_groups',
 }
 
 export const COPY_JOB_POST_TYPES = {
@@ -510,7 +511,7 @@ export const HIDDEN_FIELDS = {
 	CRITERIA_GENDER: 'criteriaGender',
 };
 
-export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS];
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS, 'age-groups'];
 export const EVALUATION_FORM_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',

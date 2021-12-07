@@ -52,6 +52,7 @@ export class ListComponent implements OnInit {
 	canDelete = false;
 	languages: any[] = [];
 	hasTranslations = false;
+
 	constructor(
 		private listService: ListService,
 		private route: Router,
@@ -119,26 +120,7 @@ export class ListComponent implements OnInit {
 	}
 
 	createNew(): void {
-		let nameFields: any;
-		if (this.hasTranslations) {
-			const translationFields = this.languages?.map((language: any) => {
-				return {
-					inputName: language.abbreviation,
-					inputValue: '',
-				};
-			});
-			nameFields = {
-				inputName: 'translations',
-				inputValue: '',
-				fields: translationFields,
-			};
-		} else {
-			nameFields = {
-				inputName: 'name',
-				inputValue: '',
-			};
-		}
-		const extraInputFields =
+		let extraInputFields =
 			this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
 				? [
 						{
@@ -151,6 +133,38 @@ export class ListComponent implements OnInit {
 						},
 				  ]
 				: [];
+		let nameFields: any = {};
+		if (this.hasTranslations) {
+			const translationFields = this.languages?.map((language: any) => {
+				return {
+					inputName: language.abbreviation,
+					inputValue: '',
+				};
+			});
+			nameFields = {
+				inputName: 'translations',
+				inputValue: '',
+				fields: translationFields,
+			};
+		} else if (this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups) {
+			// age groups don't have translations
+			extraInputFields = [
+				{
+					inputName: 'from',
+					inputValue: '',
+				},
+				{
+					inputName: 'to',
+					inputValue: '',
+				},
+			];
+		} else {
+			nameFields = {
+				inputName: 'name',
+				inputValue: '',
+			};
+		}
+
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [...extraInputFields, nameFields])
 			.result.then(
@@ -198,7 +212,7 @@ export class ListComponent implements OnInit {
 	}
 
 	onEdit(item: Item): void {
-		const extraInputFields =
+		let extraInputFields =
 			this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
 				? [
 						{
@@ -211,7 +225,7 @@ export class ListComponent implements OnInit {
 						},
 				  ]
 				: [];
-		let nameFields: any;
+		let nameFields: any = {};
 		if (this.hasTranslations) {
 			const translationFields = this.languages?.map((language: any) => {
 				return {
@@ -224,6 +238,18 @@ export class ListComponent implements OnInit {
 				inputValue: '',
 				fields: translationFields,
 			};
+		} else if (this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups) {
+			// age groups don't have translations
+			extraInputFields = [
+				{
+					inputName: 'from',
+					inputValue: (item as any).from.toString(),
+				},
+				{
+					inputName: 'to',
+					inputValue: (item as any).to.toString(),
+				},
+			];
 		} else {
 			nameFields = {
 				inputName: 'name',

@@ -202,7 +202,7 @@
             "country": "Country",
             "study_major": "Study Majors",
             "experience_level": "Experience Level",
-            "experience_from_should_be_less_than_to": "Experience From should be less than Experience To",
+            "from_value_should_be_less_than_to_value": "From value should be less than To value",
             "drag_tip": "Make Order Using Click Hold And Move",
             "gender": "Gender",
             "visa_status": "Visa Status",
@@ -260,7 +260,8 @@
             "categories": "Categories",
             "products": "Products",
             "specialties": "Specialties",
-            "internal_database": "Internal Database"
+            "internal_database": "Internal Database",
+            "age_groups": "Age Groups"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -1311,7 +1312,9 @@
         "editor_direction": "Direction",
         "editor_rtl": "RTL",
         "editor_ltr": "LTR",
-        "share": "Share"
+        "share": "Share",
+        "from": "From",
+        "to": "To"
     },
     "forget_password": {
         "forget_password": "Forget Password",

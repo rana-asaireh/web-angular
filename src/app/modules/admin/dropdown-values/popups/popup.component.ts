@@ -25,9 +25,8 @@ export class CreatePopupComponent implements OnInit {
 	}[] = [];
 
 	inputNames: string[] = [];
-
 	form: FormGroup = new FormGroup({});
-
+	showFromToErrorMsg = false;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		type: 'text',
@@ -51,6 +50,24 @@ export class CreatePopupComponent implements OnInit {
 		type: 'number',
 		label: 'settings.dropdown_values.experience_from',
 		validation: { required: true, min: 0 },
+		config: {
+			classes: 'w-100',
+		},
+	});
+	from: InputBase<string> = new TextBox({
+		key: 'from',
+		type: 'number',
+		label: 'others.from',
+		validation: { required: true, min: 0, max: 100 },
+		config: {
+			classes: 'w-100',
+		},
+	});
+	to: InputBase<string> = new TextBox({
+		key: 'to',
+		type: 'number',
+		label: 'others.to',
+		validation: { required: true, min: 0, max: 100 },
 		config: {
 			classes: 'w-100',
 		},
@@ -118,6 +135,14 @@ export class CreatePopupComponent implements OnInit {
 						};
 					});
 					break;
+				case 'from':
+					this.from.value = input.inputValue;
+					inputsArray.push(this.from);
+					break;
+				case 'to':
+					this.to.value = input.inputValue;
+					inputsArray.push(this.to);
+					break;
 				default:
 					break;
 			}
@@ -130,9 +155,11 @@ export class CreatePopupComponent implements OnInit {
 	get translationsFormGroup(): FormGroup {
 		return this.form.get('translations') as FormGroup;
 	}
+
 	onSubmit(): void {
 		this.closeModal();
 	}
+
 	closeModal(): void {
 		this.form.markAllAsTouched();
 		if (!this.fileUploadDone) {
@@ -142,11 +169,11 @@ export class CreatePopupComponent implements OnInit {
 			});
 			return;
 		}
-		if (Number(this.form.get('experienceFrom')?.value) >= Number(this.form.get('experienceTo')?.value)) {
-			this.toast.show(this.translate.instant('settings.dropdown_values.experience_from_should_be_less_than_to'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+		this.showFromToErrorMsg =
+			Number(this.form.get(this.experienceFrom.key)?.value) >=
+				Number(this.form.get(this.experienceTo.key)?.value) ||
+			Number(this.form.get(this.from.key)?.value) >= Number(this.form.get(this.to.key)?.value);
+		if (this.showFromToErrorMsg) {
 			return;
 		}
 		setTimeout(() => {

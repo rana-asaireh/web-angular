@@ -37,6 +37,7 @@ import { CategoriesComponent } from './categories/categories.component';
 import { ProductsComponent } from './products/products.component';
 import { SpecialtiesComponent } from './specialties/specialties.component';
 import { DropdownListComponent } from './dropdown-list/dropdown-list.component';
+import { AgeGroupsComponent } from './age-groups/age-groups.component';
 
 @NgModule({
 	declarations: [
@@ -72,6 +73,7 @@ import { DropdownListComponent } from './dropdown-list/dropdown-list.component';
 		ProductsComponent,
 		SpecialtiesComponent,
 		DropdownListComponent,
+		AgeGroupsComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule, DropdownValuesRoutingModule],
 })
