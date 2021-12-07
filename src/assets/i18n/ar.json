@@ -253,7 +253,9 @@
 			"specialties": "التخصصات",
 			"internal_database": "قاعدة البيانات الداخلية",
 			"project_fields": "حقول المشروع",
-			"project_subfields": "الحقول الفرعية للمشروع"
+			"project_subfields": "الحقول الفرعية للمشروع",
+			"certificates": "الشهادات",
+			"benefits": "الميزات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",

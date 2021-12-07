@@ -262,7 +262,9 @@
             "specialties": "Specialties",
             "internal_database": "Internal Database",
             "project_fields": "Project Fields",
-            "project_subfields": "Project Subfields"
+            "project_subfields": "Project Subfields",
+            "certificates": "Certificates",
+            "benefits": "Benefits"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
