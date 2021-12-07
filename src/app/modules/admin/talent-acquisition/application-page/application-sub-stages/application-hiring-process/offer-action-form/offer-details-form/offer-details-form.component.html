@@ -114,7 +114,7 @@
 				</label>
 			</div>
 			<hyr-calculate-benchmark-form
-				*ngIf="websiteSettings?.internal_database && application.jobseeker?.from_internal_database"
+				*ngIf="websiteSettings?.internal_database"
 				[candidate]="application.jobseeker"
 			></hyr-calculate-benchmark-form>
 		</div>
