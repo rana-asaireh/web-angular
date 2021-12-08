@@ -27,6 +27,7 @@ export class CreatePopupComponent implements OnInit {
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
 	showFromToErrorMsg = false;
+	showMinMaxErrorMsg = false;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		type: 'text',
@@ -54,19 +55,19 @@ export class CreatePopupComponent implements OnInit {
 			classes: 'w-100',
 		},
 	});
-	from: InputBase<string> = new TextBox({
-		key: 'from',
+	min: InputBase<string> = new TextBox({
+		key: 'min',
 		type: 'number',
-		label: 'others.from',
+		label: 'others.min',
 		validation: { required: true, min: 0, max: 100 },
 		config: {
 			classes: 'w-100',
 		},
 	});
-	to: InputBase<string> = new TextBox({
-		key: 'to',
+	max: InputBase<string> = new TextBox({
+		key: 'max',
 		type: 'number',
-		label: 'others.to',
+		label: 'others.max',
 		validation: { required: true, min: 0, max: 100 },
 		config: {
 			classes: 'w-100',
@@ -135,13 +136,13 @@ export class CreatePopupComponent implements OnInit {
 						};
 					});
 					break;
-				case 'from':
-					this.from.value = input.inputValue;
-					inputsArray.push(this.from);
+				case 'min':
+					this.min.value = input.inputValue;
+					inputsArray.push(this.min);
 					break;
-				case 'to':
-					this.to.value = input.inputValue;
-					inputsArray.push(this.to);
+				case 'max':
+					this.max.value = input.inputValue;
+					inputsArray.push(this.max);
 					break;
 				default:
 					break;
@@ -171,9 +172,10 @@ export class CreatePopupComponent implements OnInit {
 		}
 		this.showFromToErrorMsg =
 			Number(this.form.get(this.experienceFrom.key)?.value) >=
-				Number(this.form.get(this.experienceTo.key)?.value) ||
-			Number(this.form.get(this.from.key)?.value) >= Number(this.form.get(this.to.key)?.value);
-		if (this.showFromToErrorMsg) {
+			Number(this.form.get(this.experienceTo.key)?.value);
+		this.showMinMaxErrorMsg =
+			Number(this.form.get(this.min.key)?.value) >= Number(this.form.get(this.max.key)?.value);
+		if (this.showFromToErrorMsg || this.showMinMaxErrorMsg) {
 			return;
 		}
 		setTimeout(() => {

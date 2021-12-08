@@ -134,7 +134,7 @@ export class ListComponent implements OnInit {
 				  ]
 				: [];
 		let nameFields: any = {};
-		if (this.hasTranslations) {
+		if (this.hasTranslations && this.apiPathsObject !== apiPaths.admin.dropdownValues.ageGroups) {
 			const translationFields = this.languages?.map((language: any) => {
 				return {
 					inputName: language.abbreviation,
@@ -150,11 +150,11 @@ export class ListComponent implements OnInit {
 			// age groups don't have translations
 			extraInputFields = [
 				{
-					inputName: 'from',
+					inputName: 'min',
 					inputValue: '',
 				},
 				{
-					inputName: 'to',
+					inputName: 'max',
 					inputValue: '',
 				},
 			];
@@ -226,7 +226,7 @@ export class ListComponent implements OnInit {
 				  ]
 				: [];
 		let nameFields: any = {};
-		if (this.hasTranslations) {
+		if (this.hasTranslations && this.apiPathsObject !== apiPaths.admin.dropdownValues.ageGroups) {
 			const translationFields = this.languages?.map((language: any) => {
 				return {
 					inputName: language.abbreviation,
@@ -242,12 +242,12 @@ export class ListComponent implements OnInit {
 			// age groups don't have translations
 			extraInputFields = [
 				{
-					inputName: 'from',
-					inputValue: (item as any).from.toString(),
+					inputName: 'min',
+					inputValue: (item as any).min.toString(),
 				},
 				{
-					inputName: 'to',
-					inputValue: (item as any).to.toString(),
+					inputName: 'max',
+					inputValue: (item as any).max.toString(),
 				},
 			];
 		} else {

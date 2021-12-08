@@ -165,6 +165,9 @@ export const ADMIN_ROLES = {
 	DROPDOWN_UPDATE: 'dropdowns_update',
 	DROPDOWN_DELETE: 'dropdowns_delete',
 	DROPDOWN_LIST: 'dropdowns_list',
+	AGE_GROUPS_CREATE: 'AgeGroups_create',
+	AGE_GROUPS_UPDATE: 'AgeGroups_update',
+	AGE_GROUPS_DELETE: 'AgeGroups_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -511,7 +514,7 @@ export const HIDDEN_FIELDS = {
 	CRITERIA_GENDER: 'criteriaGender',
 };
 
-export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS, 'age-groups'];
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS];
 export const EVALUATION_FORM_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',

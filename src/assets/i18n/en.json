@@ -203,6 +203,7 @@
             "study_major": "Study Majors",
             "experience_level": "Experience Level",
             "from_value_should_be_less_than_to_value": "From value should be less than To value",
+            "min_should_be_less_than_max": "Min should be less than Max",
             "drag_tip": "Make Order Using Click Hold And Move",
             "gender": "Gender",
             "visa_status": "Visa Status",
@@ -571,7 +572,12 @@
             "dropdowns_delete": "Dropdown - Delete",
             "dropdowns_list": "Dropdown - List",
             "Internal Database": "Internal Database",
-            "dropdowns": "Dropdown"
+            "dropdowns": "Dropdown",
+            "benefits": "Benefits",
+            "AgeGroups": "Age Groups",
+            "AgeGroups_create": "Age Groups - Create",
+            "AgeGroups_update": "Age Groups - Update",
+            "AgeGroups_delete": "Age Groups - Delete"
         },
         "evaluation_form": {
             "select_category": "Select Category",
@@ -1313,8 +1319,8 @@
         "editor_rtl": "RTL",
         "editor_ltr": "LTR",
         "share": "Share",
-        "from": "From",
-        "to": "To"
+        "min": "Min",
+        "max": "Max"
     },
     "forget_password": {
         "forget_password": "Forget Password",

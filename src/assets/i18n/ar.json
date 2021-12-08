@@ -203,6 +203,7 @@
 			"study_major": "التخصصات الدراسية",
 			"experience_level": "مستوى الخبرة",
 			"from_value_should_be_less_than_to_value": "يجب أن تكون قيمة من أقل من قيمة إلى",
+			"min_should_be_less_than_max": "يجب أن يكون الحد الأدنى أقل من الحد الأعلى",
 			"drag_tip": "قم بإجراء الطلب باستخدام انقر فوق Hold And Move",
 			"gender": "جنس تذكير أو تأنيث",
 			"visa_status": "حالة التأشيرة",
@@ -515,7 +516,12 @@
 			"dropdowns_delete": "القائمة المنسدلة - حذف",
 			"dropdowns_list": "القائمة المنسدلة - قائمة",
 			"Internal Database": "قاعدة البيانات الداخلية",
-			"dropdowns": "القائمة المنسدلة"
+			"dropdowns": "القائمة المنسدلة",
+			"benefits": "الميزات",
+            "AgeGroups": "الفئات العمرية",
+            "AgeGroups_create": "الفئات العمرية - إنشاء",
+            "AgeGroups_update": "الفئات العمرية - تحديث",
+            "AgeGroups_delete": "الفئات العمرية - حذف"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
@@ -1232,8 +1238,8 @@
 		"invite": "دعوة",
 		"share": "مشاركة",
 		"show_more": "عرض المزيد",
-		"from": "من",
-        "to": "إلى"
+		"min": "الحد الأدنى",
+        "max": "الحد الأعلى"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
