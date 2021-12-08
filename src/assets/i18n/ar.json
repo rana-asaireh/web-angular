@@ -1181,7 +1181,8 @@
 		"project_field": "مجال المشروع",
 		"project_subfield": "المشروع الفرعي",
 		"project_product": "منتج المشروع",
-		"remark": "ملاحظة"
+		"remark": "ملاحظة",
+		"agency": "الوكالة"
 	},
 	"others": {
 		"to_the_system": "الى النظام",

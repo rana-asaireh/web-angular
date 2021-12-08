@@ -1255,7 +1255,8 @@
         "project_field": "Project Field",
         "project_subfield": "Project Subfield",
         "project_product": "Project Product",
-        "remark": "Remark"
+        "remark": "Remark",
+        "agency": "Agency"
     },
     "others": {
         "to_the_system": "To The System",

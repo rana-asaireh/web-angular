@@ -452,6 +452,10 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 			{
+				name: 'agency',
+				control: formGroupValue.agency,
+			},
+			{
 				name: 'term',
 				control: formGroupValue?.query,
 				single: true,
