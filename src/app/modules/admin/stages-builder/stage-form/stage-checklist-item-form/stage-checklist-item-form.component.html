@@ -104,6 +104,12 @@
 			*ngIf="form.value.document"
 			(checkboxUpdated)="twoWayUploadChanged()"
 		></hyr-form-input>
+		<hyr-form-input
+			[input]="jobSeekerCanView"
+			[form]="form"
+			class="col-auto"
+			*ngIf="form.value.document && !form.value.two_way_upload"
+		></hyr-form-input>
 	</div>
 	<div class="my-2" *ngIf="form && !form.value.document">
 		<hyr-input-builder-form [formGroup]="form" [inputData]="itemObject?.input_definition"></hyr-input-builder-form>

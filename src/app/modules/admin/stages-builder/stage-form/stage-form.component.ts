@@ -171,6 +171,7 @@ export class StageFormComponent implements OnInit {
 							exclude_candidate_nationalities: item.exclude_candidate_nationalities,
 							exclude_countries_of_residence: item.exclude_countries_of_residence,
 							two_way_upload: item.two_way_upload,
+							job_seeker_can_view: item.job_seeker_can_view,
 							incharge: item.incharge,
 							input_definition: item.input_definition,
 						};

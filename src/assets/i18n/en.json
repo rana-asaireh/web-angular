@@ -901,7 +901,8 @@
             "exclude_project_locations": "Exclude project locations",
             "exclude_candidate_nationalities": "Exclude candidate nationalities",
             "exclude_countries_of_residence": "Exclude countries of residence",
-            "country_of_residence": "Country Of Residence"
+            "country_of_residence": "Country Of Residence",
+            "job_seeker_can_view": "Job Seeker Can View"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",

@@ -110,6 +110,12 @@
 							{{ (checkListItem.two_way_upload ? 'others.yes' : 'others.no') | translate }}
 						</span>
 					</div>
+					<div class="d-flex fs-12" *ngIf="checkListItem.document && !checkListItem.two_way_upload">
+						<span class="mr-2">
+							{{ 'settings.stages_builder.job_seeker_can_view' | translate }}:
+							{{ (checkListItem.job_seeker_can_view ? 'others.yes' : 'others.no') | translate }}
+						</span>
+					</div>
 				</div>
 				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
 					<hyr-button
