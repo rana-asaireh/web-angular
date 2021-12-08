@@ -3,7 +3,6 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -79,10 +78,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 		],
 	};
 
-	constructor(
-		private inputsGenerator: InputsGeneratorService,
-		private talentAcquisitionService: TalentAcquisitionService,
-	) {}
+	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
@@ -105,7 +101,14 @@ export class BulkFeedbackModalComponent implements OnInit {
 		if (unsuccessfulStage) {
 			options.push(unsuccessfulStage);
 		}
-		this.stage.options = this.talentAcquisitionService.fillDropDownOption(options);
+		this.stage.options = options.map((item, index) => {
+			return {
+				id: index,
+				key: item._id,
+				value: item.name,
+				html: item.name,
+			};
+		});
 	}
 
 	sliderRangeChanged($event: any): void {
