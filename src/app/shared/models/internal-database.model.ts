@@ -9,6 +9,8 @@ export interface AdditionalInfo {
 	planned_joining_date?: Date;
 	last_grade?: string;
 	remark?: string;
+	national_security_id?: string;
+	employee_email?: string;
 }
 
 export interface KeyTalent {
@@ -110,4 +112,9 @@ export interface JobDetailsItem {
 	remark?: string;
 	specialty?: { _id?: string; name?: string };
 	vacation?: number;
+}
+
+export interface InternalBenchmarkItem {
+	percentage: number;
+	value?: number;
 }

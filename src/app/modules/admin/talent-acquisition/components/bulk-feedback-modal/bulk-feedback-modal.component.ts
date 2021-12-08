@@ -127,7 +127,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 	}
 
 	filterChanged(event: any): void {
-		if (event.$event.value === 'expected_salary') {
+		if (event.value === 'expected_salary') {
 			this.sliderRangeMax = 50000;
 		} else {
 			this.sliderRangeMax = 100;

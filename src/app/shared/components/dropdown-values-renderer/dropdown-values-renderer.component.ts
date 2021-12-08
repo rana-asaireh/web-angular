@@ -46,6 +46,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			isDisabled: false,
 		},
 	};
+	@Input() optionsExist = false;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
@@ -89,24 +90,29 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			this.hasTranslations = !DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.includes(this.dropdownKey as DROPDOWN_VALUES);
 			this.fieldSchema = new Dropdown({
 				...this.inputSchema,
-				options: [],
+				...(!this.inputSchema?.options?.length && { options: [] }),
 			});
 			if (this.getDropdownControl) {
 				this.form.removeControl(this.fieldSchema.key);
 			}
 			this.form.addControl(this.fieldSchema.key, this.inputsGenerator.generateFormControl(this.fieldSchema));
 			if (
-				this.selectedCountry ||
-				(this.dropdownKey &&
-					this.dropdownKey !== DROPDOWN_VALUES.CITIES &&
-					this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES)
+				(this.selectedCountry ||
+					(this.dropdownKey &&
+						this.dropdownKey !== DROPDOWN_VALUES.CITIES &&
+						this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES)) &&
+				!this.optionsExist
 			) {
 				this.loadList();
 			}
+
+			if (this.optionsExist) {
+				this.checkValueExistsOnChange = true;
+			}
 			// this is necessary when the value changes because of a setValue() pr patchValue() call
 			this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
+				// check for the option if it in the first 10 items, else load its details from backend and add it to the list
 				if (value && this.checkValueExistsOnChange) {
-					// check for the option if it in the first 10 items, else load its details from backend and add it to the list
 					this.checkIfCurrentValueExist(value);
 				}
 			});
