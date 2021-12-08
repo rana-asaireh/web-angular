@@ -21,6 +21,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	canDelete = true;
 	availableForms: RegistrationForm[] = [];
 	selectedForms: RegistrationForm[] = [];
+	targetList: RegistrationForm[] = [];
 	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
 
 	constructor(
@@ -55,14 +56,13 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 				this.selectedForms = registrationFormsList.filter((form: RegistrationForm) => {
 					return form.selected;
 				});
-				console.log(registrationFormsList);
 			});
 	}
 
-	// TODO:: enable user to reorder list
-
-	updateFormSelectStatus(payload: { id: string; action: string }): void {
-		this.registrationFormBuilderService.updateRegistrationFormSelectStatus(payload).subscribe(() => {});
+	updateFormSelectStatus(payload: { id: string; action: string; list: RegistrationForm[] }): void {
+		this.registrationFormBuilderService.updateRegistrationFormSelectStatus(payload).subscribe(() => {
+			this.getRegistrationFormList();
+		});
 	}
 
 	deleteOrRestoreRegistrationForm(item: RegistrationForm): void {
@@ -105,6 +105,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 			}
 			if ($event.list && $event.event.dropEffect === 'move') {
 				this.addItemInDestinationArea($event);
+				this.targetList = [...$event.list];
 			}
 		}
 	}
@@ -113,7 +114,20 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		if ($event.effect === 'move' && !$event.item.deleted) {
 			const index = $event.list.indexOf($event.item);
 			$event.list.splice(index, 1);
-			this.updateFormSelectStatus({ id: $event.item._id, action: $event.action });
+			const itemIndex = $event.list.findIndex((registrationForm: RegistrationForm) => {
+				return registrationForm._id === $event.item._id;
+			});
+
+			// // if item no in current list then its moved to another list
+			if (itemIndex === -1) {
+				this.updateFormSelectStatus({ id: $event.item._id, action: $event.action, list: this.targetList });
+			}
+			// if item still in list then its reordering
+			else {
+				this.registrationFormBuilderService.reorderRegistrationForms($event.list).subscribe(() => {
+					this.getRegistrationFormList();
+				});
+			}
 		} else {
 			this.showAlertModal('settings.form_builder.you_cant_select_deleted_registration_form');
 		}

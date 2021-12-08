@@ -910,8 +910,12 @@
             "are_you_sure_you_want_to_delete_this_field": "هل أنت متأكد انك تريد حذف هذا الحقل؟",
             "registration_form_settings": "اعدادات نموذج التسجيل",
             "cant_add_city_university_without_country": "لا يمكن اضافة مدينة أو جامعة بدون دولة",
-            "cant_delete_country_when_have_city": "لا يمكنك حذف دولة لوجود مدينة",
-            "already_there_field_with_same_dropdown_key": "أنت تمتلك حقل من قبل بنفس مرجعية القائمة هذه"
+            "cant_delete_country_when_have_city_university": "لا يمكنك حذف دولة لوجود مدينة أو جامعة",
+            "already_there_field_with_same_dropdown_key": "أنت تمتلك حقل من قبل بنفس مرجعية القائمة هذه",
+            "are_you_sure_want_to_delete_this_step": "هل أنت متأمكد انك تريد حذف هذه المرحلة؟",
+            "step_deleted_successfully": "تم حذف المرحلة بنجاح",
+            "remove_step": "ازالة الخطوة"
+
         },
 		"dictionary": {
 			"dictionary": "القاموس",

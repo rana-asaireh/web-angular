@@ -12,13 +12,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./registration-form-settings-modal.component.scss'],
 })
 export class RegistrationFormSettingsModalComponent implements OnInit {
-	@Input() registrationFormConfigs: { english_name: string; arabic_name: string; icon: string } | undefined;
+	@Input() advancedSettings: { arabic_name: string; icon: string } | undefined;
 	formGroup: FormGroup = new FormGroup({});
-	englishName: InputBase<string> = new TextBox({
-		key: 'english_name',
-		label: 'others.english_name',
-		validation: { required: true },
-	});
 	arabicName: InputBase<string> = new TextBox({
 		key: 'arabic_name',
 		label: 'others.arabic_name',
@@ -34,12 +29,13 @@ export class RegistrationFormSettingsModalComponent implements OnInit {
 	constructor(public activeModal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.englishName, this.arabicName, this.icon]);
+		this.arabicName.value = this.advancedSettings?.arabic_name;
+		this.icon.value = this.advancedSettings?.icon;
+		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.arabicName, this.icon]);
 	}
 
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
-		console.log(this.formGroup.value);
 		if (this.formGroup.valid) {
 			this.activeModal.close(this.formGroup.value);
 		}

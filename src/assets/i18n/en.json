@@ -968,8 +968,11 @@
             "are_you_sure_you_want_to_delete_this_field": "Are you sure you want to delete this field?",
             "registration_form_settings": "Registration Form Setting",
             "cant_add_city_university_without_country": "You Can't Add City Or University Without Country",
-            "cant_delete_country_when_have_city": "You Can't Delete Country When You Have City",
-            "already_there_field_with_same_dropdown_key": "Already You Have a Field With Same Dropdown Key"
+            "cant_delete_country_when_have_city_university": "You Can't Delete Country When You Have City Or University",
+            "already_there_field_with_same_dropdown_key": "Already You Have a Field With Same Dropdown Key",
+            "are_you_sure_want_to_delete_this_step": "Are you sure you want to delete this step?",
+            "step_deleted_successfully": "Step Deleted Successfully",
+            "remove_step": "Remove Step"
 
         },
         "dictionary": {

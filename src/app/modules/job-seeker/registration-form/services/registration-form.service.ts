@@ -12,7 +12,7 @@ export class RegistrationFormService {
 	constructor(private http: HttpClient) {}
 
 	getRegistrationFormList(): Observable<RegistrationForm[]> {
-		return this.http.get(`${apiPaths.jobSeeker.getRegistrationFormsList}`).pipe(
+		return this.http.get(`${apiPaths.jobSeeker.getRegistrationFormsList}?selected=true`).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -30,10 +30,10 @@ export class RegistrationFormService {
 	 * @return Observable
 	 */
 	// TODO :: to enhance the name
-	getRegistrationFormStep(order: number): Observable<any> {
-		console.log(order);
+	getRegistrationFormStep(activeStep: number): Observable<any> {
+		console.log(activeStep);
 		// TODO :: make step number dynamic
-		return this.http.get(`${apiPaths.jobSeeker.registrationForm.getStepData}/0`).pipe(
+		return this.http.get(`${apiPaths.jobSeeker.registrationForm.getStepData}/${activeStep}`).pipe(
 			map((data: any) => {
 				return data;
 			}),

@@ -1,9 +1,9 @@
 <!-- TODO:: link to open public jobs page-->
-<div class="d-flex flex-column container-lg">
+<div class="d-flex flex-column container-lg" *ngIf="stepsCount">
 	<div class="d-flex justify-content-end">
 		<hyr-registration-form-steps-generator
-			[numberOfSteps]="2"
-			[activeStepNumber]="0"
+			[numberOfSteps]="stepsCount"
+			[activeStepNumber]="activeStepNumber"
 		></hyr-registration-form-steps-generator>
 	</div>
 	<div class="row my-3 bg-white" *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
@@ -17,15 +17,18 @@
 		>
 			<div class="p-3" *ngIf="!field.children?.length">
 				<!-- single fields input -->
+
 				<hyr-dynamic-input-painter
-					[formGroup]="sectionFields(sectionIndex, fieldIndex)"
+					*ngIf="sectionField(sectionIndex, fieldIndex)"
+					[formGroup]="sectionField(sectionIndex, fieldIndex)"
 					[inputData]="field"
 					[renderCountryWithCity]="false"
+					[selectedCountry]="getCountryId(sectionIndex)"
 				></hyr-dynamic-input-painter>
 			</div>
 
 			<!-- composite fields input -->
-			<div *ngIf="field.children?.length" class="bg-white p-3 primary-border">
+			<div *ngIf="field.children?.length" class="bg-white p-3 my-3 primary-border">
 				<h6 class="text-capitalize">{{ field.label }}</h6>
 				<!-- composite fields groups -->
 				<div
@@ -95,7 +98,8 @@
 			(clicked)="back()"
 			classes="btn-outline-primary px-4"
 			type="button"
-			label="other.previous"
+			label="others.previous"
+			[disabled]="isSubmitDisabled"
 			*ngIf="activeStepNumber"
 		></hyr-button>
 		<hyr-button (clicked)="submit()" classes="btn-primary px-4 mx-2" type="button" label="others.next"></hyr-button>

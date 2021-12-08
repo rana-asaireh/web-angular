@@ -73,21 +73,35 @@ export class RegistrationFormBuilderService {
 	 * update registration form select status
 	 * @return Observable
 	 */
-	updateRegistrationFormSelectStatus(payload: { id: string; action: string }): Observable<RegistrationForm> {
-		console.log(payload);
-
+	updateRegistrationFormSelectStatus(payload: {
+		id: string;
+		action: string;
+		list: RegistrationForm[];
+	}): Observable<RegistrationForm> {
 		return this.http
 			.put(
 				apiPaths.admin.registrationForm.updateRegistrationFormSelectionStatus
 					.replace('{id}', payload.id ? payload.id : '')
 					.replace('{action}', payload.action),
-				{},
+				payload.list,
 			)
 			.pipe(
 				map((data: any) => {
 					return data;
 				}),
 			);
+	}
+
+	/**
+	 * reorder registration forms
+	 * @return Observable
+	 */
+	reorderRegistrationForms(payload: RegistrationForm[]): Observable<RegistrationForm> {
+		return this.http.put(apiPaths.admin.registrationForm.reorderRegistrationForms, payload).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	/**

@@ -17,6 +17,7 @@ export class FormBuilderStepsContainerComponent implements OnInit {
 	@Output() itemDroppedInFormTemplateSection = new EventEmitter<any>();
 	@Output() addNewSectionButtonClicked = new EventEmitter<any>();
 	@Output() removeSectionClicked = new EventEmitter<any>();
+	@Output() removeStepClicked = new EventEmitter<any>();
 	@Output() moveUpSectionClicked = new EventEmitter<any>();
 	@Output() moveDownSectionClicked = new EventEmitter<any>();
 	@Output() sectionUpdated = new EventEmitter<any>();

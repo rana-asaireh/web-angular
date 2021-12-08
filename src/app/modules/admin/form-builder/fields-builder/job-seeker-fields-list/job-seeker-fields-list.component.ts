@@ -107,15 +107,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		);
 	}
 
-	// getFieldDetails(id: string): void {
-	//     this.fieldsBuilderService.getFieldDetails(id).subscribe((fieldDetails: DynamicInput) => {
-	//         console.log(fieldDetails);
-	//         this.selectedFieldDetails = fieldDetails;
-	//     });
-	// }
-
 	createCustomSingleField($event: FormGroup): void {
-		console.log($event);
 		this.fieldsBuilderService.addCustomField($event).subscribe(() => {
 			this.getJobSeekerFieldsList();
 			this.toastService.show(
@@ -128,9 +120,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		});
 	}
 
-	// TODO:: important ON submit update should prevent key changing
 	updateSingleField($event: { formGroup: FormGroup; field: DynamicInput }): void {
-		console.log($event);
 		this.fieldsBuilderService.updateSingleField($event).subscribe(() => {
 			this.getJobSeekerFieldsList();
 			this.toastService.show(

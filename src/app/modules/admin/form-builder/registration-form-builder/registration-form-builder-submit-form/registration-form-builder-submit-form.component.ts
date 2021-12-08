@@ -45,6 +45,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			classes: 'fs-20 font-weight-bold bg-body primary-border',
 		},
 	};
+	advancedSettings: { arabic_name: string; icon: string } = { arabic_name: '', icon: '' };
 
 	constructor(
 		public modalService: NgbModal,
@@ -71,8 +72,8 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		// TODO:: remove selected items in update case from available inputs
 	}
 
+	// TODO:: prevent add compo to section or field with same drop down key shared between compo and single field
 	// TODO :: Important make sure to trim titles
-	// TODO No delete option btn for composite field
 
 	// TODO:: Check updated composite if reflected  after already added into reg form
 
@@ -112,6 +113,8 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		this.registrationFormBuilderService.getRegistrationFormDetails(id).subscribe((data: RegistrationForm) => {
 			this.registrationFormData = data;
 			this.mainRegistrationFormGroup.patchValue({ formName: data.name });
+			this.advancedSettings.arabic_name = data.translations?.AR.job_post || '';
+			this.advancedSettings.icon = data.icon;
 			data.steps.forEach((step: RegistrationFormStep) => {
 				this.addNewStep(step);
 			});
@@ -120,8 +123,9 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		});
 	}
 
-	addNewStep(step: RegistrationFormStep = { order: 0, sections: [{ title: '', fields: [] }] }): void {
+	addNewStep(step: RegistrationFormStep = { order: 1, steps_count: 1, sections: [{ title: '', fields: [] }] }): void {
 		// when add new step if the step don't have data[sections] we need to init new section
+		step.order = step.order + 1;
 		this.formSteps.push(step);
 
 		// generate section form items based on how many in the step
@@ -134,7 +138,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	addNewSection(): void {
-		console.log(this.mainRegistrationFormGroup);
 		this.formSectionArray.push(new FormGroup({ sectionTitle: new FormControl() }));
 		this.formSteps[this.activeStepNumber].sections.push({ title: '', fields: [] });
 	}
@@ -155,15 +158,14 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.form_builder.add_new_registration_form',
 		);
-
-		// TODO:: in update case pass data
-		// console.log(this.registrationFormData)
+		modalReference.componentInstance.advancedSettings = this.advancedSettings;
 		modalReference.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.submit_evaluation_confirmation_body',
 		);
-		// TODO:: implement this
 		modalReference.result.then(
-			() => {},
+			(advancedSettings: { english_name: string; arabic_name: string; icon: string }) => {
+				this.advancedSettings = advancedSettings;
+			},
 			() => {},
 		);
 	}
@@ -180,7 +182,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	onDropInFormTemplateSection($event: any): void {
-		// prevent add city without country
+		// prevent add city or university without country
 		if (
 			$event.event.data.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
 			$event.event.data.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES
@@ -210,7 +212,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 		if ($event.list && $event.event.dropEffect === 'move') {
 			this.addItemInDestinationArea($event);
-			// TODO:: remove on edit
 			this.removeItemFromAvailableInputsList($event.event.data?._id);
 		}
 	}
@@ -248,7 +249,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 	sectionUpdated(event: any): void {
 		this.formSteps[this.activeStepNumber].sections[event.sectionIndex] = { ...event.section };
-		console.log(this.formSteps[this.activeStepNumber].sections);
 		this.getAvailableInputsList(true);
 	}
 
@@ -259,11 +259,20 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		const formSchema: RegistrationForm = {
 			_id: this.registrationFormId,
 			name: this.mainRegistrationFormGroup.value.formName,
-			icon: '',
+			icon: this.advancedSettings?.icon || '',
 			image: '',
+			translations: {
+				AR: {
+					job_post: this.advancedSettings?.arabic_name || '',
+				},
+				EN: {
+					job_post: this.mainRegistrationFormGroup.value.formName,
+				},
+			},
 			steps: this.formSteps.map((step: RegistrationFormStep, stepIndex: number) => {
 				return {
-					order: stepIndex,
+					order: stepIndex + 1,
+					steps_count: this.formSteps.length,
 					sections: step.sections.map((section: RegistrationFormSection, index: number) => {
 						return {
 							title: this.formStepsArray.value[stepIndex][index]?.sectionTitle,
@@ -318,6 +327,30 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				this.isCreateBtnDisabled = false;
 			},
 		);
+	}
+
+	removeStep(index: number): void {
+		const removeStepModalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		removeStepModalReference.componentInstance.body = this.translateService.instant(
+			'settings.form_builder.are_you_sure_want_to_delete_this_step',
+		);
+		removeStepModalReference.result
+			.then(() => {
+				this.formSteps.splice(index, 1);
+				this.formSteps = this.formSteps.slice();
+				this.formStepsArray.removeAt(index);
+				this.toastService.show(
+					this.translateService.instant('settings.form_builder.step_deleted_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			})
+			.catch(() => {});
 	}
 
 	removeSection(index: number): void {

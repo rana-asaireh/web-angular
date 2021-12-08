@@ -56,6 +56,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
 	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
 
 	sectionsArray(index: number): FormGroup {
@@ -94,10 +95,8 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	}
 
 	syncFieldData(): void {
-		console.log(this.formStepSections);
 		this.formStepSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
 			this.sectionsArray(sectionIndex).addControl('fieldsGroup', new FormArray([]));
-			console.log(this.sectionsArray(sectionIndex));
 			section.fields?.forEach((field: DynamicInput) => {
 				this.sectionFieldsArray(sectionIndex).push(
 					new FormGroup({ multiple: new FormControl(field.multiple) }),
@@ -117,11 +116,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
-				console.log(data);
-				console.log(this.formStepSections[sectionIndex].fields);
-				console.log(this.formStepSections[sectionIndex].fields[fieldIndex]);
 				this.formStepSections[sectionIndex].fields[fieldIndex] = data.value;
-				console.log(this.formStepSections[sectionIndex].fields[fieldIndex]);
 			},
 			() => {},
 		);
@@ -130,13 +125,16 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	deleteField(sectionIndex: number, fieldIndex: number): void {
 		// prevent delete country when have city
 		if (this.formStepSections[sectionIndex].fields[fieldIndex].dropdown_values_key === DROPDOWN_VALUES.COUNTRIES) {
-			let hasCity = false;
-			hasCity = this.formStepSections[sectionIndex].fields.some((field: DynamicInput) => {
-				return field.dropdown_values_key === DROPDOWN_VALUES.CITIES;
+			let hasCityOrUniversity = false;
+			hasCityOrUniversity = this.formStepSections[sectionIndex].fields.some((field: DynamicInput) => {
+				return (
+					field.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+					field.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES
+				);
 			});
 
-			if (hasCity) {
-				this.showAlertModal('settings.form_builder.cant_delete_country_when_have_city');
+			if (hasCityOrUniversity) {
+				this.showAlertModal('settings.form_builder.cant_delete_country_when_have_city_university');
 				return;
 			}
 		}

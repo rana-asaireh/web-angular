@@ -7,6 +7,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Profile } from '@shared/models/profile.model';
+import { Router } from '@angular/router';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DROPDOWN_VALUES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -20,42 +23,65 @@ export class RegistrationFormComponent implements OnInit {
 		id: new FormControl(''),
 		sections: new FormArray([]),
 	});
-	activeStepNumber = 0;
+	stepsCount = 0;
+	activeStepNumber = 1;
+	isSubmitDisabled = false;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
+		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.getRegistrationFormData();
 	}
 
+	navigateToProfile(): void {
+		this.router.navigate(['/job-seeker/profile']);
+	}
+
+	// TODO render issue with radio btn when value is false
+
 	getRegistrationFormData(): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
-			console.log(data);
-			this.profileData = data;
-			this.getRegistrationFormStep();
+			if (!data.completed) {
+				this.profileData = data;
+				this.activeStepNumber = data.complete_step;
+				this.getRegistrationFormStep(data.complete_step);
+			} else {
+				this.navigateToProfile();
+			}
 		});
 	}
 
-	getRegistrationFormStep(): any {
-		this.registrationFormService.getRegistrationFormStep(1).subscribe((stepData: RegistrationFormStep) => {
-			this.registrationFormStep = stepData;
-			this.registrationStepFormGroup.patchValue({ id: stepData._id });
-			this.renderStepSectionsForm(stepData.sections);
-		});
+	getRegistrationFormStep(activeStep: number = 1): any {
+		this.registrationFormService
+			.getRegistrationFormStep(activeStep + 1)
+			.subscribe((stepData: RegistrationFormStep) => {
+				this.registrationFormStep = stepData;
+				this.stepsCount = stepData.steps_count;
+				this.registrationStepFormGroup.patchValue({ id: stepData._id });
+				this.renderStepSectionsForm(stepData.sections);
+			});
 	}
 
 	get formGroup(): FormArray {
 		return this.registrationStepFormGroup.controls.sections as FormArray;
 	}
 
-	sectionFields(sectionIndex: number, fieldIndex: number): FormGroup {
-		const stepSection: FormGroup = this.formGroup.controls[sectionIndex] as FormGroup;
-		const fieldControl: FormArray = stepSection.controls.fields as FormArray;
-		return fieldControl.controls[fieldIndex] as FormGroup;
+	section(sectionIndex: number): FormGroup {
+		return this.formGroup.controls[sectionIndex] as FormGroup;
+	}
+
+	sectionFields(sectionIndex: number): FormArray {
+		return this.section(sectionIndex)?.controls.fields as FormArray;
+	}
+
+	sectionField(sectionIndex: number, fieldIndex: number): FormGroup {
+		return this.sectionFields(sectionIndex)?.controls[fieldIndex] as FormGroup;
 	}
 
 	subFieldGroup(
@@ -65,12 +91,11 @@ export class RegistrationFormComponent implements OnInit {
 		fieldKey: string,
 		subFieldKey: string,
 	): FormGroup {
-		const sectionFieldsGroup: FormGroup = this.sectionFields(sectionIndex, fieldIndex).controls[
+		const sectionFieldsGroup: FormGroup = this.sectionField(sectionIndex, fieldIndex).controls[
 			fieldKey
 		] as FormGroup;
 
 		const fieldsGroup: FormGroup = sectionFieldsGroup.controls[mainCompositeFieldIndex] as FormGroup;
-
 		return fieldsGroup.controls[subFieldKey] as FormGroup;
 	}
 
@@ -117,7 +142,6 @@ export class RegistrationFormComponent implements OnInit {
 					  new FormArray(
 							this.profileData[field.key as string]
 								? this.profileData[field.key as string].map((compositeValue: any) => {
-										// console.log(field.key)
 										return new FormGroup(
 											this.generateCompositeFieldsControls(field, compositeValue),
 										);
@@ -153,11 +177,11 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	subFieldArrayOfGroup(sectionIndex: number, fieldIndex: number, fieldKey: string): FormArray {
-		return this.sectionFields(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
+		return this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 	}
 
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
-		const fieldControl: FormArray = this.sectionFields(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
+		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
 		if (fieldSchema) {
 			fieldControl.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema)));
@@ -165,11 +189,25 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	submit(): void {
-		console.log(this.registrationStepFormGroup);
-		console.log(this.registrationStepFormGroup.value);
-		this.registrationFormService
-			.submitRegistrationFormStep(this.registrationStepFormGroup.value)
-			.subscribe(() => {});
+		this.isSubmitDisabled = true;
+		this.registrationFormService.submitRegistrationFormStep(this.registrationStepFormGroup.value).subscribe(
+			(data: Profile) => {
+				if (!data.completed) {
+					this.activeStepNumber = data.complete_step;
+					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
+					this.getRegistrationFormData();
+				} else {
+					const userData = this.currentUserService.getUserData();
+					userData.user.completed = data.completed;
+					this.currentUserService.setUserData(userData, true);
+					this.navigateToProfile();
+				}
+				this.isSubmitDisabled = false;
+			},
+			() => {
+				this.isSubmitDisabled = false;
+			},
+		);
 	}
 
 	deleteCompositeField(
@@ -179,7 +217,7 @@ export class RegistrationFormComponent implements OnInit {
 		mainCompositeFieldIndex: number,
 		fieldKey: string,
 	): void {
-		const fieldControl: FormArray = this.sectionFields(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
+		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.body = this.translateService.instant(
 			'settings.form_builder.are_you_sure_you_want_to_delete',
@@ -195,7 +233,42 @@ export class RegistrationFormComponent implements OnInit {
 		);
 	}
 
+	// TODO:: check country and city/uni in compo
+	getCountryId(sectionIndex: number): string {
+		const countryIndex = this.registrationFormStep?.sections[sectionIndex].fields.findIndex(
+			(field: DynamicInput) => {
+				return field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES;
+			},
+		);
+
+		if (typeof countryIndex !== 'undefined' && countryIndex > -1) {
+			const selectedCountry = this.registrationFormStep?.sections[sectionIndex].fields[countryIndex as number];
+			if (selectedCountry) {
+				return this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key].value
+					? this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key].value._id
+						? this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key].value
+								._id
+						: this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key].value
+					: '';
+			}
+			return '';
+		} else {
+			return '';
+		}
+	}
+
+	// dropDownChanged($event: {id: string, input: Dropdown, inputData: DynamicInput}, sectionIndex: number): void {
+	//     if ($event.inputData.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES) {
+	//          this.registrationFormStep?.sections[sectionIndex].fields.forEach((field: DynamicInput) => {
+	//              if (field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES) {
+	//                  this.getCountryId(sectionIndex);
+	//              }
+	//         });
+	//     }
+	// }
+
 	back(): void {
-		--this.activeStepNumber;
+		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
+		this.getRegistrationFormStep(--this.activeStepNumber);
 	}
 }

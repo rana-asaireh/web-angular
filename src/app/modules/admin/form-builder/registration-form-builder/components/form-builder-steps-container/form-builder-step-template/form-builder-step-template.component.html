@@ -91,19 +91,19 @@
 				<div class="d-flex justify-content-between">
 					<h6 class="mb-2">{{ subItem.label }}</h6>
 					<div class="d-flex">
-						<hyr-dynamic-input-painter
-							[formGroup]="fieldGroup(sectionIndex, fieldIndex)"
-							[inputData]="multiple"
-							(checkboxUpdated)="multipleButtonUpdated($event, sectionIndex, fieldIndex)"
-						></hyr-dynamic-input-painter>
 						<hyr-button
 							classes="btn-none btn-sm"
-							font="fs-14"
+							font="fs-16"
 							type="button"
 							icon="delete"
 							(clicked)="deleteField(sectionIndex, fieldIndex)"
 						>
 						</hyr-button>
+						<hyr-dynamic-input-painter
+							[formGroup]="fieldGroup(sectionIndex, fieldIndex)"
+							[inputData]="multiple"
+							(checkboxUpdated)="multipleButtonUpdated($event, sectionIndex, fieldIndex)"
+						></hyr-dynamic-input-painter>
 					</div>
 				</div>
 				<div class="cursor-move w-100 mx-1">

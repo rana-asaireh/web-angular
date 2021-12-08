@@ -46,7 +46,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	selectedWithCommentOptions: string[] = [];
 	DROPDOWN_VALUES = DROPDOWN_VALUES;
 	// this is used for loading cities and universities when a country is selected
-	selectedCountry = '';
+	@Input() selectedCountry = '';
 	isCityOrUniversity = false;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
@@ -204,7 +204,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					value: this.inputData.answer ? this.inputData.answer[0] : '',
+					value:
+						this.inputData.answer && Array.isArray(this.inputData.answer)
+							? this.inputData.answer[0]
+							: this.inputData.answer,
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
@@ -341,5 +344,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	countryCleared(): void {
 		this.selectedCountry = '';
+	}
+
+	dropDownItemChanged(
+		event: { id: string; input: Dropdown; inputData: DynamicInput },
+		inputData: DynamicInput,
+	): void {
+		event.inputData = inputData;
+		this.dropDownChanged.emit(event);
 	}
 }

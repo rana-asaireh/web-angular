@@ -200,7 +200,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			if ($event.event.data.children?.length) {
 				this.showAlertModal('settings.form_builder.cant_add_composite_inside_composite');
 			} else {
-				console.log($event.event.data);
 				this.removeItemFromAvailableInputsList($event.event.data?._id);
 				this.addItemInDestinationArea($event);
 			}
@@ -223,18 +222,21 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	}
 
 	removeFieldFromComposite(index: number): void {
-		// prevent delete country when have city
+		// prevent delete country when have city or university
 		if (
 			this.compositeFieldsChildren?.children?.[index] &&
 			this.compositeFieldsChildren.children[index].dropdown_values_key === DROPDOWN_VALUES.COUNTRIES
 		) {
-			let hasCity = false;
-			hasCity = this.compositeFieldsChildren?.children.some((field: DynamicInput) => {
-				return field.dropdown_values_key === DROPDOWN_VALUES.CITIES;
+			let hasCityORUniversity = false;
+			hasCityORUniversity = this.compositeFieldsChildren?.children.some((field: DynamicInput) => {
+				return (
+					field.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+					field.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES
+				);
 			});
 
-			if (hasCity) {
-				this.showAlertModal('settings.form_builder.cant_delete_country_when_have_city');
+			if (hasCityORUniversity) {
+				this.showAlertModal('settings.form_builder.cant_delete_country_when_have_city_university');
 				return;
 			}
 		}

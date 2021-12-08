@@ -65,7 +65,7 @@
 							font="fs-15"
 							classes="btn-sm primary-border p-1 text-danger mx-1"
 							(clicked)="deleteOrRestoreRegistrationForm(item)"
-							*ngIf="canDelete"
+							*ngIf="canDelete && !item.selected"
 						></hyr-button>
 					</div>
 				</div>

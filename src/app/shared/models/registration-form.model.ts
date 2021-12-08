@@ -1,4 +1,5 @@
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface RegistrationFormSection {
 	_id?: string;
@@ -9,6 +10,7 @@ export interface RegistrationFormSection {
 export interface RegistrationFormStep {
 	_id?: string;
 	order: number;
+	steps_count: number;
 	sections: RegistrationFormSection[];
 }
 
@@ -21,6 +23,8 @@ export interface RegistrationForm {
 	icon: string;
 	image: string;
 	steps: RegistrationFormStep[];
+	// TODO:: to update TranslationDropdownValue to general name
+	translations: Translation;
 	createdAt?: Date;
 	updatedAt?: Date;
 }

@@ -27,7 +27,7 @@
 			<label
 				[ngClass]="input?.config?.isReadOnly ? '' : 'clickable'"
 				[for]="radio.key"
-				*ngIf="radio.label || radio.imageSrc"
+				*ngIf="radio.label !== '' || radio.imageSrc"
 				class="custom-control-label"
 			>
 				<span>{{ input.label + radio.label | translate }}</span>
