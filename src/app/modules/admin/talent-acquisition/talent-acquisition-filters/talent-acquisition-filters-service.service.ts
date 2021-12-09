@@ -713,6 +713,14 @@ export class TalentAcquisitionFiltersServiceService {
 								hideTopLabel: true,
 							},
 						}),
+						new Checkbox({
+							key: 'from_internal_database',
+							label: 'talent_acquisition.internal_database',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
 					],
 				},
 			];
