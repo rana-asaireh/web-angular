@@ -18,6 +18,7 @@ export class InternalDatabaseSectionComponent implements OnInit {
 	sector = '';
 	functionalArea = '';
 	status = '';
+	latestPosition = '';
 
 	constructor(private translateService: TranslateService) {}
 
@@ -57,7 +58,7 @@ export class InternalDatabaseSectionComponent implements OnInit {
 					new Date(item2.time?.from as any).getTime() - new Date(item1.time?.from as any).getTime(),
 			);
 			const latestCompensationAndBenefit = compensationAndBenefits[0];
-			this.latestBaseSalary = latestCompensationAndBenefit.basic_salary;
+			this.latestBaseSalary = latestCompensationAndBenefit.base_pay;
 		}
 
 		const statusTranslations = this.candidateData.internal_database_fields?.additional_info.current_status
@@ -81,5 +82,10 @@ export class InternalDatabaseSectionComponent implements OnInit {
 				functionalArea.translations[currentLang]?.job_seeker ||
 				functionalArea.translations[currentLang]?.job_post;
 		}
+
+		const workExperienceSorted = this.candidateData.work_experiences.sort(
+			(item1, item2) => new Date(item2.start_date).getTime() - new Date(item1.start_date).getTime(),
+		);
+		this.latestPosition = workExperienceSorted[0]?.job;
 	}
 }

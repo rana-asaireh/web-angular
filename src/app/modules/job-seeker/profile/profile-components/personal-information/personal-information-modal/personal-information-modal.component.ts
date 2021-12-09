@@ -1,8 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Profile } from '@shared/models/profile.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { objectWithoutNullableData } from '@shared/utilities/object';
 import { ProfileService } from '../../../services/profile.service';
@@ -13,15 +16,22 @@ import { ProfileService } from '../../../services/profile.service';
 	styleUrls: ['./personal-information-modal.component.scss'],
 })
 export class PersonalInformationModalComponent implements OnInit {
-	formGroup = new FormGroup({});
 	@Input() sectionData = [];
+	@Input() profile!: Profile;
+	formGroup = new FormGroup({});
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private ref: ChangeDetectorRef,
 	) {}
-	ngOnInit(): void {}
+
+	ngOnInit(): void {
+		this.getWebsiteSettings();
+	}
 
 	submit(): void {
 		if (this.formGroup) {
@@ -30,15 +40,38 @@ export class PersonalInformationModalComponent implements OnInit {
 				const data = {
 					...objectWithoutNullableData(this.formGroup.value.personal_information),
 					date_of_birth: yearMonthDay(this.formGroup.value.personal_information.date_of_birth),
+					...(this.websiteSettings?.internal_database && {
+						joining_date: yearMonthDay(this.formGroup.value.personal_information.joining_date),
+					}),
+					// to prevent info change when internal database is not enabled
+					...(!this.websiteSettings?.internal_database && this.getOldInternalDatabaseFields()),
 				};
 				this.profileService.submitPersonalInformation(data).subscribe(() => {
 					this.toastService.show('job_seeker.personal_information_update_success', {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
+					this.ref.detectChanges();
 					this.modal.close(true);
 				});
 			}
 		}
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
+			this.websiteSettings = settings;
+		});
+	}
+
+	getOldInternalDatabaseFields(): any {
+		return {
+			employee_email: this.profile.internal_database_fields?.additional_info?.employee_email,
+			middle_name: this.profile.middle_name,
+			second_nationality: this.profile.second_nationality?._id,
+			home_number: this.profile.home_number,
+			national_security_id: this.profile.internal_database_fields?.additional_info?.national_security_id,
+			joining_date: yearMonthDay(this.profile.joining_date),
+		};
 	}
 }

@@ -6,12 +6,14 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { generateDateObject } from '@shared/utilities/dates';
+import { Language, Profile } from '@shared/models/profile.model';
 import { DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS } from '@shared/constants';
-import { Language } from '@shared/models/profile.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { List } from '@shared/models/dropdown-values.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -21,8 +23,11 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class ProfilePersonalInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() fields: any;
+	@Input() profile!: Profile;
 	@Input() sectionFormData: any;
+	languagesData: any;
+	websiteSettings!: WebsiteSettings;
+	nationalitiesList!: List;
 	hiddenFields = HIDDEN_FIELDS;
 	nationality: InputBase<string> = new Dropdown({
 		key: 'nationality',
@@ -80,7 +85,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
-
 	residencyId: InputBase<string> = new TextBox({
 		key: 'residency_id',
 		value: '',
@@ -91,7 +95,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
-
 	dateOfBirth: InputBase<string> = new Datepicker({
 		key: 'date_of_birth',
 		label: 'job_seeker.date_of_birth',
@@ -102,20 +105,23 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			max: generateDateObject(new Date()),
 		},
 	});
-
 	drivingLicense: InputBase<string | boolean> = new Radio({
 		key: 'driving_license',
 		value: false,
 		label: 'job_seeker.driving_license',
 		config: {
+			classes: 'mt-2',
 			values: [
 				{ value: true, label: 'yes' },
 				{ value: false, label: 'no' },
 			],
 		},
 	});
+	homeAddress = new TextBox({
+		key: 'home_address',
+		label: 'job_seeker.home_address',
+	});
 
-	languagesData: any;
 	constructor(
 		private fb: FormBuilder,
 		private inputsGenerator: InputsGeneratorService,
@@ -128,6 +134,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.convertHiddenFieldsIntoOptional();
 		this.initializeForm();
+		this.getWebsiteSettings();
 	}
 
 	convertHiddenFieldsIntoOptional(): void {
@@ -164,6 +171,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 				residency_id: this.inputsGenerator.generateFormControl(this.residencyId),
 				date_of_birth: this.inputsGenerator.generateFormControl(this.dateOfBirth),
 				driving_license: this.inputsGenerator.generateFormControl(this.drivingLicense),
+				home_address: this.inputsGenerator.generateFormControl(this.homeAddress),
 			}),
 		);
 		this.ref.detectChanges();
@@ -172,7 +180,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 
 	fillFormValues(): void {
 		if (this.sectionFormData) {
-			const data: any[] = [];
+			const data: any = {};
 			this.sectionFormData.forEach((item: any) => {
 				if (this.personalInformationForm.controls[item.name]) {
 					if (item.value instanceof Object) {
@@ -183,9 +191,9 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 							});
 						}
 					} else {
-						data[item.name] = item.value;
-						if (item.name === 'date_of_birth') {
-							data[item.name] = generateDateObject(item.value);
+						data[item.name] = item.value === '' ? null : item.value;
+						if (item.name === 'date_of_birth' || item.name === 'joining_date') {
+							data[item.name] = item.value ? generateDateObject(item.value, true) : null;
 						}
 						if (item.name === 'driving_license') {
 							data[item.name] = item.value || false;
@@ -210,6 +218,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe((data: any) => {
+				this.nationalitiesList = data;
 				this.fillFieldsService.fillDropDownValues(this.nationality, this.sectionFormData, data.docs);
 			});
 	}
@@ -248,5 +257,11 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.visaStatus, this.sectionFormData, data.docs);
 			});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
+			this.websiteSettings = settings;
+		});
 	}
 }

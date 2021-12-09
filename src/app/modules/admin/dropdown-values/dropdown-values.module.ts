@@ -38,6 +38,8 @@ import { ProductsComponent } from './products/products.component';
 import { SpecialtiesComponent } from './specialties/specialties.component';
 import { DropdownListComponent } from './dropdown-list/dropdown-list.component';
 import { AgeGroupsComponent } from './age-groups/age-groups.component';
+import { ProjectFieldsComponent } from './project-fields/project-fields.component';
+import { ProjectSubfieldsComponent } from './project-subfields/project-subfields.component';
 
 @NgModule({
 	declarations: [
@@ -74,6 +76,8 @@ import { AgeGroupsComponent } from './age-groups/age-groups.component';
 		SpecialtiesComponent,
 		DropdownListComponent,
 		AgeGroupsComponent,
+		ProjectFieldsComponent,
+		ProjectSubfieldsComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule, DropdownValuesRoutingModule],
 })

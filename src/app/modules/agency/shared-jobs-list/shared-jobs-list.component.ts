@@ -1,7 +1,7 @@
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { getPaginationInitials } from '@shared/constants';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
@@ -18,11 +18,12 @@ import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 	styleUrls: ['./shared-jobs-list.component.scss'],
 })
 export class SharedJobsListComponent implements OnInit {
+	@Input() agencyId = '';
 	filterSections: FilterAccordionSection[] = [];
 	sharedJobsList!: AgencySharedJobsGetModel;
 	pagination: Pagination = getPaginationInitials();
 	noResultsFound = false;
-	params: { name: string; value: string }[] = [];
+	params: any = {};
 	filters: any;
 	formGroup: FormGroup = new FormGroup({});
 	constructor(
@@ -120,6 +121,12 @@ export class SharedJobsListComponent implements OnInit {
 	loadSharedJobs(page: number = 1, reset = false, isOnLoad = false): void {
 		if (reset) {
 			this.params = [];
+		}
+		if (this.agencyId) {
+			this.params = {
+				...this.params,
+				agency: this.agencyId,
+			};
 		}
 		this.agencyService.getSharedJobs({ page, ...this.params }).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });

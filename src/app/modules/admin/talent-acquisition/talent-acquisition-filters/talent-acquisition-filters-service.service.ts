@@ -5,7 +5,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS, NOTICE_PERIODS } from '@shared/constants';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	NOTICE_PERIODS,
+	HIDDEN_FIELDS,
+	DEBOUNCE_TIME,
+} from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -17,6 +24,8 @@ import { ListService } from '../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { UniversitiesList } from '@shared/models/universities.model';
 import { Router } from '@angular/router';
+import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs/operators';
+import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,6 +41,7 @@ export class TalentAcquisitionFiltersServiceService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 		private registrationFormService: RegistrationFormService,
+		private candidateSearchService: CandidateSearchService,
 	) {}
 
 	getDefaultFilters(): Observable<any> {
@@ -123,7 +133,7 @@ export class TalentAcquisitionFiltersServiceService {
 								min: 0,
 								max: 50,
 								step: 1,
-								key: 'yearsOfExperience',
+								key: 'years_of_experience',
 								label: 'talent_acquisition.years_of_experience',
 							},
 							{
@@ -143,7 +153,7 @@ export class TalentAcquisitionFiltersServiceService {
 								min: 0,
 								step: 100,
 								max: 50000,
-								key: 'currentlyMonthlySalary',
+								key: 'salary',
 								label:
 									this.translate.instant('talent_acquisition.currently_monthly_salary') +
 									' (' +
@@ -155,7 +165,7 @@ export class TalentAcquisitionFiltersServiceService {
 								min: 0,
 								step: 100,
 								max: 50000,
-								key: 'expectedMonthlySalary',
+								key: 'expected_salary',
 								label:
 									this.translate.instant('talent_acquisition.expected_monthly_salary') +
 									' (' +
@@ -239,7 +249,7 @@ export class TalentAcquisitionFiltersServiceService {
 								min: 0,
 								step: 10,
 								max: 100,
-								key: 'ageRange',
+								key: 'age',
 								label: 'talent_acquisition.age',
 								skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.AGE),
 							},
@@ -420,7 +430,7 @@ export class TalentAcquisitionFiltersServiceService {
 						min: 0,
 						max: 50,
 						step: 1,
-						key: 'yearsOfExperience',
+						key: 'years_of_experience',
 						label: 'talent_acquisition.years_of_experience',
 					},
 					{
@@ -440,7 +450,7 @@ export class TalentAcquisitionFiltersServiceService {
 						min: 0,
 						step: 100,
 						max: 50000,
-						key: 'currentlyMonthlySalary',
+						key: 'salary',
 						label:
 							this.translate.instant('talent_acquisition.currently_monthly_salary') +
 							' (' +
@@ -452,7 +462,7 @@ export class TalentAcquisitionFiltersServiceService {
 						min: 0,
 						step: 100,
 						max: 50000,
-						key: 'expectedMonthlySalary',
+						key: 'expected_salary',
 						label:
 							this.translate.instant('talent_acquisition.expected_monthly_salary') +
 							' (' +
@@ -479,16 +489,16 @@ export class TalentAcquisitionFiltersServiceService {
 						children: this.getSectionCheckboxesList(filters.education, 'highest_education'),
 					},
 					/* new Dropdown({
-                    key: 'university',
-                    label: 'talent_acquisition.graduation_university',
-                    value: '',
-                    config: {
-                        isSearchable: true,
-                        classes: 'w-100',
-                    },
-                    placeholder: 'talent_acquisition.graduation_university',
-                    options: [],
-                }), */
+					key: 'university',
+					label: 'talent_acquisition.graduation_university',
+					value: '',
+					config: {
+						isSearchable: true,
+						classes: 'w-100',
+					},
+					placeholder: 'talent_acquisition.graduation_university',
+					options: [],
+				}), */
 					{
 						type: 'subSection',
 						key: 'studyMajorsList',
@@ -533,7 +543,7 @@ export class TalentAcquisitionFiltersServiceService {
 						min: 0,
 						step: 10,
 						max: 100,
-						key: 'ageRange',
+						key: 'age',
 						label: 'talent_acquisition.age',
 						skip: this.websiteSettingsService.isHiddenField(HIDDEN_FIELDS.AGE),
 					},
@@ -590,14 +600,14 @@ export class TalentAcquisitionFiltersServiceService {
 					}),
 					// TODO: should we should national_number
 					/* new TextBox({
-                    key: 'nationalNumber',
-                    label: 'talent_acquisition.national_number',
-                    value: '',
-                    config: {
-                        classes: 'w-100',
-                    },
-                    placeholder: 'talent_acquisition.enter_national_number',
-                }), */
+					key: 'nationalNumber',
+					label: 'talent_acquisition.national_number',
+					value: '',
+					config: {
+						classes: 'w-100',
+					},
+					placeholder: 'talent_acquisition.enter_national_number',
+				}), */
 				],
 			},
 			{
@@ -669,17 +679,179 @@ export class TalentAcquisitionFiltersServiceService {
 		}
 		return [
 			{
-				type: 'accordion',
+				type: 'custom',
 				key: 'status',
 				title: this.translate.instant('talent_acquisition.status'),
-				hideSearchBar: true,
 				children: [
-					{ id: 'active_complete', name: this.translate.instant('talent_acquisition.active_complete') },
-					{ id: 'active_incomplete', name: this.translate.instant('talent_acquisition.active_incomplete') },
-					{ id: 'inactive', name: this.translate.instant('talent_acquisition.inactive') },
+					new Checkbox({
+						key: 'active_complete',
+						label: 'talent_acquisition.active_complete',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
+					new Checkbox({
+						key: 'active_incomplete',
+						label: 'talent_acquisition.active_incomplete',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
+					new Checkbox({
+						key: 'inactive',
+						label: 'talent_acquisition.inactive',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
+					new Checkbox({
+						key: 'from_internal_database',
+						label: 'talent_acquisition.internal_database',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
+				],
+			},
+			{
+				type: 'custom',
+				key: 'internalDatabase',
+				title: this.translate.instant('talent_acquisition.internal_database'),
+				children: [
+					new TextBox({
+						key: 'project_name',
+						label: 'candidate_search.current_project',
+						config: {
+							classes: 'w-100',
+							typeAheadOperatorFunction: (text$: Observable<string>) =>
+								text$.pipe(
+									debounceTime(DEBOUNCE_TIME),
+									distinctUntilChanged(),
+									switchMap(term => {
+										return this.candidateSearchService.getSuggestions(term, 'project_name').pipe(
+											map(data => {
+												return data.map(option => option.key);
+											}),
+										);
+									}),
+								),
+						},
+					}),
+					new TextBox({
+						key: 'position',
+						label: 'candidate_search.position',
+						config: {
+							classes: 'w-100',
+							typeAheadOperatorFunction: (text$: Observable<string>) =>
+								text$.pipe(
+									debounceTime(DEBOUNCE_TIME),
+									distinctUntilChanged(),
+									switchMap(term => {
+										return this.candidateSearchService.getSuggestions(term, 'position').pipe(
+											map(data => {
+												return data.map(option => option.key);
+											}),
+										);
+									}),
+								),
+						},
+					}),
+					new TextBox({
+						key: 'grade',
+						label: 'candidate_search.grade',
+						config: {
+							classes: 'w-100',
+							typeAheadOperatorFunction: (text$: Observable<string>) =>
+								text$.pipe(
+									debounceTime(DEBOUNCE_TIME),
+									distinctUntilChanged(),
+									switchMap(term => {
+										return this.candidateSearchService.getSuggestions(term, 'last_grade').pipe(
+											map(data => {
+												return data.map(option => option.key);
+											}),
+										);
+									}),
+								),
+						},
+					}),
 					{
-						id: 'from_internal_database',
-						name: this.translate.instant('talent_acquisition.internal_database'),
+						key: 'key_talent',
+						isDynamicInput: true,
+						dynamicInput: {
+							key: 'key_talent',
+							placeholder: '',
+							label: 'candidate_search.latest_key_talent',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.KEY_TALENT,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+							validations: {
+								exists: false,
+							},
+							options: [],
+						},
+					},
+					{
+						key: 'performance_result',
+						isDynamicInput: true,
+						dynamicInput: {
+							key: 'performance_result',
+							placeholder: '',
+							label: 'candidate_search.latest_evaluation_rating',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.PERFORMANCE_RESULT,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+							validations: {
+								exists: false,
+							},
+							options: [],
+						},
+					},
+					{
+						isRange: true,
+						min: 0,
+						max: 50000,
+						step: 1,
+						key: 'base_salary',
+						label: 'candidate_search.base_salary',
+					},
+					{
+						key: 'recommended',
+						isDynamicInput: true,
+						classes: 'mt-2',
+						dynamicInput: {
+							key: 'recommended',
+							placeholder: '',
+							label: 'candidate_search.recommendation',
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+							validations: {
+								exists: false,
+							},
+							options: [
+								{
+									_id: '1',
+									option: 'yes',
+									label: 'others.yes',
+								},
+								{
+									_id: '2',
+									option: 'no',
+									label: 'others.no',
+								},
+							],
+							config: {
+								radioListClasses: 'flex-row mt-2',
+							},
+						},
+					},
+					{
+						key: 'demob_date',
+						isDateRange: true,
+						title: this.translate.instant('candidate_search.demob_date'),
 					},
 				],
 			},
@@ -829,5 +1001,83 @@ export class TalentAcquisitionFiltersServiceService {
 				})) ||
 			[]
 		);
+	}
+
+	getInternalDatabaseFilterValues(formGroupValue: any): any[] {
+		return [
+			{
+				name: 'active_complete',
+				control: formGroupValue?.status?.active_complete,
+				single: true,
+			},
+			{
+				name: 'active_incomplete',
+				control: formGroupValue?.status?.active_incomplete,
+				single: true,
+			},
+			{
+				name: 'inactive',
+				control: formGroupValue?.status?.inactive,
+				single: true,
+			},
+			{
+				name: 'from_internal_database',
+				control: formGroupValue?.status?.from_internal_database,
+				single: true,
+			},
+			{
+				name: 'project_name',
+				control: formGroupValue?.internalDatabase?.project_name,
+				single: true,
+			},
+			{
+				name: 'position',
+				control: formGroupValue?.internalDatabase?.position,
+				single: true,
+			},
+			{
+				name: 'grade',
+				control: formGroupValue?.internalDatabase?.grade,
+				single: true,
+			},
+			{
+				name: 'key_talent',
+				control: formGroupValue?.internalDatabase?.key_talent,
+				single: true,
+			},
+			{
+				name: 'performance_result',
+				control: formGroupValue?.internalDatabase?.performance_result,
+				single: true,
+			},
+			{
+				name: 'base_salary_from',
+				control: formGroupValue?.internalDatabase?.base_salary?.from,
+				single: true,
+			},
+			{
+				name: 'base_salary_to',
+				control: formGroupValue?.internalDatabase?.base_salary?.to,
+				single: true,
+				limit: formGroupValue?.internalDatabase?.base_salary?.toEqualsMax,
+			},
+			{
+				name: 'recommended',
+				control: formGroupValue?.internalDatabase?.recommended,
+				single: true,
+			},
+			{
+				name: 'demob_date_from',
+				control: formGroupValue?.internalDatabase?.demob_date?.from,
+				isDate: true,
+				single: true,
+			},
+			{
+				name: 'demob_date_to',
+				control: formGroupValue?.internalDatabase?.demob_date?.to,
+				isDate: true,
+				single: true,
+			},
+		];
 	}
 }

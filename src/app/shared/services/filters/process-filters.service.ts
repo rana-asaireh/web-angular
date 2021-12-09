@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { AggregationBucket, Aggregations, Hit } from '@shared/models/elastic.model';
 import { FilterAccordionSection, Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -14,7 +15,11 @@ export class ProcessFiltersService {
 		let queryParams = {};
 		schema?.forEach((item: FilterValueSchema) => {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
-			if (value) {
+			if (value && item.isDate) {
+				queryParams[item.name] = yearMonthDay(value);
+			} else if (value && item.name === 'recommended') {
+				queryParams[item.name] = value === 'yes';
+			} else if (value) {
 				queryParams[item.name] = value;
 			}
 		});
@@ -136,11 +141,40 @@ export class ProcessFiltersService {
 						(filterSection: FilterAccordionSection) => filterSection.key === key,
 					);
 					if (section) {
-						if (this.route.snapshot.queryParams[section.key]) {
+						if ((section as any).isRange) {
+							const fromValue = this.route.snapshot.queryParams[`${section.key}_from`];
+							const toValue = this.route.snapshot.queryParams[`${section.key}_to`];
+							const rangeControl = formGroup.get(section.key);
+							if (fromValue && rangeControl) {
+								rangeControl.setValue({ from: fromValue, to: rangeControl.value?.to });
+							}
+							if (toValue && rangeControl) {
+								rangeControl.setValue({ from: rangeControl.value?.from, to: toValue });
+							}
+						} else if (section.isDateRange) {
+							const dateFromValue = this.route.snapshot.queryParams[`${section.key}_from`];
+							const dateToValue = this.route.snapshot.queryParams[`${section.key}_to`];
+							if (dateFromValue) {
+								formGroup
+									.get(section.key)
+									?.get('from')
+									?.patchValue(generateDateObject(new Date(dateFromValue), true));
+							}
+							if (dateToValue) {
+								formGroup
+									.get(section.key)
+									?.get('to')
+									?.patchValue(generateDateObject(new Date(dateToValue), true));
+							}
+						} else if (this.route.snapshot.queryParams[section.key]) {
 							if (section.type === 'accordion' || section.type === 'subSection') {
 								formGroup.get(key)?.get(this.route.snapshot.queryParams[section.key])?.patchValue(true);
 							} else {
-								formGroup.get(key)?.patchValue(this.route.snapshot.queryParams[section.key]);
+								let value = this.route.snapshot.queryParams[section.key];
+								if (section.key === 'recommended') {
+									value = value === 'true' ? 'yes' : 'no';
+								}
+								formGroup.get(key)?.patchValue(value === 'true' ? true : value);
 							}
 						}
 

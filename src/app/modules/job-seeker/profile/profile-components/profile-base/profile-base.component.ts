@@ -61,6 +61,7 @@ export class ProfileBaseComponent implements OnInit {
 				'city',
 				'marital_status',
 				'current_job_type',
+				'second_nationality',
 			].map((value: string) => {
 				if (this.fields && this.fields[value]) {
 					if (value === 'languages') {
@@ -124,6 +125,7 @@ export class ProfileBaseComponent implements OnInit {
 				modal.componentInstance.fields = fields;
 				modal.componentInstance.selectedHighestEducation = this.fields.highest_education;
 			}
+			modal.componentInstance.profile = this.fields;
 			modal.result.then(
 				result => {
 					if (result) {

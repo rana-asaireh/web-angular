@@ -352,6 +352,16 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/internal-database/specialties',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.project_fields',
+										link: '/admin/dropdown-values/internal-database/project-fields',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.project_subfields',
+										link: '/admin/dropdown-values/internal-database/project-subfields',
+										hasPermission: true,
+									},
 								],
 							},
 						],

@@ -14,6 +14,7 @@ export interface DynamicInput {
 	dropdown_values_type?: string;
 	config?: DynamicInputConfigs;
 	value?: any;
+	dropdown_values_options_exist?: boolean;
 }
 
 export interface DynamicInputConfigs {
