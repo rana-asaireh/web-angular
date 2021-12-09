@@ -838,7 +838,7 @@
 			"exclude_candidate_nationalities": "استبعاد الجنسيات المرشحة",
 			"exclude_countries_of_residence": "استبعاد دول الإقامة",
 			"country_of_residence": "بلد الإقامة",
-			"job_seeker_can_view": "Job Seeker Can View"
+			"available_for_job_seeker": "متوفر للمرشح"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
