@@ -52,6 +52,7 @@ export class ListComponent implements OnInit {
 	canDelete = false;
 	languages: any[] = [];
 	hasTranslations = false;
+	isAgeGroup = false;
 
 	constructor(
 		private listService: ListService,
@@ -76,6 +77,7 @@ export class ListComponent implements OnInit {
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
 		});
+		this.isAgeGroup = this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups;
 	}
 
 	initRoles(): void {
@@ -134,7 +136,7 @@ export class ListComponent implements OnInit {
 				  ]
 				: [];
 		let nameFields: any = {};
-		if (this.hasTranslations && this.apiPathsObject !== apiPaths.admin.dropdownValues.ageGroups) {
+		if (this.hasTranslations && !this.isAgeGroup) {
 			const translationFields = this.languages?.map((language: any) => {
 				return {
 					inputName: language.abbreviation,
@@ -146,8 +148,7 @@ export class ListComponent implements OnInit {
 				inputValue: '',
 				fields: translationFields,
 			};
-		} else if (this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups) {
-			// age groups don't have translations
+		} else if (this.isAgeGroup) {
 			extraInputFields = [
 				{
 					inputName: 'min',
@@ -183,6 +184,8 @@ export class ListComponent implements OnInit {
 							experience_from: result.experienceFrom || undefined,
 							experience_to: result.experienceTo || undefined,
 							translations,
+							min: result.min ? Number(result.min) : undefined,
+							max: result.max ? Number(result.max) : undefined,
 						};
 					} else {
 						objectToSave = {
@@ -226,7 +229,7 @@ export class ListComponent implements OnInit {
 				  ]
 				: [];
 		let nameFields: any = {};
-		if (this.hasTranslations && this.apiPathsObject !== apiPaths.admin.dropdownValues.ageGroups) {
+		if (this.hasTranslations && !this.isAgeGroup) {
 			const translationFields = this.languages?.map((language: any) => {
 				return {
 					inputName: language.abbreviation,
@@ -238,8 +241,7 @@ export class ListComponent implements OnInit {
 				inputValue: '',
 				fields: translationFields,
 			};
-		} else if (this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups) {
-			// age groups don't have translations
+		} else if (this.isAgeGroup) {
 			extraInputFields = [
 				{
 					inputName: 'min',
@@ -285,6 +287,8 @@ export class ListComponent implements OnInit {
 						}
 						(objectToSave as any).experience_from = result.experienceFrom || undefined;
 						(objectToSave as any).experience_to = result.experienceTo || undefined;
+						(objectToSave as any).min = result.min ? Number(result.min) : undefined;
+						(objectToSave as any).max = result.max ? Number(result.max) : undefined;
 					} else {
 						objectToSave.name = result.name;
 						(objectToSave as any).experience_from = result.experienceFrom || undefined;

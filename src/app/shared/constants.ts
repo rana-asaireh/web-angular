@@ -473,7 +473,7 @@ export enum DROPDOWN_VALUES {
 	CATEGORY = 'category',
 	PRODUCT = 'product',
 	SPECIALTY = 'specialty',
-	AGE_GROUPS = 'age_groups',
+	AGE_GROUPS = 'ageGroups',
 }
 
 export const COPY_JOB_POST_TYPES = {
