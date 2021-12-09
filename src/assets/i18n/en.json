@@ -574,7 +574,11 @@
             "dropdowns_delete": "Dropdown - Delete",
             "dropdowns_list": "Dropdown - List",
             "Internal Database": "Internal Database",
-            "dropdowns": "Dropdown"
+            "dropdowns": "Dropdown",
+            "certifications": "Certifications",
+            "certifications_create": "Certifications - Create",
+            "certifications_update": "Certifications - Update",
+            "certifications_delete": "Certifications - Delete"
         },
         "evaluation_form": {
             "select_category": "Select Category",

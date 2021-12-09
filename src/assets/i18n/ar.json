@@ -518,7 +518,11 @@
 			"dropdowns_delete": "القائمة المنسدلة - حذف",
 			"dropdowns_list": "القائمة المنسدلة - قائمة",
 			"Internal Database": "قاعدة البيانات الداخلية",
-			"dropdowns": "القائمة المنسدلة"
+			"dropdowns": "القائمة المنسدلة",
+			"certifications": "الشهادات",
+            "certifications_create": "الشهادات - إنشاء",
+            "certifications_update": "الشهادات - تحديث",
+            "certifications_delete": "الشهادات - حذف"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
