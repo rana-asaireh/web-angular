@@ -133,7 +133,11 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	openShareWithJobProviderResponseModal(responses: ShareJobRequestModel[]): void {
-		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, { centered: true });
+		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, {
+			centered: true,
+			scrollable: true,
+			windowClass: 'modal-dialog-scrollable',
+		});
 		modalReference.componentInstance.responses = responses;
 		modalReference.result.then(
 			() => {

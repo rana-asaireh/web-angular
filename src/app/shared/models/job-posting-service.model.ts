@@ -6,15 +6,10 @@ export interface JobPostingServiceGetModel {
 	latest_share_at?: Date;
 }
 
-export interface JobShareError {
-	Field: { $t: string };
-	Message: { $t: string };
-}
-
 export interface JobPostingService {
 	name: string;
 	response?: string;
-	error?: JobShareError;
+	error?: any;
 }
 
 export interface ShareJobRequestModel {
