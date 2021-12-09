@@ -27,6 +27,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	@Output() moveUpSectionClicked = new EventEmitter<any>();
 	@Output() moveDownSectionClicked = new EventEmitter<any>();
 	@Output() sectionUpdated = new EventEmitter<any>();
+	@Output() dragStarted = new EventEmitter<any>();
 
 	sectionTitle: DynamicInput = {
 		key: 'sectionTitle',
@@ -56,6 +57,10 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	moveTypes = {
+		INTERNAL: 'internal',
+		EXTERNAL: 'external',
+	};
 
 	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
 
@@ -78,11 +83,23 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	// TODO:: handle multiple value for select field
 	// TODO:: check what will happen form multiple array values if deleted section or field
 	// TODO:: update multiple array form on reorder and insert new composite or fields
+	// TODO:: reorder drop down with same key issue in copmo and reg form
+	// TODO:: prevent edit predefined fields
 
 	dropItemInTemplateSection($event: any): void {
 		this.resetFieldFormGroupArray();
 		this.itemDroppedInFormTemplateSection.emit($event);
 		this.syncFieldData();
+	}
+
+	moveField($event: any): void {
+		// reInit the fields arrays with the new order multiple values
+		this.sectionsArray($event.sectionIndex).removeControl('fieldsGroup');
+		this.sectionsArray($event.sectionIndex).addControl('fieldsGroup', new FormArray([]));
+		this.itemMoved.emit($event);
+		$event.list?.forEach((field: DynamicInput) => {
+			this.sectionFieldsArray(2).push(new FormGroup({ multiple: new FormControl(field.multiple) }));
+		});
 	}
 
 	resetFieldFormGroupArray(): void {
@@ -122,7 +139,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		);
 	}
 
-	deleteField(sectionIndex: number, fieldIndex: number): void {
+	deleteField(sectionIndex: number, fieldIndex: number, subFieldIndex: number = -1): void {
 		// prevent delete country when have city
 		if (this.formStepSections[sectionIndex].fields[fieldIndex].dropdown_values_key === DROPDOWN_VALUES.COUNTRIES) {
 			let hasCityOrUniversity = false;
@@ -145,7 +162,16 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		);
 		deleteModalReference.result.then(
 			() => {
-				this.formStepSections[sectionIndex].fields.splice(fieldIndex, 1);
+				// delete field in composite
+				if (subFieldIndex > -1) {
+					this.formStepSections[sectionIndex].fields[fieldIndex].children?.splice(subFieldIndex, 1);
+				}
+				// delete single field in section directly
+				else {
+					this.sectionFieldsArray(sectionIndex).removeAt(fieldIndex);
+					this.formStepSections[sectionIndex].fields.splice(fieldIndex, 1);
+				}
+
 				this.sectionUpdated.emit({ section: this.formStepSections[sectionIndex], sectionIndex });
 			},
 			() => {},

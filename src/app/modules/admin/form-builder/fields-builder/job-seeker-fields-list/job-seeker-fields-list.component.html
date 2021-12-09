@@ -28,7 +28,13 @@
 	<div class="p-1 col-md-6" *ngFor="let field of jobSeekerFieldsList?.docs">
 		<div class="d-flex justify-content-between align-items-center p-3 bg-white">
 			<div class="d-flex align-items-center p-1">
-				<label class="card-title text-capitalize mb-0">
+				<i
+					class="material-icons text-black-50"
+					[ngbTooltip]="'settings.form_builder.' + field.type | translate"
+				>
+					{{ icons[field.type] }}
+				</i>
+				<label class="card-title text-capitalize mx-1 mb-0">
 					{{ field.label }}
 				</label>
 			</div>

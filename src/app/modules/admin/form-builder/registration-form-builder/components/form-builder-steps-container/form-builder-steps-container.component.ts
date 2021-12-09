@@ -21,6 +21,7 @@ export class FormBuilderStepsContainerComponent implements OnInit {
 	@Output() moveUpSectionClicked = new EventEmitter<any>();
 	@Output() moveDownSectionClicked = new EventEmitter<any>();
 	@Output() sectionUpdated = new EventEmitter<any>();
+	@Output() dragStarted = new EventEmitter<any>();
 
 	constructor() {}
 

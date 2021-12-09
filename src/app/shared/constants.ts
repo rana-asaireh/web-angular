@@ -436,6 +436,19 @@ export const INPUT_BUILDER_TYPES = {
 	PHONE: 'phone',
 };
 
+export const INPUT_BUILDER_INPUTS_ICONS = {
+	text_input: 'description',
+	date: 'event_available',
+	upload: 'upload_file',
+	composite: 'widgets',
+	phone: 'phone_in_talk',
+	single_choices: 'radio_button_checked',
+	dropdown_values: 'list_alt',
+	dropdown_list: 'list_alt',
+	free_text: 'text_snippet',
+	multiple_choices: 'library_add_check',
+};
+
 export enum DROPDOWN_VALUES {
 	SECTORS = 'sectors',
 	FUNCTIONAL_AREAS = 'functionalAreas',

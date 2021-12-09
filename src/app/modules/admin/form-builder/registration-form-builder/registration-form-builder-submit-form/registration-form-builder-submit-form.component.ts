@@ -46,6 +46,11 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		},
 	};
 	advancedSettings: { arabic_name: string; icon: string } = { arabic_name: '', icon: '' };
+	moveTypes = {
+		INTERNAL: 'internal',
+		EXTERNAL: 'external',
+	};
+	currentMoveType = this.moveTypes.EXTERNAL;
 
 	constructor(
 		public modalService: NgbModal,
@@ -57,7 +62,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		private router: Router,
 	) {}
 
-	// TODO validate all fields before submit
 	ngOnInit(): void {
 		this.getAvailableInputsList();
 		this.defineStepsFormArray();
@@ -69,13 +73,12 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				this.addNewStep();
 			}
 		});
-		// TODO:: remove selected items in update case from available inputs
 	}
 
+	// TODO:: validate all fields before submit
 	// TODO:: prevent add compo to section or field with same drop down key shared between compo and single field
 	// TODO :: Important make sure to trim titles
-
-	// TODO:: Check updated composite if reflected  after already added into reg form
+	// TODO:: prevent drag country out if there is city/university in section
 
 	get formStepsArray(): FormArray {
 		return this.mainRegistrationFormGroup.get('formSteps') as FormArray;
@@ -121,6 +124,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 			this.loopAvailableFieldsToRemoveSelected();
 		});
+	}
+
+	updateMoveFieldType(moveType: string): void {
+		this.currentMoveType = moveType;
 	}
 
 	addNewStep(step: RegistrationFormStep = { order: 1, steps_count: 1, sections: [{ title: '', fields: [] }] }): void {
@@ -170,7 +177,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		);
 	}
 
-	// TODO:: should check this on update to remove sections already selected
 	removeItemFromAvailableInputsList(id: string): void {
 		const itemIndex = this.availableInputsList.findIndex((section: DynamicInput) => {
 			return section._id === id;
@@ -198,7 +204,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			}
 		}
 
-		if ($event.event.data.dropdown_values_key) {
+		if ($event.event.data.dropdown_values_key && this.currentMoveType === this.moveTypes.EXTERNAL) {
 			let alreadyThereSamDropDownKey = false;
 			alreadyThereSamDropDownKey = $event.list.some((field: DynamicInput) => {
 				return field.dropdown_values_key === $event.event.data.dropdown_values_key;
@@ -214,6 +220,8 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			this.addItemInDestinationArea($event);
 			this.removeItemFromAvailableInputsList($event.event.data?._id);
 		}
+
+		this.updateMoveFieldType(this.moveTypes.EXTERNAL);
 	}
 
 	addItemInDestinationArea($event: any): void {
@@ -342,6 +350,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				this.formSteps.splice(index, 1);
 				this.formSteps = this.formSteps.slice();
 				this.formStepsArray.removeAt(index);
+				this.activeStepNumber = 0;
 				this.toastService.show(
 					this.translateService.instant('settings.form_builder.step_deleted_successfully'),
 					{

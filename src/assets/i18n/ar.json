@@ -873,6 +873,8 @@
             "dropdown_list": "قائمة منسدلة",
             "upload": "تحميل",
             "date": "التاريخ",
+            "phone": "الهاتف",
+            "composite": " مركب",
             "are_you_sure_want_to_delete_this_custom_field": "هل أنت متأكد انك تريد حذف هذا الحقل المخصص؟",
             "are_you_sure_want_to_restore_this_custom_field": "هل أنت متأكد انك تريد استرجاع هذا الحقل المخصص؟",
             "field_deleted_successfully": "تم حذف الحقل بنجاح",

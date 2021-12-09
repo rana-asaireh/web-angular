@@ -48,7 +48,13 @@
 					</div>
 					<!-- composite group fields input -->
 					<div class="w-100 primary-radius primary-border p-3 mb-2 ml-2">
-						<div class="d-flex justify-content-end">
+						<div
+							class="d-flex justify-content-end"
+							*ngIf="
+								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1
+							"
+						>
 							<hyr-button
 								type="button"
 								icon="delete"
@@ -61,7 +67,6 @@
 										field.key
 									)
 								"
-								*ngIf="subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length > 1"
 							></hyr-button>
 						</div>
 						<div *ngFor="let subField of field.children; let subIndex = index">

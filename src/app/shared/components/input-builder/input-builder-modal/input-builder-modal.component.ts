@@ -12,6 +12,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants';
 })
 export class InputBuilderModalComponent implements OnInit {
 	@Input() inputData: DynamicInput | undefined;
+	@Input() hideMainFields = false;
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
 	@Input() availableInputTypes: string[] = [

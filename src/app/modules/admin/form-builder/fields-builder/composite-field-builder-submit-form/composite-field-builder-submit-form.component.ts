@@ -10,6 +10,7 @@ import { FieldsBuilderService } from '../../services/fields-builder.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 
 @Component({
 	selector: 'hyr-composite-field-builder-submit-form',
@@ -161,7 +162,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		}
 	}
 
-	// TODO"" enable add nationalty field type input builder
 	onDropInFormTemplate($event: any): void {
 		if ($event.list === undefined) {
 			$event.list = [];
@@ -183,7 +183,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			}
 		}
 
-		if ($event.event.data.dropdown_values_key) {
+		if ($event.event.data.dropdown_values_key && this.currentMoveType === this.moveTypes.EXTERNAL) {
 			let alreadyThereSamDropDownKey = false;
 			alreadyThereSamDropDownKey = $event.list.some((field: DynamicInput) => {
 				return field.dropdown_values_key === $event.event.data.dropdown_values_key;
@@ -204,6 +204,8 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 				this.addItemInDestinationArea($event);
 			}
 		}
+
+		this.updateMoveFieldType(this.moveTypes.EXTERNAL);
 	}
 
 	addItemInDestinationArea($event: any): void {
@@ -219,6 +221,26 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.type = 'alert';
 		modal.componentInstance.body = this.translateService.instant(text);
+	}
+
+	showInputConfigModal(field: DynamicInput, fieldIndex: number): void {
+		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
+			size: 'lg',
+			centered: true,
+			backdrop: 'static',
+		});
+
+		inputConfigModalReference.componentInstance.inputData = field;
+		inputConfigModalReference.componentInstance.showValidations = true;
+		inputConfigModalReference.result.then(
+			(data: DynamicInput) => {
+				console.log(data.value);
+				if (this.compositeFieldsChildren.children) {
+					this.compositeFieldsChildren.children[fieldIndex] = data.value;
+				}
+			},
+			() => {},
+		);
 	}
 
 	removeFieldFromComposite(index: number): void {

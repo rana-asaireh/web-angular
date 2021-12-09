@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_INPUTS_ICONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-form-builder-available-inputs-list',
@@ -10,16 +11,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class FormBuilderAvailableInputsListComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() availableInputsList: DynamicInput[] = [];
-	icons = {
-		text_input: 'description',
-		date: 'event_available',
-		upload: 'upload_file',
-		composite: 'widgets',
-		phone: 'phone_in_talk',
-		single_choices: 'radio_button_checked',
-		dropdown_values: 'list_alt',
-		free_text: 'text_snippet',
-	};
+	icons = INPUT_BUILDER_INPUTS_ICONS;
 	constructor() {}
 
 	ngOnInit(): void {}

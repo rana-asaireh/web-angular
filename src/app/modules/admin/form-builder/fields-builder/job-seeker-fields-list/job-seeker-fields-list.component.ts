@@ -1,6 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from '@shared/models/pagination.model';
-import { ADMIN_ROLES, getPaginationInitials, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	ADMIN_ROLES,
+	getPaginationInitials,
+	INPUT_BUILDER_INPUTS_ICONS,
+	INPUT_BUILDER_TYPES,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -26,6 +32,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
 	pagination: Pagination = getPaginationInitials();
 	jobSeekerFieldsList!: JobSeekerDynamicField;
+	icons = INPUT_BUILDER_INPUTS_ICONS;
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -83,6 +90,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			backdrop: 'static',
 		});
 		if (field) {
+			inputConfigModalReference.componentInstance.hideMainFields = field.pre_defined;
 			inputConfigModalReference.componentInstance.inputData = field;
 		}
 

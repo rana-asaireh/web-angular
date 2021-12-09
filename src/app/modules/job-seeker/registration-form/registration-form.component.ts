@@ -43,7 +43,7 @@ export class RegistrationFormComponent implements OnInit {
 		this.router.navigate(['/job-seeker/profile']);
 	}
 
-	// TODO render issue with radio btn when value is false
+	// TODO render issue with radio btn when value is false check why its undefined
 
 	getRegistrationFormData(): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {

@@ -52,7 +52,8 @@
 		<div
 			*ngFor="let subItem of item.fields; let fieldIndex = index"
 			[dndDraggable]="subItem"
-			(dndMoved)="itemMoved.emit({ item: subItem, list: item.fields, effect: 'move' })"
+			(dndMoved)="moveField({ item: subItem, list: item.fields, effect: 'move', sectionIndex: sectionIndex })"
+			(dndStart)="dragStarted.emit(moveTypes.INTERNAL)"
 			dndEffectAllowed="move"
 			class="d-flex flex-column px-3 py-2"
 		>
@@ -92,7 +93,7 @@
 					<h6 class="mb-2">{{ subItem.label }}</h6>
 					<div class="d-flex">
 						<hyr-button
-							classes="btn-none btn-sm"
+							classes="btn-light btn-sm mx-1"
 							font="fs-16"
 							type="button"
 							icon="delete"
@@ -106,13 +107,26 @@
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
-				<div class="cursor-move w-100 mx-1">
-					<hyr-dynamic-input-painter
-						*ngFor="let compositeField of subItem?.children"
-						[disabled]="true"
-						[formGroup]="mainRegistrationFormGroup"
-						[inputData]="compositeField"
-					></hyr-dynamic-input-painter>
+				<div
+					class="d-flex justify-content-between cursor-move w-100 mt-3"
+					*ngFor="let compositeField of subItem?.children; let subFieldIndex = index"
+				>
+					<div class="col-md-8 px-0">
+						<hyr-dynamic-input-painter
+							[disabled]="true"
+							[formGroup]="mainRegistrationFormGroup"
+							[inputData]="compositeField"
+						></hyr-dynamic-input-painter>
+					</div>
+					<hyr-button
+						classes="btn-light btn-sm mx-2"
+						font="fs-14"
+						type="button"
+						icon="delete"
+						(clicked)="deleteField(sectionIndex, fieldIndex, subFieldIndex)"
+						*ngIf="subItem.children && subItem.children.length > 1"
+					>
+					</hyr-button>
 				</div>
 			</section>
 		</div>

@@ -18,7 +18,13 @@
 					<div
 						[dndDropzone]
 						dndEffectAllowed="move"
-						(dndDrop)="onDropInFormTemplate({ event: $event, list: compositeFieldsChildren.children })"
+						(dndDrop)="
+							onDropInFormTemplate({
+								event: $event,
+								list: compositeFieldsChildren.children,
+								moveType: moveTypes.INTERNAL
+							})
+						"
 						class="template-wrapper"
 					>
 						<div dndPlaceholderRef class="dnd-placeholder"></div>
@@ -32,10 +38,10 @@
 							*ngFor="let item of compositeFieldsChildren?.children; let index = index"
 							[dndDraggable]="item"
 							dndEffectAllowed="move"
-							(dndStart)="updateMoveFieldType(moveTypes.INTERNAL)"
 							(dndMoved)="
 								moveItem({ item: item, list: compositeFieldsChildren.children, effect: 'move' })
 							"
+							(dndStart)="updateMoveFieldType(moveTypes.INTERNAL)"
 							class="d-flex flex-column my-3"
 						>
 							<div class="d-flex flex-row w-100">
@@ -46,7 +52,13 @@
 									class="input-item"
 									[renderCountryWithCity]="false"
 								></hyr-dynamic-input-painter>
-								<hyr-button classes="btn-none btn-sm" type="button" icon="edit"> </hyr-button>
+								<hyr-button
+									classes="btn-none btn-sm"
+									type="button"
+									icon="edit"
+									(clicked)="showInputConfigModal(item, index)"
+								>
+								</hyr-button>
 								<hyr-button
 									classes="btn-none btn-sm"
 									type="button"

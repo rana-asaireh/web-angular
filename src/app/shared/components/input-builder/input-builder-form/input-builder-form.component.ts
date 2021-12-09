@@ -20,6 +20,7 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
+	@Input() hideMainFields = false;
 	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -122,16 +123,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.initializeForm();
-
-		const ff = Object.keys(DROPDOWN_VALUES).map((key: string, index: number) => {
-			return {
-				id: index,
-				key,
-				value: this.translateService.instant(`settings.dropdown_values.${key}`),
-			};
-		});
-
-		console.log(ff);
 	}
 
 	initializeForm(): void {
@@ -146,7 +137,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 		// in update case init the values
 		if (this.inputData) {
-			console.log(this.inputData?.validations);
 			this.isRequired.value = this.inputData?.validations?.exists;
 			// TODO :: check the values for validations
 			this.isNumber.value = this.inputData?.validations?.is_number;
