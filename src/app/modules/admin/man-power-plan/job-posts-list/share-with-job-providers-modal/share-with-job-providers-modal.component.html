@@ -18,7 +18,7 @@
 				>
 					<img class="service-image" [src]="'/assets/job-posting-services-icons/' + service.icon + '.png'" />
 				</a>
-				<div class="fs-11" *ngIf="getLastestShare(service) as date">
+				<div class="fs-11" *ngIf="getLatestShare(service) as date">
 					{{ 'man_power_plan.latest_share_on' | translate }}
 					{{ date | localizedDate: 'd MMMM, y' }}
 				</div>
