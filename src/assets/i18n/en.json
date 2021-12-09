@@ -576,10 +576,10 @@
             "Internal Database": "Internal Database",
             "dropdowns": "Dropdown",
             "benefits": "Benefits",
-            "AgeGroups": "Age Groups",
-            "AgeGroups_create": "Age Groups - Create",
-            "AgeGroups_update": "Age Groups - Update",
-            "AgeGroups_delete": "Age Groups - Delete"
+            "ageGroups": "Age Groups",
+            "ageGroups_create": "Age Groups - Create",
+            "ageGroups_update": "Age Groups - Update",
+            "ageGroups_delete": "Age Groups - Delete"
         },
         "evaluation_form": {
             "select_category": "Select Category",

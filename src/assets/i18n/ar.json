@@ -520,10 +520,10 @@
 			"Internal Database": "قاعدة البيانات الداخلية",
 			"dropdowns": "القائمة المنسدلة",
 			"benefits": "الميزات",
-            "AgeGroups": "الفئات العمرية",
-            "AgeGroups_create": "الفئات العمرية - إنشاء",
-            "AgeGroups_update": "الفئات العمرية - تحديث",
-            "AgeGroups_delete": "الفئات العمرية - حذف"
+            "ageGroups": "الفئات العمرية",
+            "ageGroups_create": "الفئات العمرية - إنشاء",
+            "ageGroups_update": "الفئات العمرية - تحديث",
+            "ageGroups_delete": "الفئات العمرية - حذف"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
