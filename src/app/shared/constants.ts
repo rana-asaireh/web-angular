@@ -165,6 +165,9 @@ export const ADMIN_ROLES = {
 	DROPDOWN_UPDATE: 'dropdowns_update',
 	DROPDOWN_DELETE: 'dropdowns_delete',
 	DROPDOWN_LIST: 'dropdowns_list',
+	AGE_GROUPS_CREATE: 'AgeGroups_create',
+	AGE_GROUPS_UPDATE: 'AgeGroups_update',
+	AGE_GROUPS_DELETE: 'AgeGroups_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -470,6 +473,7 @@ export enum DROPDOWN_VALUES {
 	CATEGORY = 'category',
 	PRODUCT = 'product',
 	SPECIALTY = 'specialty',
+	AGE_GROUPS = 'ageGroups',
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
 }

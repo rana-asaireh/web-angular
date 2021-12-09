@@ -202,7 +202,8 @@
             "country": "Country",
             "study_major": "Study Majors",
             "experience_level": "Experience Level",
-            "experience_from_should_be_less_than_to": "Experience From should be less than Experience To",
+            "from_value_should_be_less_than_to_value": "From value should be less than To value",
+            "min_should_be_less_than_max": "Min should be less than Max",
             "drag_tip": "Make Order Using Click Hold And Move",
             "gender": "Gender",
             "visa_status": "Visa Status",
@@ -261,6 +262,7 @@
             "products": "Products",
             "specialties": "Specialties",
             "internal_database": "Internal Database",
+            "age_groups": "Age Groups",
             "project_fields": "Project Fields",
             "project_subfields": "Project Subfields"
         },
@@ -572,7 +574,12 @@
             "dropdowns_delete": "Dropdown - Delete",
             "dropdowns_list": "Dropdown - List",
             "Internal Database": "Internal Database",
-            "dropdowns": "Dropdown"
+            "dropdowns": "Dropdown",
+            "benefits": "Benefits",
+            "AgeGroups": "Age Groups",
+            "AgeGroups_create": "Age Groups - Create",
+            "AgeGroups_update": "Age Groups - Update",
+            "AgeGroups_delete": "Age Groups - Delete"
         },
         "evaluation_form": {
             "select_category": "Select Category",
@@ -1324,6 +1331,8 @@
         "editor_rtl": "RTL",
         "editor_ltr": "LTR",
         "share": "Share",
+        "min": "Min",
+        "max": "Max",
         "from": "From",
         "to": "To"
     },
@@ -1587,7 +1596,8 @@
         "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date",
         "send_regret_email_to_candidates": "Send regret email to candidates",
         "close_job_post_hint": "All candidates will be moved to the unsuccessful stage.",
-        "note": "Note"
+        "note": "Note",
+        "age_group": "Age Group"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",

@@ -172,6 +172,7 @@ export class JobPostSubmitService {
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
 					: [],
+				...(formData.age_group && { age_group: formData.age_group }),
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -285,6 +286,7 @@ export class JobPostSubmitService {
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
+					age_group: jobPost.extra_details.age_group,
 			  }
 			: null;
 		const preferable = jobPost.preferable

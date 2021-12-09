@@ -308,6 +308,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/benefits',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.age_groups',
+										link: '/admin/dropdown-values/job-post/age-groups',
+										hasPermission: true,
+									},
 								],
 							},
 							{

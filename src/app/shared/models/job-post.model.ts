@@ -224,6 +224,7 @@ export interface ExtraDetailsPopulated {
 	joining_date: string;
 	immediately: boolean;
 	salary_scale_units: any;
+	age_group?: string;
 }
 
 export interface PreferablePopulated {

@@ -202,7 +202,8 @@
 			"country": "دولة",
 			"study_major": "التخصصات الدراسية",
 			"experience_level": "مستوى الخبرة",
-			"experience_from_should_be_less_than_to": "يجب أن تكون الخبرة من أقل من الخبرة إلى",
+			"from_value_should_be_less_than_to_value": "يجب أن تكون قيمة من أقل من قيمة إلى",
+			"min_should_be_less_than_max": "يجب أن يكون الحد الأدنى أقل من الحد الأعلى",
 			"drag_tip": "قم بإجراء الطلب باستخدام انقر فوق Hold And Move",
 			"gender": "جنس تذكير أو تأنيث",
 			"visa_status": "حالة التأشيرة",
@@ -252,6 +253,7 @@
 			"products": "المنتجات",
 			"specialties": "التخصصات",
 			"internal_database": "قاعدة البيانات الداخلية",
+			"age_groups": "الفئات العمرية",
 			"project_fields": "حقول المشروع",
 			"project_subfields": "الحقول الفرعية للمشروع"
 		},
@@ -516,7 +518,12 @@
 			"dropdowns_delete": "القائمة المنسدلة - حذف",
 			"dropdowns_list": "القائمة المنسدلة - قائمة",
 			"Internal Database": "قاعدة البيانات الداخلية",
-			"dropdowns": "القائمة المنسدلة"
+			"dropdowns": "القائمة المنسدلة",
+			"benefits": "الميزات",
+            "AgeGroups": "الفئات العمرية",
+            "AgeGroups_create": "الفئات العمرية - إنشاء",
+            "AgeGroups_update": "الفئات العمرية - تحديث",
+            "AgeGroups_delete": "الفئات العمرية - حذف"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
@@ -1243,6 +1250,8 @@
 		"invite": "دعوة",
 		"share": "مشاركة",
 		"show_more": "عرض المزيد",
+		"min": "الحد الأدنى",
+        "max": "الحد الأعلى",
 		"from": "من",
 		"to": "إلى"
 	},
@@ -1499,7 +1508,8 @@
 		"field": "الحقل",
 		"send_regret_email_to_candidates": "إرسال بريد إلكتروني مع الأسف إلى المرشحين",
 		"close_job_post_hint": "سيتم نقل جميع المرشحين إلى مرحلة غير مؤهل.",
-		"note": "ملاحظة"
+		"note": "ملاحظة",
+		"age_group": "الفئة العمرية"
 	},
 	"talent_acquisition": {
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AgeGroupsComponent } from '../age-groups/age-groups.component';
 import { BenefitsComponent } from '../benifts/benefits.component';
 import { CountriesAndCitiesComponent } from '../countries-and-cities/countries-and-cities.component';
 import { DepartmentsComponent } from '../departments/departments.component';
@@ -31,6 +32,7 @@ const routes: Routes = [
 	{ path: 'skills', component: SkillsComponent },
 	{ path: 'languages', component: LanguagesComponent },
 	{ path: 'benefits', component: BenefitsComponent },
+	{ path: 'age-groups', component: AgeGroupsComponent },
 ];
 
 export default routes;
