@@ -36,7 +36,6 @@ import { JobStageListComponent } from './job-posts-list/job-submit/job-stage-lis
 import { ShareWithJobProvidersModalComponent } from './job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from './job-posts-list/share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { CloseJobPostModalComponent } from './job-posts-list/close-job-post-modal/close-job-post-modal.component';
-import { JobseekerRegistrationFormListComponent } from './job-posts-list/job-submit/jobseeker-registration-form-list/jobseeker-registration-form-list.component';
 
 @NgModule({
 	declarations: [
@@ -71,7 +70,6 @@ import { JobseekerRegistrationFormListComponent } from './job-posts-list/job-sub
 		ShareWithJobProvidersModalComponent,
 		ShareJobWithProviderResponseModalComponent,
 		CloseJobPostModalComponent,
-		JobseekerRegistrationFormListComponent,
 	],
 	imports: [
 		CommonModule,
