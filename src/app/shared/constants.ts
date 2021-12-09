@@ -475,6 +475,7 @@ export enum DROPDOWN_VALUES {
 	SPECIALTY = 'specialty',
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
+	CERTIFICATES = 'certificates',
 }
 
 export const COPY_JOB_POST_TYPES = {

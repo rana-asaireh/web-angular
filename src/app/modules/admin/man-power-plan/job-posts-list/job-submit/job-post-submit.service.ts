@@ -172,6 +172,7 @@ export class JobPostSubmitService {
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
 					: [],
+				certifications: formData.certificates,
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -284,6 +285,7 @@ export class JobPostSubmitService {
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
+					certificates: jobPost.extra_details.certifications,
 			  }
 			: null;
 		const preferable = jobPost.preferable
