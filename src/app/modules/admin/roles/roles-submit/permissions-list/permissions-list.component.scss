@@ -8,7 +8,7 @@
 	&.active {
 		::ng-deep {
 			label {
-				border: $border-width solid;
+				border: $border-width solid $primary!important;
 			}
 		}
 	}
