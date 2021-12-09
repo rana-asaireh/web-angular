@@ -86,14 +86,14 @@ export class CalculateBenchmarkFormComponent implements OnInit {
 		const jobDetails = this.candidate.internal_database_fields?.job_details;
 		let latestProject = null;
 		let latestLocation = null;
-		if (jobDetails && jobDetails.length) {
+		if (jobDetails?.length) {
 			jobDetails.sort(
 				(item1, item2) =>
 					new Date(item2.time?.from as any).getTime() - new Date(item1.time?.from as any).getTime(),
 			);
-			const latestJobDetailsItem = jobDetails[0];
-			latestProject = latestJobDetailsItem.project_name;
-			latestLocation = latestJobDetailsItem.project_location;
+			const latestJobDetailsItem = jobDetails?.[0];
+			latestProject = latestJobDetailsItem?.project_name;
+			latestLocation = latestJobDetailsItem?.project_location;
 		}
 
 		const workExperienceSorted = this.candidate.work_experiences.sort(
