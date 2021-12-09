@@ -28,7 +28,7 @@ import { CountriesAndCitiesService } from '../../../../dropdown-values/countries
 import { ListService } from '../../../../dropdown-values/list/list.service';
 import { User } from '@shared/models/user.model';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
@@ -46,6 +46,7 @@ import { SkillsList } from '@shared/models/skills.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -791,6 +792,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
 	stageList!: Stage[];
+
+	ageGroup: DynamicInput = {
+		key: 'age_group',
+		placeholder: '',
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.AGE_GROUPS,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		validations: {
+			exists: false,
+		},
+		config: {
+			hideTopLabel: true,
+		},
+		options: [],
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
