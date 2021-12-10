@@ -668,7 +668,7 @@ export class TalentAcquisitionFiltersServiceService {
 				type: 'accordion',
 				key: 'agency',
 				hideSearchBar: true,
-				title: this.translate.instant('job_seeker.agency'),
+				title: this.translate.instant('job_seeker.agencies'),
 				children: this.getSectionCheckboxesList(filters.agency, 'agency'),
 			});
 		}
