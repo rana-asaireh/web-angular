@@ -79,6 +79,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	// TODO:: prevent add compo to section or field with same drop down key shared between compo and single field
 	// TODO :: Important make sure to trim titles
 	// TODO:: prevent drag country out if there is city/university in section
+	// TODO:: validate sections from backend if there city/uni and no country , and prevent 2 drop down key with same value
 
 	get formStepsArray(): FormArray {
 		return this.mainRegistrationFormGroup.get('formSteps') as FormArray;
@@ -153,13 +154,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		this.activeStepNumber = $event.stepNumber;
 	}
 
-	moveItem($event: any): void {
-		if ($event.effect === 'move') {
-			const index = $event.list.indexOf($event.item);
-			$event.list.splice(index, 1);
-		}
-	}
-
 	openAdvancedRegistrationFormSettingsModal(): void {
 		const modalReference = this.modalService.open(RegistrationFormSettingsModalComponent);
 		modalReference.componentInstance.header = this.translateService.instant(
@@ -222,6 +216,13 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		}
 
 		this.updateMoveFieldType(this.moveTypes.EXTERNAL);
+	}
+
+	moveItem($event: any): void {
+		if ($event.effect === 'move') {
+			const index = $event.list.indexOf($event.item);
+			$event.list.splice(index, 1);
+		}
 	}
 
 	addItemInDestinationArea($event: any): void {

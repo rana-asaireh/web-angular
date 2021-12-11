@@ -81,7 +81,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	generateInputSchema(): void {
-		// console.log(this.inputData?.answer)
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.TEXT_INPUT:
 			case this.inputBuilderTypes.FREE_TEXT:
@@ -110,7 +109,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Radio({
 					key: this.inputData.key || this.inputData.label,
 					label: '',
-					value: this.inputData.answer ? this.inputData.answer[0] : '',
+					value:
+						typeof this.inputData.answer !== 'undefined'
+							? Array.isArray(this.inputData.answer[0])
+								? this.inputData.answer[0]
+								: this.inputData.answer.toString()
+							: '',
 					config: {
 						isReadOnly: this.disabled,
 						mainRadioLabel: this.inputData.label,
@@ -128,7 +132,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.MULTIPLE_CHOICES:
-				// console.log(this.inputData)
 				this.inputSchema = new Checkbox({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
@@ -229,6 +232,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 			case this.inputBuilderTypes.UPLOAD:
 				this.inputSchema = new FileUpload({
 					key: this.inputData.key || this.inputData.label,
+					value:
+						typeof this.inputData.answer !== 'undefined'
+							? Array.isArray(this.inputData.answer[0])
+								? this.inputData.answer[0]
+								: this.inputData.answer.toString()
+							: '',
 					label: this.inputData.label,
 					config: {
 						...this.inputData?.config,

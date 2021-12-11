@@ -43,14 +43,17 @@ export class RegistrationFormComponent implements OnInit {
 		this.router.navigate(['/job-seeker/profile']);
 	}
 
-	// TODO render issue with radio btn when value is false check why its undefined
+	// TODO:: check with abu mousa radio values should be string
+	// TODO:: check with abu mousa data format issue
 
-	getRegistrationFormData(): any {
+	// TODO :: add action type in constant
+	getRegistrationFormData(actionType: string = 'next'): any {
+		// console.log(activeStep)
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
 			if (!data.completed) {
 				this.profileData = data;
-				this.activeStepNumber = data.complete_step;
-				this.getRegistrationFormStep(data.complete_step);
+				this.activeStepNumber = actionType === 'back' ? --this.activeStepNumber : data.complete_step;
+				this.getRegistrationFormStep(this.activeStepNumber);
 			} else {
 				this.navigateToProfile();
 			}
@@ -58,6 +61,7 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	getRegistrationFormStep(activeStep: number = 1): any {
+		console.log(activeStep);
 		this.registrationFormService
 			.getRegistrationFormStep(activeStep + 1)
 			.subscribe((stepData: RegistrationFormStep) => {
@@ -269,6 +273,6 @@ export class RegistrationFormComponent implements OnInit {
 
 	back(): void {
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-		this.getRegistrationFormStep(--this.activeStepNumber);
+		this.getRegistrationFormData('back');
 	}
 }

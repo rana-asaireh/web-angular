@@ -916,8 +916,8 @@
             "already_there_field_with_same_dropdown_key": "أنت تمتلك حقل من قبل بنفس مرجعية القائمة هذه",
             "are_you_sure_want_to_delete_this_step": "هل أنت متأمكد انك تريد حذف هذه المرحلة؟",
             "step_deleted_successfully": "تم حذف المرحلة بنجاح",
-            "remove_step": "ازالة الخطوة"
-
+            "remove_step": "ازالة الخطوة",
+            "cant_move_country_when_section_has_city_university": "لا يمكن نقل حقل الدولة عندما يحتوي القسم مدينة او جامعة"
         },
 		"dictionary": {
 			"dictionary": "القاموس",
