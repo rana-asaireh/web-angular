@@ -326,7 +326,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			);
 			this.form?.addControl(
 				this.availableForJobSeeker.key,
-				this.inputsGeneratorService.generateFormArray(this.availableForJobSeeker),
+				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
 			);
 		} else {
 			this.form?.removeControl(this.twoWayUpload.key);
@@ -353,7 +353,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		} else {
 			this.form?.addControl(
 				this.availableForJobSeeker.key,
-				this.inputsGeneratorService.generateFormArray(this.availableForJobSeeker),
+				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
 			);
 		}
 		this.inChargeCheckBoxUpdated();
