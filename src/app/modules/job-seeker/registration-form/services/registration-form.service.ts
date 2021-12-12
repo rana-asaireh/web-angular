@@ -29,10 +29,7 @@ export class RegistrationFormService {
 	 * get the selected registration form
 	 * @return Observable
 	 */
-	// TODO :: to enhance the name
 	getRegistrationFormStep(activeStep: number): Observable<any> {
-		console.log(activeStep);
-		// TODO :: make step number dynamic
 		return this.http.get(`${apiPaths.jobSeeker.registrationForm.getStepData}/${activeStep}`).pipe(
 			map((data: any) => {
 				return data;
@@ -41,7 +38,7 @@ export class RegistrationFormService {
 	}
 
 	/**
-	 * get job seeker data
+	 * get job seeker profile data
 	 * @return Observable
 	 */
 	getRegistrationFormData(): Observable<any> {
@@ -56,7 +53,7 @@ export class RegistrationFormService {
 	}
 
 	/**
-	 * Submit registration firm step
+	 * Submit registration form step
 	 * @return Observable
 	 */
 	submitRegistrationFormStep(payload: any): Observable<any> {

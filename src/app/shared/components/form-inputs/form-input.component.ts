@@ -70,10 +70,6 @@ export class FormInputComponent implements OnInit, OnChanges {
 		this.textBoxBlur.emit(event);
 	}
 
-	// dropdownOpened(event: any): void {
-	// 	console.log(event);
-	// }
-
 	checkboxInputUpdated(event: any): void {
 		this.checkboxUpdated.emit(event);
 	}

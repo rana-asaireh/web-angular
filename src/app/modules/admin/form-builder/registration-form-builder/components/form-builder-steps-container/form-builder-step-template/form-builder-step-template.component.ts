@@ -80,9 +80,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		this.syncFieldData();
 	}
 
-	// TODO:: handle multiple value for select field
-	// TODO:: check what will happen form multiple array values if deleted section or field
-	// TODO:: update multiple array form on reorder and insert new composite or fields
 	// TODO:: reorder drop down with same key issue in copmo and reg form
 	// TODO:: prevent edit predefined fields
 

@@ -141,7 +141,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		});
 	}
 
-	// TODO :: on delete call page one but page 2 keep selected
+	// TODO :: fix on delete call page one but page 2 keep selected
 	deleteOrRestoreCustomField(field: DynamicInput): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',

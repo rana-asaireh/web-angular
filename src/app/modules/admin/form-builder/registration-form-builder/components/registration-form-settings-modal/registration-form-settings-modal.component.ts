@@ -23,6 +23,7 @@ export class RegistrationFormSettingsModalComponent implements OnInit {
 		label: 'settings.dropdown_values.icon',
 		config: {
 			accept: 'image/*',
+			showPreviewContainer: true,
 		},
 	});
 

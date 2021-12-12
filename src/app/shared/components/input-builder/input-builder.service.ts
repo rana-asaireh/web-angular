@@ -12,10 +12,9 @@ export class InputBuilderService {
 
 	formatPayLoad(formGroup: FormGroup): DynamicInput {
 		const formValues = formGroup.value;
-		console.log(formValues);
 		return {
-			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder : '',
-			key: formValues.inputLabel ? snakeCase(formValues.inputLabel) : snakeCase(formValues.inputKey),
+			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
+			key: formValues.inputLabel ? snakeCase(formValues.inputLabel).trim() : snakeCase(formValues.inputKey),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			validations: {

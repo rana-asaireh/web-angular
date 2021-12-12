@@ -234,7 +234,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
-				console.log(data.value);
 				if (this.compositeFieldsChildren.children) {
 					this.compositeFieldsChildren.children[fieldIndex] = data.value;
 				}

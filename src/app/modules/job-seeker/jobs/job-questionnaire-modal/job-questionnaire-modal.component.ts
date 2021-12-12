@@ -52,10 +52,9 @@ export class JobQuestionnaireModalComponent implements OnInit {
 			questions.push(question);
 		});
 
-		console.log(this.formGroup);
 		if (this.formGroup.valid && this.questionnaireData) {
 			this.questionnaireData.questions = questions;
-			// this.activeModal.close(this.questionnaireData);
+			this.activeModal.close(this.questionnaireData);
 		}
 	}
 }

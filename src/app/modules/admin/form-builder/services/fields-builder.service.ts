@@ -13,7 +13,10 @@ import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.m
 })
 export class FieldsBuilderService {
 	constructor(private http: HttpClient) {}
-
+	fieldTypes = {
+		composite: 'composite',
+		single: 'single',
+	};
 	/**
 	 * get available job seekers inputs list
 	 * @return Observable
@@ -74,7 +77,7 @@ export class FieldsBuilderService {
 			.post(apiPaths.admin.fieldsBuilder.addCustomField, {
 				key: payload.formGroup.value.compositeTitle,
 				label: payload.formGroup.value.compositeTitle,
-				type: 'composite',
+				type: this.fieldTypes.composite,
 				allowed_effect: 'move',
 				children: [...payload.list],
 			})
@@ -98,8 +101,7 @@ export class FieldsBuilderService {
 			.put(apiPaths.admin.fieldsBuilder.updateField.replace('{id}', payload.id ? payload.id : ''), {
 				key: payload.formGroup.value.compositeTitle,
 				label: payload.formGroup.value.compositeTitle,
-				type: 'composite',
-				allowed_effect: 'move',
+				type: this.fieldTypes.composite,
 				children: [...payload.list],
 			})
 			.pipe(

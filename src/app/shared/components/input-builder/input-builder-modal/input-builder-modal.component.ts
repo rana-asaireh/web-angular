@@ -33,7 +33,6 @@ export class InputBuilderModalComponent implements OnInit {
 	}
 
 	submitInput(): void {
-		console.log(this.formGroup);
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			this.activeModal.close({

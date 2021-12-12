@@ -9,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DROPDOWN_VALUES } from '@shared/constants';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -26,6 +26,10 @@ export class RegistrationFormComponent implements OnInit {
 	stepsCount = 0;
 	activeStepNumber = 1;
 	isSubmitDisabled = false;
+	formActionTypes = {
+		next: 'next',
+		back: 'back',
+	};
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -44,15 +48,14 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	// TODO:: check with abu mousa radio values should be string
-	// TODO:: check with abu mousa data format issue
+	// TODO:: check with abu mousa date format issue
 
-	// TODO :: add action type in constant
-	getRegistrationFormData(actionType: string = 'next'): any {
-		// console.log(activeStep)
+	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
 			if (!data.completed) {
 				this.profileData = data;
-				this.activeStepNumber = actionType === 'back' ? --this.activeStepNumber : data.complete_step;
+				this.activeStepNumber =
+					actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
 				this.getRegistrationFormStep(this.activeStepNumber);
 			} else {
 				this.navigateToProfile();
@@ -61,7 +64,6 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	getRegistrationFormStep(activeStep: number = 1): any {
-		console.log(activeStep);
 		this.registrationFormService
 			.getRegistrationFormStep(activeStep + 1)
 			.subscribe((stepData: RegistrationFormStep) => {
@@ -154,7 +156,7 @@ export class RegistrationFormComponent implements OnInit {
 								  [new FormGroup(this.generateCompositeFieldsControls(field))],
 					  )
 					: // if not composite generate form control
-					field.type === 'multiple_choices'
+					field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 					? new FormArray([])
 					: new FormControl(
 							this.profileData[field.key as string] ? this.profileData[field.key as string] : '',
@@ -171,7 +173,7 @@ export class RegistrationFormComponent implements OnInit {
 			compositeFieldsGroup[subGroupItem.key?.trim() as string] = new FormGroup({
 				id: new FormControl(subGroupItem._id),
 				[subGroupItem.key as string]:
-					subGroupItem.type === 'multiple_choices'
+					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
 						: new FormControl(compositeValue ? compositeValue[subGroupItem.key as string] : ''),
 			});
@@ -237,7 +239,6 @@ export class RegistrationFormComponent implements OnInit {
 		);
 	}
 
-	// TODO:: check country and city/uni in compo
 	getCountryId(sectionIndex: number): string {
 		const countryIndex = this.registrationFormStep?.sections[sectionIndex].fields.findIndex(
 			(field: DynamicInput) => {
@@ -261,18 +262,8 @@ export class RegistrationFormComponent implements OnInit {
 		}
 	}
 
-	// dropDownChanged($event: {id: string, input: Dropdown, inputData: DynamicInput}, sectionIndex: number): void {
-	//     if ($event.inputData.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES) {
-	//          this.registrationFormStep?.sections[sectionIndex].fields.forEach((field: DynamicInput) => {
-	//              if (field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES) {
-	//                  this.getCountryId(sectionIndex);
-	//              }
-	//         });
-	//     }
-	// }
-
 	back(): void {
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-		this.getRegistrationFormData('back');
+		this.getRegistrationFormData(this.formActionTypes.back);
 	}
 }

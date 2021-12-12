@@ -240,6 +240,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					label: this.inputData.label,
 					config: {
+						// TODO:: this should be limited to type selected by admin when create the input
+						accept: 'video/*, image/*, .pdf, .doc, .docx',
+						showPreviewContainer: true,
 						...this.inputData?.config,
 					},
 					validation: {
