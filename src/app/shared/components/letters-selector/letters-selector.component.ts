@@ -30,7 +30,12 @@ export class LettersSelectorComponent implements OnInit {
 	}
 
 	selectLetter(letter: string): void {
-		this.selectedLetter = letter;
-		this.letterSelected.emit(letter);
+		if (letter === this.selectedLetter) {
+			// unselect
+			this.selectedLetter = '';
+		} else {
+			this.selectedLetter = letter;
+		}
+		this.letterSelected.emit(this.selectedLetter);
 	}
 }
