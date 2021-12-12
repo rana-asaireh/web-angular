@@ -62,7 +62,7 @@ export class OfferActionFormComponent implements OnInit {
 	getApplicationOffers(active: boolean = true): void {
 		if (this.applicationId) {
 			this.applicationDetailService
-				.getApplicationOffersHistory(this.applicationId, active)
+				.getApplicationOffersHistory(this.applicationId, this.application.current_stage.stage._id, active)
 				.subscribe((data: HiringOfferModel[]) => {
 					// if the request to get active then fill active offer
 					if (active) {

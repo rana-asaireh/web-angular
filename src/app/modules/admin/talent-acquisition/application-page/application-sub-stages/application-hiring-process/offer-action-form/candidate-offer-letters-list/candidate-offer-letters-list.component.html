@@ -56,6 +56,9 @@
 
 	<!--Reject offer modal-->
 	<ng-template #offersHistoryListModal>
-		<hyr-offers-list-history [applicationId]="applicationId"></hyr-offers-list-history>
+		<hyr-offers-list-history
+			[applicationId]="applicationId"
+			[currentStageId]="currentStageId"
+		></hyr-offers-list-history>
 	</ng-template>
 </div>
