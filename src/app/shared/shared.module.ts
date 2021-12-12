@@ -75,6 +75,7 @@ import { StickySideBareDirective } from './components/sticky-side-bar/sticky-sid
 import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
+import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 
 const components = [
 	TextBoxComponent,
@@ -139,6 +140,7 @@ const components = [
 	SkeletonLoaderComponent,
 	SocialButtonsContentComponent,
 	DateRangeComponent,
+	JobPostPrettyStatusComponent,
 ];
 
 @NgModule({

@@ -14,6 +14,7 @@ import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
+import { StatusHistory } from './job-post-item.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -285,6 +286,7 @@ export interface JobPostGETModel {
 	stages_clone: Stage[];
 	applicants_count: number;
 	external_shares?: ExternalShare[];
+	latest_status: StatusHistory;
 }
 
 export interface JobPosts {
