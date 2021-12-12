@@ -268,7 +268,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					time: this.dateToTimeZoneUTC(
 						Date.UTC(
 							formValue.date.year,
-							formValue.date.month,
+							formValue.date.month - 1,
 							formValue.date.day,
 							formValue.time.hour,
 							formValue.time.minute,
