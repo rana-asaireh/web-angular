@@ -45,7 +45,12 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		modal.result
 			.then(() => {
 				const payload = this.formatShareJobPayload(this.jobPostId, [{ name }]);
-				this.shareJobPost(payload);
+				if (this.jobExternalShares?.length) {
+					// reShare
+					this.reShareJobPost(payload);
+				} else {
+					this.shareJobPost(payload);
+				}
 			})
 			.catch(() => {});
 	}
@@ -76,7 +81,18 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		return window.location.origin + '/jobs/details/' + this.jobPostId;
 	}
 
-	getLastestShare(service: JobPostingServiceGetModel): string | Date {
+	getLatestShare(service: JobPostingServiceGetModel): string | Date {
 		return this.jobExternalShares?.find(share => share.with === service.name)?.at || '';
+	}
+	reShareJobPost(payload: ShareJobRequestModel[]): void {
+		this.jobPostListService.reShareWithJobPostingProviders(payload).subscribe(
+			data => {
+				this.isLoading = false;
+				this.activeModal.close(data);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 }

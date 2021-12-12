@@ -37,9 +37,10 @@ export class AnalysisBarsComponent implements OnChanges {
 
 	translateField(item: any): string {
 		return (
-			item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_seeker ||
-			item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_post ||
-			item[this.currentUserService.getCurrentLanguage().toUpperCase()]
+			item &&
+			(item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_seeker ||
+				item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_post ||
+				item[this.currentUserService.getCurrentLanguage().toUpperCase()])
 		);
 	}
 }
