@@ -106,7 +106,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	availableForJobSeeker: InputBase<boolean> = new Checkbox({
 		key: 'available_for_job_seeker',
 		label: 'settings.stages_builder.available_for_job_seeker',
-		placeholder: '',
 		config: {
 			hideTopLabel: true,
 		},
