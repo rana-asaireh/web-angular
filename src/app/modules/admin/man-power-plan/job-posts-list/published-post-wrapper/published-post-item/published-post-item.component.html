@@ -1,12 +1,12 @@
 <div class="bg-white light-shadow primary-radius m-2 text-headings fs-14">
 	<div class="page-head border-bottom p-2 justify-content-end">
-		<div class="d-flex">
+		<div class="d-flex action-container">
 			<hyr-button
-				*ngFor="let action of actions"
+				*ngFor="let action of actions; last as last"
 				[label]="(action.icon ? '' : action.label) | translate"
 				classes="mr-1 px-1 text-headings bg-white btn-sm btn-outline-primary"
 				[ngbTooltip]="action.label | translate"
-				placement="bottom"
+				[placement]="last ? (document.dir === 'rtl' ? 'right' : 'left') : 'bottom'"
 				[icon]="action.icon"
 				(clicked)="performAction(action)"
 			></hyr-button>
@@ -42,6 +42,18 @@
 			<div class="d-flex" *ngIf="jobPost.shared_with && jobPost.shared_with.length">
 				<span class="text-headings mr-1">{{ 'agency.agencies' | translate }}:</span>
 				<span class="text-body fs-14">{{ agenciesString }}</span>
+			</div>
+			<div class="d-flex" *ngIf="jobPost.external_shares?.length">
+				<span class="text-headings mr-1">{{ 'man_power_plan.external_shares' | translate }}:</span>
+				<ul class="px-4 text-body fs-14">
+					<li *ngFor="let service of jobPost.external_shares">
+						<span class="mr-1">{{ service.with }}</span>
+						<span class="font-italic fs-12"
+							>({{ 'man_power_plan.latest_share_on' | translate }}
+							{{ service.at | localizedDate: 'd MMMM y, h:mm a' }})</span
+						>
+					</li>
+				</ul>
 			</div>
 		</div>
 		<div>
@@ -91,7 +103,7 @@
 			<div class="text-body fs-14">{{ 'man_power_plan.no_of_vacancies' | translate }}</div>
 		</div>
 		<div
-			class="text-heading primary-border mx-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
+			class="text-headings primary-border mx-1 p-4 mb-1 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded w-100"
 		>
 			<div class="font-weight-bold fs-20">{{ closedVacancies }}</div>
 			<div class="text-body fs-14">{{ 'man_power_plan.closed_vacancies' | translate }}</div>

@@ -1,0 +1,84 @@
+<div class="p-4 fs-15">
+	<h6 class="fs-17 mb-4">{{ 'internal_database.compensation_and_benefit' | translate }}</h6>
+	<div *ngIf="isEditMode">
+		<div class="row mb-3">
+			<div class="col-md-3">
+				<hyr-form-input [form]="compensationAndBenefitForm" [input]="benefitTimeFrameFrom"></hyr-form-input>
+			</div>
+			<div class="col-md-3 d-flex align-items-end">
+				<hyr-form-input
+					class="flex-fill"
+					[form]="compensationAndBenefitForm"
+					[input]="benefitTimeFrameTo"
+				></hyr-form-input>
+			</div>
+		</div>
+		<hyr-base-pay-form [form]="compensationAndBenefitForm" (valuesChanged)="calculateTotals()"></hyr-base-pay-form>
+		<hyr-fixed-monthly-cash-form
+			[form]="compensationAndBenefitForm"
+			(valuesChanged)="calculateTotals()"
+		></hyr-fixed-monthly-cash-form>
+		<hyr-total-earnings-form
+			[form]="compensationAndBenefitForm"
+			(valuesChanged)="calculateTotals()"
+		></hyr-total-earnings-form>
+		<hyr-total-remuneration-form
+			[form]="compensationAndBenefitForm"
+			(valuesChanged)="calculateTotals()"
+		></hyr-total-remuneration-form>
+		<div class="fs-12 text-danger mb-2" *ngIf="showFormEmptyMsg">
+			{{ 'internal_database.at_least_one_field_should_be_filled' | translate }}
+		</div>
+		<div class="fs-12 text-danger mb-2" *ngIf="showStartDateShouldBeLessThanEndDateMsg">
+			{{ 'internal_database.start_date_should_be_less_than_end_date' | translate }}
+		</div>
+		<div class="fs-12 text-danger mb-2" *ngIf="showFillBothDatesMsg">
+			{{ 'internal_database.please_fill_both_dates' | translate }}
+		</div>
+		<div class="d-flex">
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary mr-2 px-4"
+				label="others.reset"
+				(clicked)="resetCompensationAndBenefitForm()"
+			></hyr-button>
+			<hyr-button
+				*ngIf="!compensationAndBenefitItemToEdit"
+				type="button"
+				classes="btn-primary px-3"
+				label="internal_database.add_more"
+				(clicked)="addMore()"
+			></hyr-button>
+			<hyr-button
+				*ngIf="compensationAndBenefitItemToEdit"
+				type="button"
+				classes="btn-primary px-3"
+				label="others.edit"
+				(clicked)="updateItem()"
+			></hyr-button>
+		</div>
+	</div>
+	<div *ngIf="compensationAndBenefitItems.length" [class.mt-4]="isEditMode">
+		<div class="d-flex justify-content-end border-top border-bottom p-3">
+			<hyr-button
+				[icon]="cardsCollapsed ? 'add' : 'remove'"
+				classes="fs-18 btn-sm btn-outline-primary"
+				(click)="collapse.toggle()"
+				[attr.aria-expanded]="!cardsCollapsed"
+				aria-controls="collapseExample"
+			></hyr-button>
+		</div>
+		<div #collapse="ngbCollapse" [(ngbCollapse)]="cardsCollapsed" class="w-100">
+			<hyr-compensation-and-benefit-card
+				*ngFor="let compensationAndBenefitItem of compensationAndBenefitItems; index as i"
+				[compensationAndBenefitItem]="compensationAndBenefitItem"
+				[isEditMode]="isEditMode"
+				(edit)="onEdit(i)"
+				(delete)="onDelete(i)"
+			></hyr-compensation-and-benefit-card>
+		</div>
+	</div>
+	<div class="text-warning fs-14" *ngIf="!isEditMode && !compensationAndBenefitItems.length">
+		{{ 'internal_database.no_items_added' | translate }}
+	</div>
+</div>

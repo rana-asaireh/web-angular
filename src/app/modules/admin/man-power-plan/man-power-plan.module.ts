@@ -33,6 +33,9 @@ import { CopyJobPostModalComponent } from './job-posts-list/job-actions/copy-job
 import { JobPostImportComponent } from './job-posts-list/job-post-import/job-post-import.component';
 import { JobPostImportModalComponent } from './job-posts-list/job-post-import/job-post-import-modal/job-post-import-modal.component';
 import { JobStageListComponent } from './job-posts-list/job-submit/job-stage-list/job-stage-list.component';
+import { ShareWithJobProvidersModalComponent } from './job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
+import { ShareJobWithProviderResponseModalComponent } from './job-posts-list/share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
+import { CloseJobPostModalComponent } from './job-posts-list/close-job-post-modal/close-job-post-modal.component';
 
 @NgModule({
 	declarations: [
@@ -64,6 +67,9 @@ import { JobStageListComponent } from './job-posts-list/job-submit/job-stage-lis
 		JobPostImportComponent,
 		JobPostImportModalComponent,
 		JobStageListComponent,
+		ShareWithJobProvidersModalComponent,
+		ShareJobWithProviderResponseModalComponent,
+		CloseJobPostModalComponent,
 	],
 	imports: [
 		CommonModule,

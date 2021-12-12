@@ -8,7 +8,10 @@
 </div>
 <div *ngIf="section.type === 'custom'">
 	<div *ngFor="let child of section.children">
-		<div class="d-flex justify-content-between align-items-baseline w-100 mb-3">
+		<div
+			class="d-flex justify-content-between align-items-baseline w-100 mb-3"
+			*ngIf="!websiteSettingsService.isHiddenField(child.key) && !child?.skip"
+		>
 			<hyr-form-input
 				*ngIf="
 					isDatePicker(child) ||
@@ -31,7 +34,7 @@
 				(decrement)="filterChanged.emit()"
 				(datepickerUpdated)="filterChanged.emit()"
 			></hyr-form-input>
-			<div *ngIf="child.isRange" class="w-100">
+			<div *ngIf="child.isRange && !websiteSettingsService.isHiddenField(child.key)" class="w-100">
 				<label [attr.for]="child.key" *ngIf="child?.label" class="w-100"
 					>{{ child['label'] | translate }}
 				</label>
@@ -40,6 +43,8 @@
 					[min]="child.min"
 					[max]="child.max"
 					[showPlusOnMax]="true"
+					[fromValue]="form.get(section.key)?.get(child.key || '')?.value?.from"
+					[toValue]="form.get(section.key)?.get(child.key || '')?.value?.to"
 					class="w-100"
 					(changed)="rangeChanged(child, $event)"
 				>
@@ -78,6 +83,21 @@
 					*ngIf="child.children.length > (child.itemLimit || itemLimit)"
 					[label]="child.showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
 				></hyr-button>
+			</div>
+			<div *ngIf="child.isDynamicInput" class="w-100" [ngClass]="child.classes">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="child.dynamicInput"
+					(dropDownChanged)="filterChanged.emit()"
+					(radioChanged)="filterChanged.emit()"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div *ngIf="child.isDateRange" class="w-100">
+				<hyr-date-range
+					[form]="formGroup"
+					[dateRangeInfo]="child"
+					(dateChanged)="filterChanged.emit()"
+				></hyr-date-range>
 			</div>
 		</div>
 	</div>
@@ -118,10 +138,9 @@
 			</div>
 		</div>
 	</div>
-
 	<hyr-button
 		type="button"
-		classes="btn btn-link text-headings p-0 mx-n1"
+		classes="btn-link text-headings p-0 mx-n1"
 		(clicked)="toggleShowMore()"
 		*ngIf="section.children.length > itemLimit"
 		[label]="showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"

@@ -5,7 +5,7 @@
 			<div class="my-2" *ngFor="let value of valuesToPopulate">
 				<div class="d-flex justify-content-between fs-13">
 					<span>{{ translateField(value?.name) }}</span>
-					<span>{{ value?.percentage | number: '1.2-2' }}%</span>
+					<span>{{ value?.percentage | number: NUMBER_ROUND_2_DIGITS }}%</span>
 				</div>
 				<ngb-progressbar height="6px" [value]="value?.percentage"></ngb-progressbar>
 			</div>

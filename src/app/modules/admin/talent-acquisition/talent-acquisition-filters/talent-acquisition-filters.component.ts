@@ -1,3 +1,5 @@
+import { RegistrationFormService } from '../../../job-seeker/registration-form/services/registration-form.service';
+import { combineLatest } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionFiltersServiceService } from './talent-acquisition-filters-service.service';
@@ -8,6 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -25,7 +28,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	searchTerm = '';
 	webSiteSettings: WebsiteSettings | null = null;
 	filterSchema: any[] = [];
-
+	registrationForms!: RegistrationFormItemModel[];
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
@@ -33,11 +36,16 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		private route: ActivatedRoute,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(webSiteSettings => {
+		combineLatest([
+			this.websiteSettingsService.websiteSettingsObservable$,
+			this.registrationFormService.getRegistrationFormList(),
+		]).subscribe(([webSiteSettings, registrationForms]) => {
 			this.webSiteSettings = webSiteSettings;
+			this.registrationForms = registrationForms;
 			this.filterSubmit(this.formGroup.value, true);
 		});
 	}
@@ -60,6 +68,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			this.filterSections = this.talentAcquisitionFilterService.getFilterFacets(
 				this.filters,
 				this.webSiteSettings || undefined,
+				this.registrationForms || undefined,
 			);
 			// attach selected values to the form
 			this.processFiltersService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, true);
@@ -101,6 +110,10 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 
 	filterSubmit(formGroupValue: any, isOnLoad = false): void {
 		this.filterSchema = [
+			{
+				name: 'registration_form',
+				control: formGroupValue?.registration_form,
+			},
 			{
 				name: 'country',
 				control: formGroupValue?.location?.country,
@@ -159,36 +172,36 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			},
 			{
 				name: 'years_of_experience_from',
-				control: formGroupValue?.professionalInformation?.yearsOfExperience?.from,
+				control: formGroupValue?.professionalInformation?.years_of_experience?.from,
 				single: true,
 			},
 			{
 				name: 'years_of_experience_to',
-				control: formGroupValue?.professionalInformation?.yearsOfExperience?.to,
+				control: formGroupValue?.professionalInformation?.years_of_experience?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.yearsOfExperience?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.years_of_experience?.toEqualsMax,
 			},
 			{
 				name: 'salary_from',
-				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.salary?.from,
 				single: true,
 			},
 			{
 				name: 'salary_to',
-				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.salary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.salary?.toEqualsMax,
 			},
 			{
 				name: 'expected_salary_from',
-				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.expected_salary?.from,
 				single: true,
 			},
 			{
 				name: 'expected_salary_to',
-				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.expected_salary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.expected_salary?.toEqualsMax,
 			},
 			{
 				name: 'company_name',
@@ -202,14 +215,14 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			},
 			{
 				name: 'age_from',
-				control: formGroupValue?.demographicallyInformation?.ageRange?.from,
+				control: formGroupValue?.demographicallyInformation?.age?.from,
 				single: true,
 			},
 			{
 				name: 'age_to',
-				control: formGroupValue?.demographicallyInformation?.ageRange?.to,
+				control: formGroupValue?.demographicallyInformation?.age?.to,
 				single: true,
-				limit: formGroupValue?.demographicallyInformation?.ageRange?.toEqualsMax,
+				limit: formGroupValue?.demographicallyInformation?.age?.toEqualsMax,
 			},
 			{
 				name: 'name',
@@ -256,6 +269,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				control: formGroupValue?.otherInformation?.lastActive,
 				single: true,
 			},
+			...this.talentAcquisitionFilterService.getInternalDatabaseFilterValues(formGroupValue),
 		];
 		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name]) || !isOnLoad) {
 			this.filter.emit({

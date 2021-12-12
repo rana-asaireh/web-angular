@@ -13,13 +13,9 @@
 		</div>
 		<div class="col-12 col-lg-6 d-flex flex-column">
 			<span class="text-body fs-14"
-				>{{ field.start_date | localizedDate: 'mediumDate':undefined:translateService.currentLang }}
+				>{{ field.start_date | localizedDate: 'mediumDate' }}
 				{{ field.currently_working ? '' : ' - ' }}
-				{{
-					field.currently_working
-						? ''
-						: (field.end_date | localizedDate: 'mediumDate':undefined:translateService.currentLang)
-				}}
+				{{ field.currently_working ? '' : (field.end_date | localizedDate: 'mediumDate') }}
 				(<span *ngFor="let sec of field | period: (field.currently_working ? true : false)">
 					{{ sec | translate }} </span
 				>)
@@ -36,6 +32,24 @@
 					{{ role }}
 				</li>
 			</ul>
+		</div>
+	</div>
+	<div class="row" *ngIf="websiteSettings?.internal_database">
+		<div class="col-md-6 row" *ngIf="field.project_field?.translations">
+			<span class="col-md-6 text-headings">{{ 'job_seeker.project_field' | translate }}: </span>
+			{{ field.project_field?.translations[translateService.currentLang.toUpperCase()]?.name }}
+		</div>
+		<div class="col-md-6 row" *ngIf="field.project_sub_field?.translations">
+			<span class="col-md-6 text-headings">{{ 'job_seeker.project_subfield' | translate }}: </span>
+			{{ field.project_sub_field?.translations[translateService.currentLang.toUpperCase()]?.name }}
+		</div>
+		<div class="col-md-6 row" *ngIf="field.project_product?.translations">
+			<span class="col-md-6 text-headings">{{ 'job_seeker.project_product' | translate }}: </span>
+			{{ field.project_product?.translations[translateService.currentLang.toUpperCase()]?.name }}
+		</div>
+		<div class="col-md-6 row" *ngIf="field.remark">
+			<span class="col-md-6 text-headings">{{ 'job_seeker.remark' | translate }}: </span>
+			{{ field.remark }}
 		</div>
 	</div>
 </div>

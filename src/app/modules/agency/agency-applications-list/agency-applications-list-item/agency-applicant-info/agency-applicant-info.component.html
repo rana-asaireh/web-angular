@@ -23,7 +23,7 @@
 		</span>
 		<span class="fs-14" *ngIf="applicant.uploaded_by">
 			{{ 'talent_acquisition.upload_date' | translate }}:
-			{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y':undefined:translateService.currentLang }}
+			{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y' }}
 		</span>
 		<span class="fs-14">
 			<span *ngIf="applicant.uploaded_by">
@@ -36,6 +36,9 @@
 		</span>
 		<span class="fs-14 primary-radius text-primary text-capitalize">
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ applicant.jobseeker?.job_seeker_sequential_id }}
+		</span>
+		<span class="fs-14">
+			{{ applicant?.jobseeker?.registration_form?.name }}
 		</span>
 		<span class="fs-13">
 			{{ 'talent_acquisition.current_stage' | translate }}:

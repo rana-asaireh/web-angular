@@ -18,16 +18,11 @@
 			>
 			<span *ngIf="jobDetails?.publishing_date"
 				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{
-					jobDetails?.publishing_date | localizedDate: 'd MMM, y':undefined:translateService.currentLang
-				}}</span
+				{{ jobDetails?.publishing_date | localizedDate: 'd MMM, y' }}</span
 			>
 			<span *ngIf="jobDetails?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{
-					jobDetails?.extra_details?.expiry_date
-						| localizedDate: 'd MMM, y':undefined:translateService.currentLang
-				}}</span
+				{{ jobDetails?.extra_details?.expiry_date | localizedDate: 'd MMM, y' }}</span
 			>
 			<div class="d-flex align-items-center mt-3">
 				<hyr-button
@@ -36,7 +31,7 @@
 					[disabled]="isLoading"
 					classes="btn-primary"
 					(clicked)="applyJob()"
-					*ngIf="!jobDetails.applied"
+					*ngIf="!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER"
 				></hyr-button>
 				<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails.applied">{{
 					'job_seeker.applied' | translate
@@ -48,7 +43,7 @@
 
 	<div class="row no-gutters" *ngIf="jobDetails?.extra_details">
 		<ng-container *ngFor="let item of mainInfoList">
-			<div class="col-md-3" *ngIf="checkFieldIfExists(item)">
+			<div class="col-md-3" *ngIf="checkFieldIfExists(item) && !websiteSettingsService.isHiddenField(item.label)">
 				<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
 					<h6 class="text-capitalize">
 						{{ 'job_seeker.' + item.label | translate }}
@@ -61,7 +56,7 @@
 					>
 					<span class="fs-14" *ngIf="item.label === 'joining_date'">{{
 						item.value
-							? (item.value | localizedDate: 'd MMM, y':undefined:translateService.currentLang)
+							? (item.value | localizedDate: 'd MMM, y')
 							: ('man_power_plan.immediately' | translate)
 					}}</span>
 					<span class="fs-14" *ngIf="item.label === 'driving_license'">

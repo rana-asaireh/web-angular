@@ -1,4 +1,3 @@
-import { Stage } from '@shared/models/stages.model';
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,7 +9,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, LANGUAGE, STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -18,6 +17,10 @@ import { getDifferenceInDays } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
+import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
+import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
+import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -40,6 +43,7 @@ export class PublishedPostItemComponent implements OnInit {
 	public nominationSectionCollapsed = true;
 	numberOfDaysOpen = 0;
 	agenciesString = '';
+	document = document;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -100,6 +104,7 @@ export class PublishedPostItemComponent implements OnInit {
 
 	shareToAgency(): void {
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
+		this.shareToAgencyModalReference.componentInstance.jobPostId = this.jobPost._id;
 
 		this.shareToAgencyModalReference.result.then(
 			(data: any) => {
@@ -112,6 +117,35 @@ export class PublishedPostItemComponent implements OnInit {
 				});
 			},
 			() => {},
+		);
+	}
+
+	shareWithJobProvider(): void {
+		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { centered: true });
+		modalReference.componentInstance.jobPostId = this.jobPost._id;
+		modalReference.componentInstance.jobExternalShares = this.jobPost.external_shares;
+		modalReference.result.then(
+			responses => {
+				this.openShareWithJobProviderResponseModal(responses);
+			},
+			() => {},
+		);
+	}
+
+	openShareWithJobProviderResponseModal(responses: ShareJobRequestModel[]): void {
+		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, {
+			centered: true,
+			scrollable: true,
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modalReference.componentInstance.responses = responses;
+		modalReference.result.then(
+			() => {
+				this.reloadJobPost.emit();
+			},
+			() => {
+				this.reloadJobPost.emit();
+			},
 		);
 	}
 
@@ -130,10 +164,12 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, expiryDate?: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action, { expiry_date: expiryDate }).subscribe(() => {
-			this.loadJobPost();
-		});
+	actOnJob(action: string, expiryDate?: string, params?: any): void {
+		this.jobPostListService
+			.performAction(this.jobPost._id, action, { expiry_date: expiryDate }, params)
+			.subscribe(() => {
+				this.loadJobPost();
+			});
 	}
 
 	showDetails(): void {
@@ -151,6 +187,10 @@ export class PublishedPostItemComponent implements OnInit {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
 			this.jobPostListService.copyJobPostAction(this.id);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER) {
+			this.shareWithJobProvider();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
+			this.openCloseJobPostModal();
 		} else {
 			this.openConfirmation(action);
 		}
@@ -223,10 +263,18 @@ export class PublishedPostItemComponent implements OnInit {
 		return arr.join(', ');
 	}
 
-	get closedVacancies(): number {
-		return (
-			this.jobPost?.stages_clone?.find((stage: Stage) => stage.order === STAGE_ORDER.SUCCESSFUL)
-				?.applications_count || 0
+	openCloseJobPostModal(): void {
+		const modalReference = this.modalService.open(CloseJobPostModalComponent);
+		modalReference.result.then(
+			sendEmail => {
+				// perform action on job
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, { send_email: sendEmail });
+			},
+			() => {},
 		);
+	}
+
+	get closedVacancies(): number {
+		return this.jobPost?.closed_vacancies || 0;
 	}
 }

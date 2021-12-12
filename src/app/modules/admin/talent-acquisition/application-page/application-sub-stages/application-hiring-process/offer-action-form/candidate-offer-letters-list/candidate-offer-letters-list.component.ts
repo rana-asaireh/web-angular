@@ -3,8 +3,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
-import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -33,7 +33,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		if (this.activeOffer.offer_file) {
 			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
 				if (this.activeOffer.offer_file) {
-					downloadFile(this.activeOffer.offer_file, res);
+					downloadFileUsingBlob(this.activeOffer.offer_file, res);
 				}
 			});
 		}

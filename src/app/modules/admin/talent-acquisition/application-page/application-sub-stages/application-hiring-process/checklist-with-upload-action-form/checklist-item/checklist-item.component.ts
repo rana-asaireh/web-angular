@@ -31,7 +31,6 @@ import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FilesService } from '@shared/services/files.service';
-import { downloadFile } from '@shared/utilities/download-file';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
@@ -39,6 +38,8 @@ import { Applicant } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -68,8 +69,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isVisaDropdown = false;
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
+	isCandidate = false;
+	inputPainterData: DynamicInput | undefined;
 	isAdmin = false;
-	inputPainterData: any = undefined;
+	checklistItemInputDefinition: any = undefined;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -86,22 +89,28 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.currentUserObject = this.currentUserService.getUserData().user;
-		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
+		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.prepareForm();
 		this.prepareVisaConditions();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.itemValue?.currentValue && this.isVisaDropdown && this.needsVisa) {
+		if (changes.itemValue?.currentValue) {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
-			// update item answer
-			this.item.input_definition.answer = this.lastAction?.input_definition.answer;
-			if (this.item.input_definition?.answer && this.item.input_definition?.answer[0]) {
-				// reload visa after answer change
-				this.getSelectedVisa(this.item.input_definition?.answer[0]);
-				this.formGroup?.get(this.item.input_definition?.label)?.reset();
-				// reload visa dropdown options
-				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+			if (this.item?.input_definition) {
+				// update item answer
+				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
+
+				if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
+					// reload visa after answer change
+					this.getSelectedVisa(this.item.input_definition?.answer[0]);
+					this.formGroup?.get(this.item.input_definition?.label)?.reset();
+					if (!this.isCandidate) {
+						// reload visa dropdown options
+						this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+					}
+				}
 			}
 		}
 	}
@@ -109,10 +118,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	prepareVisaConditions(): void {
 		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
 		if (!this.isVisaDropdown) {
-			this.inputPainterData = this.item.input_definition;
+			this.checklistItemInputDefinition = this.item.input_definition;
 		}
 		this.needsVisa =
-			this.isAdmin &&
 			this.isVisaDropdown &&
 			// if jobseeker current country of residence is not same as job location
 			(this.application.jobseeker.current_country_of_residence?._id !==
@@ -125,25 +133,40 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			// if jobseeker nationality is not same as job location
 			this.application.jobseeker.nationality._id !== this.application.job_post.extra_details.job_country._id;
 		if (this.needsVisa) {
-			this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+			if (this.isCandidate) {
+				this.prepareInputPainterDataForVisaItem(true);
+			} else {
+				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+			}
+		}
+	}
+
+	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
+		if (this.item.input_definition) {
+			this.inputPainterData = { ...this.item.input_definition };
+			// show as a dropdown list using dynamic-input-painter
+			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+			// do not show any selected values on the dropdown
+			this.inputPainterData.answer = undefined;
+			this.ref.detectChanges();
+			if (disableForm) {
+				this.formGroup?.disable();
+			}
 		}
 	}
 
 	getSuitableVisas(jobSeekerId: string, jobPostId: string): void {
 		this.checklistAction.getSuitableVisas(jobSeekerId, jobPostId).subscribe(visaList => {
-			this.item.input_definition.options = visaList.map(visa => {
-				return {
-					_id: visa._id,
-					option: visa.visa_number.toString(),
-					with_comment: false,
-				};
-			});
-			this.inputPainterData = { ...this.item.input_definition };
-			// show as a dropdown list using dynamic-input-painter
-			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
-			// do not show any selected values on the dropdown
-			this.inputPainterData.answer = '';
-			this.ref.detectChanges();
+			if (this.item.input_definition) {
+				this.item.input_definition.options = visaList.map(visa => {
+					return {
+						_id: visa._id,
+						option: visa.visa_number.toString(),
+						with_comment: false,
+					};
+				});
+			}
+			this.prepareInputPainterDataForVisaItem(false);
 		});
 	}
 
@@ -159,6 +182,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
 		const inputsArray: InputBase[] = [];
 		if (this.item) {
+			if (this.item.document && this.item.input_definition) {
+				// this is necessary because old document items were stored with input_definition
+				this.item.input_definition = undefined;
+			}
 			if (!this.formGroup) {
 				if (!this.item.input_definition?.type) {
 					this.inputField = this.checklistItemService.getItemInput(this.item);
@@ -175,6 +202,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}
 			} else {
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
+				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 			}
 			// special case for checkboxes that was built in the old way
 			if (this.itemValue && this.formGroup && !this.item?.document && !this.item.input_definition?.type) {
@@ -330,7 +358,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
 			this.filesService.getFile(fileName).subscribe(res => {
-				downloadFile(fileName, res);
+				downloadFileUsingBlob(fileName, res);
 			});
 		}
 	}
@@ -404,7 +432,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.formGroup?.markAllAsTouched();
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[this.item.input_definition?.label], this.application._id);
+				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
 			} else {
 				this.saveItem();
 			}
@@ -418,12 +446,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			checklist_id: this.item._id,
 			checked: false,
 			file: '',
-
-			input_definition: {
-				...this.item.input_definition,
-				answer: this.getInputDefinitionAnswers(),
-			},
+			...(this.item.input_definition && {
+				input_definition: {
+					...this.item.input_definition,
+					answer: this.getInputDefinitionAnswers(),
+				},
+			}),
 		};
+		// multiple or single choice and comment exists send comment
+		if (
+			updateChecklistItemPayload.input_definition &&
+			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES)
+		) {
+			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
+			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
+		}
 		this.checklistAction
 			.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
 			.subscribe(() => {
@@ -437,18 +475,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getInputDefinitionAnswers(): any[] {
 		const formValues = this.formGroup?.value;
-		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
+		if (this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			return formValues[this.item.input_definition.label];
 		}
 		if (
-			this.item.input_definition.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
-			(this.item.input_definition.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
-				this.item.input_definition.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
+			this.item.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+			(this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+				this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
 		) {
 			// save selected country + city
 			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
 		}
-		return [formValues[this.item.input_definition.label]];
+		return [formValues[this.item.input_definition?.label || '']];
 	}
 
 	useVisa(visaId: string, applicationId: string): void {

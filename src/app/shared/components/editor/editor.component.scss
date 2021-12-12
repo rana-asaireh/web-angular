@@ -17,4 +17,55 @@
 			min-height: 400px;
 		}
 	}
+
+	.ck-content {
+		ul,
+		p {
+			margin: 0;
+		}
+		li,
+		span {
+			line-height: 20px !important;
+		}
+		li {
+			font-size: 15px;
+			font-weight: 400;
+			margin-bottom: 0;
+		}
+		p {
+			display: block !important;
+			margin-block-start: 4px;
+			margin-block-end: 4px;
+			margin-inline-start: 0px;
+			margin-inline-end: 0px;
+			line-height: 20px !important;
+			margin: 0;
+			padding: 0;
+			border-width: 0;
+			border-style: initial;
+			border-color: initial;
+			border-image: initial;
+			font-size: 15px;
+		}
+	}
+
+	.separator-container {
+		position: absolute;
+		min-width: 100%;
+		height: 0;
+		display: block;
+		left: 0;
+		right: 0;
+		top: 38px;
+	}
+
+	.separator-item {
+		height: 1px;
+		width: 100%;
+		border: 1px dashed $black;
+	}
+
+	.ck-read-only {
+		background-color: $body-bg !important;
+	}
 }

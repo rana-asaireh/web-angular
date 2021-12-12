@@ -5,6 +5,7 @@ import { SchemaGeneratorService } from '../../../complete-registration-form/serv
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { LANGUAGE } from '@shared/constants';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-profile-base',
@@ -32,6 +33,7 @@ export class ProfileBaseComponent implements OnInit {
 		public modalService: NgbModal,
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -59,6 +61,7 @@ export class ProfileBaseComponent implements OnInit {
 				'city',
 				'marital_status',
 				'current_job_type',
+				'second_nationality',
 			].map((value: string) => {
 				if (this.fields && this.fields[value]) {
 					if (value === 'languages') {
@@ -120,7 +123,9 @@ export class ProfileBaseComponent implements OnInit {
 			}
 			if (modal.componentInstance.fields) {
 				modal.componentInstance.fields = fields;
+				modal.componentInstance.selectedHighestEducation = this.fields.highest_education;
 			}
+			modal.componentInstance.profile = this.fields;
 			modal.result.then(
 				result => {
 					if (result) {

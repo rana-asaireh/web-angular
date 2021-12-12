@@ -13,7 +13,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { Language } from '@shared/models/languages.model';
-import { LANGUAGE } from '@shared/constants';
+import { LANGUAGE, USER_TYPES } from '@shared/constants';
 import { MetaService } from '@shared/services/meta.service';
 import { META_TAGS_NAMES } from '@shared/constants';
 import { Title } from '@angular/platform-browser';
@@ -31,10 +31,11 @@ export class JobDetailsComponent implements OnInit {
 		public router: Router,
 		private modalService: NgbModal,
 		private websiteSettings: WebsiteSettingsService,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 		private metaService: MetaService,
 		private titleService: Title,
 		public translateService: TranslateService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -46,6 +47,8 @@ export class JobDetailsComponent implements OnInit {
 	iconUrl = '';
 	currency = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
+	public USER_TYPES = USER_TYPES;
+
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;

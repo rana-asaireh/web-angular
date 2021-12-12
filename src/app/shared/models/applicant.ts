@@ -9,6 +9,10 @@ import { JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
+import { InternalDatabaseFields } from './internal-database.model';
+import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { Gender } from './genders.model';
+import { MaritalStatus } from './marital.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -29,9 +33,9 @@ export interface JobSeeker {
 	do_you_have_prior_work_experience: boolean;
 	last_month_salary: number;
 	highest_education: EducationLevel;
-	gender: string;
+	gender: Gender;
 	experience_level: string;
-	marital_status: string;
+	marital_status: MaritalStatus;
 	profile_picture: string;
 	profile_video: string;
 	website: string;
@@ -82,6 +86,9 @@ export interface JobSeeker {
 	score?: number;
 	jobseekers_skills?: DropdownListItem[];
 	national_id: string;
+	internal_database_fields?: InternalDatabaseFields;
+	from_internal_database?: boolean;
+	registration_form: RegistrationFormItemModel;
 }
 
 export interface DocumentDetailRequested {

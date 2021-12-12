@@ -12,6 +12,7 @@ import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@share
 import { Observable } from 'rxjs';
 import { TalentAcquisitionFiltersServiceService } from 'src/app/modules/admin/talent-acquisition/talent-acquisition-filters/talent-acquisition-filters-service.service';
 import { DEBOUNCE_TIME } from '@shared/constants';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',
@@ -52,7 +53,6 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			defaultEmpty: true,
 		},
 	});
-
 	sectionSearch = new TextBox({
 		key: 'searchInput',
 		label: '',
@@ -60,9 +60,11 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			hideTopLabel: true,
 		},
 	});
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {

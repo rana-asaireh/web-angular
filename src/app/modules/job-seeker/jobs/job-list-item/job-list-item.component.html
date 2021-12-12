@@ -16,16 +16,11 @@
 			>
 			<span class="fs-14" *ngIf="jobPost?.publishing_date"
 				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{
-					jobPost?.publishing_date | localizedDate: 'mediumDate':undefined:translateService.currentLang
-				}}</span
+				{{ jobPost?.publishing_date | localizedDate: 'mediumDate' }}</span
 			>
 			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{
-					jobPost?.extra_details?.expiry_date
-						| localizedDate: 'd MMM, y':undefined:translateService.currentLang
-				}}</span
+				{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y' }}</span
 			>
 		</div>
 	</div>

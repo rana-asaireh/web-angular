@@ -14,6 +14,19 @@
 				*ngIf="canUpsert"
 			>
 			</hyr-button>
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary ml-1"
+				label="settings.job_templates.download_job_templates"
+				fontIcon="icomoon-export-to-excel fs-20"
+				(clicked)="downloadBulkJobTemplate()"
+			></hyr-button>
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="bulkCvs"
+				class="d-flex ml-1"
+				(fileUpdated)="validateJobTemplateFile($event)"
+			></hyr-form-input>
 		</div>
 	</div>
 

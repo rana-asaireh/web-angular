@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
@@ -10,6 +10,7 @@ import { FormGroup } from '@angular/forms';
 export class TextareaComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() inputUpdated = new EventEmitter<any>();
 
 	constructor() {
 		this.input = {
@@ -26,4 +27,8 @@ export class TextareaComponent implements OnInit {
 	}
 
 	ngOnInit(): void {}
+
+	onChange(): void {
+		this.inputUpdated.emit({ input: this.input, control: this.form.controls[this.input.key] });
+	}
 }

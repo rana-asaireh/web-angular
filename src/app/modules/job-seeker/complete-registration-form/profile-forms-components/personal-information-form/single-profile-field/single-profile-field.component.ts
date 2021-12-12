@@ -16,7 +16,7 @@ import { Gender } from '@shared/models/genders.model';
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, VISA_STATUSES_KEYS } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { VisaStatus } from '@shared/models/visa-status.model';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
@@ -80,7 +80,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			if (this.fieldName === 'visa_status') {
 				this.getVisaStatusesList().then((data: VisaStatus[]) => {
 					const visaStatusId = data.find((visaStatus: VisaStatus) => {
-						return visaStatus.job_seeker === 'Citizen' || visaStatus.job_seeker === 'مواطن';
+						return visaStatus.key === VISA_STATUSES_KEYS.CITIZEN;
 					})?._id;
 
 					if (
@@ -97,15 +97,17 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 						!this.selectedNationalityId ||
 						this.selectedCountryId !== this.selectedNationalityId
 					) {
-						this.formGroup.controls[this.fieldName].patchValue(null);
 						this.formGroup.controls[this.fieldName].enable();
+						// clear the visa status input only if the selected value is citizen
+						if (this.formGroup.controls[this.fieldName].value === visaStatusId) {
+							this.formGroup.controls[this.fieldName].reset();
+						}
 					}
 				});
 			}
 
 			if (changes?.field?.currentValue.name) {
 				this.fieldName = changes.field.currentValue.name;
-				// TODO: make sure website settings is defined
 				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(
 					this.fieldName,
 					this.field.validations,

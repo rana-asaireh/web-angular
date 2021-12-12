@@ -4,7 +4,6 @@ import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.mode
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES } from '@shared/constants';
-import { ChecklistActionService } from '../checklist-action.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 
@@ -22,10 +21,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
 
-	constructor(
-		private currentUserService: CurrentUserService,
-		private checklistActionService: ChecklistActionService,
-	) {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		if (this.category) {
@@ -47,14 +43,36 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 
 	showChecklistItem(item: CheckListItem): boolean {
 		// check if job post location match
-		const matchedProjectLocation = item?.project_locations?.find(
-			(nationality: any) => nationality._id === this.jobPost?.extra_details?.job_country?._id,
+		const matchedProjectLocation = item?.project_locations?.some(
+			(location: any) => location._id === this.jobPost?.extra_details?.job_country?._id,
 		);
-		// if exclude and not matched or not exclude and matched then go a head or no locations selected at all
+		// check if candidate nationality matches
+		const candidateNationalityMatched = item?.candidate_nationalities?.some(
+			(nationality: any) =>
+				nationality._id ===
+				(this.application.jobseeker.nationality._id || this.application.jobseeker.nationality),
+		);
+		// check if candidate country of residence matches
+		const candidateCountryOfResidenceMatched = item?.countries_of_residence?.some(
+			(country: any) =>
+				country._id ===
+				(this.application.jobseeker.current_country_of_residence._id ||
+					this.application.jobseeker.current_country_of_residence),
+		);
+
 		if (
-			(item.exclude_project_locations && !matchedProjectLocation) ||
-			(!item.exclude_project_locations && !!matchedProjectLocation) ||
-			!item?.project_locations?.length
+			// if exclude and not match or not exclude and match or no locations selected at all
+			((item.exclude_project_locations && !matchedProjectLocation) ||
+				(!item.exclude_project_locations && matchedProjectLocation) ||
+				!item?.project_locations?.length) &&
+			// if exclude and not match or not exclude and match or no nationalities selected at all
+			((item.exclude_candidate_nationalities && !candidateNationalityMatched) ||
+				(!item.exclude_candidate_nationalities && candidateNationalityMatched) ||
+				!item?.candidate_nationalities?.length) &&
+			// if exclude and not match or not exclude and match or no countries selected at all
+			((item.exclude_countries_of_residence && !candidateCountryOfResidenceMatched) ||
+				(!item.exclude_countries_of_residence && candidateCountryOfResidenceMatched) ||
+				!item?.countries_of_residence?.length)
 		) {
 			// return true if the current user role is listed in the "incharge" roles
 			// if super admin, can do anything, if recruiter, need to see it to approve/reject
@@ -68,15 +86,9 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 				return item.incharge.includes(USER_TYPES.AGENCY);
 			}
-			// check if candidate and do country restrictions
-			if (
-				this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
-				item.incharge.includes(IN_CHARGE.CANDIDATE)
-			) {
-				return this.checklistActionService.isCheckListItemVisibleForUser(
-					item,
-					this.currentUserService.getUserData()?.user,
-				);
+			// check if candidate
+			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+				return item.incharge.includes(IN_CHARGE.CANDIDATE);
 			}
 		}
 		return false;

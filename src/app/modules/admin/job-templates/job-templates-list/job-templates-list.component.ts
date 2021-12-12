@@ -11,6 +11,11 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { FormGroup } from '@angular/forms';
+import { Observable } from 'rxjs';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -26,6 +31,8 @@ export class JobTemplatesListComponent implements OnInit {
 		status: FilterStatusOptions.ACTIVE,
 	};
 	canUpsert = false;
+	bulkCvs!: FileUpload;
+	formGroup: FormGroup = new FormGroup({});
 
 	constructor(
 		public modalService: NgbModal,
@@ -34,11 +41,45 @@ export class JobTemplatesListComponent implements OnInit {
 		private toastService: ToastService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
 		this.getJobTemplates();
+		this.initForm();
+	}
+
+	initForm(): void {
+		this.bulkCvs = new FileUpload({
+			key: 'bulCvs',
+			label: 'settings.job_templates.import_job_templates',
+			config: {
+				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				hideTopLabel: true,
+				asButton: true,
+				buttonClasses: 'btn-primary w-100',
+				showPreviewContainer: false,
+				customValidator: (file: File): Observable<boolean> => {
+					const validateJobTemplateFileObservable = this.jobTemplateService.validateJobTemplateFile(file);
+					validateJobTemplateFileObservable.subscribe(() => {
+						this.getJobTemplates();
+					});
+					return validateJobTemplateFileObservable;
+				},
+				classes: 'w-100',
+			},
+		});
+		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
+	}
+
+	downloadBulkJobTemplate(): void {
+		this.jobTemplateService.getBulkJobTemplate().subscribe(fileData => {
+			const blob = new Blob([fileData], {
+				type: 'application/octet-stream',
+			});
+			downloadFileUsingBlob('template.xls', blob);
+		});
 	}
 
 	initRoles(): void {
@@ -105,5 +146,11 @@ export class JobTemplatesListComponent implements OnInit {
 
 	onEdit(templateId: string): void {
 		this.router.navigate([`/admin/job-templates/${templateId}`]);
+	}
+
+	validateJobTemplateFile($event: any): void {
+		this.jobTemplateService.validateJobTemplateFile($event).subscribe(() => {
+			this.getJobTemplates();
+		});
 	}
 }

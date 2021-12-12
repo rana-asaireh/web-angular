@@ -79,7 +79,7 @@ export interface CheckListItem {
 	two_way_upload: boolean;
 	details: any[];
 	deleted?: boolean;
-	input_definition: DynamicInput;
+	input_definition?: DynamicInput;
 	// this need for frontend processing
 	selectedProjectLocations?: any;
 	selectedCandidateNationalities?: any;

@@ -19,7 +19,10 @@ export interface UnitApprover {
 	unit_id: string;
 	admins: string[];
 }
-
+export interface JobRequestLimited {
+	from: string;
+	to: string;
+}
 export interface BasicDetails {
 	title: string;
 	org_structure: string;
@@ -29,6 +32,7 @@ export interface BasicDetails {
 	hiring_managers?: string[];
 	budgeted: boolean;
 	number_of_vacancies: number;
+	job_request_limited: JobRequestLimited;
 }
 
 export interface ExtraDetails {
@@ -195,6 +199,7 @@ export interface BasicDetailsPopulated {
 	org_structure: OrgStructure;
 	budgeted: boolean;
 	number_of_vacancies: number;
+	job_request_limited: JobRequestLimited;
 }
 
 export interface ExtraDetailsPopulated {
@@ -251,6 +256,12 @@ export interface HiddenFields {
 	marital_status: boolean;
 }
 
+export interface ExternalShare {
+	_id: string;
+	with: string;
+	at: Date;
+}
+
 export interface JobPostGETModel {
 	deleted: boolean;
 	_id: string;
@@ -273,6 +284,7 @@ export interface JobPostGETModel {
 	hidden_fields?: HiddenFields;
 	stages_clone: Stage[];
 	applicants_count: number;
+	external_shares?: ExternalShare[];
 }
 
 export interface JobPosts {

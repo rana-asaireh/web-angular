@@ -1,0 +1,18 @@
+@import 'src/app/styles/variables';
+
+.nav-tabs,
+a {
+	border: none;
+	a {
+		border: none;
+		font-size: 16px;
+		color: var(--headings);
+		opacity: 50%;
+
+		&.active {
+			color: var(--heading);
+			opacity: 100%;
+			font-weight: bold;
+		}
+	}
+}
