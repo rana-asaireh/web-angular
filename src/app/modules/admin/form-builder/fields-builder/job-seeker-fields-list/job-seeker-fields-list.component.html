@@ -45,7 +45,7 @@
 					font="fs-15"
 					classes="p-1 m-1 border-body text-danger"
 					(clicked)="deleteOrRestoreCustomField(field)"
-					*ngIf="canDelete"
+					*ngIf="canDelete && !field.pre_defined"
 				></hyr-button>
 				<hyr-button
 					type="button"
