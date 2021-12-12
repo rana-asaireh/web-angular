@@ -105,6 +105,7 @@ export class PermissionsListComponent implements OnInit {
 					hideTopLabel: true,
 					isCard: true,
 					icon: 'vpn_key',
+					isDot: true,
 				},
 			});
 		});

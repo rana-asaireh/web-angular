@@ -12,6 +12,7 @@
 		>
 			<li *ngFor="let category of categories().controls; let catIndex = index" [ngbNavItem]="catIndex">
 				<a ngbNavLink class="text-capitalize p-0 category">
+					
 					<hyr-form-input
 						[class]="'p-1'"
 						[controlName]="'checked'"
@@ -20,6 +21,7 @@
 						[form]="getCategory(catIndex)"
 					>
 					</hyr-form-input>
+					<div class="bar-tab mx-1"></div>
 				</a>
 				<ng-template ngbNavContent>
 					<hr class="mb-4" />
@@ -61,6 +63,7 @@
 						</div>
 					</div>
 				</ng-template>
+				
 			</li>
 		</ul>
 	</div>
