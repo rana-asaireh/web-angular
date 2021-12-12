@@ -28,13 +28,14 @@ export class SharedJobItemComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	isAdmin = false;
 	websiteSettings: WebsiteSettings | undefined;
+	USER_TYPES = USER_TYPES;
 
 	constructor(
 		private router: Router,
 		private inputsGeneratorService: InputsGeneratorService,
 		public agenciesService: AgencyService,
 		private modalService: NgbModal,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,

@@ -471,6 +471,8 @@ export enum DROPDOWN_VALUES {
 	CATEGORY = 'category',
 	PRODUCT = 'product',
 	SPECIALTY = 'specialty',
+	PROJECT_FIELD = 'project_field',
+	PROJECT_SUBFIELD = 'project_sub_field',
 }
 
 export const COPY_JOB_POST_TYPES = {
@@ -534,8 +536,13 @@ export const A4_SIZE = {
 	WIDTH: 21,
 	HEIGHT: 29.7,
 };
+
 export const TIME_ZONES: TimeZones = {
 	'Asia/Jerusalem': 2,
 	'Asia/Dubai': 4,
 	'Asia/Riyadh': 3,
+};
+
+export const SERVICE_PROVIDER_GROUPS = {
+	SMS_SERVICES: 'sms_services',
 };

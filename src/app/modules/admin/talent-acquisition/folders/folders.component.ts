@@ -77,7 +77,6 @@ export class FoldersComponent implements OnInit {
 		);
 		modalReference.result
 			.then(() => {
-				// TODO: delete folder
 				this.talentAcquisitionService.deleteFolder(folder._id).subscribe(() => {
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.folder_deleted_successfully'),

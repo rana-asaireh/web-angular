@@ -889,6 +889,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	getExtraDetailsFieldSchema(key: string): JobPostField | undefined {
+		return this.extraDetailsFields?.find((field: JobPostField) => field?.key === key);
+	}
+
 	selectJobTemplate(event?: any): void {
 		if (event?.id) {
 			this.isFullDetails = true;
@@ -896,7 +900,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.addSalaryScaleLevels(this.salaryScaleLevels);
 			this.loadFullDetailsDropdownValues();
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
-				const [, , , , , sector, functionalArea] = this.extraDetailsFields;
+				const sector = this.getExtraDetailsFieldSchema('sector');
+				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
 				if (!sector?.options?.some(option => option.key === template.sector._id)) {
 					sector?.options?.unshift({
 						id: -1,
@@ -911,7 +916,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						value: template.functional_area.job_post || template.functional_area.job_seeker,
 					});
 				}
-				const minimumEducation = this.extraDetailsFields.find(field => field.key === 'minimumEducation');
+				const minimumEducation = this.getExtraDetailsFieldSchema('minimumEducation');
 				if (
 					template.minimum_education &&
 					!minimumEducation?.options?.some(option => option.key === template.minimum_education?._id)
@@ -922,7 +927,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						value: template.minimum_education?.job_post || template.minimum_education?.job_seeker || '',
 					});
 				}
-				const languagesKnown = this.extraDetailsFields.find(field => field.key === 'languagesKnown');
+				const languagesKnown = this.getExtraDetailsFieldSchema('languagesKnown');
 				template.languages?.forEach((language, index) => {
 					if (!languagesKnown?.options?.some(option => option.key === language._id)) {
 						languagesKnown?.options?.unshift({
@@ -932,7 +937,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						});
 					}
 				});
-				const skills = this.extraDetailsFields.find(field => field.key === 'skills');
+				const skills = this.getExtraDetailsFieldSchema('skills');
 				template.skills?.forEach((skill, index) => {
 					if (!skills?.options?.some(option => option.key === skill._id)) {
 						skills?.options?.unshift({
@@ -1101,7 +1106,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.onOrgStructureLevelUnitSelected(level, true);
 			});
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
-				const fieldObject = this.extraDetailsFields.find(field => field.key === fieldName);
+				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
 					this.checkIfOptionsContainItem(fieldObject.options || [], fieldName);
 				}
@@ -1197,22 +1202,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
 		// sector
-		const sectorField = this.extraDetailsFields.find(field => field.key === 'sector');
+		const sectorField = this.getExtraDetailsFieldSchema('sector');
 		if (websiteSettings.default_values?.job_post_sector && sectorField) {
 			this.setupFieldCurrentOption(sectorField, websiteSettings.default_values.job_post_sector);
 		}
 		// nationality
-		const nationalitiesField = this.extraDetailsFields.find(field => field.key === 'nationalities');
+		const nationalitiesField = this.getExtraDetailsFieldSchema('nationalities');
 		if (websiteSettings.default_values?.job_post_nationality && nationalitiesField) {
 			this.setupFieldCurrentOption(nationalitiesField, websiteSettings.default_values.job_post_nationality);
 		}
 		// country of residence
-		const countryField = this.extraDetailsFields.find(field => field.key === 'country');
+		const countryField = this.getExtraDetailsFieldSchema('country');
 		if (websiteSettings.default_values?.job_post_country_of_residence && countryField) {
 			this.setupFieldCurrentOption(countryField, websiteSettings.default_values.job_post_country_of_residence);
 		}
 		// country of the job
-		const countryOfTheJobField = this.extraDetailsFields.find(field => field.key === 'countryOfTheJob');
+		const countryOfTheJobField = this.getExtraDetailsFieldSchema('countryOfTheJob');
 		if (websiteSettings.default_values?.job_post_country_of_residence && countryOfTheJobField) {
 			this.setupFieldCurrentOption(
 				countryOfTheJobField,

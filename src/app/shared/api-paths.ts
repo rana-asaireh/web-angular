@@ -281,6 +281,9 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
 		},
+		smsTemplates: {
+			update: `${environment.apiPath}/email-templates/{id}/sms`,
+		},
 		internalBenchmarking: {
 			getAll: `${environment.apiPath}/internal-benchmark`,
 			delete: `${environment.apiPath}/internal-benchmark/{id}`,
@@ -360,6 +363,7 @@ export const apiPaths = {
 			getStages: `${environment.apiPath}/application-stages/for-job-post`,
 			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
 			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
+			reShareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -458,6 +462,8 @@ export const apiPaths = {
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
 		apply: `${environment.apiPath}/candidate-search/apply`,
+		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
+		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 	agency: {
@@ -485,5 +491,8 @@ export const apiPaths = {
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
+		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
+		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
+		updateSMS: `${environment.apiPath}/technical-settings/sms`,
 	},
 };

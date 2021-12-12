@@ -108,7 +108,6 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 
 			if (changes?.field?.currentValue.name) {
 				this.fieldName = changes.field.currentValue.name;
-				// TODO: make sure website settings is defined
 				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(
 					this.fieldName,
 					this.field.validations,

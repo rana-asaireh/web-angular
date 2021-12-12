@@ -53,7 +53,6 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			defaultEmpty: true,
 		},
 	});
-
 	sectionSearch = new TextBox({
 		key: 'searchInput',
 		label: '',
@@ -61,6 +60,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			hideTopLabel: true,
 		},
 	});
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,

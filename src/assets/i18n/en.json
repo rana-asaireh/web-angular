@@ -260,7 +260,9 @@
             "categories": "Categories",
             "products": "Products",
             "specialties": "Specialties",
-            "internal_database": "Internal Database"
+            "internal_database": "Internal Database",
+            "project_fields": "Project Fields",
+            "project_subfields": "Project Subfields"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -312,6 +314,7 @@
         "heading_color": "Heading Color",
         "text_color": "Text Color",
         "change_logo": "Change Logo",
+        "templates": "Templates",
         "roles": {
             "list.header_text": "Roles List",
             "create_label": "Roles list",
@@ -816,7 +819,18 @@
             "jobseeker_offer_approval": "Job Seeker Offer Approval",
             "recruiter_assignment_email": "Recruiter Assignment Email",
             "approver_approval_email": "Approver Approval Email",
-            "notification_on_publish": "Notification On Publish"
+            "notification_on_publish": "Notification On Publish",
+            "job_post_emails": "Job post emails",
+            "share_profile": "Share profile",
+            "agency_emails": "Agency emails",
+            "job_applications": "Job applications",
+            "sla_reminders": "Sla reminders"
+        },
+        "sms_templates": {
+            "sms_templates": "SMS Templates",
+            "sms_content": "SMS Content",
+            "sms_enabled": "SMS Enabled",
+            "sms_template_updated_successfully": "SMS Template updated successfully!"
         },
         "internal_benchmarking": {
             "internal_benchmarking": "Internal Benchmarking",
@@ -1231,7 +1245,17 @@
         "job": "Job",
         "job_title": "Job Title",
         "driving_license.false": "No",
-        "driving_license.true": "Yes"
+        "driving_license.true": "Yes",
+        "second_email": "Second Email",
+        "middle_name": "Middle Name",
+        "home_address": "Home Address",
+        "second_nationality": "Second Nationality",
+        "home_number": "Home Number",
+        "national_security_id": "National Security ID",
+        "project_field": "Project Field",
+        "project_subfield": "Project Subfield",
+        "project_product": "Project Product",
+        "remark": "Remark"
     },
     "others": {
         "to_the_system": "To The System",
@@ -1299,7 +1323,9 @@
         "editor_direction": "Direction",
         "editor_rtl": "RTL",
         "editor_ltr": "LTR",
-        "share": "Share"
+        "share": "Share",
+        "from": "From",
+        "to": "To"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -1356,6 +1382,7 @@
         "job_question_groups": "Job Questions Groups",
         "job_questionnaires": "Job Questionnaires",
         "man_power_plan": "Man Power Plan",
+        "external_shares": "External Shares",
         "budgeted_vacancies": "Budgeted Vacancies",
         "published_jobs": "Published Jobs",
         "job_requisitions": "Job Requisitions",
@@ -1546,7 +1573,9 @@
         "job_request_limitation_title": "Job Request Limitations",
         "application_stages": "Application Stages",
         "select_the_stages_you_want_to_use": "Select the stages you want to use:",
+        "share": "Share",
         "share_with_job_posting_services": "Share With Job Posting Services",
+        "share_with_job_posting_services_confirmation": "Are you sure you want to share on this job posting service?",
         "select_job_posting_service_error_msg": "Please select the job posting services",
         "latest_share_on": "Latest Share on",
         "share_with_job_posting_services_response": "Share With Job Posting Services Response",
@@ -1554,7 +1583,10 @@
         "response": "Response",
         "error": "Error",
         "field": "Field",
-        "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date"
+        "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date",
+        "send_regret_email_to_candidates": "Send regret email to candidates",
+        "close_job_post_hint": "All candidates will be moved to the unsuccessful stage.",
+        "note": "Note"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
@@ -1784,7 +1816,6 @@
         "move_to_under_offer": "Move to under offer",
         "offer_details": "Offer Details",
         "function": "Function",
-        "sub_function": "Sub-Function",
         "level": "Level",
         "internal_benchmark": "Internal Benchmark",
         "salary_structure": "Salary Structure",
@@ -1937,7 +1968,11 @@
         "edit_internal_database_fields": "Edit Internal Database Fields",
         "move_to_internal_database": "Move to internal database",
         "confirm_move_to_internal_database": "Are you sure you want to move this candidate to the internal database?",
-        "moved_to_internal_database_successfully": "Moved to internal database successfully"
+        "moved_to_internal_database_successfully": "Moved to internal database successfully",
+        "calculate_benchmark": "Calculate Benchmark",
+        "project": "Project",
+        "job_title": "Job Title",
+        "calculate": "Calculate"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
@@ -1957,7 +1992,7 @@
         "internal_database_fields": "Internal Database Fields",
         "current_last_project": "Current/Last Project",
         "function": "Function",
-        "sub_function": "Sub-Function",
+        "subfunction": "Subfunction",
         "position": "Position",
         "grade": "Grade",
         "latest_key_talent": "Latest Key Talent",
@@ -1966,9 +2001,14 @@
         "recommendation_yes_no": "Recommendation (Yes/No)",
         "demob_date": "Demob Date",
         "new_project_nomination_assignment": "New Project Nomination/Assignment",
-        "status": "Status"
+        "status": "Status",
+        "current_project": "Current Project",
+        "last_project": "Last Project",
+        "sector": "Sector",
+        "recommendation": "Recommendation"
     },
     "agency": {
+        "no_of_jobs_active": "No. of Jobs Active",
         "no_of_jobs_assigned": "No. Of Jobs Assigned",
         "no_of_profiles_uploaded": "No. Of Profiles Uploaded",
         "shared_jobs": "Shared Jobs",
@@ -2537,6 +2577,16 @@
         "update_landing_page_theme": "Update Landing Page Theme",
         "job_seeker_settings": "Job Seeker Settings",
         "can_see_stages": "Can see stages",
+        "sms_settings": "SMS Settings",
+        "sms_enabled": "SMS Enabled",
+        "sms_api_service": "SMS API Service",
+        "sms_api_information": {
+            "api_sid": "API SID",
+            "api_username": "API Username",
+            "api_link": "API Link"
+        },
+        "website_settings": "Website Settings",
+        "edit_landing_page": "Edit Landing Page",
         "hidden_fields": "Hidden Fields",
         "job_application": "Job Application",
         "can_apply_candidate_to_job": "Can Apply Candidate To Job",
@@ -2619,7 +2669,6 @@
         "employee_updated_successfully": "Employee updated successfully",
         "at_least_one_field_should_be_filled": "At least one field should be filled",
         "start_date_should_be_less_than_end_date": "Start date should be less than end date",
-        "please_fill_both_dates": "Please fill in both dates",
-        "employee_updated_successfully": "Employee updated successfully"
+        "please_fill_both_dates": "Please fill in both dates"
     }
 }

@@ -2,6 +2,9 @@ import { RegistrationFormItemModel } from '@shared/models/registration-form-item
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Item } from './dropdown-values.model';
+import { Agency } from './agency.model';
+import { DynamicInput } from './dynamic-input.model';
+
 export interface FilterAccordionSectionBasicChild {
 	name?: string;
 	id?: string;
@@ -10,19 +13,36 @@ export interface FilterAccordionSectionBasicChild {
 	title?: string;
 	value?: string;
 }
+
 export interface RangSlider {
 	isRange: boolean;
 	step: number;
 	min: number;
 	max: number;
 }
+
+export interface DynamicInputChild {
+	isDynamicInput: boolean;
+	dynamicInput: DynamicInput;
+	classes?: string;
+}
+
+export interface DateRangeChild {
+	key: string;
+	isDateRange: boolean;
+	title: string;
+}
+
 export type FilterAccordionSectionChild =
 	| FilterAccordionSection
 	| FilterAccordionSectionBasicChild
 	| TextBox
 	| TextBox
 	| Dropdown
-	| RangSlider;
+	| RangSlider
+	| DynamicInputChild
+	| DateRangeChild;
+
 export interface FilterAccordionSection {
 	type: 'accordion' | 'dropdown' | 'custom' | 'input-range' | 'date-range' | 'subSection';
 	key: string;
@@ -46,6 +66,7 @@ export interface Country {
 	count: number;
 	country: Item;
 }
+
 export interface City {
 	_id: string;
 	count: number;
@@ -144,6 +165,7 @@ export interface Filters {
 	type_of_user?: TypeOfUser[];
 	current_job_type?: CurrentJobType[];
 	notice_period?: any[];
+	agency?: Agency[];
 }
 
 export interface FilterValueSchema {
@@ -152,4 +174,5 @@ export interface FilterValueSchema {
 	single?: boolean;
 	limit?: boolean;
 	type?: string;
+	isDate?: boolean;
 }
