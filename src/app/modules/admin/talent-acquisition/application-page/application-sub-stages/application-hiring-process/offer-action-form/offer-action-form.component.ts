@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -12,7 +12,7 @@ import { Applicant } from '@shared/models/applicant';
 	templateUrl: './offer-action-form.component.html',
 	styleUrls: ['./offer-action-form.component.scss'],
 })
-export class OfferActionFormComponent implements OnInit {
+export class OfferActionFormComponent implements OnInit, OnChanges {
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
@@ -27,8 +27,12 @@ export class OfferActionFormComponent implements OnInit {
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
 
-	ngOnInit(): void {
-		this.getApplicationOffers();
+	ngOnInit(): void {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.application?.currentValue) {
+			this.getApplicationOffers();
+		}
 	}
 
 	offerSubmitted($event: any): void {
