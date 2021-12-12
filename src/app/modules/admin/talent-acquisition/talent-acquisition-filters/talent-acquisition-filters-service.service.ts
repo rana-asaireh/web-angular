@@ -662,16 +662,14 @@ export class TalentAcquisitionFiltersServiceService {
 				],
 			},
 			...this.getInternalDatabaseFilters(webSiteSettings),
-		];
-		if (filters?.agency?.length) {
-			facets.push({
+			{
 				type: 'accordion',
 				key: 'agency',
 				hideSearchBar: true,
 				title: this.translate.instant('job_seeker.agencies'),
 				children: this.getSectionCheckboxesList(filters.agency, 'agency'),
-			});
-		}
+			},
+		];
 		if (registrationForms && registrationForms?.length > 1) {
 			facets.unshift({
 				type: 'accordion',
