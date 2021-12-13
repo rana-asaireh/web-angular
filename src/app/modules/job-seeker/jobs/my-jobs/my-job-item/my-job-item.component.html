@@ -24,7 +24,7 @@
 			}}</label>
 			<hyr-job-post-pretty-status
 				*ngIf="jobItem.job_post?.latest_status?.status"
-				[status]="jobItem.job_post?.latest_status?.status"
+				[status]="jobItem.job_post.latest_status.status"
 			></hyr-job-post-pretty-status>
 			<hyr-button
 				*ngIf="
