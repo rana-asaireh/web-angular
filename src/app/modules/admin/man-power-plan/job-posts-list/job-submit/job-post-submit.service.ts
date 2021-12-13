@@ -172,7 +172,11 @@ export class JobPostSubmitService {
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
 					: [],
-				certifications: formData.certificates,
+				...(formData.jobseeker_registration_form && {
+					jobseeker_registration_form: formData.jobseeker_registration_form,
+				}),
+				...(formData.certificates && { certifications: formData.certificates }),
+				...(formData.age_group && { age_group: formData.age_group }),
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
