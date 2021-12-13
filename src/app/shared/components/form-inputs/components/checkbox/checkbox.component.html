@@ -17,7 +17,6 @@
 					[src]="input.config?.imageSrc || apiPaths.files.getFile.replace('{file_key}', input.config?.image)"
 					alt="" (error)="imageLoadError = true" />
 			</span>
-			{{input.config?.isCard}}
 			<span class="fs-14 label mt-1 mx-1" [ngClass]="
 					input.config?.isCard
 						? 'px-4'
@@ -40,7 +39,6 @@
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
 	<div class="form-check form-switch" [formGroup]="form">
-		{{input.config?.labelClasses}}
 		<label class="container-checkbox" [ngClass]="[
 				form.controls[controlName].value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg border primary-radius' : '',
