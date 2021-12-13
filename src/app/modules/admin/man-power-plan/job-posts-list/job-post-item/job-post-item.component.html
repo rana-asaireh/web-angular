@@ -26,20 +26,22 @@
 			[websiteSettings]="websiteSettings"
 			(editJobPostItem)="editJobPostItem.emit($event)"
 		></hyr-info-section>
-		<hr />
-
-		<div class="row mx-n2">
-			<div class="col-xl-4 border-right px-2">
-				<hyr-job-post-details
-					[jobPost]="jobPost"
-					[userOrgStructures]="userOrgStructures"
-				></hyr-job-post-details>
-			</div>
-			<div class="col-xl-4 border-right px-2" *ngIf="showApproversComponent">
-				<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
-			</div>
-			<div class="col-xl-4 px-2 mt-2 mt-xl-0 pt-2 pt-xl-0">
-				<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
+		<span class="text-primary cursor-pointer" (click)="detailsCollapsed = !detailsCollapsed">
+			{{ 'man_power_plan.details' | translate }}
+		</span>
+		<div #collapse="ngbCollapse" [(ngbCollapse)]="detailsCollapsed" class="w-100">
+			<hr />
+			<div class="row mx-n2">
+				<div class="col-xl-4 border-right px-2">
+					<hyr-job-post-details [jobPost]="jobPost" [userOrgStructures]="userOrgStructures">
+					</hyr-job-post-details>
+				</div>
+				<div class="col-xl-4 border-right px-2" *ngIf="showApproversComponent">
+					<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
+				</div>
+				<div class="col-xl-4 px-2 mt-2 mt-xl-0 pt-2 pt-xl-0">
+					<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
+				</div>
 			</div>
 		</div>
 	</div>

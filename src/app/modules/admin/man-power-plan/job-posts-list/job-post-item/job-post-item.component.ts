@@ -22,6 +22,7 @@ export class JobPostItemComponent implements OnInit {
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	showApproversComponent = true;
+	public detailsCollapsed = true;
 	constructor(private jobPostListService: JobPostListService) {}
 
 	ngOnInit(): void {
