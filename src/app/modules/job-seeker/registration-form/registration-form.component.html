@@ -1,6 +1,6 @@
-<!-- TODO:: link to open public jobs page-->
 <div class="d-flex flex-column container-lg" *ngIf="stepsCount">
-	<div class="d-flex justify-content-end">
+	<div class="d-flex justify-content-between">
+		<a (click)="onViewAllJobsClick()" class="cursor-pointer">{{ 'job_seeker.view_all_jobs' | translate }}</a>
 		<hyr-registration-form-steps-generator
 			[numberOfSteps]="stepsCount"
 			[activeStepNumber]="activeStepNumber"

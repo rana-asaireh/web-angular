@@ -270,6 +270,25 @@ export class RegistrationFormComponent implements OnInit {
 		}
 	}
 
+	onViewAllJobsClick(): void {
+		if (this.formGroup?.dirty) {
+			const modal = this.modalService.open(ModalComponent);
+			modal.componentInstance.body = this.translateService.instant('job_seeker.redirect_to_all_jobs_message');
+			modal.result.then(
+				() => {
+					this.redirectToAllJobsPage();
+				},
+				() => {},
+			);
+		} else {
+			this.redirectToAllJobsPage();
+		}
+	}
+
+	redirectToAllJobsPage(): void {
+		this.router.navigate(['/jobs']);
+	}
+
 	back(): void {
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 		this.getRegistrationFormData(this.formActionTypes.back);
