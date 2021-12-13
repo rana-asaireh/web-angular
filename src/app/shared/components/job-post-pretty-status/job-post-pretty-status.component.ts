@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./job-post-pretty-status.component.scss'],
 })
 export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
-	@Input() status!: Status;
+	@Input() status!: Status | undefined;
 	statusTextArr: string[] = [];
 	statusClass = '';
 
