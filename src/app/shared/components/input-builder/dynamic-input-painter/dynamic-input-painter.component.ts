@@ -12,6 +12,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -254,6 +255,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 			case this.inputBuilderTypes.DATE:
 				this.inputSchema = new Datepicker({
 					key: this.inputData.key || this.inputData.label,
+					value:
+						typeof this.inputData.answer !== 'undefined' ? generateDateObject(this.inputData.answer) : '',
 					label: this.inputData.label,
 					config: {
 						...this.inputData?.config,

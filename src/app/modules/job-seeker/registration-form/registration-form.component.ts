@@ -10,6 +10,7 @@ import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -196,6 +197,13 @@ export class RegistrationFormComponent implements OnInit {
 
 	submit(): void {
 		this.isSubmitDisabled = true;
+		this.registrationStepFormGroup.value.sections.forEach((section: RegistrationFormSection) => {
+			section.fields.forEach((field: any) => {
+				Object.keys(field).forEach((fieldKey: string) => {
+					field[fieldKey] = yearMonthDay(field[fieldKey]);
+				});
+			});
+		});
 		this.registrationFormService.submitRegistrationFormStep(this.registrationStepFormGroup.value).subscribe(
 			(data: Profile) => {
 				if (!data.completed) {

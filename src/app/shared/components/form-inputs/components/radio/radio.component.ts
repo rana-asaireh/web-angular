@@ -35,7 +35,7 @@ export class RadioComponent implements OnInit {
 			this.input.config.values = this.input?.config?.values.map((item: any) => {
 				return {
 					value: item.value,
-					label: item.value,
+					label: item.label,
 					key: Math.random(),
 				};
 			});
