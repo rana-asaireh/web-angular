@@ -1972,7 +1972,12 @@
         "calculate_benchmark": "Calculate Benchmark",
         "project": "Project",
         "job_title": "Job Title",
-        "calculate": "Calculate"
+        "calculate": "Calculate",
+        "job_details": "Job Details",
+        "org_structure": "Organization Structure",
+        "org_units": "Organization Units",
+        "job": "Job",
+        "view_job_details": "View Job Details"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
