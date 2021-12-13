@@ -42,7 +42,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	scoreFullMark = 5;
 	interviewLocation: LocationGetModel | undefined;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
-	orgUnitsStr = '';
 
 	constructor(
 		private datePipe: DatePipe,
@@ -65,11 +64,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		) {
 			// if this is an id, then load location else it's old data
 			this.loadLocation(this.interview.details.address);
-		}
-		if (this.interview.job_application?.job_post?.basic_details?.org_structure_units) {
-			this.orgUnitsStr = this.interview.job_application?.job_post?.basic_details?.org_structure_units
-				.map(unit => unit.name)
-				.join('\t');
 		}
 	}
 
