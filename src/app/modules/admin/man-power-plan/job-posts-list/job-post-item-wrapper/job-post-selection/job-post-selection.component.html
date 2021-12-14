@@ -1,4 +1,4 @@
-<div class="d-flex align-items-center my-md-2 py-2 px-3 bg-white light-shadow primary-radius bar">
+<div class="d-flex align-items-center my-md-2 py-2 px-3 bg-white light-shadow primary-radius selection-bar">
 	<div class="d-flex justify-content-between align-items-center w-100">
 		<div class="d-flex align-items-center">
 			<hyr-form-input
@@ -10,7 +10,7 @@
 			>
 			</hyr-form-input>
 			<div
-				class="d-flex d-m justify-content-md-end mx-n1 flex-wrap"
+				class="d-md-flex justify-content-md-end mx-n1 flex-wrap"
 				*ngIf="(selectedCount > 0 && selectFirstPage.value) || selectedJobs.length"
 			>
 				<hyr-button
@@ -20,11 +20,11 @@
 					(clicked)="performAction(action)"
 				></hyr-button>
 				<hyr-button
-					*ngIf="selectFirstPage.value && +totalPages > 1"
+					*ngIf="selectFirstPage.value && totalPages > 1"
 					type="button"
 					label="man_power_plan.select_all_pages"
 					classes="btn-sm p-1 border text-primary"
-					(clicked)="selectAllMsg(); SelectAllPagesEvent.emit()"
+					(clicked)="selectAllPagesMethod()"
 				></hyr-button>
 			</div>
 		</div>

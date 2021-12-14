@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobPostListService } from '../../job-post-list.service';
-import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EditJobPostEvent, JobPost, Status } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
@@ -49,6 +49,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	expiryDate!: Datepicker;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	agenciesString = '';
+	JOB_STATUS = JOB_STATUS;
 	jobSelected: InputBase<string | boolean> = new Checkbox({
 		key: 'jobSelected',
 		label: '',
@@ -72,7 +73,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (this.jobPost?.latest_status?.status?.name === 'Requested - Pending') {
+		if (this.jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
 			this.form?.controls?.jobSelected?.setValue(!!changes?.isSelected?.currentValue);
 		}
 		if (changes.jobPost) {

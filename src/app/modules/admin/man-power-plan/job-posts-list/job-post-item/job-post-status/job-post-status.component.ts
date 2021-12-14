@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { JOB_STATUS } from '@shared/constants';
 import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
@@ -37,9 +38,9 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 			return '';
 		}
 		const status = approver.status.status.name;
-		if (status === 'Requested - Approved') {
+		if (status === JOB_STATUS.REQUESTED_APPROVED) {
 			return 'approved';
-		} else if (status === 'Requested - Rejected') {
+		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
 			return 'rejected';
 		}
 		return '';

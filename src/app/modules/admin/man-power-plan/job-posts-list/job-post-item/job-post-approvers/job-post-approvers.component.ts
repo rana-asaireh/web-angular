@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { JOB_STATUS } from '@shared/constants';
 import { Approver } from '@shared/models/approver.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
@@ -16,11 +17,11 @@ export class JobPostApproversComponent implements OnInit {
 	ngOnInit(): void {}
 
 	getStatusColor(status: string): string {
-		if (status === 'Requested - Approved') {
+		if (status === JOB_STATUS.REQUESTED_APPROVED) {
 			return 'text-success';
-		} else if (status === 'Requested - Pending') {
+		} else if (status === JOB_STATUS.REQUESTED_PENDING) {
 			return 'text-warning';
-		} else if (status === 'Requested - Rejected') {
+		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
 			return 'text-danger';
 		}
 		return '';

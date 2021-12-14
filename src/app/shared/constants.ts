@@ -580,3 +580,15 @@ export const INPUT_ACTION = {
 	CREATE: 'create',
 	UPDATE: 'update',
 };
+
+export const JOB_STATUS = {
+	REQUESTED_PENDING: 'Requested - Pending',
+	REQUESTED_APPROVED: 'Requested - Approved',
+	REQUESTED_REJECTED: 'Requested - Rejected',
+	REQUESTED_ON_HOLD: 'Requested - On Hold',
+	REQUESTED_CANCELLED: 'Requested - Cancelled',
+	PUBLISHED_ACTIVE: 'Published - Active',
+	PUBLISHED_EXPIRED: 'Published - Expired',
+	PUBLISHED_ON_HOLD: 'Published - On Hold',
+	PUBLISHED_CANCELLED: 'Published - Cancelled',
+};

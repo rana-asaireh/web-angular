@@ -22,7 +22,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	@Input() jobPostList: JobPost[] = [];
 	@Input() received = false;
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
-	@Output() SelectAllPagesEvent = new EventEmitter();
+	@Output() selectAllPagesEvent = new EventEmitter();
 	@Output() resetFormData = new EventEmitter();
 
 	form: FormGroup = new FormGroup({});
@@ -35,7 +35,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			classes: 'bg-white',
 		},
 	});
 	selectAllPages = new Checkbox({
@@ -44,7 +43,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			classes: 'bg-white',
 		},
 	});
 	constructor(
@@ -58,37 +56,50 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
 		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
+		this.setJobActions();
+		this.setInitSelectionCounter();
+	}
+
+	setJobActions(): void {
+		// this will show actions depends on job status
 		this.actions = this.jobPostListService.receivedJobActions;
 		this.actions = this.actions.filter(
 			(action: { key: string }) => action.key !== JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
 		);
-		this.selectedCount = this.jobPostList.filter(job => job.jobSelected).length;
 	}
 
 	ngOnChanges(): void {
-		this.selectedCount =
-			this.jobPostList?.filter(job => job?.jobSelected === true).length || this.selectedJobs.length;
+		this.updateSelectionCounter();
+	}
+
+	setInitSelectionCounter(): void {
+		this.selectedCount = this.jobPostList?.filter(job => job?.jobSelected).length;
+	}
+
+	updateSelectionCounter(): void {
+		this.selectedCount = this.selectedJobs.length;
 		if (!this.selectedCount) {
 			this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		}
 	}
-
-	selectAllMsg(): void {
+	selectAllPagesMethod(): void {
 		this.allSelected = true;
+		this.selectAllPagesEvent.emit();
 		this.toastService.show(this.translate.instant('man_power_plan.select_all_pages'), {
 			classname: 'bg-success text-light',
 			delay: REDIRECT_AFTER_TIME,
 		});
 	}
+
 	performAction(action: JobAction): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			this.openReasonForRejectionModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
-			this.openConfirmation(action);
+			this.openActionConfirmationModal(action);
 		}
 	}
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, data?: string, params?: any): void {
+	actionOnJob(action: string, data?: string, params?: any): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			body = { reason: data };
@@ -115,13 +126,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.resetFormData.emit();
 		});
 	}
-	openConfirmation(action: JobAction): void {
+	openActionConfirmationModal(action: JobAction): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel2);
+		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel + '_multi');
 		modalReference.result
 			.then(() => {
 				// perform action on job
-				this.actOnJob(action.key);
+				this.actionOnJob(action.key);
 			})
 			.catch(() => {});
 	}
@@ -133,7 +144,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		modal.result
 			.then(() => {
 				// save button clicked
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
+				this.actionOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
 			})
 			.catch(() => {});
 	}
@@ -150,6 +161,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		}
 		this.allSelected = false;
 		this.selectFirstPage.value = checked;
+		this.updateSelectionCounter();
 		this.selectCurrentPage.emit(checked);
 	}
 

@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ADMIN_ROLES, FIXED_ROLES, getPaginationInitials } from 'src/app/shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, getPaginationInitials, JOB_STATUS } from 'src/app/shared/constants';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -176,19 +176,20 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				this.filters = response.filters;
 				this.jobPostList = response.responseData;
 				if (this.selectAllJobs) {
-					this.jobPostList.docs.map((job: JobPost) => {
-						if (job.latest_status.status.name === 'Requested - Pending') {
-							job.jobSelected = true;
-						}
-						return job;
-					});
+					this.setSelected();
 				}
-
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				this.fillFilterSections(isOnLoad);
 				scrollTo();
 			});
 	}
+
+	setSelected(): void {
+		this.jobPostList?.docs
+			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			.map((job: JobPost) => (job.jobSelected = true));
+	}
+
 	fillFilterSections(isOnLoad = false): void {
 		if (this.filters) {
 			// make a copy of the previous selected filters
@@ -340,12 +341,16 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
 			id = 'EX-' + id;
 		}
+		console.log('=> ', id);
+		console.log('=> ', this.selectedJobs);
 		const index = this.selectedJobs.indexOf(id);
 		if (index === -1) {
 			this.selectedJobs.push(id);
 		} else {
 			this.selectedJobs.splice(index, 1);
 		}
+		// to force onchange in selection component, we need to change ref
+		this.selectedJobs = [...this.selectedJobs];
 	}
 
 	ngOnDestroy(): void {
@@ -357,19 +362,16 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	onSelectAllPages(): void {
 		this.selectAllJobs = !this.selectAllJobs;
 		this.selectedJobs = [];
-		this.jobPostList.docs.map((job: JobPost) => {
-			if (job.latest_status.status.name === 'Requested - Pending') {
-				job.jobSelected = true;
-			}
-			return job;
-		});
+		this.jobPostList?.docs
+			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			.map((job: JobPost) => (job.jobSelected = true));
 	}
 
-	selectFirstPage(event: boolean): void {
+	onSelectFirstPage(event: boolean): void {
 		this.selectAllJobs = false;
 		this.selectedJobs = [];
 		this.jobPostList.docs.map((job: JobPost) => {
-			if (event && job.latest_status.status.name === 'Requested - Pending') {
+			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
 				job.jobSelected = event;
 				this.selectedJobs.push(job._id);
 			} else {

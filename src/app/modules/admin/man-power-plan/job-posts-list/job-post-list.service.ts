@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, JOB_STATUS, LANGUAGE } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -262,7 +262,7 @@ export class JobPostListService {
 
 	filterActionsBasedOnJobPostStatus(status: string): any[] {
 		const actionsBasedOnRole = this.getActionsBasedOnRole();
-		if (status === 'Requested - Pending') {
+		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -271,7 +271,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
-		} else if (status === 'Requested - Approved') {
+		} else if (status === JOB_STATUS.REQUESTED_APPROVED) {
 			// publish, cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -281,7 +281,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
-		} else if (status === 'Requested - Rejected') {
+		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
 			// details, cancel, put on hold, request again
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -291,7 +291,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
-		} else if (status === 'Requested - On Hold') {
+		} else if (status === JOB_STATUS.REQUESTED_ON_HOLD) {
 			// request, cancel, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -300,12 +300,12 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
-		} else if (status === 'Requested - Cancelled') {
+		} else if (status === JOB_STATUS.REQUESTED_CANCELLED) {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return action.key === JOB_POST_ITEM_ACTIONS.DETAILS;
 			});
-		} else if (status === 'Published - Active') {
+		} else if (status === JOB_STATUS.PUBLISHED_ACTIVE) {
 			// close, cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -318,7 +318,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER
 				);
 			});
-		} else if (status === 'Published - Expired') {
+		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED) {
 			// close, cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -328,7 +328,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
 				);
 			});
-		} else if (status === 'Published - On Hold') {
+		} else if (status === JOB_STATUS.PUBLISHED_ON_HOLD) {
 			// cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -338,7 +338,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
 				);
 			});
-		} else if (status === 'Published - Cancelled') {
+		} else if (status === JOB_STATUS.PUBLISHED_CANCELLED) {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -392,7 +392,7 @@ export class JobPostListService {
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
 		const latestStatus = jobPost.status_history[jobPost.status_history.length - 1];
-		return latestStatus.status.name === 'Requested - Approved';
+		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
 
 	inviteNominatedCandidate(jobPostId: string, email: string): Observable<any> {

@@ -5,7 +5,7 @@
 				*ngIf="
 					received &&
 					type === 'job_requisitions' &&
-					jobPost?.latest_status?.status?.name === 'Requested - Pending'
+					jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING
 				"
 				(checkboxUpdated)="checkboxUpdated()"
 				[input]="jobSelected"

@@ -22,7 +22,7 @@
 			[jobPost]="jobPost"
 			[form]="form"
 			[type]="type"
-			[isSelected]="jobPost.jobSelected"
+			[isSelected]="jobPost?.jobSelected || false"
 			[received]="received"
 			(jobPostUpdated)="updateJobPost($event)"
 			(selectedUpdated)="selectedUpdated($event)"
