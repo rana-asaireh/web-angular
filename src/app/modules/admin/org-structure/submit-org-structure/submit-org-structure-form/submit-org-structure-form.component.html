@@ -24,11 +24,7 @@
 					<label class="col-12 px-0">
 						{{ 'settings.org_structure.level' | translate }} {{ index + 1 }}
 					</label>
-					<hyr-form-input
-						[controlName]="'name'"
-						[input]="levelName"
-						[form]="levelGroup(index)"
-					></hyr-form-input>
+					<hyr-form-input controlName="name" [input]="levelName" [form]="levelGroup(index)"></hyr-form-input>
 				</div>
 			</div>
 		</div>

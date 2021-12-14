@@ -13,6 +13,9 @@
 	></hyr-org-struct-approvers-submit-form>
 </div>
 <div class="modal-footer justify-content-center border-0 py-3">
+	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
+		{{ 'others.cancel' | translate }}
+	</button>
 	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
 		{{ 'others.ok' | translate }}
 	</button>

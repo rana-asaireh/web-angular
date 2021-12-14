@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
@@ -58,15 +58,15 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 		private usersService: UsersService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
 		this.getUsersList();
 		this.approversLevelsCounter.value = this.currentFinalApprovers.length || 1;
-		this.addFields();
-		setTimeout(() => {
-			this.patchDropDownMenues();
-		});
+		if (this.currentFinalApprovers?.length) {
+			this.addFields();
+		}
 	}
 
 	patchDropDownMenues(): void {
@@ -77,8 +77,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 				admins: currentSelected,
 			});
 		});
-		const approvers = this.adminsOptions.filter(option => !this.selectedUsers.includes(option?.key));
-		this.admins.options = approvers;
+		this.admins.options = this.adminsOptions.filter(option => !this.selectedUsers.includes(option?.key));
 	}
 
 	getUsersList(searchQuery: any = ''): void {
@@ -108,6 +107,8 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			approversLevelsCounter: this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 			currentFinalApprovers: this.fb.array(fields),
 		});
+		this.ref.detectChanges();
+		this.patchDropDownMenues();
 	}
 
 	updateSelectedUsers(): void {
@@ -119,8 +120,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 				}
 			});
 		});
-		const approvers = this.adminsOptions.filter(option => !this.selectedUsers.includes(option?.key));
-		this.admins.options = approvers;
+		this.admins.options = this.adminsOptions.filter(option => !this.selectedUsers.includes(option?.key));
 	}
 
 	get levels(): FormArray {
@@ -128,7 +128,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	}
 
 	levelGroup(index: number): FormGroup {
-		return this.levels.controls[index] as FormGroup;
+		return this?.levels?.controls[index] as FormGroup;
 	}
 
 	addLevel(): void {
