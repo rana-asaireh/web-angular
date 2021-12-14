@@ -12,7 +12,7 @@
 			>
 			{{ projectLocations || '-' }}
 		</div>
-		<div class="mt-1">
+		<div class="mt-1" *ngIf="!websiteSettingsService.isHiddenField(HIDDEN_FIELDS.NATIONALITY)">
 			<span class="text-headings text-primary mr-1"
 				>{{ 'settings.stages_builder.candidate_nationalities' | translate }}:</span
 			>

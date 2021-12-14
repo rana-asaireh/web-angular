@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { HIDDEN_FIELDS } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-checklist-item-criteria-section',
@@ -12,8 +14,9 @@ export class ChecklistItemCriteriaSectionComponent implements OnInit {
 	projectLocations = '';
 	candidateNationalities = '';
 	countriesOfResidence = '';
+	HIDDEN_FIELDS = HIDDEN_FIELDS;
 
-	constructor() {}
+	constructor(public websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnInit(): void {
 		this.projectLocations =
