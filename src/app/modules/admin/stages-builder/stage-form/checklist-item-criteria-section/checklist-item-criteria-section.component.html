@@ -1,12 +1,9 @@
 <div class="mb-1">
-	<div class="d-flex justify-content-between align-items-center criteria-section">
+	<div class="d-flex align-items-center criteria-section cursor-pointer my-2" (click)="collapse.toggle()">
 		<div class="font-weight-bold">{{ 'settings.stages_builder.criteria' | translate }}</div>
-		<hyr-button
-			[icon]="sectionCollapsed ? 'add' : 'remove'"
-			(click)="collapse.toggle()"
-			[attr.aria-expanded]="!sectionCollapsed"
-			aria-controls="collapseExample"
-		></hyr-button>
+		<span class="icon material-icons fs-19 mx-2">
+			{{ sectionCollapsed ? 'add' : 'remove' }}
+		</span>
 	</div>
 	<div #collapse="ngbCollapse" [(ngbCollapse)]="sectionCollapsed" class="w-100">
 		<div>
