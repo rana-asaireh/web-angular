@@ -7,11 +7,11 @@
 	(dropdownChanged)="dropDownChanged.emit($event)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
-	*ngIf="countrySchema && renderCountryWithCity"
+	*ngIf="countrySchema"
 	[inputSchema]="countrySchema"
 	[form]="formGroup"
 	[dropdownKey]="DROPDOWN_VALUES.COUNTRIES"
-	[dropdownType]="DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
+	[dropdownType]="inputData?.dropdown_values_type || DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
 	(dropDownChanged)="countryChanged($event)"
 	(dropDownCleared)="countryCleared()"
 ></hyr-dropdown-values-renderer>
@@ -20,7 +20,7 @@
 	[inputSchema]="inputSchema"
 	[form]="formGroup"
 	[dropdownKey]="inputData.dropdown_values_key || null"
-	[dropdownType]="DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
+	[dropdownType]="inputData?.dropdown_values_type || DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
 	[selectedCountry]="selectedCountry"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
 ></hyr-dropdown-values-renderer>

@@ -89,7 +89,7 @@
 					[formGroup]="formGroup"
 					[inputData]="child.dynamicInput"
 					(dropDownChanged)="filterChanged.emit()"
-					(radioChanged)="filterChanged.emit()"
+					(checkboxUpdated)="filterChanged.emit()"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div *ngIf="child.isDateRange" class="w-100">

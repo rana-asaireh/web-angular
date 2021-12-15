@@ -20,7 +20,7 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
-	@Input() hideMainFields = false;
+	@Input() hideMainFields = false; // to prevent edit pre-defined fields
 	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -34,6 +34,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		},
 		config: {
 			translationsPrefix: 'settings.form_builder',
+			isSearchable: true,
 		},
 	});
 	dropdownValues: InputBase<string> = new Dropdown({
@@ -48,6 +49,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		}),
 		validation: {
 			required: true,
+		},
+		config: {
+			isSearchable: true,
 		},
 	});
 	inputLabel: InputBase<string> = new TextArea({

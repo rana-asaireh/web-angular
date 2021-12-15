@@ -134,11 +134,12 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
 					this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && { selectedCountry: this.selectedCountry }),
 			};
+			const dropDownList = apiPaths.admin.dropdownValues[this.dropdownKey];
 			this.listService
 				.getList(
-					apiPaths.admin.dropdownValues[this.dropdownKey],
+					dropDownList || apiPaths.admin.dropdownValues,
 					options,
-					this.dropdownType,
+					dropDownList ? this.dropdownType : this.dropdownKey,
 					this.hasTranslations,
 				)
 				.subscribe(data => {
