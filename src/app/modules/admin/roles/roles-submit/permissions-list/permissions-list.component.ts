@@ -14,6 +14,7 @@ export class PermissionsListComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() categoriesList = [];
 	@Input() permissionsList: string[] = [];
+	@Input() isViewMode = false;
 
 	checkBox = new Checkbox({
 		key: 'perm._id',
@@ -42,6 +43,9 @@ export class PermissionsListComponent implements OnInit {
 			this.setupPermissionsInputs(result);
 			this.setupCategoriesInputs(result);
 			this.patchPreSelectedPermissions();
+			if (this.isViewMode) {
+				this.formGroup.disable();
+			}
 		});
 	}
 

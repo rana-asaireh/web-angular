@@ -1,6 +1,9 @@
 <div class="h-100 light-shadow">
-	<header class="page-head fs-18 text-capitalize">
+	<header class="page-head fs-18 text-capitalize" *ngIf="!isViewMode">
 		{{ 'settings.roles.' + (roleId ? 'edit_role' : 'add_role') | translate }}
 	</header>
-	<hyr-roles-submit-form [roleId]="roleId"></hyr-roles-submit-form>
+	<header class="page-head fs-18 text-capitalize" *ngIf="isViewMode">
+		{{ 'settings.roles.view_role' | translate }}
+	</header>
+	<hyr-roles-submit-form [roleId]="roleId" [isViewMode]="isViewMode"></hyr-roles-submit-form>
 </div>
