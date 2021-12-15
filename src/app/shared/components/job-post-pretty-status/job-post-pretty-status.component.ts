@@ -15,7 +15,9 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.setStatusText();
+		if (this.status) {
+			this.setStatusText();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
