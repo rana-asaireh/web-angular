@@ -456,6 +456,26 @@ export class StagesComponent implements OnInit {
 				control: formGroupValue?.query,
 				single: true,
 			},
+			{
+				name: 'active_complete',
+				control: formGroupValue?.status?.active_complete,
+				single: true,
+			},
+			{
+				name: 'active_incomplete',
+				control: formGroupValue?.status?.active_incomplete,
+				single: true,
+			},
+			{
+				name: 'inactive',
+				control: formGroupValue?.status?.inactive,
+				single: true,
+			},
+			{
+				name: 'from_internal_database',
+				control: formGroupValue?.status?.from_internal_database,
+				single: true,
+			},
 		];
 		const params = this.processFilterService.processFilters(filterSchema);
 		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
