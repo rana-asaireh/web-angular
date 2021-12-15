@@ -226,6 +226,7 @@ export interface ExtraDetailsPopulated {
 	immediately: boolean;
 	salary_scale_units: any;
 	jobseeker_registration_form: string[];
+	certifications?: string[];
 }
 
 export interface PreferablePopulated {

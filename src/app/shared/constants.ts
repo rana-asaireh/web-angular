@@ -165,6 +165,9 @@ export const ADMIN_ROLES = {
 	DROPDOWN_UPDATE: 'dropdowns_update',
 	DROPDOWN_DELETE: 'dropdowns_delete',
 	DROPDOWN_LIST: 'dropdowns_list',
+	CERTIFICATIONS_CREATE: 'certifications_create',
+	CERTIFICATIONS_UPDATE: 'certifications_update',
+	CERTIFICATIONS_DELETE: 'certifications_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -472,6 +475,7 @@ export enum DROPDOWN_VALUES {
 	SPECIALTY = 'specialty',
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
+	CERTIFICATES = 'certificates',
 }
 
 export const COPY_JOB_POST_TYPES = {

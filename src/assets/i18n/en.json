@@ -262,7 +262,9 @@
             "specialties": "Specialties",
             "internal_database": "Internal Database",
             "project_fields": "Project Fields",
-            "project_subfields": "Project Subfields"
+            "project_subfields": "Project Subfields",
+            "certificates": "Certificates",
+            "benefits": "Benefits"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -574,7 +576,11 @@
             "dropdowns_list": "Dropdown - List",
             "Internal Database": "Internal Database",
             "dropdowns": "Dropdown",
-            "description": "Description"
+            "description": "Description",
+            "certifications": "Certifications",
+            "certifications_create": "Certifications - Create",
+            "certifications_update": "Certifications - Update",
+            "certifications_delete": "Certifications - Delete"
         },
         "evaluation_form": {
             "select_category": "Select Category",

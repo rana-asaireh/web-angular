@@ -328,6 +328,16 @@
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
+				{{ 'settings.dropdown_values.certificates' | translate }}
+			</h2>
+		</div>
+		<div class="p-4">
+			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="certificates"></hyr-dynamic-input-painter>
+		</div>
+	</div>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<div class="page-head py-3">
+			<h2 class="fs-16 m-0">
 				{{ 'man_power_plan.job_description' | translate }}
 			</h2>
 		</div>

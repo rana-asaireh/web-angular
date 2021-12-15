@@ -253,7 +253,9 @@
 			"specialties": "التخصصات",
 			"internal_database": "قاعدة البيانات الداخلية",
 			"project_fields": "حقول المشروع",
-			"project_subfields": "الحقول الفرعية للمشروع"
+			"project_subfields": "الحقول الفرعية للمشروع",
+			"certificates": "الشهادات",
+			"benefits": "الميزات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -518,7 +520,11 @@
 			"dropdowns_list": "القائمة المنسدلة - قائمة",
 			"Internal Database": "قاعدة البيانات الداخلية",
 			"dropdowns": "القائمة المنسدلة",
-			"description": "الوصف"
+			"description": "الوصف",
+			"certifications": "الشهادات",
+			"certifications_create": "الشهادات - إنشاء",
+			"certifications_update": "الشهادات - تحديث",
+			"certifications_delete": "الشهادات - حذف"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
@@ -1249,7 +1255,7 @@
 		"from": "من",
 		"to": "إلى"
 	},
-"forget_password": {
+	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
 		"your_email": "بريدك الالكتروني",
 		"email_sent_to_you": "تم إرسال بريد إلكتروني إليك لإعادة تعيين كلمة المرور الخاصة بك.",
