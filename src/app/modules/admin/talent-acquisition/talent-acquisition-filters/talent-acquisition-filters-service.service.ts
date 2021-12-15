@@ -26,6 +26,7 @@ import { UniversitiesList } from '@shared/models/universities.model';
 import { Router } from '@angular/router';
 import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs/operators';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
+import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -42,6 +43,7 @@ export class TalentAcquisitionFiltersServiceService {
 		private router: Router,
 		private registrationFormService: RegistrationFormService,
 		private candidateSearchService: CandidateSearchService,
+		private agencyService: AgencyService,
 	) {}
 
 	getDefaultFilters(): Observable<any> {
@@ -60,6 +62,7 @@ export class TalentAcquisitionFiltersServiceService {
 			this.loadMaritalStatusesList(),
 			this.websiteSettingsService.getWebsiteSettings(),
 			this.registrationFormService.getRegistrationFormList(),
+			this.loadAgencies(),
 		]).subscribe(
 			([
 				countriesList,
@@ -76,6 +79,7 @@ export class TalentAcquisitionFiltersServiceService {
 				maritalStatusList,
 				websiteSettings,
 				registrationForms,
+				agencies,
 			]) => {
 				this.hasMultipleRegestrationForms = (registrationForms as any[])?.length > 1 ? true : false;
 				const filterSections: FilterAccordionSection[] = [
@@ -355,6 +359,13 @@ export class TalentAcquisitionFiltersServiceService {
 								},
 							}),
 						],
+					},
+					{
+						type: 'accordion',
+						key: 'agency',
+						hideSearchBar: true,
+						title: this.translate.instant('job_seeker.agency'),
+						children: this.getSectionChildren(agencies),
 					},
 					...this.getInternalDatabaseFilters(websiteSettings as WebsiteSettings),
 				];
@@ -651,16 +662,14 @@ export class TalentAcquisitionFiltersServiceService {
 				],
 			},
 			...this.getInternalDatabaseFilters(webSiteSettings),
-		];
-		if (filters?.agency?.length) {
-			facets.unshift({
+			{
 				type: 'accordion',
 				key: 'agency',
 				hideSearchBar: true,
-				title: this.translate.instant('job_seeker.agency'),
+				title: this.translate.instant('job_seeker.agencies'),
 				children: this.getSectionCheckboxesList(filters.agency, 'agency'),
-			});
-		}
+			},
+		];
 		if (registrationForms && registrationForms?.length > 1) {
 			facets.unshift({
 				type: 'accordion',
@@ -1005,6 +1014,9 @@ export class TalentAcquisitionFiltersServiceService {
 			{ name: term },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 		);
+	}
+	loadAgencies(term: string = ''): Observable<List> {
+		return this.agencyService.getAgenciesList({ name: term });
 	}
 	getSectionChildren(list: any, prefix?: string): any {
 		if (prefix === 'notice_period') {
