@@ -1895,7 +1895,12 @@
 		"calculate_benchmark": "حساب المعيار",
 		"project": "المشروع",
 		"job_title": "المسمى الوظيفي",
-		"calculate": "احسب"
+		"calculate": "احسب",
+		"job_details": "تفاصيل الوظيفة",
+		"org_structure": "الهيكل التنظيمي",
+        "org_units": "وحدات الهيكل التنظيمي",
+        "job": "المسمى الوظيفي",
+        "view_job_details": "عرض تفاصيل الوظيفة"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
