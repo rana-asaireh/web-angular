@@ -42,12 +42,11 @@ export class SalaryBenefitsService {
 	}
 
 	generateBenefitPayload(salaryBenefitsData: any): any {
+		const salaryScaleUnits: string[] = Object.values(salaryBenefitsData.salary_scale_units).filter(
+			unit => unit,
+		) as string[];
 		return {
-			salary_scale_units: salaryBenefitsData.salaryScaleLevels
-				.map((level: any) => {
-					return level.name;
-				})
-				.filter((level: string) => level),
+			salary_scale_units: salaryScaleUnits,
 			organization_structure: salaryBenefitsData.mainInfo.org_structure,
 			country:
 				salaryBenefitsData.mainInfo.country && salaryBenefitsData.mainInfo.country.length
