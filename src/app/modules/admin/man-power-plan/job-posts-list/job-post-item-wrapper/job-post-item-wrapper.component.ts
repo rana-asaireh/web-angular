@@ -176,7 +176,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				this.filters = response.filters;
 				this.jobPostList = response.responseData;
 				if (this.selectAllJobs) {
-					this.setSelected();
+					this.setAllSelected();
 				}
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				this.fillFilterSections(isOnLoad);
@@ -184,7 +184,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			});
 	}
 
-	setSelected(): void {
+	setAllSelected(): void {
+		// set all jobs with status Request pending as selected by default if use click on select all pages
 		this.jobPostList?.docs
 			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
 			.map((job: JobPost) => (job.jobSelected = true));
@@ -341,8 +342,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
 			id = 'EX-' + id;
 		}
-		console.log('=> ', id);
-		console.log('=> ', this.selectedJobs);
 		const index = this.selectedJobs.indexOf(id);
 		if (index === -1) {
 			this.selectedJobs.push(id);
@@ -362,9 +361,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	onSelectAllPages(): void {
 		this.selectAllJobs = !this.selectAllJobs;
 		this.selectedJobs = [];
-		this.jobPostList?.docs
-			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
-			.map((job: JobPost) => (job.jobSelected = true));
+		this.setAllSelected();
 	}
 
 	onSelectFirstPage(event: boolean): void {

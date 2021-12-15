@@ -73,7 +73,6 @@ export interface JobAction {
 	labelAll: string;
 	roles: string[];
 	confirmationLabel: string;
-	confirmationLabel2: string;
 }
 export interface JobPost {
 	views: number;
