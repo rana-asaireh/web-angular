@@ -5,7 +5,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { FIXED_ROLES_KEYS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
@@ -21,6 +21,7 @@ import { InternalDatabaseService } from 'src/app/modules/admin/internal-database
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -39,6 +40,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -87,13 +89,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
+		const isInterviewer = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
 		this.actionsList = [
 			{
 				key: 'rank_application',
 				icon: 'trending_up',
 				modal: this.rankApplicationModal,
 				title: 'talent_acquisition.rank_application',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction() && !isInterviewer,
 			},
 			{
 				key: 'show_profile',
@@ -119,7 +122,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				icon: 'highlight_off',
 				modal: this.rejectCandidateModal,
 				title: 'talent_acquisition.reject_candidate',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction() && !isInterviewer,
 			},
 			{
 				key: 'show_applicant_cv',
@@ -135,7 +138,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_tags',
 				modal: this.addTagModal,
 				actionName: 'addTag',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction() && !isInterviewer,
 			},
 			{
 				key: 'rate_applicant',
@@ -143,7 +146,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction() && !isInterviewer,
 			},
 			{
 				key: 'show_applicant_history',
@@ -151,7 +154,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction() && !isInterviewer,
 			},
 			{
 				key: 'add_to_folder',
@@ -159,7 +162,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction() && !isInterviewer,
 			},
 			{
 				key: 'remove_from_folder',
@@ -168,7 +171,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
-				isAllowed: this.permissionsService.isAllowedAction('remove_from_folder'),
+				isAllowed: this.permissionsService.isAllowedAction('remove_from_folder') && !isInterviewer,
 			},
 			{
 				actionName: 'shareToAgency',
