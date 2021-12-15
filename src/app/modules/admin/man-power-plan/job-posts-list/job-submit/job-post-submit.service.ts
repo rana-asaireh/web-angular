@@ -17,6 +17,7 @@ import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
 import { ADMIN_ROLES } from '@shared/constants';
+import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -95,6 +96,7 @@ export class JobPostSubmitService {
 		formData: any,
 		levelsApprovers: any[],
 		hiringManagers: any[],
+		jobExtraFields: JobExtraFieldInput[],
 		basicDetailsOnly?: boolean,
 	): JobPost {
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -201,6 +203,7 @@ export class JobPostSubmitService {
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
+			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 		} as JobPost;
 	}
 
@@ -361,6 +364,7 @@ export class JobPostSubmitService {
 					cv: nominatedCandidate.cv,
 				};
 			}),
+			...(jobPost.job_extra_fields && { jobExtraFields: jobPost.job_extra_fields }),
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
 			hiddenFields: jobPost.hidden_fields,

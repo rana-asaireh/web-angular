@@ -13,11 +13,12 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { Language } from '@shared/models/languages.model';
-import { LANGUAGE, USER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LANGUAGE, USER_TYPES } from '@shared/constants';
 import { MetaService } from '@shared/services/meta.service';
 import { META_TAGS_NAMES } from '@shared/constants';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
+import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -47,7 +48,9 @@ export class JobDetailsComponent implements OnInit {
 	iconUrl = '';
 	currency = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
-	public USER_TYPES = USER_TYPES;
+	inputBuilderTypes = INPUT_BUILDER_TYPES;
+	ExtraFields: JobExtraFieldInput[] | undefined = [];
+	USER_TYPES = USER_TYPES;
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -59,11 +62,39 @@ export class JobDetailsComponent implements OnInit {
 		});
 	}
 
+	formatExtraFields(): void {
+		this.ExtraFields = this.jobDetails?.job_extra_fields?.map(field => {
+			field.values = field?.values?.map((value: any) => {
+				const currentValue = { value: '', comment: '' };
+				if (value?.option) {
+					currentValue.value = value.option;
+				} else if (value?.translations) {
+					value = value.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()];
+					currentValue.value = value?.job_seeker || value?.job_post;
+				}
+				if (value.with_comment) {
+					currentValue.comment = field?.comment || '';
+				}
+				return currentValue;
+			});
+			if (field.type === this.inputBuilderTypes.UPLOAD) {
+				field.config = { ...field.config, hideTopLabel: true };
+			}
+			return field;
+		});
+		this.ExtraFields = this.ExtraFields?.filter(
+			field =>
+				this.checkExtraFieldIfExists(field) &&
+				!this.websiteSettingsService.isHiddenField(field.label) &&
+				field.visible_to_jobseeker,
+		);
+	}
+
 	getJobDetails(id: null | string): any {
 		this.jobSeekerJobsService.getJobDetails(id).subscribe(
 			(data: any) => {
 				this.jobDetails = data as JobPostGETModel;
-
+				this.formatExtraFields();
 				// translate main sections
 				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 					[
@@ -200,6 +231,18 @@ export class JobDetailsComponent implements OnInit {
 		modal.result.then(() => {}).catch(() => {});
 	}
 
+	checkExtraFieldIfExists(item: DynamicInput): boolean {
+		// check extra field answers
+		if (item.hasOwnProperty('with_comment') && !item?.answer && !item?.answer?.length) {
+			return false;
+		}
+		// check for hidden field
+		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
+			return false;
+		}
+		return true;
+	}
+
 	checkFieldIfExists(item: any): boolean {
 		// check for null, empty and undefined
 		if (typeof item.value === 'undefined' || item.value === null || item.value === '') {
@@ -212,5 +255,24 @@ export class JobDetailsComponent implements OnInit {
 		}
 
 		return true;
+	}
+
+	// formatDropDownList(): void {
+	// 	this.jobDetails.job_extra_fields?.map(field => {
+	// 		if (field.type === this.inputBuilderTypes.DROPDOWN_LIST) {
+	// 			const selectedOption: Option[] =
+	// 				field.options?.filter(option => option._id === field.answer?.[0]) || [];
+	// 			field.answer = [selectedOption.pop()?.option || ''];
+	// 		}
+	// 	});
+	// }
+	showValue(value: any): string {
+		if (value?.option) {
+			return value.option;
+		} else if (value?.translations) {
+			value = value.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()];
+			return value?.job_seeker || value?.job_post;
+		}
+		return value;
 	}
 }

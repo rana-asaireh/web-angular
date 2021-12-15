@@ -46,6 +46,7 @@ import { SkillsList } from '@shared/models/skills.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -68,6 +69,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
+	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	today = new Date();
 	title: InputBase<string> = new TextBox({
@@ -1064,6 +1066,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.jobExtraFields?.currentValue) {
+			this.jobExtraFields = changes.jobExtraFields.currentValue;
+		}
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
 			this.setJobRequestEndDateValidators(changes?.formInitialValue?.currentValue?.isJobRequestLimited);
 		}

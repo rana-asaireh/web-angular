@@ -12,7 +12,13 @@ import { OrgStructureUnitsService } from '../../../../org-structure/org-structur
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
-import { FIXED_ROLES_KEYS, JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	FIXED_ROLES_KEYS,
+	INPUT_BUILDER_TYPES,
+	JOB_POST_ITEM_ACTIONS,
+	REDIRECT_AFTER_TIME,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { HiringManager, JobPost, UnitApprover, JobPostGETModel } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -21,6 +27,9 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
+import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -48,6 +57,7 @@ export class JobSubmitComponent implements OnInit {
 	isCopy = false;
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
+	jobExtraFields: JobExtraFieldInput[];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -63,7 +73,10 @@ export class JobSubmitComponent implements OnInit {
 		private router: Router,
 		private usersService: UsersService,
 		private websiteSettingsService: WebsiteSettingsService,
-	) {}
+		private jobExtraFieldsService: JobExtraFieldsService,
+	) {
+		this.jobExtraFields = [];
+	}
 
 	ngOnInit(): void {
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
@@ -86,27 +99,45 @@ export class JobSubmitComponent implements OnInit {
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [{ name: 'limit', value: '1000' }]),
 			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }]),
-		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, hiringManagers, recruiters]) => {
-			this.orgStructureList = currentUserOrgStructures;
-			this.admins = admins;
-			this.recruitersList = recruiters;
-			this.hiringManagersList = hiringManagers;
-			// if id passed, then we are editing job post
-			this.salaryScaleLevels = salaryScaleStructure;
-			if (this.id) {
-				this.isFullDetails = true;
-				// here we need to load job post data
-				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
-					if (this.isCopy) {
-						response = this.setupUnitsApproversAndHiringManagers(response);
-					}
-					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
-					this.jobHiringManagers = response.basic_details.hiring_managers;
-					this.jobApprovers = response.basic_details.approvers;
-					this.numberOfApplications = response.applicants_count;
-				});
-			}
-		});
+			this.jobExtraFieldsService.getOne(),
+		]).subscribe(
+			([
+				currentUserOrgStructures,
+				admins,
+				salaryScaleStructure,
+				hiringManagers,
+				recruiters,
+				jobExtraFieldsGroup,
+			]) => {
+				this.orgStructureList = currentUserOrgStructures;
+				this.admins = admins;
+				this.recruitersList = recruiters;
+				this.hiringManagersList = hiringManagers;
+				// if id passed, then we are editing job post
+				this.salaryScaleLevels = salaryScaleStructure;
+				if (this.id) {
+					this.isFullDetails = true;
+					// here we need to load job post data
+					this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
+						if (this.isCopy) {
+							response = this.setupUnitsApproversAndHiringManagers(response);
+						}
+						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+						this.jobHiringManagers = response.basic_details.hiring_managers;
+						this.jobApprovers = response.basic_details.approvers;
+						this.numberOfApplications = response.applicants_count;
+						if (response?.job_extra_fields?.length) {
+							this.fillExtraFieldsValuesFromResponse(
+								jobExtraFieldsGroup?.job_extra_fields,
+								response?.job_extra_fields,
+							);
+						} else {
+							this.jobExtraFields = jobExtraFieldsGroup.job_extra_fields;
+						}
+					});
+				}
+			},
+		);
 	}
 
 	// setup default unit approvers and hiring managers in case of copying a job post by manipulating job post details response
@@ -193,10 +224,11 @@ export class JobSubmitComponent implements OnInit {
 				});
 
 				if (this.isFullDetails) {
+					this.fillExtraFieldsValuesFromForm();
 					if (this.id && !this.isCopy) {
-						this.updateJobPost(formData, levelsApprovers, hiringManagers);
+						this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 					} else {
-						this.createWithFullDetails(formData, levelsApprovers, hiringManagers);
+						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 					}
 				} else {
 					this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
@@ -213,12 +245,18 @@ export class JobSubmitComponent implements OnInit {
 		return this.nominatedCandidatesEmailsUnique.every(emailUnique => emailUnique);
 	}
 
-	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+	createWithFullDetails(
+		formData: any,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: any[],
+		jobExtraFields: JobExtraFieldInput[],
+	): void {
 		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
 			formData,
 			levelsApprovers,
 			hiringManagers,
+			jobExtraFields,
 		) as JobPost;
 		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
@@ -249,9 +287,16 @@ export class JobSubmitComponent implements OnInit {
 
 	createWithBasicDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
 		this.loading = true;
+		const jobExtraFields: JobExtraFieldInput[] = [];
 		this.jobPostListService
 			.createWithBasicDetails(
-				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers, true),
+				this.jobPostSubmitService.fromFormModelToAPIModel(
+					formData,
+					levelsApprovers,
+					hiringManagers,
+					jobExtraFields,
+					true,
+				),
 			)
 			.subscribe(
 				() => {
@@ -273,13 +318,23 @@ export class JobSubmitComponent implements OnInit {
 			);
 	}
 
-	updateJobPost(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+	updateJobPost(
+		formData: any,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: any[],
+		jobExtraFields: JobExtraFieldInput[],
+	): void {
 		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		this.loading = true;
 		this.jobPostListService
 			.update(
 				this.id,
-				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers) as JobPost,
+				this.jobPostSubmitService.fromFormModelToAPIModel(
+					formData,
+					levelsApprovers,
+					hiringManagers,
+					jobExtraFields,
+				) as JobPost,
 			)
 			.subscribe(
 				() => {
@@ -305,6 +360,9 @@ export class JobSubmitComponent implements OnInit {
 		this.isFullDetails = true;
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
+		this.jobExtraFieldsService.getOne().subscribe((extraFields: JobExtraFieldsGroup) => {
+			this.jobExtraFields = extraFields.job_extra_fields;
+		});
 	}
 
 	doExtraActions(): Promise<any> {
@@ -343,6 +401,58 @@ export class JobSubmitComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
+		});
+	}
+
+	fillExtraFieldsValuesFromForm(): void {
+		if (!this.jobExtraFields.length) {
+			return;
+		}
+		const fields: JobExtraFieldInput[] = [];
+		const formInputValue: any = this.form.value;
+		this.jobExtraFields.forEach(field => {
+			// get controlInputValues from form values
+			let controlInputValues = formInputValue?.[field.label];
+			if (controlInputValues) {
+				if (field.type === INPUT_BUILDER_TYPES.DATE) {
+					// change time object to String
+					controlInputValues = yearMonthDay(controlInputValues);
+				}
+				// get comments if exists
+				const controlCommentInputValue = formInputValue?.[`${field.label}_comment`];
+				if (controlCommentInputValue) {
+					field.comment = controlCommentInputValue;
+				} else {
+					field.comment = '';
+				}
+				// store answer must be Array.
+				field.answer = Array.isArray(controlInputValues) ? controlInputValues : [controlInputValues];
+				fields.push(field);
+			}
+		});
+		this.jobExtraFields = fields;
+	}
+
+	fillExtraFieldsValuesFromResponse(
+		jobExtraFieldsSource: JobExtraFieldInput[],
+		jobExtraFieldsFromJobPost: JobExtraFieldInput[],
+	): void {
+		if (!jobExtraFieldsSource?.length) {
+			// TBDiscuss: if the extra fields are deleted, it remove the old one.
+			this.jobExtraFields = [];
+			return;
+		}
+		jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
+			// find index from JobPostExtraFields, if field from JobExtraFields is exists
+			const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
+			if (index > -1) {
+				// if exists, fill answered data from jobpost details
+				field.answer = jobExtraFieldsFromJobPost[index]?.answer;
+				field.comment = jobExtraFieldsFromJobPost[index]?.comment;
+				field.options = jobExtraFieldsFromJobPost[index]?.options;
+				// if you want more details from JobPostExtraFields you can use this.jobExtraFields({...field, ...jobExtraFieldsFromJobPost[index]})
+			}
+			this.jobExtraFields.push(field);
 		});
 	}
 }

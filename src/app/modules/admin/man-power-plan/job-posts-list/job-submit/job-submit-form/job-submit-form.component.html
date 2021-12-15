@@ -403,4 +403,14 @@
 			[emailsUnique]="nominatedCandidatesEmailsUnique"
 		></hyr-job-post-nomination-form>
 	</div>
+	<div class="row no-gutters mt-4 bg-white" *ngIf="jobExtraFields?.length">
+		<div class="page-head mb-3">
+			{{ 'man_power_plan.extra_fields' | translate }}
+		</div>
+		<div class="col-md-6 col-lg-3 mb-2" *ngFor="let field of jobExtraFields">
+			<div class="h-100 my-1 mx-1 p-3 bg-white primary-border primary-radius main-info-card">
+				<hyr-dynamic-input-painter [formGroup]="form" [inputData]="field"></hyr-dynamic-input-painter>
+			</div>
+		</div>
+	</div>
 </div>

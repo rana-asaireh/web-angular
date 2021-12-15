@@ -7,6 +7,10 @@ export const USER_STATUS = {
 };
 
 export const ADMIN_ROLES = {
+	JOB_EXTRA_FIELDS_LIST: 'job_extra_fields_list',
+	JOB_EXTRA_FIELDS_CREATE: 'job_extra_fields_create',
+	JOB_EXTRA_FIELDS_UPDATE: 'job_extra_fields_update',
+	JOB_EXTRA_FIELDS_DELETE: 'job_extra_fields_delete',
 	ADMINS_LIST: 'admins_list',
 	ADMINS_UPDATE: 'admins_update',
 	ADMINS_CREATE: 'admins_create',
@@ -446,7 +450,6 @@ export const INPUT_BUILDER_TYPES = {
 	PHONE: 'phone',
 	VISA_DROPDOWN: 'visa', // TODO: To be removed
 };
-
 export enum DROPDOWN_VALUES {
 	SECTORS = 'sectors',
 	FUNCTIONAL_AREAS = 'functionalAreas',
@@ -541,4 +544,39 @@ export const A4_SIZE = {
 
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
+};
+
+export const DROPDOWN_MODLES = {
+	SECTORS: 'Sector',
+	FUNCTIONAL_AREAS: 'FunctionalArea',
+	COUNTRIES: 'Country',
+	CITIES: 'City',
+	UNIVERSITIES: 'University',
+	EDUCATION_LEVELS: 'EducationalLevel',
+	STUDY_MAJORS: 'StudyMajor',
+	EXPERIENCE_LEVELS: 'ExperienceLevel',
+	GENDERS: 'Gender',
+	MARITAL_STATUSES: 'MaritalStatus',
+	VISA_STATUSES: 'VisaStatus',
+	SKILLS: 'Skill',
+	LANGUAGES: 'Language',
+	BENEFITS: 'Benefit',
+	JOB_TYPES: 'JobType',
+	DEPARTMENTS: 'Department',
+	LOCATIONS: 'Location',
+	HIRING_TYPES: 'HiringTypes',
+	HIRING_SOURCES: 'HiringSource',
+	CURRENT_STATUS: 'CurrentStatus',
+	PERFORMANCE_RESULT: 'PerformanceResult',
+	KEY_TALENT: 'KeyTalent',
+	CATEGORY: 'Category',
+	PRODUCT: 'Product',
+	SPECIALTY: 'Specialty',
+	PROJECT_FIELD: 'ProjectField',
+	PROJECT_SUBFIELD: 'ProjectSubField',
+};
+
+export const INPUT_ACTION = {
+	CREATE: 'create',
+	UPDATE: 'update',
 };

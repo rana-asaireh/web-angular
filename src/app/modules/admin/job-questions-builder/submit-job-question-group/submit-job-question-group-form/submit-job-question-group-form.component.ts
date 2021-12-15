@@ -82,6 +82,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 			centered: true,
 			backdrop: 'static',
 		});
+		this.inputBuilderModalReference.componentInstance.action = input ? 'update' : 'create';
 
 		this.inputBuilderModalReference.componentInstance.availableInputTypes = [
 			INPUT_BUILDER_TYPES.TEXT_INPUT,
