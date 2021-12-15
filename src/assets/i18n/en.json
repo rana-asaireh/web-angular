@@ -262,7 +262,9 @@
             "specialties": "Specialties",
             "internal_database": "Internal Database",
             "project_fields": "Project Fields",
-            "project_subfields": "Project Subfields"
+            "project_subfields": "Project Subfields",
+            "certificates": "Certificates",
+            "benefits": "Benefits"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -329,6 +331,7 @@
             "super_admin": "super admin",
             "add_role": "Add new role",
             "edit_role": "Update User Role",
+            "view_role": "View User Role",
             "tabs": "Available Tabs",
             "tabs_content": "Access Privileges",
             "roles_list": "Roles - List",
@@ -572,7 +575,12 @@
             "dropdowns_delete": "Dropdown - Delete",
             "dropdowns_list": "Dropdown - List",
             "Internal Database": "Internal Database",
-            "dropdowns": "Dropdown"
+            "dropdowns": "Dropdown",
+            "description": "Description",
+            "certifications": "Certifications",
+            "certifications_create": "Certifications - Create",
+            "certifications_update": "Certifications - Update",
+            "certifications_delete": "Certifications - Delete"
         },
         "evaluation_form": {
             "select_category": "Select Category",
@@ -901,7 +909,8 @@
             "exclude_project_locations": "Exclude project locations",
             "exclude_candidate_nationalities": "Exclude candidate nationalities",
             "exclude_countries_of_residence": "Exclude countries of residence",
-            "country_of_residence": "Country Of Residence"
+            "country_of_residence": "Country Of Residence",
+            "available_for_job_seeker": "Available for Job Seeker"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",
@@ -1441,6 +1450,7 @@
         "criteriaExperienceLevel": "Criteria Experience Level",
         "criteriaGender": "Criteria Gender",
         "criteriaLanguage": "Criteria Language",
+        "criteriaJobseekerRegistrationForm": "Criteria Registration Form",
         "benefits_and_deductions": "Benefits and Deductions",
         "selection_criteria": "Selection Criteria",
         "restrict_application_from_applying_if_they_do_not_meet_your_selection_from_following_criteria": "Restrict application from applying if they do not meet your selection from following criteria",
@@ -1586,7 +1596,9 @@
         "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date",
         "send_regret_email_to_candidates": "Send regret email to candidates",
         "close_job_post_hint": "All candidates will be moved to the unsuccessful stage.",
-        "note": "Note"
+        "note": "Note",
+        "targeted_jobseeker_registration_forms": "Targeted Jobseeker Registration Forms",
+        "registration_forms": "Registration Forms"
     },
     "talent_acquisition": {
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
@@ -1972,7 +1984,12 @@
         "calculate_benchmark": "Calculate Benchmark",
         "project": "Project",
         "job_title": "Job Title",
-        "calculate": "Calculate"
+        "calculate": "Calculate",
+        "job_details": "Job Details",
+        "org_structure": "Organization Structure",
+        "org_units": "Organization Units",
+        "job": "Job",
+        "view_job_details": "View Job Details"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

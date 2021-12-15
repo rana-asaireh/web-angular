@@ -8,8 +8,7 @@
 			class="nav nav-justified flex-column flex-sm-row"
 			[roles]="'tablist'"
 			[animation]="true"
-			[keyboard]="'changeWithArrows'"
-		>
+			[keyboard]="'changeWithArrows'">
 			<li *ngFor="let category of categories().controls; let catIndex = index" [ngbNavItem]="catIndex">
 				<a ngbNavLink class="text-capitalize p-0 category">
 					<hyr-form-input
@@ -20,6 +19,7 @@
 						[form]="getCategory(catIndex)"
 					>
 					</hyr-form-input>
+					<div class="bar-tab mx-1"></div>
 				</a>
 				<ng-template ngbNavContent>
 					<hr class="mb-4" />
@@ -28,31 +28,25 @@
 							{{ 'settings.roles.tabs_content' | translate }}
 						</span>
 						<div formArrayName="groups" *ngIf="permissionGroups" class="row mt-3">
-							<div
-								*ngFor="let group of permissionGroups(catIndex).controls; index as groupIndex"
-								class="col-12 col-md-4 px-3 pb-3"
-							>
+							<div *ngFor="let group of permissionGroups(catIndex).controls; index as groupIndex" class="col-12 col-md-4 px-3 pb-3">
 								<div class="card">
 									<div class="fs-16 text-headings card-header">
 										{{ 'settings.roles.' + group.get('key')?.value | translate }}
 									</div>
 									<div class="card-body">
-										<div
-											*ngFor="
+										<div *ngFor="
 												let permission of groupPermissions(catIndex, group.get('key')?.value)
 													.controls;
 												index as perIndex
 											"
-											class="permission"
-										>
+											class="permission">
 											<hyr-form-input
 												controlName="checked"
 												class="text-capitalize text-headings font-weight-bold"
 												[input]="getPermissionGroupControl(permission.get('permission')?.value)"
 												fGroupName="permission"
 												[form]="getGroupItem(catIndex, groupIndex, perIndex)"
-												(checkboxUpdated)="checkboxUpdated(categories().controls[catIndex])"
-											>
+												(checkboxUpdated)="checkboxUpdated(categories().controls[catIndex])">
 											</hyr-form-input>
 										</div>
 									</div>

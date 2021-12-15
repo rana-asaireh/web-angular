@@ -674,9 +674,58 @@ export class TalentAcquisitionFiltersServiceService {
 	}
 
 	getInternalDatabaseFilters(webSiteSettings?: WebsiteSettings): any[] {
-		if (!this.router.url.includes('candidate-search') || !webSiteSettings?.internal_database) {
+		if (
+			!webSiteSettings?.internal_database ||
+			(!this.router.url.includes('talent-acquisition/application') &&
+				!this.router.url.includes('candidate-search'))
+		) {
 			return [];
 		}
+
+		if (this.router.url.includes('talent-acquisition/application')) {
+			return [
+				{
+					type: 'custom',
+					key: 'status',
+					title: this.translate.instant('talent_acquisition.status'),
+					children: [
+						new Checkbox({
+							key: 'active_complete',
+							label: 'talent_acquisition.active_complete',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'active_incomplete',
+							label: 'talent_acquisition.active_incomplete',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'inactive',
+							label: 'talent_acquisition.inactive',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'from_internal_database',
+							label: 'talent_acquisition.internal_database',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+					],
+				},
+			];
+		}
+
 		return [
 			{
 				type: 'custom',
