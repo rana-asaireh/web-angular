@@ -92,12 +92,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (currentStage) {
 					this.currentStage = currentStage;
 				}
-				if (
-					this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) &&
-					!this.activeInterview
-				) {
+				if (this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage)) {
 					// load the active interview and its evaluation results
-					this.loadActiveInterviewAndEvaluationResults(this.application._id, this.application.current_stage.stage._id);
+					this.loadActiveInterviewAndEvaluationResults(
+						this.application._id,
+						this.application.current_stage.stage._id,
+					);
 				}
 			}
 		}
@@ -240,7 +240,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					);
 					this.refreshApplicant.emit();
 					this.interviewActionFromEditMode = false;
-					this.loadActiveInterviewAndEvaluationResults(this.application._id, this.application.current_stage.stage._id);
+					this.loadActiveInterviewAndEvaluationResults(
+						this.application._id,
+						this.application.current_stage.stage._id,
+					);
 				});
 		}
 	}
