@@ -777,7 +777,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 	];
 	dropdownValuesLoaded = false;
-	salaryScaleLevelsSchemas: any[] = [];
+	salaryScaleLevelsSchemas: Dropdown[] = [];
 	sectorsInfo!: { sectorList: List; term: string };
 	functionalAreaInfo!: { functionalAreaList: List; term: string };
 	minEducationInfo!: { minEducationList: List; term: string };

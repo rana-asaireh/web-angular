@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { SalaryBenefitsService } from '../../../service/salary-benefits.service';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS } from '@shared/constants';
@@ -8,6 +8,7 @@ import { CountriesAndCitiesService } from '../../../../../../dropdown-values/cou
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ScaleLevel } from '@shared/models/salary-scale';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -17,6 +18,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	constructor(
+		private fb: FormBuilder,
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -28,6 +30,8 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	@Input() atLeastOneUnitRequired = false;
 	@Input() benefitDetails!: BenefitItem;
 	@Input() websiteSettings: WebsiteSettings | undefined;
+	@Input() salaryScaleLevels: ScaleLevel[] = [];
+	salaryScaleLevelsSchemas: Dropdown[] = [];
 	selectedCountryId = '';
 	hiddenFields = HIDDEN_FIELDS;
 	offerLettersInput = new Dropdown({
@@ -83,7 +87,9 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.websiteSettings?.currentValue) {
+		if (changes?.salaryScaleLevels?.currentValue) {
+			this.addSalaryScaleLevels(changes?.salaryScaleLevels?.currentValue);
+		} else if (changes.websiteSettings?.currentValue) {
 			this.setDefaultValues(changes.websiteSettings?.currentValue);
 		}
 	}
@@ -152,12 +158,40 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 		);
 	}
 
-	get salaryScaleLevels(): FormArray {
-		return this.formGroup.get('salaryScaleLevels') as FormArray;
+	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
+		this.formGroup.removeControl('salary_scale_units');
+		this.salaryScaleLevelsSchemas = [];
+		const formGroup = {};
+		let currentOption = [];
+		salaryScaleLevels.forEach(level => {
+			currentOption = this.benefitDetails?.salary_scale_units?.filter(
+				unit => unit.level.toString() === level._id,
+			);
+			const schema = new Dropdown({
+				key: level._id,
+				label: '',
+				value: currentOption?.length && currentOption[0]._id,
+				options: level.units?.map((unit, unitIndex) => {
+					return {
+						id: unitIndex,
+						key: unit._id,
+						value: unit.name,
+					};
+				}),
+				config: {
+					hideTopLabel: true,
+					isSearchable: true,
+				},
+			});
+			this.salaryScaleLevelsSchemas.push(schema);
+			formGroup[level._id] = this.inputsGenerator.generateFormControl(schema);
+		});
+		const levelsFormControlsGroup = this.fb.group(formGroup);
+		this.formGroup.addControl('salary_scale_units', levelsFormControlsGroup);
 	}
 
-	levelGroup(index: number): FormGroup {
-		return this.salaryScaleLevels.controls[index] as FormGroup;
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.formGroup.get('salary_scale_units') as FormGroup;
 	}
 
 	get mainInfo(): FormGroup {
@@ -217,7 +251,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 			.subscribe((data: any) => {
 				if (this.nationality.config) {
 					// if nationality not in the list
-					this.benefitDetails?.candidate_nationalities.map((item: any) => {
+					this.benefitDetails?.candidate_nationalities?.map((item: any) => {
 						const candidateNationalityIndex = data.docs.findIndex((nationality: DropdownListItem) => {
 							return nationality._id === item._id;
 						});
@@ -232,7 +266,7 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 						config: {
 							isSearchable: true,
 							multiple: true,
-							currentOption: {
+							currentOption: this.benefitDetails?.candidate_nationalities?.length && {
 								id: this.benefitDetails ? 0 : -1,
 								key: this.benefitDetails?.candidate_nationalities[0]?._id,
 								value: this.benefitDetails?.candidate_nationalities[0]?.job_post,
@@ -283,48 +317,5 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 		this.mainInfo.controls.city.patchValue([]);
 		this.city.options = [];
 		this.getCountriesList();
-	}
-
-	validateSalaryScalesLevels(): void {
-		for (let index = 0; index < this.salaryScaleLevels.controls.length; index++) {
-			if (this.levelSchemas && this.levelSchemas[index]) {
-				this.levelSchemas[index].config.isReadOnly = false;
-			}
-		}
-
-		// disable all next salary scales if previous one is empty
-		for (let i = 0; i < this.salaryScaleLevels.controls.length; i++) {
-			const level = this.salaryScaleLevels.controls[i];
-
-			if (!level.value.name) {
-				this.disableScaleLevelsInRange(i + 1, this.salaryScaleLevels.controls.length);
-				break;
-			}
-		}
-	}
-
-	// disable all next salary scales if previous one is empty
-	disableScaleLevelsInRange(from: number, to: number): void {
-		for (let index = from; index < to; index++) {
-			if (this.levelSchemas && this.levelSchemas[index]) {
-				this.levelSchemas[index].config.isReadOnly = true;
-			}
-			this.levelGroup(index).setValue({ name: null });
-		}
-	}
-
-	oneUnitRequired(): { [key: string]: any } | null {
-		if (this.salaryScaleLevels.controls?.length) {
-			const someHaveValue = this.salaryScaleLevels.controls.some(level => {
-				return !!level.value.name && !level.value.name.length;
-			});
-
-			if (!someHaveValue) {
-				return {
-					required: true,
-				};
-			}
-		}
-		return null;
 	}
 }
