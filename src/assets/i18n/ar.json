@@ -1247,7 +1247,7 @@
 		"from": "من",
 		"to": "إلى"
 	},
-	"forget_password": {
+"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
 		"your_email": "بريدك الالكتروني",
 		"email_sent_to_you": "تم إرسال بريد إلكتروني إليك لإعادة تعيين كلمة المرور الخاصة بك.",
@@ -1361,6 +1361,7 @@
 		"criteriaExperienceLevel": "مستوى خبرة المعايير",
 		"criteriaGender": "معايير الجنس",
 		"criteriaLanguage": "لغة المعايير",
+		"criteriaJobseekerRegistrationForm": "معيار استمارة التسجيل",
 		"benefits_and_deductions": "الفوائد والخصومات",
 		"selection_criteria": "معيار الاختيار",
 		"restrict_application_from_applying_if_they_do_not_meet_your_selection_from_following_criteria": "تقييد التطبيق من التقديم إذا لم يستوفوا",
@@ -1499,7 +1500,9 @@
 		"field": "الحقل",
 		"send_regret_email_to_candidates": "إرسال بريد إلكتروني مع الأسف إلى المرشحين",
 		"close_job_post_hint": "سيتم نقل جميع المرشحين إلى مرحلة غير مؤهل.",
-		"note": "ملاحظة"
+		"note": "ملاحظة",
+		"targeted_jobseeker_registration_forms": "استمارات تسجيل الباحثين عن عمل المستهدفة",
+		"registration_forms": "نماذج التسجيل"
 	},
 	"talent_acquisition": {
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",

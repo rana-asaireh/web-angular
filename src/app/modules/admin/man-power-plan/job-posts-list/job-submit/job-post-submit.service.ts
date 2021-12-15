@@ -172,6 +172,7 @@ export class JobPostSubmitService {
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
 					: [],
+				jobseeker_registration_form: formData.jobseeker_registration_form,
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -197,6 +198,7 @@ export class JobPostSubmitService {
 				experience_level: !!formData.criteriaExperienceLevel,
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
+				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
 			},
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
@@ -284,6 +286,7 @@ export class JobPostSubmitService {
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
+					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 			  }
 			: null;
 		const preferable = jobPost.preferable
@@ -315,6 +318,7 @@ export class JobPostSubmitService {
 					criteriaExperienceLevel: !!jobPost.selection_criteria.experience_level,
 					criteriaGender: !!jobPost.selection_criteria.gender,
 					criteriaLanguage: !!jobPost.selection_criteria.language,
+					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
 			  }
 			: null;
 		const jobRequestLimited = !!jobPost.basic_details?.job_request_limited?.from;

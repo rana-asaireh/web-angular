@@ -225,6 +225,7 @@ export interface ExtraDetailsPopulated {
 	joining_date: string;
 	immediately: boolean;
 	salary_scale_units: any;
+	jobseeker_registration_form: string[];
 }
 
 export interface PreferablePopulated {
@@ -248,6 +249,7 @@ export interface SelectionCriteriaPopulated {
 	experience_level: boolean;
 	gender: boolean;
 	language: boolean;
+	jobseeker_registration_form: boolean;
 	_id: string;
 }
 
