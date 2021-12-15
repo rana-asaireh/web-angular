@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { snakeCase } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
@@ -12,8 +13,8 @@ export class InputBuilderService {
 	formatPayLoad(formGroup: FormGroup): DynamicInput {
 		const formValues = formGroup.value;
 		return {
-			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder : '',
-			key: formValues.inputLabel ? formValues.inputLabel : formValues.inputKey,
+			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
+			key: formValues.inputLabel ? snakeCase(formValues.inputLabel).trim() : snakeCase(formValues.inputKey),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			validations: {

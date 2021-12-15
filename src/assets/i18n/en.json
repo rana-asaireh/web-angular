@@ -947,7 +947,15 @@
             "answer_choice": "Answer Choice",
             "with_comment": "With Comment",
             "please_clarify_your_answer": "Please clarify your Answer",
-            "dropdown_values": "Dropdown Values"
+            "text_input": "Text Input",
+            "free_text": "Text Area",
+            "multiple_choices": "Multiple Choices",
+            "single_choices": "Single Choice",
+            "dropdown_list": "Dropdown List",
+            "upload": "Upload",
+            "date": "Date",
+            "phone": "Phone",
+            "composite": "Composite"
         },
         "dictionary": {
             "create_new": "Create New",

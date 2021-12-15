@@ -435,13 +435,16 @@ export const WEBSITE_FAV_ICONS = {
 	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
 };
 export const INPUT_BUILDER_TYPES = {
+	TEXT_INPUT: 'text_input',
 	FREE_TEXT: 'free_text',
 	MULTIPLE_CHOICES: 'multiple_choices',
 	SINGLE_CHOICES: 'single_choices',
 	DROPDOWN_VALUES: 'dropdown_values',
 	DROPDOWN_LIST: 'dropdown_list',
 	UPLOAD: 'upload',
-	VISA_DROPDOWN: 'visa_management',
+	DATE: 'date',
+	PHONE: 'phone',
+	VISA_DROPDOWN: 'visa', // TODO: To be removed
 };
 
 export enum DROPDOWN_VALUES {

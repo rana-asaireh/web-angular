@@ -85,7 +85,11 @@
 		class="material-icons text-danger remove-btn"
 		(click)="removeFiles()"
 		*ngIf="
-			uploader!.files.length && showDeleteIcon && !input.config?.multiple && !input.config?.disableDeleteButton
+			uploader!.files.length &&
+			showDeleteIcon &&
+			!input.config?.multiple &&
+			!input.config?.disableDeleteButton &&
+			!input.config?.disabled
 		"
 	>
 		cancel

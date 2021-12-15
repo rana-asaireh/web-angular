@@ -882,7 +882,17 @@
 			"insert_choice": "ادرج خيار",
 			"answer_choice": "خيار الاجابة",
 			"with_comment": "مع تعليق",
-			"please_clarify_your_answer": "الرجاء توضيح اجابتك"
+			"please_clarify_your_answer": "الرجاء توضيح اجابتك",
+			"text_input": "مدخل نص",
+			"free_text": "نص حر",
+			"multiple_choices": "خيارات متعددة",
+			"single_choices": "خيار واحد",
+			"dropdown_values": "قيم قائمة منسدلة",
+			"dropdown_list": "قائمة منسدلة",
+			"upload": "تحميل",
+			"date": "التاريخ",
+			"phone": "الهاتف",
+			"composite": " مركب"
 		},
 		"dictionary": {
 			"dictionary": "القاموس",

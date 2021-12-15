@@ -10,6 +10,23 @@ export function upperCase(str: string): string {
 }
 
 /**
+ * Convert string to snake text.
+ */
+export function snakeCase(str: string): string {
+	return lowerCase(str.replace(' ', '_')).trim();
+}
+
+/**
+ * Convert camel case string to snake text.
+ */
+export function convertCamelToSnake(str: string): string {
+	return str
+		.split(/(?=[A-Z])/)
+		.join('_')
+		.toLowerCase();
+}
+
+/**
  * Convert string to camelCase text.
  */
 export function camelCase(str: string): string {
