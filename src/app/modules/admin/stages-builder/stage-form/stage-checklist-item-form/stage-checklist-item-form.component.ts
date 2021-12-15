@@ -103,6 +103,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	availableForJobSeeker: InputBase<boolean> = new Checkbox({
+		key: 'available_for_job_seeker',
+		label: 'settings.stages_builder.available_for_job_seeker',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	uploadFromRecruiter: InputBase<boolean> = new Checkbox({
 		key: 'uploadFromRecruiter',
 		label: 'settings.stages_builder.recruiter',
@@ -211,6 +218,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			exclude_countries_of_residence: this.itemObject?.exclude_countries_of_residence,
 			document: itemObject.document,
 			two_way_upload: itemObject.two_way_upload,
+			available_for_job_seeker: itemObject.available_for_job_seeker,
 			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes('Recruiter')),
 			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
 			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
@@ -228,6 +236,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.name,
 				this.documentUpload,
 				this.twoWayUpload,
+				this.availableForJobSeeker,
 				this.uploadFromRecruiter,
 				this.uploadFromAgency,
 				this.uploadFromCandidate,
@@ -314,8 +323,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.twoWayUpload.key,
 				this.inputsGeneratorService.generateFormControl(this.twoWayUpload),
 			);
+			this.form?.addControl(
+				this.availableForJobSeeker.key,
+				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
+			);
 		} else {
 			this.form?.removeControl(this.twoWayUpload.key);
+			this.form?.removeControl(this.availableForJobSeeker.key);
 		}
 		this.inChargeCheckBoxUpdated();
 	}
@@ -334,6 +348,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 					[this.uploadFromCandidate.key]: false,
 				});
 			}
+			this.form?.removeControl(this.availableForJobSeeker.key);
+		} else {
+			this.form?.addControl(
+				this.availableForJobSeeker.key,
+				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
+			);
 		}
 		this.inChargeCheckBoxUpdated();
 	}
@@ -368,6 +388,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				name: formValue.name,
 				document: isDocument,
 				two_way_upload: !!formValue.two_way_upload,
+				available_for_job_seeker: !!formValue.available_for_job_seeker,
 				incharge: this.getInCharge(formValue),
 				...(!isDocument && { input_definition: this.getInputDefinition() }),
 				selectedProjectLocations: this.selectedProjectLocations,
