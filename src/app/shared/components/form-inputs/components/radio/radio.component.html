@@ -16,7 +16,7 @@
 		>
 			<input
 				type="radio"
-				[id]="input.key + i"
+				[id]="input.key + id + i"
 				[formControlName]="input.key"
 				[value]="radio.value"
 				aria-label="radio"
@@ -26,7 +26,7 @@
 			/>
 			<label
 				[ngClass]="input?.config?.isReadOnly ? '' : 'clickable'"
-				[for]="input.key + i"
+				[for]="input.key + id + i"
 				*ngIf="radio.label || radio.imageSrc"
 				class="custom-control-label"
 			>
