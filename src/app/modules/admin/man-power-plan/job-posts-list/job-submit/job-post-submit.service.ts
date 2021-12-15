@@ -171,7 +171,7 @@ export class JobPostSubmitService {
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
-					: [],
+					: undefined,
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
