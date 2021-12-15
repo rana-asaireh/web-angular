@@ -66,7 +66,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 				job_post: jobPostId,
 				job_application: jobApplicationId,
 				active_interview: 'active',
-				stage: this.jobItem.current_stage._id,
+				stage: this.jobItem.current_stage.stage._id,
 			})
 			.subscribe(data => {
 				this.interview = data.docs[0];
