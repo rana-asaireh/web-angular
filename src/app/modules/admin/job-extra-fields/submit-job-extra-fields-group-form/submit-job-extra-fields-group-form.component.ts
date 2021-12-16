@@ -43,7 +43,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	}
 
 	getJobExtraFieldsGroupsList(): void {
-		this.jobExtraFieldsService.getOne().subscribe((data: JobExtraFieldsGroup) => {
+		this.jobExtraFieldsService.findOne().subscribe((data: JobExtraFieldsGroup) => {
 			if (data) {
 				this.extraFieldsGroupId = data._id;
 				this.action = this.INPUT_ACTION.UPDATE;

@@ -35,8 +35,8 @@ export class JobExtraFieldsService {
 	 * get job extra fields group list
 	 * @return Observable
 	 */
-	getOne(): Observable<JobExtraFieldsGroup> {
-		return this.http.get(`${apiPaths.admin.jobExtraFields.getOne}`).pipe(
+	findOne(): Observable<JobExtraFieldsGroup> {
+		return this.http.get(`${apiPaths.admin.jobExtraFields.findOne}`).pipe(
 			map((data: any) => {
 				return data;
 			}),

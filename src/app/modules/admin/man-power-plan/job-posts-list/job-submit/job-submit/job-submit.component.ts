@@ -99,7 +99,7 @@ export class JobSubmitComponent implements OnInit {
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [{ name: 'limit', value: '1000' }]),
 			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }]),
-			this.jobExtraFieldsService.getOne(),
+			this.jobExtraFieldsService.findOne(),
 		]).subscribe(
 			([
 				currentUserOrgStructures,
@@ -360,7 +360,7 @@ export class JobSubmitComponent implements OnInit {
 		this.isFullDetails = true;
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
-		this.jobExtraFieldsService.getOne().subscribe((extraFields: JobExtraFieldsGroup) => {
+		this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
 			this.jobExtraFields = extraFields.job_extra_fields;
 		});
 	}
