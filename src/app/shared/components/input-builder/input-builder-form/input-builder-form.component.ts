@@ -22,6 +22,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
 	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
+	@Input() additionalInputOptions: { key: string; value: string }[] = [];
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	inputTypes: InputBase<string> = new Dropdown({
@@ -138,6 +139,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 				value: inputType,
 			};
 		});
+
+		if (this.additionalInputOptions.length) {
+			this.additionalInputOptions.forEach((additionalOption, index) => {
+				this.inputTypes.options?.push({
+					id: index + 6,
+					key: additionalOption.key,
+					value: additionalOption.value,
+				});
+			});
+		}
 
 		// in update case init the values
 		if (this.inputData) {

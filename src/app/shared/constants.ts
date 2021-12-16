@@ -444,7 +444,6 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
-	VISA_DROPDOWN: 'visa', // TODO: To be removed
 };
 
 export enum DROPDOWN_VALUES {
@@ -542,3 +541,5 @@ export const A4_SIZE = {
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
 };
+
+export const VISA_MANAGEMENT = 'visa_management';
