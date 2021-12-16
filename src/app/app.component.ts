@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { environment } from 'src/environments/environment';
+
 @Component({
 	selector: 'hyr-root',
 	templateUrl: './app.component.html',
@@ -11,9 +13,11 @@ export class AppComponent implements OnInit {
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
+
 	ngOnInit(): void {
 		this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 		this.getWebsiteSettings();
+		this.loadRecpatchScript();
 	}
 
 	getWebsiteSettings(): void {
@@ -23,5 +27,13 @@ export class AppComponent implements OnInit {
 				document.getElementsByTagName('head')[0].appendChild(fragment);
 			}
 		});
+	}
+
+	loadRecpatchScript(): void {
+		const recaptchaSrc = document.createElement('script');
+		recaptchaSrc.src = 'https://www.google.com/recaptcha/enterprise.js?render=' + environment.recaptchaSiteKey;
+		recaptchaSrc.async = true;
+		recaptchaSrc.defer = true;
+		document.head.appendChild(recaptchaSrc);
 	}
 }
