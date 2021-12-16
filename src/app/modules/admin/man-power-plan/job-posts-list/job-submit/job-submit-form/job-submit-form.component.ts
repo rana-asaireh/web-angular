@@ -46,6 +46,7 @@ import { SkillsList } from '@shared/models/skills.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -152,7 +153,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	isJobRequestLimited: InputBase<string | boolean> = new Checkbox({
 		key: 'isJobRequestLimited',
 		label: 'man_power_plan.is_job_request_limited',
-		value: true,
+		value: false,
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,
@@ -770,6 +771,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			classes: 'col-md-3 mb-3',
+			key: 'criteriaJobseekerRegistrationForm',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaAgeGroup',
 			configs: {
 				hideTopLabel: true,
@@ -777,7 +785,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 	];
 	dropdownValuesLoaded = false;
-	salaryScaleLevelsSchemas: any[] = [];
+	salaryScaleLevelsSchemas: Dropdown[] = [];
 	sectorsInfo!: { sectorList: List; term: string };
 	functionalAreaInfo!: { functionalAreaList: List; term: string };
 	minEducationInfo!: { minEducationList: List; term: string };
@@ -799,6 +807,32 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
 	stageList!: Stage[];
+	registrationForms: { main: boolean; name: string; _id: string }[] = [];
+	registrationFormsDropdown = new Dropdown({
+		key: 'jobseeker_registration_form',
+		label: 'man_power_plan.registration_forms',
+		options: [],
+		config: {
+			isSearchable: true,
+			multiple: true,
+		},
+	});
+	certificates: DynamicInput = {
+		key: 'certificates',
+		placeholder: '',
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.CERTIFICATES,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		validations: {
+			exists: false,
+		},
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+		},
+		options: [],
+	};
 
 	ageGroup: DynamicInput = {
 		key: 'age_group',
@@ -832,6 +866,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private skillsService: SkillsService,
 		public websiteSettingsService: WebsiteSettingsService,
 		private applicationDetailService: ApplicationDetailService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
@@ -860,7 +895,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		// in full details mode
 		this.form.addControl('jobDescription', new FormControl(''));
 		this.form.addControl('jobRequirements', new FormControl(''));
-
+		this.form.addControl(
+			this.registrationFormsDropdown.key,
+			this.inputsGenerator.generateFormControl(this.registrationFormsDropdown),
+		);
 		if (this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
 				return {
@@ -875,6 +913,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.addSalaryScaleLevels(this.salaryScaleLevels);
 		}
 		this.loadJobTemplates();
+	}
+
+	getRegistrationForms(): void {
+		this.registrationFormService.getRegistrationFormList().subscribe(data => {
+			this.registrationForms = data;
+			this.registrationFormsDropdown.options = this.registrationForms.map((registrationForm, index) => {
+				return {
+					key: registrationForm._id,
+					value: registrationForm.name,
+					id: index,
+				};
+			});
+		});
 	}
 
 	loadJobTemplates(event?: any): void {
@@ -1089,6 +1140,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
+			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
 			this.setJobRequestEndDateValidators(changes?.formInitialValue?.currentValue?.isJobRequestLimited);
 		}
 		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
@@ -1281,6 +1333,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadMinimumEducation(1, false);
 			this.loadJobQuestionGroups();
 			this.getStages();
+			this.getRegistrationForms();
 		}
 	}
 
@@ -1967,6 +2020,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 	checkboxUpdated(event: any, field: JobPostField): void {
 		if (field?.key === 'isJobRequestLimited') {
+			this.isJobRequestLimited.value = event.control.value;
 			this.setJobRequestEndDateValidators(event.control.value);
 		} else if (field?.groupLabel === 'joining_date') {
 			if (event.control.value) {

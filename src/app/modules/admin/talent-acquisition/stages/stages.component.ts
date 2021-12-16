@@ -452,8 +452,32 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 			{
+				name: 'agency',
+				control: formGroupValue.agency,
+			},
+			{
 				name: 'term',
 				control: formGroupValue?.query,
+				single: true,
+			},
+			{
+				name: 'active_complete',
+				control: formGroupValue?.status?.active_complete,
+				single: true,
+			},
+			{
+				name: 'active_incomplete',
+				control: formGroupValue?.status?.active_incomplete,
+				single: true,
+			},
+			{
+				name: 'inactive',
+				control: formGroupValue?.status?.inactive,
+				single: true,
+			},
+			{
+				name: 'from_internal_database',
+				control: formGroupValue?.status?.from_internal_database,
 				single: true,
 			},
 		];

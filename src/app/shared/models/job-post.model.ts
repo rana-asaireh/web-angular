@@ -14,6 +14,7 @@ import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
+import { StatusHistory } from './job-post-item.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -225,6 +226,8 @@ export interface ExtraDetailsPopulated {
 	immediately: boolean;
 	salary_scale_units: any;
 	age_group?: string;
+	jobseeker_registration_form: string[];
+	certifications?: string[];
 }
 
 export interface PreferablePopulated {
@@ -249,6 +252,7 @@ export interface SelectionCriteriaPopulated {
 	gender: boolean;
 	language: boolean;
 	age_group: boolean;
+	jobseeker_registration_form: boolean;
 	_id: string;
 }
 
@@ -287,6 +291,7 @@ export interface JobPostGETModel {
 	stages_clone: Stage[];
 	applicants_count: number;
 	external_shares?: ExternalShare[];
+	latest_status: StatusHistory;
 }
 
 export interface JobPosts {

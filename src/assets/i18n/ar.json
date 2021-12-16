@@ -255,7 +255,9 @@
 			"internal_database": "قاعدة البيانات الداخلية",
 			"age_groups": "الفئات العمرية",
 			"project_fields": "حقول المشروع",
-			"project_subfields": "الحقول الفرعية للمشروع"
+			"project_subfields": "الحقول الفرعية للمشروع",
+			"certificates": "الشهادات",
+			"benefits": "الميزات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -323,6 +325,7 @@
 			"super_admin": "المشرف المتميز",
 			"add_role": "أضف دورًا جديدًا",
 			"edit_role": "تحديث دور المستخدم",
+			"view_role": "عرض دور المستخدم",
 			"tabs": "علامات التبويب المتوفرة",
 			"tabs_content": "امتيازات الوصول",
 			"roles_list": "الأدوار - قائمة",
@@ -523,7 +526,12 @@
             "ageGroups": "الفئات العمرية",
             "ageGroups_create": "الفئات العمرية - إنشاء",
             "ageGroups_update": "الفئات العمرية - تحديث",
-            "ageGroups_delete": "الفئات العمرية - حذف"
+            "ageGroups_delete": "الفئات العمرية - حذف",
+			"description": "الوصف",
+			"certifications": "الشهادات",
+			"certifications_create": "الشهادات - إنشاء",
+			"certifications_update": "الشهادات - تحديث",
+			"certifications_delete": "الشهادات - حذف"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
@@ -844,7 +852,8 @@
 			"exclude_project_locations": "استبعاد مواقع المشروع",
 			"exclude_candidate_nationalities": "استبعاد الجنسيات المرشحة",
 			"exclude_countries_of_residence": "استبعاد دول الإقامة",
-			"country_of_residence": "بلد الإقامة"
+			"country_of_residence": "بلد الإقامة",
+			"available_for_job_seeker": "متوفر للمرشح"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
@@ -1188,7 +1197,9 @@
 		"project_field": "مجال المشروع",
 		"project_subfield": "المشروع الفرعي",
 		"project_product": "منتج المشروع",
-		"remark": "ملاحظة"
+		"remark": "ملاحظة",
+		"agency": "الوكالة",
+		"agencies": "الوكالات"
 	},
 	"others": {
 		"to_the_system": "الى النظام",
@@ -1370,6 +1381,7 @@
 		"criteriaGender": "معايير الجنس",
 		"criteriaLanguage": "لغة المعايير",
 		"criteriaAgeGroup": "معيار الفئة العمرية",
+		"criteriaJobseekerRegistrationForm": "معيار استمارة التسجيل",
 		"benefits_and_deductions": "الفوائد والخصومات",
 		"selection_criteria": "معيار الاختيار",
 		"restrict_application_from_applying_if_they_do_not_meet_your_selection_from_following_criteria": "تقييد التطبيق من التقديم إذا لم يستوفوا",
@@ -1509,7 +1521,9 @@
 		"send_regret_email_to_candidates": "إرسال بريد إلكتروني مع الأسف إلى المرشحين",
 		"close_job_post_hint": "سيتم نقل جميع المرشحين إلى مرحلة غير مؤهل.",
 		"note": "ملاحظة",
-		"age_group": "الفئة العمرية"
+		"age_group": "الفئة العمرية",
+		"targeted_jobseeker_registration_forms": "استمارات تسجيل الباحثين عن عمل المستهدفة",
+		"registration_forms": "نماذج التسجيل"
 	},
 	"talent_acquisition": {
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
@@ -1894,7 +1908,12 @@
 		"calculate_benchmark": "حساب المعيار",
 		"project": "المشروع",
 		"job_title": "المسمى الوظيفي",
-		"calculate": "احسب"
+		"calculate": "احسب",
+		"job_details": "تفاصيل الوظيفة",
+		"org_structure": "الهيكل التنظيمي",
+        "org_units": "وحدات الهيكل التنظيمي",
+        "job": "المسمى الوظيفي",
+        "view_job_details": "عرض تفاصيل الوظيفة"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

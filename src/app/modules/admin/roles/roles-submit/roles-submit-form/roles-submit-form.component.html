@@ -10,10 +10,11 @@
 		<hyr-permissions-list
 			[formGroup]="formGroup"
 			[permissionsList]="permissionsList"
+			[isViewMode]="isViewMode"
 			*ngIf="(roleId && permissionsList.length) || !roleId"
 		></hyr-permissions-list>
 
-		<div class="mt-5" *ngIf="canCreate || canUpdate">
+		<div class="mt-5" *ngIf="(canCreate || canUpdate) && !isViewMode">
 			<hyr-button
 				type="submit"
 				classes="btn-primary btn-block text-capitalize"

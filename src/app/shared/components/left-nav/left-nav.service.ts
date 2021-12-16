@@ -309,6 +309,11 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
+										title: 'settings.dropdown_values.certificates',
+										link: '/admin/dropdown-values/job-post/certificates',
+										hasPermission: true,
+									},
+									{
 										title: 'settings.dropdown_values.age_groups',
 										link: '/admin/dropdown-values/job-post/age-groups',
 										hasPermission: true,

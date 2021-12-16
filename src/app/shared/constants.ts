@@ -168,6 +168,9 @@ export const ADMIN_ROLES = {
 	AGE_GROUPS_CREATE: 'ageGroups_create',
 	AGE_GROUPS_UPDATE: 'ageGroups_update',
 	AGE_GROUPS_DELETE: 'ageGroups_delete',
+	CERTIFICATIONS_CREATE: 'certifications_create',
+	CERTIFICATIONS_UPDATE: 'certifications_update',
+	CERTIFICATIONS_DELETE: 'certifications_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -476,6 +479,7 @@ export enum DROPDOWN_VALUES {
 	AGE_GROUPS = 'ageGroups',
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
+	CERTIFICATES = 'certificates',
 }
 
 export const COPY_JOB_POST_TYPES = {

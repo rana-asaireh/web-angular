@@ -88,7 +88,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			}
 			// check if candidate
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-				return item.incharge.includes(IN_CHARGE.CANDIDATE);
+				return item.incharge.includes(IN_CHARGE.CANDIDATE) || item.available_for_job_seeker;
 			}
 		}
 		return false;

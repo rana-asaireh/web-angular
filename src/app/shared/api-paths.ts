@@ -210,6 +210,14 @@ export const apiPaths = {
 				update: environment.apiPath + '/age-groups/{id}?type={type}',
 				delete: environment.apiPath + '/age-groups/{id}?type={type}',
 			},
+			certificates: {
+				get: environment.apiPath + '/certifications/{id}?type={type}',
+				list: environment.apiPath + '/certifications?type={type}',
+				find: environment.apiPath + '/certifications?type={type}',
+				create: environment.apiPath + '/certifications?type={type}',
+				update: environment.apiPath + '/certifications/{id}?type={type}',
+				delete: environment.apiPath + '/certifications/{id}?type={type}',
+			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
 			update: `${environment.apiPath}/drop-downs/{id}?q={type}`,
@@ -371,6 +379,7 @@ export const apiPaths = {
 			getStages: `${environment.apiPath}/application-stages/for-job-post`,
 			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
 			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
+			reShareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths

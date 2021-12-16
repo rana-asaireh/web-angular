@@ -8,6 +8,7 @@
 				*ngFor="let input of translationInputs"
 				[input]="input"
 				[form]="translationsFormGroup"
+				class="mb-3"
 			></hyr-form-input>
 			<hyr-form-input
 				*ngIf="inputNames.indexOf('name') > -1"
