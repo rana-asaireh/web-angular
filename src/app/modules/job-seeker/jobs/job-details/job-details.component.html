@@ -123,27 +123,25 @@
 		<div class="page-head mb-3">
 			{{ 'man_power_plan.extra_fields' | translate }}
 		</div>
-		<ng-container *ngFor="let field of ExtraFields">
-			<div class="col-md-6 col-lg-3 mb-2">
-				<div class="h-100 my-1 mx-1 p-3 bg-white primary-border primary-radius main-info-card">
-					<h6 class="text-capitalize">
-						{{ field.label | translate }}
-					</h6>
-					<hyr-dynamic-input-painter
-						*ngIf="field.type === inputBuilderTypes.UPLOAD"
-						[inputData]="field"
-						[disabled]="true"
-					></hyr-dynamic-input-painter>
-					<span class="fs-14 text-capitalize" *ngIf="field.type !== inputBuilderTypes.UPLOAD">
-						<div *ngFor="let value of field.values">
-							{{ value.value }}
-							<div class="px-2" *ngIf="value.comment">
-								{{ value.comment }}
-							</div>
+		<div class="col-md-6 col-lg-3 mb-2" *ngFor="let field of ExtraFields">
+			<div class="h-100 my-1 mx-1 p-3 bg-white primary-border primary-radius main-info-card">
+				<h6 class="text-capitalize">
+					{{ field.label | translate }}
+				</h6>
+				<hyr-dynamic-input-painter
+					*ngIf="field.type === inputBuilderTypes.UPLOAD"
+					[inputData]="field"
+					[disabled]="true"
+				></hyr-dynamic-input-painter>
+				<span class="fs-14 text-capitalize" *ngIf="field.type !== inputBuilderTypes.UPLOAD">
+					<div *ngFor="let value of field.values">
+						{{ value.value }}
+						<div class="px-2" *ngIf="value.comment">
+							{{ value.comment }}
 						</div>
-					</span>
-				</div>
+					</div>
+				</span>
 			</div>
-		</ng-container>
+		</div>
 	</div>
 </div>
