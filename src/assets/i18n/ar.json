@@ -524,7 +524,9 @@
 			"certifications": "الشهادات",
 			"certifications_create": "الشهادات - إنشاء",
 			"certifications_update": "الشهادات - تحديث",
-			"certifications_delete": "الشهادات - حذف"
+			"certifications_delete": "الشهادات - حذف",
+			"candidate": "المرشح",
+            "candidate_convert": "المرشح - تحويل"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",

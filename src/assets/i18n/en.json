@@ -580,7 +580,9 @@
             "certifications": "Certifications",
             "certifications_create": "Certifications - Create",
             "certifications_update": "Certifications - Update",
-            "certifications_delete": "Certifications - Delete"
+            "certifications_delete": "Certifications - Delete",
+            "candidate": "Candidate",
+            "candidate_convert": "Candidate - convert"
         },
         "evaluation_form": {
             "select_category": "Select Category",

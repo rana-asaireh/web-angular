@@ -56,7 +56,8 @@ export class PermissionsService {
 		} else if (action === 'move_to_internal_database') {
 			return (
 				additionalData?.websiteSettings?.internal_database &&
-				!additionalData?.applicationData?.jobseeker?.from_internal_database
+				!additionalData?.applicationData?.jobseeker?.from_internal_database &&
+				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT)
 			);
 		} else if (
 			action === 'rank_application' ||

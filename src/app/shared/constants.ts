@@ -168,6 +168,7 @@ export const ADMIN_ROLES = {
 	CERTIFICATIONS_CREATE: 'certifications_create',
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
+	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
 };
 
 export function getPaginationInitials(): Pagination {
