@@ -11,7 +11,7 @@
 			</hyr-form-input>
 			<div
 				class="d-md-flex justify-content-md-end mx-n1 flex-wrap"
-				*ngIf="(selectedCount > 0 && selectFirstPage.value) || selectedJobs.length"
+				*ngIf="(selectedCount && selectFirstPage.value) || selectedJobs.length"
 			>
 				<hyr-button
 					*ngFor="let action of actions"

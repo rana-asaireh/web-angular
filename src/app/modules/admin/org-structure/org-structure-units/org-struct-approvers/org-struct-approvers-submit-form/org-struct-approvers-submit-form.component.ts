@@ -39,8 +39,6 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	admins: InputBase<string> = new Dropdown({
 		key: 'approvers',
 		label: '',
-		value: '',
-		placeholder: '',
 		validation: {
 			required: true,
 		},

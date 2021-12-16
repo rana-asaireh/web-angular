@@ -2,11 +2,7 @@
 	<div class="w-35 mr-3">
 		<h6 class="text-headings opacity-4 font-weight-normal">
 			<hyr-form-input
-				*ngIf="
-					received &&
-					type === 'job_requisitions' &&
-					jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING
-				"
+				*ngIf="received && jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING"
 				(checkboxUpdated)="checkboxUpdated()"
 				[input]="jobSelected"
 				[form]="form"

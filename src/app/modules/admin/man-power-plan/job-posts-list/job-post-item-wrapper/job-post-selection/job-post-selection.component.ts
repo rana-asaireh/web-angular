@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -68,8 +68,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	ngOnChanges(): void {
-		this.updateSelectionCounter();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.selectedJobs?.currentValue) {
+			this.updateSelectionCounter();
+		}
 	}
 
 	setInitSelectionCounter(): void {
@@ -82,6 +84,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		}
 	}
+
 	selectAllPagesMethod(): void {
 		this.allSelected = true;
 		this.selectAllPagesEvent.emit();
@@ -98,6 +101,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.openActionConfirmationModal(action);
 		}
 	}
+
 	// preform an action on job post like: approve, publish or cancel
 	actionOnJob(action: string, data?: string, params?: any): void {
 		let body = {};
@@ -126,6 +130,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.resetFormData.emit();
 		});
 	}
+
 	openActionConfirmationModal(action: JobAction): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel + '_multi');
@@ -151,11 +156,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	checkboxUpdated(event: any): void {
 		const checked = event.control.value;
-		if (checked) {
-			if (this.selectFirstPage.config) {
-				this.selectFirstPage.config.hideTopLabel = true;
-				this.selectFirstPage.label = '';
-			}
+		if (checked && this.selectFirstPage.config) {
+			this.selectFirstPage.config.hideTopLabel = true;
+			this.selectFirstPage.label = '';
 		} else {
 			this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		}
@@ -166,16 +169,20 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	rejectSelected(): void {
-		const rejectAction = this.actions.filter((action: JobAction) =>
+		const rejectAction = this.actions.find((action: JobAction) =>
 			action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB),
 		);
-		this.performAction(rejectAction[0]);
+		if (rejectAction) {
+			this.performAction(rejectAction);
+		}
 	}
 
 	approveSelected(): void {
-		const approveAction = this.actions.filter((action: JobAction) =>
+		const approveAction = this.actions.find((action: JobAction) =>
 			action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB),
 		);
-		this.performAction(approveAction[0]);
+		if (approveAction) {
+			this.performAction(approveAction);
+		}
 	}
 }

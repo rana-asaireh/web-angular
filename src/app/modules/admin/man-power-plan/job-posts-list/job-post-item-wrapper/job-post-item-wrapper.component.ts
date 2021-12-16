@@ -367,16 +367,14 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	onSelectFirstPage(event: boolean): void {
 		this.selectAllJobs = false;
 		this.selectedJobs = [];
-		this.jobPostList.docs.map((job: JobPost) => {
+		this.jobPostList.docs.forEach((job: JobPost) => {
 			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
 				job.jobSelected = event;
 				this.selectedJobs.push(job._id);
 			} else {
 				job.jobSelected = false;
 			}
-			return job;
 		});
-
 		if (!event) {
 			this.selectedJobs = [];
 		}

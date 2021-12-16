@@ -103,14 +103,12 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.approve_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
-			confirmationLabel2: 'man_power_plan.approve_job_posts_confirmation',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.REJECT_JOB,
 			label: 'man_power_plan.reject_job',
 			labelAll: 'man_power_plan.reject_selected_jobs',
 			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
-			confirmationLabel2: 'man_power_plan.reject_job_posts_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
 		},
 		{
@@ -119,7 +117,6 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.publish_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
-			confirmationLabel2: 'man_power_plan.publish_job_posts_confirmation',
 		},
 	];
 
