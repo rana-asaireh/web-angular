@@ -69,6 +69,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 				{ key: 'page', value: page + '' },
 				{ key: 'approved', value: 'true' },
 				{ key: 'active_interview', value: 'active' },
+				{ key: 'sort', value: 'created_at:desc' },
 				...filters,
 			])
 			.subscribe((data: any) => {

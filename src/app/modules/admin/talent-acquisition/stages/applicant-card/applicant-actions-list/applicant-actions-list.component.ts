@@ -93,7 +93,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				icon: 'trending_up',
 				modal: this.rankApplicationModal,
 				title: 'talent_acquisition.rank_application',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('rank_application'),
 			},
 			{
 				key: 'show_profile',
@@ -105,21 +105,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					);
 				},
 				title: 'candidate_search.show_profile',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('show_profile'),
 			},
 			{
 				key: 'profile_video',
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('profile_video'),
 			},
 			{
 				key: 'reject_applicant',
 				icon: 'highlight_off',
 				modal: this.rejectCandidateModal,
 				title: 'talent_acquisition.reject_candidate',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('reject_applicant'),
 			},
 			{
 				key: 'show_applicant_cv',
@@ -127,7 +127,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.show_cv',
 				actionName: 'showCV',
 				type: 'link',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('show_applicant_cv'),
 			},
 			{
 				key: 'add_tag',
@@ -135,7 +135,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_tags',
 				modal: this.addTagModal,
 				actionName: 'addTag',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('add_tag'),
 			},
 			{
 				key: 'rate_applicant',
@@ -143,7 +143,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('rate_applicant'),
 			},
 			{
 				key: 'show_applicant_history',
@@ -151,7 +151,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('show_applicant_history'),
 			},
 			{
 				key: 'add_to_folder',
@@ -159,7 +159,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('add_to_folder'),
 			},
 			{
 				key: 'remove_from_folder',

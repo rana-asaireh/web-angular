@@ -32,6 +32,7 @@ export interface DynamicInputConfigs {
 	switchSize?: string;
 	focus?: boolean;
 	radioListClasses?: string;
+	multiple?: boolean;
 }
 
 export interface Validations {

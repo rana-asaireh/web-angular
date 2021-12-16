@@ -308,6 +308,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/benefits',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.certificates',
+										link: '/admin/dropdown-values/job-post/certificates',
+										hasPermission: true,
+									},
 								],
 							},
 							{

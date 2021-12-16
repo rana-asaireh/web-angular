@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
@@ -49,6 +50,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private locationsService: LocationsService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -202,5 +204,9 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			() => {},
 			() => {},
 		);
+	}
+
+	redirectToJobDetails(): void {
+		this.router.navigate(['/jobs/details/' + this.interview.job_application.job_post._id]);
 	}
 }

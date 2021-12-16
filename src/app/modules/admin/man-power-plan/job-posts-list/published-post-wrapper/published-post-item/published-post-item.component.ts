@@ -258,7 +258,7 @@ export class PublishedPostItemComponent implements OnInit {
 	getAgenciesString(jobPost: JobPost): string {
 		const arr: string[] = [];
 		jobPost.shared_with?.forEach(agency => {
-			arr.push(agency.agency.name);
+			arr.push(agency.agency?.name || '');
 		});
 		return arr.join(', ');
 	}

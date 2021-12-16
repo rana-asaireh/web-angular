@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { AbstractControl, FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -10,6 +10,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ScaleLevel } from '@shared/models/salary-scale';
+import { SalaryScaleService } from '../../../service/salary-scale.service';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -23,6 +25,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private salaryScaleService: SalaryScaleService,
 	) {}
 
 	formGroup: FormGroup = new FormGroup({});
@@ -30,6 +33,8 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() isLoading = false;
 	@Input() benefitId = '';
+
+	salaryScaleLevels: ScaleLevel[] = [];
 	benefitDetails!: BenefitItem;
 	canCreate = false;
 	canUpdate = false;
@@ -63,13 +68,13 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initRoles();
-
 		if (this.action === 'update' && this.benefitId) {
 			this.getBenefitDetails(this.benefitId);
 		} else {
 			this.initializeForm();
 			this.getWebsiteSettings();
 		}
+		this.getSalaryScalesLevels();
 	}
 
 	initRoles(): void {
@@ -83,15 +88,19 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 
 	initializeForm(): void {
 		this.formGroup = this.fb.group({
-			salaryScaleLevels: this.fb.array([]),
 			mainBenefits: this.fb.array([]),
+		});
+	}
+
+	getSalaryScalesLevels(): void {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
+			this.salaryScaleLevels = data;
 		});
 	}
 
 	// build and populate update form with data
 	generateUpdateBenefitForm(details: any): void {
 		this.formGroup = this.fb.group({
-			salaryScaleLevels: this.fb.array([]),
 			mainBenefits: this.fb.array(
 				details.benefits.map((benefit: any, index: number) => {
 					if (benefit.details.percentage) {
@@ -166,25 +175,9 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		});
 	}
 
-	get salaryScaleLevels(): FormArray {
-		return this.formGroup.get('salaryScaleLevels') as FormArray;
-	}
-
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-
-		// check if at least one unit is selected
-		this.atLeastOneUnitRequired = false;
-		const oneLevelRequired = this.salaryScaleLevels.controls.find((level: AbstractControl) => {
-			return level.value.name;
-		});
-
-		// show error if no level selected
-		if (!oneLevelRequired) {
-			this.atLeastOneUnitRequired = true;
-		}
-
 		this.formSubmitted.emit(this.formGroup.value);
 	}
 

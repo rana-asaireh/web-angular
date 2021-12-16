@@ -86,13 +86,27 @@
 						<div class="col-12 user-roles-title">
 							{{ 'settings.admin.users.user_roles_title' | translate }}
 						</div>
-						<div class="col-12">
+						<div class="col-12 d-flex align-items-center">
 							<span
 								*ngFor="let role of user.roles; let i = index"
-								class="user-roles-text text-capitalize text-primary"
+								class="user-roles-text text-capitalize text-primary d-flex align-items-center"
 							>
-								{{ role.name }}
-								<span *ngIf="i < user.roles.length - 1">|</span>
+								<span
+									class="cursor-pointer btn-link"
+									*ngIf="!role.fixed"
+									[routerLink]="'/admin/roles/view/' + role._id"
+									>{{ role.name }}</span
+								>
+								<span *ngIf="role.fixed">{{ role.name }}</span>
+								<hyr-button
+									*ngIf="role.fixed"
+									classes="btn-link btn-sm p-0 mx-1"
+									icon="info"
+									[ngbTooltip]="'settings.roles.description' | translate"
+									placement="top"
+									(clicked)="showFixedRoleDescription(role)"
+								></hyr-button>
+								<span class="mx-1" *ngIf="i < user.roles.length - 1">|</span>
 							</span>
 						</div>
 					</div>
