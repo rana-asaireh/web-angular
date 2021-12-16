@@ -2,257 +2,257 @@
 
 /* The container */
 .container-checkbox {
-    display: flex;
-    position: relative;
-    cursor: pointer;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
+	display: flex;
+	position: relative;
+	cursor: pointer;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
 
-    /* Hide the browser's default checkbox */
-    input {
-        position: absolute;
-        opacity: 0;
-        cursor: pointer;
-    }
+	/* Hide the browser's default checkbox */
+	input {
+		position: absolute;
+		opacity: 0;
+		cursor: pointer;
+	}
 
-    .label {
-        margin-left: 20px;
-    }
+	.label {
+		margin-left: 20px;
+	}
 
-    &.is-card {
-        display: flex;
-        align-items: center;
-        min-height: 40px;
+	&.is-card {
+		display: flex;
+		align-items: center;
+		min-height: 40px;
 
-        .checkmark {
-            top: 15px;
-            left: 12px;
-        }
+		.checkmark {
+			top: 15px;
+			left: 12px;
+		}
 
-        &.checked {
-            border: 1px solid var(--primary);
-        }
-    }
+		&.checked {
+			border: 1px solid var(--primary);
+		}
+	}
 
-    &.is-icon {
-        .label {
-            margin-left: 0;
-        }
+	&.is-icon {
+		.label {
+			margin-left: 0;
+		}
 
-        justify-content: center;
-        min-height: 100px;
+		justify-content: center;
+		min-height: 100px;
 
-        &.checked {
-            color: var(--primary);
-        }
-    }
+		&.checked {
+			color: var(--primary);
+		}
+	}
 
-    .image-container {
-        height: 45px;
+	.image-container {
+		height: 45px;
 
-        img {
-            height: 100%;
-        }
-    }
+		img {
+			height: 100%;
+		}
+	}
 
-    /* Create a custom checkbox */
-    .checkmark {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-8px);
-        left: 2px;
-        height: 17px;
-        width: 17px;
-        background-color: #f1f1f1;
-        border-radius: 2px;
+	/* Create a custom checkbox */
+	.checkmark {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-8px);
+		left: 2px;
+		height: 17px;
+		width: 17px;
+		background-color: #f1f1f1;
+		border-radius: 2px;
 
-        /* Style the checkmark/indicator */
-        &:after {
-            right: 6px;
-            top: 3px;
-            width: 5px;
-            height: 10px;
-            content: '';
-            position: absolute;
-            display: none;
-            border: solid white;
-            border-width: 0 3px 3px 0;
-            -webkit-transform: rotate(45deg);
-            -ms-transform: rotate(45deg);
-            transform: rotate(45deg);
-        }
-    }
+		/* Style the checkmark/indicator */
+		&:after {
+			right: 6px;
+			top: 3px;
+			width: 5px;
+			height: 10px;
+			content: '';
+			position: absolute;
+			display: none;
+			border: solid white;
+			border-width: 0 3px 3px 0;
+			-webkit-transform: rotate(45deg);
+			-ms-transform: rotate(45deg);
+			transform: rotate(45deg);
+		}
+	}
 
-    &.lg {
-        .checkmark {
-            height: 22px;
-            width: 22px;
-            border-radius: 4px;
+	&.lg {
+		.checkmark {
+			height: 22px;
+			width: 22px;
+			border-radius: 4px;
 
-            &:after {
-                right: 8px;
-                top: 6px;
-                width: 5px;
-                height: 10px;
-            }
-        }
-    }
+			&:after {
+				right: 8px;
+				top: 6px;
+				width: 5px;
+				height: 10px;
+			}
+		}
+	}
 
-    /* On mouse-over, add a grey background color */
-    &:hover input~.checkmark {
-        background-color: #ccc;
-    }
+	/* On mouse-over, add a grey background color */
+	&:hover input ~ .checkmark {
+		background-color: #ccc;
+	}
 
-    /* When the checkbox is checked, add a blue background */
-    input:checked~.checkmark {
-        background-color: var(--primary);
-    }
+	/* When the checkbox is checked, add a blue background */
+	input:checked ~ .checkmark {
+		background-color: var(--primary);
+	}
 
-    /* Show the checkmark when checked */
-    input:checked~.checkmark:after {
-        display: block;
-    }
+	/* Show the checkmark when checked */
+	input:checked ~ .checkmark:after {
+		display: block;
+	}
 }
 
 .form-check {
-    padding-left: 0;
+	padding-left: 0;
 }
 
 .switch-checkbox {
-    display: flex;
-    justify-content: center;
-    flex-direction: row-reverse;
+	display: flex;
+	justify-content: center;
+	flex-direction: row-reverse;
 
-    /* Hide default HTML checkbox */
-    input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-    }
+	/* Hide default HTML checkbox */
+	input {
+		opacity: 0;
+		width: 0;
+		height: 0;
+	}
 
-    /* The slider */
-    .slider {
-        position: relative;
-        cursor: pointer;
-        height: 24px;
-        min-width: 50px;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #ccc;
-        -webkit-transition: 0.4s;
-        transition: 0.4s;
+	/* The slider */
+	.slider {
+		position: relative;
+		cursor: pointer;
+		height: 24px;
+		min-width: 50px;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		background-color: #ccc;
+		-webkit-transition: 0.4s;
+		transition: 0.4s;
 
-        &::before {
-            position: absolute;
-            content: '';
-            height: 18px;
-            width: 18px;
-            left: 4px;
-            bottom: 3px;
-            background-color: white;
-            -webkit-transition: 0.4s;
-            transition: 0.4s;
-        }
+		&::before {
+			position: absolute;
+			content: '';
+			height: 18px;
+			width: 18px;
+			left: 4px;
+			bottom: 3px;
+			background-color: white;
+			-webkit-transition: 0.4s;
+			transition: 0.4s;
+		}
 
-        &.sm {
-            height: 18px;
-            min-width: 40px;
-            margin-top: 4px;
+		&.sm {
+			height: 18px;
+			min-width: 40px;
+			margin-top: 4px;
 
-            &:before {
-                height: 12px;
-                width: 12px;
-                left: 2px;
-            }
-        }
-    }
+			&:before {
+				height: 12px;
+				width: 12px;
+				left: 2px;
+			}
+		}
+	}
 
-    input:checked+.slider {
-        background-color: var(--primary);
-    }
+	input:checked + .slider {
+		background-color: var(--primary);
+	}
 
-    input:focus+.slider {
-        box-shadow: 0 0 1px var(--primary);
-    }
+	input:focus + .slider {
+		box-shadow: 0 0 1px var(--primary);
+	}
 
-    input:checked+.slider:before {
-        -webkit-transform: translateX(4px);
-        -ms-transform: translateX(24px);
-        transform: translateX(24px);
-    }
+	input:checked + .slider:before {
+		-webkit-transform: translateX(4px);
+		-ms-transform: translateX(24px);
+		transform: translateX(24px);
+	}
 
-    /* Rounded sliders */
-    .slider {
-        border-radius: 34px;
-    }
+	/* Rounded sliders */
+	.slider {
+		border-radius: 34px;
+	}
 
-    .slider:before {
-        border-radius: 50%;
-    }
+	.slider:before {
+		border-radius: 50%;
+	}
 }
 
 .btn:focus,
 .btn.focus {
-    box-shadow: none;
+	box-shadow: none;
 }
 
 .btn-group-toggle {
-    min-height: 45px;
+	min-height: 45px;
 }
 
 :host-context([dir='rtl']) {
-    .container-checkbox {
-        .checkmark {
-            left: auto;
-            right: 2px;
-        }
+	.container-checkbox {
+		.checkmark {
+			left: auto;
+			right: 2px;
+		}
 
-        .label {
-            margin-left: inherit;
-            margin-right: 20px;
-        }
+		.label {
+			margin-left: inherit;
+			margin-right: 20px;
+		}
 
-        &.is-card {
-            .checkmark {
-                left: auto;
-                right: 12px;
-            }
-        }
-    }
+		&.is-card {
+			.checkmark {
+				left: auto;
+				right: 12px;
+			}
+		}
+	}
 
-    .form-check {
-        padding-right: 0;
-    }
+	.form-check {
+		padding-right: 0;
+	}
 }
 
 .btn-group {
-    input {
-        height: initial;
-    }
+	input {
+		height: initial;
+	}
 }
 
 .active-dot {
-    width: 10px;
-    height: 10px;
-    background-color: $light-blue-300;
-    border-radius: 160px;
-    position: absolute;
-    top: 10px;
-    left: 10px;
+	width: 10px;
+	height: 10px;
+	background-color: $light-blue-300;
+	border-radius: 160px;
+	position: absolute;
+	top: 10px;
+	left: 10px;
 }
 
 .checked {
-    .active-dot {
-        background-color: orange;
-    }
+	.active-dot {
+		background-color: orange;
+	}
 }
 
 :host-context([dir='rtl']) {
-    .active-dot {
-        left: auto;
-        right: 10px;
-    }
+	.active-dot {
+		left: auto;
+		right: 10px;
+	}
 }

@@ -1,7 +1,12 @@
 <div *ngIf="!fGroupName && !input.config?.values">
-	<div [ngClass]="input.config?.isCheckboxButton ? 'btn-group btn-group-toggle' : 'form-check form-switch'"
-		[formGroup]="form">
-		<label ngbButtonLabel class="mb-0" [ngClass]="[
+	<div
+		[ngClass]="input.config?.isCheckboxButton ? 'btn-group btn-group-toggle' : 'form-check form-switch'"
+		[formGroup]="form"
+	>
+		<label
+			ngbButtonLabel
+			class="mb-0"
+			[ngClass]="[
 				form.controls[this.input.key]?.value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg border primary-radius' : '',
 				input.config?.additionalClasses ? input.config?.additionalClasses : '',
@@ -10,28 +15,46 @@
 					: '',
 				input.config?.isSwitch ? 'switch-checkbox switch p-0' : '',
 				input.config?.isCheckboxButton ? 'btn-outline-primary' : 'container-checkbox'
-			]">
-			<span class="image-container d-flex justify-content-center align-items-center mb-2"
-				*ngIf="input.config?.withImage">
-				<img *ngIf="!imageLoadError"
+			]"
+		>
+			<span
+				class="image-container d-flex justify-content-center align-items-center mb-2"
+				*ngIf="input.config?.withImage"
+			>
+				<img
+					*ngIf="!imageLoadError"
 					[src]="input.config?.imageSrc || apiPaths.files.getFile.replace('{file_key}', input.config?.image)"
-					alt="" (error)="imageLoadError = true" />
+					alt=""
+					(error)="imageLoadError = true"
+				/>
 			</span>
-			<span class="fs-14 label mt-1 mx-1" [ngClass]="
+			<span
+				class="fs-14 label mt-1 mx-1"
+				[ngClass]="
 					input.config?.isCard
 						? 'px-4'
 						: input.config?.noSpacing
 						? 'px-2 m-0'
 						: 'px-2' + ' ' + input.config?.labelClasses
-				">
+				"
+			>
 				{{ (input.config?.placeHolder | translate) || (input['label'] | translate) }}
 			</span>
-			<input type="checkbox" ngbButton [formControlName]="input['key']" [id]="input['key']"
-				[value]="input['value']" [ngClass]="input.config?.classes" (change)="inputChanged()" />
-			<span [ngClass]="[
+			<input
+				type="checkbox"
+				ngbButton
+				[formControlName]="input['key']"
+				[id]="input['key']"
+				[value]="input['value']"
+				[ngClass]="input.config?.classes"
+				(change)="inputChanged()"
+			/>
+			<span
+				[ngClass]="[
 					input.config?.isSwitch ? 'slider' : 'checkmark',
 					input.config?.switchSize ? input.config?.switchSize : ''
-				]"></span>
+				]"
+			></span>
 		</label>
 	</div>
 </div>
@@ -39,13 +62,15 @@
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
 	<div class="form-check form-switch" [formGroup]="form">
-		<label class="container-checkbox" [ngClass]="[
+		<label
+			class="container-checkbox"
+			[ngClass]="[
 				form.controls[controlName].value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg border primary-radius' : '',
 				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : '',
 				input.config?.isSwitch ? 'switch' : ''
-
-			]">
+			]"
+		>
 			<div class="">
 				<span class="material-icons d-block">
 					{{ input.config?.icon }}
@@ -53,9 +78,21 @@
 				<span class="fs-14 label" [ngClass]="input.config?.isCard && !input.config?.icon ? 'px-4' : ''">
 					{{ input['label'] | translate }}
 				</span>
-				<input type="checkbox" [formControlName]="controlName" [id]="input['key']"
-					[ngClass]="input.config?.classes" (change)="inputChanged()" [value]="input['value']" />
-				<span [ngClass]="{ 'slider': input.config?.isSwitch, 'checkmark': !input.config?.isSwitch, 'd-none': input.config?.isDot }"></span>
+				<input
+					type="checkbox"
+					[formControlName]="controlName"
+					[id]="input['key']"
+					[ngClass]="input.config?.classes"
+					(change)="inputChanged()"
+					[value]="input['value']"
+				/>
+				<span
+					[ngClass]="{
+						slider: input.config?.isSwitch,
+						checkmark: !input.config?.isSwitch,
+						'd-none': input.config?.isDot
+					}"
+				></span>
 				<div [ngClass]="input.config?.isDot ? '' : 'd-none'" class="active-dot"></div>
 			</div>
 		</label>
@@ -66,9 +103,16 @@
 <div *ngIf="input.config?.values && input.config?.values.length">
 	<div class="btn-group form-check form-switch d-flex flex-column" [formGroup]="form">
 		<label *ngFor="let checkBox of input.config?.values" class="mb-0">
-			<input [disabled]="input.config?.isReadOnly" (change)="onCheckboxChange($event)" type="checkbox"
-				[name]="checkBox['key']" [id]="checkBox['key']" [value]="checkBox['value']"
-				[checked]="selectedCheckboxes.includes(checkBox.value)" [ngClass]="input.config?.classes" />
+			<input
+				[disabled]="input.config?.isReadOnly"
+				(change)="onCheckboxChange($event)"
+				type="checkbox"
+				[name]="checkBox['key']"
+				[id]="checkBox['key']"
+				[value]="checkBox['value']"
+				[checked]="selectedCheckboxes.includes(checkBox.value)"
+				[ngClass]="input.config?.classes"
+			/>
 			<span class="fs-14 label mt-1 mx-1" [ngClass]="'px-2' + ' ' + input.config?.labelClasses">
 				{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
 			</span>

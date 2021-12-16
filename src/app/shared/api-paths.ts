@@ -202,6 +202,14 @@ export const apiPaths = {
 				update: `${environment.apiPath}/locations/{id}`,
 				delete: `${environment.apiPath}/locations/{id}`,
 			},
+			ageGroups: {
+				get: environment.apiPath + '/age-groups/{id}?type={type}',
+				list: environment.apiPath + '/age-groups?type={type}',
+				find: environment.apiPath + '/age-groups?type={type}',
+				create: environment.apiPath + '/age-groups?type={type}',
+				update: environment.apiPath + '/age-groups/{id}?type={type}',
+				delete: environment.apiPath + '/age-groups/{id}?type={type}',
+			},
 			certificates: {
 				get: environment.apiPath + '/certifications/{id}?type={type}',
 				list: environment.apiPath + '/certifications?type={type}',

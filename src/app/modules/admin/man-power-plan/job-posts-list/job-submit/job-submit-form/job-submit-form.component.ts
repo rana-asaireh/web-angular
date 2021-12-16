@@ -776,6 +776,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 			},
 		},
+		{
+			classes: 'col-md-3 mb-3',
+			key: 'criteriaAgeGroup',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
 	];
 	dropdownValuesLoaded = false;
 	salaryScaleLevelsSchemas: Dropdown[] = [];
@@ -823,6 +830,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			multiple: true,
+		},
+		options: [],
+	};
+
+	ageGroup: DynamicInput = {
+		key: 'age_group',
+		placeholder: '',
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.AGE_GROUPS,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		validations: {
+			exists: false,
+		},
+		config: {
+			hideTopLabel: true,
 		},
 		options: [],
 	};

@@ -31,7 +31,7 @@
 					(delete)="onDelete(item)"
 					(edit)="onEdit(item)"
 					[canDelete]="canDelete"
-					[canEdit]="item[type + '_enabled'] && canUpdate"
+					[canEdit]="item[type + '_enabled'] && canUpdate && (!isAgeGroup || item[type] !== 'Any')"
 					[deleted]="!item[type + '_enabled']"
 				></hyr-list-card>
 			</div>
