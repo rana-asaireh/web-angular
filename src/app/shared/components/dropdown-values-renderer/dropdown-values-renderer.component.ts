@@ -133,6 +133,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				name: term,
 				...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
 					this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && { selectedCountry: this.selectedCountry }),
+				...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sortBy: 'min:asc' }),
 			};
 			this.listService
 				.getList(
