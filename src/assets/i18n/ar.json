@@ -917,7 +917,16 @@
             "are_you_sure_want_to_delete_this_step": "هل أنت متأمكد انك تريد حذف هذه المرحلة؟",
             "step_deleted_successfully": "تم حذف المرحلة بنجاح",
             "remove_step": "ازالة الخطوة",
-            "cant_move_country_when_section_has_city_university": "لا يمكن نقل حقل الدولة عندما يحتوي القسم مدينة او جامعة"
+            "cant_move_country_when_section_has_city_university": "لا يمكن نقل حقل الدولة عندما يحتوي القسم مدينة او جامعة",
+            "when": "عندما",
+            "condition": "الشرط",
+            "action": "الحدث",
+            "values_list": "قائمة القيم",
+            "add_dependency": "اضف اعتمادية",
+            "affected_field": "الحقل المتأثر",
+            "affecting_drop_down_values": "قيم القائمة المؤثرة",
+            "affecting_field_values": "القيم المؤثرة",
+            "other_field_to_be_equaled": "الحقل الاخر الذي يجب ان يكون متساوي"
         },
 		"dictionary": {
 			"dictionary": "القاموس",

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
@@ -7,7 +7,7 @@ import { FormGroup } from '@angular/forms';
 	templateUrl: './radio.component.html',
 	styleUrls: ['./radio.component.scss'],
 })
-export class RadioComponent implements OnInit {
+export class RadioComponent implements OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -29,7 +29,7 @@ export class RadioComponent implements OnInit {
 		};
 	}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		// generate random key to prevent groups of radio buttons to be affected by each others
 		if (this.input.config) {
 			this.input.config.values = this.input?.config?.values.map((item: any) => {

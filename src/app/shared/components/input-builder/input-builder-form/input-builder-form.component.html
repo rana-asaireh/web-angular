@@ -8,7 +8,11 @@
 			></hyr-form-input>
 		</div>
 		<div class="mb-2" *ngIf="formGroup.value.inputTypes === inputBuilderInputs.DROPDOWN_VALUES">
-			<hyr-form-input [form]="formGroup" [input]="dropdownValues"></hyr-form-input>
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="dropdownValues"
+				(dropdownChanged)="dropDownValueChanged($event)"
+			></hyr-form-input>
 		</div>
 		<div class="mb-2">
 			<hyr-form-input [form]="formGroup" [input]="inputLabel"></hyr-form-input>
@@ -80,5 +84,14 @@
 			label="settings.form_builder.insert_choice"
 			(clicked)="insertAnswer()"
 		></hyr-button>
+	</div>
+	<div class="col-md-12 mt-3" *ngIf="showDependency">
+		<hyr-input-dependency
+			[inputDependencies]="inputData.dependency"
+			[inputValues]="inputValues"
+			[formGroup]="formGroup"
+			[selectedDropDownValue]="selectedDropDownValue"
+			[formFields]="formFields"
+		></hyr-input-dependency>
 	</div>
 </form>

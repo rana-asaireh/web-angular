@@ -19,11 +19,14 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 })
 export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() showValidations = false;
+	@Input() showDependency = false;
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false;
 	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
 	@Input() inputData: DynamicInput | undefined;
+	@Input() formFields: DynamicInput[] | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
+	selectedDropDownValue: DROPDOWN_VALUES | undefined;
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
@@ -123,6 +126,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.initializeForm();
+		console.log(this.inputData);
 	}
 
 	initializeForm(): void {
@@ -144,6 +148,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
+			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 		}
@@ -214,6 +219,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		} else {
 			this.formGroup.removeControl('dropdownValues');
 		}
+	}
+
+	dropDownValueChanged($event: any): void {
+		console.log($event);
+		this.selectedDropDownValue = $event.id;
 	}
 
 	ngOnDestroy(): void {

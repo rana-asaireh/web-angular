@@ -436,6 +436,16 @@ export const INPUT_BUILDER_TYPES = {
 	PHONE: 'phone',
 };
 
+export const INPUT_DEPENDENCY_ACTIONS = {
+	DISABLE: 'disable',
+	ENABLE: 'enable',
+	OPTIONAL: 'optional',
+	REQUIRED: 'required',
+	HIDE: 'hide',
+	SHOW: 'show',
+	SET_VALUE: 'set_value',
+};
+
 export const INPUT_BUILDER_INPUTS_ICONS = {
 	text_input: 'description',
 	date: 'event_available',

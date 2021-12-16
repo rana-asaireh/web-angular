@@ -74,6 +74,7 @@ import { LocalizedDatePipe } from './pipes/localized-date.pipe';
 import { StickySideBareDirective } from './components/sticky-side-bar/sticky-side-bar.directive';
 import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
 import { BackComponent } from '@shared/components/back/back.component';
+import { InputDependencyComponent } from '@shared/components/input-builder/input-builder-form/input-dependency/input-dependency.component';
 
 const components = [
 	TextBoxComponent,
@@ -140,7 +141,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: components,
+	declarations: [components, InputDependencyComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

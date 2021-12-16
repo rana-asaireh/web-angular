@@ -126,10 +126,41 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			backdrop: 'static',
 		});
 
+		// TODO:: should has a type
+		const fieldsList: any = [];
+		this.formStepSections.forEach((sections: RegistrationFormSection) => {
+			sections.fields.forEach((formField: DynamicInput) => {
+				// get form fields expect the selected one
+				if (field._id !== formField._id) {
+					fieldsList.push({
+						_id: formField._id,
+						label: formField.label,
+						option: formField.label,
+						type: formField.type,
+					});
+					formField.children?.forEach((compositeField: DynamicInput) => {
+						fieldsList.push({
+							_id: compositeField._id,
+							label: compositeField.label,
+							option: compositeField.label,
+						});
+					});
+				}
+			});
+		});
+
+		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES).map(
+			(inputType: string) => {
+				return inputType;
+			},
+		);
+		inputConfigModalReference.componentInstance.formFields = fieldsList;
+		inputConfigModalReference.componentInstance.showDependency = true;
 		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
+				console.log(data);
 				this.formStepSections[sectionIndex].fields[fieldIndex] = data.value;
 			},
 			() => {},

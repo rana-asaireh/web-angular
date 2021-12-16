@@ -6,7 +6,7 @@
 			[activeStepNumber]="activeStepNumber"
 		></hyr-registration-form-steps-generator>
 	</div>
-	<div class="row my-3 bg-white" *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
+	<div class="row my-2 bg-white" *ngFor="let section of registrationFormStep?.sections; let sectionIndex = index">
 		<h5 class="col-12 p-3 primary-border mb-0 border-bottom-0 section-title fs-18 font-weight-bold text-black-50">
 			{{ section.title }}
 		</h5>
@@ -15,15 +15,16 @@
 			[ngClass]="{ 'col-md-6': !field.children?.length, 'col-12': field.children?.length }"
 			*ngFor="let field of section.fields; let fieldIndex = index"
 		>
-			<div class="p-3" *ngIf="!field.children?.length">
+			<div class="p-3" *ngIf="!field.children?.length && !field.isHidden">
 				<!-- single fields input -->
-
 				<hyr-dynamic-input-painter
 					*ngIf="sectionField(sectionIndex, fieldIndex)"
 					[formGroup]="sectionField(sectionIndex, fieldIndex)"
-					[inputData]="field"
+					[inputData]="sectionFieldSchema(sectionIndex, fieldIndex)"
 					[renderCountryWithCity]="false"
 					[selectedCountry]="getCountryId(sectionIndex)"
+					(checkboxUpdated)="fieldUpdated($event)"
+					[keyReference]="field.keyReference"
 				></hyr-dynamic-input-painter>
 			</div>
 

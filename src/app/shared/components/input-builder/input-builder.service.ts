@@ -27,6 +27,7 @@ export class InputBuilderService {
 				};
 			}),
 			dropdown_values_key: formValues.dropdownValues,
+			dependency: formValues.dependency,
 		};
 	}
 }

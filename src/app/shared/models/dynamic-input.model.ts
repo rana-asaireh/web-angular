@@ -20,6 +20,10 @@ export interface DynamicInput {
 	pre_defined?: boolean;
 	multiple?: boolean;
 	deleted?: boolean;
+	// TODO:: add dep type
+	dependency?: any;
+	keyReference?: number;
+	isHidden?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -29,6 +33,7 @@ export interface DynamicInputConfigs {
 	isSwitch?: boolean;
 	switchSize?: string;
 	focus?: boolean;
+	multiple?: boolean;
 }
 
 export interface Validations {

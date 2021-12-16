@@ -48,6 +48,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	DROPDOWN_VALUES = DROPDOWN_VALUES;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
+	@Input() keyReference!: number;
 	isCityOrUniversity = false;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
@@ -275,7 +276,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						...this.inputData?.config,
 					},
-					value: '',
+					value:
+						typeof this.inputData.answer !== 'undefined'
+							? Array.isArray(this.inputData.answer[0])
+								? this.inputData.answer[0]
+								: this.inputData.answer.toString()
+							: '',
 					validation: { required: this.inputData?.validations?.exists },
 				});
 				this.addSchemaControl();
