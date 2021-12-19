@@ -202,6 +202,7 @@ export class JobPostSubmitService {
 				experience_level: !!formData.criteriaExperienceLevel,
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
+				age_group: !!formData.criteriaAgeGroup,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
 			},
 			nominated_candidates: formData.nominated_candidates,
@@ -290,6 +291,7 @@ export class JobPostSubmitService {
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
+					age_group: jobPost.extra_details.age_group,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 					certificates: jobPost.extra_details.certifications,
 			  }
@@ -323,6 +325,7 @@ export class JobPostSubmitService {
 					criteriaExperienceLevel: !!jobPost.selection_criteria.experience_level,
 					criteriaGender: !!jobPost.selection_criteria.gender,
 					criteriaLanguage: !!jobPost.selection_criteria.language,
+					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
 					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
 			  }
 			: null;

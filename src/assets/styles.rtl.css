@@ -203,11 +203,6 @@
 	padding-left: 0
 }
 
-[dir="rtl"] .ng-dropdown-panel {
-	direction: ltr;
-	text-align: left
-}
-
 .iti {
 	position: relative;
 	display: inline-block;
