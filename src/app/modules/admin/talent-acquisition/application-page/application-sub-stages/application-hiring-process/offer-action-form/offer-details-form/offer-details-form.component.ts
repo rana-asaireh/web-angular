@@ -533,7 +533,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	generateSalaryScaleUnits(salaryScaleUnits: any[]): string {
-		if (!salaryScaleUnits) {
+		if (!salaryScaleUnits || !salaryScaleUnits.length) {
 			return '';
 		}
 		let salaryScaleUnitsString = '<table><tbody><tr>';
