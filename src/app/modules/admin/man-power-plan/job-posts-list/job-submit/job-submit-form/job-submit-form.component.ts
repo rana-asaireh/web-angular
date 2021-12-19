@@ -41,7 +41,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
-import { SkillsService } from '../../../../dropdown-values/skills/skills.service';
 import { SkillsList } from '@shared/models/skills.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
@@ -863,7 +862,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private listService: ListService,
 		private formBuilder: FormBuilder,
 		private jobPostFieldService: JobPostFieldService,
-		private skillsService: SkillsService,
 		public websiteSettingsService: WebsiteSettingsService,
 		private applicationDetailService: ApplicationDetailService,
 		private registrationFormService: RegistrationFormService,
@@ -1755,10 +1753,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 	loadSkills(page: number, keepOldValues: boolean, term?: string): void {
-		this.skillsService
-			.getSkillsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.skills, { name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.skillsInfo = { skillsList: response, term: term || '' };
+				this.skillsInfo = { skillsList: response as any, term: term || '' };
 				this.populateDropdownValues(response, 'skills', keepOldValues);
 			});
 	}
