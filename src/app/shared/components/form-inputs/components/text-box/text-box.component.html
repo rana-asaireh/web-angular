@@ -19,6 +19,7 @@
 			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
+			(selectItem)="onItemSelected($event)"
 		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
 			{{ input.config?.addonLabel }}
