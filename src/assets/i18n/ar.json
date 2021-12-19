@@ -184,6 +184,24 @@
 			"users.create.user_updated_success": "تم تحديث المستخدم بنجاحy"
 		},
 		"dropdown_values": {
+			"genders": "الجنس",
+            "functional-areas": "المجال الوظيفي",
+            "education-levels": "مستويات التعليم",
+            "study-majors": "التخصصات الدراسية",
+            "experience-levels":  "مستوى الخبرة",
+            "marital-statuses":  "الحالة الحالة الإجتماعية",
+            "visa-statuses":  "حالة التأشيرة",
+            "job-types": "أنواع الوظائف",
+            "hiring-types": "انواع التوظيف",
+            "hiring-sources":  "مصادر التوظيف",
+            "current_status": "الحالات الحالية",
+            "performance_result":  "نتائج الأداء",
+            "project_sub_field": "الحقول الفرعية للمشروع",
+            "project_field":  "حقول المشروع",
+            "key_talent": "المواهب الرئيسية",
+            "category": "الفئات",
+            "product": "المنتجات",
+            "specialty": "التخصص",
 			"job_seeker": "الباحث عن عمل",
 			"job_post": "الوظيفة",
 			"universities": "الجامعات",
@@ -878,6 +896,7 @@
 			"please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة"
 		},
 		"form_builder": {
+			"dropDown_values": "القيم المنسدلة",
 			"label": "ملصق",
 			"placeholder": "ملصق المدخل",
 			"input_validation": "التحقق من صحة المدخلات",
@@ -898,7 +917,17 @@
 			"insert_choice": "ادرج خيار",
 			"answer_choice": "خيار الاجابة",
 			"with_comment": "مع تعليق",
-			"please_clarify_your_answer": "الرجاء توضيح اجابتك"
+			"please_clarify_your_answer": "الرجاء توضيح اجابتك",
+			"text_input": "مدخل نص",
+			"free_text": "نص حر",
+			"multiple_choices": "خيارات متعددة",
+			"single_choices": "خيار واحد",
+			"dropdown_values": "قيم قائمة منسدلة",
+			"dropdown_list": "قائمة منسدلة",
+			"upload": "تحميل",
+			"date": "التاريخ",
+			"phone": "الهاتف",
+			"composite": " مركب"
 		},
 		"dictionary": {
 			"dictionary": "القاموس",

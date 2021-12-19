@@ -188,6 +188,24 @@
             "users": "Users"
         },
         "dropdown_values": {
+            "genders": "Genders",
+            "functional-areas": "Functional Areas",
+            "education-levels": "Educational Levels",
+            "study-majors": "Study Majors",
+            "experience-levels": "Experience Levels",
+            "marital-statuses": "Marital Statuses",
+            "visa-statuses": "Visa Statuses",
+            "job-types": "Job Types",
+            "hiring-types": "Hiring Types",
+            "hiring-sources": "Hiring Sources",
+            "current_status": "Current Status",
+            "performance_result": "Performance Result",
+            "project_sub_field": "Project Sub Field",
+            "project_field": "Project Field",
+            "key_talent": "Key Talent",
+            "category": "Category",
+            "product": "Product",
+            "specialty": "Specialty",
             "sectors": "Sectors",
             "functional_area": "Functional Area",
             "functional_areas": "Functional Areas",
@@ -211,6 +229,7 @@
             "skills": "Skills",
             "languages": "Languages",
             "benefits_and_deductions": "Benefits and Deductions",
+            "benefits": "Benefits",
             "create_new": "Create New",
             "icon": "Icon",
             "name": "Name",
@@ -942,6 +961,7 @@
             "please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job"
         },
         "form_builder": {
+            "dropdown_values": "Dropdown Values",
             "label": "Label",
             "placeholder": "Placeholder",
             "input_validation": "Input Validation",
@@ -963,7 +983,15 @@
             "answer_choice": "Answer Choice",
             "with_comment": "With Comment",
             "please_clarify_your_answer": "Please clarify your Answer",
-            "dropdown_values": "Dropdown Values"
+            "text_input": "Text Input",
+            "free_text": "Text Area",
+            "multiple_choices": "Multiple Choices",
+            "single_choices": "Single Choice",
+            "dropdown_list": "Dropdown List",
+            "upload": "Upload",
+            "date": "Date",
+            "phone": "Phone",
+            "composite": "Composite"
         },
         "dictionary": {
             "create_new": "Create New",

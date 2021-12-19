@@ -6,6 +6,7 @@ import {
 	INPUT_BUILDER_TYPES,
 	VISA_STATUSES_KEYS,
 	DROPDOWN_VALUES,
+	VISA_MANAGEMENT,
 } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -116,7 +117,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	prepareVisaConditions(): void {
-		this.isVisaDropdown = this.item.input_definition?.type === INPUT_BUILDER_TYPES.VISA_DROPDOWN;
+		this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 		if (!this.isVisaDropdown) {
 			this.checklistItemInputDefinition = this.item.input_definition;
 		}
