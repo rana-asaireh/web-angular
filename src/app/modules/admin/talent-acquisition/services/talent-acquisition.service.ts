@@ -426,7 +426,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getInterviews(filters: any, jobApplicationId?: string, jobPostId?: string): Observable<ElasticResponse> {
+	getInterviews(filters: object, jobApplicationId?: string, jobPostId?: string): Observable<ElasticResponse> {
 		const params: any = {
 			...filters,
 		};
