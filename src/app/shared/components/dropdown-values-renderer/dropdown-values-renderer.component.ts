@@ -27,6 +27,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Input() dropdownType = '';
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
+	@Input() keyReference: number | undefined;
 	@Input() inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -68,9 +69,21 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				// clear options on country clear
 				this.fieldSchema.options = [];
 			}
+
 			this.form?.get(this.fieldSchema.key)?.reset();
 		}
+
 		this.initControl();
+
+		// update if its affected field for other dependency field
+		if (changes.keyReference && changes.keyReference.currentValue !== changes.keyReference.previousValue) {
+			this.fieldSchema = {
+				...new Dropdown({
+					...this.inputSchema,
+					options: this.fieldSchema ? this.fieldSchema.options : [],
+				}),
+			};
+		}
 	}
 
 	initControl(): void {

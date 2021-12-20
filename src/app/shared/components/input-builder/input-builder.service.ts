@@ -14,7 +14,9 @@ export class InputBuilderService {
 		const formValues = formGroup.value;
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
-			key: formValues.inputLabel ? snakeCase(formValues.inputLabel).trim() : snakeCase(formValues.inputKey),
+			key: formValues.inputLabel
+				? snakeCase(formValues.inputLabel).trim().replace('.', '')
+				: snakeCase(formValues.inputKey).replace('.', ''),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			validations: {

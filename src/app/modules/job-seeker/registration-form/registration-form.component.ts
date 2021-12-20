@@ -129,12 +129,12 @@ export class RegistrationFormComponent implements OnInit {
 			);
 		});
 
-		this.applyDependencies();
+		// this.applyDependencies();
 	}
 
-	sectionFieldSchema(sectionIndex: number, fieldIndex: number): DynamicInput {
-		return this.registrationFormStep.sections[sectionIndex].fields[fieldIndex];
-	}
+	// sectionFieldSchema(sectionIndex: number, fieldIndex: number): DynamicInput {
+	// 	return this.registrationFormStep.sections[sectionIndex].fields[fieldIndex];
+	// }
 
 	// doAction(sectionIndex: number , fieldIndex: number, action: string): void {
 	//     if (!this.registrationFormStep.sections[sectionIndex].fields[fieldIndex].validations) {
@@ -164,24 +164,54 @@ export class RegistrationFormComponent implements OnInit {
 			});
 	}
 
+	findCommonElements3(arr1: string[], arr2: string[]): boolean {
+		return arr1.some(item => arr2.includes(item));
+	}
+
 	fieldUpdated($event: any): void {
 		console.log($event);
 		// TODO:: type
+		let applyAction = true;
 
+		// console.log($event.event.control.value)
 		$event.input.dependency.forEach((dependency: any) => {
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
+			if ($event.event.targetValue) {
+				if (this.findCommonElements3($event.event.control.value, dependency.affecting_field_value)) {
+					// isTargetValueSelected = $event.event.control.value.includes($event.event.targetValue);
+					applyAction = true;
+					// console.log(' yes affect')
+				} else {
+					applyAction = false;
+					// console.log('no shared')
+				}
+			}
 
+			// console.log(targetFieldIndex)
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
+				let affectingFieldTargetValue = $event.event.value;
+				if ($event.event.input.controlType === 'dropdown') {
+					affectingFieldTargetValue = $event.event.id;
+				} else if ($event.event.input.controlType === 'checkbox') {
+					affectingFieldTargetValue = $event.event.targetValue;
+				}
+
+				// console.log(affectingFieldTargetValue)
 				if (
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ||
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.REQUIRED
 				) {
-					console.log(dependency.affecting_field_value);
 					if (
-						dependency.condition === 'value_equal' &&
-						dependency.affecting_field_value.includes($event.event.value)
+						(dependency.condition === 'value_equal' &&
+							dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
+							$event.event.input.controlType !== 'checkbox') ||
+						(applyAction && $event.event.targetValue)
 					) {
-						console.log(targetFieldIndex);
+						// console.log(applyAction);
+						// // optional if action = optional then exists is false
+						// console.log(this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+						//     targetFieldIndex[0].fieldIndex
+						//     ])
 						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
 							targetFieldIndex[0].fieldIndex
 						].validations = {
@@ -190,10 +220,30 @@ export class RegistrationFormComponent implements OnInit {
 							].validations,
 							exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? false : true,
 						};
+						this.sectionField(
+							targetFieldIndex[0].sectionIndex,
+							targetFieldIndex[0].fieldIndex,
+						).setValidators([Validators.required]);
+						// this.myForm.controls['controlName'].setValidators([Validators.required])
+						// this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+						//     targetFieldIndex[0].fieldIndex
+						//     ].isHidden = true;
+						// // TODO:: to find better solution later for apply dependency affect
+						// setTimeout(() =>{
+						//     this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+						//         targetFieldIndex[0].fieldIndex
+						//         ].isHidden = false;
+						// })
 					} else if (
-						dependency.condition === 'value_equal' &&
-						!dependency.affecting_field_value.includes($event.event.value)
+						(dependency.condition === 'value_equal' &&
+							!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
+						(!applyAction && $event.event.targetValue)
 					) {
+						// console.log('sssssssssss')
+						// console.log(this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+						//     targetFieldIndex[0].fieldIndex
+						//     ])
+						// console.log(dependency)
 						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
 							targetFieldIndex[0].fieldIndex
 						].validations = {
@@ -202,15 +252,30 @@ export class RegistrationFormComponent implements OnInit {
 							].validations,
 							exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? true : false,
 						};
+						// this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+						//     targetFieldIndex[0].fieldIndex
+						//     ].isHidden = true;
+						// // TODO:: to find better solution later for apply dependency affect
+						// setTimeout(() =>{
+						//     this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+						//         targetFieldIndex[0].fieldIndex
+						//         ].isHidden = false;
+						// })
 					}
 				} else if (
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE ||
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.ENABLE
 				) {
+					// console.log(dependency)
+					// console.log(dependency.affecting_field_value)
+					// console.log(affectingFieldTargetValue)
 					if (
-						dependency.condition === 'value_equal' &&
-						dependency.affecting_field_value.includes($event.event.value)
+						(dependency.condition === 'value_equal' &&
+							dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
+							$event.event.input.controlType !== 'checkbox') ||
+						(applyAction && $event.event.targetValue)
 					) {
+						// console.log(dependency)
 						dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE
 							? this.sectionField(
 									targetFieldIndex[0].sectionIndex,
@@ -221,9 +286,11 @@ export class RegistrationFormComponent implements OnInit {
 									targetFieldIndex[0].fieldIndex,
 							  ).enable();
 					} else if (
-						dependency.condition === 'value_equal' &&
-						!dependency.affecting_field_value.includes($event.event.value)
+						(dependency.condition === 'value_equal' &&
+							!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
+						(!applyAction && $event.event.targetValue)
 					) {
+						// console.log(dependency)
 						dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE
 							? this.sectionField(
 									targetFieldIndex[0].sectionIndex,
@@ -239,9 +306,16 @@ export class RegistrationFormComponent implements OnInit {
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.HIDE
 				) {
 					if (
-						dependency.condition === 'value_equal' &&
-						dependency.affecting_field_value.includes($event.event.value)
+						(dependency.condition === 'value_equal' &&
+							dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
+							$event.event.input.controlType !== 'checkbox') ||
+						(applyAction && $event.event.targetValue)
 					) {
+						// console.log(affectingFieldTargetValue)
+						// console.log(dependency.affecting_field_value)
+						// console.log(this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+						//     targetFieldIndex[0].fieldIndex
+						//     ])
 						dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
 							? (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
 									targetFieldIndex[0].fieldIndex
@@ -249,10 +323,18 @@ export class RegistrationFormComponent implements OnInit {
 							: (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
 									targetFieldIndex[0].fieldIndex
 							  ].isHidden = true);
+						console.log(
+							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+								targetFieldIndex[0].fieldIndex
+							].isHidden,
+						);
 					} else if (
-						dependency.condition === 'value_equal' &&
-						!dependency.affecting_field_value.includes($event.event.value)
+						(dependency.condition === 'value_equal' &&
+							!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
+						(!applyAction && $event.event.targetValue)
 					) {
+						// console.log(dependency)
+						// console.log(affectingFieldTargetValue)
 						dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
 							? (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
 									targetFieldIndex[0].fieldIndex
@@ -265,20 +347,40 @@ export class RegistrationFormComponent implements OnInit {
 				// TODO :: when set value action when need in builder to show affected_field_value: field to fill it ,
 				else if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SET_VALUE) {
 					if (
-						dependency.condition === 'value_equal' &&
-						dependency.affecting_field_value.includes($event.event.value)
+						(dependency.condition === 'value_equal' &&
+							dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
+							$event.event.input.controlType !== 'checkbox') ||
+						(applyAction && $event.event.targetValue)
 					) {
 						console.log(
 							this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex),
 						);
-						console.log(dependency.affected_field_value);
+						console.log(dependency);
 						console.log(targetFieldIndex[0]);
+
+						// console.log(this.registrationStepFormGroup.value)
+						// console.log(this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex))
+
+						if (this.registrationFormStep) {
+							// this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+							//     targetFieldIndex[0].fieldIndex
+							//     ].value = dependency.affected_field_value;
+							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+								targetFieldIndex[0].fieldIndex
+							].answer = dependency.affected_field_value;
+						}
 						this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex).patchValue({
 							[targetFieldIndex[0].field.key]: dependency.affected_field_value,
 						});
+						// if (targetFieldIndex[0].field.type === 'single_choices') {
+						//
+						// }
+
+						// console.log(this.registrationStepFormGroup.value)
 					} else if (
-						dependency.condition === 'value_equal' &&
-						!dependency.affecting_field_value.includes($event.event.value)
+						(dependency.condition === 'value_equal' &&
+							!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
+						(!applyAction && $event.event.targetValue)
 					) {
 					}
 				}
@@ -286,29 +388,10 @@ export class RegistrationFormComponent implements OnInit {
 					targetFieldIndex[0].fieldIndex
 				].keyReference = Math.random();
 			}
-
-			// if (dependency.affecting_field_value === $event.event.value) {
-			//     console.log(dependency)
-			//     console.log($event.event.value)
-			//     // affecting (value equals = '') -> affected
-			//
-			//
-			//     // 1- get the affecting field value if its the goal then continue if it has_value
-			//     // 2- get the affected_field target
-			//     // apply the action
-			//     // this.getAffectedField(dependency.affected_field);
-			//     // when condition
-			//
-			//     console.log(targetFieldIndex)
-			//     console.log('---------------')
-			//
-			//
-			// }
 		});
 	}
 
 	applyDependencies(): void {
-		console.log(this.registrationFormStep?.sections);
 		this.registrationFormStep?.sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: DynamicInput) => {
 				if (field.dependency.length) {

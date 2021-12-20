@@ -67,6 +67,9 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 		validations: {
 			exists: true,
 		},
+		config: {
+			multiple: true,
+		},
 		options: [] as Option[],
 	};
 	otherFieldToBeEqualed: DynamicInput = {

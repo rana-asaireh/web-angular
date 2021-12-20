@@ -17,13 +17,15 @@
 		>
 			<div class="p-3" *ngIf="!field.children?.length && !field.isHidden">
 				<!-- single fields input -->
+				{{ field._id }}
 				<hyr-dynamic-input-painter
 					*ngIf="sectionField(sectionIndex, fieldIndex)"
 					[formGroup]="sectionField(sectionIndex, fieldIndex)"
-					[inputData]="sectionFieldSchema(sectionIndex, fieldIndex)"
+					[inputData]="field"
 					[renderCountryWithCity]="false"
 					[selectedCountry]="getCountryId(sectionIndex)"
 					(checkboxUpdated)="fieldUpdated($event)"
+					(dropDownChanged)="fieldUpdated($event)"
 					[keyReference]="field.keyReference"
 				></hyr-dynamic-input-painter>
 			</div>

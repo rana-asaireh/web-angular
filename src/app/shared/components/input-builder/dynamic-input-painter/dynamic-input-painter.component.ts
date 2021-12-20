@@ -48,12 +48,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 	DROPDOWN_VALUES = DROPDOWN_VALUES;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
-	@Input() keyReference!: number;
+	@Input() keyReference: number | undefined;
 	isCityOrUniversity = false;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnChanges(): void {
+		// console.log(this.inputData)
 		if (this.inputData) {
 			this.comment = new TextArea({
 				key: this.inputData.label + '_comment',
@@ -83,6 +84,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	generateInputSchema(): void {
+		// console.log(this.inputData)
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.TEXT_INPUT:
 			case this.inputBuilderTypes.FREE_TEXT:
@@ -108,6 +110,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				break;
 
 			case this.inputBuilderTypes.SINGLE_CHOICES:
+				console.log(this.inputData);
 				this.inputSchema = new Radio({
 					key: this.inputData.key || this.inputData.label,
 					label: '',
@@ -131,6 +134,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
+				console.log(this.inputSchema);
+				// this.inputSchema = {...this.inputSchema};
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.MULTIPLE_CHOICES:
@@ -203,6 +208,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
+				// console.log(this.inputSchema)
+				// this.inputSchema = {...this.inputSchema};
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
 			case this.inputBuilderTypes.DROPDOWN_LIST:
@@ -266,6 +273,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
+				// console.log(this.inputSchema)
+				// this.inputSchema = {...this.inputSchema};
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.PHONE:
@@ -284,6 +293,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					validation: { required: this.inputData?.validations?.exists },
 				});
+				console.log(this.inputSchema);
 				this.addSchemaControl();
 				break;
 		}
@@ -343,6 +353,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 			}
 		}
 
+		if ($event.input.controlType === 'checkbox') {
+			inputData.value = [...$event.control.value];
+			inputData.answer = [...$event.control.value];
+		}
+
 		this.checkboxUpdated.emit({ event: $event, input: inputData });
 	}
 
@@ -371,7 +386,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 		event: { id: string; input: Dropdown; inputData: DynamicInput },
 		inputData: DynamicInput,
 	): void {
-		event.inputData = inputData;
-		this.dropDownChanged.emit(event);
+		// console.log(this.formGroup.value)
+		this.dropDownChanged.emit({ event, input: inputData });
 	}
 }

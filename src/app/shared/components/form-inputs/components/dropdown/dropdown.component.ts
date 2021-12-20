@@ -95,11 +95,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		// init the value
-		if (this.input.value) {
-			this.menuModel = this.input.value;
-		}
-
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;
@@ -107,6 +102,10 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		// init the value
+		if (this.input.value) {
+			this.menuModel = this.input.value;
+		}
 		// if currentOption property available in config and the current value not available in options list , then will push it
 		if (changes.input && changes.input.currentValue.config && changes.input.currentValue.config.currentOption) {
 			let currentOptions: any = [];
