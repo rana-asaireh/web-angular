@@ -50,7 +50,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() selectedCountry = '';
 	isCityOrUniversity = false;
 
-	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) { }
 
 	ngOnChanges(): void {
 		if (this.inputData) {
@@ -375,18 +375,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	generateDateValue(value: any): any {
-		let resultValue = '';
+		let dateValue = '';
 		if (value) {
 			if (Array.isArray(value)) {
-				resultValue = value[0];
+				dateValue = value[0];
 			} else {
-				resultValue = value;
+				dateValue = value;
 			}
 
-			if (typeof resultValue !== 'object') {
-				resultValue = generateDateObject(resultValue);
+			if (typeof dateValue !== 'object') {
+				dateValue = generateDateObject(dateValue);
 			}
 		}
-		return resultValue;
+		return dateValue;
 	}
 }
