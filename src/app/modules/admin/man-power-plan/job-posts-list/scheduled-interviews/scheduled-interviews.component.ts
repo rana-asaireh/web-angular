@@ -2,13 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { FormGroup, Validators } from '@angular/forms';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { FormGroup } from '@angular/forms';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
 import { EvaluationFormLayoutService } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
+import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-scheduled-interviews',
@@ -24,36 +30,39 @@ export class ScheduledInterviewsComponent implements OnInit {
 	];
 	statusCheckBoxes: Checkbox[] = [];
 	form: FormGroup = new FormGroup({});
-	filterParams: { key: string; value: string }[] = [];
-	dateFrom = new Datepicker({
-		key: 'dateFrom',
-		label: 'talent_acquisition.date',
-		placeholder: 'talent_acquisition.from',
-		config: {
-			defaultEmpty: true,
-		},
-	});
-	dateTo = new Datepicker({
-		key: 'dateTo',
+	filterParams: FilterValueSchema[] = [];
+	orgStructureDropdown = new Dropdown({
+		key: 'org_structure',
 		label: '',
-		placeholder: 'talent_acquisition.to',
-		validation: {},
 		config: {
-			defaultEmpty: true,
+			hideTopLabel: true,
+			multiple: true,
+			isSearchable: true,
 		},
 	});
+	filterSections: FilterAccordionSection[] = [];
 	pagination: Pagination = getPaginationInitials();
 	evaluationFormLayoutContent = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
-		private inputsGeneratorService: InputsGeneratorService,
+		private orgStructureService: OrgStructureService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
+		private processFilterService: ProcessFiltersService,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadInterviews(1, []);
-		this.initializeFilters();
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.filterSections = this.loadFiltersSchema();
+			this.loadInterviews(1);
+		});
+		this.orgStructureService.getAll().subscribe(data => {
+			this.orgStructureDropdown.options = data.docs.map((orgStructure, index) => {
+				return { id: index, value: orgStructure.name, key: orgStructure._id };
+			});
+		});
 		this.getActiveLayout();
 	}
 
@@ -63,109 +72,111 @@ export class ScheduledInterviewsComponent implements OnInit {
 		});
 	}
 
-	loadInterviews(page: number, filters: { key: string; value: string }[]): void {
+	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
+		const formGroupValue = data.formGroupValue;
+		this.filterParams = [
+			{
+				name: 'date_from',
+				control: formGroupValue?.date.dateFrom,
+				single: true,
+				isDate: true,
+			},
+			{
+				name: 'date_to',
+				control: formGroupValue?.date?.dateTo,
+				single: true,
+				isDate: true,
+			},
+			{
+				name: 'status',
+				control: formGroupValue?.status?.status,
+				single: true,
+			},
+			{
+				name: 'org_structure',
+				control: formGroupValue?.org_structure?.org_structure,
+				single: true,
+			},
+			{
+				name: 'job_title',
+				control: formGroupValue?.jobTitle?.jobTitle,
+				single: true,
+			},
+		];
+		this.loadInterviews(1);
+	}
+
+	loadInterviews(page: number): void {
+		const params = this.processFilterService.processFilters(this.filterParams);
 		this.talentAcquisitionService
-			.getInterviews([
-				{ key: 'page', value: page + '' },
-				{ key: 'approved', value: 'true' },
-				{ key: 'active_interview', value: 'active' },
-				{ key: 'sort', value: 'created_at:desc' },
-				...filters,
-			])
+			.getInterviews({
+				...params,
+				page,
+				approved: true,
+				active_interview: true,
+			})
 			.subscribe((data: any) => {
-				this.interviewList = data;
-				this.noResultsFound = !data.docs.length;
-				this.setPagination(data.page, data.totalDocs, data.limit);
+				const response = this.processFilterService.parseResponse({ data, page });
+				this.interviewList = response.responseData;
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				this.noResultsFound = !data?.hits?.hits?.length;
+				scrollTo();
 			});
 	}
 
-	initializeFilters(): void {
-		this.statusFilters.forEach(statusFilter => {
-			const statusCheckbox = new Checkbox({
-				key: statusFilter.key,
-				label: statusFilter.label,
-				value: false,
-				config: {
-					hideTopLabel: true,
-					isCheckboxButton: true,
-				},
-			});
-			this.form.addControl(statusFilter.key, this.inputsGeneratorService.generateFormControl(statusCheckbox));
-			this.statusCheckBoxes.push(statusCheckbox);
-		});
-		this.form.addControl('dateFrom', this.inputsGeneratorService.generateFormControl(this.dateFrom));
-		this.form.addControl('dateTo', this.inputsGeneratorService.generateFormControl(this.dateTo));
-	}
-
-	dateFromUpdated(event: any): void {
-		this.dateTo.validation = { min: event.date };
-		this.form.controls.dateTo.setValidators(Validators.min(event.date));
-		if (this.dateToIsLessThanFrom(event.date, this.form.controls.dateTo.value)) {
-			this.form.controls.dateTo.reset();
-			this.filterParams = this.filterParams.filter(filter => {
-				return filter.key !== 'date_to';
-			});
-		}
-		const dateFrom = 'dateFrom';
-		if (this.form.controls[dateFrom].dirty) {
-			this.filterParams = this.filterParams.filter(filter => {
-				return filter.key !== 'date_from';
-			});
-			this.filterParams.push({ key: 'date_from', value: yearMonthDay(this.form.value.dateFrom) });
-			this.loadInterviews(1, this.filterParams);
-		}
-	}
-
-	dateToUpdated(): void {
-		this.filterParams = this.filterParams.filter(filter => {
-			return filter.key !== 'date_to';
-		});
-		this.filterParams.push({ key: 'date_to', value: yearMonthDay(this.form.value.dateTo) });
-		this.loadInterviews(1, this.filterParams);
-	}
-
-	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {
-		const dateFromObj = new Date(dateFrom?.year, dateFrom?.month, dateFrom?.day);
-		const dateToObj = new Date(dateTo?.year, dateTo?.month, dateTo?.day);
-		return dateToObj < dateFromObj;
-	}
-
-	statusFilterUpdated(event: any, index: number): void {
-		this.addOrRemoveFilters(event, index, this.statusCheckBoxes, this.statusFilters, 'status');
-		this.loadInterviews(1, this.filterParams);
-	}
-
-	addOrRemoveFilters(
-		event: any,
-		index: number,
-		checkboxesArr: Checkbox[],
-		filtersArr: { key: string; label: string; value: string }[],
-		filterParamKey: string,
-	): void {
-		if (this.form.value[event.input.key]) {
-			// reset the other filter
-			this.form.controls[checkboxesArr[checkboxesArr.length - 1 - index].key].reset(); // we only have 2 filters per type
-			// remove the other filter from params
-			this.filterParams = this.filterParams.filter(filter => {
-				return filter.value !== filtersArr[1 - index].value;
-			});
-			// add to params
-			this.filterParams.push({ key: filterParamKey, value: filtersArr[index].value });
-		} else {
-			// remove from params
-			this.filterParams = this.filterParams.filter(filter => {
-				return filter.value !== filtersArr[index].value;
-			});
-		}
-	}
-
-	resetFilters(): void {
-		this.filterParams = [];
-		this.loadInterviews(1, this.filterParams);
+	loadFiltersSchema(): FilterAccordionSection[] {
+		return [
+			{
+				type: 'accordion',
+				key: 'date',
+				title: this.translate.instant('talent_acquisition.date'),
+				isDateRange: true,
+				children: [],
+			},
+			{
+				type: 'custom',
+				key: 'status',
+				title: this.translate.instant('talent_acquisition.status'),
+				children: [
+					new Radio({
+						key: 'status',
+						label: '',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+							values: this.statusFilters,
+							isNgbRadio: true,
+						},
+					}),
+				],
+			},
+			{
+				type: 'custom',
+				key: 'org_structure',
+				title: this.translate.instant('man_power_plan.orgStructures'),
+				children: [this.orgStructureDropdown],
+			},
+			{
+				type: 'custom',
+				key: 'jobTitle',
+				title: this.translate.instant('talent_acquisition.job'),
+				children: [
+					new TextBox({
+						key: 'jobTitle',
+						label: '',
+						value: '',
+						config: {
+							classes: 'w-100',
+							hideTopLabel: true,
+						},
+					}),
+				],
+			},
+		];
 	}
 
 	evaluationFormSubmitted(): void {
-		this.loadInterviews(this.pagination.page, this.filterParams);
+		this.loadInterviews(this.pagination.page);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -176,6 +187,6 @@ export class ScheduledInterviewsComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadInterviews(this.pagination.page, this.filterParams);
+		this.loadInterviews(this.pagination.page);
 	}
 }

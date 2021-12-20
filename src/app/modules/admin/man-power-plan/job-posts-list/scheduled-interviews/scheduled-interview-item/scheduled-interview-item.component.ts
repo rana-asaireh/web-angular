@@ -111,11 +111,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	checkIfCurrentUserFilledEvaluation(): boolean {
 		const currentUserId = this.currentUserService.getUserData().user._id;
 		this.currentEvaluation = this.interview.evaluation.find(evaluation => {
-			return evaluation.by === currentUserId;
+			return evaluation.by._id === currentUserId;
 		});
 		if (this.currentEvaluation) {
 			this.evaluator = this.fullNamePipe.transform(
-				this.interview.evaluators.find(evaluator => evaluator._id === currentUserId) as any,
+				this.interview.evaluation.find(evaluator => evaluator.by._id === currentUserId)?.by as any,
 			);
 			this.evaluationForm = this.currentEvaluation.evaluation_form;
 			return true;

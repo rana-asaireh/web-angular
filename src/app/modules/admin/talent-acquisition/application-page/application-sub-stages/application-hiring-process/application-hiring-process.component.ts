@@ -13,7 +13,7 @@ import {
 	STAGE_ORDER,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
-import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -26,6 +26,8 @@ import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { ElasticResponse } from '@shared/models/elastic.model';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -68,6 +70,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private permissionsService: PermissionsService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
@@ -103,23 +106,25 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
-	loadInterviews(application: Applicant, page = 1): Observable<InterviewGETModelPaginated> {
-		return this.talentAcquisitionService.getInterviews([{ key: 'page', value: page.toString() }], application._id);
+	loadInterviews(application: Applicant, page = 1): Observable<ElasticResponse> {
+		return this.talentAcquisitionService.getInterviews({ page }, application._id);
 	}
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string): void {
 		this.talentAcquisitionService
-			.getInterviews([{ key: 'active_interview', value: 'active' }], applicationId)
+			.getInterviews({ active_interview: 'active' }, applicationId)
 			.subscribe(activeInterview => {
-				if (activeInterview.docs.length) {
-					this.activeInterview = activeInterview.docs[0];
-					this.talentAcquisitionService.getEvaluationResults(activeInterview.docs[0]._id).subscribe(data => {
+				const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
+					.responseData;
+				if (responseData.docs.length) {
+					this.activeInterview = responseData.docs[0];
+					this.talentAcquisitionService.getEvaluationResults(responseData.docs[0]._id).subscribe(data => {
 						this.evaluationResults = data;
 					});
 				} else {
 					this.evaluationResults = [];
 				}
-				this.interviewActionFromEditMode = !activeInterview.docs.length;
+				this.interviewActionFromEditMode = !responseData.docs.length;
 			});
 	}
 

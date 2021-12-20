@@ -16,6 +16,7 @@ import { LocationGetModel } from '@shared/models/locations.model';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { MapComponent } from '@shared/components/map/map.component';
 import { isObjectId } from '@shared/utilities/object';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Component({
 	selector: 'hyr-my-job-interview-stage',
@@ -53,6 +54,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 		private modalService: NgbModal,
 		private datePipe: DatePipe,
 		private locationsService: LocationsService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,7 +64,8 @@ export class MyJobInterviewStageComponent implements OnInit {
 
 	loadInterview(jobPostId: string, jobApplicationId: string): void {
 		this.jobsService.getActiveInterview(jobPostId, jobApplicationId).subscribe(data => {
-			this.interview = data.docs[0];
+			const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
+			this.interview = responseData.docs[0];
 			if (this.interview) {
 				this.interviewEndTime = new Date(this.interview.details.time);
 				this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);

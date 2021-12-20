@@ -1,12 +1,11 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
-import { InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
@@ -427,27 +426,22 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getInterviews(
-		filters: { key: string; value: string }[],
-		jobApplicationId?: string,
-		jobPostId?: string,
-	): Observable<InterviewGETModelPaginated> {
-		let params = new HttpParams();
+	getInterviews(filters: any, jobApplicationId?: string, jobPostId?: string): Observable<ElasticResponse> {
+		const params: any = {
+			...filters,
+		};
 		if (jobApplicationId) {
-			params = params.append('job_application', jobApplicationId);
+			params.job_application = jobApplicationId;
 		}
 		if (jobPostId) {
-			params = params.append('job_post', jobPostId);
-		}
-		for (const filter of filters) {
-			params = params.append(filter.key, filter.value);
+			params.job_post = jobPostId;
 		}
 		return this.http
-			.get<InterviewGETModelPaginated>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, {
+			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, {
 				params,
 			})
 			.pipe(
-				map((data: InterviewGETModelPaginated) => {
+				map((data: ElasticResponse) => {
 					return data;
 				}),
 			);
