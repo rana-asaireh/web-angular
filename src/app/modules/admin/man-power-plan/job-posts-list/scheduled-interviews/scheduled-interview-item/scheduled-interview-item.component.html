@@ -1,6 +1,7 @@
 <div class="bg-white primary-border primary-radius">
 	<div class="d-md-flex justify-content-between p-3 border-bottom">
 		<hyr-applicant-main-info
+			*ngIf="interview.job_application?.jobseeker"
 			[jobSeekerData]="interview.job_application.jobseeker"
 			[applicationDate]="interview.job_application.createdAt"
 		></hyr-applicant-main-info>
