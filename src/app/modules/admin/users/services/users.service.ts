@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions, FilterStatusOptions } from '@shared/models/user.model';
+import { FilterStatusOptions, UserFilterOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,11 +10,12 @@ import { FilterOptions, FilterStatusOptions } from '@shared/models/user.model';
 export class UsersService {
 	constructor(private http: HttpClient) {}
 
-	getUsersList(options: FilterOptions): Observable<any> {
+	getUsersList(options: UserFilterOptions): Observable<any> {
 		return this.http.get(
 			`${apiPaths.admin.users.list}?page=${options?.page || '1'}&name=${options?.name || ''}&email=${
 				options?.email || ''
-			}&status=${options?.status || FilterStatusOptions.ACTIVE}`,
+			}&status=${options?.status || FilterStatusOptions.ACTIVE}&roles=${options?.roles || ''}
+			&org_structures=${options?.org_structures || ''}`,
 		);
 	}
 	getUserData(id: string): Observable<any> {

@@ -57,6 +57,12 @@ export interface FilterOptions {
 	id?: string;
 	status?: FilterStatusOptions;
 }
+
+export interface UserFilterOptions extends FilterOptions {
+	roles?: string[];
+	org_structures?: string[];
+}
+
 export enum FilterStatusOptions {
 	DELETED = 'deleted',
 	ALL = 'all',

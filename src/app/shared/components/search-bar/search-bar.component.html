@@ -13,6 +13,13 @@
 	>
 	</hyr-form-input>
 	<hyr-form-input
+		*ngFor="let extraFilter of extraFilters"
+		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
+		[input]="extraFilter"
+		[form]="form"
+	>
+	</hyr-form-input>
+	<hyr-form-input
 		*ngIf="!hideFilter"
 		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
 		[input]="filterInput"

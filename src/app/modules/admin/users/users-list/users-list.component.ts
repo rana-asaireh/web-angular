@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
-import { UsersList, User, FilterStatusOptions, Role } from '@shared/models/user.model';
+import { UsersList, User, FilterStatusOptions, Role, UserFilterOptions } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
@@ -11,6 +11,11 @@ import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { combineLatest } from 'rxjs';
+import { OrgStructureService } from '../../org-structure/service/org-structure.service';
+import { OrgStructure } from '@shared/models/org-structure';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -26,13 +31,31 @@ export class UsersListComponent implements OnInit {
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
-	searchQuery = {
-		query: '',
+	searchQuery: UserFilterOptions = {
 		status: FilterStatusOptions.ACTIVE,
 	};
 	loaded = false;
 	noResultsFound = false;
 	form: FormGroup = new FormGroup({});
+	extraFilters: InputBase<string>[] = [
+		new Dropdown<string>({
+			key: 'roles',
+			label: '',
+			config: {
+				multiple: true,
+				hideTopLabel: true,
+				dropdownPosition: 'bottom',
+			},
+		}),
+		new Dropdown({
+			key: 'org_structures',
+			label: '',
+			config: {
+				multiple: true,
+				hideTopLabel: true,
+			},
+		}),
+	];
 
 	constructor(
 		private usersService: UsersService,
@@ -40,7 +63,9 @@ export class UsersListComponent implements OnInit {
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
+		private orgStructureService: OrgStructureService,
 	) {}
+
 	ngOnInit(): void {
 		const routerStatus = this.route.snapshot.queryParamMap.get('status');
 		const routerAction = this.route.snapshot.queryParamMap.get('action');
@@ -48,8 +73,14 @@ export class UsersListComponent implements OnInit {
 			this.alertMessage = `settings.admin.users.create.${routerAction}`;
 		}
 
+		this.loadUsers();
+		this.initFilters();
+		this.initRoles();
+	}
+
+	loadUsers(): void {
 		this.loading = true;
-		this.usersService.getUsersList({ page: 1 }).subscribe(
+		this.usersService.getUsersList(this.searchQuery).subscribe(
 			(res: UsersList) => {
 				this.loaded = true;
 				this.loading = false;
@@ -62,14 +93,35 @@ export class UsersListComponent implements OnInit {
 				this.loaded = true;
 			},
 		);
-
-		this.initRoles();
 	}
 
 	initRoles(): void {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);
+	}
+
+	initFilters(): void {
+		const userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		combineLatest([this.usersService.getRolesList(), this.orgStructureService.getAll()]).subscribe(
+			([roles, orgStructures]) => {
+				this.extraFilters[0].options = roles.docs?.map((role: Role) => {
+					return {
+						id: role._id,
+						key: role._id,
+						value: role.translations[userLanguage]?.name,
+					};
+				});
+
+				this.extraFilters[1].options = orgStructures.docs?.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				});
+			},
+		);
 	}
 
 	deleteModal(user: User, isRestore: boolean): void {
@@ -132,32 +184,18 @@ export class UsersListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loading = true;
-		this.usersService
-			.getUsersList({
-				page: event,
-				name: this.searchQuery.query,
-				email: this.searchQuery.query,
-				status: this.searchQuery.status,
-			})
-			.subscribe((res: UsersList) => {
-				this.usersList = res;
-				this.loading = false;
-			});
+		this.searchQuery.page = this.pagination.page;
+		this.loadUsers();
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchQuery.query = $event.query;
-		this.searchQuery.status = $event.filter;
-		this.searchLoading = true;
-		this.usersService
-			.getUsersList({ name: $event.query, email: $event.query, status: $event.filter })
-			.subscribe((res: UsersList) => {
-				this.setPagination(1, res.totalDocs, res.limit);
-				this.usersList = res;
-				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
-				this.searchLoading = false;
-			});
+	submitSearch($event: any): void {
+		this.searchQuery = {
+			page: 1,
+			name: $event.query,
+			email: $event.query,
+			...$event,
+		};
+		this.loadUsers();
 	}
 
 	showFixedRoleDescription(role: Role): void {
