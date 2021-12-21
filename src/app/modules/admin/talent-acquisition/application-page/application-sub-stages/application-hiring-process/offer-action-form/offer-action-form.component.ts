@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -12,7 +12,7 @@ import { Applicant } from '@shared/models/applicant';
 	templateUrl: './offer-action-form.component.html',
 	styleUrls: ['./offer-action-form.component.scss'],
 })
-export class OfferActionFormComponent implements OnInit {
+export class OfferActionFormComponent implements OnInit, OnChanges {
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
@@ -27,8 +27,12 @@ export class OfferActionFormComponent implements OnInit {
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
 
-	ngOnInit(): void {
-		this.getApplicationOffers();
+	ngOnInit(): void {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.application?.currentValue) {
+			this.getApplicationOffers();
+		}
 	}
 
 	offerSubmitted($event: any): void {
@@ -62,7 +66,7 @@ export class OfferActionFormComponent implements OnInit {
 	getApplicationOffers(active: boolean = true): void {
 		if (this.applicationId) {
 			this.applicationDetailService
-				.getApplicationOffersHistory(this.applicationId, active)
+				.getApplicationOffersHistory(this.applicationId, this.application.current_stage.stage._id, active)
 				.subscribe((data: HiringOfferModel[]) => {
 					// if the request to get active then fill active offer
 					if (active) {
