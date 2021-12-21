@@ -87,13 +87,19 @@ export class ApplicationDetailService {
 	 * get applications offers
 	 * @return Observable
 	 */
-	getApplicationOffersHistory(applicationId: string, active: boolean = true): Observable<any> {
+	getApplicationOffersHistory(
+		applicationId: string,
+		currentStageId: string,
+		active: boolean = true,
+	): Observable<any> {
+		const params: any = {
+			stage: currentStageId,
+			active,
+		};
 		return this.http
-			.get(
-				apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId) +
-					'?active=' +
-					active,
-			)
+			.get(apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId), {
+				params,
+			})
 			.pipe(
 				map((data: any) => {
 					/*

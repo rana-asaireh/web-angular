@@ -22,6 +22,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
 	@Input() activeOffer!: HiringOfferModel;
 	@Input() applicationId!: string;
+	@Input() currentStageId = '';
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
 	selectedOfferId = '';
 
