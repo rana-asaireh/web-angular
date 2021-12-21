@@ -183,7 +183,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 		this.loadInterviews(this.pagination.page);
 	}
 
-	dropDownSearch($event: any): void {
+	orgStructureDropDownSearch($event: any): void {
 		if ($event.key === this.orgStructureDropdown.key) {
 			this.loadOrgStructures($event.event?.data?.term);
 		}
