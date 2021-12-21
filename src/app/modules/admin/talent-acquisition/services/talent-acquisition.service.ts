@@ -431,6 +431,7 @@ export class TalentAcquisitionService {
 		filters: { key: string; value: string }[],
 		jobApplicationId?: string,
 		jobPostId?: string,
+		stageId?: string,
 	): Observable<InterviewGETModelPaginated> {
 		let params = new HttpParams();
 		if (jobApplicationId) {
@@ -438,6 +439,9 @@ export class TalentAcquisitionService {
 		}
 		if (jobPostId) {
 			params = params.append('job_post', jobPostId);
+		}
+		if (stageId) {
+			params = params.append('stage', stageId);
 		}
 		for (const filter of filters) {
 			params = params.append(filter.key, filter.value);
