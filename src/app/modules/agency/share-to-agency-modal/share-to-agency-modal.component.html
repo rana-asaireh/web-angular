@@ -8,7 +8,8 @@
 		<hyr-form-input
 			[form]="formGroup"
 			[input]="agencies"
-			(dropDownSearch)="getAgenciesList($event)"
+			(dropDownSearch)="dropDownSearch($event)"
+			(dropdownScrolledToEnd)="dropdownScrolledToEnd()"
 		></hyr-form-input>
 	</form>
 </div>
