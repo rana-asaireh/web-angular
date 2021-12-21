@@ -58,12 +58,16 @@ export class ScheduledInterviewsComponent implements OnInit {
 			this.filterSections = this.loadFiltersSchema();
 			this.loadInterviews(1);
 		});
-		this.orgStructureService.getAll().subscribe(data => {
+		this.getActiveLayout();
+		this.loadOrgStructures('');
+	}
+
+	loadOrgStructures(name: any = ''): void {
+		this.orgStructureService.getAll({ name }).subscribe(data => {
 			this.orgStructureDropdown.options = data.docs.map((orgStructure, index) => {
 				return { id: index, value: orgStructure.name, key: orgStructure._id };
 			});
 		});
-		this.getActiveLayout();
 	}
 
 	getActiveLayout(): void {
@@ -177,6 +181,12 @@ export class ScheduledInterviewsComponent implements OnInit {
 
 	evaluationFormSubmitted(): void {
 		this.loadInterviews(this.pagination.page);
+	}
+
+	dropDownSearch($event: any): void {
+		if ($event.key === this.orgStructureDropdown.key) {
+			this.loadOrgStructures($event.event?.data?.term);
+		}
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
