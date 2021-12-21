@@ -1,59 +1,41 @@
-<div>
-	<form [formGroup]="form" (reset)="resetFilters()">
-		<div class="d-md-flex justify-content-md-between align-items-md-center">
-			<div class="d-md-flex">
-				<div class="my-1 mr-md-1 d-md-flex justify-content-md-start align-items-md-center">
-					<div class="mx-md-1">
-						<hyr-form-input
-							[input]="dateFrom"
-							[form]="form"
-							(dateUpdated)="dateFromUpdated($event)"
-						></hyr-form-input>
-					</div>
-					<div class="mx-md-2 mt-md-2">
-						<hyr-form-input [input]="dateTo" [form]="form" (dateUpdated)="dateToUpdated()"></hyr-form-input>
-					</div>
-				</div>
-				<div class="my-1 d-flex justify-content-start flex-column">
-					<label class="mr-2 mt-0"> {{ 'talent_acquisition.status' | translate }}</label>
-					<div class="d-flex">
-						<hyr-form-input
-							*ngFor="let statusCheckBox of statusCheckBoxes; index as i"
-							[input]="statusCheckBox"
-							(checkboxUpdated)="statusFilterUpdated($event, i)"
-							[form]="form"
-							class="mr-1"
-						></hyr-form-input>
-					</div>
-				</div>
+<div class="d-flex flex-column flex-md-row">
+	<div class="col-md-4 col-lg-3">
+		<hyr-left-side-filter
+			*hyrStickySideBar="{}"
+			class="pr-3"
+			[sections]="filterSections"
+			[hideSearchBar]="true"
+			(filterChanged)="filterChanged($event)"
+			(dropDownSearch)="orgStructureDropDownSearch($event)"
+			[formGroup]="form"
+		></hyr-left-side-filter>
+	</div>
+	<div class="col-md-8 col-lg-9">
+		<div class="d-flex justify-content-center align-items-center mt-2 bg-white" *ngIf="noResultsFound">
+			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
+		</div>
+
+		<hyr-spinner *ngIf="!interviewList"></hyr-spinner>
+
+		<div *ngIf="interviewList">
+			<div class="mt-2" *ngFor="let interview of interviewList.docs">
+				<hyr-scheduled-interview-item
+					[interview]="interview"
+					[evaluationFormLayoutContent]="evaluationFormLayoutContent"
+					(evaluationFormSubmitted)="evaluationFormSubmitted()"
+				>
+				</hyr-scheduled-interview-item>
 			</div>
-			<hyr-button type="reset" classes="btn-primary mt-md-4" label="talent_acquisition.reset"></hyr-button>
 		</div>
-	</form>
-	<div class="d-flex justify-content-center align-items-center mt-2 bg-white" *ngIf="noResultsFound">
-		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
+
+		<hyr-pagination
+			*ngIf="interviewList && interviewList.totalPages && interviewList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="2"
+		></hyr-pagination>
 	</div>
-
-	<hyr-spinner *ngIf="!interviewList"></hyr-spinner>
-
-	<div *ngIf="interviewList">
-		<div class="mt-2" *ngFor="let interview of interviewList.docs">
-			<hyr-scheduled-interview-item
-				[interview]="interview"
-				[evaluationFormLayoutContent]="evaluationFormLayoutContent"
-				(evaluationFormSubmitted)="evaluationFormSubmitted()"
-			>
-			</hyr-scheduled-interview-item>
-		</div>
-	</div>
-
-	<hyr-pagination
-		*ngIf="interviewList && interviewList.totalPages && interviewList.totalPages > 1"
-		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-		[maxSize]="2"
-	></hyr-pagination>
 </div>
