@@ -426,7 +426,12 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getInterviews(filters: object, jobApplicationId?: string, jobPostId?: string): Observable<ElasticResponse> {
+	getInterviews(
+		filters: object,
+		jobApplicationId?: string,
+		jobPostId?: string,
+		stageId?: string,
+	): Observable<ElasticResponse> {
 		const params: any = {
 			...filters,
 		};
@@ -435,6 +440,9 @@ export class TalentAcquisitionService {
 		}
 		if (jobPostId) {
 			params.job_post = jobPostId;
+		}
+		if (stageId) {
+			params.stage = stageId;
 		}
 		return this.http
 			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, {
