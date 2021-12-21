@@ -13,6 +13,7 @@ import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 })
 export class OffersListHistoryComponent implements OnInit {
 	@Input() applicationId!: string;
+	@Input() currentStageId = '';
 	offersList!: HiringOfferModel[];
 
 	constructor(
@@ -29,7 +30,7 @@ export class OffersListHistoryComponent implements OnInit {
 	getOffersList(): void {
 		if (this.applicationId) {
 			this.applicationDetailService
-				.getApplicationOffersHistory(this.applicationId, false)
+				.getApplicationOffersHistory(this.applicationId, this.currentStageId, false)
 				.subscribe((data: HiringOfferModel[]) => {
 					this.offersList = data;
 				});
