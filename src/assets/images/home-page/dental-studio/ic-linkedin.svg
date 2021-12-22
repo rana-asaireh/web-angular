@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="37" viewBox="0 0 38 37">
+  <g id="Group_90" data-name="Group 90" transform="translate(-1624 -3682)">
+    <path id="Icon_awesome-linkedin-in" data-name="Icon awesome-linkedin-in" d="M2.686,12H.2V3.989H2.686ZM1.441,2.9A1.448,1.448,0,1,1,2.882,1.442,1.453,1.453,0,0,1,1.441,2.9ZM12,12H9.515V8.1c0-.929-.019-2.121-1.294-2.121-1.294,0-1.492,1.01-1.492,2.055V12H4.245V3.989H6.631V5.082h.035A2.614,2.614,0,0,1,9.019,3.788C11.537,3.788,12,5.446,12,7.6V12Z" transform="translate(1637 3694.999)" fill="#fff"/>
+    <g id="Ellipse_1" data-name="Ellipse 1" transform="translate(1624 3682)" fill="none" stroke="#78ccce" stroke-width="2">
+      <ellipse cx="19" cy="18.5" rx="19" ry="18.5" stroke="none"/>
+      <ellipse cx="19" cy="18.5" rx="18" ry="17.5" fill="none"/>
+    </g>
+  </g>
+</svg>
