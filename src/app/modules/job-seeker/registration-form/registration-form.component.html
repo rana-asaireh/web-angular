@@ -24,8 +24,8 @@
 					[inputData]="field"
 					[renderCountryWithCity]="false"
 					[selectedCountry]="getCountryId(sectionIndex)"
-					(checkboxUpdated)="fieldUpdated($event)"
-					(dropDownChanged)="fieldUpdated($event)"
+					(checkboxUpdated)="checkboxUpdated($event)"
+					(dropDownChanged)="dropDownChanged($event)"
 					[keyReference]="field.keyReference"
 				></hyr-dynamic-input-painter>
 			</div>

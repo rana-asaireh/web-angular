@@ -129,6 +129,7 @@ export class RegistrationFormComponent implements OnInit {
 			);
 		});
 
+		console.log(stepSections);
 		// this.applyDependencies();
 	}
 
@@ -164,7 +165,7 @@ export class RegistrationFormComponent implements OnInit {
 			});
 	}
 
-	findCommonElements3(arr1: string[], arr2: string[]): boolean {
+	isThereSharedElements(arr1: string[], arr2: string[]): boolean {
 		if (arr1 && arr2) {
 			return arr1.some(item => arr2.includes(item));
 		}
@@ -172,18 +173,55 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	isTwoArraysEqual(arr1: string[], arr2: string[]): boolean {
-		console.log(' in sort', arr1);
-		console.log(' in sort', arr2);
 		return arr1.sort().toString() === arr2.sort().toString();
 	}
 
-	fieldUpdated($event: any): void {
+	checkboxUpdated($event: any): void {
 		console.log($event);
+
+		const data = {
+			dependency: $event.input.dependency,
+			checkboxTargetValue: undefined,
+			inputType: $event.event.input.controlType, // $event.input.type,
+			value: '', // value of current input
+		};
+		if ($event.input.type === 'single_choices') {
+			data.value = $event.event.value;
+		} else if ($event.input.type === 'multiple_choices') {
+			data.value = $event.event.control.value;
+			data.checkboxTargetValue = $event.event.targetValue;
+		}
+		this.fieldUpdated(data);
+		// dependency
+		// value of current input
+		// value of target input other field
+		// type of current input
+	}
+
+	dropDownChanged($event: any): void {
+		console.log($event);
+		const data = {
+			dependency: $event.input.dependency,
+			inputType: $event.event.input.controlType,
+			value: $event.event.id, // value of current input
+		};
+		console.log(data);
+		this.fieldUpdated(data);
+	}
+
+	// TODO:: handle appear id instead of object when action is set value and the value not in list
+	fieldUpdated(fieldData: {
+		dependency: any;
+		checkboxTargetValue?: any;
+		inputType: string;
+		value: string | string[];
+	}): void {
+		console.log(fieldData);
 		// TODO:: type
 		let applyCheckboxAction = true;
 
 		// console.log($event.event.control.value)
-		$event.input.dependency.forEach((dependency: any) => {
+		fieldData.dependency.forEach((dependency: any) => {
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
 			let otherFieldToBeEqualedValue = [];
 			if (dependency.other_field_to_be_equaled) {
@@ -195,55 +233,93 @@ export class RegistrationFormComponent implements OnInit {
 				).value[otherFieldToBeEqualed[0].field.key];
 			}
 
-			if ($event.event.targetValue && $event.event.control.value && dependency.affecting_field_value) {
-				if (this.findCommonElements3($event.event.control.value, dependency.affecting_field_value)) {
-					applyCheckboxAction = true;
-				} else {
-					applyCheckboxAction = false;
-				}
+			// TODO:: should investigate this if can be replaced with type checkbox
+			if (fieldData.checkboxTargetValue && fieldData.value && dependency.affecting_field_value) {
+				applyCheckboxAction = this.isThereSharedElements(
+					fieldData.value as string[],
+					dependency.affecting_field_value,
+				);
 			}
 
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
-				let affectingFieldTargetValue = $event.event.value;
-				if ($event.event.input.controlType === 'dropdown') {
-					affectingFieldTargetValue = $event.event.id;
-				} else if ($event.event.input.controlType === 'checkbox') {
-					affectingFieldTargetValue = $event.event.targetValue;
+				let affectingFieldTargetValue = fieldData.value;
+				if (fieldData.inputType === 'dropdown') {
+					affectingFieldTargetValue = fieldData.value;
+				} else if (fieldData.inputType === 'checkbox') {
+					affectingFieldTargetValue = fieldData.checkboxTargetValue;
 				}
 
 				const canApplyAction =
 					(dependency.condition === 'two_inputs_equals_value' &&
-						(($event.event.input.controlType !== 'checkbox' &&
+						((fieldData.inputType !== 'checkbox' &&
 							dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
 							dependency.affecting_field_value.includes(otherFieldToBeEqualedValue) &&
 							otherFieldToBeEqualedValue === affectingFieldTargetValue) ||
-							($event.event.input.controlType === 'checkbox' &&
+							(fieldData.inputType === 'checkbox' &&
 								otherFieldToBeEqualedValue.length &&
-								this.findCommonElements3($event.event.control.value, otherFieldToBeEqualedValue)))) ||
+								this.isThereSharedElements(
+									fieldData.value as string[],
+									dependency.affecting_field_value,
+								) &&
+								this.isThereSharedElements(
+									otherFieldToBeEqualedValue as string[],
+									dependency.affecting_field_value,
+								)))) ||
 					(dependency.condition === 'two_inputs_same_value' &&
-						(($event.event.input.controlType !== 'checkbox' &&
+						((fieldData.inputType !== 'checkbox' &&
 							otherFieldToBeEqualedValue === affectingFieldTargetValue) ||
-							($event.event.input.controlType === 'checkbox' &&
+							(fieldData.inputType === 'checkbox' &&
 								otherFieldToBeEqualedValue.length &&
-								this.isTwoArraysEqual($event.event.control.value, otherFieldToBeEqualedValue)))) ||
+								this.isTwoArraysEqual(fieldData.value as string[], otherFieldToBeEqualedValue)))) ||
 					(dependency.condition === 'value_equal' &&
 						dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
-						$event.event.input.controlType !== 'checkbox') ||
-					(dependency.condition === 'value_equal' && applyCheckboxAction && $event.event.targetValue);
+						fieldData.inputType !== 'checkbox') ||
+					(dependency.condition === 'value_equal' && applyCheckboxAction && fieldData.checkboxTargetValue);
+
+				// console.log(canApplyAction)
+				if (dependency.condition === 'two_inputs_equals_value') {
+					console.log(dependency);
+					console.log('affectingFieldTargetValue', affectingFieldTargetValue);
+					console.log('otherFieldToBeEqualedValue', otherFieldToBeEqualedValue);
+					console.log('fieldData.inputType', fieldData.inputType);
+					console.log(
+						'dependency.affecting_field_value.includes(affectingFieldTargetValue)',
+						dependency.affecting_field_value.includes(affectingFieldTargetValue),
+					);
+					console.log(
+						'two_inputs_equals_value',
+						dependency.condition === 'two_inputs_equals_value' &&
+							((fieldData.inputType !== 'checkbox' &&
+								dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
+								dependency.affecting_field_value.includes(otherFieldToBeEqualedValue) &&
+								otherFieldToBeEqualedValue === affectingFieldTargetValue) ||
+								(fieldData.inputType === 'checkbox' &&
+									otherFieldToBeEqualedValue.length &&
+									this.isThereSharedElements(
+										fieldData.value as string[],
+										dependency.affecting_field_value,
+									) &&
+									this.isThereSharedElements(
+										otherFieldToBeEqualedValue as string[],
+										dependency.affecting_field_value,
+									))),
+					);
+				}
 
 				const canNotApplyAction =
 					(dependency.condition === 'two_inputs_equals_value' &&
 						(!dependency.affecting_field_value.includes(affectingFieldTargetValue) ||
 							!dependency.affecting_field_value.includes(otherFieldToBeEqualedValue))) ||
 					(dependency.condition === 'two_inputs_same_value' &&
-						$event.event.input.controlType !== 'checkbox' &&
+						fieldData.inputType !== 'checkbox' &&
 						otherFieldToBeEqualedValue !== affectingFieldTargetValue) ||
-					($event.event.input.controlType === 'checkbox' &&
-						!this.isTwoArraysEqual($event.event.control.value, otherFieldToBeEqualedValue)) ||
+					(fieldData.inputType === 'checkbox' &&
+						!this.isTwoArraysEqual(fieldData.value as string[], otherFieldToBeEqualedValue)) ||
 					(dependency.condition === 'value_equal' &&
 						!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
-					(!applyCheckboxAction && $event.event.targetValue);
+					(!applyCheckboxAction && fieldData.checkboxTargetValue);
 
+				console.log('canNotApplyAction', canNotApplyAction);
 				if (
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ||
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.REQUIRED
@@ -286,6 +362,8 @@ export class RegistrationFormComponent implements OnInit {
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE ||
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.ENABLE
 				) {
+					console.log(dependency);
+					console.log('3.1');
 					if (canApplyAction) {
 						console.log('3');
 						if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
@@ -301,10 +379,9 @@ export class RegistrationFormComponent implements OnInit {
 								].config,
 								isReadOnly: true,
 							};
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].keyReference = Math.random();
+							console.log(
+								this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex),
+							);
 						} else {
 							this.sectionField(
 								targetFieldIndex[0].sectionIndex,
@@ -318,13 +395,17 @@ export class RegistrationFormComponent implements OnInit {
 								].config,
 								isReadOnly: false,
 							};
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].keyReference = Math.random();
 						}
+						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+							targetFieldIndex[0].fieldIndex
+						].keyReference = Math.random();
 					} else if (canNotApplyAction) {
+						console.log('can not apply disable aeneable');
 						if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
+							console.log(
+								this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex),
+							);
 							this.sectionField(
 								targetFieldIndex[0].sectionIndex,
 								targetFieldIndex[0].fieldIndex,
@@ -337,10 +418,6 @@ export class RegistrationFormComponent implements OnInit {
 								].config,
 								isReadOnly: false,
 							};
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].keyReference = Math.random();
 						} else {
 							this.sectionField(
 								targetFieldIndex[0].sectionIndex,
@@ -354,17 +431,23 @@ export class RegistrationFormComponent implements OnInit {
 								].config,
 								isReadOnly: true,
 							};
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].keyReference = Math.random();
 						}
+						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+							targetFieldIndex[0].fieldIndex
+						].keyReference = Math.random();
 					}
 				} else if (
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ||
 					dependency.action === INPUT_DEPENDENCY_ACTIONS.HIDE
 				) {
 					if (canApplyAction) {
+						console.log('in if', dependency);
+						console.log(
+							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+								targetFieldIndex[0].fieldIndex
+							],
+						);
 						dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
 							? (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
 									targetFieldIndex[0].fieldIndex
@@ -377,6 +460,12 @@ export class RegistrationFormComponent implements OnInit {
 							targetFieldIndex[0].fieldIndex
 						].keyReference = Math.random();
 					} else if (canNotApplyAction) {
+						console.log('can not hide', dependency);
+						console.log(
+							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
+								targetFieldIndex[0].fieldIndex
+							],
+						);
 						dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
 							? (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
 									targetFieldIndex[0].fieldIndex
@@ -392,6 +481,8 @@ export class RegistrationFormComponent implements OnInit {
 				}
 				// TODO :: when set value action when need in builder to show affected_field_value: field to fill it ,
 				else if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SET_VALUE) {
+					console.log(dependency);
+					console.log(canApplyAction);
 					if (canApplyAction) {
 						if (this.registrationFormStep) {
 							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
