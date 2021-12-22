@@ -110,7 +110,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 				break;
 
 			case this.inputBuilderTypes.SINGLE_CHOICES:
-				console.log(this.inputData);
 				this.inputSchema = new Radio({
 					key: this.inputData.key || this.inputData.label,
 					label: '',
@@ -134,8 +133,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-				console.log(this.inputSchema);
-				// this.inputSchema = {...this.inputSchema};
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.MULTIPLE_CHOICES:
@@ -208,8 +205,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-				// console.log(this.inputSchema)
-				// this.inputSchema = {...this.inputSchema};
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
 			case this.inputBuilderTypes.DROPDOWN_LIST:
@@ -273,8 +268,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-				// console.log(this.inputSchema)
-				// this.inputSchema = {...this.inputSchema};
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.PHONE:
@@ -293,7 +286,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					validation: { required: this.inputData?.validations?.exists },
 				});
-				console.log(this.inputSchema);
 				this.addSchemaControl();
 				break;
 		}
@@ -353,6 +345,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 			}
 		}
 
+		// save the selection state
 		if ($event.input.controlType === 'checkbox') {
 			inputData.value = [...$event.control.value];
 			inputData.answer = [...$event.control.value];
@@ -386,7 +379,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 		event: { id: string; input: Dropdown; inputData: DynamicInput },
 		inputData: DynamicInput,
 	): void {
-		// console.log(this.formGroup.value)
 		this.dropDownChanged.emit({ event, input: inputData });
 	}
 }

@@ -34,6 +34,7 @@ export interface DynamicInputConfigs {
 	switchSize?: string;
 	focus?: boolean;
 	multiple?: boolean;
+	isReadOnly?: boolean;
 }
 
 export interface Validations {

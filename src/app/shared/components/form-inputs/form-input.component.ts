@@ -33,7 +33,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() timePickerUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
-	// @Input() keyReference: number | undefined;
+
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
 	validator: any;

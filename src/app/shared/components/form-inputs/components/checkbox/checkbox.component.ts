@@ -39,6 +39,7 @@ export class CheckboxComponent implements OnInit, OnChanges {
 		if (this.input.config?.checkedValues) {
 			this.selectedCheckboxes = [...this.input.config?.checkedValues];
 			const checkBoxesArray: FormArray = this.form.get(this.input.key) as FormArray;
+			checkBoxesArray.clear();
 			this.selectedCheckboxes.forEach(selectedCheckbox => {
 				checkBoxesArray.push(new FormControl(selectedCheckbox));
 			});
