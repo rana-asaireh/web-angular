@@ -2594,6 +2594,32 @@
             "achievement_award": "Achievement Award",
             "follow_us": "Follow Us On",
             "copy_info": "Copyrights KSMC"
+        },
+        "dental_studio": {
+            "what_your": "WHAT’S YOUR",
+            "next_destination": "Next Destination?",
+            "banner_desc": "We hire talent and inspire them with our great work culture, fun activities, exceptional teams, rewards and recognitions and help them to grow and excel in their career",
+            "explore_jobs": "Explore Jobs",
+            "dental_studio": "DENTAL STUDIO",
+            "because_smiling_matters": "because smiling matters",
+            "about_desc_one": "The dental studio is an award-winning dental clinic established in 1976 in jumeirah, dubai. our focus is to deliver exceptional dental care in a nurturing environment where our patients’ emotional and physical well-being remain at the heart of what we do.",
+            "about_desc_two": "We are delighted to be inducted into the Leading Dental Centers of the World in 2010 and we are a proud Dental Phobia Certified clinic in the UAE.",
+            "more_about_us": "More About Us",
+            "meet_our_team": "Meet Our Team",
+            "watch_video": "Watch Video",
+            "current_openings": "Current Openings",
+            "view_all_jobs": "View All Jobs",
+            "how_do_we_hire": "How Do We Hire?",
+            "application": "Application",
+            "initial_interview": "Initial Interview",
+            "final_interview": "Final Interview",
+            "assessment": "Assessment",
+            "decision": "Decision",
+            "offer": "Offer",
+            "find_your_new_job_now": "Find Your New Job Now",
+            "dont_have_an_account": "Don’t Have An Account?",
+            "create_account_now": "Create Account Now",
+            "copy_info": "© 2021 Dental Studio • All Rights Reserved"
         }
     },
     "technical_settings": {
