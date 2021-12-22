@@ -80,7 +80,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	fillFormData(): void {
 		this.formGroup.controls.subject?.patchValue(this.emailData.subject);
-		this.formGroup.controls.email_enabled?.patchValue(this.emailData.email_enabled !== false);
+		this.formGroup.controls.email_enabled?.patchValue(!!this.emailData.email_enabled);
 		this.editorContent = this.emailData.content;
 		this.emailTemplateVariables = this.emailData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
