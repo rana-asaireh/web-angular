@@ -6,6 +6,7 @@ import { FormGroup } from '@angular/forms';
 import { EmailTemplate } from '@shared/models/templates';
 import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-email-templates-editor-form',
@@ -22,6 +23,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		name: '',
 		subject: '',
 		email_variables: [],
+		email_enabled: true,
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<EmailTemplate>();
@@ -36,24 +38,40 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
+	emailEnabled: InputBase<boolean> = new Checkbox({
+		key: 'email_enabled',
+		label: '',
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	});
 
 	constructor(private inputsGenerator: InputsGeneratorService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		if (this.formGroup && !this.formGroup.controls.subject) {
-			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
-			if (this.emailData) {
-				this.fillFormData();
-			}
+		this.initForm();
+		if (this.emailData) {
+			this.fillFormData();
 		}
 	}
 
 	initRoles(): void {
-		if (this.formGroup && !this.formGroup.controls.subject) {
-			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
-		}
+		this.initForm();
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_UPDATE);
+	}
+
+	initForm(): void {
+		if (this.formGroup) {
+			if (!this.formGroup.controls.subject) {
+				this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
+			}
+
+			if (!this.formGroup.controls.email_enabled) {
+				this.formGroup.addControl('email_enabled', this.inputsGenerator.generateFormControl(this.emailEnabled));
+			}
+		}
 	}
 
 	ngOnChanges(): void {
@@ -62,6 +80,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	fillFormData(): void {
 		this.formGroup.controls.subject?.patchValue(this.emailData.subject);
+		this.formGroup.controls.email_enabled?.patchValue(this.emailData.email_enabled !== false);
 		this.editorContent = this.emailData.content;
 		this.emailTemplateVariables = this.emailData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
@@ -91,6 +110,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			lang: this.emailData.lang,
 			subject: this.formGroup.value.subject,
 			content: this.editorContent,
+			email_enabled: this.formGroup.controls.email_enabled.value,
 		});
 	}
 }

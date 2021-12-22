@@ -19,7 +19,14 @@ export class TemplatesContainerComponent implements OnInit {
 	smsFormGroup: FormGroup = new FormGroup({});
 	emailTemplatesList: EmailTemplate[] = [];
 	isLoading = false;
-	selectedEmailData: EmailTemplate = { _id: '', content: '', name: '', subject: '', email_variables: [] };
+	selectedEmailData: EmailTemplate = {
+		_id: '',
+		content: '',
+		name: '',
+		subject: '',
+		email_variables: [],
+		email_enabled: true,
+	};
 	smsEnabled = false;
 	constructor(
 		private emailTemplatesService: EmailTemplatesService,
