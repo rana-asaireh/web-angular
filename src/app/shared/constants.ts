@@ -11,6 +11,10 @@ export const ADMIN_ROLES = {
 	JOB_EXTRA_FIELDS_CREATE: 'job_extra_fields_create',
 	JOB_EXTRA_FIELDS_UPDATE: 'job_extra_fields_update',
 	JOB_EXTRA_FIELDS_DELETE: 'job_extra_fields_delete',
+	JOB_EXPORTABLE_FIELDS_LIST: 'job_exportable_fields_list',
+	JOB_EXPORTABLE_FIELDS_CREATE: 'job_exportable_fields_create',
+	JOB_EXPORTABLE_FIELDS_UPDATE: 'job_exportable_fields_update',
+	JOB_EXPORTABLE_FIELDS_DELETE: 'job_exportable_fields_delete',
 	ADMINS_LIST: 'admins_list',
 	ADMINS_UPDATE: 'admins_update',
 	ADMINS_CREATE: 'admins_create',
@@ -380,6 +384,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	SHARE_TO_AGENCY: 'share_to_agency',
 	COPY_JOB_POST: 'copy_job_post',
 	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
+	EXPORT_JOB: 'export_job',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [

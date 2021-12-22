@@ -224,6 +224,23 @@ export class JobPostListService {
 			);
 	}
 
+	performBulkExport(ids: string[], action: string, params?: { lang: string }): Observable<any> {
+		const body = { ids };
+		const headers = new HttpHeaders();
+		// used as a put to benfit from passing data through body..
+		return this.http
+			.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body, {
+				responseType: 'blob',
+				headers,
+				params,
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
 	getAdminById(id: string): Observable<any> {
 		const url = `${apiPaths.admin.jobPosting.getAdminById.replace('{id}', id)}`;
 		return this.http.get(url).pipe(

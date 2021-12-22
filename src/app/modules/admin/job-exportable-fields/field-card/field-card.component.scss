@@ -1,0 +1,24 @@
+.list-card {
+	height: 40px;
+}
+
+.rs90 {
+	transform: rotate(90deg) scaleX(-1);
+}
+
+.r90 {
+	transform: rotate(90deg);
+}
+
+.icon-button {
+	::ng-deep {
+		&:nth-child(2) {
+			font-size: 12px;
+		}
+	}
+}
+
+.new-font {
+	all: unset;
+	font-size: 12px;
+}

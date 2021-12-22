@@ -232,6 +232,14 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-extra-fields/{id}`,
 			delete: `${environment.apiPath}/job-extra-fields/{id}`,
 		},
+		jobExportableFields: {
+			getAll: `${environment.apiPath}/job-exportable-fields/`,
+			findOne: `${environment.apiPath}/job-exportable-fields/find-one`,
+			getItem: `${environment.apiPath}/job-exportable-fields/{id}`,
+			create: `${environment.apiPath}/job-exportable-fields/`,
+			updateAll: `${environment.apiPath}/job-exportable-fields`,
+			update: `${environment.apiPath}/job-exportable-fields/{id}`,
+		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
 			create: `${environment.apiPath}/evaluation-forms/`,

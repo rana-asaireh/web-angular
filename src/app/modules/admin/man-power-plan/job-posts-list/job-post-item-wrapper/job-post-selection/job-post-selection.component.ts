@@ -6,11 +6,12 @@ import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY, FIXED_ROLES } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
-
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 @Component({
 	selector: 'hyr-job-post-selection',
 	templateUrl: './job-post-selection.component.html',
@@ -51,6 +52,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private modalService: NgbModal,
 		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -66,6 +68,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.actions = this.actions.filter(
 			(action: { key: string }) => action.key !== JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
 		);
+		this.actions.push({
+			key: JOB_POST_ITEM_ACTIONS.EXPORT_JOB,
+			label: 'man_power_plan.export_selected_jobs',
+			labelAll: 'man_power_plan.export_selected_jobs',
+			roles: [FIXED_ROLES.recruiter.key],
+			confirmationLabel: 'man_power_plan.export_job_post_confirmation',
+		});
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -99,6 +108,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			this.openReasonForRejectionModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
 			this.openActionConfirmationModal(action);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_JOB) {
+			this.openActionConfirmationModal(action);
 		}
 	}
 
@@ -110,6 +121,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			body = { expiry_date: data };
 		}
+
 		this.jobPostListService.performBulkAction(this.selectedJobs, action, body, params).subscribe(responses => {
 			if (responses.some((response: { message?: string; code?: number }) => response?.code)) {
 				const messages = responses.map((response: { message?: string; code?: number }) => response.message);
@@ -131,13 +143,32 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		});
 	}
 
+	// preform an action on job post like: approve, publish or cancel
+	exportActionOnJob(): void {
+		this.jobPostListService
+			.performBulkExport(this.selectedJobs, JOB_POST_ITEM_ACTIONS.EXPORT_JOB, {
+				lang: this.currentUserService.getCurrentLanguage(),
+			})
+			.subscribe(fileData => {
+				const blob = new Blob([fileData], {
+					type: 'application/octet-stream',
+				});
+				downloadFileUsingBlob(`JobPost-review-${new Date().toISOString()}.xlsx`, blob);
+			});
+	}
+
 	openActionConfirmationModal(action: JobAction): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel + '_multi');
 		modalReference.result
 			.then(() => {
-				// perform action on job
-				this.actionOnJob(action.key);
+				if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_JOB) {
+					// perform export action on the selected jobs
+					this.exportActionOnJob();
+				} else {
+					// perform action on the selected jobs
+					this.actionOnJob(action.key);
+				}
 			})
 			.catch(() => {});
 	}
