@@ -11,7 +11,7 @@
 			</div>
 
 			<div class="scroll custom-scroll-bar w-100">
-				<div class="form-group" *ngFor="let level of levels.controls; let index = index">
+				<div class="form-group" *ngFor="let level of levels?.controls; let index = index">
 					<label class="col-12 px-0 text-capitalize">
 						{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
 					</label>

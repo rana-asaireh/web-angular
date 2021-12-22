@@ -64,6 +64,14 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 		this.approversLevelsCounter.value = this.currentFinalApprovers.length || 1;
 		if (this.currentFinalApprovers?.length) {
 			this.addFields();
+		} else {
+			const initLevel: FormGroup = new FormGroup({
+				admins: this.inputsGenerator.generateFormControl(this.admins),
+			});
+			this.formGroup = this.fb.group({
+				approversLevelsCounter: this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
+				currentFinalApprovers: this.fb.array([initLevel]),
+			});
 		}
 	}
 
@@ -126,7 +134,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	}
 
 	levelGroup(index: number): FormGroup {
-		return this?.levels?.controls[index] as FormGroup;
+		return this?.levels?.controls?.[index] as FormGroup;
 	}
 
 	addLevel(): void {
