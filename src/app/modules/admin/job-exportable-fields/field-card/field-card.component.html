@@ -6,7 +6,6 @@
 		</div>
 	</div>
 	<div class="d-flex col-6 p-0 user-actions justify-content-md-end justify-content-sm-start align-items-center">
-		<hyr-form-input [input]="selectCard" (checkboxUpdated)="onSelect($event)" [form]="form"></hyr-form-input>
 		<hyr-button
 			*ngIf="canReorder"
 			type="button"
@@ -45,8 +44,9 @@
 			[ngbTooltip]="'settings.exportable_fields.move_last' | translate"
 			(clicked)="moveLast.emit(field)"
 		></hyr-button>
-		<div>
+		<div class="d-flex">
 			<span class="material-icons cursor-move" *ngIf="canReorder"> drag_indicator </span>
+			<hyr-form-input [input]="selectCard" (checkboxUpdated)="onSelect($event)" [form]="form"></hyr-form-input>
 		</div>
 	</div>
 </div>
