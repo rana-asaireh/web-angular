@@ -11,12 +11,15 @@ export class UsersService {
 	constructor(private http: HttpClient) {}
 
 	getUsersList(options: UserFilterOptions): Observable<any> {
-		return this.http.get(
-			`${apiPaths.admin.users.list}?page=${options?.page || '1'}&name=${options?.name || ''}&email=${
-				options?.email || ''
-			}&status=${options?.status || FilterStatusOptions.ACTIVE}&roles=${options?.roles || ''}
-			&org_structures=${options?.org_structures || ''}`,
-		);
+		const params: any = {
+			page: options.page || 1,
+			name: options.name || '',
+			email: options.email || '',
+			org_structures: options.org_structures || '',
+			roles: options.roles || '',
+			status: options.status || FilterStatusOptions.ACTIVE,
+		};
+		return this.http.get(apiPaths.admin.users.list, { params });
 	}
 	getUserData(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.users.find}/${id}`);
