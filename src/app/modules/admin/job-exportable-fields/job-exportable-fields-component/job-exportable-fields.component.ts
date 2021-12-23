@@ -128,12 +128,12 @@ export class JobExportableFieldsComponent implements OnInit {
 	}
 
 	onInclude(includeAll = false): void {
-		const selected: ExportableField[] = this.excludeList.filter(field => field.select) || [];
-		const notSelected: ExportableField[] = this.excludeList.filter(field => !field.select) || [];
 		if (includeAll && this.excludeList.length) {
-			this.includedList = this.excludeList;
+			this.includedList = [...this.excludeList, ...this.includedList];
 			this.excludeList = [];
 		} else if (this.excludeList) {
+			const selected: ExportableField[] = this.excludeList.filter(field => field.select) || [];
+			const notSelected: ExportableField[] = this.excludeList.filter(field => !field.select) || [];
 			this.includedList.push(...selected);
 			this.excludeList = notSelected;
 		}
@@ -141,12 +141,12 @@ export class JobExportableFieldsComponent implements OnInit {
 	}
 
 	onExclude(excludeAll = false): void {
-		const selected: ExportableField[] = this.includedList.filter(field => field.select) || [];
-		const notSelected: ExportableField[] = this.includedList.filter(field => !field.select) || [];
 		if (excludeAll && this.includedList?.length) {
-			this.excludeList = this.includedList;
+			this.excludeList = [...this.excludeList, ...this.includedList];
 			this.includedList = [];
 		} else if (this.includedList) {
+			const selected: ExportableField[] = this.includedList.filter(field => field.select) || [];
+			const notSelected: ExportableField[] = this.includedList.filter(field => !field.select) || [];
 			this.includedList = notSelected;
 			this.excludeList.push(...selected);
 		}

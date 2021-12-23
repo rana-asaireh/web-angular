@@ -4,11 +4,11 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ExportableField } from '@shared/models/exportable-fields.model';
 @Component({
-	selector: 'hyr-field-card',
-	templateUrl: './field-card.component.html',
-	styleUrls: ['./field-card.component.scss'],
+	selector: 'hyr-exportable-field-card',
+	templateUrl: './exportable-field-card.component.html',
+	styleUrls: ['./exportable-field-card.component.scss'],
 })
-export class FieldCardComponent implements OnInit {
+export class ExportableFieldCardComponent implements OnInit {
 	@Input() field!: ExportableField;
 	@Input() canReorder = false;
 	@Input() isActive = false;

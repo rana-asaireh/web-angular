@@ -1,6 +1,6 @@
 <div class="d-flex flex-wrap justify-content-between w-100">
 	<div class="d-flex">
-		<div class="w-auto">{{ field.label | translate }}</div>
+		<div class="d-flex w-auto align-items-center mx-2 mx-md-0">{{ field.label | translate }}</div>
 		<div class="fs-9 text-info mb-2" *ngIf="field?.extra">
 			* {{ 'settings.exportable_fields.extra' | translate }}
 		</div>
@@ -45,8 +45,8 @@
 			(clicked)="moveLast.emit(field)"
 		></hyr-button>
 		<div class="d-flex">
-			<span class="material-icons cursor-move" *ngIf="canReorder"> drag_indicator </span>
 			<hyr-form-input [input]="selectCard" (checkboxUpdated)="onSelect($event)" [form]="form"></hyr-form-input>
+			<span class="material-icons cursor-move" *ngIf="canReorder"> drag_indicator </span>
 		</div>
 	</div>
 </div>

@@ -15,8 +15,8 @@
 		</div>
 	</div>
 	<hyr-spinner *ngIf="!includedList.length && !excludeList.length"></hyr-spinner>
-	<div *ngIf="includedList.length || excludeList.length" class="col-12 d-flex justify-content-between pt-4">
-		<div class="col-6 justify-content-between bg-white p-0">
+	<div *ngIf="includedList.length || excludeList.length" class="row d-flex justify-content-between p-4">
+		<div class="col-12 col-md-6 justify-content-between bg-white p-0">
 			<div class="page-head mb-2 justify-content-center">
 				{{ 'settings.exportable_fields.exportable_fields' | translate }}
 			</div>
@@ -36,25 +36,26 @@
 					(dndMoved)="onDragMoved(item, includedList)"
 					class="d-flex col-12 p-0 mb-1 pb-1 align-items-center border-bottom"
 				>
-					<span class="col-1 border-right">{{ i + 1 }}</span>
-					<hyr-field-card
+					<span class="col-1 border-right text-center">{{ i + 1 }}</span>
+					<hyr-exportable-field-card
 						[field]="item"
-						class="d-flex col-11 p-0"
+						class="d-flex col-11 px-2"
 						[canReorder]="true"
 						(moveUp)="onMoveUp(item)"
 						(moveDown)="onMoveDown(item)"
 						(moveFirst)="onMoveFirst(item)"
 						(moveLast)="onMoveLast(item)"
-					></hyr-field-card>
+					></hyr-exportable-field-card>
 				</div>
 			</div>
 		</div>
 
-		<div class="d-flex flex-column justify-content-center p-2">
+		<div class="d-flex flex-column col-12 col-md-1 justify-content-center p-2">
 			<hyr-button
 				type="button"
 				icon="double_arrow"
 				classes="btn p-0 bg-white primary-border mb-2"
+				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.exclude_all' | translate"
 				(clicked)="onExclude(true)"
@@ -63,6 +64,7 @@
 				type="button"
 				icon="keyboard_arrow_right"
 				classes="btn p-0 bg-white primary-border mb-2"
+				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.exclude_selected' | translate"
 				(clicked)="onExclude()"
@@ -71,6 +73,7 @@
 				type="button"
 				icon="keyboard_arrow_left"
 				classes="btn p-0 bg-white primary-border mb-2"
+				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_selected' | translate"
 				(clicked)="onInclude()"
@@ -79,13 +82,14 @@
 				type="button"
 				icon="double_arrow"
 				classes="btn p-0 bg-white primary-border mb-2"
+				class="d-flex justify-content-center"
 				[ngClass]="{ flip: document.dir !== 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_all' | translate"
 				(clicked)="onInclude(true)"
 			></hyr-button>
 		</div>
 
-		<div class="col-5 p-0 justify-content-between bg-white">
+		<div class="col-12 col-md-5 p-0 justify-content-between bg-white">
 			<div class="page-head mb-2 justify-content-center">
 				{{ 'settings.exportable_fields.not_exportable_fields' | translate }}
 			</div>
@@ -94,7 +98,11 @@
 					*ngFor="let item of excludeList; index as i"
 					class="d-flex align-items-center mb-1 pb-1 border-bottom"
 				>
-					<hyr-field-card [field]="item" class="d-flex w-100 px-4" [canReorder]="false"></hyr-field-card>
+					<hyr-exportable-field-card
+						[field]="item"
+						class="d-flex w-100 px-4"
+						[canReorder]="false"
+					></hyr-exportable-field-card>
 				</div>
 			</div>
 		</div>
