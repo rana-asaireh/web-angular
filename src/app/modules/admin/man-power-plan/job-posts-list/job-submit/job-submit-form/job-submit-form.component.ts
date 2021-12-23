@@ -34,7 +34,7 @@ import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
-import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { JobTemplate } from '@shared/models/job-template.model';
 import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -1142,6 +1142,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
 			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
 			this.setJobRequestEndDateValidators(changes?.formInitialValue?.currentValue?.isJobRequestLimited);
+
+			if (this.isJobRequestLimited.value) {
+				const endDate = yearMonthDay(changes?.formInitialValue?.currentValue?.jobRequestEndDate);
+				if (this.today.getTime() > new Date(endDate).getTime()) {
+					this.form.controls.numberOfVacancies.disable();
+					this.salaryScaleLevelsFormGroup.disable();
+				}
+			}
 		}
 		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
