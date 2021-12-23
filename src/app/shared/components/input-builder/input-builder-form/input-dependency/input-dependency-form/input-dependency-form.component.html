@@ -1,0 +1,56 @@
+<div class="row mb-2 py-2 bg-body">
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter
+			[formGroup]="dependencyGroup(dependencyIndex)"
+			[inputData]="condition"
+		></hyr-dynamic-input-painter>
+	</div>
+	<!--    *ngIf="-->
+	<!--    (formGroup.value.inputTypes === inputBuilderType.DROPDOWN_VALUES &&-->
+	<!--    dependencyGroup(index).value.condition === 'value_equal') ||-->
+	<!--    dependencyGroup(index).value.condition === 'two_inputs_equals_value'-->
+	<!--    "-->
+	<div
+		class="col-md-4"
+		*ngIf="
+			(dependencyGroup(dependencyIndex).value.condition === 'value_equal' ||
+				dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value') &&
+			affectingFieldValue
+		"
+	>
+		<hyr-dynamic-input-painter
+			[formGroup]="dependencyGroup(dependencyIndex)"
+			[inputData]="affectingFieldValue"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div
+		class="col-md-4"
+		*ngIf="
+			dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value' ||
+			dependencyGroup(dependencyIndex).value.condition === 'two_inputs_same_value'
+		"
+	>
+		<hyr-dynamic-input-painter
+			[formGroup]="dependencyGroup(dependencyIndex)"
+			[inputData]="otherFieldToBeEqualed"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4">
+		<hyr-dynamic-input-painter
+			[formGroup]="dependencyGroup(dependencyIndex)"
+			[inputData]="action"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-4" *ngIf="affectedField">
+		<hyr-dynamic-input-painter
+			[formGroup]="dependencyGroup(dependencyIndex)"
+			[inputData]="affectedField"
+		></hyr-dynamic-input-painter>
+	</div>
+	<hyr-button
+		icon="delete"
+		(clicked)="removeDependency.emit(dependencyIndex)"
+		classes="fs-12 px-2 light-shadow text-danger primary-border"
+	>
+	</hyr-button>
+</div>

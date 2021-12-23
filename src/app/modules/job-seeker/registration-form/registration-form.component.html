@@ -31,7 +31,8 @@
 			</div>
 
 			<!-- composite fields input -->
-			<div *ngIf="field.children?.length" class="bg-white p-3 my-3 primary-border">
+			<div *ngIf="field.children?.length && !field.isHidden" class="bg-white p-3 my-3 primary-border">
+				{{ field._id }}
 				<h6 class="text-capitalize">{{ field.label }}</h6>
 				<!-- composite fields groups -->
 				<div
@@ -73,20 +74,28 @@
 							></hyr-button>
 						</div>
 						<div *ngFor="let subField of field.children; let subIndex = index">
-							<hyr-dynamic-input-painter
-								[formGroup]="
-									subFieldGroup(
-										sectionIndex,
-										fieldIndex,
-										mainCompositeFieldIndex,
-										field.key ? field.key : '',
-										subField.key ? subField.key : ''
-									)
-								"
-								[inputData]="
-									generateSubFieldInput(subField, field.key, subField.key, mainCompositeFieldIndex)
-								"
-							></hyr-dynamic-input-painter>
+							{{ subField._id }}
+							<ng-container *ngIf="!subField.isHidden">
+								<hyr-dynamic-input-painter
+									[formGroup]="
+										subFieldGroup(
+											sectionIndex,
+											fieldIndex,
+											mainCompositeFieldIndex,
+											field.key ? field.key : '',
+											subField.key ? subField.key : ''
+										)
+									"
+									[inputData]="
+										generateSubFieldInput(
+											subField,
+											field.key,
+											subField.key,
+											mainCompositeFieldIndex
+										)
+									"
+								></hyr-dynamic-input-painter>
+							</ng-container>
 						</div>
 					</div>
 				</div>

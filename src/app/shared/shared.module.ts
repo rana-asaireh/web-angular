@@ -75,6 +75,7 @@ import { StickySideBareDirective } from './components/sticky-side-bar/sticky-sid
 import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
 import { BackComponent } from '@shared/components/back/back.component';
 import { InputDependencyComponent } from '@shared/components/input-builder/input-builder-form/input-dependency/input-dependency.component';
+import { InputDependencyFormComponent } from './components/input-builder/input-builder-form/input-dependency/input-dependency-form/input-dependency-form.component';
 
 const components = [
 	TextBoxComponent,
@@ -141,7 +142,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components, InputDependencyComponent],
+	declarations: [components, InputDependencyComponent, InputDependencyFormComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

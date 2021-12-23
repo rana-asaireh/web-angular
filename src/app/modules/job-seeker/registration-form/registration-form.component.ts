@@ -129,40 +129,72 @@ export class RegistrationFormComponent implements OnInit {
 			);
 		});
 
-		console.log(stepSections);
-		// this.applyDependencies();
+		// delay apply dependencies till the form controls stabilized
+		setTimeout(() => {
+			this.applyDependencies(stepSections);
+		});
 	}
 
-	// sectionFieldSchema(sectionIndex: number, fieldIndex: number): DynamicInput {
-	// 	return this.registrationFormStep.sections[sectionIndex].fields[fieldIndex];
-	// }
-
-	// doAction(sectionIndex: number , fieldIndex: number, action: string): void {
-	//     if (!this.registrationFormStep.sections[sectionIndex].fields[fieldIndex].validations) {
-	//         this.registrationFormStep.sections[sectionIndex].fields[fieldIndex].validations = {}
-	//     }
-	//     console.log(this.registrationFormStep.sections[sectionIndex].fields[fieldIndex])
-	//     this.registrationFormStep.sections[sectionIndex].fields[fieldIndex].validations.exists = false;
-	// }
+	applyDependencies(stepSections: RegistrationFormSection[]): void {
+		stepSections.forEach((section: RegistrationFormSection) => {
+			section.fields.forEach((field: DynamicInput) => {
+				// TODO :: add in constant
+				if (field.type !== 'composite' && field.dependency.length) {
+					this.fieldUpdated({
+						dependency: field.dependency,
+						checkboxTargetValue:
+							field.type === 'multiple_choices'
+								? field.value.length
+									? field.value[0]
+									: null
+								: undefined,
+						inputType: field.type,
+						value: field.value, // value of current input
+					});
+				}
+			});
+		});
+	}
 
 	getAffectField(targetInputId: string): any {
 		let fieldIndex = -1;
+		let subFieldIndex = -1;
 		return this.registrationFormStep?.sections
 			.map((section: RegistrationFormSection, sectionIndex: number) => {
-				// TODO :: handle fields in composite
-
 				fieldIndex = section.fields.findIndex((field: DynamicInput) => {
-					return field._id === targetInputId;
+					if (field.children?.length) {
+						subFieldIndex = field.children.findIndex((subField: DynamicInput) => {
+							return subField._id === targetInputId;
+						});
+					}
+					return field._id === targetInputId || subFieldIndex > -1;
 				});
 				return {
 					fieldIndex,
+					subFieldIndex,
 					field: section.fields[fieldIndex],
 					sectionIndex,
 				};
 			})
-			.filter((targetFields: { sectionIndex: number; fieldIndex: number; field: DynamicInput }) => {
-				return targetFields.sectionIndex !== -1 && targetFields.fieldIndex !== -1;
-			});
+			.filter(
+				(targetFields: {
+					sectionIndex: number;
+					fieldIndex: number;
+					subFieldIndex: number;
+					field: DynamicInput;
+				}) => {
+					if (targetFields.subFieldIndex) {
+						return (
+							targetFields.sectionIndex !== -1 &&
+							targetFields.fieldIndex !== -1 &&
+							targetFields.subFieldIndex &&
+							targetFields.field
+						);
+					} else {
+						return targetFields.sectionIndex !== -1 && targetFields.fieldIndex !== -1 && targetFields.field;
+					}
+				},
+			);
 	}
 
 	isThereSharedElements(arr1: string[], arr2: string[]): boolean {
@@ -177,21 +209,22 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	checkboxUpdated($event: any): void {
-		console.log($event);
-
-		const data = {
-			dependency: $event.input.dependency,
-			checkboxTargetValue: undefined,
-			inputType: $event.event.input.controlType, // $event.input.type,
-			value: '', // value of current input
-		};
-		if ($event.input.type === 'single_choices') {
-			data.value = $event.event.value;
-		} else if ($event.input.type === 'multiple_choices') {
-			data.value = $event.event.control.value;
-			data.checkboxTargetValue = $event.event.targetValue;
+		if ($event.input.dependency.length) {
+			const data = {
+				dependency: $event.input.dependency,
+				checkboxTargetValue: undefined,
+				inputType: $event.input.type, // $event.input.type,
+				value: '', // value of current input
+			};
+			if ($event.input.type === 'single_choices') {
+				data.value = $event.event.value;
+			} else if ($event.input.type === 'multiple_choices') {
+				data.value = $event.event.control.value;
+				data.checkboxTargetValue = $event.event.targetValue;
+			}
+			this.fieldUpdated(data);
 		}
-		this.fieldUpdated(data);
+
 		// dependency
 		// value of current input
 		// value of target input other field
@@ -199,14 +232,14 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	dropDownChanged($event: any): void {
-		console.log($event);
-		const data = {
-			dependency: $event.input.dependency,
-			inputType: $event.event.input.controlType,
-			value: $event.event.id, // value of current input
-		};
-		console.log(data);
-		this.fieldUpdated(data);
+		if ($event.input.dependency.length) {
+			const data = {
+				dependency: $event.input.dependency,
+				inputType: $event.input.type, // $event.event.input.controlType,
+				value: $event.event.id, // value of current input
+			};
+			this.fieldUpdated(data);
+		}
 	}
 
 	// TODO:: handle appear id instead of object when action is set value and the value not in list
@@ -216,21 +249,57 @@ export class RegistrationFormComponent implements OnInit {
 		inputType: string;
 		value: string | string[];
 	}): void {
-		console.log(fieldData);
-		// TODO:: type
 		let applyCheckboxAction = true;
-
-		// console.log($event.event.control.value)
+		// type
 		fieldData.dependency.forEach((dependency: any) => {
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
+			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0].sectionIndex].fields[
+				targetFieldIndex[0].fieldIndex
+			];
+			let sectionFieldControl = null;
+			if (targetFieldIndex[0].subFieldIndex > -1) {
+				sectionFieldControl = this.subFieldGroup(
+					targetFieldIndex[0].sectionIndex,
+					targetFieldIndex[0].fieldIndex,
+					targetFieldIndex[0].subFieldIndex,
+					targetFieldIndex[0].field.key,
+					targetFieldIndex[0].field.children[targetFieldIndex[0].subFieldIndex].key,
+				);
+
+				registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0].sectionIndex].fields[
+					targetFieldIndex[0].fieldIndex
+				]?.children?.[targetFieldIndex[0].subFieldIndex];
+			} else {
+				sectionFieldControl = this.sectionField(
+					targetFieldIndex[0].sectionIndex,
+					targetFieldIndex[0].fieldIndex,
+				);
+			}
+
 			let otherFieldToBeEqualedValue = [];
 			if (dependency.other_field_to_be_equaled) {
 				const otherFieldToBeEqualed = this.getAffectField(dependency.other_field_to_be_equaled);
+				let otherFieldToBeEqualedControl = null;
 
-				otherFieldToBeEqualedValue = this.sectionField(
-					otherFieldToBeEqualed[0].sectionIndex,
-					otherFieldToBeEqualed[0].fieldIndex,
-				).value[otherFieldToBeEqualed[0].field.key];
+				if (otherFieldToBeEqualed[0].subFieldIndex > -1) {
+					otherFieldToBeEqualedControl = this.sectionField(
+						otherFieldToBeEqualed[0].sectionIndex,
+						otherFieldToBeEqualed[0].fieldIndex,
+					);
+					otherFieldToBeEqualedControl = this.subFieldGroup(
+						otherFieldToBeEqualed[0].sectionIndex,
+						otherFieldToBeEqualed[0].fieldIndex,
+						otherFieldToBeEqualed[0].subFieldIndex,
+						otherFieldToBeEqualed[0].field.key,
+						otherFieldToBeEqualed[0].field.children[otherFieldToBeEqualed[0].subFieldIndex].key,
+					);
+				} else {
+					otherFieldToBeEqualedControl = this.sectionField(
+						otherFieldToBeEqualed[0].sectionIndex,
+						otherFieldToBeEqualed[0].fieldIndex,
+					);
+				}
+				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl.value[otherFieldToBeEqualed[0].field.key];
 			}
 
 			// TODO:: should investigate this if can be replaced with type checkbox
@@ -243,275 +312,141 @@ export class RegistrationFormComponent implements OnInit {
 
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
 				let affectingFieldTargetValue = fieldData.value;
-				if (fieldData.inputType === 'dropdown') {
-					affectingFieldTargetValue = fieldData.value;
-				} else if (fieldData.inputType === 'checkbox') {
+				if (fieldData.inputType === 'multiple_choices') {
 					affectingFieldTargetValue = fieldData.checkboxTargetValue;
 				}
 
 				const canApplyAction =
 					(dependency.condition === 'two_inputs_equals_value' &&
-						((fieldData.inputType !== 'checkbox' &&
+						((fieldData.inputType !== 'multiple_choices' &&
 							dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
 							dependency.affecting_field_value.includes(otherFieldToBeEqualedValue) &&
 							otherFieldToBeEqualedValue === affectingFieldTargetValue) ||
-							(fieldData.inputType === 'checkbox' &&
+							(fieldData.inputType === 'multiple_choices' &&
 								otherFieldToBeEqualedValue.length &&
 								this.isThereSharedElements(
 									fieldData.value as string[],
 									dependency.affecting_field_value,
 								) &&
-								this.isThereSharedElements(
-									otherFieldToBeEqualedValue as string[],
-									dependency.affecting_field_value,
-								)))) ||
+								otherFieldToBeEqualedValue.includes(fieldData.checkboxTargetValue)))) ||
 					(dependency.condition === 'two_inputs_same_value' &&
-						((fieldData.inputType !== 'checkbox' &&
+						((fieldData.inputType !== 'multiple_choices' &&
 							otherFieldToBeEqualedValue === affectingFieldTargetValue) ||
-							(fieldData.inputType === 'checkbox' &&
+							(fieldData.inputType === 'multiple_choices' &&
 								otherFieldToBeEqualedValue.length &&
 								this.isTwoArraysEqual(fieldData.value as string[], otherFieldToBeEqualedValue)))) ||
 					(dependency.condition === 'value_equal' &&
 						dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
-						fieldData.inputType !== 'checkbox') ||
+						fieldData.inputType !== 'multiple_choices') ||
 					(dependency.condition === 'value_equal' && applyCheckboxAction && fieldData.checkboxTargetValue);
-
-				// console.log(canApplyAction)
-				if (dependency.condition === 'two_inputs_equals_value') {
-					console.log(dependency);
-					console.log('affectingFieldTargetValue', affectingFieldTargetValue);
-					console.log('otherFieldToBeEqualedValue', otherFieldToBeEqualedValue);
-					console.log('fieldData.inputType', fieldData.inputType);
-					console.log(
-						'dependency.affecting_field_value.includes(affectingFieldTargetValue)',
-						dependency.affecting_field_value.includes(affectingFieldTargetValue),
-					);
-					console.log(
-						'two_inputs_equals_value',
-						dependency.condition === 'two_inputs_equals_value' &&
-							((fieldData.inputType !== 'checkbox' &&
-								dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
-								dependency.affecting_field_value.includes(otherFieldToBeEqualedValue) &&
-								otherFieldToBeEqualedValue === affectingFieldTargetValue) ||
-								(fieldData.inputType === 'checkbox' &&
-									otherFieldToBeEqualedValue.length &&
-									this.isThereSharedElements(
-										fieldData.value as string[],
-										dependency.affecting_field_value,
-									) &&
-									this.isThereSharedElements(
-										otherFieldToBeEqualedValue as string[],
-										dependency.affecting_field_value,
-									))),
-					);
-				}
 
 				const canNotApplyAction =
 					(dependency.condition === 'two_inputs_equals_value' &&
 						(!dependency.affecting_field_value.includes(affectingFieldTargetValue) ||
 							!dependency.affecting_field_value.includes(otherFieldToBeEqualedValue))) ||
 					(dependency.condition === 'two_inputs_same_value' &&
-						fieldData.inputType !== 'checkbox' &&
+						fieldData.inputType !== 'multiple_choices' &&
 						otherFieldToBeEqualedValue !== affectingFieldTargetValue) ||
-					(fieldData.inputType === 'checkbox' &&
+					(fieldData.inputType === 'multiple_choices' &&
 						!this.isTwoArraysEqual(fieldData.value as string[], otherFieldToBeEqualedValue)) ||
 					(dependency.condition === 'value_equal' &&
 						!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
 					(!applyCheckboxAction && fieldData.checkboxTargetValue);
 
-				console.log('canNotApplyAction', canNotApplyAction);
-				if (
-					dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ||
-					dependency.action === INPUT_DEPENDENCY_ACTIONS.REQUIRED
-				) {
-					if (canApplyAction) {
-						console.log('1');
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].validations = {
-							...this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].validations,
-							exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? false : true,
-						};
-						// TODO:: check if this important
-						this.sectionField(
-							targetFieldIndex[0].sectionIndex,
-							targetFieldIndex[0].fieldIndex,
-						).setValidators([Validators.required]);
-						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].keyReference = Math.random();
-					} else if (canNotApplyAction) {
-						console.log('2');
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].validations = {
-							...this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].validations,
-							exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? true : false,
-						};
-						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].keyReference = Math.random();
-					}
-				} else if (
-					dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE ||
-					dependency.action === INPUT_DEPENDENCY_ACTIONS.ENABLE
-				) {
-					console.log(dependency);
-					console.log('3.1');
-					if (canApplyAction) {
-						console.log('3');
-						if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
-							this.sectionField(
-								targetFieldIndex[0].sectionIndex,
-								targetFieldIndex[0].fieldIndex,
-							).disable();
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].config = {
-								...this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-									targetFieldIndex[0].fieldIndex
-								].config,
-								isReadOnly: true,
+				if (registrationFormField) {
+					if (
+						dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ||
+						dependency.action === INPUT_DEPENDENCY_ACTIONS.REQUIRED
+					) {
+						if (canApplyAction) {
+							registrationFormField.validations = {
+								...registrationFormField.validations,
+								exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? false : true,
 							};
-							console.log(
-								this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex),
-							);
-						} else {
-							this.sectionField(
-								targetFieldIndex[0].sectionIndex,
-								targetFieldIndex[0].fieldIndex,
-							).enable();
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].config = {
-								...this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-									targetFieldIndex[0].fieldIndex
-								].config,
-								isReadOnly: false,
+							// TODO:: check if this important
+							sectionFieldControl.setValidators([Validators.required]);
+							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+							registrationFormField.keyReference = Math.random();
+						} else if (canNotApplyAction) {
+							registrationFormField.validations = {
+								...registrationFormField.validations,
+								exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? true : false,
 							};
+							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+							registrationFormField.keyReference = Math.random();
 						}
-						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].keyReference = Math.random();
-					} else if (canNotApplyAction) {
-						console.log('can not apply disable aeneable');
-						if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
-							console.log(
-								this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex),
-							);
-							this.sectionField(
-								targetFieldIndex[0].sectionIndex,
-								targetFieldIndex[0].fieldIndex,
-							).enable();
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].config = {
-								...this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-									targetFieldIndex[0].fieldIndex
-								].config,
-								isReadOnly: false,
-							};
-						} else {
-							this.sectionField(
-								targetFieldIndex[0].sectionIndex,
-								targetFieldIndex[0].fieldIndex,
-							).disable();
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].config = {
-								...this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-									targetFieldIndex[0].fieldIndex
-								].config,
-								isReadOnly: true,
-							};
+					} else if (
+						dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE ||
+						dependency.action === INPUT_DEPENDENCY_ACTIONS.ENABLE
+					) {
+						if (canApplyAction) {
+							if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
+								sectionFieldControl.disable();
+								registrationFormField.config = {
+									...registrationFormField.config,
+									isReadOnly: true,
+								};
+							} else {
+								sectionFieldControl.enable();
+								registrationFormField.config = {
+									...registrationFormField.config,
+									isReadOnly: false,
+								};
+							}
+							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+							// registrationFormField.keyReference = Math.random();
+						} else if (canNotApplyAction) {
+							if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
+								sectionFieldControl.enable();
+								registrationFormField.config = {
+									...registrationFormField.config,
+									isReadOnly: false,
+								};
+							} else {
+								sectionFieldControl.disable();
+								registrationFormField.config = {
+									...registrationFormField.config,
+									isReadOnly: true,
+								};
+							}
+							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+							registrationFormField.keyReference = Math.random();
 						}
-						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].keyReference = Math.random();
-					}
-				} else if (
-					dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ||
-					dependency.action === INPUT_DEPENDENCY_ACTIONS.HIDE
-				) {
-					if (canApplyAction) {
-						console.log('in if', dependency);
-						console.log(
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							],
-						);
-						dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-							? (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-									targetFieldIndex[0].fieldIndex
-							  ].isHidden = false)
-							: (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-									targetFieldIndex[0].fieldIndex
-							  ].isHidden = true);
-						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].keyReference = Math.random();
-					} else if (canNotApplyAction) {
-						console.log('can not hide', dependency);
-						console.log(
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							],
-						);
-						dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-							? (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-									targetFieldIndex[0].fieldIndex
-							  ].isHidden = true)
-							: (this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-									targetFieldIndex[0].fieldIndex
-							  ].isHidden = false);
-						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].keyReference = Math.random();
-					}
-				}
-				// TODO :: when set value action when need in builder to show affected_field_value: field to fill it ,
-				else if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SET_VALUE) {
-					console.log(dependency);
-					console.log(canApplyAction);
-					if (canApplyAction) {
-						if (this.registrationFormStep) {
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].value = dependency.affected_field_value;
-							this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-								targetFieldIndex[0].fieldIndex
-							].answer = dependency.affected_field_value;
+					} else if (
+						dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ||
+						dependency.action === INPUT_DEPENDENCY_ACTIONS.HIDE
+					) {
+						if (canApplyAction) {
+							dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+								? (registrationFormField.isHidden = false)
+								: (registrationFormField.isHidden = true);
+							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+							registrationFormField.keyReference = Math.random();
+						} else if (canNotApplyAction) {
+							dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+								? (registrationFormField.isHidden = true)
+								: (registrationFormField.isHidden = false);
+							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+							registrationFormField.keyReference = Math.random();
 						}
+					}
+					// TODO :: when set value action when need in builder to show affected_field_value: field to fill it ,
+					else if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SET_VALUE) {
+						if (canApplyAction) {
+							if (this.registrationFormStep) {
+								registrationFormField.value = dependency.affected_field_value;
+								registrationFormField.answer = dependency.affected_field_value;
+							}
 
-						this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex).patchValue({
-							[targetFieldIndex[0].field.key]: dependency.affected_field_value,
-						});
-						// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-						this.registrationFormStep.sections[targetFieldIndex[0].sectionIndex].fields[
-							targetFieldIndex[0].fieldIndex
-						].keyReference = Math.random();
+							sectionFieldControl.patchValue({
+								[targetFieldIndex[0].field.key]: dependency.affected_field_value,
+							});
+							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+							// registrationFormField.keyReference = Math.random();
+						}
 					}
 				}
 			}
-		});
-	}
-
-	applyDependencies(): void {
-		this.registrationFormStep?.sections.forEach((section: RegistrationFormSection) => {
-			section.fields.forEach((field: DynamicInput) => {
-				if (field.dependency.length) {
-				}
-			});
 		});
 	}
 
