@@ -88,18 +88,20 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 
 	getUsersList(searchQuery: any = ''): Promise<any> {
 		return new Promise(resolve => {
-			this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: { docs: User[] }) => {
-				this.adminOptions = users.docs.map((user: User, index: number) => {
-					return {
-						id: index,
-						key: user._id,
-						value: this.fullName.transform(user),
-					};
+			this.usersService
+				.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }), limit: 1000 })
+				.subscribe((users: { docs: User[] }) => {
+					this.adminOptions = users.docs.map((user: User, index: number) => {
+						return {
+							id: index,
+							key: user._id,
+							value: this.fullName.transform(user),
+						};
+					});
+					// set default options for approver
+					this.adminsDropdown.options?.splice(0, this.adminsDropdown.options.length, ...this.adminOptions);
+					resolve({});
 				});
-				// set default options for approver
-				this.adminsDropdown.options?.splice(0, this.adminsDropdown.options.length, ...this.adminOptions);
-				resolve({});
-			});
 		});
 	}
 	patchDropDownMenus(): void {
@@ -148,6 +150,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			);
 			this.formGroup.controls.approverLevelsCounter.patchValue(this.levels.length);
 		} else {
+			this.formGroup.controls.approverLevelsCounter.patchValue(this.levels.length);
 			this.toastService.show(this.translateService.instant('settings.org_structure.no_approvers'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
