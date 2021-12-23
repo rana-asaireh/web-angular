@@ -1354,7 +1354,7 @@
         "email_sent_to_you": "An Email has been sent to you to reset your password.",
         "enter_email_to_send_reset_link": "Enter your email address and we will send you a password reset link.",
         "email_sent_msg": "Check your email for a link to reset your password.",
-        "go_to_login": "Go To Login"
+        "go_to_login": "Go To Log In"
     },
     "reset_password": {
         "reset_password": "Reset Password",
@@ -1362,7 +1362,7 @@
         "confirm_password": "Confirm Password",
         "change_password": "Change Password",
         "password_updated_successfully": "Your password has been updated successfully",
-        "go_to_login": "Go To Login"
+        "go_to_login": "Go To Log In"
     },
     "validation": {
         "is_required": "Required Field",
@@ -2142,7 +2142,7 @@
         "headquarters_text_2": "Headquarters",
         "find_jobs": "Find jobs",
         "arabic": "العربية",
-        "login": "Login",
+        "login": "Log In",
         "register": "Register",
         "view_all_jobs": "View All Jobs",
         "how_do_we_hire": "How Do We Hire?",
@@ -2217,7 +2217,7 @@
             "programs_campaigns": "Programs & Campaigns",
             "events": "Events",
             "contact_us": "Contact Us",
-            "login": "Login",
+            "login": "Log In",
             "register": "Register",
             "come_build_the_future_with_us": "Come Build The Future With Us",
             "banner_description": "Lorem Ipsum is simply dummy typesetting.",
