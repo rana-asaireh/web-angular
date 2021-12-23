@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES } from '@shared/constants';
@@ -15,7 +15,9 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 	@Input() selectedDropDownValue: DROPDOWN_VALUES | undefined;
 	@Input() formFields: DynamicInput[] | undefined;
 	// TODO:: check why the id not send on update input
+	// TODO:: types
 	@Input() inputDependencies: any;
+	@Input() selectedInputTypeValue: any;
 
 	get dependencyArray(): FormArray {
 		return this.formGroup.get('dependency') as FormArray;
@@ -41,7 +43,13 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 		);
 	}
 
-	ngOnChanges(): void {}
+	ngOnChanges(changes: SimpleChanges): void {
+		// reset dependencies when change input type
+		if (changes.selectedInputTypeValue?.currentValue !== changes.selectedInputTypeValue?.previousValue) {
+			this.dependencyArray.clear();
+			this.inputDependencies = [];
+		}
+	}
 
 	addDependency(): void {
 		this.dependencyArray.push(

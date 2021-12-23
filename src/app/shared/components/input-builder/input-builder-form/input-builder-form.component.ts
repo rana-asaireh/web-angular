@@ -27,6 +27,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() formFields: DynamicInput[] | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	selectedDropDownValue: DROPDOWN_VALUES | undefined;
+	selectedInputTypeValue: string | undefined;
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
@@ -214,6 +215,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	inputTypesChanged($event: any): void {
+		this.selectedInputTypeValue = $event.id;
 		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else {
