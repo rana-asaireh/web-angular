@@ -167,6 +167,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				}
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
+				// TODO handle multiple selections value
 				let answer =
 					this.inputData.answer && Array.isArray(this.inputData.answer)
 						? this.inputData.answer[0]
@@ -212,7 +213,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value:
-						this.inputData.answer && Array.isArray(this.inputData.answer)
+						this.inputData.answer &&
+						Array.isArray(this.inputData.answer) &&
+						!this.inputData?.config?.multiple
 							? this.inputData.answer[0]
 							: this.inputData.answer,
 					config: {
@@ -231,6 +234,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						};
 					}),
 				});
+				console.log(this.inputSchema);
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.UPLOAD:
