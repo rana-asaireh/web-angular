@@ -1302,6 +1302,7 @@
         "input.label.mobile": "Phone Number",
         "input.label.email": "Email ID",
         "input.label.role_id": "Select role",
+        "input.label.org_structure": "Select Organization",
         "update": "Update",
         "remove": "Remove",
         "upload": "Upload",

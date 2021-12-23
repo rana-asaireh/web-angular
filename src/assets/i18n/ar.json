@@ -1226,6 +1226,7 @@
 		"input.label.mobile": "رقم التليفون",
 		"input.label.email": "عنوان الايميل",
 		"input.label.role_id": "حدد الدور",
+		"input.label.org_structure": "حدد الهيكل",
 		"update": "تحديث",
 		"remove": "إزالة",
 		"upload": "تحميل",

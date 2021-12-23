@@ -41,6 +41,7 @@ export class UsersListComponent implements OnInit {
 		new Dropdown<string>({
 			key: 'roles',
 			label: '',
+			placeholder: 'others.input.label.role_id',
 			config: {
 				multiple: true,
 				hideTopLabel: true,
@@ -50,6 +51,7 @@ export class UsersListComponent implements OnInit {
 		new Dropdown({
 			key: 'org_structures',
 			label: '',
+			placeholder: 'others.input.label.org_structure',
 			config: {
 				multiple: true,
 				hideTopLabel: true,
