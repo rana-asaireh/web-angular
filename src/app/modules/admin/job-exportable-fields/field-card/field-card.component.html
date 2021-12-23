@@ -1,16 +1,16 @@
-<div class="d-flex col-12 p-0">
-	<div class="d-flex col-6 p-0">
+<div class="d-flex flex-wrap justify-content-between w-100">
+	<div class="d-flex">
 		<div class="w-auto">{{ field.label | translate }}</div>
 		<div class="fs-9 text-info mb-2" *ngIf="field?.extra">
 			* {{ 'settings.exportable_fields.extra' | translate }}
 		</div>
 	</div>
-	<div class="d-flex col-6 p-0 user-actions justify-content-md-end justify-content-sm-start align-items-center">
+	<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-center">
 		<hyr-button
 			*ngIf="canReorder"
 			type="button"
 			icon="double_arrow"
-			classes="btn d-flex justify-content-center 	primary-border text-primary"
+			classes="bg-white mx-2 primary-border text-primary"
 			font="fs-12"
 			class="rs90"
 			[ngbTooltip]="'settings.exportable_fields.move_first' | translate"
@@ -21,7 +21,7 @@
 			type="button"
 			icon="arrow_upward"
 			font="fs-12"
-			classes="btn d-flex justify-content-center primary-border text-primary"
+			classes="bg-white mx-2 primary-border text-primary"
 			[ngbTooltip]="'settings.exportable_fields.move_up' | translate"
 			(clicked)="moveUp.emit(field)"
 		></hyr-button>
@@ -30,7 +30,7 @@
 			type="button"
 			icon="arrow_downward"
 			font="fs-12"
-			classes="btn d-flex justify-content-center primary-border text-primary"
+			classes="bg-white mx-2 primary-border text-primary"
 			[ngbTooltip]="'settings.exportable_fields.move_down' | translate"
 			(clicked)="moveDown.emit(field)"
 		></hyr-button>
@@ -39,7 +39,7 @@
 			type="button"
 			icon="double_arrow"
 			font="fs-12"
-			classes="btn d-flex justify-content-center primary-border text-primary"
+			classes="bg-white mx-2 primary-border text-primary"
 			class="r90"
 			[ngbTooltip]="'settings.exportable_fields.move_last' | translate"
 			(clicked)="moveLast.emit(field)"
