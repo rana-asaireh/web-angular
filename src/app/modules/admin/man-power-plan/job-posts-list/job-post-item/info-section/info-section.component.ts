@@ -33,7 +33,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() received = false;
 	@Input() showActions = true;
 	@Input() jobPost!: JobPost;
-	@Input() isSelected: boolean | undefined;
+	@Input() isSelected = false;
 	@Input() websiteSettings: any = null;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() jobPostUpdated = new EventEmitter<any>();

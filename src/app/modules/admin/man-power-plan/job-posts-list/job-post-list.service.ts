@@ -204,41 +204,12 @@ export class JobPostListService {
 			);
 	}
 
-	performBulkAction(
-		ids: string[],
-		action: string,
-		bodyInfo?: { expiry_date?: string; reason?: string },
-		params?: { send_email: string },
-	): Observable<any> {
-		let body = {};
-		if (bodyInfo) {
-			body = bodyInfo;
-		}
-		body = { ...body, ids };
-		return this.http
-			.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body, params ? { params } : {})
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
-	}
-
-	performBulkExport(ids: string[], action: string, params?: { lang: string }): Observable<any> {
-		const body = { ids };
-		const headers = new HttpHeaders();
-		// used as a put to benfit from passing data through body..
-		return this.http
-			.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body, {
-				responseType: 'blob',
-				headers,
-				params,
-			})
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	performBulkAction(action: string, body: { ids: string[]; lang?: string; reason?: string }): Observable<any> {
+		return this.http.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	getAdminById(id: string): Observable<any> {

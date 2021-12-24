@@ -337,7 +337,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.loadPosts();
 	}
 
-	jobPostSelection(id: string): void {
+	jobPostSelectionUpdated(id: string): void {
 		if (this.selectAllJobs) {
 			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
 			id = 'EX-' + id;

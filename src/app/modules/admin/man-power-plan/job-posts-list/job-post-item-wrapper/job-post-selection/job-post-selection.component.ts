@@ -11,7 +11,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
+
 @Component({
 	selector: 'hyr-job-post-selection',
 	templateUrl: './job-post-selection.component.html',
@@ -23,7 +25,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	@Input() jobPostList: JobPost[] = [];
 	@Input() received = false;
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
-	@Output() selectAllPagesEvent = new EventEmitter();
+	@Output() selectAllPages = new EventEmitter();
 	@Output() resetFormData = new EventEmitter();
 
 	form: FormGroup = new FormGroup({});
@@ -33,14 +35,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	selectFirstPage = new Checkbox({
 		key: 'selectFirstPage',
 		label: 'man_power_plan.select_first_page',
-		value: false,
-		config: {
-			hideTopLabel: true,
-		},
-	});
-	selectAllPages = new Checkbox({
-		key: 'selectAllPages',
-		label: '',
 		value: false,
 		config: {
 			hideTopLabel: true,
@@ -57,7 +51,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
-		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
 		this.setJobActions();
 		this.setInitSelectionCounter();
 	}
@@ -96,7 +89,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	selectAllPagesMethod(): void {
 		this.allSelected = true;
-		this.selectAllPagesEvent.emit();
+		this.selectAllPages.emit();
 		this.toastService.show(this.translate.instant('man_power_plan.select_all_pages'), {
 			classname: 'bg-success text-light',
 			delay: REDIRECT_AFTER_TIME,
@@ -106,54 +99,53 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	performAction(action: JobAction): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			this.openReasonForRejectionModal();
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
-			this.openActionConfirmationModal(action);
-		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_JOB) {
+		} else if (
+			action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
+			action.key === JOB_POST_ITEM_ACTIONS.EXPORT_JOB
+		) {
 			this.openActionConfirmationModal(action);
 		}
 	}
 
-	// preform an action on job post like: approve, publish or cancel
-	actionOnJob(action: string, data?: string, params?: any): void {
-		let body = {};
-		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
-			body = { reason: data };
-		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
-			body = { expiry_date: data };
-		}
-
-		this.jobPostListService.performBulkAction(this.selectedJobs, action, body, params).subscribe(responses => {
-			if (responses.some((response: { message?: string; code?: number }) => response?.code)) {
-				const messages = responses.map((response: { message?: string; code?: number }) => response.message);
-				this.toastService.show(messages.join(', '), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			} else {
-				this.toastService.show(this.translate.instant('man_power_plan.success'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			}
-			this.form?.controls?.selectFirstPage?.setValue(false);
-			this.selectFirstPage.value = false;
-			this.selectFirstPage.label = 'man_power_plan.select_first_page';
-			this.selectedJobs = [];
-			this.resetFormData.emit();
-		});
+	// preform an action on job post like: approve, reject
+	actionOnJob(action: string, reason?: string): void {
+		this.jobPostListService
+			.performBulkAction(action, {
+				ids: this.selectedJobs,
+				lang: this.currentUserService.getCurrentLanguage(),
+				...(reason && { reason }),
+			})
+			.subscribe(responses => {
+				if (responses.some((response: { message?: string; code?: number }) => response?.code)) {
+					const messages = responses.map((response: { message?: string; code?: number }) => response.message);
+					this.toastService.show(messages.join(', '), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				} else {
+					this.toastService.show(this.translate.instant('man_power_plan.success'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				}
+				this.form?.controls?.selectFirstPage?.setValue(false);
+				this.selectFirstPage.value = false;
+				this.selectFirstPage.label = 'man_power_plan.select_first_page';
+				this.selectedJobs = [];
+				this.resetFormData.emit();
+			});
 	}
 
-	// preform an action on job post like: approve, publish or cancel
+	// preform an action on job post like: export job to excel
 	exportActionOnJob(): void {
 		this.jobPostListService
-			.performBulkExport(this.selectedJobs, JOB_POST_ITEM_ACTIONS.EXPORT_JOB, {
+			.performBulkAction(JOB_POST_ITEM_ACTIONS.EXPORT_JOB, {
+				ids: this.selectedJobs,
 				lang: this.currentUserService.getCurrentLanguage(),
 			})
-			.subscribe(fileData => {
-				const blob = new Blob([fileData], {
-					type: 'application/octet-stream',
-				});
-				downloadFileUsingBlob(`JobPost-review-${new Date().toISOString()}.xlsx`, blob);
+			.subscribe(fileKey => {
+				const fileName = fileKey.split('_').splice(0, 1).join('_');
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileName);
 			});
 	}
 
@@ -179,7 +171,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		modal.componentInstance.form = form;
 		modal.result
 			.then(() => {
-				// save button clicked
+				// confirm button clicked
 				this.actionOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
 			})
 			.catch(() => {});

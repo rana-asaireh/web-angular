@@ -21,7 +21,7 @@ export class JobPostItemComponent implements OnInit {
 	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();
-	@Output() jobPostSelection = new EventEmitter<any>();
+	@Output() jobPostSelectionUpdated = new EventEmitter<any>();
 	showApproversComponent = true;
 	constructor(private jobPostListService: JobPostListService) {}
 
@@ -48,7 +48,7 @@ export class JobPostItemComponent implements OnInit {
 	}
 
 	selectedUpdated(id: string): void {
-		this.jobPostSelection.emit(id);
+		this.jobPostSelectionUpdated.emit(id);
 	}
 
 	updateJobPost(id: string): void {

@@ -1,3 +1,4 @@
+import { PaginatedResponse } from '@shared/models/paginated.model';
 export interface ExportableField {
 	_id: string;
 	name: string;
@@ -9,15 +10,8 @@ export interface ExportableField {
 	extra: boolean;
 }
 
-export interface ExportableFieldsList {
+export interface ExportableFieldsList extends PaginatedResponse {
 	docs: ExportableField[];
-	hasNextPage: boolean;
-	hasPrevPage: boolean;
-	limit: number;
-	page: number;
-	pagingCounter: number;
-	totalDocs: number;
-	totalPages: number;
 }
 export interface ExportableFieldsDropEvent {
 	data: ExportableField;

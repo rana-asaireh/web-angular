@@ -46,7 +46,7 @@
 			[selectedJobs]="selectedJobs"
 			[jobPostList]="jobPostList.docs"
 			(selectCurrentPage)="onSelectFirstPage($event)"
-			(selectAllPagesEvent)="onSelectAllPages()"
+			(selectAllPages)="onSelectAllPages()"
 			(resetFormData)="resetFormData()"
 		>
 		</hyr-job-post-selection>
@@ -67,7 +67,7 @@
 					(editJobPostItem)="editJobPostItem.emit($event)"
 					(deleteJobPostItem)="deleteJobPostItem.emit($event)"
 					(jobPostUpdated)="jobPostUpdated()"
-					(jobPostSelection)="jobPostSelection($event)"
+					(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
 					[userOrgStructures]="userOrgStructures"
 					[websiteSettings]="websiteSettings"
 					[canUpdate]="canUpdate"

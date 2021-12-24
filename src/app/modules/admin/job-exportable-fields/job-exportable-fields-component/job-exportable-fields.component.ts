@@ -23,10 +23,6 @@ export class JobExportableFieldsComponent implements OnInit {
 	excludeList: ExportableField[] = [];
 	includedList: ExportableField[] = [];
 	selectedFilter = 'active';
-	searchQuery: any = {
-		name: '',
-		status: 'active',
-	};
 
 	pagination: Pagination = getPaginationInitials();
 	currentlyDraggedIndex = -1;
@@ -46,10 +42,9 @@ export class JobExportableFieldsComponent implements OnInit {
 	loadFeilds(): void {
 		this.exportableFieldsService
 			.getList({
-				page: this.pagination.page,
-				name: this.searchQuery.name,
-				status: this.searchQuery.status,
+				page: this.pagination?.page,
 				sortBy: 'order:asc',
+				limit: 1000,
 			})
 			.subscribe(
 				(res: ExportableFieldsList) => {
@@ -60,7 +55,7 @@ export class JobExportableFieldsComponent implements OnInit {
 					this.list = res;
 					this.excludeList = res.docs.filter(field => !field.is_exportable) || [];
 					this.includedList = res.docs.filter(field => field.is_exportable) || [];
-					this.setPagination(res.page, res.totalDocs, res.limit);
+					this.setPagination(res.page || 1, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
