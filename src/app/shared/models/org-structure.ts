@@ -20,14 +20,6 @@ export interface OrgStructure {
 	created_by?: string;
 	createdAt?: string;
 }
-
-export interface OrgStructurePatch {
-	main?: boolean;
-	name?: string;
-	levels?: Level[];
-	final_approvers?: FinalApprovers[];
-}
-
 export interface OrgStructureDocs {
 	docs: OrgStructure[];
 	totalDocs: number;
