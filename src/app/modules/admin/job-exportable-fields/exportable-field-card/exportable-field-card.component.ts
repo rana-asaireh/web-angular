@@ -11,9 +11,6 @@ import { ExportableField } from '@shared/models/exportable-fields.model';
 export class ExportableFieldCardComponent implements OnInit {
 	@Input() field!: ExportableField;
 	@Input() canReorder = false;
-	@Input() isActive = false;
-	@Input() showActiveLabel = false;
-	@Input() whiteBackGround = true;
 	@Output() moveUp = new EventEmitter();
 	@Output() moveDown = new EventEmitter();
 	@Output() moveFirst = new EventEmitter();
