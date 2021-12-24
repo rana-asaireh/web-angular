@@ -137,13 +137,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	// preform an action on job post like: export job to excel
-	exportActionOnJob(): void {
+	exportSelectedJobs(): void {
 		this.jobPostListService
 			.performBulkAction(JOB_POST_ITEM_ACTIONS.EXPORT_JOB, {
 				ids: this.selectedJobs,
 				lang: this.currentUserService.getCurrentLanguage(),
 			})
-			.subscribe(fileKey => {
+			.subscribe((fileKey: string) => {
 				const fileName = fileKey.split('_').splice(0, 1).join('_');
 				downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileName);
 			});
@@ -156,7 +156,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			.then(() => {
 				if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_JOB) {
 					// perform export action on the selected jobs
-					this.exportActionOnJob();
+					this.exportSelectedJobs();
 				} else {
 					// perform action on the selected jobs
 					this.actionOnJob(action.key);
