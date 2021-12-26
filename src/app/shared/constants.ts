@@ -549,6 +549,9 @@ export const TIME_ZONES: TimeZones = {
 	'Asia/Jerusalem': 2,
 	'Asia/Dubai': 4,
 	'Asia/Riyadh': 3,
+	'Asia/Kuwait': 3,
+	'Africa/Cairo': 2,
+	'US/Eastern': -5,
 };
 
 export const SERVICE_PROVIDER_GROUPS = {
