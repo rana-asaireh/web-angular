@@ -12,6 +12,7 @@ import {
 	INTERVIEW_DURATIONS_CUSTOM,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
+	TIME_ZONES,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
@@ -21,7 +22,6 @@ import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/ser
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
-import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
@@ -56,6 +56,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	interviewersForActiveInterview: Interviewer[] = [];
 	@Input() jobPost!: JobPostGETModel;
+	@Input() timezones: Timezone[] = [];
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
@@ -74,7 +75,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	timeZoneDropdown!: Dropdown<{}>;
 	interviewTabInitialized = false;
 	customDuration!: TextBox<string>;
-	timezones: Timezone[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;
 	lastSelectedDate!: SelectedDate | null;
@@ -99,12 +99,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
 	interviewLocation: LocationGetModel | undefined;
+	TIME_ZONES = TIME_ZONES;
 
 	constructor(
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
 		private inputsGeneratorService: InputsGeneratorService,
-		private timezonesService: TimezonesService,
 		public translateService: TranslateService,
 		private fb: FormBuilder,
 		private modalService: NgbModal,
@@ -122,19 +122,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		if (simpleChanges.editMode?.currentValue) {
 			if (this.editMode && !this.formPrepared) {
 				// if we do not have any interview, then show setup interview form
-				combineLatest([
-					this.loadInterviewers(),
-					this.loadEvaluationForms(),
-					this.loadTimeZones(),
-					this.loadLocations(),
-				]).subscribe(([adminsList, evaluationFormsList, timezones, locationList]) => {
-					this.adminsList = adminsList;
-					this.evaluationFormsList = evaluationFormsList;
-					this.timezones = timezones;
-					this.locationList = locationList;
-					this.prepareInterViewForm();
-					this.formPrepared = true;
-				});
+				combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadLocations()]).subscribe(
+					([adminsList, evaluationFormsList, locationList]) => {
+						this.adminsList = adminsList;
+						this.evaluationFormsList = evaluationFormsList;
+						this.locationList = locationList;
+						this.prepareInterViewForm();
+						this.formPrepared = true;
+					},
+				);
 			} else if (this.editMode && this.formPrepared) {
 				this.interviewForm.reset();
 				// if the interview form is visible & the form is already created reload all interviewers
@@ -402,6 +398,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 							slot.time,
 							'd MMM, y - h:m a',
 							this.translateService.currentLang || this.translateService.langs[0],
+							slot.timezone,
 						);
 					})
 					.join('<br>')) ||
@@ -427,10 +424,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			);
 			this.evaluationFormsDropdown.options?.splice(0, this.evaluationFormsDropdown.options?.length, ...options);
 		});
-	}
-
-	loadTimeZones(): Observable<any> {
-		return this.timezonesService.loadTimeZones();
 	}
 
 	interviewTimeTypeClicked($event: any): void {

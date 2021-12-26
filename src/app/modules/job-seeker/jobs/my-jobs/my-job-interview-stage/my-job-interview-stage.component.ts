@@ -4,7 +4,13 @@ import { JobsService } from '../../services/jobs.service';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY, INTERVIEW_TIME_TYPE, INTERVIEW_CHANNEL, DAYS_OF_WEEK } from '@shared/constants';
+import {
+	TOAST_DEFAULT_DELAY,
+	INTERVIEW_TIME_TYPE,
+	INTERVIEW_CHANNEL,
+	DAYS_OF_WEEK,
+	TIME_ZONES,
+} from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -45,6 +51,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 	interviewTimeType = INTERVIEW_TIME_TYPE;
 	interviewChannel = INTERVIEW_CHANNEL;
 	interviewLocation: LocationGetModel | undefined;
+	TIME_ZONES = TIME_ZONES;
 
 	constructor(
 		private jobsService: JobsService,
