@@ -6,16 +6,15 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { combineLatest } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { OrgStructure } from '@shared/models/org-structure';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -37,26 +36,31 @@ export class UsersListComponent implements OnInit {
 	loaded = false;
 	noResultsFound = false;
 	form: FormGroup = new FormGroup({});
-	extraFilters: InputBase<string>[] = [
-		new Dropdown<string>({
+	extraFilters: DynamicInput[] = [
+		{
 			key: 'roles',
+			placeholder: 'others.inputs.label.role_id',
 			label: '',
-			placeholder: 'others.input.label.role_id',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			validations: {},
 			config: {
-				multiple: true,
 				hideTopLabel: true,
-				dropdownPosition: 'bottom',
+				multiple: true,
 			},
-		}),
-		new Dropdown({
+			options: [],
+		},
+		{
 			key: 'org_structures',
+			placeholder: 'others.inputs.label.org_structures',
 			label: '',
-			placeholder: 'others.input.label.org_structure',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			validations: {},
 			config: {
-				multiple: true,
 				hideTopLabel: true,
+				multiple: true,
 			},
-		}),
+			options: [],
+		},
 	];
 
 	constructor(
@@ -107,21 +111,27 @@ export class UsersListComponent implements OnInit {
 		const userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		combineLatest([this.usersService.getRolesList(), this.orgStructureService.getAll()]).subscribe(
 			([roles, orgStructures]) => {
-				this.extraFilters[0].options = roles.docs?.map((role: Role) => {
-					return {
-						id: role._id,
-						key: role._id,
-						value: role.translations[userLanguage]?.name,
-					};
-				});
+				this.extraFilters[0] = {
+					...this.extraFilters[0],
+					options: roles.docs?.map((role: Role) => {
+						return {
+							_id: role._id,
+							option: role.translations[userLanguage]?.name,
+							label: role.translations[userLanguage]?.name,
+						};
+					}),
+				};
 
-				this.extraFilters[1].options = orgStructures.docs?.map((orgStructure: OrgStructure, index: number) => {
-					return {
-						id: index,
-						key: orgStructure._id,
-						value: orgStructure.name,
-					};
-				});
+				this.extraFilters[1] = {
+					...this.extraFilters[1],
+					options: orgStructures.docs?.map((orgStructure: OrgStructure) => {
+						return {
+							_id: orgStructure._id,
+							option: orgStructure.name,
+							label: orgStructure.name,
+						};
+					}),
+				};
 			},
 		);
 	}
