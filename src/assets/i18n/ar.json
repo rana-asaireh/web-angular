@@ -2021,7 +2021,8 @@
 		"agencies": "وكالات",
 		"share_with_agency": "شارك مع الوكالة",
 		"job_shared_successfully": "تمت مشاركة الوظيفة بنجاح",
-		"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy"
+		"application_shared_successfully": "تمت مشاركة التطبيق بنجاح",
+		"last_stage": "آخر مرحلة"
 	},
 	"home_page": {
 		"register": "تسجيل",

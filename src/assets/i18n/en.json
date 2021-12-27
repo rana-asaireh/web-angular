@@ -2106,7 +2106,8 @@
         "agencies": "Agencies",
         "share_with_agency": "Share with Agency",
         "job_shared_successfully": "Job Shared Successfully",
-        "application_shared_successfully": "Application Shared Successfully"
+        "application_shared_successfully": "Application Shared Successfully",
+        "last_stage": "Last Stage"
     },
     "home_page": {
         "explore_jobs": "Explore Jobs",
