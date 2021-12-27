@@ -84,8 +84,14 @@ export class JobSubmitComponent implements OnInit {
 			this.orgStructureUnitsService.getAdmins('active', 1000),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [{ name: 'limit', value: '1000' }]),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }]),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
+				{ name: 'limit', value: '1000' },
+				{ name: 'status', value: 'active' },
+			]),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
+				{ name: 'limit', value: '1000' },
+				{ name: 'status', value: 'active' },
+			]),
 		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, hiringManagers, recruiters]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
