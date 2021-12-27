@@ -222,6 +222,7 @@ export class CurrentUserService {
 					}
 				}
 			case USER_TYPES.AGENCY:
+			case USER_TYPES.AGENCY_EMPLOYEE:
 				return '/agency';
 			case USER_TYPES.SYSTEM:
 				return '/system-admin';

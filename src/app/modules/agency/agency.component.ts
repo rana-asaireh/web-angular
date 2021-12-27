@@ -23,6 +23,7 @@ export class AgencyComponent implements OnInit {
 	agencyId = '';
 	canUpdate = false;
 	canDelete = false;
+	isAgencyAdmin = true;
 	addAgencyModalReference: NgbModalRef | null = null;
 
 	constructor(
@@ -44,6 +45,10 @@ export class AgencyComponent implements OnInit {
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 				this.agency = (this.currentUserService.getUserData().user as any) as Agency;
 				this.setActiveTab();
+			} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY_EMPLOYEE) {
+				this.agency = this.currentUserService.getUserData().user.agency as Agency;
+				this.isAgencyAdmin = false;
+				this.setActiveTab();
 			}
 			// if admin then get it from details api
 			else {
@@ -62,6 +67,8 @@ export class AgencyComponent implements OnInit {
 		const currentRoute = this.router.url;
 		if (currentRoute.includes('shared_applications')) {
 			this.activeTab = 'shared_applications';
+		} else if (currentRoute.includes('agency_employees')) {
+			this.activeTab = 'agency_employees';
 		} else {
 			this.activeTab = 'shared_jobs';
 		}

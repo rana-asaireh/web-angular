@@ -2021,7 +2021,19 @@
 		"agencies": "وكالات",
 		"share_with_agency": "شارك مع الوكالة",
 		"job_shared_successfully": "تمت مشاركة الوظيفة بنجاح",
-		"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy"
+		"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy",
+		"employees": {
+            "employees": "الموظفين",
+            "create_new": "إضافة",
+            "create_new_employee": "إضافة موظف جديد",
+            "update_employee": "تعديل الموظف",
+            "employee_added_successfully": "تم إضافة الموظف الجديد بنجاح",
+            "employee_updated_successfully": "تم تعدل الموظف بنجاح",
+            "are_you_sure_want_to_restore_this_employee": "هل أنت متأكد انك تريد استعادة هذا الموظف؟",
+            "are_you_sure_want_to_delete_this_employee": "هل أنت متأكد أنك تريد حذف الموظف؟",
+            "employee_restored_successfully": "تم إستعادة الموظف بنجاح",
+            "employee_deleted_successfully": "تم حذف الموظف بنجاح"
+        }
 	},
 	"home_page": {
 		"register": "تسجيل",

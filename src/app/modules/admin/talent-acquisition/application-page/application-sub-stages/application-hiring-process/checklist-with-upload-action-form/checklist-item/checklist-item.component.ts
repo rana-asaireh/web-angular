@@ -323,7 +323,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return this.item.incharge.includes(IN_CHARGE.CANDIDATE);
 		}
 		// check if agency
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+		if (
+			this.currentUserService.getUserType() === USER_TYPES.AGENCY ||
+			this.currentUserService.getUserType() === USER_TYPES.AGENCY_EMPLOYEE
+		) {
 			return this.item.incharge.includes(IN_CHARGE.AGENCY);
 		}
 		return false;
@@ -402,7 +405,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	mapUserTypeToIncharge(): string {
 		if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
 			return IN_CHARGE.RECRUITER;
-		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+		} else if (
+			this.currentUserService.getUserType() === USER_TYPES.AGENCY ||
+			this.currentUserService.getUserType() === USER_TYPES.AGENCY_EMPLOYEE
+		) {
 			return IN_CHARGE.AGENCY;
 		} else if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
 			return IN_CHARGE.CANDIDATE;
@@ -419,11 +425,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			(this.currentUserObject?._id === whoDidTheLastAction?._id ||
 				// if job seeker did the last action, agency and admin can see its status
 				((this.currentUserService.getUserType() === USER_TYPES.ADMIN ||
-					this.currentUserService.getUserType() === USER_TYPES.AGENCY) &&
+					this.currentUserService.getUserType() === USER_TYPES.AGENCY ||
+					this.currentUserService.getUserType() === USER_TYPES.AGENCY_EMPLOYEE) &&
 					whoDidTheLastAction?.type === USER_TYPES.JOB_SEEKER) ||
 				// if agency did the last action, admin can see it
 				(this.currentUserService.getUserType() === USER_TYPES.ADMIN &&
-					whoDidTheLastAction?.type === USER_TYPES.AGENCY) ||
+					(whoDidTheLastAction?.type === USER_TYPES.AGENCY ||
+						whoDidTheLastAction?.type === USER_TYPES.AGENCY_EMPLOYEE)) ||
 				this.currentUserService.isSuperAdmin())
 		);
 	}

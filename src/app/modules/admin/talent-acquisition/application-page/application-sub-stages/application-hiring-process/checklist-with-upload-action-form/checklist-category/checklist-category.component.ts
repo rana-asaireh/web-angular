@@ -83,7 +83,10 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 				return true;
 			}
 			// check for agency
-			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+			if (
+				this.currentUserService.getUserType() === USER_TYPES.AGENCY ||
+				this.currentUserService.getUserType() === USER_TYPES.AGENCY_EMPLOYEE
+			) {
 				return item.incharge.includes(USER_TYPES.AGENCY);
 			}
 			// check if candidate

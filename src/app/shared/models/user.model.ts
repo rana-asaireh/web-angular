@@ -1,4 +1,5 @@
 import { Translation } from '@shared/models/translations.model';
+import { Agency } from './agency.model';
 
 export interface User {
 	roles: Role[];
@@ -27,6 +28,7 @@ export interface User {
 	nationality?: string;
 	registration_form?: string;
 	__v: number;
+	agency?: Agency;
 }
 export interface UsersList {
 	docs?: User[];
