@@ -11,7 +11,7 @@ import { AgencyEmployee } from '@shared/models/agency.model';
 export class FullNamePipe implements PipeTransform {
 	transform(user: User | JobSeeker | Admin | null | WithFullName | AgencyEmployee): string {
 		if (user) {
-			return (user.first_name || '') + ' ' + (user.middle_name || '') + ' ' + (user.last_name || '');
+			return (user.first_name || '') + ' ' + (user?.middle_name || '') + ' ' + (user.last_name || '');
 		}
 		return '';
 	}

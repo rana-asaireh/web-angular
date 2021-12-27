@@ -43,11 +43,13 @@ export class AgencyComponent implements OnInit {
 			this.getAgencyStatistics(this.agencyId);
 			// if user type is agency then get the agency from active user data
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				this.agency = (this.currentUserService.getUserData().user as any) as Agency;
-				this.setActiveTab();
-			} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY_EMPLOYEE) {
-				this.agency = this.currentUserService.getUserData().user.agency as Agency;
-				this.isAgencyAdmin = false;
+				const user = this.currentUserService.getUserData().user;
+				if (user.parent) {
+					this.agency = user.parent;
+					this.isAgencyAdmin = false;
+				} else {
+					this.agency = (user as any) as Agency;
+				}
 				this.setActiveTab();
 			}
 			// if admin then get it from details api

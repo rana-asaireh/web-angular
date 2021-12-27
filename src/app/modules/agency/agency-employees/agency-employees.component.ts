@@ -40,7 +40,7 @@ export class AgencyEmployeesComponent implements OnInit {
 
 	loadEmployees(): void {
 		this.searchLoading = true;
-		this.searchQuery.agency = this.agencyId;
+		this.searchQuery.parent = this.agencyId;
 		this.searchQuery.page = this.pagination.page;
 		this.agencyEmployeeService.getList(this.searchQuery).subscribe((data: PaginatedEmployeesResponse) => {
 			this.employees = data;
@@ -69,7 +69,7 @@ export class AgencyEmployeesComponent implements OnInit {
 		}
 	}
 
-	showEmployeeModal(employee: AgencyEmployee = {}): void {
+	showEmployeeModal(employee: AgencyEmployee): void {
 		const ref = this.modalService.open(EmployeeFormModalComponent);
 		ref.componentInstance.agencyId = this.agencyId;
 		ref.componentInstance.employee = employee;

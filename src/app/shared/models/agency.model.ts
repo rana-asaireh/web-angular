@@ -96,23 +96,9 @@ export interface BulkCVObject {
 	job_post: string;
 }
 
-export interface AgencyEmployee {
-	full_name?: string;
-	deleted?: boolean;
-	type?: string;
-	_id?: string;
-	first_name?: string;
+export interface AgencyEmployee extends Agency {
 	middle_name?: string;
-	last_name?: string;
-	email?: string;
-	created_at?: Date;
-	updated_at?: Date;
-	phone_number?: string;
-	mobile_number?: string;
-	last_login_date?: Date;
-	login_count?: number;
-	completed?: boolean;
-	confirmed?: boolean;
+	parent?: Agency;
 }
 
 export interface PaginatedEmployeesResponse {
@@ -125,6 +111,6 @@ export interface PaginatedEmployeesResponse {
 export interface AgencyEmployeeFilter {
 	page?: number;
 	query?: string;
-	agency?: string;
+	parent?: string;
 	status?: FilterStatusOptions;
 }

@@ -90,8 +90,8 @@ export class EmployeeFormModalComponent implements OnInit {
 
 	createOrUpdateEmplyoee(): void {
 		const data = this.formGroup.value;
-		data.agency = this.agencyId;
-		if (this.employee._id) {
+		data.parent = this.agencyId;
+		if (this.employee?._id) {
 			this.agencyEmployeeService.update(this.employee._id, data).subscribe(() => {
 				this.toastService.show(
 					this.translateService.instant('agency.employees.employee_updated_successfully'),

@@ -28,7 +28,7 @@ export interface User {
 	nationality?: string;
 	registration_form?: string;
 	__v: number;
-	agency?: Agency;
+	parent?: Agency;
 }
 export interface UsersList {
 	docs?: User[];

@@ -36,9 +36,7 @@ export class ApplicationPageComponent implements OnInit {
 	ngOnInit(): void {
 		// this page is accessible from agency and admin, we need to make sure agency do not see unauthorized info
 		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
-		this.isAgency =
-			this.currentUserService.getUserType() === USER_TYPES.AGENCY ||
-			this.currentUserService.getUserType() === USER_TYPES.AGENCY_EMPLOYEE;
+		this.isAgency = this.currentUserService.getUserType() === USER_TYPES.AGENCY;
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.applicationId = params.get('applicationId') || '';
 			if (this.applicationId) {
