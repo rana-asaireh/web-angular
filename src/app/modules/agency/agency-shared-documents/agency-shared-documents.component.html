@@ -10,56 +10,23 @@
 		</hyr-button>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
-	<div class="bg-white" *ngIf="documents?.length">
-		<table class="table text-headings">
-			<tr>
-				<th>
-					{{ 'agency.documents.name' | translate }}
-				</th>
-				<th>
-					{{ 'agency.documents.description' | translate }}
-				</th>
-				<th class="text-right">
-					{{ 'agency.documents.action' | translate }}
-				</th>
-			</tr>
-			<tbody>
-				<tr *ngFor="let document of documents">
-					<td>
-						{{ document.file_name }}
-					</td>
-					<td>
-						{{ document.description }}
-					</td>
-					<td class="text-right">
-						<div class="d-flex justify-content-end">
-							<hyr-button
-								type="button"
-								classes="btn-primary btn-sm material-icons mr-2"
-								icon="create"
-								*ngIf="canUpdate"
-								(clicked)="showDocumentModal(document)"
-							>
-							</hyr-button>
-							<hyr-button
-								type="button"
-								classes="btn-danger btn-sm material-icons mr-2"
-								icon="delete"
-								*ngIf="canDelete"
-								(clicked)="deleteDocument(document)"
-							>
-							</hyr-button>
-							<hyr-button
-								type="button"
-								classes="btn-outline-primary btn-sm material-icons"
-								icon="download"
-								(clicked)="downloadFile(document)"
-							>
-							</hyr-button>
-						</div>
-					</td>
-				</tr>
-			</tbody>
-		</table>
+	<div class="row" *ngIf="documents?.length">
+		<div *ngFor="let document of documents" class="col-12 col-md-4 col-lg-3 mx-2">
+			<hyr-list-card
+				[label]="
+					'<div class=\'fs-18\'>' +
+					document.file_name +
+					'</div><div class=\'font-italic fs-14 px-2\'>' +
+					document.description +
+					'</div>'
+				"
+				[id]="document._id"
+				(delete)="deleteDocument(document)"
+				(edit)="showDocumentModal(document)"
+				(download)="downloadFile(document)"
+				[canDelete]="canDelete"
+				[canDownload]="true"
+			></hyr-list-card>
+		</div>
 	</div>
 </div>
