@@ -1,0 +1,41 @@
+<div class="user-list-container h-100 d-flex flex-column">
+	<div class="page-head mb-2">
+		<h2 class="fs-20 text-capitalize">{{ 'agency.employees.employees' | translate }}</h2>
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<hyr-search-bar
+				class="mr-0 mr-sm-1"
+				(formSubmitted)="submitSearch($event)"
+				[form]="form"
+				filter="active"
+			></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				(click)="showEmployeeModal()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!employees?.docs?.length" wraperClasses="min-vh-100">
+	</hyr-no-results-found>
+	<div *ngIf="employees?.docs" class="d-flex flex-wrap row-cols-md-2 mx-n1">
+		<ng-container *ngFor="let employee of employees.docs">
+			<hyr-employee-item
+				*ngIf="employee"
+				[employee]="employee"
+				(editEmployee)="showEmployeeModal($event)"
+				(deleteEmployee)="deleteAgencyEmployee($event)"
+			>
+			</hyr-employee-item>
+		</ng-container>
+	</div>
+	<hyr-pagination
+		*ngIf="employees && employees.totalPages && employees.totalPages > 1"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
+</div>

@@ -1,5 +1,6 @@
 import { Country, City } from './countries-and-cities.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
+import { FilterStatusOptions } from './user.model';
 export interface Agency {
 	country: Country;
 	city: City;
@@ -93,4 +94,20 @@ export interface BulkCVObject {
 	availability: string;
 	visa_status: string;
 	job_post: string;
+}
+
+export interface AgencyEmployee extends Agency {
+	middle_name?: string;
+	parent?: Agency;
+}
+
+export interface PaginatedEmployeesResponse extends PaginatedResponse {
+	docs: AgencyEmployee[];
+}
+
+export interface AgencyEmployeeFilter {
+	page?: number;
+	query?: string;
+	parent?: string;
+	status?: FilterStatusOptions;
 }

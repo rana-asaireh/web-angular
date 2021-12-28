@@ -80,8 +80,17 @@
 			<a ngbNavLink class="text-body">
 				{{ 'agency.shared_applications' | translate }}
 			</a>
+			<span class="separator font-weight-normal" *ngIf="isAgencyAdmin">|</span>
 			<ng-template ngbNavContent>
 				<hyr-agency-applications-list [agencyId]="agencyId"></hyr-agency-applications-list>
+			</ng-template>
+		</li>
+		<li ngbNavItem="agency_employees" (click)="changeTab('agency_employees')" *ngIf="isAgencyAdmin">
+			<a ngbNavLink class="text-body">
+				{{ 'agency.employees.employees' | translate }}
+			</a>
+			<ng-template ngbNavContent>
+				<hyr-agency-employees [agencyId]="agencyId"></hyr-agency-employees>
 			</ng-template>
 		</li>
 	</ul>
