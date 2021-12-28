@@ -82,6 +82,9 @@ export class PublishedPostItemComponent implements OnInit {
 		translateDropDownField(this.jobPost.extra_details?.job_country);
 		translateDropDownField(this.jobPost.extra_details?.job_city);
 		translateDropDownField(this.jobPost.extra_details?.sector);
+		if (this.jobPost.last_stage) {
+			this.jobPost.last_stage.name = this.jobPost.last_stage.translations?.AR.name || '';
+		}
 	}
 
 	getStatus(): void {
