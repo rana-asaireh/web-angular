@@ -90,23 +90,29 @@ export class DynamicInputPainterComponent implements OnChanges {
 				const inputObject = {
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
+					// TODO:: handle email get first char
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
 						...this.inputData?.config,
 					},
-					type: this.inputData?.validations?.is_number ? 'number' : 'text',
+					// TODO:: should add all text input types in constant for all system controls
+					type: this.inputData?.validations?.isFloat
+						? 'number'
+						: this.inputData?.validations?.isEmail
+						? 'email'
+						: 'text',
 					validation: {
 						required: this.inputData?.validations?.exists,
 						max: this.inputData?.validations?.max,
+						min: this.inputData?.validations?.min,
 					},
 				};
 				this.inputSchema =
 					this.inputData?.type === this.inputBuilderTypes.TEXT_INPUT
 						? new TextBox(inputObject)
 						: new TextArea(inputObject);
-
 				this.addSchemaControl();
 				break;
 
@@ -280,8 +286,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					validation: {
-						min: this.inputData?.validations?.min_date,
-						max: this.inputData?.validations?.max_date,
+						min: this.inputData?.validations?.min,
+						max: this.inputData?.validations?.max,
 						required: this.inputData?.validations?.exists,
 					},
 				});
@@ -321,6 +327,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					this.inputSchema.key,
 					this.inputsGenerator.generateFormArray(this.inputSchema),
 				);
+				break;
 		}
 	}
 

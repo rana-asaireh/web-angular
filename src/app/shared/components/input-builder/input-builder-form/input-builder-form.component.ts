@@ -5,7 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES, TEXT_INPUT_DEFAULT_MIN_MAX } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -30,6 +30,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	selectedDropDownValue: DROPDOWN_VALUES | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
+	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
@@ -93,10 +94,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: 'settings.form_builder.is_required',
 		config: { hideTopLabel: true },
 	});
-	isNumber: InputBase<boolean> = new Checkbox({
+	isFloat: InputBase<boolean> = new Checkbox({
 		value: false,
-		key: 'isNumber',
+		key: 'isFloat',
 		label: 'settings.form_builder.number',
+		config: { hideTopLabel: true },
+	});
+	isEmail: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'isEmail',
+		label: 'settings.form_builder.email',
 		config: { hideTopLabel: true },
 	});
 	inputLength: InputBase<boolean> = new Checkbox({
@@ -105,11 +112,17 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: 'settings.form_builder.length',
 		config: { hideTopLabel: true },
 	});
-	maxLength: InputBase<boolean> = new Checkbox({
-		value: false,
-		key: 'maxLength',
+	min: InputBase<number> = new TextBox({
+		value: TEXT_INPUT_DEFAULT_MIN_MAX.min,
+		key: 'min',
+		label: '',
+		config: { hideTopLabel: true },
+	});
+	max: InputBase<number> = new TextBox({
+		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,
+		key: 'min',
 		type: 'number',
-		label: 'settings.form_builder.maxLength',
+		label: '',
 		config: { hideTopLabel: true },
 	});
 	choice: InputBase<string> = new TextArea({
@@ -121,7 +134,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		config: { hideTopLabel: true, rows: 1 },
 	});
 	selectedCountryId = '';
-	sliderRange = null;
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
 
 	constructor(
@@ -158,7 +170,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		if (this.inputData) {
 			this.isRequired.value = this.inputData?.validations?.exists;
 			// TODO :: check the values for validations
-			this.isNumber.value = this.inputData?.validations?.is_number;
+			this.isFloat.value = this.inputData?.validations?.isFloat;
+			this.isEmail.value = this.inputData?.validations?.isEmail;
+			this.min.value = this.inputData?.validations?.min;
+			this.max.value = this.inputData?.validations?.max;
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
@@ -172,9 +187,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
-		this.formGroup.addControl('isNumber', this.inputsGenerator.generateFormControl(this.isNumber));
+		this.formGroup.addControl('isFloat', this.inputsGenerator.generateFormControl(this.isFloat));
+		this.formGroup.addControl('isEmail', this.inputsGenerator.generateFormControl(this.isEmail));
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
-		this.formGroup.addControl('maxLength', this.inputsGenerator.generateFormControl(this.maxLength));
+		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
+		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 
@@ -224,8 +241,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.inputValues.removeAt(index);
 	}
 
+	inputLengthUpdated($event: any): void {
+		if ($event.control.value) {
+			this.formGroup.get('min')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.min);
+			this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
+		}
+	}
+
 	lengthSliderRangeChanged($event: any): void {
-		this.sliderRange = $event;
+		this.formGroup.get('min')?.patchValue($event.from);
+		this.formGroup.get('max')?.patchValue($event.to);
 	}
 
 	inputTypesChanged($event: any): void {

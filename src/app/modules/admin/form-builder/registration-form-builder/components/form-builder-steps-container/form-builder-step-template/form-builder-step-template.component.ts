@@ -37,7 +37,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
-			minLength: 2,
+			min: 2,
 		},
 		config: {
 			hideTopLabel: true,
@@ -81,8 +81,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		this.syncFieldData();
 	}
 
-	// TODO:: reorder drop down with same key issue in copmo and reg form
-	// TODO:: prevent edit predefined fields
+	// TODO:: the backend should validate if more drop down with same key or city/uni without country
 
 	dropItemInTemplateSection($event: any): void {
 		this.resetFieldFormGroupArray();

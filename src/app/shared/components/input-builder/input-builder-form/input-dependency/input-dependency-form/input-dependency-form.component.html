@@ -1,19 +1,14 @@
-<div class="row bg-body px-2 mb-2">
+<div class="row bg-body px-2 mb-2 justify-content-around">
 	<div class="row py-2 col-md-11 px-0">
-		<div class="col-md-6">
+		<div class="col-md-6 p-1">
 			<hyr-dynamic-input-painter
 				[formGroup]="dependencyGroup(dependencyIndex)"
 				[inputData]="condition"
 				(dropDownChanged)="showAffectedFieldValueControl()"
 			></hyr-dynamic-input-painter>
 		</div>
-		<!--    *ngIf="-->
-		<!--    (formGroup.value.inputTypes === inputBuilderType.DROPDOWN_VALUES &&-->
-		<!--    dependencyGroup(index).value.condition === 'value_equal') ||-->
-		<!--    dependencyGroup(index).value.condition === 'two_inputs_equals_value'-->
-		<!--    "-->
 		<div
-			class="col-md-6"
+			class="col-md-6 p-1"
 			*ngIf="
 				(dependencyGroup(dependencyIndex).value.condition === 'value_equal' ||
 					dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value') &&
@@ -26,7 +21,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<div
-			class="col-md-6"
+			class="col-md-6 p-1"
 			*ngIf="
 				dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value' ||
 				dependencyGroup(dependencyIndex).value.condition === 'two_inputs_same_value'
@@ -37,13 +32,13 @@
 				[inputData]="otherFieldToBeEqualed"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="col-md-6">
+		<div class="col-md-6 p-1">
 			<hyr-dynamic-input-painter
 				[formGroup]="dependencyGroup(dependencyIndex)"
 				[inputData]="action"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="col-md-6" *ngIf="affectedField">
+		<div class="col-md-6 p-1" *ngIf="affectedField">
 			<hyr-dynamic-input-painter
 				[formGroup]="dependencyGroup(dependencyIndex)"
 				[inputData]="affectedField"
@@ -51,7 +46,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<div
-			class="col-md-6"
+			class="col-md-6 p-1"
 			*ngIf="
 				affectedFieldValue &&
 				formGroup.value?.dependency[dependencyIndex].affected_field &&
@@ -66,9 +61,10 @@
 	</div>
 	<hyr-button
 		icon="delete"
-		font="fs-14"
+		font="12"
+		type="button"
+		classes="p-1 primary-border primary-radius btn-sm mt-3"
 		(clicked)="removeDependency.emit(dependencyIndex)"
-		classes="px-2 light-shadow text-danger primary-border"
 	>
 	</hyr-button>
 </div>

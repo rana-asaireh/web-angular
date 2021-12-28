@@ -53,14 +53,15 @@
 									[renderCountryWithCity]="false"
 								></hyr-dynamic-input-painter>
 								<hyr-button
-									classes="btn-none btn-sm"
+									classes="btn-none btn-sm border-body mx-md-2"
 									type="button"
 									icon="edit"
+									*ngIf="!item.pre_defined"
 									(clicked)="showInputConfigModal(item, index)"
 								>
 								</hyr-button>
 								<hyr-button
-									classes="btn-none btn-sm"
+									classes="btn-none btn-sm border-body"
 									type="button"
 									icon="delete"
 									(clicked)="removeFieldFromComposite(index)"

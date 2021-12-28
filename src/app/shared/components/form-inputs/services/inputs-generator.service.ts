@@ -25,6 +25,7 @@ export class InputsGeneratorService extends InputBase<string> {
 			validators.push(Validators.maxLength(input.validation?.max));
 		}
 		if (input?.type === 'email') {
+			console.log(input);
 			validators.push(Validators.email);
 		}
 		if (input.controlType === 'textbox') {
@@ -41,6 +42,10 @@ export class InputsGeneratorService extends InputBase<string> {
 		return validators;
 	}
 	generateFormControl(input: InputBase<any>): FormControl {
+		if (input.key === 'home_email') {
+			console.log(input.key, input);
+			console.log(input.value);
+		}
 		return new FormControl(input?.value || '', this.generateValidators(input));
 	}
 

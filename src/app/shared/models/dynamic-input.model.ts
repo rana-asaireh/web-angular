@@ -43,14 +43,10 @@ export interface DynamicInputConfigs {
 
 export interface Validations {
 	exists?: boolean;
-	minLength?: number;
-	maxLength?: number;
-	email?: boolean;
-	max_date?: string;
-	min_date?: string;
-	is_number?: boolean;
-	// TODO :: unify this with backend
+	isEmail?: boolean;
+	isFloat?: boolean;
 	max?: number;
+	min?: number;
 }
 
 export interface Option {

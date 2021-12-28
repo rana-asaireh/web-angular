@@ -21,6 +21,10 @@ export class InputBuilderService {
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			validations: {
 				exists: !!formValues.isRequired,
+				isFloat: !!formValues.isFloat,
+				isEmail: !!formValues.isEmail,
+				...(!!formValues.min && { min: formValues.min }),
+				...(!!formValues.max && { max: formValues.max }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
@@ -29,7 +33,6 @@ export class InputBuilderService {
 				};
 			}),
 			dropdown_values_key: formValues.dropdownValues,
-			dependency: formValues.dependency,
 		};
 	}
 }

@@ -75,6 +75,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 			this.validateMin();
 			this.validateMax();
 		}
+
 		this.inputUpdated.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	};
 

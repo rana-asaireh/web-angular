@@ -581,3 +581,8 @@ export const SERVICE_PROVIDER_GROUPS = {
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
+
+export const TEXT_INPUT_DEFAULT_MIN_MAX = {
+	min: 1,
+	max: 1000,
+};

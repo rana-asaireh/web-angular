@@ -18,6 +18,8 @@ import {
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { ListService } from '../../admin/dropdown-values/list/list.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -48,6 +50,7 @@ export class RegistrationFormComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private listService: ListService,
+		private inputsGenerator: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
@@ -134,6 +137,7 @@ export class RegistrationFormComponent implements OnInit {
 			);
 		});
 
+		console.log(this.registrationStepFormGroup);
 		// delay apply dependencies till the form controls stabilized
 		setTimeout(() => {
 			this.applyDependencies(stepSections);
@@ -272,6 +276,7 @@ export class RegistrationFormComponent implements OnInit {
 			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0].sectionIndex].fields[
 				targetFieldIndex[0].fieldIndex
 			];
+
 			let sectionFieldControl = null;
 			// get target affected field in composite
 			if (targetFieldIndex[0].subFieldIndex > -1) {
@@ -294,7 +299,7 @@ export class RegistrationFormComponent implements OnInit {
 				);
 			}
 
-			let otherFieldToBeEqualedValue = [];
+			let otherFieldToBeEqualedValue: any = [];
 			if (dependency.other_field_to_be_equaled) {
 				const otherFieldToBeEqualed = this.getAffectField(dependency.other_field_to_be_equaled);
 				let otherFieldToBeEqualedControl = null;
@@ -319,6 +324,7 @@ export class RegistrationFormComponent implements OnInit {
 						otherFieldToBeEqualed[0].fieldIndex,
 					);
 				}
+
 				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl.value[otherFieldToBeEqualed[0].field.key];
 			}
 
@@ -330,12 +336,16 @@ export class RegistrationFormComponent implements OnInit {
 				);
 			}
 
+			// if its date convert the date format to string
+			if (otherFieldToBeEqualedValue?.year) {
+				otherFieldToBeEqualedValue = yearMonthDay(otherFieldToBeEqualedValue);
+			}
+
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
 				let affectingFieldTargetValue = fieldData.value;
 				if (fieldData.inputType === 'multiple_choices') {
 					affectingFieldTargetValue = fieldData.checkboxTargetValue;
 				}
-
 				const canApplyAction =
 					(dependency.condition === 'two_inputs_equals_value' &&
 						((fieldData.inputType !== 'multiple_choices' &&
@@ -479,9 +489,10 @@ export class RegistrationFormComponent implements OnInit {
 								const affectingFieldCurrentValue = fieldData.options?.find((option: any) => {
 									return option._id === affectingFieldTargetValue;
 								})?.option;
+
 								// if the target affected field is number type and affecting field value is number than apply max order
 								if (
-									registrationFormField?.validations?.is_number &&
+									registrationFormField?.validations?.isFloat &&
 									affectingFieldCurrentValue &&
 									!isNaN(+affectingFieldCurrentValue)
 								) {
@@ -551,6 +562,17 @@ export class RegistrationFormComponent implements OnInit {
 					? new FormArray([])
 					: new FormControl(
 							this.profileData[field.key as string] ? this.profileData[field.key as string] : '',
+							this.inputsGenerator.generateValidators({
+								...field,
+								controlType: undefined,
+								subLabel: undefined,
+								type: field.validations?.isFloat
+									? 'number'
+									: field.validations?.isEmail
+									? 'email'
+									: 'text',
+								validation: field.validations,
+							} as InputBase),
 					  ),
 			}),
 		);
@@ -566,7 +588,20 @@ export class RegistrationFormComponent implements OnInit {
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
-						: new FormControl(compositeValue ? compositeValue[subGroupItem.key as string] : ''),
+						: new FormControl(
+								compositeValue ? compositeValue[subGroupItem.key as string] : '',
+								this.inputsGenerator.generateValidators({
+									...field,
+									controlType: undefined,
+									subLabel: undefined,
+									type: field.validations?.isFloat
+										? 'number'
+										: field.validations?.isEmail
+										? 'email'
+										: 'text',
+									validation: field.validations,
+								} as InputBase),
+						  ),
 			});
 		});
 

@@ -92,7 +92,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					{
 						_id: 'max_is_affecting',
 						label: 'max_is_affecting',
-						option: 'should has the max of affected field',
+						option: 'should has the max of affecting field',
 					}, // for inputs with order
 					{ _id: 'greater_than', label: 'greater_than', option: 'should be greater than' }, // for dates
 					{ _id: 'less_than', label: 'less_than', option: 'should be less than' }, // for dates
