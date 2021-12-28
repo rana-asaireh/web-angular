@@ -1,0 +1,110 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { AgencyDocument } from '@shared/models/agency.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { AgencyService } from '../../services/agency.service';
+
+@Component({
+	selector: 'hyr-agency-document-modal',
+	templateUrl: './agency-document-modal.component.html',
+	styleUrls: ['./agency-document-modal.component.scss'],
+})
+export class AgencyDocumentModalComponent implements OnInit {
+	@Input() agencyId = '';
+	@Input() document?: AgencyDocument;
+	formGroup: FormGroup = new FormGroup({});
+	documentUpload: InputBase<string> = new FileUpload({
+		key: 'file_key',
+		label: '',
+		value: '',
+		config: {
+			hideTopLabel: true,
+			icon: 'upload_file',
+			classes: 'text-primary fs-40',
+			mainHint: 'agency.documents.upload_document',
+			showPreviewContainer: true,
+		},
+		validation: { required: true },
+	});
+	documentName: InputBase<string> = new TextBox({
+		key: 'file_name',
+		label: 'agency.documents.name',
+		validation: { required: true },
+		config: {},
+	});
+	documentDescription: InputBase<string> = new TextArea({
+		key: 'description',
+		label: 'agency.documents.description',
+	});
+
+	constructor(
+		public activeModal: NgbActiveModal,
+		private inputGeneratorService: InputsGeneratorService,
+		private agencyService: AgencyService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+	) {}
+
+	ngOnInit(): void {
+		this.formGroup = this.inputGeneratorService.generateFormGroup([
+			this.documentUpload,
+			this.documentName,
+			this.documentDescription,
+		]);
+		if (this.document) {
+			this.fillFormValues();
+			if (this.document?._id) {
+				this.documentName.config = {
+					disabled: true,
+				};
+			}
+		}
+	}
+
+	fillFormValues(): void {
+		this.formGroup.patchValue({
+			file_name: this.document?.file_name,
+			description: this.document?.description,
+		});
+	}
+
+	createOrUpdateDocument(): void {
+		const data = {
+			file_key: this.formGroup.value.file_key,
+			file_name: this.formGroup.value.file_name,
+			description: this.formGroup.value.description,
+			agency: this.agencyId,
+		};
+		if (this.document?._id) {
+			this.agencyService.updateDocument(this.document?._id, data).subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('agency.documents.document_updated_successfully'),
+					{
+						delay: TOAST_DEFAULT_DELAY,
+						classname: 'bg-success text-light',
+					},
+				);
+				this.activeModal.close();
+			});
+		} else {
+			this.agencyService.createDocument(data).subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('agency.documents.document_uploaded_successfully'),
+					{
+						delay: TOAST_DEFAULT_DELAY,
+						classname: 'bg-success text-light',
+					},
+				);
+				this.activeModal.close();
+			});
+		}
+	}
+}

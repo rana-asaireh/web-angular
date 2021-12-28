@@ -498,6 +498,12 @@ export const apiPaths = {
 		sharedApplications: `${environment.apiPath}/agencies/shared-applications`,
 		shareJobToAgency: `${environment.apiPath}/agencies/share-job/{job_id}`,
 		shareApplicationToAgency: `${environment.apiPath}/agencies/share-job-application/{application_id}`,
+		documents: {
+			getAll: `${environment.apiPath}/agencies/{id}/documents`,
+			create: `${environment.apiPath}/agencies/documents`,
+			update: `${environment.apiPath}/agencies/documents/{id}`,
+			delete: `${environment.apiPath}/agencies/{agency_id}/documents/{id}`,
+		},
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,

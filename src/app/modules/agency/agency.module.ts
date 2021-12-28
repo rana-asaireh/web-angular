@@ -17,6 +17,8 @@ import { ShareToAgencyModalComponent } from './share-to-agency-modal/share-to-ag
 import { UploadCvSubmitComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { UploadCvSubmitFormComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit-form/upload-cv-submit-form.component';
 import { AgencyApplicantInfoComponent } from './agency-applications-list/agency-applications-list-item/agency-applicant-info/agency-applicant-info.component';
+import { AgencySharedDocumentsComponent } from './agency-shared-documents/agency-shared-documents.component';
+import { AgencyDocumentModalComponent } from './agency-shared-documents/agency-document-modal/agency-document-modal.component';
 
 @NgModule({
 	declarations: [
@@ -33,6 +35,8 @@ import { AgencyApplicantInfoComponent } from './agency-applications-list/agency-
 		AgencyApplicantInfoComponent,
 		SubmitAgencyModalComponent,
 		ShareToAgencyModalComponent,
+		AgencySharedDocumentsComponent,
+		AgencyDocumentModalComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
 	exports: [UploadCvSubmitComponent],

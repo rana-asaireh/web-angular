@@ -94,3 +94,11 @@ export interface BulkCVObject {
 	visa_status: string;
 	job_post: string;
 }
+
+export interface AgencyDocument {
+	_id?: string;
+	file_key: string;
+	file_name: string;
+	description: string;
+	agency: string;
+}

@@ -1,0 +1,65 @@
+<div class="h-100 d-flex flex-column">
+	<div class="page-head mb-2">
+		<h2 class="fs-20 text-capitalize">{{ 'agency.documents.documents' | translate }}</h2>
+		<hyr-button
+			classes="btn-primary text-capitalize rounded px-4 my-1"
+			label="agency.documents.upload_new"
+			(clicked)="showDocumentModal()"
+			*ngIf="canCreate"
+		>
+		</hyr-button>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
+	<div class="bg-white" *ngIf="documents?.length">
+		<table class="table text-headings">
+			<tr>
+				<th>
+					{{ 'agency.documents.name' | translate }}
+				</th>
+				<th>
+					{{ 'agency.documents.description' | translate }}
+				</th>
+				<th class="text-right">
+					{{ 'agency.documents.action' | translate }}
+				</th>
+			</tr>
+			<tbody>
+				<tr *ngFor="let document of documents">
+					<td>
+						{{ document.file_name }}
+					</td>
+					<td>
+						{{ document.description }}
+					</td>
+					<td class="text-right">
+						<div class="d-flex justify-content-end">
+							<hyr-button
+								type="button"
+								classes="btn-primary btn-sm material-icons mr-2"
+								icon="create"
+								*ngIf="canUpdate"
+								(clicked)="showDocumentModal(document)"
+							>
+							</hyr-button>
+							<hyr-button
+								type="button"
+								classes="btn-danger btn-sm material-icons mr-2"
+								icon="delete"
+								*ngIf="canDelete"
+								(clicked)="deleteDocument(document)"
+							>
+							</hyr-button>
+							<hyr-button
+								type="button"
+								classes="btn-outline-primary btn-sm material-icons"
+								icon="download"
+								(clicked)="downloadFile(document)"
+							>
+							</hyr-button>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
