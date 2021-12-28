@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-roles-submit',
@@ -8,9 +8,11 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class RolesSubmitComponent implements OnInit {
 	roleId = '';
-	constructor(private route: ActivatedRoute) {}
+	isViewMode = false;
+	constructor(private route: ActivatedRoute, private router: Router) {}
 
 	ngOnInit(): void {
 		this.roleId = this.route.snapshot.params?.id;
+		this.isViewMode = this.router.url.includes('view');
 	}
 }

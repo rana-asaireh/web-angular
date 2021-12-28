@@ -1,4 +1,5 @@
 import { Pagination } from './models/pagination.model';
+import { TimeZones } from './models/time-zone.modle';
 
 // constants example
 export const USER_STATUS = {
@@ -110,6 +111,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
+	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
@@ -160,6 +162,16 @@ export const ADMIN_ROLES = {
 	SLA_REMINDER_CREATE: 'slaReminders_create',
 	SLA_REMINDER_UPDATE: 'slaReminders_update',
 	SLA_REMINDER_DELETE: 'slaReminders_delete',
+	DROPDOWN_CREATE: 'dropdowns_create',
+	DROPDOWN_UPDATE: 'dropdowns_update',
+	DROPDOWN_DELETE: 'dropdowns_delete',
+	DROPDOWN_LIST: 'dropdowns_list',
+	AGE_GROUPS_CREATE: 'ageGroups_create',
+	AGE_GROUPS_UPDATE: 'ageGroups_update',
+	AGE_GROUPS_DELETE: 'ageGroups_delete',
+	CERTIFICATIONS_CREATE: 'certifications_create',
+	CERTIFICATIONS_UPDATE: 'certifications_update',
+	CERTIFICATIONS_DELETE: 'certifications_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -204,6 +216,7 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_POST: 'job_post',
 	JOB_POST_ENABLED: 'job_post_enabled',
 	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
+	INTERNAL_DATABASE: 'internal_database',
 };
 export const USER_TYPES = {
 	ADMIN: 'Admin',
@@ -483,6 +496,16 @@ export enum DROPDOWN_VALUES {
 	LOCATIONS = 'locations',
 	HIRING_TYPES = 'hiringTypes',
 	HIRING_SOURCES = 'hiringSources',
+	CURRENT_STATUS = 'current_status',
+	PERFORMANCE_RESULT = 'performance_result',
+	KEY_TALENT = 'key_talent',
+	CATEGORY = 'category',
+	PRODUCT = 'product',
+	SPECIALTY = 'specialty',
+	AGE_GROUPS = 'ageGroups',
+	PROJECT_FIELD = 'project_field',
+	PROJECT_SUBFIELD = 'project_sub_field',
+	CERTIFICATES = 'certificates',
 }
 
 export const COPY_JOB_POST_TYPES = {
@@ -512,14 +535,24 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
 	CITIZEN: 'citizen',
 };
+export const HIDDEN_FIELDS = {
+	NATIONALITY: 'nationality',
+	NATIONALITIES: 'nationalities',
+	AGE: 'age',
+	GENDER: 'gender',
+	MARITAL_STATUS: 'maritalStatus',
+	BIRTHDAY: 'birthday',
+	DATE_OF_BIRTH: 'dateOfBirth',
+	CRITERIA_GENDER: 'criteriaGender',
+};
 
-export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills'];
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS];
 export const EVALUATION_FORM_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
-export const DEBOUNCE_TIME = 1000;
+export const DEBOUNCE_TIME = 200;
 
 export const REMINDERS_LIST = [
 	{ _id: 'hour', option: 'settings.reminders.hour/s' },
@@ -530,3 +563,19 @@ export const LIMIT_10 = 10;
 export const LIMIT_1000 = 1000;
 
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
+export const PX_TO_CM = 0.026458;
+export const A4_SIZE = {
+	// in cm
+	WIDTH: 21,
+	HEIGHT: 29.7,
+};
+
+export const TIME_ZONES: TimeZones = {
+	'Asia/Jerusalem': 2,
+	'Asia/Dubai': 4,
+	'Asia/Riyadh': 3,
+};
+
+export const SERVICE_PROVIDER_GROUPS = {
+	SMS_SERVICES: 'sms_services',
+};

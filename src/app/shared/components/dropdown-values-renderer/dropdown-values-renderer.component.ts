@@ -9,8 +9,14 @@ import {
 	SimpleChanges,
 } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES } from '@shared/constants';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
+} from '@shared/constants';
+import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
@@ -42,15 +48,20 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			isDisabled: false,
 		},
 	};
+	@Input() optionsExist = false;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
 	formattedResponseData: any;
+	hasTranslations = true;
+	checkValueExistsOnChange = false;
 
 	constructor(
 		private listService: ListService,
+		private dropdownListService: DropdownListService,
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -71,10 +82,8 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				// clear options on country clear
 				this.fieldSchema.options = [];
 			}
-
 			this.form?.get(this.fieldSchema.key)?.reset();
 		}
-
 		this.initControl();
 
 		// update if its affected field for other dependency field
@@ -106,22 +115,35 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	initControl(): void {
 		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
+			this.hasTranslations = !DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.includes(this.dropdownKey as DROPDOWN_VALUES);
 			this.fieldSchema = new Dropdown({
 				...this.inputSchema,
-				options: [],
+				...(!this.inputSchema?.options?.length && { options: [] }),
 			});
 			if (this.getDropdownControl) {
 				this.form.removeControl(this.fieldSchema.key);
 			}
 			this.form.addControl(this.fieldSchema.key, this.inputsGenerator.generateFormControl(this.fieldSchema));
 			if (
-				this.selectedCountry ||
-				(this.dropdownKey &&
-					this.dropdownKey !== DROPDOWN_VALUES.CITIES &&
-					this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES)
+				(this.selectedCountry ||
+					(this.dropdownKey &&
+						this.dropdownKey !== DROPDOWN_VALUES.CITIES &&
+						this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES)) &&
+				!this.optionsExist
 			) {
 				this.loadList();
 			}
+
+			if (this.optionsExist) {
+				this.checkValueExistsOnChange = true;
+			}
+			// this is necessary when the value changes because of a setValue() pr patchValue() call
+			this.form.get(this.fieldSchema.key)?.valueChanges.subscribe(value => {
+				// check for the option if it in the first 10 items, else load its details from backend and add it to the list
+				if (value && this.checkValueExistsOnChange) {
+					this.checkIfCurrentValueExist(value);
+				}
+			});
 		}
 	}
 
@@ -135,16 +157,30 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
 		}
 		if (this.dropdownKey) {
-			const options = {
-				name: term,
-				...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
-					this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && { selectedCountry: this.selectedCountry }),
-			};
-			this.listService
-				.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
-				.subscribe(data => {
+			if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);
 				});
+			} else if (this.dropdownKey) {
+				const options = {
+					name: term,
+					...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
+						this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && {
+						selectedCountry: this.selectedCountry,
+					}),
+					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sortBy: 'min:asc' }),
+				};
+				this.listService
+					.getList(
+						apiPaths.admin.dropdownValues[this.dropdownKey],
+						options,
+						this.dropdownType,
+						this.hasTranslations,
+					)
+					.subscribe(data => {
+						this.setupDropDownOptions(data.docs);
+					});
+			}
 		}
 	}
 
@@ -169,35 +205,67 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				};
 			}),
 		);
-
 		// check for the option if it in the first 10 items, else load its details from backend and add it to the list
-		this.checkIfCurrentValueExist();
+		// this.checkIfCurrentValueExist();
 		this.ref.detectChanges();
 	}
 
-	checkIfCurrentValueExist(): void {
-		if (this.form?.value[this.fieldSchema.key]) {
-			const currentOption = this.fieldSchema.options?.find(option => {
-				if (this.form) {
-					return option.key === this.form.value[this.fieldSchema.key];
-				}
-				return false;
-			});
-			if (!currentOption && this.form && this.dropdownKey) {
+	checkIfCurrentValueExist(value?: any): void {
+		const valueToLookFor = this.form?.value[this.fieldSchema.key] || value;
+		if (valueToLookFor) {
+			if (valueToLookFor instanceof Array) {
+				(valueToLookFor as string[]).forEach(singleValue => {
+					const currentOption = this.fieldSchema.options?.find(option => {
+						if (this.form) {
+							return option.key === singleValue;
+						}
+						return false;
+					});
+					this.checkIfSingleOptionExists(currentOption, singleValue);
+				});
+			} else {
+				const currentOption = this.fieldSchema.options?.find(option => {
+					if (this.form) {
+						return option.key === valueToLookFor;
+					}
+					return false;
+				});
+				this.checkIfSingleOptionExists(currentOption, valueToLookFor);
+			}
+		} else {
+			// allow after the first check
+			this.checkValueExistsOnChange = true;
+		}
+	}
+
+	checkIfSingleOptionExists(currentOption: any, valueToLookFor: string): void {
+		if (!currentOption && this.form && this.dropdownKey) {
+			if (this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+				this.dropdownListService.getItem(valueToLookFor, this.dropdownKey).subscribe(data => {
+					this.fieldSchema.options?.unshift({
+						id: this.fieldSchema.options.length,
+						key: data._id,
+						value: data.translations[this.translateService.currentLang.toUpperCase()]?.name,
+					});
+					// allow after the first check
+					this.checkValueExistsOnChange = true;
+				});
+			} else {
 				this.listService
-					.getItem(
-						apiPaths.admin.dropdownValues[this.dropdownKey],
-						this.form.value[this.fieldSchema.key],
-						this.dropdownType,
-					)
+					.getItem(apiPaths.admin.dropdownValues[this.dropdownKey], valueToLookFor, this.dropdownType)
 					.subscribe(data => {
 						this.fieldSchema.options?.unshift({
 							id: this.fieldSchema.options.length,
 							key: data._id,
 							value: data[this.dropdownType],
 						});
+						// allow after the first check
+						this.checkValueExistsOnChange = true;
 					});
 			}
+		} else if (currentOption) {
+			// allow after the first check
+			this.checkValueExistsOnChange = true;
 		}
 	}
 }

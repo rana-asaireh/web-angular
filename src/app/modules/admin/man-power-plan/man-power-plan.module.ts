@@ -13,7 +13,6 @@ import { JobPostStatusComponent } from './job-posts-list/job-post-item/job-post-
 import { JobPostItemWrapperComponent } from './job-posts-list/job-post-item-wrapper/job-post-item-wrapper.component';
 import { PublishedPostWrapperComponent } from './job-posts-list/published-post-wrapper/published-post-wrapper.component';
 import { PublishedPostItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/published-post-item.component';
-import { JobPostPrettyStatusComponent } from './job-posts-list/job-post-pretty-status/job-post-pretty-status.component';
 import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { ScheduledInterviewsComponent } from './job-posts-list/scheduled-interviews/scheduled-interviews.component';
@@ -35,6 +34,7 @@ import { JobPostImportModalComponent } from './job-posts-list/job-post-import/jo
 import { JobStageListComponent } from './job-posts-list/job-submit/job-stage-list/job-stage-list.component';
 import { ShareWithJobProvidersModalComponent } from './job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from './job-posts-list/share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
+import { CloseJobPostModalComponent } from './job-posts-list/close-job-post-modal/close-job-post-modal.component';
 
 @NgModule({
 	declarations: [
@@ -48,7 +48,6 @@ import { ShareJobWithProviderResponseModalComponent } from './job-posts-list/sha
 		JobPostItemWrapperComponent,
 		PublishedPostWrapperComponent,
 		PublishedPostItemComponent,
-		JobPostPrettyStatusComponent,
 		JobPostDetailsPageComponent,
 		ReasonForRejectionComponent,
 		ScheduledInterviewsComponent,
@@ -68,6 +67,7 @@ import { ShareJobWithProviderResponseModalComponent } from './job-posts-list/sha
 		JobStageListComponent,
 		ShareWithJobProvidersModalComponent,
 		ShareJobWithProviderResponseModalComponent,
+		CloseJobPostModalComponent,
 	],
 	imports: [
 		CommonModule,

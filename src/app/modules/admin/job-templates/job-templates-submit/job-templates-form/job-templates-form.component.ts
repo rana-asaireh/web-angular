@@ -42,7 +42,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
-	salaryScaleLevelsSchemas: any[] = [];
+	salaryScaleLevelsSchemas: Dropdown[] = [];
 
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -442,10 +442,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				const schema = new Dropdown({
 					key: level._id,
 					label: level.name,
-					// only the first level is required
-					validation: {
-						required: index === 0,
-					},
 					// show units for the first level only, other levels' units will be shown based on the parent level selection
 					options:
 						index === 0

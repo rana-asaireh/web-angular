@@ -41,10 +41,32 @@ export class PermissionsService {
 			return !!(checklistWithUploadAction && inChargeAgency);
 		} else if (action === 'remove_from_folder') {
 			// show this action only if in folders page
-			return this.router.url.includes('folders');
+			return (
+				this.router.url.includes('folders') &&
+				!this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
+			);
 		} else if (action === 'apply_applicant' && this.router.url.includes('candidate-search')) {
 			// if we're in candidate search, show this action only for users with apply permission
 			return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY);
+		} else if (action === 'view_internal_database_fields' || action === 'edit_internal_database_fields') {
+			return (
+				additionalData?.websiteSettings?.internal_database &&
+				additionalData?.applicationData?.jobseeker?.from_internal_database
+			);
+		} else if (action === 'move_to_internal_database') {
+			return (
+				additionalData?.websiteSettings?.internal_database &&
+				!additionalData?.applicationData?.jobseeker?.from_internal_database
+			);
+		} else if (
+			action === 'rank_application' ||
+			action === 'reject_applicant' ||
+			action === 'add_tag' ||
+			action === 'rate_applicant' ||
+			action === 'show_applicant_history' ||
+			action === 'add_to_folder'
+		) {
+			return !this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
 		}
 		return true;
 	}

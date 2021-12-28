@@ -1,0 +1,33 @@
+<div class="border-bottom pb-4 mb-4">
+	<div class="row mb-3">
+		<div class="col-md-3">
+			<hyr-form-input
+				[form]="form"
+				[input]="siteAllowance"
+				(textBoxUpdated)="valuesChanged.emit()"
+				(textBoxChange)="valuesChanged.emit()"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input
+				[form]="form"
+				[input]="positionAllowance"
+				(textBoxUpdated)="valuesChanged.emit()"
+				(textBoxChange)="valuesChanged.emit()"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-3">
+			<hyr-form-input
+				[form]="form"
+				[input]="certificationAllowance"
+				(textBoxUpdated)="valuesChanged.emit()"
+				(textBoxChange)="valuesChanged.emit()"
+			></hyr-form-input>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-6">
+			<hyr-form-input [form]="form" [input]="fixedMonthlyCash"></hyr-form-input>
+		</div>
+	</div>
+</div>

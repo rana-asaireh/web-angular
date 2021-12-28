@@ -18,6 +18,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class RolesSubmitFormComponent implements OnInit {
 	@Input() roleId = '';
+	@Input() isViewMode = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	categoriesPermissionsList = [];
@@ -59,6 +60,9 @@ export class RolesSubmitFormComponent implements OnInit {
 			});
 		}
 		this.initRoles();
+		if (this.isViewMode) {
+			this.formGroup.disable();
+		}
 	}
 
 	initRoles(): void {

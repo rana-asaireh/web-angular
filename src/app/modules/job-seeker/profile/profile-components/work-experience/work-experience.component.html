@@ -14,7 +14,10 @@
 		<div *ngIf="schema.work_experiences">
 			<div *ngFor="let field of fields?.work_experiences; let index = index">
 				<hr *ngIf="index !== 0" />
-				<hyr-work-experience-item [field]="field"></hyr-work-experience-item>
+				<hyr-work-experience-item
+					[field]="field"
+					[websiteSettings]="websiteSettings"
+				></hyr-work-experience-item>
 			</div>
 			<hyr-empty-profile-section *ngIf="!fields?.work_experiences?.length"></hyr-empty-profile-section>
 		</div>

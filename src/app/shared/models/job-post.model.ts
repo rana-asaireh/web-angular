@@ -14,12 +14,16 @@ import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
+import { StatusHistory } from './job-post-item.model';
 
 export interface UnitApprover {
 	unit_id: string;
 	admins: string[];
 }
-
+export interface JobRequestLimited {
+	from: string;
+	to: string;
+}
 export interface BasicDetails {
 	title: string;
 	org_structure: string;
@@ -29,6 +33,7 @@ export interface BasicDetails {
 	hiring_managers?: string[];
 	budgeted: boolean;
 	number_of_vacancies: number;
+	job_request_limited: JobRequestLimited;
 }
 
 export interface ExtraDetails {
@@ -195,6 +200,7 @@ export interface BasicDetailsPopulated {
 	org_structure: OrgStructure;
 	budgeted: boolean;
 	number_of_vacancies: number;
+	job_request_limited: JobRequestLimited;
 }
 
 export interface ExtraDetailsPopulated {
@@ -219,6 +225,9 @@ export interface ExtraDetailsPopulated {
 	joining_date: string;
 	immediately: boolean;
 	salary_scale_units: any;
+	age_group?: string;
+	jobseeker_registration_form: string[];
+	certifications?: string[];
 }
 
 export interface PreferablePopulated {
@@ -242,6 +251,8 @@ export interface SelectionCriteriaPopulated {
 	experience_level: boolean;
 	gender: boolean;
 	language: boolean;
+	age_group: boolean;
+	jobseeker_registration_form: boolean;
 	_id: string;
 }
 
@@ -280,6 +291,7 @@ export interface JobPostGETModel {
 	stages_clone: Stage[];
 	applicants_count: number;
 	external_shares?: ExternalShare[];
+	latest_status: StatusHistory;
 }
 
 export interface JobPosts {

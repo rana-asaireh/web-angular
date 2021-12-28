@@ -8,7 +8,6 @@ import { AllJobsComponent } from './all-jobs/all-jobs.component';
 import { JobListItemComponent } from './job-list-item/job-list-item.component';
 import { SharedModule } from '@shared/shared.module';
 import { JobDetailsComponent } from './job-details/job-details.component';
-import { InterviewsComponent } from './interviews/interviews.component';
 import { NgbCollapseModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { MyJobsComponent } from './my-jobs/my-jobs.component';
 import { MyJobItemComponent } from './my-jobs/my-job-item/my-job-item.component';
@@ -31,7 +30,6 @@ import { JobQuestionnaireModalComponent } from './job-questionnaire-modal/job-qu
 		AllJobsComponent,
 		JobListItemComponent,
 		JobDetailsComponent,
-		InterviewsComponent,
 		MyJobsComponent,
 		MyJobItemComponent,
 		MyJobsStatisticsComponent,

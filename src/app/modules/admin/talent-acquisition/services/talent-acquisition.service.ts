@@ -1,12 +1,11 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
-import { InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
@@ -248,6 +247,21 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	inviteCandidateToApplyJob(params: any): Observable<any> {
+		return this.http
+			.get(
+				`${apiPaths.admin.talentAcquisition.inviteCandidateToApply
+					.replace('{job_post_id}', params.job_post)
+					.replace('{job_seeker_id}', params.job_seeker)}`,
+				{},
+			)
+			.pipe(
+				map((result: any) => {
+					return result;
+				}),
+			);
+	}
+
 	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
 		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
 			map((data: any) => {
@@ -341,6 +355,7 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
 	getApplicantProfile(id: string): Observable<Profile> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
 			map((data: any) => {
@@ -412,26 +427,29 @@ export class TalentAcquisitionService {
 	}
 
 	getInterviews(
-		filters: { key: string; value: string }[],
+		filters: object,
 		jobApplicationId?: string,
 		jobPostId?: string,
-	): Observable<InterviewGETModelPaginated> {
-		let params = new HttpParams();
+		stageId?: string,
+	): Observable<ElasticResponse> {
+		const params: any = {
+			...filters,
+		};
 		if (jobApplicationId) {
-			params = params.append('job_application', jobApplicationId);
+			params.job_application = jobApplicationId;
 		}
 		if (jobPostId) {
-			params = params.append('job_post', jobPostId);
+			params.job_post = jobPostId;
 		}
-		for (const filter of filters) {
-			params = params.append(filter.key, filter.value);
+		if (stageId) {
+			params.stage = stageId;
 		}
 		return this.http
-			.get<InterviewGETModelPaginated>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, {
+			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, {
 				params,
 			})
 			.pipe(
-				map((data: InterviewGETModelPaginated) => {
+				map((data: ElasticResponse) => {
 					return data;
 				}),
 			);

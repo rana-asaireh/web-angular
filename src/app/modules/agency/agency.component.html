@@ -48,6 +48,14 @@
 					<div class="opacity-4 fs-14">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
 				</div>
 				<div
+					class="fixed-rectangle bg-body mr-md-2 mb-2 mb-md-0 px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
+				>
+					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
+						{{ agencyStatistics.jobs_active }}
+					</div>
+					<div class="opacity-4 fs-14">{{ 'agency.no_of_jobs_active' | translate }}</div>
+				</div>
+				<div
 					class="fixed-rectangle bg-body px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
 				>
 					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
@@ -65,7 +73,7 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-shared-jobs-list></hyr-shared-jobs-list>
+				<hyr-shared-jobs-list [agencyId]="agencyId"></hyr-shared-jobs-list>
 			</ng-template>
 		</li>
 		<li ngbNavItem="shared_applications" (click)="changeTab('shared_applications')">

@@ -12,6 +12,8 @@ import {
 	AfterViewInit,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Observable, OperatorFunction } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
 @Component({
 	selector: 'hyr-text-box',
@@ -49,7 +51,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 	validateMin(): void {
 		if (
 			this.form.controls[this.input.key]?.value &&
-			this.form.controls[this.input.key]?.value < Number(this.input?.validation?.min)
+			Number(this.form.controls[this.input.key]?.value) < Number(this.input?.validation?.min)
 		) {
 			this.form.controls[this.input.key].setErrors({ minError: true });
 			this.minErrorMsg = true;
@@ -59,7 +61,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 	validateMax(): void {
 		if (
 			this.form.controls[this.input.key]?.value &&
-			this.form.controls[this.input.key]?.value > Number(this.input?.validation?.max)
+			Number(this.form.controls[this.input.key]?.value) > Number(this.input?.validation?.max)
 		) {
 			this.form.controls[this.input.key].setErrors({ maxError: true });
 			this.maxErrorMsg = true;
@@ -126,5 +128,18 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 
 	onBlur(): void {
 		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
+	}
+
+	// TODO: to be enhanced later
+	// this function just returns an empty array when we don't need the autocomplete functionality
+	typeAheadOperatorFunction: OperatorFunction<string, readonly string[]> = (text$: Observable<string>) => {
+		return text$.pipe(map(() => []));
+	};
+
+	onFocus(): void {
+		if (this.input.config?.typeAheadOperatorFunction && this.inputElement) {
+			// fire an event to get a list of suggestions on focus
+			this.inputElement.nativeElement.dispatchEvent(new Event('input'));
+		}
 	}
 }

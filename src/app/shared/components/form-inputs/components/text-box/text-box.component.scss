@@ -22,3 +22,28 @@
 		border-left: 1px solid #ced4da;
 	}
 }
+
+.textbox-wrapper {
+	::ng-deep {
+		.dropdown-item {
+			overflow-x: hidden;
+			text-overflow: ellipsis;
+		}
+		.dropdown-item.active,
+		.dropdown-item:active {
+			color: $black;
+			background-color: $body-bg;
+		}
+		.dropdown-item:hover,
+		.dropdown-item:focus {
+			background-color: $body-bg !important;
+		}
+		.dropdown-menu {
+			width: 100%;
+		}
+		ngb-typeahead-window.dropdown-menu {
+			max-height: 200px;
+			overflow-y: auto;
+		}
+	}
+}

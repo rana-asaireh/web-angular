@@ -115,6 +115,13 @@ const routes: Routes = [
 					import('./modules/admin/visa-management/visa-management.module').then(m => m.VisaManagementModule),
 			},
 			{
+				path: 'internal-database',
+				loadChildren: () =>
+					import('./modules/admin/internal-database/internal-database.module').then(
+						m => m.InternalDatabaseModule,
+					),
+			},
+			{
 				path: 'form-builder',
 				loadChildren: () =>
 					import('./modules/admin/form-builder/form-builder.module').then(m => m.FormBuilderModule),

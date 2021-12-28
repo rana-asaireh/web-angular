@@ -22,6 +22,10 @@ const routes: Routes = [
 		component: RolesSubmitComponent,
 		canActivate: [UpdateGuard],
 	},
+	{
+		path: 'view/:id',
+		component: RolesSubmitComponent,
+	},
 ];
 
 @NgModule({

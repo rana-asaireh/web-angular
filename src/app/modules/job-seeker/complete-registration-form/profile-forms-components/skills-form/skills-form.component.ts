@@ -45,6 +45,8 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			isSearchable: true,
+			addTag: true,
+			customTagHint: 'others.press_enter_to_add',
 		},
 	});
 	experienceDegree: InputBase<string> = new TextBox({

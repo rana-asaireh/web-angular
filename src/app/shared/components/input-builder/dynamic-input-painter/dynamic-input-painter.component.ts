@@ -26,6 +26,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() disabled = false;
 	@Input() renderCountryWithCity = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
+	// TODO::  Radio event should be removed cause its merged into on evebnt with checkbox
+	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
@@ -126,7 +128,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						hideTopLabel: true,
 						radioListClasses: 'flex-column',
 						values: this.inputData.options?.map((inputOption: any) => {
-							return { value: inputOption.option, label: inputOption.option };
+							return { value: inputOption.option, label: inputOption.label || inputOption.option };
 						}),
 						...this.inputData?.config,
 					},
@@ -183,6 +185,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						this.countrySchema = new Dropdown({
 							key: 'countryForCityOrUniversity',
 							label: 'talent_acquisition.country',
+							placeholder: this.inputData.placeholder || '',
 							value: this.selectedCountry,
 							config: {
 								isReadOnly: this.disabled,
@@ -197,6 +200,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
+					placeholder: this.inputData.placeholder || '',
 					value: answer,
 					config: {
 						isReadOnly: this.disabled,
@@ -206,6 +210,15 @@ export class DynamicInputPainterComponent implements OnChanges {
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
+					...(this.inputData?.dropdown_values_options_exist && {
+						options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
+							return {
+								id: index,
+								key: option1._id,
+								value: option1.option,
+							};
+						}),
+					}),
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
@@ -349,6 +362,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.isCommentBoxShown = false;
 			}
 		}
+		// TODO:: this should be removed since its already merged into checkbox event
+		this.radioChanged.emit($event);
 
 		// save the selection state
 		if ($event.input.controlType === 'checkbox') {

@@ -7,7 +7,8 @@ export interface ReminderTime {
 }
 
 export interface Reminder {
-	time: ReminderTime;
+	frequency: ReminderTime;
+	start_from: ReminderTime;
 	_id: string;
 	action: ReminderActionModel;
 	createdAt: Date;

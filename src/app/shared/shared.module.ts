@@ -76,6 +76,9 @@ import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skel
 import { BackComponent } from '@shared/components/back/back.component';
 import { InputDependencyComponent } from '@shared/components/input-builder/input-builder-form/input-dependency/input-dependency.component';
 import { InputDependencyFormComponent } from './components/input-builder/input-builder-form/input-dependency/input-dependency-form/input-dependency-form.component';
+import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
+import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
+import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 
 const components = [
 	TextBoxComponent,
@@ -138,11 +141,16 @@ const components = [
 	LocalizedDatePipe,
 	StickySideBareDirective,
 	SkeletonLoaderComponent,
+	SocialButtonsContentComponent,
+	DateRangeComponent,
+	JobPostPrettyStatusComponent,
 	BackComponent,
+	InputDependencyComponent,
+	InputDependencyFormComponent,
 ];
 
 @NgModule({
-	declarations: [components, InputDependencyComponent, InputDependencyFormComponent],
+	declarations: components,
 	imports: [
 		CommonModule,
 		FormsModule,

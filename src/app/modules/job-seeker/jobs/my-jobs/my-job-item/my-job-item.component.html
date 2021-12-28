@@ -22,6 +22,10 @@
 			<label class="text-primary text-capitalize fs-14 font-weight-bold">{{
 				currentStage && currentStage.name
 			}}</label>
+			<hyr-job-post-pretty-status
+				*ngIf="jobItem.job_post?.latest_status?.status"
+				[status]="jobItem.job_post.latest_status.status"
+			></hyr-job-post-pretty-status>
 			<hyr-button
 				*ngIf="
 					isStage(stageActions.TEST) ||
@@ -39,6 +43,7 @@
 	</div>
 	<div class="py-3 w-100 border-bottom">
 		<hyr-arrow-stepper
+			*ngIf="canSeeStages"
 			[steps]="jobItem.job_post.stages_clone"
 			size="sm"
 			[activatePrevious]="true"

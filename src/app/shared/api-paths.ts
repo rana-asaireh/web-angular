@@ -218,6 +218,27 @@ export const apiPaths = {
 				update: `${environment.apiPath}/locations/{id}`,
 				delete: `${environment.apiPath}/locations/{id}`,
 			},
+			ageGroups: {
+				get: environment.apiPath + '/age-groups/{id}?type={type}',
+				list: environment.apiPath + '/age-groups?type={type}',
+				find: environment.apiPath + '/age-groups?type={type}',
+				create: environment.apiPath + '/age-groups?type={type}',
+				update: environment.apiPath + '/age-groups/{id}?type={type}',
+				delete: environment.apiPath + '/age-groups/{id}?type={type}',
+			},
+			certificates: {
+				get: environment.apiPath + '/certifications/{id}?type={type}',
+				list: environment.apiPath + '/certifications?type={type}',
+				find: environment.apiPath + '/certifications?type={type}',
+				create: environment.apiPath + '/certifications?type={type}',
+				update: environment.apiPath + '/certifications/{id}?type={type}',
+				delete: environment.apiPath + '/certifications/{id}?type={type}',
+			},
+			list: `${environment.apiPath}/drop-downs?q={type}`,
+			create: `${environment.apiPath}/drop-downs?q={type}`,
+			update: `${environment.apiPath}/drop-downs/{id}?q={type}`,
+			delete: `${environment.apiPath}/drop-downs/{id}?q={type}`,
+			get: `${environment.apiPath}/drop-downs/{id}?q={type}`,
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -292,6 +313,9 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
 		},
+		smsTemplates: {
+			update: `${environment.apiPath}/email-templates/{id}/sms`,
+		},
 		internalBenchmarking: {
 			getAll: `${environment.apiPath}/internal-benchmark`,
 			delete: `${environment.apiPath}/internal-benchmark/{id}`,
@@ -306,6 +330,7 @@ export const apiPaths = {
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
+			inviteCandidateToApply: `${environment.apiPath}/job-seeker/{job_seeker_id}/invite-to/{job_post_id}`,
 			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
@@ -370,6 +395,7 @@ export const apiPaths = {
 			getStages: `${environment.apiPath}/application-stages/for-job-post`,
 			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
 			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
+			reShareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -413,6 +439,11 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/visa-management/{id}`,
 			update: `${environment.apiPath}/visa-management/{id}`,
 			getItem: `${environment.apiPath}/visa-management/{id}`,
+		},
+		internalDatabase: {
+			get: `${environment.apiPath}/job-seeker/{id}/internal-database`,
+			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
+			moveToInternalDatabase: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-database`,
 		},
 	},
 	jobSeeker: {
@@ -466,6 +497,8 @@ export const apiPaths = {
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
 		apply: `${environment.apiPath}/candidate-search/apply`,
+		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
+		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 	agency: {
@@ -493,5 +526,8 @@ export const apiPaths = {
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
+		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
+		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
+		updateSMS: `${environment.apiPath}/technical-settings/sms`,
 	},
 };

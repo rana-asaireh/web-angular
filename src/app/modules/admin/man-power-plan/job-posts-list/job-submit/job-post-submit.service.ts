@@ -16,6 +16,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
+import { ADMIN_ROLES } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -23,6 +24,7 @@ import { Stage } from '@shared/models/stages.model';
 export class JobPostSubmitService {
 	canEditHiringManagers = false;
 	canEditApprovers = false;
+	canEditJobRequestTimeFrame = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -30,6 +32,7 @@ export class JobPostSubmitService {
 	) {
 		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
 		this.canEditApprovers = this.currentUserService.isSuperAdmin();
+		this.canEditJobRequestTimeFrame = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_REQUEST_LIMIT_UPDATE);
 	}
 
 	getJobPost(id: string): Observable<JobPostGETModel> {
@@ -94,6 +97,7 @@ export class JobPostSubmitService {
 		hiringManagers: any[],
 		basicDetailsOnly?: boolean,
 	): JobPost {
+		const jobRequestLimited = formData.isJobRequestLimited;
 		if (basicDetailsOnly) {
 			return {
 				job_code: formData.job_code,
@@ -107,6 +111,12 @@ export class JobPostSubmitService {
 					number_of_vacancies: formData.numberOfVacancies,
 					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
+					...(jobRequestLimited && {
+						job_request_limited: {
+							from: yearMonthDay(formData.jobRequestStartDate),
+							to: yearMonthDay(formData.jobRequestEndDate),
+						},
+					}),
 				},
 				hidden_fields: {
 					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -128,6 +138,12 @@ export class JobPostSubmitService {
 				budgeted: !!formData.budgeted,
 				number_of_vacancies: formData.numberOfVacancies,
 				hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
+				...(jobRequestLimited && {
+					job_request_limited: {
+						from: yearMonthDay(formData.jobRequestStartDate),
+						to: yearMonthDay(formData.jobRequestEndDate),
+					},
+				}),
 			},
 			extra_details: {
 				job_type: formData.jobType,
@@ -156,6 +172,11 @@ export class JobPostSubmitService {
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
 					: [],
+				...(formData.jobseeker_registration_form && {
+					jobseeker_registration_form: formData.jobseeker_registration_form,
+				}),
+				...(formData.certificates && { certifications: formData.certificates }),
+				...(formData.age_group && { age_group: formData.age_group }),
 			},
 			hidden_fields: {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
@@ -170,7 +191,7 @@ export class JobPostSubmitService {
 				driving_license: !!formData.drivingLicense,
 				country: formData.country,
 				...(formData.gender && { gender: formData.gender }),
-				...(formData.martialStatus && { marital_status: formData.martialStatus }),
+				...(formData.maritalStatus && { marital_status: formData.maritalStatus }),
 			},
 			selection_criteria: {
 				applicant_location: !!formData.criteriaApplicantLocation,
@@ -181,6 +202,8 @@ export class JobPostSubmitService {
 				experience_level: !!formData.criteriaExperienceLevel,
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
+				age_group: !!formData.criteriaAgeGroup,
+				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
 			},
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
@@ -268,6 +291,9 @@ export class JobPostSubmitService {
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
+					age_group: jobPost.extra_details.age_group,
+					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
+					certificates: jobPost.extra_details.certifications,
 			  }
 			: null;
 		const preferable = jobPost.preferable
@@ -285,7 +311,7 @@ export class JobPostSubmitService {
 					countryItem: jobPost.preferable.country,
 					gender: jobPost.preferable.gender?._id,
 					genderItem: jobPost.preferable.gender,
-					martialStatus: jobPost.preferable.marital_status?._id,
+					maritalStatus: jobPost.preferable.marital_status?._id,
 					martialStatusItem: jobPost.preferable.marital_status,
 			  }
 			: null;
@@ -299,9 +325,11 @@ export class JobPostSubmitService {
 					criteriaExperienceLevel: !!jobPost.selection_criteria.experience_level,
 					criteriaGender: !!jobPost.selection_criteria.gender,
 					criteriaLanguage: !!jobPost.selection_criteria.language,
+					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
+					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
 			  }
 			: null;
-
+		const jobRequestLimited = !!jobPost.basic_details?.job_request_limited?.from;
 		const jobPostFormModel = {
 			job_code: jobPost.job_code,
 			job_template: jobPost.job_template,
@@ -318,6 +346,13 @@ export class JobPostSubmitService {
 			levelsApproversItem: jobPost.basic_details.approvers,
 			budgeted: jobPost.basic_details.budgeted,
 			numberOfVacancies: jobPost.basic_details.number_of_vacancies,
+			isJobRequestLimited: jobRequestLimited,
+			...(jobRequestLimited && {
+				jobRequestStartDate: generateDateObject(jobPost.basic_details.job_request_limited.from),
+			}),
+			...(jobRequestLimited && {
+				jobRequestEndDate: generateDateObject(jobPost.basic_details.job_request_limited.to),
+			}),
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
 			jobQuestionsGroups: jobPost.questionnaire?._id,
@@ -344,7 +379,6 @@ export class JobPostSubmitService {
 			// stages clone
 			stages_clone: jobPost.stages_clone,
 		};
-
 		return jobPostFormModel;
 	}
 

@@ -10,7 +10,7 @@ import { WithFullName } from '@shared/models/with-full-name.model';
 export class FullNamePipe implements PipeTransform {
 	transform(user: User | JobSeeker | Admin | null | WithFullName): string {
 		if (user) {
-			return user.first_name + ' ' + (user.middle_name || '') + ' ' + user.last_name;
+			return (user.first_name || '') + ' ' + (user.middle_name || '') + ' ' + (user.last_name || '');
 		}
 		return '';
 	}

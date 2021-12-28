@@ -6,7 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { IN_CHARGE, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { IN_CHARGE, INPUT_BUILDER_TYPES, HIDDEN_FIELDS } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Observable } from 'rxjs';
@@ -16,6 +16,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -33,6 +34,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 	];
+	hiddenFields = HIDDEN_FIELDS;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.stages_builder.item_name',
@@ -108,6 +110,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	availableForJobSeeker: InputBase<boolean> = new Checkbox({
+		key: 'available_for_job_seeker',
+		label: 'settings.stages_builder.available_for_job_seeker',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	uploadFromRecruiter: InputBase<boolean> = new Checkbox({
 		key: 'uploadFromRecruiter',
 		label: 'settings.stages_builder.recruiter',
@@ -142,6 +151,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		private inputsGeneratorService: InputsGeneratorService,
 		private inputBuilderService: InputBuilderService,
 		private listService: ListService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -215,6 +225,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			exclude_countries_of_residence: this.itemObject?.exclude_countries_of_residence,
 			document: itemObject.document,
 			two_way_upload: itemObject.two_way_upload,
+			available_for_job_seeker: itemObject.available_for_job_seeker,
 			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes('Recruiter')),
 			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
 			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
@@ -232,6 +243,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.name,
 				this.documentUpload,
 				this.twoWayUpload,
+				this.availableForJobSeeker,
 				this.uploadFromRecruiter,
 				this.uploadFromAgency,
 				this.uploadFromCandidate,
@@ -318,8 +330,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.twoWayUpload.key,
 				this.inputsGeneratorService.generateFormControl(this.twoWayUpload),
 			);
+			this.form?.addControl(
+				this.availableForJobSeeker.key,
+				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
+			);
 		} else {
 			this.form?.removeControl(this.twoWayUpload.key);
+			this.form?.removeControl(this.availableForJobSeeker.key);
 		}
 		this.inChargeCheckBoxUpdated();
 	}
@@ -338,6 +355,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 					[this.uploadFromCandidate.key]: false,
 				});
 			}
+			this.form?.removeControl(this.availableForJobSeeker.key);
+		} else {
+			this.form?.addControl(
+				this.availableForJobSeeker.key,
+				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
+			);
 		}
 		this.inChargeCheckBoxUpdated();
 	}
@@ -366,13 +389,15 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.inChargeRequiredError = !this.isInChargeValid();
 		if (this.form?.valid && !this.inChargeRequiredError) {
 			const formValue = this.form.getRawValue();
+			const isDocument = !!formValue.document;
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,
-				document: !!formValue.document,
+				document: isDocument,
 				two_way_upload: !!formValue.two_way_upload,
+				available_for_job_seeker: !!formValue.available_for_job_seeker,
 				incharge: this.getInCharge(formValue),
-				input_definition: this.getInputDefinition(),
+				...(!isDocument && { input_definition: this.getInputDefinition() }),
 				selectedProjectLocations: this.selectedProjectLocations,
 				exclude_project_locations: !!formValue.exclude_project_locations,
 				exclude_candidate_nationalities: !!formValue.exclude_candidate_nationalities,

@@ -12,14 +12,47 @@
 	</div>
 	<div class="card-body row pb-0 fs-14">
 		<ng-container *ngFor="let field of schema | fieldsFilter">
-			<div
-				class="col-12 col-md-6 col-lg-4 d-flex flex-column mb-3"
-				*ngIf="fields[field.key] | fieldParser: field.value.type:'job_seeker.' + field.key as fieldValue"
-			>
-				<span class="text-body-color">{{ 'job_seeker.' + (field.value.label || field.key) | translate }}</span>
-				<span class="font-weight-bold">{{ fieldValue }}</span>
-			</div>
+			<ng-container *ngIf="!websiteSettingsService.isHiddenField(field.key)">
+				<div
+					class="col-12 col-md-6 col-lg-4 d-flex flex-column mb-3"
+					*ngIf="
+						(!field.value?.isInternalDatabaseField || websiteSettings?.internal_database) &&
+						(fields[field.key] | fieldParser: field.value.type:'job_seeker.' + field.key) as fieldValue
+					"
+				>
+					<span class="text-body-color">{{
+						'job_seeker.' + (field.value.label || field.key) | translate
+					}}</span>
+					<span class="font-weight-bold" *ngIf="field?.value?.type !== 'date'">{{ fieldValue }}</span>
+					<span class="font-weight-bold" *ngIf="field?.value?.type === 'date'">{{
+						fieldValue | localizedDate
+					}}</span>
+				</div>
+			</ng-container>
 		</ng-container>
+		<div
+			class="col-12 col-md-6 col-lg-4 d-flex flex-column mb-3"
+			*ngIf="
+				websiteSettings?.internal_database &&
+				fields.internal_database_fields?.additional_info?.national_security_id
+			"
+		>
+			<span class="text-body-color">{{ 'job_seeker.national_security_id' | translate }}</span>
+			<span class="font-weight-bold">
+				{{ fields.internal_database_fields?.additional_info?.national_security_id }}
+			</span>
+		</div>
+		<div
+			class="col-12 col-md-6 col-lg-4 d-flex flex-column mb-3"
+			*ngIf="
+				websiteSettings?.internal_database && fields.internal_database_fields?.additional_info?.employee_email
+			"
+		>
+			<span class="text-body-color">{{ 'job_seeker.second_email' | translate }}</span>
+			<span class="font-weight-bold">
+				{{ fields.internal_database_fields?.additional_info?.employee_email }}
+			</span>
+		</div>
 		<hyr-empty-profile-section *ngIf="!(schema | fieldsFilter)?.length"></hyr-empty-profile-section>
 	</div>
 </div>

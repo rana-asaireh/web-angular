@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-work-experience-item',
@@ -8,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class WorkExperienceItemComponent implements OnInit {
 	@Input() field: any;
+	@Input() websiteSettings!: WebsiteSettings;
 
 	constructor(public translateService: TranslateService) {}
 

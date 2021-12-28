@@ -15,7 +15,7 @@ import { SchemaGeneratorService } from '../../../services/schema-generator.servi
 export class SingleProfileFieldService {
 	constructor(private schemaGeneratorService: SchemaGeneratorService) {}
 
-	textFields = ['first_name', 'last_name', 'email'];
+	textFields = ['first_name', 'last_name', 'email', 'home_address'];
 	datePickerFields = ['date_of_birth'];
 	dropdownFields = [
 		'gender',

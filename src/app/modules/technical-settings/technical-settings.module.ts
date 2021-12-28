@@ -6,9 +6,10 @@ import { TechnicalSettingsRoutingModule } from './technical-settings-routing.mod
 import { SettingsFormComponent } from './settings-form/settings-form.component';
 import { LandingSettingsComponent } from './landing-settings/landing-settings.component';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 
 @NgModule({
-	declarations: [SettingsFormComponent, LandingSettingsComponent],
+	declarations: [SettingsFormComponent, LandingSettingsComponent, SmsSettingsComponent],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })
 export class TechnicalSettingsModule {}

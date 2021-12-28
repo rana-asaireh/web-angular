@@ -3,68 +3,43 @@
 		figure {
 			margin: auto;
 		}
-	}
-	.benefits-container,
-	.benefits-area {
-		outline: none;
-		table {
-			display: block;
-			width: 100%;
-		}
-		img {
-			max-width: 100%;
-		}
-		tbody {
-			display: block;
-		}
-	}
-	th {
-		text-align: left;
-		font-size: 14px;
-	}
 
-	.benefits-area {
-		.yearly-benefit {
-			display: none;
+		p,
+		li {
+			text-align: left;
+			line-height: 20px !important;
+		}
+
+		p,
+		ul,
+		li {
+			margin: 0;
+			padding: 0;
+		}
+		span {
+			line-height: 20px !important;
 		}
 	}
 
-	th,
-	td {
-		border: 1px solid #f4f7fc;
-		padding: 12px 5px 4px;
-		font-weight: normal;
-		text-align: left;
-		height: 43px;
-	}
-	.salary-benefit {
-		min-width: 200px;
-		padding-left: 5px;
-		font-size: 14px;
-		font-weight: normal;
-		box-sizing: border-box;
-	}
-	.sub-salary-benefit {
-		font-size: 14px;
-		font-weight: normal;
-		min-width: 200px;
-		padding: 12px 15px 4px;
-		box-sizing: border-box;
-	}
-	.benefit-percentage {
-		font-size: 13px;
-		font-weight: normal;
-	}
-	.benefits-container {
-		width: 100%;
-	}
-	.total-benefit,
-	.table-header {
-		font-weight: bold;
+	.ck-editor {
+		max-width: 21cm;
 	}
 
-	p,
-	li {
-		text-align: left;
+	.ck-content .table {
+		margin: 0 !important;
+	}
+	.benefits-area,
+	.ck-content .table table {
+		border-collapse: collapse;
+		border-spacing: 0;
+		td,
+		th {
+			min-width: 3em;
+			padding: 0 10px !important;
+			border: 1px solid #bfbfbf;
+			font-size: 15px;
+			font-weight: normal;
+			background: none;
+		}
 	}
 }

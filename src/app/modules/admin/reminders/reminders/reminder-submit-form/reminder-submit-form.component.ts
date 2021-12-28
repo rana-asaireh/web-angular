@@ -1,3 +1,4 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -34,8 +35,8 @@ export class ReminderSubmitFormComponent implements OnInit {
 		options: [] as Option[],
 	};
 
-	timeValue: DynamicInput = {
-		key: 'time_value',
+	frequencyValue: DynamicInput = {
+		key: 'frequency_value',
 		placeholder: 'settings.reminders.time_value',
 		label: 'settings.reminders.time_value',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -50,8 +51,35 @@ export class ReminderSubmitFormComponent implements OnInit {
 		}),
 	};
 
-	timeUnit: DynamicInput = {
-		key: 'time_unit',
+	frequencyUnit: DynamicInput = {
+		key: 'frequency_unit',
+		placeholder: 'settings.reminders.time_unit',
+		label: 'settings.reminders.time_unit',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: {
+			exists: true,
+		},
+		options: REMINDERS_LIST,
+	};
+
+	startFromValue: DynamicInput = {
+		key: 'start_from_value',
+		placeholder: 'settings.reminders.start_from_value',
+		label: 'settings.reminders.start_from_value',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: {
+			exists: true,
+		},
+		options: [...Array(30).keys()].map((item: number) => {
+			return {
+				_id: (item + 1).toString(),
+				option: (item + 1).toString(),
+			};
+		}),
+	};
+
+	startFromUnit: DynamicInput = {
+		key: 'start_from_unit',
 		placeholder: 'settings.reminders.time_unit',
 		label: 'settings.reminders.time_unit',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -102,6 +130,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -129,11 +158,16 @@ export class ReminderSubmitFormComponent implements OnInit {
 				options: data.map((action: ReminderActionModel) => {
 					return {
 						_id: action._id,
-						option: action.action,
+						option: this.translateField(action, 'action'),
 					};
 				}),
 			};
 		});
+	}
+
+	translateField(item: ReminderActionModel, key: string): string {
+		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		return item.translations?.[language]?.[key] || item?.[key];
 	}
 
 	getReminder(): void {
@@ -144,8 +178,10 @@ export class ReminderSubmitFormComponent implements OnInit {
 			});
 			this.formGroup.patchValue({
 				action: data.action._id,
-				time_value: data.time.value,
-				time_unit: data.time.unit,
+				frequency_value: data.frequency.value,
+				frequency_unit: data.frequency.unit,
+				start_from_value: data.start_from.value,
+				start_from_unit: data.start_from.unit,
 				limit: data.limit,
 				enabled: data.enabled,
 			});
@@ -158,9 +194,13 @@ export class ReminderSubmitFormComponent implements OnInit {
 				action: this.formGroup.value.action,
 				limit: this.formGroup.value.limit,
 				enabled: this.formGroup.value.enabled,
-				time: {
-					value: this.formGroup.value.time_value,
-					unit: this.formGroup.value.time_unit,
+				frequency: {
+					value: this.formGroup.value.frequency_value,
+					unit: this.formGroup.value.frequency_unit,
+				},
+				start_from: {
+					value: this.formGroup.value.start_from_value,
+					unit: this.formGroup.value.start_from_unit,
 				},
 			})
 			.subscribe(() => {
@@ -185,9 +225,13 @@ export class ReminderSubmitFormComponent implements OnInit {
 				action: this.formGroup.value.action,
 				limit: this.formGroup.value.limit,
 				enabled: this.formGroup.value.enabled,
-				time: {
-					value: this.formGroup.value.time_value,
-					unit: this.formGroup.value.time_unit,
+				frequency: {
+					value: this.formGroup.value.frequency_value,
+					unit: this.formGroup.value.frequency_unit,
+				},
+				start_from: {
+					value: this.formGroup.value.start_from_value,
+					unit: this.formGroup.value.start_from_unit,
 				},
 			})
 			.subscribe(() => {

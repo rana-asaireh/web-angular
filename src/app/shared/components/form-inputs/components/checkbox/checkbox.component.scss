@@ -233,3 +233,26 @@
 		height: initial;
 	}
 }
+
+.active-dot {
+	width: 10px;
+	height: 10px;
+	background-color: $light-blue-300;
+	border-radius: 160px;
+	position: absolute;
+	top: 10px;
+	left: 10px;
+}
+
+.checked {
+	.active-dot {
+		background-color: orange;
+	}
+}
+
+:host-context([dir='rtl']) {
+	.active-dot {
+		left: auto;
+		right: 10px;
+	}
+}

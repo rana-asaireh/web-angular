@@ -111,3 +111,19 @@ export function removeSpaces(name: string): string {
 	}
 	return '';
 }
+
+// replace all string occurrences
+export function replaceAllTemplateVariablesOccurrences(
+	content: string,
+	stringToBeReplaced: string,
+	valueToReplace: any,
+): string {
+	if (stringToBeReplaced) {
+		return content.replace(
+			new RegExp(stringToBeReplaced.charAt(0) === '$' ? '\\' + stringToBeReplaced : stringToBeReplaced, 'g'),
+			valueToReplace,
+		);
+	}
+
+	return '';
+}

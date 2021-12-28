@@ -32,8 +32,9 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 		private websiteSettings: WebsiteSettingsService,
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {
-		super(modalService, schemaGeneratorService, currentUserService);
+		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
 	}
 
 	ngOnInit(): void {

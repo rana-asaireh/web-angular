@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
-import { UsersList, User, FilterStatusOptions } from '@shared/models/user.model';
+import { UsersList, User, FilterStatusOptions, Role } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
@@ -71,6 +71,7 @@ export class UsersListComponent implements OnInit {
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);
 	}
+
 	deleteModal(user: User, isRestore: boolean): void {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
@@ -122,11 +123,13 @@ export class UsersListComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
+
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		this.pagination.page = page;
 		this.pagination.collectionSize = collectionSize;
 		this.pagination.pageSize = pageSize;
 	}
+
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
@@ -142,6 +145,7 @@ export class UsersListComponent implements OnInit {
 				this.loading = false;
 			});
 	}
+
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
@@ -154,5 +158,16 @@ export class UsersListComponent implements OnInit {
 				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
 				this.searchLoading = false;
 			});
+	}
+
+	showFixedRoleDescription(role: Role): void {
+		const currentLang = this.translateService.currentLang.toUpperCase();
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.header = this.translateService.instant('settings.roles.description');
+		modal.componentInstance.body = role.translations?.[currentLang]?.description;
+		modal.result.then(
+			() => {},
+			() => {},
+		);
 	}
 }

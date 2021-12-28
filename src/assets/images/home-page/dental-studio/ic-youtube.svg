@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="37" viewBox="0 0 38 37">
+  <g id="Group_91" data-name="Group 91" transform="translate(-1670 -3682)">
+    <path id="Icon_ionic-logo-youtube" data-name="Icon ionic-logo-youtube" d="M15.893,7.15A2.429,2.429,0,0,0,13.58,4.612c-1.731-.081-3.5-.112-5.3-.112H7.718c-1.8,0-3.569.031-5.3.112A2.434,2.434,0,0,0,.109,7.156C.031,8.269,0,9.381,0,10.493s.031,2.225.106,3.34a2.437,2.437,0,0,0,2.309,2.547C4.234,16.465,6.1,16.5,8,16.5s3.759-.031,5.581-.119a2.438,2.438,0,0,0,2.312-2.547c.075-1.116.109-2.228.106-3.344S15.968,8.265,15.893,7.15ZM6.468,13.559V7.419L11,10.487Z" transform="translate(1681 3690.5)" fill="#fff"/>
+    <g id="Ellipse_2" data-name="Ellipse 2" transform="translate(1670 3682)" fill="none" stroke="#78ccce" stroke-width="2">
+      <ellipse cx="19" cy="18.5" rx="19" ry="18.5" stroke="none"/>
+      <ellipse cx="19" cy="18.5" rx="18" ry="17.5" fill="none"/>
+    </g>
+  </g>
+</svg>

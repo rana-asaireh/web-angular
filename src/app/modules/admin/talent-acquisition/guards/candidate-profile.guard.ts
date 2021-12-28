@@ -13,7 +13,8 @@ export class CandidateProfileGuard implements CanActivate {
 		return (
 			this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
 		);
 	}
 }

@@ -23,6 +23,9 @@ export class ShareToAgencyModalComponent implements OnInit {
 	@Input() jobPostId: string | undefined;
 	formGroup!: FormGroup;
 	agencies: InputBase<string> | null = null;
+	term = '';
+	page = 1;
+	lastPage = 1;
 
 	ngOnInit(): void {
 		this.agencies = new Dropdown({
@@ -36,26 +39,45 @@ export class ShareToAgencyModalComponent implements OnInit {
 			validation: { required: true },
 		});
 		this.formGroup = this.inputsGenerator.generateFormGroup([this.agencies]);
+		this.dropDownSearch();
+	}
+
+	dropDownSearch($event: any = ''): void {
+		this.term = $event?.data?.term || '';
+		this.page = 1;
 		this.getAgenciesList();
 	}
 
-	getAgenciesList($event: any = ''): void {
-		const params: any = { page: 1 };
-		if ($event) {
-			params.term = $event?.data?.term;
+	dropdownScrolledToEnd(): void {
+		if (this.page >= this.lastPage) {
+			return;
+		}
+		this.page++;
+		this.getAgenciesList(true);
+	}
+
+	getAgenciesList(nextPage = false): void {
+		const params: any = { page: this.page };
+		if (this.term) {
+			params.term = this.term;
 		}
 		if (this.jobPostId) {
 			params.job_post = this.jobPostId;
 		}
 		this.agencyService.getAgenciesList(params).subscribe((data: any) => {
 			if (this.agencies) {
-				this.agencies.options = data.docs.map((agency: Agency, index: number) => {
-					return {
-						id: index,
-						key: agency._id,
-						value: agency.name,
-					};
-				});
+				const currentOptions = nextPage ? this.agencies.options || [] : [];
+				currentOptions.push(
+					...data.docs.map((agency: Agency, index: number) => {
+						return {
+							id: index,
+							key: agency._id,
+							value: agency.name,
+						};
+					}),
+				);
+				this.agencies.options = currentOptions;
+				this.lastPage = data.totalPages;
 			}
 		});
 	}

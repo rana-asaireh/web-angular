@@ -3704,7 +3704,8 @@
 			"sign_up": "الاشتراك",
 			"submitted_successfully": "تم الإرسال بنجاح",
 			"scripts": "نصوص",
-			"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
+			"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
+			"hidden_fields": "الحقول المخفية"
 		},
 		"data_translations": { "Engineering & Construction": "الهندسة و البناء", "Afghanistan": "افغانستان" }
 	}

@@ -8,10 +8,15 @@
 	&.active {
 		::ng-deep {
 			label {
-				border: $border-width solid;
+				border: $border-width solid var(--primary) !important;
 			}
 		}
+
+		.bar-tab {
+			background-color: var(--primary);
+		}
 	}
+
 	&:not(.active) {
 		::ng-deep {
 			label {
@@ -21,4 +26,10 @@
 			}
 		}
 	}
+}
+
+.bar-tab {
+	height: 6px;
+	border-radius: 2px;
+	background-color: $light-blue-300;
 }

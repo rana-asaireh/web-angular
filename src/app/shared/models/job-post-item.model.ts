@@ -88,6 +88,7 @@ export interface JobPost {
 	stages_clone: Stage[];
 	shared_with: SharedWith[];
 	external_shares?: ExternalShare[];
+	closed_vacancies: number;
 }
 
 export interface EditJobPostEvent {

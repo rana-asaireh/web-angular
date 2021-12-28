@@ -61,7 +61,7 @@ export interface By {
 export interface Evaluation {
 	evaluation_form: EvaluationFormGetModel;
 	score: number;
-	by: any;
+	by: Evaluator;
 }
 
 export interface Interviewer {
@@ -93,7 +93,6 @@ export interface InterviewGETModel {
 		last_name: string;
 	};
 	evaluation: Evaluation[];
-	evaluators: Evaluator[];
 	active: boolean;
 }
 

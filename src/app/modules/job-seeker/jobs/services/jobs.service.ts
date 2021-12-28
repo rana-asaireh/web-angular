@@ -30,16 +30,12 @@ export class JobsService {
 			);
 	}
 
-	getActiveInterview(jobPostId: string, jobApplicationId: string): Observable<any> {
-		return this.http
-			.get(
-				`${apiPaths.jobSeeker.interview}?job_post=${jobPostId}&job_application=${jobApplicationId}&active_interview=active`,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	getActiveInterview(params: any): Observable<any> {
+		return this.http.get(apiPaths.jobSeeker.interview, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	acceptOrRejectInterview(interviewId: string, body: any): Observable<any> {

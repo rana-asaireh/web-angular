@@ -3,7 +3,7 @@ import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AgencyService } from './services/agency.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { ADMIN_ROLES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
+import { ADMIN_ROLES, LANGUAGE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
 import { SubmitAgencyModalComponent } from './submit-agency-modal/submit-agency-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -84,8 +84,10 @@ export class AgencyComponent implements OnInit {
 
 	getAgencyDetails(agencyId: string): void {
 		this.agencyService.getAgencyDetails(agencyId).subscribe(data => {
-			translateDropDownField(data.country);
-			translateDropDownField(data.city);
+			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+				translateDropDownField(data.country);
+				translateDropDownField(data.city);
+			}
 			this.agency = data;
 		});
 	}

@@ -10,11 +10,14 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DropdownItems } from '@shared/models/dropdown-list-item.model';
+import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
+import { combineLatest } from 'rxjs';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -27,13 +30,13 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() fields: any;
 	@Input() sectionFormData: any;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isProfile = false;
 	fieldsList = [];
 	workExperiencesList: any = [];
 	company = this.schemaGeneratorService.generateSchema('company');
 	job = this.schemaGeneratorService.generateSchema('job');
 	sector = this.schemaGeneratorService.generateSchema('sector');
 	country = this.schemaGeneratorService.generateSchema('country');
-	// city = this.schemaGeneratorService.generateSchema('city');
 	rolesAndResponsibilities = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
@@ -41,6 +44,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	default = this.schemaGeneratorService.generateSchema('default');
 	citiesInputArray: InputBase[] = [];
 	selectedCountries: string[] = [];
+	projectFieldsList!: DropdownItems;
+	projectSubfieldsList!: DropdownItems;
+	projectProductsList!: DropdownItems;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -52,6 +58,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		private ref: ChangeDetectorRef,
 		private schemaGeneratorService: SchemaGeneratorService,
 		private completeRegistrationFormService: CompleteRegistrationFormService,
+		private dropdownListService: DropdownListService,
 	) {}
 
 	ngOnInit(): void {
@@ -118,34 +125,32 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.workExperiencesForms.length < 1) {
 			this.addNewForm();
 		} else {
+			this.workExperiencesForms.controls.forEach((_, index: number) => {
+				if (!this.citiesInputArray[index]) {
+					// add city control if it doesn't exist
+					const cityInput = this.schemaGeneratorService.generateSchema(
+						'city',
+						this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists || false,
+					);
+					this.citiesInputArray.push(cityInput);
+					this.selectedCountries.push('');
+					this.workExperiencesFormGroup(index)?.addControl(
+						'city',
+						this.inputsGenerator.generateFormControl(cityInput),
+					);
+				}
+			});
+
 			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
 				// in update case dont init more forms than number of already saved
 				if (this.workExperiencesForms.length < changes?.sectionFormData?.currentValue?.value?.length) {
 					this.addNewForm();
 				}
 
-				this.workExperiencesForms.controls.forEach((_, index: number) => {
-					if (!this.citiesInputArray[index]) {
-						// add city control if it doesn't exist
-						const cityInput = this.schemaGeneratorService.generateSchema(
-							'city',
-							this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists ||
-								false,
-						);
-						this.citiesInputArray.push(cityInput);
-						this.selectedCountries.push('');
-						this.workExperiencesFormGroup(index)?.addControl(
-							'city',
-							this.inputsGenerator.generateFormControl(cityInput),
-						);
-					}
-				});
-
 				// if selected option not available in response page then push it
 				for (const [key] of Object.entries(item)) {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
-
 				this.workExperiencesList.push({
 					city: item.city?._id,
 					company: item.company,
@@ -165,6 +170,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			(this.workExperiencesList as any[]).forEach((workExperience, index) => {
 				this.countryChanged({ id: workExperience.country }, index, false);
 			});
+			if (this.isProfile && this.websiteSettings?.internal_database) {
+				this.getInternalDatabaseDropdownValues();
+			}
 		}
 	}
 
@@ -357,5 +365,30 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				currentOption,
 			},
 		};
+	}
+
+	getInternalDatabaseDropdownValues(): void {
+		combineLatest([
+			this.dropdownListService.getList(DROPDOWN_VALUES.PROJECT_FIELD, {}, true),
+			this.dropdownListService.getList(DROPDOWN_VALUES.PROJECT_SUBFIELD, {}, true),
+			this.dropdownListService.getList(DROPDOWN_VALUES.PRODUCT, {}, true),
+		]).subscribe(([projectFieldsList, projectSubfieldsList, projectProductsList]) => {
+			this.projectFieldsList = projectFieldsList;
+			this.projectSubfieldsList = projectSubfieldsList;
+			this.projectProductsList = projectProductsList;
+			// fill internal database fields
+			const internalDatabaseFieldsValues: any[] = [];
+			this.sectionFormData?.value.forEach((item: any) => {
+				internalDatabaseFieldsValues.push({
+					// internal database fields
+					project_field: item.project_field?._id,
+					project_sub_field: item.project_sub_field?._id,
+					project_product: item.project_product?._id,
+					remark: item.remark,
+				});
+			});
+			this.ref.detectChanges();
+			this.workExperiencesForms.patchValue(internalDatabaseFieldsValues);
+		});
 	}
 }

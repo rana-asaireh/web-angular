@@ -23,6 +23,7 @@ export class TagsFormComponent implements OnInit {
 		validation: {
 			required: true,
 		},
+		options: [],
 		config: {
 			multiple: true,
 			isSearchable: true,

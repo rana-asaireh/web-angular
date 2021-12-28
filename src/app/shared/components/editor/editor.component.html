@@ -2,10 +2,11 @@
 	[config]="editorConfig"
 	[editor]="Editor"
 	[(ngModel)]="editorData"
-	(change)="inputChanged($event)"
 	[data]="editorData"
+	(change)="inputChanged($event)"
 	(ready)="onReady($event)"
 	(click)="editorService.formatBulletDirection()"
 	(keyup.enter)="editorService.formatBulletDirection()"
+	[disabled]="isDisabled"
 >
 </ckeditor>

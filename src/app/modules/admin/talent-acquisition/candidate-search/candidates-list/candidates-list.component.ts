@@ -12,7 +12,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -33,6 +33,8 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	searchBarForm: FormGroup = new FormGroup({});
 	currency = '';
 	filterSchema!: FilterValueSchema[];
+	websiteSettings!: WebsiteSettings;
+	isCandidateSearch = false;
 
 	constructor(
 		private candidateSearchService: CandidateSearchService,
@@ -42,6 +44,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		private toastService: ToastService,
 		private processFilterService: ProcessFiltersService,
 		private route: ActivatedRoute,
+		private router: Router,
 	) {}
 	ngOnChanges(): void {}
 
@@ -58,7 +61,9 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
+			this.websiteSettings = settings;
 		});
+		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
 
 	addTags(event: any, jobseeker: JobSeeker): void {

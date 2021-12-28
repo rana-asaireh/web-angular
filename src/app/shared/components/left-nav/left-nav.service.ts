@@ -4,6 +4,7 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -22,6 +23,7 @@ export class LeftNavService {
 			link: string;
 			title: string;
 		}[],
+		websiteSettings: WebsiteSettings,
 	): LeftNavItem[] {
 		return [
 			{
@@ -113,7 +115,7 @@ export class LeftNavService {
 			{
 				section: 'settings',
 				title: 'others.settings',
-				id: '9',
+				id: '10',
 				icon: '<span class="material-icons">settings</span>',
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
@@ -306,6 +308,65 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/benefits',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.certificates',
+										link: '/admin/dropdown-values/job-post/certificates',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.age_groups',
+										link: '/admin/dropdown-values/job-post/age-groups',
+										hasPermission: true,
+									},
+								],
+							},
+							{
+								title: 'settings.dropdown_values.internal_database',
+								link: '/admin/dropdown-values/internal-database',
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_LIST) &&
+									websiteSettings.internal_database,
+								children: [
+									{
+										title: 'settings.dropdown_values.current_statuses',
+										link: '/admin/dropdown-values/internal-database/current-statuses',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.performance_results',
+										link: '/admin/dropdown-values/internal-database/performance-results',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.key_talents',
+										link: '/admin/dropdown-values/internal-database/key-talents',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.categories',
+										link: '/admin/dropdown-values/internal-database/categories',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.products',
+										link: '/admin/dropdown-values/internal-database/products',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.specialties',
+										link: '/admin/dropdown-values/internal-database/specialties',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.project_fields',
+										link: '/admin/dropdown-values/internal-database/project-fields',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.project_subfields',
+										link: '/admin/dropdown-values/internal-database/project-subfields',
+										hasPermission: true,
+									},
 								],
 							},
 						],
@@ -347,13 +408,14 @@ export class LeftNavService {
 											ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE,
 										),
 									},
-									{
+									// hide internal benchmarking for all clients based on Salah request
+									/* {
 										title: 'settings.offer_settings.internal_benchmarking',
 										link: '/admin/offer-settings/salary-scale/internal-benchmarking',
 										hasPermission: this.currentUserService.hasPermission(
 											ADMIN_ROLES.INTERNAL_BENCHMARK_LIST,
 										),
-									},
+									}, */
 									{
 										title: 'settings.offer_settings.salary_range',
 										link: '/admin/offer-settings/salary-scale/salary-range',
@@ -362,7 +424,7 @@ export class LeftNavService {
 										),
 									},
 									{
-										title: 'settings.offer_settings.benefits',
+										title: 'settings.offer_settings.benefits_and_deductions',
 										link: '/admin/offer-settings/salary-scale/benefits',
 										// TODO:: should implement correct permession
 										hasPermission: this.currentUserService.hasPermission(
@@ -452,9 +514,9 @@ export class LeftNavService {
 				],
 			},
 			{
-				section: 'home-page-edit',
-				title: 'technical_settings.default_values',
-				id: '10',
+				section: 'settings',
+				title: 'technical_settings.website_settings',
+				id: '11',
 				icon: '<span class="material-icons">add_task</span>',
 				children: [],
 				link: '/system-admin',
@@ -463,11 +525,21 @@ export class LeftNavService {
 			},
 			{
 				section: 'home-page-edit',
-				title: 'landing.edit_landing_page',
-				id: '11',
+				title: 'technical_settings.edit_landing_page',
+				id: '12',
 				icon: '<span class="material-icons">auto_fix_high</span>',
 				children: [],
 				link: '/system-admin/landing',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'sms-settings',
+				title: 'technical_settings.sms_settings',
+				id: '13',
+				icon: '<span class="material-icons-outlined">sms</span>',
+				children: [],
+				link: '/system-admin/sms-settings',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},

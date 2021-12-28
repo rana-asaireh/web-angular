@@ -1,8 +1,9 @@
 import { Rating } from './ratings.model';
 import { Skill } from '@shared/models/skills.model';
 import { Tag } from '@shared/models/tag.model';
-import { DropdownListItem } from './dropdown-list-item.model';
 import { RegistrationForm } from '@shared/models/registration-form.model';
+import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
+import { InternalDatabaseFields } from './internal-database.model';
 
 export interface ProfileSkill {
 	_id: string;
@@ -35,6 +36,10 @@ export interface WorkExperience {
 	start_date: Date;
 	end_date: Date;
 	roles_and_responsibilities: string;
+	project_field?: DropdownItem;
+	project_sub_field?: DropdownItem;
+	project_product?: DropdownItem;
+	remark?: string;
 }
 
 export interface UniversityOrSchool extends DropdownListItem {
@@ -145,5 +150,11 @@ export interface Profile {
 	total_rating?: number;
 	createdAt: Date;
 	updatedAt: Date;
+	internal_database_fields?: InternalDatabaseFields;
+	middle_name?: string;
+	address1?: string;
+	second_nationality?: DropdownListItem;
+	home_number?: string;
+	joining_date?: Date;
 	registration_form: RegistrationForm;
 }

@@ -1,13 +1,15 @@
 <form [formGroup]="form">
 	<div class="row border-bottom pb-3 mb-3">
-		<div class="col-md-3 my-2" *ngFor="let schema of schemas">
-			<hyr-form-input
-				[form]="form"
-				[input]="schema"
-				(dropDownSearch)="dropDownSearch($event, schema)"
-				(dropdownChanged)="dropDownChanged($event, schema)"
-			></hyr-form-input>
-		</div>
+		<ng-container *ngFor="let schema of schemas">
+			<div class="col-md-3 my-2" *ngIf="!websiteSettingsService.isHiddenField(schema.key)">
+				<hyr-form-input
+					[form]="form"
+					[input]="schema"
+					(dropDownSearch)="dropDownSearch($event, schema)"
+					(dropdownChanged)="dropDownChanged($event, schema)"
+				></hyr-form-input>
+			</div>
+		</ng-container>
 	</div>
 	<div class="row">
 		<div class="col-md-5 my-3" *ngFor="let fileUploadInput of fileUploadInputs">

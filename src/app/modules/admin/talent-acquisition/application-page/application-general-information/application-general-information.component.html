@@ -25,9 +25,8 @@
 					>
 					<span>{{ fields?.registration_form?.name }}</span>
 					<span class="text-body-color"
-						>{{ 'job_seeker.reference' | translate }}
-						{{ fields.job_seeker_sequential_id | trailingZeros: '9.0' }}</span
-					>
+						>{{ 'job_seeker.reference' | translate }} {{ fields.job_seeker_sequential_id }}
+					</span>
 					<hyr-button
 						type="button"
 						(clicked)="getCv()"

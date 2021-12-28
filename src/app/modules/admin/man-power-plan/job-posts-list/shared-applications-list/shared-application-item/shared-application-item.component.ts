@@ -7,10 +7,12 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { StageAction } from '@shared/models/stages.model';
 import { HiringManagerEvaluationResultsComponent } from './hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { Observable } from 'rxjs';
-import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { ElasticResponse } from '@shared/models/elastic.model';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -46,6 +48,7 @@ export class SharedApplicationItemComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		public translateService: TranslateService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
@@ -56,9 +59,12 @@ export class SharedApplicationItemComponent implements OnInit {
 			},
 		);
 		this.getActiveInterview(this.application?._id).subscribe(data => {
-			if (data.docs.length) {
-				this.activeInterview = data.docs[0];
-				this.loadEvaluationResults(this.activeInterview._id);
+			const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
+			if (responseData.docs.length) {
+				this.activeInterview = responseData.docs[0];
+				if (this.activeInterview) {
+					this.loadEvaluationResults(this.activeInterview._id);
+				}
 			}
 		});
 		this.getSharedWithHiringManagerArray();
@@ -152,11 +158,8 @@ export class SharedApplicationItemComponent implements OnInit {
 		}
 	}
 
-	getActiveInterview(applicationId = ''): Observable<InterviewGETModelPaginated> {
-		return this.talentAcquisitionService.getInterviews(
-			[{ key: 'active_interview', value: 'active' }],
-			applicationId,
-		);
+	getActiveInterview(applicationId = ''): Observable<ElasticResponse> {
+		return this.talentAcquisitionService.getInterviews({ active_interview: 'active' }, applicationId);
 	}
 
 	loadEvaluationResults(interviewId: string): void {

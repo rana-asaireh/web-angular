@@ -35,7 +35,7 @@ export class SubBenefitItemFormComponent implements OnInit {
 		type: 'number',
 		validation: {
 			required: true,
-			min: 0,
+			min: 1,
 			max: 100,
 		},
 	});

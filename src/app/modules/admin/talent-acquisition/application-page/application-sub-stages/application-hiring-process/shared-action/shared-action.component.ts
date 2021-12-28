@@ -3,11 +3,13 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
-import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
@@ -52,14 +54,18 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		private modalService: NgbModal,
 		public translateService: TranslateService,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
 		if (this.application) {
 			this.getActiveInterview(this.application?._id).subscribe(data => {
-				if (data.docs.length) {
-					this.activeInterview = data.docs[0];
-					this.loadEvaluationResults(this.activeInterview._id);
+				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
+				if (responseData.docs.length) {
+					this.activeInterview = responseData.docs[0];
+					if (this.activeInterview) {
+						this.loadEvaluationResults(this.activeInterview._id);
+					}
 				}
 			});
 		}
@@ -143,11 +149,8 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		}
 	}
 
-	getActiveInterview(applicationId = ''): Observable<InterviewGETModelPaginated> {
-		return this.talentAcquisitionService.getInterviews(
-			[{ key: 'active_interview', value: 'active' }],
-			applicationId,
-		);
+	getActiveInterview(applicationId = ''): Observable<ElasticResponse> {
+		return this.talentAcquisitionService.getInterviews({ active_interview: 'active' }, applicationId);
 	}
 
 	loadEvaluationResults(interviewId: string): void {
