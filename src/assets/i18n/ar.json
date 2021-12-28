@@ -181,7 +181,9 @@
 			"forms.create": "يخلق",
 			"forms.edit": "تحديث",
 			"users.create.user_created_success": "تم إنشاء المستخدم بنجاح",
-			"users.create.user_updated_success": "تم تحديث المستخدم بنجاحy"
+			"users.create.user_updated_success": "تم تحديث المستخدم بنجاحy",
+			"users.org_structure": "حدد الهيكل",
+			"users.role": "حدد الدور"
 		},
 		"dropdown_values": {
 			"job_seeker": "الباحث عن عمل",
@@ -1226,7 +1228,6 @@
 		"input.label.mobile": "رقم التليفون",
 		"input.label.email": "عنوان الايميل",
 		"input.label.role_id": "حدد الدور",
-		"input.label.org_structure": "حدد الهيكل",
 		"update": "تحديث",
 		"remove": "إزالة",
 		"upload": "تحميل",

@@ -29,6 +29,7 @@ export class SearchBarComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
 	@Output() searchReset = new EventEmitter<any>();
+	@Output() extraFilterSearch = new EventEmitter<any>();
 
 	@Input() form: FormGroup = new FormGroup({});
 	formData = {};

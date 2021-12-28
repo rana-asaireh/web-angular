@@ -185,7 +185,9 @@
             "forms.edit": "Update",
             "users.create.user_created_success": "User created successfully",
             "users.create.user_updated_success": "User updated successfully",
-            "users": "Users"
+            "users": "Users",
+            "users.org_structure": "Select Organization",
+            "users.role": "Select Role"
         },
         "dropdown_values": {
             "sectors": "Sectors",
@@ -1302,7 +1304,6 @@
         "input.label.mobile": "Phone Number",
         "input.label.email": "Email ID",
         "input.label.role_id": "Select role",
-        "input.label.org_structure": "Select Organization",
         "update": "Update",
         "remove": "Remove",
         "upload": "Upload",

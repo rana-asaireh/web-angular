@@ -21,6 +21,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() disabled = false;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
+	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -200,6 +201,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
+					placeholder: this.inputData.placeholder || '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,

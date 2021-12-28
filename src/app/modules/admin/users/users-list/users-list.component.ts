@@ -13,7 +13,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
-import { OrgStructure } from '@shared/models/org-structure';
+import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 @Component({
 	selector: 'hyr-users-list',
@@ -39,7 +39,7 @@ export class UsersListComponent implements OnInit {
 	extraFilters: DynamicInput[] = [
 		{
 			key: 'roles',
-			placeholder: 'others.inputs.label.role_id',
+			placeholder: 'settings.admin.users.role',
 			label: '',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			validations: {},
@@ -51,7 +51,7 @@ export class UsersListComponent implements OnInit {
 		},
 		{
 			key: 'org_structures',
-			placeholder: 'others.inputs.label.org_structures',
+			placeholder: 'settings.admin.users.org_structure',
 			label: '',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			validations: {},
@@ -219,5 +219,20 @@ export class UsersListComponent implements OnInit {
 			() => {},
 			() => {},
 		);
+	}
+
+	orgStructureSearch($event: any): void {
+		if ($event.input.key === 'org_structures') {
+			const term = $event.data.term || '';
+			this.orgStructureService.getAll({ name: term }).subscribe((data: OrgStructureDocs) => {
+				$event.input.options = data.docs.map((orgStructure: OrgStructure, index: number) => {
+					return {
+						id: index,
+						key: orgStructure._id,
+						value: orgStructure.name,
+					};
+				});
+			});
+		}
 	}
 }
