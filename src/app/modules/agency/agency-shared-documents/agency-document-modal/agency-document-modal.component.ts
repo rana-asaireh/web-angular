@@ -54,11 +54,11 @@ export class AgencyDocumentModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputGeneratorService.generateFormGroup([
-			this.documentUpload,
-			this.documentName,
-			this.documentDescription,
-		]);
+		const formInputs = [this.documentName, this.documentDescription];
+		if (!this.document?._id) {
+			formInputs.push(this.documentUpload);
+		}
+		this.formGroup = this.inputGeneratorService.generateFormGroup(formInputs);
 		if (this.document) {
 			this.fillFormValues();
 		}
