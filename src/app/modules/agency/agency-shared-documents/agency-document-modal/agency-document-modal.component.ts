@@ -61,11 +61,6 @@ export class AgencyDocumentModalComponent implements OnInit {
 		]);
 		if (this.document) {
 			this.fillFormValues();
-			if (this.document?._id) {
-				this.documentName.config = {
-					disabled: true,
-				};
-			}
 		}
 	}
 
