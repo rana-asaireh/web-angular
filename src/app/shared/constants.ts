@@ -552,7 +552,7 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
-export const DEBOUNCE_TIME = 200;
+export const DEBOUNCE_TIME = 400;
 
 export const REMINDERS_LIST = [
 	{ _id: 'hour', option: 'settings.reminders.hour/s' },
@@ -579,3 +579,5 @@ export const TIME_ZONES: TimeZones = {
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
 };
+
+export const VISA_MANAGEMENT = 'visa_management';

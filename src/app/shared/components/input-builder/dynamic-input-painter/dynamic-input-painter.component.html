@@ -12,7 +12,7 @@
 	[inputSchema]="countrySchema"
 	[form]="formGroup"
 	[dropdownKey]="DROPDOWN_VALUES.COUNTRIES"
-	[dropdownType]="DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
+	[dropdownType]="inputData?.dropdown_values_type || DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
 	(dropDownChanged)="countryChanged($event)"
 	(dropDownCleared)="countryCleared()"
 	[keyReference]="keyReference"

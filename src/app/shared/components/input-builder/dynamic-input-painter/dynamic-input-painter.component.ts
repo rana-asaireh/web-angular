@@ -26,8 +26,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() disabled = false;
 	@Input() renderCountryWithCity = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
-	// TODO::  Radio event should be removed cause its merged into on evebnt with checkbox
-	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
@@ -127,8 +125,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
 						radioListClasses: 'flex-column',
-						values: this.inputData.options?.map((inputOption: any) => {
-							return { value: inputOption.option, label: inputOption.label || inputOption.option };
+						values: this.inputData.options?.map((inputOption: Option) => {
+							return { value: inputOption.option, label: inputOption?.label || inputOption.option };
 						}),
 						...this.inputData?.config,
 					},
@@ -205,7 +203,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
-						...this.inputData.config,
+						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -362,8 +360,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.isCommentBoxShown = false;
 			}
 		}
-		// TODO:: this should be removed since its already merged into checkbox event
-		this.radioChanged.emit($event);
+
+		this.checkboxUpdated.emit({ event: $event, input: inputData });
 
 		// save the selection state
 		if ($event.input.controlType === 'checkbox') {
