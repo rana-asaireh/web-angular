@@ -28,7 +28,7 @@
 					<span class="material-icons opacity-3"> view_module </span>
 				</div>
 				<div>
-					<div class="text-headings fs-16">{{ agency.city.job_post }}, {{ agency.country.job_post }}</div>
+					<div class="text-headings fs-16">{{ agency.city?.job_post }}, {{ agency.country?.job_post }}</div>
 					<div class="text-headings fs-16">
 						{{ agency.email }}
 					</div>
@@ -80,8 +80,26 @@
 			<a ngbNavLink class="text-body">
 				{{ 'agency.shared_applications' | translate }}
 			</a>
+			<span class="separator font-weight-normal" *ngIf="isAgencyAdmin">|</span>
 			<ng-template ngbNavContent>
 				<hyr-agency-applications-list [agencyId]="agencyId"></hyr-agency-applications-list>
+			</ng-template>
+		</li>
+		<li ngbNavItem="agency_employees" (click)="changeTab('agency_employees')" *ngIf="isAgencyAdmin">
+			<a ngbNavLink class="text-body">
+				{{ 'agency.employees.employees' | translate }}
+			</a>
+			<ng-template ngbNavContent>
+				<hyr-agency-employees [agencyId]="agencyId"></hyr-agency-employees>
+			</ng-template>
+		</li>
+		<li ngbNavItem="shared_documents" (click)="changeTab('shared_documents')">
+			<a ngbNavLink class="text-body">
+				{{ 'agency.shared_documents' | translate }}
+			</a>
+			<span class="separator font-weight-normal">|</span>
+			<ng-template ngbNavContent>
+				<hyr-agency-shared-documents [agencyId]="agencyId"></hyr-agency-shared-documents>
 			</ng-template>
 		</li>
 	</ul>
