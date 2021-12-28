@@ -50,12 +50,12 @@ export class AgencyComponent implements OnInit {
 				} else {
 					this.agency = (user as any) as Agency;
 				}
-				this.setActiveTab();
 			}
 			// if admin then get it from details api
 			else {
 				this.getAgencyDetails(this.agencyId);
 			}
+			this.setActiveTab();
 		});
 		this.initRoles();
 	}
@@ -71,8 +71,10 @@ export class AgencyComponent implements OnInit {
 			this.activeTab = 'shared_applications';
 		} else if (currentRoute.includes('agency_employees')) {
 			this.activeTab = 'agency_employees';
-		} else {
+		} else if (currentRoute.includes('shared_jobs')) {
 			this.activeTab = 'shared_jobs';
+		} else if (currentRoute.includes('shared_documents')) {
+			this.activeTab = 'shared_documents';
 		}
 	}
 

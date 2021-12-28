@@ -2034,6 +2034,20 @@
 			"are_you_sure_want_to_delete_this_employee": "هل أنت متأكد أنك تريد حذف الموظف؟",
 			"employee_restored_successfully": "تم إستعادة الموظف بنجاح",
 			"employee_deleted_successfully": "تم حذف الموظف بنجاح"
+		},
+		"shared_documents": "الملفات",
+		"documents": {
+			"documents": "الملفات",
+			"upload_new": "رفع ملف جديد",
+			"name": "الإسم",
+			"description": "الوصف",
+			"action": "إجراء",
+			"are_you_sure_want_to_delete_this_document": "هل أنت متأكد أنك تريد إزالة هذا الملف؟",
+			"document_deleted_successfully": "تم حذف الملف بنجاح",
+			"update_document": "تعديل الملف",
+			"upload_document": "رفع ملف",
+			"document_updated_successfully": "تم تعديل الملف بنجاح",
+			"document_uploaded_successfully": "تم رفع الملف بنجاح"
 		}
 	},
 	"home_page": {

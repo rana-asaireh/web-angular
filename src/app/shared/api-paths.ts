@@ -504,6 +504,12 @@ export const apiPaths = {
 			update: `${environment.apiPath}/agencies/employees/{id}`,
 			delete: `${environment.apiPath}/agencies/employees/{id}`,
 		},
+		documents: {
+			getAll: `${environment.apiPath}/agencies/{id}/documents`,
+			create: `${environment.apiPath}/agencies/documents`,
+			update: `${environment.apiPath}/agencies/documents/{id}`,
+			delete: `${environment.apiPath}/agencies/{agency_id}/documents/{id}`,
+		},
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,

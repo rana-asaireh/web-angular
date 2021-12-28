@@ -20,6 +20,8 @@ import { AgencyApplicantInfoComponent } from './agency-applications-list/agency-
 import { AgencyEmployeesComponent } from './agency-employees/agency-employees.component';
 import { EmployeeItemComponent } from './agency-employees/employee-item/employee-item.component';
 import { EmployeeFormModalComponent } from './agency-employees/employee-form-modal/employee-form-modal.component';
+import { AgencySharedDocumentsComponent } from './agency-shared-documents/agency-shared-documents.component';
+import { AgencyDocumentModalComponent } from './agency-shared-documents/agency-document-modal/agency-document-modal.component';
 
 @NgModule({
 	declarations: [
@@ -39,6 +41,8 @@ import { EmployeeFormModalComponent } from './agency-employees/employee-form-mod
 		AgencyEmployeesComponent,
 		EmployeeItemComponent,
 		EmployeeFormModalComponent,
+		AgencySharedDocumentsComponent,
+		AgencyDocumentModalComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
 	exports: [UploadCvSubmitComponent],

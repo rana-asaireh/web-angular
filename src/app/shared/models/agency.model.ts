@@ -111,3 +111,10 @@ export interface AgencyEmployeeFilter {
 	parent?: string;
 	status?: FilterStatusOptions;
 }
+export interface AgencyDocument {
+	_id?: string;
+	file_key: string;
+	file_name: string;
+	description: string;
+	agency: string;
+}
