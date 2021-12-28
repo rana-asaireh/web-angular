@@ -10,8 +10,8 @@
 		</hyr-button>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
-	<div class="row" *ngIf="documents?.length">
-		<div *ngFor="let document of documents" class="col-12 col-md-4 col-lg-3 mx-2">
+	<div class="d-flex flex-wrap" *ngIf="documents?.length">
+		<div *ngFor="let document of documents" class="col-12 col-md-4 col-lg-3 p-2">
 			<hyr-list-card
 				[label]="
 					'<div class=\'fs-18\'>' +
