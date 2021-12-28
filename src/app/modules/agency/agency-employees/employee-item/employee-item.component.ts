@@ -7,7 +7,7 @@ import { AgencyEmployee } from '@shared/models/agency.model';
 	styleUrls: ['./employee-item.component.scss'],
 })
 export class EmployeeItemComponent implements OnInit {
-	@Input() employee?: AgencyEmployee;
+	@Input() employee!: AgencyEmployee;
 	@Output() editEmployee: EventEmitter<AgencyEmployee> = new EventEmitter();
 	@Output() deleteEmployee: EventEmitter<AgencyEmployee> = new EventEmitter();
 

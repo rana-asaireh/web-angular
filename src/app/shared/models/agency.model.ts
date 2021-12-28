@@ -101,11 +101,8 @@ export interface AgencyEmployee extends Agency {
 	parent?: Agency;
 }
 
-export interface PaginatedEmployeesResponse {
+export interface PaginatedEmployeesResponse extends PaginatedResponse {
 	docs: AgencyEmployee[];
-	totalPages?: number;
-	page?: number;
-	limit: number;
 }
 
 export interface AgencyEmployeeFilter {

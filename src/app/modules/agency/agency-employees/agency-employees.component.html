@@ -5,7 +5,6 @@
 			<hyr-search-bar
 				class="mr-0 mr-sm-1"
 				(formSubmitted)="submitSearch($event)"
-				[isLoading]="searchLoading"
 				[form]="form"
 				filter="active"
 			></hyr-search-bar>
@@ -20,13 +19,15 @@
 	<hyr-no-results-found [noResultsFound]="!employees?.docs?.length" wraperClasses="min-vh-100">
 	</hyr-no-results-found>
 	<div *ngIf="employees?.docs" class="d-flex flex-wrap row-cols-md-2 mx-n1">
-		<hyr-employee-item
-			*ngFor="let employee of employees.docs"
-			[employee]="employee"
-			(editEmployee)="showEmployeeModal($event)"
-			(deleteEmployee)="deleteAgencyEmployee($event)"
-		>
-		</hyr-employee-item>
+		<ng-container *ngFor="let employee of employees.docs">
+			<hyr-employee-item
+				*ngIf="employee"
+				[employee]="employee"
+				(editEmployee)="showEmployeeModal($event)"
+				(deleteEmployee)="deleteAgencyEmployee($event)"
+			>
+			</hyr-employee-item>
+		</ng-container>
 	</div>
 	<hyr-pagination
 		*ngIf="employees && employees.totalPages && employees.totalPages > 1"

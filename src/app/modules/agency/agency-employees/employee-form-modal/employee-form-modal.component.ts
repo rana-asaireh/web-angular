@@ -88,7 +88,7 @@ export class EmployeeFormModalComponent implements OnInit {
 		});
 	}
 
-	createOrUpdateEmplyoee(): void {
+	createOrUpdateEmployee(): void {
 		const data = this.formGroup.value;
 		data.parent = this.agencyId;
 		if (this.employee?._id) {

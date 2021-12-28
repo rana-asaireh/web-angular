@@ -18,14 +18,13 @@ import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-
 })
 export class AgencyEmployeesComponent implements OnInit {
 	@Input() agencyId = '';
-	employees: PaginatedEmployeesResponse = { docs: [], limit: 10 };
+	employees: Partial<PaginatedEmployeesResponse> = { docs: [], limit: 10 };
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: AgencyEmployeeFilter = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
 	form: FormGroup = new FormGroup({});
-	searchLoading = false;
 
 	constructor(
 		private agencyEmployeeService: AgencyEmployeeService,
@@ -39,13 +38,11 @@ export class AgencyEmployeesComponent implements OnInit {
 	}
 
 	loadEmployees(): void {
-		this.searchLoading = true;
 		this.searchQuery.parent = this.agencyId;
 		this.searchQuery.page = this.pagination.page;
 		this.agencyEmployeeService.getList(this.searchQuery).subscribe((data: PaginatedEmployeesResponse) => {
 			this.employees = data;
 			this.setPagination(data.page, data.docs.length, data.limit);
-			this.searchLoading = false;
 		});
 	}
 
@@ -70,7 +67,9 @@ export class AgencyEmployeesComponent implements OnInit {
 	}
 
 	showEmployeeModal(employee: AgencyEmployee | any = null): void {
-		const ref = this.modalService.open(EmployeeFormModalComponent);
+		const ref = this.modalService.open(EmployeeFormModalComponent, {
+			size: 'lg',
+		});
 		ref.componentInstance.agencyId = this.agencyId;
 		ref.componentInstance.employee = employee;
 		ref.result
