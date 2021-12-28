@@ -103,6 +103,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.approve_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
+			disabled: false,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.REJECT_JOB,
@@ -110,6 +111,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.reject_selected_jobs',
 			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
+			disabled: false,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
@@ -117,6 +119,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.publish_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+			disabled: false,
 		},
 	];
 
@@ -351,12 +354,21 @@ export class JobPostListService {
 					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
 				}))
 		) {
-			return this.receivedJobActionsArr.filter(action => {
+			this.receivedJobActionsArr.filter(action => {
 				return (
 					action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB) ||
 					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB)
 				);
 			});
+			this.receivedJobActions.forEach(action => {
+				if (
+					!this.currentUserService.isSuperAdmin() &&
+					!jobPost.current_approvers.includes(this.currentUserService.getUserData().user._id)
+				) {
+					action.disabled = true;
+				}
+			});
+			return this.receivedJobActions;
 		}
 		// here we need to check if the current user is recruiter so we show him publish action if job post was approved
 		else if (

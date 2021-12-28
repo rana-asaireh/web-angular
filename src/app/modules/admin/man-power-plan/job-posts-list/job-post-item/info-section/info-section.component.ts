@@ -50,6 +50,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	agenciesString = '';
 	JOB_STATUS = JOB_STATUS;
+	showWaiting = false;
 	jobSelected: InputBase<string | boolean> = new Checkbox({
 		key: 'jobSelected',
 		label: '',
@@ -98,6 +99,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		}
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
+
+		if (this.actions.length && this.showActions && this.actions.every(action => action.disabled)) {
+			this.showWaiting = true;
+			this.showActions = false;
+		}
 	}
 
 	formatRecruiterStr(): void {
