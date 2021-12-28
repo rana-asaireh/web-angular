@@ -85,7 +85,18 @@
 			(clicked)="insertAnswer()"
 		></hyr-button>
 	</div>
-	<div class="col-md-12 mt-3" *ngIf="inputData && showDependency">
+	<div
+		class="col-md-12 mt-3"
+		*ngIf="
+			inputData &&
+			showDependency &&
+			(formGroup.value.inputTypes === inputBuilderTypes.DATE ||
+				formGroup.value.inputTypes === inputBuilderTypes.SINGLE_CHOICES ||
+				formGroup.value.inputTypes === inputBuilderTypes.MULTIPLE_CHOICES ||
+				formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_VALUES ||
+				formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_LIST)
+		"
+	>
 		<hyr-input-dependency
 			[inputDependencies]="inputData.dependency ? inputData.dependency : null"
 			[inputValues]="inputValues"

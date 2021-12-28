@@ -18,11 +18,13 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 	// TODO:: type
 	// TODO:: check why the id not send on update input
 	@Input() inputDependencies: any;
+	@Input() selectedInputTypeValue: string | undefined;
 	@Output() removeDependency = new EventEmitter();
 	inputBuilderType = INPUT_BUILDER_TYPES;
 	condition: DynamicInput | undefined;
 	action: DynamicInput | undefined;
 	affectedField: DynamicInput | undefined;
+	affectedFieldValue: DynamicInput | undefined;
 	otherFieldToBeEqualed: DynamicInput | undefined;
 	affectingFieldValue!: DynamicInput | undefined;
 
@@ -64,6 +66,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					exists: true,
 				},
 				options: [
+					{ _id: 'has_value', label: 'when has value', option: 'When Has Value' },
 					{ _id: 'value_equal', label: 'when value equals', option: 'When Value Equals' },
 					{ _id: 'two_inputs_equals_value', label: '2 input equals', option: '2 inputs equals a value' },
 					{
@@ -86,6 +89,13 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					{ _id: 'disable', label: 'disable', option: 'disable field' },
 					{ _id: 'optional', label: 'optional', option: 'make optional' },
 					{ _id: 'required', label: 'required', option: 'make required' },
+					{
+						_id: 'max_is_affecting',
+						label: 'max_is_affecting',
+						option: 'should has the max of affected field',
+					}, // for inputs with order
+					{ _id: 'greater_than', label: 'greater_than', option: 'should be greater than' }, // for dates
+					{ _id: 'less_than', label: 'less_than', option: 'should be less than' }, // for dates
 					{ _id: 'value_equal', label: 'value_equal', option: 'make value equals' }, // select or max of affecting
 				] as Option[],
 				answer: this.inputDependencies[this.dependencyIndex]?.action,
@@ -112,6 +122,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			};
 		}
 
+		// TODO convert to switch
 		if (
 			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
 			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
@@ -136,7 +147,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				},
 				answer: this.inputDependencies[this.dependencyIndex]?.affecting_field_value,
 			};
-		} else {
+		} else if (this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.affectingFieldValue = {
 				key: 'affecting_field_value',
 				label: 'settings.form_builder.affecting_field_values',
@@ -148,6 +159,70 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				},
 				answer: this.inputDependencies[this.dependencyIndex]?.affecting_field_value,
 			};
+		} else if (this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE) {
+			this.affectingFieldValue = {
+				key: 'affecting_field_value',
+				label: 'settings.form_builder.affecting_field_values',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: this.inputDependencies[this.dependencyIndex]?.affecting_field_value,
+			};
+		}
+		this.showAffectedFieldValueControl();
+	}
+
+	showAffectedFieldValueControl(): void {
+		this.dependencyGroup(this.dependencyIndex).patchValue({ affected_field_value: null });
+		let affectedField = null;
+		if (this.dependencyGroup(this.dependencyIndex).value.affected_field) {
+			affectedField = this.formFields?.find((field: any) => {
+				return field._id === this.dependencyGroup(this.dependencyIndex).value.affected_field;
+			});
+		}
+
+		switch (affectedField?.type) {
+			case INPUT_BUILDER_TYPES.DROPDOWN_LIST:
+			case INPUT_BUILDER_TYPES.SINGLE_CHOICES:
+			case INPUT_BUILDER_TYPES.MULTIPLE_CHOICES:
+				this.affectedFieldValue = {
+					key: 'affected_field_value',
+					label: 'settings.form_builder.affected_field_value',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					options: affectedField?.options?.length ? affectedField?.options : ([] as Option[]),
+					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
+				};
+				break;
+			case INPUT_BUILDER_TYPES.DATE:
+				this.affectedFieldValue = {
+					key: 'affected_field_value',
+					label: 'settings.form_builder.affected_field_value',
+					type: INPUT_BUILDER_TYPES.DATE,
+					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
+				};
+				break;
+			case INPUT_BUILDER_TYPES.DROPDOWN_VALUES:
+				this.affectedFieldValue = {
+					key: 'affected_field_value',
+					label: 'settings.form_builder.affected_field_value',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: this.selectedDropDownValue,
+					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
+				};
+				break;
+			case INPUT_BUILDER_TYPES.PHONE:
+				this.affectedFieldValue = {
+					key: 'affected_field_value',
+					label: 'settings.form_builder.affected_field_value',
+					type: INPUT_BUILDER_TYPES.PHONE,
+					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
+				};
+				break;
+			default:
+				this.affectedFieldValue = {
+					key: 'affected_field_value',
+					label: 'settings.form_builder.affected_field_value',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
+				};
 		}
 	}
 }

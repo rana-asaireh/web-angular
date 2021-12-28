@@ -9,8 +9,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS } from '@shared/constants';
-import { yearMonthDay } from '@shared/utilities/dates';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	INPUT_DEPENDENCY_ACTIONS,
+} from '@shared/constants';
+import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { apiPaths } from '@shared/api-paths';
+import { ListService } from '../../admin/dropdown-values/list/list.service';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -40,6 +47,7 @@ export class RegistrationFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,9 +57,6 @@ export class RegistrationFormComponent implements OnInit {
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
 	}
-
-	// TODO:: check with abu mousa radio values should be string
-	// TODO:: check with abu mousa date format issue
 
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
@@ -139,6 +144,7 @@ export class RegistrationFormComponent implements OnInit {
 		stepSections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: DynamicInput) => {
 				// TODO :: add in constant
+				// TODO:: check dep for compiste
 				if (field.type !== 'composite' && field.dependency.length) {
 					this.fieldUpdated({
 						dependency: field.dependency,
@@ -149,7 +155,8 @@ export class RegistrationFormComponent implements OnInit {
 									: null
 								: undefined,
 						inputType: field.type,
-						value: field.value, // value of current input
+						value: field.value, // value of current input,
+						options: field.options,
 					});
 				}
 			});
@@ -224,39 +231,49 @@ export class RegistrationFormComponent implements OnInit {
 			}
 			this.fieldUpdated(data);
 		}
+	}
 
-		// dependency
-		// value of current input
-		// value of target input other field
-		// type of current input
+	dateUpdated($event: any): void {
+		if ($event.input.dependency.length) {
+			const data = {
+				dependency: $event.input.dependency,
+				inputType: $event.input.type,
+				value: yearMonthDay($event.event.date), // value of current input
+			};
+			this.fieldUpdated(data);
+		}
 	}
 
 	dropDownChanged($event: any): void {
 		if ($event.input.dependency.length) {
 			const data = {
 				dependency: $event.input.dependency,
-				inputType: $event.input.type, // $event.event.input.controlType,
+				inputType: $event.input.type,
 				value: $event.event.id, // value of current input
+				options: $event.input.options,
 			};
 			this.fieldUpdated(data);
 		}
 	}
 
+	// TODO:: check when the affecting field in composite
 	// TODO:: handle appear id instead of object when action is set value and the value not in list
 	fieldUpdated(fieldData: {
 		dependency: any;
 		checkboxTargetValue?: any;
 		inputType: string;
 		value: string | string[];
+		options?: any[];
 	}): void {
 		let applyCheckboxAction = true;
-		// type
+		// TODO type
 		fieldData.dependency.forEach((dependency: any) => {
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
 			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0].sectionIndex].fields[
 				targetFieldIndex[0].fieldIndex
 			];
 			let sectionFieldControl = null;
+			// get target affected field in composite
 			if (targetFieldIndex[0].subFieldIndex > -1) {
 				sectionFieldControl = this.subFieldGroup(
 					targetFieldIndex[0].sectionIndex,
@@ -269,6 +286,7 @@ export class RegistrationFormComponent implements OnInit {
 				registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0].sectionIndex].fields[
 					targetFieldIndex[0].fieldIndex
 				]?.children?.[targetFieldIndex[0].subFieldIndex];
+				// get target affected field outside composite
 			} else {
 				sectionFieldControl = this.sectionField(
 					targetFieldIndex[0].sectionIndex,
@@ -281,6 +299,7 @@ export class RegistrationFormComponent implements OnInit {
 				const otherFieldToBeEqualed = this.getAffectField(dependency.other_field_to_be_equaled);
 				let otherFieldToBeEqualedControl = null;
 
+				// get other field to be equaled in composite case
 				if (otherFieldToBeEqualed[0].subFieldIndex > -1) {
 					otherFieldToBeEqualedControl = this.sectionField(
 						otherFieldToBeEqualed[0].sectionIndex,
@@ -293,6 +312,7 @@ export class RegistrationFormComponent implements OnInit {
 						otherFieldToBeEqualed[0].field.key,
 						otherFieldToBeEqualed[0].field.children[otherFieldToBeEqualed[0].subFieldIndex].key,
 					);
+					// get other field to be equaled in normal field case
 				} else {
 					otherFieldToBeEqualedControl = this.sectionField(
 						otherFieldToBeEqualed[0].sectionIndex,
@@ -338,7 +358,8 @@ export class RegistrationFormComponent implements OnInit {
 					(dependency.condition === 'value_equal' &&
 						dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
 						fieldData.inputType !== 'multiple_choices') ||
-					(dependency.condition === 'value_equal' && applyCheckboxAction && fieldData.checkboxTargetValue);
+					(dependency.condition === 'value_equal' && applyCheckboxAction && fieldData.checkboxTargetValue) ||
+					dependency.condition === 'has_value';
 
 				const canNotApplyAction =
 					(dependency.condition === 'two_inputs_equals_value' &&
@@ -354,96 +375,142 @@ export class RegistrationFormComponent implements OnInit {
 					(!applyCheckboxAction && fieldData.checkboxTargetValue);
 
 				if (registrationFormField) {
-					if (
-						dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ||
-						dependency.action === INPUT_DEPENDENCY_ACTIONS.REQUIRED
-					) {
-						if (canApplyAction) {
-							registrationFormField.validations = {
-								...registrationFormField.validations,
-								exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? false : true,
-							};
-							// TODO:: check if this important
-							sectionFieldControl.setValidators([Validators.required]);
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							registrationFormField.keyReference = Math.random();
-						} else if (canNotApplyAction) {
-							registrationFormField.validations = {
-								...registrationFormField.validations,
-								exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? true : false,
-							};
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							registrationFormField.keyReference = Math.random();
-						}
-					} else if (
-						dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE ||
-						dependency.action === INPUT_DEPENDENCY_ACTIONS.ENABLE
-					) {
-						if (canApplyAction) {
-							if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
-								sectionFieldControl.disable();
-								registrationFormField.config = {
-									...registrationFormField.config,
-									isReadOnly: true,
+					switch (dependency.action) {
+						case INPUT_DEPENDENCY_ACTIONS.OPTIONAL:
+						case INPUT_DEPENDENCY_ACTIONS.REQUIRED:
+							if (canApplyAction) {
+								registrationFormField.validations = {
+									...registrationFormField.validations,
+									exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? false : true,
 								};
-							} else {
-								sectionFieldControl.enable();
-								registrationFormField.config = {
-									...registrationFormField.config,
-									isReadOnly: false,
+								// TODO:: check if this important
+								sectionFieldControl.setValidators([Validators.required]);
+								registrationFormField.keyReference = Math.random();
+							} else if (canNotApplyAction) {
+								registrationFormField.validations = {
+									...registrationFormField.validations,
+									exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? true : false,
 								};
+								registrationFormField.keyReference = Math.random();
 							}
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							// registrationFormField.keyReference = Math.random();
-						} else if (canNotApplyAction) {
-							if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
-								sectionFieldControl.enable();
-								registrationFormField.config = {
-									...registrationFormField.config,
-									isReadOnly: false,
-								};
-							} else {
-								sectionFieldControl.disable();
-								registrationFormField.config = {
-									...registrationFormField.config,
-									isReadOnly: true,
-								};
-							}
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							registrationFormField.keyReference = Math.random();
-						}
-					} else if (
-						dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ||
-						dependency.action === INPUT_DEPENDENCY_ACTIONS.HIDE
-					) {
-						if (canApplyAction) {
-							dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-								? (registrationFormField.isHidden = false)
-								: (registrationFormField.isHidden = true);
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							registrationFormField.keyReference = Math.random();
-						} else if (canNotApplyAction) {
-							dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-								? (registrationFormField.isHidden = true)
-								: (registrationFormField.isHidden = false);
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							registrationFormField.keyReference = Math.random();
-						}
-					}
-					// TODO :: when set value action when need in builder to show affected_field_value: field to fill it ,
-					else if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SET_VALUE) {
-						if (canApplyAction) {
-							if (this.registrationFormStep) {
-								registrationFormField.value = dependency.affected_field_value;
-								registrationFormField.answer = dependency.affected_field_value;
-							}
+							break;
 
-							sectionFieldControl.patchValue({
-								[targetFieldIndex[0].field.key]: dependency.affected_field_value,
-							});
-							// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-							// registrationFormField.keyReference = Math.random();
-						}
+						case INPUT_DEPENDENCY_ACTIONS.DISABLE:
+						case INPUT_DEPENDENCY_ACTIONS.ENABLE:
+							if (canApplyAction) {
+								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
+									sectionFieldControl.disable();
+									registrationFormField.config = {
+										...registrationFormField.config,
+										isReadOnly: true,
+									};
+								} else {
+									sectionFieldControl.enable();
+									registrationFormField.config = {
+										...registrationFormField.config,
+										isReadOnly: false,
+									};
+								}
+								// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
+								// registrationFormField.keyReference = Math.random();
+							} else if (canNotApplyAction) {
+								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
+									sectionFieldControl.enable();
+									registrationFormField.config = {
+										...registrationFormField.config,
+										isReadOnly: false,
+									};
+								} else {
+									sectionFieldControl.disable();
+									registrationFormField.config = {
+										...registrationFormField.config,
+										isReadOnly: true,
+									};
+								}
+								registrationFormField.keyReference = Math.random();
+							}
+							break;
+						case INPUT_DEPENDENCY_ACTIONS.SHOW:
+						case INPUT_DEPENDENCY_ACTIONS.HIDE:
+							if (canApplyAction) {
+								dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+									? (registrationFormField.isHidden = false)
+									: (registrationFormField.isHidden = true);
+								registrationFormField.keyReference = Math.random();
+							} else if (canNotApplyAction) {
+								dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+									? (registrationFormField.isHidden = true)
+									: (registrationFormField.isHidden = false);
+								registrationFormField.keyReference = Math.random();
+							}
+							break;
+						case INPUT_DEPENDENCY_ACTIONS.SET_VALUE:
+							if (canApplyAction) {
+								if (this.registrationFormStep) {
+									registrationFormField.value = dependency.affected_field_value;
+									registrationFormField.answer = dependency.affected_field_value;
+								}
+
+								sectionFieldControl.patchValue({
+									[targetFieldIndex[0].field.key]: dependency.affected_field_value,
+								});
+								// registrationFormField.keyReference = Math.random();
+							}
+							break;
+						case INPUT_DEPENDENCY_ACTIONS.GREATER_THAN:
+						case INPUT_DEPENDENCY_ACTIONS.LESS_THAN:
+							if (canApplyAction) {
+								// TODO:: check if its date
+								const startDate = new Date(
+									fromNgbDateToDate(generateDateObject(affectingFieldTargetValue)),
+								);
+								startDate.setDate(startDate.getDate() + 2);
+								registrationFormField.validations = {
+									...registrationFormField.validations,
+									[dependency.action === INPUT_DEPENDENCY_ACTIONS.GREATER_THAN
+										? 'min_date'
+										: 'max_date']: generateDateObject(startDate),
+								};
+								registrationFormField.keyReference = Math.random();
+							}
+							break;
+						case INPUT_DEPENDENCY_ACTIONS.MAX_IS_AFFECTING:
+							if (canApplyAction) {
+								const affectingFieldCurrentValue = fieldData.options?.find((option: any) => {
+									return option._id === affectingFieldTargetValue;
+								})?.option;
+								// if the target affected field is number type and affecting field value is number than apply max order
+								if (
+									registrationFormField?.validations?.is_number &&
+									affectingFieldCurrentValue &&
+									!isNaN(+affectingFieldCurrentValue)
+								) {
+									registrationFormField.validations = {
+										...registrationFormField.validations,
+										max: +affectingFieldCurrentValue,
+									};
+									registrationFormField.keyReference = Math.random();
+								}
+								// if drop down value we need to apply max on order
+								else if (registrationFormField?.dropdown_values_key) {
+									this.listService
+										.getItem(
+											apiPaths.admin.dropdownValues[registrationFormField.dropdown_values_key],
+											affectingFieldTargetValue as string,
+											DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+										)
+										.subscribe(data => {
+											if (registrationFormField) {
+												registrationFormField.config = {
+													...registrationFormField.config,
+													orderMaxLimit: data.order,
+												};
+												registrationFormField.keyReference = Math.random();
+											}
+										});
+								}
+							}
+							break;
 					}
 				}
 			}
@@ -525,6 +592,7 @@ export class RegistrationFormComponent implements OnInit {
 		const formValues = this.registrationStepFormGroup.getRawValue();
 		formValues.sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: any) => {
+				// TODO :: check inside composite
 				Object.keys(field).forEach((fieldKey: string) => {
 					// TODO:: optimaize perfoemance and naming
 					field[fieldKey] = yearMonthDay(field[fieldKey]);

@@ -8,6 +8,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-form-builder-step-template',
@@ -119,30 +120,46 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		});
 	}
 
-	showInputConfigModal(field: DynamicInput, sectionIndex: number, fieldIndex: number): void {
+	showInputConfigModal(
+		field: DynamicInput,
+		sectionIndex: number,
+		fieldIndex: number,
+		subFieldIndex: number = -1,
+	): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			size: 'lg',
 			centered: true,
 			backdrop: 'static',
 		});
 
+		console.log('field', field);
+		console.log('sectionIndex', sectionIndex);
+		console.log('fieldIndex', fieldIndex);
+		console.log('subFieldIndex', subFieldIndex);
 		// TODO:: should has a type
+		// generate list of step fields
 		const fieldsList: any = [];
 		this.formStepSections.forEach((sections: RegistrationFormSection) => {
 			sections.fields.forEach((formField: DynamicInput) => {
+				// console.log(formField)
 				// get form fields expect the selected one
 				if (field._id !== formField._id) {
 					fieldsList.push({
 						_id: formField._id,
 						label: formField.label,
 						option: formField.label,
+						options: formField.options,
 						type: formField.type,
+						dropdown_key: formField.dropdown_values_key,
 					});
 					formField.children?.forEach((compositeField: DynamicInput) => {
 						fieldsList.push({
 							_id: compositeField._id,
 							label: compositeField.label,
 							option: compositeField.label,
+							options: compositeField.options,
+							type: compositeField.type,
+							dropdown_key: compositeField.dropdown_values_key,
 						});
 					});
 				}
@@ -155,13 +172,39 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			},
 		);
 		inputConfigModalReference.componentInstance.formFields = fieldsList;
+		inputConfigModalReference.componentInstance.renderCountryWithCity = true;
 		inputConfigModalReference.componentInstance.showDependency = true;
 		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
-				console.log(data);
-				this.formStepSections[sectionIndex].fields[fieldIndex] = data.value;
+				// TODO:: dependency type
+				// format dependency dates
+				data.value?.dependency?.forEach((dependency: any) => {
+					if (dependency.affecting_field_value) {
+						dependency.affecting_field_value = yearMonthDay(dependency.affecting_field_value);
+					}
+					if (dependency.affected_field_value) {
+						dependency.affected_field_value = yearMonthDay(dependency.affected_field_value);
+					}
+				});
+				const updatedField = {
+					_id: this.formStepSections[sectionIndex].fields[fieldIndex]._id,
+					pre_defined: this.formStepSections[sectionIndex].fields[fieldIndex].pre_defined,
+					...data.value,
+				};
+				// update field in composite
+				if (subFieldIndex > -1 && this.formStepSections[sectionIndex].fields[fieldIndex].children) {
+					this.formStepSections[sectionIndex].fields[fieldIndex].children?.splice(
+						subFieldIndex,
+						1,
+						updatedField,
+					);
+				}
+				// update field outside composite
+				else {
+					this.formStepSections[sectionIndex].fields[fieldIndex] = updatedField;
+				}
 			},
 			() => {},
 		);

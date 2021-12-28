@@ -65,9 +65,9 @@
 					[renderCountryWithCity]="false"
 					class="cursor-move w-100"
 				></hyr-dynamic-input-painter>
-				<div class="d-flex align-self-start bg-body">
+				<div class="d-flex align-self-start">
 					<hyr-button
-						classes="btn-white btn-sm"
+						classes="btn-none btn-sm mx-1 border-body"
 						font="fs-14"
 						type="button"
 						icon="edit"
@@ -75,7 +75,7 @@
 					>
 					</hyr-button>
 					<hyr-button
-						classes="btn-none btn-sm"
+						classes="btn-none btn-sm mx-1 border-body"
 						font="fs-14"
 						type="button"
 						icon="delete"
@@ -118,15 +118,26 @@
 							[inputData]="compositeField"
 						></hyr-dynamic-input-painter>
 					</div>
-					<hyr-button
-						classes="btn-light btn-sm mx-2"
-						font="fs-14"
-						type="button"
-						icon="delete"
-						(clicked)="deleteField(sectionIndex, fieldIndex, subFieldIndex)"
-						*ngIf="subItem.children && subItem.children.length > 1"
-					>
-					</hyr-button>
+					<div class="d-flex align-self-start">
+						<hyr-button
+							classes="btn-none btn-sm mx-1 border-body"
+							font="fs-14"
+							type="button"
+							icon="edit"
+							(clicked)="showInputConfigModal(compositeField, sectionIndex, fieldIndex, subFieldIndex)"
+							*ngIf="subItem.children && subItem.children.length > 1 && !subItem.pre_defined"
+						>
+						</hyr-button>
+						<hyr-button
+							classes="btn-none btn-sm mx-1 border-body"
+							font="fs-14"
+							type="button"
+							icon="delete"
+							(clicked)="deleteField(sectionIndex, fieldIndex, subFieldIndex)"
+							*ngIf="subItem.children && subItem.children.length > 1"
+						>
+						</hyr-button>
+					</div>
 				</div>
 			</section>
 		</div>

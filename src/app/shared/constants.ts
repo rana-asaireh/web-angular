@@ -444,6 +444,9 @@ export const INPUT_DEPENDENCY_ACTIONS = {
 	HIDE: 'hide',
 	SHOW: 'show',
 	SET_VALUE: 'set_value',
+	GREATER_THAN: 'greater_than',
+	LESS_THAN: 'less_than',
+	MAX_IS_AFFECTING: 'max_is_affecting',
 };
 
 export const INPUT_BUILDER_INPUTS_ICONS = {

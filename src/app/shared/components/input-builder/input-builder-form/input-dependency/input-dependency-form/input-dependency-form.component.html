@@ -1,56 +1,74 @@
-<div class="row mb-2 py-2 bg-body">
-	<div class="col-md-4">
-		<hyr-dynamic-input-painter
-			[formGroup]="dependencyGroup(dependencyIndex)"
-			[inputData]="condition"
-		></hyr-dynamic-input-painter>
-	</div>
-	<!--    *ngIf="-->
-	<!--    (formGroup.value.inputTypes === inputBuilderType.DROPDOWN_VALUES &&-->
-	<!--    dependencyGroup(index).value.condition === 'value_equal') ||-->
-	<!--    dependencyGroup(index).value.condition === 'two_inputs_equals_value'-->
-	<!--    "-->
-	<div
-		class="col-md-4"
-		*ngIf="
-			(dependencyGroup(dependencyIndex).value.condition === 'value_equal' ||
-				dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value') &&
-			affectingFieldValue
-		"
-	>
-		<hyr-dynamic-input-painter
-			[formGroup]="dependencyGroup(dependencyIndex)"
-			[inputData]="affectingFieldValue"
-		></hyr-dynamic-input-painter>
-	</div>
-	<div
-		class="col-md-4"
-		*ngIf="
-			dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value' ||
-			dependencyGroup(dependencyIndex).value.condition === 'two_inputs_same_value'
-		"
-	>
-		<hyr-dynamic-input-painter
-			[formGroup]="dependencyGroup(dependencyIndex)"
-			[inputData]="otherFieldToBeEqualed"
-		></hyr-dynamic-input-painter>
-	</div>
-	<div class="col-md-4">
-		<hyr-dynamic-input-painter
-			[formGroup]="dependencyGroup(dependencyIndex)"
-			[inputData]="action"
-		></hyr-dynamic-input-painter>
-	</div>
-	<div class="col-md-4" *ngIf="affectedField">
-		<hyr-dynamic-input-painter
-			[formGroup]="dependencyGroup(dependencyIndex)"
-			[inputData]="affectedField"
-		></hyr-dynamic-input-painter>
+<div class="row bg-body px-2 mb-2">
+	<div class="row py-2 col-md-11 px-0">
+		<div class="col-md-6">
+			<hyr-dynamic-input-painter
+				[formGroup]="dependencyGroup(dependencyIndex)"
+				[inputData]="condition"
+				(dropDownChanged)="showAffectedFieldValueControl()"
+			></hyr-dynamic-input-painter>
+		</div>
+		<!--    *ngIf="-->
+		<!--    (formGroup.value.inputTypes === inputBuilderType.DROPDOWN_VALUES &&-->
+		<!--    dependencyGroup(index).value.condition === 'value_equal') ||-->
+		<!--    dependencyGroup(index).value.condition === 'two_inputs_equals_value'-->
+		<!--    "-->
+		<div
+			class="col-md-6"
+			*ngIf="
+				(dependencyGroup(dependencyIndex).value.condition === 'value_equal' ||
+					dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value') &&
+				affectingFieldValue
+			"
+		>
+			<hyr-dynamic-input-painter
+				[formGroup]="dependencyGroup(dependencyIndex)"
+				[inputData]="affectingFieldValue"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div
+			class="col-md-6"
+			*ngIf="
+				dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value' ||
+				dependencyGroup(dependencyIndex).value.condition === 'two_inputs_same_value'
+			"
+		>
+			<hyr-dynamic-input-painter
+				[formGroup]="dependencyGroup(dependencyIndex)"
+				[inputData]="otherFieldToBeEqualed"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-6">
+			<hyr-dynamic-input-painter
+				[formGroup]="dependencyGroup(dependencyIndex)"
+				[inputData]="action"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-6" *ngIf="affectedField">
+			<hyr-dynamic-input-painter
+				[formGroup]="dependencyGroup(dependencyIndex)"
+				[inputData]="affectedField"
+				(dropDownChanged)="showAffectedFieldValueControl()"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div
+			class="col-md-6"
+			*ngIf="
+				affectedFieldValue &&
+				formGroup.value?.dependency[dependencyIndex].affected_field &&
+				formGroup.value?.dependency[dependencyIndex].action === 'value_equal'
+			"
+		>
+			<hyr-dynamic-input-painter
+				[formGroup]="dependencyGroup(dependencyIndex)"
+				[inputData]="affectedFieldValue"
+			></hyr-dynamic-input-painter>
+		</div>
 	</div>
 	<hyr-button
 		icon="delete"
+		font="fs-14"
 		(clicked)="removeDependency.emit(dependencyIndex)"
-		classes="fs-12 px-2 light-shadow text-danger primary-border"
+		classes="px-2 light-shadow text-danger primary-border"
 	>
 	</hyr-button>
 </div>

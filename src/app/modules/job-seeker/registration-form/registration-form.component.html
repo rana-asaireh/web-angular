@@ -17,7 +17,7 @@
 		>
 			<div class="p-3" *ngIf="!field.children?.length && !field.isHidden">
 				<!-- single fields input -->
-				{{ field._id }}
+				<!--				{{ field._id }}-->
 				<hyr-dynamic-input-painter
 					*ngIf="sectionField(sectionIndex, fieldIndex)"
 					[formGroup]="sectionField(sectionIndex, fieldIndex)"
@@ -26,13 +26,14 @@
 					[selectedCountry]="getCountryId(sectionIndex)"
 					(checkboxUpdated)="checkboxUpdated($event)"
 					(dropDownChanged)="dropDownChanged($event)"
+					(dateChanged)="dateUpdated($event)"
 					[keyReference]="field.keyReference"
 				></hyr-dynamic-input-painter>
 			</div>
 
 			<!-- composite fields input -->
 			<div *ngIf="field.children?.length && !field.isHidden" class="bg-white p-3 my-3 primary-border">
-				{{ field._id }}
+				<!--				{{ field._id }}-->
 				<h6 class="text-capitalize">{{ field.label }}</h6>
 				<!-- composite fields groups -->
 				<div
@@ -74,7 +75,7 @@
 							></hyr-button>
 						</div>
 						<div *ngFor="let subField of field.children; let subIndex = index">
-							{{ subField._id }}
+							<!--							{{ subField._id }}-->
 							<ng-container *ngIf="!subField.isHidden">
 								<hyr-dynamic-input-painter
 									[formGroup]="
@@ -94,6 +95,9 @@
 											mainCompositeFieldIndex
 										)
 									"
+									(checkboxUpdated)="checkboxUpdated($event)"
+									(dropDownChanged)="dropDownChanged($event)"
+									(dateChanged)="dateUpdated($event)"
 								></hyr-dynamic-input-painter>
 							</ng-container>
 						</div>

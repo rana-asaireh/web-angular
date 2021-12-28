@@ -17,7 +17,7 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 	// TODO:: check why the id not send on update input
 	// TODO:: types
 	@Input() inputDependencies: any;
-	@Input() selectedInputTypeValue: any;
+	@Input() selectedInputTypeValue: string | undefined;
 
 	get dependencyArray(): FormArray {
 		return this.formGroup.get('dependency') as FormArray;
@@ -30,20 +30,25 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 		this.formGroup.addControl(
 			'dependency',
 			this.fb.array(
-				this.inputDependencies.map(() => {
-					return new FormGroup({
-						condition: new FormControl(''),
-						affected_field: new FormControl(''),
-						affecting_field_value: new FormControl([]),
-						other_field_to_be_equaled: new FormControl(''),
-						action: new FormControl(''),
-					});
-				}),
+				this.inputDependencies.length
+					? this.inputDependencies?.map((dependency: any) => {
+							return new FormGroup({
+								condition: new FormControl(dependency.condition),
+								affected_field: new FormControl(dependency.affected_field),
+								affected_field_value: new FormControl(dependency.affected_field_value),
+								affecting_field_value: new FormControl(dependency.affecting_field_value),
+								other_field_to_be_equaled: new FormControl(dependency.other_field_to_be_equaled),
+								action: new FormControl(dependency.action),
+							});
+					  })
+					: [],
 			),
 		);
 	}
 
+	// TODO syntax error on open edit modal when field just added
 	ngOnChanges(changes: SimpleChanges): void {
+		// TODO:: apply this on change drop down value key
 		// reset dependencies when change input type
 		if (changes.selectedInputTypeValue?.currentValue !== changes.selectedInputTypeValue?.previousValue) {
 			this.dependencyArray.clear();
@@ -56,6 +61,7 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 			this.fb.group({
 				condition: new FormControl(''),
 				affected_field: new FormControl(''),
+				affected_field_value: new FormControl(''),
 				affecting_field_value: new FormControl([]),
 				other_field_to_be_equaled: new FormControl(''),
 				action: new FormControl(''),

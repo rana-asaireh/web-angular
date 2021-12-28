@@ -160,9 +160,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			'settings.form_builder.add_new_registration_form',
 		);
 		modalReference.componentInstance.advancedSettings = this.advancedSettings;
-		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.submit_evaluation_confirmation_body',
-		);
 		modalReference.result.then(
 			(advancedSettings: { english_name: string; arabic_name: string; icon: string }) => {
 				this.advancedSettings = advancedSettings;

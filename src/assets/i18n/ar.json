@@ -926,7 +926,8 @@
             "affected_field": "الحقل المتأثر",
             "affecting_drop_down_values": "قيم القائمة المؤثرة",
             "affecting_field_values": "القيم المؤثرة",
-            "other_field_to_be_equaled": "الحقل الاخر الذي يجب ان يكون متساوي"
+            "other_field_to_be_equaled": "الحقل الاخر الذي يجب ان يكون متساوي",
+            "affected_field_value": "قيمة الحقل المتأثر"
         },
 		"dictionary": {
 			"dictionary": "القاموس",

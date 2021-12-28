@@ -27,6 +27,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() renderCountryWithCity = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
+	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -54,7 +55,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnChanges(): void {
-		// console.log(this.inputData)
 		if (this.inputData) {
 			this.comment = new TextArea({
 				key: this.inputData.label + '_comment',
@@ -84,7 +84,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	generateInputSchema(): void {
-		// console.log(this.inputData)
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.TEXT_INPUT:
 			case this.inputBuilderTypes.FREE_TEXT:
@@ -97,8 +96,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						...this.inputData?.config,
 					},
+					type: this.inputData?.validations?.is_number ? 'number' : 'text',
 					validation: {
 						required: this.inputData?.validations?.exists,
+						max: this.inputData?.validations?.max,
 					},
 				};
 				this.inputSchema =
@@ -170,7 +171,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				// TODO handle multiple selections value
 				let answer =
 					this.inputData.answer && Array.isArray(this.inputData.answer)
-						? this.inputData.answer[0]
+						? this.inputData.answer?.[0]
 						: this.inputData.answer;
 				if (this.isCityOrUniversity) {
 					if (answer && Array.isArray(answer)) {
@@ -200,7 +201,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
-						...this.inputData?.config,
+						...this.inputData.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
@@ -234,7 +235,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 						};
 					}),
 				});
-				console.log(this.inputSchema);
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.UPLOAD:
@@ -242,7 +242,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key || this.inputData.label,
 					value:
 						typeof this.inputData.answer !== 'undefined'
-							? Array.isArray(this.inputData.answer[0])
+							? Array.isArray(this.inputData.answer?.[0])
 								? this.inputData.answer[0]
 								: this.inputData.answer.toString()
 							: '',
@@ -269,6 +269,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					validation: {
+						min: this.inputData?.validations?.min_date,
+						max: this.inputData?.validations?.max_date,
 						required: this.inputData?.validations?.exists,
 					},
 				});
@@ -282,12 +284,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 					config: {
 						...this.inputData?.config,
 					},
-					value:
-						typeof this.inputData.answer !== 'undefined'
-							? Array.isArray(this.inputData.answer[0])
-								? this.inputData.answer[0]
-								: this.inputData.answer.toString()
-							: '',
+					value: this.inputData.answer
+						? Array.isArray(this.inputData.answer?.[0])
+							? this.inputData.answer[0]
+							: this.inputData.answer.toString()
+						: '',
 					validation: { required: this.inputData?.validations?.exists },
 				});
 				this.addSchemaControl();
@@ -356,6 +357,14 @@ export class DynamicInputPainterComponent implements OnChanges {
 		}
 
 		this.checkboxUpdated.emit({ event: $event, input: inputData });
+	}
+
+	dateUpdated($event: any, inputData: DynamicInput): void {
+		this.dateChanged.emit({ event: $event, input: inputData });
+	}
+
+	dropDownUpdated($event: any, inputData: DynamicInput): void {
+		this.dropDownChanged.emit({ event: $event, input: inputData });
 	}
 
 	addCommentControl(): void {

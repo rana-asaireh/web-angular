@@ -35,6 +35,7 @@ export interface DynamicInputConfigs {
 	focus?: boolean;
 	multiple?: boolean;
 	isReadOnly?: boolean;
+	orderMaxLimit?: number;
 }
 
 export interface Validations {
@@ -43,7 +44,10 @@ export interface Validations {
 	maxLength?: number;
 	email?: boolean;
 	max_date?: string;
+	min_date?: string;
 	is_number?: boolean;
+	// TODO :: unify this with backend
+	max?: number;
 }
 
 export interface Option {

@@ -15,6 +15,7 @@ import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.ser
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
+
 @Component({
 	selector: 'hyr-dropdown-values-renderer',
 	templateUrl: './dropdown-values-renderer.component.html',
@@ -44,6 +45,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
+	formattedResponseData: any;
 
 	constructor(
 		private listService: ListService,
@@ -83,6 +85,21 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 					options: this.fieldSchema ? this.fieldSchema.options : [],
 				}),
 			};
+
+			if (this.inputSchema.config?.orderMaxLimit) {
+				// limit options to the max order in case there a limit order config
+				this.fieldSchema.options = this.formattedResponseData
+					?.filter((item: any) => {
+						return item.order <= this.inputSchema.config?.orderMaxLimit;
+					})
+					.map((option: any, index: number) => {
+						return {
+							id: index,
+							key: option._id,
+							value: option.job_post || option.job_seeker || option.name,
+						};
+					});
+			}
 		}
 	}
 
@@ -113,6 +130,10 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	loadList(term: string = ''): void {
+		// for nationalities populate the countries as options
+		if (this.dropdownKey === DROPDOWN_VALUES.NATIONALITIES) {
+			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
+		}
 		if (this.dropdownKey) {
 			const options = {
 				name: term,
@@ -128,10 +149,19 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	setupDropDownOptions(responseData: any[]): void {
+		this.formattedResponseData = responseData;
+
+		// if there is orderMaxLimit then limit the list to the max of this order
+		if (this.inputSchema.config?.orderMaxLimit) {
+			this.formattedResponseData = responseData?.filter((item: any) => {
+				return item.order <= this.inputSchema.config?.orderMaxLimit;
+			});
+		}
+
 		this.fieldSchema.options?.splice(
 			0,
 			this.fieldSchema.options.length,
-			...responseData?.map((option: any, index: number) => {
+			...this.formattedResponseData?.map((option: any, index: number) => {
 				return {
 					id: index,
 					key: option._id,
@@ -139,6 +169,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				};
 			}),
 		);
+
 		// check for the option if it in the first 10 items, else load its details from backend and add it to the list
 		this.checkIfCurrentValueExist();
 		this.ref.detectChanges();

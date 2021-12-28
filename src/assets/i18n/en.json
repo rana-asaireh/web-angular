@@ -984,7 +984,8 @@
             "affected_field": "Affected Field",
             "affecting_drop_down_values": "Affecting Drop Down Values",
             "affecting_field_values": "Affecting Field Values",
-            "other_field_to_be_equaled": "Other Field To Be Equaled"
+            "other_field_to_be_equaled": "Other Field To Be Equaled",
+            "affected_field_value": "Affected field value"
         },
         "dictionary": {
             "create_new": "Create New",

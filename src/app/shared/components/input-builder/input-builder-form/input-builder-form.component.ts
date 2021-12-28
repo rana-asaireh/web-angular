@@ -28,6 +28,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	selectedDropDownValue: DROPDOWN_VALUES | undefined;
 	selectedInputTypeValue: string | undefined;
+	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
@@ -127,7 +128,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.initializeForm();
-		console.log(this.inputData);
 	}
 
 	initializeForm(): void {
@@ -224,7 +224,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	dropDownValueChanged($event: any): void {
-		console.log($event);
 		this.selectedDropDownValue = $event.id;
 	}
 
