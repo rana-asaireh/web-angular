@@ -50,7 +50,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	agenciesString = '';
 	JOB_STATUS = JOB_STATUS;
-	showWaiting = false;
+	showWaitingOtherApproversMessage = false; // this will be appeared if the approver can't approve yet.
 	jobSelected: InputBase<string | boolean> = new Checkbox({
 		key: 'jobSelected',
 		label: '',
@@ -101,7 +101,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
 
 		if (this.actions.length && this.showActions && this.actions.every(action => action.disabled)) {
-			this.showWaiting = true;
+			this.showWaitingOtherApproversMessage = true;
 			this.showActions = false;
 		}
 	}
