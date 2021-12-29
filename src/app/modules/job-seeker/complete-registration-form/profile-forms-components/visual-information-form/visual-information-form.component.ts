@@ -28,6 +28,7 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 			mainHint: 'job_seeker.profile_picture',
 			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
+			showPreviewContainer: true,
 		},
 	});
 	profileVideo: InputBase<string> = new FileUpload({
