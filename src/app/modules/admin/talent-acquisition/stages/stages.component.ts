@@ -20,6 +20,7 @@ import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -53,9 +54,9 @@ export class StagesComponent implements OnInit {
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 	filters: Filters | null = null;
-	searchQuery: { page?: number; job_post?: string; stage?: string } = {};
+	searchQuery: { page?: number; job_post?: string; stage?: string; questionnaire_filters?: string } = {};
 	websiteSettings!: WebsiteSettings;
-
+	questionnaireFilters: JobQuestionsFilterResult | undefined;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -191,6 +192,9 @@ export class StagesComponent implements OnInit {
 		this.searchQuery = {
 			page: page || 1,
 			job_post: jobId || '',
+			...(this.questionnaireFilters?.filters.length && {
+				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
+			}),
 			...params,
 		};
 		if (stageId) {
@@ -242,6 +246,11 @@ export class StagesComponent implements OnInit {
 				this.getApplicantsList(this.jobId, this.activeStage._id);
 			});
 		}
+	}
+
+	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
+		this.questionnaireFilters = questionnaireFilters;
+		this.reset();
 	}
 
 	closeModal(): void {

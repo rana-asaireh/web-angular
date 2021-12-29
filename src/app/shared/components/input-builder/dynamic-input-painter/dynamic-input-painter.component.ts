@@ -19,6 +19,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
 	@Input() disabled = false;
+	@Input() showComment = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
