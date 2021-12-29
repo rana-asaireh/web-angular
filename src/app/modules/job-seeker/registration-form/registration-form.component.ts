@@ -153,7 +153,7 @@ export class RegistrationFormComponent implements OnInit {
 			section.fields.forEach((field: DynamicInput) => {
 				// TODO :: add in constant
 				// TODO:: check dep for compiste
-				if (field.type !== 'composite' && field.dependency.length) {
+				if (field.type !== 'composite' && field.dependency?.length) {
 					this.fieldUpdated({
 						dependency: field.dependency,
 						checkboxTargetValue:
