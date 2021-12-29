@@ -121,14 +121,13 @@ export class StagesComponent implements OnInit {
 
 		this.stagesList = stages;
 
-		// TODO: we need to check what recruiter have access to and for hiring managers, they not allowed to enter applications list totally
-		/* 	if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
 			// this means this is the hiring manager of the job so show only the shared stage
 			this.goToSharedStage();
-		} else { */
-		const urlParams = this.processFilterService.processFilters([], isOnLoad);
-		this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
-		// }
+		} else {
+			const urlParams = this.processFilterService.processFilters([], isOnLoad);
+			this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
+		}
 	}
 
 	goToSharedStage(): void {
