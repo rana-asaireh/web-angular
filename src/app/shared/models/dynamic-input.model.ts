@@ -1,11 +1,12 @@
 import { DROPDOWN_VALUES } from '@shared/constants';
+import { EffectAllowed } from 'ngx-drag-drop';
 
 export interface DynamicInput {
+	_id?: string;
 	placeholder?: string;
-	key?: string;
+	key: string;
 	label: string;
 	type: string;
-	validations: Validations;
 	options?: Option[];
 	answer?: string[];
 	comment?: string;
@@ -15,19 +16,32 @@ export interface DynamicInput {
 	config?: DynamicInputConfigs;
 	value?: any;
 	dropdown_values_options_exist?: boolean;
+	children?: DynamicInput[];
+	validations?: Validations;
+	allowed_effect?: EffectAllowed;
+	pre_defined?: boolean;
+	multiple?: boolean;
+	deleted?: boolean;
 }
 
 export interface DynamicInputConfigs {
 	hideTopLabel?: boolean;
+	classes?: string;
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
+	focus?: boolean;
 	radioListClasses?: string;
 	multiple?: boolean;
 }
 
 export interface Validations {
 	exists?: boolean;
+	minLength?: number;
+	maxLength?: number;
+	email?: boolean;
+	max_date?: string;
+	is_number?: boolean;
 }
 
 export interface Option {

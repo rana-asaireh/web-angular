@@ -8,7 +8,7 @@ import { InputBuilderModalComponent } from '@shared/components/input-builder/inp
 import { JobQuestionsService } from '../../service/job-questions.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Location } from '@angular/common';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -83,13 +83,11 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 			backdrop: 'static',
 		});
 
-		this.inputBuilderModalReference.componentInstance.availableInputTypes = {
-			text_box: true,
-			single_option: true,
-			multiple_options: true,
-			dropdown_values: false,
-			dropdown_list: false,
-		};
+		this.inputBuilderModalReference.componentInstance.availableInputTypes = [
+			INPUT_BUILDER_TYPES.TEXT_INPUT,
+			INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+			INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		];
 		this.inputBuilderModalReference.componentInstance.inputData = input;
 		this.inputBuilderModalReference.componentInstance.showValidations = true;
 
