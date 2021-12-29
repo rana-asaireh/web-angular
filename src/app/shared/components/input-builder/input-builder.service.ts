@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
 import { snakeCase } from '@shared/utilities/string';
 
 @Injectable({
@@ -15,8 +15,8 @@ export class InputBuilderService {
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: formValues.inputLabel
-				? snakeCase(formValues.inputLabel).trim().replace('.', '')
-				: snakeCase(formValues.inputKey).replace('.', ''),
+				? snakeCase(formValues.inputLabel).trim().replace(/\./g, '')
+				: snakeCase(formValues.inputKey).replace(/\./g, ''),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			validations: {
@@ -35,5 +35,28 @@ export class InputBuilderService {
 			dropdown_values_key: formValues.dropdownValues,
 			dependency: formValues.dependency,
 		};
+	}
+
+	checkIfAllDependenciesAreValid(dependencies: Dependency[]): boolean {
+		return dependencies?.every((dependency: Dependency) => {
+			return (
+				((dependency.affected_field &&
+					dependency.condition &&
+					dependency.action &&
+					dependency.action !== INPUT_DEPENDENCY_ACTIONS.SET_VALUE) ||
+					(dependency.affected_field &&
+						dependency.condition &&
+						dependency.action === INPUT_DEPENDENCY_ACTIONS.SET_VALUE &&
+						dependency.affected_field_value)) &&
+				(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL &&
+						(dependency.affecting_field_value.length || dependency.affecting_field_value.year)) ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
+						(dependency.affecting_field_value.length || dependency.affecting_field_value.year) &&
+						dependency.other_field_to_be_equaled) ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_SAME_VALUE &&
+						dependency.other_field_to_be_equaled))
+			);
+		});
 	}
 }

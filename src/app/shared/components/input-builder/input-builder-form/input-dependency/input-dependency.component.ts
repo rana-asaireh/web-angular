@@ -15,7 +15,7 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 	@Input() selectedDropDownValue: DROPDOWN_VALUES | undefined;
 	@Input() formFields: DynamicInput[] | undefined;
 	// TODO:: types
-	@Input() inputDependencies: any;
+	@Input() inputDependencies: any = [];
 	@Input() selectedInputTypeValue: string | undefined;
 
 	get dependencyArray(): FormArray {
@@ -29,7 +29,7 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 		this.formGroup.addControl(
 			'dependency',
 			this.fb.array(
-				this.inputDependencies.length
+				this.inputDependencies?.length
 					? this.inputDependencies?.map((dependency: any) => {
 							return new FormGroup({
 								condition: new FormControl(dependency.condition),
@@ -45,7 +45,6 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 		);
 	}
 
-	// TODO:: check why date = disable not work
 	// TODO syntax error on open edit modal when field just added
 	ngOnChanges(changes: SimpleChanges): void {
 		// reset dependencies when change input type or drop down value type
@@ -57,7 +56,7 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 	}
 
 	clearDependencies(): void {
-		this.dependencyArray.clear();
+		this.dependencyArray?.clear();
 		this.inputDependencies = [];
 	}
 

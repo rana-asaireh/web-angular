@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { RegistrationFormSection } from '@shared/models/registration-form.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -131,16 +131,11 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			backdrop: 'static',
 		});
 
-		console.log('field', field);
-		console.log('sectionIndex', sectionIndex);
-		console.log('fieldIndex', fieldIndex);
-		console.log('subFieldIndex', subFieldIndex);
 		// TODO:: should has a type
 		// generate list of step fields
 		const fieldsList: any = [];
 		this.formStepSections.forEach((sections: RegistrationFormSection) => {
 			sections.fields.forEach((formField: DynamicInput) => {
-				// console.log(formField)
 				// get form fields expect the selected one
 				if (field._id !== formField._id) {
 					fieldsList.push({
@@ -148,8 +143,13 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 						label: formField.label,
 						option: formField.label,
 						options: formField.options,
-						type: formField.type,
-						dropdown_key: formField.dropdown_values_key,
+						type: formField.validations?.isFloat
+							? 'number'
+							: formField.validations?.isEmail
+							? 'email'
+							: formField.type,
+						dropdown_values_key: formField.dropdown_values_key,
+						validations: formField.validations,
 					});
 					formField.children?.forEach((compositeField: DynamicInput) => {
 						fieldsList.push({
@@ -157,8 +157,13 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 							label: compositeField.label,
 							option: compositeField.label,
 							options: compositeField.options,
-							type: compositeField.type,
-							dropdown_key: compositeField.dropdown_values_key,
+							type: formField.validations?.isFloat
+								? 'number'
+								: formField.validations?.isEmail
+								? 'email'
+								: formField.type,
+							dropdown_values_key: compositeField.dropdown_values_key,
+							validations: formField.validations,
 						});
 					});
 				}
@@ -177,9 +182,8 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
-				// TODO:: dependency type
 				// format dependency dates
-				data.value?.dependency?.forEach((dependency: any) => {
+				data.value?.dependency?.forEach((dependency: Dependency) => {
 					if (dependency.affecting_field_value) {
 						dependency.affecting_field_value = yearMonthDay(dependency.affecting_field_value);
 					}

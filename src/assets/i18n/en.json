@@ -1031,6 +1031,7 @@
             "remove_step": "Remove Step",
             "cant_move_country_when_section_has_city_university": "Can't move country when section has city or university",
             "when": "When",
+            "apply_action_when_condition": "Apply Action When Condition",
             "condition": "Condition",
             "action": "Action",
             "values_list": "Values List",
@@ -1040,7 +1041,23 @@
             "affecting_field_values": "Affecting Field Values",
             "other_field_to_be_equaled": "Other Field To Be Equaled",
             "affected_field_value": "Affected field value",
-             "email": "Email"
+             "email": "Email",
+            "max_is_affecting_action_warning": "This action will be applied if the affecting and affected fields have order, or if the affecting values is number and the affected field of type number",
+            "has_value": "Has value",
+            "value_equals": "Value equals",
+            "two_inputs_equals_value": "Affecting field and another one equal a specific value",
+            "two_inputs_have_same_value": "Two fields have same value",
+            "should_has_max_affecting_value": "Should has the max of affecting field value",
+            "should_be_greater_than": "Should be greater than",
+            "should_be_less_than": "Should be less than",
+            "hide": "Hide",
+            "disable": "Disable",
+            "optional": "Optional",
+            "required": "Required",
+            "set_value": "Set value",
+            "please_make_sure_all_dependencies_are_valid": "Please Make Sure All Dependencies Are Valid"
+        },
+        "fields_list": {
         },
         "dictionary": {
             "create_new": "Create New",

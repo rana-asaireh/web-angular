@@ -4,14 +4,15 @@
 			<hyr-dynamic-input-painter
 				[formGroup]="dependencyGroup(dependencyIndex)"
 				[inputData]="condition"
-				(dropDownChanged)="showAffectedFieldValueControl()"
+				(dropDownChanged)="initAffectedFieldValueControl()"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div
 			class="col-md-6 p-1"
 			*ngIf="
-				(dependencyGroup(dependencyIndex).value.condition === 'value_equal' ||
-					dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value') &&
+				(dependencyGroup(dependencyIndex).value.condition === inputDependencyConditions.VALUE_EQUAL ||
+					dependencyGroup(dependencyIndex).value.condition ===
+						inputDependencyConditions.TWO_INPUTS_EQUALS_VALUE) &&
 				affectingFieldValue
 			"
 		>
@@ -23,8 +24,9 @@
 		<div
 			class="col-md-6 p-1"
 			*ngIf="
-				dependencyGroup(dependencyIndex).value.condition === 'two_inputs_equals_value' ||
-				dependencyGroup(dependencyIndex).value.condition === 'two_inputs_same_value'
+				dependencyGroup(dependencyIndex).value.condition ===
+					inputDependencyConditions.TWO_INPUTS_EQUALS_VALUE ||
+				dependencyGroup(dependencyIndex).value.condition === inputDependencyConditions.TWO_INPUTS_SAME_VALUE
 			"
 		>
 			<hyr-dynamic-input-painter
@@ -36,13 +38,14 @@
 			<hyr-dynamic-input-painter
 				[formGroup]="dependencyGroup(dependencyIndex)"
 				[inputData]="action"
+				(dropDownChanged)="onActionChanged($event)"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="col-md-6 p-1" *ngIf="affectedField">
+		<div class="col-md-6 p-1" *ngIf="affectedField && formGroup.value?.dependency[dependencyIndex].action">
 			<hyr-dynamic-input-painter
 				[formGroup]="dependencyGroup(dependencyIndex)"
 				[inputData]="affectedField"
-				(dropDownChanged)="showAffectedFieldValueControl()"
+				(dropDownChanged)="initAffectedFieldValueControl()"
 			></hyr-dynamic-input-painter>
 		</div>
 		<div
@@ -50,7 +53,7 @@
 			*ngIf="
 				affectedFieldValue &&
 				formGroup.value?.dependency[dependencyIndex].affected_field &&
-				formGroup.value?.dependency[dependencyIndex].action === 'value_equal'
+				formGroup.value?.dependency[dependencyIndex].action === inputDependencyActions.SET_VALUE
 			"
 		>
 			<hyr-dynamic-input-painter
@@ -58,12 +61,17 @@
 				[inputData]="affectedFieldValue"
 			></hyr-dynamic-input-painter>
 		</div>
+		<label
+			class="text-warning fs-11 font-italic"
+			*ngIf="formGroup.value?.dependency[dependencyIndex].action === inputDependencyActions.MAX_IS_AFFECTING"
+			>{{ 'settings.form_builder.max_is_affecting_action_warning' | translate }}</label
+		>
 	</div>
 	<hyr-button
 		icon="delete"
 		font="12"
 		type="button"
-		classes="p-1 primary-border primary-radius btn-sm mt-3"
+		classes="p-1 bg-white primary-border primary-radius btn-sm mt-3"
 		(clicked)="removeDependency.emit(dependencyIndex)"
 	>
 	</hyr-button>

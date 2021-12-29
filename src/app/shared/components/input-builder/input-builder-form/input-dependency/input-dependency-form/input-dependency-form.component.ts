@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { FormArray, FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { INPUT_DEPENDENCY_ACTIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-input-dependency-form',
@@ -17,6 +19,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 	@Input() dependencyIndex!: number;
 	// TODO:: type
 	// TODO:: check why the id not send on update input
+	// TODO:: check min length if applied in validations
 	@Input() inputDependencies: any;
 	@Input() selectedInputTypeValue: string | undefined;
 	@Output() removeDependency = new EventEmitter();
@@ -27,25 +30,32 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 	affectedFieldValue: DynamicInput | undefined;
 	otherFieldToBeEqualed: DynamicInput | undefined;
 	affectingFieldValue!: DynamicInput | undefined;
+	inputDependencyActions = INPUT_DEPENDENCY_ACTIONS;
+	inputDependencyConditions = INPUT_DEPENDENCY_CONDITIONS;
 
 	dependencyGroup(index: number): FormGroup {
 		return this.dependencyArray.controls[index] as FormGroup;
 	}
 
-	constructor() {}
+	constructor(private translate: TranslateService) {}
 
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {
+		// TODO reflect new options to options list
+		// TODO reflect changing types
 		if (this.formFields) {
-			const formFieldsList = this.formFields.map((field: DynamicInput) => {
-				return {
-					_id: field._id as string,
-					label: field.label,
-					option: field.label,
-				};
-			});
+			this.initAffectingFieldControl();
+			this.initAffectedFieldControl();
+			this.initConditionFieldControl();
+			this.initActionFieldControl();
+			this.initOtherFieldToBeEqualedFieldControl();
+			this.initAffectedFieldValueControl();
+		}
+	}
 
+	initOtherFieldToBeEqualedFieldControl(): void {
+		if (this.formFields) {
 			const fieldsWithSameType = this.formFields
 				.filter((field: DynamicInput) => {
 					return field.type === this.formGroup.value.inputTypes;
@@ -57,59 +67,6 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 						option: field.label,
 					};
 				});
-
-			this.condition = {
-				key: 'condition',
-				label: 'settings.form_builder.condition',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				validations: {
-					exists: true,
-				},
-				options: [
-					{ _id: 'has_value', label: 'when has value', option: 'When Has Value' },
-					{ _id: 'value_equal', label: 'when value equals', option: 'When Value Equals' },
-					{ _id: 'two_inputs_equals_value', label: '2 input equals', option: '2 inputs equals a value' },
-					{
-						_id: 'two_inputs_same_value',
-						label: '2 input with same value',
-						option: '2 inputs with same value',
-					},
-				] as Option[],
-				answer: this.inputDependencies[this.dependencyIndex]?.condition,
-			};
-			this.action = {
-				key: 'action',
-				label: 'settings.form_builder.action',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				validations: {
-					exists: true,
-				},
-				options: [
-					{ _id: 'hide', label: 'hide', option: 'hide field' },
-					{ _id: 'disable', label: 'disable', option: 'disable field' },
-					{ _id: 'optional', label: 'optional', option: 'make optional' },
-					{ _id: 'required', label: 'required', option: 'make required' },
-					{
-						_id: 'max_is_affecting',
-						label: 'max_is_affecting',
-						option: 'should has the max of affecting field',
-					}, // for inputs with order
-					{ _id: 'greater_than', label: 'greater_than', option: 'should be greater than' }, // for dates
-					{ _id: 'less_than', label: 'less_than', option: 'should be less than' }, // for dates
-					{ _id: 'value_equal', label: 'value_equal', option: 'make value equals' }, // select or max of affecting
-				] as Option[],
-				answer: this.inputDependencies[this.dependencyIndex]?.action,
-			};
-			this.affectedField = {
-				key: 'affected_field',
-				label: 'settings.form_builder.affected_field',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				validations: {
-					exists: true,
-				},
-				options: [...formFieldsList] as Option[],
-				answer: this.inputDependencies[this.dependencyIndex]?.affected_field,
-			};
 			this.otherFieldToBeEqualed = {
 				key: 'other_field_to_be_equaled',
 				label: 'settings.form_builder.other_field_to_be_equaled',
@@ -118,111 +75,259 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					exists: true,
 				},
 				options: [...fieldsWithSameType] as Option[],
-				answer: this.inputDependencies[this.dependencyIndex]?.other_field_to_be_equaled,
+				answer: this.inputDependencies
+					? this.inputDependencies[this.dependencyIndex]?.other_field_to_be_equaled
+					: undefined,
 			};
 		}
+	}
 
-		// TODO convert to switch
-		if (
-			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+	initConditionFieldControl(): void {
+		this.condition = {
+			key: 'condition',
+			label: 'settings.form_builder.apply_action_when_condition',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			validations: {
+				exists: true,
+			},
+			options: [
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
+				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+					? [
+							{
+								_id: this.inputDependencyConditions.HAS_VALUE,
+								label: this.inputDependencyConditions.HAS_VALUE,
+								option: this.translate.instant('settings.form_builder.has_value'),
+							},
+					  ]
+					: []),
+				{
+					_id: this.inputDependencyConditions.VALUE_EQUAL,
+					label: this.inputDependencyConditions.VALUE_EQUAL,
+					option: this.translate.instant('settings.form_builder.value_equals'),
+				},
+				{
+					_id: this.inputDependencyConditions.TWO_INPUTS_EQUALS_VALUE,
+					label: this.inputDependencyConditions.TWO_INPUTS_EQUALS_VALUE,
+					option: this.translate.instant('settings.form_builder.two_inputs_equals_value'),
+				},
+				{
+					_id: this.inputDependencyConditions.TWO_INPUTS_SAME_VALUE,
+					label: this.inputDependencyConditions.TWO_INPUTS_SAME_VALUE,
+					option: this.translate.instant('settings.form_builder.two_inputs_have_same_value'),
+				},
+			] as Option[],
+			answer: this.inputDependencies ? this.inputDependencies[this.dependencyIndex]?.condition : undefined,
+		};
+	}
+
+	initActionFieldControl(): void {
+		this.action = {
+			key: 'action',
+			label: 'settings.form_builder.action',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			validations: {
+				exists: true,
+			},
+			options: [
+				{
+					_id: this.inputDependencyActions.HIDE,
+					label: this.inputDependencyActions.HIDE,
+					option: this.translate.instant('settings.form_builder.hide'),
+				},
+				{
+					_id: this.inputDependencyActions.DISABLE,
+					label: this.inputDependencyActions.DISABLE,
+					option: this.translate.instant('settings.form_builder.disable'),
+				},
+				{
+					_id: this.inputDependencyActions.OPTIONAL,
+					label: this.inputDependencyActions.OPTIONAL,
+					option: this.translate.instant('settings.form_builder.optional'),
+				},
+				{
+					_id: this.inputDependencyActions.REQUIRED,
+					label: this.inputDependencyActions.REQUIRED,
+					option: this.translate.instant('settings.form_builder.required'),
+				},
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+					? [
+							{
+								_id: this.inputDependencyActions.GREATER_THAN,
+								label: this.inputDependencyActions.GREATER_THAN,
+								option: this.translate.instant('settings.form_builder.should_be_greater_than'),
+							},
+					  ]
+					: []),
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+					? [
+							{
+								_id: this.inputDependencyActions.LESS_THAN,
+								label: this.inputDependencyActions.LESS_THAN,
+								option: this.translate.instant('settings.form_builder.should_be_less_than'),
+							},
+					  ]
+					: []),
+				{
+					_id: this.inputDependencyActions.SET_VALUE,
+					label: this.inputDependencyActions.SET_VALUE,
+					option: this.translate.instant('settings.form_builder.set_value'),
+				},
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+					? [
+							{
+								_id: this.inputDependencyActions.MAX_IS_AFFECTING,
+								label: this.inputDependencyActions.MAX_IS_AFFECTING,
+								option: this.translate.instant('settings.form_builder.should_has_max_affecting_value'),
+							},
+					  ]
+					: []),
+			] as Option[],
+			answer: this.inputDependencies ? this.inputDependencies[this.dependencyIndex]?.action : undefined,
+		};
+	}
+	initAffectingFieldControl(): void {
+		const showDropDownList =
 			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
-			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
-		) {
-			// TODO reflect new options to options list
-			// TODO // remove add dependency for some types
-			// TODO reflect changing types
-			this.affectingFieldValue = {
-				key: 'affecting_field_value',
-				label: 'settings.form_builder.affecting_field_values',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+			this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+
+		this.affectingFieldValue = {
+			key: 'affecting_field_value',
+			label: 'settings.form_builder.affecting_field_values',
+			...((showDropDownList && { type: INPUT_BUILDER_TYPES.DROPDOWN_LIST }) ||
+				(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+					? { type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES }
+					: { type: INPUT_BUILDER_TYPES.DATE })),
+			...(showDropDownList && {
 				options: this.formGroup.value.inputValues.map((value: any) => {
 					return {
 						_id: value.choice as string,
 						label: value.choice,
-						option: value.choice,
+						option: this.translate.instant(value.choice),
 					};
 				}) as Option[],
-				config: {
-					multiple: true,
-				},
-				answer: this.inputDependencies[this.dependencyIndex]?.affecting_field_value,
-			};
-		} else if (this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
-			this.affectingFieldValue = {
-				key: 'affecting_field_value',
-				label: 'settings.form_builder.affecting_field_values',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: this.selectedDropDownValue,
-				options: [] as Option[],
-				config: {
-					multiple: true,
-				},
-				answer: this.inputDependencies[this.dependencyIndex]?.affecting_field_value,
-			};
-		} else if (this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE) {
-			this.affectingFieldValue = {
-				key: 'affecting_field_value',
-				label: 'settings.form_builder.affecting_field_values',
-				type: INPUT_BUILDER_TYPES.DATE,
-				answer: this.inputDependencies[this.dependencyIndex]?.affecting_field_value,
-			};
-		}
-		this.showAffectedFieldValueControl();
+			}),
+			...(INPUT_BUILDER_TYPES.DROPDOWN_VALUES && { dropdown_values_key: this.selectedDropDownValue }),
+			config: {
+				multiple: true,
+			},
+			answer: this.inputDependencies
+				? this.inputDependencies[this.dependencyIndex]?.affecting_field_value
+				: undefined,
+		};
 	}
 
-	showAffectedFieldValueControl(): void {
+	initAffectedFieldControl(options: DynamicInput[] | undefined = this.formFields): void {
+		if (options) {
+			this.affectedField = {
+				key: 'affected_field',
+				label: 'settings.form_builder.affected_field',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				validations: {
+					exists: true,
+				},
+				options: [
+					...options.map((field: DynamicInput) => {
+						return {
+							_id: field._id as string,
+							label: field.label,
+							option: this.translate.instant(field.label),
+						};
+					}),
+				] as Option[],
+				answer: this.inputDependencies
+					? this.inputDependencies[this.dependencyIndex]?.affected_field
+					: undefined,
+			};
+		}
+	}
+
+	initAffectedFieldValueControl(): void {
+		this.affectedFieldValue = undefined;
 		this.dependencyGroup(this.dependencyIndex).patchValue({ affected_field_value: null });
-		let affectedField = null;
+		let affectedField: DynamicInput | undefined;
 		if (this.dependencyGroup(this.dependencyIndex).value.affected_field) {
 			affectedField = this.formFields?.find((field: any) => {
 				return field._id === this.dependencyGroup(this.dependencyIndex).value.affected_field;
 			});
 		}
 
-		switch (affectedField?.type) {
-			case INPUT_BUILDER_TYPES.DROPDOWN_LIST:
-			case INPUT_BUILDER_TYPES.SINGLE_CHOICES:
-			case INPUT_BUILDER_TYPES.MULTIPLE_CHOICES:
-				this.affectedFieldValue = {
-					key: 'affected_field_value',
-					label: 'settings.form_builder.affected_field_value',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					options: affectedField?.options?.length ? affectedField?.options : ([] as Option[]),
-					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
-				};
-				break;
-			case INPUT_BUILDER_TYPES.DATE:
-				this.affectedFieldValue = {
-					key: 'affected_field_value',
-					label: 'settings.form_builder.affected_field_value',
-					type: INPUT_BUILDER_TYPES.DATE,
-					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
-				};
-				break;
-			case INPUT_BUILDER_TYPES.DROPDOWN_VALUES:
-				this.affectedFieldValue = {
-					key: 'affected_field_value',
-					label: 'settings.form_builder.affected_field_value',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-					dropdown_values_key: this.selectedDropDownValue,
-					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
-				};
-				break;
-			case INPUT_BUILDER_TYPES.PHONE:
-				this.affectedFieldValue = {
-					key: 'affected_field_value',
-					label: 'settings.form_builder.affected_field_value',
-					type: INPUT_BUILDER_TYPES.PHONE,
-					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
-				};
-				break;
-			default:
-				this.affectedFieldValue = {
-					key: 'affected_field_value',
-					label: 'settings.form_builder.affected_field_value',
-					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-					answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
-				};
+		const showDropDownList =
+			affectedField?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES ||
+			affectedField?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+			affectedField?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+
+		setTimeout(() => {
+			this.affectedFieldValue = {
+				key: 'affected_field_value',
+				label: 'settings.form_builder.affected_field_value',
+				...((showDropDownList && { type: INPUT_BUILDER_TYPES.DROPDOWN_LIST }) ||
+					(affectedField?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && {
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					}) ||
+					(affectedField?.type === INPUT_BUILDER_TYPES.PHONE && { type: INPUT_BUILDER_TYPES.PHONE }) ||
+					(affectedField?.type === INPUT_BUILDER_TYPES.DATE
+						? { type: INPUT_BUILDER_TYPES.DATE }
+						: { type: INPUT_BUILDER_TYPES.TEXT_INPUT })),
+				options: affectedField?.options?.length ? affectedField?.options : ([] as Option[]),
+				...(INPUT_BUILDER_TYPES.DROPDOWN_VALUES && { dropdown_values_key: affectedField?.dropdown_values_key }),
+				answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
+				keyReference: Math.random(),
+			};
+		});
+	}
+
+	onActionChanged($event: any): void {
+		const dependencyControl: FormArray = this.formGroup.get('dependency') as FormArray;
+
+		// Update/exclude affected field options according to selected action type
+		if (this.formFields) {
+			dependencyControl.controls[this.dependencyIndex].patchValue({ affected_field: null });
+			switch ($event.event.id) {
+				case 'optional':
+					this.initAffectedFieldControl([
+						...this.formFields.filter((field: DynamicInput) => {
+							return field.validations?.exists;
+						}),
+					]);
+					break;
+				case 'required':
+					this.initAffectedFieldControl([
+						...this.formFields.filter((field: DynamicInput) => {
+							return !field.validations?.exists;
+						}),
+					]);
+					break;
+				case 'value_equal':
+					this.initAffectedFieldControl([
+						...this.formFields.filter((field: DynamicInput) => {
+							return field.type !== INPUT_BUILDER_TYPES.UPLOAD && field.type !== 'composite';
+						}),
+					]);
+					break;
+				case 'less_than':
+				case 'greater_than':
+					this.initAffectedFieldControl([
+						...this.formFields.filter((field: DynamicInput) => {
+							return field.type === INPUT_BUILDER_TYPES.DATE;
+						}),
+					]);
+					break;
+				case 'max_is_affecting':
+					this.initAffectedFieldControl([
+						...this.formFields.filter((field: DynamicInput) => {
+							return field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES || field.type === 'number';
+						}),
+					]);
+					break;
+				default:
+					// reset affected field options to all fields types
+					this.initAffectedFieldControl();
+					break;
+			}
 		}
 	}
 }

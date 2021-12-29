@@ -14,6 +14,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
 	INPUT_DEPENDENCY_ACTIONS,
+	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
@@ -43,6 +44,7 @@ export class RegistrationFormComponent implements OnInit {
 		back: 'back',
 	};
 
+	// TODO :: work on form submit validation in all builder
 	constructor(
 		private registrationFormService: RegistrationFormService,
 		public modalService: NgbModal,
@@ -118,14 +120,16 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	renderStepSectionsForm(stepSections: RegistrationFormSection[]): void {
-		stepSections.forEach((section: RegistrationFormSection) => {
+		stepSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
 			let sectionFieldsGroup: FormGroup[] = [];
 
 			// loop on sections fields schema to generate the form
-			section?.fields?.forEach((field: DynamicInput) => {
+			section?.fields?.forEach((field: DynamicInput, fieldIndex: number) => {
 				field.value = this.profileData[field.key];
 				field.answer = this.profileData[field.key];
-				sectionFieldsGroup = [...this.generateFieldFormControls(field, sectionFieldsGroup)];
+				sectionFieldsGroup = [
+					...this.generateFieldFormControls(field, sectionFieldsGroup, sectionIndex, fieldIndex, field.key),
+				];
 			});
 
 			this.formGroup.push(
@@ -153,7 +157,7 @@ export class RegistrationFormComponent implements OnInit {
 					this.fieldUpdated({
 						dependency: field.dependency,
 						checkboxTargetValue:
-							field.type === 'multiple_choices'
+							field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 								? field.value.length
 									? field.value[0]
 									: null
@@ -227,9 +231,9 @@ export class RegistrationFormComponent implements OnInit {
 				inputType: $event.input.type, // $event.input.type,
 				value: '', // value of current input
 			};
-			if ($event.input.type === 'single_choices') {
+			if ($event.input.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
 				data.value = $event.event.value;
-			} else if ($event.input.type === 'multiple_choices') {
+			} else if ($event.input.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 				data.value = $event.event.control.value;
 				data.checkboxTargetValue = $event.event.targetValue;
 			}
@@ -249,6 +253,7 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	dropDownChanged($event: any): void {
+		console.log($event);
 		if ($event.input.dependency.length) {
 			const data = {
 				dependency: $event.input.dependency,
@@ -256,6 +261,7 @@ export class RegistrationFormComponent implements OnInit {
 				value: $event.event.id, // value of current input
 				options: $event.input.options,
 			};
+			console.log(data);
 			this.fieldUpdated(data);
 		}
 	}
@@ -342,47 +348,51 @@ export class RegistrationFormComponent implements OnInit {
 			}
 
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
+				console.log(fieldData);
 				let affectingFieldTargetValue = fieldData.value;
-				if (fieldData.inputType === 'multiple_choices') {
+				if (fieldData.inputType === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 					affectingFieldTargetValue = fieldData.checkboxTargetValue;
 				}
 				const canApplyAction =
-					(dependency.condition === 'two_inputs_equals_value' &&
-						((fieldData.inputType !== 'multiple_choices' &&
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
+						((fieldData.inputType !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
 							dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
 							dependency.affecting_field_value.includes(otherFieldToBeEqualedValue) &&
 							otherFieldToBeEqualedValue === affectingFieldTargetValue) ||
-							(fieldData.inputType === 'multiple_choices' &&
+							(fieldData.inputType === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
 								otherFieldToBeEqualedValue.length &&
 								this.isThereSharedElements(
 									fieldData.value as string[],
 									dependency.affecting_field_value,
 								) &&
 								otherFieldToBeEqualedValue.includes(fieldData.checkboxTargetValue)))) ||
-					(dependency.condition === 'two_inputs_same_value' &&
-						((fieldData.inputType !== 'multiple_choices' &&
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_SAME_VALUE &&
+						((fieldData.inputType !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
 							otherFieldToBeEqualedValue === affectingFieldTargetValue) ||
-							(fieldData.inputType === 'multiple_choices' &&
+							(fieldData.inputType === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
 								otherFieldToBeEqualedValue.length &&
 								this.isTwoArraysEqual(fieldData.value as string[], otherFieldToBeEqualedValue)))) ||
-					(dependency.condition === 'value_equal' &&
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL &&
 						dependency.affecting_field_value.includes(affectingFieldTargetValue) &&
-						fieldData.inputType !== 'multiple_choices') ||
-					(dependency.condition === 'value_equal' && applyCheckboxAction && fieldData.checkboxTargetValue) ||
-					dependency.condition === 'has_value';
+						fieldData.inputType !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL &&
+						applyCheckboxAction &&
+						fieldData.checkboxTargetValue) ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && affectingFieldTargetValue);
 
 				const canNotApplyAction =
-					(dependency.condition === 'two_inputs_equals_value' &&
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
 						(!dependency.affecting_field_value.includes(affectingFieldTargetValue) ||
 							!dependency.affecting_field_value.includes(otherFieldToBeEqualedValue))) ||
-					(dependency.condition === 'two_inputs_same_value' &&
-						fieldData.inputType !== 'multiple_choices' &&
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_SAME_VALUE &&
+						fieldData.inputType !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
 						otherFieldToBeEqualedValue !== affectingFieldTargetValue) ||
-					(fieldData.inputType === 'multiple_choices' &&
+					(fieldData.inputType === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
 						!this.isTwoArraysEqual(fieldData.value as string[], otherFieldToBeEqualedValue)) ||
-					(dependency.condition === 'value_equal' &&
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL &&
 						!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
-					(!applyCheckboxAction && fieldData.checkboxTargetValue);
+					(!applyCheckboxAction && fieldData.checkboxTargetValue) ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && !affectingFieldTargetValue);
 
 				if (registrationFormField) {
 					switch (dependency.action) {
@@ -541,21 +551,43 @@ export class RegistrationFormComponent implements OnInit {
 		return subfield;
 	}
 
-	generateFieldFormControls(field: DynamicInput, sectionFieldsGroup: FormGroup[] = []): FormGroup[] {
+	generateFieldFormControls(
+		field: DynamicInput,
+		sectionFieldsGroup: FormGroup[] = [],
+		sectionIndex: number,
+		fieldIndex: number,
+		fieldKey: string,
+	): FormGroup[] {
 		sectionFieldsGroup.push(
 			new FormGroup({
 				id: new FormControl(field._id),
+				path: new FormControl(`sections.${sectionIndex}.fields.${fieldIndex}.${fieldKey}`),
 				[field.key as string]: field.children?.length
 					? // if composite then create form array of form group for the fields
 					  new FormArray(
 							this.profileData[field.key as string]
 								? this.profileData[field.key as string].map((compositeValue: any) => {
 										return new FormGroup(
-											this.generateCompositeFieldsControls(field, compositeValue),
+											this.generateCompositeFieldsControls(
+												field,
+												sectionIndex,
+												fieldIndex,
+												fieldKey,
+												compositeValue,
+											),
 										);
 								  })
 								: // init empty composite if no already filled values
-								  [new FormGroup(this.generateCompositeFieldsControls(field))],
+								  [
+										new FormGroup(
+											this.generateCompositeFieldsControls(
+												field,
+												sectionIndex,
+												fieldIndex,
+												fieldKey,
+											),
+										),
+								  ],
 					  )
 					: // if not composite generate form control
 					field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
@@ -580,11 +612,20 @@ export class RegistrationFormComponent implements OnInit {
 		return sectionFieldsGroup;
 	}
 
-	generateCompositeFieldsControls(field: DynamicInput, compositeValue: any | null = null): any {
+	generateCompositeFieldsControls(
+		field: DynamicInput,
+		sectionIndex: number,
+		fieldIndex: number,
+		fieldKey: string,
+		compositeValue: any | null = null,
+	): any {
 		const compositeFieldsGroup: FormGroup | {} = {};
-		field?.children?.forEach(subGroupItem => {
+		field?.children?.forEach((subGroupItem: DynamicInput, compositeIndex: number) => {
 			compositeFieldsGroup[subGroupItem.key?.trim() as string] = new FormGroup({
 				id: new FormControl(subGroupItem._id),
+				path: new FormControl(
+					`sections.${sectionIndex}.fields.${fieldIndex}.${fieldKey}.${compositeIndex}.${subGroupItem.key}`,
+				),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
@@ -616,7 +657,9 @@ export class RegistrationFormComponent implements OnInit {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
 		if (fieldSchema) {
-			fieldControl.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema)));
+			fieldControl.push(
+				new FormGroup(this.generateCompositeFieldsControls(fieldSchema, sectionIndex, fieldIndex, fieldKey)),
+			);
 		}
 	}
 

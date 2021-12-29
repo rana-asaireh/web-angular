@@ -21,8 +21,7 @@ export interface DynamicInput {
 	pre_defined?: boolean;
 	multiple?: boolean;
 	deleted?: boolean;
-	// TODO:: add dep type
-	dependency?: any;
+	dependency?: Dependency[];
 	keyReference?: number;
 	isHidden?: boolean;
 	dropdown_values_options_exist?: boolean;
@@ -54,4 +53,13 @@ export interface Option {
 	option: string;
 	label?: string;
 	with_comment?: boolean;
+}
+
+export interface Dependency {
+	action: string;
+	affected_field: string;
+	affected_field_value: string | null;
+	affecting_field_value: any;
+	condition: string | null;
+	other_field_to_be_equaled: string | null;
 }

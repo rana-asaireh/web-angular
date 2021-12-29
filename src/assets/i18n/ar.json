@@ -966,6 +966,7 @@
             "remove_step": "ازالة الخطوة",
             "cant_move_country_when_section_has_city_university": "لا يمكن نقل حقل الدولة عندما يحتوي القسم مدينة او جامعة",
             "when": "عندما",
+            "apply_action_when_condition": "تطبيق الحدث عندما",
             "condition": "الشرط",
             "action": "الحدث",
             "values_list": "قائمة القيم",
@@ -975,7 +976,24 @@
             "affecting_field_values": "القيم المؤثرة",
             "other_field_to_be_equaled": "الحقل الاخر الذي يجب ان يكون متساوي",
             "affected_field_value": "قيمة الحقل المتأثر",
-            "email": "بريد الكتروني"
+            "email": "بريد الكتروني",
+            "max_is_affecting_action_warning": "سيتم تطبيق هذا الحدث فيط اذا كان الحقل المؤثر و المتأثر يمتلكون قيمة ترتيب او اذا كان قيم الحقل المؤثر عبارة عن ارقام و الحقل المتأثر من نوع رقم",
+            "has_value": "لديه قيمة",
+            "value_equals": "قيمته تساوي",
+            "two_inputs_equals_value": "هذا الحقل المؤثر و حقل اخر لديهم قيمة معنية",
+            "two_inputs_have_same_value": "هذا الحقل المؤثر و حقل اخر لديهم نفس القيمة",
+            "should_has_max_affecting_value": "يجب ان تكون القيمة القصوى هي قيمة الحقل المؤثر",
+            "should_be_greater_than": "يجب ان يكون اكبر من",
+            "should_be_less_than": "يجب ان يكون اقل من ",
+            "hide": "اخفاء",
+            "disable": "تعطيل",
+            "optional": "اختياري",
+            "required": "مطلوب",
+            "set_value": "ضع قيمة",
+            "please_make_sure_all_dependencies_are_valid": "الرجاء التأكد من صحة جميع الاعتماديات"
+        },
+        "fields_list": {
+            "Home Phone": "الاسم الثsssssاني"
         },
 		"dictionary": {
 			"dictionary": "القاموس",

@@ -462,6 +462,13 @@ export const INPUT_DEPENDENCY_ACTIONS = {
 	MAX_IS_AFFECTING: 'max_is_affecting',
 };
 
+export const INPUT_DEPENDENCY_CONDITIONS = {
+	HAS_VALUE: 'has_value',
+	VALUE_EQUAL: 'value_equal',
+	TWO_INPUTS_EQUALS_VALUE: 'two_inputs_equals_value',
+	TWO_INPUTS_SAME_VALUE: 'two_inputs_same_value',
+};
+
 export const INPUT_BUILDER_INPUTS_ICONS = {
 	text_input: 'description',
 	date: 'event_available',
