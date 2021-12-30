@@ -79,6 +79,14 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 
 		this.inputBuilderModalReference.result.then(
 			(modalData: { value: JobExtraFieldInput; action: string }) => {
+				const fieldExists = this.extraFieldsList.find(field => field.label === modalData.value.label);
+				if (fieldExists) {
+					this.toastService.show(this.translateService.instant('settings.extra_fields.cant_add_field'), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					return;
+				}
 				if (modalData.action === this.INPUT_ACTION.UPDATE && index >= 0) {
 					// add the new changes for the selected dynamic input
 					this.extraFieldsList[index] = modalData.value;
@@ -177,6 +185,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 						},
 						() => {
 							this.extraFieldsList = [];
+							this.extraFieldsGroupId = '';
 						},
 					);
 				}
