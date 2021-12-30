@@ -39,12 +39,12 @@ export class ApplicationDetailService {
 	 * calculate benefits
 	 * @return Observable
 	 */
-	calculateBenefits(salary: string, applicationId: string): Observable<any> {
+	calculateBenefits(applicationId: string, params?: any): Observable<any> {
+		console.log('params', params);
 		return this.http
 			.get(
-				`${apiPaths.admin.offerSettings.calculateBenefits
-					.replace('{id}', applicationId)
-					.replace('{salary}', salary)}`,
+				`${apiPaths.admin.offerSettings.calculateBenefits.replace('{id}', applicationId)}`,
+				params ? { params } : {},
 			)
 			.pipe(
 				map((data: any) => {
@@ -149,8 +149,8 @@ export class ApplicationDetailService {
 	 * generate salary scale
 	 * @return Observable
 	 */
-	generateSalaryScale(scaleRangeParam: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.offerSettings.generateSalaryRange}${scaleRangeParam}`).pipe(
+	generateSalaryScale(params?: any): Observable<any> {
+		return this.http.get(`${apiPaths.admin.offerSettings.generateSalaryRange}`, params ? { params } : {}).pipe(
 			map((data: any) => {
 				return data;
 			}),

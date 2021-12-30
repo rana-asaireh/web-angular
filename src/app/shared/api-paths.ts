@@ -290,7 +290,7 @@ export const apiPaths = {
 			updateSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
 			deleteSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
 			restoreSalaryBenefit: `${environment.apiPath}/job-benefits/{id}?_restore=true`,
-			calculateBenefits: `${environment.apiPath}/job-benefits/calculate/{id}?salary={salary}`,
+			calculateBenefits: `${environment.apiPath}/job-benefits/calculate/{id}`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
