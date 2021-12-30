@@ -36,10 +36,9 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 	];
 	questionnaireId = '';
 	questionnaireName = '';
-	questionnairOptions = [];
 
-	questionnairList: InputBase<string> = new Dropdown({
-		key: 'questionnairList',
+	questionnaireList: InputBase<string> = new Dropdown({
+		key: 'questionnaireList',
 		label: 'man_power_plan.job_question_groups',
 		config: {
 			inputClasses: 'mb-3',
@@ -56,14 +55,17 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup.addControl('questionnairList', this.inputsGenerator.generateFormControl(this.questionnairList));
+		this.formGroup.addControl(
+			'questionnaireList',
+			this.inputsGenerator.generateFormControl(this.questionnaireList),
+		);
 		this.loadJobQuestionGroups();
 	}
 
 	loadJobQuestionGroups(): void {
 		this.jobQuestionsService.getAll().subscribe((questionsList: JobQuestions) => {
 			questionsList.docs.forEach((question, index) => {
-				this.questionnairList.options?.push({ id: index, key: question._id, value: question.name });
+				this.questionnaireList.options?.push({ id: index, key: question._id, value: question.name });
 			});
 		});
 	}
@@ -73,24 +75,27 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 			this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
 				this.questionnaireId = response.questionnaire._id;
 				this.questionnaireName = response.questionnaire.name;
+				this.formGroup.patchValue({
+					questionnaireList: this.questionnaireId,
+				});
 				this.getJobQuestionGroupDetails();
 			});
 		}
 	}
 
 	getJobQuestionGroupDetails(): void {
-		this.jobQuestionsService.getItem(this.questionnaireId).subscribe((data: JobQuestionsGroup) => {
-			this.questionnaireData = data;
-			this.formGroup.patchValue({
-				questionnairList: this.questionnaireId,
+		this.questionsList = [];
+		if (this.questionnaireId) {
+			this.jobQuestionsService.getItem(this.questionnaireId).subscribe((data: JobQuestionsGroup) => {
+				this.questionnaireData = data;
+				data?.questions.forEach((question: DynamicInput) => {
+					if (this.supportedTypes.includes(question.type)) {
+						question.validations.exists = false;
+						this.questionsList.push(question);
+					}
+				});
 			});
-			data?.questions.forEach((question: DynamicInput) => {
-				if (this.supportedTypes.includes(question.type)) {
-					question.validations.exists = false;
-					this.questionsList.push(question);
-				}
-			});
-		});
+		}
 	}
 
 	submitQuestionnaireFilter(): void {
@@ -99,7 +104,7 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 			if (value && !Array.isArray(value)) {
 				value = [value];
 			}
-			if (Array.isArray(value) && value.length && key !== 'questionnairList') {
+			if (Array.isArray(value) && value.length && key !== 'questionnaireList') {
 				filters.push({ label: key, answer: value });
 			}
 		}
@@ -112,5 +117,10 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 			this.formSubmitted.emit(result);
 			this.closeModal.emit();
 		}
+	}
+
+	questionnaireChanged(event: { id: string; input: Dropdown }): void {
+		this.questionnaireId = event.id;
+		this.getJobQuestionGroupDetails();
 	}
 }
