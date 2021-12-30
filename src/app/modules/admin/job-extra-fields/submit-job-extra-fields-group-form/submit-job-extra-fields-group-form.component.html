@@ -1,12 +1,13 @@
 <div class="light-shadow">
 	<header class="page-head">
-		<span class="font-weight-bold text-headings fs-20" *ngIf="action === 'INPUT_ACTION.CREATE'">{{
+		<span class="font-weight-bold text-headings fs-20" *ngIf="action === INPUT_ACTION.CREATE">{{
 			'settings.extra_fields.create_new_job_extra_fields' | translate
 		}}</span>
-		<span class="font-weight-bold text-headings fs-20" *ngIf="action === 'INPUT_ACTION.UPDATE'">{{
+		<span class="font-weight-bold text-headings fs-20" *ngIf="action === INPUT_ACTION.UPDATE">{{
 			'settings.extra_fields.update_job_extra_fields' | translate
 		}}</span>
 		<hyr-button
+			*ngIf="extraFieldsGroupId"
 			(clicked)="deleteJobExtraFieldsGroup()"
 			classes="p-1 mr-1 bg-white primary-radius primary-border"
 			type="button"
@@ -63,7 +64,7 @@
 			<hyr-button
 				classes="btn-primary"
 				[label]="
-					action === 'INPUT_ACTION.CREATE'
+					action === INPUT_ACTION.CREATE
 						? 'settings.extra_fields.add_new_job_extra_field'
 						: 'settings.extra_fields.update_job_extra_fields'
 				"

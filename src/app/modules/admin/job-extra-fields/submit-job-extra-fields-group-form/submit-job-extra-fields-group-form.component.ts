@@ -160,6 +160,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 				if (result) {
 					this.jobExtraFieldsService.delete(this.extraFieldsGroupId).subscribe(
 						() => {
+							this.action = this.INPUT_ACTION.CREATE;
 							this.toastService.show(
 								this.translateService.instant('settings.extra_fields.group_deleted_successfully'),
 								{
