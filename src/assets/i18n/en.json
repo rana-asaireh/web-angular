@@ -1047,7 +1047,7 @@
             "value_equals": "Value equals",
             "two_inputs_equals_value": "Affecting field and another one equal a specific value",
             "two_inputs_have_same_value": "Two fields have same value",
-            "should_has_max_affecting_value": "Should has the max of affecting field value",
+            "should_has_max_affecting_value": "Affected max value is affecting value",
             "should_be_greater_than": "Should be greater than",
             "should_be_less_than": "Should be less than",
             "hide": "Hide",
@@ -1055,7 +1055,9 @@
             "optional": "Optional",
             "required": "Required",
             "set_value": "Set value",
-            "please_make_sure_all_dependencies_are_valid": "Please Make Sure All Dependencies Are Valid"
+            "please_make_sure_all_dependencies_are_valid": "Please Make Sure All Dependencies Are Valid",
+            "please_fill_registration_form_name": "Please Fill Registration Form Name",
+            "please_make_sure_all_sections_have_titles_and_fields": "Please Make Sure All Sections Have Titles And Fields"
         },
         "fields_list": {
         },

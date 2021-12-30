@@ -18,9 +18,6 @@ import { InputBuilderModalComponent } from '@shared/components/input-builder/inp
 	styleUrls: ['./composite-field-builder-submit-form.component.scss'],
 })
 export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
-	// TODO trim fields from backend
-	// TODO validate all fields before submit
-
 	// prevent delete country in reg form builder or compo if there is university
 	availableInputsList: DynamicInput[] = [];
 	compositeFormGroup: FormGroup = new FormGroup({});

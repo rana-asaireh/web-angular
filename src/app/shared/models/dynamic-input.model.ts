@@ -58,7 +58,7 @@ export interface Option {
 export interface Dependency {
 	action: string;
 	affected_field: string;
-	affected_field_value: string | null;
+	affected_field_value: any;
 	affecting_field_value: any;
 	condition: string | null;
 	other_field_to_be_equaled: string | null;

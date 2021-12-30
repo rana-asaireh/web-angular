@@ -49,10 +49,9 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		// TODO:: update the permissions to field per
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_DELETE);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_DELETE);
 	}
 
 	getJobSeekerFieldsList(

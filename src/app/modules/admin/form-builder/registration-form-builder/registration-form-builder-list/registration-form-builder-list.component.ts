@@ -15,7 +15,7 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 	styleUrls: ['./registration-form-builder-list.component.scss'],
 })
 export class RegistrationFormBuilderListComponent implements OnInit {
-	// TODO:: update the permession to default false
+	// TODO:: change permessions to false after seeding
 	canCreate = true;
 	canEdit = true;
 	canDelete = true;
@@ -36,11 +36,10 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		this.getRegistrationFormList();
 	}
 
-	// TODO:: update the permission
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_CREATE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE);
 	}
 
 	getRegistrationFormList(

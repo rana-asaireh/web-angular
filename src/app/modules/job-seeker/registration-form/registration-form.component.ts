@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { RegistrationFormService } from './services/registration-form.service';
 import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -10,6 +10,7 @@ import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import {
+	COMPOSITE,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
@@ -21,6 +22,7 @@ import { apiPaths } from '@shared/api-paths';
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -34,8 +36,7 @@ export class RegistrationFormComponent implements OnInit {
 		id: new FormControl(''),
 		sections: new FormArray([]),
 	});
-	// TODO:: type
-	formSections: any;
+	formSections!: RegistrationFormSection[];
 	stepsCount = 0;
 	activeStepNumber = 1;
 	isSubmitDisabled = false;
@@ -43,6 +44,7 @@ export class RegistrationFormComponent implements OnInit {
 		next: 'next',
 		back: 'back',
 	};
+	websiteSettings: any;
 
 	// TODO :: work on form submit validation in all builder
 	constructor(
@@ -53,14 +55,22 @@ export class RegistrationFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private listService: ListService,
 		private inputsGenerator: InputsGeneratorService,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.getWebsiteSettings();
 		this.getRegistrationFormData();
 	}
 
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.websiteSettings = settings;
+		});
 	}
 
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
@@ -125,8 +135,35 @@ export class RegistrationFormComponent implements OnInit {
 
 			// loop on sections fields schema to generate the form
 			section?.fields?.forEach((field: DynamicInput, fieldIndex: number) => {
-				field.value = this.profileData[field.key];
-				field.answer = this.profileData[field.key];
+				// TODO:: check with Salah the default residence country
+				// if no value for field and there is default value for sector then init the field with the default
+				if (
+					field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
+					!this.profileData[field.key] &&
+					this.websiteSettings?.default_values.jobseeker_sector
+				) {
+					field.answer = this.websiteSettings?.default_values.jobseeker_sector._id;
+				}
+				// if no value for field and there is default value for nationality then init the field with the default
+				else if (
+					field.dropdown_values_key === DROPDOWN_VALUES.NATIONALITIES &&
+					!this.profileData[field.key] &&
+					this.websiteSettings?.default_values.jobseeker_nationality
+				) {
+					field.answer = this.websiteSettings?.default_values.jobseeker_nationality._id;
+				}
+				// if no value for field and there is default value for country then init the field with the default
+				else if (
+					field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES &&
+					!this.profileData[field.key] &&
+					this.websiteSettings?.default_values.jobseeker_country_of_residence
+				) {
+					field.answer = this.websiteSettings?.default_values.jobseeker_country_of_residence._id;
+				} else {
+					field.value = this.profileData[field.key];
+					field.answer = this.profileData[field.key];
+				}
+
 				sectionFieldsGroup = [
 					...this.generateFieldFormControls(field, sectionFieldsGroup, sectionIndex, fieldIndex, field.key),
 				];
@@ -151,9 +188,7 @@ export class RegistrationFormComponent implements OnInit {
 	applyDependencies(stepSections: RegistrationFormSection[]): void {
 		stepSections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: DynamicInput) => {
-				// TODO :: add in constant
-				// TODO:: check dep for compiste
-				if (field.type !== 'composite' && field.dependency?.length) {
+				if (field.type !== COMPOSITE && field.dependency?.length) {
 					this.fieldUpdated({
 						dependency: field.dependency,
 						checkboxTargetValue:
@@ -228,7 +263,7 @@ export class RegistrationFormComponent implements OnInit {
 			const data = {
 				dependency: $event.input.dependency,
 				checkboxTargetValue: undefined,
-				inputType: $event.input.type, // $event.input.type,
+				inputType: $event.input.type,
 				value: '', // value of current input
 			};
 			if ($event.input.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
@@ -253,7 +288,6 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	dropDownChanged($event: any): void {
-		console.log($event);
 		if ($event.input.dependency.length) {
 			const data = {
 				dependency: $event.input.dependency,
@@ -261,23 +295,20 @@ export class RegistrationFormComponent implements OnInit {
 				value: $event.event.id, // value of current input
 				options: $event.input.options,
 			};
-			console.log(data);
 			this.fieldUpdated(data);
 		}
 	}
 
-	// TODO:: check when the affecting field in composite
 	// TODO:: handle appear id instead of object when action is set value and the value not in list
 	fieldUpdated(fieldData: {
-		dependency: any;
+		dependency: Dependency[];
 		checkboxTargetValue?: any;
 		inputType: string;
 		value: string | string[];
 		options?: any[];
 	}): void {
 		let applyCheckboxAction = true;
-		// TODO type
-		fieldData.dependency.forEach((dependency: any) => {
+		fieldData.dependency?.forEach((dependency: Dependency) => {
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
 			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0].sectionIndex].fields[
 				targetFieldIndex[0].fieldIndex
@@ -334,7 +365,7 @@ export class RegistrationFormComponent implements OnInit {
 				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl.value[otherFieldToBeEqualed[0].field.key];
 			}
 
-			// TODO:: should investigate this if can be replaced with type checkbox
+			// for multiple checkbox case
 			if (fieldData.checkboxTargetValue && fieldData.value && dependency.affecting_field_value) {
 				applyCheckboxAction = this.isThereSharedElements(
 					fieldData.value as string[],
@@ -348,11 +379,13 @@ export class RegistrationFormComponent implements OnInit {
 			}
 
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
-				console.log(fieldData);
+				// get current affecting field value
 				let affectingFieldTargetValue = fieldData.value;
 				if (fieldData.inputType === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 					affectingFieldTargetValue = fieldData.checkboxTargetValue;
 				}
+
+				// check if can apply affecting field action on affected field
 				const canApplyAction =
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
 						((fieldData.inputType !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
@@ -380,6 +413,7 @@ export class RegistrationFormComponent implements OnInit {
 						fieldData.checkboxTargetValue) ||
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && affectingFieldTargetValue);
 
+				// check if can n't apply affecting field action on affected field
 				const canNotApplyAction =
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
 						(!dependency.affecting_field_value.includes(affectingFieldTargetValue) ||
@@ -401,7 +435,7 @@ export class RegistrationFormComponent implements OnInit {
 							if (canApplyAction) {
 								registrationFormField.validations = {
 									...registrationFormField.validations,
-									exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? false : true,
+									exists: dependency.action !== INPUT_DEPENDENCY_ACTIONS.OPTIONAL,
 								};
 								// TODO:: check if this important
 								sectionFieldControl.setValidators([Validators.required]);
@@ -409,7 +443,7 @@ export class RegistrationFormComponent implements OnInit {
 							} else if (canNotApplyAction) {
 								registrationFormField.validations = {
 									...registrationFormField.validations,
-									exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL ? true : false,
+									exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL,
 								};
 								registrationFormField.keyReference = Math.random();
 							}
@@ -431,8 +465,6 @@ export class RegistrationFormComponent implements OnInit {
 										isReadOnly: false,
 									};
 								}
-								// TODO:: fix this line affect issue when select c in multi one it always affect custom country //////
-								// registrationFormField.keyReference = Math.random();
 							} else if (canNotApplyAction) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
 									sectionFieldControl.enable();
@@ -666,7 +698,6 @@ export class RegistrationFormComponent implements OnInit {
 	submit(): void {
 		this.isSubmitDisabled = true;
 		console.log(this.registrationStepFormGroup.getRawValue());
-		console.log(this.registrationStepFormGroup.value);
 		const formValues = this.registrationStepFormGroup.getRawValue();
 		formValues.sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: any) => {

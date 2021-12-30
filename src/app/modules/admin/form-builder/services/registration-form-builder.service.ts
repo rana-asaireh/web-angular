@@ -32,7 +32,6 @@ export class RegistrationFormBuilderService {
 	 * get registration form details
 	 * @return Observable
 	 */
-	// TODO:: add type
 	getRegistrationFormDetails(id: string): Observable<RegistrationForm> {
 		return this.http.get(apiPaths.admin.registrationForm.RegistrationFormDetails.replace('{id}', id)).pipe(
 			map((data: any) => {
@@ -45,7 +44,6 @@ export class RegistrationFormBuilderService {
 	 * add new registration form
 	 * @return Observable
 	 */
-	// TODO:: change any
 	createRegistrationForm(payload: RegistrationForm): Observable<RegistrationForm> {
 		return this.http.post(apiPaths.admin.registrationForm.createRegistrationForm, payload).pipe(
 			map((data: any) => {
@@ -58,7 +56,6 @@ export class RegistrationFormBuilderService {
 	 * update registration form
 	 * @return Observable
 	 */
-	// TODO:: change any
 	updateRegistrationForm(payload: RegistrationForm): Observable<RegistrationForm> {
 		return this.http
 			.put(apiPaths.admin.registrationForm.updateRegistrationForm.replace('{id}', payload._id), payload)

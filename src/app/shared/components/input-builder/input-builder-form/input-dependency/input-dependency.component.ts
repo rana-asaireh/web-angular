@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES } from '@shared/constants';
 
 @Component({
@@ -14,15 +14,13 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 	@Input() inputValues: FormArray = new FormArray([]);
 	@Input() selectedDropDownValue: DROPDOWN_VALUES | undefined;
 	@Input() formFields: DynamicInput[] | undefined;
-	// TODO:: types
-	@Input() inputDependencies: any = [];
+	@Input() inputDependencies: Dependency[] = [];
 	@Input() selectedInputTypeValue: string | undefined;
 
 	get dependencyArray(): FormArray {
 		return this.formGroup.get('dependency') as FormArray;
 	}
-	// TODO:: prevent submitting if not all fields validated
-	// TODO:: add option to hide compo
+
 	constructor(private fb: FormBuilder) {}
 
 	ngOnInit(): void {
@@ -45,12 +43,19 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 		);
 	}
 
-	// TODO syntax error on open edit modal when field just added
 	ngOnChanges(changes: SimpleChanges): void {
 		// reset dependencies when change input type or drop down value type
-		if (changes.selectedInputTypeValue?.currentValue !== changes.selectedInputTypeValue?.previousValue) {
+		if (
+			typeof changes.selectedInputTypeValue?.currentValue !== 'undefined' &&
+			typeof changes.selectedInputTypeValue?.previousValue !== 'undefined' &&
+			changes.selectedInputTypeValue?.currentValue !== changes.selectedInputTypeValue?.previousValue
+		) {
 			this.clearDependencies();
-		} else if (changes.selectedDropDownValue?.currentValue !== changes.selectedDropDownValue?.previousValue) {
+		} else if (
+			typeof changes.selectedDropDownValue?.currentValue !== 'undefined' &&
+			typeof changes.selectedDropDownValue?.previousValue !== 'undefined' &&
+			changes.selectedDropDownValue?.currentValue !== changes.selectedDropDownValue?.previousValue
+		) {
 			this.clearDependencies();
 		}
 	}
@@ -72,6 +77,7 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 			}),
 		);
 	}
+
 	removeDependency(index: number): void {
 		this.inputDependencies.splice(index, 1);
 		this.dependencyArray.removeAt(index);

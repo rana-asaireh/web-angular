@@ -172,6 +172,14 @@ export const ADMIN_ROLES = {
 	CERTIFICATIONS_CREATE: 'certifications_create',
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
+	REGISTRATION_FORM_CREATE: 'registrationForm_create',
+	REGISTRATION_FORM_UPDATE: 'registrationForm_update',
+	REGISTRATION_FORM_DELETE: 'registrationForm_delete',
+	REGISTRATION_FORM_LIST: '',
+	REGISTRATION_FORM_FIELD_CREATE: 'formField_create',
+	REGISTRATION_FORM_FIELD_UPDATE: 'formField_update',
+	REGISTRATION_FORM_FIELD_DELETE: 'formField_delete',
+	REGISTRATION_FORM_FIELD_LIST: 'formField_list',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -436,6 +444,8 @@ export const MEETING_LINK_TYPES = {
 	GOOGLE_MEET: 'Google Meet',
 	OTHER: 'Other',
 };
+
+export const COMPOSITE = 'composite';
 
 export const INPUT_BUILDER_TYPES = {
 	TEXT_INPUT: 'text_input',

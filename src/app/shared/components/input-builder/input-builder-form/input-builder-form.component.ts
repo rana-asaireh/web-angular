@@ -172,6 +172,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			// TODO :: check the values for validations
 			this.isFloat.value = this.inputData?.validations?.isFloat;
 			this.isEmail.value = this.inputData?.validations?.isEmail;
+			this.inputLength.value = !!this.inputData?.validations?.min || !!this.inputData?.validations?.max;
 			this.min.value = this.inputData?.validations?.min;
 			this.max.value = this.inputData?.validations?.max;
 			this.inputTypes.value = this.inputData.type;

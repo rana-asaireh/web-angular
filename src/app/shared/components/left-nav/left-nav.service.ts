@@ -481,7 +481,6 @@ export class LeftNavService {
 					{
 						title: 'settings.form_builder.reg_form_builder',
 						link: '/admin/form-builder',
-						// TODO:: add permession
 						hasPermission: true,
 						children: [
 							{
@@ -493,7 +492,6 @@ export class LeftNavService {
 							{
 								title: 'settings.form_builder.reg_form_builder',
 								link: '/admin/form-builder',
-								// TODO:: add permession
 								hasPermission: true,
 							},
 						],

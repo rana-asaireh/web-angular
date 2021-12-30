@@ -75,9 +75,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		});
 	}
 
-	// TODO:: validate all fields before submit
 	// TODO:: prevent add compo to section or field with same drop down key shared between compo and single field
-	// TODO :: make sure to trim titles
 	// TODO:: prevent drag country out if there is city/university in section
 	// TODO:: validate sections from backend if there city/uni and no country , and prevent 2 drop down key with same value
 
@@ -259,37 +257,68 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	submitRegistrationForm(): void {
-		this.isCreateBtnDisabled = true;
 		this.mainRegistrationFormGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		const formSchema: RegistrationForm = {
-			_id: this.registrationFormId,
-			name: this.mainRegistrationFormGroup.value.formName,
-			icon: this.advancedSettings?.icon || '',
-			image: '',
-			translations: {
-				AR: {
-					job_post: this.advancedSettings?.arabic_name || '',
-				},
-				EN: {
-					job_post: this.mainRegistrationFormGroup.value.formName,
-				},
-			},
-			steps: this.formSteps.map((step: RegistrationFormStep, stepIndex: number) => {
-				return {
-					order: stepIndex + 1,
-					steps_count: this.formSteps.length,
-					sections: step.sections.map((section: RegistrationFormSection, index: number) => {
-						return {
-							title: this.formStepsArray.value[stepIndex][index]?.sectionTitle,
-							fields: section.fields,
-						};
-					}),
-				};
-			}),
-		};
 
-		this.registrationFormId ? this.updateRegistrationForm(formSchema) : this.createRegistrationForm(formSchema);
+		// validate sections to have titles and at least each section one field
+		const isSectionsFormValid = this.formSteps.every((step: RegistrationFormStep, stepIndex: number) => {
+			return step.sections.every((section: RegistrationFormSection, index: number) => {
+				return this.formStepsArray.value[stepIndex][index]?.sectionTitle && section.fields.length;
+			});
+		});
+
+		if (isSectionsFormValid && this.mainRegistrationFormGroup.value.formName) {
+			this.isCreateBtnDisabled = true;
+			const formSchema: RegistrationForm = {
+				_id: this.registrationFormId,
+				name: this.mainRegistrationFormGroup.value.formName,
+				icon: this.advancedSettings?.icon || '',
+				image: '',
+				translations: {
+					AR: {
+						job_post: this.advancedSettings?.arabic_name || '',
+					},
+					EN: {
+						job_post: this.mainRegistrationFormGroup.value.formName,
+					},
+				},
+				steps: this.formSteps.map((step: RegistrationFormStep, stepIndex: number) => {
+					return {
+						order: stepIndex + 1,
+						steps_count: this.formSteps.length,
+						sections: step.sections.map((section: RegistrationFormSection, index: number) => {
+							return {
+								title: this.formStepsArray.value[stepIndex][index]?.sectionTitle,
+								fields: section.fields,
+							};
+						}),
+					};
+				}),
+			};
+			this.registrationFormId ? this.updateRegistrationForm(formSchema) : this.createRegistrationForm(formSchema);
+		} else {
+			if (!isSectionsFormValid) {
+				this.toastService.show(
+					this.translateService.instant(
+						'settings.form_builder.please_make_sure_all_sections_have_titles_and_fields',
+					),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			}
+
+			if (!this.mainRegistrationFormGroup.value.formName) {
+				this.toastService.show(
+					this.translateService.instant('settings.form_builder.please_fill_registration_form_name'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			}
+		}
 	}
 
 	createRegistrationForm(formSchema: RegistrationForm): void {

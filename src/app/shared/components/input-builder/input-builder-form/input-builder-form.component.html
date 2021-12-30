@@ -34,7 +34,6 @@
 			<div class="col-12">
 				<hyr-form-input [form]="formGroup" [input]="isRequired"></hyr-form-input>
 			</div>
-			<!--TODO:: make advanced validation optional-->
 			<ng-container *ngIf="formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT">
 				<div class="col-12" *ngIf="!formGroup.value.isEmail">
 					<hyr-form-input [form]="formGroup" [input]="isFloat"></hyr-form-input>
@@ -50,6 +49,8 @@
 					></hyr-form-input>
 					<hyr-slider-range
 						*ngIf="formGroup.value?.inputLength"
+						[fromValue]="min.value"
+						[toValue]="max.value"
 						[min]="textInputMinMax.min"
 						[max]="textInputMinMax.max"
 						class="w-100"
@@ -108,7 +109,7 @@
 		"
 	>
 		<hyr-input-dependency
-			[inputDependencies]="inputData.dependency ? inputData.dependency : null"
+			[inputDependencies]="inputData.dependency ? inputData.dependency : []"
 			[inputValues]="inputValues"
 			[selectedInputTypeValue]="selectedInputTypeValue"
 			[formGroup]="formGroup"
