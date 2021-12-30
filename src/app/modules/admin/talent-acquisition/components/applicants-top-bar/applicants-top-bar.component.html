@@ -33,6 +33,7 @@
 			routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
 		></hyr-button>
 		<hyr-button
+			*ngIf="jobQuestionnaireId"
 			classes="btn-sm btn-primary fs-12"
 			label="talent_acquisition.questionnaire_filtering"
 			(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
@@ -40,9 +41,9 @@
 	</div>
 </div>
 <div *ngIf="filters.length" class="fs-14 px-2">
-	{{ 'settings.job_questions.job_questionnaire_name' | translate }} : {{ questionnaireName }}
-	<div class="d-flex px-2">
-		<div class="bg-light-blue-200 px-2 rounded-pill" *ngFor="let filter of filters">
+	<div class="my-1">{{ 'settings.job_questions.job_questionnaire_name' | translate }} : {{ questionnaireName }}</div>
+	<div class="d-flex my-1">
+		<div class="bg-light-blue-200 mx-1 rounded-pill" *ngFor="let filter of filters">
 			{{ filter }}
 		</div>
 	</div>

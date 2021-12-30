@@ -33,6 +33,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 	};
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() jobQuestionnaireId: string | undefined;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
