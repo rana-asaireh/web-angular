@@ -40,7 +40,6 @@ export class ApplicationDetailService {
 	 * @return Observable
 	 */
 	calculateBenefits(applicationId: string, params?: any): Observable<any> {
-		console.log('params', params);
 		return this.http
 			.get(
 				`${apiPaths.admin.offerSettings.calculateBenefits.replace('{id}', applicationId)}`,
