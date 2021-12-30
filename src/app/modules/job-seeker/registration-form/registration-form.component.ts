@@ -140,25 +140,25 @@ export class RegistrationFormComponent implements OnInit {
 				if (
 					field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
 					!this.profileData[field.key] &&
-					this.websiteSettings?.default_values.jobseeker_sector
+					this.websiteSettings?.default_values?.jobseeker_sector
 				) {
-					field.answer = this.websiteSettings?.default_values.jobseeker_sector._id;
+					field.answer = this.websiteSettings?.default_values.jobseeker_sector?._id;
 				}
 				// if no value for field and there is default value for nationality then init the field with the default
 				else if (
 					field.dropdown_values_key === DROPDOWN_VALUES.NATIONALITIES &&
 					!this.profileData[field.key] &&
-					this.websiteSettings?.default_values.jobseeker_nationality
+					this.websiteSettings?.default_values?.jobseeker_nationality
 				) {
-					field.answer = this.websiteSettings?.default_values.jobseeker_nationality._id;
+					field.answer = this.websiteSettings?.default_values?.jobseeker_nationality?._id;
 				}
 				// if no value for field and there is default value for country then init the field with the default
 				else if (
 					field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES &&
 					!this.profileData[field.key] &&
-					this.websiteSettings?.default_values.jobseeker_country_of_residence
+					this.websiteSettings?.default_values?.jobseeker_country_of_residence
 				) {
-					field.answer = this.websiteSettings?.default_values.jobseeker_country_of_residence._id;
+					field.answer = this.websiteSettings?.default_values?.jobseeker_country_of_residence?._id;
 				} else {
 					field.value = this.profileData[field.key];
 					field.answer = this.profileData[field.key];
