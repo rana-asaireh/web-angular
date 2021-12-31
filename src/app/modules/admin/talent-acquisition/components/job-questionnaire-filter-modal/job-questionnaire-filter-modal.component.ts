@@ -2,12 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
-import {
-	JobQuestions,
-	JobQuestionsFilter,
-	JobQuestionsFilterResult,
-	JobQuestionsGroup,
-} from '@shared/models/job-questions.model';
+import { JobQuestionsFilter, JobQuestionsFilterResult, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { JobQuestionsService } from '../../../job-questions-builder/service/job-questions.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
@@ -39,7 +34,7 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 
 	questionnaireList: InputBase<string> = new Dropdown({
 		key: 'questionnaireList',
-		label: 'man_power_plan.job_question_groups',
+		label: 'man_power_plan.current_job_questionnaire_group',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -59,15 +54,6 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 			'questionnaireList',
 			this.inputsGenerator.generateFormControl(this.questionnaireList),
 		);
-		this.loadJobQuestionGroups();
-	}
-
-	loadJobQuestionGroups(): void {
-		this.jobQuestionsService.getAll().subscribe((questionsList: JobQuestions) => {
-			questionsList.docs.forEach((question, index) => {
-				this.questionnaireList.options?.push({ id: index, key: question._id, value: question.name });
-			});
-		});
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -75,9 +61,6 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 			this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
 				this.questionnaireId = response.questionnaire._id;
 				this.questionnaireName = response.questionnaire.name;
-				this.formGroup.patchValue({
-					questionnaireList: this.questionnaireId,
-				});
 				this.getJobQuestionGroupDetails();
 			});
 		}
@@ -93,6 +76,10 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 						question.validations.exists = false;
 						this.questionsList.push(question);
 					}
+				});
+				this.questionnaireList.options?.push({ id: 1, key: data._id, value: data.name });
+				this.formGroup.patchValue({
+					questionnaireList: this.questionnaireId,
 				});
 			});
 		}

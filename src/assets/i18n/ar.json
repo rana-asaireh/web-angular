@@ -1318,6 +1318,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+        "current_job_questionnaire_group": "مجموعة استبيان للوظيفة الحالية",
 		"job_code": "كود الوظيفة",
 		"replacements": "الاستبدال",
 		"job_templates": "قوالب الوظائف",
