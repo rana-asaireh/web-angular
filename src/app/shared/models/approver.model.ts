@@ -1,9 +1,13 @@
 import { Admin } from '@shared/models/admin.model';
+import { Status } from './job-post.model';
 
 export interface Approver {
 	admins: Admin[];
-	approved: number;
 	_id: string;
-	approver: string;
 	unit_id?: string;
+	order?: number;
+	status?: Status;
+	// for offer requisitions
+	approved: number;
+	approver: string;
 }

@@ -60,6 +60,18 @@ export class OrgStructureService {
 	}
 
 	/**
+	 * update org structure
+	 * @return Observable
+	 */
+	patch(subData: Partial<OrgStructure>, id: string): Observable<OrgStructure> {
+		return this.http.patch(apiPaths.admin.orgStructure.update.replace('{id}', id), subData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
 	 * delete org structure
 	 * @return Observable
 	 */

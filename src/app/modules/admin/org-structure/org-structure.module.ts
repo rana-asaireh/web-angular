@@ -10,6 +10,8 @@ import { OrgUnitsListComponent } from './org-structure-units/org-units-list/org-
 import { OrgUnitSubmitComponent } from './org-structure-units/org-unit-submit/org-unit-submit.component';
 import { OrgUnitSubmitFormComponent } from './org-structure-units/org-unit-submit/org-unit-submit-form/org-unit-submit-form.component';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { OrgUnitExtraApproversFormComponent } from './org-structure-units/org-struct-approvers/org-struct-approvers-submit-form/org-struct-approvers-submit-form.component';
+import { OrgUnitExtraApproversComponent } from './org-structure-units/org-struct-approvers/org-struct-approvers.component';
 
 @NgModule({
 	declarations: [
@@ -18,7 +20,9 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 		SubmitOrgStructureFormComponent,
 		OrgUnitsListComponent,
 		OrgUnitSubmitComponent,
+		OrgUnitExtraApproversComponent,
 		OrgUnitSubmitFormComponent,
+		OrgUnitExtraApproversFormComponent,
 	],
 	providers: [FullNamePipe],
 	imports: [CommonModule, OrgStructureRoutingModule, SharedModule, ReactiveFormsModule],
