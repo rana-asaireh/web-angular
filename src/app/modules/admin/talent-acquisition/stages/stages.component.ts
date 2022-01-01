@@ -296,7 +296,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	filter(formGroupValue: any): void {
-		if (formGroupValue.isOnLoad) {
+		if (formGroupValue?.isOnLoad) {
 			return;
 		}
 		formGroupValue = formGroupValue?.formValue;
