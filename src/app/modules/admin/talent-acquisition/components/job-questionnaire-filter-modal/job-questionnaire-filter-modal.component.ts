@@ -54,7 +54,13 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 				this.questionnaireData = data;
 				data?.questions.forEach((question: DynamicInput) => {
 					if (this.supportedTypes.includes(question.type)) {
-						question.validations.exists = false;
+						if (question.validations) {
+							question.validations.exists = false;
+						} else {
+							question.validations = {
+								exists: false,
+							};
+						}
 						question.type = 'multiple_choices';
 						this.questionsList.push(question);
 					}
