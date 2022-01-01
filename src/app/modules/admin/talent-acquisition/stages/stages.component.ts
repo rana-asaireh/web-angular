@@ -251,6 +251,9 @@ export class StagesComponent implements OnInit {
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
 		this.questionnaireFilters = questionnaireFilters;
+		if (this.leftSideFilterFormValue) {
+			this.leftSideFilterFormValue.isOnLoad = false;
+		}
 		this.filter(this.leftSideFilterFormValue);
 	}
 
