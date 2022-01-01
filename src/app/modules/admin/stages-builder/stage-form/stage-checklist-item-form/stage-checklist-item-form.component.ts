@@ -333,7 +333,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	}
 
 	documentUploadUpdated($event: any): void {
-		if ($event.control.value) {
+		if ($event.control?.value) {
 			this.form?.addControl(
 				this.twoWayUpload.key,
 				this.inputsGeneratorService.generateFormControl(this.twoWayUpload),
