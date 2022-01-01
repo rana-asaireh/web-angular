@@ -25,4 +25,4 @@
 	[selectedCountry]="selectedCountry"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
 ></hyr-dropdown-values-renderer>
-<hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown"></hyr-form-input>
+<hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>

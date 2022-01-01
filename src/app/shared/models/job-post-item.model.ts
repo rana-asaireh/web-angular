@@ -90,6 +90,7 @@ export interface JobPost {
 	external_shares?: ExternalShare[];
 	closed_vacancies: number;
 	last_stage?: Stage;
+	questionnaire: any;
 }
 
 export interface EditJobPostEvent {

@@ -1373,6 +1373,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+        "current_job_questionnaire_group": "مجموعة استبيان للوظيفة الحالية",
 		"job_code": "كود الوظيفة",
 		"replacements": "الاستبدال",
 		"job_templates": "قوالب الوظائف",
@@ -1805,6 +1806,7 @@
 		"offer_letter_issued": "صدر خطاب العرض",
 		"scheduled_interviews": "المقابلات المجدولة",
 		"applicant_analysis": "تحليل مقدم الطلب",
+		"questionnaire_filtering": "تصفية الاستبيان",
 		"new_job_seeker_has_been_created": "تم إنشاء باحث عن عمل جديد",
 		"approve": "يعتمد",
 		"view": "رأي",

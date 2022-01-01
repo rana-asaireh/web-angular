@@ -25,6 +25,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() index = 0;
 	@Input() disabled = false;
 	@Input() renderCountryWithCity = true;
+	@Input() showComment = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
@@ -50,7 +51,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() selectedCountry = '';
 	isCityOrUniversity = false;
 
-	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) { }
+	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnChanges(): void {
 		if (this.inputData) {

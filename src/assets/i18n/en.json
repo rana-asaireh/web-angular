@@ -1352,6 +1352,7 @@
         "shared.pagination.previous": "previous",
         "shared.search_bar.label": "search",
         "shared.select.placeholder": "select",
+        "shared.select.no_items_found": "No items found",
         "input.label.first_name": "First Name",
         "input.label.last_name": "Last Name",
         "input.label.mobile": "Phone Number",
@@ -1453,6 +1454,7 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "current_job_questionnaire_group": "Current Job Questionnaire Group",
         "job_code": "Job code",
         "job_templates": "Job Templates",
         "job_question_groups": "Job Questions Groups",
@@ -1889,6 +1891,7 @@
         "offer_letter_issued": "Offer Letter Issued",
         "scheduled_interviews": "Scheduled Interviews",
         "applicant_analysis": "Applicant Analysis",
+        "questionnaire_filtering": "Filter By Questionnaire",
         "new_job_seeker_has_been_created": "New job seeker has been created",
         "approve": "Approve",
         "view": "View",
