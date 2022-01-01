@@ -26,7 +26,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 
 	setStatusText(): void {
 		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		const currentStatusText = this.status?.translations[currentLanguage]?.name;
+		const currentStatusText = this.status?.translations?.[currentLanguage]?.name;
 		this.statusTextArr = currentStatusText ? currentStatusText.split(' - ') : [];
 		this.setStatusClass();
 	}

@@ -15,6 +15,7 @@ export interface DynamicInput {
 	dropdown_values_type?: string;
 	config?: DynamicInputConfigs;
 	value?: any;
+	values?: any[]; // for populated answers
 	dropdown_values_options_exist?: boolean;
 	children?: DynamicInput[];
 	validations?: Validations;

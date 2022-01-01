@@ -15,6 +15,7 @@ import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
+import { JobExtraFieldInput } from './job-extra_fields.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -89,6 +90,7 @@ export interface JobPost {
 	preferable?: Preferable;
 	selection_criteria?: SelectionCriteria;
 	hidden_fields?: HiddenFields;
+	job_extra_fields?: JobExtraFieldInput[];
 }
 
 export interface JobPostField {
@@ -292,6 +294,7 @@ export interface JobPostGETModel {
 	applicants_count: number;
 	external_shares?: ExternalShare[];
 	latest_status: StatusHistory;
+	job_extra_fields?: JobExtraFieldInput[];
 }
 
 export interface JobPosts {
