@@ -98,8 +98,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		}
 		this.jobSelected.value = this.isSelected;
+		this.isCurrentApproverDidAction();
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
-
 		if (this.actions.length && this.showActions && this.actions.every(action => action.disabled)) {
 			this.showWaitingOtherApproversMessage = true;
 			this.showActions = false;
@@ -329,4 +329,23 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	checkboxUpdated(): void {
 		this.selectedUpdated.emit(this.jobPost._id);
 	}
+
+	isCurrentApproverDidAction = () => {
+		if (
+			this.jobPost.basic_details.approvers.some(approver => {
+				return (
+					approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id) &&
+					approver.status
+				);
+			}) &&
+			this.jobPost.basic_details?.final_approvers?.some(approver => {
+				return (
+					approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id) &&
+					approver.status
+				);
+			})
+		) {
+			this.showActions = false;
+		}
+	};
 }

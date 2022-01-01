@@ -362,6 +362,7 @@ export class JobPostListService {
 			});
 			this.receivedJobActions.forEach(action => {
 				if (
+					!jobPostApproved &&
 					!this.currentUserService.isSuperAdmin() &&
 					!jobPost.current_approvers.includes(this.currentUserService.getUserData().user._id.toString())
 				) {
