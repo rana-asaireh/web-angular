@@ -1,4 +1,5 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
+import { FinalApprovers } from './job-post.model';
 
 export interface Level {
 	units: any[];
@@ -9,17 +10,16 @@ export interface Level {
 	org_structure: string;
 	index?: number;
 }
-
 export interface OrgStructure {
 	main?: boolean;
 	deleted?: boolean;
 	_id: string;
 	name: string;
 	levels: Level[];
+	final_approvers: FinalApprovers[];
 	created_by?: string;
 	createdAt?: string;
 }
-
 export interface OrgStructureDocs {
 	docs: OrgStructure[];
 	totalDocs: number;

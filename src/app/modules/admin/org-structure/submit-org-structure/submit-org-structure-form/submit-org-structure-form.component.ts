@@ -22,6 +22,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	@Input() orgItemDetails: OrgStructure = {
 		name: '',
 		levels: [],
+		final_approvers: [],
 		_id: '',
 	};
 

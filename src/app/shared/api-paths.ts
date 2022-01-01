@@ -248,6 +248,14 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-extra-fields/{id}`,
 			delete: `${environment.apiPath}/job-extra-fields/{id}`,
 		},
+		jobExportableFields: {
+			getAll: `${environment.apiPath}/job-exportable-fields/`,
+			findOne: `${environment.apiPath}/job-exportable-fields/find-one`,
+			getItem: `${environment.apiPath}/job-exportable-fields/{id}`,
+			create: `${environment.apiPath}/job-exportable-fields/`,
+			updateAll: `${environment.apiPath}/job-exportable-fields`,
+			update: `${environment.apiPath}/job-exportable-fields/{id}`,
+		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
 			create: `${environment.apiPath}/evaluation-forms/`,
@@ -379,6 +387,7 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/job-post`,
 			getItem: `${environment.apiPath}/job-post/{job_post_id}/details`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
+			bulkAction: `${environment.apiPath}/job-post/bulk-action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
 			inviteNominatedCandidate: `${environment.apiPath}/job-post/{id}/invite-nominated-candidate`,
 			copy: `${environment.apiPath}/job-post/{id}/copy`,

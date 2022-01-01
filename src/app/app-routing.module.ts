@@ -108,6 +108,13 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'job-exportable-fields',
+				loadChildren: () =>
+					import('./modules/admin/job-exportable-fields/job-exportable-fields.module').then(
+						m => m.JobExportableFieldsModule,
+					),
+			},
+			{
 				path: 'dictionary',
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),

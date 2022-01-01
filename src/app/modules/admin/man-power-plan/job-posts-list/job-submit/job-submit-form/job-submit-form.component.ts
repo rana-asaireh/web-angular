@@ -427,13 +427,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
-					placeHolder: 'years_of_experience_from',
+					placeHolder: 'from',
 					validation: { required: true, min: 0 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'yearsOfExperienceTo',
-					placeHolder: 'years_of_experience_to',
+					placeHolder: 'to',
 					validation: { required: true, min: 0 },
 				},
 			],
@@ -473,13 +473,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
-					placeHolder: 'expected_monthly_salary_from',
+					placeHolder: 'from',
 					validation: { min: 1 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'expectedMonthlySalaryTo',
-					placeHolder: 'expected_monthly_salary_to',
+					placeHolder: 'to',
 					validation: { min: 1 },
 				},
 			],
