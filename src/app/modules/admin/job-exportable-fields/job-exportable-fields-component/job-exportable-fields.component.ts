@@ -23,10 +23,14 @@ export class JobExportableFieldsComponent implements OnInit {
 	excludeList: ExportableField[] = [];
 	includedList: ExportableField[] = [];
 	selectedFilter = 'active';
-
 	pagination: Pagination = getPaginationInitials();
 	currentlyDraggedIndex = -1;
 	canUpdate = false;
+	KEEP_TRANSLATIONS_PREFIX: string[] = [
+		'job_request_limited',
+		'years_of_experience_from',
+		'expected_monthly_salary_from',
+	];
 	constructor(
 		private exportableFieldsService: ExportableFieldsService,
 		private translate: TranslateService,
@@ -36,10 +40,10 @@ export class JobExportableFieldsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_UPDATE);
-		this.loadFeilds();
+		this.loadFelid();
 	}
 
-	loadFeilds(): void {
+	loadFelid(): void {
 		this.exportableFieldsService
 			.getList({
 				page: this.pagination?.page,
@@ -50,7 +54,14 @@ export class JobExportableFieldsComponent implements OnInit {
 				(res: ExportableFieldsList) => {
 					res.docs.forEach((field: ExportableField) => {
 						// if field is extra, use its name for translation, otherwise it will be translated from settings.
-						field.label = !field.extra ? `settings.exportable_fields.fields.${field.name}` : field.name;
+						const precessedFieldName =
+							field.extra || this.keepTranslationPrefix(field)
+								? field.name
+								: `man_power_plan.${field.name.substring(
+										field.name.includes('.') ? field.name.indexOf('.') + 1 : 0,
+										field.name.length,
+								  )}`;
+						field.label = precessedFieldName;
 					});
 					this.list = res;
 					this.excludeList = res.docs.filter(field => !field.is_exportable) || [];
@@ -72,7 +83,7 @@ export class JobExportableFieldsComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadFeilds();
+		this.loadFelid();
 	}
 
 	onMoveUp(item: ExportableField): void {
@@ -172,5 +183,10 @@ export class JobExportableFieldsComponent implements OnInit {
 			field.is_exportable = false;
 			field.order = 0;
 		});
+	}
+
+	keepTranslationPrefix(field: ExportableField): boolean {
+		console.log('field.name', field.name);
+		return this.KEEP_TRANSLATIONS_PREFIX.includes(field.name);
 	}
 }
