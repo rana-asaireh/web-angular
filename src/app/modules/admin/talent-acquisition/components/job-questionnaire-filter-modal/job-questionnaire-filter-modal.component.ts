@@ -6,9 +6,7 @@ import { JobQuestionsFilter, JobQuestionsFilterResult, JobQuestionsGroup } from 
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { JobQuestionsService } from '../../../job-questions-builder/service/job-questions.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-job-questionnaire-filter-modal',
@@ -32,29 +30,13 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 	questionnaireId = '';
 	questionnaireName = '';
 
-	questionnaireList: InputBase<string> = new Dropdown({
-		key: 'questionnaireList',
-		label: 'man_power_plan.current_job_questionnaire_group',
-		config: {
-			inputClasses: 'mb-3',
-			labelSize: 'fs-15',
-			isSearchable: true,
-		},
-	});
-
 	constructor(
-		private inputsGenerator: InputsGeneratorService,
 		public activeModal: NgbActiveModal,
 		private jobQuestionsService: JobQuestionsService,
 		private jobPostSubmitService: JobPostSubmitService,
 	) {}
 
-	ngOnInit(): void {
-		this.formGroup.addControl(
-			'questionnaireList',
-			this.inputsGenerator.generateFormControl(this.questionnaireList),
-		);
-	}
+	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.jobId?.currentValue) {
@@ -78,10 +60,6 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 						this.questionsList.push(question);
 					}
 				});
-				this.questionnaireList.options?.push({ id: 1, key: data._id, value: data.name });
-				this.formGroup.patchValue({
-					questionnaireList: this.questionnaireId,
-				});
 			});
 		}
 	}
@@ -92,7 +70,7 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 			if (value && !Array.isArray(value)) {
 				value = [value];
 			}
-			if (Array.isArray(value) && value.length && key !== 'questionnaireList') {
+			if (Array.isArray(value) && value.length) {
 				filters.push({ label: key, answer: value });
 			}
 		}

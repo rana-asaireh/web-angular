@@ -5,11 +5,6 @@
 </div>
 <div class="modal-body">
 	<form class="d-flex flex-column" [formGroup]="formGroup">
-		<hyr-form-input
-			[form]="formGroup"
-			[input]="questionnaireList"
-			(dropdownChanged)="questionnaireChanged($event)"
-		></hyr-form-input>
 		<div class="d-flex flex-column mt-3" *ngFor="let input of questionsList; index as i">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
