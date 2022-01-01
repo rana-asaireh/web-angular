@@ -186,7 +186,6 @@ export class JobExportableFieldsComponent implements OnInit {
 	}
 
 	keepTranslationPrefix(field: ExportableField): boolean {
-		console.log('field.name', field.name);
 		return this.KEEP_TRANSLATIONS_PREFIX.includes(field.name);
 	}
 }
