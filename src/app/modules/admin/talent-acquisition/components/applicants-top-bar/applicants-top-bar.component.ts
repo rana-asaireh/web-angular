@@ -71,7 +71,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 	formatData(data: JobQuestionsFilterResult): JobQuestionsFilterResult {
 		delete data.name;
 		data.filters = data.filters.map(filter => {
-			return { answer: filter.answer };
+			return { label: filter.label, answer: filter.answer };
 		});
 		return data;
 	}
