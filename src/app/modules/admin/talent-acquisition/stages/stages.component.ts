@@ -57,6 +57,7 @@ export class StagesComponent implements OnInit {
 	searchQuery: { page?: number; job_post?: string; stage?: string; questionnaire_filters?: string } = {};
 	websiteSettings!: WebsiteSettings;
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
+	leftSideFilterFormValue: any = {};
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -250,7 +251,7 @@ export class StagesComponent implements OnInit {
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
 		this.questionnaireFilters = questionnaireFilters;
-		this.reset();
+		this.filter(this.leftSideFilterFormValue);
 	}
 
 	closeModal(): void {
@@ -295,7 +296,8 @@ export class StagesComponent implements OnInit {
 		if (formGroupValue.isOnLoad) {
 			return;
 		}
-		formGroupValue = formGroupValue.formValue;
+		formGroupValue = formGroupValue?.formValue;
+		this.leftSideFilterFormValue = formGroupValue;
 		const filterSchema = [
 			{
 				name: 'agency',
@@ -307,162 +309,162 @@ export class StagesComponent implements OnInit {
 			},
 			{
 				name: 'country',
-				control: formGroupValue.location?.country,
+				control: formGroupValue?.location?.country,
 			},
 			{
 				name: 'city',
-				control: formGroupValue.location?.city,
+				control: formGroupValue?.location?.city,
 			},
 			{
 				name: 'functional_area',
-				control: formGroupValue.professionalInformation?.functionalAreas,
+				control: formGroupValue?.professionalInformation?.functionalAreas,
 			},
 			{
 				name: 'sector',
-				control: formGroupValue.professionalInformation?.sectors,
+				control: formGroupValue?.professionalInformation?.sectors,
 			},
 			{
 				name: 'highest_education',
-				control: formGroupValue.educationalInformation?.highestEducation,
+				control: formGroupValue?.educationalInformation?.highestEducation,
 			},
 			{
 				name: 'current_job_type',
-				control: formGroupValue.professionalInformation?.jobTypes,
+				control: formGroupValue?.professionalInformation?.jobTypes,
 			},
 			{
 				name: 'experience_level',
-				control: formGroupValue.professionalInformation?.experienceLevels,
+				control: formGroupValue?.professionalInformation?.experienceLevels,
 			},
 			{
 				name: 'notice_period',
-				control: formGroupValue.professionalInformation?.notice_period,
+				control: formGroupValue?.professionalInformation?.notice_period,
 			},
 			{
 				name: 'study_field',
-				control: formGroupValue.educationalInformation?.studyMajorsList,
+				control: formGroupValue?.educationalInformation?.studyMajorsList,
 			},
 			{
 				name: 'languages',
-				control: formGroupValue.educationalInformation?.languages,
+				control: formGroupValue?.educationalInformation?.languages,
 			},
 			{
 				name: 'nationality',
-				control: formGroupValue.demographicallyInformation?.nationalities,
+				control: formGroupValue?.demographicallyInformation?.nationalities,
 			},
 			{
 				name: 'visa_status',
-				control: formGroupValue.demographicallyInformation?.visaStatuses,
+				control: formGroupValue?.demographicallyInformation?.visaStatuses,
 			},
 			{
 				name: 'gender',
-				control: formGroupValue.demographicallyInformation?.gender,
+				control: formGroupValue?.demographicallyInformation?.gender,
 			},
 			{
 				name: 'marital_status',
-				control: formGroupValue.demographicallyInformation?.maritalStatuses,
+				control: formGroupValue?.demographicallyInformation?.maritalStatuses,
 			},
 			{
 				name: 'years_of_experience_from',
-				control: formGroupValue.professionalInformation?.yearsOfExperience?.from,
+				control: formGroupValue?.professionalInformation?.yearsOfExperience?.from,
 				single: true,
 			},
 			{
 				name: 'years_of_experience_to',
-				control: formGroupValue.professionalInformation?.yearsOfExperience?.to,
+				control: formGroupValue?.professionalInformation?.yearsOfExperience?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation?.yearsOfExperience?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.yearsOfExperience?.toEqualsMax,
 			},
 			{
 				name: 'salary_from',
-				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.from,
 				single: true,
 			},
 			{
 				name: 'salary_to',
-				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation?.currentlyMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.toEqualsMax,
 			},
 			{
 				name: 'expected_salary_from',
-				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.from,
 				single: true,
 			},
 			{
 				name: 'expected_salary_to',
-				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
 			},
 			{
 				name: 'company_name',
-				control: formGroupValue.professionalInformation?.companyName,
+				control: formGroupValue?.professionalInformation?.companyName,
 				single: true,
 			},
 			{
 				name: 'university',
-				control: formGroupValue.educationalInformation?.university,
+				control: formGroupValue?.educationalInformation?.university,
 				single: true,
 			},
 			{
 				name: 'age_from',
-				control: formGroupValue.demographicallyInformation?.ageRange?.from,
+				control: formGroupValue?.demographicallyInformation?.ageRange?.from,
 				single: true,
 			},
 			{
 				name: 'age_to',
-				control: formGroupValue.demographicallyInformation?.ageRange?.to,
+				control: formGroupValue?.demographicallyInformation?.ageRange?.to,
 				single: true,
-				limit: formGroupValue.demographicallyInformation?.ageRange?.toEqualsMax,
+				limit: formGroupValue?.demographicallyInformation?.ageRange?.toEqualsMax,
 			},
 			{
 				name: 'name',
-				control: formGroupValue.personalInformation?.name,
+				control: formGroupValue?.personalInformation?.name,
 				single: true,
 			},
 			{
 				name: 'mobile',
-				control: formGroupValue.personalInformation?.mobileNumber,
+				control: formGroupValue?.personalInformation?.mobileNumber,
 				single: true,
 			},
 			{
 				name: 'email',
-				control: formGroupValue.personalInformation?.email,
+				control: formGroupValue?.personalInformation?.email,
 				single: true,
 			},
 			{
 				name: 'national_id',
-				control: formGroupValue.personalInformation?.nationalNumber,
+				control: formGroupValue?.personalInformation?.nationalNumber,
 				single: true,
 			},
 			{
 				name: 'reference_id',
-				control: formGroupValue.personalInformation?.referenceIdNumber,
+				control: formGroupValue?.personalInformation?.referenceIdNumber,
 				single: true,
 			},
 			{
 				name: 'driving_license',
-				control: formGroupValue.otherInformation?.drivingLicense,
+				control: formGroupValue?.otherInformation?.drivingLicense,
 				single: true,
 			},
 			{
 				name: 'elevator_pitch',
-				control: formGroupValue.otherInformation?.elevatorPitch,
+				control: formGroupValue?.otherInformation?.elevatorPitch,
 				single: true,
 			},
 			{
 				name: 'profile_pic',
-				control: formGroupValue.otherInformation?.profilePicture,
+				control: formGroupValue?.otherInformation?.profilePicture,
 				single: true,
 			},
 			{
 				name: 'last_active_in_days',
-				control: formGroupValue.otherInformation?.lastActive,
+				control: formGroupValue?.otherInformation?.lastActive,
 				single: true,
 			},
 			{
 				name: 'agency',
-				control: formGroupValue.agency,
+				control: formGroupValue?.agency,
 			},
 			{
 				name: 'term',

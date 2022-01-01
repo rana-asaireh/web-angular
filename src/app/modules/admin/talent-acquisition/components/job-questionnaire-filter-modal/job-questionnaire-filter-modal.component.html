@@ -4,6 +4,13 @@
 	</h6>
 </div>
 <div class="modal-body">
+	<div class="d-flex border-bottom">
+		<div>{{ 'settings.job_questions.questionnaire' | translate }}</div>
+		:
+		<div class="mx-2">
+			{{ questionnaireName }}
+		</div>
+	</div>
 	<form class="d-flex flex-column" [formGroup]="formGroup">
 		<div class="d-flex flex-column mt-3" *ngFor="let input of questionsList; index as i">
 			<hyr-dynamic-input-painter
