@@ -6,7 +6,6 @@ import { JobQuestionsFilter, JobQuestionsFilterResult, JobQuestionsGroup } from 
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { JobQuestionsService } from '../../../job-questions-builder/service/job-questions.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 
 @Component({
 	selector: 'hyr-job-questionnaire-filter-modal',
@@ -83,10 +82,5 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 			this.formSubmitted.emit(result);
 			this.closeModal.emit();
 		}
-	}
-
-	questionnaireChanged(event: { id: string; input: Dropdown }): void {
-		this.questionnaireId = event.id;
-		this.getJobQuestionGroupDetails();
 	}
 }
