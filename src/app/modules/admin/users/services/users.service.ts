@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { FilterStatusOptions } from '@shared/models/user.model';
+
 @Injectable({
 	providedIn: 'root',
 })
@@ -22,6 +23,10 @@ export class UsersService {
 				...params,
 				status: params?.status?.toString() || FilterStatusOptions.ACTIVE,
 				page: params?.page?.toString() || '1',
+				name: params?.name?.toString() || '',
+				email: params?.email?.toString() || '',
+				org_structures: params?.org_structures?.toString() || '',
+				roles: params?.roles?.toString() || '',
 			},
 		});
 	}
