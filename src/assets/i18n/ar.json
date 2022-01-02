@@ -995,7 +995,6 @@
             "please_make_sure_all_sections_have_titles_and_fields": "الرجاء التأكد ان جميع الاقسام تحتوي على عناوين و حقول"
         },
         "fields_list": {
-            "Home Phone": "الاسم الثsssssاني"
         },
 		"dictionary": {
 			"dictionary": "القاموس",
@@ -1077,6 +1076,7 @@
 		}
 	},
 	"job_seeker": {
+        "view_all_jobs": "عرض جميع الوظائف",
 		"registration_form": "نموذج التسجيل",
 		"work_experiences": "خبرة في العمل",
 		"company": "شركة",

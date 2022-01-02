@@ -124,6 +124,11 @@
 			[disabled]="isSubmitDisabled"
 			*ngIf="activeStepNumber"
 		></hyr-button>
-		<hyr-button (clicked)="submit()" classes="btn-primary px-4 mx-2" type="button" label="others.next"></hyr-button>
+		<hyr-button
+			(clicked)="submit()"
+			classes="btn-primary px-4 mx-2"
+			type="button"
+			[label]="stepsCount === activeStepNumber + 1 ? 'others.submit' : 'others.next'"
+		></hyr-button>
 	</div>
 </div>

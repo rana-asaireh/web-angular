@@ -29,7 +29,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	@Output() moveDownSectionClicked = new EventEmitter<any>();
 	@Output() sectionUpdated = new EventEmitter<any>();
 	@Output() dragStarted = new EventEmitter<any>();
-
 	sectionTitle: DynamicInput = {
 		key: 'sectionTitle',
 		label: '',

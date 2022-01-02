@@ -72,7 +72,6 @@ export class RegistrationFormComponent implements OnInit {
 			this.websiteSettings = settings;
 		});
 	}
-
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
 			if (!data.completed) {
@@ -129,13 +128,34 @@ export class RegistrationFormComponent implements OnInit {
 		return fieldsGroup.controls[subFieldKey] as FormGroup;
 	}
 
+	generateCastFieldValue(value: any): any {
+		let fieldValue;
+		if (Array.isArray(value)) {
+			// get item id instead of full object
+			const formattedArray = value.map((item: any) => {
+				Object.entries(item).forEach((arrayItem: any) => {
+					if (arrayItem[1]._id) {
+						item[arrayItem[0]] = arrayItem[1]._id;
+					}
+				});
+			});
+			fieldValue = [...formattedArray];
+		} else if (typeof value === 'undefined' || value == null) {
+			fieldValue = value;
+		} else if (value?._id) {
+			fieldValue = value._id;
+		} else {
+			fieldValue = String(value);
+		}
+
+		return fieldValue;
+	}
 	renderStepSectionsForm(stepSections: RegistrationFormSection[]): void {
 		stepSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
 			let sectionFieldsGroup: FormGroup[] = [];
 
 			// loop on sections fields schema to generate the form
 			section?.fields?.forEach((field: DynamicInput, fieldIndex: number) => {
-				// TODO:: check with Salah the default residence country
 				// if no value for field and there is default value for sector then init the field with the default
 				if (
 					field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
@@ -160,8 +180,8 @@ export class RegistrationFormComponent implements OnInit {
 				) {
 					field.answer = this.websiteSettings?.default_values?.jobseeker_country_of_residence?._id;
 				} else {
-					field.value = this.profileData[field.key];
-					field.answer = this.profileData[field.key];
+					field.value = this.generateCastFieldValue(this.profileData[field.key]);
+					field.answer = this.generateCastFieldValue(this.profileData[field.key]);
 				}
 
 				sectionFieldsGroup = [
@@ -178,7 +198,6 @@ export class RegistrationFormComponent implements OnInit {
 			);
 		});
 
-		console.log(this.registrationStepFormGroup);
 		// delay apply dependencies till the form controls stabilized
 		setTimeout(() => {
 			this.applyDependencies(stepSections);
@@ -437,7 +456,6 @@ export class RegistrationFormComponent implements OnInit {
 									...registrationFormField.validations,
 									exists: dependency.action !== INPUT_DEPENDENCY_ACTIONS.OPTIONAL,
 								};
-								// TODO:: check if this important
 								sectionFieldControl.setValidators([Validators.required]);
 								registrationFormField.keyReference = Math.random();
 							} else if (canNotApplyAction) {
@@ -590,6 +608,7 @@ export class RegistrationFormComponent implements OnInit {
 		fieldIndex: number,
 		fieldKey: string,
 	): FormGroup[] {
+		console.log(field.key, this.generateCastFieldValue(this.profileData[field.key as string]));
 		sectionFieldsGroup.push(
 			new FormGroup({
 				id: new FormControl(field._id),
@@ -625,7 +644,7 @@ export class RegistrationFormComponent implements OnInit {
 					field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 					? new FormArray([])
 					: new FormControl(
-							this.profileData[field.key as string] ? this.profileData[field.key as string] : '',
+							this.generateCastFieldValue(this.profileData[field.key as string]),
 							this.inputsGenerator.generateValidators({
 								...field,
 								controlType: undefined,
@@ -662,7 +681,7 @@ export class RegistrationFormComponent implements OnInit {
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
 						: new FormControl(
-								compositeValue ? compositeValue[subGroupItem.key as string] : '',
+								this.generateCastFieldValue(compositeValue[subGroupItem.key as string]),
 								this.inputsGenerator.generateValidators({
 									...field,
 									controlType: undefined,
@@ -697,13 +716,12 @@ export class RegistrationFormComponent implements OnInit {
 
 	submit(): void {
 		this.isSubmitDisabled = true;
+		console.log(this.registrationFormStep);
 		console.log(this.registrationStepFormGroup.getRawValue());
 		const formValues = this.registrationStepFormGroup.getRawValue();
 		formValues.sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: any) => {
-				// TODO :: check inside composite
 				Object.keys(field).forEach((fieldKey: string) => {
-					// TODO:: optimaize perfoemance and naming
 					field[fieldKey] = yearMonthDay(field[fieldKey]);
 				});
 			});

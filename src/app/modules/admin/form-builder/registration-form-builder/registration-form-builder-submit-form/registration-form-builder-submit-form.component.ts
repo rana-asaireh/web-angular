@@ -377,6 +377,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				this.formSteps.splice(index, 1);
 				this.formSteps = this.formSteps.slice();
 				this.formStepsArray.removeAt(index);
+				this.getAvailableInputsList(true);
 				this.activeStepNumber = 0;
 				this.toastService.show(
 					this.translateService.instant('settings.form_builder.step_deleted_successfully'),
