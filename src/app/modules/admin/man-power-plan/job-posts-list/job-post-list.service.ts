@@ -5,6 +5,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, JOB_STATUS, LANGUAGE } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
+
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -342,32 +344,34 @@ export class JobPostListService {
 	}
 
 	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
-		const jobPostApproved = this.isJobPostApproved(jobPost);
+		const latestStatus = this.getJobLatestStatus(jobPost);
+		const jobPostApproved = latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
+		const jobPostRejected = latestStatus.status.name === JOB_STATUS.REQUESTED_REJECTED;
+		const superAdminTookAction =
+			(jobPostApproved || jobPostRejected) &&
+			latestStatus.by.roles.some((role: { name: string }) => role.name === FIXED_ROLES.super_admin.name);
+		const currentUserId = this.currentUserService.getUserData().user._id.toString();
+		const currentUserActionTurn = jobPost.current_approvers.some(admin => admin === currentUserId);
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
+			!superAdminTookAction &&
+			!jobPostRejected &&
 			!jobPostApproved &&
+			currentUserActionTurn &&
 			(this.currentUserService.isSuperAdmin() ||
 				jobPost.basic_details.approvers.some(approver => {
 					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
 				}) ||
-				jobPost.basic_details?.final_approvers?.some(approver => {
+				(jobPost.basic_details?.final_approvers?.some(approver => {
 					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
-				}))
+				}) &&
+					jobPost.current_approvers.includes(this.currentUserService.getUserData().user._id.toString())))
 		) {
 			this.receivedJobActionsArr.filter(action => {
 				return (
 					action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB) ||
 					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB)
 				);
-			});
-			this.receivedJobActions.forEach(action => {
-				if (
-					!jobPostApproved &&
-					!this.currentUserService.isSuperAdmin() &&
-					!jobPost.current_approvers.includes(this.currentUserService.getUserData().user._id.toString())
-				) {
-					action.disabled = true;
-				}
 			});
 			return this.receivedJobActions;
 		}
@@ -388,8 +392,12 @@ export class JobPostListService {
 		return [];
 	}
 
+	getJobLatestStatus(jobPost: JobPostGETModel | JobPostItem): any {
+		return jobPost.status_history.slice(-1).pop();
+	}
+
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
-		const latestStatus = jobPost.status_history[jobPost.status_history.length - 1];
+		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
 
