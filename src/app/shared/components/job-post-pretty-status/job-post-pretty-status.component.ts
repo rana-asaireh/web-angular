@@ -15,18 +15,19 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.setStatusText();
+		this.setJobStatusText();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.status) {
-			this.setStatusText();
+			this.setJobStatusText();
 		}
 	}
 
-	setStatusText(): void {
-		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		const currentStatusText = this.status?.translations[currentLanguage]?.name;
+	setJobStatusText(): void {
+		const currentStatusText = this.status?.translations?.[
+			this.currentUserService.getCurrentLanguage().toUpperCase()
+		]?.name;
 		this.statusTextArr = currentStatusText ? currentStatusText.split(' - ') : [];
 		this.setStatusClass();
 	}

@@ -18,6 +18,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 	orgItemDetails: OrgStructure = {
 		name: '',
 		levels: [],
+		final_approvers: [],
 		_id: '',
 	};
 	constructor(

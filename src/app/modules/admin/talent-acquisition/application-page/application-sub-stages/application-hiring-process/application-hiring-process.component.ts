@@ -11,13 +11,13 @@ import {
 	INTERVIEW_DURATIONS_CUSTOM,
 	INTERVIEW_CHANNEL,
 	STAGE_ORDER,
+	TIME_ZONES,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
@@ -28,6 +28,8 @@ import { PermissionsService } from '../../../services/permissions.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { Timezone } from '@shared/models/timezones.model';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -62,6 +64,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			max: 255,
 		},
 	};
+	timezones: Timezone[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -71,6 +74,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private permissionsService: PermissionsService,
 		private processFilterService: ProcessFiltersService,
+		private timezonesService: TimezonesService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
@@ -101,6 +105,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
+				}
+
+				if (
+					this.isActionVisible(this.ACTIONS.INTERVIEW, this.application.current_stage) &&
+					!this.timezones?.length
+				) {
+					this.loadTimeZones();
 				}
 			}
 		}
@@ -262,7 +273,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
 							? formValue.customDuration
 							: formValue.interviewDuration,
-					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
+					time: this.dateToTimeZoneUTC(
+						Date.UTC(
+							formValue.date.year,
+							formValue.date.month - 1,
+							formValue.date.day,
+							formValue.time.hour,
+							formValue.time.minute,
+							formValue.time.second,
+						),
+						formValue.timeZone,
+					),
 					timezone: formValue.timeZone,
 					online_meetings:
 						formValue.interviewChannel === INTERVIEW_CHANNEL.ONLINE
@@ -289,13 +310,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
 									? formValue.customDuration
 									: formValue.interviewDuration,
-							time: new Date(
-								selectedDates[selectedDateString]?.year || 0,
-								selectedDates[selectedDateString]?.month - 1 || 0,
-								selectedDates[selectedDateString]?.day || 0,
-								slotTime.time.hour,
-								slotTime.time.minute,
-								0,
+							time: this.dateToTimeZoneUTC(
+								Date.UTC(
+									selectedDates[selectedDateString]?.year || 0,
+									selectedDates[selectedDateString]?.month - 1 || 0,
+									selectedDates[selectedDateString]?.day || 0,
+									slotTime.time.hour,
+									slotTime.time.minute,
+									0,
+								),
+								formValue.timeZone,
 							),
 
 							timezone: formValue.timeZone,
@@ -368,5 +392,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	loadTimeZones(): void {
+		this.timezonesService.loadTimeZones().subscribe(data => {
+			this.timezones = data;
+		});
+	}
+
+	dateToTimeZoneUTC(utcDate: number, timeZone: string): Date {
+		const difference = TIME_ZONES[timeZone] * 3600 * 1000;
+		utcDate -= difference;
+		return new Date(utcDate);
 	}
 }
