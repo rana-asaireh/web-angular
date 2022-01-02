@@ -191,9 +191,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	removeAllControls(): void {
-		Object.keys(this.formGroup.controls).forEach((controlName: string) => {
-			this.formGroup.removeControl(controlName);
-		});
+		this.formGroup.removeControl('inputTypes');
+		this.formGroup.removeControl('inputLabel');
+		this.formGroup.removeControl('inputPlaceHolder');
+		this.formGroup.removeControl('isRequired');
+		this.formGroup.removeControl('isNumber');
+		this.formGroup.removeControl('inputLength');
+		this.formGroup.removeControl('maxLength');
+		this.formGroup.removeControl('withComment');
+		this.formGroup.removeControl('inputValues');
+		this.formGroup.removeControl('dropdownValues');
 	}
 
 	// list of answer options
