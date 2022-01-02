@@ -378,6 +378,16 @@ export class StagesComponent implements OnInit {
 				limit: formGroupValue?.professionalInformation?.yearsOfExperience?.toEqualsMax,
 			},
 			{
+				name: 'matching_score_from',
+				control: formGroupValue?.professionalInformation?.matching_score?.from,
+				single: true,
+			},
+			{
+				name: 'matching_score_to',
+				control: formGroupValue?.professionalInformation?.matching_score?.to,
+				single: true,
+			},
+			{
 				name: 'salary_from',
 				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.from,
 				single: true,
