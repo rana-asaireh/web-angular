@@ -2,7 +2,34 @@
 	<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
 </div>
 <div class="mx-1">
-	<hyr-my-job-item [jobItem]="jobItem" *ngFor="let jobItem of myJobsList"></hyr-my-job-item>
+	<div class="d-flex flex-column flex-md-row">
+		<div class="col-md-4 col-lg-3">
+			<hyr-left-side-filter
+				*hyrStickySideBar="{}"
+				class="pr-3"
+				[searchTerm]="searchTerm"
+				[sections]="filterSections"
+				(filterChanged)="filterChanged($event)"
+				[formGroup]="formGroup"
+				(formSubmitted)="filterChanged($event)"
+				(searchReset)="reset()"
+			></hyr-left-side-filter>
+		</div>
+		<div class="col-md-8 col-lg-9">
+			<hyr-no-results-found
+				[noResultsFound]="!myJobsList.totalDocs"
+				wraperClasses="min-vh-100"
+			></hyr-no-results-found>
+			<hyr-my-job-item [jobItem]="jobItem" *ngFor="let jobItem of myJobsList.docs"></hyr-my-job-item>
+			<hyr-pagination
+				*ngIf="myJobsList && myJobsList.totalPages > 1"
+				class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+				(valueChange)="changePage($event)"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				[maxSize]="5"
+			></hyr-pagination>
+		</div>
+	</div>
 </div>
-
-<hyr-no-results-found [noResultsFound]="!myJobsList.length" wraperClasses="min-vh-100"></hyr-no-results-found>
