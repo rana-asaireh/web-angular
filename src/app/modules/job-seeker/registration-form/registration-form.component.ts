@@ -16,6 +16,7 @@ import {
 	INPUT_BUILDER_TYPES,
 	INPUT_DEPENDENCY_ACTIONS,
 	INPUT_DEPENDENCY_CONDITIONS,
+	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
@@ -23,6 +24,7 @@ import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-registration-form',
@@ -51,6 +53,7 @@ export class RegistrationFormComponent implements OnInit {
 		private registrationFormService: RegistrationFormService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
+		private toastService: ToastService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private listService: ListService,
@@ -608,11 +611,11 @@ export class RegistrationFormComponent implements OnInit {
 		fieldIndex: number,
 		fieldKey: string,
 	): FormGroup[] {
-		console.log(field.key, this.generateCastFieldValue(this.profileData[field.key as string]));
 		sectionFieldsGroup.push(
 			new FormGroup({
 				id: new FormControl(field._id),
 				path: new FormControl(`sections.${sectionIndex}.fields.${fieldIndex}.${fieldKey}`),
+				key: new FormControl(fieldKey),
 				[field.key as string]: field.children?.length
 					? // if composite then create form array of form group for the fields
 					  new FormArray(
@@ -644,7 +647,10 @@ export class RegistrationFormComponent implements OnInit {
 					field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 					? new FormArray([])
 					: new FormControl(
-							this.generateCastFieldValue(this.profileData[field.key as string]),
+							this.profileData[field.key as string] !== null &&
+							this.profileData[field.key as string] !== undefined
+								? this.generateCastFieldValue(this.profileData[field.key as string])
+								: '',
 							this.inputsGenerator.generateValidators({
 								...field,
 								controlType: undefined,
@@ -674,6 +680,8 @@ export class RegistrationFormComponent implements OnInit {
 		field?.children?.forEach((subGroupItem: DynamicInput, compositeIndex: number) => {
 			compositeFieldsGroup[subGroupItem.key?.trim() as string] = new FormGroup({
 				id: new FormControl(subGroupItem._id),
+				key: new FormControl(fieldKey),
+				subKey: new FormControl(subGroupItem.key),
 				path: new FormControl(
 					`sections.${sectionIndex}.fields.${fieldIndex}.${fieldKey}.${compositeIndex}.${subGroupItem.key}`,
 				),
@@ -681,7 +689,9 @@ export class RegistrationFormComponent implements OnInit {
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
 						: new FormControl(
-								this.generateCastFieldValue(compositeValue[subGroupItem.key as string]),
+								compositeValue !== null && compositeValue !== undefined
+									? this.generateCastFieldValue(compositeValue[subGroupItem.key as string])
+									: '',
 								this.inputsGenerator.generateValidators({
 									...field,
 									controlType: undefined,
@@ -714,37 +724,83 @@ export class RegistrationFormComponent implements OnInit {
 		}
 	}
 
-	submit(): void {
-		this.isSubmitDisabled = true;
-		console.log(this.registrationFormStep);
-		console.log(this.registrationStepFormGroup.getRawValue());
-		const formValues = this.registrationStepFormGroup.getRawValue();
-		formValues.sections.forEach((section: RegistrationFormSection) => {
-			section.fields.forEach((field: any) => {
-				Object.keys(field).forEach((fieldKey: string) => {
-					field[fieldKey] = yearMonthDay(field[fieldKey]);
+	validateIfAllRequiredFieldsFilled(): boolean | undefined {
+		return this.registrationFormStep?.sections.every(
+			(section: RegistrationFormSection, sectionIndex: number): any => {
+				return section.fields.every((field: DynamicInput, fieldIndex: number): any => {
+					if (!field.children?.length) {
+						return field.validations?.exists
+							? !!this.sectionField(sectionIndex, fieldIndex).value?.[field.key]
+							: true;
+					} else {
+						return this.sectionField(sectionIndex, fieldIndex)?.value?.[field.key]?.every(
+							(fieldGroup: any) => {
+								return field.children?.every((compositeField: DynamicInput) => {
+									// return !!fieldGroup[compositeField.key][compositeField.key];
+									return compositeField.validations?.exists
+										? !!fieldGroup[compositeField.key][compositeField.key]
+										: true;
+								});
+							},
+						);
+					}
 				});
-			});
-		});
-
-		this.registrationFormService.submitRegistrationFormStep(formValues).subscribe(
-			(data: Profile) => {
-				if (!data.completed) {
-					this.activeStepNumber = data.complete_step;
-					this.registrationStepFormGroup.setControl('sections', new FormArray([]));
-					this.getRegistrationFormData();
-				} else {
-					const userData = this.currentUserService.getUserData();
-					userData.user.completed = data.completed;
-					this.currentUserService.setUserData(userData, true);
-					this.navigateToProfile();
-				}
-				this.isSubmitDisabled = false;
-			},
-			() => {
-				this.isSubmitDisabled = false;
 			},
 		);
+	}
+
+	submit(): void {
+		if (this.validateIfAllRequiredFieldsFilled()) {
+			this.isSubmitDisabled = true;
+			const formValues = this.registrationStepFormGroup.getRawValue();
+
+			formValues.sections.forEach((section: RegistrationFormSection) => {
+				section.fields.forEach((field: any) => {
+					if (Array.isArray(field[field.key])) {
+						field[field.key].forEach((subField: any) => {
+							if (subField) {
+								Object.keys(subField).forEach((subFieldKey: string) => {
+									subField[subFieldKey][subFieldKey] = yearMonthDay(
+										subField[subFieldKey][subFieldKey],
+									);
+								});
+							}
+						});
+					} else {
+						Object.keys(field).forEach((fieldKey: string) => {
+							field[fieldKey] = yearMonthDay(field[fieldKey]);
+						});
+					}
+				});
+			});
+
+			this.registrationFormService.submitRegistrationFormStep(formValues).subscribe(
+				(data: Profile) => {
+					if (!data.completed) {
+						this.activeStepNumber = data.complete_step;
+						this.registrationStepFormGroup.setControl('sections', new FormArray([]));
+						this.getRegistrationFormData();
+					} else {
+						const userData = this.currentUserService.getUserData();
+						userData.user.completed = data.completed;
+						this.currentUserService.setUserData(userData, true);
+						this.navigateToProfile();
+					}
+					this.isSubmitDisabled = false;
+				},
+				() => {
+					this.isSubmitDisabled = false;
+				},
+			);
+		} else {
+			this.toastService.show(
+				this.translateService.instant('settings.form_builder.please_make_sure_you_filled_all_required_fields'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+		}
 	}
 
 	deleteCompositeField(

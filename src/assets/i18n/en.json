@@ -1057,7 +1057,8 @@
             "set_value": "Set value",
             "please_make_sure_all_dependencies_are_valid": "Please Make Sure All Dependencies Are Valid",
             "please_fill_registration_form_name": "Please Fill Registration Form Name",
-            "please_make_sure_all_sections_have_titles_and_fields": "Please Make Sure All Sections Have Titles And Fields"
+            "please_make_sure_all_sections_have_titles_and_fields": "Please Make Sure All Sections Have Titles And Fields",
+            "please_make_sure_you_filled_all_required_fields": "Please make sure you filled all required fields"
         },
         "fields_list": {
         },

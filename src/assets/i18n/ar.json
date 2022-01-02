@@ -992,7 +992,8 @@
             "set_value": "ضع قيمة",
             "please_make_sure_all_dependencies_are_valid": "الرجاء التأكد من صحة جميع الاعتماديات",
             "please_fill_registration_form_name": "الرجاء تعبئة اسم النموذج",
-            "please_make_sure_all_sections_have_titles_and_fields": "الرجاء التأكد ان جميع الاقسام تحتوي على عناوين و حقول"
+            "please_make_sure_all_sections_have_titles_and_fields": "الرجاء التأكد ان جميع الاقسام تحتوي على عناوين و حقول",
+            "please_make_sure_you_filled_all_required_fields": "الرجاء التأكد من تعبئة جميع الحقول الاجبارية"
         },
         "fields_list": {
         },
