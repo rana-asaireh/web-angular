@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, JOB_STATUS, LANGUAGE } from '@shared/constants';
-import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -14,6 +14,8 @@ import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/cop
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
+import { Approver } from '@shared/models/approver.model';
+import { Admin } from '@shared/models/admin.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -341,28 +343,20 @@ export class JobPostListService {
 	}
 
 	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
-		const latestStatus = this.getJobLatestStatus(jobPost);
-		const jobPostApproved = latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
-		const jobPostRejected = latestStatus.status.name === JOB_STATUS.REQUESTED_REJECTED;
-		const superAdminTookAction =
-			(jobPostApproved || jobPostRejected) &&
-			latestStatus.by.roles.some((role: { name: string }) => role.name === FIXED_ROLES.super_admin.name);
-		const currentUserId = this.currentUserService.getUserData().user._id.toString();
-		const currentUserActionTurn = jobPost.current_approvers.some(admin => admin === currentUserId);
+		const superAdmin = this.currentUserService.isSuperAdmin();
+		const jobPostApproved = this.isJobPostApproved(jobPost);
+		const jobPostRejected = this.isJobPostRejected(jobPost);
+		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
+		const currentUserActionTurn = superAdmin || this.isCurrentUserActionTurn(jobPost);
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
 			!superAdminTookAction &&
 			!jobPostRejected &&
 			!jobPostApproved &&
 			currentUserActionTurn &&
-			(this.currentUserService.isSuperAdmin() ||
-				jobPost.basic_details.approvers.some(approver => {
-					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
-				}) ||
-				(jobPost.basic_details?.final_approvers?.some(approver => {
-					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
-				}) &&
-					jobPost.current_approvers.includes(this.currentUserService.getUserData().user._id.toString())))
+			(superAdmin ||
+				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
+				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
 		) {
 			this.receivedJobActionsArr.filter(action => {
 				return (
@@ -389,13 +383,34 @@ export class JobPostListService {
 		return [];
 	}
 
+	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
+		return approvers.some((approver: any) =>
+			approver.admins.some((admin: Admin) => admin._id === this.currentUserService.getUserData().user._id),
+		);
+	}
+
 	getJobLatestStatus(jobPost: JobPostGETModel | JobPostItem): any {
 		return jobPost.status_history.slice(-1).pop();
+	}
+
+	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
+		const currentUserId = this.currentUserService.getUserData().user._id.toString();
+		return jobPost?.current_approvers?.some(admin => admin === currentUserId);
 	}
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
 		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
+	}
+
+	isJobPostRejected(jobPost: JobPostGETModel): boolean {
+		const latestStatus = this.getJobLatestStatus(jobPost);
+		return latestStatus.status.name === JOB_STATUS.REQUESTED_REJECTED;
+	}
+
+	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel): boolean {
+		const latestStatus = this.getJobLatestStatus(jobPost);
+		return latestStatus?.by?.roles?.some((role: { name: string }) => role.name === FIXED_ROLES.super_admin.name);
 	}
 
 	inviteNominatedCandidate(jobPostId: string, email: string): Observable<any> {
