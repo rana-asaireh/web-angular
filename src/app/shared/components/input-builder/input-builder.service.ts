@@ -27,7 +27,7 @@ export class InputBuilderService {
 				...(!!formValues.max && { max: formValues.max }),
 			},
 			config: {
-				acceptedUploadTypes: formValues.acceptedUploadTypes,
+				accepted_upload_types: formValues.config.accepted_upload_types,
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
