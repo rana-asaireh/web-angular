@@ -1,8 +1,15 @@
 <div class="d-flex align-items-center col-12 bg-white light-shadow primary-radius">
-	<div class="w-auto">
+	<div class="d-flex w-auto">
 		<hyr-form-input
 			(checkboxUpdated)="checkboxUpdated($event)"
 			[input]="selectFirstPage"
+			[form]="form"
+			[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
+		>
+		</hyr-form-input>
+		<hyr-form-input
+			(checkboxUpdated)="selectAllCheckboxUpdated($event)"
+			[input]="selectAllPage"
 			[form]="form"
 			[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
 		>
@@ -17,13 +24,6 @@
 			classes="btn-outline-primary btn-sm mx-1"
 			[label]="action.labelAll"
 			(clicked)="performAction(action)"
-		></hyr-button>
-		<hyr-button
-			*ngIf="!allSelected && selectFirstPage.value && totalPages > 1"
-			type="button"
-			label="man_power_plan.select_all_pages"
-			classes="btn-sm mx-1 border text-primary"
-			(clicked)="selectAllPagesMethod()"
 		></hyr-button>
 	</div>
 	<div class="col-2 p-0">
