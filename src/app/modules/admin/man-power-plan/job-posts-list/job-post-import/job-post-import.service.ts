@@ -7,7 +7,11 @@ import * as Excel from 'exceljs';
 export class JobPostImportService {
 	constructor() {}
 
-	parseRow(row: Excel.Row): any {
+	parseRow(row: Excel.Row, header?: Excel.Row): any {
+		let values: string[] = (row?.values as string[]) || [];
+		const headers: string[] = (header?.values as string[]) || [];
+		// convert all imported values to string to avoid parseing value as integers.
+		values = values?.map((value: any) => value?.toString());
 		const [
 			,
 			title,
@@ -56,7 +60,20 @@ export class JobPostImportService {
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
 			selectionCriteriaApplicantLanguage,
-		] = row.values as string[];
+			// if you want to add new field, must be added before firstExtraFieldValue
+			firstExtraFieldValue,
+		] = values;
+
+		const jobExtraFields: { label: string; answers: string[] }[] = [];
+		const extraFieldsStartIndex = values.findIndex(field => field === firstExtraFieldValue);
+		if (extraFieldsStartIndex > -1) {
+			const extraValues = values.slice(extraFieldsStartIndex, values.length);
+			const extraLabels = headers.slice(extraFieldsStartIndex, headers.length);
+			extraLabels.forEach((field, index) =>
+				jobExtraFields.push({ label: field, answers: extraValues[index].split(',') }),
+			);
+		}
+
 		return {
 			basic_details: {
 				title,
@@ -112,6 +129,7 @@ export class JobPostImportService {
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
+			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
 		};
 	}
 
