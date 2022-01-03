@@ -61,6 +61,23 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			isSearchable: true,
 		},
 	});
+	acceptedUploadTypes: InputBase<string> = new Dropdown({
+		key: 'accepted_upload_types',
+		label: 'settings.form_builder.accepted_types',
+		value: '',
+		options: [
+			{ id: 1, key: 'image/*', value: 'image' },
+			{ id: 2, key: 'video/*', value: 'video' },
+			{ id: 3, key: '.pdf', value: 'pdf' },
+			{ id: 3, key: '.doc', value: 'doc' },
+			{ id: 3, key: '.docx', value: 'docx' },
+		],
+		config: {
+			multiple: true,
+			translationsPrefix: 'settings.form_builder',
+			isSearchable: true,
+		},
+	});
 	inputLabel: InputBase<string> = new TextArea({
 		key: 'inputLabel',
 		label: 'settings.form_builder.label',
@@ -168,16 +185,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 		// in update case init the values
 		if (this.inputData) {
-			this.isRequired.value = this.inputData?.validations?.exists;
-			// TODO :: check the values for validations
-			this.isFloat.value = this.inputData?.validations?.isFloat;
-			this.isEmail.value = this.inputData?.validations?.isEmail;
-			this.inputLength.value = !!this.inputData?.validations?.min || !!this.inputData?.validations?.max;
-			this.min.value = this.inputData?.validations?.min;
-			this.max.value = this.inputData?.validations?.max;
+			this.isRequired.value = this.inputData.validations?.exists;
+			this.isFloat.value = this.inputData.validations?.isFloat;
+			this.isEmail.value = this.inputData.validations?.isEmail;
+			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
+			this.min.value = this.inputData.validations?.min;
+			this.max.value = this.inputData.validations?.max;
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
+			this.acceptedUploadTypes.value = this.inputData.config?.accepted_upload_types;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 		} else {
@@ -195,6 +212,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
+		this.formGroup.addControl(
+			'accepted_upload_types',
+			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
+		);
 
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {

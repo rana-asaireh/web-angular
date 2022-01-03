@@ -278,6 +278,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.DATE:
+				console.log(this.inputData);
 				this.inputSchema = new Datepicker({
 					key: this.inputData.key || this.inputData.label,
 					value:
@@ -293,6 +294,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
+				console.log(this.inputSchema);
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.PHONE:
@@ -373,7 +375,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 		this.checkboxUpdated.emit({ event: $event, input: inputData });
 
 		// save the selection state
-		if ($event.input.controlType === 'checkbox') {
+		if ($event.input.controlType === 'checkbox' && Array.isArray($event.control.value)) {
 			inputData.value = [...$event.control.value];
 			inputData.answer = [...$event.control.value];
 		}

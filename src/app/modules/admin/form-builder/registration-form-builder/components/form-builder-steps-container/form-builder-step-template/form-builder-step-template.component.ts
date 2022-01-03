@@ -69,7 +69,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	}
 
 	sectionFieldsArray(sectionIndex: number): FormArray {
-		return this.sectionsArray(sectionIndex).controls.fieldsGroup as FormArray;
+		return this.sectionsArray(sectionIndex)?.controls.fieldsGroup as FormArray;
 	}
 
 	fieldGroup(sectionIndex: number, fieldIndex: number): FormGroup {
@@ -80,8 +80,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		this.syncFieldData();
 	}
 
-	// TODO:: the backend should validate if more drop down with same key or city/uni without country
-
 	dropItemInTemplateSection($event: any): void {
 		this.resetFieldFormGroupArray();
 		this.itemDroppedInFormTemplateSection.emit($event);
@@ -90,11 +88,13 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 
 	moveField($event: any): void {
 		// reInit the fields arrays with the new order multiple values
-		this.sectionsArray($event.sectionIndex).removeControl('fieldsGroup');
 		this.sectionsArray($event.sectionIndex).addControl('fieldsGroup', new FormArray([]));
 		this.itemMoved.emit($event);
+		this.sectionFieldsArray($event.sectionIndex).clear();
 		$event.list?.forEach((field: DynamicInput) => {
-			this.sectionFieldsArray(2).push(new FormGroup({ multiple: new FormControl(field.multiple) }));
+			this.sectionFieldsArray($event.sectionIndex)?.push(
+				new FormGroup({ multiple: new FormControl(field.multiple) }),
+			);
 		});
 	}
 
@@ -130,7 +130,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			backdrop: 'static',
 		});
 
-		// TODO:: should has a type
 		// generate list of step fields
 		const fieldsList: any = [];
 		this.formStepSections.forEach((sections: RegistrationFormSection) => {
@@ -156,13 +155,13 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 							label: compositeField.label,
 							option: compositeField.label,
 							options: compositeField.options,
-							type: formField.validations?.isFloat
+							type: compositeField.validations?.isFloat
 								? 'number'
-								: formField.validations?.isEmail
+								: compositeField.validations?.isEmail
 								? 'email'
-								: formField.type,
+								: compositeField.type,
 							dropdown_values_key: compositeField.dropdown_values_key,
-							validations: formField.validations,
+							validations: compositeField.validations,
 						});
 					});
 				}

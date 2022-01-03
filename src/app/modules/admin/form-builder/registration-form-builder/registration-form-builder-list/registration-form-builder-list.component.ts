@@ -15,10 +15,9 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 	styleUrls: ['./registration-form-builder-list.component.scss'],
 })
 export class RegistrationFormBuilderListComponent implements OnInit {
-	// TODO:: change permessions to false after seeding
-	canCreate = true;
-	canEdit = true;
-	canDelete = true;
+	canCreate = false;
+	canEdit = false;
+	canDelete = false;
 	availableForms: RegistrationForm[] = [];
 	selectedForms: RegistrationForm[] = [];
 	targetList: RegistrationForm[] = [];
@@ -33,6 +32,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initRoles();
 		this.getRegistrationFormList();
 	}
 

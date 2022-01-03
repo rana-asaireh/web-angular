@@ -39,6 +39,7 @@ export interface DynamicInputConfigs {
 	orderMaxLimit?: number;
 	radioListClasses?: string;
 	defaultEmpty?: boolean;
+	accepted_upload_types?: any;
 }
 
 export interface Validations {

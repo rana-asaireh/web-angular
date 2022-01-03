@@ -12,27 +12,41 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./registration-form-settings-modal.component.scss'],
 })
 export class RegistrationFormSettingsModalComponent implements OnInit {
-	@Input() advancedSettings: { arabic_name: string; icon: string } | undefined;
+	@Input() advancedSettings: { arabic_name: string; icon: string; image: string } | undefined;
 	formGroup: FormGroup = new FormGroup({});
 	arabicName: InputBase<string> = new TextBox({
 		key: 'arabic_name',
 		label: 'others.arabic_name',
 	});
-	icon: InputBase<string> = new FileUpload({
-		key: 'icon',
-		label: 'settings.dropdown_values.icon',
+	image: InputBase<string> = new FileUpload({
+		key: 'image',
+		label: 'settings.form_builder.image',
 		config: {
 			accept: 'image/*',
 			showPreviewContainer: true,
 		},
 	});
-
+	icon: InputBase<string> = new TextBox({
+		key: 'icon',
+		label: 'settings.form_builder.icon',
+	});
 	constructor(public activeModal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.arabicName.value = this.advancedSettings?.arabic_name;
+		this.image.value = this.advancedSettings?.image;
 		this.icon.value = this.advancedSettings?.icon;
-		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.arabicName, this.icon]);
+		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.arabicName, this.image, this.icon]);
+	}
+
+	selectIcon($event: string): void {
+		if (this.icon.value === $event) {
+			this.icon.value = '';
+			this.formGroup.patchValue({ icon: null });
+		} else {
+			this.icon.value = $event;
+			this.formGroup.patchValue({ icon: $event });
+		}
 	}
 
 	onSubmit(): void {

@@ -45,7 +45,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			classes: 'fs-20 font-weight-bold bg-body primary-border',
 		},
 	};
-	advancedSettings: { arabic_name: string; icon: string } = { arabic_name: '', icon: '' };
+	advancedSettings: { arabic_name: string; icon: string; image: string } = { arabic_name: '', icon: '', image: '' };
 	moveTypes = {
 		INTERNAL: 'internal',
 		EXTERNAL: 'external',
@@ -117,6 +117,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			this.mainRegistrationFormGroup.patchValue({ formName: data.name });
 			this.advancedSettings.arabic_name = data.translations?.AR.job_post || '';
 			this.advancedSettings.icon = data.icon;
+			this.advancedSettings.image = data.image;
 			data.steps.forEach((step: RegistrationFormStep) => {
 				this.addNewStep(step);
 			});
@@ -159,7 +160,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		);
 		modalReference.componentInstance.advancedSettings = this.advancedSettings;
 		modalReference.result.then(
-			(advancedSettings: { english_name: string; arabic_name: string; icon: string }) => {
+			(advancedSettings: { arabic_name: string; icon: string; image: string }) => {
 				this.advancedSettings = advancedSettings;
 			},
 			() => {},
@@ -273,7 +274,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				_id: this.registrationFormId,
 				name: this.mainRegistrationFormGroup.value.formName,
 				icon: this.advancedSettings?.icon || '',
-				image: '',
+				image: this.advancedSettings?.image || '',
 				translations: {
 					AR: {
 						job_post: this.advancedSettings?.arabic_name || '',

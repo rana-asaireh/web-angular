@@ -79,6 +79,7 @@ import { InputDependencyFormComponent } from './components/input-builder/input-b
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
+import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
 
 const components = [
 	TextBoxComponent,
@@ -147,6 +148,7 @@ const components = [
 	BackComponent,
 	InputDependencyComponent,
 	InputDependencyFormComponent,
+	MaterialIconsListComponent,
 ];
 
 @NgModule({

@@ -15,8 +15,8 @@ export class InputBuilderService {
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: formValues.inputLabel
-				? snakeCase(formValues.inputLabel).trim().replace(/\./g, '')
-				: snakeCase(formValues.inputKey).replace(/\./g, ''),
+				? snakeCase(formValues.inputLabel)?.trim()?.replace(/\./g, '')
+				: snakeCase(formValues.inputKey)?.replace(/\./g, ''),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			validations: {
@@ -25,6 +25,9 @@ export class InputBuilderService {
 				isEmail: !!formValues.isEmail,
 				...(!!formValues.min && { min: formValues.min }),
 				...(!!formValues.max && { max: formValues.max }),
+			},
+			config: {
+				acceptedUploadTypes: formValues.acceptedUploadTypes,
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

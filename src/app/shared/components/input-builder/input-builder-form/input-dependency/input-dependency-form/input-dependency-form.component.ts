@@ -276,9 +276,6 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
 				keyReference: Math.random(),
 			};
-			console.log(this.dependencyGroup(this.dependencyIndex).value);
-			console.log(this.dependencyGroup(this.dependencyIndex).value?.affected_field_value);
-			console.log(this.affectedFieldValue);
 		});
 	}
 
@@ -292,14 +289,14 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				case 'optional':
 					this.initAffectedFieldControl([
 						...this.formFields.filter((field: DynamicInput) => {
-							return field.validations?.exists;
+							return field.validations?.exists && field.type !== 'composite';
 						}),
 					]);
 					break;
 				case 'required':
 					this.initAffectedFieldControl([
 						...this.formFields.filter((field: DynamicInput) => {
-							return !field.validations?.exists;
+							return !field.validations?.exists && field.type !== 'composite';
 						}),
 					]);
 					break;
