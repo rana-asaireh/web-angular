@@ -68,12 +68,12 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 	addDependency(): void {
 		this.dependencyArray.push(
 			this.fb.group({
-				condition: new FormControl(''),
-				affected_field: new FormControl(''),
-				affected_field_value: new FormControl(''),
+				condition: new FormControl(null),
+				affected_field: new FormControl(null),
+				affected_field_value: new FormControl(null),
 				affecting_field_value: new FormControl([]),
-				other_field_to_be_equaled: new FormControl(''),
-				action: new FormControl(''),
+				other_field_to_be_equaled: new FormControl(null),
+				action: new FormControl(null),
 			}),
 		);
 	}

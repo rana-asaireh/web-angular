@@ -247,7 +247,6 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 
 	initAffectedFieldValueControl(): void {
 		this.affectedFieldValue = undefined;
-		this.dependencyGroup(this.dependencyIndex).patchValue({ affected_field_value: null });
 		let affectedField: DynamicInput | undefined;
 		if (this.dependencyGroup(this.dependencyIndex).value.affected_field) {
 			affectedField = this.formFields?.find((field: any) => {
@@ -277,6 +276,9 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				answer: this.dependencyGroup(this.dependencyIndex).value?.affected_field_value,
 				keyReference: Math.random(),
 			};
+			console.log(this.dependencyGroup(this.dependencyIndex).value);
+			console.log(this.dependencyGroup(this.dependencyIndex).value?.affected_field_value);
+			console.log(this.affectedFieldValue);
 		});
 	}
 

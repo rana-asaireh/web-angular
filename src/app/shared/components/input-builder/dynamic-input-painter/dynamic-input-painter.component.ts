@@ -284,6 +284,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						typeof this.inputData.answer !== 'undefined' ? generateDateObject(this.inputData.answer) : '',
 					label: this.inputData.label,
 					config: {
+						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
 						...this.inputData?.config,
 					},
 					validation: {

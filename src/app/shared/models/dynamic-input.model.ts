@@ -38,6 +38,7 @@ export interface DynamicInputConfigs {
 	isReadOnly?: boolean;
 	orderMaxLimit?: number;
 	radioListClasses?: string;
+	defaultEmpty?: boolean;
 }
 
 export interface Validations {

@@ -183,6 +183,7 @@ export class RegistrationFormComponent implements OnInit {
 				) {
 					field.answer = this.websiteSettings?.default_values?.jobseeker_country_of_residence?._id;
 				} else {
+					console.log(field.key, this.profileData[field.key]);
 					field.value = this.generateCastFieldValue(this.profileData[field.key]);
 					field.answer = this.generateCastFieldValue(this.profileData[field.key]);
 				}
@@ -736,7 +737,6 @@ export class RegistrationFormComponent implements OnInit {
 						return this.sectionField(sectionIndex, fieldIndex)?.value?.[field.key]?.every(
 							(fieldGroup: any) => {
 								return field.children?.every((compositeField: DynamicInput) => {
-									// return !!fieldGroup[compositeField.key][compositeField.key];
 									return compositeField.validations?.exists
 										? !!fieldGroup[compositeField.key][compositeField.key]
 										: true;
@@ -750,6 +750,7 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	submit(): void {
+		this.formGroup.markAllAsTouched();
 		if (this.validateIfAllRequiredFieldsFilled()) {
 			this.isSubmitDisabled = true;
 			const formValues = this.registrationStepFormGroup.getRawValue();
