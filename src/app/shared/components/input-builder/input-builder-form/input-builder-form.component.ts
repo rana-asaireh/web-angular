@@ -155,12 +155,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.isRequired.value = this.inputData?.validations?.exists;
 			// TODO :: check the values for validations
 			this.isNumber.value = this.inputData?.validations?.is_number;
-			this.inputTypes.value = this.inputData.type;
+			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 		} else {
 			this.isRequired.value = this.isInputRequired;
+			this.inputTypes.value = this.availableInputTypes[0];
 		}
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
@@ -191,9 +192,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	removeAllControls(): void {
-		Object.keys(this.formGroup.controls).forEach((controlName: string) => {
-			this.formGroup.removeControl(controlName);
-		});
+		this.formGroup.removeControl('inputTypes');
+		this.formGroup.removeControl('inputLabel');
+		this.formGroup.removeControl('inputPlaceHolder');
+		this.formGroup.removeControl('isRequired');
+		this.formGroup.removeControl('isNumber');
+		this.formGroup.removeControl('inputLength');
+		this.formGroup.removeControl('maxLength');
+		this.formGroup.removeControl('withComment');
+		this.formGroup.removeControl('inputValues');
+		this.formGroup.removeControl('dropdownValues');
 	}
 
 	// list of answer options
