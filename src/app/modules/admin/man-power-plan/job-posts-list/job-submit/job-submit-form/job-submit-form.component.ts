@@ -48,6 +48,7 @@ import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisiti
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -70,6 +71,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() numberOfApplications!: number;
 	@Input() fixedStages!: string[];
+	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	today = new Date();
 	title: InputBase<string> = new TextBox({
@@ -425,13 +427,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
-					placeHolder: 'years_of_experience_from',
+					placeHolder: 'from',
 					validation: { required: true, min: 0 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'yearsOfExperienceTo',
-					placeHolder: 'years_of_experience_to',
+					placeHolder: 'to',
 					validation: { required: true, min: 0 },
 				},
 			],
@@ -471,13 +473,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
-					placeHolder: 'expected_monthly_salary_from',
+					placeHolder: 'from',
 					validation: { min: 1 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'expectedMonthlySalaryTo',
-					placeHolder: 'expected_monthly_salary_to',
+					placeHolder: 'to',
 					validation: { min: 1 },
 				},
 			],
@@ -1139,6 +1141,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.jobExtraFields?.currentValue) {
+			this.jobExtraFields = changes.jobExtraFields.currentValue;
+		}
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
 			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
 			this.setJobRequestEndDateValidators(changes?.formInitialValue?.currentValue?.isJobRequestLimited);
@@ -1241,20 +1246,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.form.get('expectedMonthlySalaryFrom')?.setValue('');
 			this.form.get('expectedMonthlySalaryTo')?.setValue('');
 		} else {
-			// formating the query params and fetch the correct salary range
-			const params = '?units=' + selectedScaleUnits.join('&units=');
-			this.applicationDetailService.generateSalaryScale(params).subscribe((data: SalaryRange) => {
-				if (data.range_from) {
-					this.form.get('expectedMonthlySalaryFrom')?.setValue(data.range_from);
-				} else {
-					this.form.get('expectedMonthlySalaryFrom')?.setValue('');
-				}
-				if (data.range_to) {
-					this.form.get('expectedMonthlySalaryTo')?.setValue(data.range_to);
-				} else {
-					this.form.get('expectedMonthlySalaryTo')?.setValue('');
-				}
-			});
+			this.applicationDetailService
+				.generateSalaryScale({ units: selectedScaleUnits })
+				.subscribe((data: SalaryRange) => {
+					if (data.range_from) {
+						this.form.get('expectedMonthlySalaryFrom')?.setValue(data.range_from);
+					} else {
+						this.form.get('expectedMonthlySalaryFrom')?.setValue('');
+					}
+					if (data.range_to) {
+						this.form.get('expectedMonthlySalaryTo')?.setValue(data.range_to);
+					} else {
+						this.form.get('expectedMonthlySalaryTo')?.setValue('');
+					}
+				});
 		}
 	}
 

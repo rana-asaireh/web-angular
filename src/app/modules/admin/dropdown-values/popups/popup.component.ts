@@ -80,6 +80,7 @@ export class CreatePopupComponent implements OnInit {
 		validation: { required: true },
 		config: {
 			accept: 'image/*',
+			showPreviewContainer: true,
 		},
 	});
 	uploadedLogo: any;

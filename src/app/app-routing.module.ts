@@ -102,6 +102,20 @@ const routes: Routes = [
 				loadChildren: () => import('./modules/admin/reminders/reminders.module').then(m => m.RemindersModule),
 			},
 			{
+				path: 'job-extra-fields',
+				loadChildren: () =>
+					import('./modules/admin/job-extra-fields/job-extra-fields.module').then(
+						m => m.JobExtraFieldsModule,
+					),
+			},
+			{
+				path: 'job-exportable-fields',
+				loadChildren: () =>
+					import('./modules/admin/job-exportable-fields/job-exportable-fields.module').then(
+						m => m.JobExportableFieldsModule,
+					),
+			},
+			{
 				path: 'dictionary',
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),

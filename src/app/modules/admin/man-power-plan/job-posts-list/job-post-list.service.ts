@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, JOB_STATUS, LANGUAGE } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -100,17 +100,21 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
 			label: 'man_power_plan.approve_job',
+			labelAll: 'man_power_plan.approve_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.REJECT_JOB,
 			label: 'man_power_plan.reject_job',
+			labelAll: 'man_power_plan.reject_selected_jobs',
+			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
 			label: 'man_power_plan.publish_job',
+			labelAll: 'man_power_plan.publish_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 		},
@@ -149,6 +153,9 @@ export class JobPostListService {
 			}),
 		);
 	}
+	get receivedJobActions(): any[] {
+		return this.receivedJobActionsArr;
+	}
 
 	getJobPosts(options: any): Observable<any> {
 		let params = new HttpParams();
@@ -174,7 +181,12 @@ export class JobPostListService {
 		);
 	}
 
-	performAction(id: string, action: string, bodyInfo?: any, params?: any): Observable<any> {
+	performAction(
+		id: string,
+		action: string,
+		bodyInfo?: { expiry_date?: string; reason?: string },
+		params?: { send_email: string },
+	): Observable<any> {
 		let body = {};
 		if (bodyInfo) {
 			body = bodyInfo;
@@ -190,6 +202,14 @@ export class JobPostListService {
 					return data;
 				}),
 			);
+	}
+
+	performBulkAction(action: string, body: { ids: string[]; lang?: string; reason?: string }): Observable<any> {
+		return this.http.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	getAdminById(id: string): Observable<any> {
@@ -227,7 +247,7 @@ export class JobPostListService {
 
 	filterActionsBasedOnJobPostStatus(status: string): any[] {
 		const actionsBasedOnRole = this.getActionsBasedOnRole();
-		if (status === 'Requested - Pending') {
+		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -236,7 +256,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
-		} else if (status === 'Requested - Approved') {
+		} else if (status === JOB_STATUS.REQUESTED_APPROVED) {
 			// publish, cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -246,7 +266,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
-		} else if (status === 'Requested - Rejected') {
+		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
 			// details, cancel, put on hold, request again
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -256,7 +276,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
-		} else if (status === 'Requested - On Hold') {
+		} else if (status === JOB_STATUS.REQUESTED_ON_HOLD) {
 			// request, cancel, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -265,12 +285,12 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
-		} else if (status === 'Requested - Cancelled') {
+		} else if (status === JOB_STATUS.REQUESTED_CANCELLED) {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return action.key === JOB_POST_ITEM_ACTIONS.DETAILS;
 			});
-		} else if (status === 'Published - Active') {
+		} else if (status === JOB_STATUS.PUBLISHED_ACTIVE) {
 			// close, cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -283,7 +303,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER
 				);
 			});
-		} else if (status === 'Published - Expired') {
+		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED) {
 			// close, cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -293,7 +313,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
 				);
 			});
-		} else if (status === 'Published - On Hold') {
+		} else if (status === JOB_STATUS.PUBLISHED_ON_HOLD) {
 			// cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -303,7 +323,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
 				);
 			});
-		} else if (status === 'Published - Cancelled') {
+		} else if (status === JOB_STATUS.PUBLISHED_CANCELLED) {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return (
@@ -325,6 +345,9 @@ export class JobPostListService {
 			!jobPostApproved &&
 			(this.currentUserService.isSuperAdmin() ||
 				jobPost.basic_details.approvers.some(approver => {
+					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
+				}) ||
+				jobPost.basic_details?.final_approvers?.some(approver => {
 					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
 				}))
 		) {
@@ -354,7 +377,7 @@ export class JobPostListService {
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
 		const latestStatus = jobPost.status_history[jobPost.status_history.length - 1];
-		return latestStatus.status.name === 'Requested - Approved';
+		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
 	}
 
 	inviteNominatedCandidate(jobPostId: string, email: string): Observable<any> {
