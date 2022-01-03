@@ -146,6 +146,7 @@ export class StageFormComponent implements OnInit {
 	}
 
 	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
+		const currentLang = this.translate.currentLang.toUpperCase();
 		return (
 			stageDetails.categories?.map(category => {
 				return {
@@ -156,15 +157,24 @@ export class StageFormComponent implements OnInit {
 							_id: item._id,
 							name: item.name,
 							selectedProjectLocations: item.project_locations?.map((projectLocation: any) => {
-								return { key: projectLocation._id, value: projectLocation.job_seeker };
+								return {
+									key: projectLocation._id,
+									value: projectLocation.translations?.[currentLang]?.job_seeker,
+								};
 							}),
 							selectedCandidateNationalities: item.candidate_nationalities?.map(
 								(candidateNationality: any) => {
-									return { key: candidateNationality._id, value: candidateNationality.job_seeker };
+									return {
+										key: candidateNationality._id,
+										value: candidateNationality.translations?.[currentLang]?.job_seeker,
+									};
 								},
 							),
 							selectedCountryOfResidence: item.countries_of_residence?.map((countryOfResidence: any) => {
-								return { key: countryOfResidence._id, value: countryOfResidence.job_seeker };
+								return {
+									key: countryOfResidence._id,
+									value: countryOfResidence.translations?.[currentLang]?.job_seeker,
+								};
 							}),
 							document: item.document,
 							exclude_project_locations: item.exclude_project_locations,
