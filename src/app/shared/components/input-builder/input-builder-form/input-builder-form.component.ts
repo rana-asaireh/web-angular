@@ -155,12 +155,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.isRequired.value = this.inputData?.validations?.exists;
 			// TODO :: check the values for validations
 			this.isNumber.value = this.inputData?.validations?.is_number;
-			this.inputTypes.value = this.inputData.type;
+			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 		} else {
 			this.isRequired.value = this.isInputRequired;
+			this.inputTypes.value = this.availableInputTypes[0];
 		}
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
