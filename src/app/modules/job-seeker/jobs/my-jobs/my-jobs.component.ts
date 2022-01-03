@@ -56,15 +56,18 @@ export class MyJobsComponent implements OnInit {
 	}
 
 	loadMyJobs(isOnLoad = false): void {
-		this.jobsService
-			.getMyJobs(this.userService.getUserData().user._id, { page: this.pagination.page })
-			.subscribe(data => {
-				const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
-				this.myJobsList = response.responseData;
-				this.filters = response.filters;
-				this.setPagination(this.myJobsList.page, this.myJobsList.totalDocs, this.myJobsList.limit);
-				this.fillFilterSections(isOnLoad);
-			});
+		this.params = {
+			...this.params,
+			page: this.pagination.page,
+			lang: this.userService.getCurrentLanguage(),
+		};
+		this.jobsService.getMyJobs(this.userService.getUserData().user._id, this.params).subscribe(data => {
+			const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
+			this.myJobsList = response.responseData;
+			this.filters = response.filters;
+			this.setPagination(this.myJobsList.page, this.myJobsList.totalDocs, this.myJobsList.limit);
+			this.fillFilterSections(isOnLoad);
+		});
 	}
 
 	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
@@ -85,14 +88,14 @@ export class MyJobsComponent implements OnInit {
 		const filterSections: FilterAccordionSection[] = [
 			{
 				type: 'accordion',
-				key: 'countries',
+				key: 'country',
 				title: this.translate.instant('job_seeker.country'),
 				dropDownChildren: true,
 				children: [],
 			},
 			{
 				type: 'accordion',
-				key: 'cities',
+				key: 'city',
 				title: this.translate.instant('job_seeker.city'),
 				dropDownChildren: true,
 				children: [],
@@ -163,13 +166,13 @@ export class MyJobsComponent implements OnInit {
 		const formGroupValue = event?.formGroupValue || event;
 		this.filterSchema = [
 			{
-				name: 'countries',
-				control: formGroupValue?.countries,
+				name: 'country',
+				control: formGroupValue?.country,
 				type: 'dropdown',
 			},
 			{
-				name: 'cities',
-				control: formGroupValue?.cities,
+				name: 'city',
+				control: formGroupValue?.city,
 				type: 'dropdown',
 			},
 			{
@@ -223,7 +226,6 @@ export class MyJobsComponent implements OnInit {
 		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad);
 		this.params = {
 			...this.params,
-			activity_status: 'published',
 			lang: this.userService.getCurrentLanguage(),
 		};
 		this.loadMyJobs(isOnLoad);
