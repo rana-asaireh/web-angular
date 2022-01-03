@@ -130,18 +130,22 @@ export class RegistrationFormComponent implements OnInit {
 		return fieldsGroup?.controls[subFieldKey] as FormGroup;
 	}
 
-	generateCastFieldValue(value: any): any {
+	generateCastFieldValue(value: any, field: DynamicInput): any {
 		let fieldValue;
 		if (Array.isArray(value)) {
-			// get item id instead of full object
-			const formattedArray = value.map((item: any) => {
-				Object.entries(item).forEach((arrayItem: any) => {
-					if (arrayItem[1]._id) {
-						item[arrayItem[0]] = arrayItem[1]._id;
-					}
+			if (field.type !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
+				// get item id instead of full object
+				const formattedArray = value.map((item: any) => {
+					Object.entries(item).forEach((arrayItem: any) => {
+						if (arrayItem[1]._id) {
+							item[arrayItem[0]] = arrayItem[1]._id;
+						}
+					});
 				});
-			});
-			fieldValue = [...formattedArray];
+				fieldValue = [...formattedArray];
+			} else {
+				fieldValue = value;
+			}
 		} else if (typeof value === 'undefined' || value == null) {
 			fieldValue = value;
 		} else if (value?._id) {
@@ -182,8 +186,8 @@ export class RegistrationFormComponent implements OnInit {
 				) {
 					field.answer = this.websiteSettings?.default_values?.jobseeker_country_of_residence?._id;
 				} else {
-					field.value = this.generateCastFieldValue(this.profileData[field.key]);
-					field.answer = this.generateCastFieldValue(this.profileData[field.key]);
+					field.value = this.generateCastFieldValue(this.profileData[field.key], field);
+					field.answer = this.generateCastFieldValue(this.profileData[field.key], field);
 				}
 
 				sectionFieldsGroup = [
@@ -672,7 +676,7 @@ export class RegistrationFormComponent implements OnInit {
 					: new FormControl(
 							this.profileData[field.key as string] !== null &&
 							this.profileData[field.key as string] !== undefined
-								? this.generateCastFieldValue(this.profileData[field.key as string])
+								? this.generateCastFieldValue(this.profileData[field.key as string], field)
 								: '',
 							this.inputsGenerator.generateValidators({
 								...field,
@@ -714,7 +718,10 @@ export class RegistrationFormComponent implements OnInit {
 						? new FormArray([])
 						: new FormControl(
 								compositeValue !== null && compositeValue !== undefined
-									? this.generateCastFieldValue(compositeValue[subGroupItem.key as string])
+									? this.generateCastFieldValue(
+											compositeValue[subGroupItem.key as string],
+											subGroupItem,
+									  )
 									: '',
 								this.inputsGenerator.generateValidators({
 									...field,

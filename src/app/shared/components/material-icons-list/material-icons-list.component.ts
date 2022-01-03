@@ -6,7 +6,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 	styleUrls: ['./material-icons-list.component.scss'],
 })
 export class MaterialIconsListComponent implements OnInit {
-	@Input() selectedIcon = '';
+	@Input() selectedIcon: string | undefined = '';
 	@Output() iconSelected = new EventEmitter<string>();
 	iconsList = [
 		'task_alt',
