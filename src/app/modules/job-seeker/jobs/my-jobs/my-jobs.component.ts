@@ -28,7 +28,7 @@ export class MyJobsComponent implements OnInit {
 	searchTerm = '';
 	pagination: Pagination = getPaginationInitials();
 	filterSections: FilterAccordionSection[] = [];
-	filters = {};
+	filters: any = {};
 	formGroup: FormGroup = new FormGroup({});
 	params = {};
 	defaultFiltersData: FilterAccordionSection[] = [];
@@ -55,10 +55,10 @@ export class MyJobsComponent implements OnInit {
 		});
 	}
 
-	loadMyJobs(isOnLoad = false): void {
+	loadMyJobs(page: number, isOnLoad = false): void {
 		this.params = {
 			...this.params,
-			page: this.pagination.page,
+			page,
 			lang: this.userService.getCurrentLanguage(),
 		};
 		this.jobsService.getMyJobs(this.userService.getUserData().user._id, this.params).subscribe(data => {
@@ -78,9 +78,9 @@ export class MyJobsComponent implements OnInit {
 		}
 	}
 
-	changePage(page: any): void {
+	changePage(page: number): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadMyJobs();
+		this.loadMyJobs(page);
 	}
 
 	loadFiltersSchema(): FilterAccordionSection[] {
@@ -118,13 +118,6 @@ export class MyJobsComponent implements OnInit {
 				type: 'accordion',
 				key: 'experience_level',
 				title: this.translate.instant('job_seeker.experience_level'),
-				dropDownChildren: true,
-				children: [],
-			},
-			{
-				type: 'accordion',
-				key: 'highest_education',
-				title: this.translate.instant('job_seeker.highest_education'),
 				dropDownChildren: true,
 				children: [],
 			},
@@ -186,11 +179,6 @@ export class MyJobsComponent implements OnInit {
 				type: 'dropdown',
 			},
 			{
-				name: 'highest_education',
-				control: formGroupValue?.highest_education,
-				type: 'dropdown',
-			},
-			{
 				name: 'experience_level',
 				control: formGroupValue?.experience_level,
 				type: 'dropdown',
@@ -228,13 +216,13 @@ export class MyJobsComponent implements OnInit {
 			...this.params,
 			lang: this.userService.getCurrentLanguage(),
 		};
-		this.loadMyJobs(isOnLoad);
+		this.loadMyJobs(1, isOnLoad);
 	}
 
 	reset(): void {
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.params = {};
 		this.formGroup.reset();
-		this.loadMyJobs();
+		this.loadMyJobs(1);
 	}
 }
