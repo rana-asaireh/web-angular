@@ -8,7 +8,8 @@ export class JobPostImportService {
 	constructor() {}
 
 	parseRow(row: Excel.Row, header?: Excel.Row): any {
-		const values: string[] = (row?.values as string[]) || [];
+		let values: string[] = (row?.values as string[]) || [];
+		values = values.map(value => this.getCellValue(value));
 		const headers: string[] = (header?.values as string[]) || [];
 		const [
 			,
@@ -59,21 +60,17 @@ export class JobPostImportService {
 			selectionCriteriaApplicantGender,
 			selectionCriteriaApplicantLanguage,
 			// if you want to add new field, must be added before firstExtraFieldValue
-			firstExtraFieldValue,
+			...extraValues
 		] = values;
 
-		const jobExtraFields: { label: string; answers: string[] }[] = [];
-		const extraFieldsStartIndex = values.findIndex(field => field === firstExtraFieldValue);
-		if (extraFieldsStartIndex > -1) {
-			const extraValues: any[] = values.slice(extraFieldsStartIndex, values.length);
-			const extraLabels = headers.slice(extraFieldsStartIndex, headers.length);
+		const jobExtraFields: { label: string; answer: string[] }[] = [];
+		if (extraValues.length) {
+			const extraLabels = headers.slice(-1 * extraValues.length);
 			extraLabels.forEach((field, index) => {
-				if (extraValues[index]?.richText) {
-					extraValues[index] = extraValues[index]?.richText.map((obj: any) => obj?.text?.trim()).join(' ');
-				}
-				jobExtraFields.push({ label: field, answers: extraValues[index]?.toString()?.split(',') });
+				jobExtraFields.push({ label: field, answer: extraValues[index]?.toString()?.split(',') || [] });
 			});
 		}
+
 		return {
 			basic_details: {
 				title,
@@ -95,8 +92,8 @@ export class JobPostImportService {
 				experience_level: applicantExperienceLevel,
 				benefits: benefits?.split(','),
 				salary_scale_units: salaryScaleUnits?.split(','),
-				start_date: startDate,
-				expiry_date: expiryDate,
+				start_date: new Date(startDate).toISOString(),
+				expiry_date: new Date(expiryDate).toISOString(),
 				years_of_experience_from: yearsOfExperienceFrom,
 				years_of_experience_to: yearsOfExperienceTo,
 				expected_monthly_salary_from: expectedMonthlySalaryFrom,
@@ -104,7 +101,7 @@ export class JobPostImportService {
 				internal_hiring: internalHiring,
 				job_description: jobDescription,
 				job_requirements: jobRequirements,
-				joining_date: joiningDate,
+				joining_date: new Date(joiningDate).toISOString(),
 				immediately,
 			},
 			preferable: {
@@ -149,5 +146,12 @@ export class JobPostImportService {
 			}
 			return arr;
 		}, []);
+	}
+
+	getCellValue(data: any): string {
+		if (data?.richText) {
+			return data.richText.map((obj: any) => obj?.text?.trim()).join('');
+		}
+		return data;
 	}
 }
