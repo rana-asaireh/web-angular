@@ -17,6 +17,8 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() hideMainFields = false;
 	@Input() showValidations = false;
 	@Input() showDependency = false;
+	@Input() showWithComment = true;
+	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() formFields: DynamicInput[] | undefined;
 	@Input() availableInputTypes: string[] = [
@@ -39,6 +41,7 @@ export class InputBuilderModalComponent implements OnInit {
 		if (this.inputData && this.inputData.label) {
 			this.action = 'update';
 		}
+		console.log(this.showWithComment);
 	}
 
 	submitInput(): void {

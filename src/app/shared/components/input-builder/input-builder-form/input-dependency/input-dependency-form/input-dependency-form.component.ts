@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { COMPOSITE, DROPDOWN_VALUES, INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
+import { Dependency, DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { FormArray, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { INPUT_DEPENDENCY_ACTIONS } from '@shared/constants';
@@ -17,10 +17,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 	@Input() formFields: DynamicInput[] | undefined;
 	@Input() dependencyArray: FormArray = new FormArray([]);
 	@Input() dependencyIndex!: number;
-	// TODO:: type
-	// TODO:: check why the id not send on update input
-	// TODO:: check min length if applied in validations
-	@Input() inputDependencies: any;
+	@Input() inputDependencies!: Dependency[];
 	@Input() selectedInputTypeValue: string | undefined;
 	@Output() removeDependency = new EventEmitter();
 	inputBuilderType = INPUT_BUILDER_TYPES;
@@ -43,7 +40,6 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		// TODO reflect new options to options list
-		// TODO reflect changing types
 		if (this.formFields) {
 			this.initAffectingFieldControl();
 			this.initAffectedFieldControl();
@@ -75,9 +71,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					exists: true,
 				},
 				options: [...fieldsWithSameType] as Option[],
-				answer: this.inputDependencies
-					? this.inputDependencies[this.dependencyIndex]?.other_field_to_be_equaled
-					: undefined,
+				answer: this.inputDependencies[this.dependencyIndex]?.other_field_to_be_equaled,
 			};
 		}
 	}
@@ -289,21 +283,21 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				case 'optional':
 					this.initAffectedFieldControl([
 						...this.formFields.filter((field: DynamicInput) => {
-							return field.validations?.exists && field.type !== 'composite';
+							return field.validations?.exists && field.type !== COMPOSITE;
 						}),
 					]);
 					break;
 				case 'required':
 					this.initAffectedFieldControl([
 						...this.formFields.filter((field: DynamicInput) => {
-							return !field.validations?.exists && field.type !== 'composite';
+							return !field.validations?.exists && field.type !== COMPOSITE;
 						}),
 					]);
 					break;
 				case 'value_equal':
 					this.initAffectedFieldControl([
 						...this.formFields.filter((field: DynamicInput) => {
-							return field.type !== INPUT_BUILDER_TYPES.UPLOAD && field.type !== 'composite';
+							return field.type !== INPUT_BUILDER_TYPES.UPLOAD && field.type !== COMPOSITE;
 						}),
 					]);
 					break;

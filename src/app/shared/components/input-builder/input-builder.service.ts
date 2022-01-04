@@ -12,6 +12,7 @@ export class InputBuilderService {
 
 	formatPayLoad(formGroup: FormGroup): DynamicInput {
 		const formValues = formGroup.value;
+		console.log(formValues);
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: formValues.inputLabel
@@ -25,9 +26,10 @@ export class InputBuilderService {
 				isEmail: !!formValues.isEmail,
 				...(!!formValues.min && { min: formValues.min }),
 				...(!!formValues.max && { max: formValues.max }),
+				...(!!formValues.accepted_upload_types && { isIn: formValues.accepted_upload_types }),
 			},
 			config: {
-				accepted_upload_types: formValues.config.accepted_upload_types,
+				...(!!formValues.withBar && { with_bar: formValues.withBar }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

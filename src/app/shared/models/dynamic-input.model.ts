@@ -40,6 +40,7 @@ export interface DynamicInputConfigs {
 	radioListClasses?: string;
 	defaultEmpty?: boolean;
 	accepted_upload_types?: any;
+	with_bar?: boolean;
 }
 
 export interface Validations {
@@ -48,6 +49,7 @@ export interface Validations {
 	isFloat?: boolean;
 	max?: number;
 	min?: number;
+	isIn?: string[];
 }
 
 export interface Option {
@@ -58,10 +60,10 @@ export interface Option {
 }
 
 export interface Dependency {
-	action: string;
-	affected_field: string;
+	action: any;
+	affected_field: any;
 	affected_field_value: any;
 	affecting_field_value: any;
-	condition: string | null;
-	other_field_to_be_equaled: string | null;
+	condition: any;
+	other_field_to_be_equaled: any;
 }

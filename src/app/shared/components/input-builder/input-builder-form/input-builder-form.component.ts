@@ -20,6 +20,8 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() showValidations = false;
 	@Input() showDependency = false;
+	@Input() showWithComment = true;
+	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
 	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
@@ -92,6 +94,17 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	withComment = new Checkbox({
 		key: 'withComment',
 		label: 'settings.form_builder.with_comment',
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	});
+	withBar = new Checkbox({
+		key: 'withBar',
+		label: 'settings.form_builder.with_bar',
 		value: false,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -211,6 +224,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
+		this.formGroup.addControl('withBar', this.inputsGenerator.generateFormControl(this.withBar));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		this.formGroup.addControl(
 			'accepted_upload_types',

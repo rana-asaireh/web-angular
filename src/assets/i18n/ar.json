@@ -996,7 +996,8 @@
             "please_make_sure_you_filled_all_required_fields": "الرجاء التأكد من تعبئة جميع الحقول الاجبارية",
             "image": "الصورة",
             "icon": "الايقونة",
-            "accepted_types": "الانواع المقبولة"
+            "accepted_types": "الانواع المقبولة",
+            "with_bar": "مع شريط"
         },
         "fields_list": {
         },

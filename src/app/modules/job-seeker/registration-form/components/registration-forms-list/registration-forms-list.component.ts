@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
+import { upperCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -25,11 +26,17 @@ export class RegistrationFormsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.getRegistrationFormsList();
+		console.log(this.currentUserService.getCurrentLanguage());
 	}
 
 	getRegistrationFormsList(): void {
-		this.registrationFormService.getRegistrationFormList().subscribe((data: any) => {
-			this.registrationFormList = data;
+		this.registrationFormService.getRegistrationFormList().subscribe((registrationForms: RegistrationForm[]) => {
+			registrationForms.forEach((form: any) => {
+				form.name = form.translations[upperCase(this.currentUserService.getCurrentLanguage())].job_post
+					? form.translations[upperCase(this.currentUserService.getCurrentLanguage())].job_post
+					: form.name;
+			});
+			this.registrationFormList = registrationForms;
 		});
 	}
 

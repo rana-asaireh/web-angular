@@ -94,6 +94,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		}
 
 		inputConfigModalReference.componentInstance.showValidations = true;
+		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES).map(
 			(inputType: string) => {
 				return inputType;

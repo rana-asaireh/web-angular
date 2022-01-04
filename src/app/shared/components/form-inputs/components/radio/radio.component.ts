@@ -40,6 +40,7 @@ export class RadioComponent implements OnChanges {
 					key: Math.random(),
 				};
 			});
+			console.log(this.form);
 		}
 	}
 

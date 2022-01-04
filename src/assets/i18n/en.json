@@ -1061,7 +1061,8 @@
             "please_make_sure_you_filled_all_required_fields": "Please make sure you filled all required fields",
             "image": "Image",
             "icon": "Icon",
-            "accepted_types": "Accepted Types"
+            "accepted_types": "Accepted Types",
+            "with_bar": "With Bar"
         },
         "fields_list": {
         },

@@ -314,6 +314,7 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	dropDownChanged($event: any): void {
+		console.log($event);
 		if ($event.input.dependency.length) {
 			const data = {
 				dependency: $event.input.dependency,
@@ -502,6 +503,7 @@ export class RegistrationFormComponent implements OnInit {
 										isReadOnly: false,
 									};
 								}
+								console.log(registrationFormField);
 							} else if (canNotApplyAction) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
 									sectionFieldControl.forEach((fieldControl: any) => {
@@ -520,6 +522,7 @@ export class RegistrationFormComponent implements OnInit {
 										isReadOnly: true,
 									};
 								}
+								console.log(registrationFormField);
 								registrationFormField.keyReference = Math.random();
 							}
 							break;
@@ -538,6 +541,7 @@ export class RegistrationFormComponent implements OnInit {
 							}
 							break;
 						case INPUT_DEPENDENCY_ACTIONS.SET_VALUE:
+							console.log(dependency.affected_field_value);
 							if (canApplyAction) {
 								if (this.registrationFormStep) {
 									registrationFormField.value = dependency.affected_field_value;
@@ -637,6 +641,7 @@ export class RegistrationFormComponent implements OnInit {
 		fieldIndex: number,
 		fieldKey: string,
 	): FormGroup[] {
+		console.log(field.key, this.profileData[field.key as string]);
 		sectionFieldsGroup.push(
 			new FormGroup({
 				id: new FormControl(field._id),
@@ -760,7 +765,7 @@ export class RegistrationFormComponent implements OnInit {
 			(section: RegistrationFormSection, sectionIndex: number): any => {
 				return section.fields.every((field: DynamicInput, fieldIndex: number): any => {
 					if (!field.children?.length) {
-						return field.validations?.exists
+						return field.validations?.exists && !field.isHidden
 							? !!this.sectionField(sectionIndex, fieldIndex).getRawValue()?.[field.key]
 							: true;
 					} else {
@@ -768,7 +773,10 @@ export class RegistrationFormComponent implements OnInit {
 							?.getRawValue()
 							?.[field.key]?.every((fieldGroup: any) => {
 								return field.children?.every((compositeField: DynamicInput) => {
-									return compositeField.validations?.exists
+									return compositeField.validations?.exists &&
+										!compositeField.isHidden &&
+										field.type === COMPOSITE &&
+										!field.isHidden
 										? !!fieldGroup[compositeField.key][compositeField.key]
 										: true;
 								});
@@ -789,7 +797,7 @@ export class RegistrationFormComponent implements OnInit {
 			// format all dates to strings
 			formValues.sections.forEach((section: RegistrationFormSection) => {
 				section.fields.forEach((field: any) => {
-					if (field.type === INPUT_BUILDER_TYPES.DATE || field.type === 'composite') {
+					if (field.type === INPUT_BUILDER_TYPES.DATE || field.type === COMPOSITE) {
 						if (Array.isArray(field[field.key])) {
 							field[field.key].forEach((subField: any) => {
 								if (subField) {
