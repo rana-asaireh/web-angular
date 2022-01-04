@@ -100,6 +100,7 @@ export interface JobPost {
 	closed_vacancies: number;
 	last_stage?: Stage;
 	questionnaire: any;
+	current_approvers: string[];
 }
 
 export interface EditJobPostEvent {

@@ -136,7 +136,7 @@ export class UsersListComponent implements OnInit {
 		this.usersService
 			.getUsersList({
 				page: event,
-				name: this.searchQuery.query,
+				...(this.searchQuery.query && { name: this.searchQuery.query }),
 				email: this.searchQuery.query,
 				status: this.searchQuery.status,
 			})
@@ -151,7 +151,10 @@ export class UsersListComponent implements OnInit {
 		this.searchQuery.status = $event.filter;
 		this.searchLoading = true;
 		this.usersService
-			.getUsersList({ name: $event.query, email: $event.query, status: $event.filter })
+			.getUsersList({
+				...($event.query && { name: $event.query, email: $event.query }),
+				...($event.filter && { status: $event.filter }),
+			})
 			.subscribe((res: UsersList) => {
 				this.setPagination(1, res.totalDocs, res.limit);
 				this.usersList = res;
