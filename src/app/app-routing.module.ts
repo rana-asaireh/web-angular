@@ -191,6 +191,7 @@ const routes: Routes = [
 	{
 		path: 'user-settings',
 		component: UserSettingsLayoutComponent,
+		canActivate: [AuthenticatedGuard],
 		children: [
 			{
 				path: '',

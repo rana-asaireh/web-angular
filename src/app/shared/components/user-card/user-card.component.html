@@ -33,9 +33,7 @@
 					>
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
-							*ngIf="
-								currentUserService.getUserType() !== userTypes.JOB_SEEKER && location.pathname === '/'
-							"
+							*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 							[routerLink]="currentUserService.getUserDefaultPage()"
 						>
 							<span class="material-icons fs-19"> account_balance </span>
