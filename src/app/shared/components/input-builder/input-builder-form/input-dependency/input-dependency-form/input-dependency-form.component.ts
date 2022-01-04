@@ -85,17 +85,11 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				exists: true,
 			},
 			options: [
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
-				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
-				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
-					? [
-							{
-								_id: this.inputDependencyConditions.HAS_VALUE,
-								label: this.inputDependencyConditions.HAS_VALUE,
-								option: this.translate.instant('settings.form_builder.has_value'),
-							},
-					  ]
-					: []),
+				{
+					_id: this.inputDependencyConditions.HAS_VALUE,
+					label: this.inputDependencyConditions.HAS_VALUE,
+					option: this.translate.instant('settings.form_builder.has_value'),
+				},
 				{
 					_id: this.inputDependencyConditions.VALUE_EQUAL,
 					label: this.inputDependencyConditions.VALUE_EQUAL,

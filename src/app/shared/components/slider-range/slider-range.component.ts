@@ -31,7 +31,6 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 			}
 		}
 		if (changes.toValue && this.toValue !== null && this.toValue !== undefined) {
-			console.log(this.toValue);
 			if (this.toValue > this.max) {
 				this.to = this.max;
 			} else {

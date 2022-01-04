@@ -1062,7 +1062,9 @@
             "image": "Image",
             "icon": "Icon",
             "accepted_types": "Accepted Types",
-            "with_bar": "With Bar"
+            "with_bar": "With Bar",
+            "is_unique": "Is Unique",
+            "set_as_background": "Set As Background"
         },
         "fields_list": {
         },
@@ -1501,7 +1503,9 @@
     "centre": {},
     "employees": {},
     "interview": {},
-    "registration": {},
+    "registration": {
+        "select_registration_form" : "Select Registration Form"
+    },
     "page": {},
     "page_not_found": {
         "head": "عفوا هذه الصفحة غير موجودة",

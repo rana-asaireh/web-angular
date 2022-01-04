@@ -45,7 +45,12 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			classes: 'fs-20 font-weight-bold bg-body primary-border',
 		},
 	};
-	advancedSettings: { arabic_name: string; icon: string; image: string } = { arabic_name: '', icon: '', image: '' };
+	advancedSettings: { arabic_name: string; icon: string; image: string; is_background: boolean } = {
+		arabic_name: '',
+		icon: '',
+		image: '',
+		is_background: false,
+	};
 	moveTypes = {
 		INTERNAL: 'internal',
 		EXTERNAL: 'external',
@@ -118,6 +123,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			this.advancedSettings.arabic_name = data.translations?.AR.job_post || '';
 			this.advancedSettings.icon = data.icon;
 			this.advancedSettings.image = data.image;
+			this.advancedSettings.is_background = data.is_background;
 			data.steps.forEach((step: RegistrationFormStep) => {
 				this.addNewStep(step);
 			});
@@ -160,7 +166,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		);
 		modalReference.componentInstance.advancedSettings = this.advancedSettings;
 		modalReference.result.then(
-			(advancedSettings: { arabic_name: string; icon: string; image: string }) => {
+			(advancedSettings: { arabic_name: string; icon: string; image: string; is_background: boolean }) => {
 				this.advancedSettings = advancedSettings;
 			},
 			() => {},
@@ -197,7 +203,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		if ($event.event.data.dropdown_values_key && this.currentMoveType === this.moveTypes.EXTERNAL) {
 			let alreadyThereSamDropDownKey = false;
 			alreadyThereSamDropDownKey = $event.list.some((field: DynamicInput) => {
-				return field.dropdown_values_key === $event.event.data.dropdown_values_key;
+				return (
+					field.dropdown_values_key === $event.event.data.dropdown_values_key &&
+					field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES
+				);
 			});
 
 			if (alreadyThereSamDropDownKey) {
@@ -258,7 +267,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 	}
 
 	submitRegistrationForm(): void {
-		this.mainRegistrationFormGroup.markAllAsTouched();
+		this.mainRegistrationFormGroup?.get('formName')?.markAllAsTouched();
 		scrollToFirstInvalidControl();
 
 		// validate sections to have titles and at least each section one field
@@ -275,6 +284,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				name: this.mainRegistrationFormGroup.value.formName,
 				icon: this.advancedSettings?.icon || '',
 				image: this.advancedSettings?.image || '',
+				is_background: this.advancedSettings?.is_background || false,
 				translations: {
 					AR: {
 						job_post: this.advancedSettings?.arabic_name || '',

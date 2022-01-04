@@ -503,7 +503,6 @@ export class RegistrationFormComponent implements OnInit {
 										isReadOnly: false,
 									};
 								}
-								console.log(registrationFormField);
 							} else if (canNotApplyAction) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
 									sectionFieldControl.forEach((fieldControl: any) => {
@@ -522,7 +521,6 @@ export class RegistrationFormComponent implements OnInit {
 										isReadOnly: true,
 									};
 								}
-								console.log(registrationFormField);
 								registrationFormField.keyReference = Math.random();
 							}
 							break;
@@ -541,7 +539,6 @@ export class RegistrationFormComponent implements OnInit {
 							}
 							break;
 						case INPUT_DEPENDENCY_ACTIONS.SET_VALUE:
-							console.log(dependency.affected_field_value);
 							if (canApplyAction) {
 								if (this.registrationFormStep) {
 									registrationFormField.value = dependency.affected_field_value;
@@ -641,7 +638,6 @@ export class RegistrationFormComponent implements OnInit {
 		fieldIndex: number,
 		fieldKey: string,
 	): FormGroup[] {
-		console.log(field.key, this.profileData[field.key as string]);
 		sectionFieldsGroup.push(
 			new FormGroup({
 				id: new FormControl(field._id),
@@ -788,7 +784,6 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	submit(): void {
-		console.log(this.registrationStepFormGroup.getRawValue());
 		this.formGroup.markAllAsTouched();
 		if (this.validateIfAllRequiredFieldsFilled()) {
 			this.isSubmitDisabled = true;

@@ -1,5 +1,5 @@
 <div [formGroup]="form" class="d-flex flex-column" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
-	<label class="mb-1" *ngIf="input?.config?.mainRadioLabel">
+	<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
 		{{ input?.config?.mainRadioLabel | translate }}
 		<span
 			*ngIf="input?.validation?.required"
@@ -12,8 +12,14 @@
 		<div
 			*ngFor="let radio of input?.config?.values; index as i"
 			[ngClass]="radio.classes"
-			class="custom-control custom-radio mx-2"
+			class="custom-control custom-radio mx-2 flex-grow-1"
 		>
+			<ngb-progressbar
+				height="10px"
+				[value]="getProgressBarValue(radio)"
+				class="mb-1 ml-n4 bar"
+				*ngIf="input.config?.with_bar"
+			></ngb-progressbar>
 			<input
 				type="radio"
 				[id]="radio.key"

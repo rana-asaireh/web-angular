@@ -997,7 +997,9 @@
             "image": "الصورة",
             "icon": "الايقونة",
             "accepted_types": "الانواع المقبولة",
-            "with_bar": "مع شريط"
+            "with_bar": "مع شريط",
+            "is_unique": "فريد",
+            "set_as_background": "وضع كخلفية"
         },
         "fields_list": {
         },

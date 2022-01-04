@@ -46,10 +46,11 @@ export interface DynamicInputConfigs {
 export interface Validations {
 	exists?: boolean;
 	isEmail?: boolean;
+	isUnique?: boolean;
 	isFloat?: boolean;
 	max?: number;
 	min?: number;
-	isIn?: string[];
+	isIn?: any;
 }
 
 export interface Option {

@@ -130,7 +130,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
-						radioListClasses: 'flex-column',
+						radioListClasses: this.inputData?.config?.with_bar ? 'flex-row' : 'flex-column',
 						values: this.inputData.options?.map((inputOption: Option) => {
 							return { value: inputOption.option, label: inputOption?.label || inputOption.option };
 						}),
@@ -266,8 +266,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					label: this.inputData.label,
 					config: {
-						// TODO:: this should be limited to type selected by admin when create the input
-						accept: 'video/*, image/*, .pdf, .doc, .docx',
+						// TODO:: add constant for types
+						accept: this.inputData?.validations?.isIn?.length
+							? this.inputData?.validations?.isIn.join(', ')
+							: 'video/*, image/*, .pdf, .doc, .docx',
 						showPreviewContainer: true,
 						...this.inputData?.config,
 					},
@@ -278,7 +280,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.DATE:
-				console.log(this.inputData);
 				this.inputSchema = new Datepicker({
 					key: this.inputData.key || this.inputData.label,
 					value:
@@ -294,7 +295,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-				console.log(this.inputSchema);
 				this.addSchemaControl();
 				break;
 			case this.inputBuilderTypes.PHONE:

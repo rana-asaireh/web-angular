@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -136,6 +136,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: 'settings.form_builder.email',
 		config: { hideTopLabel: true },
 	});
+	isUnique: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'isUnique',
+		label: 'settings.form_builder.is_unique',
+		config: { hideTopLabel: true },
+	});
 	inputLength: InputBase<boolean> = new Checkbox({
 		value: false,
 		key: 'inputLength',
@@ -201,13 +207,15 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.isRequired.value = this.inputData.validations?.exists;
 			this.isFloat.value = this.inputData.validations?.isFloat;
 			this.isEmail.value = this.inputData.validations?.isEmail;
+			this.isUnique.value = this.inputData.validations?.isUnique;
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min;
 			this.max.value = this.inputData.validations?.max;
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
-			this.acceptedUploadTypes.value = this.inputData.config?.accepted_upload_types;
+			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
+			this.withBar.value = this.inputData.config?.with_bar;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 		} else {
@@ -220,6 +228,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
 		this.formGroup.addControl('isFloat', this.inputsGenerator.generateFormControl(this.isFloat));
 		this.formGroup.addControl('isEmail', this.inputsGenerator.generateFormControl(this.isEmail));
+		this.formGroup.addControl('isUnique', this.inputsGenerator.generateFormControl(this.isUnique));
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
 		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
@@ -237,6 +246,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.withComment.value = option.with_comment;
 			this.inputValues.push(
 				new FormGroup({
+					_id: new FormControl(option._id),
 					choice: this.inputsGenerator.generateFormControl(this.choice),
 					withComment: this.inputsGenerator.generateFormControl(this.withComment),
 				}),

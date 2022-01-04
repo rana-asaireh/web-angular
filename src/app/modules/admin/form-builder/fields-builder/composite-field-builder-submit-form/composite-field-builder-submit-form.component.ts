@@ -183,7 +183,10 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		if ($event.event.data.dropdown_values_key && this.currentMoveType === this.moveTypes.EXTERNAL) {
 			let alreadyThereSamDropDownKey = false;
 			alreadyThereSamDropDownKey = $event.list.some((field: DynamicInput) => {
-				return field.dropdown_values_key === $event.event.data.dropdown_values_key;
+				return (
+					field.dropdown_values_key === $event.event.data.dropdown_values_key &&
+					field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES
+				);
 			});
 
 			if (alreadyThereSamDropDownKey) {

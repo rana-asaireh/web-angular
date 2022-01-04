@@ -41,7 +41,6 @@ export class InputBuilderModalComponent implements OnInit {
 		if (this.inputData && this.inputData.label) {
 			this.action = 'update';
 		}
-		console.log(this.showWithComment);
 	}
 
 	submitInput(): void {

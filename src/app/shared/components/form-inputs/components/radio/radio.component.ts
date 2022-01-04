@@ -33,15 +33,24 @@ export class RadioComponent implements OnChanges {
 	ngOnChanges(): void {
 		// generate random key to prevent groups of radio buttons to be affected by each others
 		if (this.input.config) {
-			this.input.config.values = this.input?.config?.values.map((item: any) => {
+			this.input.config.values = this.input?.config?.values.map((item: any, index: number) => {
 				return {
 					value: item.value,
 					label: item.label,
 					key: Math.random(),
+					order: index,
 				};
 			});
-			console.log(this.form);
 		}
+	}
+
+	getProgressBarValue(radio: any): number {
+		const radioOrder = this.input.config?.values.findIndex((radioValue: any) => {
+			return this.form.value[this.input.key] === radioValue.value;
+		});
+
+		// if radio button order is less or equal selected one make progress bar = 100 "full"
+		return radio.order <= radioOrder ? 100 : 0;
 	}
 
 	inputChanged(value: any): void {

@@ -26,7 +26,6 @@ export class RegistrationFormsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.getRegistrationFormsList();
-		console.log(this.currentUserService.getCurrentLanguage());
 	}
 
 	getRegistrationFormsList(): void {
