@@ -8,10 +8,8 @@ export class JobPostImportService {
 	constructor() {}
 
 	parseRow(row: Excel.Row, header?: Excel.Row): any {
-		let values: string[] = (row?.values as string[]) || [];
+		const values: string[] = (row?.values as string[]) || [];
 		const headers: string[] = (header?.values as string[]) || [];
-		// convert all imported values to string to avoid parseing value as integers.
-		values = values?.map((value: any) => value?.toString());
 		const [
 			,
 			title,
@@ -67,13 +65,15 @@ export class JobPostImportService {
 		const jobExtraFields: { label: string; answers: string[] }[] = [];
 		const extraFieldsStartIndex = values.findIndex(field => field === firstExtraFieldValue);
 		if (extraFieldsStartIndex > -1) {
-			const extraValues = values.slice(extraFieldsStartIndex, values.length);
+			const extraValues: any[] = values.slice(extraFieldsStartIndex, values.length);
 			const extraLabels = headers.slice(extraFieldsStartIndex, headers.length);
-			extraLabels.forEach((field, index) =>
-				jobExtraFields.push({ label: field, answers: extraValues[index].split(',') }),
-			);
+			extraLabels.forEach((field, index) => {
+				if (extraValues[index]?.richText) {
+					extraValues[index] = extraValues[index]?.richText.map((obj: any) => obj?.text?.trim()).join(' ');
+				}
+				jobExtraFields.push({ label: field, answers: extraValues[index]?.toString()?.split(',') });
+			});
 		}
-
 		return {
 			basic_details: {
 				title,
