@@ -38,7 +38,7 @@ export class JobPostApproversComponent implements OnInit {
 	}
 
 	displayApproverStatus(status: string): string {
-		const arr = status.split(' - ');
-		return arr[1];
+		const arr = status?.split(' - ');
+		return arr?.[1] || '';
 	}
 }
