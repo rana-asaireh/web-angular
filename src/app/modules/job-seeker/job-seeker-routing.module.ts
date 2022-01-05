@@ -5,7 +5,6 @@ import { IsProfileCompletedGuard } from './guards/is-profile-completed.guard';
 import { IsRegistrationCompletedGuard } from './guards/is-registration-completed.guard';
 import { JobsComponent } from './jobs/jobs.component';
 import { ProfileComponent } from './profile/profile.component';
-import { SettingsComponent } from './settings/settings.component';
 import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 
 const routes: Routes = [
@@ -17,11 +16,6 @@ const routes: Routes = [
 		children: [{ path: '', loadChildren: () => import('./jobs/jobs.module').then(m => m.JobsModule) }],
 	},
 	{ path: 'profile', component: ProfileComponent, canActivate: [IsProfileCompletedGuard] },
-	{
-		path: 'settings',
-		component: SettingsComponent,
-		children: [{ path: '', loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule) }],
-	},
 ];
 
 @NgModule({
