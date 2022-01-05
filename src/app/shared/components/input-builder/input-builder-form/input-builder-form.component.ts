@@ -33,6 +33,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
+	document = document;
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',

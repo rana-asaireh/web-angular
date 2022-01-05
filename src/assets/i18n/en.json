@@ -1066,8 +1066,6 @@
             "is_unique": "Is Unique",
             "set_as_background": "Set As Background"
         },
-        "fields_list": {
-        },
         "dictionary": {
             "create_new": "Create New",
             "export_excel_file": "Export Excel File",
@@ -1145,6 +1143,8 @@
             "no_visa_needed_for_application": "No visa needed for this application",
             "selected_visa": "Selected Visa"
         }
+    },
+    "fields_list": {
     },
     "job_seeker": {
         "insert_languages": "Insert Languages",

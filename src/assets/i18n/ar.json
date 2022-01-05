@@ -1082,6 +1082,8 @@
 			"selected_visa": "التأشيرة المختارة"
 		}
 	},
+    "fields_list": {
+    },
 	"job_seeker": {
         "view_all_jobs": "عرض جميع الوظائف",
 		"registration_form": "نموذج التسجيل",
