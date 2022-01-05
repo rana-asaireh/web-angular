@@ -323,10 +323,4 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			};
 		});
 	}
-
-	inputFocusOut(input: InputBase<any>): void {
-		if (this.isPhoneInput(input) || this.isTextBox(input)) {
-			this.emitFilterChanged();
-		}
-	}
 }
