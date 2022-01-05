@@ -173,7 +173,7 @@ export class JobPostSubmitService {
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
-					: [],
+					: undefined,
 				...(formData.jobseeker_registration_form && {
 					jobseeker_registration_form: formData.jobseeker_registration_form,
 				}),

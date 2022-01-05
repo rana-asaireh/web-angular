@@ -34,7 +34,7 @@ import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
-import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { JobTemplate } from '@shared/models/job-template.model';
 import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -49,6 +49,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -869,6 +870,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		public websiteSettingsService: WebsiteSettingsService,
 		private applicationDetailService: ApplicationDetailService,
 		private registrationFormService: RegistrationFormService,
+		private jobExtraFieldsService: JobExtraFieldsService,
 	) {}
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
@@ -976,6 +978,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.isFullDetailsChanged.emit(this.isFullDetails);
 			this.addSalaryScaleLevels(this.salaryScaleLevels);
 			this.loadFullDetailsDropdownValues();
+
+			if (!this.jobExtraFields.length) {
+				this.loadExtraFields();
+			}
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
@@ -1087,7 +1093,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (template.org_structure_units && template.org_structure_units.length) {
 			const orgStructureLevelsControl = this.form.get('orgStructureLevels');
-			const orgStructureLevelsControlKeys = Object.keys(orgStructureLevelsControl?.value);
+			const orgStructureLevelsControlKeys = Object.keys(orgStructureLevelsControl?.value || {});
 			template.org_structure_units.map(unit => {
 				const controlKey = orgStructureLevelsControlKeys.find(
 					key => orgStructureLevelsControl?.value[key] === unit,
@@ -1100,12 +1106,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			const orgStructureLevelApprovers = this.form.get('orgStructureLevelApprovers') as FormGroup;
 			const orgStructureLevelHiringManagers = this.form.get('orgStructureLevelHiringManagers') as FormGroup;
 			// disable hiring managers and approvers controls with no values
-			Object.values(orgStructureLevelApprovers.controls).forEach(control => {
+			Object.values(orgStructureLevelApprovers?.controls || {}).forEach(control => {
 				if (!control.value) {
 					control.disable();
 				}
 			});
-			Object.values(orgStructureLevelHiringManagers.controls).forEach(control => {
+			Object.values(orgStructureLevelHiringManagers?.controls || {}).forEach(control => {
 				if (!control.value) {
 					control.disable();
 				}
@@ -1113,7 +1119,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (template.salary_scale_units && template.salary_scale_units.length) {
 			const salaryScaleLevelsControl = this.form.get('salaryScaleLevels');
-			const salaryScaleLevelsControlKeys = Object.keys(salaryScaleLevelsControl?.value);
+			const salaryScaleLevelsControlKeys = Object.keys(salaryScaleLevelsControl?.value || {});
 			template.salary_scale_units.map(unit => {
 				const controlKey = salaryScaleLevelsControlKeys.find(
 					key => salaryScaleLevelsControl?.value[key] === (unit._id || unit),
@@ -1147,6 +1153,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
 			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
 			this.setJobRequestEndDateValidators(changes?.formInitialValue?.currentValue?.isJobRequestLimited);
+
+			if (this.isJobRequestLimited.value) {
+				const endDate = yearMonthDay(changes?.formInitialValue?.currentValue?.jobRequestEndDate);
+				if (this.today.getTime() > new Date(endDate).getTime()) {
+					this.form.controls.numberOfVacancies.disable();
+					this.salaryScaleLevelsFormGroup.disable();
+				}
+			}
 		}
 		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
@@ -2139,6 +2153,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.fixedStages.push(stage._id);
 				}
 			});
+		});
+	}
+
+	loadExtraFields(): void {
+		this.jobExtraFieldsService.findOne().subscribe(response => {
+			this.jobExtraFields = response.job_extra_fields;
 		});
 	}
 }

@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { JobSeekerSettingsService } from '../job-seeker-settings.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JobSeekerSettingsService } from '../../job-seeker/settings/job-seeker-settings.service';
 
 @Component({
 	selector: 'hyr-change-password',

@@ -15,6 +15,7 @@ export const apiPaths = {
 		refreshToken: environment.apiPath + '/auth/refresh-token',
 		confirmation: `${environment.apiPath}/job-seeker/confirm/{id}`,
 		signupJobseeker: environment.apiPath + '/job-seeker',
+		changePassword: environment.apiPath + '/users/change-password',
 	},
 	admin: {
 		users: {
@@ -468,7 +469,6 @@ export const apiPaths = {
 		publicJobPost: environment.apiPath + '/job-post/search',
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
-		changePassword: environment.apiPath + '/job-seeker/change-password',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
 		interview: `${environment.apiPath}/interviews`,
