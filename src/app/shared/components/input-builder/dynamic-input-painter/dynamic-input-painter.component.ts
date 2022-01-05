@@ -25,6 +25,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() index = 0;
 	@Input() disabled = false;
 	@Input() renderCountryWithCity = true;
+	@Input() translationsPrefix = '';
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
@@ -56,6 +57,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		if (this.inputData) {
+			if (this.translationsPrefix) {
+				this.inputData.config = {
+					...this.inputData.config,
+					translationsPrefix: this.translationsPrefix,
+				};
+			}
 			this.comment = new TextArea({
 				key: this.inputData.label + '_comment',
 				label: '',

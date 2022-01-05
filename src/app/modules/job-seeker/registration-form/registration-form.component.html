@@ -28,9 +28,10 @@
 						[renderCountryWithCity]="false"
 						[selectedCountry]="getCountryId(sectionIndex)"
 						(checkboxUpdated)="checkboxUpdated($event)"
-						(dropDownChanged)="dropDownChanged($event)"
+						(dropDownChanged)="dropDownChanged($event, sectionIndex, fieldIndex)"
 						(dateChanged)="dateUpdated($event)"
 						[keyReference]="field.keyReference"
+						translationsPrefix="fields_list"
 					></hyr-dynamic-input-painter>
 				</div>
 
@@ -87,10 +88,18 @@
 											[selectedCountry]="
 												getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)
 											"
+											translationsPrefix="fields_list"
 											[renderCountryWithCity]="false"
 											[keyReference]="subField.keyReference"
 											(checkboxUpdated)="checkboxUpdated($event)"
-											(dropDownChanged)="dropDownChanged($event)"
+											(dropDownChanged)="
+												dropDownChanged(
+													$event,
+													sectionIndex,
+													fieldIndex,
+													mainCompositeFieldIndex
+												)
+											"
 											(dateChanged)="dateUpdated($event)"
 										></hyr-dynamic-input-painter>
 									</ng-container>

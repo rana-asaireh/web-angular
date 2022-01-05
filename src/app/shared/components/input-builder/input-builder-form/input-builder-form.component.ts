@@ -36,7 +36,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	document = document;
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
-		label: 'settings.form_builder.input_type',
+		label: 'input_type',
 		value: 'text_input',
 		options: [],
 		validation: {

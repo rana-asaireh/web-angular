@@ -192,8 +192,14 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			...(showDropDownList && {
 				options: this.formGroup.value.inputValues.map((value: any) => {
 					return {
-						_id: value.choice as string,
-						label: value.choice,
+						_id:
+							this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
+								? value._id
+								: (value.choice as string),
+						label:
+							this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
+								? value._id
+								: value.choice,
 						option: this.translate.instant(value.choice),
 					};
 				}) as Option[],

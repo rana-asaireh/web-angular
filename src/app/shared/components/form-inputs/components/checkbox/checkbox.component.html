@@ -114,7 +114,17 @@
 				[ngClass]="input.config?.classes"
 			/>
 			<span class="fs-14 label mt-1 mx-1" [ngClass]="'px-2' + ' ' + input.config?.labelClasses">
-				{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
+				<span *ngIf="input?.config?.translationsPrefix">
+					{{
+						(checkBox.label
+							? input?.config?.translationsPrefix + '.' + checkBox.label
+							: input?.config?.translationsPrefix + '.' + checkBox.value
+						) | translate
+					}}
+				</span>
+				<span *ngIf="!input?.config?.translationsPrefix">
+					{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
+				</span>
 			</span>
 			<span class="checkmark"></span>
 		</label>

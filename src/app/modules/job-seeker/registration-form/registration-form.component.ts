@@ -313,8 +313,7 @@ export class RegistrationFormComponent implements OnInit {
 		}
 	}
 
-	dropDownChanged($event: any): void {
-		console.log($event);
+	dropDownChanged($event: any, sectionIndex: number, fieldIndex: number, mainCompositeFieldIndex: number = -1): void {
 		if ($event.input.dependency.length) {
 			const data = {
 				dependency: $event.input.dependency,
@@ -324,9 +323,12 @@ export class RegistrationFormComponent implements OnInit {
 			};
 			this.fieldUpdated(data);
 		}
+
+		if (this.registrationFormStep && mainCompositeFieldIndex === -1) {
+			this.registrationFormStep.sections[sectionIndex].fields[fieldIndex].answer = $event.event.id;
+		}
 	}
 
-	// TODO:: handle appear id instead of object when action is set value and the value not in list
 	fieldUpdated(fieldData: {
 		dependency: Dependency[];
 		checkboxTargetValue?: any;
@@ -338,7 +340,7 @@ export class RegistrationFormComponent implements OnInit {
 		fieldData.dependency?.forEach((dependency: Dependency) => {
 			const targetFieldIndex = this.getAffectField(dependency.affected_field);
 
-			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex].fields[
+			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
 				targetFieldIndex[0].fieldIndex
 			];
 

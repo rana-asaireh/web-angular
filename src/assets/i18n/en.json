@@ -1064,7 +1064,8 @@
             "accepted_types": "Accepted Types",
             "with_bar": "With Bar",
             "is_unique": "Is Unique",
-            "set_as_background": "Set As Background"
+            "set_as_background": "Set As Background",
+            "same_field_already_added": "Same Field Already Added"
         },
         "dictionary": {
             "create_new": "Create New",

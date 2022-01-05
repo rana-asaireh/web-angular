@@ -8,6 +8,7 @@ import { RegistrationFormBuilderService } from '../../services/registration-form
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
+import { upperCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-registration-form-builder-list',
@@ -48,6 +49,12 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		this.registrationFormBuilderService
 			.getRegistrationFormsList($event)
 			.subscribe((registrationFormsList: RegistrationForm[]) => {
+				registrationFormsList.forEach((form: RegistrationForm) => {
+					form.name = form.translations[upperCase(this.currentUserService.getCurrentLanguage())].job_post
+						? form.translations[upperCase(this.currentUserService.getCurrentLanguage())].job_post
+						: form.name;
+				});
+
 				this.availableForms = registrationFormsList.filter((form: RegistrationForm) => {
 					return !form.selected;
 				});

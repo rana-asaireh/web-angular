@@ -6,10 +6,10 @@ a {
 	border: 2px solid #fff;
 
 	&:hover {
-		color: $primary;
+		color: var(--primary);
 	}
 }
 
 .active-step {
-	border: 2px solid $primary;
+	border: 2px solid var(--primary);
 }

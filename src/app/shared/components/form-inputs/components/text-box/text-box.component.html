@@ -7,7 +7,15 @@
 			autocomplete="off"
 			[type]="input['type'] || 'text'"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
-			[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+			[placeholder]="
+				input['placeholder']
+					? input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+						: (input['placeholder'] | translate)
+					: input?.config?.translationsPrefix
+					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+					: (input['label'] | translate)
+			"
 			aria-label="text-box"
 			[ngClass]="input.config?.classes"
 			(keyup)="keyup()"
@@ -45,7 +53,15 @@
 				[max]="input?.validation?.max"
 				[type]="input['type'] || 'text'"
 				[formControlName]="controlName ? controlName : input['key']"
-				[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+				[placeholder]="
+					input['placeholder']
+						? input?.config?.translationsPrefix
+							? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+							: (input['placeholder'] | translate)
+						: input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+						: (input['label'] | translate)
+				"
 				aria-label="text-box"
 				[ngClass]="input.config?.classes"
 				(keyup)="keyup()"

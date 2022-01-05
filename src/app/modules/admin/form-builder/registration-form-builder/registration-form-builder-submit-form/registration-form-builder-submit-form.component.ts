@@ -215,6 +215,25 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			}
 		}
 
+		// prevent adding same field shared with composite
+		if (this.currentMoveType === this.moveTypes.EXTERNAL) {
+			const isNoAlreadySameFieldAdded = $event.list.every((field: DynamicInput) => {
+				return (
+					$event.event.data.children.every((compositeField: DynamicInput) => {
+						return compositeField._id !== field._id;
+					}) &&
+					field.children?.every((compositeField: DynamicInput) => {
+						return compositeField._id !== $event.event.data._id;
+					})
+				);
+			});
+
+			if (!isNoAlreadySameFieldAdded) {
+				this.showAlertModal('settings.form_builder.same_field_already_added');
+				return;
+			}
+		}
+
 		if ($event.list && $event.event.dropEffect === 'move') {
 			this.addItemInDestinationArea($event);
 			this.removeItemFromAvailableInputsList($event.event.data?._id);

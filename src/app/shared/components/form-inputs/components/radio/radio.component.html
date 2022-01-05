@@ -36,7 +36,12 @@
 				*ngIf="radio.label !== '' || radio.imageSrc"
 				class="custom-control-label"
 			>
-				<span>{{ input.label + radio.label | translate }}</span>
+				<span *ngIf="input?.config?.translationsPrefix">
+					{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
+				</span>
+				<span *ngIf="!input?.config?.translationsPrefix">
+					{{ input.label + radio.label | translate }}
+				</span>
 				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" [ngClass]="radio.imageClasses" />
 			</label>
 			<span class="checkmark"></span>

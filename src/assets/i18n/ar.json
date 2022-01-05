@@ -999,7 +999,8 @@
             "accepted_types": "الانواع المقبولة",
             "with_bar": "مع شريط",
             "is_unique": "فريد",
-            "set_as_background": "وضع كخلفية"
+            "set_as_background": "وضع كخلفية",
+            "composite_contains_field_already_added": "نفس الحقل مضاف من قبل"
         },
         "fields_list": {
         },

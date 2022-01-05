@@ -7,12 +7,13 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class FieldsBuilderService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 	fieldTypes = {
 		composite: 'composite',
 		single: 'single',
@@ -44,11 +45,16 @@ export class FieldsBuilderService {
 	 * @return Observable
 	 */
 	addCustomField(payload: FormGroup): Observable<DynamicInput> {
-		return this.http.post(apiPaths.admin.fieldsBuilder.addCustomField, payload).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+		return this.http
+			.post(apiPaths.admin.fieldsBuilder.addCustomField, {
+				...payload,
+				lang: this.currentUserService.getCurrentLanguage(),
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	/**
@@ -57,10 +63,10 @@ export class FieldsBuilderService {
 	 */
 	updateSingleField(payload: { formGroup: FormGroup; field: DynamicInput }): Observable<DynamicInput> {
 		return this.http
-			.put(
-				apiPaths.admin.fieldsBuilder.updateField.replace('{id}', payload.field._id ? payload.field._id : ''),
-				payload.formGroup,
-			)
+			.put(apiPaths.admin.fieldsBuilder.updateField.replace('{id}', payload.field._id ? payload.field._id : ''), {
+				...payload.formGroup,
+				lang: this.currentUserService.getCurrentLanguage(),
+			})
 			.pipe(
 				map((data: any) => {
 					return data;

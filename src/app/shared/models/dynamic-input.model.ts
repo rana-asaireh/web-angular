@@ -38,6 +38,7 @@ export interface DynamicInputConfigs {
 	isReadOnly?: boolean;
 	orderMaxLimit?: number;
 	radioListClasses?: string;
+	translationsPrefix?: string;
 	defaultEmpty?: boolean;
 	accepted_upload_types?: any;
 	with_bar?: boolean;
