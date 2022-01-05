@@ -7,7 +7,10 @@ import * as Excel from 'exceljs';
 export class JobPostImportService {
 	constructor() {}
 
-	parseRow(row: Excel.Row): any {
+	parseRow(row: Excel.Row, header?: Excel.Row): any {
+		let values: string[] = (row?.values as string[]) || [];
+		values = values.map(value => this.getCellValue(value));
+		const headers: string[] = (header?.values as string[]) || [];
 		const [
 			,
 			title,
@@ -56,7 +59,22 @@ export class JobPostImportService {
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
 			selectionCriteriaApplicantLanguage,
-		] = row.values as string[];
+			// if you want to add new field, must be added before firstExtraFieldValue
+			...extraValues
+		] = values;
+
+		const jobExtraFields: { label: string; answer: string[] }[] = [];
+		if (extraValues.length) {
+			const extraLabels = headers.slice(-1 * extraValues.length);
+			extraLabels.forEach((label, index) => {
+				// remove optional word if exists
+				jobExtraFields.push({
+					label: label?.split('/')?.[0]?.trim() || '',
+					answer: extraValues[index]?.toString()?.split(',') || [],
+				});
+			});
+		}
+
 		return {
 			basic_details: {
 				title,
@@ -78,8 +96,8 @@ export class JobPostImportService {
 				experience_level: applicantExperienceLevel,
 				benefits: benefits?.split(','),
 				salary_scale_units: salaryScaleUnits?.split(','),
-				start_date: startDate,
-				expiry_date: expiryDate,
+				start_date: new Date(startDate).toISOString(),
+				expiry_date: new Date(expiryDate).toISOString(),
 				years_of_experience_from: yearsOfExperienceFrom,
 				years_of_experience_to: yearsOfExperienceTo,
 				expected_monthly_salary_from: expectedMonthlySalaryFrom,
@@ -87,7 +105,7 @@ export class JobPostImportService {
 				internal_hiring: internalHiring,
 				job_description: jobDescription,
 				job_requirements: jobRequirements,
-				joining_date: joiningDate,
+				joining_date: new Date(joiningDate).toISOString(),
 				immediately,
 			},
 			preferable: {
@@ -101,17 +119,18 @@ export class JobPostImportService {
 				nationalities: preferableNationalities?.split(',')?.map((country: string) => country?.trim()),
 			},
 			selection_criteria: {
-				applicant_location: selectionCriteriaApplicantCountry,
-				applicant_city: selectionCriteriaApplicantCity,
-				age: selectionCriteriaApplicantAge,
-				years_of_experience: selectionCriteriaApplicantYearsOfExperience,
-				applicant_nationality: selectionCriteriaApplicantNationality,
-				experience_level: selectionCriteriaApplicantExperienceLevel,
-				gender: selectionCriteriaApplicantGender,
-				language: selectionCriteriaApplicantLanguage,
+				applicant_location: selectionCriteriaApplicantCountry || false,
+				applicant_city: selectionCriteriaApplicantCity || false,
+				age: selectionCriteriaApplicantAge || false,
+				years_of_experience: selectionCriteriaApplicantYearsOfExperience || false,
+				applicant_nationality: selectionCriteriaApplicantNationality || false,
+				experience_level: selectionCriteriaApplicantExperienceLevel || false,
+				gender: selectionCriteriaApplicantGender || false,
+				language: selectionCriteriaApplicantLanguage || false,
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
+			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
 		};
 	}
 
@@ -131,5 +150,14 @@ export class JobPostImportService {
 			}
 			return arr;
 		}, []);
+	}
+
+	getCellValue(data: any): string {
+		if (data?.richText) {
+			data = data.richText.map((obj: any) => obj?.text?.trim()).join('');
+		} else if (data?.formula) {
+			data = data.formula === 'TRUE()' ? true : false;
+		}
+		return data;
 	}
 }
