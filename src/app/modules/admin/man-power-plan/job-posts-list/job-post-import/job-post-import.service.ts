@@ -66,8 +66,12 @@ export class JobPostImportService {
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
 			const extraLabels = headers.slice(-1 * extraValues.length);
-			extraLabels.forEach((field, index) => {
-				jobExtraFields.push({ label: field, answer: extraValues[index]?.toString()?.split(',') || [] });
+			extraLabels.forEach((label, index) => {
+				// remove optional word if exists
+				jobExtraFields.push({
+					label: label?.split('/')?.[0]?.trim() || '',
+					answer: extraValues[index]?.toString()?.split(',') || [],
+				});
 			});
 		}
 
@@ -115,14 +119,14 @@ export class JobPostImportService {
 				nationalities: preferableNationalities?.split(',')?.map((country: string) => country?.trim()),
 			},
 			selection_criteria: {
-				applicant_location: selectionCriteriaApplicantCountry,
-				applicant_city: selectionCriteriaApplicantCity,
-				age: selectionCriteriaApplicantAge,
-				years_of_experience: selectionCriteriaApplicantYearsOfExperience,
-				applicant_nationality: selectionCriteriaApplicantNationality,
-				experience_level: selectionCriteriaApplicantExperienceLevel,
-				gender: selectionCriteriaApplicantGender,
-				language: selectionCriteriaApplicantLanguage,
+				applicant_location: selectionCriteriaApplicantCountry || false,
+				applicant_city: selectionCriteriaApplicantCity || false,
+				age: selectionCriteriaApplicantAge || false,
+				years_of_experience: selectionCriteriaApplicantYearsOfExperience || false,
+				applicant_nationality: selectionCriteriaApplicantNationality || false,
+				experience_level: selectionCriteriaApplicantExperienceLevel || false,
+				gender: selectionCriteriaApplicantGender || false,
+				language: selectionCriteriaApplicantLanguage || false,
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
@@ -150,7 +154,9 @@ export class JobPostImportService {
 
 	getCellValue(data: any): string {
 		if (data?.richText) {
-			return data.richText.map((obj: any) => obj?.text?.trim()).join('');
+			data = data.richText.map((obj: any) => obj?.text?.trim()).join('');
+		} else if (data?.formula) {
+			data = data.formula === 'TRUE()' ? true : false;
 		}
 		return data;
 	}
