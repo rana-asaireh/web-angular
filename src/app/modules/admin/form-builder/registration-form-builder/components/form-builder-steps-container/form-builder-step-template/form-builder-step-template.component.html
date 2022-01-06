@@ -128,7 +128,7 @@
 							type="button"
 							icon="edit"
 							(clicked)="showInputConfigModal(compositeField, sectionIndex, fieldIndex, subFieldIndex)"
-							*ngIf="subItem.children && subItem.children.length > 1 && !subItem.pre_defined"
+							*ngIf="subItem.children"
 						>
 						</hyr-button>
 						<hyr-button
@@ -137,7 +137,9 @@
 							type="button"
 							icon="delete"
 							(clicked)="deleteField(sectionIndex, fieldIndex, subFieldIndex)"
-							*ngIf="subItem.children && subItem.children.length > 1"
+							*ngIf="
+								subItem.children && subItem.children.length > 1 && !compositeField.validations?.exists
+							"
 						>
 						</hyr-button>
 					</div>

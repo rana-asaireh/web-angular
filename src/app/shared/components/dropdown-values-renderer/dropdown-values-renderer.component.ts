@@ -87,15 +87,15 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		this.initControl();
 
 		// update if its affected field for other dependency field
-		if (changes.keyReference && changes.keyReference.currentValue !== changes.keyReference.previousValue) {			 
+		if (changes.keyReference && changes.keyReference.currentValue !== changes.keyReference.previousValue) {
 			this.fieldSchema = {
 				...new Dropdown({
 					...this.inputSchema,
 					options: this.fieldSchema ? this.fieldSchema.options : [],
 				}),
 			};
- 
-			this.loadList()		
+
+			this.loadList();
 		}
 	}
 
@@ -173,17 +173,16 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 
 	setupDropDownOptions(responseData: any[]): void {
 		this.formattedResponseData = responseData;
-		console.log(responseData);
 
 		// if there is orderMaxLimit then limit the list to the max of this order
 		if (this.inputSchema.config?.orderMaxLimit) {
 			this.formattedResponseData = responseData?.filter((item: any) => {
 				return item.order <= this.inputSchema.config?.orderMaxLimit;
-			});		
+			});
 		}
-		 
+
 		if (!this.fieldSchema.options) {
-			this.fieldSchema.options = []
+			this.fieldSchema.options = [];
 		}
 
 		this.fieldSchema.options?.splice(
