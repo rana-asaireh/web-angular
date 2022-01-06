@@ -815,7 +815,8 @@
 			"no_units_found": "لا توجد وحدات",
 			"immediately": "فوراً",
 			"in_range_offer_requisition": "طلب عرض في النطاق",
-			"above_range_offer_requisition": "طلب العرض فوق النطاق"
+			"above_range_offer_requisition": "طلب العرض فوق النطاق",
+			"select_benefit": "اختر الفائدة"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الإلكتروني",
@@ -1334,7 +1335,8 @@
 		"min": "الحد الأدنى",
 		"max": "الحد الأعلى",
 		"from": "من",
-		"to": "إلى"
+		"to": "إلى",
+		"select": "اختر"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

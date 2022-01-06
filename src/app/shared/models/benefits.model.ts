@@ -31,3 +31,15 @@ export interface FilterOptions {
 	name?: string;
 	status?: FilterStatusOptions;
 }
+
+export interface CalculatedBenefits {
+	benefits: CalculatedBenefit[];
+	sum: number;
+}
+
+export interface CalculatedBenefit {
+	name: string;
+	value: number;
+	percentage?: string;
+	sub_benefits?: CalculatedBenefit[];
+}

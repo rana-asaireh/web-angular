@@ -26,6 +26,8 @@ import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
+import { CalculatedBenefit, CalculatedBenefits } from '@shared/models/benefits.model';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -182,112 +184,127 @@ export class OfferDetailsFormComponent implements OnInit {
 			units: this.salaryScaleSelectedUnits,
 		};
 		this.benefitsList = '';
-		this.applicationDetailService.calculateBenefits(this.applicationId, params).subscribe(data => {
-			const benefits = data.benefits;
-			this.totalBenefitsValue = data.sum;
-			this.noBenefits = !benefits.length;
-			this.totalBenefitsValue = data.sum;
-			if (!this.noBenefits) {
-				const mainHeaders = `<table> <tbody>
-                                <tr>
-                                <th><strong>${this.translateService.instant(
-									'settings.offer_settings.salary_benefits',
-								)}</strong></th>
-                                <th><strong>${this.translateService.instant(
-									'settings.offer_settings.monthly',
-								)}</strong></th>`;
+		this.applicationDetailService
+			.calculateBenefits(this.applicationId, params)
+			.subscribe((data: CalculatedBenefits[]) => {
+				if (data.length === 0) {
+					this.assignBenefits({
+						benefits: [],
+						sum: 0,
+					});
+				} else if (data.length === 1) {
+					this.assignBenefits(data[0]);
+				} else if (data.length > 1) {
+					const modal = this.modalService.open(OfferBenefitsModalComponent, { size: 'lg', centered: true });
+					modal.componentInstance.benefits = data;
+					modal.result
+						.then(result => {
+							this.assignBenefits(result);
+						})
+						.catch(() => {});
+				}
+			});
+	}
 
-				// show yearly header
-				let yearlyHeader = '';
+	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
+		const benefits = calculatedBenefits.benefits;
+		this.totalBenefitsValue = calculatedBenefits.sum;
+		this.noBenefits = !benefits.length;
+		this.totalBenefitsValue = calculatedBenefits.sum;
+		if (!this.noBenefits) {
+			const mainHeaders = `<table> <tbody>
+							<tr>
+							<th><strong>${this.translateService.instant('settings.offer_settings.salary_benefits')}</strong></th>
+							<th><strong>${this.translateService.instant('settings.offer_settings.monthly')}</strong></th>`;
+
+			// show yearly header
+			let yearlyHeader = '';
+			if (this.formGroup.value.showYearlyBenefits) {
+				yearlyHeader = `<th><strong>${this.translateService.instant(
+					'settings.offer_settings.yearly',
+				)}</strong></th>`;
+			}
+
+			this.benefitsList = mainHeaders + yearlyHeader + '</tr>';
+
+			benefits.forEach((benefit: CalculatedBenefit) => {
+				const salaryBenefits = `<tr><td><strong>${benefit?.name}</strong></td>
+					<td> ${
+						benefit.value
+							? parseFloat(benefit?.value + '').toFixed(2) +
+							  ' ' +
+							  this.websiteSettings.default_currency +
+							  '<span>' +
+							  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
+							  '</span>'
+							: ''
+					}
+				</td>`;
+
+				let yearlyBenefits = '';
+				// show yearly benefits
 				if (this.formGroup.value.showYearlyBenefits) {
-					yearlyHeader = `<th><strong>${this.translateService.instant(
-						'settings.offer_settings.yearly',
-					)}</strong></th>`;
+					yearlyBenefits = `
+					<td> ${
+						benefit.value
+							? parseFloat(String(benefit?.value * 12)).toFixed(2) +
+							  ' ' +
+							  this.websiteSettings.default_currency +
+							  '<span>' +
+							  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
+							  '</span>'
+							: ''
+					}
+				</td>`;
 				}
 
-				this.benefitsList = mainHeaders + yearlyHeader + '</tr>';
+				this.benefitsList += salaryBenefits + yearlyBenefits + '</tr>';
 
-				benefits.forEach((benefit: any) => {
-					const salaryBenefits = `<tr><td><strong>${benefit?.name}</strong></td>
-                        <td> ${
-							benefit.value
-								? parseFloat(benefit?.value).toFixed(2) +
-								  ' ' +
-								  this.websiteSettings.default_currency +
-								  '<span>' +
-								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
-								  '</span>'
-								: ''
-						}
-                    </td>`;
+				// sub benefits
+				if (benefit.sub_benefits && benefit.sub_benefits.length) {
+					benefit.sub_benefits.forEach((info: any) => {
+						const subBenefit = `<tr>
+					<td>${info.name}</td>  <td>${parseFloat(info?.value).toFixed(2)} ${this.websiteSettings.default_currency} <span>(${
+							info?.percentage
+						})</span></td>`;
 
-					let yearlyBenefits = '';
-					// show yearly benefits
-					if (this.formGroup.value.showYearlyBenefits) {
-						yearlyBenefits = `
-                        <td> ${
-							benefit.value
-								? parseFloat(String(benefit?.value * 12)).toFixed(2) +
-								  ' ' +
-								  this.websiteSettings.default_currency +
-								  '<span>' +
-								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
-								  '</span>'
-								: ''
-						}
-                    </td>`;
-					}
-
-					this.benefitsList += salaryBenefits + yearlyBenefits + '</tr>';
-
-					// sub benefits
-					if (benefit.sub_benefits && benefit.sub_benefits.length) {
-						benefit.sub_benefits.forEach((info: any) => {
-							const subBenefit = `<tr>
-                        <td>${info.name}</td>  <td>${parseFloat(info?.value).toFixed(2)} ${
+						let yearlySubBenefit = '';
+						// show sub yearly Benefits
+						if (this.formGroup.value.showYearlyBenefits) {
+							yearlySubBenefit = `<td> ${parseFloat(String(info?.value * 12)).toFixed(2)} ${
 								this.websiteSettings.default_currency
 							} <span>(${info?.percentage})</span></td>`;
+						}
 
-							let yearlySubBenefit = '';
-							// show sub yearly Benefits
-							if (this.formGroup.value.showYearlyBenefits) {
-								yearlySubBenefit = `<td> ${parseFloat(String(info?.value * 12)).toFixed(2)} ${
-									this.websiteSettings.default_currency
-								} <span>(${info?.percentage})</span></td>`;
-							}
+						this.benefitsList += subBenefit + yearlySubBenefit + '</tr>';
+					});
+				}
+			});
 
-							this.benefitsList += subBenefit + yearlySubBenefit + '</tr>';
-						});
-					}
-				});
+			if (this.totalBenefitsValue) {
+				const totalBenefits = `<tr>
+			<td> <strong>${this.translateService.instant('settings.offer_settings.salary_to_be_offered')}</strong></td>
+			<td><strong>${
+				parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
+			}</td></strong>`;
 
-				if (this.totalBenefitsValue) {
-					const totalBenefits = `<tr>
-                <td> <strong>${this.translateService.instant(
-					'settings.offer_settings.salary_to_be_offered',
-				)}</strong></td>
-                <td><strong>${
-					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
-				}</td></strong>`;
-
-					let totalYearlyBenefits = '';
-					// show total yearly Benefits
-					if (this.formGroup.value.showYearlyBenefits) {
-						totalYearlyBenefits = ` <td><strong>${
-							parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) +
-							' ' +
-							this.websiteSettings.default_currency
-						}</strong></td>`;
-					}
-
-					this.benefitsList += totalBenefits + totalYearlyBenefits + '</tr>';
+				let totalYearlyBenefits = '';
+				// show total yearly Benefits
+				if (this.formGroup.value.showYearlyBenefits) {
+					totalYearlyBenefits = ` <td><strong>${
+						parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) +
+						' ' +
+						this.websiteSettings.default_currency
+					}</strong></td>`;
 				}
 
-				this.benefitsList += `</tbody>
-                </tbody></table>`;
+				this.benefitsList += totalBenefits + totalYearlyBenefits + '</tr>';
 			}
-			this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
-		});
+
+			this.benefitsList += `</tbody>
+			</tbody></table>`;
+		}
+		this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
 	}
 
 	get benefits(): FormControl {
