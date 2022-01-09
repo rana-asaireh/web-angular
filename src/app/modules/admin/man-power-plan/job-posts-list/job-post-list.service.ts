@@ -358,13 +358,12 @@ export class JobPostListService {
 				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
 				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
 		) {
-			this.receivedJobActionsArr.filter(action => {
+			return this.receivedJobActionsArr.filter(action => {
 				return (
 					action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB) ||
 					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB)
 				);
 			});
-			return this.receivedJobActions;
 		}
 		// here we need to check if the current user is recruiter so we show him publish action if job post was approved
 		else if (
