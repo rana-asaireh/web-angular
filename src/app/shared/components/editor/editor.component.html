@@ -1,12 +1,9 @@
 <ckeditor
-	[config]="editorConfig"
-	[editor]="Editor"
+	[config]="{ allowedContent: true }"
 	[(ngModel)]="editorData"
 	[data]="editorData"
 	(change)="inputChanged($event)"
 	(ready)="onReady($event)"
-	(click)="editorService.formatBulletDirection()"
-	(keyup.enter)="editorService.formatBulletDirection()"
 	[disabled]="isDisabled"
 >
 </ckeditor>
