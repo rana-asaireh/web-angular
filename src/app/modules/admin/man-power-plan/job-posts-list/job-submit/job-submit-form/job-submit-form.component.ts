@@ -67,8 +67,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
-	recruitersList: AdminsList | null = null;
-	hiringManagersList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
@@ -80,6 +78,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	recruitersList: AdminsList | null = null;
+	hiringManagersList: AdminsList | null = null;
 	today = new Date();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
