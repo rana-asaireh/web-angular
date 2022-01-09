@@ -46,5 +46,14 @@
 	</a>
 	<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span>
 	{{ 'talent_acquisition.on' | translate }}
-	{{ sharedItem.at | localizedDate: 'long' }}.
+	{{ sharedItem.at | localizedDate: 'long' }}
+	<span class="mx-1">{{ 'talent_acquisition.on_the' | translate }}</span>
+	<a
+		[routerLink]="['/admin/man-power-plan/job-details/' + application.job_post._id]"
+		class="text-primary mr-1"
+		target="blank"
+	>
+		{{ application.job_post.basic_details.title | translate }}
+	</a>
+	<span class="mr-1">{{ 'talent_acquisition.position' | translate }}</span>
 </div>

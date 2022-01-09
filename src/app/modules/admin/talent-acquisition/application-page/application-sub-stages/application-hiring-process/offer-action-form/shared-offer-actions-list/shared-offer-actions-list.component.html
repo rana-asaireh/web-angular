@@ -4,10 +4,10 @@
 		<div class="w-100 p-1" *ngFor="let sharedOffer of sharedOffersList.docs">
 			<div class="d-md-flex flex-md-row justify-content-md-between primary-radius p-4 bg-white">
 				<div class="d-flex flex-column align-items-start flex-wrap mb-3">
-					<div class="text-capitalize">
+					<div>
 						<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
 						<span class="font-weight-bold mr-1"> {{ sharedOffer.created_by | fullName }} </span>
-						<span class="mr-1">{{ 'talent_acquisition.has_shared' | translate }}</span>
+						<span class="mr-1">{{ 'talent_acquisition.has_shared_offer' | translate }}</span>
 						<div class="d-inline-block" *ngIf="sharedOffer.offer_letter">
 							<hyr-button
 								classes="btn-sm px-0 font-weight-bold"
@@ -16,6 +16,29 @@
 							></hyr-button>
 						</div>
 						<span class="mr-1">{{ 'talent_acquisition.with_you' | translate }}</span>
+						<span class="mr-1">{{ 'talent_acquisition.for_candidate' | translate }}</span>
+						<a
+							[routerLink]="[
+								'/admin/talent-acquisition/candidate-search/profile/' + sharedOffer.job_seeker._id
+							]"
+							class="text-primary mr-1"
+							target="blank"
+						>
+							{{ sharedOffer.job_seeker | fullName }}
+							{{ "'s" | translate }}
+							<span class="ml-1">
+								{{ 'talent_acquisition.profile' | translate }}
+							</span>
+						</a>
+						<span class="mr-1">{{ 'talent_acquisition.on_the' | translate }}</span>
+						<a
+							[routerLink]="['/admin/man-power-plan/job-details/'] + sharedOffer.job_post._id"
+							class="text-primary mr-1"
+							target="blank"
+						>
+							{{ sharedOffer.job_post.basic_details.title | translate }}
+						</a>
+						<span class="mr-1">{{ 'talent_acquisition.position' | translate }}</span>
 					</div>
 					<span class="mt-1 fs-12 text-black">
 						{{ 'talent_acquisition.requested_at' | translate }}
