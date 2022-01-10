@@ -119,7 +119,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
-	JOB_POST_REQUEST_JOB: 'jobPost_request_job',
+	JOB_POST_REQUEST_JOB: 'jobPost_request',
 	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
