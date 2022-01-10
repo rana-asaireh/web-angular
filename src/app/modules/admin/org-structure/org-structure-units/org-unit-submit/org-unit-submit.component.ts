@@ -41,7 +41,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 		this.orgStructureUnitsService
 			.getAdmins({
 				status: 'active',
-				limit: 1000,
+				limit: '1000',
 				org_structures: this.organization?._id ? [this.organization._id] : [],
 			})
 			.subscribe(

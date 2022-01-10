@@ -51,13 +51,10 @@ export class OrgStructureUnitsService {
 				}),
 			);
 	}
-	getAdmins(params: { [param: string]: string | string[] | number | boolean }): Observable<AdminsList> {
+	getAdmins(params: { [param: string]: string | string[] }): Observable<AdminsList> {
 		return this.http
 			.get(`${apiPaths.admin.orgStructure.admins}`, {
-				params: {
-					...params,
-					with_empty_org: 'true',
-				},
+				params,
 			})
 			.pipe(
 				map((response: any) => {
