@@ -254,7 +254,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 		this.loadApplicationList();
 	}
 
-	setPagination(pagination: { page: number; collectionSize: number; pageSize: any }): void {
+	setPagination(pagination: { page: number; collectionSize: number; pageSize: number }): void {
 		this.pagination = pagination;
 	}
 

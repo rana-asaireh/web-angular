@@ -30,7 +30,7 @@ export class MyJobsComponent implements OnInit {
 	filterSections: FilterAccordionSection[] = [];
 	filters: any = {};
 	formGroup: FormGroup = new FormGroup({});
-	params = {};
+	params: any = {};
 	defaultFiltersData: FilterAccordionSection[] = [];
 	webSiteSettings: WebsiteSettings | null = null;
 	filterSchema!: FilterValueSchema[];
@@ -56,11 +56,8 @@ export class MyJobsComponent implements OnInit {
 	}
 
 	loadMyJobs(page: number, isOnLoad = false): void {
-		this.params = {
-			...this.params,
-			page,
-			lang: this.userService.getCurrentLanguage(),
-		};
+		this.params.page = page;
+		this.params.lang = this.userService.getCurrentLanguage();
 		this.jobsService.getMyJobs(this.userService.getUserData().user._id, this.params).subscribe(data => {
 			const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
 			this.myJobsList = response.responseData;
@@ -212,10 +209,7 @@ export class MyJobsComponent implements OnInit {
 			},
 		];
 		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad);
-		this.params = {
-			...this.params,
-			lang: this.userService.getCurrentLanguage(),
-		};
+		this.params.lang = this.userService.getCurrentLanguage();
 		this.loadMyJobs(1, isOnLoad);
 	}
 
