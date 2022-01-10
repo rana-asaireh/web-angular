@@ -43,8 +43,9 @@ export class TreeViewChildComponent implements OnInit {
 		// if already expanded
 		if (item.children?.length) {
 			item.children = [];
+			this.toggleBtnClicked.emit({ item, expand: false });
 		} else {
-			this.toggleBtnClicked.emit({ item });
+			this.toggleBtnClicked.emit({ item, expand: true });
 		}
 	}
 }

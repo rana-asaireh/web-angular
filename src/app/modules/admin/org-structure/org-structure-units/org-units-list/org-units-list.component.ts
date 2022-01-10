@@ -29,6 +29,7 @@ export class OrgUnitsListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	openedUnits: { [param: string]: boolean } = {};
 
 	constructor(
 		private orgUnitsList: OrgStructureUnitsService,
@@ -123,6 +124,11 @@ export class OrgUnitsListComponent implements OnInit {
 	getDirectLevelUnits(): void {
 		this.orgUnitsList.getDirectLevelUnits(this.selectedLevelId, { limit: 1000 }).subscribe(results => {
 			this.units = results;
+			this.units.docs.forEach(unit => {
+				if (this.openedUnits[unit?._id || '']) {
+					this.getDirectUnitChildren(unit);
+				}
+			});
 		});
 	}
 
@@ -141,6 +147,11 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	unitItemToggled(event: any): void {
-		this.getDirectUnitChildren(event.item);
+		if (event.expand) {
+			this.openedUnits[event.item._id] = true;
+			this.getDirectUnitChildren(event.item);
+		} else {
+			this.openedUnits[event.item._id] = false;
+		}
 	}
 }
