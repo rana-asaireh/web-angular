@@ -512,6 +512,7 @@
             "jobBenefits_create": "Job Benefits/Deductions - Create",
             "jobBenefits_list": "Job Benefits/Deductions - List",
             "jobPost_delete": "Job Post - Delete",
+            "jobPost_request": "Job Post - Request",
             "jobPost_requestLimit_update": "Job Post Request Limitation - Update",
             "job_request_limitation_title": "Job Post Request is limited within timeframe",
             "jobApplication_stages_control": "Job Application - Stage Control",
