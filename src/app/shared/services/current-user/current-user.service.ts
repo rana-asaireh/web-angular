@@ -162,6 +162,15 @@ export class CurrentUserService {
 		this.setUserData(parsedCurrentUserData, rememberMe);
 	}
 
+	setProfilePicture(profilePicture: string): void {
+		let currentUserData = localStorage.getItem('user');
+		const rememberMe = !!currentUserData;
+		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
+		const parsedCurrentUserData = JSON.parse(currentUserData as any);
+		parsedCurrentUserData.user.profile_picture = profilePicture;
+		this.setUserData(parsedCurrentUserData, rememberMe);
+	}
+
 	// publish user data to subscribers
 	updatedCurrentUser(userData: object): void {
 		this.userData.next(userData);

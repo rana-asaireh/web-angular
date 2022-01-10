@@ -24,6 +24,7 @@ export const apiPaths = {
 			update: environment.apiPath + '/admins',
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
+			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,

@@ -1,0 +1,16 @@
+<div class="modal-header">
+	<h5 class="modal-title w-100 font-weight-bold text-headings text-center">
+		{{ title | translate }}
+	</h5>
+</div>
+<div class="modal-body">
+	<form [formGroup]="formGroup">
+		<hyr-form-input [form]="formGroup" [input]="uploadInput" (fileUpdated)="onFileUpdated($event)">
+		</hyr-form-input>
+	</form>
+</div>
+<div class="modal-footer d-flex justify-content-center">
+	<button type="button" class="btn btn-outline-primary text-capitalize" (click)="activeModal.dismiss()">
+		{{ 'others.cancel' | translate }}
+	</button>
+</div>

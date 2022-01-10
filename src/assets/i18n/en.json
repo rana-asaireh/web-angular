@@ -224,7 +224,8 @@
             "forms.edit": "Update",
             "users.create.user_created_success": "User created successfully",
             "users.create.user_updated_success": "User updated successfully",
-            "users": "Users"
+            "users": "Users",
+            "users.profile_picture_updated_successfully": "Profile picture was updated succesfully!"
         },
         "dropdown_values": {
             "genders": "Genders",
@@ -1424,7 +1425,8 @@
         "min": "Min",
         "max": "Max",
         "from": "From",
-        "to": "To"
+        "to": "To",
+        "change_profile_picture": "Change profile picture"
     },
     "forget_password": {
         "forget_password": "Forget Password",

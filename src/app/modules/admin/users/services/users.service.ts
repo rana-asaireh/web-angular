@@ -48,4 +48,8 @@ export class UsersService {
 		});
 		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
 	}
+
+	updateProfilePicture(profilePicture: string): Observable<any> {
+		return this.http.put(apiPaths.admin.users.updateProfilePicture, { profile_picture: profilePicture });
+	}
 }
