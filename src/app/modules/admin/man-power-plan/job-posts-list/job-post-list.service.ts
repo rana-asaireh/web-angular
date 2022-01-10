@@ -241,17 +241,21 @@ export class JobPostListService {
 		}
 		const roles = this.currentUserService.getUserRoles();
 		return this.allJobPostActions.filter(action => {
+			let hasPermission = false;
+			let hasRole = false;
 			if (action.permission) {
 				if (Array.isArray(action.permission)) {
-					return action.permission.some(permission => {
+					hasPermission = action.permission.some(permission => {
 						return this.currentUserService.hasPermission(permission);
 					});
+				} else {
+					hasPermission = this.currentUserService.hasPermission(action.permission);
 				}
-				return this.currentUserService.hasPermission(action.permission);
 			}
-			return roles.find(role => {
+			hasRole = roles.some(role => {
 				return (action.roles as string[]).indexOf(role) > -1;
 			});
+			return hasPermission || hasRole;
 		});
 	}
 
