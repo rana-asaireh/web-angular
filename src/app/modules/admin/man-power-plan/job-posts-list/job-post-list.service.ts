@@ -27,6 +27,7 @@ export class JobPostListService {
 			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
 			label: 'man_power_plan.request_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
+			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 		},
 		{
@@ -241,6 +242,11 @@ export class JobPostListService {
 		const roles = this.currentUserService.getUserRoles();
 		return this.allJobPostActions.filter(action => {
 			if (action.permission) {
+				if (Array.isArray(action.permission)) {
+					return action.permission.some(permission => {
+						return this.currentUserService.hasPermission(permission);
+					});
+				}
 				return this.currentUserService.hasPermission(action.permission);
 			}
 			return roles.find(role => {
