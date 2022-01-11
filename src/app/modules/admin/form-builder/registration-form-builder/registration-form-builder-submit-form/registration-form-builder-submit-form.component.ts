@@ -80,10 +80,6 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		});
 	}
 
-	// TODO:: prevent add compo to section or field with same drop down key shared between compo and single field
-	// TODO:: prevent drag country out if there is city/university in section
-	// TODO:: validate sections from backend if there city/uni and no country , and prevent 2 drop down key with same value
-
 	get formStepsArray(): FormArray {
 		return this.mainRegistrationFormGroup.get('formSteps') as FormArray;
 	}
