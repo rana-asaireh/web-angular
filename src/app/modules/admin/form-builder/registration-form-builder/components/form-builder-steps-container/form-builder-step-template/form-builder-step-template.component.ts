@@ -131,6 +131,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 			centered: true,
 			backdrop: 'static',
 		});
+
 		// generate list of step fields
 		const fieldsList: any = [];
 		this.formStepSections.forEach((sections: RegistrationFormSection) => {
@@ -154,13 +155,13 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 						});
 					}
 
-					// fo composite case will list the fields in same composite
+					// for composite case will list the fields in same composite
 					if (
 						(formField.type === COMPOSITE && mainParentComposite?._id === formField._id) ||
 						!mainParentComposite
 					) {
 						formField.children?.forEach((compositeField: DynamicInput) => {
-							if (compositeField._id !== field._id) {
+							if (compositeField.key !== field.key) {
 								fieldsList.push({
 									_id: compositeField._id,
 									label: compositeField.label,
