@@ -72,12 +72,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			{ id: 1, key: 'image/*', value: 'image' },
 			{ id: 2, key: 'video/*', value: 'video' },
 			{ id: 3, key: '.pdf', value: 'pdf' },
-			{ id: 3, key: '.doc', value: 'doc' },
-			{ id: 3, key: '.docx', value: 'docx' },
+			{ id: 4, key: '.doc', value: 'doc' },
+			{ id: 5, key: '.docx', value: 'docx' },
 		],
 		config: {
 			multiple: true,
-			translationsPrefix: 'settings.form_builder',
 			isSearchable: true,
 		},
 	});
