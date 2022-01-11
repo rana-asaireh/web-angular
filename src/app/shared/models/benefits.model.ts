@@ -33,6 +33,7 @@ export interface FilterOptions {
 }
 
 export interface CalculatedBenefits {
+	_id: string | null;
 	benefits: CalculatedBenefit[];
 	sum: number;
 }

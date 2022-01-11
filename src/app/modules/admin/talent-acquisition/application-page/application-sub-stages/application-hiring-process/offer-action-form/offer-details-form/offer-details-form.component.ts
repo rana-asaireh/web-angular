@@ -84,6 +84,10 @@ export class OfferDetailsFormComponent implements OnInit {
 		key: 'benefitsInput',
 		label: '',
 	});
+	benefit: InputBase<string> = new TextBox({
+		key: 'benefit',
+		label: '',
+	});
 	showYearlyBenefits = new Checkbox({
 		key: 'showYearlyBenefits',
 		label: 'settings.offer_settings.show_yearly_benefits',
@@ -141,6 +145,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			salaryScaleLevels: this.fb.array([]),
 			salaryToBeOffer: this.inputsGenerator.generateFormControl(this.salaryToBeOffer),
 			benefitsInput: this.inputsGenerator.generateFormControl(this.benefitsInput),
+			benefit: this.inputsGenerator.generateFormControl(this.benefit),
 			showYearlyBenefits: this.inputsGenerator.generateFormControl(this.showYearlyBenefits),
 		});
 	}
@@ -189,6 +194,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			.subscribe((data: CalculatedBenefits[]) => {
 				if (data.length === 0) {
 					this.assignBenefits({
+						_id: null,
 						benefits: [],
 						sum: 0,
 					});
@@ -305,6 +311,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			</tbody></table>`;
 		}
 		this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
+		this.formGroup.controls.benefit.patchValue(calculatedBenefits._id);
 	}
 
 	get benefits(): FormControl {
@@ -429,6 +436,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					document: this.currentOfferLetter?.document,
 					salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
 					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
+					benefit: this.formGroup.controls.benefit?.value,
 				})
 				.subscribe((response: any) => {
 					this.fileService.getFile(response.file).subscribe(buffer => {
