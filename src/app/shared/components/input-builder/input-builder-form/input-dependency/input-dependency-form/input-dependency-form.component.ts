@@ -38,7 +38,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 
-	ngOnChanges(): void {		
+	ngOnChanges(): void {
 		// TODO reflect new options to options list
 		if (this.formFields) {
 			this.initAffectingFieldControl();
@@ -120,6 +120,11 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			},
 			options: [
 				{
+					_id: this.inputDependencyActions.SHOW,
+					label: this.inputDependencyActions.SHOW,
+					option: this.translate.instant('settings.form_builder.show'),
+				},
+				{
 					_id: this.inputDependencyActions.HIDE,
 					label: this.inputDependencyActions.HIDE,
 					option: this.translate.instant('settings.form_builder.hide'),
@@ -190,19 +195,21 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					? { type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES }
 					: { type: INPUT_BUILDER_TYPES.DATE })),
 			...(showDropDownList && {
-				options: this.formGroup.value.inputValues ? this.formGroup.value.inputValues?.map((value: any) => {
-					return {
-						_id:
-							this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
-								? value._id
-								: (value.choice as string),
-						label:
-							this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
-								? value._id
-								: value.choice,
-						option: this.translate.instant(value.choice),
-					};
-				}) as Option[] : [],
+				options: this.formGroup.value.inputValues
+					? (this.formGroup.value.inputValues?.map((value: any) => {
+							return {
+								_id:
+									this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
+										? value._id
+										: (value.choice as string),
+								label:
+									this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
+										? value._id
+										: value.choice,
+								option: this.translate.instant(value.choice),
+							};
+					  }) as Option[])
+					: [],
 			}),
 			...(INPUT_BUILDER_TYPES.DROPDOWN_VALUES && { dropdown_values_key: this.selectedDropDownValue }),
 			config: {
@@ -216,8 +223,6 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 
 	initAffectedFieldControl(options: DynamicInput[] | undefined = this.formFields): void {
 		if (options) {
-			console.log('options', options);
-			
 			this.affectedField = {
 				key: 'affected_field',
 				label: 'settings.form_builder.affected_field',
@@ -238,8 +243,6 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					? this.inputDependencies[this.dependencyIndex]?.affected_field
 					: undefined,
 			};
-			console.log('this.affectedField', this.affectedField);
-			
 		}
 	}
 
@@ -321,8 +324,6 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					]);
 					break;
 				default:
-					console.log(this.formFields);
-					
 					// reset affected field options to all fields types
 					this.initAffectedFieldControl(this.formFields);
 					break;

@@ -96,14 +96,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 			case this.inputBuilderTypes.FREE_TEXT:
 				const inputObject = {
 					key: this.inputData.key || this.inputData.label,
-					label: this.inputData.label,				
+					label: this.inputData.label,
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
 						...this.inputData?.config,
 					},
-					// TODO:: should add all text input types in constant for all system controls
 					type: this.inputData?.validations?.isFloat
 						? 'number'
 						: this.inputData?.validations?.isEmail
@@ -119,6 +118,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					this.inputData?.type === this.inputBuilderTypes.TEXT_INPUT
 						? new TextBox(inputObject)
 						: new TextArea(inputObject);
+
 				this.addSchemaControl();
 				break;
 
@@ -136,7 +136,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
-						radioListClasses: this.inputData?.config?.with_bar || this.inputData?.config?.vertical? 'flex-row' : 'flex-column',
+						radioListClasses:
+							this.inputData?.config?.with_bar || this.inputData?.config?.vertical
+								? 'flex-row'
+								: 'flex-column',
 						values: this.inputData.options?.map((inputOption: Option) => {
 							return { value: inputOption.option, label: inputOption?.label || inputOption.option };
 						}),
@@ -154,7 +157,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: this.inputData.label,
 					value: this.inputData.value ? this.inputData.value : false,
 					config: {
-						checkboxListClasses: this.inputData?.config?.vertical? 'flex-row' : 'flex-column',
+						checkboxListClasses: this.inputData?.config?.vertical ? 'flex-row' : 'flex-column',
 						isReadOnly: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
@@ -181,11 +184,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 				}
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
-				// TODO handle multiple selections value
 				let answer =
 					this.inputData.answer && Array.isArray(this.inputData.answer)
 						? this.inputData.answer?.[0]
 						: this.inputData.answer;
+
 				this.countrySchema = undefined;
 				if (this.isCityOrUniversity) {
 					if (answer && Array.isArray(answer)) {
@@ -209,12 +212,14 @@ export class DynamicInputPainterComponent implements OnChanges {
 						});
 					}
 				}
+
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					placeholder: this.inputData.placeholder || '',
-					value: answer,
+					value: this.inputData?.config?.multiple || this.inputData.multiple ? this.inputData.answer : answer,
 					config: {
+						multiple: this.inputData.multiple,
 						isReadOnly: this.disabled,
 						isSearchable: true,
 						...this.inputData?.config,
@@ -234,17 +239,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
-			case this.inputBuilderTypes.DROPDOWN_LIST:                
+			case this.inputBuilderTypes.DROPDOWN_LIST:
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value:
 						this.inputData.answer &&
 						Array.isArray(this.inputData.answer) &&
-						!this.inputData?.config?.multiple && !this.inputData.multiple
+						!this.inputData?.config?.multiple &&
+						!this.inputData.multiple
 							? this.inputData.answer[0]
 							: this.inputData.answer,
-					config: {                        
+					config: {
 						multiple: this.inputData.multiple,
 						isSearchable: true,
 						addTag: this.inputData.multiple,
@@ -253,7 +259,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
-					},				
+					},
 					options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
 						return {
 							id: index,
@@ -291,8 +297,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 			case this.inputBuilderTypes.DATE:
 				this.inputSchema = new Datepicker({
 					key: this.inputData.key || this.inputData.label,
-					value:
-						typeof this.inputData.answer !== 'undefined' ? generateDateObject(this.inputData.answer) : '',
+					value: this.generateDateValue(this.inputData.answer),
 					label: this.inputData.label,
 					config: {
 						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
@@ -426,5 +431,21 @@ export class DynamicInputPainterComponent implements OnChanges {
 		inputData: DynamicInput,
 	): void {
 		this.dropDownChanged.emit({ event, input: inputData });
+	}
+
+	generateDateValue(value: any): any {
+		let dateValue = '';
+		if (value) {
+			if (Array.isArray(value)) {
+				dateValue = value[0];
+			} else {
+				dateValue = value;
+			}
+
+			if (typeof dateValue !== 'object') {
+				dateValue = generateDateObject(dateValue);
+			}
+		}
+		return dateValue;
 	}
 }

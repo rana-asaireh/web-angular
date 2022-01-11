@@ -15,7 +15,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
 	INPUT_DEPENDENCY_ACTIONS,
-	INPUT_DEPENDENCY_CONDITIONS
+	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
@@ -50,7 +50,7 @@ export class RegistrationFormComponent implements OnInit {
 	constructor(
 		private registrationFormService: RegistrationFormService,
 		public modalService: NgbModal,
-		private translateService: TranslateService,	
+		private translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private listService: ListService,
@@ -127,21 +127,24 @@ export class RegistrationFormComponent implements OnInit {
 		return fieldsGroup?.controls[subFieldKey] as FormGroup;
 	}
 
-	generateCastFieldValue(value: any, field: DynamicInput): any {    
+	generateCastFieldValue(value: any, field: DynamicInput): any {
 		let fieldValue;
 		if (Array.isArray(value)) {
-			if (field.type !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES && (field.type !== INPUT_BUILDER_TYPES.DROPDOWN_LIST && field.multiple)) {
+			if (
+				field.type !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
+				field.type !== INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
+				field.multiple
+			) {
 				// get item id instead of full object
 				const formattedArray = value.map((item: any) => {
 					Object.entries(item).forEach((arrayItem: any) => {
-						if (arrayItem[1]._id) {
-							item[arrayItem[0]] = arrayItem[1]._id;
+						if (arrayItem[1]?._id) {
+							item[arrayItem[0]] = arrayItem[1]?._id;
 						}
 					});
 				});
 				fieldValue = [...formattedArray];
-			}  		
-			else {
+			} else {
 				fieldValue = value;
 			}
 		} else if (typeof value === 'undefined' || value == null) {
@@ -188,9 +191,7 @@ export class RegistrationFormComponent implements OnInit {
 					field.answer = this.generateCastFieldValue(this.profileData[field.key], field);
 				}
 
-				sectionFieldsGroup = [
-					...this.generateFieldFormControls(field, sectionFieldsGroup, sectionIndex, fieldIndex, field.key),
-				];
+				sectionFieldsGroup = [...this.generateFieldFormControls(field, sectionFieldsGroup, field.key)];
 			});
 
 			this.formGroup.push(
@@ -282,13 +283,19 @@ export class RegistrationFormComponent implements OnInit {
 		return arr1.sort().toString() === arr2.sort().toString();
 	}
 
-	checkboxUpdated($event: any): void {
+	// will be used to check if field hidden when the affecting and affected in same composite
+	isCompositeFieldHidden(field: DynamicInput, subFieldKey: string): any {
+		return field[subFieldKey]?.isHidden;
+	}
+
+	checkboxUpdated($event: any, mainCompositeFieldIndex: number = -1): void {
 		if ($event.input.dependency.length) {
 			const data = {
 				dependency: $event.input.dependency,
 				checkboxTargetValue: undefined,
 				inputType: $event.input.type,
 				value: '', // value of current input
+				mainCompositeFieldIndex,
 			};
 			if ($event.input.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
 				data.value = $event.event.value;
@@ -300,12 +307,27 @@ export class RegistrationFormComponent implements OnInit {
 		}
 	}
 
-	dateUpdated($event: any): void {
+	dateUpdated(
+		$event: any,
+		sectionIndex: number,
+		fieldIndex: number,
+		mainCompositeFieldIndex: number = -1,
+		subIndex: number = -1,
+	): void {
+		if (this.registrationFormStep && mainCompositeFieldIndex !== -1) {
+			const compositeField: DynamicInput = this.registrationFormStep.sections[sectionIndex].fields[fieldIndex]
+				.children?.[subIndex] as DynamicInput;
+			if (compositeField) {
+				compositeField.answer = $event.event.date;
+			}
+		}
+
 		if ($event.input.dependency.length) {
 			const data = {
 				dependency: $event.input.dependency,
 				inputType: $event.input.type,
 				value: yearMonthDay($event.event.date), // value of current input
+				mainCompositeFieldIndex,
 			};
 			this.fieldUpdated(data);
 		}
@@ -318,6 +340,7 @@ export class RegistrationFormComponent implements OnInit {
 				inputType: $event.input.type,
 				value: $event.event.id, // value of current input
 				options: $event.input.options,
+				mainCompositeFieldIndex,
 			};
 			this.fieldUpdated(data);
 		}
@@ -333,10 +356,12 @@ export class RegistrationFormComponent implements OnInit {
 		inputType: string;
 		value: string | string[];
 		options?: any[];
+		mainCompositeFieldIndex?: number;
 	}): void {
 		let applyCheckboxAction = true;
-		fieldData.dependency?.forEach((dependency: Dependency) => {			
-			const targetFieldIndex = this.getAffectField(dependency.affected_field);		
+		fieldData.dependency?.forEach((dependency: Dependency) => {
+			const targetFieldIndex = this.getAffectField(dependency.affected_field);
+			// affected field
 			let registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0]?.sectionIndex]?.fields[
 				targetFieldIndex[0].fieldIndex
 			];
@@ -360,9 +385,11 @@ export class RegistrationFormComponent implements OnInit {
 					);
 				});
 
+				// affected field
 				registrationFormField = this.registrationFormStep?.sections[targetFieldIndex[0].sectionIndex].fields[
 					targetFieldIndex[0].fieldIndex
 				]?.children?.[targetFieldIndex[0].subFieldIndex];
+
 				// get target affected field outside composite
 			} else {
 				sectionFieldControl.push(
@@ -415,15 +442,13 @@ export class RegistrationFormComponent implements OnInit {
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
 				// get current affecting field value
 				let affectingFieldTargetValue: string | string[] | null = null;
-				if (fieldData.inputType === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {					
+				if (fieldData.inputType === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 					if (dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && !fieldData.value.length) {
 						affectingFieldTargetValue = '';
-					}
-					else {
+					} else {
 						affectingFieldTargetValue = fieldData.checkboxTargetValue;
 					}
-				}
-				else {
+				} else {
 					affectingFieldTargetValue = fieldData.value;
 				}
 
@@ -453,8 +478,8 @@ export class RegistrationFormComponent implements OnInit {
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL &&
 						applyCheckboxAction &&
 						fieldData.checkboxTargetValue) ||
-					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && affectingFieldTargetValue);					
-					
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && affectingFieldTargetValue);
+
 				// check if can n't apply affecting field action on affected field
 				const canNotApplyAction =
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
@@ -469,7 +494,7 @@ export class RegistrationFormComponent implements OnInit {
 						!dependency.affecting_field_value.includes(affectingFieldTargetValue)) ||
 					(!applyCheckboxAction && fieldData.checkboxTargetValue) ||
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && !affectingFieldTargetValue);
-					
+
 				if (registrationFormField) {
 					switch (dependency.action) {
 						case INPUT_DEPENDENCY_ACTIONS.OPTIONAL:
@@ -533,15 +558,47 @@ export class RegistrationFormComponent implements OnInit {
 							break;
 						case INPUT_DEPENDENCY_ACTIONS.SHOW:
 						case INPUT_DEPENDENCY_ACTIONS.HIDE:
-							if (canApplyAction) {							
-								dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-									? (registrationFormField.isHidden = false)
-									: (registrationFormField.isHidden = true);
+							if (canApplyAction) {
+								// if affecting and affected in same composite group item
+								if (
+									typeof fieldData.mainCompositeFieldIndex !== 'undefined' &&
+									fieldData.mainCompositeFieldIndex > -1
+								) {
+									sectionFieldControl.forEach((fieldControl: any, index: number) => {
+										if (fieldData.mainCompositeFieldIndex === index) {
+											fieldControl?.patchValue({
+												isHidden:
+													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? false : true,
+											});
+										}
+									});
+								} else {
+									dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+										? (registrationFormField.isHidden = false)
+										: (registrationFormField.isHidden = true);
+								}
+
 								registrationFormField.keyReference = Math.random();
-							} else if (canNotApplyAction) {								
-								dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-									? (registrationFormField.isHidden = true)
-									: (registrationFormField.isHidden = false);
+							} else if (canNotApplyAction) {
+								// if affecting and affected in same composite group item
+								if (
+									typeof fieldData.mainCompositeFieldIndex !== 'undefined' &&
+									fieldData.mainCompositeFieldIndex > -1
+								) {
+									sectionFieldControl.forEach((fieldControl: any, index: number) => {
+										if (fieldData.mainCompositeFieldIndex === index) {
+											fieldControl?.patchValue({
+												// if subFieldIndex > -1 then field in composite
+												isHidden:
+													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
+											});
+										}
+									});
+								} else {
+									dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+										? (registrationFormField.isHidden = true)
+										: (registrationFormField.isHidden = false);
+								}
 								registrationFormField.keyReference = Math.random();
 							}
 							break;
@@ -568,17 +625,40 @@ export class RegistrationFormComponent implements OnInit {
 								const startDate = new Date(
 									fromNgbDateToDate(generateDateObject(affectingFieldTargetValue)),
 								);
-								registrationFormField.validations = {
-									...registrationFormField.validations,
-									[dependency.action === INPUT_DEPENDENCY_ACTIONS.GREATER_THAN
-										? 'min'
-										: 'max']: generateDateObject(
-										dependency.action === INPUT_DEPENDENCY_ACTIONS.GREATER_THAN
-											? startDate.setDate(startDate.getDate() + 2)
-											: startDate.setDate(startDate.getDate()),
-									),
-								};
-								registrationFormField.keyReference = Math.random();
+
+								// if affecting and affected in same composite group item
+								if (
+									typeof fieldData.mainCompositeFieldIndex !== 'undefined' &&
+									fieldData.mainCompositeFieldIndex > -1
+								) {
+									sectionFieldControl.forEach((fieldControl: any, index: number) => {
+										if (fieldData.mainCompositeFieldIndex === index) {
+											fieldControl?.patchValue({
+												[dependency.action === INPUT_DEPENDENCY_ACTIONS.GREATER_THAN
+													? 'min'
+													: 'max']:
+													dependency.action === INPUT_DEPENDENCY_ACTIONS.GREATER_THAN
+														? generateDateObject(startDate.setDate(startDate.getDate() + 2))
+														: generateDateObject(startDate.setDate(startDate.getDate())),
+											});
+											if (registrationFormField) {
+												registrationFormField.keyReference = Math.random();
+											}
+										}
+									});
+								} else {
+									registrationFormField.validations = {
+										...registrationFormField.validations,
+										[dependency.action === INPUT_DEPENDENCY_ACTIONS.GREATER_THAN
+											? 'min'
+											: 'max']: generateDateObject(
+											dependency.action === INPUT_DEPENDENCY_ACTIONS.GREATER_THAN
+												? startDate.setDate(startDate.getDate() + 2)
+												: startDate.setDate(startDate.getDate()),
+										),
+									};
+									registrationFormField.keyReference = Math.random();
+								}
 							}
 							break;
 						case INPUT_DEPENDENCY_ACTIONS.MAX_IS_AFFECTING:
@@ -593,14 +673,27 @@ export class RegistrationFormComponent implements OnInit {
 									affectingFieldCurrentValue &&
 									!isNaN(+affectingFieldCurrentValue)
 								) {
-									registrationFormField.validations = {
-										...registrationFormField.validations,
-										max: +affectingFieldCurrentValue,
-									};
+									if (
+										typeof fieldData.mainCompositeFieldIndex !== 'undefined' &&
+										fieldData.mainCompositeFieldIndex > -1
+									) {
+										sectionFieldControl.forEach((fieldControl: any, index: number) => {
+											if (fieldData.mainCompositeFieldIndex === index) {
+												fieldControl?.patchValue({
+													max: +affectingFieldCurrentValue,
+												});
+											}
+										});
+									} else {
+										registrationFormField.validations = {
+											...registrationFormField.validations,
+											max: +affectingFieldCurrentValue,
+										};
+									}
 									registrationFormField.keyReference = Math.random();
 								}
 								// if drop down value we need to apply max on order
-								else if (registrationFormField?.dropdown_values_key) {									
+								else if (registrationFormField?.dropdown_values_key) {
 									this.listService
 										.getItem(
 											apiPaths.admin.dropdownValues[registrationFormField.dropdown_values_key],
@@ -627,28 +720,44 @@ export class RegistrationFormComponent implements OnInit {
 
 	// to handle update case to fill values for composite fields
 	generateSubFieldInput(
+		sectionIndex: number,
+		fieldIndex: number,
 		subfield: DynamicInput,
 		fieldKey: string,
 		subFieldKey: string,
 		compositeIndex: number,
 	): DynamicInput {
-		subfield.answer = this.profileData[fieldKey]?.[compositeIndex]
-			? this.profileData[fieldKey][compositeIndex][subFieldKey]
-			: [];							
+		const subFieldControlValue = this.subFieldGroup(sectionIndex, fieldIndex, compositeIndex, fieldKey, subFieldKey)
+			.value;
+
+		if (subfield.type !== INPUT_BUILDER_TYPES.DATE && this.profileData[fieldKey]?.[compositeIndex]) {
+			subfield.answer = this.profileData[fieldKey][compositeIndex][subFieldKey];
+		} else if (
+			subfield.type === INPUT_BUILDER_TYPES.DATE &&
+			!Number.isNaN(subFieldControlValue?.[subFieldKey]?.year)
+		) {
+			subfield.answer = subFieldControlValue?.[subFieldKey];
+		}
+
+		if (subFieldControlValue?.max || subFieldControlValue?.min) {
+			subfield.validations = {
+				...subfield.validations,
+				max: subFieldControlValue?.max,
+				min: subFieldControlValue?.min,
+			};
+		}
+
 		return subfield;
 	}
 
 	generateFieldFormControls(
 		field: DynamicInput,
 		sectionFieldsGroup: FormGroup[] = [],
-		sectionIndex: number,
-		fieldIndex: number,
 		fieldKey: string,
 	): FormGroup[] {
 		sectionFieldsGroup.push(
 			new FormGroup({
 				id: new FormControl(field._id),
-				path: new FormControl(`sections.${sectionIndex}.fields.${fieldIndex}.${fieldKey}`),
 				key: new FormControl(fieldKey),
 				type: new FormControl(field.type),
 				[field.key as string]: field.children?.length
@@ -657,26 +766,11 @@ export class RegistrationFormComponent implements OnInit {
 							this.profileData[field.key as string]
 								? this.profileData[field.key as string].map((compositeValue: any) => {
 										return new FormGroup(
-											this.generateCompositeFieldsControls(
-												field,
-												sectionIndex,
-												fieldIndex,
-												fieldKey,
-												compositeValue,
-											),
+											this.generateCompositeFieldsControls(field, fieldKey, compositeValue),
 										);
 								  })
 								: // init empty composite if no already filled values
-								  [
-										new FormGroup(
-											this.generateCompositeFieldsControls(
-												field,
-												sectionIndex,
-												fieldIndex,
-												fieldKey,
-											),
-										),
-								  ],
+								  [new FormGroup(this.generateCompositeFieldsControls(field, fieldKey))],
 					  )
 					: // if not composite generate form control
 					field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
@@ -704,23 +798,17 @@ export class RegistrationFormComponent implements OnInit {
 		return sectionFieldsGroup;
 	}
 
-	generateCompositeFieldsControls(
-		field: DynamicInput,
-		sectionIndex: number,
-		fieldIndex: number,
-		fieldKey: string,
-		compositeValue: any | null = null,
-	): any {
+	generateCompositeFieldsControls(field: DynamicInput, fieldKey: string, compositeValue: any | null = null): any {
 		const compositeFieldsGroup: FormGroup | {} = {};
-		field?.children?.forEach((subGroupItem: DynamicInput, compositeIndex: number) => {			
+		field?.children?.forEach((subGroupItem: DynamicInput) => {
 			compositeFieldsGroup[subGroupItem.key?.trim() as string] = new FormGroup({
 				id: new FormControl(subGroupItem._id),
 				key: new FormControl(fieldKey),
 				subKey: new FormControl(subGroupItem.key),
 				type: new FormControl(subGroupItem.type),
-				path: new FormControl(
-					`sections.${sectionIndex}.fields.${fieldIndex}.${fieldKey}.${compositeIndex}.${subGroupItem.key}`,
-				),
+				isHidden: new FormControl(subGroupItem.isHidden),
+				min: new FormControl(null),
+				max: new FormControl(null),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
@@ -757,53 +845,57 @@ export class RegistrationFormComponent implements OnInit {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
 		if (fieldSchema) {
-			fieldControl.push(
-				new FormGroup(this.generateCompositeFieldsControls(fieldSchema, sectionIndex, fieldIndex, fieldKey)),
-			);
+			fieldControl.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
 		}
 	}
 
-	submit(): void {    
-		this.formGroup.markAllAsTouched();		 
+	submit(): void {
+		this.formGroup.markAllAsTouched();
 		this.isSubmitDisabled = true;
 		const formValues = this.registrationStepFormGroup.getRawValue();
 
 		// format all dates to strings and dropdown list in multiple case
 		formValues.sections.forEach((section: RegistrationFormSection) => {
 			section.fields.forEach((field: any) => {
-				if (field.type === INPUT_BUILDER_TYPES.DATE || field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST || field.type === COMPOSITE) {					
-					if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST) {
-
-						field[field.key].forEach((option: any, index: number) => {								
-							field[field.key][index] = option.label ? option.label : option;													
-						})
-					}
-					else if (Array.isArray(field[field.key])) {
+				if (
+					field.type === INPUT_BUILDER_TYPES.DATE ||
+					field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+					field.type === COMPOSITE
+				) {
+					if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && Array.isArray(field[field.key])) {
+						field[field.key].forEach((option: any, index: number) => {
+							field[field.key][index] = option.label ? option.label : option;
+						});
+					} else if (Array.isArray(field[field.key])) {
 						field[field.key].forEach((subField: any) => {
-							if (subField) {								
+							if (subField) {
 								Object.keys(subField).forEach((subFieldKey: string) => {
 									if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
 										subField[subFieldKey][subFieldKey] = yearMonthDay(
 											subField[subFieldKey][subFieldKey],
 										);
-									}
-									else if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DROPDOWN_LIST) {										
-										subField[subFieldKey][subFieldKey].forEach((option: any, index: number) => {											
-											subField[subFieldKey][subFieldKey][index] = option.label ? option.label : option;										
-										})										
+									} else if (
+										subField[subFieldKey].type === INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
+										Array.isArray(subField[subFieldKey][subFieldKey])
+									) {
+										subField[subFieldKey][subFieldKey]?.forEach((option: any, index: number) => {
+											subField[subFieldKey][subFieldKey][index] = option.label
+												? option.label
+												: option;
+										});
 									}
 								});
 							}
 						});
 					} else {
-						Object.keys(field).forEach((fieldKey: string) => {						
+						Object.keys(field).forEach((fieldKey: string) => {
 							field[fieldKey] = yearMonthDay(field[fieldKey]);
 						});
 					}
 				}
 			});
 		});
-	
+
 		this.registrationFormService.submitRegistrationFormStep(formValues).subscribe(
 			(data: Profile) => {
 				if (!data.completed) {
@@ -864,35 +956,15 @@ export class RegistrationFormComponent implements OnInit {
 				];
 				if (selectedCountry) {
 					const fieldKey = this.registrationFormStep?.sections[sectionIndex].fields[fieldIndex].key;
-					return this.subFieldGroup(
+					const subFieldValue = this.subFieldGroup(
 						sectionIndex,
 						fieldIndex,
 						mainCompositeFieldIndex as number,
 						fieldKey as string,
 						selectedCountry.key,
-					)?.controls[selectedCountry.key].value
-						? this.subFieldGroup(
-								sectionIndex,
-								fieldIndex,
-								mainCompositeFieldIndex as number,
-								fieldKey as string,
-								selectedCountry.key,
-						  )?.controls[selectedCountry.key].value._id
-							? this.subFieldGroup(
-									sectionIndex,
-									fieldIndex,
-									mainCompositeFieldIndex as number,
-									fieldKey as string,
-									selectedCountry.key,
-							  )?.controls[selectedCountry.key].value._id
-							: this.subFieldGroup(
-									sectionIndex,
-									fieldIndex,
-									mainCompositeFieldIndex as number,
-									fieldKey as string,
-									selectedCountry.key,
-							  )?.controls[selectedCountry.key].value
-						: '';
+					)?.controls[selectedCountry.key].value;
+
+					return subFieldValue ? (subFieldValue._id ? subFieldValue._id : subFieldValue) : '';
 				}
 			} else {
 				// related country in flat fields

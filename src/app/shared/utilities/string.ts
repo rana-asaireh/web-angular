@@ -14,7 +14,7 @@ export function upperCase(str: string): string {
  */
 export function snakeCase(str: string): string {
 	if (str) {
-		return lowerCase(str.replace(' ', '_')).trim();
+		return lowerCase(str.replace(/ /g, '_')).trim();
 	}
 	return '';
 }

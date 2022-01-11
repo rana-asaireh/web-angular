@@ -103,7 +103,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			switchSize: 'sm',
 		},
 	});
-	withBar: DynamicInput ={
+	withBar: DynamicInput = {
 		key: 'withBar',
 		label: 'settings.form_builder.with_bar',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -115,7 +115,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			switchSize: 'sm',
 		},
 	};
-	vertical: DynamicInput ={
+	vertical: DynamicInput = {
 		key: 'vertical',
 		label: 'settings.form_builder.vertical',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -129,9 +129,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	};
 	multiple: DynamicInput = {
 		key: 'multiple',
-		label: 'settings.form_builder.multiple',		
+		label: 'settings.form_builder.multiple',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		value: true,
+		value: false,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
@@ -205,7 +205,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		private fb: FormBuilder,
 	) {}
 
-	ngOnInit(): void {	
+	ngOnInit(): void {
 		this.initializeForm();
 	}
 
@@ -260,7 +260,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
 		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
-		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));	
+		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		this.formGroup.addControl(
 			'accepted_upload_types',
@@ -300,13 +300,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		return this.inputValues.controls[index] as FormGroup;
 	}
 
-	multipleToggleUpdated(): void {		
+	multipleToggleUpdated(): void {
 		// reset Dependencies
-		if (this.formGroup.value.multiple) {	
+		if (this.formGroup.value.multiple) {
 			let dependencyArray: FormArray = this.formGroup.get('dependency') as FormArray;
-			dependencyArray.clear();
+			dependencyArray?.clear();
 			dependencyArray = new FormArray([]);
-		}		
+		}
 	}
 
 	insertAnswer(): void {

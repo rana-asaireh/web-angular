@@ -13,3 +13,10 @@ export function objectWithoutNullableData(object: any): any {
 		});
 	return objectWithoutEmptyData;
 }
+
+export function isNotNullable(item: any): boolean {
+	if (typeof item !== 'undefined' && item !== null && item !== '') {
+		return true;
+	}
+	return false;
+}

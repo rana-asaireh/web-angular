@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
 import { snakeCase } from '@shared/utilities/string';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
@@ -11,27 +12,27 @@ export class InputBuilderService {
 	constructor() {}
 
 	formatPayLoad(formGroup: FormGroup): DynamicInput {
-		const formValues = formGroup.value;		
+		const formValues = formGroup.value;
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: formValues.inputLabel
-				? snakeCase(formValues.inputLabel)?.trim()?.replace(/\./g, '')
-				: snakeCase(formValues.inputKey)?.replace(/\./g, ''),
+				? snakeCase(formValues.inputLabel)?.replace(/[^a-zA-Z ]/g, '')
+				: snakeCase(formValues.inputKey)?.replace(/[^a-zA-Z ]/g, ''),
 			label: formValues.inputLabel,
-			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,		
-			...(!!formValues.multiple && { multiple: formValues.multiple }),
+			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
+			...(isNotNullable(formValues.multiple) && { multiple: formValues.multiple }),
 			validations: {
 				exists: !!formValues.isRequired,
 				isFloat: !!formValues.isFloat,
 				isEmail: !!formValues.isEmail,
-				...(!!formValues.isUnique && { isUnique: formValues.isUnique }),
-				...(!!(formValues.min && formValues.inputLength) && { min: formValues.min }),
-				...(!!(formValues.max && formValues.inputLength) && { max: formValues.max }),
-				...(!!formValues.accepted_upload_types && { isIn: formValues.accepted_upload_types }),
+				...(isNotNullable(formValues.isUnique) && { isUnique: formValues.isUnique }),
+				...(!!(isNotNullable(formValues.min) && formValues.inputLength) && { min: formValues.min }),
+				...(!!(isNotNullable(formValues.max) && formValues.inputLength) && { max: formValues.max }),
+				...(isNotNullable(formValues.accepted_upload_types) && { isIn: formValues.accepted_upload_types }),
 			},
 			config: {
-				...(!!formValues.withBar && { with_bar: formValues.withBar }),
-				...(!!formValues.vertical && { vertical: formValues.vertical }),
+				...(isNotNullable(formValues.withBar) && { with_bar: formValues.withBar }),
+				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

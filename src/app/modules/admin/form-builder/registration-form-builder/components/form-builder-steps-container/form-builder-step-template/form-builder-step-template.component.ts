@@ -124,48 +124,57 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		sectionIndex: number,
 		fieldIndex: number,
 		subFieldIndex: number = -1,
+		mainParentComposite: DynamicInput | null = null,
 	): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			size: 'lg',
 			centered: true,
 			backdrop: 'static',
 		});
-
 		// generate list of step fields
 		const fieldsList: any = [];
 		this.formStepSections.forEach((sections: RegistrationFormSection) => {
 			sections.fields.forEach((formField: DynamicInput) => {
 				// get form fields expect the selected one
 				if (field._id !== formField._id) {
-					fieldsList.push({
-						_id: formField._id,
-						label: formField.label,
-						option: formField.label,
-						options: formField.options,
-						type: formField.validations?.isFloat
-							? 'number'
-							: formField.validations?.isEmail
-							? 'email'
-							: formField.type,
-						dropdown_values_key: formField.dropdown_values_key,
-						validations: formField.validations,
-					});
+					// if current field to be edited not in composite then add the external field outside composite
+					if (subFieldIndex === -1) {
+						fieldsList.push({
+							_id: formField._id,
+							label: formField.label,
+							option: formField.label,
+							options: formField.options,
+							type: formField.validations?.isFloat
+								? 'number'
+								: formField.validations?.isEmail
+								? 'email'
+								: formField.type,
+							dropdown_values_key: formField.dropdown_values_key,
+							validations: formField.validations,
+						});
+					}
 
-					if (formField.type === COMPOSITE) {
+					// fo composite case will list the fields in same composite
+					if (
+						(formField.type === COMPOSITE && mainParentComposite?._id === formField._id) ||
+						!mainParentComposite
+					) {
 						formField.children?.forEach((compositeField: DynamicInput) => {
-							fieldsList.push({
-								_id: compositeField._id,
-								label: compositeField.label,
-								option: compositeField.label,
-								options: compositeField.options,
-								type: compositeField.validations?.isFloat
-									? 'number'
-									: compositeField.validations?.isEmail
-									? 'email'
-									: compositeField.type,
-								dropdown_values_key: compositeField.dropdown_values_key,
-								validations: compositeField.validations,
-							});
+							if (compositeField._id !== field._id) {
+								fieldsList.push({
+									_id: compositeField._id,
+									label: compositeField.label,
+									option: compositeField.label,
+									options: compositeField.options,
+									type: compositeField.validations?.isFloat
+										? 'number'
+										: compositeField.validations?.isEmail
+										? 'email'
+										: compositeField.type,
+									dropdown_values_key: compositeField.dropdown_values_key,
+									validations: compositeField.validations,
+								});
+							}
 						});
 					}
 				}
