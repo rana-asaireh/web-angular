@@ -314,7 +314,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new PhoneInput({
 					key: this.inputData.key || this.inputData.label,
 					type: 'phone-input',
-					label: 'others.input.label.mobile',
+					label: this.inputData.label ? this.inputData.label : 'others.input.label.mobile',
 					config: {
 						...this.inputData?.config,
 					},
