@@ -158,11 +158,11 @@ export class RegistrationFormComponent implements OnInit {
 		return fieldValue;
 	}
 	renderStepSectionsForm(stepSections: RegistrationFormSection[]): void {
-		stepSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
+		stepSections.forEach((section: RegistrationFormSection) => {
 			let sectionFieldsGroup: FormGroup[] = [];
 
 			// loop on sections fields schema to generate the form
-			section?.fields?.forEach((field: DynamicInput, fieldIndex: number) => {
+			section?.fields?.forEach((field: DynamicInput) => {
 				// if no value for field and there is default value for sector then init the field with the default
 				if (
 					field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
