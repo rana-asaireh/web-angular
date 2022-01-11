@@ -89,8 +89,8 @@ export class ListService {
 			formattedData = list.map((item: DropdownListItem) => {
 				return {
 					...item,
-					job_post: item.translations?.AR.job_post,
-					job_seeker: item.translations?.AR.job_seeker,
+					job_post: item.translations?.AR?.job_post,
+					job_seeker: item.translations?.AR?.job_seeker,
 				};
 			});
 		}
