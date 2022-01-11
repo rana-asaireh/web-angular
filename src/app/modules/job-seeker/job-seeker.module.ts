@@ -66,6 +66,7 @@ import { RegistrationFormComponent } from './registration-form/registration-form
 import { FormBuilderModule } from '../admin/form-builder/form-builder.module';
 import { InternalDatabasePersonalInformationFormComponent } from './profile/profile-components/personal-information/profile-personal-information-form/internal-database-personal-information-form/internal-database-personal-information-form.component';
 import { InternalDatabaseWorkExperienceFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/internal-database-work-experience-form/internal-database-work-experience-form.component';
+import { RegistrationFormSectionFormComponent } from './registration-form/components/registration-form-section-form/registration-form-section-form.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -126,9 +127,10 @@ const components = [
 	InternalDatabasePersonalInformationFormComponent,
 	InternalDatabaseWorkExperienceFormComponent,
 	RegistrationFormComponent,
+	RegistrationFormSectionFormComponent,
 ];
 @NgModule({
-	declarations: [components],
+	declarations: components,
 	imports: [
 		CommonModule,
 		JobSeekerRoutingModule,

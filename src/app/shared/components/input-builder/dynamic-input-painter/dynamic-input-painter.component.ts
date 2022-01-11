@@ -281,7 +281,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					label: this.inputData.label,
 					config: {
-						// TODO:: add constant for types
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',

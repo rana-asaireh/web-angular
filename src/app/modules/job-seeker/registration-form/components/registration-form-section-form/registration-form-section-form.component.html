@@ -1,0 +1,132 @@
+<h5 class="text-capitalize">
+	{{ registrationSection.title | translate }}
+</h5>
+<div class="row">
+	<div
+		class="mb-3"
+		[ngClass]="{
+			'col-md-6 col-lg-4 px-0': !field.children?.length,
+			'col-12': field.children?.length,
+			'd-none': !field.children?.length && field.isHidden
+		}"
+		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
+	>
+		<div class="p-3" *ngIf="!field.children?.length && !field.isHidden">
+			<!-- single fields input -->
+			<hyr-dynamic-input-painter
+				*ngIf="sectionField(sectionIndex, fieldIndex)"
+				[formGroup]="sectionField(sectionIndex, fieldIndex)"
+				[inputData]="field"
+				[renderCountryWithCity]="false"
+				[selectedCountry]="getCountryId(sectionIndex)"
+				(checkboxUpdated)="checkboxUpdated($event)"
+				(dropDownChanged)="dropDownChanged($event, sectionIndex, fieldIndex)"
+				(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex)"
+				[keyReference]="field.keyReference"
+				translationsPrefix="fields_list"
+			></hyr-dynamic-input-painter>
+		</div>
+		<!-- composite fields input -->
+		<div *ngIf="field.children?.length && !field.isHidden" class="bg-white p-3 my-3 primary-border">
+			<h5 class="text-capitalize fs-17 mb-3">{{ field.label }}</h5>
+			<!-- composite fields groups -->
+			<div
+				class="d-flex"
+				*ngFor="
+					let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
+					let mainCompositeFieldIndex = index
+				"
+			>
+				<div class="d-flex justify-content-center position-relative" *ngIf="field.multiple">
+					<div class="fields-line-link position-absolute"></div>
+					<label
+						class="d-flex justify-content-center align-items-center align-self-start z-index-1 primary-border rounded-circle px-2 bg-light-blue"
+					>
+						{{ mainCompositeFieldIndex + 1 }}
+					</label>
+				</div>
+				<!-- composite group fields input -->
+				<div
+					class="d-flex flex-wrap justify-content-between w-100 primary-radius primary-border py-3 px-0 mb-2 ml-2"
+				>
+					<div class="d-flex flex-wrap col-md-11">
+						<div
+							class="col-md-6 col-lg-4 mb-3"
+							[ngClass]="{
+								'd-none':
+									isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
+							}"
+							*ngFor="let subField of field.children; let subIndex = index"
+						>
+							<ng-container
+								*ngIf="
+									!isCompositeFieldHidden(mainCompositeField.value, subField.key) &&
+									!subField.isHidden
+								"
+							>
+								<hyr-dynamic-input-painter
+									[formGroup]="
+										subFieldGroup(
+											sectionIndex,
+											fieldIndex,
+											mainCompositeFieldIndex,
+											field.key ? field.key : '',
+											subField.key ? subField.key : ''
+										)
+									"
+									[inputData]="
+										generateSubFieldInput(
+											sectionIndex,
+											fieldIndex,
+											subField,
+											field.key,
+											subField.key,
+											mainCompositeFieldIndex
+										)
+									"
+									[selectedCountry]="getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)"
+									translationsPrefix="fields_list"
+									[renderCountryWithCity]="false"
+									[keyReference]="subField.keyReference"
+									(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
+									(dropDownChanged)="
+										dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)
+									"
+									(dateChanged)="
+										dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, subIndex)
+									"
+								></hyr-dynamic-input-painter>
+							</ng-container>
+						</div>
+					</div>
+					<div class="d-flex justify-content-end">
+						<hyr-button
+							type="button"
+							icon="delete"
+							(clicked)="
+								deleteCompositeField(
+									field,
+									sectionIndex,
+									fieldIndex,
+									mainCompositeFieldIndex,
+									field.key
+								)
+							"
+						></hyr-button>
+					</div>
+				</div>
+			</div>
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary btn-sm mt-3"
+				[label]="
+					subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
+						? 'others.add_more'
+						: 'others.add'
+				"
+				(clicked)="addMoreFields(sectionIndex, fieldIndex, field.key)"
+				*ngIf="field.multiple"
+			></hyr-button>
+		</div>
+	</div>
+</div>

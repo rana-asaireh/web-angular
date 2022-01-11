@@ -27,7 +27,7 @@
 					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
 					[ngStyle]="{ background: input.config?.bg }"
 				>
-					{{ input?.config?.hideInnerLabel ? '' : (input['label'] | translate) }}
+					{{ input?.config?.hideInnerLabel || input.config?.icon ? '' : (input['label'] | translate) }}
 					<span class="material-icons" *ngIf="input.config?.icon">
 						{{ input.config?.icon }}
 					</span>

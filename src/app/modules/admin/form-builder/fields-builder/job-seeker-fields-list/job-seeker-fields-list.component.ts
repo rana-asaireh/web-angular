@@ -64,6 +64,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	): void {
 		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {
 			this.jobSeekerFieldsList = data;
+			this.pagination.page = $event.page as number;
 			this.setPagination(this.pagination.page, data.totalDocs, data.limit);
 		});
 	}
@@ -142,7 +143,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		});
 	}
 
-	// TODO :: fix on delete call page one but page 2 keep selected
 	deleteOrRestoreCustomField(field: DynamicInput): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
@@ -156,7 +156,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				this.fieldsBuilderService.deleteCustomField(field).subscribe(() => {
-					this.getJobSeekerFieldsList({ filter: this.filterStatus });
+					this.getJobSeekerFieldsList({ page: 1, filter: this.filterStatus });
 					this.toastService.show(
 						this.translateService.instant(
 							field.deleted

@@ -16,8 +16,8 @@ export class InputBuilderService {
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: formValues.inputLabel
-				? snakeCase(formValues.inputLabel)?.replace(/[^a-zA-Z ]/g, '')
-				: snakeCase(formValues.inputKey)?.replace(/[^a-zA-Z ]/g, ''),
+				? snakeCase(formValues.inputLabel)?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
+				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
 			...(isNotNullable(formValues.multiple) && { multiple: formValues.multiple }),
