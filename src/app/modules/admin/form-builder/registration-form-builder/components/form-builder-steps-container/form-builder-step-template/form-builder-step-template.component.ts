@@ -234,6 +234,9 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 				}
 				// update field outside composite
 				else {
+					if (!updatedField.children) {
+						updatedField.children = [];
+					}
 					this.formStepSections[sectionIndex].fields[fieldIndex] = updatedField;
 				}
 			},
