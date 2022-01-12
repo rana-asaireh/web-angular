@@ -80,7 +80,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		let sectionFieldsGroup: FormGroup[] = [];
 
 		// loop on sections fields schema to generate the form
-		this.registrationSection?.fields?.forEach((field: DynamicInput) => {
+		this.registrationSection?.fields?.forEach((field: DynamicInput, fieldIndex: number) => {
 			// if no value for field and there is default value for sector then init the field with the default
 			if (
 				field.dropdown_values_key === DROPDOWN_VALUES.SECTORS &&
@@ -119,6 +119,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				fields: new FormArray(sectionFieldsGroup),
 			}),
 		);
+
 		// delay apply dependencies till the form controls stabilized
 		setTimeout(() => {
 			// formSections in reg just for the step in profile contains all sections
@@ -238,8 +239,15 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	applyDependencies(formSections: RegistrationFormSection[]): void {
-		formSections.forEach((section: RegistrationFormSection) => {
-			section.fields.forEach((field: DynamicInput) => {
+		formSections.forEach((section: RegistrationFormSection, sectionIndex: number) => {
+			section.fields.forEach((field: DynamicInput, fieldIndex: number) => {
+				// add empty default composite item if no item already added in composite
+				if (field.type === COMPOSITE) {
+					if (!this.subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).value?.length) {
+						this.addMoreFields(sectionIndex, fieldIndex, field.key);
+					}
+				}
+
 				if (field.type !== COMPOSITE && field.dependency?.length) {
 					this.fieldUpdated({
 						dependency: field.dependency,
