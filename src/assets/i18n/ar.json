@@ -1612,6 +1612,7 @@
 		"registration_forms": "نماذج التسجيل"
 	},
 	"talent_acquisition": {
+		"s": "",
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
 		"location": "موقع",
 		"active": "نشيط",

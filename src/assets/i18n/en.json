@@ -1759,6 +1759,7 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "s": "'s",
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
         "location": "Location",
         "active": "Active",
