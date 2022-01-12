@@ -264,7 +264,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
 						return {
 							id: index,
-							key: option1._id,
+							key: this.inputData?.config?.enum ? option1.option : option1._id,
 							value: option1.option,
 						};
 					}),
