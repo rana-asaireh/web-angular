@@ -19,7 +19,11 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
-	@Input() editorConfig = { allowedContent: true, extraPlugins: ['pagebreak'] };
+	@Input() editorConfig = {
+		allowedContent: true,
+		removeButtons: 'Subscript,Superscript',
+		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify'],
+	};
 	data = '';
 	editor: ClassicEditor;
 
