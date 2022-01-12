@@ -5,6 +5,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EventEmitter } from '@angular/core';
+import { ServiceProvider } from '@shared/models/service-provider.model';
 
 @Component({
 	selector: 'hyr-login-form',
@@ -14,6 +15,7 @@ import { EventEmitter } from '@angular/core';
 export class LoginFormComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() errorMsg = '';
+	@Input() loginProviders: ServiceProvider[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	email: InputBase<string> = new TextBox({
@@ -49,4 +51,11 @@ export class LoginFormComponent implements OnInit {
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};
+
+	loginWithLinkedIn(loginProvider: ServiceProvider): void {
+		if (this.isLoading) {
+			return;
+		}
+		window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
+	}
 }

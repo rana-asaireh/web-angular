@@ -19,6 +19,29 @@
 		[classes]="'btn-primary w-100'"
 		[disabled]="!form.valid || isLoading"
 	></hyr-button>
+	<div class="login-divider" attr.data-label="{{ 'others.or' | translate }}" *ngIf="loginProviders.length"></div>
+	<div class="d-flex flex-column align-items-center" *ngIf="loginProviders.length">
+		<div *ngFor="let loginProvider of loginProviders">
+			<img
+				src="/assets/images/login/linkedin-login.png"
+				(click)="loginWithLinkedIn(loginProvider)"
+				class="cursor-pointer mb-2"
+				*ngIf="loginProvider.name === 'linkedin'"
+			/>
+			<div
+				class="fb-login-button"
+				data-width=""
+				data-size="large"
+				data-button-type="login_with"
+				data-layout="default"
+				data-auto-logout-link="false"
+				data-use-continue-as="false"
+				data-onlogin="window.onFacebookLogin()"
+				data-scope="public_profile,email"
+				*ngIf="loginProvider.name === 'facebook'"
+			></div>
+		</div>
+	</div>
 	<div class="text-center mb-4 font-weight-bold mt-4">
 		<span>{{ 'login.dont_have_account' | translate }}</span>
 		<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'login.sign_up' | translate }}</a>

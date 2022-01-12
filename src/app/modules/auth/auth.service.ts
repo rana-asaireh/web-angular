@@ -117,4 +117,22 @@ export class AuthService {
 	getRegistrationFormMainData(formId: string): Observable<any> {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
+
+	linkedinLogin(code: string): Observable<any> {
+		return this.http.post(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
+			map((userData: any) => {
+				this.currentUser.setUserData(userData, true);
+				return userData;
+			}),
+		);
+	}
+
+	facebookLogin(accessToken: string): Observable<any> {
+		return this.http.post(apiPaths.auth.facebook, { access_token: accessToken }, this.httpOptions).pipe(
+			map((userData: any) => {
+				this.currentUser.setUserData(userData, true);
+				return userData;
+			}),
+		);
+	}
 }

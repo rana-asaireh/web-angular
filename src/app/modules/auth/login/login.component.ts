@@ -7,6 +7,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ReCaptchaV3Service } from 'ng-recaptcha';
 import { Subscription } from 'rxjs';
+import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
+import { ServiceProvider } from '@shared/models/service-provider.model';
 
 @Component({
 	selector: 'hyr-login',
@@ -18,6 +20,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	errorMsg = '';
 	returnUrl = '';
 	recaptchaTokenSubscription!: Subscription;
+	loginProviders: ServiceProvider[] = [];
 
 	constructor(
 		private authService: AuthService,
@@ -27,6 +30,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private recaptchaV3Service: ReCaptchaV3Service,
+		private serviceProviderService: ServiceProviderService,
 	) {}
 
 	ngOnInit(): void {
@@ -47,6 +51,15 @@ export class LoginComponent implements OnInit, OnDestroy {
 		} else if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
+		const type = this.activatedRoute.snapshot.queryParams.type;
+		if (type === 'linkedin') {
+			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
+		}
+		this.serviceProviderService.getPublicLoginProviders().subscribe(data => {
+			this.loginProviders = data;
+		});
+		const onFacebookLogin = 'onFacebookLogin';
+		window[onFacebookLogin] = this.onFacebookLogin;
 	}
 
 	submitLogin = (loginData: any) => {
@@ -55,26 +68,30 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;
-				if (this.returnUrl) {
-					this.router.navigate([this.returnUrl]).then(
-						success => {
-							if (!success) {
-								this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-							}
-						},
-						() => {
-							this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-						},
-					);
-				} else {
-					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-				}
+				this.onLoginPassed();
 			},
 			error => {
 				this.isLoading = false;
 				this.errorMsg = error?.error?.message;
 			},
 		);
+	};
+
+	onLoginPassed = (): void => {
+		if (this.returnUrl) {
+			this.router.navigate([this.returnUrl]).then(
+				success => {
+					if (!success) {
+						this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+					}
+				},
+				() => {
+					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				},
+			);
+		} else {
+			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+		}
 	};
 
 	loginFormSubmitted = (loginData: any) => {
@@ -84,6 +101,36 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.recaptchaTokenSubscription = this.recaptchaV3Service.execute('login').subscribe(token => {
 			loginData.token = token;
 			this.submitLogin(loginData);
+		});
+	};
+
+	linkedinLogin = (code: string): void => {
+		this.isLoading = true;
+		this.authService.linkedinLogin(code).subscribe(
+			() => {
+				this.onLoginPassed();
+			},
+			error => {
+				this.isLoading = false;
+				this.errorMsg = error?.error?.message;
+			},
+		);
+	};
+
+	onFacebookLogin = (): void => {
+		this.isLoading = true;
+		FB.getLoginStatus((response: any) => {
+			if (response.status === 'connected') {
+				this.authService.facebookLogin(response.authResponse.accessToken).subscribe(
+					() => {
+						this.onLoginPassed();
+					},
+					error => {
+						this.isLoading = false;
+						this.errorMsg = error?.error?.message;
+					},
+				);
+			}
 		});
 	};
 

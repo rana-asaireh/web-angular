@@ -16,6 +16,8 @@ export const apiPaths = {
 		confirmation: `${environment.apiPath}/job-seeker/confirm/{id}`,
 		signupJobseeker: environment.apiPath + '/job-seeker',
 		changePassword: environment.apiPath + '/users/change-password',
+		linkedin: environment.apiPath + '/auth/linkedin',
+		facebook: environment.apiPath + '/auth/facebook',
 	},
 	admin: {
 		users: {
@@ -539,5 +541,7 @@ export const apiPaths = {
 		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
 		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
 		updateSMS: `${environment.apiPath}/technical-settings/sms`,
+		updateLogin: `${environment.apiPath}/technical-settings/login`,
+		loginProviders: `${environment.apiPath}/service-providers/login`,
 	},
 };

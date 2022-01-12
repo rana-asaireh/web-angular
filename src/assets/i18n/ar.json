@@ -1334,7 +1334,8 @@
 		"min": "الحد الأدنى",
 		"max": "الحد الأعلى",
 		"from": "من",
-		"to": "إلى"
+		"to": "إلى",
+		"or": "أو"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -2700,7 +2701,11 @@
 		"criteriaGender": "معايير الجنس",
 		"criteriaApplicantNationality": "معايير جنسية مقدم الطلب",
 		"date_of_birth": "تاريخ_الميلاد",
-		"marital_status": "الحالة_الزوجبة"
+		"marital_status": "الحالة_الزوجبة",
+		"login_providers": "مزودات تسجيل الدخول",
+        "login_providers.client_id": "رقم العميل",
+        "login_providers.client_secret": "سر العميل",
+        "login_providers.app_id": "رقم التطبيق"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

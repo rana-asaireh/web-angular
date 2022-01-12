@@ -33,4 +33,18 @@ export class ServiceProviderService {
 	updateSmsSettings(payload: SmsSettings): Observable<any> {
 		return this.http.patch(apiPaths.technical_settings.updateSMS, payload);
 	}
+
+	getLoginProviders(): Observable<any> {
+		return this.http.get(
+			apiPaths.technical_settings.serviceProviders.replace('{group}', SERVICE_PROVIDER_GROUPS.LOGIN_PROVIDERS),
+		);
+	}
+
+	updateLoginProviders(payload: any): Observable<any> {
+		return this.http.patch(apiPaths.technical_settings.updateLogin, payload);
+	}
+
+	getPublicLoginProviders(): Observable<any> {
+		return this.http.get(apiPaths.technical_settings.loginProviders);
+	}
 }

@@ -533,6 +533,16 @@ export class LeftNavService {
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
+			{
+				section: 'login-providers',
+				title: 'technical_settings.login_providers',
+				id: '14',
+				icon: '<span class="material-icons-outlined">input</span>',
+				children: [],
+				link: '/system-admin/login-providers',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
 		];
 	}
 

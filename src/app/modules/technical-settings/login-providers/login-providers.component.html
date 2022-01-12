@@ -1,0 +1,25 @@
+<div class="h-100 d-flex flex-column bg-white">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize">{{ 'technical_settings.login_providers' | translate }}</h2>
+	</div>
+	<form class="p-4" [formGroup]="formGroup">
+		<div *ngFor="let provider of loginProviders" class="mb-3">
+			<div class="d-flex align-items-center">
+				<h6 class="my-2 mr-3 fs-16 text-capitalize">{{ provider.name }}</h6>
+				<hyr-form-input
+					[input]="inputs[provider.name].enabled"
+					[form]="formGroup.controls[provider.name]"
+					(checkboxUpdated)="onEnabledChange(provider, $event.control.value)"
+				>
+				</hyr-form-input>
+			</div>
+			<div class="row p-2">
+				<div class="col-md-4" *ngFor="let field of provider.required_fields | keyvalue">
+					<hyr-form-input [input]="inputs[provider.name][field.key]" [form]="getFormGroup(provider)">
+					</hyr-form-input>
+				</div>
+			</div>
+		</div>
+		<hyr-button label="others.submit" classes="btn-primary" (clicked)="submitForm()"></hyr-button>
+	</form>
+</div>
