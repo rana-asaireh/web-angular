@@ -2078,14 +2078,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				event.schema as InputBase[],
 			);
 		} else if (inputObj.key === 'expectedMonthlySalaryTo') {
-			const salaryFrom = Number(this.form.value.expectedMonthlySalaryFrom);
-			if (salaryFrom) {
-				this.jobPostSubmitService.validateFromToFields(
-					'expectedMonthlySalaryTo',
-					salaryFrom,
-					event.schema as InputBase[],
-				);
-			}
+			this.runSalaryFromToValidation(event);
+		} else if (inputObj.key === 'expectedMonthlySalaryFrom') {
+			this.runSalaryFromToValidation(event);
+		}
+	}
+
+	runSalaryFromToValidation(event: any): void {
+		const salaryFrom = Number(this.form.value.expectedMonthlySalaryFrom);
+		if (salaryFrom) {
+			this.jobPostSubmitService.validateFromToFields(
+				'expectedMonthlySalaryTo',
+				salaryFrom,
+				event.schema as InputBase[],
+			);
 		}
 	}
 
