@@ -42,7 +42,7 @@ export const apiPaths = {
 		registrationForm: {
 			registrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
 			createRegistrationForm: `${environment.apiPath}/job-seeker-registration-form`,
-			RegistrationFormDetails: `${environment.apiPath}/job-seeker-registration-form/{id}`,
+			registrationFormDetails: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 			updateRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 			deleteRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 			updateRegistrationFormSelectionStatus: `${environment.apiPath}/job-seeker-registration-form/{id}/action/{action}`,

@@ -33,7 +33,7 @@ export class RegistrationFormBuilderService {
 	 * @return Observable
 	 */
 	getRegistrationFormDetails(id: string): Observable<RegistrationForm> {
-		return this.http.get(apiPaths.admin.registrationForm.RegistrationFormDetails.replace('{id}', id)).pipe(
+		return this.http.get(apiPaths.admin.registrationForm.registrationFormDetails.replace('{id}', id)).pipe(
 			map((data: any) => {
 				return data;
 			}),
