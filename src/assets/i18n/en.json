@@ -984,7 +984,10 @@
             "exclude_countries_of_residence": "Exclude countries of residence",
             "country_of_residence": "Country Of Residence",
             "available_for_job_seeker": "Available for Job Seeker",
-            "criteria": "Criteria"
+            "criteria": "Criteria",
+            "confirm": "Confirm",
+            "can_confirm": "Can Confirm",
+            "can_approve": "Can Approve"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",
@@ -2118,6 +2121,8 @@
         "applied": "Applied",
         "questionnaire": "Questionnaire",
         "handled_by": "Handled by {{handledBy}}",
+        "confirmed_by": "Confirmed by {{confirmedBy}}",
+        "waiting_confirmation": "Waiting confirmation",
         "notice_period.1 week": "1 Week",
         "notice_period.2 weeks": "2 Weeks",
         "notice_period.3 weeks": "3 Weeks",
@@ -2146,7 +2151,8 @@
         "org_structure": "Organization Structure",
         "org_units": "Organization Units",
         "job": "Job",
-        "view_job_details": "View Job Details"
+        "view_job_details": "View Job Details",
+        "confirm": "Confirm"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

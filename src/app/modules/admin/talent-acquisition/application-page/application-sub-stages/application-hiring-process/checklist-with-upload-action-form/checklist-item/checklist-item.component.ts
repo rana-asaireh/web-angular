@@ -352,6 +352,29 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		) {
 			return true;
 		}
+
+		if (this.item.input_definition?.type === INPUT_BUILDER_TYPES.DATE) {
+			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+				return this.item.can_approve?.includes('Candidate');
+			} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+				return this.item.can_approve?.includes('Agency');
+			} else {
+				return this.item.can_approve?.includes('Recruiter');
+			}
+		}
+		return false;
+	}
+
+	canConfirm(): boolean {
+		if (
+			this.item.document &&
+			this.item.can_confirm &&
+			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
+		) {
+			const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+			return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+		}
+
 		return false;
 	}
 
@@ -371,6 +394,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return CHECKLIST_STATUS.ACCEPTED;
 			} else if (CHECKLIST_STATUS_CODE.PENDING === lastActionResponse?.status) {
 				return CHECKLIST_STATUS.PENDING;
+			} else if (CHECKLIST_STATUS_CODE.CONFIRMED === lastActionResponse?.status) {
+				return CHECKLIST_STATUS.CONFIRMED;
 			} else {
 				return CHECKLIST_STATUS.REJECTED;
 			}
@@ -414,6 +439,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isFieldStatusVisible(): boolean {
 		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
+		if (this.item.incharge?.length && this.item.can_approve?.length) {
+			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
+				return this.item.incharge.includes('Recruiter') || this.item.can_approve.includes('Recruiter');
+			}
+
+			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+				return this.item.incharge.includes('Agency') || this.item.can_approve.includes('Agency');
+			}
+
+			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+				return this.item.incharge.includes('Candidate') || this.item.can_approve.includes('Candidate');
+			}
+		}
+
 		const whoDidTheLastAction = this.lastAction?.created_by;
 		return (
 			whoDidTheLastAction?.type !== USER_TYPES.ADMIN &&

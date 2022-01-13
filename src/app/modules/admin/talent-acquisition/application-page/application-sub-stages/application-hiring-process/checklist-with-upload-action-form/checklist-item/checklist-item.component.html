@@ -11,6 +11,13 @@
 						classes="mx-1 btn-outline-primary"
 						(clicked)="viewFile()"
 					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.confirm"
+						classes="mx-1 btn-outline-primary"
+						(clicked)="checklistItemApproval(true)"
+						*ngIf="canConfirm()"
+					></hyr-button>
+
 					<!-- rejected action allows lower role to re upload doc -->
 					<hyr-button
 						label="talent_acquisition.approve"
@@ -55,6 +62,20 @@
 						(clicked)="onSaveClicked()"
 						label="talent_acquisition.save"
 						[disabled]="isVisaDropdown && isCandidate"
+					></hyr-button>
+				</div>
+				<div class="d-flex justify-content-start my-2" *ngIf="item.input_definition?.type === 'date'">
+					<hyr-button
+						label="talent_acquisition.approve"
+						classes="mx-1 btn-outline-success btn-sm"
+						(clicked)="checklistItemApproval(true)"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.reject"
+						classes="mx-1 btn-outline-danger btn-sm"
+						(clicked)="showChecklistItemRejectionModal()"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 				</div>
 				<div
@@ -102,6 +123,26 @@
 				| translate
 					: {
 							handledBy: lastAction?.created_by?.name
+					  }
+		}}
+	</label>
+	<label
+		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
+		[ngClass]="{ 'align-self-center': item.document }"
+		*ngIf="item.can_confirm && getFieldStatus() !== CHECKLIST_STATUS.CONFIRMED"
+	>
+		{{ 'talent_acquisition.waiting_confirmation' | translate }}
+	</label>
+	<label
+		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
+		[ngClass]="{ 'align-self-center': item.document }"
+		*ngIf="item.can_confirm && getFieldStatus() === CHECKLIST_STATUS.CONFIRMED"
+	>
+		{{
+			'talent_acquisition.confirmed_by'
+				| translate
+					: {
+							confirmedBy: lastAction?.response?.by?.name
 					  }
 		}}
 	</label>
