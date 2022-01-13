@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { JobSeekerSettingsService } from '../../job-seeker/settings/job-seeker-settings.service';
 import { FormGroup } from '@angular/forms';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
