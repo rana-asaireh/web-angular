@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, LANGUAGE, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -122,22 +122,8 @@ export class StagesComponent implements OnInit {
 		});
 
 		this.stagesList = stages;
-
-		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
-			// this means this is the hiring manager of the job so show only the shared stage
-			this.goToSharedStage();
-		} else {
-			const urlParams = this.processFilterService.processFilters([], isOnLoad);
-			this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
-		}
-	}
-
-	goToSharedStage(): void {
-		const stage = this.getStage(STAGE_ACTIONS.PROFILE_APPROVAL);
-		if (stage) {
-			this.activeStage = stage;
-			this.getApplicantsList(this.jobId, this.activeStage._id);
-		}
+		const urlParams = this.processFilterService.processFilters([], isOnLoad);
+		this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
 	}
 
 	getStage(actionName: string): Stage | null {
