@@ -8,6 +8,8 @@ import {
 	NgbDatepickerModule,
 	NgbModule,
 	NgbAccordionModule,
+	NgbNavModule,
+	NgbCollapseModule,
 } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { TranslateModule } from '@ngx-translate/core';
@@ -164,6 +166,8 @@ const components = [
 		RouterModule,
 		DndModule,
 		CKEditorModule,
+		NgbNavModule,
+		NgbCollapseModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

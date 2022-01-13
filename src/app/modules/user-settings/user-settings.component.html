@@ -1,1 +1,9 @@
+<ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="router.url">
+	<li ngbNavItem domId="/user-settings/change-password">
+		<a ngbNavLink routerLink=".">{{ 'user_settings.change_password' | translate }}</a>
+	</li>
+	<li ngbNavItem domId="/user-settings/change-profile-picture">
+		<a ngbNavLink routerLink="/change-profile-picture">{{ 'user_settings.change_profile_picture' | translate }}</a>
+	</li>
+</ul>
 <router-outlet></router-outlet>

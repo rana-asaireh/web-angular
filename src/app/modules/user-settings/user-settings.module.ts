@@ -6,9 +6,15 @@ import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { ChangePasswordFormComponent } from './change-password/change-password-form/change-password-form.component';
+import { ChangeProfilePictureComponent } from './change-profile-picture/change-profile-picture.component';
 
 @NgModule({
-	declarations: [UserSettingsComponent, ChangePasswordComponent, ChangePasswordFormComponent],
+	declarations: [
+		UserSettingsComponent,
+		ChangePasswordComponent,
+		ChangePasswordFormComponent,
+		ChangeProfilePictureComponent,
+	],
 	imports: [CommonModule, SettingsRoutingModule, SharedModule, ReactiveFormsModule],
 })
 export class UserSettingsModule {}
