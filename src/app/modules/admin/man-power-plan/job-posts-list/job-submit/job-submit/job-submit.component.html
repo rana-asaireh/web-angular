@@ -47,6 +47,7 @@
 		(clicked)="submitJobForm()"
 		[label]="requestJob ? 'man_power_plan.save_and_request_job' : 'man_power_plan.save_job'"
 		[loading]="loading"
+		[disabled]="loading"
 	>
 	</hyr-button>
 	<hyr-button
