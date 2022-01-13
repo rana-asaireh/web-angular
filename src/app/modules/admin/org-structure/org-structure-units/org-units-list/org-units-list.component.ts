@@ -135,6 +135,11 @@ export class OrgUnitsListComponent implements OnInit {
 	getDirectUnitChildren(unit: any): void {
 		this.orgUnitsList.getDirectUnitChildren(unit._id, { limit: 1000 }).subscribe(results => {
 			unit.children = results.docs;
+			unit.children.forEach((child: any) => {
+				if (this.openedUnits[child?._id || '']) {
+					this.getDirectUnitChildren(child);
+				}
+			});
 		});
 	}
 
