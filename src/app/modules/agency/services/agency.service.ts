@@ -3,7 +3,7 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Agency, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
+import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { Applicants } from '@shared/models/applicant';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -319,5 +319,26 @@ export class AgencyService {
 
 		modal.componentInstance.header = this.translateService.instant('others.validation_errors');
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
+	}
+
+	getDocuments(id: string): Observable<AgencyDocument[]> {
+		return this.http.get(apiPaths.agency.documents.getAll.replace('{id}', id)) as Observable<AgencyDocument[]>;
+	}
+
+	createDocument(document: AgencyDocument): Observable<AgencyDocument> {
+		return this.http.post(apiPaths.agency.documents.create, document) as Observable<AgencyDocument>;
+	}
+
+	updateDocument(id: string, document: AgencyDocument): Observable<AgencyDocument> {
+		return this.http.put(
+			apiPaths.agency.documents.update.replace('{id}', id),
+			document,
+		) as Observable<AgencyDocument>;
+	}
+
+	deleteDocument(agencyId: string, id: string): Observable<AgencyDocument> {
+		return this.http.delete(
+			apiPaths.agency.documents.delete.replace('{id}', id).replace('{agency_id}', agencyId),
+		) as Observable<AgencyDocument>;
 	}
 }

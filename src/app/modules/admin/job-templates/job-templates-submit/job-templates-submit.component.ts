@@ -51,7 +51,19 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 
 	formSubmitted(event: any): void {
 		event = {
-			...event,
+			job_code: event.job_code || undefined,
+			sector: event.sector || undefined,
+			functional_area: event.functional_area || undefined,
+			job_requirements: event.job_requirements || undefined,
+			job_description: event.job_description || undefined,
+			job_title: event.job_title || undefined,
+			title: event.title || undefined,
+			org_structure: event.org_structure || undefined,
+			minimum_education: event.minimum_education || undefined,
+			languages: event.languages || undefined,
+			skills: event.skills || undefined,
+			years_of_experience_from: event.years_of_experience_from || undefined,
+			years_of_experience_to: event.years_of_experience_to || undefined,
 			salary_scale_units: Object.values(event.salary_scale_units || {}).filter(Boolean),
 			org_structure_units: Object.values(event.org_structure_units || {}).filter(Boolean),
 		};

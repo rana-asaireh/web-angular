@@ -48,6 +48,7 @@ export interface JobPostBasicDetails {
 	budgeted: boolean;
 	number_of_vacancies: number;
 	applicants_names?: string[];
+	final_approvers?: Approver[];
 }
 
 export interface Status {
@@ -66,6 +67,13 @@ export interface StatusHistory {
 	at: Date;
 }
 
+export interface JobAction {
+	key: string;
+	label: string;
+	labelAll: string;
+	roles: string[];
+	confirmationLabel: string;
+}
 export interface JobPost {
 	views: number;
 	deleted: boolean;
@@ -88,7 +96,11 @@ export interface JobPost {
 	stages_clone: Stage[];
 	shared_with: SharedWith[];
 	external_shares?: ExternalShare[];
+	jobSelected?: boolean;
 	closed_vacancies: number;
+	last_stage?: Stage;
+	questionnaire: any;
+	current_approvers: string[];
 }
 
 export interface EditJobPostEvent {

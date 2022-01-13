@@ -15,6 +15,7 @@ export const apiPaths = {
 		refreshToken: environment.apiPath + '/auth/refresh-token',
 		confirmation: `${environment.apiPath}/job-seeker/confirm/{id}`,
 		signupJobseeker: environment.apiPath + '/job-seeker',
+		changePassword: environment.apiPath + '/users/change-password',
 	},
 	admin: {
 		users: {
@@ -240,6 +241,22 @@ export const apiPaths = {
 			update: `${environment.apiPath}/questionnaires/{id}`,
 			delete: `${environment.apiPath}/questionnaires/{id}`,
 		},
+		jobExtraFields: {
+			getAll: `${environment.apiPath}/job-extra-fields/`,
+			findOne: `${environment.apiPath}/job-extra-fields/find-one`,
+			getItem: `${environment.apiPath}/job-extra-fields/{id}`,
+			create: `${environment.apiPath}/job-extra-fields/`,
+			update: `${environment.apiPath}/job-extra-fields/{id}`,
+			delete: `${environment.apiPath}/job-extra-fields/{id}`,
+		},
+		jobExportableFields: {
+			getAll: `${environment.apiPath}/job-exportable-fields/`,
+			findOne: `${environment.apiPath}/job-exportable-fields/find-one`,
+			getItem: `${environment.apiPath}/job-exportable-fields/{id}`,
+			create: `${environment.apiPath}/job-exportable-fields/`,
+			updateAll: `${environment.apiPath}/job-exportable-fields`,
+			update: `${environment.apiPath}/job-exportable-fields/{id}`,
+		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
 			create: `${environment.apiPath}/evaluation-forms/`,
@@ -290,7 +307,7 @@ export const apiPaths = {
 			updateSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
 			deleteSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
 			restoreSalaryBenefit: `${environment.apiPath}/job-benefits/{id}?_restore=true`,
-			calculateBenefits: `${environment.apiPath}/job-benefits/calculate/{id}?salary={salary}`,
+			calculateBenefits: `${environment.apiPath}/job-benefits/calculate/{id}`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
@@ -371,6 +388,7 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/job-post`,
 			getItem: `${environment.apiPath}/job-post/{job_post_id}/details`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
+			bulkAction: `${environment.apiPath}/job-post/bulk-action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
 			inviteNominatedCandidate: `${environment.apiPath}/job-post/{id}/invite-nominated-candidate`,
 			copy: `${environment.apiPath}/job-post/{id}/copy`,
@@ -451,7 +469,6 @@ export const apiPaths = {
 		publicJobPost: environment.apiPath + '/job-post/search',
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
-		changePassword: environment.apiPath + '/job-seeker/change-password',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
 		interview: `${environment.apiPath}/interviews`,
@@ -498,6 +515,18 @@ export const apiPaths = {
 		sharedApplications: `${environment.apiPath}/agencies/shared-applications`,
 		shareJobToAgency: `${environment.apiPath}/agencies/share-job/{job_id}`,
 		shareApplicationToAgency: `${environment.apiPath}/agencies/share-job-application/{application_id}`,
+		employees: {
+			getAll: `${environment.apiPath}/agencies/employees`,
+			create: `${environment.apiPath}/agencies/employees`,
+			update: `${environment.apiPath}/agencies/employees/{id}`,
+			delete: `${environment.apiPath}/agencies/employees/{id}`,
+		},
+		documents: {
+			getAll: `${environment.apiPath}/agencies/{id}/documents`,
+			create: `${environment.apiPath}/agencies/documents`,
+			update: `${environment.apiPath}/agencies/documents/{id}`,
+			delete: `${environment.apiPath}/agencies/{agency_id}/documents/{id}`,
+		},
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,

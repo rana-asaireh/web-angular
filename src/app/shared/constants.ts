@@ -8,6 +8,14 @@ export const USER_STATUS = {
 };
 
 export const ADMIN_ROLES = {
+	JOB_EXTRA_FIELDS_LIST: 'job_extra_fields_list',
+	JOB_EXTRA_FIELDS_CREATE: 'job_extra_fields_create',
+	JOB_EXTRA_FIELDS_UPDATE: 'job_extra_fields_update',
+	JOB_EXTRA_FIELDS_DELETE: 'job_extra_fields_delete',
+	JOB_EXPORTABLE_FIELDS_LIST: 'job_exportable_fields_list',
+	JOB_EXPORTABLE_FIELDS_CREATE: 'job_exportable_fields_create',
+	JOB_EXPORTABLE_FIELDS_UPDATE: 'job_exportable_fields_update',
+	JOB_EXPORTABLE_FIELDS_DELETE: 'job_exportable_fields_delete',
 	ADMINS_LIST: 'admins_list',
 	ADMINS_UPDATE: 'admins_update',
 	ADMINS_CREATE: 'admins_create',
@@ -111,6 +119,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
+	JOB_POST_REQUEST_JOB: 'jobPost_request',
 	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
@@ -132,6 +141,14 @@ export const ADMIN_ROLES = {
 	AGENCY_UPDATE: 'agencies_update',
 	AGENCY_DELETE: 'agencies_delete',
 	AGENCY_LIST: 'agencies_list',
+	AGENCY_EMPLOYEE_CREATE: 'agencies_employees_create',
+	AGENCY_EMPLOYEE_UPDATE: 'agencies_employees_update',
+	AGENCY_EMPLOYEE_DELETE: 'agencies_employees_delete',
+	AGENCY_EMPLOYEE_LIST: 'agencies_employees_list',
+	AGENCY_DOCUMENTS_CREATE: 'agencies_documents_create',
+	AGENCY_DOCUMENTS_UPDATE: 'agencies_documents_update',
+	AGENCY_DOCUMENTS_DELETE: 'agencies_documents_delete',
+	AGENCY_DOCUMENTS_LIST: 'agencies_documents_list',
 	LOCATIONS_UPDATE: 'locations_update',
 	LOCATIONS_DELETE: 'locations_delete',
 	LOCATIONS_CREATE: 'locations_create',
@@ -172,6 +189,7 @@ export const ADMIN_ROLES = {
 	CERTIFICATIONS_CREATE: 'certifications_create',
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
+	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -383,6 +401,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	SHARE_TO_AGENCY: 'share_to_agency',
 	COPY_JOB_POST: 'copy_job_post',
 	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
+	EXPORT_JOB: 'export_job',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [
@@ -442,15 +461,16 @@ export const WEBSITE_FAV_ICONS = {
 	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
 };
 export const INPUT_BUILDER_TYPES = {
+	TEXT_INPUT: 'text_input',
 	FREE_TEXT: 'free_text',
 	MULTIPLE_CHOICES: 'multiple_choices',
 	SINGLE_CHOICES: 'single_choices',
 	DROPDOWN_VALUES: 'dropdown_values',
 	DROPDOWN_LIST: 'dropdown_list',
 	UPLOAD: 'upload',
-	VISA_DROPDOWN: 'visa_management',
+	DATE: 'date',
+	PHONE: 'phone',
 };
-
 export enum DROPDOWN_VALUES {
 	SECTORS = 'sectors',
 	FUNCTIONAL_AREAS = 'functionalAreas',
@@ -549,8 +569,60 @@ export const TIME_ZONES: TimeZones = {
 	'Asia/Jerusalem': 2,
 	'Asia/Dubai': 4,
 	'Asia/Riyadh': 3,
+	'Asia/Kuwait': 3,
+	'Africa/Cairo': 2,
+	'America/New_York': -5,
 };
 
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
+};
+
+export const VISA_MANAGEMENT = 'visa_management';
+
+export const DROPDOWN_MODELS = {
+	SECTORS: 'Sector',
+	FUNCTIONAL_AREAS: 'FunctionalArea',
+	COUNTRIES: 'Country',
+	CITIES: 'City',
+	UNIVERSITIES: 'University',
+	EDUCATION_LEVELS: 'EducationalLevel',
+	STUDY_MAJORS: 'StudyMajor',
+	EXPERIENCE_LEVELS: 'ExperienceLevel',
+	GENDERS: 'Gender',
+	MARITAL_STATUSES: 'MaritalStatus',
+	VISA_STATUSES: 'VisaStatus',
+	SKILLS: 'Skill',
+	LANGUAGES: 'Language',
+	BENEFITS: 'Benefit',
+	JOB_TYPES: 'JobType',
+	DEPARTMENTS: 'Department',
+	LOCATIONS: 'Location',
+	HIRING_TYPES: 'HiringTypes',
+	HIRING_SOURCES: 'HiringSource',
+	CURRENT_STATUS: 'CurrentStatus',
+	PERFORMANCE_RESULT: 'PerformanceResult',
+	KEY_TALENT: 'KeyTalent',
+	CATEGORY: 'Category',
+	PRODUCT: 'Product',
+	SPECIALTY: 'Specialty',
+	PROJECT_FIELD: 'ProjectField',
+	PROJECT_SUBFIELD: 'ProjectSubField',
+};
+
+export const INPUT_ACTION = {
+	CREATE: 'create',
+	UPDATE: 'update',
+};
+
+export const JOB_STATUS = {
+	REQUESTED_PENDING: 'Requested - Pending',
+	REQUESTED_APPROVED: 'Requested - Approved',
+	REQUESTED_REJECTED: 'Requested - Rejected',
+	REQUESTED_ON_HOLD: 'Requested - On Hold',
+	REQUESTED_CANCELLED: 'Requested - Cancelled',
+	PUBLISHED_ACTIVE: 'Published - Active',
+	PUBLISHED_EXPIRED: 'Published - Expired',
+	PUBLISHED_ON_HOLD: 'Published - On Hold',
+	PUBLISHED_CANCELLED: 'Published - Cancelled',
 };

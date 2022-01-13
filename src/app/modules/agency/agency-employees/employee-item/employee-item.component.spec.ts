@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SettingsComponent } from './settings.component';
+import { EmployeeItemComponent } from './employee-item.component';
 
-describe('SettingsComponent', () => {
-	let component: SettingsComponent;
-	let fixture: ComponentFixture<SettingsComponent>;
+describe('EmployeeItemComponent', () => {
+	let component: EmployeeItemComponent;
+	let fixture: ComponentFixture<EmployeeItemComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [SettingsComponent],
+			declarations: [EmployeeItemComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(SettingsComponent);
+		fixture = TestBed.createComponent(EmployeeItemComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

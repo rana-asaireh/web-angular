@@ -76,6 +76,8 @@ import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skel
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
+import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
+import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
 
 const components = [
 	TextBoxComponent,
@@ -104,6 +106,7 @@ const components = [
 	SearchBarComponent,
 	PhoneInputComponent,
 	ListCardComponent,
+	ExportableFieldCardComponent,
 	LettersSelectorComponent,
 	ToastsContainerComponent,
 	ArrowStepperComponent,
@@ -127,6 +130,7 @@ const components = [
 	ReasonInputModalComponent,
 	MapComponent,
 	InputBuilderModalComponent,
+	JobExtraInputFieldModalComponent,
 	InputBuilderFormComponent,
 	DynamicInputPainterComponent,
 	TreeViewComponent,
