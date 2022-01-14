@@ -479,6 +479,8 @@ export const apiPaths = {
 		registrationForm: {
 			getStepData: environment.apiPath + '/job-seeker/step',
 		},
+		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
+		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

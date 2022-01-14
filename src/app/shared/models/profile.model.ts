@@ -157,4 +157,5 @@ export interface Profile {
 	home_number?: string;
 	joining_date?: Date;
 	registration_form: RegistrationForm;
+	custom_fields: any;
 }

@@ -31,9 +31,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() formSections!: RegistrationFormSection[];
 	@Input() registrationFormStep: RegistrationFormStep | undefined;
 	@Input() sectionIndex!: number;
+	@Input() activeFieldIndex = -1; // will be used in case just we need to show one field in the section like profile case
 	@Input() profileData!: Profile;
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
+	@Input() showMainTitles = true;
+	@Input() showCompositeWrapper = true;
 	websiteSettings: any;
+
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -112,13 +116,16 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			sectionFieldsGroup = [...this.generateFieldFormControls(field, sectionFieldsGroup, field.key)];
 		});
 
-		this.sectionsFormArray.push(
-			new FormGroup({
-				id: new FormControl(this.registrationSection._id),
-				title: new FormControl(this.registrationSection.title),
-				fields: new FormArray(sectionFieldsGroup),
-			}),
-		);
+		// if field already defined in schema form array don't add it again like fields in profile modal case
+		if (this.activeFieldIndex === -1) {
+			this.sectionsFormArray.push(
+				new FormGroup({
+					id: new FormControl(this.registrationSection._id),
+					title: new FormControl(this.registrationSection.title),
+					fields: new FormArray(sectionFieldsGroup),
+				}),
+			);
+		}
 
 		// delay apply dependencies till the form controls stabilized
 		setTimeout(() => {
@@ -130,7 +137,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	getCountryId(sectionIndex: number, fieldIndex: number = -1, mainCompositeFieldIndex: number = -1): string {
 		const fieldsGroup =
 			mainCompositeFieldIndex >= 0
-				? this.registrationFormStep?.sections[sectionIndex].fields[fieldIndex].children
+				? this.registrationFormStep?.sections[sectionIndex].fields[fieldIndex]?.children
 				: this.registrationFormStep?.sections[sectionIndex].fields;
 		const countryIndex = fieldsGroup?.findIndex((field: DynamicInput) => {
 			return field.dropdown_values_key === DROPDOWN_VALUES.COUNTRIES;
@@ -243,7 +250,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			section.fields.forEach((field: DynamicInput, fieldIndex: number) => {
 				// add empty default composite item if no item already added in composite
 				if (field.type === COMPOSITE) {
-					if (!this.subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).value?.length) {
+					if (!this.subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.value?.length) {
 						this.addMoreFields(sectionIndex, fieldIndex, field.key);
 					}
 				}

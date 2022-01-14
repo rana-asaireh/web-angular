@@ -1,4 +1,4 @@
-<h5 class="text-capitalize">
+<h5 class="text-capitalize" *ngIf="showMainTitles">
 	{{ registrationSection.title | translate }}
 </h5>
 <div class="row">
@@ -7,7 +7,9 @@
 		[ngClass]="{
 			'col-md-6 col-lg-4 px-0': !field.children?.length,
 			'col-12': field.children?.length,
-			'd-none': !field.children?.length && field.isHidden
+			'd-none':
+				(!field.children?.length && field.isHidden) ||
+				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex)
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>
@@ -27,8 +29,11 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<!-- composite fields input -->
-		<div *ngIf="field.children?.length && !field.isHidden" class="bg-white p-3 my-3 primary-border">
-			<h5 class="text-capitalize fs-17 mb-3">{{ field.label }}</h5>
+		<div
+			*ngIf="field.children?.length && !field.isHidden"
+			[ngClass]="{ 'bg-white p-3 my-3 primary-border': showCompositeWrapper }"
+		>
+			<h5 class="text-capitalize fs-17 mb-3" *ngIf="showMainTitles">{{ field.label }}</h5>
 			<!-- composite fields groups -->
 			<div
 				class="d-flex"
@@ -47,9 +52,10 @@
 				</div>
 				<!-- composite group fields input -->
 				<div
-					class="d-flex flex-wrap justify-content-between w-100 primary-radius primary-border py-3 px-0 mb-2 ml-2"
+					class="d-flex flex-wrap justify-content-between w-100 px-0 mb-2 ml-2"
+					[ngClass]="{ 'primary-radius primary-border py-3': showCompositeWrapper }"
 				>
-					<div class="d-flex flex-wrap col-md-11">
+					<div class="d-flex flex-wrap col-md-11" [ngClass]="{ 'px-0': showCompositeWrapper }">
 						<div
 							class="col-md-6 col-lg-4 mb-3"
 							[ngClass]="{

@@ -40,6 +40,12 @@
 			<div>
 				<hyr-tags [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-tags>
 			</div>
+
+			<hyr-profile-custom-fields
+				[profileData]="fields"
+				[customSections]="customSections"
+				*ngIf="customSections?.length"
+			></hyr-profile-custom-fields>
 		</div>
 	</div>
 </div>

@@ -1,0 +1,52 @@
+<div class="row no-gutters mx-md-n1">
+	<ng-container *ngFor="let section of customSections; let sectionIndex = index">
+		<hyr-registration-form-section-form
+			[ngClass]="{ 'd-none': activeFieldIndex === -1 }"
+			[registrationSection]="section"
+			[formSections]="customSections"
+			[sectionIndex]="sectionIndex"
+			[registrationFormStep]="registrationFormStep"
+			[profileData]="profileData"
+			[sectionsFormArray]="sectionsFormArray"
+		></hyr-registration-form-section-form>
+
+		<div class="d-flex col-md-4 my-1 px-md-1" *ngFor="let field of section.fields; let fieldIndex = index">
+			<div
+				class="d-flex w-100 p-3 bg-white light-shadow primary-border primary-radius main-info-card justify-content-between"
+			>
+				<div>
+					{{ field._id }}
+					<label class="text-capitalize text-headings">{{ field.label | translate }}</label>
+					<span *ngIf="field.type !== composite"
+						>:
+						<span class="fs-14">{{
+							getFieldValue(profileData?.custom_fields[field.key], field.type)
+						}}</span>
+					</span>
+					<div *ngIf="field.type === composite">
+						<div
+							*ngFor="
+								let compositeValue of getFieldValue(profileData?.custom_fields[field.key], field.type)
+							"
+							class="mb-3"
+						>
+							<div *ngFor="let compositeField of field.children">
+								{{ compositeField._id }}
+								{{ compositeField.label | translate }}:
+
+								<span>{{ compositeValue[compositeField.key] }}</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<hyr-button
+					type="button"
+					icon="edit"
+					classes="px-1 rounded btn-sm btn-outline-primary"
+					font="fs-16"
+					(clicked)="editCustomSection(section, sectionIndex, fieldIndex, field)"
+				></hyr-button>
+			</div>
+		</div>
+	</ng-container>
+</div>
