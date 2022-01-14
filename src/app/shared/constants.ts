@@ -626,3 +626,7 @@ export const JOB_STATUS = {
 	PUBLISHED_ON_HOLD: 'Published - On Hold',
 	PUBLISHED_CANCELLED: 'Published - Cancelled',
 };
+
+export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
+	UPLOADED_DOCUMENT: 'Uploaded document',
+};

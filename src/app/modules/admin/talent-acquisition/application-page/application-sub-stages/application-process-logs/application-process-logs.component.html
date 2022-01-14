@@ -32,15 +32,20 @@
 						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
 					>
 					<span class="fs-13 opacity-2">{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
-					<span *ngIf="comment.comment == 'Uploaded document'; else elseBlock">
+					<span
+						*ngIf="
+							comment.comment == APPLICATION_PROCESS_LOGS_COMMENT_TYPE.UPLOADED_DOCUMENT;
+							else elseBlock
+						"
+					>
 						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
-						<span
+						<a
 							class="font-italic opacity-4 text-primary cursor-pointer"
 							*ngIf="comment.reason"
-							(click)="downloadFile(comment.reason)"
+							[href]="apiPaths.files.getFile.replace('{file_key}', comment.reason)"
 						>
 							{{ comment.reason }}
-						</span>
+						</a>
 					</span>
 					<ng-template #elseBlock>
 						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
