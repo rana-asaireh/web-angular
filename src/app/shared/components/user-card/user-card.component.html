@@ -61,14 +61,6 @@
 							<span class="material-icons fs-19"> settings </span>
 							<span class="fs-14 px-2 text-body">{{ 'others.settings' | translate }}</span>
 						</li>
-						<li
-							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
-							(click)="changeProfilePicture()"
-							*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
-						>
-							<span class="material-icons fs-19"> camera_alt </span>
-							<span class="fs-14 px-2">{{ 'others.change_profile_picture' | translate }}</span>
-						</li>
 						<li class="my-2 fs-14 font-weight-bold d-flex flex-row align-items-center" (click)="logout()">
 							<span class="material-icons fs-19"> power_settings_new </span>
 							<span class="fs-14 px-2 text-body">{{ 'others.sign_out' | translate }}</span>

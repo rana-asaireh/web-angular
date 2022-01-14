@@ -2965,5 +2965,9 @@
         "at_least_one_field_should_be_filled": "At least one field should be filled",
         "start_date_should_be_less_than_end_date": "Start date should be less than end date",
         "please_fill_both_dates": "Please fill in both dates"
+    },
+    "user_settings": {
+        "change_password": "Change Password",
+        "change_profile_picture": "Change profile picture"
     }
 }

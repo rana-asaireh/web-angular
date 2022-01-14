@@ -30,7 +30,7 @@ export class ChangeProfilePictureComponent implements OnInit {
 			hideTopLabel: true,
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
-			mainHint: '',
+			mainHint: 'user_settings.change_profile_picture',
 			disableDeleteButton: false,
 			showPreviewContainer: true,
 		},
@@ -40,14 +40,17 @@ export class ChangeProfilePictureComponent implements OnInit {
 		this.formGroup.addControl('uploadedFile', this.inputsGeneratorService.generateFormControl(this.uploadInput));
 	}
 
-	onFileUpdated(fileKey: string): void {
-		this.usersService.updateProfilePicture(fileKey).subscribe(() => {
-			this.currentUserService.setProfilePicture(fileKey);
-			// TODO: add new current-user-service method to update user profile, check logo implementation
-			this.toastService.show(
-				this.translateService.instant('settings.admin.users.profile_picture_updated_successfully'),
-				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-			);
-		});
+	onFileUpdated($event: any): void {
+		const fileKey = $event.uploadResponse?.file_key;
+		if (fileKey) {
+			this.usersService.updateProfilePicture(fileKey).subscribe(() => {
+				this.currentUserService.setProfilePicture(fileKey);
+				this.toastService.show(
+					this.translateService.instant('settings.admin.users.profile_picture_updated_successfully'),
+					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+				);
+				this.formGroup.reset({});
+			});
+		}
 	}
 }

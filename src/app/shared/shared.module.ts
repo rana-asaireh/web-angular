@@ -80,7 +80,6 @@ import { DateRangeComponent } from './components/left-side-filter/date-range/dat
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
-import { UploadModalComponent } from './components/upload-modal/upload-modal.component';
 
 const components = [
 	TextBoxComponent,
@@ -148,7 +147,6 @@ const components = [
 	SocialButtonsContentComponent,
 	DateRangeComponent,
 	JobPostPrettyStatusComponent,
-	UploadModalComponent,
 ];
 
 @NgModule({
