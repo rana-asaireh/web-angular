@@ -36,7 +36,8 @@ export class FunnelAnalyticsComponent implements OnChanges {
 	}
 
 	translateField(field: AnalysisItemValue): string {
-		let title = field.name?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name;
+		const translation = field.name?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()];
+		let title = translation?.name || translation?.job_post;
 		if (!title) {
 			if (field?.name) {
 				title = field.name;
