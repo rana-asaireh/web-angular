@@ -151,7 +151,7 @@ export class CreatePopupComponent implements OnInit {
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
 		this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
-		this.fileUploadDone = this.inputNames.indexOf('icon') <= -1;
+		this.fileUploadDone = this.inputNames.indexOf('icon') > -1;
 	}
 
 	get translationsFormGroup(): FormGroup {
