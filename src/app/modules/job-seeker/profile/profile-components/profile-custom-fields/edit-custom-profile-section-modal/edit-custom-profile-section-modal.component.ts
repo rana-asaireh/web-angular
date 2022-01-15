@@ -30,11 +30,13 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 	}
 
 	submitField(): void {
-		this.activeModal.close(this.sectionsFormArray);
 		this.profileService
-			.updateCustomField(this.sectionsFormArray.value[this.sectionIndex].fields[this.activeFieldIndex])
-			.subscribe(() => {
-				this.activeModal.close(this.sectionsFormArray);
+			.updateCustomField(this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex])
+			.subscribe((data: any) => {
+				this.activeModal.close({
+					data,
+					key: this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex]?.key,
+				});
 			});
 	}
 }

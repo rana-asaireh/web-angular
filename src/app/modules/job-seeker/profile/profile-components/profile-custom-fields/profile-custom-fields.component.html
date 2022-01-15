@@ -14,24 +14,26 @@
 			<div
 				class="d-flex w-100 p-3 bg-white light-shadow primary-border primary-radius main-info-card justify-content-between"
 			>
-				<div>
-					<label class="text-capitalize text-headings">{{ field.label | translate }}</label>
+				<div class="pr-2">
+					<label class="text-capitalize d-inline text-headings">{{ field.label | translate }}</label>
 					<span *ngIf="field.type !== composite"
 						>:
-						<span class="fs-14">{{
-							getFieldValue(profileData?.custom_fields[field.key], field.type)
-						}}</span>
+						<span class="fs-14">
+							{{ profileData[field.key] | customFieldValue }}
+						</span>
 					</span>
-					<div *ngIf="field.type === composite">
+					<div class="mt-2" *ngIf="field.type === composite">
 						<div
 							*ngFor="
-								let compositeValue of getFieldValue(profileData?.custom_fields[field.key], field.type)
+								let compositeValue of profileData.custom_fields[field.key];
+								let compositeIndex = index
 							"
 							class="mb-3"
 						>
-							<div *ngFor="let compositeField of field.children">
-								{{ compositeField.label | translate }}:
-								<span>{{ compositeValue[compositeField.key] }}</span>
+							<div class="fs-13" *ngFor="let compositeField of field.children">
+								<span class="font-weight-bold">{{ compositeField.label | translate }}</span
+								>:
+								{{ compositeValue[compositeField.key] | customFieldValue }}
 							</div>
 						</div>
 					</div>

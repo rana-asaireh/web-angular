@@ -1,4 +1,5 @@
 import { AgePipe } from '@shared/pipes/age.pipe';
+import { CustomFieldValuePipe } from './profile/pipe/custom-field-value.pipe';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -132,6 +133,7 @@ const components = [
 	RegistrationFormSectionFormComponent,
 	ProfileCustomFieldsComponent,
 	EditCustomProfileSectionModalComponent,
+	CustomFieldValuePipe,
 ];
 @NgModule({
 	declarations: components,
@@ -144,7 +146,7 @@ const components = [
 		NgbModule,
 		FormBuilderModule,
 	],
-	providers: [AgePipe],
+	providers: [AgePipe, CustomFieldValuePipe],
 	exports: [components],
 })
 export class JobSeekerModule {}

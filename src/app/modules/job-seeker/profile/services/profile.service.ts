@@ -17,7 +17,7 @@ export class ProfileService {
 			map((result: any) => {
 				return {
 					...result,
-					...result.custom_fields,
+					...JSON.parse(JSON.stringify(result.custom_fields)),
 				};
 			}),
 		);

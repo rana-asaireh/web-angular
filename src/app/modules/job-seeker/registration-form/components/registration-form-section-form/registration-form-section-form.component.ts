@@ -531,7 +531,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 			const sectionFieldControl: any[] = [];
 			// get target affected field in composite
-			if (targetFieldIndex[0].subFieldIndex > -1) {
+			if (targetFieldIndex[0]?.subFieldIndex > -1) {
 				const arrayTargetControl: FormArray = this.sectionField(
 					targetFieldIndex[0].sectionIndex,
 					targetFieldIndex[0].fieldIndex,
