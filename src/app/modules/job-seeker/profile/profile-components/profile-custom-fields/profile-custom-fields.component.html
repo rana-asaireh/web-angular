@@ -15,7 +15,6 @@
 				class="d-flex w-100 p-3 bg-white light-shadow primary-border primary-radius main-info-card justify-content-between"
 			>
 				<div>
-					{{ field._id }}
 					<label class="text-capitalize text-headings">{{ field.label | translate }}</label>
 					<span *ngIf="field.type !== composite"
 						>:
@@ -31,9 +30,7 @@
 							class="mb-3"
 						>
 							<div *ngFor="let compositeField of field.children">
-								{{ compositeField._id }}
 								{{ compositeField.label | translate }}:
-
 								<span>{{ compositeValue[compositeField.key] }}</span>
 							</div>
 						</div>
@@ -44,7 +41,7 @@
 					icon="edit"
 					classes="px-1 rounded btn-sm btn-outline-primary"
 					font="fs-16"
-					(clicked)="editCustomSection(section, sectionIndex, fieldIndex, field)"
+					(clicked)="editCustomField(section, sectionIndex, fieldIndex, field)"
 				></hyr-button>
 			</div>
 		</div>

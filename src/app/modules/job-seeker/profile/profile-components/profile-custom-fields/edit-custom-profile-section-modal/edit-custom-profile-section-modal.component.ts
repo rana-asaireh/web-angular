@@ -1,5 +1,5 @@
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { RegistrationFormSection } from '@shared/models/registration-form.model';
+import { RegistrationFormSection, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Profile } from '@shared/models/profile.model';
@@ -19,18 +19,18 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 	@Input() profileData!: Profile;
 	@Input() fieldToEdit!: DynamicInput;
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
-
-	registrationFormStep: any;
+	registrationFormStep!: RegistrationFormStep;
 	constructor(public activeModal: NgbActiveModal, private profileService: ProfileService) {}
 
 	ngOnInit(): void {
 		this.registrationFormStep = {
+			...this.registrationFormStep,
 			sections: this.customSections,
 		};
-		console.log(this.sectionsFormArray);
 	}
 
 	submitField(): void {
+		this.activeModal.close(this.sectionsFormArray);
 		this.profileService
 			.updateCustomField(this.sectionsFormArray.value[this.sectionIndex].fields[this.activeFieldIndex])
 			.subscribe(() => {

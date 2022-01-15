@@ -38,13 +38,14 @@ export class ProfileCustomFieldsComponent implements OnInit {
 			const lang = this.currentUserService.getCurrentLanguage();
 			return value.translations?.[upperCase(lang)].job_seeker;
 		} else if (fieldType === COMPOSITE) {
+			// TODO:: loop on all fields
 			return value;
 		} else {
 			return value;
 		}
 	}
 
-	editCustomSection(
+	editCustomField(
 		section: RegistrationFormSection,
 		sectionIndex: number,
 		fieldIndex: number,
@@ -68,7 +69,9 @@ export class ProfileCustomFieldsComponent implements OnInit {
 				// TODO:: check why phone in compo not editable
 				// TODO:: format the date
 				// TODO:: show the image if the field is image
-				// this.profileData = {...profileData};
+				// this.profileData['custom_44'] = 'test update value'
+				// console.log(this.profileData);
+				// this.profileData = {...this.profileData};
 			},
 			() => {},
 		);
