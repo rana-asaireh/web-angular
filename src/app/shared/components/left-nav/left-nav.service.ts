@@ -535,7 +535,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'login-providers',
-				title: 'technical_settings.login_providers',
+				title: 'technical_settings.login_providers.login_providers',
 				id: '14',
 				icon: '<span class="material-icons-outlined">input</span>',
 				children: [],

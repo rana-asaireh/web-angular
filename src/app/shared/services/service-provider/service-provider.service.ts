@@ -40,7 +40,7 @@ export class ServiceProviderService {
 		);
 	}
 
-	updateLoginProviders(payload: any): Observable<any> {
+	updateLoginProviders(payload: ServiceProvider): Observable<any> {
 		return this.http.patch(apiPaths.technical_settings.updateLogin, payload);
 	}
 

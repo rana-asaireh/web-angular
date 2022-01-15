@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { UserData } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -118,20 +119,20 @@ export class AuthService {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
 
-	linkedinLogin(code: string): Observable<any> {
+	linkedinLogin(code: string): Observable<UserData> {
 		return this.http.post(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
-			map((userData: any) => {
+			map(userData => {
 				this.currentUser.setUserData(userData, true);
-				return userData;
+				return userData as UserData;
 			}),
 		);
 	}
 
-	facebookLogin(accessToken: string): Observable<any> {
+	facebookLogin(accessToken: string): Observable<UserData> {
 		return this.http.post(apiPaths.auth.facebook, { access_token: accessToken }, this.httpOptions).pipe(
-			map((userData: any) => {
+			map(userData => {
 				this.currentUser.setUserData(userData, true);
-				return userData;
+				return userData as UserData;
 			}),
 		);
 	}

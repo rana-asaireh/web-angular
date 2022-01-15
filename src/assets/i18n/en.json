@@ -119,7 +119,9 @@
         "privacy_policy": "Privacy Policy",
         "and": "and",
         "terms_of_service": "Terms of Service",
-        "apply": "apply"
+        "apply": "apply",
+        "continue_with_facebook": "Continue with Facebook",
+        "continue_with_linkedin": "Continue with Linkedin"
     },
     "settings": {
         "exportable_fields": {
@@ -2895,10 +2897,12 @@
         "criteriaApplicantNationality": "criteriaApplicantNationality",
         "date_of_birth": "date_of_birth",
         "marital_status": "marital_status",
-        "login_providers": "Login Providers",
-        "login_providers.client_id": "Client id",
-        "login_providers.client_secret": "Client Secret",
-        "login_providers.app_id": "App id"
+        "login_providers": {
+            "login_providers": "Login Providers",
+            "client_id": "Client id",
+            "client_secret": "Client Secret",
+            "app_id": "App id"
+        }
     },
     "internal_database": {
         "current_status": "Current Status",

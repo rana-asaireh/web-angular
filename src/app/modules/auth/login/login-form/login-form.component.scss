@@ -15,3 +15,15 @@
 		color: #9b9b9b;
 	}
 }
+
+.social-login-btn {
+	color: white;
+
+	&.facebook {
+		background-color: #1877f2;
+	}
+
+	&.linkedin {
+		background-color: #0077b5;
+	}
+}

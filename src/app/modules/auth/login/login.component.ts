@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ReCaptchaV3Service } from 'ng-recaptcha';
@@ -52,14 +52,34 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
 		const type = this.activatedRoute.snapshot.queryParams.type;
-		if (type === 'linkedin') {
+		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.serviceProviderService.getPublicLoginProviders().subscribe(data => {
+		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ServiceProvider[]) => {
+			const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
+			if (facebookProvider) {
+				this.loadFacebookScript(facebookProvider);
+			}
 			this.loginProviders = data;
 		});
-		const onFacebookLogin = 'onFacebookLogin';
-		window[onFacebookLogin] = this.onFacebookLogin;
+	}
+
+	loadFacebookScript(facebook: ServiceProvider): void {
+		const initFuncName = 'fbAsyncInit';
+		window[initFuncName] = () => {
+			FB.init({
+				appId: facebook.required_fields.app_id,
+				autoLogAppEvents: true,
+				xfbml: true,
+				version: 'v12.0',
+			});
+		};
+		const facebookScript = document.createElement('script');
+		facebookScript.src = 'https://connect.facebook.net/en_US/all.js';
+		facebookScript.async = true;
+		facebookScript.defer = true;
+		facebookScript.crossOrigin = 'anonymous';
+		document.head.appendChild(facebookScript);
 	}
 
 	submitLogin = (loginData: any) => {
@@ -117,21 +137,24 @@ export class LoginComponent implements OnInit, OnDestroy {
 		);
 	};
 
-	onFacebookLogin = (): void => {
+	facebookLogin = (): void => {
 		this.isLoading = true;
-		FB.getLoginStatus((response: any) => {
-			if (response.status === 'connected') {
-				this.authService.facebookLogin(response.authResponse.accessToken).subscribe(
-					() => {
-						this.onLoginPassed();
-					},
-					error => {
-						this.isLoading = false;
-						this.errorMsg = error?.error?.message;
-					},
-				);
-			}
-		});
+		FB.login(
+			(response: any) => {
+				if (response.status === 'connected') {
+					this.authService.facebookLogin(response.authResponse.accessToken).subscribe(
+						() => {
+							this.onLoginPassed();
+						},
+						error => {
+							this.isLoading = false;
+							this.errorMsg = error?.error?.message;
+						},
+					);
+				}
+			},
+			{ scope: 'public_profile,email' },
+		);
 	};
 
 	ngOnDestroy(): void {

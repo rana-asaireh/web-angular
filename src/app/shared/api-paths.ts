@@ -541,7 +541,7 @@ export const apiPaths = {
 		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
 		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
 		updateSMS: `${environment.apiPath}/technical-settings/sms`,
-		updateLogin: `${environment.apiPath}/technical-settings/login`,
+		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 	},
 };

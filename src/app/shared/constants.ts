@@ -627,3 +627,8 @@ export const JOB_STATUS = {
 	PUBLISHED_ON_HOLD: 'Published - On Hold',
 	PUBLISHED_CANCELLED: 'Published - Cancelled',
 };
+
+export const LOGIN_PROVIDERS = {
+	FACEBOOK: 'facebook',
+	LINKEDIN: 'linkedin',
+};

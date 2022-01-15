@@ -117,7 +117,9 @@
 		"privacy_policy": "سياسة جوجل الخاصة",
 		"and": "و",
 		"terms_of_service": "شروط الخدمة",
-		"apply": "تطبق"
+		"apply": "تطبق",
+		"continue_with_facebook": "الإستمرار عن طريق فيسبوك",
+		"continue_with_linkedin": "الإستمرار عن طريق لنكد ان"
 	},
 	"settings": {
 		"exportable_fields": {
@@ -2702,10 +2704,12 @@
 		"criteriaApplicantNationality": "معايير جنسية مقدم الطلب",
 		"date_of_birth": "تاريخ_الميلاد",
 		"marital_status": "الحالة_الزوجبة",
-		"login_providers": "مزودات تسجيل الدخول",
-        "login_providers.client_id": "رقم العميل",
-        "login_providers.client_secret": "سر العميل",
-        "login_providers.app_id": "رقم التطبيق"
+		"login_providers": {
+			"login_providers": "مزودات تسجيل الدخول",
+			"client_id": "رقم العميل",
+			"client_secret": "سر العميل",
+			"app_id": "رقم التطبيق"
+		}
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
