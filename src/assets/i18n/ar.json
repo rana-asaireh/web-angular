@@ -211,7 +211,8 @@
 			"forms.create": "يخلق",
 			"forms.edit": "تحديث",
 			"users.create.user_created_success": "تم إنشاء المستخدم بنجاح",
-			"users.create.user_updated_success": "تم تحديث المستخدم بنجاحy"
+			"users.create.user_updated_success": "تم تحديث المستخدم بنجاحy",
+			"users.profile_picture_updated_successfully": "تم تحديث الصورة الشخصية بنجاح"
 		},
 		"dropdown_values": {
 			"genders": "الجنس",
@@ -1334,7 +1335,8 @@
 		"min": "الحد الأدنى",
 		"max": "الحد الأعلى",
 		"from": "من",
-		"to": "إلى"
+		"to": "إلى",
+		"change_profile_picture": "تعديل الصورة الشخصية"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -2780,5 +2782,9 @@
 		"at_least_one_field_should_be_filled": "يجب ملء حقل واحد على الأقل",
 		"start_date_should_be_less_than_end_date": "يجب أن يكون تاريخ البدء أقل من تاريخ الانتهاء",
 		"please_fill_both_dates": "يرجى ملء كلا التاريخين"
-	}
+	},
+	"user_settings": {
+        "change_password": "تعديل كلمة السر",
+        "change_profile_picture": "تغيير الصورة الشخصية"
+    }
 }

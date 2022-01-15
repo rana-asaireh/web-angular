@@ -224,7 +224,8 @@
             "forms.edit": "Update",
             "users.create.user_created_success": "User created successfully",
             "users.create.user_updated_success": "User updated successfully",
-            "users": "Users"
+            "users": "Users",
+            "users.profile_picture_updated_successfully": "Profile picture was updated succesfully!"
         },
         "dropdown_values": {
             "genders": "Genders",
@@ -1424,7 +1425,8 @@
         "min": "Min",
         "max": "Max",
         "from": "From",
-        "to": "To"
+        "to": "To",
+        "change_profile_picture": "Change profile picture"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -2969,5 +2971,9 @@
         "at_least_one_field_should_be_filled": "At least one field should be filled",
         "start_date_should_be_less_than_end_date": "Start date should be less than end date",
         "please_fill_both_dates": "Please fill in both dates"
+    },
+    "user_settings": {
+        "change_password": "Change Password",
+        "change_profile_picture": "Change profile picture"
     }
 }
