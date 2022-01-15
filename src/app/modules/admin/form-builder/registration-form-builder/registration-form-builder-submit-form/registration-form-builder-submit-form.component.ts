@@ -179,6 +179,36 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		}
 	}
 
+	checkIfSameFieldAlreadyAdded(addedField: DynamicInput): boolean {
+		return this.formSteps.every((step: RegistrationFormStep) => {
+			return step.sections.every((section: RegistrationFormSection) => {
+				return section.fields.every((field: DynamicInput) => {
+					// if the added and already added fields are composites
+					if (addedField.children?.length && field.children?.length) {
+						return field.children.every((compositeField: DynamicInput) => {
+							return addedField.children?.every((compositeAddedField: DynamicInput) => {
+								return compositeField._id !== compositeAddedField._id;
+							});
+						});
+					}
+					// if the added field is composite and already added fields not composite
+					else if (addedField.children?.length && !field.children?.length) {
+						return addedField.children.every((compositeAddedField: DynamicInput) => {
+							return compositeAddedField._id !== field._id;
+						});
+					}
+					// // if  already added fields is a composite and if the added field not composite
+					else if (field.children?.length && !addedField.children?.length) {
+						return field.children.every((compositeField: DynamicInput) => {
+							return addedField._id !== compositeField._id;
+						});
+					}
+					return addedField._id !== field._id;
+				});
+			});
+		});
+	}
+
 	onDropInFormTemplateSection($event: any): void {
 		// prevent add city or university without country
 		if (
@@ -213,18 +243,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 		// prevent adding same field shared with composite
 		if (this.currentMoveType === this.moveTypes.EXTERNAL) {
-			const isNoAlreadySameFieldAdded = $event.list.every((field: DynamicInput) => {
-				return (
-					$event.event.data.children.every((compositeField: DynamicInput) => {
-						return compositeField._id !== field._id;
-					}) &&
-					field.children?.every((compositeField: DynamicInput) => {
-						return compositeField._id !== $event.event.data._id;
-					})
-				);
-			});
+			// prevent add field already there
+			const canAddField = this.checkIfSameFieldAlreadyAdded($event.event.data);
 
-			if (!isNoAlreadySameFieldAdded) {
+			if (!canAddField) {
 				this.showAlertModal('settings.form_builder.same_field_already_added');
 				return;
 			}
