@@ -29,6 +29,7 @@ export interface User {
 	registration_form?: string;
 	__v: number;
 	parent?: Agency;
+	profile_picture?: string;
 }
 export interface UsersList {
 	docs?: User[];

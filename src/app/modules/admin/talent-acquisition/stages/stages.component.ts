@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, LANGUAGE, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -14,7 +14,7 @@ import { Admin } from '@shared/models/admin.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { Filters } from '@shared/models/filterAccordionSection.model';
+import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -58,6 +58,7 @@ export class StagesComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
 	leftSideFilterFormValue: any = {};
+	filterSchema: FilterValueSchema[] = [];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -90,8 +91,8 @@ export class StagesComponent implements OnInit {
 	loadJobRecruiters(jobRecruiters: Admin[]): void {
 		this.jobRecruiters = jobRecruiters;
 		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
-           the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
-           access correctly */
+		   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
+		   access correctly */
 		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
 			// this means this is the hiring manager of the job
 			// show only the download cv action
@@ -122,22 +123,8 @@ export class StagesComponent implements OnInit {
 		});
 
 		this.stagesList = stages;
-
-		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
-			// this means this is the hiring manager of the job so show only the shared stage
-			this.goToSharedStage();
-		} else {
-			const urlParams = this.processFilterService.processFilters([], isOnLoad);
-			this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
-		}
-	}
-
-	goToSharedStage(): void {
-		const stage = this.getStage(STAGE_ACTIONS.PROFILE_APPROVAL);
-		if (stage) {
-			this.activeStage = stage;
-			this.getApplicantsList(this.jobId, this.activeStage._id);
-		}
+		const urlParams = this.processFilterService.processFilters([], isOnLoad);
+		this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -301,7 +288,7 @@ export class StagesComponent implements OnInit {
 		}
 		formGroupValue = formGroupValue?.formValue;
 		this.leftSideFilterFormValue = formGroupValue;
-		const filterSchema = [
+		this.filterSchema = [
 			{
 				name: 'agency',
 				control: formGroupValue?.agency,
@@ -376,6 +363,17 @@ export class StagesComponent implements OnInit {
 				control: formGroupValue?.professionalInformation?.yearsOfExperience?.to,
 				single: true,
 				limit: formGroupValue?.professionalInformation?.yearsOfExperience?.toEqualsMax,
+			},
+			{
+				name: 'matching_score_from',
+				control: formGroupValue?.professionalInformation?.matching_score?.from,
+				single: true,
+			},
+			{
+				name: 'matching_score_to',
+				control: formGroupValue?.professionalInformation?.matching_score?.to,
+				single: true,
+				limit: formGroupValue?.professionalInformation?.matching_score?.toEqualsMax,
 			},
 			{
 				name: 'salary_from',
@@ -495,11 +493,12 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 		];
-		const params = this.processFilterService.processFilters(filterSchema);
+		const params = this.processFilterService.processFilters(this.filterSchema);
 		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
 	}
 
 	reset(): void {
+		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 

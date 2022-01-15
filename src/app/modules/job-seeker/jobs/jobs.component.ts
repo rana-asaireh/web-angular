@@ -6,5 +6,8 @@ import { Router } from '@angular/router';
 	styleUrls: ['./jobs.component.scss'],
 })
 export class JobsComponent {
-	constructor(public router: Router) {}
+	activeId = '/job-seeker/jobs';
+	constructor(public router: Router) {
+		this.activeId = router.url.split('?')[0];
+	}
 }

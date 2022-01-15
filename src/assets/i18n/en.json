@@ -224,7 +224,8 @@
             "forms.edit": "Update",
             "users.create.user_created_success": "User created successfully",
             "users.create.user_updated_success": "User updated successfully",
-            "users": "Users"
+            "users": "Users",
+            "users.profile_picture_updated_successfully": "Profile picture was updated succesfully!"
         },
         "dropdown_values": {
             "genders": "Genders",
@@ -1425,7 +1426,8 @@
         "min": "Min",
         "max": "Max",
         "from": "From",
-        "to": "To"
+        "to": "To",
+        "change_profile_picture": "Change profile picture"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -1760,6 +1762,7 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "s": "'s",
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
         "location": "Location",
         "active": "Active",
@@ -1954,6 +1957,9 @@
         "accept": "Accept",
         "reject": "Reject",
         "has_shared_with_you": "has shared with you",
+        "for_job": "For job",
+        "on_the": "on the",
+        "for_candidate": "for a candidate",
         "for_approval": "For approval",
         "move_to_short_list": "Move to short list",
         "grade": "Grade",
@@ -2023,7 +2029,9 @@
         "requested_at": "Requested at:",
         "waiting_to_offer_to_be_shared": "Waiting offer to be shared",
         "waiting_approver_action": "Waiting approver action",
-        "has_shared": "has shared",
+        "has_shared_offer": "has shared an offer",
+        "the_offer": "the offer",
+        "position": "position",
         "with_you": "with you",
         "reject_reason": "Reject Reason",
         "approve_comment": "Approve Comment",
@@ -2964,5 +2972,9 @@
         "at_least_one_field_should_be_filled": "At least one field should be filled",
         "start_date_should_be_less_than_end_date": "Start date should be less than end date",
         "please_fill_both_dates": "Please fill in both dates"
+    },
+    "user_settings": {
+        "change_password": "Change Password",
+        "change_profile_picture": "Change profile picture"
     }
 }
