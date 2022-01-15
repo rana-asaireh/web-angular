@@ -10,6 +10,10 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { LANGUAGE, USER_TYPES } from '@shared/constants';
 import { Location } from '@angular/common';
 import { upperCase } from '@shared/utilities/string';
+import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { Tag } from '@shared/models/tag.model';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -31,6 +35,8 @@ export class ApplicationPageComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private currentUserService: CurrentUserService,
 		private location: Location,
+		private candidateSearchService: CandidateSearchService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -109,5 +115,37 @@ export class ApplicationPageComponent implements OnInit {
 
 	goBack(): void {
 		this.location.back();
+	}
+
+	addTags(event: any): void {
+		const tags = this.concatenateTags(event, this.profile);
+		this.submitTags(tags, this.profile._id);
+	}
+
+	submitTags(tags: any, id: string): void {
+		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
+			this.toastService.show('candidate_search.tags_success', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.loadApplication();
+		});
+	}
+
+	concatenateTags($event: any, jobseeker: Profile): Tag[] {
+		const tags = $event?.tags?.map((tag: any) => {
+			return {
+				name: tag.label,
+			};
+		});
+
+		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
+			return {
+				name: tag.name,
+			};
+		});
+
+		const newTags = tags ? [...tags] : [];
+		return [...oldTags, ...newTags];
 	}
 }
