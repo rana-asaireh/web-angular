@@ -21,6 +21,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
+	@Output() uploadStarted = new EventEmitter<any>();
 	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
 	maxFileSize = FILE_MAX_SIZE;
 	isButtonDisabled = false;
@@ -63,6 +64,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	fileAdded(): void {
 		if (this.uploader) {
 			this.form?.controls[this.input?.key]?.setValue(this.uploader.files.map(file => file.fileName).join(','));
+			this.uploadStarted.emit({});
 		}
 	}
 

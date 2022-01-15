@@ -28,6 +28,7 @@ export class CreatePopupComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	showFromToErrorMsg = false;
 	showMinMaxErrorMsg = false;
+	uploadInProgress = false;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		type: 'text',
@@ -84,7 +85,6 @@ export class CreatePopupComponent implements OnInit {
 		},
 	});
 	uploadedLogo: any;
-	fileUploadDone = true;
 	translationInputs: InputBase[] = [];
 	translationInputSchema: InputBase<string> = new TextBox({
 		key: '',
@@ -151,7 +151,6 @@ export class CreatePopupComponent implements OnInit {
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
 		this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
-		this.fileUploadDone = this.inputNames.indexOf('icon') > -1;
 	}
 
 	get translationsFormGroup(): FormGroup {
@@ -164,7 +163,7 @@ export class CreatePopupComponent implements OnInit {
 
 	closeModal(): void {
 		this.form.markAllAsTouched();
-		if (!this.fileUploadDone) {
+		if (this.uploadInProgress) {
 			this.toast.show(this.translate.instant('settings.upload_not_done'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
@@ -187,10 +186,14 @@ export class CreatePopupComponent implements OnInit {
 	}
 
 	fileUpdated(): void {
-		this.fileUploadDone = true;
+		this.uploadInProgress = false;
 	}
 
 	fileRemoved(): void {
-		this.fileUploadDone = false;
+		this.uploadInProgress = false;
+	}
+
+	uploadStarted(): void {
+		this.uploadInProgress = true;
 	}
 }
