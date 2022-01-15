@@ -117,7 +117,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 				...params,
 				page,
 				approved: true,
-				active_interview: true,
+				active_interview: 'active',
 			})
 			.subscribe((data: any) => {
 				const response = this.processFilterService.parseResponse({ data, page });
