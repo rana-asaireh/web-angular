@@ -67,7 +67,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			if (removeAlreadySelectedFields) {
 				// remove field from fields list if already selected
 				this.compositeFieldsChildren.children?.forEach((field: DynamicInput) => {
-					this.removeItemFromAvailableInputsList(field._id as string);
+					this.removeItemFromAvailableInputsList(field.key as string);
 				});
 			}
 		});
@@ -79,14 +79,14 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			this.compositeFieldsChildren = fieldDetails;
 			// remove field from fields list if already selected
 			fieldDetails.children?.forEach((field: DynamicInput) => {
-				this.removeItemFromAvailableInputsList(field._id as string);
+				this.removeItemFromAvailableInputsList(field.key as string);
 			});
 		});
 	}
 
-	removeItemFromAvailableInputsList(id: string): void {
+	removeItemFromAvailableInputsList(key: string): void {
 		const itemIndex = this.availableInputsList.findIndex((field: DynamicInput) => {
-			return field._id === id;
+			return field.key === key;
 		});
 
 		if (itemIndex > -1) {
@@ -200,7 +200,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			if ($event.event.data.children?.length) {
 				this.showAlertModal('settings.form_builder.cant_add_composite_inside_composite');
 			} else {
-				this.removeItemFromAvailableInputsList($event.event.data?._id);
+				this.removeItemFromAvailableInputsList($event.event.data?.key);
 				this.addItemInDestinationArea($event);
 			}
 		}

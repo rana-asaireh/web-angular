@@ -106,7 +106,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			step.sections.forEach((section: RegistrationFormSection) => {
 				// remove field from fields list if already selected
 				section.fields?.forEach((field: DynamicInput) => {
-					this.removeItemFromAvailableInputsList(field._id as string);
+					this.removeItemFromAvailableInputsList(field.key as string);
 				});
 			});
 		});
@@ -169,9 +169,9 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		);
 	}
 
-	removeItemFromAvailableInputsList(id: string): void {
+	removeItemFromAvailableInputsList(key: string): void {
 		const itemIndex = this.availableInputsList.findIndex((section: DynamicInput) => {
-			return section._id === id;
+			return section.key === key;
 		});
 
 		if (itemIndex > -1) {
@@ -187,23 +187,23 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					if (addedField.children?.length && field.children?.length) {
 						return field.children.every((compositeField: DynamicInput) => {
 							return addedField.children?.every((compositeAddedField: DynamicInput) => {
-								return compositeField._id !== compositeAddedField._id;
+								return compositeField.key !== compositeAddedField.key;
 							});
 						});
 					}
 					// if the added field is composite and already added fields not composite
 					else if (addedField.children?.length && !field.children?.length) {
 						return addedField.children.every((compositeAddedField: DynamicInput) => {
-							return compositeAddedField._id !== field._id;
+							return compositeAddedField.key !== field.key;
 						});
 					}
-					// // if  already added fields is a composite and if the added field not composite
+					// if  already added fields is a composite and if the added field not composite
 					else if (field.children?.length && !addedField.children?.length) {
 						return field.children.every((compositeField: DynamicInput) => {
-							return addedField._id !== compositeField._id;
+							return addedField.key !== compositeField.key;
 						});
 					}
-					return addedField._id !== field._id;
+					return addedField.key !== field.key;
 				});
 			});
 		});
@@ -254,7 +254,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 		if ($event.list && $event.event.dropEffect === 'move') {
 			this.addItemInDestinationArea($event);
-			this.removeItemFromAvailableInputsList($event.event.data?._id);
+			this.removeItemFromAvailableInputsList($event.event.data?.key);
 		}
 
 		this.updateMoveFieldType(this.moveTypes.EXTERNAL);
