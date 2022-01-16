@@ -181,7 +181,6 @@ export class UserDetailComponent implements OnInit {
 			roles: user.roles.map((role: Role) => role._id),
 			admin_org_structures: user.admin_org_structures?.map((orgStructure: OrgStructure) => orgStructure._id),
 		});
-		console.log(user.admin_org_structures);
 		user.admin_org_structures?.forEach(orgStructure => {
 			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
 			if (!orgStructureFoundedInOptions) {
