@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { Tag } from '@shared/models/tag.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,5 +16,22 @@ export class TagsService {
 				return data.docs;
 			}),
 		);
+	}
+
+	concatenateTags($event: any, jobseeker: any): Tag[] {
+		const tags = $event?.tags?.map((tag: any) => {
+			return {
+				name: tag.label,
+			};
+		});
+
+		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
+			return {
+				name: tag.name,
+			};
+		});
+
+		const newTags = tags ? [...tags] : [];
+		return [...oldTags, ...newTags];
 	}
 }
