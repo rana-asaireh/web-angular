@@ -72,13 +72,6 @@ export class AgencyDocumentModalComponent implements OnInit {
 		});
 	}
 
-	fileUpdated(): void {
-		this.isFileUploaded = false;
-	}
-	fileRemoved(): void {
-		this.isFileUploaded = true;
-	}
-
 	createOrUpdateDocument(): void {
 		if (this.formGroup.valid) {
 			this.isFileUploaded = true;
@@ -114,5 +107,13 @@ export class AgencyDocumentModalComponent implements OnInit {
 		} else {
 			this.isFileUploaded = true;
 		}
+	}
+
+	fileUpdated(): void {
+		this.isFileUploaded = false;
+	}
+
+	fileRemoved(): void {
+		this.isFileUploaded = true;
 	}
 }
