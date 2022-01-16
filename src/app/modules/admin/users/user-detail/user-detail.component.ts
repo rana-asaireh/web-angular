@@ -179,6 +179,17 @@ export class UserDetailComponent implements OnInit {
 		this.form.patchValue({
 			...user,
 			roles: user.roles.map((role: Role) => role._id),
+			admin_org_structures: user.admin_org_structures?.map((orgSrt: OrgStructure) => orgSrt._id),
+		});
+		user.admin_org_structures?.map(orgSrt => {
+			const found = this.orgStructures.options?.some(el => el.key === orgSrt._id);
+			if (!found) {
+				this.orgStructures.options?.push({
+					id: this.orgStructures.options.length + 1,
+					key: orgSrt._id,
+					value: orgSrt.name,
+				});
+			}
 		});
 	}
 
