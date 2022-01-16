@@ -16,7 +16,7 @@ export class CertificatesModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData: { value: ProfileCertificate[] } | undefined;
 	@Input() submitCertificates = true;
-
+	loading = false;
 	constructor(
 		private profileService: ProfileService,
 		private toastService: ToastService,
@@ -29,6 +29,7 @@ export class CertificatesModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
+				this.loading = true;
 				this.formGroup.value.certificates = this.formGroup.value.certificates.map(
 					(item: ProfileCertificate) => {
 						return {
@@ -39,13 +40,19 @@ export class CertificatesModalComponent implements OnInit {
 					},
 				);
 				if (this.submitCertificates) {
-					this.profileService.submitCertificates(this.formGroup.value).subscribe(() => {
-						this.toastService.show('job_seeker.certificates_update_success', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.modal.close(true);
-					});
+					this.profileService.submitCertificates(this.formGroup.value).subscribe(
+						() => {
+							this.loading = false;
+							this.toastService.show('job_seeker.certificates_update_success', {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.modal.close(true);
+						},
+						() => {
+							this.loading = false;
+						},
+					);
 				} else {
 					this.modal.close(this.formGroup.value.certificates);
 				}

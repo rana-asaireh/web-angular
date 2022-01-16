@@ -12,11 +12,11 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 })
 export class GeneralInformationModalComponent implements OnInit {
 	@Input() sectionData = [];
-
+	loading = false;
 	public formGroup: FormGroup = new FormGroup({});
-
 	visualInformationFields = [];
 	socials: any[] = [];
+
 	constructor(
 		public modal: NgbActiveModal,
 		private ref: ChangeDetectorRef,
@@ -31,6 +31,7 @@ export class GeneralInformationModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
+				this.loading = true;
 				const data = {
 					...this.formGroup.value.general_information,
 					...this.formGroup.value.general_information.visual_information,
@@ -40,13 +41,16 @@ export class GeneralInformationModalComponent implements OnInit {
 						default: true,
 					},
 				};
-				this.profileService.submitGeneralInformation(data).subscribe(() => {
-					this.toastService.show('job_seeker.personal_information_update_success', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.modal.close(true);
-				});
+				this.profileService.submitGeneralInformation(data).subscribe(
+					() => {
+						this.toastService.show('job_seeker.personal_information_update_success', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.modal.close(true);
+					},
+					() => (this.loading = false),
+				);
 			}
 		}
 	}

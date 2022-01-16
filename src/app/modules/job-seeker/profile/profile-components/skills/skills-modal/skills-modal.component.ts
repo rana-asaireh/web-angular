@@ -13,6 +13,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 export class SkillsModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
+	loading = false;
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
@@ -24,13 +25,18 @@ export class SkillsModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
-				this.profileService.submitSkills(this.formGroup.value).subscribe(() => {
-					this.toastService.show('job_seeker.skills_update_success', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.modal.close(true);
-				});
+				this.loading = true;
+				this.profileService.submitSkills(this.formGroup.value).subscribe(
+					() => {
+						this.loading = false;
+						this.toastService.show('job_seeker.skills_update_success', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.modal.close(true);
+					},
+					() => (this.loading = false),
+				);
 			}
 		}
 	}

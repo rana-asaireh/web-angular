@@ -14,6 +14,8 @@ import { Tag } from '@shared/models/tag.model';
 export class TagsModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData: any;
+	loading = false;
+
 	constructor(
 		private profileService: ProfileService,
 		private toastService: ToastService,
@@ -26,6 +28,7 @@ export class TagsModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
+				this.loading = true;
 				const adminTags = this.sectionData?.value
 					?.filter((tag: Tag) => tag.created_by_employer)
 					.map((item: Tag) => {
@@ -41,13 +44,17 @@ export class TagsModalComponent implements OnInit {
 						};
 					})
 					.concat(adminTags);
-				this.profileService.submitTags(this.formGroup.value).subscribe(() => {
-					this.toastService.show('job_seeker.tags_update_success', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.modal.close(true);
-				});
+				this.profileService.submitTags(this.formGroup.value).subscribe(
+					() => {
+						this.loading = false;
+						this.toastService.show('job_seeker.tags_update_success', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.modal.close(true);
+					},
+					() => (this.loading = false),
+				);
 			}
 		}
 	}
