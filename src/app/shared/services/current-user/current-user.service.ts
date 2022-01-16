@@ -169,7 +169,7 @@ export class CurrentUserService {
 	}
 
 	showDynamicRegistrationForm(): boolean | undefined {
-		return this.getUserData()?.user?.dynamic_registration_form;
+		return this.getUserData()?.user?.registration_form?.dynamic_registration_form;
 	}
 
 	getUserType(): string {

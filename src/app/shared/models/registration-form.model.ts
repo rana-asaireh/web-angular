@@ -23,6 +23,7 @@ export interface RegistrationForm {
 	icon: string;
 	image: string;
 	is_background: boolean;
+	dynamic_registration_form?: boolean;
 	steps: RegistrationFormStep[];
 	// TODO:: to update TranslationDropdownValue to general name
 	translations: Translation;

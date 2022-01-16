@@ -50,7 +50,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 			this.redirectToSelectRegistrationForm();
 		}
 
-		if (userData.user.dynamic_registration_form) {
+		if (userData.user.registration_form?.dynamic_registration_form) {
 			this.router.navigate(['/job-seeker']);
 		}
 	}

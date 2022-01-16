@@ -48,7 +48,7 @@ export class RegistrationFormComponent implements OnInit {
 		this.getRegistrationFormData();
 
 		const userData = this.currentUserService.getUserData();
-		if (!userData.user.dynamic_registration_form) {
+		if (!userData.user.registration_form?.dynamic_registration_form) {
 			this.router.navigate(['/job-seeker/complete-registration']);
 		}
 	}

@@ -1,4 +1,5 @@
 import { Translation } from '@shared/models/translations.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 
 export interface User {
 	roles: Role[];
@@ -25,8 +26,7 @@ export interface User {
 	last_sign_in_ip: string;
 	preferred_lang: string;
 	nationality?: string;
-	registration_form?: string;
-	dynamic_registration_form?: boolean;
+	registration_form?: RegistrationForm;
 	__v: number;
 }
 export interface UsersList {
