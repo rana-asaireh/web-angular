@@ -83,8 +83,8 @@ export class OrgStructureService {
 		);
 	}
 
-	getCurrentUserOrgStructures(limit = 1000): Observable<OrgStructure[]> {
-		return this.http.get(apiPaths.admin.orgStructure.currentUser + `?limit=${limit}`).pipe(
+	getCurrentUserOrgStructures(params?: any): Observable<OrgStructure[]> {
+		return this.http.get(apiPaths.admin.orgStructure.currentUser, params ? { params } : {}).pipe(
 			map((data: any) => {
 				return data;
 			}),

@@ -93,7 +93,7 @@ export class JobSubmitComponent implements OnInit {
 
 	loadData(): void {
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures(1000),
+			this.orgStructureService.getCurrentUserOrgStructures({ deleted: 'true' }),
 			this.orgStructureUnitsService.getAdmins('active', 1000),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
