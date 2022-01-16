@@ -451,7 +451,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					? this.jobPost.basic_details.org_structure?.name
 					: '${Company_Name}',
 			},
-			{ name: '${Applicant_Name}', value: this.application.jobseeker?.full_name },
+			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{
 				name: '${Project_Location}',
 				value: `${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
@@ -466,13 +466,13 @@ export class OfferDetailsFormComponent implements OnInit {
 				name: '${Yearly_Salary}',
 				value: (this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.websiteSettings.default_currency,
 			},
-			{ name: '${Candidate_Nationality}', value: this.application.jobseeker?.nationality?.job_seeker },
-			{ name: '${Candidate_ID_Number}', value: this.application.jobseeker?.national_id || '' },
+			{ name: '${Candidate_Nationality}', value: this.application?.jobseeker?.nationality?.job_seeker },
+			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
 			{
 				name: '${Candidate_Address}',
-				value: `${this.application.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application.jobseeker?.current_country_of_residence?.job_seeker}`,
+				value: `${this.application?.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application?.jobseeker?.current_country_of_residence?.job_seeker}`,
 			},
-			{ name: '${Candidate_Phone_Number}', value: this.application.jobseeker?.mobile_number },
+			{ name: '${Candidate_Phone_Number}', value: this.application?.jobseeker?.mobile_number },
 			{
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
@@ -480,22 +480,22 @@ export class OfferDetailsFormComponent implements OnInit {
 					: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
 			},
 			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
-			{ name: '${Candidate_Email}', value: this.application.jobseeker?.email },
+			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },
 			{ name: '${Benefits}', value: this.benefitsList },
-			{ name: '${Candidate_Gender}', value: this.application.jobseeker?.gender?.job_seeker },
+			{ name: '${Candidate_Gender}', value: this.application?.jobseeker?.gender?.job_seeker },
 			{
 				name: '${Candidate_Country_Of_Residence}',
-				value: this.application.jobseeker?.current_country_of_residence.job_seeker,
+				value: this.application?.jobseeker?.current_country_of_residence.job_seeker,
 			},
 			{
 				name: '${Candidate_City_Of_Residence}',
-				value: this.application.jobseeker?.current_city_of_residence.job_seeker,
+				value: this.application?.jobseeker?.current_city_of_residence?.job_seeker,
 			},
 			{
 				name: '${Candidate_Date_Of_Birth}',
-				value: yearMonthDay(generateDateObject(this.application.jobseeker?.date_of_birth)),
+				value: yearMonthDay(generateDateObject(this.application?.jobseeker?.date_of_birth)),
 			},
-			{ name: '${Candidate_Marital_Status}', value: this.application.jobseeker?.marital_status?.job_seeker },
+			{ name: '${Candidate_Marital_Status}', value: this.application?.jobseeker?.marital_status?.job_seeker },
 			{
 				name: '${Org_Structure_Units}',
 				value: this.generateOrgStructureUnits(this.application.job_post.basic_details.org_structure_units),
