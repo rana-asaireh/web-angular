@@ -5,10 +5,11 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditCustomProfileSectionModalComponent } from './edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
 import { Profile } from '@shared/models/profile.model';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
-import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { COMPOSITE, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',
@@ -26,6 +27,7 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	composite = COMPOSITE;
 	@Input() activeFieldIndex = -1;
 	lang = '';
+	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	constructor(
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -38,6 +40,10 @@ export class ProfileCustomFieldsComponent implements OnInit {
 			sections: this.customSections,
 		};
 		this.lang = this.currentUserService.getCurrentLanguage();
+	}
+
+	getCustomFieldFile(file: string): string {
+		return apiPaths.files.getFile.replace('{file_key}', file);
 	}
 
 	editCustomField(

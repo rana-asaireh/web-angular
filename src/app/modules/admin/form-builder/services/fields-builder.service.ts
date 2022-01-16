@@ -8,6 +8,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { JobSeekerDynamicField } from '@shared/models/job-seeker-dynamic-field.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { snakeCase } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
@@ -81,7 +82,7 @@ export class FieldsBuilderService {
 	addCompositeField(payload: { formGroup: FormGroup; list: DynamicInput[] }): Observable<DynamicInput> {
 		return this.http
 			.post(apiPaths.admin.fieldsBuilder.addCustomField, {
-				key: payload.formGroup.value.compositeTitle,
+				key: snakeCase(payload.formGroup.value.compositeTitle)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
 				label: payload.formGroup.value.compositeTitle,
 				type: this.fieldTypes.composite,
 				allowed_effect: 'move',

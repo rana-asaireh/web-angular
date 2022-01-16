@@ -5,6 +5,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Profile } from '@shared/models/profile.model';
 import { FormArray } from '@angular/forms';
 import { ProfileService } from '../../../services/profile.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-edit-custom-profile-section-modal',
@@ -30,13 +32,25 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 	}
 
 	submitField(): void {
-		this.profileService
-			.updateCustomField(this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex])
-			.subscribe((data: any) => {
-				this.activeModal.close({
-					data,
-					key: this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex]?.key,
+		const fieldData = this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex];
+		// format dates
+		if (Array.isArray(fieldData[fieldData.key])) {
+			fieldData[fieldData.key].forEach((field: any) => {
+				Object.keys(field).forEach((subFieldKey: string) => {
+					if (field[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
+						field[subFieldKey][subFieldKey] = yearMonthDay(field[subFieldKey][subFieldKey]);
+					}
 				});
 			});
+		} else if (fieldData.type === INPUT_BUILDER_TYPES.DATE) {
+			fieldData[fieldData.key] = yearMonthDay(fieldData[fieldData.key]);
+		}
+
+		this.profileService.updateCustomField(fieldData).subscribe((data: any) => {
+			this.activeModal.close({
+				data,
+				key: this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex]?.key,
+			});
+		});
 	}
 }
