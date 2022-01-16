@@ -555,7 +555,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				// get target affected field outside composite
 			} else {
 				sectionFieldControl.push(
-					this.sectionField(targetFieldIndex[0].sectionIndex, targetFieldIndex[0].fieldIndex),
+					this.sectionField(targetFieldIndex[0]?.sectionIndex, targetFieldIndex[0]?.fieldIndex),
 				);
 			}
 

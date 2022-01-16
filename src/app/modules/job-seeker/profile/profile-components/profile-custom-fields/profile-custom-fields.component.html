@@ -18,8 +18,11 @@
 					<label class="text-capitalize d-inline text-headings">{{ field.label | translate }}</label>
 					<span *ngIf="field.type !== composite"
 						>:
-						<span class="fs-14">
-							{{ profileData[field.key] | customFieldValue }}
+						<span *ngIf="profileData['custom_fields'][field.key]._id">
+							{{ profileData['custom_fields'][field.key].translations[lang.toUpperCase()].job_seeker }}
+						</span>
+						<span *ngIf="!profileData['custom_fields'][field.key]._id">
+							{{ profileData['custom_fields'][field.key] }}
 						</span>
 					</span>
 					<div class="mt-2" *ngIf="field.type === composite">
@@ -33,7 +36,23 @@
 							<div class="fs-13" *ngFor="let compositeField of field.children">
 								<span class="font-weight-bold">{{ compositeField.label | translate }}</span
 								>:
-								{{ compositeValue[compositeField.key] | customFieldValue }}
+								<span
+									*ngIf="
+										profileData['custom_fields'][field.key][compositeIndex][compositeField.key]._id
+									"
+								>
+									{{
+										profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
+											.translations[lang.toUpperCase()].job_seeker
+									}}
+								</span>
+								<span
+									*ngIf="
+										!profileData['custom_fields'][field.key][compositeIndex][compositeField.key]._id
+									"
+								>
+									{{ profileData['custom_fields'][field.key][compositeIndex][compositeField.key] }}
+								</span>
 							</div>
 						</div>
 					</div>

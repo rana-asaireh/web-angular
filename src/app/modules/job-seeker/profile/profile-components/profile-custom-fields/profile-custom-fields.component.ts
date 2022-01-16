@@ -6,6 +6,7 @@ import { EditCustomProfileSectionModalComponent } from './edit-custom-profile-se
 import { Profile } from '@shared/models/profile.model';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { COMPOSITE } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',
@@ -23,12 +24,13 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	composite = COMPOSITE;
 	@Input() activeFieldIndex = -1;
 	lang = '';
-	constructor(public modalService: NgbModal) {}
+	constructor(public modalService: NgbModal, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.registrationFormStep = {
 			sections: this.customSections,
 		};
+		this.lang = this.currentUserService.getCurrentLanguage();
 	}
 
 	editCustomField(
@@ -52,7 +54,8 @@ export class ProfileCustomFieldsComponent implements OnInit {
 		inputConfigModalReference.componentInstance.activeFieldIndex = fieldIndex;
 		inputConfigModalReference.result.then(
 			(updatedField: any) => {
-				this.profileData[updatedField.key] = updatedField.data;
+				this.profileData[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
+				this.profileData.custom_fields[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
 			},
 			() => {},
 		);
