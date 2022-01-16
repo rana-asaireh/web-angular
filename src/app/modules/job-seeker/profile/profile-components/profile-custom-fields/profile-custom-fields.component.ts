@@ -5,8 +5,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EditCustomProfileSectionModalComponent } from './edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
 import { Profile } from '@shared/models/profile.model';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
-import { COMPOSITE } from '@shared/constants';
+import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',
@@ -24,7 +26,12 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	composite = COMPOSITE;
 	@Input() activeFieldIndex = -1;
 	lang = '';
-	constructor(public modalService: NgbModal, private currentUserService: CurrentUserService) {}
+	constructor(
+		public modalService: NgbModal,
+		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
+		private translate: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.registrationFormStep = {
@@ -56,6 +63,10 @@ export class ProfileCustomFieldsComponent implements OnInit {
 			(updatedField: any) => {
 				this.profileData[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
 				this.profileData.custom_fields[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
+				this.toastService.show(this.translate.instant('settings.form_builder.field_updated_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 			},
 			() => {},
 		);
