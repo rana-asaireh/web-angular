@@ -2774,7 +2774,8 @@
         "criteriaGender": "criteriaGender",
         "criteriaApplicantNationality": "criteriaApplicantNationality",
         "date_of_birth": "date_of_birth",
-        "marital_status": "marital_status"
+        "marital_status": "marital_status",
+        "show_dynamic_registration_form": "Show dynamic registration form"
     },
     "internal_database": {
         "current_status": "Current Status",

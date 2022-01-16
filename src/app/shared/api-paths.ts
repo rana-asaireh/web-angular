@@ -453,6 +453,7 @@ export const apiPaths = {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-form/main',
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
+		submitOldProfileStepData: environment.apiPath + '/job-seeker/complete-registration-legacy/',
 		profile: environment.apiPath + '/job-seeker/profile/',
 		submitSkills: `${environment.apiPath}/job-seeker/skills/`,
 		submitTags: `${environment.apiPath}/job-seeker/tags/`,

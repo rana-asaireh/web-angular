@@ -7,9 +7,15 @@ import { ProfileComponent } from './profile/profile.component';
 import { SettingsComponent } from './settings/settings.component';
 import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 import { RegistrationFormComponent } from './registration-form/registration-form.component';
+import { CompleteRegistrationFormComponent } from './complete-registration-form/complete-registration-form.component';
 
 const routes: Routes = [
 	{ path: '', component: RegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
+	{
+		path: 'complete-registration',
+		component: CompleteRegistrationFormComponent,
+		canActivate: [IsRegistrationCompletedGuard],
+	},
 	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },
 	{
 		path: 'jobs',

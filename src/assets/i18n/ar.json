@@ -2638,7 +2638,8 @@
 		"criteriaGender": "معايير الجنس",
 		"criteriaApplicantNationality": "معايير جنسية مقدم الطلب",
 		"date_of_birth": "تاريخ_الميلاد",
-		"marital_status": "الحالة_الزوجبة"
+		"marital_status": "الحالة_الزوجبة",
+        "show_dynamic_registration_form": "عرض نموذج التسجيل الداينميكي"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

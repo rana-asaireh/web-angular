@@ -26,6 +26,7 @@ export interface User {
 	preferred_lang: string;
 	nationality?: string;
 	registration_form?: string;
+	dynamic_registration_form?: boolean;
 	__v: number;
 }
 export interface UsersList {

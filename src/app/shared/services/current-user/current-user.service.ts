@@ -19,6 +19,7 @@ export class CurrentUserService {
 	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
 	headObserver: MutationObserver | null = null;
+	isDynamicRegistrationForm = false;
 
 	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
 
@@ -167,6 +168,10 @@ export class CurrentUserService {
 		this.userData.next(userData);
 	}
 
+	showDynamicRegistrationForm(): boolean | undefined {
+		return this.getUserData()?.user?.dynamic_registration_form;
+	}
+
 	getUserType(): string {
 		return this.getUserData()?.user?.type;
 	}
@@ -215,7 +220,7 @@ export class CurrentUserService {
 					return '/job-seeker/profile';
 				} else {
 					if (this.getRegistrationForm()) {
-						return '/job-seeker';
+						return this.showDynamicRegistrationForm() ? '/job-seeker' : '/job-seeker/complete-registration';
 					} else {
 						// show registration forms list to select from in case upload CV
 						return '/job-seeker/registration-forms-list';
