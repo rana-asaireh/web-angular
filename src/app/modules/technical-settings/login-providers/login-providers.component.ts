@@ -47,14 +47,14 @@ export class LoginProvidersComponent implements OnInit {
 	}
 
 	initializeForm(): void {
-		for (const loginProvider of this.loginProviders) {
+		this.loginProviders.forEach(loginProvider => {
 			const inputs: { [param: string]: InputBase } = {};
 			const providerGroup = new FormGroup({});
 			inputs.enabled = this.enabledInput;
 			this.enabledInput.value = !!loginProvider.enabled;
 			providerGroup.addControl('enabled', this.inputGeneratorService.generateFormControl(this.enabledInput));
 			const requiredFieldsGroup = new FormGroup({});
-			for (const field of Object.keys(loginProvider.required_fields)) {
+			Object.keys(loginProvider.required_fields).forEach(field => {
 				const input = new TextBox({
 					key: field,
 					label: `technical_settings.login_providers.${field}`,
@@ -65,14 +65,14 @@ export class LoginProvidersComponent implements OnInit {
 				});
 				requiredFieldsGroup.addControl(input.key, this.inputGeneratorService.generateFormControl(input));
 				inputs[field] = input;
-			}
+			});
 			providerGroup.addControl('required_fields', requiredFieldsGroup);
 			this.formGroup.addControl(loginProvider.name, providerGroup);
 			this.inputs[loginProvider.name] = inputs;
 			if (!loginProvider.enabled) {
 				this.onEnabledChange(loginProvider, false);
 			}
-		}
+		});
 	}
 
 	submitForm(): void {
@@ -94,7 +94,11 @@ export class LoginProvidersComponent implements OnInit {
 		fieldsGroup[functionName]();
 	}
 
-	getFormGroup(provider: ServiceProvider): FormGroup {
-		return (this.formGroup.controls[provider.name] as FormGroup).controls.required_fields as FormGroup;
+	getFormGroup(provider: ServiceProvider, requiredFields: boolean): FormGroup {
+		if (requiredFields) {
+			return (this.formGroup.controls[provider.name] as FormGroup).controls.required_fields as FormGroup;
+		} else {
+			return this.formGroup.controls[provider.name] as FormGroup;
+		}
 	}
 }
