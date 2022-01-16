@@ -91,24 +91,24 @@
 				</div>
 			</div>
 		</div>
-		<div class="col-12" *ngIf="!form.value.document && form.value?.inputTypes === 'date'">
+		<div class="col-12" *ngIf="!form.value.document">
 			<div class="d-flex flex-column">
 				<label class="mt-2">{{ 'settings.stages_builder.can_approve' | translate }}</label>
 				<div class="d-flex justify-content-between">
 					<hyr-form-input
-						[input]="recruiterCanApprove"
+						[input]="recruiterCanConfirm"
 						[form]="form"
-						(checkboxUpdated)="canApproveCheckboxUpdated()"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
 					></hyr-form-input>
 					<hyr-form-input
-						[input]="agencyCanApprove"
+						[input]="agencyCanConfirm"
 						[form]="form"
-						(checkboxUpdated)="canApproveCheckboxUpdated()"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
 					></hyr-form-input>
 					<hyr-form-input
-						[input]="candidateCanApprove"
+						[input]="candidateCanConfirm"
 						[form]="form"
-						(checkboxUpdated)="canApproveCheckboxUpdated()"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
 					></hyr-form-input>
 				</div>
 			</div>
@@ -134,8 +134,9 @@
 			(checkboxUpdated)="availableForJobSeekerUpdated()"
 		></hyr-form-input>
 		<hyr-form-input
-			[input]="canConfirm"
+			[input]="candidateCanConfirm"
 			[form]="form"
+			(checkboxUpdated)="canConfirmCheckboxUpdated()"
 			class="col-auto"
 			*ngIf="form.value.document && form.value.available_for_job_seeker"
 		></hyr-form-input>

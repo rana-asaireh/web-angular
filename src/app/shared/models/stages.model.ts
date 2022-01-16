@@ -78,7 +78,6 @@ export interface CheckListItem {
 	document: boolean;
 	two_way_upload: boolean;
 	available_for_job_seeker: boolean;
-	can_confirm: boolean;
 	details: any[];
 	deleted?: boolean;
 	input_definition?: DynamicInput;
@@ -86,7 +85,7 @@ export interface CheckListItem {
 	selectedProjectLocations?: any[];
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
-	can_approve: string[];
+	can_confirm: string[];
 }
 
 export interface ActionCategory {

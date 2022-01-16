@@ -131,10 +131,6 @@
 							{{ 'settings.stages_builder.available_for_job_seeker' | translate }}:
 							{{ (checkListItem.available_for_job_seeker ? 'others.yes' : 'others.no') | translate }}
 						</div>
-						<div class="mr-2" *ngIf="checkListItem.document && checkListItem.available_for_job_seeker">
-							{{ 'settings.stages_builder.can_confirm' | translate }}:
-							{{ (checkListItem.can_confirm ? 'others.yes' : 'others.no') | translate }}
-						</div>
 					</div>
 				</div>
 				<div class="fs-13">
