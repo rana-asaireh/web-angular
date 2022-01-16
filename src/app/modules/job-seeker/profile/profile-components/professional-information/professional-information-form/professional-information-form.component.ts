@@ -113,24 +113,29 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		placeholder: 'job_seeker.please_enter_your_total_years_of_experience',
 		validation: {
 			required: true,
+			min: 0,
 		},
 	});
 	lastMonthSalary: InputBase<string> = new TextBox({
 		key: 'last_month_salary',
 		value: '',
+		type: 'number',
 		label: 'job_seeker.last_month_salary',
 		placeholder: 'job_seeker.last_month_salary',
 		validation: {
 			required: true,
+			min: 0,
 		},
 	});
 	expectedMonthlySalary: InputBase<string> = new TextBox({
 		key: 'expected_monthly_salary',
 		value: '',
+		type: 'number',
 		label: 'job_seeker.expected_monthly_salary',
 		placeholder: 'job_seeker.expected_monthly_salary',
 		validation: {
 			required: true,
+			min: 0,
 		},
 	});
 
