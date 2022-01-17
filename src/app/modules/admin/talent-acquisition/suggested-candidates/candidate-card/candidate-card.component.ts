@@ -72,6 +72,11 @@ export class CandidateCardComponent implements OnInit {
 		this.currentExperience =
 			this.profile?.work_experiences.find((item: any) => item.default) ??
 			this.profile?.work_experiences.find((item: any) => item.currently_working);
+
+		const latestPosition = this.profile?.internal_database_fields?.additional_info?.latest_position;
+		if (latestPosition) {
+			this.currentExperience = { ...this.currentExperience, job: latestPosition } as WorkExperience;
+		}
 		this.getProfileImage();
 		this.applicantObject = this.generateApplicantObject(this.profile);
 		if (this.profile.folder) {
