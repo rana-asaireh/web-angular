@@ -134,9 +134,8 @@ export class ReminderSubmitFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getRemindersActions();
-
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+			this.getRemindersActions();
 			this.reminderId = params.get('id') as string;
 			if (this.reminderId) {
 				this.getReminder();
@@ -145,9 +144,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 	}
 
 	actionChanged(event: any): void {
-		this.selectedAction = this.actionsList.find((action: ReminderActionModel) => {
-			return action._id === event.id;
-		});
+		this.setSelectedAction({ action: { _id: event.id } });
 	}
 
 	getRemindersActions(): void {
@@ -173,9 +170,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 	getReminder(): void {
 		this.remindersService.getReminder(this.reminderId).subscribe((data: Reminder) => {
 			this.reminder = data;
-			this.selectedAction = this.actionsList.find((action: ReminderActionModel) => {
-				return action._id === data.action._id;
-			});
+			this.setSelectedAction(this.reminder);
 			this.formGroup.patchValue({
 				action: data.action._id,
 				frequency_value: data.frequency.value,
@@ -264,5 +259,11 @@ export class ReminderSubmitFormComponent implements OnInit {
 
 	goBack(): void {
 		this.location.back();
+	}
+
+	setSelectedAction(data: Reminder | { action: { _id: string } }): void {
+		this.selectedAction = this.actionsList.find((action: ReminderActionModel) => {
+			return action._id === data.action._id;
+		});
 	}
 }
