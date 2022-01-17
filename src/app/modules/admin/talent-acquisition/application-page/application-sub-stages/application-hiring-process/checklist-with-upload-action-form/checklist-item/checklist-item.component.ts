@@ -355,11 +355,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		if (!this.item.document) {
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-				return this.item.can_confirm?.includes('Candidate');
+				return this.item.can_confirm?.includes(IN_CHARGE.CANDIDATE);
 			} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				return this.item.can_confirm?.includes('Agency');
+				return this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
 			} else {
-				return this.item.can_confirm?.includes('Recruiter');
+				return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
 			}
 		}
 		return false;
@@ -441,15 +441,23 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
 		if (this.item.incharge?.length && this.item.can_confirm?.length) {
 			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
-				return this.item.incharge.includes('Recruiter') || this.item.can_confirm.includes('Recruiter');
+				return (
+					this.item.incharge.includes(IN_CHARGE.RECRUITER) ||
+					this.item.can_confirm.includes(IN_CHARGE.RECRUITER)
+				);
 			}
 
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				return this.item.incharge.includes('Agency') || this.item.can_confirm.includes('Agency');
+				return (
+					this.item.incharge.includes(IN_CHARGE.AGENCY) || this.item.can_confirm.includes(IN_CHARGE.AGENCY)
+				);
 			}
 
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-				return this.item.incharge.includes('Candidate') || this.item.can_confirm.includes('Candidate');
+				return (
+					this.item.incharge.includes(IN_CHARGE.CANDIDATE) ||
+					this.item.can_confirm.includes(IN_CHARGE.CANDIDATE)
+				);
 			}
 		}
 
