@@ -33,7 +33,6 @@ export class ProfessionalInformationModalComponent implements OnInit {
 					.submitProfessionalInformation(this.formGroup.value.professional_experience)
 					.subscribe(
 						() => {
-							this.loading = false;
 							this.toastService.show(
 								this.translateService.instant('job_seeker.professional_information_update_success'),
 								{

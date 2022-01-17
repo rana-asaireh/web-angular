@@ -14,6 +14,7 @@ export class SkillsModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	loading = false;
+
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
@@ -28,7 +29,6 @@ export class SkillsModalComponent implements OnInit {
 				this.loading = true;
 				this.profileService.submitSkills(this.formGroup.value).subscribe(
 					() => {
-						this.loading = false;
 						this.toastService.show('job_seeker.skills_update_success', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,

@@ -50,7 +50,6 @@ export class PersonalInformationModalComponent implements OnInit {
 				};
 				this.profileService.submitPersonalInformation(data).subscribe(
 					() => {
-						this.loading = false;
 						this.toastService.show('job_seeker.personal_information_update_success', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,

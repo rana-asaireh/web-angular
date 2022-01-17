@@ -46,7 +46,6 @@ export class TagsModalComponent implements OnInit {
 					.concat(adminTags);
 				this.profileService.submitTags(this.formGroup.value).subscribe(
 					() => {
-						this.loading = false;
 						this.toastService.show('job_seeker.tags_update_success', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,

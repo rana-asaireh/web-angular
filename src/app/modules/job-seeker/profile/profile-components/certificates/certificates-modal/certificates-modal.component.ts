@@ -17,6 +17,7 @@ export class CertificatesModalComponent implements OnInit {
 	@Input() sectionData: { value: ProfileCertificate[] } | undefined;
 	@Input() submitCertificates = true;
 	loading = false;
+
 	constructor(
 		private profileService: ProfileService,
 		private toastService: ToastService,
@@ -42,7 +43,6 @@ export class CertificatesModalComponent implements OnInit {
 				if (this.submitCertificates) {
 					this.profileService.submitCertificates(this.formGroup.value).subscribe(
 						() => {
-							this.loading = false;
 							this.toastService.show('job_seeker.certificates_update_success', {
 								classname: 'bg-success text-light',
 								delay: TOAST_DEFAULT_DELAY,

@@ -18,6 +18,7 @@ export class WorkExperienceModalComponent implements OnInit {
 	@Input() fields = [];
 	websiteSettings!: WebsiteSettings;
 	loading = false;
+
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
@@ -40,7 +41,6 @@ export class WorkExperienceModalComponent implements OnInit {
 				});
 				this.profileService.submitWorkExperiences(this.formGroup.value).subscribe(
 					() => {
-						this.loading = false;
 						this.toastService.show('job_seeker.education_update_success', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,

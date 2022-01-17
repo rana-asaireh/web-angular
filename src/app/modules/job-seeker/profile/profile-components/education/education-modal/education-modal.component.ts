@@ -58,7 +58,6 @@ export class EducationModalComponent implements OnInit {
 				});
 				this.profileService.submitEducation(this.formGroup.value).subscribe(
 					() => {
-						this.loading = false;
 						this.toastService.show('job_seeker.education_update_success', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
