@@ -122,6 +122,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		this.processFilterService.setupURLFilters(
 			{
 				term: $event.query,
+				...this.route.snapshot.queryParams,
 			},
 			this.filterSchema,
 		);
