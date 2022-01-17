@@ -11,7 +11,7 @@ import { isNotNullable } from '@shared/utilities/object';
 export class InputBuilderService {
 	constructor() {}
 
-	formatPayLoad(formGroup: FormGroup): DynamicInput {
+	formatPayLoad(formGroup: FormGroup, inputData: DynamicInput | null = null): DynamicInput {
 		const formValues = formGroup.value;
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
@@ -31,6 +31,7 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.accepted_upload_types) && { isIn: formValues.accepted_upload_types }),
 			},
 			config: {
+				...(isNotNullable(inputData) && { ...inputData?.config }),
 				...(isNotNullable(formValues.withBar) && { with_bar: formValues.withBar }),
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
 			},

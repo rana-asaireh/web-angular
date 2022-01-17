@@ -187,6 +187,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					if (addedField.children?.length && field.children?.length) {
 						return field.children.every((compositeField: DynamicInput) => {
 							return addedField.children?.every((compositeAddedField: DynamicInput) => {
+								// this to support old reg forms because already there defined typical keys
+								if (addedField.pre_defined && field.pre_defined) {
+									return true;
+								}
 								return compositeField.key !== compositeAddedField.key;
 							});
 						});

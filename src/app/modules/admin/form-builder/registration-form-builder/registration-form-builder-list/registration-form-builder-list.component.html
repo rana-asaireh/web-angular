@@ -56,7 +56,7 @@
 							type="button"
 							font="fs-15"
 							classes="btn-sm primary-border p-1 text-primary mx-1"
-							*ngIf="canEdit && !item?.deleted"
+							*ngIf="canEdit && !item?.deleted && item.dynamic_registration_form"
 							[routerLink]="'update/' + item._id"
 						></hyr-button>
 						<hyr-button

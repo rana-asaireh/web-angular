@@ -52,7 +52,7 @@ export class InputBuilderModalComponent implements OnInit {
 		) {
 			if (this.formGroup.valid) {
 				this.activeModal.close({
-					value: this.inputBuilderService.formatPayLoad(this.formGroup),
+					value: this.inputBuilderService.formatPayLoad(this.formGroup, this.inputData),
 					action: this.action,
 				});
 			}

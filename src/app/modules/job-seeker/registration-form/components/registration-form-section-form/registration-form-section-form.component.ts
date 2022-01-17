@@ -267,6 +267,34 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						inputType: field.type,
 						value: field.value, // value of current input,
 						options: field.options,
+						mainCompositeFieldIndex: -1,
+					});
+				}
+				if (field.type === COMPOSITE) {
+					field.value.forEach((_: any, mainCompositeFieldIndex: number) => {
+						field.children?.forEach((compositeField: DynamicInput) => {
+							if (compositeField.dependency?.length) {
+								this.fieldUpdated({
+									dependency: compositeField.dependency,
+									checkboxTargetValue:
+										field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
+											? compositeField.value.length
+												? compositeField.value[0]
+												: null
+											: undefined,
+									inputType: compositeField.type,
+									value: this.subFieldGroup(
+										sectionIndex,
+										fieldIndex,
+										mainCompositeFieldIndex,
+										field.key,
+										compositeField.key,
+									).value[compositeField.key], // value of current input,
+									options: compositeField.options,
+									mainCompositeFieldIndex,
+								});
+							}
+						});
 					});
 				}
 			});
@@ -529,6 +557,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				targetFieldIndex[0].fieldIndex
 			];
 
+			// affected control
 			const sectionFieldControl: any[] = [];
 			// get target affected field in composite
 			if (targetFieldIndex[0]?.subFieldIndex > -1) {
@@ -681,13 +710,25 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						case INPUT_DEPENDENCY_ACTIONS.ENABLE:
 							if (canApplyAction) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
-									sectionFieldControl.forEach((fieldControl: any) => {
-										fieldControl.disable();
+									sectionFieldControl.forEach((fieldControl: any, index: number) => {
+										// for composite fields
+										if (
+											typeof fieldData.mainCompositeFieldIndex !== 'undefined' &&
+											fieldData.mainCompositeFieldIndex > -1 &&
+											fieldData.mainCompositeFieldIndex === index
+										) {
+											fieldControl.disable();
+										}
+										// for flat fields not composite children
+										else if (fieldData.mainCompositeFieldIndex === -1 && registrationFormField) {
+											fieldControl.disable();
+											registrationFormField.config = {
+												...registrationFormField.config,
+												isReadOnly: true,
+											};
+											registrationFormField.keyReference = Math.random();
+										}
 									});
-									registrationFormField.config = {
-										...registrationFormField.config,
-										isReadOnly: true,
-									};
 								} else {
 									sectionFieldControl.forEach((fieldControl: any) => {
 										fieldControl.enable();
@@ -696,26 +737,47 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										...registrationFormField.config,
 										isReadOnly: false,
 									};
+									registrationFormField.keyReference = Math.random();
 								}
 							} else if (canNotApplyAction) {
 								if (dependency.action === INPUT_DEPENDENCY_ACTIONS.DISABLE) {
-									sectionFieldControl.forEach((fieldControl: any) => {
-										fieldControl.enable();
+									sectionFieldControl.forEach((fieldControl: any, index: number) => {
+										// for composite fields
+										if (
+											typeof fieldData.mainCompositeFieldIndex !== 'undefined' &&
+											fieldData.mainCompositeFieldIndex > -1 &&
+											fieldData.mainCompositeFieldIndex === index
+										) {
+											fieldControl.enable();
+										}
+										// for flat fields not composite children
+										else if (fieldData.mainCompositeFieldIndex === -1 && registrationFormField) {
+											fieldControl.enable();
+											registrationFormField.config = {
+												...registrationFormField.config,
+												isReadOnly: false,
+											};
+											registrationFormField.keyReference = Math.random();
+										}
 									});
-									registrationFormField.config = {
-										...registrationFormField.config,
-										isReadOnly: false,
-									};
 								} else {
-									sectionFieldControl.forEach((fieldControl: any) => {
-										fieldControl.disable();
+									sectionFieldControl.forEach((fieldControl: any, index: number) => {
+										if (
+											typeof fieldData.mainCompositeFieldIndex !== 'undefined' &&
+											fieldData.mainCompositeFieldIndex > -1 &&
+											fieldData.mainCompositeFieldIndex === index
+										) {
+											fieldControl.disable();
+										} else if (fieldData.mainCompositeFieldIndex === -1 && registrationFormField) {
+											fieldControl.disable();
+											registrationFormField.config = {
+												...registrationFormField.config,
+												isReadOnly: true,
+											};
+											registrationFormField.keyReference = Math.random();
+										}
 									});
-									registrationFormField.config = {
-										...registrationFormField.config,
-										isReadOnly: true,
-									};
 								}
-								registrationFormField.keyReference = Math.random();
 							}
 							break;
 						case INPUT_DEPENDENCY_ACTIONS.SHOW:
