@@ -485,7 +485,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			{ name: '${Candidate_Gender}', value: this.application?.jobseeker?.gender?.job_seeker },
 			{
 				name: '${Candidate_Country_Of_Residence}',
-				value: this.application?.jobseeker?.current_country_of_residence.job_seeker,
+				value: this.application?.jobseeker?.current_country_of_residence?.job_seeker,
 			},
 			{
 				name: '${Candidate_City_Of_Residence}',
