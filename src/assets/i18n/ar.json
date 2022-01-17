@@ -1889,8 +1889,8 @@
 		"waiting_to_offer_to_be_shared": "انتظار العرض ليتم تقاسمها",
 		"waiting_approver_action": "في انتظار إجراء الموافق",
 		"has_shared_offer": "شارك عرض",
-        "the_offer": "عرض",
-        "position": "وظيفة",
+		"the_offer": "عرض",
+		"position": "وظيفة",
 		"with_you": "معك",
 		"reject_reason": "رفض السبب",
 		"approve_reason": "سبب الموافقة",
@@ -2781,10 +2781,11 @@
 		"employee_updated_successfully": "تم تحديث الموظف بنجاح",
 		"at_least_one_field_should_be_filled": "يجب ملء حقل واحد على الأقل",
 		"start_date_should_be_less_than_end_date": "يجب أن يكون تاريخ البدء أقل من تاريخ الانتهاء",
-		"please_fill_both_dates": "يرجى ملء كلا التاريخين"
+		"please_fill_both_dates": "يرجى ملء كلا التاريخين",
+		"currency": "العملة"
 	},
 	"user_settings": {
-        "change_password": "تعديل كلمة السر",
-        "change_profile_picture": "تغيير الصورة الشخصية"
-    }
+		"change_password": "تعديل كلمة السر",
+		"change_profile_picture": "تغيير الصورة الشخصية"
+	}
 }

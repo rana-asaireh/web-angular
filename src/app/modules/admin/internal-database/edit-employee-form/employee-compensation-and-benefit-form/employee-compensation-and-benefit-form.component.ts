@@ -3,9 +3,13 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { List } from '@shared/models/dropdown-values.model';
 import { CompensationAndBenefitItem } from '@shared/models/internal-database.model';
+import { CurrenciesService } from '@shared/services/currencies/currencies.service';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
@@ -24,6 +28,17 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	showStartDateShouldBeLessThanEndDateMsg = false;
 	showFillBothDatesMsg = false;
 
+	benefitCurrency = new Dropdown({
+		key: 'benefit_currency',
+		label: 'internal_database.currency',
+		placeholder: 'internal_database.currency',
+		value: '',
+		config: {
+			hideTopLabel: true,
+			isSearchable: true,
+		},
+		options: [],
+	});
 	benefitTimeFrameFrom = new Datepicker({
 		key: 'benefit_time_frame_from',
 		label: 'internal_database.time_frame',
@@ -47,6 +62,8 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 		private inputGeneratorService: InputsGeneratorService,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
+		private currenciesService: CurrenciesService,
+		private translateFieldService: TranslateFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -56,6 +73,11 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	}
 
 	addControlsToForm(): void {
+		this.form.addControl(
+			this.benefitCurrency.key,
+			this.inputGeneratorService.generateFormControl(this.benefitCurrency),
+		);
+		this.loadCurrencies();
 		this.compensationAndBenefitForm.addControl(
 			this.benefitTimeFrameFrom.key,
 			this.inputGeneratorService.generateFormControl(this.benefitTimeFrameFrom),
@@ -65,6 +87,21 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 			this.inputGeneratorService.generateFormControl(this.benefitTimeFrameTo),
 		);
 		this.form.addControl('compensationAndBenefitForm', this.compensationAndBenefitForm);
+	}
+	loadCurrencies(): void {
+		this.currenciesService.getAllCurrencies().subscribe((currencies: List) => {
+			this.benefitCurrency.options?.splice(
+				0,
+				currencies.docs.length,
+				...currencies.docs?.map((item, index: number) => {
+					return {
+						id: index + 1,
+						value: this.translateFieldService.translateField(item, 'name'),
+						key: item._id,
+					};
+				}),
+			);
+		});
 	}
 
 	calculateTotals(): void {
