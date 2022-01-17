@@ -46,7 +46,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.getWebsiteSettings();
 
 		const userData = this.currentUserService.getUserData();
-		if (!userData?.user?.registration_form) {
+		if (!userData?.user?.registration_form._id) {
 			this.redirectToSelectRegistrationForm();
 		}
 
