@@ -20,7 +20,7 @@ import { AgencyService } from '../../services/agency.service';
 export class AgencyDocumentModalComponent implements OnInit {
 	@Input() agencyId = '';
 	@Input() document?: AgencyDocument;
-	isFileUploaded = false;
+	uploadedDone = false;
 	formGroup: FormGroup = new FormGroup({});
 	documentUpload: InputBase<string> = new FileUpload({
 		key: 'file_key',
@@ -74,7 +74,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 
 	createOrUpdateDocument(): void {
 		if (this.formGroup.valid) {
-			this.isFileUploaded = true;
+			this.uploadedDone = true;
 			const data = {
 				file_key: this.formGroup.value.file_key,
 				file_name: this.formGroup.value.file_name,
@@ -104,16 +104,14 @@ export class AgencyDocumentModalComponent implements OnInit {
 					this.activeModal.close();
 				});
 			}
-		} else {
-			this.isFileUploaded = true;
 		}
 	}
 
 	fileUpdated(): void {
-		this.isFileUploaded = false;
+		this.uploadedDone = true;
 	}
 
 	fileRemoved(): void {
-		this.isFileUploaded = true;
+		this.uploadedDone = false;
 	}
 }
