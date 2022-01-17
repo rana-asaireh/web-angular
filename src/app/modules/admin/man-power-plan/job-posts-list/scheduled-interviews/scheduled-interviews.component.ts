@@ -5,7 +5,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { FormGroup } from '@angular/forms';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
-import { EvaluationFormLayoutService } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
+import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
