@@ -20,7 +20,7 @@ import { AgencyService } from '../../services/agency.service';
 export class AgencyDocumentModalComponent implements OnInit {
 	@Input() agencyId = '';
 	@Input() document?: AgencyDocument;
-	uploadedDone = false;
+	uploadInProgress = false;
 	formGroup: FormGroup = new FormGroup({});
 	documentUpload: InputBase<string> = new FileUpload({
 		key: 'file_key',
@@ -73,8 +73,15 @@ export class AgencyDocumentModalComponent implements OnInit {
 	}
 
 	createOrUpdateDocument(): void {
+		this.formGroup.markAllAsTouched();
+		if (this.uploadInProgress) {
+			this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
 		if (this.formGroup.valid) {
-			this.uploadedDone = true;
 			const data = {
 				file_key: this.formGroup.value.file_key,
 				file_name: this.formGroup.value.file_name,
@@ -108,10 +115,14 @@ export class AgencyDocumentModalComponent implements OnInit {
 	}
 
 	fileUpdated(): void {
-		this.uploadedDone = true;
+		this.uploadInProgress = false;
 	}
 
 	fileRemoved(): void {
-		this.uploadedDone = false;
+		this.uploadInProgress = false;
+	}
+
+	uploadStarted(): void {
+		this.uploadInProgress = true;
 	}
 }

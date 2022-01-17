@@ -12,6 +12,7 @@
 				[form]="formGroup"
 				(fileUpdated)="fileUpdated()"
 				(fileRemoved)="fileRemoved()"
+				(uploadStarted)="uploadStarted()"
 			>
 			</hyr-form-input>
 		</div>
@@ -22,11 +23,7 @@
 			<hyr-form-input class="w-100" [input]="documentDescription" [form]="formGroup"> </hyr-form-input>
 		</div>
 	</form>
-	<div class="text-danger fs-12 my-1" *ngIf="!uploadedDone">
-		{{ 'agency.file_upload_not_complete' | translate }}
-	</div>
 </div>
-
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button (clicked)="activeModal.dismiss()" type="button" classes="btn-outline-primary" label="others.cancel">
 	</hyr-button>
