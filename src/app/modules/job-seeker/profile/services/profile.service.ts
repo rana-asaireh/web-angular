@@ -15,6 +15,9 @@ export class ProfileService {
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
 			map((result: any) => {
+				if (!result.custom_fields) {
+					result.custom_fields = {};
+				}
 				return {
 					...result,
 					...JSON.parse(JSON.stringify(result.custom_fields)),
