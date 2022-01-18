@@ -541,4 +541,7 @@ export const apiPaths = {
 		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
 		updateSMS: `${environment.apiPath}/technical-settings/sms`,
 	},
+	currency: {
+		getAll: `${environment.apiPath}/currency`,
+	},
 };
