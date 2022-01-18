@@ -9,7 +9,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { List } from '@shared/models/dropdown-values.model';
 import { CompensationAndBenefitItem } from '@shared/models/internal-database.model';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
@@ -63,7 +62,6 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private currenciesService: CurrenciesService,
-		private translateFieldService: TranslateFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -96,7 +94,7 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 				...currencies.docs?.map((item, index: number) => {
 					return {
 						id: index + 1,
-						value: this.translateFieldService.translateField(item, 'name'),
+						value: (item as any).abbreviation,
 						key: item._id,
 					};
 				}),
@@ -158,8 +156,18 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 		}
 		const timeFrameFrom = this.compensationAndBenefitForm.value.benefit_time_frame_from;
 		const timeFrameTo = this.compensationAndBenefitForm.value.benefit_time_frame_to;
+		const currency = this.benefitCurrency.options?.find(
+			option => option.key === this.compensationAndBenefitForm.value.currency,
+		);
+		const currencyObject = currency
+			? {
+					abbreviation: currency?.value || '',
+					_id: this.compensationAndBenefitForm.value.currency,
+			  }
+			: undefined;
 		this.compensationAndBenefitItems.push({
 			...this.compensationAndBenefitForm.value,
+			currency: currencyObject,
 			...(timeFrameFrom && { benefit_time_frame_from: fromNgbDateToDate(timeFrameFrom) }),
 			...(timeFrameTo && { benefit_time_frame_to: fromNgbDateToDate(timeFrameTo) }),
 		});
@@ -195,10 +203,12 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 		this.compensationAndBenefitItemToEdit = this.compensationAndBenefitItems[index];
 		const timeFrameFrom = this.compensationAndBenefitItemToEdit.benefit_time_frame_from;
 		const timeFrameTo = this.compensationAndBenefitItemToEdit.benefit_time_frame_to;
+		const currencyId = this.compensationAndBenefitItemToEdit.currency?._id;
 		this.compensationAndBenefitForm.patchValue({
 			...this.compensationAndBenefitItemToEdit,
 			...(timeFrameFrom && { benefit_time_frame_from: generateDateObject(timeFrameFrom, true) }),
 			...(timeFrameTo && { benefit_time_frame_to: generateDateObject(timeFrameTo, true) }),
+			...(currencyId && { currency: currencyId }),
 		});
 		this.showFormEmptyMsg = false;
 		this.showStartDateShouldBeLessThanEndDateMsg = false;
@@ -257,6 +267,14 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 
 			this.compensationAndBenefitItemToEdit.total_earnings = formValue.total_earnings;
 			this.compensationAndBenefitItemToEdit.total_remuneration = formValue.total_remuneration;
+
+			const currency = this.benefitCurrency.options?.find(option => option.key === formValue.currency);
+			this.compensationAndBenefitItemToEdit.currency = currency
+				? {
+						abbreviation: currency?.value || '',
+						_id: formValue.currency,
+				  }
+				: undefined;
 
 			this.compensationAndBenefitItemToEdit = undefined;
 			this.resetCompensationAndBenefitForm();

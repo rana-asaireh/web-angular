@@ -105,6 +105,7 @@ export class EditEmployeeFormComponent implements OnInit {
 							: null,
 					},
 					accommodation: item.accommodation_live_out_allowance,
+					currency: item.currency?._id,
 				};
 			})
 			.map(item => {
@@ -258,9 +259,9 @@ export class EditEmployeeFormComponent implements OnInit {
 		});
 	}
 
-	getItemName(item?: DropdownItem): string {
+	getItemName(item?: DropdownItem, key = 'name'): string {
 		const currentLang = this.translateService.currentLang.toUpperCase();
-		return item?.translations ? item?.translations[currentLang]?.name : '';
+		return item?.translations ? item?.translations[currentLang]?.[key] : '';
 	}
 
 	goBack(): void {

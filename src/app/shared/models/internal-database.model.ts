@@ -1,5 +1,4 @@
 import { DropdownItem } from './dropdown-list-item.model';
-import { Item } from './dropdown-values.model';
 
 export interface AdditionalInfo {
 	current_status?: DropdownItem;
@@ -46,7 +45,7 @@ export interface CompensationsBenefit {
 	others?: number;
 	certification_allowance?: number;
 	total_remuneration?: number;
-	currency?: Item;
+	currency?: Currency;
 }
 
 export interface JobDetail {
@@ -99,6 +98,21 @@ export interface CompensationAndBenefitItem {
 	certification_allowance?: number;
 	total_remuneration?: number;
 	accommodation_live_out_allowance?: number;
+	currency?: Currency;
+}
+export interface Translations {
+	[key: string]: { [key: string]: string };
+}
+export interface Currency {
+	deleted: boolean;
+	_id: string;
+	name: string;
+	abbreviation: string;
+	symbol: string;
+	createdAt: Date;
+	updatedAt: Date;
+	__v: number;
+	translations: Translations;
 }
 
 export interface JobDetailsItem {
