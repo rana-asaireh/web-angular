@@ -1358,22 +1358,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{ name: 'org_structures', value: this.selectedOrgStructure._id },
 				{ name: 'with_empty_org', value: 'true' },
 			];
+			this.addLevelsFormGroup();
+			this.addLevelApproversFormGroup();
+			this.addLevelHiringManagersFormGroup();
 			combineLatest([
 				this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, params),
 				this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params),
 			]).subscribe(([hiringManagers, recruiters]) => {
 				this.hiringManagersList = hiringManagers;
 				this.recruitersList = recruiters;
-				this.addLevelHiringManagersFormGroup();
 				this.setRecruitersInDropdown();
 			});
-			this.addLevelsFormGroup();
 		} else {
 			this.form.removeControl('orgStructureLevels');
 			this.orgStructureLevelSchemas = [];
 		}
-
-		this.addLevelApproversFormGroup();
 
 		this.orgStructureLevelsObj = {};
 		this.selectedOrgStructure?.levels.forEach(level => {
