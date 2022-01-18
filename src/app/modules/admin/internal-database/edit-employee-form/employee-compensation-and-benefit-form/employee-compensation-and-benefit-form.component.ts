@@ -29,7 +29,7 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	showFillBothDatesMsg = false;
 
 	benefitCurrency = new Dropdown({
-		key: 'benefit_currency',
+		key: 'currency',
 		label: 'internal_database.currency',
 		placeholder: 'internal_database.currency',
 		value: '',
@@ -73,7 +73,7 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	}
 
 	addControlsToForm(): void {
-		this.form.addControl(
+		this.compensationAndBenefitForm.addControl(
 			this.benefitCurrency.key,
 			this.inputGeneratorService.generateFormControl(this.benefitCurrency),
 		);

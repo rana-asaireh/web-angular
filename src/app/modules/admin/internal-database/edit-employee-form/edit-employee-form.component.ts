@@ -226,6 +226,7 @@ export class EditEmployeeFormComponent implements OnInit {
 				site_allowance: item.site_allowance,
 				total_earnings: item.total_earnings,
 				total_remuneration: item.total_remuneration,
+				currency: item.currency,
 			};
 		});
 	}

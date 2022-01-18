@@ -1,4 +1,5 @@
 import { DropdownItem } from './dropdown-list-item.model';
+import { Item } from './dropdown-values.model';
 
 export interface AdditionalInfo {
 	current_status?: DropdownItem;
@@ -45,6 +46,7 @@ export interface CompensationsBenefit {
 	others?: number;
 	certification_allowance?: number;
 	total_remuneration?: number;
+	currency?: Item;
 }
 
 export interface JobDetail {
