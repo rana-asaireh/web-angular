@@ -10,6 +10,8 @@ import { EvaluationFormLayoutListGuard } from './guards/evaluation-form-layout-l
 import { EvaluationFormLayoutEditorComponent } from './evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-editor.component';
 import { EvaluationFormLayoutCreateGuard } from './guards/evaluation-form-layout-create.guard';
 import { EvaluationFormLayoutUpdateGuard } from './guards/evaluation-form-layout-update.guard';
+import { EvaluationFormThemeListComponent } from './evaluation-form-theme/evaluation-form-theme-list/evaluation-form-theme-list.component';
+import { EvaluationFormThemeSubmitComponent } from './evaluation-form-theme/evaluation-form-theme-submit/evaluation-form-theme-submit.component';
 
 const routes: Routes = [
 	{
@@ -26,6 +28,10 @@ const routes: Routes = [
 				component: EvaluationFormLayoutListComponent,
 				canActivate: [EvaluationFormLayoutListGuard],
 			},
+			{
+				path: 'theme',
+				component: EvaluationFormThemeListComponent,
+			},
 		],
 	},
 	{ path: 'standard', component: StandardEvaluationComponent, canActivate: [ListGuard] },
@@ -40,6 +46,14 @@ const routes: Routes = [
 		path: 'layout/update/:id',
 		component: EvaluationFormLayoutEditorComponent,
 		canActivate: [EvaluationFormLayoutUpdateGuard],
+	},
+	{
+		path: 'theme/create',
+		component: EvaluationFormThemeSubmitComponent,
+	},
+	{
+		path: 'theme/update/:id',
+		component: EvaluationFormThemeSubmitComponent,
 	},
 ];
 

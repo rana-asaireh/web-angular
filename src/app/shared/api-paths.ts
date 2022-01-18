@@ -436,6 +436,14 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
 		},
+		evaluationFormThemes: {
+			create: `${environment.apiPath}/evaluation-form-themes`,
+			getAll: `${environment.apiPath}/evaluation-form-themes`,
+			delete: `${environment.apiPath}/evaluation-form-themes/{id}`,
+			update: `${environment.apiPath}/evaluation-form-themes/{id}`,
+			getItem: `${environment.apiPath}/evaluation-form-themes/{id}`,
+			active: `${environment.apiPath}/evaluation-form-themes/active`,
+		},
 		visaManagement: {
 			create: `${environment.apiPath}/visa-management`,
 			getAll: `${environment.apiPath}/visa-management`,
