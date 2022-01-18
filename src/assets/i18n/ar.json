@@ -2673,7 +2673,29 @@
 			"pay_raise": "زيادات رواتب",
 			"attractive_environment": "بيئة عمل جاذبة",
 			"copy_info": "حقوق الطبع محفوظة لطيران ناس 2022"
-		}
+		},
+        "marakez": {
+            "lets_start": "Let’s Start something big Together.",
+            "current_opening": "Current Opening",
+            "about_us": "ABOUT US",
+            "about_us_desc_one": "Marakez is the leading Mixed-used developer in Egypt, with an ever growing portfolio of commercial and residential projects including; Mall of Arabia, Mall of Tanta, Town Center, D5M, Mall of Mansoura, Aeon towers, District Five and Mindhaus Offices ; bringing a breadth of experience from a dynamic team of experienced and innovative Egyptian professionals.",
+            "about_us_desc_two": "Fawaz Al Hokair’s group is the holding company of Marakez, founded in 1989, currently operates 80 international fashion brands and more than 2,100 stores across 16 countries.",
+            "read_more": "Read More",
+            "why_join_marakez": "WHY JOIN MARAKEZ?",
+            "address_line": "6 El Sheikh Al Marsafi St., Zamalek. The Park: Mall of Arabia, Gate 15. KM 6, Katameya - Ein Sokhna road, New Katameya, Cairo.",
+            "home": "HOME",
+            "residential": "RESIDENTIAL",
+            "office_spaces": "OFFICE SPACES",
+            "shopping_malls": "SHOPPING MALLS",
+            "food_entertiment": "FOOD & ENTERTAINMENT",
+            "team": "TEAM",
+            "design_association": "DESIGN ASSOCIATES",
+            "fas_construction": "FAS CONSTRUCTION",
+            "fas_energy": "FAS ENERGY",
+            "gallery": "GALLERY",
+            "contact_us": "CONTACT US",
+            "copy_info": "© 2022 Marakez. All rights reserved."
+        }
 	},
 	"technical_settings": {
 		"add_national_id": "أضف الرقم الوطني",
