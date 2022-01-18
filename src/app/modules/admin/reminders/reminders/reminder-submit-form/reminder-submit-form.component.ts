@@ -21,9 +21,11 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 export class ReminderSubmitFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	reminder!: Reminder;
-	selectedAction: ReminderActionModel | undefined;
+	selectedAction: ReminderActionModel | undefined = { when: 'After' } as ReminderActionModel;
+	description = '';
 	actionsList: ReminderActionModel[] = [];
 	reminderId = '';
+	language = 'EN';
 	action: DynamicInput = {
 		placeholder: 'settings.reminders.action',
 		key: 'action',
@@ -127,13 +129,14 @@ export class ReminderSubmitFormComponent implements OnInit {
 		private location: Location,
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.getRemindersActions();
 			this.reminderId = params.get('id') as string;
@@ -163,8 +166,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 	}
 
 	translateField(item: ReminderActionModel, key: string): string {
-		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		return item.translations?.[language]?.[key] || item?.[key];
+		return item?.translations?.[this.language]?.[key] || item?.[key];
 	}
 
 	getReminder(): void {
@@ -263,7 +265,9 @@ export class ReminderSubmitFormComponent implements OnInit {
 
 	setSelectedAction(data: Reminder | { action: { _id: string } }): void {
 		this.selectedAction = this.actionsList.find((action: ReminderActionModel) => {
-			return action._id === data.action._id;
+			return action._id.normalize() === data.action._id.normalize();
 		});
+		this.description =
+			this.selectedAction?.translations?.[this.language]?.description || this.selectedAction?.description || '';
 	}
 }
