@@ -3,7 +3,16 @@
 		min-width: 400px;
 	}
 }
-.remove-btn {
-	top: 0px;
-	right: 40px;
+:host-context([dir='rtl']) {
+	.remove-btn {
+		top: 0px;
+		left: 50px;
+	}
+}
+
+:host-context([dir='ltr']) {
+	.remove-btn {
+		top: 0px;
+		right: 40px;
+	}
 }
