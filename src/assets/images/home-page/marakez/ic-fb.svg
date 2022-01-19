@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="Group_34058" data-name="Group 34058" transform="translate(-1456 -3656)">
+    <g id="Ellipse_12" data-name="Ellipse 12" transform="translate(1456 3656)" fill="none" stroke="#fff" stroke-width="1">
+      <circle cx="20" cy="20" r="20" stroke="none"/>
+      <circle cx="20" cy="20" r="19.5" fill="none"/>
+    </g>
+    <path id="Icon_awesome-facebook-f" data-name="Icon awesome-facebook-f" d="M8.835,8.121l.4-2.613H6.729v-1.7A1.306,1.306,0,0,1,8.2,2.4h1.14V.177A13.9,13.9,0,0,0,7.319,0,3.19,3.19,0,0,0,3.9,3.517V5.508h-2.3V8.121H3.9v6.316H6.729V8.121Z" transform="translate(1470.391 3669)" fill="#fff"/>
+  </g>
+</svg>
