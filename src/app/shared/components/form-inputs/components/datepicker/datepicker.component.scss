@@ -32,6 +32,7 @@ input[readonly] {
 		}
 	}
 	ngb-datepicker {
-		left: 52px !important;
+		width: -moz-fit-content;
+		width: fit-content;
 	}
 }
