@@ -1,5 +1,4 @@
 import { DropdownListItem } from './dropdown-list-item.model';
-import { Translations } from '@shared/models/job-post.model';
 import { Translation } from '@shared/models/translations.model';
 
 export interface Level {
