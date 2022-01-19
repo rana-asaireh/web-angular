@@ -1,9 +1,11 @@
 a {
-	height: 45px;
+	height: 60px;
+	margin-left: 10px;
+	margin-right: 10px;
 	img {
 		//to be discussed
 		max-height: 100%;
-		width: 100%;
+		width: auto;
 		object-fit: contain;
 	}
 }
@@ -15,5 +17,10 @@ span {
 		max-height: 100%;
 		width: 100%;
 		object-fit: contain;
+	}
+}
+@media (max-width: 768px) {
+	a {
+		height: 45px;
 	}
 }
