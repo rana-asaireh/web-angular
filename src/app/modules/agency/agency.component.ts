@@ -25,6 +25,7 @@ export class AgencyComponent implements OnInit {
 	canDelete = false;
 	isAgencyAdmin = true;
 	addAgencyModalReference: NgbModalRef | null = null;
+	sharedApplicationsPermission = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -38,6 +39,8 @@ export class AgencyComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.sharedApplicationsPermission =
+			this.currentUserService.isSuperAdmin() || this.currentUserService.getUserType() === 'Agency';
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.agencyId = params.get('id') as string;
 			this.getAgencyStatistics(this.agencyId);

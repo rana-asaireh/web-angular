@@ -76,7 +76,11 @@
 				<hyr-shared-jobs-list [agencyId]="agencyId"></hyr-shared-jobs-list>
 			</ng-template>
 		</li>
-		<li ngbNavItem="shared_applications" (click)="changeTab('shared_applications')">
+		<li
+			*ngIf="sharedApplicationsPermission"
+			ngbNavItem="shared_applications"
+			(click)="changeTab('shared_applications')"
+		>
 			<a ngbNavLink class="text-body">
 				{{ 'agency.shared_applications' | translate }}
 			</a>
