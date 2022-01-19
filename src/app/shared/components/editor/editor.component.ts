@@ -4,6 +4,8 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { A4_SIZE, PX_TO_CM } from '@shared/constants';
+import { CKCustomUploadAdapter } from './custom-upload-adapter.service.js';
+import { HttpClient } from '@angular/common/http';
 import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
 
 interface Window {
@@ -19,11 +21,94 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
-	@Input() editorConfig = { allowedContent: true, extraPlugins: ['pagebreak'] };
+	@Input() editorConfig = {
+		language: {
+			textPartLanguage: [
+				{
+					title: this.translateService.instant('others.editor_rtl'),
+					languageCode: 'ar',
+				},
+				{
+					title: this.translateService.instant('others.editor_ltr'),
+					languageCode: 'en',
+				},
+			],
+		},
+		fontSize: {
+			options: [5, 6, 7, 7.5, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+		},
+		toolbar: {
+			items: [
+				'textPartLanguage',
+				'fontSize',
+				'bold',
+				'italic',
+				'underline',
+				'bulletedList',
+				'insertTable',
+				'alignment',
+				'sourceEditing',
+				'insertImage',
+			],
+		},
+		table: {
+			contentToolbar: [
+				'tableColumn',
+				'tableRow',
+				'mergeTableCells',
+				'tableCellProperties',
+				'tableWidth',
+				'tableProperties',
+				'insertTableColumnLeft',
+				'insertTableColumnRight',
+			],
+		},
+		alignment: {
+			options: ['left', 'right', 'center'],
+		},
+		image: {
+			resizeUnit: 'px',
+			// Configure the available styles.
+			styles: ['alignLeft', 'alignCenter', 'alignRight'],
+			// Configure the available image resize options.
+			resizeOptions: [
+				{
+					name: 'resizeImage:original',
+					label: 'Original',
+					value: null,
+				},
+				{
+					name: 'resizeImage:50',
+					label: '100px',
+					value: '100',
+				},
+				{
+					name: 'resizeImage:75',
+					label: '200px',
+					value: '200',
+				},
+			],
+			// buttons as well as the resize buttons.
+			toolbar: [
+				'imageStyle:alignLeft',
+				'imageStyle:alignCenter',
+				'imageStyle:alignRight',
+				'|',
+				'resizeImage',
+				'|',
+				'imageTextAlternative',
+			],
+		},
+		extraPlugins: [this.createCustomUploadAdapterPlugin(this.httpClient)],
+	};
 	data = '';
 	editor: ClassicEditor;
 
-	constructor(private translateService: TranslateService, public editorService: EditorService) {}
+	constructor(
+		private translateService: TranslateService,
+		public editorService: EditorService,
+		private httpClient: HttpClient,
+	) {}
 
 	ngOnInit(): void {
 		const context = window as Window;
@@ -79,5 +164,14 @@ export class EditorComponent implements OnInit, OnChanges {
 				document.querySelector('.separator-container')?.appendChild(sep);
 			}
 		}
+	}
+
+	createCustomUploadAdapterPlugin(httpClient: HttpClient): (editor: any) => void {
+		return function CustomUploadAdapterPlugin(editor: any): void {
+			editor.plugins.get('FileRepository').createUploadAdapter = (loader: any) => {
+				// Configure the URL to the upload script in your back-end here!
+				return new CKCustomUploadAdapter(loader, httpClient);
+			};
+		};
 	}
 }

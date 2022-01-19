@@ -1,5 +1,5 @@
 <ckeditor
-	[config]="editorConfig"
+	[config]="{ allowedContent: true, extraPlugins: ['pagebreak'] }"
 	[(ngModel)]="editorData"
 	[data]="editorData"
 	(change)="inputChanged($event)"
