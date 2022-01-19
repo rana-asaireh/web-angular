@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
 	templateUrl: './evaluation-form-layout-preview.component.html',
@@ -20,6 +21,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() recommendationOptions: RecommendationOption[] = [];
 	@Input() evaluationFormName = '';
 	@Input() interviewId = '';
+	@Input() themeContent = '';
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 
@@ -49,6 +51,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					recommendationOptions: this.recommendationOptions,
 					evaluationFormName: this.evaluationFormName,
 					interviewId: this.interviewId,
+					themeContent: this.themeContent,
 				},
 			};
 		});

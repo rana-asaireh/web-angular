@@ -1,4 +1,6 @@
-<h5 class="mb-3 d-flex justify-content-start">{{ 'settings.evaluation_form.interviewer_information' | translate }}</h5>
+<h5 class="mb-3 d-flex justify-content-start section-head">
+	{{ 'settings.evaluation_form.interviewer_information' | translate }}
+</h5>
 <div class="mb-2 text-justify row" *ngIf="!interviewerInformation">
 	<div class="col-md-6">
 		<hyr-form-input [input]="firstName" [form]="interviewerInformationForm"></hyr-form-input>

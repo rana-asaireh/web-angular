@@ -1,7 +1,7 @@
 import { PaginatedResponse } from './paginated.model';
 
 export interface EvaluationFormTheme {
-	_id?: string;
+	_id: string;
 	name: string;
 	content: string;
 	active: boolean;
@@ -10,4 +10,8 @@ export interface EvaluationFormTheme {
 
 export interface EvaluationFormThemeList extends PaginatedResponse {
 	docs: EvaluationFormTheme[];
+}
+
+export interface ThemeVariables {
+	isRadio: boolean;
 }

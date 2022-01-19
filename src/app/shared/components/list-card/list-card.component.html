@@ -28,13 +28,6 @@
 				<span class="p-2 material-icons fs-16 text-danger">delete</span>
 			</button>
 			<button
-				*ngIf="canRestore && deleted"
-				(click)="delete.emit(id || label)"
-				class="btn btn-delete p-0 bg-white primary-border mr-1"
-			>
-				<span class="p-2 material-icons fs-16 text-danger">restore</span>
-			</button>
-			<button
 				*ngIf="canDownload"
 				(click)="download.emit(id || label)"
 				class="btn btn-restore p-0 bg-white primary-border"

@@ -1,13 +1,18 @@
-<div class="w-100 mb-3">
+<div [ngClass]="'w-100 mb-3 criterion ' + criterion.type">
 	<div class="mt-2">
-		<div class="d-flex align-items-center" *ngIf="criterion.display_name">
-			<h5>{{ criterion.display_name }}</h5>
-			<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">
+		<div class="d-flex align-items-center criterion-display" *ngIf="criterion.display_name">
+			<h5 class="question-text">
+				<span class="d-none question-number mr-1">{{ index + 1 }}-</span>
+				{{ criterion.display_name }}
+			</h5>
+			<h6 class="opacity-3 mx-2 question-weight" *ngIf="criterion.weight">
 				({{ criterion.weight | number: NUMBER_ROUND_2_DIGITS }}%)
 			</h6>
 		</div>
 		<div class="mb-3 w-100 d-flex align-items-center" *ngIf="!criterion.display_name">
-			<div class="mr-2 text-headings">{{ 'settings.evaluation_form.question' | translate }} {{ index + 1 }}:</div>
+			<div class="mr-2 text-headings free-question-title">
+				<span>{{ 'settings.evaluation_form.question' | translate }}</span> {{ index + 1 }}:
+			</div>
 			<hyr-form-input
 				[input]="criterionName"
 				[form]="form"
@@ -17,6 +22,8 @@
 			<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">({{ criterion.weight }}%)</h6>
 		</div>
 	</div>
-	<hyr-form-input [input]="criterionValue" [form]="form" (radioUpdated)="criterionValueUpdated($event)">
-	</hyr-form-input>
+	<div class="criteria-input">
+		<hyr-form-input [input]="criterionValue" [form]="form" (radioUpdated)="criterionValueUpdated($event)">
+		</hyr-form-input>
+	</div>
 </div>

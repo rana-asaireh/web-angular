@@ -4,6 +4,7 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
@@ -17,6 +18,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	@Input() isPreview = true;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() formValue: any;
+	@Input() themeVariables: ThemeVariables = { isRadio: true };
 	@Output() categoryScoreChanged = new EventEmitter<any>();
 	comments!: InputBase<string>;
 	categoryInformation: {
@@ -31,6 +33,8 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	categoryScore = 0;
 	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
 	categoryFreeQuestions: Criterion[] = [];
+	// yes_or_no_questions and weighted_questions
+	categoryNonFreeQuestions: Criterion[] = [];
 	weightedQuestionsWeightSum = 0;
 	weightsRestored = false;
 	showFreeQuestionNamesErrorMsg = false;
@@ -41,7 +45,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	ngOnInit(): void {
 		this.addCommentsToCategoryForm();
 		this.weightedQuestionsWeightSum = this.getSumOfWeightedQuestionsWeights(this.category.criteria);
-		this.getAllFreeQuestions(this.category.criteria);
+		this.getQuestions(this.category.criteria);
 		this.prepareCategoryInformation();
 	}
 
@@ -144,13 +148,18 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 		this.categoryScoreChanged.emit({ id: this.categoryInformation.categoryId, score: this.categoryScore });
 	}
 
-	getAllFreeQuestions(criteria: Criterion[]): void {
+	getQuestions(criteria: Criterion[]): void {
 		if (this.formValue) {
 			this.categoryFreeQuestions = [];
+			this.categoryNonFreeQuestions = [];
 		} else {
-			this.categoryFreeQuestions = criteria.filter(
-				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
-			);
+			criteria.forEach(criterion => {
+				if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
+					this.categoryFreeQuestions.push(criterion);
+				} else {
+					this.categoryNonFreeQuestions.push(criterion);
+				}
+			});
 		}
 	}
 
