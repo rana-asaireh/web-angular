@@ -803,7 +803,7 @@
 			"benefits_and_deductions": "الفوائد والخصومات",
 			"benefit": "فائدة",
 			"deduction": "خصم",
-			"free_text": "نص مجاني",
+			"free_text": "نص حر",
 			"new_benefit_created_successfully": "تم إنشاء فائدة جديدة بنجاح",
 			"benefit_updated_successfully": "تم تحديث الميزة/الخصم بنجاح",
 			"at_least_one_unit_should_be_selected": "يجب اختيار وحدة واحدة على الأقل",
