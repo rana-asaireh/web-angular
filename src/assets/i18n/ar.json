@@ -671,6 +671,8 @@
 			"create": "إنشاء منظمة جديدة",
 			"update": "منظمة التحديث",
 			"name": "اسم",
+            "unit_name_in_AR": "اسم الوحدة بالعربية",
+            "unit_name_in_EN": "اسم الوحدة بالانجليزية",
 			"Actions": "أجراءات",
 			"delete_form_success": "تم حذف {{form}} بنجاح",
 			"new_org_structure_form_added_successfully": "تم إضافة نموذج المنظمة الجديد بنجاح.",
@@ -700,6 +702,7 @@
 			"at_least_one_level_required": "مطلوب مستوى واحد على الأقلd"
 		},
 		"offer_settings": {
+            "benefit_languages": "لغات العرض",
 			"offer_type": "صيغة العرض",
 			"offer_letter_document": "ملف العرض (docx)",
 			"offer_type.text": "نص",
@@ -782,6 +785,8 @@
 			"benefits_list": "قائمة الفوائد/الخصومات",
 			"add_new_benefit": "أضف ميزه/خصم جديدة",
 			"name_of_benefit": "اسم المنفعة/الخصم",
+            "name_of_benefit_in_AR": "اسم المنفعة/الخصم بالعربية",
+            "name_of_benefit_in_EN": "اسم المنفعة/الخصم بالانجليزية",
 			"percentage_100": "النسبة المئوية (٪)",
 			"percentage": "النسبة المئوية",
 			"amount": "مقدار",
@@ -1336,7 +1341,9 @@
 		"max": "الحد الأعلى",
 		"from": "من",
 		"to": "إلى",
-		"change_profile_picture": "تعديل الصورة الشخصية"
+		"change_profile_picture": "تعديل الصورة الشخصية",
+        "arabic": "العربية",
+        "english": "الانجليزية"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

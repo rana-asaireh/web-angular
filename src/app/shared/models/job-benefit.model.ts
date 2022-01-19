@@ -1,4 +1,6 @@
 import { DropdownListItem } from './dropdown-list-item.model';
+import { Translations } from '@shared/models/job-post.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface Level {
 	_id: string;
@@ -45,6 +47,7 @@ export interface Benefit {
 	type: number;
 	details: Details;
 	sub_benefits: SubBenefit[];
+	translations: Translation;
 }
 
 export interface CreatedBy {

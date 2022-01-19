@@ -85,9 +85,14 @@ export class OrgUnitSubmitComponent implements OnInit {
 		if (this.form) {
 			this.form.control.markAllAsTouched();
 			if (!this.form.invalid) {
+				const orgUnitTranslation = {};
+				this.form.value.translations.forEach((translation: any) => {
+					orgUnitTranslation[Object.keys(translation)[0]] = Object.values(translation)[0];
+				});
 				const formData = this.form.value;
 				formData.hiring_managers = formData.hiringManagers || [];
 				formData.approvers = formData.approvers || [];
+				formData.translations = orgUnitTranslation;
 				this.loading = true;
 				if (this.unitId) {
 					formData._id = this.unitId;

@@ -6,7 +6,12 @@
 			class="mb-3"
 			(dropdownChanged)="onLevelChanged($event, true)"
 		></hyr-form-input>
-		<hyr-form-input [input]="unitName" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input
+			*ngFor="let language of availableLanguages; let index = index"
+			[input]="getDynamicNameInput(index)"
+			[form]="nameGroup(index)"
+			class="mb-3"
+		></hyr-form-input>
 		<hyr-form-input
 			[input]="parent"
 			[form]="form"

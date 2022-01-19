@@ -9,13 +9,15 @@ import {
 	SimpleChanges,
 	ViewChild,
 } from '@angular/core';
-import { FormControl, FormGroup, NgForm, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, NgForm, Validators } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { Language } from '@shared/models/language';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -28,25 +30,21 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
 	@Input() adminsList: any | null = null;
-
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
 	@Output() levelChanged = new EventEmitter<any>();
-
 	@ViewChild('f') formReference: NgForm | null = null;
-
 	inputNames: string[] = [];
-
 	form: FormGroup = new FormGroup({});
-
-	unitName: InputBase<string> = new TextBox({
-		key: 'name',
-		label: 'settings.org_structure.unit.name',
-		validation: { required: true },
-		config: {
-			classes: 'w-100',
-		},
-	});
+	availableLanguages: Language[] = [];
+	// unitName: InputBase<string> = new TextBox({
+	// 	key: 'name',
+	// 	label: 'settings.org_structure.unit.name',
+	// 	validation: { required: true },
+	// 	config: {
+	// 		classes: 'w-100',
+	// 	},
+	// });
 	level: InputBase<string> = new Dropdown({
 		key: 'level',
 		label: 'settings.org_structure.unit.levels',
@@ -86,16 +84,69 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	});
 	selectedLevel: Level | undefined;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService, private fullNamePipe: FullNamePipe) {}
+	constructor(
+		private inputsGeneratorService: InputsGeneratorService,
+		private fullNamePipe: FullNamePipe,
+		private currentUserService: CurrentUserService,
+		private fb: FormBuilder,
+	) {}
 
 	ngOnInit(): void {
 		this.form = this.inputsGeneratorService.generateFormGroup([
-			this.unitName,
 			this.level,
 			this.parent,
 			this.hiringManagers,
 			this.approvers,
 		]);
+
+		this.getAvailableSystemLanguages();
+	}
+
+	nameGroup(index: number): FormGroup {
+		const translationFormArray: FormArray = this.form.get('translations') as FormArray;
+		const translationFormGroup: FormGroup = translationFormArray?.controls[index] as FormGroup;
+		console.log(translationFormGroup.controls[this.availableLanguages[index].abbreviation]);
+		return translationFormGroup.controls[this.availableLanguages[index].abbreviation] as FormGroup;
+	}
+
+	// nameGroup(index: number): FormGroup {
+	//     const unitNameArray: FormArray = this.form.get('translations') as FormArray;
+	//     return unitNameArray.controls[index] as FormGroup;
+	// }
+
+	getAvailableSystemLanguages(): Language[] | void {
+		this.currentUserService.getAvailableLanguages().subscribe((data: Language[]) => {
+			this.availableLanguages = data;
+			// this.form.addControl('unitName', this.fb.array(this.availableLanguages.map((language: Language) => {
+			//     return new FormGroup({
+			//         [language.abbreviation]: new FormControl(),
+			//     })
+			// })))
+
+			this.form.addControl(
+				'translations',
+				this.fb.array(
+					this.availableLanguages.map((language: Language) => {
+						return new FormGroup({
+							[language.abbreviation]: new FormGroup({
+								name: new FormControl(),
+							}),
+						});
+					}),
+				),
+			);
+		});
+	}
+
+	getDynamicNameInput(nameIndex: number): InputBase<string> {
+		return new TextBox({
+			key: 'name',
+			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
+			placeholder: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
+			validation: {
+				required: true,
+			},
+		});
 	}
 
 	mapOrgToDropOptions(
@@ -157,6 +208,11 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		if (changes.unit?.currentValue) {
 			this.form.patchValue({
 				name: this.unit?.name,
+				translations: this.availableLanguages?.map((lang: Language) => {
+					return {
+						[lang.abbreviation]: this.unit?.translations?.[lang.abbreviation],
+					};
+				}),
 				level: this.unit?.level,
 				parent: this.unit?.parent,
 				hiringManagers: this.unit?.hiring_managers,

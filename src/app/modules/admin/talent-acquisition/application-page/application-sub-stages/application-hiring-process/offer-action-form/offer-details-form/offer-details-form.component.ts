@@ -190,11 +190,14 @@ export class OfferDetailsFormComponent implements OnInit {
 			if (!this.noBenefits) {
 				const mainHeaders = `<table> <tbody>
                                 <tr>
-                                <th><strong>${this.translateService.instant(
+                                <th class="benefit-ltr"><strong>${this.translateService.instant(
 									'settings.offer_settings.salary_benefits',
 								)}</strong></th>
                                 <th><strong>${this.translateService.instant(
 									'settings.offer_settings.monthly',
+								)}</strong></th>
+                                <th class="benefit-rtl"><strong>${this.translateService.instant(
+									'settings.offer_settings.salary_benefits',
 								)}</strong></th>`;
 
 				// show yearly header
@@ -208,18 +211,16 @@ export class OfferDetailsFormComponent implements OnInit {
 				this.benefitsList = mainHeaders + yearlyHeader + '</tr>';
 
 				benefits.forEach((benefit: any) => {
-					const salaryBenefits = `<tr><td><strong>${benefit?.name}</strong></td>
+					const salaryBenefits = `<tr><td class="benefit-ltr"><strong>${
+						benefit?.translations.EN.name
+					}</strong></td>
                         <td> ${
 							benefit.value
-								? parseFloat(benefit?.value).toFixed(2) +
-								  ' ' +
-								  this.websiteSettings.default_currency +
-								  '<span>' +
-								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
-								  '</span>'
+								? parseFloat(benefit?.value).toFixed(2) + ' ' + this.websiteSettings.default_currency
 								: ''
 						}
-                    </td>`;
+                    </td>
+                     <td class="benefit-rtl"><strong>${benefit?.translations.AR.name}</strong></td>`;
 
 					let yearlyBenefits = '';
 					// show yearly benefits
@@ -229,10 +230,7 @@ export class OfferDetailsFormComponent implements OnInit {
 							benefit.value
 								? parseFloat(String(benefit?.value * 12)).toFixed(2) +
 								  ' ' +
-								  this.websiteSettings.default_currency +
-								  '<span>' +
-								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
-								  '</span>'
+								  this.websiteSettings.default_currency
 								: ''
 						}
                     </td>`;
@@ -244,18 +242,19 @@ export class OfferDetailsFormComponent implements OnInit {
 					if (benefit.sub_benefits && benefit.sub_benefits.length) {
 						benefit.sub_benefits.forEach((info: any) => {
 							const subBenefit = `<tr>
-                        <td>${info.name}</td>  <td>${parseFloat(info?.value).toFixed(2)} ${
+                        <td class="benefit-ltr">${info.name}</td>  <td>${parseFloat(info?.value).toFixed(2)} ${
 								this.websiteSettings.default_currency
-							} <span>(${info?.percentage})</span></td>`;
+							}</td>
+
+                        <td class="benefit-rtl">${info.name}</td>`;
 
 							let yearlySubBenefit = '';
 							// show sub yearly Benefits
 							if (this.formGroup.value.showYearlyBenefits) {
 								yearlySubBenefit = `<td> ${parseFloat(String(info?.value * 12)).toFixed(2)} ${
 									this.websiteSettings.default_currency
-								} <span>(${info?.percentage})</span></td>`;
+								}</td>`;
 							}
-
 							this.benefitsList += subBenefit + yearlySubBenefit + '</tr>';
 						});
 					}
@@ -263,12 +262,14 @@ export class OfferDetailsFormComponent implements OnInit {
 
 				if (this.totalBenefitsValue) {
 					const totalBenefits = `<tr>
-                <td> <strong>${this.translateService.instant(
+                <td class="benefit-ltr"> <strong>${this.translateService.instant(
 					'settings.offer_settings.salary_to_be_offered',
 				)}</strong></td>
                 <td><strong>${
 					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
-				}</td></strong>`;
+				}</strong></td> <td class="benefit-rtl"> <strong>${this.translateService.instant(
+						'settings.offer_settings.salary_to_be_offered',
+					)}</strong></td>`;
 
 					let totalYearlyBenefits = '';
 					// show total yearly Benefits
@@ -290,6 +291,20 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 	}
 
+	// format benefit table based on benefit variable
+	formatBenefitsTable(className: string = ''): string {
+		if (className) {
+			const parser = new DOMParser();
+			const generatedDomElement = parser.parseFromString(this.benefitsList, 'text/html');
+			const elements = generatedDomElement.body.getElementsByClassName(className) as any;
+			while (elements.length > 0) {
+				elements[0].parentNode.removeChild(elements[0]);
+			}
+			return generatedDomElement.body.innerHTML;
+		}
+
+		return this.benefitsList;
+	}
 	get benefits(): FormControl {
 		return this.formGroup.controls.benefitsInput as FormControl;
 	}
@@ -481,7 +496,9 @@ export class OfferDetailsFormComponent implements OnInit {
 			},
 			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
 			{ name: '${Candidate_Email}', value: this.application.jobseeker?.email },
-			{ name: '${Benefits}', value: this.benefitsList },
+			{ name: '${Benefits}', value: this.formatBenefitsTable() },
+			{ name: '${Benefits_Ltr}', value: this.formatBenefitsTable('benefit-rtl') },
+			{ name: '${Benefits_Rtl}', value: this.formatBenefitsTable('benefit-ltr') },
 			{ name: '${Candidate_Gender}', value: this.application.jobseeker?.gender?.job_seeker },
 			{
 				name: '${Candidate_Country_Of_Residence}',
@@ -522,7 +539,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		}
 		let orgStructureUnitsString = '<table><tbody><tr>';
 		orgStructureUnits.forEach(orgStructureUnit => {
-			orgStructureUnitsString += '<td>' + orgStructureUnit.name + '</td>';
+			orgStructureUnitsString += '<tr><td>' + orgStructureUnit.name + '</td></tr>';
 		});
 		orgStructureUnitsString += '</tr></tbody></table>';
 		return orgStructureUnitsString;
@@ -532,11 +549,11 @@ export class OfferDetailsFormComponent implements OnInit {
 		if (!salaryScaleUnits || !salaryScaleUnits.length) {
 			return '';
 		}
-		let salaryScaleUnitsString = '<table><tbody><tr>';
+		let salaryScaleUnitsString = '<table><tbody>';
 		salaryScaleUnits.forEach((salaryScaleUnit: any) => {
-			salaryScaleUnitsString += '<td>' + salaryScaleUnit.name + '</td>';
+			salaryScaleUnitsString += '<tr><td>' + salaryScaleUnit.name + '</td></tr>';
 		});
-		salaryScaleUnitsString += '</tr></tbody></table>';
+		salaryScaleUnitsString += '</tbody></table>';
 		return salaryScaleUnitsString;
 	}
 

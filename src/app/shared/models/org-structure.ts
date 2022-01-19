@@ -1,5 +1,6 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { FinalApprovers } from './job-post.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface Level {
 	units: any[];
@@ -71,6 +72,7 @@ export interface Unit {
 	updatedAt?: Date;
 	__v?: number;
 	number_of_children?: number;
+	translations: Translation;
 }
 
 export interface OrgStructureUnitModel extends PaginatedResponse {

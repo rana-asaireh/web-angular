@@ -734,6 +734,8 @@
             "create": "Create New Organization",
             "update": "Update Organization",
             "name": "Name",
+            "unit_name_in_AR": "Unit Name in Arabic",
+            "unit_name_in_EN": "Unit Name in English",
             "Actions": "Actions",
             "delete_form_success": "{{form}} was deleted successfully",
             "new_org_structure_form_added_successfully": "New organization form has been added successfully.",
@@ -767,6 +769,7 @@
             "organization_settings": "Organization Settings"
         },
         "offer_settings": {
+            "benefit_languages": "Offer Languages",
             "offer_settings": "Offer Settings",
             "offer_type": "Offer Type",
             "offer_letter_document": "Offer Letter Document (docx)",
@@ -846,6 +849,8 @@
             "benefits_list": "Benefits/Deductions List",
             "add_new_benefit": "Add New Benefit",
             "name_of_benefit": "Name of benefit",
+            "name_of_benefit_in_AR": "Name of benefit in Arabic",
+            "name_of_benefit_in_EN": "Name of benefit in English",
             "percentage_100": "Percentage (%)",
             "percentage": "Percentage",
             "amount": "Amount",
@@ -1426,7 +1431,9 @@
         "max": "Max",
         "from": "From",
         "to": "To",
-        "change_profile_picture": "Change profile picture"
+        "change_profile_picture": "Change profile picture",
+        "arabic": "Arabic",
+        "english": "English"
     },
     "forget_password": {
         "forget_password": "Forget Password",

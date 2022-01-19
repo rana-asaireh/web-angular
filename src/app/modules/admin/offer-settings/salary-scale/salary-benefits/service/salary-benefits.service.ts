@@ -4,14 +4,15 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
-import { JobBenefit } from '@shared/models/job-benefit.model';
+import { Benefit, BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
 import { SALARY_BENEFITS_VALUES } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class SalaryBenefitsService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	optionsList: any[] = [];
 
@@ -24,6 +25,14 @@ export class SalaryBenefitsService {
 			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&page=${page}&sort=createdAt:-1`)
 			.pipe(
 				map((data: any) => {
+					data.docs.forEach((benefitItem: BenefitItem) => {
+						benefitItem.benefits.forEach((benefit: Benefit) => {
+							benefit.name = benefit.name
+								? benefit.name
+								: benefit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
+										?.name;
+						});
+					});
 					return data as JobBenefit;
 				}),
 			);
@@ -36,6 +45,11 @@ export class SalaryBenefitsService {
 	getSalaryBenefitItem(id: string): Observable<JobBenefit> {
 		return this.http.get(apiPaths.admin.offerSettings.getSalaryBenefit.replace('{id}', id)).pipe(
 			map((data: any) => {
+				data.benefits.forEach((benefit: Benefit) => {
+					benefit.name = benefit.name
+						? benefit.name
+						: benefit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name;
+				});
 				return data as JobBenefit;
 			}),
 		);
@@ -58,9 +72,12 @@ export class SalaryBenefitsService {
 					: undefined,
 			candidate_nationalities: salaryBenefitsData.mainInfo.nationality,
 			benefits: salaryBenefitsData.mainBenefits.map((benefit: any) => {
+				const benefitTranslation = {};
+				benefit.translations.forEach((translation: any) => {
+					benefitTranslation[Object.keys(translation)[0]] = Object.values(translation)[0];
+				});
 				return {
-					name: benefit.name,
-
+					translations: benefitTranslation,
 					type: benefit.percentage
 						? SALARY_BENEFITS_VALUES.PERCENTAGE
 						: benefit.amount
