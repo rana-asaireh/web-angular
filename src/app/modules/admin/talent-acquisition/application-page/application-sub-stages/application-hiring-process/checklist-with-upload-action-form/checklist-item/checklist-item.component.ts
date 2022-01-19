@@ -73,7 +73,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
 	isCandidate = false;
-	inputPainterData: DynamicInput | undefined;
 	isAdmin = false;
 	checklistItemInputDefinition: any = undefined;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
@@ -147,11 +146,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
 		if (this.item.input_definition) {
-			this.inputPainterData = { ...this.item.input_definition };
+			this.checklistItemInputDefinition = { ...this.item.input_definition };
 			// show as a dropdown list using dynamic-input-painter
-			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 			// do not show any selected values on the dropdown
-			this.inputPainterData.answer = undefined;
+			this.checklistItemInputDefinition.answer = undefined;
 			this.ref.detectChanges();
 			if (disableForm) {
 				this.formGroup?.disable();
