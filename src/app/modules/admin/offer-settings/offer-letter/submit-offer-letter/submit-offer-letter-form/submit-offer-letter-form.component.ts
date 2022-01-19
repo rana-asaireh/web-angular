@@ -140,7 +140,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		// format preview before to fix bullets directions
 		const editorContent = document.createElement('div');
 		editorContent.innerHTML = this.editorContent;
-		this.editorService.formatBulletDirection(editorContent);
 		this.offerLetterItemDetails.content = editorContent.innerHTML;
 		this.previewClicked.emit();
 	}
