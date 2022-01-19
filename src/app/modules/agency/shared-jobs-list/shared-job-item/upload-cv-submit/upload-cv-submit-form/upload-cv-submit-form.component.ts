@@ -49,17 +49,23 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			},
 		}),
 		new TextBox({
+			key: 'email',
+			type: 'email',
+			label: 'agency.email_id',
+			validation: { required: true },
+		}),
+		new TextBox({
 			key: 'job_title',
 			value: '',
 			label: 'agency.title',
 			validation: {
-				required: true,
+				required: false,
 			},
 		}),
 		new Datepicker({
 			key: 'date_of_birth',
 			label: 'agency.date_of_birth',
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new Dropdown({
 			key: 'gender',
@@ -69,7 +75,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				currentOption: {},
 			},
 			options: [],
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new Dropdown({
 			key: 'nationality',
@@ -79,7 +85,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				currentOption: {},
 			},
 			options: [],
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new Dropdown({
 			key: 'highest_education',
@@ -89,7 +95,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				currentOption: {},
 			},
 			options: [],
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new Dropdown({
 			key: 'current_country_of_residence',
@@ -100,7 +106,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				currentOption: {},
 			},
 			options: [],
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new Dropdown({
 			key: 'current_city_of_residence',
@@ -110,7 +116,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				currentOption: {},
 			},
 			options: [],
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new Dropdown({
 			key: 'sector_experience',
@@ -120,43 +126,37 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				currentOption: {},
 			},
 			options: [],
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new TextBox({
 			key: 'years_of_experience',
 			type: 'number',
 			label: 'agency.years_of_experience',
-			validation: { required: true, min: 0 },
+			validation: { required: false, min: 0 },
 		}),
 		new TextBox({
 			key: 'current_salary',
 			type: 'number',
 			label: 'agency.current_salary',
-			validation: { required: true, min: 0 },
+			validation: { required: false, min: 0 },
 		}),
 		new TextBox({
 			key: 'expected_monthly_salary',
 			type: 'number',
 			label: 'agency.expected_salary',
-			validation: { required: true, min: 0 },
+			validation: { required: false, min: 0 },
 		}),
 		new Datepicker({
 			key: 'availability',
 			label: 'agency.availability',
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new PhoneInput({
 			key: 'mobile_number',
 			type: 'phone-input',
 			label: 'agency.phone',
 			value: '',
-			validation: { required: true },
-		}),
-		new TextBox({
-			key: 'email',
-			type: 'email',
-			label: 'agency.email_id',
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new Dropdown({
 			key: 'visa_status',
@@ -166,7 +166,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				currentOption: {},
 			},
 			options: [],
-			validation: { required: true },
+			validation: { required: false },
 		}),
 		new Datepicker({
 			key: 'visa_expiry_date',
