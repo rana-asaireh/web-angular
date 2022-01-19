@@ -12,6 +12,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { combineLatest } from 'rxjs';
 
 @Component({
 	selector: 'hyr-reminder-submit-form',
@@ -138,50 +139,58 @@ export class ReminderSubmitFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-			this.getRemindersActions();
 			this.reminderId = params.get('id') as string;
-			if (this.reminderId) {
-				this.getReminder();
+			this.fillFormData();
+		});
+	}
+
+	fillFormData(): void {
+		combineLatest([
+			this.remindersService.getActionsList(),
+			...(this.reminderId ? [this.remindersService.getReminder(this?.reminderId)] : []),
+		]).subscribe(([actionsList, reminder]) => {
+			this.actionsList = actionsList as ReminderActionModel[];
+			this.reminder = reminder as Reminder;
+
+			if (this.actionsList) {
+				this.setActionsValues();
+				if (this.reminder) {
+					this.setReminder();
+				}
 			}
 		});
 	}
 
-	actionChanged(event: any): void {
-		this.setSelectedAction({ action: { _id: event.id } });
+	setActionsValues(): void {
+		this.action = {
+			...this.action,
+			options: this.actionsList.map((action: ReminderActionModel) => {
+				return {
+					_id: action._id,
+					option: this.translateField(action, 'action'),
+				};
+			}),
+		};
 	}
 
-	getRemindersActions(): void {
-		this.remindersService.getActionsList().subscribe((data: ReminderActionModel[]) => {
-			this.actionsList = data;
-			this.action = {
-				...this.action,
-				options: data.map((action: ReminderActionModel) => {
-					return {
-						_id: action._id,
-						option: this.translateField(action, 'action'),
-					};
-				}),
-			};
-		});
+	actionChanged(event: any): void {
+		this.setSelectedAction(event.id);
 	}
 
 	translateField(item: ReminderActionModel, key: string): string {
 		return item?.translations?.[this.language]?.[key] || item?.[key];
 	}
 
-	getReminder(): void {
-		this.remindersService.getReminder(this.reminderId).subscribe((data: Reminder) => {
-			this.reminder = data;
-			this.setSelectedAction(this.reminder);
-			this.formGroup.patchValue({
-				action: data.action._id,
-				frequency_value: data.frequency.value,
-				frequency_unit: data.frequency.unit,
-				start_from_value: data.start_from.value,
-				start_from_unit: data.start_from.unit,
-				limit: data.limit,
-				enabled: data.enabled,
-			});
+	setReminder(): void {
+		this.setSelectedAction(this.reminder.action._id);
+		this.formGroup.patchValue({
+			action: this.reminder.action._id,
+			frequency_value: this.reminder.frequency.value,
+			frequency_unit: this.reminder.frequency.unit,
+			start_from_value: this.reminder.start_from.value,
+			start_from_unit: this.reminder.start_from.unit,
+			limit: this.reminder.limit,
+			enabled: this.reminder.enabled,
 		});
 	}
 
@@ -263,9 +272,9 @@ export class ReminderSubmitFormComponent implements OnInit {
 		this.location.back();
 	}
 
-	setSelectedAction(data: Reminder | { action: { _id: string } }): void {
+	setSelectedAction(actionID: string): void {
 		this.selectedAction = this.actionsList.find((action: ReminderActionModel) => {
-			return action._id.normalize() === data.action._id.normalize();
+			return action._id === actionID;
 		});
 		this.description =
 			this.selectedAction?.translations?.[this.language]?.description || this.selectedAction?.description || '';
