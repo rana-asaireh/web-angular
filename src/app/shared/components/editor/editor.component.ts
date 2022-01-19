@@ -2,11 +2,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 // @ts-ignore
 import * as ClassicEditor from '../../scripts/ckeditor.js';
+import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { A4_SIZE, PX_TO_CM } from '@shared/constants';
 import { CKCustomUploadAdapter } from './custom-upload-adapter.service.js';
 import { HttpClient } from '@angular/common/http';
-import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
 
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
@@ -132,10 +132,15 @@ export class EditorComponent implements OnInit, OnChanges {
 	}
 
 	// emit change input event with the new content
-	inputChanged({ editor }: CKEditor4.EventInfo): void {
+	inputChanged({ editor }: ChangeEvent): void {
 		if (editor?.getData()) {
 			setTimeout(() => {
 				this.changed.emit(editor?.getData());
+
+				setTimeout(() => {
+					this.editorService.formatBulletDirection();
+				});
+
 				this.generatePageBreaks();
 			});
 		}
