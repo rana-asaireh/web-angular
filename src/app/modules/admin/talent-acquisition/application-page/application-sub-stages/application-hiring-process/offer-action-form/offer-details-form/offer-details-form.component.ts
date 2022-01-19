@@ -22,7 +22,6 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
 import { DEBOUNCE_TIME } from '@shared/constants';
-import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -43,7 +42,6 @@ export class OfferDetailsFormComponent implements OnInit {
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private fileService: FilesService,
-		private editorService: EditorService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -435,7 +433,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 					return item.name;
 				}),
-				offer_letter_content: this.generateTemplate(false),
+				offer_letter_content: this.editorContent,
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
 				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 			});
@@ -538,96 +536,6 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 		salaryScaleUnitsString += '</tr></tbody></table>';
 		return salaryScaleUnitsString;
-	}
-
-	generateTemplate(preview: boolean): any {
-		this.isOfferEditModeActive = true;
-		const editorContent = document.createElement('div');
-		editorContent.innerHTML = this.editorContent;
-		this.editorService.formatBulletDirection(editorContent);
-
-		const arabicFont = preview ? 'FS-Albert-Arabic-Web' : 'FS Albert Arabic Web';
-		return `
-                    <!doctype html>
-                    <html lang="en">
-                    <head>
-                        <meta  http-equiv="Content-Type" content="text/html;charset=UTF-8">
-                        <title>Offer</title>
-                        <style>
-                        body {
-                            font-family: 'Ubuntu', ${arabicFont}, sans-serif;
-                        }
-                        table {
-                        width: 100%;
-                         border-collapse: collapse;
-                        border-spacing: 0;
-                        }
-                        tbody {
-                            width: 100%;
-                        }
-                        td, th {
-                            min-width: 3em!important;
-                               padding: 0 10px!important;
-                                border: 1px solid #bfbfbf;
-                                font-size: 15px;
-                                font-weight: normal!important;
-                                text-align: left;
-                        }
-                        img {
-                            max-width: 100%;
-                        }
-
-                         .image-style-align-right{
-                         float: right;
-                         }
-                          .image-style-align-left {
-
-                            float: left;
-                          }
-                          .offer-container  figure {
-                                margin: auto;
-                          }
-                          li {
-                            font-size: 15px;
-                            font-weight:400;
-                            margin:0;
-                            padding: 0;
-                          }
-                          p,li {
-                        text-align: left;
-                        line-height: 20px!important;
-                        }
-                        span {
-                        line-height: 20px!important;
-                        }
-                            ul,
-                          p {
-                            display: block!important;
-                            margin-block-start: 4px;
-                            margin-block-end: 4px;
-                            margin-inline-start: 0px;
-                            margin-inline-end: 0px;
-                            line-height: 20px !important;
-                            margin: 0!important;
-                            padding: 0;
-                            border-width: 0px;
-                            border-style: initial;
-                            border-color: initial;
-                            border-image: initial;
-                            font-size: 15px;
-                        }
-
-                        .ck-content .table {
-                            margin: 0!important;
-                        }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="offer-container">
-                            ${editorContent.innerHTML}
-                        </div>
-                    </body>
-                    </html>`;
 	}
 
 	offerLettersSearched(event: any): void {
