@@ -22,5 +22,13 @@
 </div>
 <div class="modal-footer justify-content-center border-0 p-4" [ngClass]="{ 'justify-content-center': !isAgency }">
 	<hyr-button type="button" classes="btn-outline-primary" label="agency.cancel" (clicked)="cancel()"> </hyr-button>
-	<hyr-button type="button" classes="btn-primary" label="agency.upload_now" (clicked)="upload()"> </hyr-button>
+	<hyr-button
+		type="button"
+		classes="btn-primary"
+		label="agency.upload_now"
+		(clicked)="upload()"
+		[loading]="isLoading"
+		[disabled]="!form.valid || isLoading"
+	>
+	</hyr-button>
 </div>

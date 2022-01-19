@@ -132,19 +132,19 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			key: 'years_of_experience',
 			type: 'number',
 			label: 'agency.years_of_experience',
-			validation: { required: false, min: 0 },
+			validation: { required: false, min: 0, max: 60 },
 		}),
 		new TextBox({
 			key: 'current_salary',
 			type: 'number',
 			label: 'agency.current_salary',
-			validation: { required: false, min: 0 },
+			validation: { required: false, min: 0, max: 10000000 },
 		}),
 		new TextBox({
 			key: 'expected_monthly_salary',
 			type: 'number',
 			label: 'agency.expected_salary',
-			validation: { required: false, min: 0 },
+			validation: { required: false, min: 0, max: 10000000 },
 		}),
 		new Datepicker({
 			key: 'availability',

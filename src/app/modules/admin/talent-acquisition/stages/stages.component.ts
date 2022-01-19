@@ -59,6 +59,7 @@ export class StagesComponent implements OnInit {
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
 	leftSideFilterFormValue: any = {};
 	filterSchema: FilterValueSchema[] = [];
+	isLoading = false;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -220,19 +221,22 @@ export class StagesComponent implements OnInit {
 				jobseeker: formData,
 				job_post: this.jobId,
 			};
+			this.isLoading = true;
+			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
 
-			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-
-				this.closeModal();
-				this.getApplicantsList(this.jobId, this.activeStage._id);
-			});
+					this.closeModal();
+					this.getApplicantsList(this.jobId, this.activeStage._id);
+				},
+				_ => (this.isLoading = false),
+			);
 		}
 	}
 
