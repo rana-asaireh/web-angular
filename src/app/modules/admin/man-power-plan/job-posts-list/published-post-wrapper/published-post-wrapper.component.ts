@@ -106,7 +106,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
-				name: 'org_structure',
+				name: 'org_structures',
 				control: formGroupValue?.org_structure,
 			},
 			{
