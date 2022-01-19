@@ -130,6 +130,7 @@ export interface JobPostField {
 		id: number;
 	}[];
 	dropdownChanged?: (data: any) => void;
+	dropdownCleared?: (field: JobPostField) => void;
 	dropDownSearch?: (data: any, field: JobPostField) => void;
 	dropdownScrolledToEnd?: (field: JobPostField) => void;
 	configs?: {

@@ -1340,28 +1340,62 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	loadDropdownByFieldName(fieldName?: any): void {
+		switch (fieldName) {
+			case 'jobType':
+				this.loadJobTypes(1, false);
+				break;
+			case 'sector':
+				this.loadSectors(1, true);
+				break;
+			case 'functionalArea':
+				this.loadFunctionalArea(1, false);
+				break;
+			case 'minimumEducation':
+				this.loadMinimumEducation(1, false);
+				break;
+			case 'experienceLevel':
+				this.loadExperienceLevels(1, false);
+				break;
+			case 'skills':
+				this.loadSkills(1, false);
+				break;
+			case 'languagesKnown':
+				this.loadLanguages(1, false);
+				break;
+			case 'visaStatus':
+				this.loadVisaStatus(1, false);
+				break;
+			case 'nationalities':
+			case 'countryOfTheJob':
+			case 'country':
+				this.loadCountries(1, false, fieldName);
+				break;
+			case 'gender':
+				this.loadGender(1, false);
+				break;
+			case 'maritalStatus':
+				this.loadMartialStatuses(1, false);
+				break;
+			case 'jobQuestionsGroups':
+				this.loadJobQuestionGroups();
+				break;
+			case 'cityOfTheJob':
+				this.loadCountryCities(1, false);
+				break;
+			default:
+				return;
+		}
+	}
 	loadFullDetailsDropdownValues(): void {
 		// make sure to load them one time only
 		if (!this.dropdownValuesLoaded) {
 			this.dropdownValuesLoaded = true;
-			this.loadCountries(1, false, 'countryOfTheJob');
-			this.loadCountries(1, false, 'country');
-			this.loadCountries(1, false, 'nationalities');
-			this.loadSectors(1, true);
-			this.loadFunctionalArea(1, false);
-			this.loadExperienceLevels(1, false);
-			this.loadSkills(1, false);
-			this.loadLanguages(1, false);
-			this.loadVisaStatus(1, false);
-			this.loadGender(1, false);
-			this.loadMartialStatuses(1, false);
-			this.loadAssessmentTestForCandidates();
-			this.loadBenefits();
-			this.loadJobTypes(1, false);
-			this.loadMinimumEducation(1, false);
-			this.loadJobQuestionGroups();
-			this.getStages();
+			this.extraDetailsFields.forEach(field => this.loadDropdownByFieldName(field.key));
 			this.getRegistrationForms();
+			this.loadBenefits();
+			this.getStages();
+			this.loadAssessmentTestForCandidates();
 		}
 	}
 
@@ -1988,6 +2022,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			field.dropdownChanged(event);
 		}
 	}
+
+	dropdownCleared(field: JobPostField): void {
+		if (field?.options?.length && field.key) {
+			// DropDown behave that if there is no data in user search it will return the old selected one.
+			// here if the user clicks on delete, it will re-generate the list.
+			let initValue = this.formInitialValue?.[field.key + 'Item'] || this.formInitialValue?.[field.key];
+			if (Array.isArray(initValue)) {
+				initValue = initValue[0];
+			}
+			if (initValue?.job_post === field?.options[0]?.value) {
+				field.options.length = 0;
+			}
+		}
+
+		if (!field.options?.length) {
+			this.loadDropdownByFieldName(field.key);
+		}
+	}
+
 	dropDownSearch(event: any, field: JobPostField): void {
 		if (typeof field.dropDownSearch === 'function') {
 			field.dropDownSearch(event, field);
