@@ -272,9 +272,9 @@ export class ReminderSubmitFormComponent implements OnInit {
 		this.location.back();
 	}
 
-	setSelectedAction(actionID: string): void {
+	setSelectedAction(actionId: string): void {
 		this.selectedAction = this.actionsList.find((action: ReminderActionModel) => {
-			return action._id === actionID;
+			return action._id === actionId;
 		});
 		this.description =
 			this.selectedAction?.translations?.[this.language]?.description || this.selectedAction?.description || '';
