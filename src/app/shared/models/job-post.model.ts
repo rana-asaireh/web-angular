@@ -17,6 +17,7 @@ import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -156,6 +157,7 @@ export interface OrgStructureUnit {
 	createdAt?: string;
 	updatedAt?: string;
 	parent?: string;
+	translations: Translation;
 }
 
 export interface Recruiter {

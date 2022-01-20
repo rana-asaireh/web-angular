@@ -6,12 +6,13 @@ import { HttpClient } from '@angular/common/http';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleUnit, SalaryScaleUnitsModel } from '@shared/models/salary-scale-units.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class SalaryScaleService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get salary scale levels
@@ -20,6 +21,7 @@ export class SalaryScaleService {
 	getSalaryScaleLevels(): Observable<SalaryScaleLevel[]> {
 		return this.http.get(apiPaths.admin.offerSettings.salaryScaleLevels).pipe(
 			map((data: any) => {
+				console.log(data);
 				return data;
 			}),
 		);
@@ -43,6 +45,10 @@ export class SalaryScaleService {
 			)
 			.pipe(
 				map((data: any) => {
+					data.docs.forEach((unit: SalaryScaleUnit) => {
+						unit.name =
+							unit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()].name;
+					});
 					return data;
 				}),
 			);

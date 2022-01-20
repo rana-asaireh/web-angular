@@ -190,15 +190,12 @@ export class OfferDetailsFormComponent implements OnInit {
 			if (!this.noBenefits) {
 				const mainHeaders = `<table> <tbody>
                                 <tr>
-                                <th class="benefit-ltr"><strong>${this.translateService.instant(
-									'settings.offer_settings.salary_benefits',
-								)}</strong></th>
+                                <!--we need to keep this in english always for ltr-->
+                                <th class="benefit-ltr"><strong>Salary Benefits/Deduction</strong></th>
                                 <th><strong>${this.translateService.instant(
 									'settings.offer_settings.monthly',
 								)}</strong></th>
-                                <th class="benefit-rtl"><strong>${this.translateService.instant(
-									'settings.offer_settings.salary_benefits',
-								)}</strong></th>`;
+                                `;
 
 				// show yearly header
 				let yearlyHeader = '';
@@ -207,8 +204,9 @@ export class OfferDetailsFormComponent implements OnInit {
 						'settings.offer_settings.yearly',
 					)}</strong></th>`;
 				}
-
-				this.benefitsList = mainHeaders + yearlyHeader + '</tr>';
+				// we need to keep this in arabic always for rtl
+				const arabicBenefit = `<th class="benefit-rtl"><strong>مزايا/خصومات الراتب</th>`;
+				this.benefitsList = mainHeaders + yearlyHeader + arabicBenefit + '</tr>';
 
 				benefits.forEach((benefit: any) => {
 					const salaryBenefits = `<tr><td class="benefit-ltr"><strong>${
@@ -220,7 +218,7 @@ export class OfferDetailsFormComponent implements OnInit {
 								: ''
 						}
                     </td>
-                     <td class="benefit-rtl"><strong>${benefit?.translations.AR.name}</strong></td>`;
+                     `;
 
 					let yearlyBenefits = '';
 					// show yearly benefits
@@ -236,7 +234,11 @@ export class OfferDetailsFormComponent implements OnInit {
                     </td>`;
 					}
 
-					this.benefitsList += salaryBenefits + yearlyBenefits + '</tr>';
+					this.benefitsList +=
+						salaryBenefits +
+						yearlyBenefits +
+						`<td class="benefit-rtl"><strong>${benefit?.translations.AR.name}</strong></td>` +
+						'</tr>';
 
 					// sub benefits
 					if (benefit.sub_benefits && benefit.sub_benefits.length) {
@@ -245,9 +247,7 @@ export class OfferDetailsFormComponent implements OnInit {
                         <td class="benefit-ltr">${info.name}</td>  <td>${parseFloat(info?.value).toFixed(2)} ${
 								this.websiteSettings.default_currency
 							}</td>
-
-                        <td class="benefit-rtl">${info.name}</td>`;
-
+                        `;
 							let yearlySubBenefit = '';
 							// show sub yearly Benefits
 							if (this.formGroup.value.showYearlyBenefits) {
@@ -255,7 +255,8 @@ export class OfferDetailsFormComponent implements OnInit {
 									this.websiteSettings.default_currency
 								}</td>`;
 							}
-							this.benefitsList += subBenefit + yearlySubBenefit + '</tr>';
+							this.benefitsList +=
+								subBenefit + yearlySubBenefit + `<td class="benefit-rtl">${info.name}</td>` + '</tr>';
 						});
 					}
 				});
@@ -518,8 +519,30 @@ export class OfferDetailsFormComponent implements OnInit {
 				value: this.generateOrgStructureUnits(this.application.job_post.basic_details.org_structure_units),
 			},
 			{
+				name: '${Org_Structure_Units_Ltr}',
+				value: this.generateOrgStructureUnits(
+					this.application.job_post.basic_details.org_structure_units,
+					'ltr',
+				),
+			},
+			{
+				name: '${Org_Structure_Units_Rtl}',
+				value: this.generateOrgStructureUnits(
+					this.application.job_post.basic_details.org_structure_units,
+					'rtl',
+				),
+			},
+			{
 				name: '${Salary_Scale_Units}',
 				value: this.generateSalaryScaleUnits(this.application.job_post.extra_details.salary_scale_units),
+			},
+			{
+				name: '${Salary_Scale_Units_Ltr}',
+				value: this.generateSalaryScaleUnits(this.application.job_post.extra_details.salary_scale_units, 'ltr'),
+			},
+			{
+				name: '${Salary_Scale_Units_Rtl}',
+				value: this.generateSalaryScaleUnits(this.application.job_post.extra_details.salary_scale_units, 'rtl'),
 			},
 		];
 
@@ -533,25 +556,40 @@ export class OfferDetailsFormComponent implements OnInit {
 		return '';
 	}
 
-	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[]): string {
+	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[], className: string = ''): string {
 		if (!orgStructureUnits) {
 			return '';
 		}
-		let orgStructureUnitsString = '<table><tbody><tr>';
+		let orgStructureUnitsString = '<table><tbody>';
 		orgStructureUnits.forEach(orgStructureUnit => {
-			orgStructureUnitsString += '<tr><td>' + orgStructureUnit.name + '</td></tr>';
+			console.log(orgStructureUnit);
+			orgStructureUnitsString += '<tr>';
+			if (className === 'ltr' || !className) {
+				orgStructureUnitsString += ` <td>${orgStructureUnit?.translations?.EN?.name} </td>`;
+			}
+			if (className === 'rtl' || !className) {
+				orgStructureUnitsString += `<td>${orgStructureUnit?.translations?.AR?.name} </td>`;
+			}
+			orgStructureUnitsString += '<tr/>';
 		});
-		orgStructureUnitsString += '</tr></tbody></table>';
+		orgStructureUnitsString += '</tbody></table>';
 		return orgStructureUnitsString;
 	}
 
-	generateSalaryScaleUnits(salaryScaleUnits: any[]): string {
+	generateSalaryScaleUnits(salaryScaleUnits: any[], className: string = ''): string {
 		if (!salaryScaleUnits || !salaryScaleUnits.length) {
 			return '';
 		}
 		let salaryScaleUnitsString = '<table><tbody>';
 		salaryScaleUnits.forEach((salaryScaleUnit: any) => {
-			salaryScaleUnitsString += '<tr><td>' + salaryScaleUnit.name + '</td></tr>';
+			salaryScaleUnitsString += '<tr>';
+			if (className === 'ltr' || !className) {
+				salaryScaleUnitsString += ` <td> ${salaryScaleUnit?.translations?.EN?.name} </td>`;
+			}
+			if (className === 'rtl' || !className) {
+				salaryScaleUnitsString += `<td> ${salaryScaleUnit?.translations?.AR?.name} </td>`;
+			}
+			salaryScaleUnitsString += '<tr/>';
 		});
 		salaryScaleUnitsString += '</tbody></table>';
 		return salaryScaleUnitsString;

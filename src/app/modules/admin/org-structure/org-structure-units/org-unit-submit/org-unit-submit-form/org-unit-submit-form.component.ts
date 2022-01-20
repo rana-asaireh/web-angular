@@ -17,7 +17,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Language } from '@shared/models/language';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -36,15 +35,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@ViewChild('f') formReference: NgForm | null = null;
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
-	availableLanguages: Language[] = [];
-	// unitName: InputBase<string> = new TextBox({
-	// 	key: 'name',
-	// 	label: 'settings.org_structure.unit.name',
-	// 	validation: { required: true },
-	// 	config: {
-	// 		classes: 'w-100',
-	// 	},
-	// });
+	@Input() availableLanguages: Language[] = [];
 	level: InputBase<string> = new Dropdown({
 		key: 'level',
 		label: 'settings.org_structure.unit.levels',
@@ -87,7 +78,6 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
 		private fullNamePipe: FullNamePipe,
-		private currentUserService: CurrentUserService,
 		private fb: FormBuilder,
 	) {}
 
@@ -99,43 +89,28 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.approvers,
 		]);
 
-		this.getAvailableSystemLanguages();
+		this.form.addControl(
+			'translations',
+			this.fb.array(
+				this.availableLanguages.map((language: Language) => {
+					return new FormGroup({
+						[language.abbreviation]: new FormGroup({
+							name: new FormControl(
+								this.unit?.translations?.[language.abbreviation].name
+									? this.unit?.translations?.[language.abbreviation].name
+									: '',
+							),
+						}),
+					});
+				}),
+			),
+		);
 	}
 
 	nameGroup(index: number): FormGroup {
 		const translationFormArray: FormArray = this.form.get('translations') as FormArray;
 		const translationFormGroup: FormGroup = translationFormArray?.controls[index] as FormGroup;
-		console.log(translationFormGroup.controls[this.availableLanguages[index].abbreviation]);
 		return translationFormGroup.controls[this.availableLanguages[index].abbreviation] as FormGroup;
-	}
-
-	// nameGroup(index: number): FormGroup {
-	//     const unitNameArray: FormArray = this.form.get('translations') as FormArray;
-	//     return unitNameArray.controls[index] as FormGroup;
-	// }
-
-	getAvailableSystemLanguages(): Language[] | void {
-		this.currentUserService.getAvailableLanguages().subscribe((data: Language[]) => {
-			this.availableLanguages = data;
-			// this.form.addControl('unitName', this.fb.array(this.availableLanguages.map((language: Language) => {
-			//     return new FormGroup({
-			//         [language.abbreviation]: new FormControl(),
-			//     })
-			// })))
-
-			this.form.addControl(
-				'translations',
-				this.fb.array(
-					this.availableLanguages.map((language: Language) => {
-						return new FormGroup({
-							[language.abbreviation]: new FormGroup({
-								name: new FormControl(),
-							}),
-						});
-					}),
-				),
-			);
-		});
 	}
 
 	getDynamicNameInput(nameIndex: number): InputBase<string> {
@@ -143,27 +118,9 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
 			placeholder: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
-			validation: {
-				required: true,
-			},
 		});
 	}
 
-	mapOrgToDropOptions(
-		orgList: OrgStructure[],
-	): {
-		id: number;
-		key: string;
-		value: string;
-	}[] {
-		return orgList.map((org, index) => {
-			return {
-				id: index,
-				key: org._id,
-				value: org.name,
-			};
-		});
-	}
 	mapUnitsToDropOptions(
 		unitList: any[],
 	): {
@@ -179,6 +136,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			};
 		});
 	}
+
 	mapHiringMangersToDropOptions(
 		hiringMangers: any[],
 	): {

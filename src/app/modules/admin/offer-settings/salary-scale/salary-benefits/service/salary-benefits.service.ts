@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { Benefit, BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
-import { SALARY_BENEFITS_VALUES } from '@shared/constants';
+import { LANGUAGE, SALARY_BENEFITS_VALUES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
@@ -27,10 +27,10 @@ export class SalaryBenefitsService {
 				map((data: any) => {
 					data.docs.forEach((benefitItem: BenefitItem) => {
 						benefitItem.benefits.forEach((benefit: Benefit) => {
-							benefit.name = benefit.name
-								? benefit.name
-								: benefit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
-										?.name;
+							benefit.name =
+								benefit.translations?.[
+									this.currentUserService.getCurrentLanguage().toUpperCase()
+								]?.name;
 						});
 					});
 					return data as JobBenefit;
@@ -46,9 +46,8 @@ export class SalaryBenefitsService {
 		return this.http.get(apiPaths.admin.offerSettings.getSalaryBenefit.replace('{id}', id)).pipe(
 			map((data: any) => {
 				data.benefits.forEach((benefit: Benefit) => {
-					benefit.name = benefit.name
-						? benefit.name
-						: benefit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name;
+					benefit.name =
+						benefit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name;
 				});
 				return data as JobBenefit;
 			}),
@@ -77,6 +76,9 @@ export class SalaryBenefitsService {
 					benefitTranslation[Object.keys(translation)[0]] = Object.values(translation)[0];
 				});
 				return {
+					name: benefitTranslation[LANGUAGE.AR.toUpperCase()]?.name
+						? benefitTranslation[LANGUAGE.AR.toUpperCase()]?.name
+						: benefit[LANGUAGE.EN.toUpperCase()]?.name,
 					translations: benefitTranslation,
 					type: benefit.percentage
 						? SALARY_BENEFITS_VALUES.PERCENTAGE

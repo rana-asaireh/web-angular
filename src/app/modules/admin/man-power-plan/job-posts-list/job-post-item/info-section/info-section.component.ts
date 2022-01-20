@@ -60,6 +60,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			switchSize: 'sm',
 		},
 	});
+	currentUserLanguage = '';
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -87,6 +88,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.init();
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	init(): void {
