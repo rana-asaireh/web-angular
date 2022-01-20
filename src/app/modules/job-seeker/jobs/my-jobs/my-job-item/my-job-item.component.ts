@@ -20,7 +20,7 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 	canSeeStages = true;
-
+	applicationUnsuccessfulStage: Stage | null = null;
 	constructor(
 		private modalService: NgbModal,
 		private jobSeekerJobService: JobSeekerJobsService,
@@ -35,9 +35,22 @@ export class MyJobItemComponent implements OnInit {
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage._id === this.jobItem.current_stage.stage._id;
 			}) || null;
+		this.replcaeJunkStageWithUnsuccessfulStage(this.jobItem);
 		this.getWebsiteSettings();
 	}
 
+	replcaeJunkStageWithUnsuccessfulStage(jobItem: Applicant): void {
+		jobItem.job_post.stages_clone.forEach(stage => {
+			if (stage.order === 1000) {
+				this.applicationUnsuccessfulStage = stage;
+			}
+		});
+		if (this.applicationUnsuccessfulStage) {
+			if (this.currentStage?.order === 2000) {
+				this.currentStage = this.applicationUnsuccessfulStage;
+			}
+		}
+	}
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.canSeeStages = settings.job_seeker_can_see_stages;
