@@ -14,9 +14,9 @@ export class MetaService {
 				if (metaData?.name && meta?.name) {
 					meta?.setAttribute('content', metaData.content ? metaData?.content : '');
 				}
-				const property = document.querySelectorAll(
+				const property = document.querySelector(
 					`[property="${metaData?.property ? metaData?.property : 'og:' + metaData?.name}"]`,
-				)?.[0];
+				);
 				property?.setAttribute('content', metaData.content ? metaData?.content : '');
 			});
 		}
