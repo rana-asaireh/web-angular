@@ -28,7 +28,7 @@
 		label="agency.upload_now"
 		(clicked)="upload()"
 		[loading]="isLoading"
-		[disabled]="!form.valid || isLoading"
+		[disabled]="isLoading"
 	>
 	</hyr-button>
 </div>
