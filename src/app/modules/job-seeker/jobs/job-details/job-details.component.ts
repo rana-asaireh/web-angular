@@ -46,19 +46,20 @@ export class JobDetailsComponent implements OnInit {
 	apiPaths = apiPaths;
 	type = '';
 	iconUrl = '';
-	currency = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	ExtraFields: JobExtraFieldInput[] | undefined = [];
 	USER_TYPES = USER_TYPES;
+	websiteSettingsData!: WebsiteSettings;
 
 	ngOnInit(): void {
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			this.jobId = params.get('id') as string;
-			this.getJobDetails(this.jobId);
-		});
 		this.websiteSettings.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.currency = settings.default_currency;
+			this.websiteSettingsData = settings;
+			// get job details after get website settings to override websiteSettings <meta
+			this.route.paramMap.subscribe((params: ParamMap) => {
+				this.jobId = params.get('id') as string;
+				this.getJobDetails(this.jobId);
+			});
 		});
 	}
 
@@ -125,13 +126,32 @@ export class JobDetailsComponent implements OnInit {
 				}
 
 				this.metaService.updateMeta([
-					{ name: META_TAGS_NAMES.TITLE, content: data.basic_details.title },
 					{
 						name: META_TAGS_NAMES.DESCRIPTION,
 						content: data.extra_details.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
 					},
-					{ name: META_TAGS_NAMES.TYPE, content: 'article' },
+					{ property: 'og:' + META_TAGS_NAMES.TITLE, content: data.basic_details.title },
+					{
+						property: 'og:' + META_TAGS_NAMES.DESCRIPTION,
+						content: data.extra_details.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+					},
+					{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
+					{ property: 'og:' + META_TAGS_NAMES.URL, content: window.location.origin },
+					{
+						property: 'og:' + META_TAGS_NAMES.KEYWORDS,
+						content: this.websiteSettingsData.site_keywords?.toString(),
+					},
+					{
+						property: 'og:' + META_TAGS_NAMES.IMAGE,
+						content: this.websiteSettingsData.default_social_sharing_image
+							? apiPaths.files.getFile.replace(
+									'{file_key}',
+									this.websiteSettingsData.default_social_sharing_image,
+							  )
+							: '',
+					},
 				]);
+
 				this.titleService.setTitle(data.basic_details.title);
 				this.jobSeekerJobsService.resetMainInfoArray();
 
