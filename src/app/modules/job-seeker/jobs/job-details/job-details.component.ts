@@ -37,6 +37,7 @@ export class JobDetailsComponent implements OnInit {
 		private titleService: Title,
 		public translateService: TranslateService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -164,7 +165,16 @@ export class JobDetailsComponent implements OnInit {
 				content: data.extra_details.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
-			{ property: 'og:' + META_TAGS_NAMES.URL, content: window.location.origin },
+			{
+				property: 'og:' + META_TAGS_NAMES.URL,
+				content:
+					window.location.origin +
+					this.router
+						.createUrlTree(['details', data._id], {
+							relativeTo: this.activatedRoute,
+						})
+						.toString(),
+			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
 				content: this.websiteSettingsData.site_keywords?.toString(),
