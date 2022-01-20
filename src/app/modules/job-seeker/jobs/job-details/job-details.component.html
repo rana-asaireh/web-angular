@@ -108,15 +108,16 @@
 				class="col-md-2 m-2 py-4 d-flex flex-column primary-radius primary-border justify-content-center align-items-center"
 				*ngFor="let benefit of jobDetails?.extra_details?.benefits"
 			>
-				<div class="bg-white mb-3" *ngIf="benefit.icon">
+				<div class="bg-white mb-3">
 					<img
+						*ngIf="benefit.icon"
 						draggable="false"
 						[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
 						alt=""
 						(error)="benefit.imageLoadError = true"
 					/>
 				</div>
-				<div class="font-weight-bold text-black">
+				<div class="d-inline-block mw-75 text-truncate" [ngbTooltip]="benefit.job_post">
 					{{ benefit.job_post }}
 				</div>
 			</div>
