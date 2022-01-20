@@ -8,7 +8,7 @@ import { Applicant, Stage2 } from '@shared/models/applicant';
 import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-
+import { STAGE_ORDER } from '@shared/constants';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -20,7 +20,6 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 	canSeeStages = true;
-	applicationUnsuccessfulStage: Stage | null = null;
 	constructor(
 		private modalService: NgbModal,
 		private jobSeekerJobService: JobSeekerJobsService,
@@ -39,18 +38,21 @@ export class MyJobItemComponent implements OnInit {
 		this.getWebsiteSettings();
 	}
 
-	replcaeJunkStageWithUnsuccessfulStage(jobItem: Applicant): void {
-		jobItem.job_post.stages_clone.forEach(stage => {
-			if (stage.order === 1000) {
-				this.applicationUnsuccessfulStage = stage;
-			}
-		});
-		if (this.applicationUnsuccessfulStage) {
-			if (this.currentStage?.order === 2000) {
-				this.currentStage = this.applicationUnsuccessfulStage;
+	replcaeJunkStageWithUnsuccessfulStage(jobItem: Applicant, applicationUnsuccessfulStage: Stage | null = null): void {
+		if (this.currentStage?.order === STAGE_ORDER.JUNK) {
+			jobItem.job_post.stages_clone.find(stage => {
+				if (stage.order === STAGE_ORDER.UNSUCCESSFUL) {
+					applicationUnsuccessfulStage = stage;
+				}
+			});
+			if (applicationUnsuccessfulStage) {
+				if (this.currentStage?.order === STAGE_ORDER.JUNK) {
+					this.currentStage = applicationUnsuccessfulStage;
+				}
 			}
 		}
 	}
+
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.canSeeStages = settings.job_seeker_can_see_stages;
