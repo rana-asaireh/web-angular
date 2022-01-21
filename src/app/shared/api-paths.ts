@@ -442,6 +442,7 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/visa-management/{id}`,
 			update: `${environment.apiPath}/visa-management/{id}`,
 			getItem: `${environment.apiPath}/visa-management/{id}`,
+			exportToExcel: `${environment.apiPath}/visa-management/export`,
 		},
 		internalDatabase: {
 			get: `${environment.apiPath}/job-seeker/{id}/internal-database`,

@@ -30,6 +30,7 @@ export interface User {
 	__v: number;
 	parent?: Agency;
 	profile_picture?: string;
+	job_seeker_sequential_id?: string;
 }
 export interface UsersList {
 	docs?: User[];

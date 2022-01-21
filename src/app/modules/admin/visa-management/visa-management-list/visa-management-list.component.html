@@ -7,13 +7,21 @@
 			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
 		>
 			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
-			<hyr-button
-				*ngIf="canCreate"
-				classes="btn-primary text-capitalize rounded px-4 my-1"
-				label="settings.visa_management.create_new"
-				routerLink="./create"
-			>
-			</hyr-button>
+			<div class="d-flex">
+				<hyr-button
+					classes="btn-primary text-capitalize rounded px-4 my-1"
+					label="talent_acquisition.export_to_excel"
+					(clicked)="exportToExcel()"
+				>
+				</hyr-button>
+				<hyr-button
+					*ngIf="canCreate"
+					classes="btn-primary text-capitalize rounded px-4 my-1"
+					label="settings.visa_management.create_new"
+					routerLink="./create"
+				>
+				</hyr-button>
+			</div>
 		</div>
 	</div>
 	<div class="p-3 border-top">

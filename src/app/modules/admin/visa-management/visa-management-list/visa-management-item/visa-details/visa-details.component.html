@@ -19,6 +19,10 @@
 		<span class="col-md-7 fs-15 text-wrap">{{ formattedAllowedNationalities }}</span>
 	</div>
 	<div class="row my-1">
+		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.issue_date' | translate }}:</span>
+		<span class="col-md-7 fs-15">{{ visa.visa_issue_date | localizedDate: 'd MMMM, y' }}</span>
+	</div>
+	<div class="row my-1">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.end_date' | translate }}:</span>
 		<span class="col-md-7 fs-15">{{ visa.visa_end_date | localizedDate: 'd MMMM, y' }}</span>
 	</div>
@@ -34,6 +38,16 @@
 	<div class="row my-1" *ngIf="visa.notes">
 		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.notes' | translate }}:</span>
 		<span class="col-md-7 fs-15 text-wrap">{{ visa.notes }}</span>
+	</div>
+	<div class="row my-1" *ngIf="visa?.jobseeker?.full_name">
+		<span class="col-md-5 font-weight-bold fs-15">{{ 'settings.visa_management.candidate' | translate }}:</span>
+		<span class="col-md-7 fs-15 text-wrap">{{ visa.jobseeker.full_name }}</span>
+	</div>
+	<div class="row my-1" *ngIf="visa?.jobseeker?.job_seeker_sequential_id">
+		<span class="col-md-5 font-weight-bold fs-15">{{
+			'settings.visa_management.job_seeker_sequential_id' | translate
+		}}</span>
+		<span class="col-md-7 fs-15 text-wrap">{{ visa.jobseeker.job_seeker_sequential_id }}</span>
 	</div>
 </div>
 <div class="modal-footer d-flex justify-content-center align-items-center rounded-bottom">

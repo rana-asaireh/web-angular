@@ -68,6 +68,13 @@ export class VisaManagementFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	issueDate = new Datepicker({
+		key: 'visa_issue_date',
+		label: 'settings.visa_management.issue_date',
+		validation: {
+			required: true,
+		},
+	});
 	visaStatus = new Radio({
 		key: 'visa_status',
 		label: 'settings.visa_management.visa_status',
@@ -127,11 +134,14 @@ export class VisaManagementFormComponent implements OnInit {
 				visa_job: visa.visa_job._id,
 				allowed_nationality: visa.allowed_nationality.map(nationality => nationality._id),
 				visa_end_date: generateDateObject(visa.visa_end_date),
+				visa_issue_date: generateDateObject(visa.visa_issue_date),
 				visa_status: visa.visa_status,
 				notes: visa.notes,
 			});
-			if (this.endDate.validation) {
-				this.endDate.validation.min = { ...this.endDate.validation.min };
+			if (this.endDate.validation && this.issueDate.validation) {
+				const visaIssueDate = new Date(visa.visa_issue_date);
+				const minDate = visaIssueDate.setDate(visaIssueDate.getDate() + 1);
+				this.endDate.validation.min = { ...generateDateObject(minDate, true) };
 			}
 			this.visaJob = this.setupCurrentOption(
 				{
@@ -163,13 +173,19 @@ export class VisaManagementFormComponent implements OnInit {
 		const nextDate = new Date();
 		nextDate.setDate(nextDate.getDate() + 1);
 		const maxDate = generateDateObject(nextDate, true);
+		const todayDate = generateDateObject(nextDate, true);
+
 		(this.endDate.validation || {}).min = { ...maxDate };
+		(this.issueDate.validation || {}).max = { ...todayDate };
+
 		this.endDate.value = { ...maxDate } as any;
+		this.issueDate.value = { ...maxDate } as any;
 		this.form = this.inputGeneratorService.generateFormGroup([
 			this.visaNumber,
 			this.visaJob,
 			this.allowedNationality,
 			this.endDate,
+			this.issueDate,
 			this.visaStatus,
 			this.notes,
 		]);
@@ -204,6 +220,7 @@ export class VisaManagementFormComponent implements OnInit {
 				visa_job: this.form.value.visa_job,
 				allowed_nationality: this.form.value.allowed_nationality,
 				visa_end_date: yearMonthDay(this.form.value.visa_end_date),
+				visa_issue_date: yearMonthDay(this.form.value.visa_issue_date),
 				visa_status: this.form.value.visa_status,
 				...(this.form.value.notes && { notes: this.form.value.notes }),
 			};
@@ -262,5 +279,13 @@ export class VisaManagementFormComponent implements OnInit {
 				currentOption,
 			},
 		};
+	}
+
+	issueDateUpdated(): void {
+		if (this.endDate?.validation?.min) {
+			const issueDate = { ...this.form.controls.visa_issue_date.value };
+			issueDate.day += 1;
+			this.endDate.validation.min = { ...issueDate };
+		}
 	}
 }
