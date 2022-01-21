@@ -183,7 +183,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.applicationDetailService.calculateBenefits(this.applicationId, params).subscribe(data => {
 			const benefits = data.benefits;
 			this.totalBenefitsValue = data.sum;
-			this.noBenefits = !benefits.length;
+			this.noBenefits = !benefits?.length;
 			this.totalBenefitsValue = data.sum;
 			if (!this.noBenefits) {
 				const mainHeaders = `<table> <tbody>
@@ -209,7 +209,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					const salaryBenefits = `<tr><td><strong>${benefit?.name}</strong></td>
                         <td> ${
 							benefit.value
-								? parseFloat(benefit?.value).toFixed(2) +
+								? parseFloat(benefit?.value || 0).toFixed(2) +
 								  ' ' +
 								  this.websiteSettings.default_currency +
 								  '<span>' +
@@ -225,7 +225,7 @@ export class OfferDetailsFormComponent implements OnInit {
 						yearlyBenefits = `
                         <td> ${
 							benefit.value
-								? parseFloat(String(benefit?.value * 12)).toFixed(2) +
+								? parseFloat(String(benefit?.value * 12) || '0').toFixed(2) +
 								  ' ' +
 								  this.websiteSettings.default_currency +
 								  '<span>' +
@@ -483,11 +483,11 @@ export class OfferDetailsFormComponent implements OnInit {
 			{ name: '${Candidate_Gender}', value: this.application.jobseeker?.gender?.job_seeker },
 			{
 				name: '${Candidate_Country_Of_Residence}',
-				value: this.application.jobseeker?.current_country_of_residence.job_seeker,
+				value: this.application.jobseeker?.current_country_of_residence?.job_seeker,
 			},
 			{
 				name: '${Candidate_City_Of_Residence}',
-				value: this.application.jobseeker?.current_city_of_residence.job_seeker,
+				value: this.application.jobseeker?.current_city_of_residence?.job_seeker,
 			},
 			{
 				name: '${Candidate_Date_Of_Birth}',
