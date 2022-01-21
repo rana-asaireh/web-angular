@@ -63,7 +63,7 @@ export class VisaManagementListComponent implements OnInit {
 	exportToExcel(): void {
 		this.visaManagementService
 			.exportToExcel({
-				page: this?.pagination?.page || 1,
+				limit: 1000,
 				visa_number: this.searchQuery,
 				status: this.searchFilter,
 				lang: this.currentUserService.getCurrentLanguage().toUpperCase(),
