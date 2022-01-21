@@ -119,15 +119,18 @@ export class UploadCvSubmitComponent implements OnInit {
 			this.closeModal.emit();
 			return;
 		} else if (this.formValue) {
+			this.isLoading = false;
 			this.modal.dismiss();
 			return;
 		}
+		this.isLoading = false;
 		this.location.back();
 	}
 
 	uploadCV(candidateData: CandidateData): void {
 		this.agencyService.applyToJob(candidateData).subscribe(
 			() => {
+				this.isLoading = false;
 				this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,

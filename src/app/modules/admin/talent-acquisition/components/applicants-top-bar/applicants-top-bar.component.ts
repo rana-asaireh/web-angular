@@ -56,6 +56,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 	}
 
 	closeModal(): void {
+		this.isLoading = false;
 		this.modalService.dismissAll();
 	}
 
