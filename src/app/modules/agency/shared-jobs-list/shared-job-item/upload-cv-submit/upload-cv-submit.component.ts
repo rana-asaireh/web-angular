@@ -62,14 +62,14 @@ export class UploadCvSubmitComponent implements OnInit {
 	upload(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
-			this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			return;
-		}
 		if (this.form.valid) {
+			if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
+				this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
 			this.isLoading = true;
 			const submittedFormValue = this.form.getRawValue();
 			let candidateData: CandidateData = {
@@ -115,12 +115,11 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	cancel(): void {
-		if (this.formValue) {
-			this.modal.dismiss();
-			return;
-		}
 		if (!this.isAgency) {
 			this.closeModal.emit();
+			return;
+		} else if (this.formValue) {
+			this.modal.dismiss();
 			return;
 		}
 		this.location.back();
