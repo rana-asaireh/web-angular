@@ -79,7 +79,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	) {}
 
 	ngOnInit(): void {
-		console.log(this.categories);
 		this.loadTheme();
 		this.initializeFormGroup();
 		this.prepareEvaluationInformation();
@@ -111,22 +110,29 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		const style = document.createElement('style');
 		style.id = 'evaluationFormThemeDesign';
 		document.head.appendChild(style);
+		// Check if isRadio variable in theme or not
 		const isRadioMatch = content.match('isRadio [a-z]+');
 		if (isRadioMatch?.length) {
+			// This variable will define the type of radio inside the form
+			// if false it will be normal radio button
+			// if true it will be as buttons
 			this.themeVariables.isRadio = isRadioMatch[0].split(' ')[1] === 'true';
 			if (this.recommendationOptionsInput.config) {
 				this.recommendationOptionsInput.config.isNgbRadio = this.themeVariables.isRadio;
 			}
 
 			if (!this.themeVariables.isRadio) {
+				// Assign the width based on the number of criterias to maintain the general shape of design
 				const radioWidth = (1 / this.markingCriteria.length) * 100 + '%';
 				this.categories.forEach((category, index) => {
 					const onlyYesOrNo = category.criteria.every(
 						criteria => criteria.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
 					);
 					if (onlyYesOrNo) {
+						// If this category only contains yes or no questions (hide criteria header)
 						content += `.standard-evaluation-form .category-${index} .evaluation-category .evaluation-category-header .criteria-header { display: none !important; }`;
 					} else {
+						// Modify the yes_or_no width to match the headers, to fix the alignment of questions
 						const modifyRadioSize =
 							category.criteria.some(
 								criteria => criteria.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,

@@ -3,10 +3,9 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { EVALUATION_FORM_QUESTION_TYPES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { EvaluationFormTheme, EvaluationFormThemeList } from '@shared/models/evaluation-form-theme.model';
-import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
@@ -43,9 +42,9 @@ export class EvaluationFormThemeListComponent implements OnInit {
 
 	initRoles(): void {
 		// For now we will not give the user the ability to modify this theme
-		this.canCreate = false;
-		this.canEdit = false;
-		this.canDelete = false;
+		this.canCreate = true;
+		this.canEdit = true;
+		this.canDelete = true;
 	}
 
 	getAllThemes(page = 1): void {
@@ -118,8 +117,8 @@ export class EvaluationFormThemeListComponent implements OnInit {
 			this.evluationFormLayoutService.getActiveLayout().subscribe(layout => {
 				const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, { size: 'xl' });
 				modal.componentInstance.content = layout.content;
-				modal.componentInstance.categories = this.generatePreviewLayoutCategories();
-				modal.componentInstance.markingCriteria = this.generatePreviewLayoutMarkingCriteria();
+				modal.componentInstance.categories = this.evaluationFormThemeService.generatePreviewLayoutCategories();
+				modal.componentInstance.markingCriteria = this.evaluationFormThemeService.generatePreviewLayoutMarkingCriteria();
 				modal.componentInstance.themeContent = theme.content;
 				modal.result
 					.then(
@@ -147,96 +146,5 @@ export class EvaluationFormThemeListComponent implements OnInit {
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
 		this.getAllThemes();
-	}
-
-	generatePreviewLayoutCategories(): any[] {
-		return [
-			{
-				_id: '1',
-				name: 'Weighted questions',
-				number_of_free_questions: 0,
-				weight: 30,
-				criteria: [
-					{
-						_id: 'Q1',
-						display_name: 'Question 1',
-						type: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
-						weight: 1,
-					},
-					{
-						_id: 'Q2',
-						display_name: 'Question 2',
-						type: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
-						weight: 1,
-					},
-					{
-						_id: 'Q2',
-						display_name: 'Question 2',
-						type: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
-						weight: 1,
-					},
-				],
-			},
-			{
-				_id: '2',
-				name: 'Yes or no questions',
-				number_of_free_questions: 0,
-				weight: 30,
-				criteria: [
-					{
-						_id: 'Q1',
-						display_name: 'Question 1',
-						type: EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
-						weight: 1,
-					},
-					{
-						_id: 'Q2',
-						display_name: 'Question 2',
-						type: EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
-						weight: 1,
-					},
-					{
-						_id: 'Q2',
-						display_name: 'Question 2',
-						type: EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
-						weight: 1,
-					},
-				],
-			},
-			{
-				_id: '2',
-				name: 'Free questions',
-				number_of_free_questions: 3,
-				weight: 30,
-				criteria: [
-					{
-						type: EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
-					},
-					{
-						type: EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
-					},
-					{
-						type: EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
-					},
-				],
-			},
-		];
-	}
-
-	generatePreviewLayoutMarkingCriteria(): EvaluationMarkingCriterion[] {
-		return [
-			{
-				name: 'Low',
-				value: 1,
-			},
-			{
-				name: 'Mid',
-				value: 2,
-			},
-			{
-				name: 'Hight',
-				value: 3,
-			},
-		];
 	}
 }

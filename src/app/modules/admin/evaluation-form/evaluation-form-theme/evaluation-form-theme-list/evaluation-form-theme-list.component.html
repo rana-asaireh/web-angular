@@ -22,11 +22,11 @@
 			<div class="d-flex justify-content-between align-items-center list-card px-3 flex-grow-1 bg-white">
 				<div class="d-flex content-max-width">
 					<span *ngIf="theme.active" class="material-icons text-primary mr-2">radio_button_checked</span>
-					<span
+					<a
 						*ngIf="!theme.active"
 						class="material-icons text-primary mr-2 cursor-pointer"
 						(click)="assignActive(theme)"
-						>radio_button_unchecked</span
+						>radio_button_unchecked</a
 					>
 					<div class="label-max-width">{{ theme.name }}</div>
 					<div class="text-success mx-1" *ngIf="theme.active">
@@ -38,18 +38,11 @@
 				</div>
 				<div>
 					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-center">
-						<button *ngIf="canEdit" class="btn btn-edit p-0 bg-white mr-1 primary-border">
-							<span class="p-2 material-icons fs-16 text-primary"> create </span>
-						</button>
-						<button
-							*ngIf="canDelete && !theme.deleted"
-							class="btn btn-delete p-0 bg-white primary-border mr-1"
-						>
-							<span class="p-2 material-icons fs-16 text-danger">delete</span>
-						</button>
-						<button class="btn p-0 bg-white primary-border mr-1" (click)="previewTheme(theme)">
-							<span class="p-2 material-icons fs-16 text-primary">collections</span>
-						</button>
+						<hyr-button *ngIf="canEdit" classes="text-primary" icon="create"> </hyr-button>
+						<hyr-button *ngIf="canDelete && !theme.deleted" classes="text-danger" icon="delete">
+						</hyr-button>
+						<hyr-button (clicked)="previewTheme(theme)" icon="collections" classes="text-primary">
+						</hyr-button>
 					</div>
 				</div>
 			</div>
