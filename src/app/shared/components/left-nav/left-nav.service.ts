@@ -101,7 +101,7 @@ export class LeftNavService {
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
-				section: 'candidate-saerch',
+				section: 'candidate-search',
 				title: 'candidate_search.candidate_search',
 				id: '8',
 				icon: '<span class="icomoon-candidates"></span>',
