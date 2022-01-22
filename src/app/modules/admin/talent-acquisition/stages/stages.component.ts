@@ -59,6 +59,7 @@ export class StagesComponent implements OnInit {
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
 	leftSideFilterFormValue: any = {};
 	filterSchema: FilterValueSchema[] = [];
+	urlParams: any = {};
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -83,8 +84,9 @@ export class StagesComponent implements OnInit {
 	getJobDetails(jobId: string, isOnLoad = false): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobDetails = data;
-			this.setupStagesList(data.stages_clone, isOnLoad);
+			this.setupStagesList(data.stages_clone);
 			this.loadJobRecruiters(data.basic_details.recruiters);
+			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 		});
 	}
 
@@ -109,7 +111,7 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
-	setupStagesList(stages: any, isOnLoad = false): void {
+	setupStagesList(stages: any): void {
 		let totalCount = 0;
 		// always add new static stage at the beginning applications
 		stages?.forEach((stage: any) => {
@@ -123,8 +125,7 @@ export class StagesComponent implements OnInit {
 		});
 
 		this.stagesList = stages;
-		const urlParams = this.processFilterService.processFilters([], isOnLoad);
-		this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
+		this.getApplicantsList(this.jobId, undefined, undefined, this.urlParams);
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -151,6 +152,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	stageSelected(stage: Stage): void {
+		this.urlParams = this.processFilterService.processFilters([], true);
 		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters) && !this.isSharedStage(stage)) {
 			// this means this is the hiring manager of the job so show only the shared stage
 			this.toastService.show(
@@ -164,7 +166,7 @@ export class StagesComponent implements OnInit {
 		}
 		this.selectedApplicantsIds = [];
 		this.activeStage = stage;
-		this.getApplicantsList(this.jobId, this.activeStage._id);
+		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 	}
 
 	getApplicantsList(
@@ -211,7 +213,7 @@ export class StagesComponent implements OnInit {
 
 	changePage(page: any): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getApplicantsList(this.jobId, this.activeStage._id, page);
+		this.getApplicantsList(this.jobId, this.activeStage._id, page, this.urlParams);
 	}
 
 	cvUploaded(formData: any): void {
@@ -231,7 +233,7 @@ export class StagesComponent implements OnInit {
 				);
 
 				this.closeModal();
-				this.getApplicantsList(this.jobId, this.activeStage._id);
+				this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 			});
 		}
 	}
@@ -278,7 +280,7 @@ export class StagesComponent implements OnInit {
 
 			// refresh the stages
 			this.getJobDetails(this.jobId);
-			this.getApplicantsList(this.jobId, this.activeStage._id);
+			this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 		});
 	}
 
@@ -494,6 +496,7 @@ export class StagesComponent implements OnInit {
 			},
 		];
 		const params = this.processFilterService.processFilters(this.filterSchema);
+		this.urlParams = this.processFilterService.processFilters([], true);
 		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
 	}
 
