@@ -136,9 +136,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
 			setTimeout(() => {
-				this.router.navigate(['/admin/settings/theme'], {
-					queryParams: { selected_tab: 'evaluation_form_layouts' },
-				});
+				this.router.navigate(['/admin/evaluation-form/layout']);
 			}, REDIRECT_AFTER_TIME);
 		});
 	}
@@ -156,9 +154,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
 			setTimeout(() => {
-				this.router.navigate(['/admin/settings/theme'], {
-					queryParams: { selected_tab: 'evaluation_form_layouts' },
-				});
+				this.router.navigate(['/admin/evaluation-form/layout']);
 			}, REDIRECT_AFTER_TIME);
 		});
 	}

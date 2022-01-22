@@ -6,7 +6,7 @@ import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { EvaluationFormLayoutService } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
+import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationResultsService } from './evaluation-results.service';
 
 @Component({

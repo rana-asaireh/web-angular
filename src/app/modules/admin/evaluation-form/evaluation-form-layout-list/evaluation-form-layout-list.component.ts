@@ -55,7 +55,7 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 	}
 
 	onEditLayout(layout: EvaluationFormLayoutGetModel): void {
-		this.router.navigate([`admin/settings/theme/evaluation-form-layout/update/${layout._id}`]);
+		this.router.navigate([`admin/evaluation-form/layout/update/${layout._id}`]);
 	}
 
 	onDeleteLayout(layout: EvaluationFormLayoutGetModel): void {
