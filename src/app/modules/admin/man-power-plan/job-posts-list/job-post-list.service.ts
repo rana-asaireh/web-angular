@@ -486,4 +486,12 @@ export class JobPostListService {
 			}),
 		);
 	}
+
+	exportPublishedJobs(params: any): Observable<{ file_key: string }> {
+		return this.http.get(apiPaths.admin.jobPosting.exportPublishedJobs, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

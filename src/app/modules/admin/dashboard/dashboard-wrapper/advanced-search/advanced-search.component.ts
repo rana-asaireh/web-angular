@@ -17,6 +17,8 @@ import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
+import { downloadFile } from '@shared/utilities/download-file';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-advanced-search',
@@ -90,6 +92,7 @@ export class AdvancedSearchComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
 		private usersService: UsersService,
+		private currentUserService: CurrentUserService,
 		private listService: ListService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private orgStructureService: OrgStructureService,
@@ -338,5 +341,13 @@ export class AdvancedSearchComponent implements OnInit {
 		}
 
 		this.searchSubmitted.emit(params.toString());
+	}
+	exportToExcel(): void {
+		this.jobPostListService
+			.exportPublishedJobs({ lang: this.currentUserService?.getCurrentLanguage()?.toUpperCase() })
+			.subscribe((data: any) => {
+				const fileName = data.file_key.split('_').splice(-1).join('_');
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
+			});
 	}
 }
