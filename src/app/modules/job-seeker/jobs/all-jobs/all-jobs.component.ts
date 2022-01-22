@@ -151,7 +151,9 @@ export class AllJobsComponent implements OnInit {
 
 			this.jobPosts = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
-			this.fillFilterSections(isOnLoad);
+			if (isOnLoad) {
+				this.fillFilterSections(isOnLoad);
+			}
 			scrollTo();
 		});
 	}
