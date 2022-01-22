@@ -115,16 +115,12 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	cancel(): void {
-		if (!this.isAgency) {
-			this.closeModal.emit();
-			return;
-		} else if (this.formValue) {
-			this.isLoading = false;
-			this.modal.dismiss();
-			return;
-		}
 		this.isLoading = false;
-		this.location.back();
+		if (this.isAgency) {
+			this.location.back();
+		} else {
+			this.closeModal.emit();
+		}
 	}
 
 	uploadCV(candidateData: CandidateData): void {
