@@ -41,6 +41,7 @@ import { AgeGroupsComponent } from './age-groups/age-groups.component';
 import { ProjectFieldsComponent } from './project-fields/project-fields.component';
 import { ProjectSubfieldsComponent } from './project-subfields/project-subfields.component';
 import { CertificatesComponent } from './certificates/certificates.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [
@@ -81,6 +82,14 @@ import { CertificatesComponent } from './certificates/certificates.component';
 		ProjectSubfieldsComponent,
 		CertificatesComponent,
 	],
-	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule, DropdownValuesRoutingModule],
+	imports: [
+		CommonModule,
+		RouterModule,
+		SharedModule,
+		DndModule,
+		ReactiveFormsModule,
+		DropdownValuesRoutingModule,
+		NgbTooltipModule,
+	],
 })
 export class DropdownValuesModule {}
