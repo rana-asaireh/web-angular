@@ -1,7 +1,7 @@
 <div class="col-lg-4 mb-2">
 	<div class="mb-2" *ngFor="let benefitName of namesList.controls; let index = index">
 		<hyr-form-input
-			[controlName]="'name'"
+			controlName="name"
 			[input]="getDynamicNameInput(index)"
 			[form]="nameGroup(index)"
 		></hyr-form-input>

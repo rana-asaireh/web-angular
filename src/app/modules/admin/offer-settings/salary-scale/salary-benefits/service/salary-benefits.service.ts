@@ -25,12 +25,10 @@ export class SalaryBenefitsService {
 			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&page=${page}&sort=createdAt:-1`)
 			.pipe(
 				map((data: any) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 					data.docs.forEach((benefitItem: BenefitItem) => {
 						benefitItem.benefits.forEach((benefit: Benefit) => {
-							benefit.name =
-								benefit.translations?.[
-									this.currentUserService.getCurrentLanguage().toUpperCase()
-								]?.name;
+							benefit.name = benefit.translations?.[currentLanguage]?.name;
 						});
 					});
 					return data as JobBenefit;
@@ -42,14 +40,14 @@ export class SalaryBenefitsService {
 	 * get salary benefit item
 	 * @return Observable
 	 */
-	getSalaryBenefitItem(id: string): Observable<JobBenefit> {
+	getSalaryBenefitItem(id: string): Observable<BenefitItem> {
 		return this.http.get(apiPaths.admin.offerSettings.getSalaryBenefit.replace('{id}', id)).pipe(
 			map((data: any) => {
+				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 				data.benefits.forEach((benefit: Benefit) => {
-					benefit.name =
-						benefit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name;
+					benefit.name = benefit.translations?.[currentLanguage]?.name;
 				});
-				return data as JobBenefit;
+				return data as BenefitItem;
 			}),
 		);
 	}

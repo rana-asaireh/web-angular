@@ -191,7 +191,11 @@ export class OfferDetailsFormComponent implements OnInit {
 				const mainHeaders = `<table> <tbody>
                                 <tr>
                                 <!--we need to keep this in english always for ltr-->
-                                <th class="benefit-ltr"><strong>Salary Benefits/Deduction</strong></th>
+                                <th class="benefit-ltr"><strong>
+                                <p style="text-align: right;">${this.translateService.instant(
+									'settings.offer_settings.salary_benefits_en',
+								)}</p>
+                    </strong></th>
                                 <th><strong>${this.translateService.instant(
 									'settings.offer_settings.monthly',
 								)}</strong></th>
@@ -205,7 +209,11 @@ export class OfferDetailsFormComponent implements OnInit {
 					)}</strong></th>`;
 				}
 				// we need to keep this in arabic always for rtl
-				const arabicBenefit = `<th class="benefit-rtl"><strong>مزايا/خصومات الراتب</th>`;
+				const arabicBenefit = `<th class="benefit-rtl"><strong>
+                                        <p style="text-align: right;">${this.translateService.instant(
+											'settings.offer_settings.salary_benefits_ar',
+										)}</p>
+                                 </th>`;
 				this.benefitsList = mainHeaders + yearlyHeader + arabicBenefit + '</tr>';
 
 				benefits.forEach((benefit: any) => {
@@ -237,7 +245,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					this.benefitsList +=
 						salaryBenefits +
 						yearlyBenefits +
-						`<td class="benefit-rtl"><strong>${benefit?.translations.AR.name}</strong></td>` +
+						`<td class="benefit-rtl"><strong style="text-align:right;">${benefit?.translations.AR.name}</strong></td>` +
 						'</tr>';
 
 					// sub benefits
@@ -256,7 +264,10 @@ export class OfferDetailsFormComponent implements OnInit {
 								}</td>`;
 							}
 							this.benefitsList +=
-								subBenefit + yearlySubBenefit + `<td class="benefit-rtl">${info.name}</td>` + '</tr>';
+								subBenefit +
+								yearlySubBenefit +
+								`<td class="benefit-rtl"><p style="text-align:right;">${info.name}</p></td>` +
+								'</tr>';
 						});
 					}
 				});
@@ -264,13 +275,11 @@ export class OfferDetailsFormComponent implements OnInit {
 				if (this.totalBenefitsValue) {
 					const totalBenefits = `<tr>
                 <td class="benefit-ltr"> <strong>${this.translateService.instant(
-					'settings.offer_settings.salary_to_be_offered',
+					'settings.offer_settings.salary_to_be_offered_en',
 				)}</strong></td>
                 <td><strong>${
 					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
-				}</strong></td> <td class="benefit-rtl"> <strong>${this.translateService.instant(
-						'settings.offer_settings.salary_to_be_offered',
-					)}</strong></td>`;
+				}</strong></td> `;
 
 					let totalYearlyBenefits = '';
 					// show total yearly Benefits
@@ -282,7 +291,12 @@ export class OfferDetailsFormComponent implements OnInit {
 						}</strong></td>`;
 					}
 
-					this.benefitsList += totalBenefits + totalYearlyBenefits + '</tr>';
+					this.benefitsList +=
+						totalBenefits +
+						totalYearlyBenefits +
+						`<td class="benefit-rtl"> <p style="text-align:right;"><strong>${this.translateService.instant(
+							'settings.offer_settings.salary_to_be_offered_ar',
+						)}</strong></p></td></tr>`;
 				}
 
 				this.benefitsList += `</tbody>
@@ -562,13 +576,12 @@ export class OfferDetailsFormComponent implements OnInit {
 		}
 		let orgStructureUnitsString = '<table><tbody>';
 		orgStructureUnits.forEach(orgStructureUnit => {
-			console.log(orgStructureUnit);
 			orgStructureUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
 				orgStructureUnitsString += ` <td>${orgStructureUnit?.translations?.EN?.name} </td>`;
 			}
 			if (className === 'rtl' || !className) {
-				orgStructureUnitsString += `<td>${orgStructureUnit?.translations?.AR?.name} </td>`;
+				orgStructureUnitsString += `<td><p style="text-align:right;">${orgStructureUnit?.translations?.AR?.name}</p> </td>`;
 			}
 			orgStructureUnitsString += '<tr/>';
 		});
@@ -587,7 +600,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				salaryScaleUnitsString += ` <td> ${salaryScaleUnit?.translations?.EN?.name} </td>`;
 			}
 			if (className === 'rtl' || !className) {
-				salaryScaleUnitsString += `<td> ${salaryScaleUnit?.translations?.AR?.name} </td>`;
+				salaryScaleUnitsString += `<td><p style="text-align:right;"> ${salaryScaleUnit?.translations?.AR?.name}</p> </td>`;
 			}
 			salaryScaleUnitsString += '<tr/>';
 		});

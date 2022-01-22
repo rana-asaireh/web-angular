@@ -13,7 +13,7 @@ import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../service/salary-scale.service';
 import { Language } from '@shared/models/language';
 import { combineLatest } from 'rxjs';
-import { JobBenefit } from '@shared/models/job-benefit.model';
+import { BenefitItem } from '@shared/models/job-benefit.model';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -36,7 +36,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() benefitId = '';
 	salaryScaleLevels: ScaleLevel[] = [];
-	benefitDetails!: JobBenefit;
+	benefitDetails!: BenefitItem;
 	canCreate = false;
 	canUpdate = false;
 	atLeastOneUnitRequired = false;
