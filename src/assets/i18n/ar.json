@@ -670,6 +670,12 @@
                 "name": "الإسم",
                 "active": "نشط",
                 "content": "المحتوى"
+            },
+            "justification": "(سبب القبول أو الرفض)",
+            "cool_inc": {
+                "personal_information": "المعلومات الشخصية ",
+                "interview_assessment": "تقييم المقابلة",
+                "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)"
             }
 		},
 		"org_structure": {

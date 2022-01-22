@@ -153,7 +153,8 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 			this.categoryFreeQuestions = [];
 			this.categoryNonFreeQuestions = [];
 		} else {
-			criteria.forEach(criterion => {
+			criteria.forEach((criterion, index) => {
+				criterion.question_number = index;
 				if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
 					this.categoryFreeQuestions.push(criterion);
 				} else {

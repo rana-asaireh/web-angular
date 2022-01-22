@@ -42,9 +42,9 @@ export class EvaluationFormThemeListComponent implements OnInit {
 
 	initRoles(): void {
 		// For now we will not give the user the ability to modify this theme
-		this.canCreate = true;
-		this.canEdit = true;
-		this.canDelete = true;
+		this.canCreate = false;
+		this.canEdit = false;
+		this.canDelete = false;
 	}
 
 	getAllThemes(page = 1): void {

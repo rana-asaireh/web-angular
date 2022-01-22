@@ -124,6 +124,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			if (!this.themeVariables.isRadio) {
 				// Assign the width based on the number of criterias to maintain the general shape of design
 				const radioWidth = (1 / this.markingCriteria.length) * 100 + '%';
+				content += `.form-content .evaluation-category .evaluation-category-header .criteria-header > p { width: ${radioWidth} !important; }`;
 				this.categories.forEach((category, index) => {
 					const onlyYesOrNo = category.criteria.every(
 						criteria => criteria.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
@@ -143,7 +144,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 									criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
 							);
 						if (modifyRadioSize) {
-							content += `.category-${index} .yes_or_no_question .custom-radio-container .custom-radio { width: ${radioWidth} !important; }`;
+							content += `.category-${index} .custom-radio-container .custom-radio { width: ${radioWidth} !important; }`;
 						}
 					}
 				});

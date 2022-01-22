@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
@@ -25,7 +26,11 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 
-	constructor(private websiteSettingsService: WebsiteSettingsService, public modal: NgbActiveModal) {}
+	constructor(
+		private websiteSettingsService: WebsiteSettingsService,
+		public modal: NgbActiveModal,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadData();
@@ -33,11 +38,14 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 	loadData(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
+			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
 			this.content = this.content
 				.replace(/\$\{company_name\}/g, settings.company_name)
 				.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
-				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">');
+				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
+				// This is for to translate values inside the template
+				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
 			this.contentToBeViewed = {
 				content: this.content,
 				inputs: {

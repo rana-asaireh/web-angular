@@ -734,6 +734,12 @@
                 "name": "Name",
                 "active": "Active",
                 "content": "Content"
+            },
+            "justification": "(JUSTIFICATION OF ACCEPTANCE OR REJECTION)",
+            "cool_inc": {
+                "personal_information": "Personal Information ",
+                "interview_assessment": "Interview assessment",
+                "recruitment_use_only": "(Recruitment Team use only)"
             }
         },
         "org_structure": {
