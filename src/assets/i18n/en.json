@@ -19,6 +19,7 @@
         "active_jobs": "Active Jobs",
         "expired_jobs": "Expired Jobs",
         "jobs_on_hold": "Jobs on Hold",
+        "jobs_canceled": "Canceled Jobs",
         "hired": "Hired",
         "non_hired": "Non Hired",
         "publish_jobs": "Publish Jobs",
