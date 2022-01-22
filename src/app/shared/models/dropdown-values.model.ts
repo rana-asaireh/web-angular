@@ -9,7 +9,7 @@ export interface FilterOptions {
 	name?: string;
 	status?: FilterStatusOptions;
 	startWith?: string;
-	sortBy?: string;
+	sort?: string;
 	limit?: number;
 	max_order?: string;
 	exact_match?: boolean;

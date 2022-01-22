@@ -11,14 +11,8 @@ import { Observable } from 'rxjs';
 export class StagesBuilderService {
 	constructor(private http: HttpClient) {}
 
-	getList(options: FilterOptions): Observable<StagesList> {
-		return this.http.get<StagesList>(
-			`${apiPaths.admin.stagesBuilder.stagesList}?page=${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
-			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}
-			&limit=1000`,
-		);
+	getList(params: FilterOptions): Observable<StagesList> {
+		return this.http.get<StagesList>(apiPaths.admin.stagesBuilder.stagesList, { params: params as any });
 	}
 
 	getStageDetails(id: string): Observable<Stage> {
