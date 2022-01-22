@@ -1880,6 +1880,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								withImage: true,
 								image: benefit.icon,
 								classes: 'benefit-box',
+								labelClasses: 'd-inline-block fs-14 label mt-1 mx-1 text-truncate mw-100',
 							},
 						}),
 					);

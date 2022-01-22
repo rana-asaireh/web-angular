@@ -32,10 +32,10 @@
 				class="fs-14 label mt-1 mx-1"
 				[ngClass]="
 					input.config?.isCard
-						? 'px-4'
+						? 'px-4 ' + input.config?.labelClasses
 						: input.config?.noSpacing
 						? 'px-2 m-0'
-						: 'px-2' + ' ' + input.config?.labelClasses
+						: 'px-2 ' + input.config?.labelClasses
 				"
 			>
 				{{ (input.config?.placeHolder | translate) || (input['label'] | translate) }}
