@@ -11,6 +11,7 @@ export interface AdditionalInfo {
 	remark?: string;
 	national_security_id?: string;
 	employee_email?: string;
+	latest_position?: string;
 }
 
 export interface KeyTalent {
