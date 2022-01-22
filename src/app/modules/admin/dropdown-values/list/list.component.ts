@@ -96,7 +96,7 @@ export class ListComponent implements OnInit {
 					page: this.pagination.page,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
-					startWith: this.startWith,
+					start_with: this.startWith,
 					sort: this.isDragAndDrop ? 'order:asc' : '',
 					limit: this.isDragAndDrop ? LIMIT_1000 : LIMIT_10,
 				},

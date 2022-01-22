@@ -8,7 +8,7 @@ export interface FilterOptions {
 	page?: number;
 	name?: string;
 	status?: FilterStatusOptions;
-	startWith?: string;
+	start_with?: string;
 	sort?: string;
 	limit?: number;
 	max_order?: string;
