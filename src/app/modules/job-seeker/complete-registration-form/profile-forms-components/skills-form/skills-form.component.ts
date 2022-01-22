@@ -167,7 +167,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	}
 
 	removeSkill(index: number): void {
-		if (this.skills.length > 1) {
+		if (this.skills.length >= 1) {
 			this.skills.removeAt(index);
 			this.resetSkillsList();
 		}
