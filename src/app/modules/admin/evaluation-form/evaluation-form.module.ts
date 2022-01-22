@@ -25,6 +25,8 @@ import { EvaluationFormLayoutListComponent } from './evaluation-form-layout-list
 import { EvaluationFormLayoutEditorComponent } from './evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-editor.component';
 import { EvaluationFormLayoutPreviewComponent } from './evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ContentViewerComponent } from './dynamic-content-viewer';
+import { EvaluationFormThemeListComponent } from './evaluation-form-theme/evaluation-form-theme-list/evaluation-form-theme-list.component';
+import { EvaluationFormThemeSubmitComponent } from './evaluation-form-theme/evaluation-form-theme-submit/evaluation-form-theme-submit.component';
 @NgModule({
 	declarations: [
 		EvaluationFormWrapperComponent,
@@ -47,6 +49,8 @@ import { ContentViewerComponent } from './dynamic-content-viewer';
 		EvaluationFormLayoutEditorComponent,
 		EvaluationFormLayoutPreviewComponent,
 		ContentViewerComponent,
+		EvaluationFormThemeListComponent,
+		EvaluationFormThemeSubmitComponent,
 	],
 	imports: [
 		CommonModule,

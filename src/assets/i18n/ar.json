@@ -658,7 +658,29 @@
 			"question": "السؤال",
 			"add_a_question": "إضافة سؤال",
 			"category_with_yes_no_questions_only_weight_error": "الفئة التي تحتوي على أسئلة بنعم / لا فقط يجب أن يكون لها وزن صفر",
-			"free_questions_names_error_msg": "يجب أن يكون للأسئلة الحرة أسماء فريدة على مستوى كل فئة"
+			"free_questions_names_error_msg": "يجب أن يكون للأسئلة الحرة أسماء فريدة على مستوى كل فئة",
+			"theme": {
+                "header_text": "ستايل نموذج التقييم",
+                "evaluation_form_theme_created_successfully": "تم إنشاء الستايل الجديد بنجاح",
+                "evaluation_form_theme_updated_successfully":"تم تعديل الستايل بنجاح",
+                "evaluation_form_theme_deleted_successfully":"تم حذف الستايل بنجاح",
+                "evaluation_form_theme_restored_successfully":"تم استعادة الستايل بنجاح",
+                "evaluation_form_theme_delete_confirmation": "هل أنت متأكد انك تريد حذف هذا الستايل؟",
+                "evaluation_form_theme_restore_confirmation": "هل أنت متأكد أنك تريد استعادة هذا الستايل؟",
+                "create": "إنشاء ستايل جديد",
+                "update": "تعديل الستايل",
+                "name": "الإسم",
+                "active": "نشط",
+                "content": "المحتوى"
+            },
+            "justification": "(سبب القبول أو الرفض)",
+            "cool_inc": {
+                "personal_information": "المعلومات الشخصية ",
+                "interview_assessment": "تقييم المقابلة",
+                "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)",
+				"candidate_interview": "مقابلة المرشح",
+                "evaluation_form": "استمارة تقييم"
+            }
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",
@@ -1338,7 +1360,8 @@
 		"max": "الحد الأعلى",
 		"from": "من",
 		"to": "إلى",
-		"change_profile_picture": "تعديل الصورة الشخصية"
+		"change_profile_picture": "تعديل الصورة الشخصية",
+		"print": "طباعة"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

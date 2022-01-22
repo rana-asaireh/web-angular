@@ -5,6 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
@@ -18,6 +19,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() isPreview = true;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() index = 0;
+	@Input() themeVariables: ThemeVariables = { isRadio: true };
 	@Output() criterionValueChanged = new EventEmitter<any>();
 	@Output() freeQuestionNameChanged = new EventEmitter<any>();
 	isFreeQuestion = false;
@@ -48,7 +50,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			config: {
 				classes: 'w-100',
 				hideTopLabel: true,
-				isNgbRadio: true,
+				isNgbRadio: this.themeVariables.isRadio,
 				values: this.getValues(this.criterion.type),
 			},
 			validation: { required: !this.isFreeQuestion },
