@@ -168,7 +168,9 @@ export class OfferDetailsFormComponent implements OnInit {
 				this.calculateBenefits(filterQuery);
 			});
 		}
-		this.salaryChanged.next(filterText);
+		if (filterText.control.valid) {
+			this.salaryChanged.next(filterText);
+		}
 	}
 
 	toggleYearlyBenefits(): void {
