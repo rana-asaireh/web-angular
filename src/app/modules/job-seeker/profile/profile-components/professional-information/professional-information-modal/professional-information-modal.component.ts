@@ -14,6 +14,7 @@ import { ProfileService } from '../../../services/profile.service';
 export class ProfessionalInformationModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
+	loading = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -27,18 +28,22 @@ export class ProfessionalInformationModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
+				this.loading = true;
 				this.profileService
 					.submitProfessionalInformation(this.formGroup.value.professional_experience)
-					.subscribe(() => {
-						this.toastService.show(
-							this.translateService.instant('job_seeker.professional_information_update_success'),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.modal.close(true);
-					});
+					.subscribe(
+						() => {
+							this.toastService.show(
+								this.translateService.instant('job_seeker.professional_information_update_success'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.modal.close(true);
+						},
+						() => (this.loading = true),
+					);
 			}
 		}
 	}

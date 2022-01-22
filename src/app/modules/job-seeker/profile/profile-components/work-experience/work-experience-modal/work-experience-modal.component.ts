@@ -17,6 +17,7 @@ export class WorkExperienceModalComponent implements OnInit {
 	@Input() sectionData = [];
 	@Input() fields = [];
 	websiteSettings!: WebsiteSettings;
+	loading = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -33,17 +34,23 @@ export class WorkExperienceModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
+				this.loading = true;
 				this.formGroup.value.work_experiences.map((item: any) => {
 					item.currently_working = !!item.currently_working;
 					item.default = !!item.default;
 				});
-				this.profileService.submitWorkExperiences(this.formGroup.value).subscribe(() => {
-					this.toastService.show('job_seeker.education_update_success', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.modal.close(true);
-				});
+				this.profileService.submitWorkExperiences(this.formGroup.value).subscribe(
+					() => {
+						this.toastService.show('job_seeker.education_update_success', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.modal.close(true);
+					},
+					() => {
+						this.loading = false;
+					},
+				);
 			}
 		}
 	}
