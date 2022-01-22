@@ -36,8 +36,9 @@ export class FunnelAnalyticsComponent implements OnChanges {
 	}
 
 	translateField(field: AnalysisItemValue): string {
-		const translation = field.name?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()];
-		let title = translation?.name || translation?.job_post;
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
+		const translation = field.name?.[currentLang];
+		let title = translation?.job_seeker || translation?.job_post;
 		if (!title) {
 			if (field?.name) {
 				title = field.name;
@@ -47,7 +48,10 @@ export class FunnelAnalyticsComponent implements OnChanges {
 		}
 
 		if (title && field?.percentage) {
-			title = `${title} ${field.percentage.toFixed(2)} %`;
+			title =
+				currentLang === 'EN'
+					? `${title} ${field.percentage.toFixed(2)}%`
+					: `%${title} ${field.percentage.toFixed(2)}`;
 		}
 		return title;
 	}
