@@ -185,20 +185,22 @@ export class OfferDetailsFormComponent implements OnInit {
 			this.totalBenefitsValue = data.sum;
 			this.noBenefits = !benefits?.length;
 			this.totalBenefitsValue = data.sum;
+			const cellstyle = 'style="width:50%; text-align:center; border: 1px solid #DCDBD4;"';
+			const headerCellStyle = 'style="width:50%; border: 1px solid #DCDBD4;"';
 			if (!this.noBenefits) {
 				const mainHeaders = `<table style="font-size:9px; width:100%; border: 1px solid #DCDBD4; border-collapse: collapse;"> <tbody>
                                 <tr>
-                                <th style="width:50%; border: 1px solid #DCDBD4;"><strong>${this.translateService.instant(
-									'settings.offer_settings.salary_benefits',
-								)}</strong></th>
-                                <th style="width:50%; border: 1px solid #DCDBD4;"><strong>${this.translateService.instant(
-									'settings.offer_settings.monthly',
-								)}</strong></th>`;
+                                <th ${headerCellStyle}><strong>${this.translateService.instant(
+					'settings.offer_settings.salary_benefits',
+				)}</strong></th>
+                                <th ${headerCellStyle}><strong>${this.translateService.instant(
+					'settings.offer_settings.monthly',
+				)}</strong></th>`;
 
 				// show yearly header
 				let yearlyHeader = '';
 				if (this.formGroup.value.showYearlyBenefits) {
-					yearlyHeader = `<th style="width:50%; border: 1px solid #DCDBD4;"><strong>${this.translateService.instant(
+					yearlyHeader = `<th ${headerCellStyle}><strong>${this.translateService.instant(
 						'settings.offer_settings.yearly',
 					)}</strong></th>`;
 				}
@@ -206,26 +208,24 @@ export class OfferDetailsFormComponent implements OnInit {
 				this.benefitsList = mainHeaders + yearlyHeader + '</tr>';
 
 				benefits.forEach((benefit: any) => {
-					const salaryBenefits = `<tr><td style="width:50%; text-align:center; border: 1px solid #DCDBD4;"><strong>${
-						benefit?.name
-					}</strong></td>
-                        <td style="width:50%; border: 1px solid #DCDBD4; text-align:center;"> ${
-							benefit.value
-								? parseFloat(benefit?.value || 0).toFixed(2) +
-								  ' ' +
-								  this.websiteSettings.default_currency +
-								  '<span>' +
-								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
-								  '</span>'
-								: ''
-						}
+					const salaryBenefits = `<tr><td ${cellstyle}><strong>${benefit?.name}</strong></td>
+                        <td ${cellstyle}> ${
+						benefit.value
+							? parseFloat(benefit?.value || 0).toFixed(2) +
+							  ' ' +
+							  this.websiteSettings.default_currency +
+							  '<span>' +
+							  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
+							  '</span>'
+							: ''
+					}
                     </td>`;
 
 					let yearlyBenefits = '';
 					// show yearly benefits
 					if (this.formGroup.value.showYearlyBenefits) {
 						yearlyBenefits = `
-                        <td style="width:50%; border: 1px solid #DCDBD4; text-align:center;"> ${
+                        <td ${cellstyle}> ${
 							benefit.value
 								? parseFloat(String(benefit?.value * 12) || '0').toFixed(2) +
 								  ' ' +
@@ -244,22 +244,16 @@ export class OfferDetailsFormComponent implements OnInit {
 					if (benefit.sub_benefits && benefit.sub_benefits.length) {
 						benefit.sub_benefits.forEach((info: any) => {
 							const subBenefit = `<tr>
-                        <td style="width:50%; border: 1px solid #DCDBD4; text-align:center;">${
-							info.name
-						}</td>  <td style="width:50%; border: 1px solid #DCDBD4; text-align:center;">${parseFloat(
-								info?.value,
-							).toFixed(2)} ${this.websiteSettings.default_currency} <span>(${
-								info?.percentage
-							})</span></td>`;
+                        <td ${cellstyle}>${info.name}</td>  <td ${cellstyle}>${parseFloat(info?.value).toFixed(2)} ${
+								this.websiteSettings.default_currency
+							} <span>(${info?.percentage})</span></td>`;
 
 							let yearlySubBenefit = '';
 							// show sub yearly Benefits
 							if (this.formGroup.value.showYearlyBenefits) {
-								yearlySubBenefit = `<td style="width:50%; border: 1px solid #DCDBD4; text-align:center;"> ${parseFloat(
-									String(info?.value * 12),
-								).toFixed(2)} ${this.websiteSettings.default_currency} <span>(${
-									info?.percentage
-								})</span></td>`;
+								yearlySubBenefit = `<td ${cellstyle}> ${parseFloat(String(info?.value * 12)).toFixed(
+									2,
+								)} ${this.websiteSettings.default_currency} <span>(${info?.percentage})</span></td>`;
 							}
 
 							this.benefitsList += subBenefit + yearlySubBenefit + '</tr>';
@@ -269,17 +263,19 @@ export class OfferDetailsFormComponent implements OnInit {
 
 				if (this.totalBenefitsValue) {
 					const totalBenefits = `<tr>
-                <td style="width:50%;text-align:center;border: 1px solid #DCDBD4;"> <strong>${this.translateService.instant(
-					'settings.offer_settings.salary_to_be_offered',
-				)}</strong></td>
-                <td style="width:50%; text-align:center;border: 1px solid #DCDBD4;"><strong>${
-					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
-				}</td></strong>`;
+                <td ${cellstyle}> <strong>${this.translateService.instant(
+						'settings.offer_settings.salary_to_be_offered',
+					)}</strong></td>
+                <td ${cellstyle}"><strong>${
+						parseFloat(String(this.totalBenefitsValue)).toFixed(2) +
+						' ' +
+						this.websiteSettings.default_currency
+					}</td></strong>`;
 
 					let totalYearlyBenefits = '';
 					// show total yearly Benefits
 					if (this.formGroup.value.showYearlyBenefits) {
-						totalYearlyBenefits = ` <td style="width:50%; text-align:center; border: 1px solid #DCDBD4;"><strong>${
+						totalYearlyBenefits = ` <td ${cellstyle}><strong>${
 							parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) +
 							' ' +
 							this.websiteSettings.default_currency
