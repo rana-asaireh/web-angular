@@ -5,8 +5,7 @@ import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { A4_SIZE, PX_TO_CM } from '@shared/constants';
-import { CKCustomUploadAdapter } from './custom-upload-adapter.service.js';
-import { HttpClient } from '@angular/common/http';
+import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
 
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
@@ -21,19 +20,11 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
-	@Input() editorConfig = {
-		allowedContent: true,
-		removeButtons: 'Subscript,Superscript',
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify'],
-	};
+	@Input() editorConfig = { allowedContent: true, extraPlugins: ['pagebreak'] };
 	data = '';
 	editor: ClassicEditor;
 
-	constructor(
-		private translateService: TranslateService,
-		public editorService: EditorService,
-		private httpClient: HttpClient,
-	) {}
+	constructor(private translateService: TranslateService, public editorService: EditorService) {}
 
 	ngOnInit(): void {
 		const context = window as Window;
@@ -94,14 +85,5 @@ export class EditorComponent implements OnInit, OnChanges {
 				document.querySelector('.separator-container')?.appendChild(sep);
 			}
 		}
-	}
-
-	createCustomUploadAdapterPlugin(httpClient: HttpClient): (editor: any) => void {
-		return function CustomUploadAdapterPlugin(editor: any): void {
-			editor.plugins.get('FileRepository').createUploadAdapter = (loader: any) => {
-				// Configure the URL to the upload script in your back-end here!
-				return new CKCustomUploadAdapter(loader, httpClient);
-			};
-		};
 	}
 }
