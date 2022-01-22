@@ -23,6 +23,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() evaluationFormName = '';
 	@Input() interviewId = '';
 	@Input() themeContent = '';
+	@Input() layoutVariables: { [key: string]: string } = {};
 	logoFullPath: any;
 	contentToBeViewed: any = null;
 
@@ -46,6 +47,11 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template
 				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
+			if (this.layoutVariables) {
+				Object.keys(this.layoutVariables).forEach(field => {
+					this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
+				});
+			}
 			this.contentToBeViewed = {
 				content: this.content,
 				inputs: {
@@ -63,5 +69,23 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				},
 			};
 		});
+	}
+
+	print(): void {
+		const form = document.getElementById('evaluation-form');
+		const printWindow = window.open('', 'PRINT');
+		if (form && printWindow) {
+			printWindow.document.write('<html><head>');
+			printWindow.document.write(document.head.innerHTML);
+			printWindow.document.write('</head><body style="background-color: white;">');
+			printWindow.document.write(form.innerHTML);
+			printWindow.document.write('</body></html>');
+			printWindow.document.close();
+			printWindow.focus();
+			printWindow.onload = () => {
+				printWindow.print();
+				printWindow.close();
+			};
+		}
 	}
 }

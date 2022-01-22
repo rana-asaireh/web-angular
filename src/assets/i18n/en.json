@@ -739,7 +739,9 @@
             "cool_inc": {
                 "personal_information": "Personal Information ",
                 "interview_assessment": "Interview assessment",
-                "recruitment_use_only": "(Recruitment Team use only)"
+                "recruitment_use_only": "(Recruitment Team use only)",
+                "candidate_interview": "Candidate Interview",
+                "evaluation_form": "Evaluation form"
             }
         },
         "org_structure": {
@@ -1446,7 +1448,8 @@
         "max": "Max",
         "from": "From",
         "to": "To",
-        "change_profile_picture": "Change profile picture"
+        "change_profile_picture": "Change profile picture",
+        "print": "Print"
     },
     "forget_password": {
         "forget_password": "Forget Password",

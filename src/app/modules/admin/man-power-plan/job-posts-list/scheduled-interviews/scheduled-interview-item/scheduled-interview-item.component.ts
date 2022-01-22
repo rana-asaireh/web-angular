@@ -146,6 +146,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.markingCriteria = evaluationForm?.evaluation_marking_criteria;
 		modal.componentInstance.recommendationOptions = evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
+		modal.componentInstance.layoutVariables = {
+			full_name:
+				this.interview.job_application.jobseeker.first_name +
+				' ' +
+				this.interview.job_application.jobseeker.last_name,
+			position: this.interview.job_application.job_post.basic_details.title,
+		};
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		modal.componentInstance.evaluationFormName = evaluationForm?.name;

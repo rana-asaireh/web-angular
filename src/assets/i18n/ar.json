@@ -675,7 +675,9 @@
             "cool_inc": {
                 "personal_information": "المعلومات الشخصية ",
                 "interview_assessment": "تقييم المقابلة",
-                "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)"
+                "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)",
+				"candidate_interview": "مقابلة المرشح",
+                "evaluation_form": "استمارة تقييم"
             }
 		},
 		"org_structure": {
@@ -1356,7 +1358,8 @@
 		"max": "الحد الأعلى",
 		"from": "من",
 		"to": "إلى",
-		"change_profile_picture": "تعديل الصورة الشخصية"
+		"change_profile_picture": "تعديل الصورة الشخصية",
+		"print": "طباعة"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
