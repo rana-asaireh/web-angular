@@ -50,7 +50,11 @@
 				<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
 					<h6 class="text-capitalize">
 						{{ 'job_seeker.' + item.label | translate }}
-						{{ item.label === 'monthly_salary_range' ? '(' + currency + ')' : '' }}
+						{{
+							item.label === 'monthly_salary_range'
+								? '(' + websiteSettingsData.default_currency + ')'
+								: ''
+						}}
 					</h6>
 					<span
 						class="fs-14 text-capitalize"
