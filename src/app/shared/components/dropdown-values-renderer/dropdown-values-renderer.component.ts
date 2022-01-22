@@ -30,7 +30,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup | null = null;
 	@Input() dropdownKey: DROPDOWN_VALUES | null = null;
 	// DROPDOWN_VALUES_SECTION_TYPES
-	@Input() dropdownType = '';
+	@Input() dropdownType = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() inputSchema: InputBase = {
@@ -157,7 +157,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: option._id,
-					value: option.job_post || option.job_seeker || option.name,
+					value: option?.[this.dropdownType] || option.name,
 				};
 			}),
 		);

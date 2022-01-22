@@ -26,7 +26,7 @@
 			<div class="col-12 col-md-6 col-lg-3 mb-4" *ngFor="let benefit of benefitsList.docs; index as i">
 				<div class="card d-flex justify-content-center align-items-center">
 					<div
-						class="w-100 d-flex position-absolute user-actions justify-content-md-end justify-content-sm-start align-items-start"
+						class="w-100 d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start py-2"
 					>
 						<div class="d-flex align-items-center" *ngIf="benefit[type + '_enabled']">
 							<hyr-button
@@ -53,14 +53,15 @@
 						>
 						</hyr-button>
 					</div>
-					<div class="image-container mb-3" *ngIf="benefit.icon && !benefit.imageLoadError">
+					<div class="image-container mb-3">
 						<img
+							*ngIf="benefit.icon && !benefit.imageLoadError"
 							[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
 							[alt]="benefit.icon"
 							(error)="benefit.imageLoadError = true"
 						/>
 					</div>
-					<div class="font-weight-bold text-black">
+					<div class="d-inline-block mw-75 text-truncate" [ngbTooltip]="benefit[type]">
 						{{ benefit[type] }}
 					</div>
 				</div>

@@ -46,6 +46,7 @@
 	<div class="col-lg-9" *ngIf="applicantsList">
 		<div class="mb-3">
 			<hyr-applicants-top-bar
+				[isLoading]="isLoading"
 				[jobId]="jobId"
 				[jobQuestionnaireId]="jobDetails.questionnaire?._id"
 				[activeStage]="activeStage"

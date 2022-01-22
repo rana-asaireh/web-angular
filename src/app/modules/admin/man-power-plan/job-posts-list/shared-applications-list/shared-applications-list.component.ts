@@ -5,7 +5,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { EvaluationFormLayoutService } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
+import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 
 @Component({
 	selector: 'hyr-shared-applications-list',

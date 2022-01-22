@@ -10,9 +10,9 @@ import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeeker } from '@shared/models/applicant';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
-import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 
 @Component({
 	selector: 'hyr-suggested-candidates',
@@ -35,6 +35,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		public modalService: NgbModal,
+		private tagsService: TagsService,
 	) {}
 
 	ngOnInit(): void {
@@ -73,7 +74,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 	}
 
 	addTags(event: any, jobseeker: JobSeeker): void {
-		const tags = this.concatenateTags(event, jobseeker);
+		const tags = this.tagsService.concatenateTags(event, jobseeker);
 		this.submitTags(tags, jobseeker._id);
 	}
 
@@ -85,23 +86,6 @@ export class SuggestedCandidatesComponent implements OnInit {
 			});
 			this.closeModal();
 		});
-	}
-
-	concatenateTags($event: any, jobseeker: JobSeeker): Tag[] {
-		const tags = $event?.tags?.map((tag: any) => {
-			return {
-				name: tag.label,
-			};
-		});
-
-		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
-			return {
-				name: tag.name,
-			};
-		});
-
-		const newTags = tags ? [...tags] : [];
-		return [...oldTags, ...newTags];
 	}
 
 	closeModal(): void {

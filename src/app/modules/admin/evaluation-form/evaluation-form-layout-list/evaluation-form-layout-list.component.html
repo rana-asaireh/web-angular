@@ -1,17 +1,25 @@
-<div class="bg-white d-flex flex-column p-4">
-	<div class="d-flex justify-content-end align-items-center form-control-md">
-		<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
-		<hyr-button
-			*ngIf="canCreate"
-			classes="btn-primary text-capitalize rounded px-4 my-1"
-			label="settings.admin.users.create_new"
-			routerLink="./evaluation-form-layout/create"
-		>
-		</hyr-button>
+<div class="h-100 d-flex flex-column">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ 'settings.theme.evaluation_form_layouts' | translate }}
+		</h2>
+		<div class="d-flex justify-content-end align-items-center form-control-md">
+			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
+			<hyr-button
+				*ngIf="canCreate"
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				routerLink="./create"
+			>
+			</hyr-button>
+		</div>
 	</div>
-	<div class="mt-4 row" *ngIf="layoutList && layoutList.docs.length">
+	<div
+		class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1"
+		*ngIf="layoutList && layoutList.docs.length"
+	>
 		<hyr-list-card
-			class="col-md-6 col-lg-4 my-1"
+			class="p-1 w-100 d-block"
 			*ngFor="let layout of layoutList.docs"
 			[label]="layout.name"
 			[isActive]="layout.active"
@@ -20,7 +28,6 @@
 			[deleted]="layout.deleted"
 			[canDelete]="canDelete && !layout.active"
 			[canEdit]="canEdit && !layout.deleted"
-			[whiteBackGround]="false"
 			(edit)="onEditLayout(layout)"
 			(delete)="onDeleteLayout(layout)"
 		></hyr-list-card>

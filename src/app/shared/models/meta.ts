@@ -1,4 +1,5 @@
 export interface Meta {
-	name: string;
+	name?: string;
 	content?: string;
+	property?: string;
 }

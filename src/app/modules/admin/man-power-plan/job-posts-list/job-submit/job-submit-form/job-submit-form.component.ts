@@ -50,6 +50,7 @@ import { RegistrationFormService } from 'src/app/modules/job-seeker/registration
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -871,6 +872,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private applicationDetailService: ApplicationDetailService,
 		private registrationFormService: RegistrationFormService,
 		private jobExtraFieldsService: JobExtraFieldsService,
+		private translateService: TranslateService,
 	) {}
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
@@ -904,19 +906,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.inputsGenerator.generateFormControl(this.registrationFormsDropdown),
 		);
 		if (this.orgStructureList) {
-			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
-				return {
-					key: orgStructure._id,
-					value: orgStructure.name,
-					id: index,
-				};
-			});
+			this.fillOrgStructValues();
 		}
 		if (this.isFullDetails) {
 			this.loadFullDetailsDropdownValues();
 			this.addSalaryScaleLevels(this.salaryScaleLevels);
 		}
 		this.loadJobTemplates();
+	}
+
+	fillOrgStructValues(selected: string = ''): void {
+		let options = this.orgStructureList;
+		if (selected) {
+			options = options.filter(option => !option.deleted || (option.deleted && option._id === selected));
+		}
+		this.orgStructure.options = options.map((orgStructure, index) => {
+			const deletedTag = orgStructure.deleted ? ' - ' + this.translateService.instant('others.deleted') : '';
+			return {
+				key: orgStructure._id,
+				value: orgStructure.name + deletedTag,
+				id: index,
+			};
+		});
 	}
 
 	getRegistrationForms(): void {
@@ -1163,14 +1174,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			}
 		}
 		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
-			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
-				return {
-					key: orgStructure._id,
-					value: orgStructure.name,
-					id: index,
-				};
-			});
+			this.fillOrgStructValues();
 		}
+		if (changes?.formInitialValue?.currentValue?.orgStructure) {
+			this.fillOrgStructValues(changes?.formInitialValue?.currentValue?.orgStructure);
+		}
+
 		if (changes.formInitialValue?.currentValue && changes.jobHiringManagers?.currentValue) {
 			this.form.patchValue({
 				isGenderVisible: this.formInitialValue.hiddenFields?.gender,
@@ -1880,6 +1889,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								withImage: true,
 								image: benefit.icon,
 								classes: 'benefit-box',
+								labelClasses: 'd-inline-block fs-14 label mt-1 mx-1 text-truncate mw-100',
 							},
 						}),
 					);

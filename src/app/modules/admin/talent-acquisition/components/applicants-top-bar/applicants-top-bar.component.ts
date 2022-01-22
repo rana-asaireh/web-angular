@@ -34,6 +34,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() jobQuestionnaireId: string | undefined;
+	@Input() isLoading = false;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
@@ -55,6 +56,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 	}
 
 	closeModal(): void {
+		this.isLoading = false;
 		this.modalService.dismissAll();
 	}
 

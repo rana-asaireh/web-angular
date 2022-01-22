@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LogoComponent } from '@shared/components/logo/logo.component';
-import { StandardEvaluationFormComponent } from '../evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+import { StandardEvaluationFormComponent } from './standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 
 @Component({
 	selector: 'hyr-content-viewer',
@@ -72,6 +72,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 						embeddedComponent.instance.recommendationOptions = content.inputs.recommendationOptions;
 						embeddedComponent.instance.evaluationFormName = content.inputs.evaluationFormName;
 						embeddedComponent.instance.interviewId = content.inputs.interviewId;
+						embeddedComponent.instance.themeContent = content.inputs.themeContent;
 					} else {
 						// logo
 						embeddedComponent.instance.clickable = false;
