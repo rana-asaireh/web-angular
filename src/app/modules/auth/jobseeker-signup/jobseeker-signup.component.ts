@@ -42,7 +42,7 @@ export class JobseekerSignupComponent implements OnInit {
 
 	signupFormSubmitted = (loginData: any) => {
 		grecaptcha.enterprise.ready(() => {
-			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'LOGIN' }).then((token: any) => {
+			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: any) => {
 				loginData.token = token;
 				this.submitSignup(loginData);
 			});
