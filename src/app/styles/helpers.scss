@@ -234,8 +234,16 @@ ngb-pagination {
 	min-height: 100%;
 }
 
+.print-only {
+	display: none;
+}
+
 @media print {
 	.hide-on-print {
 		display: none !important;
+	}
+
+	.print-only {
+		display: block !important;
 	}
 }
