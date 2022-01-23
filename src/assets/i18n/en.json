@@ -725,9 +725,9 @@
             "theme": {
                 "header_text": "Evaluation form themes",
                 "evaluation_form_theme_created_successfully": "Evaluation form theme created successfully",
-                "evaluation_form_theme_updated_successfully":"Evaluation form theme updated successfully",
-                "evaluation_form_theme_deleted_successfully":"Evaluation form theme deleted successfully",
-                "evaluation_form_theme_restored_successfully":"Evaluation form theme restored successfully",
+                "evaluation_form_theme_updated_successfully": "Evaluation form theme updated successfully",
+                "evaluation_form_theme_deleted_successfully": "Evaluation form theme deleted successfully",
+                "evaluation_form_theme_restored_successfully": "Evaluation form theme restored successfully",
                 "evaluation_form_theme_delete_confirmation": "Are you sure you want to delete this theme?",
                 "evaluation_form_theme_restore_confirmation": "Are you sure you want to restore this theme?",
                 "create": "Create new theme",
