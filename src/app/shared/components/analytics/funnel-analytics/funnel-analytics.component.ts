@@ -41,7 +41,11 @@ export class FunnelAnalyticsComponent implements OnChanges {
 		let title = translation?.job_seeker || translation?.job_post;
 		if (!title) {
 			if (field?.name) {
-				title = field.name;
+				if (typeof field.name === 'object' && field.name[currentLang]) {
+					title = field.name[currentLang].name;
+				} else {
+					title = field.name;
+				}
 			} else {
 				title = this.translateService.instant(`dashboard.total_count`);
 			}
