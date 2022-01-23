@@ -105,11 +105,9 @@ a {
 		border: none;
 		font-size: 16px;
 		color: var(--headings) !important;
-		opacity: 50% !important;
 
 		&.active {
 			color: var(--heading) !important;
-			opacity: 100% !important;
 			font-weight: bold;
 		}
 	}
