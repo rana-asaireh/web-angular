@@ -75,7 +75,7 @@ export class LoginComponent implements OnInit {
 
 	loginFormSubmitted = (loginData: any) => {
 		grecaptcha.enterprise.ready(() => {
-			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'login' }).then((token: any) => {
+			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'LOGIN' }).then((token: any) => {
 				loginData.token = token;
 				this.submitLogin(loginData);
 			});

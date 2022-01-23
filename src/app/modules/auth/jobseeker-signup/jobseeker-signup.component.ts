@@ -6,6 +6,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../auth.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { environment } from 'src/environments/environment';
 
 @Component({
 	selector: 'hyr-jobseeker-signup',
@@ -38,6 +39,15 @@ export class JobseekerSignupComponent implements OnInit {
 			this.getRegistrationFormMainData(this.registrationFormId);
 		}
 	}
+
+	signupFormSubmitted = (loginData: any) => {
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'LOGIN' }).then((token: any) => {
+				loginData.token = token;
+				this.submitSignup(loginData);
+			});
+		});
+	};
 
 	submitSignup = (signupData: any) => {
 		this.isLoading = true;
