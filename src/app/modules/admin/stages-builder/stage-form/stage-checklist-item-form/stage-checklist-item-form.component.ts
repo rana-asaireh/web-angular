@@ -468,6 +468,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.inputsGeneratorService.generateFormControl(this.candidateCanConfirm),
 			);
 		}
+		this.inChargeCheckBoxUpdated();
 	}
 
 	canConfirmCheckboxUpdated(): void {
