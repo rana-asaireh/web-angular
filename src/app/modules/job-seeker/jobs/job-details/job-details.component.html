@@ -117,7 +117,10 @@
 						(error)="benefit.imageLoadError = true"
 					/>
 				</div>
-				<div class="d-inline-block mw-75 text-truncate" [ngbTooltip]="benefit.job_post">
+				<div
+					class="d-inline-block mw-75 text-truncate font-weight-bold text-black"
+					[ngbTooltip]="benefit.job_post"
+				>
 					{{ benefit.job_post }}
 				</div>
 			</div>
