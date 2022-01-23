@@ -78,7 +78,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			printWindow.document.write('<html><head>');
 			printWindow.document.write(document.head.innerHTML);
 			printWindow.document.write('</head><body style="background-color: white;">');
-			printWindow.document.write(form.innerHTML);
+			printWindow.document.write(form.outerHTML);
 			printWindow.document.write('</body></html>');
 			printWindow.document.close();
 			printWindow.focus();
