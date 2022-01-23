@@ -7,9 +7,10 @@ import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Level, OrgStructure, OrgStructureUnitModel, Unit } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
-import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
+import { OrgUnitExtraApproversComponent } from '../org-struct-approvers/org-struct-approvers.component';
 
 @Component({
 	selector: 'hyr-org-units-list',
@@ -28,6 +29,7 @@ export class OrgUnitsListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	openedUnits: { [param: string]: boolean } = {};
 
 	constructor(
 		private orgUnitsList: OrgStructureUnitsService,
@@ -61,6 +63,19 @@ export class OrgUnitsListComponent implements OnInit {
 		});
 	}
 
+	openExtraApproversPopup(): void {
+		const modalReference = this.modalService.open(OrgUnitExtraApproversComponent);
+		modalReference.componentInstance.currentFinalApprovers = this.orgStructure?.final_approvers;
+		modalReference.componentInstance.orgStructureId = this.orgStructureId;
+		modalReference.result.then(
+			() => {
+				if (this?.orgStructure?.final_approvers) {
+					this.orgStructure.final_approvers = modalReference.componentInstance.currentFinalApprovers;
+				}
+			},
+			() => {},
+		);
+	}
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.organization = this.orgStructure;
@@ -109,12 +124,22 @@ export class OrgUnitsListComponent implements OnInit {
 	getDirectLevelUnits(): void {
 		this.orgUnitsList.getDirectLevelUnits(this.selectedLevelId, { limit: 1000 }).subscribe(results => {
 			this.units = results;
+			this.units.docs.forEach(unit => {
+				if (this.openedUnits[unit?._id || '']) {
+					this.getDirectUnitChildren(unit);
+				}
+			});
 		});
 	}
 
 	getDirectUnitChildren(unit: any): void {
 		this.orgUnitsList.getDirectUnitChildren(unit._id, { limit: 1000 }).subscribe(results => {
 			unit.children = results.docs;
+			unit.children.forEach((child: any) => {
+				if (this.openedUnits[child?._id || '']) {
+					this.getDirectUnitChildren(child);
+				}
+			});
 		});
 	}
 
@@ -127,6 +152,11 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	unitItemToggled(event: any): void {
-		this.getDirectUnitChildren(event.item);
+		if (event.expand) {
+			this.openedUnits[event.item._id] = true;
+			this.getDirectUnitChildren(event.item);
+		} else {
+			this.openedUnits[event.item._id] = false;
+		}
 	}
 }

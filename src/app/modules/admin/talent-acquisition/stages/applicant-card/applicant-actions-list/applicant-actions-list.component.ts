@@ -571,4 +571,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.movedToInternalDatabase.emit();
 		});
 	}
+
+	addTags($event: any): void {
+		this.tagsAdded.emit($event);
+		this.closeModal();
+	}
 }

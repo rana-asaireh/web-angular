@@ -10,12 +10,14 @@ export class MetaService {
 	updateMeta(metaDataList: Meta[]): void {
 		if (metaDataList.length) {
 			metaDataList.forEach((metaData: Meta) => {
-				if (document?.getElementsByTagName('meta')?.namedItem(metaData.name)) {
-					document
-						?.getElementsByTagName('meta')
-						?.namedItem(metaData.name)
-						?.setAttribute('content', metaData.content ? metaData?.content : '');
+				const meta: any = metaData?.name && document?.getElementsByTagName('meta')?.namedItem(metaData.name);
+				if (metaData?.name && meta?.name) {
+					meta?.setAttribute('content', metaData.content ? metaData?.content : '');
 				}
+				const property = document.querySelector(
+					`[property="${metaData?.property ? metaData?.property : 'og:' + metaData?.name}"]`,
+				);
+				property?.setAttribute('content', metaData.content ? metaData?.content : '');
 			});
 		}
 	}

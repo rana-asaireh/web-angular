@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
+import { CONTROLLER_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-form-input',
@@ -27,7 +28,9 @@ export class FormInputComponent implements OnInit {
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
+	@Output() uploadStarted = new EventEmitter<any>();
 	@Output() phoneInputUpdate = new EventEmitter<any>();
+	@Output() phoneInputChange = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() datepickerUpdated = new EventEmitter<any>();
 	@Output() timePickerUpdated = new EventEmitter<any>();
@@ -35,7 +38,7 @@ export class FormInputComponent implements OnInit {
 	@Output() DateSchemaCreated = new EventEmitter();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
-
+	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
 
@@ -104,8 +107,16 @@ export class FormInputComponent implements OnInit {
 		this.fileUpdated.emit(event);
 	}
 
+	fileInputUploadStarted(event: any): void {
+		this.uploadStarted.emit(event);
+	}
+
 	phoneInputUpdated(event: any): void {
 		this.phoneInputUpdate.emit(event);
+	}
+
+	phoneInputChanged(event: any): void {
+		this.phoneInputChange.emit(event);
 	}
 
 	onSearchDropDown(event: any): void {

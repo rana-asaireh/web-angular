@@ -40,9 +40,19 @@
 				></hyr-button>
 			</div>
 		</div>
+		<hyr-job-post-selection
+			*ngIf="received && jobPostList.docs?.length"
+			[totalPages]="jobPostList.totalPages"
+			[selectedJobs]="selectedJobs"
+			[jobPostList]="jobPostList.docs"
+			(selectCurrentPage)="onSelectFirstPage($event)"
+			(selectAllPages)="onSelectAllPages()"
+			(resetFormData)="resetFormData()"
+		>
+		</hyr-job-post-selection>
 		<div class="w-100">
 			<hyr-no-results-found
-				[noResultsFound]="jobPostList.docs && jobPostList.docs.length === 0"
+				[noResultsFound]="jobPostList?.docs?.length === 0"
 				wraperClasses="min-vh-100"
 				[icon]="{ name: 'work_outline', size: 'fs-40' }"
 				label="man_power_plan.no_budgeted_vacancies_found"
@@ -57,6 +67,7 @@
 					(editJobPostItem)="editJobPostItem.emit($event)"
 					(deleteJobPostItem)="deleteJobPostItem.emit($event)"
 					(jobPostUpdated)="jobPostUpdated()"
+					(jobPostSelectionUpdated)="jobPostSelectionUpdated($event)"
 					[userOrgStructures]="userOrgStructures"
 					[websiteSettings]="websiteSettings"
 					[canUpdate]="canUpdate"

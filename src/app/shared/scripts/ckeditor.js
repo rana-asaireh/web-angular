@@ -28993,12 +28993,10 @@
 				}
 				_setupDropMarker() {
 					const t = this.editor;
-					t.conversion
-						.for('editingDowncast')
-						.markerToHighlight({
-							model: 'drop-target',
-							view: { classes: ['ck-clipboard-drop-target-range'] },
-						});
+					t.conversion.for('editingDowncast').markerToHighlight({
+						model: 'drop-target',
+						view: { classes: ['ck-clipboard-drop-target-range'] },
+					});
 					t.conversion.for('editingDowncast').markerToElement({
 						model: 'drop-target',
 						view: (e, { writer: n }) => {
@@ -31870,18 +31868,14 @@
 						],
 						columns: 5,
 					});
-					t.conversion
-						.for('upcast')
-						.elementToAttribute({
-							view: { name: 'span', styles: { color: /[\s\S]+/ } },
-							model: { key: KT, value: YT('color') },
-						});
-					t.conversion
-						.for('upcast')
-						.elementToAttribute({
-							view: { name: 'font', attributes: { color: /^#?\w+$/ } },
-							model: { key: KT, value: t => t.getAttribute('color') },
-						});
+					t.conversion.for('upcast').elementToAttribute({
+						view: { name: 'span', styles: { color: /[\s\S]+/ } },
+						model: { key: KT, value: YT('color') },
+					});
+					t.conversion.for('upcast').elementToAttribute({
+						view: { name: 'font', attributes: { color: /^#?\w+$/ } },
+						model: { key: KT, value: t => t.getAttribute('color') },
+					});
 					t.conversion.for('downcast').attributeToElement({ model: KT, view: QT('color') });
 					t.commands.add(KT, new XT(t));
 					t.model.schema.extend('$text', { allowAttributes: KT });
@@ -32076,12 +32070,10 @@
 							return e.createAttributeElement('span', { style: 'font-size:' + t }, { priority: 7 });
 						},
 					});
-					e.conversion
-						.for('upcast')
-						.elementToAttribute({
-							model: { key: WT, value: t => t.getStyle('font-size') },
-							view: { name: 'span', styles: { 'font-size': /.*/ } },
-						});
+					e.conversion.for('upcast').elementToAttribute({
+						model: { key: WT, value: t => t.getStyle('font-size') },
+						view: { name: 'span', styles: { 'font-size': /.*/ } },
+					});
 				}
 				_prepareCompatibilityConverter() {
 					const t = this.editor;
@@ -32972,13 +32964,11 @@
 						{ priority: 'lowest' },
 					);
 					t.data.registerRawContentMatcher({ name: 'div', classes: 'raw-html-embed' });
-					t.conversion
-						.for('upcast')
-						.elementToElement({
-							view: { name: 'div', classes: 'raw-html-embed' },
-							model: (t, { writer: e }) =>
-								e.createElement('rawHtml', { value: t.getCustomProperty('$rawContent') }),
-						});
+					t.conversion.for('upcast').elementToElement({
+						view: { name: 'div', classes: 'raw-html-embed' },
+						model: (t, { writer: e }) =>
+							e.createElement('rawHtml', { value: t.getCustomProperty('$rawContent') }),
+					});
 					t.conversion.for('dataDowncast').elementToElement({
 						model: 'rawHtml',
 						view: (t, { writer: e }) =>
@@ -35339,12 +35329,10 @@
 							}
 						}),
 					);
-					e.conversion
-						.for('upcast')
-						.attributeToAttribute({
-							view: { name: t === 'imageBlock' ? 'figure' : 'img', styles: { width: /.+/ } },
-							model: { key: 'width', value: t => t.getStyle('width') },
-						});
+					e.conversion.for('upcast').attributeToAttribute({
+						view: { name: t === 'imageBlock' ? 'figure' : 'img', styles: { width: /.+/ } },
+						model: { key: 'width', value: t => t.getStyle('width') },
+					});
 				}
 			}
 			const kN = {
@@ -36408,12 +36396,10 @@
 					t.conversion
 						.for('editingDowncast')
 						.attributeToElement({ model: 'linkHref', view: (t, e) => uS(hS(t), e) });
-					t.conversion
-						.for('upcast')
-						.elementToAttribute({
-							view: { name: 'a', attributes: { href: true } },
-							model: { key: 'linkHref', value: t => t.getAttribute('href') },
-						});
+					t.conversion.for('upcast').elementToAttribute({
+						view: { name: 'a', attributes: { href: true } },
+						model: { key: 'linkHref', value: t => t.getAttribute('href') },
+					});
 					t.commands.add('link', new _z(t));
 					t.commands.add('unlink', new vz(t));
 					const e = gS(t.t, fS(t.config.get('link.decorators')));
@@ -36874,15 +36860,13 @@
 					t.conversion
 						.for('editingDowncast')
 						.markerToHighlight({ model: Qz, view: { classes: ['ck-fake-link-selection'] } });
-					t.conversion
-						.for('editingDowncast')
-						.markerToElement({
-							model: Qz,
-							view: {
-								name: 'span',
-								classes: ['ck-fake-link-selection', 'ck-fake-link-selection_collapsed'],
-							},
-						});
+					t.conversion.for('editingDowncast').markerToElement({
+						model: Qz,
+						view: {
+							name: 'span',
+							classes: ['ck-fake-link-selection', 'ck-fake-link-selection_collapsed'],
+						},
+					});
 				}
 				destroy() {
 					super.destroy();

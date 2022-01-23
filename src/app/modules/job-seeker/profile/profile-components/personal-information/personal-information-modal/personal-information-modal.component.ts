@@ -20,6 +20,7 @@ export class PersonalInformationModalComponent implements OnInit {
 	@Input() profile!: Profile;
 	formGroup = new FormGroup({});
 	websiteSettings!: WebsiteSettings;
+	loading = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -37,6 +38,7 @@ export class PersonalInformationModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
+				this.loading = true;
 				const data = {
 					...objectWithoutNullableData(this.formGroup.value.personal_information),
 					date_of_birth: yearMonthDay(this.formGroup.value.personal_information.date_of_birth),
@@ -46,14 +48,19 @@ export class PersonalInformationModalComponent implements OnInit {
 					// to prevent info change when internal database is not enabled
 					...(!this.websiteSettings?.internal_database && this.getOldInternalDatabaseFields()),
 				};
-				this.profileService.submitPersonalInformation(data).subscribe(() => {
-					this.toastService.show('job_seeker.personal_information_update_success', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.ref.detectChanges();
-					this.modal.close(true);
-				});
+				this.profileService.submitPersonalInformation(data).subscribe(
+					() => {
+						this.toastService.show('job_seeker.personal_information_update_success', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.ref.detectChanges();
+						this.modal.close(true);
+					},
+					() => {
+						this.loading = false;
+					},
+				);
 			}
 		}
 	}

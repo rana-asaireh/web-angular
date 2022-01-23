@@ -4,7 +4,13 @@ import { JobsService } from '../../services/jobs.service';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY, INTERVIEW_TIME_TYPE, INTERVIEW_CHANNEL, DAYS_OF_WEEK } from '@shared/constants';
+import {
+	TOAST_DEFAULT_DELAY,
+	INTERVIEW_TIME_TYPE,
+	INTERVIEW_CHANNEL,
+	DAYS_OF_WEEK,
+	TIME_ZONES,
+} from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -16,6 +22,7 @@ import { LocationGetModel } from '@shared/models/locations.model';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { MapComponent } from '@shared/components/map/map.component';
 import { isObjectId } from '@shared/utilities/object';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Component({
 	selector: 'hyr-my-job-interview-stage',
@@ -44,6 +51,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 	interviewTimeType = INTERVIEW_TIME_TYPE;
 	interviewChannel = INTERVIEW_CHANNEL;
 	interviewLocation: LocationGetModel | undefined;
+	TIME_ZONES = TIME_ZONES;
 
 	constructor(
 		private jobsService: JobsService,
@@ -53,6 +61,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 		private modalService: NgbModal,
 		private datePipe: DatePipe,
 		private locationsService: LocationsService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
@@ -61,50 +70,60 @@ export class MyJobInterviewStageComponent implements OnInit {
 	}
 
 	loadInterview(jobPostId: string, jobApplicationId: string): void {
-		this.jobsService.getActiveInterview(jobPostId, jobApplicationId).subscribe(data => {
-			this.interview = data.docs[0];
-			if (this.interview) {
-				this.interviewEndTime = new Date(this.interview.details.time);
-				this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
-				this.slots = this.interview.slots.sort(
-					(slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime(),
-				);
-				if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
-					this.slotsRadio = new Radio({
-						key: 'slotsRadio',
-						value: false,
-						label: '',
-						config: {
-							classes: 'flex-column',
-							values: this.slots.map((slot: Slot) => {
-								return {
-									value: slot._id,
-									label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
-								};
-							}),
-						},
-						validation: { required: true },
-					});
-					this.slotForm.addControl(
-						'slotsRadio',
-						this.inputsGeneratorService.generateFormControl(this.slotsRadio),
+		this.jobsService
+			.getActiveInterview({
+				job_post: jobPostId,
+				job_application: jobApplicationId,
+				active_interview: 'active',
+				stage: this.jobItem.current_stage.stage._id,
+			})
+			.subscribe(data => {
+				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
+				this.interview = responseData.docs[0];
+				if (this.interview) {
+					this.interviewEndTime = new Date(this.interview.details.time);
+					this.interviewEndTime.setMinutes(
+						this.interviewEndTime.getMinutes() + this.interview.details.duration,
 					);
-					this.selectedSlot = this.formatSlotTime(
-						this.interview.details.time,
-						this.interview.details.duration,
-						this.interview.details.timezone,
+					this.slots = this.interview.slots.sort(
+						(slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime(),
 					);
+					if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
+						this.slotsRadio = new Radio({
+							key: 'slotsRadio',
+							value: false,
+							label: '',
+							config: {
+								classes: 'flex-column',
+								values: this.slots.map((slot: Slot) => {
+									return {
+										value: slot._id,
+										label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
+									};
+								}),
+							},
+							validation: { required: true },
+						});
+						this.slotForm.addControl(
+							'slotsRadio',
+							this.inputsGeneratorService.generateFormControl(this.slotsRadio),
+						);
+						this.selectedSlot = this.formatSlotTime(
+							this.interview.details.time,
+							this.interview.details.duration,
+							this.interview.details.timezone,
+						);
+					}
+					if (
+						this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+						this.interview.details.address &&
+						isObjectId(this.interview.details.address)
+					) {
+						// if this is an id, then load location else it's old data
+						this.loadLocation(this.interview.details.address);
+					}
 				}
-				if (
-					this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-					this.interview.details.address &&
-					isObjectId(this.interview.details.address)
-				) {
-					// if this is an id, then load location else it's old data
-					this.loadLocation(this.interview.details.address);
-				}
-			}
-		});
+			});
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {

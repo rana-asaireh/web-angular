@@ -14,6 +14,8 @@ export class CurrentUserService {
 	translationService: TranslateService | null = null;
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
+	private profilePictureObservable = new BehaviorSubject<any>({});
+	profilePictureObservable$ = this.profilePictureObservable.asObservable();
 	permissions = [];
 	// TODO: unify default language between here and translation service app module
 	private currentLanguage = new BehaviorSubject<any>('ar');
@@ -135,6 +137,7 @@ export class CurrentUserService {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
+		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
 	/**
@@ -160,6 +163,14 @@ export class CurrentUserService {
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		parsedCurrentUserData.token = token;
 		this.setUserData(parsedCurrentUserData, rememberMe);
+	}
+
+	setProfilePicture(profilePicture: string): void {
+		const currentUserData = this.getUserData();
+		currentUserData.user.profile_picture = profilePicture;
+		const rememberMe = !!currentUserData;
+		this.setUserData(currentUserData, rememberMe);
+		this.profilePictureObservable.next(profilePicture);
 	}
 
 	// publish user data to subscribers

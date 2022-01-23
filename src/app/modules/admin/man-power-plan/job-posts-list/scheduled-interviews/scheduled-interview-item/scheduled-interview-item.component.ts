@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
-import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, NUMBER_ROUND_2_DIGITS, TIME_ZONES } from '@shared/constants';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
@@ -15,7 +15,7 @@ import { getDifferenceInDays } from '@shared/utilities/dates';
 import { isObjectId } from '@shared/utilities/object';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
-import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -76,11 +76,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
-		const startTime = this.datePipe.transform(time, 'h:mm a');
+		const startTime = this.datePipe.transform(time, 'h:mm a', 'GMT+' + TIME_ZONES[timezone]);
 		const endTimeDateObj = new Date(time);
 		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + duration);
-		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
-		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
+		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a', 'GMT+' + TIME_ZONES[timezone]);
+		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y', 'GMT+' + TIME_ZONES[timezone]);
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let slotStr = '';
 		if (startTime && endTime && date) {
@@ -111,11 +111,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	checkIfCurrentUserFilledEvaluation(): boolean {
 		const currentUserId = this.currentUserService.getUserData().user._id;
 		this.currentEvaluation = this.interview.evaluation.find(evaluation => {
-			return evaluation.by === currentUserId;
+			return evaluation.by._id === currentUserId;
 		});
 		if (this.currentEvaluation) {
 			this.evaluator = this.fullNamePipe.transform(
-				this.interview.evaluators.find(evaluator => evaluator._id === currentUserId) as any,
+				this.interview.evaluation.find(evaluator => evaluator.by._id === currentUserId)?.by as any,
 			);
 			this.evaluationForm = this.currentEvaluation.evaluation_form;
 			return true;
@@ -146,6 +146,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.markingCriteria = evaluationForm?.evaluation_marking_criteria;
 		modal.componentInstance.recommendationOptions = evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
+		modal.componentInstance.layoutVariables = {
+			full_name:
+				this.interview.job_application.jobseeker.first_name +
+				' ' +
+				this.interview.job_application.jobseeker.last_name,
+			position: this.interview.job_application.job_post.basic_details.title,
+		};
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		modal.componentInstance.evaluationFormName = evaluationForm?.name;

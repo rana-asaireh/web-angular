@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { JOB_STATUS } from '@shared/constants';
+import { Approver } from '@shared/models/approver.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
@@ -8,18 +10,18 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 	styleUrls: ['./job-post-approvers.component.scss'],
 })
 export class JobPostApproversComponent implements OnInit {
-	@Input() approvers: any[] = [];
+	@Input() approvers: Approver[] | undefined;
 
 	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {}
 
 	getStatusColor(status: string): string {
-		if (status === 'Requested - Approved') {
+		if (status === JOB_STATUS.REQUESTED_APPROVED) {
 			return 'text-success';
-		} else if (status === 'Requested - Pending') {
+		} else if (status === JOB_STATUS.REQUESTED_PENDING) {
 			return 'text-warning';
-		} else if (status === 'Requested - Rejected') {
+		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
 			return 'text-danger';
 		}
 		return '';
@@ -36,7 +38,7 @@ export class JobPostApproversComponent implements OnInit {
 	}
 
 	displayApproverStatus(status: string): string {
-		const arr = status.split(' - ');
-		return arr[1];
+		const arr = status?.split(' - ');
+		return arr?.[1] || '';
 	}
 }

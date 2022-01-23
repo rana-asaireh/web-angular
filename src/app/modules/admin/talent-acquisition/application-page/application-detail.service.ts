@@ -39,12 +39,11 @@ export class ApplicationDetailService {
 	 * calculate benefits
 	 * @return Observable
 	 */
-	calculateBenefits(salary: string, applicationId: string): Observable<any> {
+	calculateBenefits(applicationId: string, params?: any): Observable<any> {
 		return this.http
 			.get(
-				`${apiPaths.admin.offerSettings.calculateBenefits
-					.replace('{id}', applicationId)
-					.replace('{salary}', salary)}`,
+				`${apiPaths.admin.offerSettings.calculateBenefits.replace('{id}', applicationId)}`,
+				params ? { params } : {},
 			)
 			.pipe(
 				map((data: any) => {
@@ -87,13 +86,19 @@ export class ApplicationDetailService {
 	 * get applications offers
 	 * @return Observable
 	 */
-	getApplicationOffersHistory(applicationId: string, active: boolean = true): Observable<any> {
+	getApplicationOffersHistory(
+		applicationId: string,
+		currentStageId: string,
+		active: boolean = true,
+	): Observable<any> {
+		const params: any = {
+			stage: currentStageId,
+			active,
+		};
 		return this.http
-			.get(
-				apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId) +
-					'?active=' +
-					active,
-			)
+			.get(apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId), {
+				params,
+			})
 			.pipe(
 				map((data: any) => {
 					/*
@@ -143,8 +148,8 @@ export class ApplicationDetailService {
 	 * generate salary scale
 	 * @return Observable
 	 */
-	generateSalaryScale(scaleRangeParam: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.offerSettings.generateSalaryRange}${scaleRangeParam}`).pipe(
+	generateSalaryScale(params?: any): Observable<any> {
+		return this.http.get(`${apiPaths.admin.offerSettings.generateSalaryRange}`, params ? { params } : {}).pipe(
 			map((data: any) => {
 				return data;
 			}),

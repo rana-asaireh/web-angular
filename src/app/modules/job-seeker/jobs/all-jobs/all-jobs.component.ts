@@ -96,24 +96,36 @@ export class AllJobsComponent implements OnInit {
 				children: [],
 			},
 			{
-				type: 'input-range',
+				type: 'custom',
 				key: 'years_of_experience',
-				title: this.translate.instant('job_seeker.years_of_experience'),
-				min: 0,
-				max: 50,
-				step: 1,
-				children: [],
+				title: this.translate.instant('talent_acquisition.years_of_experience'),
+				children: [
+					{
+						isRange: true,
+						min: 0,
+						max: 50,
+						step: 1,
+						key: 'years_of_experience',
+						label: '',
+					},
+				],
 			},
 			{
-				type: 'input-range',
+				type: 'custom',
 				key: 'expected_monthly_salary',
 				title: `${this.translate.instant('job_seeker.expected_monthly_salary')} (${
 					this.webSiteSettings?.default_currency
 				})`,
-				min: 0,
-				max: 50000,
-				step: 1,
-				children: [],
+				children: [
+					{
+						isRange: true,
+						min: 0,
+						max: 50000,
+						step: 1,
+						key: 'expected_monthly_salary',
+						label: '',
+					},
+				],
 			},
 		];
 		return filterSections;
@@ -202,31 +214,30 @@ export class AllJobsComponent implements OnInit {
 			},
 			{
 				name: 'years_of_experience_from',
-				control: formGroupValue?.years_of_experience?.from,
+				control: formGroupValue?.years_of_experience?.years_of_experience?.from,
 				single: true,
 			},
 			{
 				name: 'years_of_experience_to',
-				control: formGroupValue?.years_of_experience?.to,
+				control: formGroupValue?.years_of_experience?.years_of_experience?.to,
 				single: true,
-				limit: formGroupValue?.years_of_experience?.toEqualsMax,
+				limit: formGroupValue?.years_of_experience?.years_of_experience?.toEqualsMax,
 			},
 			{
 				name: 'expected_monthly_salary_from',
-				control: formGroupValue?.expected_monthly_salary?.from,
+				control: formGroupValue?.expected_monthly_salary?.expected_monthly_salary?.from,
 				single: true,
 			},
 			{
 				name: 'expected_monthly_salary_to',
-				control: formGroupValue?.expected_monthly_salary?.to,
+				control: formGroupValue?.expected_monthly_salary?.expected_monthly_salary?.to,
 				single: true,
-				limit: formGroupValue?.expected_monthly_salary?.toEqualsMax,
+				limit: formGroupValue?.expected_monthly_salary?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
 		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad);
 		this.params = {
 			...this.params,
-			activity_status: 'published',
 			lang: this.currentUserService.getCurrentLanguage(),
 		};
 		this.getJobsList(1, isOnLoad);

@@ -87,8 +87,8 @@
 			<div class="d-flex mt-3 mb-1 px-3">
 				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="enabled"></hyr-dynamic-input-painter>
 			</div>
-			<p class="d-block my-2 p-3 text-black-50 font-italic" *ngIf="selectedAction">
-				{{ translateField(selectedAction, 'description') }}
+			<p class="d-block my-2 p-3 text-black-50 font-italic" *ngIf="description">
+				{{ description }}
 			</p>
 			<!-- TODO:: to be implemented later -->
 			<!--            <div class="modal-body px-3 py-3">-->

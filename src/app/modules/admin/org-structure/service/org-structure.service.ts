@@ -60,6 +60,18 @@ export class OrgStructureService {
 	}
 
 	/**
+	 * update org structure
+	 * @return Observable
+	 */
+	patch(subData: Partial<OrgStructure>, id: string): Observable<OrgStructure> {
+		return this.http.patch(apiPaths.admin.orgStructure.update.replace('{id}', id), subData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
 	 * delete org structure
 	 * @return Observable
 	 */
@@ -71,8 +83,8 @@ export class OrgStructureService {
 		);
 	}
 
-	getCurrentUserOrgStructures(limit = 1000): Observable<OrgStructure[]> {
-		return this.http.get(apiPaths.admin.orgStructure.currentUser + `?limit=${limit}`).pipe(
+	getCurrentUserOrgStructures(params?: any): Observable<OrgStructure[]> {
+		return this.http.get(apiPaths.admin.orgStructure.currentUser, params ? { params } : {}).pipe(
 			map((data: any) => {
 				return data;
 			}),

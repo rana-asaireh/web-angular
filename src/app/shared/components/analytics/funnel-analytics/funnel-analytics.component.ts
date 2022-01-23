@@ -35,13 +35,25 @@ export class FunnelAnalyticsComponent implements OnChanges {
 		});
 	}
 
-	translateField(field: any): void {
-		return (
-			field &&
-			(field?.name?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
-				field?.name?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.job_post ||
-				this.translateService.instant(`dashboard.total_count`))
-		);
+	translateField(field: AnalysisItemValue): string {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
+		const translation = field.name?.[currentLang];
+		let title = translation?.job_seeker || translation?.job_post;
+		if (!title) {
+			if (field?.name) {
+				title = field.name;
+			} else {
+				title = this.translateService.instant(`dashboard.total_count`);
+			}
+		}
+
+		if (title && field?.percentage) {
+			title =
+				currentLang === 'EN'
+					? `${title} ${field.percentage.toFixed(2)}%`
+					: `%${title} ${field.percentage.toFixed(2)}`;
+		}
+		return title;
 	}
 
 	getLimitedValues(): void {

@@ -18,12 +18,14 @@
 					isDropdown(child) ||
 					isTextBox(child) ||
 					isPhoneInput(child) ||
-					isCheckbox(child)
+					isCheckbox(child) ||
+					isRadio(child)
 				"
 				[input]="child"
 				[form]="formGroup"
 				class="w-100"
-				(focusout)="inputFocusOut(child)"
+				(textBoxChange)="emitFilterChanged()"
+				(phoneInputChange)="emitFilterChanged()"
 				(checkboxUpdated)="filterChanged.emit()"
 				(radioUpdated)="filterChanged.emit()"
 				(dateUpdated)="filterChanged.emit()"
@@ -89,7 +91,7 @@
 					[formGroup]="formGroup"
 					[inputData]="child.dynamicInput"
 					(dropDownChanged)="filterChanged.emit()"
-					(radioChanged)="filterChanged.emit()"
+					(checkboxUpdated)="filterChanged.emit()"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div *ngIf="child.isDateRange" class="w-100">

@@ -22,6 +22,7 @@
 			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
 			[activeOffer]="activeOffer"
 			[applicationId]="applicationId"
+			[currentStageId]="application.current_stage.stage._id"
 		></hyr-candidate-offer-letters-list>
 	</div>
 	<div *ngIf="activeOffer && activeOffer.shared_with_approvers">

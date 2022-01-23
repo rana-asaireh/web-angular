@@ -76,7 +76,7 @@ export class LeftNavService {
 				id: '5',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
-				link: '/job-seeker/settings/change-password',
+				link: '/user-settings/change-password',
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
@@ -101,7 +101,7 @@ export class LeftNavService {
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
-				section: 'candidate-saerch',
+				section: 'candidate-search',
 				title: 'candidate_search.candidate_search',
 				id: '8',
 				icon: '<span class="icomoon-candidates"></span>',
@@ -313,6 +313,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/certificates',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.age_groups',
+										link: '/admin/dropdown-values/job-post/age-groups',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -403,13 +408,14 @@ export class LeftNavService {
 											ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE,
 										),
 									},
-									{
+									// hide internal benchmarking for all clients based on Salah request
+									/* {
 										title: 'settings.offer_settings.internal_benchmarking',
 										link: '/admin/offer-settings/salary-scale/internal-benchmarking',
 										hasPermission: this.currentUserService.hasPermission(
 											ADMIN_ROLES.INTERNAL_BENCHMARK_LIST,
 										),
-									},
+									}, */
 									{
 										title: 'settings.offer_settings.salary_range',
 										link: '/admin/offer-settings/salary-scale/salary-range',
@@ -471,6 +477,16 @@ export class LeftNavService {
 						title: 'settings.reminders.reminders',
 						link: '/admin/reminders',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
+					},
+					{
+						title: 'settings.extra_fields.extra_fields_menu_item',
+						link: '/admin/job-extra-fields',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
+					},
+					{
+						title: 'settings.exportable_fields.exportable_fields_menu_item',
+						link: '/admin/job-exportable-fields',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_LIST),
 					},
 					{
 						title: 'settings.dictionary.dictionary',

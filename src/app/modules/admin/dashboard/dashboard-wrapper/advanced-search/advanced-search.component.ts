@@ -133,9 +133,11 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	loadAdmins($event: any = ''): void {
-		this.usersService.getUsersList({ page: 1, name: $event?.data?.term }).subscribe((data: UsersList) => {
-			this.byUser.options = populateDropDownItems(data.docs);
-		});
+		this.usersService
+			.getUsersList({ page: 1, ...($event?.data?.term && { name: $event?.data?.term }) })
+			.subscribe((data: UsersList) => {
+				this.byUser.options = populateDropDownItems(data.docs);
+			});
 	}
 
 	getCountriesList(searchQuery: any = ''): void {

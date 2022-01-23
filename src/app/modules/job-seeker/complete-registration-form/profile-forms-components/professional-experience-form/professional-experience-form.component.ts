@@ -97,6 +97,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		placeholder: 'job_seeker.please_enter_your_total_years_of_experience',
 		validation: {
 			required: true,
+			min: 0,
 		},
 	});
 	lastMonthSalary: InputBase<string> = new TextBox({
@@ -106,6 +107,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		placeholder: 'job_seeker.last_month_salary',
 		validation: {
 			required: true,
+			min: 0,
 		},
 	});
 	expectedMonthlySalary: InputBase<string> = new TextBox({
@@ -115,6 +117,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		placeholder: 'job_seeker.expected_monthly_salary',
 		validation: {
 			required: true,
+			min: 0,
 		},
 	});
 	noticePeriod: InputBase<string> = new Dropdown({
@@ -219,7 +222,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		}
 		if (this.jobByTitle.validation) {
 			this.jobByTitle.validation.required =
-				this.completeRegistrationFormService.getFieldValidation('job_by_title', this.fields).exists || true;
+				this.completeRegistrationFormService.getFieldValidation('job_by_title', this.fields).exists !== false;
 		}
 		if (this.functionalArea.validation) {
 			this.functionalArea.validation.required =

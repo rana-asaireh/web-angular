@@ -37,6 +37,7 @@
 			[jobDetails]="jobPost"
 			(applicationRated)="loadApplication()"
 			*ngIf="isAdmin && jobPost"
+			(tagsAdded)="addTags($event)"
 		></hyr-applicant-actions-list>
 		<div class="align-self-start" *ngIf="isAgency">
 			<hyr-button type="button" classes="btn-primary btn-sm" label="talent_acquisition.back" (clicked)="goBack()">

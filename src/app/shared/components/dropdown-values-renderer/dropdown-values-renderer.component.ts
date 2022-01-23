@@ -30,7 +30,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup | null = null;
 	@Input() dropdownKey: DROPDOWN_VALUES | null = null;
 	// DROPDOWN_VALUES_SECTION_TYPES
-	@Input() dropdownType = '';
+	@Input() dropdownType = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() inputSchema: InputBase = {
@@ -133,12 +133,14 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				name: term,
 				...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
 					this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && { selectedCountry: this.selectedCountry }),
+				...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sortBy: 'min:asc' }),
 			};
+			const dropDownList = apiPaths.admin.dropdownValues[this.dropdownKey];
 			this.listService
 				.getList(
-					apiPaths.admin.dropdownValues[this.dropdownKey],
+					dropDownList || apiPaths.admin.dropdownValues,
 					options,
-					this.dropdownType,
+					dropDownList ? this.dropdownType : this.dropdownKey,
 					this.hasTranslations,
 				)
 				.subscribe(data => {
@@ -155,7 +157,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: option._id,
-					value: option.job_post || option.job_seeker || option.name,
+					value: option?.[this.dropdownType] || option.name,
 				};
 			}),
 		);

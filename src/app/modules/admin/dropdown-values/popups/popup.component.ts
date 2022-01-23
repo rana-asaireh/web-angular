@@ -25,9 +25,10 @@ export class CreatePopupComponent implements OnInit {
 	}[] = [];
 
 	inputNames: string[] = [];
-
 	form: FormGroup = new FormGroup({});
-
+	showFromToErrorMsg = false;
+	showMinMaxErrorMsg = false;
+	uploadInProgress = false;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		type: 'text',
@@ -55,6 +56,24 @@ export class CreatePopupComponent implements OnInit {
 			classes: 'w-100',
 		},
 	});
+	min: InputBase<string> = new TextBox({
+		key: 'min',
+		type: 'number',
+		label: 'others.min',
+		validation: { required: true, min: 0, max: 100 },
+		config: {
+			classes: 'w-100',
+		},
+	});
+	max: InputBase<string> = new TextBox({
+		key: 'max',
+		type: 'number',
+		label: 'others.max',
+		validation: { required: true, min: 0, max: 100 },
+		config: {
+			classes: 'w-100',
+		},
+	});
 
 	icon: InputBase<string> = new FileUpload({
 		key: 'icon',
@@ -62,10 +81,10 @@ export class CreatePopupComponent implements OnInit {
 		validation: { required: true },
 		config: {
 			accept: 'image/*',
+			showPreviewContainer: true,
 		},
 	});
 	uploadedLogo: any;
-	fileUploadDone = true;
 	translationInputs: InputBase[] = [];
 	translationInputSchema: InputBase<string> = new TextBox({
 		key: '',
@@ -118,35 +137,45 @@ export class CreatePopupComponent implements OnInit {
 						};
 					});
 					break;
+				case 'min':
+					this.min.value = input.inputValue;
+					inputsArray.push(this.min);
+					break;
+				case 'max':
+					this.max.value = input.inputValue;
+					inputsArray.push(this.max);
+					break;
 				default:
 					break;
 			}
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
 		this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
-		this.fileUploadDone = this.inputNames.indexOf('icon') <= -1;
 	}
 
 	get translationsFormGroup(): FormGroup {
 		return this.form.get('translations') as FormGroup;
 	}
+
 	onSubmit(): void {
 		this.closeModal();
 	}
+
 	closeModal(): void {
 		this.form.markAllAsTouched();
-		if (!this.fileUploadDone) {
+		if (this.uploadInProgress) {
 			this.toast.show(this.translate.instant('settings.upload_not_done'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
 			return;
 		}
-		if (Number(this.form.get('experienceFrom')?.value) >= Number(this.form.get('experienceTo')?.value)) {
-			this.toast.show(this.translate.instant('settings.dropdown_values.experience_from_should_be_less_than_to'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+		this.showFromToErrorMsg =
+			Number(this.form.get(this.experienceFrom.key)?.value) >=
+			Number(this.form.get(this.experienceTo.key)?.value);
+		this.showMinMaxErrorMsg =
+			Number(this.form.get(this.min.key)?.value) >= Number(this.form.get(this.max.key)?.value);
+		if (this.showFromToErrorMsg || this.showMinMaxErrorMsg) {
 			return;
 		}
 		setTimeout(() => {
@@ -157,10 +186,14 @@ export class CreatePopupComponent implements OnInit {
 	}
 
 	fileUpdated(): void {
-		this.fileUploadDone = true;
+		this.uploadInProgress = false;
 	}
 
 	fileRemoved(): void {
-		this.fileUploadDone = false;
+		this.uploadInProgress = false;
+	}
+
+	uploadStarted(): void {
+		this.uploadInProgress = true;
 	}
 }

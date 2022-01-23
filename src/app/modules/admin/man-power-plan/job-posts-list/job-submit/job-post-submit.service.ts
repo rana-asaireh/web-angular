@@ -17,6 +17,7 @@ import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
 import { ADMIN_ROLES } from '@shared/constants';
+import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -95,6 +96,7 @@ export class JobPostSubmitService {
 		formData: any,
 		levelsApprovers: any[],
 		hiringManagers: any[],
+		jobExtraFields: JobExtraFieldInput[],
 		basicDetailsOnly?: boolean,
 	): JobPost {
 		const jobRequestLimited = formData.isJobRequestLimited;
@@ -171,7 +173,7 @@ export class JobPostSubmitService {
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
-					: [],
+					: undefined,
 				...(formData.jobseeker_registration_form && {
 					jobseeker_registration_form: formData.jobseeker_registration_form,
 				}),
@@ -202,11 +204,13 @@ export class JobPostSubmitService {
 				experience_level: !!formData.criteriaExperienceLevel,
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
+				age_group: !!formData.criteriaAgeGroup,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
 			},
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
+			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 		} as JobPost;
 	}
 
@@ -290,6 +294,7 @@ export class JobPostSubmitService {
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
+					age_group: jobPost.extra_details.age_group,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
 					certificates: jobPost.extra_details.certifications,
 			  }
@@ -323,6 +328,7 @@ export class JobPostSubmitService {
 					criteriaExperienceLevel: !!jobPost.selection_criteria.experience_level,
 					criteriaGender: !!jobPost.selection_criteria.gender,
 					criteriaLanguage: !!jobPost.selection_criteria.language,
+					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
 					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
 			  }
 			: null;
@@ -334,7 +340,7 @@ export class JobPostSubmitService {
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,
 			title: jobPost.basic_details.title,
-			orgStructure: jobPost.basic_details.org_structure._id,
+			orgStructure: jobPost.basic_details.org_structure?._id,
 			recruiters: jobPost.basic_details.recruiters?.map((unit: any) => unit._id),
 			recruitersItem: jobPost.basic_details.recruiters,
 			levelsApprovers: jobPost.basic_details.approvers?.map((unit: any) => unit._id),
@@ -370,6 +376,7 @@ export class JobPostSubmitService {
 					cv: nominatedCandidate.cv,
 				};
 			}),
+			...(jobPost.job_extra_fields && { jobExtraFields: jobPost.job_extra_fields }),
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
 			hiddenFields: jobPost.hidden_fields,

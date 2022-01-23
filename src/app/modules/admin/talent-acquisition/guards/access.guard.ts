@@ -28,8 +28,9 @@ export class AccessGuard implements CanActivate {
 			// if this is the application list get the job
 			return this.checkInJob(route.params.jobId);
 		} else if (route.params.applicationId) {
-			// if this is the application details get the application
-			return this.checkInApplication(route.params.applicationId);
+			// Recruter with job post assigned to him and superadmin are allowed to see the job application
+			// hiring manager is not allowed to viewed the job application
+			return this.checkInApplication();
 		}
 		// if we reach here, the user does not have access to this page
 		return false;
@@ -46,27 +47,21 @@ export class AccessGuard implements CanActivate {
 		);
 	}
 
-	checkInApplication(applicationId: string): Observable<boolean> {
-		return this.talentAcquisitionService.getApplicationById(applicationId).pipe(
-			map(data => {
-				return this.checkRecruiters(data.job_post.basic_details.recruiters);
-			}),
-		);
+	checkInApplication(): boolean {
+		return this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER);
 	}
 
 	checkRecruiters(recruiters: any[]): boolean {
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)) {
-			// if the user is a recruiter check if they are assigned for this job
-			if (!recruiters.length) {
-				// if no recruiters assigned, allow all recruiters to access
-				return true;
-			}
-			const rec = recruiters.find(recruiter => {
-				return (recruiter._id ? recruiter._id : recruiter) === this.currentUserService.getUserData().user._id;
-			});
-			if (rec) {
-				return true;
-			}
+		// if the user is a recruiter check if they are assigned for this job
+		if (!recruiters.length) {
+			// if no recruiters assigned, allow all recruiters to access
+			return true;
+		}
+		const rec = recruiters.find(recruiter => {
+			return (recruiter._id ? recruiter._id : recruiter) === this.currentUserService.getUserData().user._id;
+		});
+		if (rec) {
+			return true;
 		}
 		// if we reach here, the user does not have access to this page
 		return false;

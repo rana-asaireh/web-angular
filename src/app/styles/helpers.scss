@@ -233,3 +233,9 @@ ngb-pagination {
 .mh-100-per {
 	min-height: 100%;
 }
+
+@media print {
+	.hide-on-print {
+		display: none !important;
+	}
+}

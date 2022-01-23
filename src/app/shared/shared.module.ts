@@ -8,6 +8,8 @@ import {
 	NgbDatepickerModule,
 	NgbModule,
 	NgbAccordionModule,
+	NgbNavModule,
+	NgbCollapseModule,
 } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { TranslateModule } from '@ngx-translate/core';
@@ -16,7 +18,6 @@ import { DndModule } from 'ngx-drag-drop';
 import { AlertComponent } from './components/alert/alert.component';
 import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
 import {
 	ButtonComponent,
 	CheckboxComponent,
@@ -76,6 +77,9 @@ import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skel
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
+import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
+import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
+import { CKEditorModule } from 'ckeditor4-angular';
 
 const components = [
 	TextBoxComponent,
@@ -104,6 +108,7 @@ const components = [
 	SearchBarComponent,
 	PhoneInputComponent,
 	ListCardComponent,
+	ExportableFieldCardComponent,
 	LettersSelectorComponent,
 	ToastsContainerComponent,
 	ArrowStepperComponent,
@@ -127,6 +132,7 @@ const components = [
 	ReasonInputModalComponent,
 	MapComponent,
 	InputBuilderModalComponent,
+	JobExtraInputFieldModalComponent,
 	InputBuilderFormComponent,
 	DynamicInputPainterComponent,
 	TreeViewComponent,
@@ -158,6 +164,8 @@ const components = [
 		RouterModule,
 		DndModule,
 		CKEditorModule,
+		NgbNavModule,
+		NgbCollapseModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

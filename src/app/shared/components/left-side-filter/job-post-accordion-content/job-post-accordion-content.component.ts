@@ -13,6 +13,7 @@ import { Observable } from 'rxjs';
 import { TalentAcquisitionFiltersServiceService } from 'src/app/modules/admin/talent-acquisition/talent-acquisition-filters/talent-acquisition-filters-service.service';
 import { DEBOUNCE_TIME } from '@shared/constants';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',
@@ -113,6 +114,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 					this.isTextBox(child) ||
 					this.isPhoneInput(child) ||
 					this.isCheckbox(child) ||
+					this.isRadio(child) ||
 					child.isRange
 				) {
 					sectionFormGroup.addControl(child.key, this.inputsGenerator.generateFormControl(child));
@@ -240,6 +242,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		return child instanceof Checkbox;
 	}
 
+	isRadio(child: any): boolean {
+		return child instanceof Radio;
+	}
+
 	emitDropDownSearch(event: any): void {
 		this.dropDownSearch.emit(event);
 	}
@@ -316,11 +322,5 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				name: item.job_seeker || item.job_post || item.value,
 			};
 		});
-	}
-
-	inputFocusOut(input: InputBase<any>): void {
-		if (this.isPhoneInput(input) || this.isTextBox(input)) {
-			this.emitFilterChanged();
-		}
 	}
 }

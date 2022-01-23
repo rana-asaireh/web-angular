@@ -46,10 +46,13 @@
 	<div class="col-lg-9" *ngIf="applicantsList">
 		<div class="mb-3">
 			<hyr-applicants-top-bar
+				[isLoading]="isLoading"
 				[jobId]="jobId"
+				[jobQuestionnaireId]="jobDetails.questionnaire?._id"
 				[activeStage]="activeStage"
 				(cvUploaded)="cvUploaded($event)"
 				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
+				(questionnaireFilterSubmitted)="questionnaireFilterSubmitted($event)"
 				[stagesList]="stagesList"
 				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>

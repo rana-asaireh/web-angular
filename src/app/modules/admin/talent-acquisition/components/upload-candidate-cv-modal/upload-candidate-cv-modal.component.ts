@@ -117,6 +117,7 @@ export class UploadCandidateCvModalComponent implements OnInit {
 		value: '',
 		config: {
 			hideTopLabel: true,
+			showPreviewContainer: true,
 			accept: 'image/*',
 			icon: 'portrait',
 			classes: 'text-primary fs-40',

@@ -14,3 +14,13 @@ export interface JobQuestionsGroup {
 export interface JobQuestions extends PaginatedResponse {
 	docs: JobQuestionsGroup[];
 }
+
+export interface JobQuestionsFilterResult {
+	id: string;
+	name?: string;
+	filters: JobQuestionsFilter[];
+}
+export interface JobQuestionsFilter {
+	label?: string;
+	answer: string[];
+}

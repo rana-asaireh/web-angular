@@ -1,6 +1,7 @@
 export interface EmailTemplate extends Template {
 	subject: string;
 	content: string;
+	email_enabled?: boolean;
 }
 
 export interface SmsTemplate extends Template {

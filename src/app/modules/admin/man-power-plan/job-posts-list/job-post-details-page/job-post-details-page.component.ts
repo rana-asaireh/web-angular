@@ -10,6 +10,7 @@ import { META_TAGS_NAMES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
 import { MetaService } from '@shared/services/meta.service';
+import { Title } from '@angular/platform-browser';
 
 @Component({
 	selector: 'hyr-job-post-details-page',
@@ -33,6 +34,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private location: Location,
 		private metaService: MetaService,
+		private titleService: Title,
 	) {}
 
 	ngOnInit(): void {
@@ -61,6 +63,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 				},
 				{ name: META_TAGS_NAMES.TYPE, content: 'article' },
 			]);
+			this.titleService.setTitle(data.basic_details.title);
 		});
 	}
 
