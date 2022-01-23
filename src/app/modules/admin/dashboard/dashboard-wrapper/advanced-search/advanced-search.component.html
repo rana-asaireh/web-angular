@@ -2,6 +2,7 @@
 	<div class="page-head">
 		<label class="fs-16 m-0">{{ 'dashboard.advanced_filter' | translate }}</label>
 		<hyr-button
+			[ngbTooltip]="'dashboard.export_to_excel_tooltip' | translate"
 			classes="btn-primary text-capitalize rounded px-4 my-1 mx-1"
 			label="talent_acquisition.export_to_excel"
 			(clicked)="exportToExcel()"
