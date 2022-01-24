@@ -56,7 +56,6 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			},
 			validation: { required: !this.isFreeQuestion },
 		});
-		console.log('=> ', this.criterionValue.config);
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criterionValue));
 	}
 
@@ -83,9 +82,6 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	}
 
 	criterionValueUpdated(event: any): void {
-		if (!this.isPreview) {
-			return;
-		}
 		if (this.isFreeQuestion) {
 			this.form.get(this.criterionName.key)?.setValidators(Validators.required);
 			this.form.get(this.criterionName.key)?.updateValueAndValidity();
