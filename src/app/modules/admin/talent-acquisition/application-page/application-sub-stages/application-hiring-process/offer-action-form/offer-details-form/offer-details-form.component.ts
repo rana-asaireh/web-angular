@@ -19,7 +19,7 @@ import { apiPaths } from '@shared/api-paths';
 import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
 import { DEBOUNCE_TIME } from '@shared/constants';
 import { EditorService } from '@shared/components/editor/editor.service';
@@ -110,6 +110,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	totalBenefitsValue = 0;
 	currentOfferLetter!: any;
 	websiteSettings!: WebsiteSettings;
+	offerBenefitsModal!: NgbModalRef;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -179,7 +180,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	toggleYearlyBenefits(): void {
-		this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
+		this.salaryToBeOfferUpdated(this.formGroup.value.salaryToBeOffer);
 	}
 
 	calculateBenefits(event: any): void {
@@ -201,9 +202,15 @@ export class OfferDetailsFormComponent implements OnInit {
 				} else if (data.length === 1) {
 					this.assignBenefits(data[0]);
 				} else if (data.length > 1) {
-					const modal = this.modalService.open(OfferBenefitsModalComponent, { size: 'lg', centered: true });
-					modal.componentInstance.benefits = data;
-					modal.result
+					if (this.offerBenefitsModal) {
+						this.offerBenefitsModal.dismiss();
+					}
+					this.offerBenefitsModal = this.modalService.open(OfferBenefitsModalComponent, {
+						size: 'lg',
+						centered: true,
+					});
+					this.offerBenefitsModal.componentInstance.benefits = data;
+					this.offerBenefitsModal.result
 						.then(result => {
 							this.assignBenefits(result);
 						})
