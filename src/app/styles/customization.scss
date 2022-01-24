@@ -1,3 +1,5 @@
+@import 'src/app/styles/variables';
+
 body,
 .text-black,
 .text-body {
@@ -111,4 +113,17 @@ a {
 			font-weight: bold;
 		}
 	}
+}
+
+.form-control::placeholder {
+	color: $placeholder-color;
+	opacity: 1; /* Firefox */
+}
+
+.form-control:-ms-input-placeholder {
+	color: $placeholder-color;
+}
+
+.form-control::-ms-input-placeholder {
+	color: $placeholder-color;
 }

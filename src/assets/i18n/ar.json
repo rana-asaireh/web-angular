@@ -1361,7 +1361,9 @@
 		"from": "من",
 		"to": "إلى",
 		"change_profile_picture": "تعديل الصورة الشخصية",
-		"print": "طباعة"
+		"print": "طباعة",
+        "create": "إنشاء",
+        "back": "عودة"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

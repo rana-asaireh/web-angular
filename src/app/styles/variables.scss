@@ -26,6 +26,7 @@ $readonly-bg: #ededed61;
 $link-hover-color: $headings-color;
 $gold: #edb249;
 $theme-colors: () !default;
+$placeholder-color: #999;
 
 $theme-colors: map-merge(
 	(
