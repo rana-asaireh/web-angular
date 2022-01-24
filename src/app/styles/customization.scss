@@ -98,17 +98,19 @@ a:not(.btn-primary, .text-white),
 	}
 }
 
-.nav-tabs,
-a {
-	border: none !important;
+.nav {
+	.nav-tabs,
 	a {
-		border: none;
-		font-size: 16px;
-		color: var(--headings) !important;
+		border: none !important;
+		a {
+			border: none;
+			font-size: 16px;
+			color: var(--headings) !important;
 
-		&.active {
-			color: var(--heading) !important;
-			font-weight: bold;
+			&.active {
+				color: var(--heading) !important;
+				font-weight: bold;
+			}
 		}
 	}
 }
