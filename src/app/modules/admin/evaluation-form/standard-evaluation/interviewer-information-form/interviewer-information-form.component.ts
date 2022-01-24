@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -12,7 +12,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 	templateUrl: './interviewer-information-form.component.html',
 	styleUrls: ['./interviewer-information-form.component.scss'],
 })
-export class InterviewerInformationFormComponent implements OnInit, AfterViewInit {
+export class InterviewerInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() interviewerInformation: InterviewerInformation | undefined;
 	@Input() isPreview = true;
@@ -81,8 +81,10 @@ export class InterviewerInformationFormComponent implements OnInit, AfterViewIni
 
 	initializeForm(): void {
 		const schemas = [this.date, this.role];
-		if (this.interviewerInformation) {
+
+		if (this.interviewerInformation?.name) {
 			// if the evaluation is submitted just display the full name
+			this.name.value = this.interviewerInformation.name;
 			schemas.push(this.name);
 		} else {
 			// if the evaluation is not submitted show first name & last name fields
@@ -92,14 +94,10 @@ export class InterviewerInformationFormComponent implements OnInit, AfterViewIni
 			schemas.push(this.firstName);
 			schemas.push(this.lastName);
 		}
+		this.role.value = this.interviewerInformation?.role || '';
+		this.date.value = generateDateObject(this.interviewerInformation?.date);
+
 		this.interviewerInformationForm = this.inputGeneratorService.generateFormGroup(schemas);
 		this.formGroup.addControl('interviewer_information', this.interviewerInformationForm);
-	}
-
-	ngAfterViewInit(): void {
-		if (this.interviewerInformation) {
-			this.interviewerInformation.date = generateDateObject(this.interviewerInformation.date);
-			this.formGroup.patchValue({ interviewer_information: this.interviewerInformation });
-		}
 	}
 }

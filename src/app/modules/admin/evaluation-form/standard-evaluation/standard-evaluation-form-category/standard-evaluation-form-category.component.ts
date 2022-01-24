@@ -5,7 +5,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
-import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
+import { Category, Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-category',
@@ -13,7 +13,7 @@ import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation
 	styleUrls: ['./standard-evaluation-form-category.component.scss'],
 })
 export class StandardEvaluationFormCategoryComponent implements OnInit, AfterViewInit {
-	@Input() public category: any;
+	@Input() category!: Category;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
@@ -25,10 +25,12 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 		categoryId: string;
 		categoryWeight: number;
 		criteria: { id: string; weight: number; value: number; type: string }[];
+		comments: string;
 	} = {
 		categoryId: '',
 		categoryWeight: 0,
 		criteria: [],
+		comments: '',
 	};
 	categoryScore = 0;
 	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
@@ -63,11 +65,13 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 				rows: 7,
 				isReadOnly: !this.isPreview,
 			},
+			value: this.category.comment,
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.comments));
 	}
 
 	prepareCategoryInformation(): void {
+		this.categoryInformation.comments = this.category?.comment || '';
 		this.categoryInformation.categoryId = this.category._id;
 		this.categoryInformation.categoryWeight = this.category.weight;
 		this.categoryInformation.criteria = (this.category.criteria as any[])
@@ -83,12 +87,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 					type: criterion.type,
 				};
 			});
-	}
-
-	ngAfterViewInit(): void {
-		if (this.formValue) {
-			this.form.patchValue(this.formValue);
-		}
 	}
 
 	criterionValueChanged(event: { criterion: Criterion; value: number }): void {
@@ -183,5 +181,13 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			.filter(([objKey, objValue]) => objKey.includes('display_name_') && objValue)
 			.map(([, objValue]) => objValue);
 		this.showFreeQuestionNamesErrorMsg = new Set(freeQuestionNames).size !== freeQuestionNames.length;
+	}
+
+	ngAfterViewInit(): void {
+		// to fill the evaluation answers rate
+		// TODO: to be removed from here and fill inside hyr-standard-evaluation-form-criteria
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
+		}
 	}
 }

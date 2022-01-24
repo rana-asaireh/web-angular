@@ -13,6 +13,7 @@
 			<form [formGroup]="form">
 				<div *ngFor="let category of categories; index as i" [ngClass]="'category-' + i">
 					<hyr-standard-evaluation-form-category
+						*ngIf="category._id"
 						[category]="category"
 						[form]="categoryFormGroups[i]"
 						[isPreview]="isPreview"
