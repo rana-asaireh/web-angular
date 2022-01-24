@@ -18,7 +18,7 @@
 						[form]="categoryFormGroups[i]"
 						[isPreview]="isPreview"
 						[markingCriteria]="markingCriteria"
-						[formValue]="formValue[category._id]"
+						[formValue]="formValue && formValue[category._id]"
 						(categoryScoreChanged)="categoryScoreChanged($event)"
 						[themeVariables]="themeVariables"
 					>

@@ -63,7 +63,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			label: '',
 			config: {
 				rows: 7,
-				isReadOnly: !this.isPreview,
+				isReadOnly: this.isPreview,
 			},
 			value: this.category.comment,
 		});
@@ -154,19 +154,14 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	}
 
 	getQuestions(criteria: Criterion[]): void {
-		if (!this.formValue) {
-			this.categoryFreeQuestions = [];
-			this.categoryNonFreeQuestions = [];
-		} else {
-			criteria.forEach((criterion, index) => {
-				criterion.question_number = index;
-				if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
-					this.categoryFreeQuestions.push(criterion);
-				} else {
-					this.categoryNonFreeQuestions.push(criterion);
-				}
-			});
-		}
+		criteria.forEach((criterion, index) => {
+			criterion.question_number = index;
+			if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
+				this.categoryFreeQuestions.push(criterion);
+			} else {
+				this.categoryNonFreeQuestions.push(criterion);
+			}
+		});
 	}
 
 	getSumOfWeightedQuestionsWeights(criteria: Criterion[]): number {

@@ -75,8 +75,8 @@ export class InterviewerInformationFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
-		this.name.config = { isReadOnly: !this.isPreview };
-		this.role.config = { isReadOnly: !this.isPreview };
+		this.name.config = { isReadOnly: this.isPreview };
+		this.role.config = { isReadOnly: this.isPreview };
 	}
 
 	initializeForm(): void {
@@ -95,7 +95,7 @@ export class InterviewerInformationFormComponent implements OnInit {
 			schemas.push(this.lastName);
 		}
 		this.role.value = this.interviewerInformation?.role || '';
-		this.date.value = generateDateObject(this.interviewerInformation?.date);
+		this.date.value = generateDateObject(this.interviewerInformation?.date || new Date());
 
 		this.interviewerInformationForm = this.inputGeneratorService.generateFormGroup(schemas);
 		this.formGroup.addControl('interviewer_information', this.interviewerInformationForm);

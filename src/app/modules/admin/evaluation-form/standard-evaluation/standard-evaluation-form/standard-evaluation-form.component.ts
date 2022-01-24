@@ -15,7 +15,7 @@ import {
 	RecommendationOption,
 } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -173,6 +173,14 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			);
 			this.form.patchValue({
 				recommendation_options: selectedOption?.name,
+			});
+		}
+	}
+
+	setInterviewerDate(formValue: any): void {
+		if (formValue.interviewer_information) {
+			this.form.patchValue({
+				interviewer_information: { date: generateDateObject(formValue.interviewer_information.date) },
 			});
 		}
 	}
