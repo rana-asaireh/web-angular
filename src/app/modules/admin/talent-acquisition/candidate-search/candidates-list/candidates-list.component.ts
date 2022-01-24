@@ -9,10 +9,10 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -45,6 +45,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		private processFilterService: ProcessFiltersService,
 		private route: ActivatedRoute,
 		private router: Router,
+		private tagsService: TagsService,
 	) {}
 	ngOnChanges(): void {}
 
@@ -67,7 +68,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	}
 
 	addTags(event: any, jobseeker: JobSeeker): void {
-		const tags = this.concatenateTags(event, jobseeker);
+		const tags = this.tagsService.concatenateTags(event, jobseeker);
 		this.submitTags(tags, jobseeker._id);
 	}
 
@@ -79,22 +80,6 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 			});
 			this.closeModal();
 		});
-	}
-	concatenateTags($event: any, jobseeker: JobSeeker): Tag[] {
-		const tags = $event?.tags?.map((tag: any) => {
-			return {
-				name: tag.label,
-			};
-		});
-
-		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
-			return {
-				name: tag.name,
-			};
-		});
-
-		const newTags = tags ? [...tags] : [];
-		return [...oldTags, ...newTags];
 	}
 
 	closeModal(): void {
@@ -122,6 +107,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		this.processFilterService.setupURLFilters(
 			{
 				term: $event.query,
+				...this.route.snapshot.queryParams,
 			},
 			this.filterSchema,
 		);

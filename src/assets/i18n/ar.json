@@ -19,6 +19,7 @@
 		"active_jobs": "الوظائف النشطة",
 		"expired_jobs": "وظائف منتهية الصلاحية",
 		"jobs_on_hold": "وظائف معلقة",
+		"jobs_canceled": "الوظائف الملغاة",
 		"hired": "استأجرت",
 		"non_hired": "غير مأجور",
 		"publish_jobs": "نشر الوظائف",
@@ -657,7 +658,29 @@
 			"question": "السؤال",
 			"add_a_question": "إضافة سؤال",
 			"category_with_yes_no_questions_only_weight_error": "الفئة التي تحتوي على أسئلة بنعم / لا فقط يجب أن يكون لها وزن صفر",
-			"free_questions_names_error_msg": "يجب أن يكون للأسئلة الحرة أسماء فريدة على مستوى كل فئة"
+			"free_questions_names_error_msg": "يجب أن يكون للأسئلة الحرة أسماء فريدة على مستوى كل فئة",
+			"theme": {
+                "header_text": "ستايل نموذج التقييم",
+                "evaluation_form_theme_created_successfully": "تم إنشاء الستايل الجديد بنجاح",
+                "evaluation_form_theme_updated_successfully":"تم تعديل الستايل بنجاح",
+                "evaluation_form_theme_deleted_successfully":"تم حذف الستايل بنجاح",
+                "evaluation_form_theme_restored_successfully":"تم استعادة الستايل بنجاح",
+                "evaluation_form_theme_delete_confirmation": "هل أنت متأكد انك تريد حذف هذا الستايل؟",
+                "evaluation_form_theme_restore_confirmation": "هل أنت متأكد أنك تريد استعادة هذا الستايل؟",
+                "create": "إنشاء ستايل جديد",
+                "update": "تعديل الستايل",
+                "name": "الإسم",
+                "active": "نشط",
+                "content": "المحتوى"
+            },
+            "justification": "(سبب القبول أو الرفض)",
+            "cool_inc": {
+                "personal_information": "المعلومات الشخصية ",
+                "interview_assessment": "تقييم المقابلة",
+                "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)",
+				"candidate_interview": "مقابلة المرشح",
+                "evaluation_form": "استمارة تقييم"
+            }
 		},
 		"org_structure": {
 			"organization_settings": "إعدادات المؤسسة",
@@ -1337,7 +1360,8 @@
 		"max": "الحد الأعلى",
 		"from": "من",
 		"to": "إلى",
-		"change_profile_picture": "تعديل الصورة الشخصية"
+		"change_profile_picture": "تعديل الصورة الشخصية",
+		"print": "طباعة"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -2041,7 +2065,7 @@
 		"status": "الحالة",
 		"function": "الوظيفة",
 		"sub_function": "الوظيفة الفرعية",
-		"position": "المنصب",
+		"position": "اخر منصب وظيفي",
 		"grade": "الدرجة",
 		"current_project": "المشروع الحالي",
 		"last_project": "آخر مشروع",
@@ -2701,6 +2725,25 @@
             "town_center": "Town Center",
             "dfiven": "D5M",
             "copy_info": "© 2022 Marakez. All rights reserved."
+        },
+        "arafa": {
+            "come_and_build": "Come and build the future with us",
+            "find_jobs": "Find Jobs",
+            "our_business_modal": "OUR BUSINESS MODEL",
+            "our_business_modal_desc": "We are engaged in all phases of the apparel supply chain textile, apparel manufacturing and distribution",
+            "investor_relations": "INVESTOR RELATIONS",
+            "investor_relations_desc": "learn more about our stock, financial reports, board of directors and our corporate governance",
+            "our_production_facilites": "OUR PRODUCTION FACILITIES",
+            "our_production_facilites_desc": "learn more about our apparel and textile facilities located in Egypt’s 10th of Ramadan and Beni Sweif",
+            "current_vacancies": "current vacancies",
+            "view_all_jobs": "View All Jobs",
+            "who_we_are": "WHO WE ARE",
+            "lets_speed_up": "Let’s Speed Up your Career",
+            "is_a_leading_player": "Is a leading player in the global Fashion & Apparel industry, operating a vertically integrated business model that places the group as one of the largest export oriented industrial platforms in Egypt and the Middle East, and a prominent apparel retailer and wholesaler in Egypt and the UK",
+            "find_your_new_job_now": "Find your new job now",
+            "don_have_an_account": "Don’t have an account?",
+            "register_now": "Register Now",
+            "copy_info": "Copyright 2022 Arafa Holding | All Rights Reserved"
         }
 	},
 	"technical_settings": {

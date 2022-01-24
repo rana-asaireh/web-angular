@@ -34,6 +34,10 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_CREATE: 'evaluationForms_create',
 	EVALUATION_FORM_UPDATE: 'evaluationForms_update',
 	EVALUATION_FORM_DELETE: 'evaluationForms_delete',
+	EVALUATION_FORM_THEME_LIST: 'evaluationFormThemes_list',
+	EVALUATION_FORM_THEME_CREATE: 'evaluationFormThemes_create',
+	EVALUATION_FORM_THEME_UPDATE: 'evaluationFormThemes_update',
+	EVALUATION_FORM_THEME_DELETE: 'evaluationFormThemes_delete',
 	OFFER_LETTER_LIST: 'offerLetter_list',
 	INTERNAL_BENCHMARK_LIST: 'internalBenchmark_list',
 	INTERNAL_BENCHMARK_DELETE: 'internalBenchmark_delete',
@@ -625,4 +629,17 @@ export const JOB_STATUS = {
 	PUBLISHED_EXPIRED: 'Published - Expired',
 	PUBLISHED_ON_HOLD: 'Published - On Hold',
 	PUBLISHED_CANCELLED: 'Published - Cancelled',
+};
+
+export const CONTROLLER_TYPES = {
+	FILE_UPLOAD: 'file-upload',
+	TEXTBOX: 'textbox',
+	DROPDOWN: 'dropdown',
+	CHECKBOX: 'checkbox',
+	RADIO: 'radio',
+	DATEPICKER: 'datepicker',
+	TIMEPICKER: 'timePicker',
+	TEXTAREA: 'textarea',
+	COUNTER: 'counter',
+	PHONE_INPUT: 'phone-input',
 };
