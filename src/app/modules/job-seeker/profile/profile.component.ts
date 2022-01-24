@@ -30,7 +30,10 @@ export class ProfileComponent implements OnInit {
 	loadProfileData = (): void => {
 		this.profileService.profile().subscribe((data: Profile) => {
 			this.fields = data;
-			this.getRegistrationFormDetails(data.registration_form._id);
+			// call dynamic registration form fields schema just for new dynamic reg forms
+			if (data.registration_form?.dynamic_registration_form) {
+				this.getRegistrationFormDetails(data.registration_form._id);
+			}
 		});
 	};
 
