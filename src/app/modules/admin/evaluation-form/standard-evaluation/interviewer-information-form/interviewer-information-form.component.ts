@@ -1,19 +1,21 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InterviewerInformation } from '@shared/models/evaluation-forms.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-interviewer-information-form',
 	templateUrl: './interviewer-information-form.component.html',
 	styleUrls: ['./interviewer-information-form.component.scss'],
 })
-export class InterviewerInformationFormComponent implements OnInit {
+export class InterviewerInformationFormComponent implements OnInit, AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() interviewerInformation: InterviewerInformation | undefined;
+	@Input() isPreview = true;
 	interviewerInformationForm!: FormGroup;
 	today = new Date();
 	name = new TextBox({
@@ -73,6 +75,8 @@ export class InterviewerInformationFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
+		this.name.config = { isReadOnly: !this.isPreview };
+		this.role.config = { isReadOnly: !this.isPreview };
 	}
 
 	initializeForm(): void {
@@ -90,5 +94,12 @@ export class InterviewerInformationFormComponent implements OnInit {
 		}
 		this.interviewerInformationForm = this.inputGeneratorService.generateFormGroup(schemas);
 		this.formGroup.addControl('interviewer_information', this.interviewerInformationForm);
+	}
+
+	ngAfterViewInit(): void {
+		if (this.interviewerInformation) {
+			this.interviewerInformation.date = generateDateObject(this.interviewerInformation.date);
+			this.formGroup.patchValue({ interviewer_information: this.interviewerInformation });
+		}
 	}
 }

@@ -17,7 +17,7 @@
 						[form]="categoryFormGroups[i]"
 						[isPreview]="isPreview"
 						[markingCriteria]="markingCriteria"
-						[formValue]="formValue"
+						[formValue]="formValue[category._id]"
 						(categoryScoreChanged)="categoryScoreChanged($event)"
 						[themeVariables]="themeVariables"
 					>
@@ -44,6 +44,7 @@
 			*ngIf="!formValue || formValue.interviewer_information"
 			[formGroup]="form"
 			[interviewerInformation]="formValue?.interviewer_information"
+			[isPreview]="isPreview"
 		></hyr-interviewer-information-form>
 	</div>
 	<div class="px-5 mt-4 align-self-start d-flex" *ngIf="!isPreview">

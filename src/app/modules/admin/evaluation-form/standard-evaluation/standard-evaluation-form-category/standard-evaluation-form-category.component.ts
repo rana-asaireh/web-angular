@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -12,7 +12,7 @@ import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation
 	templateUrl: './standard-evaluation-form-category.component.html',
 	styleUrls: ['./standard-evaluation-form-category.component.scss'],
 })
-export class StandardEvaluationFormCategoryComponent implements OnInit {
+export class StandardEvaluationFormCategoryComponent implements OnInit, AfterViewInit {
 	@Input() public category: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
@@ -61,6 +61,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 			label: '',
 			config: {
 				rows: 7,
+				isReadOnly: !this.isPreview,
 			},
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.comments));
@@ -82,6 +83,12 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 					type: criterion.type,
 				};
 			});
+	}
+
+	ngAfterViewInit(): void {
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
+		}
 	}
 
 	criterionValueChanged(event: { criterion: Criterion; value: number }): void {
@@ -149,7 +156,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	}
 
 	getQuestions(criteria: Criterion[]): void {
-		if (this.formValue) {
+		if (!this.formValue) {
 			this.categoryFreeQuestions = [];
 			this.categoryNonFreeQuestions = [];
 		} else {

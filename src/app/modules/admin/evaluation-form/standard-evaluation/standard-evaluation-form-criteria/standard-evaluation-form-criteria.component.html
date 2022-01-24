@@ -1,6 +1,6 @@
 <div [ngClass]="'w-100 mb-3 criterion ' + criterion.type">
 	<div class="mt-2">
-		<div class="d-flex align-items-center criterion-display" *ngIf="criterion.display_name">
+		<div class="d-flex align-items-center criterion-display" *ngIf="isPreview && criterion.display_name">
 			<h5 class="question-text">
 				<span class="d-none question-number mr-1">{{ (criterion?.question_number || 0) + 1 }}-</span>
 				{{ criterion.display_name }}
