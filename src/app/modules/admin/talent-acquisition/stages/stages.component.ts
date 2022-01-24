@@ -236,7 +236,7 @@ export class StagesComponent implements OnInit {
 					);
 
 					this.closeModal();
-					this.getApplicantsList(this.jobId, this.activeStage._id, this.urlParams);
+					this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 				},
 				_ => (this.isLoading = false),
 			);
