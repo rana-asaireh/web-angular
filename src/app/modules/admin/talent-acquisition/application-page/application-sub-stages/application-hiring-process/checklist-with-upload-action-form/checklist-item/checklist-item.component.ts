@@ -41,6 +41,7 @@ import { VisaManagementService } from 'src/app/modules/admin/visa-management/ser
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { DynamicDocumentModalComponent } from '../../dynamic-document-modal/dynamic-document-modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -74,6 +75,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	inputPainterData: DynamicInput | undefined;
 	isAdmin = false;
 	checklistItemInputDefinition: any = undefined;
+	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -506,5 +508,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			)
 			.catch(() => {})
 			.finally();
+	}
+
+	openDynamicDocumentModal(): void {
+		const modal = this.modalService.open(DynamicDocumentModalComponent, {
+			size: 'lg',
+		});
+		modal.componentInstance.application = this.application;
+		modal.componentInstance.checkListItem = this.item;
+		modal.result
+			.then(
+				() => {},
+				() => {},
+			)
+			.catch(() => {});
 	}
 }

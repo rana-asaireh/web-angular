@@ -13,6 +13,13 @@
 		<div class="mb-2">
 			<hyr-form-input [form]="formGroup" [input]="inputLabel"></hyr-form-input>
 		</div>
+		<div class="mb-2">
+			<hyr-form-input
+				*ngIf="formGroup.value.inputTypes === inputBuilderInputs.DYNAMIC_DOCUMENT"
+				[form]="formGroup"
+				[input]="dynamicDocument"
+			></hyr-form-input>
+		</div>
 		<div
 			*ngIf="
 				formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT ||

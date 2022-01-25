@@ -11,6 +11,8 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
+import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
+import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -115,6 +117,14 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		},
 		config: { hideTopLabel: true, rows: 1 },
 	});
+	dynamicDocument: InputBase<string> = new Dropdown({
+		key: 'dynamic_document',
+		label: 'settings.form_builder.dynamic_document',
+		options: [],
+		validation: {
+			required: true,
+		},
+	});
 	selectedCountryId = '';
 	sliderRange = null;
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
@@ -124,6 +134,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		public activeModal: NgbActiveModal,
 		private fb: FormBuilder,
+		private dynamicDocumentService: DynamicDocumentService,
 	) {}
 
 	ngOnInit(): void {
@@ -149,6 +160,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 				});
 			});
 		}
+
+		this.loadDynamicDocuments();
 
 		// in update case init the values
 		if (this.inputData) {
@@ -188,6 +201,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
+		}
+
+		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DYNAMIC_DOCUMENT) {
+			this.formGroup.addControl(
+				this.dynamicDocument.key,
+				this.inputsGenerator.generateFormControl(this.dynamicDocument),
+			);
 		}
 	}
 
@@ -237,6 +257,27 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		} else {
 			this.formGroup.removeControl('dropdownValues');
 		}
+
+		if ($event.id === INPUT_BUILDER_TYPES.DYNAMIC_DOCUMENT) {
+			this.formGroup.addControl(
+				this.dynamicDocument.key,
+				this.inputsGenerator.generateFormControl(this.dynamicDocument),
+			);
+		} else {
+			this.formGroup.removeControl(this.dynamicDocument.key);
+		}
+	}
+
+	loadDynamicDocuments(): void {
+		this.dynamicDocumentService.getAll({ limit: 1000 }).subscribe((data: DynamicDocumentsList) => {
+			this.dynamicDocument.options = data.docs.map((document, index) => {
+				return {
+					id: index,
+					key: document._id,
+					value: document.name,
+				};
+			});
+		});
 	}
 
 	ngOnDestroy(): void {

@@ -992,7 +992,8 @@
 			"upload": "تحميل",
 			"date": "التاريخ",
 			"phone": "الهاتف",
-			"composite": " مركب"
+			"composite": " مركب",
+			"dynamic_document": "محتوى مخصص"
 		},
 		"dictionary": {
 			"dictionary": "القاموس",
@@ -1071,7 +1072,22 @@
 			"no_suitable_visas_for_application": "لا توجد تأشيرات مناسبة لهذا الطلب، يرجى إنشاء تأشيرة مناسبة",
 			"no_visa_needed_for_application": "لا حاجة لتأشيرة لهذا الطلب",
 			"selected_visa": "التأشيرة المختارة"
-		}
+		},
+		"dynamic_document": {
+            "header_text": "الوثائق الداينمكية",
+            "create_new": "إنشاء وثيقة جديدة",
+            "update": "تعديل الوثيقة",
+            "name": "الإسم",
+            "content": "المحتوى",
+            "dynamic_document_created_successfully": "تم إنشاء الوثيقة بنجاح",
+            "dynamic_document_updated_successfully":"تم تعديل الوثيقة بنجاح",
+            "dynamic_document_deleted_successfully":"تم حذف الوثيقة بنجاح",
+            "dynamic_document_restored_successfully":"تم إستعادة الوثيقة بنجاح",
+            "dynamic_document_delete_confirmation": "هل أنت متأكد انك تريد حذف الوثيقة",
+            "dynamic_document_restore_confirmation": "هل أنت متأكد انك تريد استعادة الوثيقة",
+            "list_of_variables": "المتغيرات",
+            "dynamic_document": "الوثائق"
+        }
 	},
 	"job_seeker": {
 		"registration_form": "نموذج التسجيل",
@@ -2033,7 +2049,8 @@
 		"org_structure": "الهيكل التنظيمي",
 		"org_units": "وحدات الهيكل التنظيمي",
 		"job": "المسمى الوظيفي",
-		"view_job_details": "عرض تفاصيل الوظيفة"
+		"view_job_details": "عرض تفاصيل الوظيفة",
+		"fill": "ملئ"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

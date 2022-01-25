@@ -1,0 +1,46 @@
+<div class="h-100 d-flex flex-column">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ 'settings.dynamic_document.header_text' | translate }}
+		</h2>
+		<div class="d-flex justify-content-end align-items-center form-control-md">
+			<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
+			<hyr-button
+				*ngIf="canCreate"
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.dynamic_document.create_new"
+				routerLink="./create"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div
+		class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1"
+		*ngIf="dynamicDocumentsList && dynamicDocumentsList.docs.length"
+	>
+		<hyr-list-card
+			class="p-1 w-100 d-block"
+			*ngFor="let dynamicDocument of dynamicDocumentsList.docs"
+			[label]="dynamicDocument.name"
+			[showActiveLabel]="false"
+			[id]="dynamicDocument._id"
+			[deleted]="dynamicDocument.deleted"
+			[canDelete]="canDelete"
+			[canEdit]="canEdit && !dynamicDocument.deleted"
+			(edit)="onEditDocument(dynamicDocument)"
+			(delete)="onDeleteDocument(dynamicDocument)"
+		></hyr-list-card>
+	</div>
+	<hyr-no-results-found
+		[noResultsFound]="!dynamicDocumentsList || !dynamicDocumentsList.docs.length"
+	></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="dynamicDocumentsList && dynamicDocumentsList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
+</div>

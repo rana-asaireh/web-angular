@@ -136,6 +136,13 @@ const routes: Routes = [
 						m => m.InternalDatabaseModule,
 					),
 			},
+			{
+				path: 'dynamic-documents',
+				loadChildren: () =>
+					import('./modules/admin/dynamic-document/dynamic-documents.module').then(
+						m => m.DynamicDocumentsModule,
+					),
+			},
 		],
 	},
 	{
