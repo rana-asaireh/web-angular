@@ -72,20 +72,28 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	}
 
 	print(): void {
-		const form = document.getElementById('evaluation-form');
-		const printWindow = window.open('', 'PRINT');
-		if (form && printWindow) {
-			printWindow.document.write('<html><head>');
-			printWindow.document.write(document.head.innerHTML);
-			printWindow.document.write('</head><body style="background-color: white;">');
-			printWindow.document.write(form.outerHTML);
-			printWindow.document.write('</body></html>');
-			printWindow.document.close();
-			printWindow.focus();
-			printWindow.onload = () => {
-				printWindow.print();
-				printWindow.close();
-			};
+		// Get the form to be printed
+		const form = document.getElementById('evaluation-form')?.cloneNode(true);
+		if (form) {
+			const oldBodyClass = document.body.className;
+			document.body.className = 'bg-white';
+
+			// Add hide-on-print to all direct body children
+			const allBodyElements = document.querySelectorAll('body > *');
+			allBodyElements.forEach(elem => (elem.className += ' hide-on-print'));
+
+			// Create print div and append form
+			const div = document.createElement('div');
+			div.className = 'print-only';
+			document.body.appendChild(div);
+			div.appendChild(form);
+
+			window.print();
+
+			// Restore old element states
+			document.body.className = oldBodyClass;
+			div.remove();
+			allBodyElements.forEach(elem => (elem.className = elem.className.replace('hide-on-print', '').trim()));
 		}
 	}
 }
