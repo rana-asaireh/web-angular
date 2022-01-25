@@ -1,6 +1,9 @@
 <div>
 	<div class="d-md-flex align-items-md-center justify-content-md-between">
-		<label class="mr-4 mb-0 min-width-100" *ngIf="item.document">
+		<label
+			class="mr-4 mb-0 min-width-100"
+			*ngIf="item.document || item.input_definition?.type === INPUT_BUILDER_TYPES.DYNAMIC_DOCUMENT"
+		>
 			{{ item.name }}
 		</label>
 		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
@@ -51,10 +54,17 @@
 				></hyr-dynamic-input-painter>
 				<div class="d-flex justify-content-start my-2" *ngIf="enabledChecklistItem">
 					<hyr-button
+						*ngIf="item.input_definition?.type !== INPUT_BUILDER_TYPES.DYNAMIC_DOCUMENT"
 						classes="btn-outline-primary btn-sm"
 						(clicked)="onSaveClicked()"
 						label="talent_acquisition.save"
 						[disabled]="isVisaDropdown && isCandidate"
+					></hyr-button>
+					<hyr-button
+						*ngIf="item.input_definition?.type === INPUT_BUILDER_TYPES.DYNAMIC_DOCUMENT"
+						classes="btn-outline-primary btn-sm"
+						(clicked)="openDynamicDocumentModal()"
+						label="talent_acquisition.fill"
 					></hyr-button>
 				</div>
 				<div

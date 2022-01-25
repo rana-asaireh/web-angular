@@ -23,6 +23,7 @@ export interface DynamicInput {
 	pre_defined?: boolean;
 	multiple?: boolean;
 	deleted?: boolean;
+	dynamic_document?: string;
 }
 
 export interface DynamicInputConfigs {

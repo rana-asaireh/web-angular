@@ -35,6 +35,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		INPUT_BUILDER_TYPES.DATE,
+		INPUT_BUILDER_TYPES.DYNAMIC_DOCUMENT,
 	];
 	hiddenFields = HIDDEN_FIELDS;
 	name: InputBase<string> = new TextBox({
