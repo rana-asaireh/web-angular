@@ -512,7 +512,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	openDynamicDocumentModal(): void {
 		const modal = this.modalService.open(DynamicDocumentModalComponent, {
-			size: 'lg',
+			size: 'xl',
 		});
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
