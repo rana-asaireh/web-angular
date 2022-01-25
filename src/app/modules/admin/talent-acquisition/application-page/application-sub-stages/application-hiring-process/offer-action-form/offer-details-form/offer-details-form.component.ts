@@ -103,7 +103,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	currentOfferLetter!: any;
 	websiteSettings!: WebsiteSettings;
 	tableStyle =
-		'<style>table{font-size:9px; width:100%; border-collapse: collapse;}strong{width: 100%}.cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;}th, td{text-align: center;padding: 0 5px;}.ltr {text-align: left}.rtl {text-align: right} .ltr * {text-align: left} .rtl * {text-align: right}</style>';
+		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";}</style>';
 	cellBorder = 'style="border: 1px solid #DCDBD4;"';
 	ngOnInit(): void {
 		this.initializeForm();
@@ -188,7 +188,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			this.noBenefits = !benefits?.length;
 
 			if (!this.noBenefits) {
-				const mainHeaders = `${this.tableStyle}<table> <tbody>
+				const mainHeaders = `${this.tableStyle}<table class="main-table"> <tbody>
                                 <tr ${this.cellBorder}>
                                 <!--we need to keep this in english always for ltr-->
                                 <th ${this.cellBorder} class="ltr">${this.translateService.instant(
@@ -572,7 +572,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		if (!orgStructureUnits) {
 			return '';
 		}
-		let orgStructureUnitsString = `${this.tableStyle} <table><tbody>`;
+		let orgStructureUnitsString = `${this.tableStyle} <table class="main-table"><tbody>`;
 		orgStructureUnits.forEach(orgStructureUnit => {
 			orgStructureUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
@@ -591,7 +591,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		if (!salaryScaleUnits || !salaryScaleUnits.length) {
 			return '';
 		}
-		let salaryScaleUnitsString = `${this.tableStyle}<table><tbody>`;
+		let salaryScaleUnitsString = `${this.tableStyle}<table class="main-table"><tbody>`;
 		salaryScaleUnits.forEach((salaryScaleUnit: any) => {
 			salaryScaleUnitsString += '<tr>';
 			if (className === 'ltr' || !className) {
