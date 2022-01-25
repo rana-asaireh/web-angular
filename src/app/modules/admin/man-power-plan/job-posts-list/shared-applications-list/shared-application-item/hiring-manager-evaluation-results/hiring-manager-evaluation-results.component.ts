@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { EvaluationResultsService } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.service';
@@ -13,6 +14,7 @@ import { EvaluationResultsService } from 'src/app/modules/admin/talent-acquisiti
 })
 export class HiringManagerEvaluationResultsComponent implements OnInit {
 	@Input() activeInterview!: InterviewGETModel;
+	@Input() applicant!: Applicant;
 	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() evaluationFormLayoutContent = '';
 	allEvaluationResults: EvaluationResult[] = [];
