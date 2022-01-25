@@ -18,6 +18,7 @@
 				*ngIf="formGroup.value.inputTypes === inputBuilderInputs.DYNAMIC_DOCUMENT"
 				[form]="formGroup"
 				[input]="dynamicDocument"
+				(dropdownScrolledToEnd)="dynamicDocumentsDropdownScrollEnd()"
 			></hyr-form-input>
 		</div>
 		<div

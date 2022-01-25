@@ -36,7 +36,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.getAllLayouts();
+		this.getAllDocuments();
 	}
 
 	initRoles(): void {
@@ -45,7 +45,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_UPDATE);
 	}
 
-	getAllLayouts(page = 1): void {
+	getAllDocuments(page = 1): void {
 		this.dynamicDocumentService
 			.getAll({ page, name: this.query, status: this.selectedFilter })
 			.subscribe((data: DynamicDocumentsList) => {
@@ -74,7 +74,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 		modal.result
 			.then(
 				() => {
-					this.deleteLayout(dynamicDocument._id, dynamicDocument.deleted);
+					this.deleteDocument(dynamicDocument._id, dynamicDocument.deleted);
 				},
 				() => {},
 			)
@@ -82,7 +82,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 			.finally();
 	}
 
-	deleteLayout(id: string, restore = false): void {
+	deleteDocument(id: string, restore = false): void {
 		this.dynamicDocumentService.deleteDocument(id, restore).subscribe(() => {
 			if (restore) {
 				// restored
@@ -97,7 +97,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 				);
 			}
-			this.getAllLayouts();
+			this.getAllDocuments();
 		});
 	}
 
@@ -109,12 +109,12 @@ export class DynamicDocumentsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getAllLayouts(this.pagination.page);
+		this.getAllDocuments(this.pagination.page);
 	}
 
 	searchSubmitted($event: any): void {
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
-		this.getAllLayouts();
+		this.getAllDocuments();
 	}
 }

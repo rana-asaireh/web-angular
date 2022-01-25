@@ -30,6 +30,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 
 	replaceVariables(): void {
 		if (this.dynamicDocument) {
+			let documentContent = this.dynamicDocument.content;
 			const variablesToReplace = [
 				{ name: '${Job_Title}', value: this.application?.job_post?.basic_details?.title || '' },
 				{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
@@ -59,9 +60,10 @@ export class DynamicDocumentModalComponent implements OnInit {
 				{ name: '${Candidate_Marital_Status}', value: this.application?.jobseeker?.marital_status?.job_seeker },
 			];
 
-			for (const variable of variablesToReplace) {
-				this.dynamicDocument.content = this.dynamicDocument.content.replace(variable.name, variable.value);
-			}
+			variablesToReplace.forEach(variable => {
+				documentContent = documentContent.replace(variable.name, variable.value);
+			});
+			this.dynamicDocument.content = documentContent;
 		}
 	}
 }

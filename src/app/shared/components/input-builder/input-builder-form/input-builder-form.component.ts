@@ -125,6 +125,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			required: true,
 		},
 	});
+	dynamicDocumentPage = 1;
+	dynamicDocumentLastPage = 1;
 	selectedCountryId = '';
 	sliderRange = null;
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
@@ -172,6 +174,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
+			this.dynamicDocument.value = this.inputData.dynamic_document;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -268,16 +271,38 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	loadDynamicDocuments(): void {
-		this.dynamicDocumentService.getAll({ limit: 1000 }).subscribe((data: DynamicDocumentsList) => {
-			this.dynamicDocument.options = data.docs.map((document, index) => {
-				return {
-					id: index,
-					key: document._id,
-					value: document.name,
-				};
+	dynamicDocumentsDropdownScrollEnd(): void {
+		if (this.dynamicDocumentPage >= this.dynamicDocumentLastPage) {
+			return;
+		}
+		this.dynamicDocumentPage++;
+		this.loadDynamicDocuments(true);
+	}
+
+	loadDynamicDocuments(nextPage = false): void {
+		this.dynamicDocumentService
+			.getAll({ page: this.dynamicDocumentPage })
+			.subscribe((data: DynamicDocumentsList) => {
+				let options: {
+					id: number;
+					key: string;
+					value: string;
+				}[] = [];
+				this.dynamicDocumentLastPage = data.totalPages;
+				if (nextPage) {
+					options = this.dynamicDocument.options || [];
+				}
+				options.push(
+					...data.docs.map((document, index) => {
+						return {
+							id: index,
+							key: document._id,
+							value: document.name,
+						};
+					}),
+				);
+				this.dynamicDocument.options = options;
 			});
-		});
 	}
 
 	ngOnDestroy(): void {

@@ -41,7 +41,7 @@ import { VisaManagementService } from 'src/app/modules/admin/visa-management/ser
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
-import { DynamicDocumentModalComponent } from '../../dynamic-document-modal/dynamic-document-modal.component';
+import { DynamicDocumentModalComponent } from '../../../../../../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item',

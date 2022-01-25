@@ -71,7 +71,7 @@ import { InternalDatabaseItemComponent } from './suggested-candidates/internal-d
 import { InviteCandidateToJobModalComponent } from './stages/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
 import { CalculateBenchmarkFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/calculate-benchmark-form/calculate-benchmark-form.component';
 import { JobQuestionnaireFilterModalComponent } from './components/job-questionnaire-filter-modal/job-questionnaire-filter-modal.component';
-import { DynamicDocumentModalComponent } from './application-page/application-sub-stages/application-hiring-process/dynamic-document-modal/dynamic-document-modal.component';
+import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
 
 const declarations = [
 	StagesComponent,
