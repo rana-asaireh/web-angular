@@ -1,4 +1,5 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface SalaryScaleUnit {
 	deleted: boolean;
@@ -6,6 +7,7 @@ export interface SalaryScaleUnit {
 	name: string;
 	level: string;
 	__v: number;
+	translations?: Translation;
 }
 
 export interface SalaryScaleUnitsModel extends PaginatedResponse {

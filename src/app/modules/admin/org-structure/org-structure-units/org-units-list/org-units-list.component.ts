@@ -11,6 +11,7 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
 import { OrgUnitExtraApproversComponent } from '../org-struct-approvers/org-struct-approvers.component';
+import { Language } from '@shared/models/language';
 
 @Component({
 	selector: 'hyr-org-units-list',
@@ -30,6 +31,7 @@ export class OrgUnitsListComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	openedUnits: { [param: string]: boolean } = {};
+	availableLanguages: Language[] = [];
 
 	constructor(
 		private orgUnitsList: OrgStructureUnitsService,
@@ -45,6 +47,7 @@ export class OrgUnitsListComponent implements OnInit {
 		this.orgStructureId = this.route.snapshot.params.id;
 		this.loadOrgStructureLevels();
 		this.initRoles();
+		this.getAvailableSystemLanguages();
 	}
 
 	initRoles(): void {
@@ -79,6 +82,7 @@ export class OrgUnitsListComponent implements OnInit {
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.organization = this.orgStructure;
+		modalReference.componentInstance.availableLanguages = this.availableLanguages;
 		modalReference.result.then(
 			() => {
 				this.getDirectLevelUnits();
@@ -87,11 +91,17 @@ export class OrgUnitsListComponent implements OnInit {
 		);
 	}
 
+	getAvailableSystemLanguages(): Language[] | void {
+		this.currentUserService.getAvailableLanguages().subscribe((data: Language[]) => {
+			this.availableLanguages = data;
+		});
+	}
+
 	openEditUnit(unit: any): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent);
 		modalReference.componentInstance.unitId = unit._id;
+		modalReference.componentInstance.availableLanguages = this.availableLanguages;
 		modalReference.componentInstance.organization = this.orgStructure;
-
 		modalReference.result.then(
 			() => {
 				this.getDirectLevelUnits();

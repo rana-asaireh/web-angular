@@ -23,6 +23,7 @@ export class EditorComponent implements OnInit, OnChanges {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript',
 		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify'],
+		height: 800,
 	};
 	data = '';
 	editor: ClassicEditor;

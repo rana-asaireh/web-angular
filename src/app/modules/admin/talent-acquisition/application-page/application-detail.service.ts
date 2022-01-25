@@ -4,12 +4,14 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { Approver, ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { Benefit } from '@shared/models/job-benefit.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ApplicationDetailService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get offer letters list
@@ -47,6 +49,10 @@ export class ApplicationDetailService {
 			)
 			.pipe(
 				map((data: any) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+					data.benefits.forEach((benefit: Benefit) => {
+						benefit.name = benefit.translations?.[currentLanguage]?.name;
+					});
 					return data;
 				}),
 			);

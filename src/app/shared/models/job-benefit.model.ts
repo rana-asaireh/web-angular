@@ -1,4 +1,5 @@
 import { DropdownListItem } from './dropdown-list-item.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface Level {
 	_id: string;
@@ -16,6 +17,7 @@ export interface SalaryScaleUnit {
 	level: Level;
 	parent: string;
 	__v: number;
+	translations?: Translation;
 }
 
 export interface City extends DropdownListItem {
@@ -45,6 +47,7 @@ export interface Benefit {
 	type: number;
 	details: Details;
 	sub_benefits: SubBenefit[];
+	translations: Translation;
 }
 
 export interface CreatedBy {
