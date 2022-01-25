@@ -21,6 +21,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Output() dropdownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
 	@Output() dropdownScrolled = new EventEmitter<any>();
+	@Output() addTag = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
 	@ViewChild('select') select!: any;

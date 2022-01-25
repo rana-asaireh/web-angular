@@ -1,11 +1,14 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { LANGUAGE } from '@shared/constants';
 import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
 	providedIn: 'root',
@@ -22,7 +25,12 @@ export class CurrentUserService {
 	currentLanguage$ = this.currentLanguage.asObservable();
 	headObserver: MutationObserver | null = null;
 
-	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
+	constructor(
+		private localStorageService: LocalStorageService,
+		private router: Router,
+		private injector: Injector,
+		private http: HttpClient,
+	) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
@@ -204,6 +212,14 @@ export class CurrentUserService {
 		this.removeUserData();
 		this.router.navigateByUrl('/auth');
 		window.location = window.location;
+	}
+
+	getAvailableLanguages(): Observable<any> {
+		return this.http.get(apiPaths.languages.getAvailableLanguages).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	getUserDefaultPage(): string {

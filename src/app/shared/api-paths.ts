@@ -551,6 +551,9 @@ export const apiPaths = {
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
 	},
+	languages: {
+		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
+	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
 		serviceProviders: `${environment.apiPath}/service-providers/{group}`,

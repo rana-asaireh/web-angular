@@ -132,7 +132,7 @@ export class JobSubmitComponent implements OnInit {
 								response?.job_extra_fields,
 							);
 						} else {
-							this.jobExtraFields = jobExtraFieldsGroup.job_extra_fields;
+							this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields;
 						}
 					});
 				}
