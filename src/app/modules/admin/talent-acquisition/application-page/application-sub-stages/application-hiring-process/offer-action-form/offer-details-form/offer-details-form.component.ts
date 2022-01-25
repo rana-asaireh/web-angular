@@ -251,9 +251,9 @@ export class OfferDetailsFormComponent implements OnInit {
 							let yearlySubBenefit = '';
 							// show sub yearly Benefits
 							if (this.formGroup.value.showYearlyBenefits) {
-								yearlySubBenefit = `<td> ${parseFloat(String(info?.value * 12)).toFixed(2)} ${
-									this.websiteSettings.default_currency
-								}</td>`;
+								yearlySubBenefit = `<td style="font-weight: bold;"> ${parseFloat(
+									String(info?.value * 12),
+								).toFixed(2)} ${this.websiteSettings.default_currency}</td>`;
 							}
 							this.benefitsList +=
 								subBenefit + yearlySubBenefit + `<td class="rtl">${info.name}</td>` + '</tr>';
@@ -273,7 +273,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					let totalYearlyBenefits = '';
 					// show total yearly Benefits
 					if (this.formGroup.value.showYearlyBenefits) {
-						totalYearlyBenefits = ` <td>${
+						totalYearlyBenefits = ` <td style="font-weight: bold;">${
 							parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) +
 							' ' +
 							this.websiteSettings.default_currency
