@@ -35,5 +35,5 @@
 }
 
 .ng-value-container .ng-value-disabled .ng-value-label {
-	color: $placeholder-color;
+	color: var(--placeholder-color);
 }
