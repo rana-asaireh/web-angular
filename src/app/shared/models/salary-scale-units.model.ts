@@ -7,7 +7,7 @@ export interface SalaryScaleUnit {
 	name: string;
 	level: string;
 	__v: number;
-	translations: Translation;
+	translations?: Translation;
 }
 
 export interface SalaryScaleUnitsModel extends PaginatedResponse {

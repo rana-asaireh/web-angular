@@ -49,10 +49,9 @@ export class ApplicationDetailService {
 			)
 			.pipe(
 				map((data: any) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 					data.benefits.forEach((benefit: Benefit) => {
-						benefit.name = benefit.name
-							? benefit.name
-							: benefit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name;
+						benefit.name = benefit.translations?.[currentLanguage]?.name;
 					});
 					return data;
 				}),

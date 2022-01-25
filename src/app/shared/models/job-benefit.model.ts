@@ -17,6 +17,7 @@ export interface SalaryScaleUnit {
 	level: Level;
 	parent: string;
 	__v: number;
+	translations?: Translation;
 }
 
 export interface City extends DropdownListItem {

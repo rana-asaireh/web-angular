@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryScaleUnit, SalaryScaleUnitsModel } from '@shared/models/salary-scale-units.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -21,14 +21,19 @@ export class SalaryScaleService {
 	getSalaryScaleLevels(): Observable<SalaryScaleLevel[]> {
 		return this.http.get(apiPaths.admin.offerSettings.salaryScaleLevels).pipe(
 			map((data: any) => {
-				console.log(data);
+				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+				data.forEach((scaleLevel: SalaryScaleLevel) => {
+					scaleLevel.units.forEach((unit: SalaryRangeUnit) => {
+						unit.name = unit.translations?.[currentLanguage]?.name;
+					});
+				});
 				return data;
 			}),
 		);
 	}
 
 	/**
-	 * get salary scale units
+	 * get salary scale unit
 	 * @return Observable
 	 */
 	getSalaryScaleUnitsByLevel(
@@ -45,9 +50,9 @@ export class SalaryScaleService {
 			)
 			.pipe(
 				map((data: any) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 					data.docs.forEach((unit: SalaryScaleUnit) => {
-						unit.name =
-							unit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()].name;
+						unit.name = unit.translations?.[currentLanguage].name;
 					});
 					return data;
 				}),
