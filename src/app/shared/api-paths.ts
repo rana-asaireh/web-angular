@@ -456,6 +456,14 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
 			moveToInternalDatabase: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-database`,
 		},
+		dynamicDocuments: {
+			getAll: `${environment.apiPath}/dynamic-documents`,
+			getById: `${environment.apiPath}/dynamic-documents/{id}`,
+			create: `${environment.apiPath}/dynamic-documents`,
+			update: `${environment.apiPath}/dynamic-documents/{id}`,
+			delete: `${environment.apiPath}/dynamic-documents/{id}`,
+			getVariables: `${environment.apiPath}/dynamic-documents/variables`,
+		},
 	},
 	jobSeeker: {
 		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-from`,

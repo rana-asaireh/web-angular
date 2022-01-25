@@ -194,6 +194,10 @@ export const ADMIN_ROLES = {
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
 	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
+	DYNAMIC_DOCUMENT_LIST: 'dynamicDocuments_list',
+	DYNAMIC_DOCUMENT_CREATE: 'dynamicDocuments_create',
+	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
+	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -474,6 +478,7 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
+	DYNAMIC_DOCUMENT: 'dynamic_document',
 };
 export enum DROPDOWN_VALUES {
 	SECTORS = 'sectors',

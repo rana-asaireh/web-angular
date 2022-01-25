@@ -53,6 +53,7 @@
 				[value]="radio.value"
 				[id]="input.key + i"
 				[ngClass]="radio.classes"
+				[disabled]="input?.config?.isReadOnly"
 				(change)="inputChanged(radio.value)"
 			/>
 			<span class="radio-btn-label">

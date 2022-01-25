@@ -1,0 +1,16 @@
+<div class="modal-header">
+	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ dynamicDocument?.name }}
+	</h6>
+</div>
+<div class="modal-body">
+	<div class="w-100 p-1" [innerHTML]="dynamicDocument?.content || '' | safeHtml"></div>
+</div>
+<div class="modal-footer d-flex justify-content-center">
+	<hyr-button
+		(clicked)="activeModal.dismiss()"
+		type="button"
+		classes="btn-outline-primary"
+		label="others.cancel"
+	></hyr-button>
+</div>

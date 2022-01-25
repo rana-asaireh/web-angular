@@ -39,6 +39,7 @@ export class SharedApplicationItemComponent implements OnInit {
 		},
 	};
 	activeInterview: InterviewGETModel | undefined;
+	applicant: Applicant | undefined;
 	evaluationResults: EvaluationResult[] = [];
 	shared: any[] = [];
 	actionSubmitted = false;
@@ -62,6 +63,7 @@ export class SharedApplicationItemComponent implements OnInit {
 			const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
 			if (responseData.docs.length) {
 				this.activeInterview = responseData.docs[0];
+				this.applicant = this.activeInterview?.job_application;
 				if (this.activeInterview) {
 					this.loadEvaluationResults(this.activeInterview._id);
 				}
@@ -173,5 +175,6 @@ export class SharedApplicationItemComponent implements OnInit {
 		modalReference.componentInstance.activeInterview = this.activeInterview;
 		modalReference.componentInstance.evaluationResults = this.evaluationResults;
 		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
+		modalReference.componentInstance.applicant = this.applicant;
 	}
 }

@@ -446,6 +446,11 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
 					},
 					{
+						title: 'settings.dynamic_document.header_text',
+						link: '/admin/dynamic-documents',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_LIST),
+					},
+					{
 						title: 'settings.stages_builder.stages_builder',
 						link: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms

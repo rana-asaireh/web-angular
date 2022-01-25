@@ -13,11 +13,12 @@
 			<form [formGroup]="form">
 				<div *ngFor="let category of categories; index as i" [ngClass]="'category-' + i">
 					<hyr-standard-evaluation-form-category
+						*ngIf="category._id"
 						[category]="category"
 						[form]="categoryFormGroups[i]"
 						[isPreview]="isPreview"
 						[markingCriteria]="markingCriteria"
-						[formValue]="formValue"
+						[formValue]="formValue && formValue[category._id]"
 						(categoryScoreChanged)="categoryScoreChanged($event)"
 						[themeVariables]="themeVariables"
 					>
@@ -44,6 +45,7 @@
 			*ngIf="!formValue || formValue.interviewer_information"
 			[formGroup]="form"
 			[interviewerInformation]="formValue?.interviewer_information"
+			[isPreview]="isPreview"
 		></hyr-interviewer-information-form>
 	</div>
 	<div class="px-5 mt-4 align-self-start d-flex" *ngIf="!isPreview">
