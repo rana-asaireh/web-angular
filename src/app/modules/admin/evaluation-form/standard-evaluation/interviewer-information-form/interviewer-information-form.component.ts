@@ -5,6 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InterviewerInformation } from '@shared/models/evaluation-forms.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-interviewer-information-form',
@@ -14,6 +15,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class InterviewerInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() interviewerInformation: InterviewerInformation | undefined;
+	@Input() isPreview = true;
 	interviewerInformationForm!: FormGroup;
 	today = new Date();
 	name = new TextBox({
@@ -73,12 +75,16 @@ export class InterviewerInformationFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
+		this.name.config = { isReadOnly: this.isPreview };
+		this.role.config = { isReadOnly: this.isPreview };
 	}
 
 	initializeForm(): void {
 		const schemas = [this.date, this.role];
-		if (this.interviewerInformation) {
+
+		if (this.interviewerInformation?.name) {
 			// if the evaluation is submitted just display the full name
+			this.name.value = this.interviewerInformation.name;
 			schemas.push(this.name);
 		} else {
 			// if the evaluation is not submitted show first name & last name fields
@@ -88,6 +94,9 @@ export class InterviewerInformationFormComponent implements OnInit {
 			schemas.push(this.firstName);
 			schemas.push(this.lastName);
 		}
+		this.role.value = this.interviewerInformation?.role || '';
+		this.date.value = generateDateObject(this.interviewerInformation?.date || new Date());
+
 		this.interviewerInformationForm = this.inputGeneratorService.generateFormGroup(schemas);
 		this.formGroup.addControl('interviewer_information', this.interviewerInformationForm);
 	}

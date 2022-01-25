@@ -158,7 +158,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 			this.setRecommendationOptionsValue(this.formValue);
-			this.setInterviewerDate(this.formValue);
 			this.ref.detectChanges();
 		}
 		if (this.disableForm) {

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
@@ -14,6 +15,7 @@ export class EvaluationResultsService {
 		isPreview: boolean,
 		disableForm: boolean,
 		evaluationFormLayoutContent: string,
+		application: Applicant,
 	): void {
 		const formValue: any = {
 			general_comments: evaluationResult.evaluation_form.comment || '',
@@ -41,5 +43,9 @@ export class EvaluationResultsService {
 		modal.componentInstance.disableForm = disableForm;
 		modal.componentInstance.totalScore = evaluationResult.score / 20.0; // convert the score to out of 5
 		modal.componentInstance.content = evaluationFormLayoutContent;
+		modal.componentInstance.layoutVariables = {
+			position: application.job_post.basic_details.title,
+			full_name: `${application.jobseeker.first_name} ${application.jobseeker.last_name}`,
+		};
 	}
 }

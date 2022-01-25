@@ -48,6 +48,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			key: inputKey,
 			label: '',
 			config: {
+				isReadOnly: this.isPreview,
 				classes: 'w-100',
 				hideTopLabel: true,
 				isNgbRadio: this.themeVariables.isRadio,
