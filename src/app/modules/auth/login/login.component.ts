@@ -68,7 +68,17 @@ export class LoginComponent implements OnInit {
 			},
 			error => {
 				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
+				this.errorMsg = this.translateService?.instant(error?.error?.message || '');
+				if (error?.error?.errors?.length) {
+					error?.error?.errors.forEach((er: any, index: number) => {
+						// limit mat errors to 3 at once
+						if (index <= 2) {
+							this.errorMsg +=
+								'<br>' + (index + 1) + '. ' + this.translateService?.instant(er?.msg || '');
+						}
+						return;
+					});
+				}
 			},
 		);
 	};
