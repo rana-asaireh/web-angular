@@ -6,7 +6,7 @@ import { StageFormComponent } from './stage-form/stage-form.component';
 import { StagesBuilderListComponent } from './stages-builder-list/stages-builder-list.component';
 
 const routes: Routes = [
-	{ path: '', component: StagesBuilderListComponent },
+	{ path: '', component: StagesBuilderListComponent, canActivate: [EditGuard] },
 	{ path: 'create', component: StageFormComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: StageFormComponent, canActivate: [EditGuard] },
 ];

@@ -120,7 +120,7 @@ export class LeftNavService {
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
-				hasPermission: true,
+				hasPermission: this.currentUserService.isSuperAdmin(),
 				children: [
 					{
 						title: 'settings.admin.users.user_roles_title',
