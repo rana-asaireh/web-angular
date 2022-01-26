@@ -132,7 +132,7 @@ export class JobSubmitComponent implements OnInit {
 								response?.job_extra_fields,
 							);
 						} else {
-							this.jobExtraFields = jobExtraFieldsGroup.job_extra_fields;
+							this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
 						}
 					});
 				}
@@ -361,7 +361,7 @@ export class JobSubmitComponent implements OnInit {
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
 		this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
-			this.jobExtraFields = extraFields.job_extra_fields;
+			this.jobExtraFields = extraFields?.job_extra_fields || [];
 		});
 	}
 
