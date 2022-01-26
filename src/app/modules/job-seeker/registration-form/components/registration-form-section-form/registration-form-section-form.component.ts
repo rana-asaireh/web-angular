@@ -356,7 +356,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	// will be used to check if field hidden when the affecting and affected in same composite
 	isCompositeFieldHidden(field: DynamicInput, subFieldKey: string): any {
-		return field[subFieldKey]?.isHidden;
+		return field[subFieldKey]?.isHiddenByCompoField;
 	}
 
 	// to handle update case to fill values for composite fields
@@ -447,7 +447,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				key: new FormControl(fieldKey),
 				subKey: new FormControl(subGroupItem.key),
 				type: new FormControl(subGroupItem.type),
-				isHidden: new FormControl(subGroupItem.isHidden),
+				isHiddenByCompoField: new FormControl(subGroupItem.isHiddenByCompoField),
 				min: new FormControl(null),
 				max: new FormControl(null),
 				[subGroupItem.key as string]:
@@ -791,7 +791,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 									sectionFieldControl.forEach((fieldControl: any, index: number) => {
 										if (fieldData.mainCompositeFieldIndex === index) {
 											fieldControl?.patchValue({
-												isHidden:
+												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? false : true,
 											});
 										}
@@ -813,7 +813,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										if (fieldData.mainCompositeFieldIndex === index) {
 											fieldControl?.patchValue({
 												// if subFieldIndex > -1 then field in composite
-												isHidden:
+												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
 											});
 										}

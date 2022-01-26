@@ -143,6 +143,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			sectionsGroups.push(new FormGroup({ sectionTitle: new FormControl(section.title) }));
 		});
 
+		this.activeStepNumber = this.formSteps.length - 1;
 		this.formStepsArray.push(new FormArray([...sectionsGroups]));
 	}
 
@@ -386,7 +387,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				);
 
 				setTimeout(() => {
-					this.router.navigate(['/admin/form-builder']);
+					this.router.navigate(['/admin/form-builder/registration-form']);
 				}, REDIRECT_AFTER_TIME);
 			},
 			() => {
@@ -407,7 +408,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					},
 				);
 				setTimeout(() => {
-					this.router.navigate(['/admin/form-builder']);
+					this.router.navigate(['/admin/form-builder/registration-form']);
 				}, REDIRECT_AFTER_TIME);
 			},
 			() => {

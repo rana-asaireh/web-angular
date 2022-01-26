@@ -11,9 +11,17 @@ import { CreateRegistrationFieldGuard } from './fields-builder/guards/create-reg
 import { UpdateRegistrationFieldGuard } from './fields-builder/guards/update-registration-field.guard';
 
 const routes: Routes = [
-	{ path: '', component: RegistrationFormBuilderListComponent },
-	{ path: 'create', component: RegistrationFormBuilderSubmitFormComponent, canActivate: [CreateGuard] },
-	{ path: 'update/:id', component: RegistrationFormBuilderSubmitFormComponent, canActivate: [UpdateGuard] },
+	{ path: 'registration-form', component: RegistrationFormBuilderListComponent },
+	{
+		path: 'registration-form/create',
+		component: RegistrationFormBuilderSubmitFormComponent,
+		canActivate: [CreateGuard],
+	},
+	{
+		path: 'registration-form/update/:id',
+		component: RegistrationFormBuilderSubmitFormComponent,
+		canActivate: [UpdateGuard],
+	},
 	{ path: 'fields-builder', component: JobSeekerFieldsListComponent, canActivate: [ListRegistrationFieldGuard] },
 	{
 		path: 'fields-builder/create',

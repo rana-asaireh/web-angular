@@ -24,6 +24,7 @@ export interface DynamicInput {
 	dependency?: Dependency[];
 	keyReference?: number;
 	isHidden?: boolean;
+	isHiddenByCompoField?: boolean;
 	dropdown_values_options_exist?: boolean;
 }
 

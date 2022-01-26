@@ -486,12 +486,13 @@ export class LeftNavService {
 							{
 								title: 'settings.form_builder.fields_builder',
 								link: '/admin/form-builder/fields-builder',
-								// TODO:: add permession
-								hasPermission: true,
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST,
+								),
 							},
 							{
 								title: 'settings.form_builder.reg_form_builder',
-								link: '/admin/form-builder',
+								link: '/admin/form-builder/registration-form',
 								hasPermission: true,
 							},
 						],
