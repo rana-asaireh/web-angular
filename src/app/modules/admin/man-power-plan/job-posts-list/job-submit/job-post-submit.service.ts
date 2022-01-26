@@ -127,6 +127,7 @@ export class JobPostSubmitService {
 				},
 			};
 		}
+		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);
 		return {
 			job_code: formData.job_code,
 			job_template: formData.job_template,
@@ -155,7 +156,7 @@ export class JobPostSubmitService {
 				functional_area: formData.functionalArea,
 				minimum_education: formData.minimumEducation,
 				experience_level: formData.experienceLevel,
-				benefits: Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]),
+				...(benefits.length && { benefits }),
 				start_date: yearMonthDay(formData.jobStartDate),
 				expiry_date: yearMonthDay(formData.jobExpiryDate),
 				years_of_experience_from: formData.yearsOfExperienceFrom,

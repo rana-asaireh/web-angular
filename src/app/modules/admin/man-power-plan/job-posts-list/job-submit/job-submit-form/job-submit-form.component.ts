@@ -12,7 +12,7 @@ import {
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -1855,7 +1855,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		// TODO: Load Assessment Test For Candidates
 	}
 
-	loadBenefits(term?: string): void {
+	loadBenefits(term: string = ''): void {
 		this.listService
 			.getList(
 				apiPaths.admin.dropdownValues.benefits,
@@ -1888,7 +1888,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					);
 					if (
 						this.formInitialValue?.benefitsFormGroup &&
-						this.formInitialValue?.benefitsFormGroup[benefit._id]
+						this.formInitialValue?.benefitsFormGroup?.[benefit._id]
 					) {
 						benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
 					}
@@ -1896,22 +1896,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.addControl(
 					'benefitsFormGroup',
 					this.formBuilder.group(benefitsControls, {
-						validators: [this.benefitsValidator],
+						validators: [],
 					}),
 				);
 			});
-	}
-
-	benefitsValidator(group: AbstractControl): ValidationErrors | null {
-		const anySelected = Object.keys((group as FormGroup).controls).some(controlKey => {
-			return (group as FormGroup).controls[controlKey].value;
-		});
-		if (!anySelected) {
-			return {
-				required: true,
-			};
-		}
-		return null;
 	}
 
 	get benefitsFormGroup(): FormGroup {
