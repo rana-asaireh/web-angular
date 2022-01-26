@@ -13,7 +13,6 @@
 				<hyr-job-post-item-wrapper
 					*ngIf="statusList && statusList.length && userOrgStructures"
 					[type]="'budgeted_vacancies'"
-					[hideRequisitionStatusLabel]="true"
 					[events]="reloadBudgetedVacanciesPostsSubject.asObservable()"
 					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
 					(deleteJobPostItem)="deleteJobPostItem($event._id)"

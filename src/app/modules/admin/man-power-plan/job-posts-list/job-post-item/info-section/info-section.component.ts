@@ -30,7 +30,6 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 })
 export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() type = '';
-	@Input() hideRequisitionStatusLabel = false;
 	@Input() received = false;
 	@Input() showActions = true;
 	@Input() jobPost!: JobPost;

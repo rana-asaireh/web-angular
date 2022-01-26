@@ -12,7 +12,6 @@ import { JobPostListService } from '../job-post-list.service';
 export class JobPostItemComponent implements OnInit {
 	@Input() type = '';
 	@Input() received = false;
-	@Input() hideRequisitionStatusLabel = false;
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 	@Input() jobPost!: JobPost;

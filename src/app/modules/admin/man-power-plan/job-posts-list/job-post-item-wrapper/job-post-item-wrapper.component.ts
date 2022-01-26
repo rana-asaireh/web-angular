@@ -23,7 +23,6 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 })
 export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() type = '';
-	@Input() hideRequisitionStatusLabel = false;
 	@Input() events: Observable<void> | undefined;
 	@Input() statusList!: Status[];
 	@Input() userOrgStructures: OrgStructure[] = [];
