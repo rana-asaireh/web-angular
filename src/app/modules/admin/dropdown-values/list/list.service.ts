@@ -28,7 +28,11 @@ export class ListService {
 		if (!params.sort) {
 			params.sort = '_id: asc, createdAt:asc';
 		}
-
+		Object.keys(params).forEach(key => {
+			if (params[key] === undefined) {
+				delete params[key];
+			}
+		});
 		return this.http
 			.get<List>(path, { params: params as any })
 			.pipe(
