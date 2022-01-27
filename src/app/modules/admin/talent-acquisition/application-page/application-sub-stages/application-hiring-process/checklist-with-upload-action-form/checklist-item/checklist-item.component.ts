@@ -366,13 +366,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	canConfirm(): boolean {
+		console.log(this.item);
 		if (
 			this.item.document &&
 			this.item.can_confirm &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
-			const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
-			return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+			let jobSeekerCanConfirm = false;
+			this.item.can_confirm.some(item => {
+				jobSeekerCanConfirm = item === IN_CHARGE.CANDIDATE;
+			});
+			if (jobSeekerCanConfirm) {
+				const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+				return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+			}
 		}
 
 		return false;
