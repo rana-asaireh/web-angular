@@ -7,6 +7,7 @@ import {
 	VISA_STATUSES_KEYS,
 	DROPDOWN_VALUES,
 	VISA_MANAGEMENT,
+	DYNAMIC_DOCUMENT,
 } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -75,7 +76,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	inputPainterData: DynamicInput | undefined;
 	isAdmin = false;
 	checklistItemInputDefinition: any = undefined;
-	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
+	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -332,6 +333,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return false;
 	}
 
+	canViewDynamicDocument(): boolean {
+		if (!this.item.input_definition?.answer?.length) {
+			return false;
+		}
+
+		return (
+			this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
+			this.item.available_for_job_seeker &&
+			this.getLastItem(this.itemValue?.actions || []).file
+		);
+	}
+
 	isCurrentUserTheFirstUploader(): boolean {
 		return this.item.two_way_upload && !this.lastAction;
 	}
@@ -442,7 +456,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 	}
 
-	saveItem(): void {
+	saveItem(extraPayload: any = {}): void {
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
@@ -455,6 +469,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					answer: this.getInputDefinitionAnswers(),
 				},
 			}),
+			...extraPayload,
 		};
 		// multiple or single choice and comment exists send comment
 		if (
@@ -477,6 +492,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	getInputDefinitionAnswers(): any[] {
+		if (this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
+			return this.item.input_definition.answer || [];
+		}
 		const formValues = this.formGroup?.value;
 		if (this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
 			return formValues[this.item.input_definition.label];
@@ -514,11 +532,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const modal = this.modalService.open(DynamicDocumentModalComponent, {
 			size: 'xl',
 		});
+		modal.componentInstance.readOnly = !!this.getLastItem(this.itemValue?.actions || [])?.file;
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.result
 			.then(
-				() => {},
+				(result: any) => {
+					if (this.item.input_definition) {
+						this.item.input_definition.answer = result.answer;
+						this.saveItem({
+							document_content: result.document_content,
+						});
+					}
+				},
 				() => {},
 			)
 			.catch(() => {});

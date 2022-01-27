@@ -6,7 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { HIDDEN_FIELDS, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DYNAMIC_DOCUMENT, HIDDEN_FIELDS, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { IN_CHARGE, VISA_MANAGEMENT } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
@@ -18,6 +18,8 @@ import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicDocumentService } from '../../../dynamic-document/dynamic-document.service';
+import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -35,8 +37,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		INPUT_BUILDER_TYPES.DATE,
-		INPUT_BUILDER_TYPES.DYNAMIC_DOCUMENT,
 	];
+	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 	hiddenFields = HIDDEN_FIELDS;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -144,6 +146,16 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	dynamicDocument: InputBase<string> = new Dropdown({
+		key: 'dynamic_document',
+		label: 'settings.form_builder.dynamic_document',
+		options: [],
+		validation: {
+			required: true,
+		},
+	});
+	dynamicDocumentPage = 1;
+	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
@@ -153,6 +165,10 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			key: VISA_MANAGEMENT,
 			value: VISA_MANAGEMENT,
 		},
+		{
+			key: DYNAMIC_DOCUMENT,
+			value: DYNAMIC_DOCUMENT,
+		},
 	];
 
 	constructor(
@@ -161,6 +177,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		private inputBuilderService: InputBuilderService,
 		private listService: ListService,
 		public websiteSettingsService: WebsiteSettingsService,
+		private dynamicDocumentService: DynamicDocumentService,
 	) {}
 
 	ngOnInit(): void {
@@ -238,6 +255,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes('Recruiter')),
 			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
 			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
+			dynamic_document: itemObject.input_definition?.dynamic_document,
 		});
 		this.twoWayUploadChanged();
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
@@ -276,7 +294,16 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.excludeCandidateNationalities,
 				this.countryOfResidence,
 				this.excludeCountriesOfResidence,
+				this.availableForJobSeeker,
 			]);
+
+			if (this.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT) {
+				this.form.addControl(
+					this.dynamicDocument.key,
+					this.inputsGeneratorService.generateFormControl(this.dynamicDocument),
+				);
+				this.loadDynamicDocuments();
+			}
 		}
 	}
 
@@ -339,13 +366,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.twoWayUpload.key,
 				this.inputsGeneratorService.generateFormControl(this.twoWayUpload),
 			);
-			this.form?.addControl(
-				this.availableForJobSeeker.key,
-				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
-			);
 		} else {
 			this.form?.removeControl(this.twoWayUpload.key);
-			this.form?.removeControl(this.availableForJobSeeker.key);
 		}
 		this.inChargeCheckBoxUpdated();
 	}
@@ -484,6 +506,53 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				arrayItSelf.findIndex((item: { key: string; value: string }) => item.key === obj.key) === index,
 		);
 	}
+
+	inputTypeChanged($event: any): void {
+		if ($event.id === DYNAMIC_DOCUMENT) {
+			this.form?.addControl(
+				this.dynamicDocument.key,
+				this.inputsGeneratorService.generateFormControl(this.dynamicDocument),
+			);
+			this.loadDynamicDocuments();
+		} else {
+			this.form?.removeControl(this.dynamicDocument.key);
+		}
+	}
+
+	dynamicDocumentsDropdownScrollEnd(): void {
+		if (this.dynamicDocumentPage >= this.dynamicDocumentLastPage) {
+			return;
+		}
+		this.dynamicDocumentPage++;
+		this.loadDynamicDocuments(true);
+	}
+
+	loadDynamicDocuments(nextPage = false): void {
+		this.dynamicDocumentService
+			.getAll({ page: this.dynamicDocumentPage })
+			.subscribe((data: DynamicDocumentsList) => {
+				let options: {
+					id: number;
+					key: string;
+					value: string;
+				}[] = [];
+				this.dynamicDocumentLastPage = data.totalPages;
+				if (nextPage) {
+					options = this.dynamicDocument.options || [];
+				}
+				options.push(
+					...data.docs.map((document, index) => {
+						return {
+							id: index,
+							key: document._id,
+							value: document.name,
+						};
+					}),
+				);
+				this.dynamicDocument.options = options;
+			});
+	}
+
 	getInputDefinition(): DynamicInput {
 		return this.inputBuilderService.formatPayLoad(this.form as FormGroup);
 	}

@@ -1,7 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { Applicant } from '@shared/models/applicant';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -32,5 +34,100 @@ export class DynamicDocumentService {
 
 	getVariables(): Observable<any> {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables);
+	}
+
+	prepareDynamicDocumentContent(id: string, application: Applicant, answer: any): Promise<DynamicDocument> {
+		return new Promise((resolve, reject) => {
+			this.getById(id).subscribe(
+				(data: DynamicDocument) => {
+					if (data) {
+						let documentContent = data.content;
+						const variablesToReplace = [
+							{ name: '${Job_Title}', value: application?.job_post?.basic_details?.title || '' },
+							{ name: '${Applicant_Name}', value: application?.jobseeker?.full_name },
+							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
+							{
+								name: '${Candidate_Nationality}',
+								value: application?.jobseeker?.nationality?.job_seeker,
+							},
+							{ name: '${Candidate_ID_Number}', value: application?.jobseeker?.national_id || '' },
+							{
+								name: '${Candidate_Address}',
+								value: `${application?.jobseeker?.current_city_of_residence?.job_seeker}, ${application?.jobseeker?.current_country_of_residence?.job_seeker}`,
+							},
+							{ name: '${Candidate_Phone_Number}', value: application?.jobseeker?.mobile_number },
+							{
+								name: '${The_City_Of_Work}',
+								value: application?.job_post?.extra_details?.job_city?.job_post,
+							},
+							{ name: '${Candidate_Email}', value: application?.jobseeker?.email },
+							{ name: '${Candidate_Gender}', value: application?.jobseeker?.gender?.job_seeker },
+							{
+								name: '${Candidate_Country_Of_Residence}',
+								value: application?.jobseeker?.current_country_of_residence?.job_seeker,
+							},
+							{
+								name: '${Candidate_City_Of_Residence}',
+								value: application?.jobseeker?.current_city_of_residence?.job_seeker,
+							},
+							{
+								name: '${Candidate_Date_Of_Birth}',
+								value: yearMonthDay(generateDateObject(application?.jobseeker?.date_of_birth)),
+							},
+							{
+								name: '${Candidate_Marital_Status}',
+								value: application?.jobseeker?.marital_status?.job_seeker,
+							},
+						];
+
+						variablesToReplace.forEach(variable => {
+							documentContent = documentContent.replace(variable.name, variable.value);
+						});
+
+						data.content = this.fillInputsWithValues(documentContent, answer);
+					}
+					resolve(data);
+				},
+				error => reject(error),
+			);
+		});
+	}
+
+	fillInputsWithValues(documentContent: string, answer: any): string {
+		if (answer?.length) {
+			const doc = new DOMParser().parseFromString(documentContent, 'text/html');
+			const form = doc.querySelector('form');
+			if (form) {
+				Object.keys(answer[0]).forEach(key => {
+					const input = form[key];
+					if (input) {
+						if (input?.length) {
+							for (let i = 0, l = input.length; i < l; i++) {
+								if (input[i].value === answer[0][key]) {
+									if (input.tagName === 'SELECT') {
+										input[i].setAttribute('selected', 'selected');
+									} else {
+										input[i].setAttribute('checked', 'checked');
+									}
+								}
+							}
+						} else {
+							if (input.type === 'checkbox') {
+								if (answer[0][key] === 'on') {
+									input.setAttribute('checked', 'checked');
+								}
+							} else if (input.tagName === 'TEXTAREA') {
+								input.innerText = answer[0][key];
+							} else {
+								input.setAttribute('value', answer[0][key]);
+							}
+						}
+					}
+				});
+			}
+			return doc.documentElement.innerHTML;
+		}
+
+		return documentContent;
 	}
 }

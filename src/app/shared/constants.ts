@@ -478,7 +478,6 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
-	DYNAMIC_DOCUMENT: 'dynamic_document',
 };
 export enum DROPDOWN_VALUES {
 	SECTORS = 'sectors',
@@ -588,6 +587,7 @@ export const SERVICE_PROVIDER_GROUPS = {
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
+export const DYNAMIC_DOCUMENT = 'dynamic_document';
 
 export const DROPDOWN_MODELS = {
 	SECTORS: 'Sector',
