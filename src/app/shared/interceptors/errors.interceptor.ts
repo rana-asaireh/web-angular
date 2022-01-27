@@ -6,13 +6,16 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
+import { ValidationMsgService } from '@shared/services/validation-error-msg/validation-error-msg.service';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
 	translateService: TranslateService | null = null;
+	validationMsgService: ValidationMsgService | null = null;
 	constructor(private toastService: ToastService, private domSanitizer: DomSanitizer, private injector: Injector) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
+			this.validationMsgService = this.injector.get(ValidationMsgService);
 		});
 	}
 
@@ -24,18 +27,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 			catchError((error: HttpErrorResponse) => {
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors) {
-					let errorMessage = error?.error?.message || '';
-					if (error?.error?.errors?.length) {
-						error?.error?.errors.forEach((er: any, index: number) => {
-							// limit mat errors to 3 at once
-							if (index <= 2) {
-								errorMessage +=
-									'<br>' + (index + 1) + '. ' + this.translateService?.instant(er?.msg || '');
-							}
-							return;
-						});
-					}
-
+					let errorMessage = this.validationMsgService?.getValidationMsgFromErrorResponse(error);
 					this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
 					const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
 					if (!translatedErrorMessage.includes('validation.')) {
