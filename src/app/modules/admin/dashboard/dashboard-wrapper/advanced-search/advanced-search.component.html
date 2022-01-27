@@ -5,15 +5,15 @@
 		<!--		<hyr-button label="dashboard.export_as_excel" classes="btn-primary"></hyr-button>-->
 	</div>
 	<div class="p-3">
-		<form class="d-md-flex row-cols-md-5 mx-n2 flex-wrap" [formGroup]="formGroup">
-			<div class="w-100 px-2 mb-3">
+		<form class="row" [formGroup]="formGroup">
+			<div class="col-lg-3 col-md-6 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="jobType"></hyr-form-input>
 			</div>
-			<div class="w-100 px-2 mb-3">
+			<div class="col-lg-3 col-md-6 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="jobStatus"></hyr-form-input>
 			</div>
-			<div class="d-md-flex justify-content-md-between w-100">
-				<div class="w-100 px-2 mb-3">
+			<div class="d-flex justify-content-md-between col-lg-3 px-2">
+				<div class="col-6 px-2 mb-3">
 					{{ postedTo.value }}
 					<hyr-form-input
 						[form]="formGroup"
@@ -21,11 +21,11 @@
 						(dateUpdated)="dateUpdated($event)"
 					></hyr-form-input>
 				</div>
-				<div class="w-100 mt-md-2 px-2">
+				<div class="col-6 mt-md-2 mt-2 px-2">
 					<hyr-form-input [form]="formGroup" [input]="postedTo"></hyr-form-input>
 				</div>
 			</div>
-			<div class="w-100 px-2 mb-3">
+			<div class="col-lg-3 col-md-6 mb-3">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="byUser"
@@ -33,7 +33,7 @@
 					(dropDownSearch)="loadAdmins($event)"
 				></hyr-form-input>
 			</div>
-			<div class="w-100 px-2 mb-3">
+			<div class="col-lg-3 col-md-6 mb-3">
 				<hyr-form-input
 					[input]="country"
 					[form]="formGroup"
@@ -42,7 +42,7 @@
 					(dropdownCleared)="countryCleared()"
 				></hyr-form-input>
 			</div>
-			<div class="w-100 px-2 mb-3">
+			<div class="col-lg-3 col-md-6 mb-3">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="city"
@@ -51,7 +51,7 @@
 				>
 				</hyr-form-input>
 			</div>
-			<div class="w-100 px-2 mb-3">
+			<div class="col-lg-3 col-md-6 mb-3">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="orgStructure"
@@ -62,7 +62,7 @@
 				</hyr-form-input>
 			</div>
 			<ng-container *ngIf="orgStructureLevelSchemas?.length">
-				<div class="w-100 px-2 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+				<div class="col-lg-3 col-md-6 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
 					<hyr-form-input
 						[input]="schema"
 						[form]="orgStructureLevelControlLevels"
@@ -78,11 +78,11 @@
 				</div>
 			</ng-container>
 		</form>
-		<div class="d-md-flex justify-content-md-start mt-3">
+		<div class="d-flex justify-content-md-start">
 			<hyr-button label="others.search" classes="btn-primary px-2" (clicked)="onSubmit()"></hyr-button>
 			<hyr-button
 				label="others.reset"
-				classes="btn-outline-primary mx-md-2"
+				classes="btn-outline-primary mx-2"
 				(clicked)="formGroup.reset(); onSubmit()"
 			></hyr-button>
 		</div>
