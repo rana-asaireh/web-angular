@@ -39,24 +39,28 @@ export class RegistrationFormsListComponent implements OnInit {
 		});
 	}
 
-	registrationFormClicked(url: string, id: string): void {
+	registrationFormClicked(url: string, form: RegistrationForm): void {
 		// from landing page redirect to sign up form
 		if (url === '/') {
 			this.router.navigate(['./auth/jobseeker/signup'], {
 				queryParams: {
-					id,
+					id: form._id,
 				},
 			});
 		} else {
-			this.registrationFormService.activateRegistrationForm(id).subscribe(() => {
+			this.registrationFormService.activateRegistrationForm(form._id).subscribe(() => {
 				// update user data in local storage
 				const userData = JSON.parse(localStorage.getItem('user') as string);
-				userData.user.registration_form = id;
+				userData.user.registration_form = {
+					_id: form._id,
+					dynamic_registration_form: form.dynamic_registration_form,
+				};
+
 				localStorage.setItem('user', JSON.stringify(userData));
 
 				this.router.navigate(['/job-seeker'], {
 					queryParams: {
-						id,
+						id: form._id,
 					},
 				});
 			});

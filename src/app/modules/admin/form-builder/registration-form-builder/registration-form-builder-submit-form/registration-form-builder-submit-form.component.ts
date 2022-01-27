@@ -121,7 +121,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			this.advancedSettings.image = data.image;
 			this.advancedSettings.is_background = data.is_background;
 			data.steps.forEach((step: RegistrationFormStep) => {
-				this.addNewStep(step);
+				this.addNewStep(step, false);
 			});
 
 			this.loopAvailableFieldsToRemoveSelected();
@@ -132,7 +132,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		this.currentMoveType = moveType;
 	}
 
-	addNewStep(step: RegistrationFormStep = { order: 1, steps_count: 1, sections: [{ title: '', fields: [] }] }): void {
+	addNewStep(
+		step: RegistrationFormStep = { order: 1, steps_count: 1, sections: [{ title: '', fields: [] }] },
+		selectLastStep = true,
+	): void {
 		// when add new step if the step don't have data[sections] we need to init new section
 		step.order = step.order + 1;
 		this.formSteps.push(step);
@@ -143,7 +146,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			sectionsGroups.push(new FormGroup({ sectionTitle: new FormControl(section.title) }));
 		});
 
-		this.activeStepNumber = this.formSteps.length - 1;
+		// on add new step make the new added step active
+		if (selectLastStep) {
+			this.activeStepNumber = this.formSteps.length - 1;
+		}
 		this.formStepsArray.push(new FormArray([...sectionsGroups]));
 	}
 
@@ -401,7 +407,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			() => {
 				this.isCreateBtnDisabled = false;
 				this.toastService.show(
-					this.translateService.instant('settings.form_builder.new_registration_form_added_successfully'),
+					this.translateService.instant('settings.form_builder.registration_form_updated_successfully'),
 					{
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,

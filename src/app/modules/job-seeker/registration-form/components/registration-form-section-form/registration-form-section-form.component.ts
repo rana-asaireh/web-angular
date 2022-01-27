@@ -113,6 +113,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				field.answer = this.generateCastFieldValue(this.profileData[field.key], field);
 			}
 
+			if (field.children?.length) {
+				field.children.forEach((compositeField: DynamicInput) => {
+					compositeField.value = this.generateCastFieldValue(
+						this.profileData[compositeField.key],
+						compositeField,
+					);
+					compositeField.answer = this.generateCastFieldValue(
+						this.profileData[compositeField.key],
+						compositeField,
+					);
+				});
+			}
+
 			sectionFieldsGroup = [...this.generateFieldFormControls(field, sectionFieldsGroup, field.key)];
 		});
 
@@ -167,8 +180,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					countryIndex as number
 				];
 				if (selectedCountry) {
-					return this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key].value
-						? this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key].value
+					return this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key]?.value
+						? this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key]?.value
 								._id
 							? this.sectionField(sectionIndex, countryIndex as number)?.controls[selectedCountry.key]
 									.value._id
@@ -271,7 +284,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					});
 				}
 				if (field.type === COMPOSITE) {
-					field.value.forEach((_: any, mainCompositeFieldIndex: number) => {
+					field?.value?.forEach((_: any, mainCompositeFieldIndex: number) => {
 						field.children?.forEach((compositeField: DynamicInput) => {
 							if (compositeField.dependency?.length) {
 								this.fieldUpdated({
@@ -459,7 +472,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											compositeValue[subGroupItem.key as string],
 											subGroupItem,
 									  )
-									: '',
+									: this.generateCastFieldValue(subGroupItem.answer, subGroupItem),
 								this.inputsGenerator.generateValidators({
 									...field,
 									controlType: undefined,
@@ -510,7 +523,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
-		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex).controls[fieldKey] as FormArray;
+		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
 		if (fieldSchema) {
 			fieldControl.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));

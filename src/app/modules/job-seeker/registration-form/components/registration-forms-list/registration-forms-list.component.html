@@ -12,7 +12,7 @@
 					? 'url(' + apiPaths.files.getFile.replace('{file_key}', form.image) + ')'
 					: ''
 			}"
-			(click)="registrationFormClicked(router.url, form._id)"
+			(click)="registrationFormClicked(router.url, form)"
 		>
 			<div class="assets-container" *ngIf="form.image || form.icon">
 				<img
