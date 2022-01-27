@@ -28,13 +28,13 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				// if TokenExpiredError, do not show error, refresh token will happen
 				if (error.status !== 401 && !suppressErrors) {
 					let errorMessage = this.validationMsgService?.getValidationMsgFromErrorResponse(error);
-					this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
+					this.domSanitizer.bypassSecurityTrustHtml(errorMessage || '');
 					const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
 					if (!translatedErrorMessage.includes('validation.')) {
 						errorMessage = translatedErrorMessage;
 					}
 					errorMessage = errorMessage || this.translateService?.instant('others.api_error');
-					this.toastService.show(errorMessage, {
+					this.toastService.show(errorMessage || '', {
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,
 						html: true,
