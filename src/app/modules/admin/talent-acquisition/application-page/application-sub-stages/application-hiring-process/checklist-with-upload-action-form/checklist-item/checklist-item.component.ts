@@ -366,7 +366,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	canConfirm(): boolean {
-		console.log(this.item);
 		if (
 			this.item.document &&
 			this.item.can_confirm &&
