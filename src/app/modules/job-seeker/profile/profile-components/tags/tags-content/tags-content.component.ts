@@ -4,7 +4,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-
+import { USER_TYPES } from '@shared/constants';
 @Component({
 	selector: 'hyr-tags-content',
 	templateUrl: './tags-content.component.html',
@@ -15,7 +15,7 @@ export class TagsContentComponent implements OnInit {
 	@Input() enableRemove = false;
 	@Output() tagRemoved = new EventEmitter();
 	currentUserType: string | null = '';
-
+	isAdmin = false;
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -23,6 +23,9 @@ export class TagsContentComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		if (this.currentUserType === USER_TYPES.ADMIN) {
+			this.isAdmin = true;
+		}
 		this.currentUserType = this.currentUserService.getUserType();
 	}
 
