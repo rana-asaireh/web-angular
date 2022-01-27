@@ -152,7 +152,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		} else {
 			this.formGroup.value.content = '';
 		}
-		console.log(this.formGroup.value);
 		this.formSubmitted.emit(this.formGroup.value);
 	}
 }
