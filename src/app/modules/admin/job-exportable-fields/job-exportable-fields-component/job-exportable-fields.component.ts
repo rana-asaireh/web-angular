@@ -47,7 +47,7 @@ export class JobExportableFieldsComponent implements OnInit {
 		this.exportableFieldsService
 			.getList({
 				page: this.pagination?.page,
-				sortBy: 'order:asc',
+				sort: 'order:asc',
 				limit: 1000,
 			})
 			.subscribe(

@@ -18,20 +18,23 @@ export class ListService {
 		private processFilterService: ProcessFiltersService,
 	) {}
 
-	getList(apiPathsObject: ApiPaths, options: FilterOptions, type: string, hasTranslations = true): Observable<List> {
-		const path = options.selectedCountry
-			? apiPathsObject.list.replace('{type}', type).replace('{country_id}', options.selectedCountry)
+	getList(apiPathsObject: ApiPaths, params: FilterOptions, type: string, hasTranslations = true): Observable<List> {
+		const path = params?.selectedCountry
+			? apiPathsObject.list.replace('{type}', type).replace('{country_id}', params.selectedCountry)
 			: apiPathsObject.list.replace('{type}', type);
+		if (!params.limit) {
+			params.limit = LIMIT_10;
+		}
+		if (!params.sort) {
+			params.sort = '_id: asc, createdAt:asc';
+		}
+		Object.keys(params).forEach(key => {
+			if (params[key] === undefined) {
+				delete params[key];
+			}
+		});
 		return this.http
-			.get<List>(
-				`${path}&page=${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
-			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
-			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}
-			${options.exact_match ? '&exact_match=' + options.exact_match : ''}
-			${'&limit=' + (options.limit || LIMIT_10)}`,
-			)
+			.get<List>(path, { params: params as any })
 			.pipe(
 				map((data: any) => {
 					if (!hasTranslations) {
@@ -39,7 +42,7 @@ export class ListService {
 					}
 					const response = this.processFilterService.parseResponse({
 						data,
-						page: options?.page || 1,
+						page: params?.page || 1,
 					});
 					return response.responseData;
 				}),
