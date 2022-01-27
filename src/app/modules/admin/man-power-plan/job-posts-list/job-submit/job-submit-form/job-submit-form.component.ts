@@ -28,7 +28,7 @@ import { CountriesAndCitiesService } from '../../../../dropdown-values/countries
 import { ListService } from '../../../../dropdown-values/list/list.service';
 import { User } from '@shared/models/user.model';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, LIMIT_1000 } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
@@ -1861,6 +1861,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				apiPaths.admin.dropdownValues.benefits,
 				{
 					name: term,
+					limit: LIMIT_1000,
 				},
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
