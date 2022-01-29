@@ -854,6 +854,53 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		options: [],
 	};
 
+	dropDownValues = {
+		[DROPDOWN_VALUES.JOBTYPE]: () => {
+			this.loadJobTypes(1, false);
+		},
+		[DROPDOWN_VALUES.SECTOR]: () => {
+			this.loadSectors(1, true);
+		},
+		[DROPDOWN_VALUES.FUNCTIONAL_AREA]: () => {
+			this.loadFunctionalArea(1, false);
+		},
+		[DROPDOWN_VALUES.MINIMUM_EDUCATION]: () => {
+			this.loadMinimumEducation(1, false);
+		},
+		[DROPDOWN_VALUES.EXPERIENCE_LEVEL]: () => {
+			this.loadExperienceLevels(1, false);
+		},
+		[DROPDOWN_VALUES.SKILLS]: () => {
+			this.loadSkills(1, false);
+		},
+		[DROPDOWN_VALUES.LANGUAGES_KNOWN]: () => {
+			this.loadLanguages(1, false);
+		},
+		[DROPDOWN_VALUES.VISA_STATUS]: () => {
+			this.loadVisaStatus(1, false);
+		},
+
+		[DROPDOWN_VALUES.NATIONALITIES]: () => {
+			this.loadCountries(1, false, DROPDOWN_VALUES.NATIONALITIES);
+		},
+		[DROPDOWN_VALUES.COUNTRY_OF_THE_JOB]: () => {
+			this.loadCountries(1, false, DROPDOWN_VALUES.COUNTRY_OF_THE_JOB);
+		},
+		[DROPDOWN_VALUES.COUNTRY]: () => {
+			this.loadCountries(1, false, DROPDOWN_VALUES.COUNTRY);
+		},
+
+		[DROPDOWN_VALUES.GENDER]: () => {
+			this.loadGender(1, false);
+		},
+		[DROPDOWN_VALUES.MARITAL_STATUS]: () => {
+			this.loadMartialStatuses(1, false);
+		},
+		[DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS]: () => {
+			this.loadJobQuestionGroups();
+		},
+	};
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -1341,50 +1388,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadDropdownByFieldName(fieldName?: any): void {
-		switch (fieldName) {
-			case 'jobType':
-				this.loadJobTypes(1, false);
-				break;
-			case 'sector':
-				this.loadSectors(1, true);
-				break;
-			case 'functionalArea':
-				this.loadFunctionalArea(1, false);
-				break;
-			case 'minimumEducation':
-				this.loadMinimumEducation(1, false);
-				break;
-			case 'experienceLevel':
-				this.loadExperienceLevels(1, false);
-				break;
-			case 'skills':
-				this.loadSkills(1, false);
-				break;
-			case 'languagesKnown':
-				this.loadLanguages(1, false);
-				break;
-			case 'visaStatus':
-				this.loadVisaStatus(1, false);
-				break;
-			case 'nationalities':
-			case 'countryOfTheJob':
-			case 'country':
-				this.loadCountries(1, false, fieldName);
-				break;
-			case 'gender':
-				this.loadGender(1, false);
-				break;
-			case 'maritalStatus':
-				this.loadMartialStatuses(1, false);
-				break;
-			case 'jobQuestionsGroups':
-				this.loadJobQuestionGroups();
-				break;
-			case 'cityOfTheJob':
-				this.loadCountryCities(1, false);
-				break;
-			default:
-				return;
+		const dropdownFn = this.dropDownValues?.[fieldName];
+		if (dropdownFn) {
+			dropdownFn();
 		}
 	}
 	loadFullDetailsDropdownValues(): void {
