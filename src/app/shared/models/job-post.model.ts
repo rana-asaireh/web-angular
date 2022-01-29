@@ -18,6 +18,7 @@ import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { Translation } from '@shared/models/translations.model';
+import { DropdownListItem } from './dropdown-list-item.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -253,9 +254,9 @@ export interface ExtraDetailsPopulated {
 	joining_date: string;
 	immediately: boolean;
 	salary_scale_units: any;
-	age_group?: string;
+	age_group?: DropdownListItem;
 	jobseeker_registration_form: string[];
-	certifications?: string[];
+	certifications?: DropdownListItem[];
 }
 
 export interface PreferablePopulated {
