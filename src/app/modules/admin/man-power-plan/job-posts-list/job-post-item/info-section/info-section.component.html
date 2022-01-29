@@ -20,7 +20,12 @@
 				class="mr-2 text-body fs-14"
 				*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 			>
-				{{ unit.translations[currentUserLanguage].name }} <span *ngIf="!last">,</span>
+				{{
+					unit.translations &&
+						unit.translations[currentUserLanguage] &&
+						unit.translations[currentUserLanguage].name
+				}}
+				<span *ngIf="!last">,</span>
 			</span>
 		</div>
 		<div *ngIf="recruiterStr">
