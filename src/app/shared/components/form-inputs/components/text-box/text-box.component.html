@@ -20,6 +20,7 @@
 			aria-describedby="ats-text-input"
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
+			[pattern]="input['type'] === CONTROLLER_TYPES.EMAIL ? emailValidator : '.*'"
 		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
 			{{ input.config?.addonLabel }}

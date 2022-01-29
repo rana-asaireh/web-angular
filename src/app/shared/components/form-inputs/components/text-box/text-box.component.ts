@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
+import { CONTROLLER_TYPES, EMAIL_VALIDATOR_REGEX } from '@shared/constants';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
@@ -31,6 +32,8 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	@ViewChild('textBox') textBox!: ElementRef;
 	minErrorMsg = false;
 	maxErrorMsg = false;
+	emailValidator = EMAIL_VALIDATOR_REGEX;
+	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 

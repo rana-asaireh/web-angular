@@ -647,4 +647,7 @@ export const CONTROLLER_TYPES = {
 	TEXTAREA: 'textarea',
 	COUNTER: 'counter',
 	PHONE_INPUT: 'phone-input',
+	EMAIL: 'email',
 };
+
+export const EMAIL_VALIDATOR_REGEX = new RegExp('^[a-z0-9._%+-]+@[a-z0-9-]{3,}[.]+[a-z]{2,4}$', 'i');
