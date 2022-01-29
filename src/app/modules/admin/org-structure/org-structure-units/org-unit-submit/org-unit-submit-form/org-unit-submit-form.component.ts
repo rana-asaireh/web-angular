@@ -17,6 +17,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Language } from '@shared/models/language';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -74,14 +75,17 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		},
 	});
 	selectedLevel: Level | undefined;
+	currentLanguage = '';
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
 		private fullNamePipe: FullNamePipe,
 		private fb: FormBuilder,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.level,
 			this.parent,
@@ -132,7 +136,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			return {
 				id: index,
 				key: unit._id,
-				value: unit.name,
+				value: unit.translations[this.currentLanguage].name,
 			};
 		});
 	}
