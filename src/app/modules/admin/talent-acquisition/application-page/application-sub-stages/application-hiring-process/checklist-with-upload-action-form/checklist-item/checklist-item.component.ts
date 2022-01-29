@@ -493,9 +493,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	useVisa(visaId: string, applicationId: string): void {
-		this.checklistAction.useVisa(visaId, applicationId).subscribe(() => {
-			this.saveItem();
-		});
+		if (visaId) {
+			this.checklistAction.useVisa(visaId, applicationId).subscribe(() => {
+				this.saveItem();
+			});
+		}
 	}
 
 	openVisaDetailsModal(visa: VisaManagementItemGetModel): void {
