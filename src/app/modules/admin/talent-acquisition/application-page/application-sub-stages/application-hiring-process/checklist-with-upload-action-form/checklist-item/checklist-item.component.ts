@@ -42,7 +42,7 @@ import { VisaManagementService } from 'src/app/modules/admin/visa-management/ser
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
-import { DynamicDocumentModalComponent } from '../../../../../../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
+import { DynamicDocumentModalComponent } from 'src/app/modules/admin/dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -537,7 +537,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.checkListItem = this.item;
 		modal.result
 			.then(
-				(result: any) => {
+				(result: { answer: any; document_content?: string }) => {
 					if (this.item.input_definition) {
 						this.item.input_definition.answer = result.answer;
 						this.saveItem({

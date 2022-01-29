@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
@@ -10,14 +10,19 @@ import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/d
 	templateUrl: './dynamic-document-modal.component.html',
 	styleUrls: ['./dynamic-document-modal.component.scss'],
 })
-export class DynamicDocumentModalComponent implements OnInit, AfterViewInit {
+export class DynamicDocumentModalComponent implements OnInit {
 	@Input() checkListItem?: CheckListItem;
 	@Input() application!: Applicant;
 	@Input() readOnly = false;
 	dynamicDocument?: DynamicDocument;
+
 	constructor(public activeModal: NgbActiveModal, private dynamicDocumentService: DynamicDocumentService) {}
 
 	ngOnInit(): void {
+		this.loadDocumentContent();
+	}
+
+	loadDocumentContent(): void {
 		if (this.checkListItem) {
 			this.dynamicDocumentService
 				.prepareDynamicDocumentContent(
@@ -37,8 +42,6 @@ export class DynamicDocumentModalComponent implements OnInit, AfterViewInit {
 		}
 	}
 
-	ngAfterViewInit(): void {}
-
 	disableInputs(): void {
 		const inputs = document.querySelectorAll(
 			'#dynamic-document form input,#dynamic-document form textarea,#dynamic-document form select',
@@ -51,7 +54,7 @@ export class DynamicDocumentModalComponent implements OnInit, AfterViewInit {
 	saveDocument(submit = false): void {
 		const form = document.querySelector('#dynamic-document form') as HTMLFormElement;
 		const value = {};
-		const result: any = {};
+		const result: { answer: any; document_content?: string } = { answer: [] };
 		if (form) {
 			const formData: any = new FormData(form);
 			for (const record of formData.entries()) {
@@ -65,9 +68,7 @@ export class DynamicDocumentModalComponent implements OnInit, AfterViewInit {
 				[value],
 			);
 		}
-
 		result.answer = [value];
-
 		this.activeModal.close(result);
 	}
 }

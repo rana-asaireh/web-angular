@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 
@@ -12,28 +12,35 @@ import { Observable } from 'rxjs';
 export class DynamicDocumentService {
 	constructor(private http: HttpClient) {}
 
-	getAll(params: any = {}): Observable<any> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, { params });
+	getAll(params: any = {}): Observable<DynamicDocumentsList> {
+		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, { params }) as Observable<DynamicDocumentsList>;
 	}
 
-	getById(id: string): Observable<any> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getById.replace('{id}', id));
+	getById(id: string): Observable<DynamicDocument> {
+		return this.http.get(
+			apiPaths.admin.dynamicDocuments.getById.replace('{id}', id),
+		) as Observable<DynamicDocument>;
 	}
 
-	deleteDocument(id: string, restore: boolean): Observable<any> {
-		return this.http.delete(apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?restore=' + restore);
+	deleteDocument(id: string, restore: boolean): Observable<DynamicDocument> {
+		return this.http.delete(
+			apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?restore=' + restore,
+		) as Observable<DynamicDocument>;
 	}
 
-	createDocument(data: DynamicDocument): Observable<any> {
-		return this.http.post(apiPaths.admin.dynamicDocuments.create, data);
+	createDocument(data: DynamicDocument): Observable<DynamicDocument> {
+		return this.http.post(apiPaths.admin.dynamicDocuments.create, data) as Observable<DynamicDocument>;
 	}
 
-	updateDocument(id: string, data: DynamicDocument): Observable<any> {
-		return this.http.put(apiPaths.admin.dynamicDocuments.update.replace('{id}', id), data);
+	updateDocument(id: string, data: DynamicDocument): Observable<DynamicDocument> {
+		return this.http.put(
+			apiPaths.admin.dynamicDocuments.update.replace('{id}', id),
+			data,
+		) as Observable<DynamicDocument>;
 	}
 
-	getVariables(): Observable<any> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables);
+	getVariables(): Observable<DynamicDocumentVariable[]> {
+		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables) as Observable<DynamicDocumentVariable[]>;
 	}
 
 	prepareDynamicDocumentContent(id: string, application: Applicant, answer: any): Promise<DynamicDocument> {
