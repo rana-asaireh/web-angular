@@ -327,9 +327,11 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 		// validate sections to have titles and at least each section one field
 		const isSectionsFormValid = this.formSteps.every((step: RegistrationFormStep, stepIndex: number) => {
-			return step.sections.every((section: RegistrationFormSection, index: number) => {
-				return this.formStepsArray.value[stepIndex][index]?.sectionTitle && section.fields.length;
-			});
+			return (
+				step.sections.every((section: RegistrationFormSection, index: number) => {
+					return this.formStepsArray.value[stepIndex][index]?.sectionTitle && section.fields.length;
+				}) && step.sections.length
+			);
 		});
 
 		if (isSectionsFormValid && this.mainRegistrationFormGroup.value.formName) {
