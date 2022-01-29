@@ -1,5 +1,6 @@
 <div
 	class="position-relative file-upload-component"
+	[id]="input.key"
 	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes || '']"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
@@ -25,6 +26,7 @@
 				<div
 					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border w-100"
 					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
+					[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
 					[ngStyle]="{ background: input.config?.bg }"
 				>
 					{{ input?.config?.hideInnerLabel || input.config?.icon ? '' : (input['label'] | translate) }}
@@ -36,7 +38,7 @@
 					*ngIf="input.config?.asButton"
 					[label]="input.label"
 					classes="btn-primary"
-					[disabled]="isButtonDisabled"
+					[disabled]="isButtonDisabled || input.config?.isReadOnly"
 					[classes]="input.config?.buttonClasses || 'btn-primary'"
 				></hyr-button>
 			</div>

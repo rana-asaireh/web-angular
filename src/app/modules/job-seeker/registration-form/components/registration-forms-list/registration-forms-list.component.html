@@ -1,6 +1,9 @@
 <div
 	class="d-flex flex-column registration-form-list-container"
-	*ngIf="(isUserLoggedIn && router.url === '/job-seeker/registration-forms-list') || !isUserLoggedIn"
+	*ngIf="
+		((isUserLoggedIn && router.url === '/job-seeker/registration-forms-list') || !isUserLoggedIn) &&
+		registrationFormList.length
+	"
 >
 	<h4 class="text-center my-3">{{ title | translate }}</h4>
 	<div class="row justify-content-center no-gutters">

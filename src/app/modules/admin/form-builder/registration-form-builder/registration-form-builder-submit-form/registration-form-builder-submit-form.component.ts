@@ -17,6 +17,7 @@ import {
 	RegistrationFormSection,
 	RegistrationFormStep,
 } from '@shared/models/registration-form.model';
+import { combineLatest } from 'rxjs';
 
 @Component({
 	selector: 'hyr-registration-form-builder',
@@ -73,7 +74,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.registrationFormId = params.get('id') as string;
 			if (this.registrationFormId) {
-				this.getRegistrationFormDetails(params.get('id') as string);
+				this.initFormDetailsAndAvailableInputsList();
 			} else {
 				this.addNewStep();
 			}
@@ -86,6 +87,25 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 	get formSectionArray(): FormArray {
 		return this.formStepsArray.controls[this.activeStepNumber] as FormArray;
+	}
+
+	initFormDetailsAndAvailableInputsList(): void {
+		combineLatest([
+			this.registrationFormBuilderService.getRegistrationFormDetails(this.registrationFormId),
+			this.fieldsBuilderService.getAvailableInputsList({ limit: 500 }),
+		]).subscribe(([registrationFormDetails, availableInputsList]) => {
+			this.registrationFormData = registrationFormDetails;
+			this.mainRegistrationFormGroup.patchValue({ formName: registrationFormDetails.name });
+			this.advancedSettings.arabic_name = registrationFormDetails.translations?.AR.job_post || '';
+			this.advancedSettings.icon = registrationFormDetails.icon;
+			this.advancedSettings.image = registrationFormDetails.image;
+			this.advancedSettings.is_background = registrationFormDetails.is_background;
+			registrationFormDetails.steps.forEach((step: RegistrationFormStep) => {
+				this.addNewStep(step, false);
+			});
+			this.availableInputsList = availableInputsList.docs;
+			this.loopAvailableFieldsToRemoveSelected();
+		});
 	}
 
 	defineStepsFormArray(): void {
@@ -106,25 +126,12 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			step.sections.forEach((section: RegistrationFormSection) => {
 				// remove field from fields list if already selected
 				section.fields?.forEach((field: DynamicInput) => {
+					field.children?.forEach((compositeField: DynamicInput) => {
+						this.removeItemFromAvailableInputsList(compositeField.key as string);
+					});
 					this.removeItemFromAvailableInputsList(field.key as string);
 				});
 			});
-		});
-	}
-
-	getRegistrationFormDetails(id: string): void {
-		this.registrationFormBuilderService.getRegistrationFormDetails(id).subscribe((data: RegistrationForm) => {
-			this.registrationFormData = data;
-			this.mainRegistrationFormGroup.patchValue({ formName: data.name });
-			this.advancedSettings.arabic_name = data.translations?.AR.job_post || '';
-			this.advancedSettings.icon = data.icon;
-			this.advancedSettings.image = data.image;
-			this.advancedSettings.is_background = data.is_background;
-			data.steps.forEach((step: RegistrationFormStep) => {
-				this.addNewStep(step, false);
-			});
-
-			this.loopAvailableFieldsToRemoveSelected();
 		});
 	}
 

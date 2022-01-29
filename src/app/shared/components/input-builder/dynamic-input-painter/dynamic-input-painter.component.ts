@@ -251,6 +251,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							? this.inputData.answer[0]
 							: this.inputData.answer,
 					config: {
+						isReadOnly: this.disabled,
 						multiple: this.inputData.multiple,
 						isSearchable: true,
 						addTag: this.inputData.multiple,
@@ -282,6 +283,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: '',
 					label: this.inputData.label,
 					config: {
+						isReadOnly: this.disabled,
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',
@@ -300,6 +302,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					value: this.generateDateValue(this.inputData.answer),
 					label: this.inputData.label,
 					config: {
+						isReadOnly: this.disabled,
 						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
 						...this.inputData?.config,
 					},
@@ -317,6 +320,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					type: 'phone-input',
 					label: this.inputData.label ? this.inputData.label : 'others.input.label.mobile',
 					config: {
+						isReadOnly: this.disabled,
 						...this.inputData?.config,
 					},
 					value: this.inputData.answer
