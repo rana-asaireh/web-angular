@@ -37,6 +37,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() showMainTitles = true;
 	@Input() showCompositeWrapper = true;
 	websiteSettings: any;
+	isButtonDisabled = true;
 
 	constructor(
 		public modalService: NgbModal,
@@ -526,7 +527,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
 		if (fieldSchema) {
-			fieldControl.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
+			fieldControl?.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
 		}
 	}
 
@@ -578,8 +579,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					targetFieldIndex[0].sectionIndex,
 					targetFieldIndex[0].fieldIndex,
 				).controls[targetFieldIndex[0].field.key] as FormArray;
-				arrayTargetControl.controls.forEach((_, arrayItemIndex: number) => {
-					sectionFieldControl.push(
+				arrayTargetControl?.controls.forEach((_, arrayItemIndex: number) => {
+					sectionFieldControl?.push(
 						this.subFieldGroup(
 							targetFieldIndex[0].sectionIndex,
 							targetFieldIndex[0].fieldIndex,
@@ -596,7 +597,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				]?.children?.[targetFieldIndex[0].subFieldIndex];
 				// get target affected field outside composite
 			} else {
-				sectionFieldControl.push(
+				sectionFieldControl?.push(
 					this.sectionField(targetFieldIndex[0]?.sectionIndex, targetFieldIndex[0]?.fieldIndex),
 				);
 			}

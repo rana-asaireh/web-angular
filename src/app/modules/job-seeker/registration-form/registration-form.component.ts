@@ -46,7 +46,6 @@ export class RegistrationFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.getRegistrationFormData();
-
 		const userData = this.currentUserService.getUserData();
 		if (!userData.user.registration_form?.dynamic_registration_form) {
 			this.router.navigate(['/job-seeker/complete-registration']);
@@ -69,6 +68,10 @@ export class RegistrationFormComponent implements OnInit {
 				this.activeStepNumber =
 					actionType === this.formActionTypes.back ? --this.activeStepNumber : data.complete_step;
 				this.getRegistrationFormStep(this.activeStepNumber);
+				// delay enable submit buttons until stabilize reg form data
+				setTimeout(() => {
+					this.isSubmitDisabled = false;
+				}, 2000);
 			} else {
 				this.navigateToProfile();
 			}
@@ -150,7 +153,6 @@ export class RegistrationFormComponent implements OnInit {
 					this.currentUserService.setUserData(userData, true);
 					this.navigateToProfile();
 				}
-				this.isSubmitDisabled = false;
 			},
 			() => {
 				this.isSubmitDisabled = false;
@@ -178,6 +180,7 @@ export class RegistrationFormComponent implements OnInit {
 	}
 
 	back(): void {
+		this.isSubmitDisabled = true;
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 		this.getRegistrationFormData(this.formActionTypes.back);
 	}

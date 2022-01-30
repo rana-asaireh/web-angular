@@ -327,14 +327,16 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 
 		// validate sections to have titles and at least each section one field
 		const isSectionsFormValid = this.formSteps.every((step: RegistrationFormStep, stepIndex: number) => {
-			return (
-				step.sections.every((section: RegistrationFormSection, index: number) => {
-					return this.formStepsArray.value[stepIndex][index]?.sectionTitle && section.fields.length;
-				}) && step.sections.length
-			);
+			return step.sections.every((section: RegistrationFormSection, index: number) => {
+				return this.formStepsArray.value[stepIndex][index]?.sectionTitle && section.fields.length;
+			});
 		});
 
-		if (isSectionsFormValid && this.mainRegistrationFormGroup.value.formName) {
+		const isAllStepsContainsSections = this.formSteps.every((step: RegistrationFormStep) => {
+			return step.sections.length;
+		});
+
+		if (isSectionsFormValid && isAllStepsContainsSections && this.mainRegistrationFormGroup.value.formName) {
 			this.isCreateBtnDisabled = true;
 			const formSchema: RegistrationForm = {
 				_id: this.registrationFormId,
@@ -370,6 +372,14 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 					this.translateService.instant(
 						'settings.form_builder.please_make_sure_all_sections_have_titles_and_fields',
 					),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			} else if (!isAllStepsContainsSections) {
+				this.toastService.show(
+					this.translateService.instant('settings.form_builder.please_make_sure_all_steps_contains_sections'),
 					{
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,

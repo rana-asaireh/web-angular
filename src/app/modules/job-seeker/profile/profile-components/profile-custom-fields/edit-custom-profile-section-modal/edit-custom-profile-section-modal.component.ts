@@ -23,6 +23,7 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	registrationFormStep!: RegistrationFormStep;
 	constructor(public activeModal: NgbActiveModal, private profileService: ProfileService) {}
+	isButtonDisabled = false;
 
 	ngOnInit(): void {
 		this.registrationFormStep = {
@@ -32,6 +33,7 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 	}
 
 	submitField(): void {
+		this.isButtonDisabled = true;
 		const fieldData = this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex];
 		// format dates
 		if (Array.isArray(fieldData[fieldData.key])) {
@@ -47,6 +49,7 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 		}
 
 		this.profileService.updateCustomField(fieldData).subscribe((data: any) => {
+			this.isButtonDisabled = false;
 			this.activeModal.close({
 				data,
 				key: this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex]?.key,

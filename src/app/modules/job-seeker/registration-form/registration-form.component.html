@@ -33,6 +33,7 @@
 			(clicked)="submit()"
 			classes="btn-primary px-4 mx-2"
 			type="button"
+			[disabled]="isSubmitDisabled"
 			[label]="stepsCount === activeStepNumber + 1 ? 'others.submit' : 'others.next'"
 		></hyr-button>
 	</div>

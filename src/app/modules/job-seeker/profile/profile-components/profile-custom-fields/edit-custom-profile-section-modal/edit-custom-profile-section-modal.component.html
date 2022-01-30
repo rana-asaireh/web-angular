@@ -29,5 +29,11 @@
 		classes="btn-outline-primary"
 		label="others.cancel"
 	></hyr-button>
-	<hyr-button (clicked)="submitField()" type="button" classes="btn-primary" label="others.update"></hyr-button>
+	<hyr-button
+		(clicked)="submitField()"
+		type="button"
+		classes="btn-primary"
+		label="others.update"
+		[disabled]="isButtonDisabled"
+	></hyr-button>
 </div>
