@@ -61,11 +61,13 @@ export class VisaManagementFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	minDate = generateDateObject(new Date());
 	endDate = new Datepicker({
 		key: 'visa_end_date',
 		label: 'settings.visa_management.end_date',
 		validation: {
 			required: true,
+			min: { ...this.minDate, day: this.minDate.day + 2 },
 		},
 	});
 	issueDate = new Datepicker({
@@ -73,6 +75,7 @@ export class VisaManagementFormComponent implements OnInit {
 		label: 'settings.visa_management.issue_date',
 		validation: {
 			required: true,
+			min: this.minDate,
 		},
 	});
 	visaStatus = new Radio({
