@@ -512,7 +512,7 @@ export enum DROPDOWN_VALUES {
 	CERTIFICATES = 'certificates',
 
 	JOBTYPE = 'jobType',
-	SECTOR = '',
+	SECTOR = 'sector',
 	FUNCTIONAL_AREA = 'functionalArea',
 	MINIMUM_EDUCATION = 'minimumEducation',
 	EXPERIENCE_LEVEL = 'experienceLevel',
