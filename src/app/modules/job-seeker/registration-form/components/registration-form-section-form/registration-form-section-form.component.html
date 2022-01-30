@@ -120,8 +120,8 @@
 							"
 							*ngIf="
 								field.multiple &&
-								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls &&
-									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls.length > 1
+								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
+									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1
 							"
 						></hyr-button>
 					</div>
