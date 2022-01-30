@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
-import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
@@ -25,6 +25,8 @@ import { DEBOUNCE_TIME } from '@shared/constants';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Unit } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -42,6 +44,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private fileService: FilesService,
+		private currentUserService: CurrentUserService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -331,13 +334,16 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[], unitsList: any): void {
+		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		scalesLevelsList.forEach((scaleLevel: SalaryScaleLevel, index: number) => {
 			this.salaryScaleLevels.push(
 				new FormGroup({
 					name: this.inputsGenerator.generateFormControl(this.salaryScaleLevelInputs),
 				}),
 			);
-
+			scaleLevel.units.forEach((unit: SalaryRangeUnit) => {
+				unit.name = unit.translations?.[currentLanguage]?.name;
+			});
 			const dropDownList = this.talentAcquisitionService.fillDropDownOption(scaleLevel.units);
 
 			// to preselect value
@@ -378,6 +384,10 @@ export class OfferDetailsFormComponent implements OnInit {
 	getOfferInformation(): void {
 		this.applicationDetailService.getOfferInformation(this.applicationId).subscribe((data: any) => {
 			this.offerInformation = data;
+			const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+			data.job_post.extra_details.salary_scale_units.forEach((unit: Unit) => {
+				unit.name = unit.translations?.[currentLanguage]?.name;
+			});
 			this.getSalaryScaleUnits(data.job_post.extra_details.salary_scale_units);
 		});
 	}
