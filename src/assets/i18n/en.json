@@ -2204,7 +2204,8 @@
         "org_units": "Organization Units",
         "job": "Job",
         "view_job_details": "View Job Details",
-        "fill": "Fill document"
+        "fill": "Fill document",
+        "documents": "Documents"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

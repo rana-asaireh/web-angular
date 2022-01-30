@@ -2059,7 +2059,8 @@
 		"org_units": "وحدات الهيكل التنظيمي",
 		"job": "المسمى الوظيفي",
 		"view_job_details": "عرض تفاصيل الوظيفة",
-		"fill": "ملئ"
+		"fill": "ملئ",
+		"documents": "المستندات"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

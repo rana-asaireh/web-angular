@@ -13,6 +13,7 @@ import { InternalDatabaseFields } from './internal-database.model';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
+import { User } from './user.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -203,4 +204,12 @@ export interface JobSeekers {
 	hasNextPage?: boolean;
 	prevPage?: any;
 	nextPage?: any;
+}
+
+export interface ApplicantDocument {
+	name: string;
+	file: string;
+	created_at: Date;
+	created_by: User;
+	roles: string;
 }

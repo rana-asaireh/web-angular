@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Applicant, Applicants } from '@shared/models/applicant';
+import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
@@ -557,5 +557,11 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	getApplicationDocuments(applicationId: string): Observable<ApplicantDocument[]> {
+		return this.http.get(
+			apiPaths.admin.talentAcquisition.findApplicationDocuments.replace('{id}', applicationId),
+		) as Observable<ApplicantDocument[]>;
 	}
 }

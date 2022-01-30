@@ -1,0 +1,19 @@
+.page-head {
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.document-card {
+	::ng-deep {
+		.content-max-width {
+			width: calc(100% - 50px);
+			.label-max-width {
+				max-width: none !important;
+				width: 100%;
+				.info-label {
+					font-weight: 600;
+				}
+			}
+		}
+	}
+}
