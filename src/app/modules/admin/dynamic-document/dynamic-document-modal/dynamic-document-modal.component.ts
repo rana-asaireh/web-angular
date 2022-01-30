@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
-import { CheckListItem } from '@shared/models/stages.model';
+import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 
 @Component({
@@ -14,6 +14,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() checkListItem?: CheckListItem;
 	@Input() application!: Applicant;
 	@Input() readOnly = false;
+	@Input() currentStage!: Stage;
 	dynamicDocument?: DynamicDocument;
 
 	constructor(public activeModal: NgbActiveModal, private dynamicDocumentService: DynamicDocumentService) {}
@@ -29,6 +30,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 					this.checkListItem.input_definition?.dynamic_document || '',
 					this.application,
 					this.checkListItem?.input_definition?.answer,
+					this.currentStage,
 				)
 				.then((data: DynamicDocument) => {
 					this.dynamicDocument = data;

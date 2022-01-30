@@ -1,16 +1,20 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
+import { Stage } from '@shared/models/stages.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
+import { ListService } from '../dropdown-values/list/list.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DynamicDocumentService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private listService: ListService) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, { params }) as Observable<DynamicDocumentsList>;
@@ -43,12 +47,17 @@ export class DynamicDocumentService {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables) as Observable<DynamicDocumentVariable[]>;
 	}
 
-	prepareDynamicDocumentContent(id: string, application: Applicant, answer: any): Promise<DynamicDocument> {
+	prepareDynamicDocumentContent(
+		id: string,
+		application: Applicant,
+		currentAnswer: any,
+		currentStage?: Stage,
+	): Promise<DynamicDocument> {
 		return new Promise((resolve, reject) => {
 			this.getById(id).subscribe(
 				(data: DynamicDocument) => {
 					if (data) {
-						let documentContent = data.content;
+						const documentContent = data.content;
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: application?.job_post?.basic_details?.title || '' },
 							{ name: '${Applicant_Name}', value: application?.jobseeker?.full_name },
@@ -87,20 +96,119 @@ export class DynamicDocumentService {
 							},
 						];
 
-						variablesToReplace.forEach(variable => {
-							documentContent = documentContent.replace(variable.name, variable.value);
-						});
+						if (currentStage) {
+							// Check if there is any dropdown values to get values from backend
+							const dropdownValuesPromises: Promise<Item>[] = [];
+							currentStage.categories?.forEach(category => {
+								category.check_list?.forEach(checkList => {
+									if (
+										checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+										checkList.input_definition?.answer?.length
+									) {
+										dropdownValuesPromises.push(
+											this.listService
+												.getItem(
+													apiPaths.admin.dropdownValues[
+														checkList.input_definition?.dropdown_values_key || ''
+													],
+													checkList.input_definition?.answer[0],
+													DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+												)
+												.toPromise(),
+										);
+									}
+								});
+							});
 
-						data.content = this.fillInputsWithValues(documentContent, answer);
+							// After retrieving all dropdown values begin the replacement process
+							Promise.all(dropdownValuesPromises)
+								.then(dropdownValues => {
+									currentStage.categories?.forEach(category => {
+										category.check_list?.forEach(checkList => {
+											let value = '';
+											if (checkList.input_definition?.answer?.length) {
+												const answer = checkList.input_definition.answer || [];
+
+												// If date => format value
+												if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DATE) {
+													value += yearMonthDay(answer[0]);
+												} else if (
+													checkList.input_definition?.type ===
+													INPUT_BUILDER_TYPES.DROPDOWN_LIST
+												) {
+													// If list => get value from options inside definition
+													value += checkList.input_definition?.options?.find(
+														option => option._id === answer[0],
+													)?.option;
+												} else if (
+													checkList.input_definition?.type ===
+													INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+												) {
+													// if dropdown values => get value from loaded values
+													value += dropdownValues.find(option => option._id === answer[0])
+														?.job_post;
+												} else {
+													// else => just assign the value
+													value += answer.join(', ');
+												}
+
+												if (checkList.input_definition.comment?.length) {
+													value += ' (' + checkList.input_definition.comment + ')';
+												}
+											}
+
+											variablesToReplace.push({
+												name: '${' + category.name + '_' + checkList.name + '}',
+												value,
+											});
+										});
+									});
+
+									this.replaceVariablesAndResolve(
+										documentContent,
+										data,
+										variablesToReplace,
+										resolve,
+										currentAnswer,
+									);
+								})
+								.catch(error => {
+									reject(error);
+								});
+						} else {
+							this.replaceVariablesAndResolve(
+								documentContent,
+								data,
+								variablesToReplace,
+								resolve,
+								currentAnswer,
+							);
+						}
+					} else {
+						resolve(data);
 					}
-					resolve(data);
 				},
 				error => reject(error),
 			);
 		});
 	}
 
-	fillInputsWithValues(documentContent: string, answer: any): string {
+	private replaceVariablesAndResolve(
+		documentContent: string,
+		data: DynamicDocument,
+		variablesToReplace: any[],
+		resolve: (document: DynamicDocument) => void,
+		currentAnswer: any[],
+	): void {
+		variablesToReplace.forEach(variable => {
+			documentContent = documentContent.replace(variable.name, variable.value);
+		});
+
+		data.content = this.fillInputsWithValues(documentContent, currentAnswer);
+		resolve(data);
+	}
+
+	fillInputsWithValues(documentContent: string, answer: any[]): string {
 		if (answer?.length) {
 			const doc = new DOMParser().parseFromString(documentContent, 'text/html');
 			const form = doc.querySelector('form');

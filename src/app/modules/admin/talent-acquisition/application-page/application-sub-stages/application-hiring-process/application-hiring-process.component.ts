@@ -229,6 +229,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					response.actions[0].input_definition?.dynamic_document || '',
 					this.application,
 					response.actions[0].input_definition.answer,
+					this.currentStage,
 				)
 				.then((document: DynamicDocument) => {
 					const updateChecklistItemPayload = {

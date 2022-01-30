@@ -535,6 +535,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.readOnly = !!this.getLastItem(this.itemValue?.actions || [])?.file;
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
+		modal.componentInstance.currentStage = this.currentStage;
 		modal.result
 			.then(
 				(result: { answer: any; document_content?: string }) => {
