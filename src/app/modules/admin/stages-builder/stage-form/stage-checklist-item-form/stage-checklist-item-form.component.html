@@ -108,7 +108,7 @@
 			[input]="availableForJobSeeker"
 			[form]="form"
 			class="col-auto"
-			*ngIf="form.value.document && !form.value.two_way_upload"
+			*ngIf="(form.value.document && !form.value.two_way_upload) || form.value?.inputTypes === DYNAMIC_DOCUMENT"
 		></hyr-form-input>
 	</div>
 	<div class="my-2" *ngIf="form && !form.value.document">
@@ -117,7 +117,18 @@
 			[inputData]="itemObject?.input_definition"
 			[availableInputTypes]="availableInputTypes"
 			[additionalInputOptions]="additionalInputOptions"
+			(inputTypeChanged)="inputTypeChanged($event)"
 		></hyr-input-builder-form>
+		<div class="row">
+			<div class="col-md-7 border-right">
+				<hyr-form-input
+					*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT"
+					[form]="form"
+					[input]="dynamicDocument"
+					(dropdownScrolledToEnd)="dynamicDocumentsDropdownScrollEnd()"
+				></hyr-form-input>
+			</div>
+		</div>
 	</div>
 	<div class="mt-3 d-flex justify-content-center">
 		<hyr-button

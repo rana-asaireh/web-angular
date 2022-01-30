@@ -1,7 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { Applicant } from '@shared/models/applicant';
+import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -10,27 +12,129 @@ import { Observable } from 'rxjs';
 export class DynamicDocumentService {
 	constructor(private http: HttpClient) {}
 
-	getAll(params: any = {}): Observable<any> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, { params });
+	getAll(params: any = {}): Observable<DynamicDocumentsList> {
+		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, { params }) as Observable<DynamicDocumentsList>;
 	}
 
-	getById(id: string): Observable<any> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getById.replace('{id}', id));
+	getById(id: string): Observable<DynamicDocument> {
+		return this.http.get(
+			apiPaths.admin.dynamicDocuments.getById.replace('{id}', id),
+		) as Observable<DynamicDocument>;
 	}
 
-	deleteDocument(id: string, restore: boolean): Observable<any> {
-		return this.http.delete(apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?restore=' + restore);
+	deleteDocument(id: string, restore: boolean): Observable<DynamicDocument> {
+		return this.http.delete(
+			apiPaths.admin.dynamicDocuments.delete.replace('{id}', id) + '?restore=' + restore,
+		) as Observable<DynamicDocument>;
 	}
 
-	createDocument(data: DynamicDocument): Observable<any> {
-		return this.http.post(apiPaths.admin.dynamicDocuments.create, data);
+	createDocument(data: DynamicDocument): Observable<DynamicDocument> {
+		return this.http.post(apiPaths.admin.dynamicDocuments.create, data) as Observable<DynamicDocument>;
 	}
 
-	updateDocument(id: string, data: DynamicDocument): Observable<any> {
-		return this.http.put(apiPaths.admin.dynamicDocuments.update.replace('{id}', id), data);
+	updateDocument(id: string, data: DynamicDocument): Observable<DynamicDocument> {
+		return this.http.put(
+			apiPaths.admin.dynamicDocuments.update.replace('{id}', id),
+			data,
+		) as Observable<DynamicDocument>;
 	}
 
-	getVariables(): Observable<any> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables);
+	getVariables(): Observable<DynamicDocumentVariable[]> {
+		return this.http.get(apiPaths.admin.dynamicDocuments.getVariables) as Observable<DynamicDocumentVariable[]>;
+	}
+
+	prepareDynamicDocumentContent(id: string, application: Applicant, answer: any): Promise<DynamicDocument> {
+		return new Promise((resolve, reject) => {
+			this.getById(id).subscribe(
+				(data: DynamicDocument) => {
+					if (data) {
+						let documentContent = data.content;
+						const variablesToReplace = [
+							{ name: '${Job_Title}', value: application?.job_post?.basic_details?.title || '' },
+							{ name: '${Applicant_Name}', value: application?.jobseeker?.full_name },
+							{ name: '${Date}', value: yearMonthDay(generateDateObject(new Date())) },
+							{
+								name: '${Candidate_Nationality}',
+								value: application?.jobseeker?.nationality?.job_seeker,
+							},
+							{ name: '${Candidate_ID_Number}', value: application?.jobseeker?.national_id || '' },
+							{
+								name: '${Candidate_Address}',
+								value: `${application?.jobseeker?.current_city_of_residence?.job_seeker}, ${application?.jobseeker?.current_country_of_residence?.job_seeker}`,
+							},
+							{ name: '${Candidate_Phone_Number}', value: application?.jobseeker?.mobile_number },
+							{
+								name: '${The_City_Of_Work}',
+								value: application?.job_post?.extra_details?.job_city?.job_post,
+							},
+							{ name: '${Candidate_Email}', value: application?.jobseeker?.email },
+							{ name: '${Candidate_Gender}', value: application?.jobseeker?.gender?.job_seeker },
+							{
+								name: '${Candidate_Country_Of_Residence}',
+								value: application?.jobseeker?.current_country_of_residence?.job_seeker,
+							},
+							{
+								name: '${Candidate_City_Of_Residence}',
+								value: application?.jobseeker?.current_city_of_residence?.job_seeker,
+							},
+							{
+								name: '${Candidate_Date_Of_Birth}',
+								value: yearMonthDay(generateDateObject(application?.jobseeker?.date_of_birth)),
+							},
+							{
+								name: '${Candidate_Marital_Status}',
+								value: application?.jobseeker?.marital_status?.job_seeker,
+							},
+						];
+
+						variablesToReplace.forEach(variable => {
+							documentContent = documentContent.replace(variable.name, variable.value);
+						});
+
+						data.content = this.fillInputsWithValues(documentContent, answer);
+					}
+					resolve(data);
+				},
+				error => reject(error),
+			);
+		});
+	}
+
+	fillInputsWithValues(documentContent: string, answer: any): string {
+		if (answer?.length) {
+			const doc = new DOMParser().parseFromString(documentContent, 'text/html');
+			const form = doc.querySelector('form');
+			if (form) {
+				Object.keys(answer[0]).forEach(key => {
+					const input = form[key];
+					if (input) {
+						if (input?.length) {
+							for (let i = 0, l = input.length; i < l; i++) {
+								if (input[i].value === answer[0][key]) {
+									if (input.tagName === 'SELECT') {
+										input[i].setAttribute('selected', 'selected');
+									} else {
+										input[i].setAttribute('checked', 'checked');
+									}
+								}
+							}
+						} else {
+							if (input.type === 'checkbox') {
+								if (answer[0][key] === 'on') {
+									input.setAttribute('checked', 'checked');
+								}
+							} else if (input.tagName === 'TEXTAREA') {
+								input.innerText = answer[0][key];
+							} else {
+								input.setAttribute('value', answer[0][key]);
+							}
+						}
+					}
+				});
+			}
+			return doc.documentElement.innerHTML;
+		}
+
+		return documentContent;
 	}
 }
