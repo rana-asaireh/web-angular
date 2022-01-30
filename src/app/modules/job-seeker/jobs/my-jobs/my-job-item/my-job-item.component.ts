@@ -38,18 +38,13 @@ export class MyJobItemComponent implements OnInit {
 		this.getWebsiteSettings();
 	}
 
-	replcaeJunkStageWithUnsuccessfulStage(jobItem: Applicant, applicationUnsuccessfulStage: Stage | null = null): void {
+	replcaeJunkStageWithUnsuccessfulStage(jobItem: Applicant): void {
 		if (this.currentStage?.order === STAGE_ORDER.JUNK) {
-			jobItem.job_post.stages_clone.find(stage => {
-				if (stage.order === STAGE_ORDER.UNSUCCESSFUL) {
-					applicationUnsuccessfulStage = stage;
+			jobItem.job_post.stages_clone.some(stage => {
+				if (stage.order === STAGE_ORDER.UNSUCCESSFUL && this.currentStage?.order === STAGE_ORDER.JUNK) {
+					this.currentStage = stage;
 				}
 			});
-			if (applicationUnsuccessfulStage) {
-				if (this.currentStage?.order === STAGE_ORDER.JUNK) {
-					this.currentStage = applicationUnsuccessfulStage;
-				}
-			}
 		}
 	}
 
