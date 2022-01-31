@@ -317,6 +317,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				);
 			}
 		}
+		return this.isCurrentUserIncharge();
+	}
+
+	isCurrentUserIncharge(): boolean {
 		// return true if the current user role is listed in the "incharge" roles
 		// check if recruiter
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
@@ -330,7 +334,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 			return this.item.incharge.includes(IN_CHARGE.AGENCY);
 		}
+
 		return false;
+	}
+
+	isCurrentUserCanConfirm(): boolean {
+		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+			return this.item.can_confirm?.includes(IN_CHARGE.CANDIDATE);
+		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+			return this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
+		} else {
+			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
+		}
 	}
 
 	canViewDynamicDocument(): boolean {
@@ -338,11 +353,18 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return false;
 		}
 
+		if (!this.getLastItem(this.itemValue?.actions || [])?.file) {
+			return false;
+		}
+
+		if (this.isCurrentUserIncharge() || this.isCurrentUserCanConfirm()) {
+			return true;
+		}
+
 		return (
 			this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
-			this.item.available_for_job_seeker &&
-			this.getLastItem(this.itemValue?.actions || []).file
+			this.item.available_for_job_seeker
 		);
 	}
 
@@ -368,6 +390,31 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		) {
 			return true;
 		}
+
+		if (!this.item.document) {
+			if (
+				this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+				!this.getLastItem(this.itemValue?.actions || [])?.file
+			) {
+				return false;
+			}
+
+			return this.isCurrentUserCanConfirm();
+		}
+
+		return false;
+	}
+
+	canConfirm(): boolean {
+		if (
+			this.item.document &&
+			this.item.can_confirm &&
+			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
+		) {
+			const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+			return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+		}
+
 		return false;
 	}
 
@@ -387,6 +434,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return CHECKLIST_STATUS.ACCEPTED;
 			} else if (CHECKLIST_STATUS_CODE.PENDING === lastActionResponse?.status) {
 				return CHECKLIST_STATUS.PENDING;
+			} else if (CHECKLIST_STATUS_CODE.CONFIRMED === lastActionResponse?.status) {
+				return CHECKLIST_STATUS.CONFIRMED;
 			} else {
 				return CHECKLIST_STATUS.REJECTED;
 			}
@@ -430,6 +479,28 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isFieldStatusVisible(): boolean {
 		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
+		if (this.item.incharge?.length && this.item.can_confirm?.length) {
+			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
+				return (
+					this.item.incharge.includes(IN_CHARGE.RECRUITER) ||
+					this.item.can_confirm.includes(IN_CHARGE.RECRUITER)
+				);
+			}
+
+			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+				return (
+					this.item.incharge.includes(IN_CHARGE.AGENCY) || this.item.can_confirm.includes(IN_CHARGE.AGENCY)
+				);
+			}
+
+			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+				return (
+					this.item.incharge.includes(IN_CHARGE.CANDIDATE) ||
+					this.item.can_confirm.includes(IN_CHARGE.CANDIDATE)
+				);
+			}
+		}
+
 		const whoDidTheLastAction = this.lastAction?.created_by;
 		return (
 			whoDidTheLastAction?.type !== USER_TYPES.ADMIN &&
@@ -532,7 +603,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const modal = this.modalService.open(DynamicDocumentModalComponent, {
 			size: 'xl',
 		});
-		modal.componentInstance.readOnly = !!this.getLastItem(this.itemValue?.actions || [])?.file;
+		modal.componentInstance.readOnly =
+			this.getLastItem(this.itemValue?.actions || [])?.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED;
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.result

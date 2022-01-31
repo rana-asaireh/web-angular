@@ -85,6 +85,7 @@ export interface CheckListItem {
 	selectedProjectLocations?: any[];
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
+	can_confirm: string[];
 }
 
 export interface ActionCategory {

@@ -424,12 +424,14 @@ export const CHECKLIST_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',
 	REJECTED: 'rejected',
+	CONFIRMED: 'confirmed',
 };
 
 export const CHECKLIST_STATUS_CODE = {
 	PENDING: 2,
 	ACCEPTED: 1,
 	REJECTED: 0,
+	CONFIRMED: 4,
 };
 
 export const SALARY_BENEFITS_TYPES = {

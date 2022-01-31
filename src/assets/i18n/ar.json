@@ -936,7 +936,11 @@
 			"exclude_countries_of_residence": "استبعاد دول الإقامة",
 			"country_of_residence": "بلد الإقامة",
 			"available_for_job_seeker": "متوفر للمرشح",
-			"criteria": "المعايير"
+			"criteria": "المعايير",
+			"confirm": "تأكيد",
+            "can_confirm": "يستطيع التأكيد",
+			"can_approve": "يستطيع الموافقة",
+			"variable_name": "إسم المتغير"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
@@ -1377,7 +1381,8 @@
 		"from": "من",
 		"to": "إلى",
 		"change_profile_picture": "تعديل الصورة الشخصية",
-		"print": "طباعة"
+		"print": "طباعة",
+		"submit_pdf": "حفظ PDF"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -2050,7 +2055,8 @@
 		"org_units": "وحدات الهيكل التنظيمي",
 		"job": "المسمى الوظيفي",
 		"view_job_details": "عرض تفاصيل الوظيفة",
-		"fill": "ملئ"
+		"fill": "ملئ",
+		"confirm": "تأكيد"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

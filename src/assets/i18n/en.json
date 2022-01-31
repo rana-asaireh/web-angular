@@ -1008,7 +1008,11 @@
             "exclude_countries_of_residence": "Exclude countries of residence",
             "country_of_residence": "Country Of Residence",
             "available_for_job_seeker": "Available for Job Seeker",
-            "criteria": "Criteria"
+            "criteria": "Criteria",
+            "confirm": "Confirm",
+            "can_confirm": "Can Confirm",
+            "can_approve": "Can Approve",
+            "variable_name": "Variable name"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",
@@ -1466,7 +1470,8 @@
         "from": "From",
         "to": "To",
         "change_profile_picture": "Change profile picture",
-        "print": "Print"
+        "print": "Print",
+        "submit_pdf": "Submit PDF"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -2166,6 +2171,8 @@
         "applied": "Applied",
         "questionnaire": "Questionnaire",
         "handled_by": "Handled by {{handledBy}}",
+        "confirmed_by": "Confirmed by {{confirmedBy}}",
+        "waiting_confirmation": "Waiting confirmation",
         "notice_period.1 week": "1 Week",
         "notice_period.2 weeks": "2 Weeks",
         "notice_period.3 weeks": "3 Weeks",
@@ -2195,7 +2202,8 @@
         "org_units": "Organization Units",
         "job": "Job",
         "view_job_details": "View Job Details",
-        "fill": "Fill document"
+        "fill": "Fill document",
+        "confirm": "Confirm"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
