@@ -473,7 +473,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	canConfirmCheckboxUpdated(): void {
 		const formValue = this.form?.getRawValue();
-
 		if (formValue[this.recruiterCanConfirm.key]) {
 			this.form?.get(this.uploadFromRecruiter.key)?.disable();
 		} else {
@@ -492,9 +491,16 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this.form?.get(this.uploadFromCandidate.key)?.enable();
 		}
 	}
-
 	closePopup(): void {
 		this.form?.markAllAsTouched();
+		if (
+			this.form?.value.uploadFromCandidate &&
+			!this.form?.value.uploadFromAgency &&
+			!this.form?.value.uploadFromRecruiter
+		) {
+			this.form?.removeControl(this.candidateCanConfirm.key);
+			this.form?.removeControl(this.availableForJobSeeker.key);
+		}
 		this.inChargeRequiredError = !this.isInChargeValid();
 		if (this.form?.valid && !this.inChargeRequiredError) {
 			const formValue = this.form.getRawValue();
