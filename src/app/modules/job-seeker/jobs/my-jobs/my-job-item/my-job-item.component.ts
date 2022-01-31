@@ -34,17 +34,16 @@ export class MyJobItemComponent implements OnInit {
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage._id === this.jobItem.current_stage.stage._id;
 			}) || null;
-		this.replcaeJunkStageWithUnsuccessfulStage(this.jobItem);
+		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
 		this.getWebsiteSettings();
 	}
 
-	replcaeJunkStageWithUnsuccessfulStage(jobItem: Applicant): void {
+	replaceJunkStageWithUnsuccessfulStageIfNeeded(jobItem: Applicant): void {
 		if (this.currentStage?.order === STAGE_ORDER.JUNK) {
-			jobItem.job_post.stages_clone.some(stage => {
-				if (stage.order === STAGE_ORDER.UNSUCCESSFUL && this.currentStage?.order === STAGE_ORDER.JUNK) {
-					this.currentStage = stage;
-				}
-			});
+			this.currentStage =
+				jobItem.job_post.stages_clone.find(stage => {
+					return stage.order === STAGE_ORDER.UNSUCCESSFUL && this.currentStage?.order === STAGE_ORDER.JUNK;
+				}) || this.currentStage;
 		}
 	}
 
