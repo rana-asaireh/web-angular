@@ -4,6 +4,14 @@
 	}
 }
 .remove-btn {
-	top: 2px;
-	right: 0;
+	top: 1px;
+	right: 1px;
+	height: 90%;
+	background-color: #ffffff;
+	:host-context([dir='rtl']) {
+		.remove-btn {
+			right: initial;
+			left: 1px;
+		}
+	}
 }

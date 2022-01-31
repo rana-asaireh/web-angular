@@ -33,6 +33,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	jobSeekerFieldsList!: JobSeekerDynamicField;
 	icons = INPUT_BUILDER_INPUTS_ICONS;
+	noResultsFound = false;
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -64,7 +65,8 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	): void {
 		this.fieldsBuilderService.getAvailableInputsList($event).subscribe((data: JobSeekerDynamicField) => {
 			this.jobSeekerFieldsList = data;
-			this.pagination.page = $event.page as number;
+			this.noResultsFound = !data.docs.length;
+			this.pagination.page = !isNaN($event.page as number) ? ($event.page as number) : 1;
 			this.setPagination(this.pagination.page, data.totalDocs, data.limit);
 		});
 	}
