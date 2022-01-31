@@ -2030,21 +2030,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	dropdownCleared(field: JobPostField): void {
-		if (field?.options?.length && field.key) {
-			// DropDown behave that if there is no data in user search it will return the old selected one.
-			// here if the user clicks on delete, it will re-generate the list.
-			let initValue = this.formInitialValue?.[field.key + 'Item'] || this.formInitialValue?.[field.key];
-			if (Array.isArray(initValue)) {
-				initValue = initValue[0];
-			}
-			if (initValue?.job_post === field?.options[0]?.value) {
-				field.options.length = 0;
-			}
+		if (field.options) {
+			field.options.length = 0;
 		}
-
-		if (!field.options?.length) {
-			this.loadDropdownByFieldName(field.key);
-		}
+		this.loadDropdownByFieldName(field.key);
 	}
 
 	dropDownSearch(event: any, field: JobPostField): void {
