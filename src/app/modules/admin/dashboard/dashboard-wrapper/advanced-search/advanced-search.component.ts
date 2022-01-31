@@ -87,6 +87,7 @@ export class AdvancedSearchComponent implements OnInit {
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelsObj: any = {};
+	queryString!: URLSearchParams;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -314,8 +315,12 @@ export class AdvancedSearchComponent implements OnInit {
 
 	onSubmit(): void {
 		// generate query string
-		const params = new URLSearchParams();
+		this.generateQueryString();
+		this.searchSubmitted.emit(this.queryString.toString());
+	}
 
+	generateQueryString(): void {
+		this.queryString = new URLSearchParams();
 		if (this.formGroup.value.posted_from) {
 			this.formGroup.value.posted_from = yearMonthDay(this.formGroup.value.posted_from);
 		}
@@ -331,23 +336,22 @@ export class AdvancedSearchComponent implements OnInit {
 				if (key === 'org_structure_units') {
 					Object.values(this.formGroup.value[key]).forEach((levelId: any) => {
 						if (levelId) {
-							params.append(key, levelId);
+							this.queryString.append(key, levelId);
 						}
 					});
 				} else {
-					params.set(key, this.formGroup.value[key]);
+					this.queryString.set(key, this.formGroup.value[key]);
 				}
 			}
 		}
-
-		this.searchSubmitted.emit(params.toString());
 	}
+
 	exportToExcel(): void {
-		this.jobPostListService
-			.exportPublishedJobs({ lang: this.currentUserService?.getCurrentLanguage()?.toUpperCase() })
-			.subscribe((data: any) => {
-				const fileName = data.file_key.split('_').splice(-1).join('_');
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
-			});
+		this.generateQueryString();
+		this.queryString.set('lang', this.currentUserService?.getCurrentLanguage()?.toUpperCase());
+		this.jobPostListService.exportPublishedJobs(this.queryString.toString()).subscribe((data: any) => {
+			const fileName = data.file_key.split('_').splice(-1).join('_');
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
+		});
 	}
 }
