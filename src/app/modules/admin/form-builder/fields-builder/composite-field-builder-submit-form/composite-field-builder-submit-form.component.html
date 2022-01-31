@@ -75,6 +75,7 @@
 			<div class="d-flex justify-content-end w-100 mt-2 px-4">
 				<hyr-button
 					(clicked)="submitCompositeForm()"
+					[disabled]="isButtonDisabled"
 					type="button"
 					classes="btn-primary mt-2 px-3"
 					[label]="this.compositeFieldId ? 'others.update' : 'others.create'"

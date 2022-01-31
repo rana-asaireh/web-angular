@@ -41,6 +41,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	currentMoveType = this.moveTypes.EXTERNAL;
 	compositeFieldsChildren: DynamicInput = { key: '', label: '', type: '', children: [] };
 	compositeFieldId = '';
+	isButtonDisabled = false;
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -95,6 +96,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	}
 
 	submitCompositeForm(): void {
+		this.isButtonDisabled = true;
 		if (this.compositeFieldId) {
 			this.updateCompositeField({
 				id: this.compositeFieldId,
@@ -125,6 +127,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 				}, REDIRECT_AFTER_TIME);
 			});
 		} else {
+			this.isButtonDisabled = false;
 			scrollToFirstInvalidControl();
 		}
 	}
@@ -144,6 +147,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 				}, REDIRECT_AFTER_TIME);
 			});
 		} else {
+			this.isButtonDisabled = false;
 			scrollToFirstInvalidControl();
 		}
 	}

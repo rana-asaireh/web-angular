@@ -3,7 +3,7 @@
 </h5>
 <div class="row">
 	<div
-		class="mb-2"
+		class="mb-2 form-control-md"
 		[ngClass]="{
 			'col-md-6 col-lg-4 px-0': !field.children?.length,
 			'col-12': field.children?.length,
@@ -57,7 +57,7 @@
 				>
 					<div class="d-flex flex-wrap col-md-11" [ngClass]="{ 'px-0': showCompositeWrapper }">
 						<div
-							class="col-md-6 col-lg-4 mb-3"
+							class="col-md-6 col-lg-4 mb-3 form-control-md"
 							[ngClass]="{
 								'd-none':
 									isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
@@ -121,7 +121,7 @@
 							*ngIf="
 								field.multiple &&
 								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&
-									subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1
+								subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls.length > 1
 							"
 						></hyr-button>
 					</div>
