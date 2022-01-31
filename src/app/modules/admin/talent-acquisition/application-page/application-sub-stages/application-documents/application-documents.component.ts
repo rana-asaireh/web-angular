@@ -1,11 +1,11 @@
 import { formatDate } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants';
 import { ApplicantDocument } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { FilesService } from '@shared/services/files.service';
-import { downloadFile as downloadFileUsingUrl, downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 
 @Component({
@@ -19,8 +19,8 @@ export class ApplicationDocumentsComponent implements OnInit {
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
-		private filesService: FilesService,
 		private currentUserService: CurrentUserService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -44,7 +44,7 @@ export class ApplicationDocumentsComponent implements OnInit {
 				const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 				document.roles = document.created_by.roles
 					.map(role => role.translations[lang]?.name || role.name)
-					.join(',');
+					.join(', ');
 			} else {
 				document.roles = document.created_by.type;
 			}
@@ -52,9 +52,7 @@ export class ApplicationDocumentsComponent implements OnInit {
 	}
 
 	downloadFile(document: ApplicantDocument): void {
-		this.filesService.getFile(document.file).subscribe(res => {
-			downloadFileUsingBlob(document.file, res);
-		});
+		downloadFileUsingUrl(apiPaths.files.getFile.replace('{file_key}', document.file), document.file);
 	}
 
 	downloadAllFiles(): void {
@@ -64,14 +62,17 @@ export class ApplicationDocumentsComponent implements OnInit {
 
 	renderLabel(document: ApplicantDocument): string {
 		return `<div class='fs-16'>
-      ${document.name}
-    </div>
-	<div class='d-flex justify-content-between'>
-    <div class='font-italic fs-10 text-truncate mr-2'>
-      <span class='info-label'>Uploaded by:</span> ${document.created_by.name} (${document.roles})
-    </div>
-    <div class='font-italic fs-10 text-truncate'>
-    <span class='info-label'>Date of upload:</span> ${formatDate(document.created_at, 'dd MMM, yyyy - HH:mma', 'en-US')}
-    </div></div>`;
+      				${document.name}
+    			</div>
+				<div class='d-flex justify-content-between'>
+    				<div class='font-italic fs-10 text-truncate mr-2'>
+      					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span> 
+						${document.created_by.name} (${document.roles})
+    				</div>
+    				<div class='font-italic fs-10 text-truncate date-label'>
+    					<span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span> 
+						${formatDate(document.created_at, 'dd MMM, yyyy - HH:mma', 'en-US')}
+    				</div>
+				</div>`;
 	}
 }

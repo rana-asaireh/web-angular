@@ -1475,7 +1475,8 @@
         "change_profile_picture": "Change profile picture",
         "print": "Print",
         "arabic": "Arabic",
-        "english": "English"
+        "english": "English",
+        "download_all": "Download All"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -2205,7 +2206,8 @@
         "job": "Job",
         "view_job_details": "View Job Details",
         "fill": "Fill document",
-        "documents": "Documents"
+        "documents": "Documents",
+        "date_of_upload": "Date of upload"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

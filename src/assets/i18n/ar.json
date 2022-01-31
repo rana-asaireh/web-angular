@@ -1386,7 +1386,8 @@
 		"change_profile_picture": "تعديل الصورة الشخصية",
 		"print": "طباعة",
 		"arabic": "العربية",
-		"english": "الانجليزية"
+		"english": "الانجليزية",
+		"download_all": "تحميل الكل"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -2060,7 +2061,8 @@
 		"job": "المسمى الوظيفي",
 		"view_job_details": "عرض تفاصيل الوظيفة",
 		"fill": "ملئ",
-		"documents": "المستندات"
+		"documents": "المستندات",
+		"date_of_upload": "تاريخ الرفع"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
