@@ -491,12 +491,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this.form?.get(this.uploadFromCandidate.key)?.enable();
 		}
 	}
-
-	checkIfCandidateInChargeAndOneWayUpload(): void {
-		this.form?.removeControl(this.candidateCanConfirm.key);
-		this.form?.removeControl(this.availableForJobSeeker.key);
-	}
-
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		if (
@@ -504,7 +498,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			!this.form?.value.uploadFromAgency &&
 			!this.form?.value.uploadFromRecruiter
 		) {
-			this.checkIfCandidateInChargeAndOneWayUpload();
+			this.form?.removeControl(this.candidateCanConfirm.key);
+			this.form?.removeControl(this.availableForJobSeeker.key);
 		}
 		this.inChargeRequiredError = !this.isInChargeValid();
 		if (this.form?.valid && !this.inChargeRequiredError) {
