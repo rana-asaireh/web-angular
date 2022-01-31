@@ -39,9 +39,9 @@ export class ApplicationDocumentsComponent implements OnInit {
 	}
 
 	translateRoles(documents: ApplicantDocument[]): void {
+		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 		documents.forEach(document => {
 			if (document.created_by.type === USER_TYPES.ADMIN) {
-				const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 				document.roles = document.created_by.roles
 					.map(role => role.translations[lang]?.name || role.name)
 					.join(', ');

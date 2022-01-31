@@ -7,7 +7,6 @@
 		<div *ngFor="let document of documents" class="p-1 document-card">
 			<hyr-list-card
 				[label]="renderLabel(document)"
-				labelClass="document-label"
 				[canDelete]="false"
 				[canEdit]="false"
 				[canDownload]="true"
