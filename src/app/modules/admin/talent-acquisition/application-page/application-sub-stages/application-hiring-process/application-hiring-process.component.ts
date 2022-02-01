@@ -19,7 +19,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Observable } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -182,7 +182,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.checklistActionService
 						.getChecklistValues(this.application._id, this.currentStage?._id || '')
 						.subscribe((responseList: ChecklistResponse[]) => {
-							const promises: Promise<any>[] = [];
+							const observables: Observable<any>[] = [];
 							// Check if the dynamic document has file upload (if there is file uploaded then its submitted no need for this)
 							responseList.forEach((response: ChecklistResponse) => {
 								if (
@@ -190,14 +190,18 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 									!response.actions[0]?.file &&
 									response.actions[0].input_definition.type === DYNAMIC_DOCUMENT
 								) {
-									promises.push(this.updateCheckListItem(response));
+									observables.push(this.updateCheckListItem(response));
 								}
 							});
 
-							Promise.all(promises).then(() => {
-								// After submiting all unsubmitted docs move to the next stage
+							if (observables.length) {
+								combineLatest(observables).subscribe(() => {
+									// After submiting all unsubmitted docs move to the next stage
+									this.submitMoveToStage();
+								});
+							} else {
 								this.submitMoveToStage();
-							});
+							}
 						});
 				} else {
 					this.submitMoveToStage();
@@ -222,8 +226,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	updateCheckListItem(response: ChecklistResponse): Promise<any> {
-		return new Promise((resolve, reject) => {
+	updateCheckListItem(response: ChecklistResponse): Observable<any> {
+		return new Observable(subscribe => {
 			this.dynamicDocumentService
 				.prepareDynamicDocumentContent(
 					response.actions[0].input_definition?.dynamic_document || '',
@@ -231,7 +235,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					response.actions[0].input_definition.answer,
 					this.currentStage,
 				)
-				.then((document: DynamicDocument) => {
+				.subscribe((document: DynamicDocument) => {
 					const updateChecklistItemPayload = {
 						stage_id: this.currentStage._id,
 						category_id: response.category._id,
@@ -245,15 +249,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
 						.subscribe(
 							res => {
-								resolve(res);
+								subscribe.next(res);
 							},
 							error => {
-								reject(error);
+								subscribe.error(error);
 							},
 						);
-				})
-				.catch(err => {
-					reject(err);
 				});
 		});
 	}

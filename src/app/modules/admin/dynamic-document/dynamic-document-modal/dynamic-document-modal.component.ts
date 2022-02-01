@@ -32,15 +32,14 @@ export class DynamicDocumentModalComponent implements OnInit {
 					this.checkListItem?.input_definition?.answer,
 					this.currentStage,
 				)
-				.then((data: DynamicDocument) => {
+				.subscribe((data: DynamicDocument) => {
 					this.dynamicDocument = data;
 					setTimeout(() => {
 						if (this.readOnly) {
 							this.disableInputs();
 						}
 					}, 0);
-				})
-				.catch(() => {});
+				});
 		}
 	}
 

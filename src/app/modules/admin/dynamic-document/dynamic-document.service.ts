@@ -7,7 +7,7 @@ import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
 import { Stage } from '@shared/models/stages.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { Observable } from 'rxjs';
+import { combineLatest, Observable, Subscriber } from 'rxjs';
 import { ListService } from '../dropdown-values/list/list.service';
 
 @Injectable({
@@ -52,8 +52,8 @@ export class DynamicDocumentService {
 		application: Applicant,
 		currentAnswer: any,
 		currentStage?: Stage,
-	): Promise<DynamicDocument> {
-		return new Promise((resolve, reject) => {
+	): Observable<DynamicDocument> {
+		return new Observable(subscribe => {
 			this.getById(id).subscribe(
 				(data: DynamicDocument) => {
 					if (data) {
@@ -98,106 +98,121 @@ export class DynamicDocumentService {
 
 						if (currentStage) {
 							// Check if there is any dropdown values to get values from backend
-							const dropdownValuesPromises: Promise<Item>[] = [];
+							const dropdownValuesObservables: Observable<Item>[] = [];
 							currentStage.categories?.forEach(category => {
 								category.check_list?.forEach(checkList => {
 									if (
 										checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
 										checkList.input_definition?.answer?.length
 									) {
-										dropdownValuesPromises.push(
-											this.listService
-												.getItem(
-													apiPaths.admin.dropdownValues[
-														checkList.input_definition?.dropdown_values_key || ''
-													],
-													checkList.input_definition?.answer[0],
-													DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-												)
-												.toPromise(),
+										dropdownValuesObservables.push(
+											this.listService.getItem(
+												apiPaths.admin.dropdownValues[
+													checkList.input_definition?.dropdown_values_key || ''
+												],
+												checkList.input_definition?.answer[0],
+												DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+											),
 										);
 									}
 								});
 							});
 
-							// After retrieving all dropdown values begin the replacement process
-							Promise.all(dropdownValuesPromises)
-								.then(dropdownValues => {
-									currentStage.categories?.forEach(category => {
-										category.check_list?.forEach(checkList => {
-											let value = '';
-											if (checkList.input_definition?.answer?.length) {
-												const answer = checkList.input_definition.answer || [];
-
-												// If date => format value
-												if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DATE) {
-													value += yearMonthDay(answer[0]);
-												} else if (
-													checkList.input_definition?.type ===
-													INPUT_BUILDER_TYPES.DROPDOWN_LIST
-												) {
-													// If list => get value from options inside definition
-													value += checkList.input_definition?.options?.find(
-														option => option._id === answer[0],
-													)?.option;
-												} else if (
-													checkList.input_definition?.type ===
-													INPUT_BUILDER_TYPES.DROPDOWN_VALUES
-												) {
-													// if dropdown values => get value from loaded values
-													value += dropdownValues.find(option => option._id === answer[0])
-														?.job_post;
-												} else {
-													// else => just assign the value
-													value += answer.join(', ');
-												}
-
-												if (checkList.input_definition.comment?.length) {
-													value += ' (' + checkList.input_definition.comment + ')';
-												}
-											}
-
-											variablesToReplace.push({
-												name: '${' + category.name + '_' + checkList.name + '}',
-												value,
-											});
-										});
-									});
-
-									this.replaceVariablesAndResolve(
-										documentContent,
-										data,
-										variablesToReplace,
-										resolve,
-										currentAnswer,
-									);
-								})
-								.catch(error => {
-									reject(error);
-								});
+							if (dropdownValuesObservables.length) {
+								// After retrieving all dropdown values begin the replacement process
+								combineLatest(dropdownValuesObservables).subscribe(
+									dropdownValues => {
+										this.prepareVariables(
+											currentStage,
+											dropdownValues,
+											variablesToReplace,
+											documentContent,
+											data,
+											currentAnswer,
+											subscribe,
+										);
+									},
+									error => subscribe.error(error),
+								);
+							} else {
+								this.prepareVariables(
+									currentStage,
+									[],
+									variablesToReplace,
+									documentContent,
+									data,
+									currentAnswer,
+									subscribe,
+								);
+							}
 						} else {
 							this.replaceVariablesAndResolve(
 								documentContent,
 								data,
 								variablesToReplace,
-								resolve,
+								subscribe,
 								currentAnswer,
 							);
 						}
 					} else {
-						resolve(data);
+						subscribe.next(data);
 					}
 				},
-				error => reject(error),
+				error => subscribe.error(error),
 			);
 		});
+	}
+
+	private prepareVariables(
+		currentStage: Stage,
+		dropdownValues: Item[],
+		variablesToReplace: { name: string; value: string }[],
+		documentContent: string,
+		data: DynamicDocument,
+		currentAnswer: any[],
+		subscribe: Subscriber<DynamicDocument>,
+	): void {
+		currentStage.categories?.forEach(category => {
+			category.check_list?.forEach(checkList => {
+				let value = '';
+				if (checkList.input_definition?.answer?.length) {
+					const answer = checkList.input_definition.answer || [];
+
+					// If date => format value
+					if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DATE) {
+						value = yearMonthDay(answer[0]);
+					} else if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST) {
+						// If list => get value from options inside definition
+						value =
+							checkList.input_definition?.options?.find(option => option._id === answer[0])?.option || '';
+					} else if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+						// if dropdown values => get value from loaded values
+						value = dropdownValues.find(option => option._id === answer[0])?.job_post || '';
+					} else {
+						// else => just assign the value
+						value = answer.join(', ');
+					}
+
+					if (checkList.input_definition.comment?.length) {
+						value += ' (' + checkList.input_definition.comment + ')';
+					}
+				}
+
+				variablesToReplace.push({
+					name: '${' + category.name + '_' + checkList.name + '}',
+					value,
+				});
+			});
+		});
+
+		this.replaceVariablesAndResolve(documentContent, data, variablesToReplace, subscribe, currentAnswer);
 	}
 
 	private replaceVariablesAndResolve(
 		documentContent: string,
 		data: DynamicDocument,
 		variablesToReplace: { name: string; value: string }[],
-		resolve: (document: DynamicDocument) => void,
+		subscribe: Subscriber<DynamicDocument>,
 		currentAnswer: any[],
 	): void {
 		variablesToReplace.forEach(variable => {
@@ -205,7 +220,7 @@ export class DynamicDocumentService {
 		});
 
 		data.content = this.fillInputsWithValues(documentContent, currentAnswer);
-		resolve(data);
+		subscribe.next(data);
 	}
 
 	fillInputsWithValues(documentContent: string, answer: any[]): string {
