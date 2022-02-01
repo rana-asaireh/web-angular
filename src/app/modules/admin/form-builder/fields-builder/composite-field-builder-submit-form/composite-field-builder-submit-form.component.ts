@@ -114,18 +114,23 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 
 	createCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.fieldsBuilderService.addCompositeField($event).subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('settings.form_builder.new_composite_field_added_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				setTimeout(() => {
-					this.router.navigate(['/admin/form-builder/fields-builder']);
-				}, REDIRECT_AFTER_TIME);
-			});
+			this.fieldsBuilderService.addCompositeField($event).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('settings.form_builder.new_composite_field_added_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					setTimeout(() => {
+						this.router.navigate(['/admin/form-builder/fields-builder']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
+					this.isButtonDisabled = false;
+				},
+			);
 		} else {
 			this.isButtonDisabled = false;
 			scrollToFirstInvalidControl();
@@ -134,18 +139,23 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 
 	updateCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.fieldsBuilderService.updateCompositeField($event).subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('settings.form_builder.field_updated_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				setTimeout(() => {
-					this.router.navigate(['/admin/form-builder/fields-builder']);
-				}, REDIRECT_AFTER_TIME);
-			});
+			this.fieldsBuilderService.updateCompositeField($event).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('settings.form_builder.field_updated_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					setTimeout(() => {
+						this.router.navigate(['/admin/form-builder/fields-builder']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
+					this.isButtonDisabled = false;
+				},
+			);
 		} else {
 			this.isButtonDisabled = false;
 			scrollToFirstInvalidControl();

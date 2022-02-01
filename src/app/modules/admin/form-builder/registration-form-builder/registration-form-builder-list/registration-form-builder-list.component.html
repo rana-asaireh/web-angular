@@ -35,6 +35,7 @@
 				<div dndPlaceholderRef class="dnd-placeholder"></div>
 				<div
 					*ngFor="let item of form; let index = index"
+					[dndDisableDragIf]="item?.deleted"
 					[dndDraggable]="item"
 					dndEffectAllowed="move"
 					(dndMoved)="
@@ -47,7 +48,10 @@
 					"
 					class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mb-2 p-2 w-100 bg-white registration-form-card"
 				>
-					<div class="d-flex text-black-50 cursor-move col-md-9 col-lg-10 px-0">
+					<div
+						class="d-flex text-black-50 col-md-9 col-lg-10 px-0"
+						[ngClass]="{ 'cursor-move': !item?.deleted }"
+					>
 						<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">{{ item?.name }}</h6>
 					</div>
 					<div class="d-flex justify-content-end w-100">
@@ -65,7 +69,7 @@
 							font="fs-15"
 							classes="btn-sm primary-border p-1 text-danger mx-1"
 							(clicked)="deleteOrRestoreRegistrationForm(item)"
-							*ngIf="canDelete && !item.selected"
+							*ngIf="(canDelete && !item.selected) || (canDelete && item?.deleted)"
 						></hyr-button>
 					</div>
 				</div>
