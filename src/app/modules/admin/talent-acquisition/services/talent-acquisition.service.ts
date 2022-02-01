@@ -161,6 +161,7 @@ export class TalentAcquisitionService {
 				id: index,
 				key: item._id,
 				value: item.job_seeker || item.name,
+				translations: item.translations,
 			});
 		});
 
