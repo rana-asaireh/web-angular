@@ -8,7 +8,8 @@ import { Applicant, Stage2 } from '@shared/models/applicant';
 import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { STAGE_ORDER } from '@shared/constants';
+import { STAGE_ORDER, USER_TYPES } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -20,7 +21,9 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 	canSeeStages = true;
+	stagesList: Stage[] = [];
 	constructor(
+		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private jobSeekerJobService: JobSeekerJobsService,
 		private toastService: ToastService,
@@ -35,6 +38,9 @@ export class MyJobItemComponent implements OnInit {
 				return stage._id === this.jobItem.current_stage.stage._id;
 			}) || null;
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
+		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+			this.jobItem.job_post?.stages_clone.pop();
+		}
 		this.getWebsiteSettings();
 	}
 
