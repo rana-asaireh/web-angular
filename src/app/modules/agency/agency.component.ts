@@ -39,8 +39,6 @@ export class AgencyComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.sharedApplicationsPermission =
-			this.currentUserService.isSuperAdmin() || this.currentUserService.getUserType() === 'Agency';
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.agencyId = params.get('id') as string;
 			this.getAgencyStatistics(this.agencyId);
@@ -64,6 +62,10 @@ export class AgencyComponent implements OnInit {
 	}
 
 	initRoles(): void {
+		this.sharedApplicationsPermission =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.getUserType() === USER_TYPES.AGENCY ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_SHARED_APPLICATIONS);
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}

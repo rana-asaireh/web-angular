@@ -149,6 +149,7 @@ export const ADMIN_ROLES = {
 	AGENCY_DOCUMENTS_UPDATE: 'agencies_documents_update',
 	AGENCY_DOCUMENTS_DELETE: 'agencies_documents_delete',
 	AGENCY_DOCUMENTS_LIST: 'agencies_documents_list',
+	AGENCY_SHARED_APPLICATIONS: 'agencies_shared_applications',
 	LOCATIONS_UPDATE: 'locations_update',
 	LOCATIONS_DELETE: 'locations_delete',
 	LOCATIONS_CREATE: 'locations_create',
