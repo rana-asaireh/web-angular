@@ -69,7 +69,10 @@
 							font="fs-15"
 							classes="btn-sm primary-border p-1 text-danger mx-1"
 							(clicked)="deleteOrRestoreRegistrationForm(item)"
-							*ngIf="(canDelete && !item.selected) || (canDelete && item?.deleted)"
+							*ngIf="
+								((canDelete && !item.selected) || (canDelete && item?.deleted)) &&
+								item.dynamic_registration_form
+							"
 						></hyr-button>
 					</div>
 				</div>
