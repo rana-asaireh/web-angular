@@ -24,6 +24,10 @@ export interface DynamicInput {
 	multiple?: boolean;
 	deleted?: boolean;
 	dynamic_document?: string;
+	dependency?: Dependency[];
+	keyReference?: number;
+	isHidden?: boolean;
+	isHiddenByCompoField?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -33,17 +37,26 @@ export interface DynamicInputConfigs {
 	isSwitch?: boolean;
 	switchSize?: string;
 	focus?: boolean;
-	radioListClasses?: string;
 	multiple?: boolean;
+	isReadOnly?: boolean;
+	orderMaxLimit?: number;
+	radioListClasses?: string;
+	translationsPrefix?: string;
+	defaultEmpty?: boolean;
+	accepted_upload_types?: any;
+	with_bar?: boolean;
+	vertical?: boolean;
+	enum?: true;
 }
 
 export interface Validations {
 	exists?: boolean;
-	minLength?: number;
-	maxLength?: number;
-	email?: boolean;
-	max_date?: string;
-	is_number?: boolean;
+	isEmail?: boolean;
+	isUnique?: boolean;
+	isFloat?: boolean;
+	max?: number;
+	min?: number;
+	isIn?: any;
 }
 
 export interface Option {
@@ -51,4 +64,13 @@ export interface Option {
 	option: string;
 	label?: string;
 	with_comment?: boolean;
+}
+
+export interface Dependency {
+	action: any;
+	affected_field: any;
+	affected_field_value: any;
+	affecting_field_value: any;
+	condition: any;
+	other_field_to_be_equaled: any;
 }

@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES, INPUT_DEPENDENCY_ACTIONS, INPUT_DEPENDENCY_CONDITIONS } from '@shared/constants';
 import { snakeCase } from '@shared/utilities/string';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,24 +11,63 @@ import { snakeCase } from '@shared/utilities/string';
 export class InputBuilderService {
 	constructor() {}
 
-	formatPayLoad(formGroup: FormGroup): DynamicInput {
+	formatPayLoad(formGroup: FormGroup, inputData: DynamicInput | null = null): DynamicInput {
 		const formValues = formGroup.value;
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
-			key: formValues.inputLabel ? snakeCase(formValues.inputLabel).trim() : snakeCase(formValues.inputKey),
+			key: formValues.inputLabel
+				? snakeCase(formValues.inputLabel)?.replace(/[^أ-يa-zA-Z0-9_]/g, '')
+				: snakeCase(formValues.inputKey)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
 			label: formValues.inputLabel,
 			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
+			...(isNotNullable(formValues.multiple) && { multiple: formValues.multiple }),
 			validations: {
 				exists: !!formValues.isRequired,
+				isFloat: !!formValues.isFloat,
+				isEmail: !!formValues.isEmail,
+				...(isNotNullable(formValues.isUnique) && { isUnique: formValues.isUnique }),
+				...(!!(isNotNullable(formValues.min) && formValues.inputLength) && { min: formValues.min }),
+				...(!!(isNotNullable(formValues.max) && formValues.inputLength) && { max: formValues.max }),
+				...(isNotNullable(formValues.accepted_upload_types) && { isIn: formValues.accepted_upload_types }),
+			},
+			config: {
+				...(isNotNullable(inputData) && { ...inputData?.config }),
+				...(isNotNullable(formValues.withBar) && { with_bar: formValues.withBar }),
+				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
+					_id: option._id,
 					option: option.choice,
 					with_comment: option.withComment || false,
 				};
 			}),
 			dropdown_values_key: formValues.dropdownValues,
 			dynamic_document: formValues.dynamic_document,
+			dependency: formValues.dependency,
 		};
+	}
+
+	checkIfAllDependenciesAreValid(dependencies: Dependency[]): boolean {
+		return dependencies?.every((dependency: Dependency) => {
+			return (
+				((dependency.affected_field &&
+					dependency.condition &&
+					dependency.action &&
+					dependency.action !== INPUT_DEPENDENCY_ACTIONS.SET_VALUE) ||
+					(dependency.affected_field &&
+						dependency.condition &&
+						dependency.action === INPUT_DEPENDENCY_ACTIONS.SET_VALUE &&
+						dependency.affected_field_value)) &&
+				(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.VALUE_EQUAL &&
+						(dependency.affecting_field_value.length || dependency.affecting_field_value.year)) ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
+						(dependency.affecting_field_value.length || dependency.affecting_field_value.year) &&
+						dependency.other_field_to_be_equaled) ||
+					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_SAME_VALUE &&
+						dependency.other_field_to_be_equaled))
+			);
+		});
 	}
 }

@@ -1,4 +1,5 @@
 import { AgePipe } from '@shared/pipes/age.pipe';
+import { CustomFieldValuePipe } from './profile/pipe/custom-field-value.pipe';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -62,8 +63,13 @@ import { UploadCvFormComponent } from './complete-registration-form/profile-form
 import { EducationFormComponent } from './complete-registration-form/profile-forms-components/educations-form/education-form/education-form.component';
 import { RegistrationFormsListComponent } from './registration-form/components/registration-forms-list/registration-forms-list.component';
 import { RegistrationFormsListContainerComponent } from './registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
+import { RegistrationFormComponent } from './registration-form/registration-form.component';
+import { FormBuilderModule } from '../admin/form-builder/form-builder.module';
 import { InternalDatabasePersonalInformationFormComponent } from './profile/profile-components/personal-information/profile-personal-information-form/internal-database-personal-information-form/internal-database-personal-information-form.component';
 import { InternalDatabaseWorkExperienceFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/internal-database-work-experience-form/internal-database-work-experience-form.component';
+import { RegistrationFormSectionFormComponent } from './registration-form/components/registration-form-section-form/registration-form-section-form.component';
+import { ProfileCustomFieldsComponent } from './profile/profile-components/profile-custom-fields/profile-custom-fields.component';
+import { EditCustomProfileSectionModalComponent } from './profile/profile-components/profile-custom-fields/edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -123,11 +129,24 @@ const components = [
 	RegistrationFormsListContainerComponent,
 	InternalDatabasePersonalInformationFormComponent,
 	InternalDatabaseWorkExperienceFormComponent,
+	RegistrationFormComponent,
+	RegistrationFormSectionFormComponent,
+	ProfileCustomFieldsComponent,
+	EditCustomProfileSectionModalComponent,
+	CustomFieldValuePipe,
 ];
 @NgModule({
-	declarations: [components],
-	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
-	providers: [AgePipe],
+	declarations: components,
+	imports: [
+		CommonModule,
+		JobSeekerRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		NgbNavModule,
+		NgbModule,
+		FormBuilderModule,
+	],
+	providers: [AgePipe, CustomFieldValuePipe],
 	exports: [components],
 })
 export class JobSeekerModule {}

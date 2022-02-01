@@ -31,7 +31,14 @@
 					<span class="text-body" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
 					<span class="text-body" *ngIf="currentWorkExperience">{{ currentWorkExperience?.company }}</span>
 					<span class="text-body" *ngIf="currentWorkExperience"
-						>{{ currentWorkExperience?.city?.job_seeker }},
+						>{{ currentWorkExperience?.city?.job_seeker }}
+						<span
+							*ngIf="
+								fields?.current_city_of_residence?.job_seeker &&
+								fields?.current_country_of_residence?.job_seeker
+							"
+							>,</span
+						>
 						{{ currentWorkExperience?.country?.job_seeker }}</span
 					>
 					<span>{{ fields?.registration_form?.name }}</span>
@@ -56,7 +63,14 @@
 					<span
 						class="text-body"
 						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
-						>{{ fields?.current_city_of_residence?.job_seeker }},
+						>{{ fields?.current_city_of_residence?.job_seeker }}
+						<span
+							*ngIf="
+								fields?.current_city_of_residence?.job_seeker &&
+								fields?.current_country_of_residence?.job_seeker
+							"
+							>,</span
+						>
 						{{ fields?.current_country_of_residence?.job_seeker }}</span
 					>
 					<span class="text-body" *ngIf="schema.email">{{ fields.email }}</span>

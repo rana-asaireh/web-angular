@@ -1,0 +1,32 @@
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Translation } from '@shared/models/translations.model';
+
+export interface RegistrationFormSection {
+	_id?: string;
+	title: string;
+	fields: DynamicInput[];
+}
+
+export interface RegistrationFormStep {
+	_id?: string;
+	order: number;
+	steps_count: number;
+	sections: RegistrationFormSection[];
+}
+
+export interface RegistrationForm {
+	_id: string;
+	main?: boolean;
+	selected?: boolean;
+	deleted?: boolean;
+	name: string;
+	icon: string;
+	image: string;
+	is_background: boolean;
+	dynamic_registration_form?: boolean;
+	steps: RegistrationFormStep[];
+	// TODO:: to update TranslationDropdownValue to general name
+	translations: Translation;
+	createdAt?: Date;
+	updatedAt?: Date;
+}

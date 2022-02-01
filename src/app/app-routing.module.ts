@@ -143,6 +143,11 @@ const routes: Routes = [
 						m => m.DynamicDocumentsModule,
 					),
 			},
+			{
+				path: 'form-builder',
+				loadChildren: () =>
+					import('./modules/admin/form-builder/form-builder.module').then(m => m.FormBuilderModule),
+			},
 		],
 	},
 	{

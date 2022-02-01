@@ -6,7 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -17,6 +17,7 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -149,6 +150,21 @@ export class SettingsFormComponent implements OnInit {
 			{ id: 11, key: 'marital_status', value: 'marital_status' },
 		],
 	});
+	newDynamicRegistrationForm: DynamicInput = {
+		key: 'dynamic_registration_form',
+		label: 'technical_settings.show_dynamic_registration_form',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -208,6 +224,7 @@ export class SettingsFormComponent implements OnInit {
 					jobseeker_sector: websiteSettings.default_values.jobseeker_sector?._id,
 				};
 			}
+			formValue.dynamic_registration_form = websiteSettings.dynamic_registration_form;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.script = websiteSettings.script;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
@@ -260,6 +277,7 @@ export class SettingsFormComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
+			console.log(this.formGroup.value);
 			const body = {
 				default_values: {
 					...(this.formGroup.value.job_post_country_of_residence && {
@@ -285,6 +303,7 @@ export class SettingsFormComponent implements OnInit {
 					return item.label || item;
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
+				dynamic_registration_form: this.formGroup.value.dynamic_registration_form,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
 				...(this.formGroup.value.script && {

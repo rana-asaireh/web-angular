@@ -78,6 +78,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
 			const fileKey = this.fields.cvs.find(item => item.default).file;
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
+		} else if (this.fields?.cvs?.[0]) {
+			const fileKey = this.fields.cvs[0]?.file;
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
 		}
 	}
 	socialLinks(): any[] {

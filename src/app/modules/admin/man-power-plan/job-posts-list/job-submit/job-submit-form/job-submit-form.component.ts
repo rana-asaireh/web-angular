@@ -931,7 +931,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	getRegistrationForms(): void {
-		this.registrationFormService.getRegistrationFormList().subscribe(data => {
+		this.registrationFormService.getRegistrationFormList().subscribe((data: any) => {
 			this.registrationForms = data;
 			this.registrationFormsDropdown.options = this.registrationForms.map((registrationForm, index) => {
 				return {

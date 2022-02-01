@@ -21,6 +21,7 @@ import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.ser
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
+
 @Component({
 	selector: 'hyr-dropdown-values-renderer',
 	templateUrl: './dropdown-values-renderer.component.html',
@@ -33,6 +34,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Input() dropdownType = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
+	@Input() keyReference: number | undefined;
 	@Input() inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -50,6 +52,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
+	formattedResponseData: any;
 	hasTranslations = true;
 	checkValueExistsOnChange = false;
 
@@ -82,6 +85,23 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			this.form?.get(this.fieldSchema.key)?.reset();
 		}
 		this.initControl();
+
+		// update if its affected field for other dependency field
+		if (
+			changes.keyReference &&
+			changes.keyReference.currentValue !== changes.keyReference.previousValue &&
+			(((this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) &&
+				this.selectedCountry) ||
+				(this.dropdownKey !== DROPDOWN_VALUES.CITIES && this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES))
+		) {
+			this.fieldSchema = {
+				...new Dropdown({
+					...this.inputSchema,
+					options: this.fieldSchema ? this.fieldSchema.options : [],
+				}),
+			};
+			this.loadList();
+		}
 	}
 
 	initControl(): void {
@@ -124,6 +144,10 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	loadList(term: string = ''): void {
+		// for nationalities populate the countries as options
+		if (this.dropdownKey === DROPDOWN_VALUES.NATIONALITIES) {
+			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
+		}
 		if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
 			this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 				this.setupDropDownOptions(data.docs);
@@ -138,10 +162,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			const dropDownList = apiPaths.admin.dropdownValues[this.dropdownKey];
 			this.listService
 				.getList(
-					dropDownList || apiPaths.admin.dropdownValues,
+					apiPaths.admin.dropdownValues[this.dropdownKey],
 					options,
 					dropDownList ? this.dropdownType : this.dropdownKey,
-					this.hasTranslations,
 				)
 				.subscribe(data => {
 					this.setupDropDownOptions(data.docs);
@@ -150,10 +173,23 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	setupDropDownOptions(responseData: any[]): void {
+		this.formattedResponseData = responseData;
+
+		// if there is orderMaxLimit then limit the list to the max of this order
+		if (this.inputSchema.config?.orderMaxLimit) {
+			this.formattedResponseData = responseData?.filter((item: any) => {
+				return item.order <= this.inputSchema.config?.orderMaxLimit;
+			});
+		}
+
+		if (!this.fieldSchema.options) {
+			this.fieldSchema.options = [];
+		}
+
 		this.fieldSchema.options?.splice(
 			0,
 			this.fieldSchema.options.length,
-			...responseData?.map((option: any, index: number) => {
+			...this.formattedResponseData?.map((option: any, index: number) => {
 				return {
 					id: index,
 					key: option._id,

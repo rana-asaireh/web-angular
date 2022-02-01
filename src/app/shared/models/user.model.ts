@@ -26,7 +26,7 @@ export interface User {
 	last_sign_in_ip: string;
 	preferred_lang: string;
 	nationality?: string;
-	registration_form?: string;
+	registration_form?: any;
 	__v: number;
 	parent?: Agency;
 	profile_picture?: string;

@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
-import { LeftNavItem } from '../../models/left-nav.model';
+import { LeftNavItem } from '@shared/models/left-nav.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
@@ -492,6 +492,25 @@ export class LeftNavService {
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						link: '/admin/job-exportable-fields',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_LIST),
+					},
+					{
+						title: 'settings.form_builder.reg_form_builder',
+						link: '/admin/form-builder',
+						hasPermission: true,
+						children: [
+							{
+								title: 'settings.form_builder.fields_builder',
+								link: '/admin/form-builder/fields-builder',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST,
+								),
+							},
+							{
+								title: 'settings.form_builder.reg_form_builder',
+								link: '/admin/form-builder/registration-form',
+								hasPermission: true,
+							},
+						],
 					},
 					{
 						title: 'settings.dictionary.dictionary',
