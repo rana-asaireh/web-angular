@@ -21,7 +21,6 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 	canSeeStages = true;
-	stagesList: Stage[] = [];
 	constructor(
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
