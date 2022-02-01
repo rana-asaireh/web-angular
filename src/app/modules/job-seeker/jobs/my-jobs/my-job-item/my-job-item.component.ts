@@ -37,10 +37,17 @@ export class MyJobItemComponent implements OnInit {
 				return stage._id === this.jobItem.current_stage.stage._id;
 			}) || null;
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			this.jobItem.job_post?.stages_clone.pop();
-		}
+		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
 		this.getWebsiteSettings();
+	}
+
+	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {
+		if (
+			stages[stages.length - 1].order === STAGE_ORDER.JUNK &&
+			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
+		) {
+			stages.pop();
+		}
 	}
 
 	replaceJunkStageWithUnsuccessfulStageIfNeeded(jobItem: Applicant): void {
