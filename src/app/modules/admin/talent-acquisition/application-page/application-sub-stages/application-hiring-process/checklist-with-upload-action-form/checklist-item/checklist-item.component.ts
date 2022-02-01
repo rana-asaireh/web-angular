@@ -603,8 +603,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const modal = this.modalService.open(DynamicDocumentModalComponent, {
 			size: 'xl',
 		});
-		modal.componentInstance.readOnly =
-			this.getLastItem(this.itemValue?.actions || [])?.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED;
+		modal.componentInstance.readOnly = !this.isEnabledChecklistItem();
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.result

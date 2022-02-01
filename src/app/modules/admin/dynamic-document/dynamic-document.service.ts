@@ -85,6 +85,10 @@ export class DynamicDocumentService {
 								name: '${Candidate_Marital_Status}',
 								value: application?.jobseeker?.marital_status?.job_seeker,
 							},
+							{
+								name: '${Base_Url}',
+								value: window.location.origin,
+							},
 						];
 
 						variablesToReplace.forEach(variable => {
