@@ -1,4 +1,5 @@
 import { DropdownListItem } from './dropdown-list-item.model';
+import { Currency } from './internal-database.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -14,6 +15,7 @@ export interface WebsiteSettings {
 	employer_registration: boolean;
 	job_approval: boolean;
 	default_currency: string;
+	default_currency_obj: Currency;
 	default_values?: WebsiteSettingsDefaultValues;
 	show_national_id?: boolean;
 	script?: string;

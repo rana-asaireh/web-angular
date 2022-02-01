@@ -2998,7 +2998,8 @@
         "criteriaGender": "criteriaGender",
         "criteriaApplicantNationality": "criteriaApplicantNationality",
         "date_of_birth": "date_of_birth",
-        "marital_status": "marital_status"
+        "marital_status": "marital_status",
+        "default_currency": "Default Currency"
     },
     "internal_database": {
         "current_status": "Current Status",
