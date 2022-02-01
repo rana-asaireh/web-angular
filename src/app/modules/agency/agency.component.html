@@ -77,7 +77,7 @@
 			</ng-template>
 		</li>
 		<li
-			*ngIf="sharedApplicationsPermission"
+			*ngIf="canListSharedApplication"
 			ngbNavItem="shared_applications"
 			(click)="changeTab('shared_applications')"
 		>

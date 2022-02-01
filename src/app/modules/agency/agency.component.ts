@@ -25,7 +25,7 @@ export class AgencyComponent implements OnInit {
 	canDelete = false;
 	isAgencyAdmin = true;
 	addAgencyModalReference: NgbModalRef | null = null;
-	sharedApplicationsPermission = false;
+	canListSharedApplication = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -62,7 +62,7 @@ export class AgencyComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.sharedApplicationsPermission =
+		this.canListSharedApplication =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.getUserType() === USER_TYPES.AGENCY ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_SHARED_APPLICATIONS);
