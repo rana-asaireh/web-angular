@@ -196,7 +196,7 @@ export class DynamicDocumentService {
 	private replaceVariablesAndResolve(
 		documentContent: string,
 		data: DynamicDocument,
-		variablesToReplace: any[],
+		variablesToReplace: { name: string; value: string }[],
 		resolve: (document: DynamicDocument) => void,
 		currentAnswer: any[],
 	): void {
