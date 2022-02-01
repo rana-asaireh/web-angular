@@ -4,10 +4,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
 import { JobSeeker } from '@shared/models/applicant';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-
 @Component({
 	selector: 'hyr-applicant-main-info',
 	templateUrl: './applicant-main-info.component.html',
@@ -22,11 +22,14 @@ export class ApplicantMainInfoComponent implements OnInit {
 
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() applicationDate = new Date();
+	@Input() jobPost!: JobPostGETModel | undefined;
+
 	applicantAvatar = '';
 	currentCompany!: WorkExperience;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
 	ngOnInit(): void {
+		console.log(this.jobPost);
 		if (this.jobSeekerData.profile_picture) {
 			this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.jobSeekerData.profile_picture);
 		}
@@ -56,6 +59,8 @@ export class ApplicantMainInfoComponent implements OnInit {
 	}
 
 	goToApplicantInfo(): void {
-		this.router.navigate(['/admin/talent-acquisition/candidate-search/profile/' + this.jobSeekerData._id]);
+		if (this.jobPost) {
+			this.router.navigate(['/admin/talent-acquisition/application/' + this.jobPost._id]);
+		}
 	}
 }
