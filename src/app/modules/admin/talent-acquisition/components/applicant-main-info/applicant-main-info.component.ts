@@ -1,10 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
 import { JobSeeker } from '@shared/models/applicant';
-import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
@@ -14,22 +12,15 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 	styleUrls: ['./applicant-main-info.component.scss'],
 })
 export class ApplicantMainInfoComponent implements OnInit {
-	constructor(
-		private currentUserService: CurrentUserService,
-		public translateService: TranslateService,
-		private router: Router,
-	) {}
+	constructor(private currentUserService: CurrentUserService, public translateService: TranslateService) {}
 
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() applicationDate = new Date();
-	@Input() jobPost!: JobPostGETModel | undefined;
-
 	applicantAvatar = '';
 	currentCompany!: WorkExperience;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
 	ngOnInit(): void {
-		console.log(this.jobPost);
 		if (this.jobSeekerData.profile_picture) {
 			this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.jobSeekerData.profile_picture);
 		}
@@ -56,11 +47,5 @@ export class ApplicantMainInfoComponent implements OnInit {
 
 		// or return no company
 		return {};
-	}
-
-	goToApplicantInfo(): void {
-		if (this.jobPost) {
-			this.router.navigate(['/admin/talent-acquisition/application/' + this.jobPost._id]);
-		}
 	}
 }
