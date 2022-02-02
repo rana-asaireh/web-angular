@@ -238,7 +238,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				key: 'apply_applicant',
 				icon: 'fact_check',
 				title: settings.can_apply_candidate_to_job
-					? 'candidate_search.apply'
+					? 'candidate_search.shortlist_against_a_job'
 					: 'candidate_search.invite_candidate_to_apply',
 				message: settings.can_apply_candidate_to_job
 					? 'supre_to_move_this_candidate_to_applied'
