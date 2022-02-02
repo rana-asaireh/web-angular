@@ -84,11 +84,15 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			}
 			// check for agency
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				return item.incharge.includes(USER_TYPES.AGENCY);
+				return item.incharge.includes(USER_TYPES.AGENCY) || item.can_confirm?.includes(IN_CHARGE.AGENCY);
 			}
 			// check if candidate
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-				return item.incharge.includes(IN_CHARGE.CANDIDATE) || item.available_for_job_seeker;
+				return (
+					item.incharge.includes(IN_CHARGE.CANDIDATE) ||
+					item.can_confirm?.includes(IN_CHARGE.CANDIDATE) ||
+					item.available_for_job_seeker
+				);
 			}
 		}
 		return false;

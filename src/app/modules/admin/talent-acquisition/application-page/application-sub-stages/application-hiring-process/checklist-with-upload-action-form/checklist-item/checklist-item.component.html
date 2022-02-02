@@ -14,6 +14,13 @@
 						classes="mx-1 btn-outline-primary"
 						(clicked)="viewFile()"
 					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.confirm"
+						classes="mx-1 btn-outline-primary"
+						(clicked)="checklistItemApproval(true)"
+						*ngIf="canConfirm()"
+					></hyr-button>
+
 					<!-- rejected action allows lower role to re upload doc -->
 					<hyr-button
 						label="talent_acquisition.approve"
@@ -52,7 +59,7 @@
 					[inputData]="checklistItemInputDefinition"
 					[disabled]="!enabledChecklistItem"
 				></hyr-dynamic-input-painter>
-				<div class="d-flex justify-content-start my-2">
+				<div class="d-flex justify-content-end my-2">
 					<hyr-button
 						*ngIf="enabledChecklistItem && item.input_definition?.type !== DYNAMIC_DOCUMENT"
 						classes="btn-outline-primary btn-sm"
@@ -62,7 +69,7 @@
 					></hyr-button>
 					<hyr-button
 						*ngIf="enabledChecklistItem && item.input_definition?.type === DYNAMIC_DOCUMENT"
-						classes="btn-primary btn-sm"
+						classes="btn-primary btn-sm mx-1"
 						(clicked)="openDynamicDocumentModal()"
 						label="talent_acquisition.fill"
 					></hyr-button>
@@ -71,6 +78,20 @@
 						classes="btn-outline-primary btn-sm"
 						(clicked)="viewFile()"
 						label="talent_acquisition.view"
+					></hyr-button>
+				</div>
+				<div class="d-flex justify-content-end my-2" *ngIf="item.input_definition?.type">
+					<hyr-button
+						label="talent_acquisition.approve"
+						classes="mx-1 btn-outline-success btn-sm"
+						(clicked)="checklistItemApproval(true)"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.reject"
+						classes="mx-1 btn-outline-danger btn-sm"
+						(clicked)="showChecklistItemRejectionModal()"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 				</div>
 				<div
@@ -118,6 +139,26 @@
 				| translate
 					: {
 							handledBy: lastAction?.created_by?.name
+					  }
+		}}
+	</label>
+	<label
+		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
+		[ngClass]="{ 'align-self-center': item.document }"
+		*ngIf="item.document && item.can_confirm?.length && getFieldStatus() !== CHECKLIST_STATUS.CONFIRMED"
+	>
+		{{ 'talent_acquisition.waiting_confirmation' | translate }}
+	</label>
+	<label
+		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
+		[ngClass]="{ 'align-self-center': item.document }"
+		*ngIf="item.document && item.can_confirm?.length && getFieldStatus() === CHECKLIST_STATUS.CONFIRMED"
+	>
+		{{
+			'talent_acquisition.confirmed_by'
+				| translate
+					: {
+							confirmedBy: lastAction?.response?.by?.name
 					  }
 		}}
 	</label>

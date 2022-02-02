@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DYNAMIC_DOCUMENT, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -67,6 +67,7 @@ export class StageFormComponent implements OnInit {
 	canAddNewCheckListItem = true;
 	creatingNewStage = false;
 	stageDetails: Stage | null = null;
+	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -182,6 +183,7 @@ export class StageFormComponent implements OnInit {
 							exclude_countries_of_residence: item.exclude_countries_of_residence,
 							two_way_upload: item.two_way_upload,
 							available_for_job_seeker: item.available_for_job_seeker,
+							can_confirm: item.can_confirm,
 							incharge: item.incharge,
 							input_definition: item.input_definition,
 						};

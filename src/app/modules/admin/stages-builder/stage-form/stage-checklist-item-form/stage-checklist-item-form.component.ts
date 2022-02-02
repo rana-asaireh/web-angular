@@ -154,6 +154,30 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
+	recruiterCanConfirm: InputBase<boolean> = new Checkbox({
+		key: 'recruiterCanConfirm',
+		label: 'settings.stages_builder.recruiter',
+		placeholder: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	agencyCanConfirm: InputBase<boolean> = new Checkbox({
+		key: 'agencyCanConfirm',
+		label: 'settings.stages_builder.agency',
+		placeholder: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	candidateCanConfirm: InputBase<boolean> = new Checkbox({
+		key: 'candidateCanConfirm',
+		label: 'settings.stages_builder.candidate',
+		placeholder: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	dynamicDocumentPage = 1;
 	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
@@ -256,8 +280,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
 			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
 			dynamic_document: itemObject.input_definition?.dynamic_document,
+			recruiterCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes('Recruiter')),
+			agencyCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes('Agency')),
+			candidateCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes('Candidate')),
 		});
 		this.twoWayUploadChanged();
+		this.canConfirmCheckboxUpdated();
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
 		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];
 		this.selectedCandidateNationalities = this.itemObject?.selectedCandidateNationalities?.slice() || [];
@@ -266,6 +294,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	buildForm(): void {
 		if (this.itemObject?.document) {
+			this.candidateCanConfirm.label = 'settings.stages_builder.can_confirm';
 			this.form = this.inputsGeneratorService.generateFormGroup([
 				this.name,
 				this.documentUpload,
@@ -280,8 +309,10 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.excludeCandidateNationalities,
 				this.countryOfResidence,
 				this.excludeCountriesOfResidence,
+				this.candidateCanConfirm,
 			]);
 		} else {
+			this.candidateCanConfirm.label = 'settings.stages_builder.candidate';
 			this.form = this.inputsGeneratorService.generateFormGroup([
 				this.name,
 				this.documentUpload,
@@ -295,6 +326,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.countryOfResidence,
 				this.excludeCountriesOfResidence,
 				this.availableForJobSeeker,
+				this.recruiterCanConfirm,
+				this.agencyCanConfirm,
+				this.candidateCanConfirm,
 			]);
 
 			if (this.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT) {
@@ -366,10 +400,29 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.twoWayUpload.key,
 				this.inputsGeneratorService.generateFormControl(this.twoWayUpload),
 			);
+			this.form?.addControl(
+				this.availableForJobSeeker.key,
+				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
+			);
+			this.form?.removeControl(this.recruiterCanConfirm.key);
+			this.form?.removeControl(this.agencyCanConfirm.key);
+			this.candidateCanConfirm.label = 'settings.stages_builder.can_confirm';
 		} else {
 			this.form?.removeControl(this.twoWayUpload.key);
+			this.form?.removeControl(this.availableForJobSeeker.key);
+			this.form?.addControl(
+				this.recruiterCanConfirm.key,
+				this.inputsGeneratorService.generateFormControl(this.recruiterCanConfirm),
+			);
+			this.form?.addControl(
+				this.agencyCanConfirm.key,
+				this.inputsGeneratorService.generateFormControl(this.agencyCanConfirm),
+			);
+			this.candidateCanConfirm.label = 'settings.stages_builder.candidate';
 		}
 		this.inChargeCheckBoxUpdated();
+		this.availableForJobSeekerUpdated();
+		this.canConfirmCheckboxUpdated();
 	}
 
 	twoWayUploadChanged(): void {
@@ -413,6 +466,59 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.form?.get(this.uploadFromRecruiter.key)?.disable();
 			}
 		}
+
+		if (formValue[this.uploadFromRecruiter.key]) {
+			this.form?.get(this.recruiterCanConfirm.key)?.disable();
+		} else {
+			this.form?.get(this.recruiterCanConfirm.key)?.enable();
+		}
+
+		if (formValue[this.uploadFromAgency.key]) {
+			this.form?.get(this.agencyCanConfirm.key)?.disable();
+		} else {
+			this.form?.get(this.agencyCanConfirm.key)?.enable();
+		}
+
+		if (formValue[this.uploadFromCandidate.key]) {
+			this.form?.get(this.candidateCanConfirm.key)?.disable();
+		} else {
+			this.form?.get(this.candidateCanConfirm.key)?.enable();
+		}
+	}
+
+	availableForJobSeekerUpdated(): void {
+		const formValue = this.form?.getRawValue();
+		if (formValue.document && !formValue.available_for_job_seeker) {
+			this.form?.removeControl(this.candidateCanConfirm.key);
+		} else {
+			this.form?.addControl(
+				this.candidateCanConfirm.key,
+				this.inputsGeneratorService.generateFormControl(this.candidateCanConfirm),
+			);
+		}
+		this.inChargeCheckBoxUpdated();
+	}
+
+	canConfirmCheckboxUpdated(): void {
+		const formValue = this.form?.getRawValue();
+
+		if (formValue[this.recruiterCanConfirm.key]) {
+			this.form?.get(this.uploadFromRecruiter.key)?.disable();
+		} else {
+			this.form?.get(this.uploadFromRecruiter.key)?.enable();
+		}
+
+		if (formValue[this.agencyCanConfirm.key]) {
+			this.form?.get(this.uploadFromAgency.key)?.disable();
+		} else {
+			this.form?.get(this.uploadFromAgency.key)?.enable();
+		}
+
+		if (formValue[this.candidateCanConfirm.key]) {
+			this.form?.get(this.uploadFromCandidate.key)?.disable();
+		} else {
+			this.form?.get(this.uploadFromCandidate.key)?.enable();
+		}
 	}
 
 	closePopup(): void {
@@ -428,6 +534,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				two_way_upload: !!formValue.two_way_upload,
 				available_for_job_seeker: !!formValue.available_for_job_seeker,
 				incharge: this.getInCharge(formValue),
+				can_confirm: this.getCanConfirm(formValue),
 				...(!isDocument && { input_definition: this.getInputDefinition() }),
 				selectedProjectLocations: this.selectedProjectLocations,
 				exclude_project_locations: !!formValue.exclude_project_locations,
@@ -461,6 +568,20 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			inCharge.push(IN_CHARGE.CANDIDATE);
 		}
 		return inCharge;
+	}
+
+	getCanConfirm(checkListItem: any): string[] {
+		const canConfirm = [];
+		if (checkListItem.recruiterCanConfirm) {
+			canConfirm.push(IN_CHARGE.RECRUITER);
+		}
+		if (checkListItem.agencyCanConfirm) {
+			canConfirm.push(IN_CHARGE.AGENCY);
+		}
+		if (checkListItem.candidateCanConfirm) {
+			canConfirm.push(IN_CHARGE.CANDIDATE);
+		}
+		return canConfirm;
 	}
 
 	countriesChanged($event: any, inputKey: string, selectedArrayField: string, excludeCheckbox: string): void {

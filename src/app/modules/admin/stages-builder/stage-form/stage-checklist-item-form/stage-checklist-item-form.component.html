@@ -91,6 +91,28 @@
 				</div>
 			</div>
 		</div>
+		<div class="col-12" *ngIf="!form.value.document">
+			<div class="d-flex flex-column">
+				<label class="mt-2">{{ 'settings.stages_builder.can_approve' | translate }}</label>
+				<div class="d-flex justify-content-between">
+					<hyr-form-input
+						[input]="recruiterCanConfirm"
+						[form]="form"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
+					></hyr-form-input>
+					<hyr-form-input
+						[input]="agencyCanConfirm"
+						[form]="form"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
+					></hyr-form-input>
+					<hyr-form-input
+						[input]="candidateCanConfirm"
+						[form]="form"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
+					></hyr-form-input>
+				</div>
+			</div>
+		</div>
 		<hyr-form-input
 			[input]="documentUpload"
 			[form]="form"
@@ -109,6 +131,14 @@
 			[form]="form"
 			class="col-auto"
 			*ngIf="(form.value.document && !form.value.two_way_upload) || form.value?.inputTypes === DYNAMIC_DOCUMENT"
+			(checkboxUpdated)="availableForJobSeekerUpdated()"
+		></hyr-form-input>
+		<hyr-form-input
+			[input]="candidateCanConfirm"
+			[form]="form"
+			(checkboxUpdated)="canConfirmCheckboxUpdated()"
+			class="col-auto"
+			*ngIf="form.value.document && form.value.available_for_job_seeker"
 		></hyr-form-input>
 	</div>
 	<div class="my-2" *ngIf="form && !form.value.document">
