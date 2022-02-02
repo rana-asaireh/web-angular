@@ -145,6 +145,7 @@
 							confirmedBy: lastAction?.response?.by?.name
 					  }
 		}}
+		({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
 	</label>
 	<div *ngIf="isFieldStatusVisible()">
 		<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
