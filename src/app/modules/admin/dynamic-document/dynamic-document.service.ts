@@ -1,20 +1,26 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, VISA_MANAGEMENT } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
 import { Stage } from '@shared/models/stages.model';
+import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { combineLatest, Observable, Subscriber } from 'rxjs';
 import { ListService } from '../dropdown-values/list/list.service';
+import { VisaManagementService } from '../visa-management/service/visa-management.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DynamicDocumentService {
-	constructor(private http: HttpClient, private listService: ListService) {}
+	constructor(
+		private http: HttpClient,
+		private listService: ListService,
+		private visaManagementService: VisaManagementService,
+	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
 		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, { params }) as Observable<DynamicDocumentsList>;
@@ -97,34 +103,39 @@ export class DynamicDocumentService {
 						];
 
 						if (currentStage) {
-							// Check if there is any dropdown values to get values from backend
-							const dropdownValuesObservables: Observable<Item>[] = [];
+							// Check if there is any dropdown values or visa managment to get values from backend
+							const backendValuesObservables: Observable<Item | VisaManagementItemGetModel>[] = [];
 							currentStage.categories?.forEach(category => {
 								category.check_list?.forEach(checkList => {
-									if (
-										checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
-										checkList.input_definition?.answer?.length
-									) {
-										dropdownValuesObservables.push(
-											this.listService.getItem(
-												apiPaths.admin.dropdownValues[
-													checkList.input_definition?.dropdown_values_key || ''
-												],
-												checkList.input_definition?.answer[0],
-												DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-											),
-										);
+									if (checkList.input_definition?.answer?.length) {
+										if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+											backendValuesObservables.push(
+												this.listService.getItem(
+													apiPaths.admin.dropdownValues[
+														checkList.input_definition?.dropdown_values_key || ''
+													],
+													checkList.input_definition?.answer[0],
+													DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+												),
+											);
+										} else if (checkList.input_definition?.type === VISA_MANAGEMENT) {
+											backendValuesObservables.push(
+												this.visaManagementService.getVisa(
+													checkList.input_definition?.answer[0],
+												),
+											);
+										}
 									}
 								});
 							});
 
-							if (dropdownValuesObservables.length) {
+							if (backendValuesObservables.length) {
 								// After retrieving all dropdown values begin the replacement process
-								combineLatest(dropdownValuesObservables).subscribe(
-									dropdownValues => {
+								combineLatest(backendValuesObservables).subscribe(
+									backendValues => {
 										this.prepareVariables(
 											currentStage,
-											dropdownValues,
+											backendValues,
 											variablesToReplace,
 											documentContent,
 											data,
@@ -165,7 +176,7 @@ export class DynamicDocumentService {
 
 	private prepareVariables(
 		currentStage: Stage,
-		dropdownValues: Item[],
+		backendValues: (Item | VisaManagementItemGetModel)[],
 		variablesToReplace: { name: string; value: string }[],
 		documentContent: string,
 		data: DynamicDocument,
@@ -187,7 +198,16 @@ export class DynamicDocumentService {
 							checkList.input_definition?.options?.find(option => option._id === answer[0])?.option || '';
 					} else if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 						// if dropdown values => get value from loaded values
-						value = dropdownValues.find(option => option._id === answer[0])?.job_post || '';
+						value =
+							(backendValues.find(
+								(option: Item | VisaManagementItemGetModel) => option._id === answer[0],
+							) as Item)?.job_seeker || '';
+					} else if (checkList.input_definition?.type === VISA_MANAGEMENT) {
+						// if visa => get value from loaded values
+						value =
+							(backendValues.find(
+								(option: Item | VisaManagementItemGetModel) => option._id === answer[0],
+							) as VisaManagementItemGetModel)?.visa_number + '';
 					} else {
 						// else => just assign the value
 						value = answer.join(', ');
