@@ -16,7 +16,6 @@ import { DynamicDocumentService } from '../dynamic-document.service';
 	styleUrls: ['./submit-dynamic-document.component.scss'],
 })
 export class SubmitDynamicDocumentComponent implements OnInit {
-	action = 'create';
 	isLoading = false;
 	dynamicDocument!: DynamicDocument;
 	formGroup: FormGroup = new FormGroup({});
@@ -25,7 +24,6 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.dynamic_document.name',
-		placeholder: 'settings.dynamic_document.name',
 		validation: {
 			required: true,
 		},
@@ -47,13 +45,7 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 		if (id) {
 			this.dynamicDocumentService.getById(id).subscribe((data: DynamicDocument) => {
 				this.dynamicDocument = data;
-				if (this.dynamicDocument) {
-					this.formGroup.patchValue({
-						...this.dynamicDocument,
-					});
-				}
-				this.editorContent = this.dynamicDocument?.content || '';
-				this.action = 'update';
+				this.fillFormValues();
 			});
 		}
 	}
@@ -68,6 +60,15 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 		});
 	}
 
+	fillFormValues(): void {
+		if (this.dynamicDocument) {
+			this.formGroup.patchValue({
+				...this.dynamicDocument,
+			});
+			this.editorContent = this.dynamicDocument.content || '';
+		}
+	}
+
 	editorInputChanged(editorContent: string): void {
 		this.editorContent = editorContent;
 	}
@@ -75,11 +76,13 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 	submitForm(): void {
 		this.formGroup.value.content = this.editorContent;
 		this.isLoading = true;
-		if (this.action === 'create') {
+		if (!this.dynamicDocument?._id) {
 			this.dynamicDocumentService.createDocument(this.formGroup.value).subscribe(
 				() => {
 					this.toastService.show(
-						this.translateService.instant('settings.offer_settings.new_offer_letter_added_successfully'),
+						this.translateService.instant(
+							'settings.dynamic_document.dynamic_document_created_successfully',
+						),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
@@ -96,7 +99,9 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 			this.dynamicDocumentService.updateDocument(this.dynamicDocument._id, this.formGroup.value).subscribe(
 				() => {
 					this.toastService.show(
-						this.translateService.instant('settings.offer_settings.offer_letter_updated_successfully'),
+						this.translateService.instant(
+							'settings.dynamic_document.dynamic_document_updated_successfully',
+						),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
