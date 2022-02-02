@@ -349,18 +349,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	canViewDynamicDocument(): boolean {
-		if (!this.item.input_definition?.answer?.length) {
-			return false;
-		}
-
+		// If there no file uploaded return false
 		if (!this.getLastItem(this.itemValue?.actions || [])?.file) {
 			return false;
 		}
 
-		if (this.isCurrentUserIncharge() || this.isCurrentUserCanConfirm()) {
+		// If user incharge or superadmin return true
+		if (this.isCurrentUserIncharge() || this.isCurrentUserCanConfirm() || this.currentUserService.isSuperAdmin()) {
 			return true;
 		}
 
+		// if user is jobseeker and is available return true
 		return (
 			this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
