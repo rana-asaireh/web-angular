@@ -26,7 +26,7 @@ jobs:
       id: build-image
       env:
         REGISTRY: me-jeddah-1.ocir.io/axovx8rlacme
-        REPOSITORY: master_web
+        REPOSITORY: master_clone_web
         IMAGE_TAG: ${{ github.sha }}        
       run: |
         # Build a docker container and
