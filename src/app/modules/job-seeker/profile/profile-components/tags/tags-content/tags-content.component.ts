@@ -14,20 +14,14 @@ export class TagsContentComponent implements OnInit {
 	@Input() tags: Tag[] | undefined;
 	@Input() enableRemove = false;
 	@Output() tagRemoved = new EventEmitter();
-	currentUserType: string | null = '';
-	isAdmin = false;
+	USER_TYPES = USER_TYPES;
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 	) {}
 
-	ngOnInit(): void {
-		if (this.currentUserType === USER_TYPES.ADMIN) {
-			this.isAdmin = true;
-		}
-		this.currentUserType = this.currentUserService.getUserType();
-	}
+	ngOnInit(): void {}
 
 	confirmRemoveTag($event: Tag): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
