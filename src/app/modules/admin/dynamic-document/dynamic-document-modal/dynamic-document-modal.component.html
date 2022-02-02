@@ -4,7 +4,7 @@
 	</h6>
 </div>
 <div class="modal-body">
-	<div class="w-100 p-1" [innerHTML]="dynamicDocument?.content || '' | safeHtml"></div>
+	<div class="w-100 p-1" id="dynamic-document" [innerHTML]="dynamicDocument?.content || '' | safeHtml"></div>
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
@@ -12,5 +12,19 @@
 		type="button"
 		classes="btn-outline-primary"
 		label="others.cancel"
+	></hyr-button>
+	<hyr-button
+		(clicked)="saveDocument()"
+		type="button"
+		*ngIf="!readOnly"
+		classes="mx-1 btn-primary"
+		label="others.save"
+	></hyr-button>
+	<hyr-button
+		(clicked)="saveDocument(true)"
+		type="button"
+		*ngIf="!readOnly"
+		classes="mx-1 btn-primary"
+		label="others.submit_pdf"
 	></hyr-button>
 </div>

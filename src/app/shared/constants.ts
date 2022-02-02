@@ -424,12 +424,14 @@ export const CHECKLIST_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',
 	REJECTED: 'rejected',
+	CONFIRMED: 'confirmed',
 };
 
 export const CHECKLIST_STATUS_CODE = {
 	PENDING: 2,
 	ACCEPTED: 1,
 	REJECTED: 0,
+	CONFIRMED: 4,
 };
 
 export const SALARY_BENEFITS_TYPES = {
@@ -478,7 +480,6 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
-	DYNAMIC_DOCUMENT: 'dynamic_document',
 };
 export enum DROPDOWN_VALUES {
 	SECTORS = 'sectors',
@@ -588,6 +589,7 @@ export const SERVICE_PROVIDER_GROUPS = {
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
+export const DYNAMIC_DOCUMENT = 'dynamic_document';
 
 export const DROPDOWN_MODELS = {
 	SECTORS: 'Sector',

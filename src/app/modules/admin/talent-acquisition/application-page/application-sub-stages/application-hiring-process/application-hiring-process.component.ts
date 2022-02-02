@@ -12,13 +12,14 @@ import {
 	INTERVIEW_CHANNEL,
 	STAGE_ORDER,
 	TIME_ZONES,
+	DYNAMIC_DOCUMENT,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Observable } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -30,6 +31,10 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Timezone } from '@shared/models/timezones.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
+import { DynamicDocument } from '@shared/models/dynamic-document.model';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -75,6 +80,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private permissionsService: PermissionsService,
 		private processFilterService: ProcessFiltersService,
 		private timezonesService: TimezonesService,
+		private checklistActionService: ChecklistActionService,
+		private dynamicDocumentService: DynamicDocumentService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
@@ -167,23 +174,89 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			.replace('{next_stage}', this.nextStage?.name);
 		modalReference.result.then(
 			() => {
-				this.talentAcquisitionService
-					.moveToStage(this.application._id, this.nextStage?._id || '')
-					.subscribe(() => {
-						this.toastService.show(
-							this.translateService
-								.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
-								.replace('{next_stage}', this.nextStage?.name),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.refreshApplicant.emit({});
-					});
+				// Check if this stage has any dynamic document
+				const hasSomeDynamicDocument = this.currentStage.categories?.some(category =>
+					category.check_list?.some(checkList => checkList?.input_definition?.type === DYNAMIC_DOCUMENT),
+				);
+				if (hasSomeDynamicDocument) {
+					this.checklistActionService
+						.getChecklistValues(this.application._id, this.currentStage?._id || '')
+						.subscribe((responseList: ChecklistResponse[]) => {
+							const observables: Observable<any>[] = [];
+							// Check if the dynamic document has file upload (if there is file uploaded then its submitted no need for this)
+							responseList.forEach((response: ChecklistResponse) => {
+								if (
+									response.actions?.length &&
+									!response.actions[0]?.file &&
+									response.actions[0].input_definition.type === DYNAMIC_DOCUMENT
+								) {
+									observables.push(this.updateCheckListItem(response));
+								}
+							});
+
+							if (observables.length) {
+								combineLatest(observables).subscribe(() => {
+									// After submiting all unsubmitted docs move to the next stage
+									this.submitMoveToStage();
+								});
+							} else {
+								this.submitMoveToStage();
+							}
+						});
+				} else {
+					this.submitMoveToStage();
+				}
 			},
 			() => {},
 		);
+	}
+
+	submitMoveToStage(): void {
+		this.talentAcquisitionService.moveToStage(this.application._id, this.nextStage?._id || '').subscribe(() => {
+			this.toastService.show(
+				this.translateService
+					.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
+					.replace('{next_stage}', this.nextStage?.name),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			this.refreshApplicant.emit({});
+		});
+	}
+
+	updateCheckListItem(response: ChecklistResponse): Observable<any> {
+		return new Observable(subscribe => {
+			this.dynamicDocumentService
+				.prepareDynamicDocumentContent(
+					response.actions[0].input_definition?.dynamic_document || '',
+					this.application,
+					response.actions[0].input_definition.answer,
+					this.currentStage,
+				)
+				.subscribe((document: DynamicDocument) => {
+					const updateChecklistItemPayload = {
+						stage_id: this.currentStage._id,
+						category_id: response.category._id,
+						checklist_id: response.checklist._id,
+						checked: false,
+						file: '',
+						input_definition: response.actions[0].input_definition,
+						document_content: document.content,
+					};
+					this.checklistActionService
+						.updateChecklistItemValue(this.application._id, updateChecklistItemPayload)
+						.subscribe(
+							res => {
+								subscribe.next(res);
+							},
+							error => {
+								subscribe.error(error);
+							},
+						);
+				});
+		});
 	}
 
 	getNextStage(application: Applicant, stages: Stage[]): Stage | null {

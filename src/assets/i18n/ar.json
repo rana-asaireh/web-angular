@@ -943,7 +943,11 @@
 			"exclude_countries_of_residence": "استبعاد دول الإقامة",
 			"country_of_residence": "بلد الإقامة",
 			"available_for_job_seeker": "متوفر للمرشح",
-			"criteria": "المعايير"
+			"criteria": "المعايير",
+			"confirm": "تأكيد",
+			"can_confirm": "يستطيع التأكيد",
+			"can_approve": "يستطيع الموافقة",
+			"variable_name": "إسم المتغير"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
@@ -1386,7 +1390,8 @@
 		"change_profile_picture": "تعديل الصورة الشخصية",
 		"print": "طباعة",
 		"arabic": "العربية",
-		"english": "الانجليزية"
+		"english": "الانجليزية",
+		"submit_pdf": "حفظ PDF"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -2059,7 +2064,8 @@
 		"org_units": "وحدات الهيكل التنظيمي",
 		"job": "المسمى الوظيفي",
 		"view_job_details": "عرض تفاصيل الوظيفة",
-		"fill": "ملئ"
+		"fill": "ملئ",
+		"confirm": "تأكيد"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -2069,6 +2075,7 @@
 		"results": "نتائج",
 		"tags_success": "تم إضافة العلامات بنجاح",
 		"apply": "تطبيق مرشح",
+		"shortlist_against_a_job": "تقديم لوظيفة",
 		"select_job": "اختر الوظيفة",
 		"no_video_found": "لم يتم تحميل أي فيديو لهذا الملف الشخصي",
 		"candidate_added_to_job_successfully": "تمت إضافة المرشح إلى الوظيفة بنجاح",
