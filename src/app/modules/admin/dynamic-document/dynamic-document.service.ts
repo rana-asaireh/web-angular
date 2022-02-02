@@ -111,7 +111,7 @@ export class DynamicDocumentService {
 													checkList.input_definition?.dropdown_values_key || ''
 												],
 												checkList.input_definition?.answer[0],
-												DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+												DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 											),
 										);
 									}
