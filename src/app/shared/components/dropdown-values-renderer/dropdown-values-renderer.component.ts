@@ -105,6 +105,9 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	initControl(): void {
+		if (this.dropdownKey === DROPDOWN_VALUES.SKILLS) {
+			console.log(this.dropdownKey);
+		}
 		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
 			this.hasTranslations = !DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.includes(this.dropdownKey as DROPDOWN_VALUES);
