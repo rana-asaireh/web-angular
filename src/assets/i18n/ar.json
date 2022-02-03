@@ -2778,7 +2778,13 @@
 			"don_have_an_account": "Don’t have an account?",
 			"register_now": "Register Now",
 			"copy_info": "Copyright 2022 Arafa Holding | All Rights Reserved"
-		}
+		},
+        "arodrilling": {
+            "where_you_can": "حيث يمكنك تحقيق النجاح",
+            "join_us_now": "انضم الينا الان",
+            "avaialble_jobs": "الوظائف المتاحة",
+            "view_all_jobs": "عرض كل الوظائف"
+        }
 	},
 	"technical_settings": {
 		"add_national_id": "أضف الرقم الوطني",
