@@ -1,5 +1,5 @@
 <h5 class="text-capitalize" *ngIf="showMainTitles">
-	{{ registrationSection.title | translate }}
+	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
 <div class="row">
 	<div
@@ -36,7 +36,9 @@
 				'col-12 mt-md-3': field.flat_field
 			}"
 		>
-			<h5 class="text-capitalize fs-17 mb-3" *ngIf="showMainTitles && !field.flat_field">{{ field.label }}</h5>
+			<h5 class="text-capitalize fs-17 mb-3" *ngIf="showMainTitles && !field.flat_field">
+				{{ 'fields_list.' + field.label | translate }}
+			</h5>
 			<!-- composite fields groups -->
 			<div
 				class="d-flex"

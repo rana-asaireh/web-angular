@@ -29,7 +29,13 @@
 					[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
 					[ngStyle]="{ background: input.config?.bg }"
 				>
-					{{ input?.config?.hideInnerLabel || input.config?.icon ? '' : (input['label'] | translate) }}
+					{{
+						input?.config?.hideInnerLabel || input.config?.icon
+							? ''
+							: input?.config?.translationsPrefix
+							? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+							: (input['label'] | translate)
+					}}
 					<span class="material-icons" *ngIf="input.config?.icon">
 						{{ input.config?.icon }}
 					</span>
