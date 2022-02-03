@@ -7,6 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,8 +19,8 @@ export class ListService {
 		private processFilterService: ProcessFiltersService,
 	) {}
 
-	getList(apiPathsObject: ApiPaths, params: FilterOptions, type: string, hasTranslations = true): Observable<List> {
-		const path = params?.selectedCountry
+	getList(apiPathsObject: ApiPaths, params: FilterOptions, type: string): Observable<List> {
+		const path = params.selectedCountry
 			? apiPathsObject.list.replace('{type}', type).replace('{country_id}', params.selectedCountry)
 			: apiPathsObject.list.replace('{type}', type);
 		if (!params.limit) {
@@ -37,20 +38,21 @@ export class ListService {
 			.get<List>(path, { params: params as any })
 			.pipe(
 				map((data: any) => {
-					if (!hasTranslations) {
+					let response;
+					// skills is not elastic search response shape
+					if (apiPathsObject === apiPaths.admin.dropdownValues.skills) {
 						return data;
 					}
-					const response = this.processFilterService.parseResponse({
+					response = this.processFilterService.parseResponse({
 						data,
 						page: params?.page || 1,
 					});
 					return response.responseData;
 				}),
 				map((data: any) => {
-					if (hasTranslations && this.translateDropDown(data.docs).length) {
+					if (this.translateDropDown(data.docs).length) {
 						data.docs = this.translateDropDown(data.docs);
 					}
-
 					return data;
 				}),
 			);

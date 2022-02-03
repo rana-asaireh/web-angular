@@ -11,11 +11,7 @@ import {
 import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import {
-	DROPDOWN_VALUES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
-} from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
@@ -107,7 +103,6 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	initControl(): void {
 		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
-			this.hasTranslations = !DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.includes(this.dropdownKey as DROPDOWN_VALUES);
 			this.fieldSchema = new Dropdown({
 				...this.inputSchema,
 				...(!this.inputSchema?.options?.length && { options: [] }),

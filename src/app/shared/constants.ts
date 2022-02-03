@@ -589,7 +589,8 @@ export const HIDDEN_FIELDS = {
 	BIRTHDAY: 'birthday',
 	DATE_OF_BIRTH: 'dateOfBirth',
 	CRITERIA_GENDER: 'criteriaGender',
-}; 
+};
+
 export const EVALUATION_FORM_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',
