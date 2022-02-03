@@ -21,14 +21,14 @@ export class SignupFormComponent implements OnInit {
 		type: 'text',
 		label: 'signup.first_name',
 		placeholder: 'signup.first_name_placeholder',
-		validation: { required: true },
+		validation: { required: true, pattern: /^[a-zA-Z0-9${\-.'_ }]+$/ },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'signup.last_name',
 		placeholder: 'signup.last_name_placeholder',
-		validation: { required: true },
+		validation: { required: true, pattern: /^[a-zA-Z0-9${\-.'_ }]+$/ },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
@@ -55,8 +55,8 @@ export class SignupFormComponent implements OnInit {
 		key: 'national_id',
 		label: 'signup.national_id',
 		placeholder: 'signup.national_id_placeholder',
-		type: 'number',
-		validation: { required: true },
+		type: 'text',
+		validation: { required: true, pattern: /^[a-zA-Z0-9${\-_}]+$/ },
 	});
 	formData = {};
 	showNationalIdInput = false;
