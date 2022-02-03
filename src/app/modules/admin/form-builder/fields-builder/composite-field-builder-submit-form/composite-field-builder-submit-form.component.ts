@@ -203,6 +203,8 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			$event.list = [];
 		}
 
+		this.initFlatField();
+
 		// prevent add city without country
 		if (
 			$event.event.data.dropdown_values_key === DROPDOWN_VALUES.CITIES ||

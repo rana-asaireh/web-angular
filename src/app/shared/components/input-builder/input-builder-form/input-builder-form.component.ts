@@ -186,14 +186,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: '',
 		config: { hideTopLabel: true },
 	});
-	choice: InputBase<string> = new TextArea({
-		key: 'choice',
-		label: 'settings.form_builder.answer_choice',
-		validation: {
-			required: true,
-		},
-		config: { hideTopLabel: true, rows: 1 },
-	});
+	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
 
@@ -209,6 +202,19 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	initializeForm(): void {
+		this.choice = new TextArea({
+			key: 'choice',
+			label: 'settings.form_builder.answer_choice',
+			validation: {
+				required: true,
+			},
+			config: {
+				hideTopLabel: true,
+				rows: 1,
+				isReadOnly: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
+			},
+		});
+
 		// show sub/all input types options
 		this.inputTypes.options = this.availableInputTypes.map((inputType: string, index: number) => {
 			return {
@@ -268,15 +274,17 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
-			this.choice.value = option.option;
-			this.withComment.value = option.with_comment;
-			this.inputValues.push(
-				new FormGroup({
-					_id: new FormControl(option._id),
-					choice: this.inputsGenerator.generateFormControl(this.choice),
-					withComment: this.inputsGenerator.generateFormControl(this.withComment),
-				}),
-			);
+			if (this.choice) {
+				this.choice.value = option.option;
+				this.withComment.value = option.with_comment;
+				this.inputValues.push(
+					new FormGroup({
+						_id: new FormControl(option._id),
+						choice: this.inputsGenerator.generateFormControl(this.choice),
+						withComment: this.inputsGenerator.generateFormControl(this.withComment),
+					}),
+				);
+			}
 		});
 
 		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
@@ -309,13 +317,15 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	insertAnswer(): void {
-		this.choice.value = '';
-		this.inputValues.push(
-			new FormGroup({
-				choice: this.inputsGenerator.generateFormControl(this.choice),
-				withComment: this.inputsGenerator.generateFormControl(this.withComment),
-			}),
-		);
+		if (this.choice) {
+			this.choice.value = '';
+			this.inputValues.push(
+				new FormGroup({
+					choice: this.inputsGenerator.generateFormControl(this.choice),
+					withComment: this.inputsGenerator.generateFormControl(this.withComment),
+				}),
+			);
+		}
 	}
 
 	removeInputValue(index: number): void {
