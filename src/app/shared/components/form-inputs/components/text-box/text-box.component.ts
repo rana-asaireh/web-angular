@@ -32,7 +32,6 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	@ViewChild('textBox') textBox!: ElementRef;
 	minErrorMsg = false;
 	maxErrorMsg = false;
-	emailValidator = EMAIL_VALIDATOR_REGEX;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
@@ -105,6 +104,12 @@ export class TextBoxComponent implements OnInit, DoCheck {
 			if (changes) {
 				this.validationChanged(changes);
 			}
+		}
+
+		if (this.input.type === CONTROLLER_TYPES.EMAIL) {
+			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || EMAIL_VALIDATOR_REGEX });
+		} else {
+			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || /.*/ });
 		}
 	}
 
