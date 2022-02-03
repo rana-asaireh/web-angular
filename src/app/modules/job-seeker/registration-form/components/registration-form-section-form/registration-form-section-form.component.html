@@ -5,8 +5,8 @@
 	<div
 		class="mb-2 form-control-md"
 		[ngClass]="{
-			'col-md-6 col-lg-4 px-0': !field.children?.length,
-			'col-12': field.children?.length,
+			'col-md-6 col-lg-4 px-0': !field.children?.length || field.flat_field,
+			'col-12': field.children?.length && !field.flat_field,
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
 				(activeFieldIndex > -1 && activeFieldIndex !== fieldIndex)
@@ -31,9 +31,12 @@
 		<!-- composite fields input -->
 		<div
 			*ngIf="field.children?.length && !field.isHidden"
-			[ngClass]="{ 'bg-white p-3 my-3 primary-border': showCompositeWrapper }"
+			[ngClass]="{
+				'bg-white p-3 my-3 primary-border': showCompositeWrapper && !field.flat_field && field.multiple,
+				'col-12 mt-md-3': field.flat_field
+			}"
 		>
-			<h5 class="text-capitalize fs-17 mb-3" *ngIf="showMainTitles">{{ field.label }}</h5>
+			<h5 class="text-capitalize fs-17 mb-3" *ngIf="showMainTitles && !field.flat_field">{{ field.label }}</h5>
 			<!-- composite fields groups -->
 			<div
 				class="d-flex"
@@ -52,13 +55,25 @@
 				</div>
 				<!-- composite group fields input -->
 				<div
-					class="d-flex flex-wrap justify-content-between w-100 px-0 mb-2 ml-2"
-					[ngClass]="{ 'primary-radius primary-border py-3': showCompositeWrapper }"
+					class="d-flex flex-wrap justify-content-between w-100 px-0"
+					[ngClass]="{
+						'primary-radius primary-border py-3': showCompositeWrapper && !field.flat_field,
+						'mb-2 ml-2': !field.flat_field
+					}"
 				>
-					<div class="d-flex flex-wrap col-md-11" [ngClass]="{ 'px-0': showCompositeWrapper }">
+					<div
+						class="d-flex flex-wrap"
+						[ngClass]="{
+							'px-0': showCompositeWrapper && !field.flat_field,
+							'col-md-11': !field.flat_field,
+							'flex-grow-1': field.flat_field
+						}"
+					>
 						<div
-							class="col-md-6 col-lg-4 mb-3 form-control-md"
+							class="mb-3 form-control-md"
 							[ngClass]="{
+								'w-100': field.flat_field,
+								'col-md-6 col-lg-4': !field.flat_field,
 								'd-none':
 									isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
 							}"

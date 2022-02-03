@@ -26,6 +26,7 @@ export interface DynamicInput {
 	isHidden?: boolean;
 	isHiddenByCompoField?: boolean;
 	dropdown_values_options_exist?: boolean;
+	flat_field?: boolean;
 }
 
 export interface DynamicInputConfigs {

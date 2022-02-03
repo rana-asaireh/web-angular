@@ -205,7 +205,7 @@ ngb-pagination {
 
 .form-control-md {
 	input,
-	button {
+	button:not(.btn-sm) {
 		height: 40px;
 	}
 }

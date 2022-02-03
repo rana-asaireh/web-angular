@@ -386,7 +386,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			.value;
 
 		if (subfield.type !== INPUT_BUILDER_TYPES.DATE && this.profileData[fieldKey]?.[compositeIndex]) {
-			subfield.answer = this.profileData[fieldKey][compositeIndex][subFieldKey];
+			subfield.answer = this.profileData[fieldKey][compositeIndex][subFieldKey]?._id
+				? this.profileData[fieldKey][compositeIndex][subFieldKey]._id
+				: this.profileData[fieldKey][compositeIndex][subFieldKey];
 		} else if (
 			subfield.type === INPUT_BUILDER_TYPES.DATE &&
 			!Number.isNaN(subFieldControlValue?.[subFieldKey]?.year)

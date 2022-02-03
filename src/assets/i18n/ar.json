@@ -1004,7 +1004,8 @@
             "vertical": "أفقي",
             "is_unique": "فريد",
             "set_as_background": "وضع كخلفية",
-            "composite_contains_field_already_added": "نفس الحقل مضاف من قبل"
+            "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
+            "flat_field": "حقل مسطح"
         },
         "fields_list": {
         },

@@ -84,6 +84,7 @@ export class FieldsBuilderService {
 			.post(apiPaths.admin.fieldsBuilder.addCustomField, {
 				key: snakeCase(payload.formGroup.value.compositeTitle)?.replace(/[^أ-يa-zA-Z0-9_]/g, ''),
 				label: payload.formGroup.value.compositeTitle,
+				flat_field: payload.formGroup.value.flat_field,
 				type: this.fieldTypes.composite,
 				allowed_effect: 'move',
 				children: [...payload.list],
@@ -108,6 +109,7 @@ export class FieldsBuilderService {
 			.put(apiPaths.admin.fieldsBuilder.updateField.replace('{id}', payload.id ? payload.id : ''), {
 				key: payload.formGroup.value.compositeTitle,
 				label: payload.formGroup.value.compositeTitle,
+				flat_field: payload.formGroup.value.flat_field,
 				type: this.fieldTypes.composite,
 				children: [...payload.list],
 			})

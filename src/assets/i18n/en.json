@@ -1069,7 +1069,8 @@
             "vertical": "Vertical",
             "is_unique": "Is Unique",
             "set_as_background": "Set As Background",
-            "same_field_already_added": "Same Field Already Added"
+            "same_field_already_added": "Same Field Already Added",
+            "flat_field": "Flat Field"
         },
         "dictionary": {
             "create_new": "Create New",
