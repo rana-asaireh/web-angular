@@ -28,6 +28,7 @@ export interface DynamicInput {
 	keyReference?: number;
 	isHidden?: boolean;
 	isHiddenByCompoField?: boolean;
+	flat_field?: boolean;
 }
 
 export interface DynamicInputConfigs {

@@ -30,6 +30,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
+	searchQuery = '';
 	pagination: Pagination = getPaginationInitials();
 	jobSeekerFieldsList!: JobSeekerDynamicField;
 	icons = INPUT_BUILDER_INPUTS_ICONS;
@@ -73,6 +74,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	submitSearch($event: { query: string; filter: FilterStatusOptions }): void {
 		this.filterStatus = $event.filter;
+		this.searchQuery = $event.query;
 		this.getJobSeekerFieldsList($event);
 	}
 
@@ -183,6 +185,6 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getJobSeekerFieldsList({ page: this.pagination.page, filter: this.filterStatus });
+		this.getJobSeekerFieldsList({ page: this.pagination.page, filter: this.filterStatus, query: this.searchQuery });
 	}
 }

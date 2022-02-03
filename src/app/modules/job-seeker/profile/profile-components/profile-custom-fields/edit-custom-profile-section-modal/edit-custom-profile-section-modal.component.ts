@@ -48,12 +48,17 @@ export class EditCustomProfileSectionModalComponent implements OnInit {
 			fieldData[fieldData.key] = yearMonthDay(fieldData[fieldData.key]);
 		}
 
-		this.profileService.updateCustomField(fieldData).subscribe((data: any) => {
-			this.isButtonDisabled = false;
-			this.activeModal.close({
-				data,
-				key: this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex]?.key,
-			});
-		});
+		this.profileService.updateCustomField(fieldData).subscribe(
+			(data: any) => {
+				this.isButtonDisabled = false;
+				this.activeModal.close({
+					data,
+					key: this.sectionsFormArray.getRawValue()[this.sectionIndex].fields[this.activeFieldIndex]?.key,
+				});
+			},
+			() => {
+				this.isButtonDisabled = false;
+			},
+		);
 	}
 }

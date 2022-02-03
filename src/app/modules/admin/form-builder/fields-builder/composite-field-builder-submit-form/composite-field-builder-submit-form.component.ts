@@ -34,6 +34,7 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 			focus: true,
 		},
 	};
+	flatField: undefined | DynamicInput = undefined;
 	moveTypes = {
 		INTERNAL: 'internal',
 		EXTERNAL: 'external',
@@ -74,9 +75,28 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		});
 	}
 
+	initFlatField(isFlatField: boolean = false): void {
+		this.flatField = {
+			key: 'flat_field',
+			label: 'settings.form_builder.flat_field',
+			validations: {
+				exists: true,
+			},
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			value: isFlatField,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		};
+	}
+
 	getFieldDetails(id: string): void {
 		this.fieldsBuilderService.getFieldDetails(id).subscribe((fieldDetails: DynamicInput) => {
 			this.compositeFormGroup.patchValue({ compositeTitle: fieldDetails.label });
+			this.initFlatField(fieldDetails.flat_field);
 			this.compositeFieldsChildren = fieldDetails;
 			// remove field from fields list if already selected
 			fieldDetails.children?.forEach((field: DynamicInput) => {
@@ -97,6 +117,11 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 
 	submitCompositeForm(): void {
 		this.isButtonDisabled = true;
+		this.compositeFormGroup.value.flat_field = !!this.compositeFormGroup.value.flat_field;
+		if (this.compositeFieldsChildren.children?.length !== 1) {
+			this.compositeFormGroup.value.flat_field = false;
+		}
+
 		if (this.compositeFieldId) {
 			this.updateCompositeField({
 				id: this.compositeFieldId,
@@ -114,18 +139,23 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 
 	createCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.fieldsBuilderService.addCompositeField($event).subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('settings.form_builder.new_composite_field_added_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				setTimeout(() => {
-					this.router.navigate(['/admin/form-builder/fields-builder']);
-				}, REDIRECT_AFTER_TIME);
-			});
+			this.fieldsBuilderService.addCompositeField($event).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('settings.form_builder.new_composite_field_added_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					setTimeout(() => {
+						this.router.navigate(['/admin/form-builder/fields-builder']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
+					this.isButtonDisabled = false;
+				},
+			);
 		} else {
 			this.isButtonDisabled = false;
 			scrollToFirstInvalidControl();
@@ -134,18 +164,23 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 
 	updateCompositeField($event: { formGroup: FormGroup; list: DynamicInput[]; id: string | undefined }): void {
 		if ($event.formGroup.value.compositeTitle) {
-			this.fieldsBuilderService.updateCompositeField($event).subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('settings.form_builder.field_updated_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				setTimeout(() => {
-					this.router.navigate(['/admin/form-builder/fields-builder']);
-				}, REDIRECT_AFTER_TIME);
-			});
+			this.fieldsBuilderService.updateCompositeField($event).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('settings.form_builder.field_updated_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					setTimeout(() => {
+						this.router.navigate(['/admin/form-builder/fields-builder']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
+					this.isButtonDisabled = false;
+				},
+			);
 		} else {
 			this.isButtonDisabled = false;
 			scrollToFirstInvalidControl();
