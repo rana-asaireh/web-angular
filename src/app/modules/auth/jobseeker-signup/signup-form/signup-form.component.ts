@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -21,14 +22,14 @@ export class SignupFormComponent implements OnInit {
 		type: 'text',
 		label: 'signup.first_name',
 		placeholder: 'signup.first_name_placeholder',
-		validation: { required: true, pattern: /^[a-zA-Z0-9${\-.'_ }]+$/ },
+		validation: { required: true, pattern: ALPHA_REGEX },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'signup.last_name',
 		placeholder: 'signup.last_name_placeholder',
-		validation: { required: true, pattern: /^[a-zA-Z0-9${\-.'_ }]+$/ },
+		validation: { required: true, pattern: ALPHA_REGEX },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
@@ -56,11 +57,11 @@ export class SignupFormComponent implements OnInit {
 		label: 'signup.national_id',
 		placeholder: 'signup.national_id_placeholder',
 		type: 'text',
-		validation: { required: true, pattern: /^[a-zA-Z0-9${\-_}]+$/ },
+		validation: { required: true, pattern: NATIONAL_ID_REGEX },
 	});
 	formData = {};
 	showNationalIdInput = false;
-	passwordStrengthRegex = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
+	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
 	weakPassword = true;
 
 	constructor(
