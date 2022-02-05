@@ -10,14 +10,17 @@ export class JobPostImportService {
 	parseRow(row: Excel.Row, header?: Excel.Row): any {
 		let values: string[] = (row?.values as string[]) || [];
 		values = values.map(value => this.getCellValue(value));
+		const fixedCols = 50;
 		const headers: string[] = (header?.values as string[]) || [];
+		// remove levels hearders
+		headers.splice(5, headers.length - fixedCols);
+		const orgUnits = values.splice(5, values.length - fixedCols);
 		const [
 			,
 			title,
 			jobCode,
 			visibleToJobseeker,
 			orgStructure,
-			orgStructureUnits,
 			recruiters,
 			approvers,
 			hiringManagers,
@@ -63,6 +66,12 @@ export class JobPostImportService {
 			...extraValues
 		] = values;
 
+		const formatedApprovers = orgUnits.map(unit => {
+			return { unit_id: unit, admins: approvers?.split(',') };
+		});
+		const formatedHiring = orgUnits.map(unit => {
+			return { unit_id: unit, admins: hiringManagers?.split(',') };
+		});
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
 			const extraLabels = headers.slice(-1 * extraValues.length);
@@ -79,17 +88,17 @@ export class JobPostImportService {
 			basic_details: {
 				title,
 				org_structure: orgStructure,
-				org_structure_units: orgStructureUnits?.split(',')?.map((unit: string) => unit?.trim()),
+				org_structure_units: orgUnits,
 				recruiters: recruiters?.split(',')?.map((recruiter: string) => recruiter?.trim()),
-				approvers: this.parseManagerData(approvers),
-				hiring_managers: this.parseManagerData(hiringManagers),
+				approvers: formatedApprovers,
+				hiring_managers: formatedHiring,
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
 			},
 			extra_details: {
 				job_type: jobType,
 				job_country: jobCountry,
-				job_city: jobCity,
+				job_city: jobCity.split(':')[1].trim(),
 				sector,
 				functional_area: functionalArea,
 				minimum_education: minimumEducation,
@@ -134,29 +143,16 @@ export class JobPostImportService {
 		};
 	}
 
-	parseManagerData(managers: string): any[] {
-		return managers?.split(',')?.reduce((arr: any[], managerObject: string) => {
-			const managerItems = managerObject?.split(':');
-			if (managerItems.length === 2) {
-				const object = arr.find((item: any) => item.unit_id === managerItems[0]?.trim());
-				if (object) {
-					object.admins.push(managerItems[1]?.trim());
-				} else {
-					arr.push({
-						unit_id: managerItems[0]?.trim(),
-						admins: [managerItems[1]?.trim()],
-					});
-				}
-			}
-			return arr;
-		}, []);
-	}
-
 	getCellValue(data: any): string {
 		if (data?.richText) {
 			data = data.richText.map((obj: any) => obj?.text?.trim()).join('');
 		} else if (data?.formula) {
 			data = data.formula === 'TRUE()' ? true : false;
+		}
+		if (data === 'TRUE') {
+			data = true;
+		} else if (data === 'FALSE') {
+			data = false;
 		}
 		return data;
 	}

@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { JobTemplate, BulkJobTemplateObject } from '@shared/models/job-template.model';
@@ -54,14 +54,11 @@ export class JobTemplateService {
 	}
 
 	getBulkJobTemplate(): Observable<any> {
-		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
-		return this.http
-			.get(apiPaths.admin.jobTemplates.bulkDownloadJobTemplate, { headers, responseType: 'blob' })
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+		return this.http.get(apiPaths.admin.jobTemplates.bulkDownloadJobTemplate).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	validateJobTemplateFile(file: File): Observable<boolean> {
@@ -104,46 +101,69 @@ export class JobTemplateService {
 	}
 
 	parseRow(row: Excel.Row): BulkJobTemplateObject {
+		let values: string[] = (row?.values as string[]) || [];
+		values = values.map(value => this.getCellValue(value));
+		const fixedCols = 15;
+		const orgStructureUnits = values.splice(10, values.length - fixedCols);
+		const [
+			,
+			title,
+			functionalArea,
+			sector,
+			minimumEducation,
+			languages,
+			skills,
+			yearsOfExperienceFrom,
+			yearsOfExperienceTo,
+			orgStructure,
+
+			salaryScaleUnits,
+			jobRequirements,
+			jobDescription,
+			jobCode,
+			jobTitle,
+		] = values;
+
 		return {
-			title: row.getCell(1).text || undefined,
-			functional_area: row.getCell(2).text || undefined,
-			sector: row.getCell(3).text || undefined,
-			minimum_education: row.getCell(4).text || undefined,
-			language: (row.getCell(5).text ? row.getCell(5).text.split(',') : undefined) || undefined,
-			skill: (row.getCell(6).text ? row.getCell(6).text.split(',') : undefined) || undefined,
-			years_of_experience_from: row.getCell(7).text || undefined,
-			years_of_experience_to: row.getCell(8).text || undefined,
-			org_structure: row.getCell(9).text || undefined,
-			org_structure_units: (row.getCell(10).text ? row.getCell(10).text.split(',') : undefined) || undefined,
-			salary_scale_units: (row.getCell(11).text ? row.getCell(11).text.split(',') : undefined) || undefined,
-			job_requirements: row.getCell(12).text || undefined,
-			job_description: row.getCell(13).text || undefined,
-			job_code: row.getCell(14).text || undefined,
-			job_title: row.getCell(15).text || undefined,
+			title,
+			sector,
+			languages: languages.split(','),
+			skills: skills.split(','),
+			salary_scale_units: salaryScaleUnits.split(','),
+
+			functional_area: functionalArea,
+			minimum_education: minimumEducation,
+			years_of_experience_from: yearsOfExperienceFrom,
+			years_of_experience_to: yearsOfExperienceTo,
+			org_structure: orgStructure,
+			org_structure_units: orgStructureUnits,
+			job_requirements: jobRequirements,
+			job_description: jobDescription,
+			job_code: jobCode,
+			job_title: jobTitle,
 		};
 	}
 
 	showErrorsListPopup(errorResponse: ErrorResponse): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const errorsMap = {};
-		errorResponse.error.errors.forEach(error => {
-			const numberMatch = error.msg.match(/^\d+|\d+\b|\d+(?=\w)/g);
+		const errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
+		errors.forEach((error: any) => {
+			let message = error?.msg || error || '';
+			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);
 			const rowNumber = numberMatch ? +numberMatch[0] : 0;
 			const regularExpression = new RegExp(`at row: ` + rowNumber.toString());
+			if (rowNumber) {
+				message = message.replace(regularExpression, '');
+			}
 			if (errorsMap[rowNumber]) {
-				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${error.msg.replace(
-					regularExpression,
-					'',
-				)}</span>`;
+				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			} else {
 				errorsMap[
 					rowNumber
 				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
 					'row',
-				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${error.msg.replace(
-					regularExpression,
-					'',
-				)}</span>`;
+				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			}
 		});
 		modal.componentInstance.body = `<div> ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {
@@ -158,5 +178,18 @@ export class JobTemplateService {
 		return this.http.post(apiPaths.admin.jobTemplates.bulkUploadJobTemplate, cvs, {
 			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
 		});
+	}
+	getCellValue(data: any): string {
+		if (data?.richText) {
+			data = data.richText.map((obj: any) => obj?.text?.trim()).join('');
+		} else if (data?.formula) {
+			data = data.formula === 'TRUE()' ? true : false;
+		}
+		if (data === 'TRUE') {
+			data = true;
+		} else if (data === 'FALSE') {
+			data = false;
+		}
+		return data;
 	}
 }

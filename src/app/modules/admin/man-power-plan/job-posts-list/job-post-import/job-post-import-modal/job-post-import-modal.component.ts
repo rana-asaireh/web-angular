@@ -114,7 +114,7 @@ export class JobPostImportModalComponent implements OnInit {
 								rows.push(rowObject);
 							} catch (e: any) {
 								this.toastService.show(
-									this.translateService.instant(e?.message || 'error in loading xlsx file'),
+									this.translateService.instant(`${e?.message} at row: ${index}`),
 									{
 										classname: 'bg-danger text-light',
 										delay: TOAST_DEFAULT_DELAY,

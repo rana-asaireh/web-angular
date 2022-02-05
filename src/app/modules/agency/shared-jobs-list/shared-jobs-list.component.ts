@@ -10,7 +10,8 @@ import { AgencyService } from '../services/agency.service';
 import { FormGroup } from '@angular/forms';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-shared-jobs-list',
@@ -44,11 +45,8 @@ export class SharedJobsListComponent implements OnInit {
 	}
 
 	downloadBulkCvTemplate(): void {
-		this.agencyService.getBulkCvTemplate().subscribe(fileData => {
-			const blob = new Blob([fileData], {
-				type: 'application/octet-stream',
-			});
-			downloadFileUsingBlob('template.xls', blob);
+		this.agencyService.getBulkCvTemplate().subscribe((fileData: { file_key: string }) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
 		});
 	}
 
