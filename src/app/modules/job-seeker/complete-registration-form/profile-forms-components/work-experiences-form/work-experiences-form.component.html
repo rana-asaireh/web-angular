@@ -59,7 +59,7 @@
 			[currentlyWorking]="currentlyWorking"
 			[fieldsList]="fieldsList"
 			[index]="index"
-			class="d-flex w-100"
+			class="d-contents"
 		>
 		</hyr-work-experience-date-form>
 		<div
@@ -96,6 +96,15 @@
 				[projectSubfieldsList]="projectSubfieldsList"
 				[projectProductsList]="projectProductsList"
 			></hyr-internal-database-work-experience-form>
+		</div>
+		<div class="d-contents">
+			<hyr-dynamic-input-painter
+				*ngFor="let field of extendedFields"
+				[formGroup]="$any(workExperiencesForm)"
+				[inputData]="field"
+				translationsPrefix="fields_list"
+				class="col-md-3"
+			></hyr-dynamic-input-painter>
 		</div>
 	</div>
 

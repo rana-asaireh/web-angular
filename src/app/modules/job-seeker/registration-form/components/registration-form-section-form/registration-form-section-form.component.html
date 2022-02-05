@@ -5,7 +5,8 @@
 	<div
 		class="mb-2 form-control-md"
 		[ngClass]="{
-			'col-md-6 col-lg-4 px-0': !field.children?.length || field.flat_field,
+			'col-md-6 col-lg-4 px-0': !field.children?.length,
+			'd-contents': field.flat_field,
 			'col-12': field.children?.length && !field.flat_field,
 			'd-none':
 				(!field.children?.length && field.isHidden) ||
@@ -28,9 +29,53 @@
 				translationsPrefix="fields_list"
 			></hyr-dynamic-input-painter>
 		</div>
+
+		<ng-container *ngIf="field.children?.length && !field.isHidden && field.flat_field">
+			<ng-container
+				*ngFor="
+					let mainCompositeField of subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls;
+					let mainCompositeFieldIndex = index
+				"
+			>
+				<hyr-dynamic-input-painter
+					[ngClass]="{
+						'd-none': isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
+					}"
+					class="col-md-6 col-lg-4 p-3"
+					*ngFor="let subField of field.children; let subIndex = index"
+					[formGroup]="
+						subFieldGroup(
+							sectionIndex,
+							fieldIndex,
+							mainCompositeFieldIndex,
+							field.key ? field.key : '',
+							subField.key ? subField.key : ''
+						)
+					"
+					[inputData]="
+						generateSubFieldInput(
+							sectionIndex,
+							fieldIndex,
+							subField,
+							field.key,
+							subField.key,
+							mainCompositeFieldIndex
+						)
+					"
+					[selectedCountry]="getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)"
+					translationsPrefix="fields_list"
+					[renderCountryWithCity]="false"
+					[keyReference]="subField.keyReference"
+					(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
+					(dropDownChanged)="dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)"
+					(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, subIndex)"
+				></hyr-dynamic-input-painter>
+			</ng-container>
+		</ng-container>
+
 		<!-- composite fields input -->
 		<div
-			*ngIf="field.children?.length && !field.isHidden"
+			*ngIf="field.children?.length && !field.isHidden && !field.flat_field"
 			[ngClass]="{
 				'bg-white p-3 my-3 primary-border': showCompositeWrapper && !field.flat_field && field.multiple,
 				'col-12 mt-md-3': field.flat_field
@@ -156,5 +201,8 @@
 				*ngIf="field.multiple"
 			></hyr-button>
 		</div>
+		<!--        <ng-template #elseBlock>-->
+
+		<!--        </ng-template>-->
 	</div>
 </div>

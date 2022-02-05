@@ -6,6 +6,7 @@ import { ProfileService } from '../../../services/profile.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-work-experience-modal',
@@ -16,6 +17,7 @@ export class WorkExperienceModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	@Input() fields = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
@@ -27,9 +29,12 @@ export class WorkExperienceModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
+		console.log(this.fields);
+		console.log(this.sectionData);
 	}
 
 	submit(): void {
+		console.log(this.formGroup);
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {

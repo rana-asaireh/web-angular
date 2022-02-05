@@ -5,9 +5,9 @@
 	<div class="d-flex w-100 flex-grow h-100 content-container">
 		<hyr-left-nav
 			*ngIf="
-				router.url !== '/job-seeker' &&
-				router.url !== '/job-seeker/complete-registration' &&
-				router.url !== '/job-seeker/registration-forms-list'
+				currentUrl !== '/job-seeker' &&
+				currentUrl !== '/job-seeker/complete-registration' &&
+				currentUrl !== '/job-seeker/registration-forms-list'
 			"
 			class="z-index-2"
 		></hyr-left-nav>

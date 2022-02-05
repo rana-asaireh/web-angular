@@ -7,7 +7,10 @@ import { Router } from '@angular/router';
 	styleUrls: ['./job-seeker-layout.component.scss'],
 })
 export class JobSeekerLayoutComponent implements OnInit {
+	currentUrl = '';
 	constructor(public router: Router) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.currentUrl = this.router.url.split('?')?.[0];
+	}
 }

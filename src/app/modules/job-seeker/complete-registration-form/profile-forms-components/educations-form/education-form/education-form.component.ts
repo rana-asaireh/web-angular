@@ -14,6 +14,7 @@ import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { HighestEducation } from '@shared/models/profile.model';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -23,6 +24,7 @@ import { apiPaths } from '@shared/api-paths';
 export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	@Input() educationForm: any;
 	@Input() fields: any;
 	@Input() index!: number;
@@ -86,6 +88,7 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		console.log(this.extendedFields);
 		// fill fields from the api
 		if (changes.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;

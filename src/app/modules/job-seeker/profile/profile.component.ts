@@ -17,6 +17,8 @@ import { COMPOSITE } from '@shared/constants';
 export class ProfileComponent implements OnInit {
 	fields: Profile | undefined;
 	customSections: RegistrationFormSection[] = [];
+	extendedFields = {};
+
 	constructor(private profileService: ProfileService) {}
 
 	ngOnInit(): void {
@@ -49,6 +51,13 @@ export class ProfileComponent implements OnInit {
 								// get the composite if at least on of its children is custom
 								if (field.type === COMPOSITE) {
 									const customCompositeFields: DynamicInput[] = [];
+									this.extendedFields[field.key] = field.children?.filter(
+										(compositeField: DynamicInput) => {
+											return !compositeField.pre_defined;
+										},
+									);
+									this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
+									// console.log(field.key, field.children)
 									field.children?.forEach((compositeField: DynamicInput) => {
 										if (!compositeField.pre_defined) {
 											customCompositeFields.push(compositeField);
@@ -74,6 +83,7 @@ export class ProfileComponent implements OnInit {
 					return customSection.length;
 				});
 
+			console.log(this.extendedFields);
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
 		});

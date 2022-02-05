@@ -7,6 +7,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ProfileService } from '../../../services/profile.service';
 import { HighestEducation } from '@shared/models/profile.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-education-modal',
@@ -16,6 +17,7 @@ import { HighestEducation } from '@shared/models/profile.model';
 export class EducationModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	@Input() fields = [];
 	@Input() selectedHighestEducation: HighestEducation = {
 		__v: 0,

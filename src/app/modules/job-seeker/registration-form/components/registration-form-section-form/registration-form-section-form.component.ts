@@ -285,6 +285,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					});
 				}
 				if (field.type === COMPOSITE) {
+					// if no values init one empty item value
+					if (typeof field.value === 'undefined') {
+						field.value = [''];
+					}
 					field?.value?.forEach((_: any, mainCompositeFieldIndex: number) => {
 						field.children?.forEach((compositeField: DynamicInput) => {
 							if (compositeField.dependency?.length) {
@@ -528,6 +532,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
+		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
+			compositeField.answer = undefined;
+		});
+
 		if (fieldSchema) {
 			fieldControl?.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
 		}

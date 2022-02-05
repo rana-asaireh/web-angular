@@ -117,7 +117,9 @@
 		padding: 2px !important;
 	}
 }
-
+.file-upload-component {
+	min-width: 130px;
+}
 :host-context([dir='rtl']) {
 	.file-upload-component {
 		.remove-btn {

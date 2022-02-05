@@ -1,6 +1,6 @@
 import { WorkExperienceModalComponent } from './work-experience-modal/work-experience-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -13,6 +13,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./work-experience.component.scss'],
 })
 export class WorkExperienceComponent extends ProfileBaseComponent implements OnInit {
+	@Input() extendedFields: any;
+
 	schema = {
 		work_experiences: {
 			existed: false,
@@ -59,6 +61,6 @@ export class WorkExperienceComponent extends ProfileBaseComponent implements OnI
 	}
 
 	openModal(): void {
-		super.openModal(WorkExperienceModalComponent, 'work_experiences', this.currentFields);
+		super.openModal(WorkExperienceModalComponent, 'work_experiences', this.currentFields, this.extendedFields);
 	}
 }

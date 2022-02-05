@@ -10,6 +10,7 @@ import { CompleteRegistrationFormService } from '../../services/complete-registr
 import { camelCase } from '@shared/utilities/string';
 import { HighestEducation } from '@shared/models/profile.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-educations-form',
@@ -19,6 +20,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class EducationsFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	@Input() fields: any;
 	@Input() sectionFormData: any;
 	@Input() selectedHighestEducation: HighestEducation = {
@@ -198,6 +200,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			}
 		});
 
+		console.log(formGroups);
 		return new FormGroup(formGroups);
 	}
 

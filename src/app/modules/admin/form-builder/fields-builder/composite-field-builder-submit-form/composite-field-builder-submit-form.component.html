@@ -17,7 +17,7 @@
 							></hyr-dynamic-input-painter>
 						</div>
 						<hyr-dynamic-input-painter
-							*ngIf="compositeFieldsChildren?.children?.length === 1 && flatField"
+							*ngIf="flatField"
 							[formGroup]="compositeFormGroup"
 							[inputData]="flatField"
 						></hyr-dynamic-input-painter>
