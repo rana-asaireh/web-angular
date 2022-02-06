@@ -48,7 +48,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobPostId = params.get('jobPost') as string;
 		});
-		if (this.currentUserService.getUserType() !== 'Agency') {
+		if (this.currentUserService.getUserType() !== 'Agency' && !this.currentUserService.isSuperAdmin()) {
 			this.isAgency = false;
 		}
 		if (this.formValue && this.formValue.cv) {
