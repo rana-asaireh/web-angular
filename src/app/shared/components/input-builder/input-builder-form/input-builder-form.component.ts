@@ -13,6 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
+import { DropDownValue } from '@shared/models/marital.model';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -283,11 +284,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.dynamicDocumentService
 			.getAll({ page: this.dynamicDocumentPage })
 			.subscribe((data: DynamicDocumentsList) => {
-				let options: {
-					id: number;
-					key: string;
-					value: string;
-				}[] = [];
+				let options: DropDownValue[] = [];
 				this.dynamicDocumentLastPage = data.totalPages;
 				if (nextPage) {
 					options = this.dynamicDocument.options || [];

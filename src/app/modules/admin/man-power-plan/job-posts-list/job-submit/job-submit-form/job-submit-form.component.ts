@@ -992,14 +992,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadJobTemplates(event?: any): void {
 		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: any) => {
-			this.jobTemplatesList = templates.docs;
-			this.jobTemplates.options = templates?.docs?.map((template: any, index: number) => {
-				return {
-					id: index,
-					key: template._id,
-					value: template.title,
-				};
-			});
+			if (templates.docs.length) {
+				this.jobTemplatesList = templates.docs;
+				this.jobTemplates.options = templates.docs?.map((template: any, index: number) => {
+					return {
+						id: index,
+						key: template._id,
+						value: template.title,
+					};
+				});
+			}
 		});
 	}
 
@@ -1962,6 +1964,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 
 		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
+			// if keepOldValues == false and there is no data from search we must keep the old data.
+			// otherwise the data will be lost.
+			keepOldValues = !keepOldValues && !response.docs?.length ? true : false;
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
 					this.extraDetailsFields[fieldIndex].options?.push({
