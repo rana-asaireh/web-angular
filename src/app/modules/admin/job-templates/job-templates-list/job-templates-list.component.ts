@@ -17,6 +17,7 @@ import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { apiPaths } from '@shared/api-paths';
+import { OrgstructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -75,10 +76,20 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	downloadBulkJobTemplate(): void {
-		this.jobTemplateService.getBulkJobTemplate().subscribe((response: { file_key: string }) => {
-			response.file_key?.split('_').splice(0, 1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', response.file_key), response.file_key);
-		});
+		this.modalService.open(OrgstructeSelectionModalComponent).result.then(
+			selectedOrgStructId => {
+				this.jobTemplateService
+					.getBulkJobTemplate({ org_structure: selectedOrgStructId })
+					.subscribe((response: { file_key: string }) => {
+						response.file_key?.split('_').splice(0, 1).join('_');
+						downloadFile(
+							apiPaths.files.getFile.replace('{file_key}', response.file_key),
+							response.file_key,
+						);
+					});
+			},
+			() => {},
+		);
 	}
 
 	initRoles(): void {

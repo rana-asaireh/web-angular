@@ -53,8 +53,8 @@ export class JobTemplateService {
 		return this.http.get(`${apiPaths.admin.jobTemplates.getSuggested}`);
 	}
 
-	getBulkJobTemplate(): Observable<any> {
-		return this.http.get(apiPaths.admin.jobTemplates.bulkDownloadJobTemplate).pipe(
+	getBulkJobTemplate(params: {}): Observable<any> {
+		return this.http.get(apiPaths.admin.jobTemplates.bulkDownloadJobTemplate, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),
