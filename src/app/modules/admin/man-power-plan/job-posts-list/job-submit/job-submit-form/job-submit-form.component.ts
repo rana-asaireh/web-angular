@@ -50,6 +50,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { TranslateService } from '@ngx-translate/core';
+import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -468,7 +469,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'monthly_salary_range',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
@@ -482,6 +483,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'to',
 					validation: { min: 1 },
+				},
+			],
+		},
+		{
+			groupLabel: 'salary_currency',
+			groupClasses: 'col-md-6',
+			children: [
+				{
+					classes: 'col-md-6',
+					key: 'salaryCurrency',
+					options: [],
+					dropDownSearch: (event: any) => {
+						this.loadCurrencies(event.data.term);
+					},
 				},
 			],
 		},
@@ -871,7 +886,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private registrationFormService: RegistrationFormService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private translateService: TranslateService,
+		private currenciesService: CurrenciesService,
 	) {}
+
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
@@ -941,6 +958,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	loadCurrencies(term: string = '', loadDefault = false): void {
+		this.currenciesService.getAllCurrencies({ name: term }).subscribe(data => {
+			this.populateDropdownValues(data, 'salaryCurrency');
+			if (loadDefault) {
+				this.assignDefaultCurrency();
+			}
+		});
+	}
+
+	assignDefaultCurrency(): void {
+		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
+		if (!this.form.value.salaryCurrency && this.websiteSettings?.default_currency_obj?._id && currencyField) {
+			if (!currencyField.options?.some(option => option.key === this.websiteSettings.default_currency_obj?._id)) {
+				currencyField.options?.push({
+					id: -1,
+					key: this.websiteSettings.default_currency_obj?._id,
+					value: this.websiteSettings.default_currency_obj?.name,
+				});
+			}
+			this.form.patchValue({
+				salaryCurrency: this.websiteSettings.default_currency_obj?._id,
+			});
+		}
+	}
+
 	loadJobTemplates(event?: any): void {
 		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: any) => {
 			this.jobTemplatesList = templates.docs;
@@ -978,7 +1020,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	getExtraDetailsFieldSchema(key: string): JobPostField | undefined {
-		return this.extraDetailsFields?.find((field: JobPostField) => field?.key === key);
+		return this.getFieldByName(key, this.extraDetailsFields);
 	}
 
 	selectJobTemplate(event?: any): void {
@@ -1360,6 +1402,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadJobQuestionGroups();
 			this.getStages();
 			this.getRegistrationForms();
+			this.loadCurrencies('', true);
 		}
 	}
 
@@ -1915,14 +1958,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {
-		const fieldIndex = this.extraDetailsFields.findIndex(field => {
-			return field.key === fieldName;
-		});
+		const field = this.getFieldByName(fieldName, this.extraDetailsFields);
 
-		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
+		if (field && field.options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
-					this.extraDetailsFields[fieldIndex].options?.push({
+					field.options?.push({
 						id: index,
 						key: fieldObject._id,
 						value: fieldObject.job_post || fieldObject.name,
@@ -1930,9 +1971,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 			} else {
 				// i have to use splice to maintain options array reference
-				this.extraDetailsFields?.[fieldIndex]?.options?.splice(
+				field?.options?.splice(
 					0,
-					this.extraDetailsFields[fieldIndex].options?.length || 0,
+					field.options?.length || 0,
 					...(response?.docs?.map((fieldObject: any, index: number) => {
 						return {
 							id: index,
@@ -1943,8 +1984,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				);
 			}
 
-			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
+			this.checkIfOptionsContainItem(field.options || [], fieldName);
 		}
+	}
+
+	getFieldByName(fieldName: string, fields: JobPostField[]): JobPostField | undefined {
+		for (const field of fields) {
+			if (field.key === fieldName) {
+				return field;
+			}
+			if (field.children?.length) {
+				const childField = this.getFieldByName(fieldName, field.children);
+				if (childField) {
+					return childField;
+				}
+			}
+		}
+
+		return undefined;
 	}
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
@@ -2160,7 +2217,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadExtraFields(): void {
 		this.jobExtraFieldsService.findOne().subscribe(response => {
-			this.jobExtraFields = response.job_extra_fields;
+			this.jobExtraFields = response?.job_extra_fields;
 		});
 	}
 }

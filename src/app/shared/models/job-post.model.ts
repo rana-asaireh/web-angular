@@ -18,6 +18,7 @@ import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { Translation } from '@shared/models/translations.model';
+import { Currency } from './internal-database.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -74,6 +75,7 @@ export interface ExtraDetails {
 	expiry_date: string;
 	years_of_experience_from: number;
 	years_of_experience_to: number;
+	salary_currency: Currency;
 	expected_monthly_salary_from: number;
 	expected_monthly_salary_to: number;
 	internal_hiring: boolean;
@@ -246,6 +248,7 @@ export interface ExtraDetailsPopulated {
 	years_of_experience_to: number;
 	expected_monthly_salary_from: number;
 	expected_monthly_salary_to: number;
+	salary_currency: Currency;
 	internal_hiring: boolean;
 	job_description: string;
 	job_requirements: string;

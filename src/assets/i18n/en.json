@@ -1568,6 +1568,7 @@
         "immediate": "Immediate",
         "expected_monthly_salary_from": "Expected Monthly Salary From",
         "expected_monthly_salary_to": "Expected Monthly Salary To",
+        "salary_currency": "Salary currency",
         "years_of_experience_from": "Years Of Experience From",
         "years_of_experience_to": "Years Of Experience To",
         "skills": "Skills",
@@ -3007,7 +3008,8 @@
         "criteriaGender": "criteriaGender",
         "criteriaApplicantNationality": "criteriaApplicantNationality",
         "date_of_birth": "date_of_birth",
-        "marital_status": "marital_status"
+        "marital_status": "marital_status",
+        "default_currency": "Default Currency"
     },
     "internal_database": {
         "current_status": "Current Status",

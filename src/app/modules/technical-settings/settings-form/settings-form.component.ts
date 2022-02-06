@@ -17,6 +17,7 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
+import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -92,6 +93,17 @@ export class SettingsFormComponent implements OnInit {
 			currentOption: {},
 		},
 	});
+	defaultCurrency = new Dropdown({
+		key: 'default_currency',
+		value: '',
+		label: 'technical_settings.default_currency',
+		placeholder: 'technical_settings.default_currency',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
 	addNationalId = new Checkbox({
 		key: 'show_national_id',
 		label: 'technical_settings.add_national_id',
@@ -157,6 +169,7 @@ export class SettingsFormComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private listService: ListService,
 		private ref: ChangeDetectorRef,
+		private currenciesService: CurrenciesService,
 	) {}
 
 	ngOnInit(): void {
@@ -177,6 +190,7 @@ export class SettingsFormComponent implements OnInit {
 			this.canApplyCandidate,
 			this.scriptsTextArea,
 			this.hiddenFields,
+			this.defaultCurrency,
 		]);
 
 		combineLatest([
@@ -184,13 +198,15 @@ export class SettingsFormComponent implements OnInit {
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
-		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost]) => {
+			this.loadCurrencies(),
+		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost, currencies]) => {
 			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
 			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
 			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
 			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
 			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
 			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
+			this.defaultCurrency.options = populateDropDownItems(currencies.docs, 'name');
 		});
 	}
 
@@ -213,6 +229,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
 			formValue.hidden_fields = websiteSettings.hidden_fields;
+			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
@@ -225,6 +242,10 @@ export class SettingsFormComponent implements OnInit {
 
 	loadCountries(type: string, term?: string): Observable<List> {
 		return this.listService.getList(apiPaths.admin.dropdownValues.countries, { name: term }, type);
+	}
+
+	loadCurrencies(term: string = ''): Observable<List> {
+		return this.currenciesService.getAllCurrencies({ name: term });
 	}
 
 	dropdownSearched(event: any, input: InputBase): void {
@@ -247,6 +268,9 @@ export class SettingsFormComponent implements OnInit {
 				break;
 			case this.jobPostSector.key:
 				loadData = this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST, event.data.term);
+				break;
+			case this.defaultCurrency.key:
+				loadData = this.loadCurrencies(event.data.term);
 				break;
 			default:
 				break;
@@ -287,6 +311,7 @@ export class SettingsFormComponent implements OnInit {
 				show_national_id: this.formGroup.value.show_national_id || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
+				default_currency: this.formGroup.value.default_currency,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),
