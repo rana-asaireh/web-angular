@@ -1,7 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, VISA_MANAGEMENT } from '@shared/constants';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	VISA_MANAGEMENT,
+} from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
@@ -113,15 +118,26 @@ export class DynamicDocumentService {
 								category.check_list?.forEach(checkList => {
 									if (checkList.input_definition?.answer?.length) {
 										if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
-											backendValuesObservables.push(
-												this.listService.getItem(
-													apiPaths.admin.dropdownValues[
-														checkList.input_definition?.dropdown_values_key || ''
-													],
-													checkList.input_definition?.answer[0],
-													DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-												),
-											);
+											let valueId = checkList.input_definition?.answer[0];
+											if (
+												checkList.input_definition.dropdown_values_key ===
+													DROPDOWN_VALUES.CITIES ||
+												checkList.input_definition.dropdown_values_key ===
+													DROPDOWN_VALUES.UNIVERSITIES
+											) {
+												valueId = valueId.split(',')[1];
+											}
+											if (valueId) {
+												backendValuesObservables.push(
+													this.listService.getItem(
+														apiPaths.admin.dropdownValues[
+															checkList.input_definition?.dropdown_values_key || ''
+														],
+														valueId,
+														DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+													),
+												);
+											}
 										} else if (checkList.input_definition?.type === VISA_MANAGEMENT) {
 											backendValuesObservables.push(
 												this.visaManagementService.getVisa(
