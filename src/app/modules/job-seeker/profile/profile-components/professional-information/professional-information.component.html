@@ -18,7 +18,11 @@
 			>
 				<span class="text-body-color"
 					>{{ 'job_seeker.' + field.key | translate }}
-					{{ field.value.type === 'money' ? '(' + currency + ')' : '' }}</span
+					{{
+						field.value.type === 'money'
+							? '(' + (fields?.preferred_currency?.abbreviation || currency) + ')'
+							: ''
+					}}</span
 				>
 				<span class="font-weight-bold">{{ fieldValue }}</span>
 			</div>

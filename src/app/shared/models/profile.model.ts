@@ -3,7 +3,7 @@ import { Skill } from '@shared/models/skills.model';
 import { Tag } from '@shared/models/tag.model';
 import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
-import { InternalDatabaseFields } from './internal-database.model';
+import { Currency, InternalDatabaseFields } from './internal-database.model';
 
 export interface ProfileSkill {
 	_id: string;
@@ -157,4 +157,5 @@ export interface Profile {
 	second_nationality?: DropdownListItem;
 	home_number?: string;
 	joining_date?: Date;
+	preferred_currency?: Currency;
 }

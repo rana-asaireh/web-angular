@@ -28,7 +28,7 @@ export class FieldParserPipe implements PipeTransform {
 				}
 				return Boolean(value) + '';
 			case 'dropdown':
-				return value?.job_seeker || value?.job_post || '';
+				return value?.job_seeker || value?.job_post || value?.name || '';
 			default:
 				return value;
 		}

@@ -22,6 +22,7 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 		current_job_type: { existed: false, type: 'dropdown' },
 		last_month_salary: { existed: false, type: 'money' },
 		expected_monthly_salary: { existed: false, type: 'money' },
+		preferred_currency: { existed: false, type: 'dropdown' },
 		notice_period: { existed: false, type: 'text' },
 	};
 

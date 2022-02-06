@@ -11,6 +11,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 
 @Component({
 	selector: 'hyr-professional-information-form',
@@ -138,6 +139,12 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			min: 0,
 		},
 	});
+	preferredCurrency: InputBase<string> = new Dropdown({
+		key: 'preferred_currency',
+		value: '',
+		label: 'job_seeker.preferred_currency',
+		validation: {},
+	});
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -147,6 +154,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		private fillFieldsService: FillFieldsService,
 		private websiteSettings: WebsiteSettingsService,
 		private translateService: TranslateService,
+		private currenciesService: CurrenciesService,
 	) {}
 
 	ngOnInit(): void {
@@ -157,6 +165,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.getFunctionalAreasList();
 		this.getExperienceLevelsList();
 		this.getHighestEducationList();
+		this.getCurrencies();
 		this.loadCurrency();
 		this.getJobTypes();
 		this.formGroup.addControl(
@@ -171,6 +180,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				highest_education: this.inputsGenerator.generateFormControl(this.highestEducation),
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
 				notice_period: this.inputsGenerator.generateFormControl(this.noticePeriod),
+				preferred_currency: this.inputsGenerator.generateFormControl(this.preferredCurrency),
 			}),
 		);
 		this.ref.detectChanges();
@@ -266,5 +276,17 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.functionalArea, this.sectionFormData, data.docs);
 			});
+	}
+
+	getCurrencies(searchQuery: string = ''): void {
+		this.currenciesService.getAllCurrencies({ name: searchQuery }).subscribe(data => {
+			this.preferredCurrency.options = data.docs.map((currency, index) => {
+				return {
+					id: index,
+					key: currency._id,
+					value: currency.name,
+				};
+			});
+		});
 	}
 }

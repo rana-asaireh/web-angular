@@ -1402,7 +1402,8 @@
         "remark": "Remark",
         "agency": "Agency",
         "agencies": "Agencies",
-        "benefits": "Benefits"
+        "benefits": "Benefits",
+        "preferred_currency": "Preferred Currency"
     },
     "others": {
         "to_the_system": "To The System",
