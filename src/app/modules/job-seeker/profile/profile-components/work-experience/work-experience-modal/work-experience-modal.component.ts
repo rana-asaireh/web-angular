@@ -6,6 +6,8 @@ import { ProfileService } from '../../../services/profile.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-work-experience-modal',
@@ -14,8 +16,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class WorkExperienceModalComponent implements OnInit {
 	formGroup = new FormGroup({});
-	@Input() sectionData = [];
+	@Input() sectionData: any = [];
 	@Input() fields = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	websiteSettings!: WebsiteSettings;
 	loading = false;
 
@@ -35,9 +38,14 @@ export class WorkExperienceModalComponent implements OnInit {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
 				this.loading = true;
-				this.formGroup.value.work_experiences.map((item: any) => {
-					item.currently_working = !!item.currently_working;
-					item.default = !!item.default;
+				this.formGroup.value.work_experiences.forEach((workExperience: any) => {
+					workExperience.currently_working = !!workExperience.currently_working;
+					workExperience.default = !!workExperience.default;
+					Object.keys(workExperience).forEach((key: string) => {
+						if (workExperience?.[key]?.year) {
+							workExperience[key].year = yearMonthDay(workExperience[key].year);
+						}
+					});
 				});
 				this.profileService.submitWorkExperiences(this.formGroup.value).subscribe(
 					() => {

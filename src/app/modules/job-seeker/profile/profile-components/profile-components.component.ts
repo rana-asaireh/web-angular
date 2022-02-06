@@ -9,11 +9,14 @@ import { RegistrationFormSection } from '@shared/models/registration-form.model'
 export class ProfileComponentsComponent implements OnChanges {
 	@Input() fields: Profile | undefined;
 	@Input() customSections: RegistrationFormSection[] = [];
+	@Input() extendedFields: any;
 	@Output() updated = new EventEmitter<any>();
 
 	constructor() {}
 
-	ngOnChanges(): void {}
+	ngOnChanges(): void {
+		this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
+	}
 
 	sectionUpdated(event: any): void {
 		this.updated.emit(event);

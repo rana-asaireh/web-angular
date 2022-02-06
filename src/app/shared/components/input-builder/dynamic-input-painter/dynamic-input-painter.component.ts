@@ -98,7 +98,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 				const inputObject = {
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					value: this.inputData.answer ? this.inputData.answer[0] : '',
+					value:
+						this.inputData.answer && !Array.isArray(this.inputData.answer)
+							? this.inputData.answer
+							: Array.isArray(this.inputData.answer)
+							? this.inputData.answer[0]
+							: '',
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
@@ -119,7 +124,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 					this.inputData?.type === this.inputBuilderTypes.TEXT_INPUT
 						? new TextBox(inputObject)
 						: new TextArea(inputObject);
-
 				this.addSchemaControl();
 				break;
 
@@ -129,9 +133,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: '',
 					value:
 						typeof this.inputData.answer !== 'undefined'
-							? Array.isArray(this.inputData.answer[0])
-								? this.inputData.answer[0]
-								: this.inputData.answer.toString()
+							? Array.isArray(this.inputData?.answer?.[0])
+								? this.inputData?.answer[0]
+								: this.inputData?.answer?.toString()
 							: '',
 					config: {
 						isReadOnly: this.disabled,
@@ -186,7 +190,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				break;
 			case this.inputBuilderTypes.DROPDOWN_VALUES:
 				let answer =
-					this.inputData.answer && Array.isArray(this.inputData.answer)
+					this.inputData.answer && Array.isArray(this.inputData?.answer)
 						? this.inputData.answer?.[0]
 						: this.inputData.answer;
 
@@ -245,12 +249,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value:
-						this.inputData.answer &&
-						Array.isArray(this.inputData.answer) &&
+						this.inputData?.answer &&
+						Array.isArray(this.inputData?.answer) &&
 						!this.inputData?.config?.multiple &&
 						!this.inputData.multiple
-							? this.inputData.answer[0]
-							: this.inputData.answer,
+							? this.inputData?.answer?.[0]
+							: this.inputData?.answer,
 					config: {
 						isReadOnly: this.disabled,
 						multiple: this.inputData.multiple,
@@ -280,7 +284,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						typeof this.inputData.answer !== 'undefined'
 							? Array.isArray(this.inputData.answer?.[0])
 								? this.inputData.answer[0]
-								: this.inputData.answer.toString()
+								: this.inputData.answer?.toString()
 							: '',
 					label: this.inputData.label,
 					config: {
@@ -326,8 +330,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 					},
 					value: this.inputData.answer
 						? Array.isArray(this.inputData.answer?.[0])
-							? this.inputData.answer[0]
-							: this.inputData.answer.toString()
+							? this.inputData.answer?.[0]
+							: this.inputData.answer?.toString()
 						: '',
 					validation: { required: this.inputData?.validations?.exists },
 				});

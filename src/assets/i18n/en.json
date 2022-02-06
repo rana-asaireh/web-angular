@@ -1732,7 +1732,8 @@
         "change_profile_picture": "Change profile picture",
         "print": "Print",
         "arabic": "Arabic",
-        "english": "English"
+        "english": "English",
+        "get_file": "Get File"
     },
     "forget_password": {
         "forget_password": "Forget Password",

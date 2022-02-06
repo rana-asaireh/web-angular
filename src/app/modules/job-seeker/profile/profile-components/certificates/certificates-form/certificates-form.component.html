@@ -51,7 +51,15 @@
 				[fileName]="certificateForm.get('document')?.value"
 			></hyr-preview-link>
 		</div>
-
+		<div class="d-contents">
+			<hyr-dynamic-input-painter
+				*ngFor="let field of extendedFields"
+				[formGroup]="certificatesFormGroup(index)"
+				[inputData]="getInputData(field, index)"
+				translationsPrefix="fields_list"
+				class="col-md-3"
+			></hyr-dynamic-input-painter>
+		</div>
 		<div class="position-absolute remove-btn z-index-1" *ngIf="certificatesForms.controls.length > 1">
 			<hyr-button
 				type="button"

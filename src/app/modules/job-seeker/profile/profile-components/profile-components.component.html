@@ -29,13 +29,25 @@
 				></hyr-personal-information>
 			</div>
 			<div>
-				<hyr-work-experience [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-work-experience>
+				<hyr-work-experience
+					[fields]="fields"
+					(sectionUpdated)="sectionUpdated($event)"
+					[extendedFields]="extendedFields?.work_experiences"
+				></hyr-work-experience>
 			</div>
 			<div>
-				<hyr-education [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-education>
+				<hyr-education
+					[fields]="fields"
+					(sectionUpdated)="sectionUpdated($event)"
+					[extendedFields]="extendedFields?.education_information"
+				></hyr-education>
 			</div>
 			<div>
-				<hyr-certificates [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-certificates>
+				<hyr-certificates
+					[fields]="fields"
+					(sectionUpdated)="sectionUpdated($event)"
+					[extendedFields]="extendedFields?.certificates"
+				></hyr-certificates>
 			</div>
 			<div>
 				<hyr-tags [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-tags>

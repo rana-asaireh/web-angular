@@ -18,6 +18,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DropdownItems } from '@shared/models/dropdown-list-item.model';
 import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { combineLatest } from 'rxjs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -31,6 +32,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() sectionFormData: any;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isProfile = false;
+	@Input() extendedFields: DynamicInput[] = [];
 	fieldsList = [];
 	workExperiencesList: any = [];
 	company = this.schemaGeneratorService.generateSchema('company');
@@ -390,5 +392,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.ref.detectChanges();
 			this.workExperiencesForms.patchValue(internalDatabaseFieldsValues);
 		});
+	}
+
+	getInputData(field: DynamicInput, formGroupIndex: number): DynamicInput {
+		field.value = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+		field.answer = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+		return field;
 	}
 }

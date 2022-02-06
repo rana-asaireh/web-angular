@@ -6,6 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { LANGUAGE } from '@shared/constants';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-profile-base',
@@ -15,6 +16,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class ProfileBaseComponent implements OnInit {
 	@Input() fields: Profile | undefined;
 	@Input() editable = true;
+	@Input() extendedFields: any;
 	@Output() sectionUpdated = new EventEmitter<any>();
 
 	schema = {};
@@ -99,7 +101,7 @@ export class ProfileBaseComponent implements OnInit {
 		return [sectionExisted, schema];
 	}
 
-	openModal(content: any, type: string, fields: any[] = []): void {
+	openModal(content: any, type: string, fields: any[] = [], extendedFields: DynamicInput[] = []): void {
 		if (this.fields) {
 			const modal = this.modalService.open(content, this.modalOptions);
 			if (this.fields[type]) {
@@ -124,6 +126,9 @@ export class ProfileBaseComponent implements OnInit {
 			if (modal.componentInstance.fields) {
 				modal.componentInstance.fields = fields;
 				modal.componentInstance.selectedHighestEducation = this.fields.highest_education;
+			}
+			if (extendedFields?.length) {
+				modal.componentInstance.extendedFields = extendedFields;
 			}
 			modal.componentInstance.profile = this.fields;
 			modal.result.then(
