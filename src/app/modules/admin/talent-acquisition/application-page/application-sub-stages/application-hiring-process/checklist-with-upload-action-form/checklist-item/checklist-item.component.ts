@@ -303,7 +303,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
-			if (this.item.document) {
+			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 				return (
 					(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 						this.lastAction.created_by._id === this.currentUserObject?._id) ||
