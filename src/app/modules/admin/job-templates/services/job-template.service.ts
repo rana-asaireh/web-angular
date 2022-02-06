@@ -127,14 +127,12 @@ export class JobTemplateService {
 			jobCode,
 			jobTitle,
 		] = values;
-		console.log('values ', values);
-
 		return {
 			title,
 			sector: sector || undefined,
-			languages: languages ? languages.split(',') : undefined,
-			skills: skills ? skills.split(',') : undefined,
-			salary_scale_units: salaryScaleUnits ? salaryScaleUnits.split(',') : undefined,
+			languages: languages ? languages.split(',').map(item => item.trim()) : undefined,
+			skills: skills ? skills.split(',').map(item => item.trim()) : undefined,
+			salary_scale_units: salaryScaleUnits ? salaryScaleUnits.split(',').map(item => item.trim()) : undefined,
 
 			functional_area: functionalArea || undefined,
 			minimum_education: minimumEducation || undefined,

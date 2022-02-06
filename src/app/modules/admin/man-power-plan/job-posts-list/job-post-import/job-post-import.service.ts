@@ -74,12 +74,12 @@ export class JobPostImportService {
 		const formatedApprovers =
 			approvers &&
 			orgUnits.map(unit => {
-				return { unit_id: unit, admins: approvers?.split(',') };
+				return { unit_id: unit, admins: approvers?.split(',').map(item => item.trim()) };
 			});
 		const formatedHiring =
 			hiringManagers &&
 			orgUnits.map(unit => {
-				return { unit_id: unit, admins: hiringManagers?.split(',') };
+				return { unit_id: unit, admins: hiringManagers?.split(',').map(item => item.trim()) };
 			});
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
@@ -88,7 +88,11 @@ export class JobPostImportService {
 				// remove optional word if exists
 				jobExtraFields.push({
 					label: label?.split('/')?.[0]?.trim() || '',
-					answer: extraValues[index]?.toString()?.split(',') || [],
+					answer:
+						extraValues[index]
+							?.toString()
+							?.split(',')
+							.map(item => item.trim()) || [],
 				});
 			});
 		}
@@ -114,8 +118,8 @@ export class JobPostImportService {
 				functional_area: functionalArea,
 				minimum_education: minimumEducation,
 				experience_level: applicantExperienceLevel,
-				benefits: benefits?.split(','),
-				salary_scale_units: salaryScaleUnits?.split(','),
+				benefits: benefits?.split(',').map(item => item.trim()),
+				salary_scale_units: salaryScaleUnits?.split(',').map(item => item.trim()),
 				start_date: new Date(startDate).toISOString(),
 				expiry_date: new Date(expiryDate).toISOString(),
 				years_of_experience_from: yearsOfExperienceFrom,
