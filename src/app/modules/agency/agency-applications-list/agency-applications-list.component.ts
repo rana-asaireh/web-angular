@@ -147,6 +147,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 	}
 
 	fillFilterSections(filters: any): void {
+		const experienceKey = filters?.experience_level?.length ? 'experience_level' : 'experience_levels';
 		const filterSections = [
 			{
 				type: 'custom',
@@ -219,12 +220,12 @@ export class AgencyApplicationsListComponent implements OnInit {
 			},
 			{
 				type: 'accordion',
-				key: 'experience_level',
+				key: experienceKey,
 				title: this.translateService.instant('job_seeker.experience_level'),
 				dropDownChildren: true,
 				children: this.filterService.getSectionCheckboxesList(
 					filters?.experience_level?.length ? filters.experience_level : filters.experience_levels,
-					'experience_level',
+					experienceKey,
 				),
 			},
 			{
@@ -254,6 +255,9 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
 		const formGroupValue = data.formGroupValue || data;
+		const experienceContorl = formGroupValue?.experience_level?.length
+			? formGroupValue?.experience_level
+			: formGroupValue?.experience_levels;
 		const filterSchema = [
 			{
 				name: 'name',
@@ -285,7 +289,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 			},
 			{
 				name: 'experience_level',
-				control: formGroupValue?.experience_level,
+				control: experienceContorl,
 			},
 			{
 				name: 'gender',
@@ -298,8 +302,8 @@ export class AgencyApplicationsListComponent implements OnInit {
 			},
 		];
 		this.params = this.processFilterService.processFilters(filterSchema);
-		console.log('this.params ', this.params);
 		this.loadApplicationList();
+		scrollTo();
 	}
 
 	setPagination(pagination: { page: number; collectionSize: number; pageSize: number }): void {
