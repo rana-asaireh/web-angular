@@ -20,6 +20,7 @@
 			aria-describedby="ats-text-input"
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
+			[ngbTooltip]="input.config?.tooltip | translate"
 		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
 			{{ input.config?.addonLabel }}

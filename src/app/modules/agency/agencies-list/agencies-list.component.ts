@@ -125,6 +125,7 @@ export class AgenciesListComponent implements OnInit {
 						type: 'email',
 						config: {
 							classes: 'w-100',
+							tooltip: 'others.exact_lucene_hint',
 						},
 						placeholder: 'agency.enter_email',
 					}),
