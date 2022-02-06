@@ -8,15 +8,20 @@ export class JobPostImportService {
 	constructor() {}
 
 	parseRow(row: Excel.Row, header?: Excel.Row): any {
-		let values: string[] = (row?.values as string[]) || [];
-		values = values.map(value => this.getCellValue(value));
-		const fixedCols = 50;
+		const values: string[] = [];
+		row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {
+			if (cell.value === 'TRUE' || cell.value === 'FALSE') {
+				cell.value = cell.value === 'TRUE' ? true : false;
+			}
+			values.push(cell?.value?.toString() || '');
+		});
+		const fixedCols = 49;
 		const headers: string[] = (header?.values as string[]) || [];
 		// remove levels hearders
-		headers.splice(5, headers.length - fixedCols);
-		const orgUnits = values.splice(5, values.length - fixedCols);
+		// fixedCols + 1: to include the first column in excel #
+		headers.splice(4, headers.length - (fixedCols + 1));
+		const orgUnits = values.splice(4, values.length - fixedCols);
 		const [
-			,
 			title,
 			jobCode,
 			visibleToJobseeker,
@@ -66,12 +71,16 @@ export class JobPostImportService {
 			...extraValues
 		] = values;
 
-		const formatedApprovers = orgUnits.map(unit => {
-			return { unit_id: unit, admins: approvers?.split(',') };
-		});
-		const formatedHiring = orgUnits.map(unit => {
-			return { unit_id: unit, admins: hiringManagers?.split(',') };
-		});
+		const formatedApprovers =
+			approvers &&
+			orgUnits.map(unit => {
+				return { unit_id: unit, admins: approvers?.split(',') };
+			});
+		const formatedHiring =
+			hiringManagers &&
+			orgUnits.map(unit => {
+				return { unit_id: unit, admins: hiringManagers?.split(',') };
+			});
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
 			const extraLabels = headers.slice(-1 * extraValues.length);
@@ -89,16 +98,18 @@ export class JobPostImportService {
 				title,
 				org_structure: orgStructure,
 				org_structure_units: orgUnits,
-				recruiters: recruiters?.split(',')?.map((recruiter: string) => recruiter?.trim()),
-				approvers: formatedApprovers,
-				hiring_managers: formatedHiring,
+				recruiters: recruiters
+					? recruiters?.split(',')?.map((recruiter: string) => recruiter?.trim())
+					: undefined,
+				approvers: formatedApprovers || undefined,
+				hiring_managers: formatedHiring || undefined,
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
 			},
 			extra_details: {
 				job_type: jobType,
 				job_country: jobCountry,
-				job_city: jobCity.split(':')[1].trim(),
+				job_city: jobCity.split(':')[1]?.trim(),
 				sector,
 				functional_area: functionalArea,
 				minimum_education: minimumEducation,
@@ -141,19 +152,5 @@ export class JobPostImportService {
 			visible_to_jobseeker: visibleToJobseeker,
 			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
 		};
-	}
-
-	getCellValue(data: any): string {
-		if (data?.richText) {
-			data = data.richText.map((obj: any) => obj?.text?.trim()).join('');
-		} else if (data?.formula) {
-			data = data.formula === 'TRUE()' ? true : false;
-		}
-		if (data === 'TRUE') {
-			data = true;
-		} else if (data === 'FALSE') {
-			data = false;
-		}
-		return data;
 	}
 }

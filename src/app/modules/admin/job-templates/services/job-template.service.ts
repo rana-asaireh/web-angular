@@ -101,12 +101,16 @@ export class JobTemplateService {
 	}
 
 	parseRow(row: Excel.Row): BulkJobTemplateObject {
-		let values: string[] = (row?.values as string[]) || [];
-		values = values.map(value => this.getCellValue(value));
-		const fixedCols = 15;
-		const orgStructureUnits = values.splice(10, values.length - fixedCols);
+		const values: string[] = [];
+		row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {
+			if (cell.value === 'TRUE' || cell.value === 'FALSE') {
+				cell.value = cell.value === 'TRUE' ? true : false;
+			}
+			values.push(cell?.value?.toString() || '');
+		});
+		const fixedCols = 14;
+		const orgStructureUnits = values.splice(9, values.length - fixedCols).filter(value => value !== '');
 		const [
-			,
 			title,
 			functionalArea,
 			sector,
@@ -123,22 +127,23 @@ export class JobTemplateService {
 			jobCode,
 			jobTitle,
 		] = values;
+		console.log('values ', values);
 
 		return {
 			title,
-			sector,
-			languages: languages.split(','),
-			skills: skills.split(','),
-			salary_scale_units: salaryScaleUnits.split(','),
+			sector: sector || undefined,
+			languages: languages ? languages.split(',') : undefined,
+			skills: skills ? skills.split(',') : undefined,
+			salary_scale_units: salaryScaleUnits ? salaryScaleUnits.split(',') : undefined,
 
-			functional_area: functionalArea,
-			minimum_education: minimumEducation,
-			years_of_experience_from: yearsOfExperienceFrom,
-			years_of_experience_to: yearsOfExperienceTo,
-			org_structure: orgStructure,
-			org_structure_units: orgStructureUnits,
-			job_requirements: jobRequirements,
-			job_description: jobDescription,
+			functional_area: functionalArea || undefined,
+			minimum_education: minimumEducation || undefined,
+			years_of_experience_from: yearsOfExperienceFrom || undefined,
+			years_of_experience_to: yearsOfExperienceTo || undefined,
+			org_structure: orgStructure || undefined,
+			org_structure_units: orgStructureUnits.length ? orgStructureUnits : undefined,
+			job_requirements: jobRequirements || undefined,
+			job_description: jobDescription || undefined,
 			job_code: jobCode,
 			job_title: jobTitle,
 		};
