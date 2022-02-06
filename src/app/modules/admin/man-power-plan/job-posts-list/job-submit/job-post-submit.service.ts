@@ -167,6 +167,7 @@ export class JobPostSubmitService {
 				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
 					? formData.expectedMonthlySalaryTo
 					: undefined,
+				salary_currency: formData.salaryCurrency,
 				internal_hiring: !!formData.internalHiring,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
@@ -289,6 +290,7 @@ export class JobPostSubmitService {
 					yearsOfExperienceTo: jobPost.extra_details.years_of_experience_to,
 					expectedMonthlySalaryFrom: jobPost.extra_details.expected_monthly_salary_from,
 					expectedMonthlySalaryTo: jobPost.extra_details.expected_monthly_salary_to,
+					salaryCurrency: jobPost.extra_details.salary_currency?._id,
 					internalHiring: jobPost.extra_details.internal_hiring,
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,

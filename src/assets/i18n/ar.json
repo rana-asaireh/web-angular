@@ -1482,6 +1482,7 @@
 		"immediate": "فوري",
 		"expected_monthly_salary_from": "من",
 		"expected_monthly_salary_to": "ل",
+		"salary_currency": "عملة الراتب",
 		"years_of_experience_from": "من",
 		"years_of_experience_to": "ل",
 		"skills": "مهارات",

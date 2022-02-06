@@ -395,7 +395,11 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	isFullDetailsChanged(isFullDetails: boolean): void {
-		this.isFullDetails = isFullDetails;
+		if (isFullDetails) {
+			this.seeFullDetails();
+		} else {
+			this.isFullDetails = isFullDetails;
+		}
 	}
 
 	getWebsiteSettings(): void {
