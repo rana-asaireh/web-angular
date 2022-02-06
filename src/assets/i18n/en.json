@@ -1401,10 +1401,10 @@
         "project_product": "Project Product",
         "remark": "Remark",
         "agency": "Agency",
-        "agencies": "Agencies",
-        "benefits": "Benefits"
+        "agencies": "Agencies"
     },
     "others": {
+        "orgstruct_selection": "Organization structure selection",
         "to_the_system": "To The System",
         "import": "Import",
         "submit": "Submit",

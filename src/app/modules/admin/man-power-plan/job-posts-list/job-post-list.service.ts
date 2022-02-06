@@ -432,8 +432,8 @@ export class JobPostListService {
 			);
 	}
 
-	getBulkJobPostTemplate(): Observable<any> {
-		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate).pipe(
+	getBulkJobPostTemplate(params: {}): Observable<any> {
+		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

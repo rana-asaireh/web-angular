@@ -5,6 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { downloadFile } from '@shared/utilities/download-file';
 import { JobPostListService } from '../job-post-list.service';
 import { ADMIN_ROLES } from '@shared/constants';
+import { OrgstructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -27,9 +28,19 @@ export class JobPostImportComponent implements OnInit {
 	}
 
 	downloadBulkJobPostTemplate(): void {
-		this.jobPostListService.getBulkJobPostTemplate().subscribe((fileData: { file_key: string }) => {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
-		});
+		this.modalService.open(OrgstructeSelectionModalComponent).result.then(
+			selectedOrgStructId => {
+				this.jobPostListService
+					.getBulkJobPostTemplate({ org_structure: selectedOrgStructId })
+					.subscribe((fileData: { file_key: string }) => {
+						downloadFile(
+							apiPaths.files.getFile.replace('{file_key}', fileData.file_key),
+							fileData.file_key,
+						);
+					});
+			},
+			() => {},
+		);
 	}
 
 	openJobPostImportModal(): void {
