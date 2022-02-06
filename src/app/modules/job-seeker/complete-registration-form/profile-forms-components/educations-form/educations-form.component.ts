@@ -199,8 +199,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				formGroups[field.name] = this.inputsGenerator.generateFormControl(this[camelCase(field.name)]);
 			}
 		});
-
-		console.log(formGroups);
 		return new FormGroup(formGroups);
 	}
 

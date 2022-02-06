@@ -10,6 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',
@@ -44,6 +45,14 @@ export class ProfileCustomFieldsComponent implements OnInit {
 
 	getCustomFieldFile(file: string): string {
 		return apiPaths.files.getFile.replace('{file_key}', file);
+	}
+
+	isDoc(file: string): boolean {
+		return file?.slice(-3) === 'pdf' || file?.slice(-3) === 'ocx' || file?.slice(-3) === 'doc';
+	}
+
+	downloadFile(fileKey: string): void {
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
 	}
 
 	editCustomField(

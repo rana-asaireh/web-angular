@@ -19,7 +19,7 @@
 				*ngIf="field.value"
 				class="d-flex w-100 p-3 bg-white light-shadow primary-border primary-radius main-info-card justify-content-between"
 			>
-				<div class="pr-2">
+				<div class="pr-2 w-100">
 					<label class="text-capitalize text-headings d-block" *ngIf="!field.flat_field">{{
 						'fields_list.' + field.label | translate
 					}}</label>
@@ -40,12 +40,26 @@
 							{{ profileData['custom_fields'][field.key] | localizedDate: 'mediumDate' }}
 						</span>
 						<img
-							*ngIf="field.type === inputBuilderTypes.UPLOAD"
+							*ngIf="
+								field.type === inputBuilderTypes.UPLOAD &&
+								!isDoc(profileData['custom_fields'][field.key])
+							"
 							[src]="getCustomFieldFile(profileData['custom_fields'][field.key])"
 							height="80"
 							class="profile-image rounded p-3 mb-3"
 							alt="profile image"
 						/>
+						<hyr-button
+							type="button"
+							(clicked)="downloadFile(profileData['custom_fields'][field.key])"
+							*ngIf="
+								field.type === inputBuilderTypes.UPLOAD &&
+								isDoc(profileData['custom_fields'][field.key])
+							"
+							classes="btn-primary text-capitalize py-0 px-2 mt-1"
+							label="{{ 'others.get_file' | translate }}"
+						>
+						</hyr-button>
 					</span>
 					<div class="mt-2" *ngIf="field.type === composite">
 						<div
@@ -91,7 +105,12 @@
 									}}
 								</span>
 								<img
-									*ngIf="compositeField.type === inputBuilderTypes.UPLOAD"
+									*ngIf="
+										compositeField.type === inputBuilderTypes.UPLOAD &&
+										!isDoc(
+											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
+										)
+									"
 									[src]="
 										getCustomFieldFile(
 											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
@@ -101,6 +120,19 @@
 									class="profile-image rounded mb-3"
 									alt="profile image"
 								/>
+								<hyr-button
+									type="button"
+									(clicked)="downloadFile(profileData['custom_fields'][field.key])"
+									*ngIf="
+										compositeField.type === inputBuilderTypes.UPLOAD &&
+										isDoc(
+											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
+										)
+									"
+									classes="btn-primary text-capitalize py-0 px-2 mt-1 mb-3"
+									label="{{ 'job_seeker.view_cv' | translate }}"
+								>
+								</hyr-button>
 							</div>
 						</div>
 					</div>

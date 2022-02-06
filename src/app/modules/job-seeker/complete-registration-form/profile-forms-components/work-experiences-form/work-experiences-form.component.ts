@@ -393,4 +393,10 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.workExperiencesForms.patchValue(internalDatabaseFieldsValues);
 		});
 	}
+
+	getInputData(field: DynamicInput, formGroupIndex: number): DynamicInput {
+		field.value = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+		field.answer = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+		return field;
+	}
 }

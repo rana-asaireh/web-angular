@@ -51,21 +51,24 @@ export class ProfileComponent implements OnInit {
 								// get the composite if at least on of its children is custom
 								if (field.type === COMPOSITE) {
 									const customCompositeFields: DynamicInput[] = [];
-									this.extendedFields[field.key] = field.children?.filter(
-										(compositeField: DynamicInput) => {
-											return !compositeField.pre_defined;
-										},
-									);
+									if (field.pre_defined) {
+										this.extendedFields[field.key] = field.children?.filter(
+											(compositeField: DynamicInput) => {
+												return !compositeField.pre_defined;
+											},
+										);
+									}
 									this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
-									// console.log(field.key, field.children)
-									field.children?.forEach((compositeField: DynamicInput) => {
-										if (!compositeField.pre_defined) {
-											customCompositeFields.push(compositeField);
+									if (!field.pre_defined) {
+										field.children?.forEach((compositeField: DynamicInput) => {
+											if (!compositeField.pre_defined) {
+												customCompositeFields.push(compositeField);
+											}
+										});
+										field.children = customCompositeFields;
+										if (field.children.length) {
+											customFields.push(field);
 										}
-									});
-									field.children = customCompositeFields;
-									if (field.children.length) {
-										customFields.push(field);
 									}
 								} else if (!field.pre_defined) {
 									customFields.push(field);
@@ -82,8 +85,6 @@ export class ProfileComponent implements OnInit {
 				.filter((customSection: RegistrationFormSection[]) => {
 					return customSection.length;
 				});
-
-			console.log(this.extendedFields);
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
 		});

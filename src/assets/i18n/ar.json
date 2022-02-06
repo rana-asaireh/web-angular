@@ -1550,7 +1550,8 @@
         "next": "التالي",
         "previous": "السابق",
         "add_more": "أضف المزيد",
-        "drop_here": "أدرج العنصر هنا"
+        "drop_here": "أدرج العنصر هنا",
+        "get_file": "عرض الملف"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

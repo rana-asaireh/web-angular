@@ -88,7 +88,6 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(this.extendedFields);
 		// fill fields from the api
 		if (changes.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
@@ -308,5 +307,10 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 				currentOption,
 			},
 		};
+	}
+	getInputData(field: DynamicInput): DynamicInput {
+		field.value = this.educationFormValue?.[field.key];
+		field.answer = this.educationFormValue?.[field.key];
+		return field;
 	}
 }

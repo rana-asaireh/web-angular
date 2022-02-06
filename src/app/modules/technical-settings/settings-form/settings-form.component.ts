@@ -277,7 +277,6 @@ export class SettingsFormComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
-			console.log(this.formGroup.value);
 			const body = {
 				default_values: {
 					...(this.formGroup.value.job_post_country_of_residence && {

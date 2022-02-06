@@ -7,6 +7,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-certificates-form',
@@ -16,6 +17,7 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 export class CertificatesFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() sectionData: { value: ProfileCertificate[] } | undefined;
+	@Input() extendedFields: DynamicInput[] = [];
 	documentLink = {
 		name: '',
 		link: '',
@@ -136,5 +138,11 @@ export class CertificatesFormComponent implements OnInit {
 			date.setDate(date.getDate());
 			this.startDate.validation = { max: generateDateObject(date) };
 		}
+	}
+
+	getInputData(field: DynamicInput, formGroupIndex: number): DynamicInput {
+		field.value = this.sectionData?.value?.[formGroupIndex]?.[field.key];
+		field.answer = this.sectionData?.value?.[formGroupIndex]?.[field.key];
+		return field;
 	}
 }

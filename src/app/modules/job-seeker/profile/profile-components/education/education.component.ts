@@ -35,7 +35,6 @@ export class EducationComponent extends ProfileBaseComponent {
 	}
 
 	openModal(): void {
-		console.log(this.extendedFields);
 		super.openModal(EducationModalComponent, 'education_information', this.currentFields, this.extendedFields);
 	}
 }

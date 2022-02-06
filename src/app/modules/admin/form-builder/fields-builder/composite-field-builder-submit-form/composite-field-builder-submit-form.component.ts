@@ -118,9 +118,6 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 	submitCompositeForm(): void {
 		this.isButtonDisabled = true;
 		this.compositeFormGroup.value.flat_field = !!this.compositeFormGroup.value.flat_field;
-		if (this.compositeFieldsChildren.children?.length !== 1) {
-			this.compositeFormGroup.value.flat_field = false;
-		}
 
 		if (this.compositeFieldId) {
 			this.updateCompositeField({

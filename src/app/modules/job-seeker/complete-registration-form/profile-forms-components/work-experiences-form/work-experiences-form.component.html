@@ -101,7 +101,7 @@
 			<hyr-dynamic-input-painter
 				*ngFor="let field of extendedFields"
 				[formGroup]="$any(workExperiencesForm)"
-				[inputData]="field"
+				[inputData]="getInputData(field, index)"
 				translationsPrefix="fields_list"
 				class="col-md-3"
 			></hyr-dynamic-input-painter>

@@ -6,6 +6,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { ProfileService } from '../../../services/profile.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-certificates-modal',
@@ -16,6 +17,7 @@ export class CertificatesModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData: { value: ProfileCertificate[] } | undefined;
 	@Input() submitCertificates = true;
+	@Input() extendedFields: DynamicInput[] = [];
 
 	constructor(
 		private profileService: ProfileService,
@@ -31,6 +33,11 @@ export class CertificatesModalComponent implements OnInit {
 			if (this.formGroup.valid) {
 				this.formGroup.value.certificates = this.formGroup.value.certificates.map(
 					(item: ProfileCertificate) => {
+						Object.keys(item).forEach((key: string) => {
+							if (item?.[key]?.year) {
+								item[key].year = yearMonthDay(item[key].year);
+							}
+						});
 						return {
 							...item,
 							start_date: yearMonthDay(item.start_date),

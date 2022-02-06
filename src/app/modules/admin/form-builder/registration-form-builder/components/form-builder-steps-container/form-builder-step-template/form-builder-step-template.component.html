@@ -102,6 +102,7 @@
 						>
 						</hyr-button>
 						<hyr-dynamic-input-painter
+							*ngIf="!subItem.flat_field"
 							[formGroup]="fieldGroup(sectionIndex, fieldIndex)"
 							[inputData]="multiple"
 							(checkboxUpdated)="multipleButtonUpdated($event, sectionIndex, fieldIndex)"
