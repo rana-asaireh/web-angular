@@ -35,7 +35,24 @@
 								field.type !== inputBuilderTypes.UPLOAD
 							"
 						>
-							{{ profileData['custom_fields'][field.key] }}
+							<span
+								*ngIf="
+									field.type === inputBuilderTypes.DROPDOWN_LIST ||
+									field.type === inputBuilderTypes.MULTIPLE_CHOICES ||
+									field.type === inputBuilderTypes.SINGLE_CHOICES
+								"
+							>
+								{{ 'fields_list.' + profileData['custom_fields'][field.key] | translate }}
+							</span>
+							<span
+								*ngIf="
+									field.type !== inputBuilderTypes.DROPDOWN_LIST &&
+									field.type !== inputBuilderTypes.MULTIPLE_CHOICES &&
+									field.type !== inputBuilderTypes.SINGLE_CHOICES
+								"
+							>
+								{{ profileData['custom_fields'][field.key] }}
+							</span>
 						</span>
 						<span *ngIf="!profileData['custom_fields'][field.key]?._id && field.type === 'date'">
 							{{ profileData['custom_fields'][field.key] | localizedDate: 'mediumDate' }}
@@ -92,7 +109,31 @@
 										compositeField.type !== inputBuilderTypes.UPLOAD
 									"
 								>
-									{{ profileData['custom_fields'][field.key][compositeIndex][compositeField.key] }}
+									<span
+										*ngIf="
+											compositeField.type === inputBuilderTypes.DROPDOWN_LIST ||
+											compositeField.type === inputBuilderTypes.MULTIPLE_CHOICES ||
+											compositeField.type === inputBuilderTypes.SINGLE_CHOICES
+										"
+									>
+										{{
+											'fields_list.' +
+												profileData['custom_fields'][field.key][compositeIndex][
+													compositeField.key
+												] | translate
+										}}
+									</span>
+									<span
+										*ngIf="
+											compositeField.type !== inputBuilderTypes.DROPDOWN_LIST &&
+											compositeField.type !== inputBuilderTypes.MULTIPLE_CHOICES &&
+											compositeField.type !== inputBuilderTypes.SINGLE_CHOICES
+										"
+									>
+										{{
+											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
+										}}
+									</span>
 								</span>
 								<span
 									*ngIf="
