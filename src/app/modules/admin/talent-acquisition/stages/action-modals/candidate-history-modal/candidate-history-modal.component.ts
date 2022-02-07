@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Component({
 	selector: 'hyr-candidate-history-modal',
@@ -8,7 +9,10 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 	styleUrls: ['./candidate-history-modal.component.scss'],
 })
 export class CandidateHistoryModalComponent implements OnInit {
-	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
+	constructor(
+		private talentAcquisitionService: TalentAcquisitionService,
+		private processFilterService: ProcessFiltersService,
+	) {}
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() jobSeekerData!: JobSeeker;
 	candidateHistoryList = [];
@@ -19,7 +23,8 @@ export class CandidateHistoryModalComponent implements OnInit {
 
 	getCandidateHistory(jobSeekerId: string): any {
 		this.talentAcquisitionService.getCandidateHistory(jobSeekerId).subscribe((data: any) => {
-			this.candidateHistoryList = data;
+			const response = this.processFilterService.parseResponse({ data, page: 1 });
+			this.candidateHistoryList = response.responseData.docs;
 		});
 	}
 }

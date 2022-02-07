@@ -23,6 +23,14 @@ export class VisaManagementService {
 		);
 	}
 
+	exportToExcel(params: any): Observable<string> {
+		return this.http.get(apiPaths.admin.visaManagement.exportToExcel, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	getVisa(id: string, checklist = false): Observable<VisaManagementItemGetModel> {
 		return this.http
 			.get(`${apiPaths.admin.visaManagement.getItem.replace('{id}', id)}?checklist=${checklist}`)
