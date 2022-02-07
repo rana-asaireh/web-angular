@@ -1131,6 +1131,9 @@
             "restore_form_modal_text": "Are you sure you want to restore {{template}}?"
         },
         "visa_management": {
+            "issue_date": "Issue date",
+            "job_seeker_sequential_id": "Candidate Referance Id",
+            "candidate": "Candidate",
             "visa_management": "Visa Management",
             "create_new": "Create New",
             "visa_number": "Visa Number",
