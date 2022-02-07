@@ -37,6 +37,10 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					}
 
 					this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
+					const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
+					if (!translatedErrorMessage.includes('validation.')) {
+						errorMessage = translatedErrorMessage;
+					}
 					errorMessage = errorMessage || this.translateService?.instant('others.api_error');
 					this.toastService.show(errorMessage, {
 						classname: 'bg-danger text-light',
