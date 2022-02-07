@@ -27,6 +27,7 @@ import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Unit } from '@shared/models/org-structure';
+import { Translation } from '@shared/models/translations.model';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -367,6 +368,7 @@ export class OfferDetailsFormComponent implements OnInit {
 							id: index,
 							key: unit.key,
 							value: unit.value,
+							translations: unit.translations,
 						};
 					}),
 					config: {
@@ -558,15 +560,15 @@ export class OfferDetailsFormComponent implements OnInit {
 			},
 			{
 				name: '${Salary_Scale_Units}',
-				value: this.generateSalaryScaleUnits(this.application.job_post.extra_details.salary_scale_units),
+				value: this.generateSalaryScaleUnits(),
 			},
 			{
 				name: '${Salary_Scale_Units_Ltr}',
-				value: this.generateSalaryScaleUnits(this.application.job_post.extra_details.salary_scale_units, 'ltr'),
+				value: this.generateSalaryScaleUnits('ltr'),
 			},
 			{
 				name: '${Salary_Scale_Units_Rtl}',
-				value: this.generateSalaryScaleUnits(this.application.job_post.extra_details.salary_scale_units, 'rtl'),
+				value: this.generateSalaryScaleUnits('rtl'),
 			},
 		];
 
@@ -599,21 +601,36 @@ export class OfferDetailsFormComponent implements OnInit {
 		return orgStructureUnitsString;
 	}
 
-	generateSalaryScaleUnits(salaryScaleUnits: any[], className: string = ''): string {
-		if (!salaryScaleUnits || !salaryScaleUnits.length) {
+	generateSalaryScaleUnits(className: string = ''): string {
+		// generate salary scale units from selected dropdowns
+		const selectedSalaryScaleUnits: { id: string; key: string; translations: Translation; value: string }[] = [];
+		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {
+			this.salaryScaleLevelInputs.forEach((input: InputBase) => {
+				input?.options?.forEach((unitOption: any) => {
+					if (selectedUnit === unitOption.key) {
+						selectedSalaryScaleUnits.push(unitOption);
+					}
+				});
+			});
+		});
+
+		if (!selectedSalaryScaleUnits.length) {
 			return '';
 		}
+
 		let salaryScaleUnitsString = `${this.tableStyle}<table class="main-table"><tbody>`;
-		salaryScaleUnits.forEach((salaryScaleUnit: any) => {
-			salaryScaleUnitsString += '<tr>';
-			if (className === 'ltr' || !className) {
-				salaryScaleUnitsString += ` <td ${this.cellBorder} class="ltr"> ${salaryScaleUnit?.translations?.EN?.name} </td>`;
-			}
-			if (className === 'rtl' || !className) {
-				salaryScaleUnitsString += `<td ${this.cellBorder} class="rtl">${salaryScaleUnit?.translations?.AR?.name}</td>`;
-			}
-			salaryScaleUnitsString += '<tr/>';
-		});
+		selectedSalaryScaleUnits.forEach(
+			(salaryScaleUnit: { id: string; key: string; translations: Translation; value: string }) => {
+				salaryScaleUnitsString += '<tr>';
+				if (className === 'ltr' || !className) {
+					salaryScaleUnitsString += ` <td ${this.cellBorder} class="ltr">${salaryScaleUnit?.translations?.EN?.name}</td>`;
+				}
+				if (className === 'rtl' || !className) {
+					salaryScaleUnitsString += `<td ${this.cellBorder} class="rtl">${salaryScaleUnit?.translations?.AR?.name}</td>`;
+				}
+				salaryScaleUnitsString += '<tr/>';
+			},
+		);
 		salaryScaleUnitsString += '</tbody></table>';
 		return salaryScaleUnitsString;
 	}
