@@ -29,6 +29,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
+	// this is used for loading cities and universities when a country is selected
+	@Input() selectedCountry = '';
+	@Input() keyReference: number | undefined;
+	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
+	@Input() acceptMultiplePhoneControl = true;
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -48,9 +53,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 	isCommentBoxShown = false;
 	selectedWithCommentOptions: string[] = [];
 	DROPDOWN_VALUES = DROPDOWN_VALUES;
-	// this is used for loading cities and universities when a country is selected
-	@Input() selectedCountry = '';
-	@Input() keyReference: number | undefined;
 	isCityOrUniversity = false;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
@@ -325,6 +327,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: this.inputData.label ? this.inputData.label : 'others.input.label.mobile',
 					config: {
 						isReadOnly: this.disabled,
+						acceptMultiplePhoneControl: this.acceptMultiplePhoneControl,
 						...this.inputData?.config,
 					},
 					value: this.inputData.answer

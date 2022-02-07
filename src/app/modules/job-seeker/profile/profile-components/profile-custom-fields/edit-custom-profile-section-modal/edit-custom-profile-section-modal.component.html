@@ -1,6 +1,6 @@
-<div class="modal-header px-4">
+<div class="modal-header p-4">
 	<div class="d-flex w-100 justify-content-between align-items-center">
-		<h1 class="fs-16 font-weight-bold text-capitalize">{{ fieldToEdit.label }}</h1>
+		<h1 class="fs-16 font-weight-bold text-capitalize">{{ 'fields_list.' + fieldToEdit.label | translate }}</h1>
 		<hyr-button
 			type="button"
 			icon="close"
@@ -20,6 +20,7 @@
 		[activeFieldIndex]="activeFieldIndex"
 		[showMainTitles]="false"
 		[showCompositeWrapper]="false"
+		[acceptMultiplePhoneControl]="false"
 	></hyr-registration-form-section-form>
 </div>
 <div class="modal-footer d-flex justify-content-center">

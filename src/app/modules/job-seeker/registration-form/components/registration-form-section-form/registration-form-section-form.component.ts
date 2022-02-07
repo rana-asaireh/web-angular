@@ -36,6 +36,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	@Input() showMainTitles = true;
 	@Input() showCompositeWrapper = true;
+	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
+	@Input() acceptMultiplePhoneControl = true;
 	websiteSettings: any;
 	isButtonDisabled = true;
 

@@ -61,7 +61,12 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 		const nationalNumber = this.privateIntlTelInput.getNumber();
 		// use set number to trigger country detection
 		this.privateIntlTelInput.setNumber(nationalNumber);
-		if (this.privateIntlTelInput && value !== nationalNumber) {
+		if (
+			this.privateIntlTelInput &&
+			value !== nationalNumber &&
+			(this.input.config?.acceptMultiplePhoneControl ||
+				typeof this.input.config?.acceptMultiplePhoneControl === 'undefined')
+		) {
 			this.form.controls[this.input.key].setValue(nationalNumber);
 		}
 	}

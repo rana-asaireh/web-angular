@@ -30,7 +30,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'sectors',
 		},
 		validation: {
 			required: true,
@@ -44,7 +43,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'functionalAreas',
 		},
 		validation: {
 			required: true,
@@ -58,7 +56,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'experienceLevels',
 		},
 		validation: {
 			required: true,
@@ -72,7 +69,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'educationalLevels',
 		},
 		validation: {
 			required: true,
@@ -86,7 +82,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'jobTypes',
 		},
 		validation: {
 			required: true,
