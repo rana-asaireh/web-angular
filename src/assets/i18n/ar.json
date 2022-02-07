@@ -1407,7 +1407,8 @@
 		"confirm_password": "تأكيد كلمة المرور",
 		"change_password": "تغيير كلمة السر",
 		"password_updated_successfully": "لقد تم تحديث كلمة السر الخاصة بك بنجاح",
-		"go_to_login": "انتقل إلى تسجيل الدخولn"
+		"go_to_login": "انتقل إلى تسجيل الدخول",
+		"cancel": "إلغاء"
 	},
 	"validation": {
 		"is_required": "حقل اجباري",
