@@ -275,6 +275,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: 'others.input.label.mobile',
 					config: {
 						...this.inputData?.config,
+						isReadOnly: this.disabled,
 					},
 					value:
 						typeof this.inputData.answer !== 'undefined'
