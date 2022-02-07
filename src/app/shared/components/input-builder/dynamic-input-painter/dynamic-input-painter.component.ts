@@ -30,14 +30,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
 	@Input() translationsPrefix = '';
+	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
+	@Input() acceptMultiplePhoneControl = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
-	// this is used for loading cities and universities when a country is selected
-	@Input() selectedCountry = '';
-	@Input() keyReference: number | undefined;
-	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
-	@Input() acceptMultiplePhoneControl = true;
+
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
