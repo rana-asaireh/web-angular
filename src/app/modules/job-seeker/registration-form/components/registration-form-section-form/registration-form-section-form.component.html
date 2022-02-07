@@ -27,6 +27,7 @@
 				(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex)"
 				[keyReference]="field.keyReference"
 				translationsPrefix="fields_list"
+				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
 			></hyr-dynamic-input-painter>
 		</div>
 
@@ -62,6 +63,7 @@
 							mainCompositeFieldIndex
 						)
 					"
+					[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
 					[selectedCountry]="getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)"
 					translationsPrefix="fields_list"
 					[renderCountryWithCity]="false"
@@ -152,6 +154,7 @@
 											mainCompositeFieldIndex
 										)
 									"
+									[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
 									[selectedCountry]="getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)"
 									translationsPrefix="fields_list"
 									[renderCountryWithCity]="false"

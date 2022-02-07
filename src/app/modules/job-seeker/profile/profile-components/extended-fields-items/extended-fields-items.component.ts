@@ -1,0 +1,47 @@
+import { Component, Input, OnChanges } from '@angular/core';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { TranslateService } from '@ngx-translate/core';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { yearMonthDay } from '@shared/utilities/dates';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
+
+@Component({
+	selector: 'hyr-extended-fields-items',
+	templateUrl: './extended-fields-items.component.html',
+	styleUrls: ['./extended-fields-items.component.scss'],
+})
+export class ExtendedFieldsItemsComponent implements OnChanges {
+	@Input() extendedFields: DynamicInput[] = [];
+	@Input() field: any;
+	currentLang = this.translateService.currentLang.toUpperCase();
+	inputBuilderTypes = INPUT_BUILDER_TYPES;
+
+	constructor(private translateService: TranslateService) {}
+
+	ngOnChanges(): void {
+		this.extendedFields?.forEach((extendedField: DynamicInput) => {
+			if (this.field && this.field[extendedField.key].year) {
+				const formattedDate = new LocalizedDatePipe(this.translateService);
+				this.field[extendedField.key] = formattedDate.transform(yearMonthDay(this.field[extendedField.key]));
+			} else if (this.field && this.field[extendedField.key]?._id) {
+				this.field[extendedField.key] = this.field[extendedField.key].translations?.[
+					this.currentLang
+				]?.job_seeker;
+			}
+		});
+	}
+
+	getCustomFieldFile(file: string): string {
+		return apiPaths.files.getFile.replace('{file_key}', file);
+	}
+
+	downloadFile(fileKey: string): void {
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
+	}
+
+	isDoc(file: string): boolean {
+		return file?.slice(-3) === 'pdf' || file?.slice(-3) === 'ocx' || file?.slice(-3) === 'doc';
+	}
+}

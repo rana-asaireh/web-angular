@@ -8,6 +8,7 @@
 			[registrationFormStep]="registrationFormStep"
 			[profileData]="profileData"
 			[sectionsFormArray]="sectionsFormArray"
+			[acceptMultiplePhoneControl]="false"
 		></hyr-registration-form-section-form>
 
 		<div
@@ -71,7 +72,7 @@
 						>
 							<div class="d-flex fs-13" *ngFor="let compositeField of field.children">
 								<span class="font-weight-bold col-md-6 pl-0"
-									>{{ compositeField.label | translate }}:</span
+									>{{ 'fields_list.' + compositeField.label | translate }}:</span
 								>
 								<span
 									*ngIf="
@@ -122,7 +123,11 @@
 								/>
 								<hyr-button
 									type="button"
-									(clicked)="downloadFile(profileData['custom_fields'][field.key])"
+									(clicked)="
+										downloadFile(
+											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
+										)
+									"
 									*ngIf="
 										compositeField.type === inputBuilderTypes.UPLOAD &&
 										isDoc(
@@ -130,7 +135,7 @@
 										)
 									"
 									classes="btn-primary text-capitalize py-0 px-2 mt-1 mb-3"
-									label="{{ 'job_seeker.view_cv' | translate }}"
+									label="{{ 'others.get_file' | translate }}"
 								>
 								</hyr-button>
 							</div>
@@ -142,6 +147,7 @@
 					icon="edit"
 					classes="px-1 rounded btn-sm btn-outline-primary"
 					font="fs-16"
+					*ngIf="editable"
 					(clicked)="editCustomField(section, sectionIndex, fieldIndex, field)"
 				></hyr-button>
 			</div>

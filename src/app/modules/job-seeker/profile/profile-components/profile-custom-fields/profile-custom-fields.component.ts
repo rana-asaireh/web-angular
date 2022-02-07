@@ -19,6 +19,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 export class ProfileCustomFieldsComponent implements OnInit {
 	@Input() customSections: RegistrationFormSection[] = [];
 	@Input() profileData!: Profile;
+	@Input() editable = true;
 	registrationStepFormGroup = new FormGroup({
 		id: new FormControl(''),
 		sections: new FormArray([]),

@@ -14,7 +14,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class WorkExperienceComponent extends ProfileBaseComponent implements OnInit {
 	@Input() extendedFields: any;
-
 	schema = {
 		work_experiences: {
 			existed: false,
