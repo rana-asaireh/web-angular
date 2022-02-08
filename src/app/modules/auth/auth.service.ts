@@ -128,12 +128,18 @@ export class AuthService {
 		);
 	}
 
-	facebookLogin(accessToken: string): Observable<UserData> {
-		return this.http.post(apiPaths.auth.facebook, { access_token: accessToken }, this.httpOptions).pipe(
-			map(userData => {
-				this.currentUser.setUserData(userData, true);
+	facebookLogin(data: { access_token: string; email?: string }): Observable<UserData> {
+		return this.http.post(apiPaths.auth.facebook, data, this.httpOptions).pipe(
+			map((userData: any) => {
+				if (userData.user.confirmed) {
+					this.currentUser.setUserData(userData, true);
+				}
 				return userData as UserData;
 			}),
 		);
+	}
+
+	facebookStatus(accessToken: string): Observable<boolean> {
+		return this.http.get(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`) as Observable<boolean>;
 	}
 }

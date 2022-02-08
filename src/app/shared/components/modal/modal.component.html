@@ -1,8 +1,17 @@
 <div *ngIf="header" class="modal-header border-0">
 	<h5 class="modal-title m-auto text-nowrap" id="modal-title">{{ header }}</h5>
 </div>
-<div class="modal-body text-center font-weight-bold" [innerHTML]="body | safeHtml"></div>
-
+<div class="modal-body text-center font-weight-bold">
+	<div [innerHTML]="body | safeHtml"></div>
+	<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length">
+		<hyr-dynamic-input-painter
+			*ngFor="let dynamicInput of inputs"
+			[formGroup]="formGroup"
+			[inputData]="dynamicInput"
+		>
+		</hyr-dynamic-input-painter>
+	</form>
+</div>
 <div class="modal-footer justify-content-center border-0">
 	<button type="button" class="btn btn-outline-primary px-2" (click)="modal.dismiss(false)">
 		{{ 'others.cancel' | translate }}
@@ -15,5 +24,14 @@
 		(click)="modal.close(true)"
 	>
 		{{ 'others.ok' | translate }}
+	</button>
+	<button
+		*ngIf="type === modalTypes.FORM"
+		type="button"
+		ngbAutofocus
+		class="btn btn-primary px-4"
+		(click)="submitForm()"
+	>
+		{{ 'others.submit' | translate }}
 	</button>
 </div>

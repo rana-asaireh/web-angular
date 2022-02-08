@@ -1,14 +1,17 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, NgZone } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ReCaptchaV3Service } from 'ng-recaptcha';
 import { Subscription } from 'rxjs';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ServiceProvider } from '@shared/models/service-provider.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
+import { UserData } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-login',
@@ -31,6 +34,8 @@ export class LoginComponent implements OnInit, OnDestroy {
 		private currentUserService: CurrentUserService,
 		private recaptchaV3Service: ReCaptchaV3Service,
 		private serviceProviderService: ServiceProviderService,
+		private modalService: NgbModal,
+		private ngZone: NgZone,
 	) {}
 
 	ngOnInit(): void {
@@ -125,6 +130,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 	};
 
 	linkedinLogin = (code: string): void => {
+		if (!code) {
+			return;
+		}
 		this.isLoading = true;
 		this.authService.linkedinLogin(code).subscribe(
 			() => {
@@ -138,17 +146,26 @@ export class LoginComponent implements OnInit, OnDestroy {
 	};
 
 	facebookLogin = (): void => {
-		this.isLoading = true;
 		FB.login(
 			(response: any) => {
 				if (response.status === 'connected') {
-					this.authService.facebookLogin(response.authResponse.accessToken).subscribe(
+					this.authService.facebookStatus(response.authResponse.accessToken).subscribe(
 						() => {
-							this.onLoginPassed();
+							FB.api('/me?fields=email', (profileInfo: { id: string; email?: string }) => {
+								if (!profileInfo.email) {
+									this.ngZone.run(() => {
+										this.openEmailDialog(response.authResponse.accessToken);
+									});
+								} else {
+									this.continueWithFacebookLogin({ access_token: response.authResponse.accessToken });
+								}
+							});
 						},
 						error => {
-							this.isLoading = false;
-							this.errorMsg = error?.error?.message;
+							this.toastService.show(this.translateService.instant(`validation.${error.error.message}`), {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
 						},
 					);
 				}
@@ -156,6 +173,57 @@ export class LoginComponent implements OnInit, OnDestroy {
 			{ scope: 'public_profile,email' },
 		);
 	};
+
+	openEmailDialog(accessToken: string): void {
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.header = this.translateService.instant('login.enter_your_email');
+		modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
+			'login.no_email_found_please_enter_your_email',
+		)}</h5>`;
+		modal.componentInstance.type = MODAL_TYPES.FORM;
+		modal.componentInstance.inputs = [
+			{
+				key: 'email',
+				placeholder: '',
+				label: 'login.email',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				validations: {
+					exists: true,
+					email: true,
+				},
+			},
+		];
+		modal.result
+			.then((result: { email: string }) => {
+				this.continueWithFacebookLogin({
+					access_token: accessToken,
+					email: result.email,
+				});
+			})
+			.catch(() => {});
+	}
+
+	continueWithFacebookLogin(data: { access_token: string; email?: string }): void {
+		this.isLoading = true;
+		this.authService.facebookLogin(data).subscribe(
+			(userData: UserData) => {
+				// If user is confirmed continue with login
+				if (userData.user.confirmed) {
+					this.onLoginPassed();
+				} else {
+					this.toastService.show(this.translateService.instant('validation.please_confirm_your_account'), {
+						classname: 'bg-warning text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				}
+				this.isLoading = false;
+			},
+			error => {
+				this.errorMsg = error?.error?.message;
+				this.isLoading = false;
+			},
+		);
+	}
 
 	ngOnDestroy(): void {
 		if (this.recaptchaTokenSubscription) {

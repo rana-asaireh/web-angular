@@ -18,6 +18,7 @@ export const apiPaths = {
 		changePassword: environment.apiPath + '/users/change-password',
 		linkedin: environment.apiPath + '/auth/linkedin',
 		facebook: environment.apiPath + '/auth/facebook',
+		facebookStatus: environment.apiPath + '/auth/facebook-status',
 	},
 	admin: {
 		users: {

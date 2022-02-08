@@ -121,7 +121,8 @@
         "terms_of_service": "Terms of Service",
         "apply": "apply",
         "continue_with_facebook": "Continue with Facebook",
-        "continue_with_linkedin": "Continue with Linkedin"
+        "continue_with_linkedin": "Continue with Linkedin",
+        "no_email_found_please_enter_your_email":"No email was found in your facebook account, Please enter an email"
     },
     "settings": {
         "exportable_fields": {
