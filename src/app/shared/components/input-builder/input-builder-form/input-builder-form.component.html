@@ -72,6 +72,22 @@
 					></hyr-slider-range>
 				</div>
 			</ng-container>
+			<div
+				[ngClass]="hideMainFields ? 'px-0' : ''"
+				class="col-12"
+				*ngIf="formGroup.value.inputTypes === inputBuilderInputs.DATE"
+			>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="minDate"
+					(checkboxUpdated)="updateMinDate($event)"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="maxDate"
+					(checkboxUpdated)="updateMaxDate($event)"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 	</div>
 	<div

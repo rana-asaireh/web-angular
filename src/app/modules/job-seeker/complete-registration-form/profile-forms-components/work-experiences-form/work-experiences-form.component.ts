@@ -395,8 +395,15 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	getInputData(field: DynamicInput, formGroupIndex: number): DynamicInput {
-		field.value = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
-		field.answer = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+		if (this.sectionFormData.value?.[formGroupIndex]?.[field.key]?._id) {
+			field.value = this.sectionFormData.value?.[formGroupIndex]?.[field.key]?._id;
+			field.answer = [this.sectionFormData.value?.[formGroupIndex]?.[field.key]?._id];
+			this.formGroup.patchValue({ [field.key]: this.sectionFormData.value?.[formGroupIndex]?.[field.key]?._id });
+		} else {
+			field.value = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+			field.answer = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+		}
+
 		return field;
 	}
 }

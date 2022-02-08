@@ -26,8 +26,12 @@ export class InputBuilderService {
 				isFloat: !!formValues.isFloat,
 				isEmail: !!formValues.isEmail,
 				...(isNotNullable(formValues.isUnique) && { isUnique: formValues.isUnique }),
-				...(!!(isNotNullable(formValues.min) && formValues.inputLength) && { min: formValues.min }),
-				...(!!(isNotNullable(formValues.max) && formValues.inputLength) && { max: formValues.max }),
+				...(!!(isNotNullable(formValues.min) && (formValues.inputLength || formValues.min_date)) && {
+					min: formValues.min,
+				}),
+				...(!!(isNotNullable(formValues.max) && (formValues.inputLength || formValues.max_date)) && {
+					max: formValues.max,
+				}),
 				...(isNotNullable(formValues.accepted_upload_types) && { isIn: formValues.accepted_upload_types }),
 			},
 			config: {

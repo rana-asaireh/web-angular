@@ -34,6 +34,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		profile_picture: { existed: false, type: 'text' },
 		profile_video: { existed: false, type: 'text' },
 		first_name: { existed: false, type: 'text' },
+		middle_name: { existed: false, type: 'text' },
 		last_name: { existed: false, type: 'text' },
 		job_by_title: { existed: false, type: 'text' },
 		job_seeker_sequential_id: { existed: false, type: 'text' },

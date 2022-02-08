@@ -186,6 +186,26 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: '',
 		config: { hideTopLabel: true },
 	});
+	minDate: DynamicInput = {
+		key: 'min_date',
+		label: 'settings.form_builder.min_date_is_today',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+		},
+	};
+	maxDate: DynamicInput = {
+		key: 'max_date',
+		label: 'settings.form_builder.max_date_is_today',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+		},
+	};
 	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
@@ -242,6 +262,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min;
 			this.max.value = this.inputData.validations?.max;
+			this.minDate.value = !!this.inputData.validations?.min;
+			this.maxDate.value = !!this.inputData.validations?.max;
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
@@ -305,6 +327,18 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 	inputValuesGroup(index: number): FormGroup {
 		return this.inputValues.controls[index] as FormGroup;
+	}
+
+	updateMinDate($event: any): void {
+		!$event.event.control.value
+			? this.formGroup.patchValue({ min: null })
+			: this.formGroup.patchValue({ min: 'now' });
+	}
+
+	updateMaxDate($event: any): void {
+		!$event.event.control.value
+			? this.formGroup.patchValue({ max: null })
+			: this.formGroup.patchValue({ max: 'now' });
 	}
 
 	multipleToggleUpdated(): void {

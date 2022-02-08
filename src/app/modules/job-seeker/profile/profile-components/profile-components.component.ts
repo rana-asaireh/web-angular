@@ -15,6 +15,7 @@ export class ProfileComponentsComponent implements OnChanges {
 	constructor() {}
 
 	ngOnChanges(): void {
+		this.fields = { ...JSON.parse(JSON.stringify(this.fields)) };
 		this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
 	}
 

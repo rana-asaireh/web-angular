@@ -126,6 +126,7 @@ export interface Profile {
 	current_country_of_residence: DropdownListItem;
 	date_of_birth: Date;
 	driving_license: boolean;
+	country_of_issue?: string;
 	employee_id: string;
 	ex_employee: boolean;
 	gender: DropdownListItem;
