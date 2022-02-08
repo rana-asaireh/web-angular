@@ -80,7 +80,7 @@ import { JobPostPrettyStatusComponent } from './components/job-post-pretty-statu
 import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
-import { OrgstructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
+import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
 
 const components = [
 	TextBoxComponent,
@@ -148,7 +148,7 @@ const components = [
 	SocialButtonsContentComponent,
 	DateRangeComponent,
 	JobPostPrettyStatusComponent,
-	OrgstructeSelectionModalComponent,
+	OrgStructeSelectionModalComponent,
 ];
 
 @NgModule({

@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OrgstructeSelectionModalComponent } from './orgstructe-selection-modal.component';
+import { OrgStructeSelectionModalComponent } from './orgstructe-selection-modal.component';
 
-describe('OrgstructeSelectionModalComponent', () => {
-	let component: OrgstructeSelectionModalComponent;
-	let fixture: ComponentFixture<OrgstructeSelectionModalComponent>;
+describe('OrgStructeSelectionModalComponent', () => {
+	let component: OrgStructeSelectionModalComponent;
+	let fixture: ComponentFixture<OrgStructeSelectionModalComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [OrgstructeSelectionModalComponent],
+			declarations: [OrgStructeSelectionModalComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(OrgstructeSelectionModalComponent);
+		fixture = TestBed.createComponent(OrgStructeSelectionModalComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

@@ -104,7 +104,7 @@ export class JobTemplateService {
 		const values: string[] = [];
 		row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {
 			if (cell.value === 'TRUE' || cell.value === 'FALSE') {
-				cell.value = cell.value === 'TRUE' ? true : false;
+				cell.value = cell.value === 'TRUE';
 			}
 			values.push(cell?.value?.toString() || '');
 		});

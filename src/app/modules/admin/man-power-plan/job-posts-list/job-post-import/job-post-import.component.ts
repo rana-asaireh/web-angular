@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { downloadFile } from '@shared/utilities/download-file';
 import { JobPostListService } from '../job-post-list.service';
 import { ADMIN_ROLES } from '@shared/constants';
-import { OrgstructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
+import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -28,7 +28,7 @@ export class JobPostImportComponent implements OnInit {
 	}
 
 	downloadBulkJobPostTemplate(): void {
-		this.modalService.open(OrgstructeSelectionModalComponent).result.then(
+		this.modalService.open(OrgStructeSelectionModalComponent).result.then(
 			selectedOrgStructId => {
 				this.jobPostListService
 					.getBulkJobPostTemplate({ org_structure: selectedOrgStructId })

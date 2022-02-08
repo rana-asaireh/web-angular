@@ -11,7 +11,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 	templateUrl: './orgstructe-selection-modal.component.html',
 	styleUrls: ['./orgstructe-selection-modal.component.scss'],
 })
-export class OrgstructeSelectionModalComponent implements OnInit {
+export class OrgStructeSelectionModalComponent implements OnInit {
 	@Output() formSubmit = new EventEmitter<any>();
 	formGroup = new FormGroup({});
 	orgStructDropdown!: Dropdown;

@@ -17,7 +17,7 @@ import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { apiPaths } from '@shared/api-paths';
-import { OrgstructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
+import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -76,7 +76,7 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	downloadBulkJobTemplate(): void {
-		this.modalService.open(OrgstructeSelectionModalComponent).result.then(
+		this.modalService.open(OrgStructeSelectionModalComponent).result.then(
 			selectedOrgStructId => {
 				this.jobTemplateService
 					.getBulkJobTemplate({ org_structure: selectedOrgStructId })

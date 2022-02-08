@@ -11,7 +11,7 @@ export class JobPostImportService {
 		const values: string[] = [];
 		row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {
 			if (cell.value === 'TRUE' || cell.value === 'FALSE') {
-				cell.value = cell.value === 'TRUE' ? true : false;
+				cell.value = cell.value === 'TRUE';
 			}
 			values.push(cell?.value?.toString() || '');
 		});
@@ -71,16 +71,8 @@ export class JobPostImportService {
 			...extraValues
 		] = values;
 
-		const formatedApprovers =
-			approvers &&
-			orgUnits.map(unit => {
-				return { unit_id: unit, admins: approvers?.split(',').map(item => item.trim()) };
-			});
-		const formatedHiring =
-			hiringManagers &&
-			orgUnits.map(unit => {
-				return { unit_id: unit, admins: hiringManagers?.split(',').map(item => item.trim()) };
-			});
+		const formatedApprovers = approvers && this.getUnitsAdmin(orgUnits, approvers);
+		const formatedHiring = hiringManagers && this.getUnitsAdmin(orgUnits, hiringManagers);
 		const jobExtraFields: { label: string; answer: string[] }[] = [];
 		if (extraValues.length) {
 			const extraLabels = headers.slice(-1 * extraValues.length);
@@ -156,5 +148,11 @@ export class JobPostImportService {
 			visible_to_jobseeker: visibleToJobseeker,
 			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
 		};
+	}
+
+	getUnitsAdmin(units: string[], admins: string): any[] {
+		return units.map(unit => {
+			return { unit_id: unit, admins: admins?.split(',').map(item => item.trim()) };
+		});
 	}
 }
