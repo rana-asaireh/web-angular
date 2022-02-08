@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
-import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY, LANGUAGE } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -139,8 +139,12 @@ export class AgenciesListComponent implements OnInit {
 		filters: any = '',
 		status: FilterStatusOptions = FilterStatusOptions.ACTIVE,
 		isOnLoad = false,
+		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
-		this.agencyService.searchAgencies({ page, ...filters, status }).subscribe((data: any) => {
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			params.lang = this.currentUserService.getCurrentLanguage();
+		}
+		this.agencyService.searchAgencies({ page, ...filters, status, ...params }).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({
 				data,
 				page: this.pagination.page,
