@@ -13539,15 +13539,14 @@ hyr-toasts-container {
 .iti--separate-dial-code input,
 .iti--separate-dial-code input[type=text],
 .iti--separate-dial-code input[type=tel] {
-	padding-left: 6px;
+	padding-left: 45px;
 	padding-right: 52px;
 	margin-right: 0;
 }
 
 .iti--allow-dropdown .iti__flag-container,
 .iti--separate-dial-code .iti__flag-container {
-	left: auto;
-	right: 0;
+	left: 0;
 }
 
 .iti--allow-dropdown .iti__flag-container:hover {
