@@ -78,6 +78,9 @@ export interface ExtraDetails {
 	salary_currency: Currency;
 	expected_monthly_salary_from: number;
 	expected_monthly_salary_to: number;
+	converted_expected_monthly_salary_from?: number;
+	converted_expected_monthly_salary_to?: number;
+	converted_currency?: string;
 	internal_hiring: boolean;
 	job_description: string;
 	job_requirements: string;
@@ -249,6 +252,9 @@ export interface ExtraDetailsPopulated {
 	expected_monthly_salary_from: number;
 	expected_monthly_salary_to: number;
 	salary_currency: Currency;
+	converted_expected_monthly_salary_from?: number;
+	converted_expected_monthly_salary_to?: number;
+	converted_currency?: string;
 	internal_hiring: boolean;
 	job_description: string;
 	job_requirements: string;

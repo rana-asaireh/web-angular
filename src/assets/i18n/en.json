@@ -914,7 +914,8 @@
             "salary_Range": "Salary Range",
             "in_range_offer_requisition": "In Range Offer Requisition",
             "above_range_offer_requisition": "Above Range Offer Requisition",
-            "immediately": "Present"
+            "immediately": "Present",
+            "generate_in_candidate_currency": "Generate in candidate currency"
         },
         "email_templates": {
             "email_templates": "Email Templates",

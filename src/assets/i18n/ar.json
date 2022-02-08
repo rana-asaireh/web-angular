@@ -847,7 +847,8 @@
 			"no_units_found": "لا توجد وحدات",
 			"immediately": "فوراً",
 			"in_range_offer_requisition": "طلب عرض في النطاق",
-			"above_range_offer_requisition": "طلب العرض فوق النطاق"
+			"above_range_offer_requisition": "طلب العرض فوق النطاق",
+			"generate_in_candidate_currency": "إنشاء بعملة المرشح"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الإلكتروني",

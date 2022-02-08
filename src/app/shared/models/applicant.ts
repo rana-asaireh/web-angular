@@ -9,7 +9,7 @@ import { JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
-import { InternalDatabaseFields } from './internal-database.model';
+import { Currency, InternalDatabaseFields } from './internal-database.model';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
@@ -89,6 +89,7 @@ export interface JobSeeker {
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
 	registration_form: RegistrationFormItemModel;
+	preferred_currency?: Currency;
 }
 
 export interface DocumentDetailRequested {
