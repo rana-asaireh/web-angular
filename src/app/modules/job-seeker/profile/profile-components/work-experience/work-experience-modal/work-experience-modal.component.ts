@@ -43,7 +43,7 @@ export class WorkExperienceModalComponent implements OnInit {
 					workExperience.default = !!workExperience.default;
 					Object.keys(workExperience).forEach((key: string) => {
 						if (workExperience?.[key]?.year) {
-							workExperience[key].year = yearMonthDay(workExperience[key].year);
+							workExperience[key] = yearMonthDay(workExperience[key]);
 						}
 					});
 				});

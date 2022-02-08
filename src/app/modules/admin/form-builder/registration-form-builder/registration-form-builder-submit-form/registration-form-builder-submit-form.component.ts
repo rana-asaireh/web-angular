@@ -96,7 +96,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		]).subscribe(([registrationFormDetails, availableInputsList]) => {
 			this.registrationFormData = registrationFormDetails;
 			this.mainRegistrationFormGroup.patchValue({ formName: registrationFormDetails.name });
-			this.advancedSettings.arabic_name = registrationFormDetails.translations?.AR.job_post || '';
+			this.advancedSettings.arabic_name = registrationFormDetails.translations?.AR.name || '';
 			this.advancedSettings.icon = registrationFormDetails.icon;
 			this.advancedSettings.image = registrationFormDetails.image;
 			this.advancedSettings.is_background = registrationFormDetails.is_background;
@@ -174,6 +174,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.form_builder.add_new_registration_form',
 		);
+
 		modalReference.componentInstance.advancedSettings = this.advancedSettings;
 		modalReference.result.then(
 			(advancedSettings: { arabic_name: string; icon: string; image: string; is_background: boolean }) => {

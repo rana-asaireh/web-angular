@@ -18,7 +18,7 @@ export class ProfileBaseComponent implements OnInit {
 	@Input() editable = true;
 	@Input() extendedFields: any;
 	@Output() sectionUpdated = new EventEmitter<any>();
-
+	populatedFields: any;
 	schema = {};
 	sectionExisted = false;
 	modalOptions = {
@@ -39,6 +39,7 @@ export class ProfileBaseComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.populatedFields = { ...JSON.parse(JSON.stringify(this.fields)) };
 		this.translateFieldsValues();
 		[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);
 	}
@@ -105,7 +106,8 @@ export class ProfileBaseComponent implements OnInit {
 		if (this.fields) {
 			const modal = this.modalService.open(content, this.modalOptions);
 			if (this.fields[type]) {
-				modal.componentInstance.sectionData = { value: this.fields[type] };
+				const sectionValue = [...JSON.parse(JSON.stringify(this.populatedFields[type]))];
+				modal.componentInstance.sectionData = { value: sectionValue };
 			} else {
 				if (this.fields) {
 					const values = Object.keys(this.schema).map((field: any) => {

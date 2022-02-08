@@ -48,6 +48,13 @@ export class GeneralInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	middleName: InputBase<string> = new TextBox({
+		key: 'middle_name',
+		value: '',
+		type: 'text',
+		label: 'job_seeker.middle_name',
+		placeholder: 'job_seeker.middle_name',
+	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		value: '',
@@ -171,6 +178,7 @@ export class GeneralInformationFormComponent implements OnInit {
 				cv: this.inputsGenerator.generateFormControl(this.cv),
 				summary: this.inputsGenerator.generateFormControl(this.summary),
 				first_name: this.inputsGenerator.generateFormControl(this.firstName),
+				middle_name: this.inputsGenerator.generateFormControl(this.middleName),
 				last_name: this.inputsGenerator.generateFormControl(this.lastName),
 				current_city_of_residence: this.inputsGenerator.generateFormControl(this.city),
 				current_country_of_residence: this.inputsGenerator.generateFormControl(this.country),

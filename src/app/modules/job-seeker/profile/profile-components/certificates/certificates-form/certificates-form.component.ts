@@ -140,9 +140,17 @@ export class CertificatesFormComponent implements OnInit {
 		}
 	}
 
+	// for populate dynamic fields
 	getInputData(field: DynamicInput, formGroupIndex: number): DynamicInput {
-		field.value = this.sectionData?.value?.[formGroupIndex]?.[field.key];
-		field.answer = this.sectionData?.value?.[formGroupIndex]?.[field.key];
+		if (this.sectionData?.value?.[formGroupIndex]?.[field.key]?._id) {
+			field.value = this.sectionData?.value?.[formGroupIndex]?.[field.key]?._id;
+			field.answer = [this.sectionData?.value?.[formGroupIndex]?.[field.key]?._id];
+			this.formGroup.patchValue({ [field.key]: this.sectionData?.value?.[formGroupIndex]?.[field.key]?._id });
+		} else {
+			field.value = this.sectionData?.value?.[formGroupIndex]?.[field.key];
+			field.answer = this.sectionData?.value?.[formGroupIndex]?.[field.key];
+		}
+
 		return field;
 	}
 }

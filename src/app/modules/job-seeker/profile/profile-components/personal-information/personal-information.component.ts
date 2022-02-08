@@ -21,6 +21,7 @@ export class PersonalInformationComponent extends ProfileBaseComponent implement
 		residency_id: { existed: false, type: 'text' },
 		visa_status: { existed: false, type: 'dropdown' },
 		driving_license: { existed: false, type: 'boolean' },
+		country_of_issue: { existed: false, type: 'dropdown' },
 		languages: { existed: false, type: 'dropdown' },
 		home_address: { existed: false, type: 'text' },
 		// internal database fields
