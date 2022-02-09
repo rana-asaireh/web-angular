@@ -35,7 +35,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { JobTemplate } from '@shared/models/job-template.model';
+import { JobTemplate, JobTemplates } from '@shared/models/job-template.model';
 import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -991,10 +991,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadJobTemplates(event?: any): void {
-		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: any) => {
+		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: JobTemplates) => {
 			if (templates.docs.length) {
 				this.jobTemplatesList = templates.docs;
-				this.jobTemplates.options = templates.docs?.map((template: any, index: number) => {
+				this.jobTemplates.options = templates.docs?.map((template: JobTemplate, index: number) => {
 					return {
 						id: index,
 						key: template._id,
