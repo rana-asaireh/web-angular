@@ -38,7 +38,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() showCompositeWrapper = true;
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
-	websiteSettings: any;
+	@Input() websiteSettings: any;
 	isButtonDisabled = true;
 
 	constructor(
@@ -94,7 +94,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				!this.profileData[field.key] &&
 				this.websiteSettings?.default_values?.jobseeker_sector
 			) {
-				field.answer = this.websiteSettings?.default_values.jobseeker_sector?._id;
+				field.answer = this.websiteSettings?.default_values?.jobseeker_sector?._id;
 			}
 			// if no value for field and there is default value for nationality then init the field with the default
 			else if (
