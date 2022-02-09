@@ -90,7 +90,6 @@ export class SearchBarComponent implements OnInit {
 		}
 	}
 	onSubmit(): void {
-		this.form.value.query = this.form.value.query.replace(/[^أ-يa-zA-Z0-9_]/g, '');
 		this.formData = this.form.value;
 		this.formSubmitted.emit(this.formData);
 	}
