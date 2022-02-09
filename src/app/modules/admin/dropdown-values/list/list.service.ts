@@ -7,7 +7,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,14 +32,14 @@ export class ListService {
 			if (params[key] === undefined) {
 				delete params[key];
 			}
+			if (key === 'name' && params[key]) {
+				params[key] = encodeURIComponent(params[key]?.toString() || '');
+			}
 		});
 		return this.http
 			.get<List>(path, { params: params as any })
 			.pipe(
 				map((data: any) => {
-					if (apiPathsObject === apiPaths.admin.dropdownValues.skills) {
-						return data;
-					}
 					const response = this.processFilterService.parseResponse({
 						data,
 						page: params?.page || 1,
