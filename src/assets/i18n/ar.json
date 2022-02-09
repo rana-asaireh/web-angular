@@ -2831,6 +2831,25 @@
             "adres_two": "M02, Zalfa Building, Al Gharhoud",
             "location_two": "26673, Dubai, UAE",
             "copy_info": "© 2022 by Reach Employment Services LLC"
+        },
+        "smo": {
+            "effectively_governed": "Effectively Governed",
+            "banner_desc": "The roles and requirements of government have grown significantly since the Kingdom’s founding. We must continue to evolve to keep pace with changing expectations and new challenges. We are committed to delivering the highest standards of transparency and accountability, managing our finances efficiently and effectively, creating agile public organizations and implementing effective performance tracking.",
+            "current_openings": "Current Openings",
+            "view_all": "View all",
+            "employee_benefits": "Employee Benefits",
+            "social_security": "Social Security",
+            "perks_bonuses": "Perks & Bonuses",
+            "employee_allowance": "Employee Allowance",
+            "pay_raise": "Pay Raise",
+            "health_insurance": "Health Insurance",
+            "paid_vacation": "Paid Vacation",
+            "meal_breaks": "Meal Breaks",
+            "achievement_award": "Achievement Award",
+            "about_the_kingdom": "About The Kingdom",
+            "be_inspired_by": "Be inspired by the Kingdom’s rich culture and heritage.",
+            "be_inspired_by_desc": "The Kingdom of Saudi Arabia has long occupied an important role at the center of the Islamic and Arab worlds; a land with a rich and proud history",
+            "explore_saudi_arabia": "Explore Saudi Arabia"
         }
 	},
 	"technical_settings": {
