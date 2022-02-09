@@ -1,10 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, VISA_MANAGEMENT } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
+import { Education } from '@shared/models/education.model';
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -20,6 +22,7 @@ export class DynamicDocumentService {
 		private http: HttpClient,
 		private listService: ListService,
 		private visaManagementService: VisaManagementService,
+		private translateService: TranslateService,
 	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
@@ -64,6 +67,50 @@ export class DynamicDocumentService {
 				(data: DynamicDocument) => {
 					if (data) {
 						const documentContent = data.content;
+
+						let educatoinInformationTable = '<table><tbody>';
+						application.jobseeker.education_information.forEach((educationLevel: Education) => {
+							educatoinInformationTable += `<tr><td>${this.listService.translateDropdownItem(
+								educationLevel.educational_qualification,
+							)}</td><td>${this.listService.translateDropdownItem(
+								educationLevel.field_of_study,
+							)}</td></tr>`;
+						});
+						educatoinInformationTable += '</tbody></table>';
+
+						let workExperiencesTable = '<table><tbody>';
+						application.jobseeker.work_experiences.forEach(workExperience => {
+							workExperiencesTable += `<tr><td>${workExperience.company}</td><td>${workExperience.job}</td></tr>`;
+						});
+						workExperiencesTable += '</tbody></table>';
+
+						let socialMediaTable = '<table><tbody>';
+						if (application.jobseeker.facebook_url) {
+							socialMediaTable += `<tr><td>${this.translateService.instant(
+								'job_seeker.facebook_url',
+							)}</td><td dir="ltr">${application.jobseeker.facebook_url}</td></tr>`;
+						}
+
+						if (application.jobseeker.twitter_url) {
+							socialMediaTable += `<tr><td>${this.translateService.instant(
+								'job_seeker.twitter_url',
+							)}</td><td dir="ltr">${application.jobseeker.twitter_url}</td></tr>`;
+						}
+
+						if (application.jobseeker.linkedin_url) {
+							socialMediaTable += `<tr><td>${this.translateService.instant(
+								'job_seeker.linkedin_url',
+							)}</td><td dir="ltr">${application.jobseeker.linkedin_url}</td></tr>`;
+						}
+
+						if (application.jobseeker.skype_id) {
+							socialMediaTable += `<tr><td>${this.translateService.instant(
+								'job_seeker.skype',
+							)}</td><td dir="ltr">${application.jobseeker.skype_id}</td></tr>`;
+						}
+
+						socialMediaTable += '</tbody></table>';
+
 						const variablesToReplace = [
 							{ name: '${Job_Title}', value: application?.job_post?.basic_details?.title || '' },
 							{ name: '${Applicant_Name}', value: application?.jobseeker?.full_name },
@@ -73,6 +120,12 @@ export class DynamicDocumentService {
 								value: application?.jobseeker?.nationality?.job_seeker,
 							},
 							{ name: '${Candidate_ID_Number}', value: application?.jobseeker?.national_id || '' },
+							{
+								name: '${Candidate_Visa_Status}',
+								value: this.listService.translateDropdownItem(
+									application.jobseeker.visa_status as Item,
+								),
+							},
 							{
 								name: '${Candidate_Address}',
 								value: `${application?.jobseeker?.current_city_of_residence?.job_seeker}, ${application?.jobseeker?.current_country_of_residence?.job_seeker}`,
@@ -103,6 +156,25 @@ export class DynamicDocumentService {
 							{
 								name: '${Base_Url}',
 								value: window.location.origin,
+							},
+							{
+								name: '${Candidate_Education_Levels}',
+								value: educatoinInformationTable,
+							},
+							{
+								name: '${Candidate_Work_Expierence}',
+								value: workExperiencesTable,
+							},
+							{
+								name: '${Candidate_Social_Media}',
+								value: socialMediaTable,
+							},
+							{
+								name: '${Candidate_Profile_Pic}',
+								value: `<img src=${apiPaths.files.getFile.replace(
+									'{file_key}',
+									application.jobseeker.profile_picture,
+								)} />`,
 							},
 						];
 

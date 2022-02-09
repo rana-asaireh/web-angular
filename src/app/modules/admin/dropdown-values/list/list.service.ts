@@ -101,4 +101,13 @@ export class ListService {
 
 		return formattedData;
 	}
+
+	translateDropdownItem(item: Item, type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER): string {
+		const lang = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
+		if (!item?.translations || !item?.translations[lang][type]) {
+			return item[type] || '';
+		}
+
+		return item?.translations[lang][type] || '';
+	}
 }

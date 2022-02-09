@@ -13,6 +13,7 @@ import { InternalDatabaseFields } from './internal-database.model';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
+import { Item } from './dropdown-values.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -55,7 +56,7 @@ export interface JobSeeker {
 	driving_license: boolean;
 	nationality_id: string;
 	residency_id: string;
-	visa_status: string;
+	visa_status: string | Item;
 	first_name: string;
 	middle_name: string;
 	last_name: string;
