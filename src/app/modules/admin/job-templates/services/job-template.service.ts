@@ -7,7 +7,7 @@ import { map } from 'rxjs/operators';
 import * as Excel from 'exceljs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { ErrorResponse } from '@shared/models/errors.model';
@@ -74,7 +74,7 @@ export class JobTemplateService {
 			if (buffer) {
 				const rows: BulkJobTemplateObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet('Bulk Upload');
+					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							rows.push(this.parseRow(row));

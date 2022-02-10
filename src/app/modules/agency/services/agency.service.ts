@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { Applicants } from '@shared/models/applicant';
-import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ErrorResponse } from '@shared/models/errors.model';
@@ -227,7 +227,7 @@ export class AgencyService {
 			if (buffer) {
 				const rows: BulkCVObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet('Bulk Upload');
+					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
 					const firstRow = sheet.getRow(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
