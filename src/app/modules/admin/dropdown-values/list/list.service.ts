@@ -58,7 +58,15 @@ export class ListService {
 	}
 
 	getItem(apiPathsObject: ApiPaths, id: string, type: string): Observable<any> {
-		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`);
+		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`).pipe(
+			map((data: any) => {
+				if (data) {
+					return this.translateDropDown([data])[0];
+				}
+
+				return data;
+			}),
+		);
 	}
 
 	createItem(apiPathsObject: ApiPaths, body: any, type: string, order: number): Observable<any> {
@@ -100,14 +108,5 @@ export class ListService {
 		}
 
 		return formattedData;
-	}
-
-	translateDropdownItem(item: Item, type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER): string {
-		const lang = (this.currentUserService.getCurrentLanguage() || LANGUAGE.EN).toUpperCase();
-		if (!item?.translations || !item?.translations[lang][type]) {
-			return item[type] || '';
-		}
-
-		return item?.translations[lang][type] || '';
 	}
 }

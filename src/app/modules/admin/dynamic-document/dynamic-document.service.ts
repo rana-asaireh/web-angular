@@ -67,16 +67,13 @@ export class DynamicDocumentService {
 				(data: DynamicDocument) => {
 					if (data) {
 						const documentContent = data.content;
-
-						let educatoinInformationTable = '<table><tbody>';
+						let educationInformationTable = '<table><tbody>';
 						application.jobseeker.education_information.forEach((educationLevel: Education) => {
-							educatoinInformationTable += `<tr><td>${this.listService.translateDropdownItem(
-								educationLevel.educational_qualification,
-							)}</td><td>${this.listService.translateDropdownItem(
-								educationLevel.field_of_study,
-							)}</td></tr>`;
+							educationInformationTable += `<tr><td>${
+								educationLevel.educational_qualification?.job_seeker || ''
+							}</td><td>${educationLevel.field_of_study?.job_seeker || ''}</td></tr>`;
 						});
-						educatoinInformationTable += '</tbody></table>';
+						educationInformationTable += '</tbody></table>';
 
 						let workExperiencesTable = '<table><tbody>';
 						application.jobseeker.work_experiences.forEach(workExperience => {
@@ -122,9 +119,7 @@ export class DynamicDocumentService {
 							{ name: '${Candidate_ID_Number}', value: application?.jobseeker?.national_id || '' },
 							{
 								name: '${Candidate_Visa_Status}',
-								value: this.listService.translateDropdownItem(
-									application.jobseeker.visa_status as Item,
-								),
+								value: (application.jobseeker.visa_status as Item)?.job_seeker || '',
 							},
 							{
 								name: '${Candidate_Address}',
@@ -159,10 +154,10 @@ export class DynamicDocumentService {
 							},
 							{
 								name: '${Candidate_Education_Levels}',
-								value: educatoinInformationTable,
+								value: educationInformationTable,
 							},
 							{
-								name: '${Candidate_Work_Expierence}',
+								name: '${Candidate_Work_Experience}',
 								value: workExperiencesTable,
 							},
 							{
