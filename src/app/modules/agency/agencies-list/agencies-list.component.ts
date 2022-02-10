@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
-import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY, LANGUAGE } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
