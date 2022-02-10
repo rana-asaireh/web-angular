@@ -293,7 +293,7 @@ export class AgencyService {
 	showErrorsListPopup(errorResponse: ErrorResponse): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const errorsMap = {};
-		errorResponse.error.errors.forEach(error => {
+		errorResponse.error?.errors?.forEach(error => {
 			const numberMatch = error.msg.match(/^\d+|\d+\b|\d+(?=\w)/g);
 			const rowNumber = numberMatch ? +numberMatch[0] : 0;
 			const regularExpression = new RegExp(`at row: ` + rowNumber.toString());
