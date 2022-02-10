@@ -74,7 +74,7 @@ export class JobTemplateService {
 			if (buffer) {
 				const rows: BulkJobTemplateObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet(1);
+					const sheet = workbook.getWorksheet('Bulk Upload');
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							rows.push(this.parseRow(row));
