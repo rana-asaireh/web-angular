@@ -6,7 +6,7 @@
 2. each commit should contain **ticket number **, notice that we should always use **main ticket ** number not sub ticket.
 3. notice that we have a pre-commit hook that will do prettier format and tslint, and pre-push hook that will do ng build, so you will notice some delay when pushing.
 4. when you create a branch, make sure you take it from release, and when you create a pull request to add all front-end devs as a reviewers and the pr should be to staging.
- 
+
 ## File Structure
 
 1. we will have file structur as folllows, we have main moduels: admin and jobseeker and authintication (login)
@@ -322,4 +322,4 @@ Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protrac
 
 ## Further help
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page. 
+To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
