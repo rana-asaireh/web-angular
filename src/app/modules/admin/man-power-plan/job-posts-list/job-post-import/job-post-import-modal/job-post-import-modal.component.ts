@@ -105,7 +105,7 @@ export class JobPostImportModalComponent implements OnInit {
 			if (buffer) {
 				const rows: any[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet(1);
+					const sheet = workbook.getWorksheet('Bulk Upload');
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							const rowObject = this.jobPostImportService.parseRow(row);
