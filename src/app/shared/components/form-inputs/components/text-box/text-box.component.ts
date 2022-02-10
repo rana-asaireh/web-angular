@@ -105,7 +105,9 @@ export class TextBoxComponent implements OnInit, DoCheck {
 				this.validationChanged(changes);
 			}
 		}
-
+		if (!this.input?.validation) {
+			this.input.validation = {};
+		}
 		if (this.input.type === CONTROLLER_TYPES.EMAIL) {
 			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || EMAIL_VALIDATOR_REGEX });
 		} else {
