@@ -139,23 +139,21 @@ export class AgenciesListComponent implements OnInit {
 		filters: any = '',
 		status: FilterStatusOptions = FilterStatusOptions.ACTIVE,
 		isOnLoad = false,
-		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			params.lang = this.currentUserService.getCurrentLanguage();
-		}
-		this.agencyService.searchAgencies({ page, ...filters, status, ...params }).subscribe((data: any) => {
-			const response = this.processFilterService.parseResponse({
-				data,
-				page: this.pagination.page,
+		this.agencyService
+			.searchAgencies({ page, ...filters, status, lang: this.currentUserService.getCurrentLanguage() })
+			.subscribe((data: any) => {
+				const response = this.processFilterService.parseResponse({
+					data,
+					page: this.pagination.page,
+				});
+				this.searchLoading = false;
+				this.agenciesList = response.responseData;
+				this.filters = response.filters;
+				this.fillFilterSections(isOnLoad);
+				this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
+				scrollTo();
 			});
-			this.searchLoading = false;
-			this.agenciesList = response.responseData;
-			this.filters = response.filters;
-			this.fillFilterSections(isOnLoad);
-			this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
-			scrollTo();
-		});
 	}
 
 	fillFilterSections(isOnLoad = false): void {
