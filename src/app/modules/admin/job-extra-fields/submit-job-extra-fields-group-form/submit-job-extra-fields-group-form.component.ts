@@ -40,6 +40,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.initRoles();
 		this.getJobExtraFieldsGroupsList();
+		console.log(this.formGroup);
 	}
 
 	getJobExtraFieldsGroupsList(): void {
