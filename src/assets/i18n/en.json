@@ -914,7 +914,8 @@
             "salary_Range": "Salary Range",
             "in_range_offer_requisition": "In Range Offer Requisition",
             "above_range_offer_requisition": "Above Range Offer Requisition",
-            "immediately": "Present"
+            "immediately": "Present",
+            "select_benefit": "Select Benifit"
         },
         "email_templates": {
             "email_templates": "Email Templates",
@@ -1483,7 +1484,8 @@
         "print": "Print",
         "arabic": "Arabic",
         "english": "English",
-        "submit_pdf": "Submit PDF"
+        "submit_pdf": "Submit PDF",
+        "select": "Select"
     },
     "forget_password": {
         "forget_password": "Forget Password",

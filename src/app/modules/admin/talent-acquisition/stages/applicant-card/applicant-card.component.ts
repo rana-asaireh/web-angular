@@ -45,10 +45,10 @@ export class ApplicantCardComponent implements OnInit {
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
-		this.formatTags(this.applicantData.jobseeker.tags);
+		this.formatTags(this.applicantData.jobseeker?.tags);
 	}
 
-	formatTags(tagsToFormat: Tag[]): void {
+	formatTags(tagsToFormat: Tag[] = []): void {
 		this.applicantData.jobseeker.tags = tagsToFormat.map((tag: Tag) => {
 			return {
 				...tag,
