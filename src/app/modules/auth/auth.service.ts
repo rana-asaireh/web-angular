@@ -128,6 +128,33 @@ export class AuthService {
 		);
 	}
 
+	getFacebookInformation(): Observable<{ email?: string; accessToken: string }> {
+		return new Observable(subscribe => {
+			FB.login(
+				(response: any) => {
+					if (response.status === 'connected') {
+						this.facebookStatus(response.authResponse.accessToken).subscribe(
+							() => {
+								FB.api('/me?fields=email', (profileInfo: { id: string; email?: string }) => {
+									subscribe.next({
+										email: profileInfo.email,
+										accessToken: response.authResponse.accessToken,
+									});
+								});
+							},
+							error => {
+								subscribe.error(error);
+							},
+						);
+					} else {
+						subscribe.error({ message: "Couldn't connect to facebook" });
+					}
+				},
+				{ scope: 'public_profile,email' },
+			);
+		});
+	}
+
 	facebookLogin(data: { access_token: string; email?: string }): Observable<UserData> {
 		return this.http.post(apiPaths.auth.facebook, data, this.httpOptions).pipe(
 			map((userData: any) => {

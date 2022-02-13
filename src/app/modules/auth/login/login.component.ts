@@ -146,31 +146,22 @@ export class LoginComponent implements OnInit, OnDestroy {
 	};
 
 	facebookLogin = (): void => {
-		FB.login(
-			(response: any) => {
-				if (response.status === 'connected') {
-					this.authService.facebookStatus(response.authResponse.accessToken).subscribe(
-						() => {
-							FB.api('/me?fields=email', (profileInfo: { id: string; email?: string }) => {
-								if (!profileInfo.email) {
-									this.ngZone.run(() => {
-										this.openEmailDialog(response.authResponse.accessToken);
-									});
-								} else {
-									this.continueWithFacebookLogin({ access_token: response.authResponse.accessToken });
-								}
-							});
-						},
-						error => {
-							this.toastService.show(this.translateService.instant(`validation.${error.error.message}`), {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-						},
-					);
+		this.authService.getFacebookInformation().subscribe(
+			(data: { email?: string; accessToken: string }) => {
+				if (!data.email) {
+					this.ngZone.run(() => {
+						this.openEmailDialog(data.accessToken);
+					});
+				} else {
+					this.continueWithFacebookLogin({ access_token: data.accessToken });
 				}
 			},
-			{ scope: 'public_profile,email' },
+			error => {
+				this.toastService.show(this.translateService.instant(`validation.${error.error.message}`), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
 		);
 	};
 
@@ -184,7 +175,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 		modal.componentInstance.inputs = [
 			{
 				key: 'email',
-				placeholder: '',
 				label: 'login.email',
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				validations: {
