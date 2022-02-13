@@ -113,11 +113,14 @@ export class DynamicDocumentService {
 
 						if (currentStage) {
 							// Check if there is any dropdown values or visa managment to get values from backend
-							const backendValuesObservables: Observable<Item | VisaManagementItemGetModel>[] = [];
+							const answerItemsObservables: Observable<Item | VisaManagementItemGetModel>[] = [];
 							currentStage.categories?.forEach(category => {
 								category.check_list?.forEach(checkList => {
 									if (checkList.input_definition?.answer?.length) {
-										if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+										if (
+											checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+											checkList.input_definition?.dropdown_values_key
+										) {
 											let valueId = checkList.input_definition?.answer[0];
 											if (
 												checkList.input_definition.dropdown_values_key ===
@@ -128,10 +131,10 @@ export class DynamicDocumentService {
 												valueId = valueId.split(',')[1];
 											}
 											if (valueId) {
-												backendValuesObservables.push(
+												answerItemsObservables.push(
 													this.listService.getItem(
 														apiPaths.admin.dropdownValues[
-															checkList.input_definition?.dropdown_values_key || ''
+															checkList.input_definition.dropdown_values_key
 														],
 														valueId,
 														DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
@@ -139,7 +142,7 @@ export class DynamicDocumentService {
 												);
 											}
 										} else if (checkList.input_definition?.type === VISA_MANAGEMENT) {
-											backendValuesObservables.push(
+											answerItemsObservables.push(
 												this.visaManagementService.getVisa(
 													checkList.input_definition?.answer[0],
 												),
@@ -149,13 +152,13 @@ export class DynamicDocumentService {
 								});
 							});
 
-							if (backendValuesObservables.length) {
+							if (answerItemsObservables.length) {
 								// After retrieving all dropdown values begin the replacement process
-								combineLatest(backendValuesObservables).subscribe(
-									backendValues => {
+								combineLatest(answerItemsObservables).subscribe(
+									answerItems => {
 										this.prepareVariables(
 											currentStage,
-											backendValues,
+											answerItems,
 											variablesToReplace,
 											documentContent,
 											data,
@@ -196,7 +199,7 @@ export class DynamicDocumentService {
 
 	private prepareVariables(
 		currentStage: Stage,
-		backendValues: (Item | VisaManagementItemGetModel)[],
+		answerItems: (Item | VisaManagementItemGetModel)[],
 		variablesToReplace: { name: string; value: string }[],
 		documentContent: string,
 		data: DynamicDocument,
@@ -219,13 +222,13 @@ export class DynamicDocumentService {
 					} else if (checkList.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 						// if dropdown values => get value from loaded values
 						value =
-							(backendValues.find(
+							(answerItems.find(
 								(option: Item | VisaManagementItemGetModel) => option._id === answer[0],
 							) as Item)?.job_seeker || '';
 					} else if (checkList.input_definition?.type === VISA_MANAGEMENT) {
 						// if visa => get value from loaded values
 						value =
-							(backendValues.find(
+							(answerItems.find(
 								(option: Item | VisaManagementItemGetModel) => option._id === answer[0],
 							) as VisaManagementItemGetModel)?.visa_number + '';
 					} else {
