@@ -16,6 +16,7 @@ import {
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -35,7 +36,8 @@ import { ChecklistActionService } from './checklist-with-upload-action-form/chec
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
-
+import { ADMIN_ROLES } from '@shared/constants';
+import { ApplicationDetailService } from '../../../application-page/application-detail.service';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -49,6 +51,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
 	nextStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
+	checklistValues!: ChecklistResponse[];
 	currentStage!: Stage;
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
@@ -57,6 +60,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	evaluationResults: EvaluationResult[] = [];
 	unsuccessfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
+	activeOffer: HiringOfferModel | undefined;
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -72,6 +76,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	timezones: Timezone[] = [];
 
 	constructor(
+		private applicationDetailService: ApplicationDetailService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
@@ -90,6 +95,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (currentStage) {
 				this.currentStage = currentStage;
 			}
+		}
+		if (this.application._id && this.currentStage._id) {
+			this.checklistActionService
+				.getChecklistValues(this.application._id, this.currentStage?._id || '')
+				.subscribe((responseList: ChecklistResponse[]) => {
+					this.checklistValues = responseList;
+				});
 		}
 	}
 
@@ -121,6 +133,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.loadTimeZones();
 				}
 			}
+		}
+		if (simpleChanges.application?.currentValue) {
+			this.getApplicationOffers();
 		}
 	}
 
@@ -427,12 +442,44 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				))
 		);
 	}
+	getApplicationOffers(active: boolean = true): void {
+		if (this.application._id) {
+			this.applicationDetailService
+				.getApplicationOffersHistory(this.application._id, this.application.current_stage.stage._id, active)
+				.subscribe((data: HiringOfferModel[]) => {
+					if (active) {
+						this.activeOffer = data.find((offer: HiringOfferModel) => {
+							return offer.active_offer;
+						});
+					}
+				});
+		}
+	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
-		if (currentStage.stage.final_stage) {
-			return false;
+		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
+		if (
+			this.checklistValues &&
+			this.isActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
+			this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)
+		) {
+			return true;
 		}
-		if (this.currentUserService.isSuperAdmin() || currentStage.stage.skippable) {
+
+		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
+		if (
+			this.isActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
+			this.activeOffer?.approved_by_approvers === 1 &&
+			this.activeOffer.approved_by_jobseeker.approved === 1
+		) {
+			return true;
+		}
+
+		if (
+			this.currentUserService.isSuperAdmin() ||
+			currentStage.stage.skippable ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES)
+		) {
 			return true;
 		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
@@ -442,7 +489,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
 			return !!(this.activeInterview && this.activeInterview.evaluation.length);
 		}
-		return true;
+		return false;
 	}
 
 	isCurrentUserAnAgencyWithInchargeChecklistItem(): boolean {

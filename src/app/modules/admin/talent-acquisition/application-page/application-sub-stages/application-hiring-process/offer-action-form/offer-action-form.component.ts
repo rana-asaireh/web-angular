@@ -18,11 +18,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private translationService: TranslateService,
 	) {}
-
 	@Input() applicationId = '';
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
-	activeOffer: HiringOfferModel | undefined;
+	@Input() activeOffer: HiringOfferModel | undefined;
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
@@ -30,7 +29,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.application?.currentValue) {
+		if (changes.application?.currentValue || changes.activeOffer?.currentValue) {
 			this.getApplicationOffers();
 		}
 	}
@@ -61,33 +60,17 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 			);
 		}
 	}
-
-	// 0 rejected 1 accepted 2 pending 3 waiting
-	getApplicationOffers(active: boolean = true): void {
-		if (this.applicationId) {
-			this.applicationDetailService
-				.getApplicationOffersHistory(this.applicationId, this.application.current_stage.stage._id, active)
-				.subscribe((data: HiringOfferModel[]) => {
-					// if the request to get active then fill active offer
-					if (active) {
-						this.activeOffer = data.find((offer: HiringOfferModel) => {
-							return offer.active_offer;
-						});
-
-						// if no active offer then show offer form
-						if (!this.activeOffer) {
-							this.isGenerateNewOfferShown = true;
-							this.isOffersListShown = false;
-						} else {
-							this.isOffersListShown = true;
-							this.activeOffer?.Approvers.sort(
-								(firstApprover: ApproversData, secondApprover: ApproversData) => {
-									return firstApprover.order - secondApprover.order;
-								},
-							);
-						}
-					}
+	getApplicationOffers(): void {
+		if (this.activeOffer) {
+			if (!this.activeOffer) {
+				this.isGenerateNewOfferShown = true;
+				this.isOffersListShown = false;
+			} else {
+				this.isOffersListShown = true;
+				this.activeOffer?.Approvers.sort((firstApprover: ApproversData, secondApprover: ApproversData) => {
+					return firstApprover.order - secondApprover.order;
 				});
+			}
 		}
 	}
 

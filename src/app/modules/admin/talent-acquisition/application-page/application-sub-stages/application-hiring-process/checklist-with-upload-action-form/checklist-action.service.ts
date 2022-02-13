@@ -4,7 +4,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { map } from 'rxjs/operators';
-
+import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { CHECKLIST_STATUS_CODE } from '@shared/constants';
 @Injectable({
 	providedIn: 'root',
 })
@@ -79,5 +80,26 @@ export class ChecklistActionService {
 					return data;
 				}),
 			);
+	}
+	checkIfCheckListWithUploadStageReady(checklistValues: ChecklistResponse[] | undefined): boolean {
+		let isAllCheckListItemReady = true;
+		let countOfField = 0;
+		let countOfResponse = 0;
+		if (checklistValues) {
+			checklistValues.forEach(checklist => {
+				if (checklist.actions) {
+					if (checklist.actions[0].input_definition?.answer !== undefined) {
+						countOfField++;
+						if (checklist.actions[0].response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED) {
+							countOfResponse++;
+							isAllCheckListItemReady = false;
+						}
+					} else {
+						isAllCheckListItemReady = false;
+					}
+				}
+			});
+		}
+		return isAllCheckListItemReady;
 	}
 }
