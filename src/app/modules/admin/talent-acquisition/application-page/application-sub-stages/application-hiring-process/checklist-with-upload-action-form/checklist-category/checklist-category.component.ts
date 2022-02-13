@@ -24,14 +24,12 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {
+	ngOnInit(): void {}
+
+	ngOnChanges(): void {
 		if (this.category) {
 			this.fillItems();
 		}
-	}
-
-	ngOnChanges(): void {
-		this.fillItems();
 	}
 
 	fillItems(): void {
