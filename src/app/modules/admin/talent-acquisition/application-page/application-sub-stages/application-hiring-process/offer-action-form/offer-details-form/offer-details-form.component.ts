@@ -199,7 +199,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		const params = {
 			salary,
 			units: this.salaryScaleSelectedUnits,
-			generate_in_candidate_currency: this.formGroup.value.generateInCandidateCurrency,
+			use_preferred_currency: this.formGroup.value.generateInCandidateCurrency,
 		};
 		this.benefitsList = '';
 		this.applicationDetailService.calculateBenefits(this.applicationId, params).subscribe(data => {
