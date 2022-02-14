@@ -88,6 +88,26 @@
 				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 			</div>
 		</div>
+		<hr />
+		<div class="my-3">
+			<h6>
+				{{ 'technical_settings.currency_exchange_settings' | translate }}
+			</h6>
+			<div class="row">
+				<div class="col-md-4">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="currencyExchangeServiceUrl"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-md-4">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="currencyExchangeServiceKey"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
 		<hyr-button label="others.submit" classes="btn-primary" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

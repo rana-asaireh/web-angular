@@ -2817,7 +2817,10 @@
 		"criteriaApplicantNationality": "معايير جنسية مقدم الطلب",
 		"date_of_birth": "تاريخ_الميلاد",
 		"marital_status": "الحالة_الزوجبة",
-		"default_currency": "العملة الافتراضية"
+		"default_currency": "العملة الافتراضية",
+		"currency_exchange_settings": "إعدادات تبادل العملات",
+        "currency_exchange_url": "رابط خدمة تبادل العملات",
+        "currency_exchange_key": "مفتاح خدمة تبادل العملات"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

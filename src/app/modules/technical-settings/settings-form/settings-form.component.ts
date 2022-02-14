@@ -6,7 +6,12 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	SERVICE_PROVIDER_GROUPS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -18,6 +23,9 @@ import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
+import { ActiveService } from '@shared/models/service-provider.model';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -161,6 +169,23 @@ export class SettingsFormComponent implements OnInit {
 			{ id: 11, key: 'marital_status', value: 'marital_status' },
 		],
 	});
+	currencyExchangeServiceUrl: DynamicInput = {
+		key: 'currency_exchange_url',
+		label: 'technical_settings.currency_exchange_url',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+	currencyExchangeServiceKey: DynamicInput = {
+		key: 'currency_exchange_key',
+		label: 'technical_settings.currency_exchange_key',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -170,6 +195,7 @@ export class SettingsFormComponent implements OnInit {
 		private listService: ListService,
 		private ref: ChangeDetectorRef,
 		private currenciesService: CurrenciesService,
+		private serviceProvidersService: ServiceProviderService,
 	) {}
 
 	ngOnInit(): void {
@@ -199,15 +225,26 @@ export class SettingsFormComponent implements OnInit {
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCurrencies(),
-		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost, currencies]) => {
-			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
-			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
-			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
-			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
-			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
-			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
-			this.defaultCurrency.options = populateDropDownItems(currencies.docs, 'name');
-		});
+			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
+		]).subscribe(
+			([
+				sectorsJobSeeker,
+				sectorsJobPost,
+				countriesJobSeeker,
+				countriesJobPost,
+				currencies,
+				currencyExchangeService,
+			]) => {
+				this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
+				this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
+				this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
+				this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
+				this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
+				this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
+				this.defaultCurrency.options = populateDropDownItems(currencies.docs, 'name');
+				this.assignCurrencyExchangeSettings(currencyExchangeService);
+			},
+		);
 	}
 
 	getWebsiteSettings(): void {
@@ -315,6 +352,8 @@ export class SettingsFormComponent implements OnInit {
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),
+				currency_exchange_url: this.formGroup.value.currency_exchange_url,
+				currency_exchange_key: this.formGroup.value.currency_exchange_key,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
@@ -395,6 +434,15 @@ export class SettingsFormComponent implements OnInit {
 				},
 				this.jobPostSector,
 			) as any;
+		}
+	}
+
+	assignCurrencyExchangeSettings(currencyExchangeService: ActiveService): void {
+		if (currencyExchangeService) {
+			this.formGroup.patchValue({
+				[this.currencyExchangeServiceUrl.key]: currencyExchangeService.required_fields.api_link,
+				[this.currencyExchangeServiceKey.key]: currencyExchangeService.required_fields.api_key,
+			});
 		}
 	}
 }

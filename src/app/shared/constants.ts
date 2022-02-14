@@ -585,6 +585,7 @@ export const TIME_ZONES: TimeZones = {
 
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
+	CURRENCY_EXCHANGE_SERVICES: 'currency_exchange_services',
 };
 
 export const VISA_MANAGEMENT = 'visa_management';

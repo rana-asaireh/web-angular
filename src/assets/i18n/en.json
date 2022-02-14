@@ -3011,7 +3011,10 @@
         "criteriaApplicantNationality": "criteriaApplicantNationality",
         "date_of_birth": "date_of_birth",
         "marital_status": "marital_status",
-        "default_currency": "Default Currency"
+        "default_currency": "Default Currency",
+        "currency_exchange_settings": "Currency Exchange Settings",
+        "currency_exchange_url": "Currency Exchange Url",
+        "currency_exchange_key": "Currency Exchange Key"
     },
     "internal_database": {
         "current_status": "Current Status",
