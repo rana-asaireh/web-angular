@@ -43,6 +43,7 @@ export class ListService {
 					const response = this.processFilterService.parseResponse({
 						data,
 						page: params?.page || 1,
+						limit: params.limit,
 					});
 					return response.responseData;
 				}),
