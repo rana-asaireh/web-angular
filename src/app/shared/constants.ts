@@ -649,3 +649,13 @@ export const CONTROLLER_TYPES = {
 	COUNTER: 'counter',
 	PHONE_INPUT: 'phone-input',
 };
+
+export const PROFILE_FIELD_TYPES = {
+	DROPDOWN: 'dropdown',
+	MONEY: 'money',
+	NUMBER: 'number',
+	TEXT: 'text',
+	BOOLEAN: 'boolean',
+	AGE: 'age',
+	LANGUAGES: 'languages',
+};
