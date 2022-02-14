@@ -12,6 +12,7 @@ import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.ser
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
+import { Item, List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-professional-information-form',
@@ -143,7 +144,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		key: 'preferred_currency',
 		value: '',
 		label: 'job_seeker.preferred_currency',
-		validation: {},
 	});
 
 	constructor(
@@ -279,8 +279,8 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	}
 
 	getCurrencies(searchQuery: string = ''): void {
-		this.currenciesService.getAllCurrencies({ name: searchQuery }).subscribe(data => {
-			this.preferredCurrency.options = data.docs.map((currency, index) => {
+		this.currenciesService.getAllCurrencies({ name: searchQuery }).subscribe((data: List) => {
+			this.preferredCurrency.options = data.docs.map((currency: Item, index: number) => {
 				return {
 					id: index,
 					key: currency._id,
