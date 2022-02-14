@@ -10,6 +10,7 @@ import { Education } from '@shared/models/education.model';
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { combineLatest, Observable, Subscriber } from 'rxjs';
 import { ListService } from '../dropdown-values/list/list.service';
 import { VisaManagementService } from '../visa-management/service/visa-management.service';
@@ -307,7 +308,7 @@ export class DynamicDocumentService {
 		currentAnswer: any[],
 	): void {
 		variablesToReplace.forEach(variable => {
-			documentContent = documentContent.replace(variable.name, variable.value);
+			documentContent = replaceAllTemplateVariablesOccurrences(documentContent, variable.name, variable.value);
 		});
 
 		data.content = this.fillInputsWithValues(documentContent, currentAnswer);
