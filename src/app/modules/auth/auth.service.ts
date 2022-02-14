@@ -120,10 +120,10 @@ export class AuthService {
 	}
 
 	linkedinLogin(code: string): Observable<UserData> {
-		return this.http.post(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
-			map(userData => {
+		return this.http.post<UserData>(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
+			map((userData: UserData) => {
 				this.currentUser.setUserData(userData, true);
-				return userData as UserData;
+				return userData;
 			}),
 		);
 	}
@@ -156,12 +156,12 @@ export class AuthService {
 	}
 
 	facebookLogin(data: { access_token: string; email?: string }): Observable<UserData> {
-		return this.http.post(apiPaths.auth.facebook, data, this.httpOptions).pipe(
-			map((userData: any) => {
+		return this.http.post<UserData>(apiPaths.auth.facebook, data, this.httpOptions).pipe(
+			map((userData: UserData) => {
 				if (userData.user.confirmed) {
 					this.currentUser.setUserData(userData, true);
 				}
-				return userData as UserData;
+				return userData;
 			}),
 		);
 	}
