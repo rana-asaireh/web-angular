@@ -80,6 +80,9 @@ import { JobPostPrettyStatusComponent } from './components/job-post-pretty-statu
 import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
+import { SignaturePadModule } from 'angular2-signaturepad';
+import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
+import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
 
 const components = [
 	TextBoxComponent,
@@ -147,6 +150,8 @@ const components = [
 	SocialButtonsContentComponent,
 	DateRangeComponent,
 	JobPostPrettyStatusComponent,
+	AcceptOfferModalComponent,
+	SignaturePadComponent,
 ];
 
 @NgModule({
@@ -166,6 +171,7 @@ const components = [
 		CKEditorModule,
 		NgbNavModule,
 		NgbCollapseModule,
+		SignaturePadModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

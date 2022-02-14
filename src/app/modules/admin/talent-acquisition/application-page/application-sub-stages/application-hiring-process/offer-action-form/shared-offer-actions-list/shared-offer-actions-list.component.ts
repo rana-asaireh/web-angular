@@ -9,6 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -80,22 +81,32 @@ export class SharedOfferActionsListComponent implements OnInit {
 			});
 	}
 
-	openAcceptRejectModal(accept: boolean, offerId: string): void {
-		if (accept) {
-			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_comment';
-			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
-			this.modalConfigInput.validation.required = false;
-		} else {
-			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
-			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
-			this.modalConfigInput.validation.required = true;
-		}
+	openRejectModal(offerId: string): void {
+		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
+		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+		this.modalConfigInput.validation.required = true;
 		this.offerIdToBeAcceptedOrRejected = offerId;
 		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(
 			() => {},
+			() => {},
+		);
+	}
+
+	openAcceptOfferModal(id: string): void {
+		console.log(id);
+		this.applicationDetailService.isSignatureRequired(id).subscribe(data => {
+			console.log(data);
+		});
+		const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+
+		modal.componentInstance.isJoiningDateShows = false;
+		modal.result.then(
+			result => {
+				if (result) {
+					console.log(result);
+				}
+			},
 			() => {},
 		);
 	}

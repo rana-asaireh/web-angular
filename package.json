@@ -40,6 +40,7 @@
 		"@types/intl-tel-input": "^17.0.4",
 		"@types/jest": "~26.0.20",
 		"ace-builds": "^1.4.12",
+		"angular2-signaturepad": "^3.0.4",
 		"bootstrap": "4.5.0",
 		"ckeditor4-angular": "^2.3.0",
 		"express": "^4.15.2",

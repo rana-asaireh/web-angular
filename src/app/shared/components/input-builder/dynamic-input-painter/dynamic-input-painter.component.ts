@@ -263,6 +263,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					validation: {
+						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
 					},
 				});

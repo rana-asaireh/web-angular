@@ -897,6 +897,9 @@
 			"submit": "حفظ"
 		},
 		"stages_builder": {
+            "joining_date_required": "تاريخ الانضمام مطلوب",
+            "candidate_signature_required": "توقيع المرشح مطلوب",
+            "final_approver_signature_required": "توقيع الموافق النهائي مطلوب",
 			"stages_builder": "منشئ المراحل",
 			"create_new": "انشاء جديد",
 			"back": "عودة",
@@ -1395,8 +1398,9 @@
 		"print": "طباعة",
 		"arabic": "العربية",
 		"english": "الانجليزية",
+		"select": "اختر",
 		"submit_pdf": "حفظ PDF",
-		"select": "اختر"
+        "clear": "مسح"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1955,6 +1959,11 @@
 		"reject_reason": "رفض السبب",
 		"approve_reason": "سبب الموافقة",
 		"approve_offer": "الموافقة على العرض",
+        "approve_comment": "تعليق الموافقه",
+        "joining_date": "تاريخ الانضمام",
+        "use_mouse_to_draw_signature": "الرجاء استخدام الفأره لرسم توقعيك في الصندوق الاسفل ",
+        "or_import_your_signature_image": "أو قم بجلب صورة لتوقيعك",
+        "signature_image": "صورة التوقيع",
 		"offer_shared_with_approver": "عرض مشترك مع الموافق",
 		"at_stage": "في المرحلة",
 		"funnel_analytics": "تحليلات القمع",
