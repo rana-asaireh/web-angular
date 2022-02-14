@@ -1,0 +1,15 @@
+<div class="d-flex bg-white light-shadow primary-radius mt-2 p-2">
+	<hyr-form-input
+		[input]="selectFirstPage"
+		[form]="formGroup"
+		(checkboxUpdated)="firstPageSelected.emit($event.control.value)"
+	>
+	</hyr-form-input>
+	<hyr-form-input
+		[input]="selectAllPages"
+		[form]="formGroup"
+		*ngIf="applicantsList && applicantsList.totalPages > 1"
+		(checkboxUpdated)="selectAllPagesUpdated($event.control.value)"
+	>
+	</hyr-form-input>
+</div>

@@ -2217,7 +2217,11 @@
         "job": "Job",
         "view_job_details": "View Job Details",
         "fill": "Fill document",
-        "confirm": "Confirm"
+        "confirm": "Confirm",
+        "selected_candidates": "Selected Candidates",
+        "select_all_pages": "Select all pages",
+        "select_first_page": "Select first page",
+        "please_select_applications_first": "Please select applications first"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

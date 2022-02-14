@@ -2,7 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	BULK_FEEDBACK_SELECTION_CRITERIA,
+	getPaginationInitials,
+	LANGUAGE,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -31,6 +36,7 @@ export class StagesComponent implements OnInit {
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
+	applicantFormGroups: FormGroup[] = [];
 	jobId = '';
 	jobDetails!: JobPost;
 	jobRecruiters: Admin[] = [];
@@ -198,8 +204,15 @@ export class StagesComponent implements OnInit {
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
+			this.applicantFormGroups = response.responseData.docs?.map(() => new FormGroup({}));
 			this.applicantsList = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+			setTimeout(() => {
+				this.formGroup.patchValue({
+					selectFirstPage: this.formGroup.value.selectAllPages,
+				});
+				this.firstPageSelected(this.formGroup.value.selectAllPages);
+			}, 0);
 			scrollTo();
 		});
 	}
@@ -265,17 +278,55 @@ export class StagesComponent implements OnInit {
 		} else {
 			this.selectedApplicantsIds.splice(selectedApplicationIndex, 1);
 		}
+
+		const allPageSelected = this.selectedApplicantsIds?.length === this.applicantsList?.docs?.length;
+		this.formGroup.patchValue({
+			selectFirstPage: allPageSelected,
+		});
+
+		// If user unselects an applicant and select all pages is selected
+		// Unselect all pages
+		if (!allPageSelected && this.formGroup.value.selectAllPages) {
+			this.formGroup.patchValue({
+				selectAllPages: false,
+			});
+		}
 	}
 
-	bulkFeedbackSubmitted($event: any): void {
-		const params = {
-			[`${$event.filter}_from`]: $event.range.from,
-			[`${$event.filter}_to`]: $event.range.to,
-		};
+	bulkFeedbackSubmitted($event: {
+		filter: string;
+		selectedStage: string;
+		selectionCriteria: string;
+		range: { from: number; to: number };
+	}): void {
+		const params = {};
+		if ($event.filter) {
+			params[`${$event.filter}_from`] = $event.range.from;
+			params[`${$event.filter}_to`] = $event.range.to;
+		}
+
+		if (
+			$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
+			!this.selectedApplicantsIds?.length
+		) {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.please_select_applications_first'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
+
 		const bulkFeedbackData = {
 			new_application_stage: $event.selectedStage,
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
+			selection_criteria: $event.selectionCriteria,
+			selected_applications: this.selectedApplicantsIds,
+			all_applications: !!this.formGroup.value.selectAllPages,
+			search_query: this.searchQuery,
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
@@ -285,6 +336,10 @@ export class StagesComponent implements OnInit {
 			});
 			// refresh the stages
 			this.getJobDetails(this.jobId);
+			this.formGroup.patchValue({
+				selectFirstPage: false,
+				selectAllPages: false,
+			});
 			this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 		});
 	}
@@ -512,5 +567,19 @@ export class StagesComponent implements OnInit {
 
 	goBack(): void {
 		this.location.back();
+	}
+
+	firstPageSelected(value: boolean): void {
+		this.applicantFormGroups.forEach((formGroup: FormGroup) => {
+			formGroup.patchValue({
+				selectApplicant: value,
+			});
+		});
+
+		if (value) {
+			this.selectedApplicantsIds = this.applicantsList.docs.map((applicant: Applicant) => applicant._id);
+		} else {
+			this.selectedApplicantsIds = [];
+		}
 	}
 }

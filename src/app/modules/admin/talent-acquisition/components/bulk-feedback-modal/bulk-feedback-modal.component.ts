@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -46,10 +46,30 @@ export class BulkFeedbackModalComponent implements OnInit {
 			required: true,
 		},
 	});
+	selectionCriteria: DynamicInput = {
+		key: 'selectionCriteria',
+		label: '',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		validations: {
+			exists: true,
+		},
+		options: [
+			{
+				_id: BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES,
+				option: BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES,
+				label: 'talent_acquisition.' + BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES,
+			},
+			{
+				_id: BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY,
+				option: BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY,
+				label: 'talent_acquisition.' + BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY,
+			},
+		],
+		answer: [BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES],
+	};
 	filter: DynamicInput = {
 		key: 'filter',
-		placeholder: '',
-		label: 'talent_acquisition.filter_by',
+		label: '',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		validations: {
 			exists: true,
@@ -83,6 +103,9 @@ export class BulkFeedbackModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
 		this.getDestinationStages();
+		setTimeout(() => {
+			this.selectionCriteriaChanged();
+		}, 0);
 	}
 
 	// get destination stages to move to
@@ -122,12 +145,21 @@ export class BulkFeedbackModalComponent implements OnInit {
 				selectedStage: this.formGroup.value.stage,
 				filter: this.formGroup.value.filter,
 				range: this.sliderRange,
+				selectionCriteria: this.formGroup.value.selectionCriteria,
 			});
 		}
 	}
 
-	filterChanged(event: any): void {
-		if (event.value === 'expected_salary') {
+	selectionCriteriaChanged(): void {
+		if (this.formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY) {
+			this.formGroup.get(this.filter.key)?.enable();
+		} else {
+			this.formGroup.get(this.filter.key)?.disable();
+		}
+	}
+
+	filterChanged(): void {
+		if (this.formGroup.value.filter === 'expected_salary') {
 			this.sliderRangeMax = 50000;
 		} else {
 			this.sliderRangeMax = 100;

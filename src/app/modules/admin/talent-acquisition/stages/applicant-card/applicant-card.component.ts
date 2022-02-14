@@ -27,12 +27,13 @@ export class ApplicantCardComponent implements OnInit {
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
+	@Input() showSelectCheckbox!: boolean;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
-		label: 'talent_acquisition.select',
+		label: '',
 		value: false,
 		config: {
 			hideTopLabel: true,
