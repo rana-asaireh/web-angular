@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { BULK_ACTIONS, FIXED_ROLES, getPaginationInitials, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Applicant, Applicants } from '@shared/models/applicant';
+import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -61,6 +61,10 @@ export class StagesComponent implements OnInit {
 	filterSchema: FilterValueSchema[] = [];
 	urlParams: any = {};
 	isLoading = false;
+	interviewStage = false;
+	selectedAll = false;
+	selectionActions: SelectionAction[] = [];
+	selectionBarInfo: any = {};
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -167,6 +171,16 @@ export class StagesComponent implements OnInit {
 		}
 		this.selectedApplicantsIds = [];
 		this.activeStage = stage;
+		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
+		this.interviewStage = !!this.activeStage?.actions?.filter(action => action.name === 'Interview')?.length;
+		if (this.interviewStage) {
+			this.selectionActions.push({
+				key: BULK_ACTIONS.INTERVIEW,
+				label: 'bulk interview',
+				roles: [FIXED_ROLES.recruiter.key],
+				confirmationLabel: '',
+			});
+		}
 		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 	}
 
@@ -199,6 +213,9 @@ export class StagesComponent implements OnInit {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
+			if (this.selectedAll) {
+				this.setAllSelected();
+			}
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			scrollTo();
 		});
@@ -255,16 +272,22 @@ export class StagesComponent implements OnInit {
 		this.modalService.dismissAll();
 	}
 
-	applicantToggled(applicantData: Applicant): void {
+	applicantToggled(applicantData: string): void {
+		if (this.selectedAll) {
+			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
+			applicantData = 'EX-' + applicantData;
+		}
+
 		const selectedApplicationIndex = this.selectedApplicantsIds.findIndex((id: string) => {
-			return applicantData._id === id;
+			return applicantData === id;
 		});
 
 		if (selectedApplicationIndex < 0) {
-			this.selectedApplicantsIds.push(applicantData._id);
+			this.selectedApplicantsIds.push(applicantData);
 		} else {
 			this.selectedApplicantsIds.splice(selectedApplicationIndex, 1);
 		}
+		this.selectedApplicantsIds = [...this.selectedApplicantsIds];
 	}
 
 	bulkFeedbackSubmitted($event: any): void {
@@ -512,5 +535,29 @@ export class StagesComponent implements OnInit {
 
 	goBack(): void {
 		this.location.back();
+	}
+
+	onSelectFirstPage(selected: boolean): void {
+		this.selectedAll = false;
+		this.selectedApplicantsIds = [];
+		this.setAllSelected(selected);
+		if (!selected) {
+			this.selectedApplicantsIds = [];
+		}
+	}
+
+	onSelectAllPages(selected: boolean): void {
+		this.selectedAll = selected;
+		this.selectedApplicantsIds = [];
+		this.setAllSelected(selected);
+	}
+
+	setAllSelected(selected: boolean = true): void {
+		this.applicantsList?.docs.forEach((application: Applicant) => {
+			if (selected && !this.selectedAll && !application?.interview && !application?.interview_slot) {
+				this.selectedApplicantsIds.push(application._id);
+			}
+			application.selected = selected;
+		});
 	}
 }

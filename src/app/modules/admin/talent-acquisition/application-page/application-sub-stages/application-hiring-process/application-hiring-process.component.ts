@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import {
@@ -8,10 +8,7 @@ import {
 	FIXED_ROLES,
 	INTERVIEW_TIME_TYPE,
 	TOAST_DEFAULT_DELAY,
-	INTERVIEW_DURATIONS_CUSTOM,
-	INTERVIEW_CHANNEL,
 	STAGE_ORDER,
-	TIME_ZONES,
 	DYNAMIC_DOCUMENT,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
@@ -29,12 +26,11 @@ import { PermissionsService } from '../../../services/permissions.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { Timezone } from '@shared/models/timezones.model';
-import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { getInterviewPayloadSlots } from '@shared/utilities/helpers';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -69,7 +65,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			max: 255,
 		},
 	};
-	timezones: Timezone[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -79,7 +74,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private permissionsService: PermissionsService,
 		private processFilterService: ProcessFiltersService,
-		private timezonesService: TimezonesService,
 		private checklistActionService: ChecklistActionService,
 		private dynamicDocumentService: DynamicDocumentService,
 	) {}
@@ -112,13 +106,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
-				}
-
-				if (
-					this.isActionVisible(this.ACTIONS.INTERVIEW, this.application.current_stage) &&
-					!this.timezones?.length
-				) {
-					this.loadTimeZones();
 				}
 			}
 		}
@@ -317,7 +304,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					job_application: this.application._id,
 					type: formValue.interviewTimeType,
 					interviewers: formValue.interviewers,
-					slots: this.getInterviewPayloadSlots(formValue, this.selectedDates),
+					slots: getInterviewPayloadSlots(formValue, this.selectedDates),
 				})
 				.subscribe(() => {
 					this.toastService.show(
@@ -334,85 +321,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.application.current_stage.stage._id,
 					);
 				});
-		}
-	}
-	getInterviewPayloadSlots(formValue: any, selectedDates: SelectedDates): any {
-		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
-			formValue.time.second = 0;
-			return [
-				{
-					type: formValue.interviewChannel,
-					duration:
-						formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
-							? formValue.customDuration
-							: formValue.interviewDuration,
-					time: this.dateToTimeZoneUTC(
-						Date.UTC(
-							formValue.date.year,
-							formValue.date.month - 1,
-							formValue.date.day,
-							formValue.time.hour,
-							formValue.time.minute,
-							formValue.time.second,
-						),
-						formValue.timeZone,
-					),
-					timezone: formValue.timeZone,
-					online_meetings:
-						formValue.interviewChannel === INTERVIEW_CHANNEL.ONLINE
-							? [
-									{
-										link: formValue.interviewId,
-										passcode: formValue.interviewPassCode || '',
-										type: formValue.meetingLinkType,
-									},
-							  ]
-							: [],
-					evaluation_form: formValue.evaluationForms,
-					address: formValue.locationDropdown,
-				},
-			];
-		} else {
-			const slotsArray: any[] = [];
-			Object.keys(selectedDates).forEach(selectedDateString => {
-				if (selectedDates[selectedDateString]) {
-					selectedDates[selectedDateString]?.slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
-						slotsArray.push({
-							type: formValue.interviewChannel,
-							duration:
-								formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
-									? formValue.customDuration
-									: formValue.interviewDuration,
-							time: this.dateToTimeZoneUTC(
-								Date.UTC(
-									selectedDates[selectedDateString]?.year || 0,
-									selectedDates[selectedDateString]?.month - 1 || 0,
-									selectedDates[selectedDateString]?.day || 0,
-									slotTime.time.hour,
-									slotTime.time.minute,
-									0,
-								),
-								formValue.timeZone,
-							),
-
-							timezone: formValue.timeZone,
-							online_meetings:
-								formValue.interviewChannel === INTERVIEW_CHANNEL.ONLINE
-									? [
-											{
-												link: formValue.interviewId,
-												passcode: formValue.interviewPassCode || '',
-												type: formValue.meetingLinkType,
-											},
-									  ]
-									: [],
-							evaluation_form: formValue.evaluationForms,
-							address: formValue.locationDropdown,
-						});
-					});
-				}
-			});
-			return slotsArray;
 		}
 	}
 
@@ -465,17 +373,5 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
-	}
-
-	loadTimeZones(): void {
-		this.timezonesService.loadTimeZones().subscribe(data => {
-			this.timezones = data;
-		});
-	}
-
-	dateToTimeZoneUTC(utcDate: number, timeZone: string): Date {
-		const difference = TIME_ZONES[timeZone] * 3600 * 1000;
-		utcDate -= difference;
-		return new Date(utcDate);
 	}
 }

@@ -13,6 +13,7 @@ import {
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
 	TIME_ZONES,
+	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
@@ -28,7 +29,7 @@ import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
-import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
@@ -36,6 +37,8 @@ import { LocationsService } from 'src/app/modules/admin/dropdown-values/location
 import { LocationGetModel, LocationList } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
 import { isObjectId } from '@shared/utilities/object';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -56,8 +59,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	interviewersForActiveInterview: Interviewer[] = [];
 	@Input() jobPost!: JobPostGETModel;
-	@Input() timezones: Timezone[] = [];
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
+	bulk = false;
+	modal: NgbActiveModal;
 
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
@@ -72,6 +76,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	INTERVIEW_TIME_TYPE = INTERVIEW_TIME_TYPE;
 	date!: Datepicker;
 	time!: TimePicker;
+	toTime!: TimePicker;
 	timeZoneDropdown!: Dropdown<{}>;
 	interviewTabInitialized = false;
 	customDuration!: TextBox<string>;
@@ -99,9 +104,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
 	interviewLocation: LocationGetModel | undefined;
+	timezones: Timezone[] = [];
 	TIME_ZONES = TIME_ZONES;
 
 	constructor(
+		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -109,28 +116,23 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private modalService: NgbModal,
 		private locationsService: LocationsService,
+		private timezonesService: TimezonesService,
+		private toastService: ToastService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
+		this.modal = activeModal;
 	}
 
 	ngOnInit(): void {
 		const today = new Date();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
+		this.showInterviewSetup();
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.editMode?.currentValue) {
 			if (this.editMode && !this.formPrepared) {
-				// if we do not have any interview, then show setup interview form
-				combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadLocations()]).subscribe(
-					([adminsList, evaluationFormsList, locationList]) => {
-						this.adminsList = adminsList;
-						this.evaluationFormsList = evaluationFormsList;
-						this.locationList = locationList;
-						this.prepareInterViewForm();
-						this.formPrepared = true;
-					},
-				);
+				this.showInterviewSetup();
 			} else if (this.editMode && this.formPrepared) {
 				this.interviewForm.reset();
 				// if the interview form is visible & the form is already created reload all interviewers
@@ -150,6 +152,28 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadLocation(this.activeInterview.details.address);
 			}
 		}
+	}
+
+	loadTimeZones(): Observable<Timezone[]> {
+		return this.timezonesService.loadTimeZones();
+	}
+
+	showInterviewSetup(): void {
+		// load timezones...
+		// if we do not have any interview, then show setup interview form
+		combineLatest([
+			this.loadInterviewers(),
+			this.loadEvaluationForms(),
+			this.loadLocations(),
+			this.loadTimeZones(),
+		]).subscribe(([adminsList, evaluationFormsList, locationList, timezones]) => {
+			this.adminsList = adminsList;
+			this.evaluationFormsList = evaluationFormsList;
+			this.locationList = locationList;
+			this.timezones = timezones;
+			this.prepareInterViewForm();
+			this.formPrepared = true;
+		});
 	}
 
 	setInterviewFormDefaultValues(): void {
@@ -257,7 +281,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 		this.time = new TimePicker({
 			key: 'time',
-			label: 'talent_acquisition.time',
+			label: this.bulk ? 'talent_acquisition.start_time' : 'talent_acquisition.time',
 			placeholder: '',
 			validation: { required: true },
 			config: {
@@ -265,6 +289,18 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				spinners: false,
 			},
 		});
+
+		this.toTime = new TimePicker({
+			key: 'toTime',
+			label: 'talent_acquisition.end_time',
+			placeholder: '',
+			validation: { required: true },
+			config: {
+				meridian: true,
+				spinners: false,
+			},
+		});
+
 		this.timeZoneDropdown = new Dropdown({
 			key: 'timeZone',
 			label: 'talent_acquisition.time_zone',
@@ -435,9 +471,18 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.inputsGeneratorService.generateFormControl(this.timeZoneDropdown),
 			);
 			this.interviewForm.addControl(this.time.key, this.inputsGeneratorService.generateFormControl(this.time));
+			if (this.bulk) {
+				this.interviewForm.addControl(
+					this.toTime.key,
+					this.inputsGeneratorService.generateFormControl(this.toTime),
+				);
+			}
 		} else {
 			this.interviewForm.removeControl(this.date.key);
 			this.interviewForm.removeControl(this.time.key);
+			if (this.bulk) {
+				this.interviewForm.removeControl(this.toTime.key);
+			}
 		}
 	}
 
@@ -630,5 +675,22 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			() => {},
 			() => {},
 		);
+	}
+
+	submit(): void {
+		this.interviewForm.markAllAsTouched();
+		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
+		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
+		if (endTime <= startTime) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+
+		if (!this.interviewForm.invalid) {
+			this.modal.close(this.interviewForm.value);
+		}
 	}
 }

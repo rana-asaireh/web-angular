@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -14,7 +14,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './applicant-card.component.html',
 	styleUrls: ['./applicant-card.component.scss'],
 })
-export class ApplicantCardComponent implements OnInit {
+export class ApplicantCardComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -29,11 +29,14 @@ export class ApplicantCardComponent implements OnInit {
 	@Input() actions: string[] = [];
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
+	@Input() selectable = false;
+	@Input() isSelected: boolean | undefined = false;
+	@Input() interviewStage = false;
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
 		label: 'talent_acquisition.select',
-		value: false,
+		value: this.isSelected,
 		config: {
 			hideTopLabel: true,
 			classes: 'text-headings fs-14',
@@ -46,6 +49,13 @@ export class ApplicantCardComponent implements OnInit {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker.tags);
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.isSelected?.currentValue !== undefined) {
+			this.selectApplicant.value = changes.isSelected.currentValue;
+			this.formGroup?.controls?.selectApplicant?.setValue(changes.isSelected.currentValue);
+		}
 	}
 
 	formatTags(tagsToFormat: Tag[]): void {
@@ -114,5 +124,11 @@ export class ApplicantCardComponent implements OnInit {
 			item?.name ||
 			''
 		);
+	}
+
+	checkboxUpdated(event: any): void {
+		this.applicantData.selected = event.control.value;
+		this.isSelected = event.control.value;
+		this.applicantToggled.emit(this.applicantData._id);
 	}
 }

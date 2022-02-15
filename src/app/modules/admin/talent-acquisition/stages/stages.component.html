@@ -57,10 +57,24 @@
 				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>
 		</div>
+		<div class="mb-3">
+			<hyr-selection-bar
+				*ngIf="interviewStage"
+				[selectedItems]="selectedApplicantsIds"
+				(selectCurrentPage)="onSelectFirstPage($event)"
+				(selectAllPages)="onSelectAllPages($event)"
+				(resetFormData)="reset()"
+				[actions]="selectionActions"
+				[otherInformaion]="selectionBarInfo"
+			></hyr-selection-bar>
+		</div>
 		<hyr-applicant-card
+			[selectable]="interviewStage && !applicantData?.interview_slot && !applicantData?.interview"
+			[interviewStage]="interviewStage"
 			[actions]="actions"
 			(applicantToggled)="applicantToggled($event)"
 			[applicantData]="applicantData"
+			[isSelected]="applicantData?.selected"
 			[jobDetails]="jobDetails"
 			[defaultCurrency]="defaultCurrency"
 			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
