@@ -3,7 +3,8 @@ import { Skill } from '@shared/models/skills.model';
 import { Tag } from '@shared/models/tag.model';
 import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
-import { Currency, InternalDatabaseFields } from './internal-database.model';
+import { InternalDatabaseFields } from './internal-database.model';
+import { Currency } from './currency.model';
 
 export interface ProfileSkill {
 	_id: string;

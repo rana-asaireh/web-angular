@@ -495,7 +495,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					key: 'salaryCurrency',
 					options: [],
 					dropDownSearch: (event: any) => {
-						this.loadCurrencies(event.data.term);
+						this.loadCurrencies({ term: event.data.term });
 					},
 				},
 			],
@@ -958,10 +958,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	loadCurrencies(term: string = '', loadDefault = false): void {
-		this.currenciesService.getAllCurrencies({ name: term }).subscribe(data => {
+	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
+		this.currenciesService.getAllCurrencies({ name: params.term || '' }).subscribe(data => {
 			this.populateDropdownValues(data, 'salaryCurrency');
-			if (loadDefault && !this.form.value.salaryCurrency && this.websiteSettings?.default_currency_obj?._id) {
+			if (
+				params.loadDefault &&
+				!this.form.value.salaryCurrency &&
+				this.websiteSettings?.default_currency_obj?._id
+			) {
 				this.assignDefaultCurrency();
 			}
 		});
@@ -1405,7 +1409,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadJobQuestionGroups();
 			this.getStages();
 			this.getRegistrationForms();
-			this.loadCurrencies('', true);
+			this.loadCurrencies({ loadDefault: true });
 		}
 	}
 

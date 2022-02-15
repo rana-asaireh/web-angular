@@ -1,5 +1,5 @@
 import { DropdownListItem } from './dropdown-list-item.model';
-import { Currency } from './internal-database.model';
+import { Currency } from './currency.model';
 
 export interface WebsiteSettings {
 	_id: string;

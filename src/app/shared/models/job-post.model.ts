@@ -18,7 +18,7 @@ import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { Translation } from '@shared/models/translations.model';
-import { Currency } from './internal-database.model';
+import { Currency } from './currency.model';
 
 export interface UnitApprover {
 	unit_id: string;
