@@ -19,7 +19,7 @@
 				<span class="text-body-color"
 					>{{ 'job_seeker.' + field.key | translate }}
 					{{
-						field.value.type === 'money'
+						field.value.type === PROFILE_FIELD_TYPES.MONEY
 							? '(' + (fields?.preferred_currency?.abbreviation || currency) + ')'
 							: ''
 					}}</span
