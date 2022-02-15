@@ -130,7 +130,14 @@
 			[input]="availableForJobSeeker"
 			[form]="form"
 			class="col-auto"
-			*ngIf="(form.value.document && !form.value.two_way_upload) || form.value?.inputTypes === DYNAMIC_DOCUMENT"
+			*ngIf="
+				(form.value.document &&
+					!form.value.two_way_upload &&
+					(!form.value.uploadFromCandidate ||
+						form.value.uploadFromRecruiter ||
+						form.value.uploadFromAgency)) ||
+				form.value?.inputTypes === DYNAMIC_DOCUMENT
+			"
 			(checkboxUpdated)="availableForJobSeekerUpdated()"
 		></hyr-form-input>
 		<hyr-form-input
@@ -138,7 +145,12 @@
 			[form]="form"
 			(checkboxUpdated)="canConfirmCheckboxUpdated()"
 			class="col-auto"
-			*ngIf="form.value.document && form.value.available_for_job_seeker"
+			*ngIf="
+				form.value.document &&
+				!form.value.two_way_upload &&
+				form.value.available_for_job_seeker &&
+				(!form.value.uploadFromCandidate || form.value.uploadFromRecruiter || form.value.uploadFromAgency)
+			"
 		></hyr-form-input>
 	</div>
 	<div class="my-2" *ngIf="form && !form.value.document">

@@ -660,3 +660,9 @@ export const PROFILE_FIELD_TYPES = {
 	AGE: 'age',
 	LANGUAGES: 'languages',
 };
+
+export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
+	UPLOADED_DOCUMENT: 'Uploaded document',
+};
+
+export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';

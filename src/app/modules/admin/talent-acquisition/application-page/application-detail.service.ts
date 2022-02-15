@@ -4,8 +4,8 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { Approver, ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
-import { Benefit } from '@shared/models/job-benefit.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -41,17 +41,21 @@ export class ApplicationDetailService {
 	 * calculate benefits
 	 * @return Observable
 	 */
-	calculateBenefits(applicationId: string, params?: any): Observable<any> {
+	calculateBenefits(applicationId: string, params?: any): Observable<CalculatedBenefitsResponse> {
 		return this.http
-			.get(
+			.get<CalculatedBenefitsResponse>(
 				`${apiPaths.admin.offerSettings.calculateBenefits.replace('{id}', applicationId)}`,
 				params ? { params } : {},
 			)
 			.pipe(
-				map((data: any) => {
-					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-					data.benefits.forEach((benefit: Benefit) => {
-						benefit.name = benefit.translations?.[currentLanguage]?.name;
+				map((data: CalculatedBenefitsResponse) => {
+					data.all_benefits.forEach((row: CalculatedBenefits) => {
+						row.benefits.forEach((benefit: CalculatedBenefit) => {
+							benefit.name =
+								benefit.translations?.[
+									this.currentUserService.getCurrentLanguage().toUpperCase()
+								]?.name;
+						});
 					});
 					return data;
 				}),

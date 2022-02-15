@@ -1335,6 +1335,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings.default_values) {
+			this.ref.detectChanges();
 			this.form.patchValue({
 				sector: websiteSettings.default_values.job_post_sector?._id,
 				...(websiteSettings.default_values.job_post_nationality?._id && {

@@ -848,7 +848,8 @@
 			"immediately": "فوراً",
 			"in_range_offer_requisition": "طلب عرض في النطاق",
 			"above_range_offer_requisition": "طلب العرض فوق النطاق",
-			"generate_in_candidate_currency": "إنشاء بعملة المرشح"
+			"generate_in_candidate_currency": "إنشاء بعملة المرشح",
+			"select_benefit": "اختر الفائدة"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الإلكتروني",
@@ -1062,6 +1063,9 @@
 			"restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة {{template}}؟?"
 		},
 		"visa_management": {
+			"issue_date": "تاريخ الاصدار",
+			"job_seeker_sequential_id": "الرقم المرجعي للمشترك",
+			"candidate": "المرشح",
 			"visa_management": "إدارة التأشيرات",
 			"create_new": "إنشاء جديد",
 			"visa_number": "رقم التأشيرة",
@@ -1393,7 +1397,8 @@
 		"print": "طباعة",
 		"arabic": "العربية",
 		"english": "الانجليزية",
-		"submit_pdf": "حفظ PDF"
+		"submit_pdf": "حفظ PDF",
+		"select": "اختر"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1409,7 +1414,8 @@
 		"confirm_password": "تأكيد كلمة المرور",
 		"change_password": "تغيير كلمة السر",
 		"password_updated_successfully": "لقد تم تحديث كلمة السر الخاصة بك بنجاح",
-		"go_to_login": "انتقل إلى تسجيل الدخولn"
+		"go_to_login": "انتقل إلى تسجيل الدخول",
+		"cancel": "إلغاء"
 	},
 	"validation": {
 		"is_required": "حقل اجباري",
@@ -1803,7 +1809,6 @@
 		"success_ratio": "نسبة النجاح",
 		"days_to_hire": "أيام التوظيف",
 		"average_cost_hired_candidates": "متوسط ​​التكلفة / المرشحين المعينين",
-		"candidate_with_matching_percentage": "مرشح بنسبة مطابقة",
 		"move_to": "الانتقال إلى",
 		"send": "يرسل",
 		"interview_details": "تفاصيل المقابلة",
@@ -2781,6 +2786,75 @@
 			"don_have_an_account": "Don’t have an account?",
 			"register_now": "Register Now",
 			"copy_info": "Copyright 2022 Arafa Holding | All Rights Reserved"
+		},
+		"reach": {
+			"market_leader": "A market leader in employee recruitment",
+			"find_jobs": "Find Jobs",
+			"recruitment_services": "Recruitment Services",
+			"outsource_workforce_solutions": "Outsource Workforce Solutions",
+			"staff_outsourcing": "Staff Outsourcing",
+			"reach_employment": "REACH Employment is registered and approved by the Ministry of Labor to perform  outsourcing activities, with an open quota for visas enhancing faster  mobilization of candidates.",
+			"outsourcing_firm": "Outsourcing Firm",
+			"in_the_uae": "in the UAE",
+			"internal_staff": "Internal Staff",
+			"our_team_ready": "Our Team is ready to help out",
+			"specialty_verticals": "Specialty Verticals",
+			"by_which_reach": "by which Reach serves its clientele",
+			"contractors": "Contractors",
+			"on_assignment_daily": "on-assignment daily",
+			"current_openings": "Current Openings",
+			"view_all": "View all",
+			"why_outsource": "Why Outsource?",
+			"cost_saving_restructuring": "Cost Saving & Restructuring",
+			"streamlined_recruitmnent_process": "Streamlined Recruitmnent Process",
+			"continuity_risk_management": "Continuity & Risk Management",
+			"operational_expertise": "Operational Expertise",
+			"quality_improvement": "Quality Improvement",
+			"increased_productivity_efficiency": "Increased Productivity & Efficiency",
+			"support_emiratization": "Support Emiratization",
+			"focus_core_competencies": "Focus On Core Competencies",
+			"employee_benefits": "Employee Benefits",
+			"social_security": "Social Security",
+			"perks_bonuses": "Perks & Bonuses",
+			"employee_allowance": "Employee Allowance",
+			"pay_raise": "Pay Raise",
+			"health_insurance": "Health Insurance",
+			"paid_vacation": "Paid Vacation",
+			"meal_breaks": "Meal Breaks",
+			"achievement_award": "Achievement Award",
+			"find_your_new_job_now": "Find Your New Job Now",
+			"dont_have_account": "Don’t have an account?",
+			"create_account": "Create a Account",
+			"contact_us": "Contact Us",
+			"abu_dhabi": "Abu Dhabi",
+			"adres_one": "Level 07, West Tower, Abu Dhabi Mall",
+			"phone": "Phone",
+			"fax": "Fax",
+			"po_box": "Po Box",
+			"location_one": "54867, Abu Dhabi - UAE",
+			"duabi": "Duabi",
+			"adres_two": "M02, Zalfa Building, Al Gharhoud",
+			"location_two": "26673, Dubai, UAE",
+			"copy_info": "© 2022 by Reach Employment Services LLC"
+		},
+		"smo": {
+			"effectively_governed": "Effectively Governed",
+			"banner_desc": "The roles and requirements of government have grown significantly since the Kingdom’s founding. We must continue to evolve to keep pace with changing expectations and new challenges. We are committed to delivering the highest standards of transparency and accountability, managing our finances efficiently and effectively, creating agile public organizations and implementing effective performance tracking.",
+			"current_openings": "Current Openings",
+			"view_all": "View all",
+			"employee_benefits": "Employee Benefits",
+			"social_security": "Social Security",
+			"perks_bonuses": "Perks & Bonuses",
+			"employee_allowance": "Employee Allowance",
+			"pay_raise": "Pay Raise",
+			"health_insurance": "Health Insurance",
+			"paid_vacation": "Paid Vacation",
+			"meal_breaks": "Meal Breaks",
+			"achievement_award": "Achievement Award",
+			"about_the_kingdom": "About The Kingdom",
+			"be_inspired_by": "Be inspired by the Kingdom’s rich culture and heritage.",
+			"be_inspired_by_desc": "The Kingdom of Saudi Arabia has long occupied an important role at the center of the Islamic and Arab worlds; a land with a rich and proud history",
+			"explore_saudi_arabia": "Explore Saudi Arabia"
 		}
 	},
 	"technical_settings": {

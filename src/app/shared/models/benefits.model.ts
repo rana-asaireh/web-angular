@@ -31,3 +31,22 @@ export interface FilterOptions {
 	name?: string;
 	status?: FilterStatusOptions;
 }
+
+export interface CalculatedBenefitsResponse {
+	is_converted: boolean;
+	all_benefits: CalculatedBenefits[];
+}
+
+export interface CalculatedBenefits {
+	_id: string | null;
+	benefits: CalculatedBenefit[];
+	sum: number;
+}
+
+export interface CalculatedBenefit {
+	name: string;
+	value: number;
+	percentage?: string;
+	sub_benefits?: CalculatedBenefit[];
+	translations: Translation;
+}
