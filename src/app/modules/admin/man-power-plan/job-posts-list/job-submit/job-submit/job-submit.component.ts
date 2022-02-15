@@ -1,5 +1,5 @@
 import { Approver } from '@shared/models/approver.model';
-import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
@@ -74,7 +74,6 @@ export class JobSubmitComponent implements OnInit {
 		private usersService: UsersService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
-		private ref: ChangeDetectorRef,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -174,7 +173,6 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	submitJobForm(): void {
-		console.log(this.requestJobButtonClicked);
 		this.requestJobButtonClicked = true;
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
