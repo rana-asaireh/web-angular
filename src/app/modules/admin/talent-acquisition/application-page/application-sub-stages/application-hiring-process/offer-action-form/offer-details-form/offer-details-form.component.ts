@@ -21,7 +21,7 @@ import { generateDateObject, getFullDate, yearMonthDay } from '@shared/utilities
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
-import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
+import { DEBOUNCE_TIME } from '@shared/constants';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -529,10 +529,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			},
 			{
 				name: '${Date}',
-				value: getFullDate({
-					date: new Date(),
-					locale: this.currentUserService.getCurrentLanguage() === LANGUAGE.AR ? 'ar-EG' : undefined,
-				}),
+				value: getFullDate(),
 			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
@@ -554,7 +551,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
 					? this.translateService.instant('settings.offer_settings.immediately')
-					: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
+					: getFullDate({ date: new Date(this.application.job_post?.extra_details?.joining_date) }),
 			},
 			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
 			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },

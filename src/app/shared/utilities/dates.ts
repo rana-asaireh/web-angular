@@ -51,7 +51,7 @@ export function getDifferenceInDays(date1: Date, date2: Date): number {
 export function getFullDate(
 	params: { date: Date; locale?: string; options?: { weekday: string; year: string; month: string; day: string } } = {
 		date: new Date(),
-		locale: '',
+		locale: undefined, // ar-EG for arabic,
 	},
 ): string {
 	return params.date.toLocaleDateString(
