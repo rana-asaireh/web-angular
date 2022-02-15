@@ -1,5 +1,5 @@
 import { Approver } from '@shared/models/approver.model';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
@@ -58,7 +58,7 @@ export class JobSubmitComponent implements OnInit {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
-	reuestJobButtonClicked = false;
+	requestJobButtonClicked = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -74,6 +74,7 @@ export class JobSubmitComponent implements OnInit {
 		private usersService: UsersService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
+		private ref: ChangeDetectorRef,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -173,71 +174,67 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	submitJobForm(): void {
-		if (!this.reuestJobButtonClicked) {
-			this.reuestJobButtonClicked = true;
-			this.form.markAllAsTouched();
-			scrollToFirstInvalidControl();
-			if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-				if (!this.allNominatedCandidatesCVsUploaded()) {
-					this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					return;
-				}
-				const formData = this.form.getRawValue();
-				const orgStructure = this.orgStructureList?.find(org => {
-					return formData.orgStructure === org._id;
+		console.log(this.requestJobButtonClicked);
+		this.requestJobButtonClicked = true;
+		this.form.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
+			if (!this.allNominatedCandidatesCVsUploaded()) {
+				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
 				});
-				if (orgStructure) {
-					const levelsApprovers: UnitApprover[] = [];
-					const hiringManagers: any[] = [];
-					orgStructure.levels.forEach(level => {
-						const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
-							'orgStructureLevelHiringManagers',
-							level,
-						);
-						const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
-							'orgStructureLevelApprovers',
-							level,
-						);
-						const levelControlName = this.jobPostSubmitService.getLevelControlName(
-							'orgStructureLevels',
-							level,
-						);
-						const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
-						if (levelSelectedUnitId) {
-							if (
-								formData.orgStructureLevelApprovers &&
-								formData.orgStructureLevelApprovers[levelApproversControlName]?.length
-							) {
-								levelsApprovers.push({
-									unit_id: levelSelectedUnitId,
-									admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-								});
-							}
-							if (
-								formData.orgStructureLevelHiringManagers &&
-								formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length
-							) {
-								hiringManagers.push({
-									admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
-									unit_id: levelSelectedUnitId,
-								});
-							}
+				return;
+			}
+			const formData = this.form.getRawValue();
+			const orgStructure = this.orgStructureList?.find(org => {
+				return formData.orgStructure === org._id;
+			});
+			if (orgStructure) {
+				const levelsApprovers: UnitApprover[] = [];
+				const hiringManagers: any[] = [];
+				orgStructure.levels.forEach(level => {
+					const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelHiringManagers',
+						level,
+					);
+					const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelApprovers',
+						level,
+					);
+					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
+					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
+					if (levelSelectedUnitId) {
+						if (
+							formData.orgStructureLevelApprovers &&
+							formData.orgStructureLevelApprovers[levelApproversControlName]?.length
+						) {
+							levelsApprovers.push({
+								unit_id: levelSelectedUnitId,
+								admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+							});
 						}
-					});
-
-					if (this.isFullDetails) {
-						this.fillExtraFieldsValuesFromForm();
-						if (this.id && !this.isCopy) {
-							this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
-						} else {
-							this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+						if (
+							formData.orgStructureLevelHiringManagers &&
+							formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length
+						) {
+							hiringManagers.push({
+								admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
+								unit_id: levelSelectedUnitId,
+							});
 						}
-					} else {
-						this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
 					}
+				});
+
+				if (this.isFullDetails) {
+					this.fillExtraFieldsValuesFromForm();
+					if (this.id && !this.isCopy) {
+						this.updateJobPost(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+					} else {
+						this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
+					}
+				} else {
+					this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 				}
 			}
 		}
