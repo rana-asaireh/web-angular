@@ -17,11 +17,11 @@ import { Applicant } from '@shared/models/applicant';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ThemeService } from '../../../../../../settings/theme/theme.service';
-import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { generateDateObject, getFullDate, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
-import { DEBOUNCE_TIME } from '@shared/constants';
+import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -527,7 +527,13 @@ export class OfferDetailsFormComponent implements OnInit {
 				name: '${Project_Location}',
 				value: `${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
 			},
-			{ name: '${Date}', value: yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)) },
+			{
+				name: '${Date}',
+				value: getFullDate({
+					date: new Date(),
+					locale: this.currentUserService.getCurrentLanguage() === LANGUAGE.AR ? 'ar-EG' : undefined,
+				}),
+			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
 				name: '${Monthly_Salary}',

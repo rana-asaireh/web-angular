@@ -46,3 +46,16 @@ export function getDifferenceInDays(date1: Date, date2: Date): number {
 	const utc2 = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
 	return Math.floor(Math.abs(utc2 - utc1) / _MS_PER_DAY);
 }
+
+// format date into "Thursday, Dec 20, 2012" format based on language
+export function getFullDate(
+	params: { date: Date; locale?: string; options?: { weekday: string; year: string; month: string; day: string } } = {
+		date: new Date(),
+		locale: '',
+	},
+): string {
+	return params.date.toLocaleDateString(
+		params.locale,
+		params.options ? params.options : { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' },
+	);
+}
