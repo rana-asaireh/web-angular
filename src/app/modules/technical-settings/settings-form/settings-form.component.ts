@@ -95,13 +95,10 @@ export class SettingsFormComponent implements OnInit {
 	});
 	defaultCurrency = new Dropdown({
 		key: 'default_currency',
-		value: '',
 		label: 'technical_settings.default_currency',
-		placeholder: 'technical_settings.default_currency',
 		options: [],
 		config: {
 			isSearchable: true,
-			currentOption: {},
 		},
 	});
 	addNationalId = new Checkbox({
