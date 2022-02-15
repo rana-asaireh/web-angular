@@ -58,7 +58,7 @@ export class JobSubmitComponent implements OnInit {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
-	requestJobButtonClicked = false;
+	isSubmitButtonDisabled = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -173,7 +173,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	submitJobForm(): void {
-		this.requestJobButtonClicked = true;
+		this.isSubmitButtonDisabled = true;
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
@@ -236,7 +236,7 @@ export class JobSubmitComponent implements OnInit {
 				}
 			}
 		} else {
-			this.requestJobButtonClicked = false;
+			this.isSubmitButtonDisabled = false;
 		}
 	}
 

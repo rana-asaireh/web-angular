@@ -47,7 +47,7 @@
 		(clicked)="submitJobForm()"
 		[label]="requestJob ? 'man_power_plan.save_and_request_job' : 'man_power_plan.save_job'"
 		[loading]="loading"
-		[disabled]="loading || requestJobButtonClicked"
+		[disabled]="loading || isSubmitButtonDisabled"
 	>
 	</hyr-button>
 	<hyr-button
@@ -56,6 +56,6 @@
 		label="man_power_plan.copy_job_button"
 		icon="content_copy"
 		(clicked)="submitJobForm()"
-		[disabled]="requestJobButtonClicked"
+		[disabled]="isSubmitButtonDisabled"
 	></hyr-button>
 </div>
