@@ -62,9 +62,13 @@ export class MyJobOfferStageComponent implements OnInit {
 		}
 	}
 
-	acceptOffer(reason: string): void {
+	acceptOffer(acceptOfferData: { pad_signature?: string; signature_image?: string; reason?: string }): void {
 		this.applicationDetailService
-			.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id, ...(reason && { reason }) })
+			.offerActionForSeeker({
+				status: 1,
+				offerId: this.activeOffer?._id,
+				...(acceptOfferData && { ...acceptOfferData }),
+			})
 			.subscribe(() => {
 				this.isOfferActionButtonShown = false;
 				this.toastService.show(
@@ -105,7 +109,6 @@ export class MyJobOfferStageComponent implements OnInit {
 		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
 		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
 		this.modalConfigInput.validation.required = true;
-		// }
 		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(
 			() => {},
@@ -113,19 +116,23 @@ export class MyJobOfferStageComponent implements OnInit {
 		);
 	}
 
-	openAcceptOfferModal(): void {
-		console.log('accept');
-		const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+	openAcceptOfferModal(offerId: string): void {
+		this.applicationDetailService
+			.requiredApproveOfferFields({ offerId, query: 'signature=true&joining_date=true' })
+			.subscribe(data => {
+				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				modal.componentInstance.isSignatureRequired = data.signature;
+				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 
-		modal.result.then(
-			result => {
-				if (result) {
-					console.log(result);
-					this.acceptOffer(result);
-				}
-			},
-			() => {},
-		);
+				modal.result.then(
+					result => {
+						if (result) {
+							this.acceptOffer(result);
+						}
+					},
+					() => {},
+				);
+			});
 	}
 
 	modalConfirmed(event: any): void {

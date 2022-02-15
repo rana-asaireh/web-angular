@@ -227,11 +227,17 @@ export class ApplicationDetailService {
 	 * check if the user can add his signature to the offer
 	 * @return Observable
 	 */
-	isSignatureRequired(offerId: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.isSignatureRequired.replace('{id}', offerId)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	requiredApproveOfferFields(params: { offerId: string; query?: string }): Observable<any> {
+		return this.http
+			.get(
+				`${apiPaths.admin.talentAcquisition.requiredApproveOfferFields.replace('{id}', params.offerId)}?${
+					params.query
+				}`,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }

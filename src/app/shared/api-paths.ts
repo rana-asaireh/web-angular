@@ -379,7 +379,7 @@ export const apiPaths = {
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,
 			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
-			isSignatureRequired: `${environment.apiPath}/job-offer/{id}/signature-required`,
+			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

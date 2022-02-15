@@ -70,7 +70,7 @@
 				type="button"
 				classes="mx-3 btn-primary"
 				label="job_seeker.accept_offer"
-				(clicked)="openAcceptOfferModal()"
+				(clicked)="openAcceptOfferModal(activeOffer._id)"
 				*ngIf="isOfferActionButtonShown"
 			></hyr-button>
 		</div>

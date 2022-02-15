@@ -66,9 +66,12 @@ export class SharedOfferActionsListComponent implements OnInit {
 		});
 	}
 
-	acceptOffer(offerId: string, reason: string): void {
+	acceptOffer(
+		offerId: string,
+		approveData: { pad_signature?: string; signature_image: string; reason: string },
+	): void {
 		this.applicationDetailService
-			.offerActionForApprovers({ status: 1, offerId, ...(reason && { reason }) }) // send the reason if it exists
+			.offerActionForApprovers({ status: 1, offerId, ...(approveData.reason && { ...approveData }) }) // send the reason if it exists
 			.subscribe(() => {
 				this.getSharedOffersList();
 				this.toastService.show(
@@ -93,33 +96,27 @@ export class SharedOfferActionsListComponent implements OnInit {
 		);
 	}
 
-	openAcceptOfferModal(id: string): void {
-		console.log(id);
-		this.applicationDetailService.isSignatureRequired(id).subscribe(data => {
-			console.log(data);
-		});
-		const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+	openAcceptOfferModal(offerId: string): void {
+		this.applicationDetailService
+			.requiredApproveOfferFields({ offerId, query: 'signature=true' })
+			.subscribe(data => {
+				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				modal.componentInstance.isSignatureRequired = data.signature;
 
-		modal.componentInstance.isJoiningDateShows = false;
-		modal.result.then(
-			result => {
-				if (result) {
-					console.log(result);
-				}
-			},
-			() => {},
-		);
+				modal.result.then(
+					result => {
+						if (result) {
+							this.acceptOffer(offerId, result);
+						}
+					},
+					() => {},
+				);
+			});
 	}
 
 	modalConfirmed(event: any): void {
 		this.closeModal();
-		if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.approve_offer') {
-			// accept
-			this.acceptOffer(this.offerIdToBeAcceptedOrRejected, event);
-		} else {
-			// reject
-			this.rejectOffer(this.offerIdToBeAcceptedOrRejected, event);
-		}
+		this.rejectOffer(this.offerIdToBeAcceptedOrRejected, event);
 	}
 
 	rejectOffer(offerId: string, reason: string): void {
