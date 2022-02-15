@@ -47,9 +47,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 			this.loadJobPost();
 		});
 		this.isAdmin = this.currentUserService.getUserType() === 'Admin';
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
+		this.loadWebsiteSettings();
 	}
 
 	loadJobPost(): void {
@@ -71,6 +69,12 @@ export class JobPostDetailsPageComponent implements OnInit {
 				{ name: META_TAGS_NAMES.TYPE, content: 'article' },
 			]);
 			this.titleService.setTitle(data.basic_details.title);
+		});
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
 		});
 	}
 

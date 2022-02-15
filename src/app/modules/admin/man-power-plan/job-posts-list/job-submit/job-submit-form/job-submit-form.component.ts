@@ -961,7 +961,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	loadCurrencies(term: string = '', loadDefault = false): void {
 		this.currenciesService.getAllCurrencies({ name: term }).subscribe(data => {
 			this.populateDropdownValues(data, 'salaryCurrency');
-			if (loadDefault) {
+			if (loadDefault && !this.form.value.salaryCurrency && this.websiteSettings?.default_currency_obj?._id) {
 				this.assignDefaultCurrency();
 			}
 		});
@@ -969,8 +969,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	assignDefaultCurrency(): void {
 		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
-		if (!this.form.value.salaryCurrency && this.websiteSettings?.default_currency_obj?._id && currencyField) {
-			if (!currencyField.options?.some(option => option.key === this.websiteSettings.default_currency_obj?._id)) {
+		if (currencyField) {
+			const defaultCurrencyExistsInOptions = currencyField.options?.some(
+				option => option.key === this.websiteSettings.default_currency_obj?._id,
+			);
+			if (!defaultCurrencyExistsInOptions) {
 				currencyField.options?.push({
 					id: -1,
 					key: this.websiteSettings.default_currency_obj?._id,
@@ -1988,6 +1991,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	/**
+	 * This function will go through the list of fields (recursively)
+	 * and get the field by its name
+	 * If no matchings were found undefined will be returned
+	 *
+	 * @param fieldName Field name
+	 * @param fields list of fields
+	 * @returns Field if found, undefined if no field was found
+	 */
 	getFieldByName(fieldName: string, fields: JobPostField[]): JobPostField | undefined {
 		for (const field of fields) {
 			if (field.key === fieldName) {
