@@ -235,6 +235,8 @@ export class JobSubmitComponent implements OnInit {
 					this.createWithFullDetails(formData, levelsApprovers, hiringManagers, this.jobExtraFields);
 				}
 			}
+		} else {
+			this.requestJobButtonClicked = false;
 		}
 	}
 
