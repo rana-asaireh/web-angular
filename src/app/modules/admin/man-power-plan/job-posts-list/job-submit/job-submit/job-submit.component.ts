@@ -188,6 +188,7 @@ export class JobSubmitComponent implements OnInit {
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
+				this.isSubmitButtonDisabled = false;
 				return;
 			}
 			const formData = this.form.getRawValue();
@@ -286,10 +287,12 @@ export class JobSubmitComponent implements OnInit {
 				this.doExtraActions().then(() => {
 					this.activeModal.close();
 					this.loading = false;
+					this.isSubmitButtonDisabled = false;
 				});
 			},
 			_ => {
 				this.loading = false;
+				this.isSubmitButtonDisabled = false;
 			},
 		);
 	}
@@ -354,13 +357,16 @@ export class JobSubmitComponent implements OnInit {
 					this.doExtraActions().then(() => {
 						this.activeModal.close();
 						this.loading = false;
+						this.isSubmitButtonDisabled = false;
 					});
 				},
 				_ => {
 					this.loading = false;
+					this.isSubmitButtonDisabled = false;
 				},
 				() => {
 					this.loading = false;
+					this.isSubmitButtonDisabled = false;
 				},
 			);
 	}
