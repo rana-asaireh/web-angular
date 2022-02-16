@@ -29,7 +29,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	websiteSettings!: WebsiteSettings;
 	isNextButtonDisabled = false;
-	nextButtonDisableDelay = 2000;
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 		private localStorageService: LocalStorageService,
