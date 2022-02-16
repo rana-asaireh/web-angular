@@ -116,6 +116,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	preventApplyForMoreThanOneJob = new Checkbox({
+		key: 'prevent_candidate_from_apply_more_than_job',
+		label: 'technical_settings.prevent_apply_for_more_than_one_job',
+		value: true,
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	scriptsTextArea = new TextArea({
 		key: 'script',
 		label: '',
@@ -175,6 +183,7 @@ export class SettingsFormComponent implements OnInit {
 			this.addNationalId,
 			this.canSeeStages,
 			this.canApplyCandidate,
+			this.preventApplyForMoreThanOneJob,
 			this.scriptsTextArea,
 			this.hiddenFields,
 		]);
@@ -212,6 +221,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.script = websiteSettings.script;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
+			formValue.prevent_candidate_from_apply_more_than_job =
+				websiteSettings.prevent_candidate_from_apply_more_than_job;
 			formValue.hidden_fields = websiteSettings.hidden_fields;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -286,6 +297,8 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
+				prevent_candidate_from_apply_more_than_job:
+					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
 				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
