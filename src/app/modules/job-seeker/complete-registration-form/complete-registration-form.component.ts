@@ -112,32 +112,35 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					this.activeStep,
 				),
 			)
-			.subscribe(() => {
-				const userData = this.currentUserService.getUserData();
+			.subscribe(
+				() => {
+					const userData = this.currentUserService.getUserData();
 
-				// increase the current complete step if its not activated already
-				if (this.activeStep >= userData.user.complete_step) {
-					userData.user.complete_step = userData.user.complete_step + 1;
-				}
+					// increase the current complete step if its not activated already
+					if (this.activeStep >= userData.user.complete_step) {
+						userData.user.complete_step = userData.user.complete_step + 1;
+					}
 
-				if (this.activeStep + 1 !== this.numberOfSteps) {
-					this.activateStep({ index: ++this.activeStep });
-					this.currentUserService.setUserData(userData, true);
-				} else {
-					userData.user.completed = true;
-
-					if (this.localStorageService.getLocalStorageItem('userData')) {
+					if (this.activeStep + 1 !== this.numberOfSteps) {
+						this.activateStep({ index: ++this.activeStep });
 						this.currentUserService.setUserData(userData, true);
 					} else {
-						this.currentUserService.setUserData(userData, false);
+						userData.user.completed = true;
+
+						if (this.localStorageService.getLocalStorageItem('userData')) {
+							this.currentUserService.setUserData(userData, true);
+						} else {
+							this.currentUserService.setUserData(userData, false);
+						}
+						this.router.navigate(['/job-seeker/profile']);
+						this.isNextButtonDisabled = false;
 					}
-					this.router.navigate(['/job-seeker/profile']);
+				},
+				() => {
+					console.log('error')
 					this.isNextButtonDisabled = false;
-				}
-			});
-		setTimeout(() => {
-			this.isNextButtonDisabled = false;
-		}, this.nextButtonDisableDelay);
+				},
+			);
 	}
 
 	updateSelectedHighestEducation(selectedHighestEducation: any): void {
