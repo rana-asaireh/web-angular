@@ -3044,6 +3044,12 @@
             "be_inspired_by": "Be inspired by the Kingdom’s rich culture and heritage.",
             "be_inspired_by_desc": "The Kingdom of Saudi Arabia has long occupied an important role at the center of the Islamic and Arab worlds; a land with a rich and proud history",
             "explore_saudi_arabia": "Explore Saudi Arabia"
+        },
+        "arodrilling": {
+            "where_you_can": "WHERE YOU CAN ACHIEVE SUCCESS",
+            "join_us_now": "Join Us Now",
+            "avaialble_jobs": "Available Jobs",
+            "view_all_jobs": "View All Jobs"
         }
     },
     "technical_settings": {
