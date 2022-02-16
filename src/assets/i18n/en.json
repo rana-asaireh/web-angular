@@ -1464,7 +1464,6 @@
         "more_than_max": "More than {{max}}",
         "preivew_file": "Preview file",
         "search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union. for speical chars [!,@,#,$, ...] precede the character with a backslash \\.",
-        "exact_lucene_hint": "use double qoutes for exact match i.e \"search words\"",
         "ar": "العربية",
         "en": "English",
         "maps.error_msg": "Failed to load the map. Try to disable some plugins.",
