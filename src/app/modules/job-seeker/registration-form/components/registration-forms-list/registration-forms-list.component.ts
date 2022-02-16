@@ -13,7 +13,7 @@ import { upperCase } from '@shared/utilities/string';
 })
 export class RegistrationFormsListComponent implements OnInit {
 	@Input() title = 'registration.select_registration_form';
-	@Input() navigateByButton = true;
+	@Input() navigateByButton = false;
 	@Input() btnLabel = 'registration.register';
 	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;

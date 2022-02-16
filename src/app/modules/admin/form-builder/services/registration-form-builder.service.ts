@@ -20,7 +20,11 @@ export class RegistrationFormBuilderService {
 		query: { query: string; filter: FilterStatusOptions } = { query: '', filter: FilterStatusOptions.ALL },
 	): Observable<RegistrationForm[]> {
 		return this.http
-			.get(`${apiPaths.admin.registrationForm.registrationFormsList}?name=${query.query}&status=${query.filter}`)
+			.get(
+				`${apiPaths.admin.registrationForm.registrationFormsList}?name=${decodeURIComponent(
+					query.query,
+				)}&status=${query.filter}`,
+			)
 			.pipe(
 				map((data: any) => {
 					return data;
