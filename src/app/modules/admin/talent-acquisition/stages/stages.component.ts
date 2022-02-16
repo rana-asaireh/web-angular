@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
@@ -78,6 +78,7 @@ export class StagesComponent implements OnInit {
 		private permissionsService: PermissionsService,
 		private location: Location,
 		private currentUserService: CurrentUserService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -207,12 +208,11 @@ export class StagesComponent implements OnInit {
 			this.applicantsSelectionFormGroups = response.responseData.docs?.map(() => new FormGroup({}));
 			this.applicantsList = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
-			setTimeout(() => {
-				this.formGroup.patchValue({
-					selectFirstPage: this.formGroup.value.selectAllPages,
-				});
-				this.firstPageSelected(this.formGroup.value.selectAllPages);
-			}, 0);
+			this.ref.detectChanges();
+			this.formGroup.patchValue({
+				selectFirstPage: this.formGroup.value.selectAllPages,
+			});
+			this.firstPageSelected(this.formGroup.value.selectAllPages);
 			scrollTo();
 		});
 	}
