@@ -57,10 +57,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
 	@Input() evaluationResults: EvaluationResult[] = [];
-	interviewersForActiveInterview: Interviewer[] = [];
 	@Input() jobPost!: JobPostGETModel;
+	@Input() bulkInterview = false;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
-	bulkInterview = false;
+	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
 
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
