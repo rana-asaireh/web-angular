@@ -133,8 +133,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 							this.currentUserService.setUserData(userData, false);
 						}
 						this.router.navigate(['/job-seeker/profile']);
-						this.isNextButtonDisabled = false;
 					}
+					this.isNextButtonDisabled = false;
 				},
 				() => {
 					this.isNextButtonDisabled = false;
