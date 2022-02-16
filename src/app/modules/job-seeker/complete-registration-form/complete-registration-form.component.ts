@@ -137,7 +137,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					}
 				},
 				() => {
-					console.log('error')
 					this.isNextButtonDisabled = false;
 				},
 			);
