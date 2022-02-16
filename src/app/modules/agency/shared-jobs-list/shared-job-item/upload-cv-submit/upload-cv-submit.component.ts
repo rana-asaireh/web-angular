@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -20,7 +20,7 @@ import { objectWithoutNullableData } from '@shared/utilities/object';
 	templateUrl: './upload-cv-submit.component.html',
 	styleUrls: ['./upload-cv-submit.component.scss'],
 })
-export class UploadCvSubmitComponent implements OnInit, OnChanges {
+export class UploadCvSubmitComponent implements OnInit {
 	@Input() formValue: any;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isLoading = false;
@@ -50,12 +50,6 @@ export class UploadCvSubmitComponent implements OnInit, OnChanges {
 			this.filesUploaded.cvUploaded = true;
 		}
 		this.getWebsiteSettings();
-	}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes?.isAgency?.currentValue !== undefined) {
-			this.isAgency = changes.isAgency.currentValue;
-		}
 	}
 
 	upload(): void {
