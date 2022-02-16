@@ -2,7 +2,7 @@
 	class="d-flex flex-column registration-form-list-container"
 	*ngIf="
 		((isUserLoggedIn && router.url === '/job-seeker/registration-forms-list') || !isUserLoggedIn) &&
-		registrationFormList.length
+		registrationFormList?.length
 	"
 >
 	<h4 class="text-center my-3">{{ title | translate }}</h4>
@@ -15,7 +15,7 @@
 					? 'url(' + apiPaths.files.getFile.replace('{file_key}', form.image) + ')'
 					: ''
 			}"
-			(click)="registrationFormClicked(router.url, form)"
+			(click)="registrationFormClicked(router.url, form, !navigateByButton)"
 		>
 			<div class="assets-container" *ngIf="form.image || form.icon">
 				<img
@@ -25,7 +25,15 @@
 				/>
 				<i class="material-icons fs-40 card-icon" *ngIf="form.icon">{{ form.icon }}</i>
 			</div>
-			<h5 class="text-capitalize text-center p-2">{{ form.name }}</h5>
+			<div class="card-content-wrapper">
+				<h5 class="text-capitalize text-center p-2">{{ form.name }}</h5>
+				<hyr-button
+					classes="btn-primary"
+					(clicked)="registrationFormClicked(router.url, form, true)"
+					[label]="btnLabel"
+					*ngIf="navigateByButton"
+				></hyr-button>
+			</div>
 		</div>
 	</div>
 </div>

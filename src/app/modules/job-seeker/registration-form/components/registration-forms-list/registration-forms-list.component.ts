@@ -13,6 +13,8 @@ import { upperCase } from '@shared/utilities/string';
 })
 export class RegistrationFormsListComponent implements OnInit {
 	@Input() title = 'registration.select_registration_form';
+	@Input() navigateByButton = true;
+	@Input() btnLabel = 'registration.register';
 	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;
 	apiPaths = apiPaths;
@@ -39,7 +41,12 @@ export class RegistrationFormsListComponent implements OnInit {
 		});
 	}
 
-	registrationFormClicked(url: string, form: RegistrationForm): void {
+	registrationFormClicked(url: string, form: RegistrationForm, navigateByButton: boolean): void {
+		// prevent navigation from card itself if has button
+		if (!navigateByButton) {
+			return;
+		}
+
 		// from landing page redirect to sign up form
 		if (url === '/') {
 			this.router.navigate(['./auth/jobseeker/signup'], {

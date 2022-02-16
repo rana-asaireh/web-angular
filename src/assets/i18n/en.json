@@ -1682,7 +1682,8 @@
     "employees": {},
     "interview": {},
     "registration": {
-        "select_registration_form" : "Select Registration Form"
+        "select_registration_form" : "Select Registration Form",
+        "register": "Register"
     },
     "page": {},
     "page_not_found": {
