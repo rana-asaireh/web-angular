@@ -1669,6 +1669,7 @@
 		"registration_forms": "نماذج التسجيل"
 	},
 	"talent_acquisition": {
+        "bulk_interview": "مقابلة جماعية",
 		"timezone": "المنطقة الزمنية",
 		"Invitations_details": "تفاصيل الدعوات",
 		"ends_must_greator_start": "وقت الانتهاء يجب ان يكون اكبر من وقت البداية",

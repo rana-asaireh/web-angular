@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { getPaginationInitials } from '@shared/constants';
+import { InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
 import { Pagination } from '@shared/models/pagination.model';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 
@@ -10,14 +11,14 @@ import { TalentAcquisitionService } from '../../services/talent-acquisition.serv
 	styleUrls: ['./bulk-interview-details-modal.component.scss'],
 })
 export class BulkInterviewDetailsModalComponent implements OnInit {
-	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
-
 	@Input() jobId = '';
 	@Input() activeStage = '';
 	@Output() closeModal = new EventEmitter<any>();
 	pagination: Pagination = getPaginationInitials();
 	interviewForm: FormGroup = new FormGroup({});
-	list: any = [];
+	interviewSlots: InterviewSlots | undefined;
+	interviewSlotList: InterviewSlotGET[] = [];
+	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
 
 	ngOnInit(): void {
 		this.loadItems();
@@ -44,8 +45,9 @@ export class BulkInterviewDetailsModalComponent implements OnInit {
 			limit: 50,
 		};
 		this.talentAcquisitionService.listInterviewSlotsDetails(params).subscribe(res => {
-			this.list = res;
-			this.setPagination(res.page, res.totalDocs, res.limit);
+			this.interviewSlots = res;
+			this.interviewSlotList = res.docs as InterviewSlotGET[];
+			this.setPagination(res?.page || 1, res.totalDocs, res.limit);
 		});
 	}
 }

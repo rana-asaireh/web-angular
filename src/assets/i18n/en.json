@@ -1815,6 +1815,7 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "bulk_interview": "Bulk interview",
         "timezone": "Timezone",
         "Invitations_details": "Invitations details",
         "ends_must_greator_start": "Ends time must be greator than starts time",

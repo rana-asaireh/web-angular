@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Applicant, InterviewSlotGET } from '@shared/models/applicant';
+import { Applicant, InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
 import { JobsService } from '../../services/jobs.service';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -65,7 +65,6 @@ export class MyJobInterviewStageComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			currentOption: {},
 		},
 	});
 	localizedDatePipe: LocalizedDatePipe;
@@ -92,25 +91,29 @@ export class MyJobInterviewStageComponent implements OnInit {
 				if (!data.docs?.length) {
 					return;
 				}
-				this.interviewSlot = data.docs[0] as InterviewSlotGET;
-				this.interviewAvailableTime.options = this.interviewSlot.time_slots?.map((time, index) => {
-					return {
-						id: index,
-						key: time.toString(),
-						value: UTCToTimezone(
-							time.toString(),
-							this.interviewSlot?.timezone || '',
-							this.localizedDatePipe,
-							true,
-						) as string,
-					};
-				});
-				this.slotForm.addControl(
-					'interviewAvailableTime',
-					this.inputsGeneratorService.generateFormControl(this.interviewAvailableTime),
-				);
+				this.fillInterviewDetails(data);
 			});
 		}
+	}
+
+	fillInterviewDetails(data: InterviewSlots): void {
+		this.interviewSlot = data.docs[0] as InterviewSlotGET;
+		this.interviewAvailableTime.options = this.interviewSlot.time_slots?.map((time, index) => {
+			return {
+				id: index,
+				key: time.toString(),
+				value: UTCToTimezone(
+					time.toString(),
+					this.interviewSlot?.timezone || '',
+					this.localizedDatePipe,
+					true,
+				) as string,
+			};
+		});
+		this.slotForm.addControl(
+			'interviewAvailableTime',
+			this.inputsGeneratorService.generateFormControl(this.interviewAvailableTime),
+		);
 	}
 
 	loadInterview(jobPostId: string, jobApplicationId: string): void {

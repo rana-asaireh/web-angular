@@ -60,7 +60,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersForActiveInterview: Interviewer[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
-	bulk = false;
+	bulkInterview = false;
 	modal: NgbActiveModal;
 
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
@@ -281,8 +281,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 		this.time = new TimePicker({
 			key: 'time',
-			label: this.bulk ? 'talent_acquisition.start_time' : 'talent_acquisition.time',
-			placeholder: '',
+			label: this.bulkInterview ? 'talent_acquisition.start_time' : 'talent_acquisition.time',
 			validation: { required: true },
 			config: {
 				meridian: true,
@@ -293,7 +292,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.toTime = new TimePicker({
 			key: 'toTime',
 			label: 'talent_acquisition.end_time',
-			placeholder: '',
 			validation: { required: true },
 			config: {
 				meridian: true,
@@ -471,7 +469,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.inputsGeneratorService.generateFormControl(this.timeZoneDropdown),
 			);
 			this.interviewForm.addControl(this.time.key, this.inputsGeneratorService.generateFormControl(this.time));
-			if (this.bulk) {
+			if (this.bulkInterview) {
 				this.interviewForm.addControl(
 					this.toTime.key,
 					this.inputsGeneratorService.generateFormControl(this.toTime),
@@ -480,7 +478,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		} else {
 			this.interviewForm.removeControl(this.date.key);
 			this.interviewForm.removeControl(this.time.key);
-			if (this.bulk) {
+			if (this.bulkInterview) {
 				this.interviewForm.removeControl(this.toTime.key);
 			}
 		}
@@ -689,7 +687,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			return;
 		}
 
-		if (!this.interviewForm.invalid) {
+		if (this.interviewForm.valid) {
 			this.modal.close(this.interviewForm.value);
 		}
 	}

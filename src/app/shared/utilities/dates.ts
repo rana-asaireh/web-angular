@@ -63,6 +63,7 @@ export function UTCToTimezone(
 	localizedDatePipe: LocalizedDatePipe,
 	addTimezone: boolean = false,
 ): string {
+	// Mon 15 Feb 2022, 05:15 AM
 	return (
 		(localizedDatePipe.transform(utcDate, 'EEE d MMM, y  h:mm a', 'GMT+' + TIME_ZONES[timeZone]) as string) +
 		(addTimezone ? ` ${timeZone}` : '')

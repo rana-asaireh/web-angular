@@ -11,7 +11,7 @@ import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-pla
 import { SelectionAction } from '@shared/models/applicant';
 import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { getInterviewPayloadSlots } from '@shared/utilities/helpers';
+import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 @Component({
 	selector: 'hyr-selection-bar',
@@ -22,12 +22,11 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Input() selectedItems: string[] = [];
 	@Input() totalPages = 0;
 	@Input() actions: SelectionAction[] = [];
-	// otherInformaion hold any other data needed in this component, like job_post, stage_id ...etc
-	@Input() otherInformaion: any = {};
+	// otherInformation hold any other data needed in this component, like job_post, stage_id ...etc
+	@Input() otherInformation: { job_post?: string; stage_id?: string } = {};
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
 	@Output() selectAllPages = new EventEmitter<boolean>();
 	@Output() resetFormData = new EventEmitter();
-
 	form: FormGroup = new FormGroup({});
 	selectedCount = 0;
 	allSelected = false;
@@ -40,8 +39,8 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		},
 	});
 
-	selectAllPage = new Checkbox({
-		key: 'selectAllPage',
+	selectAllPagesInput = new Checkbox({
+		key: 'selectAllPagesInput',
 		label: 'man_power_plan.select_all_pages',
 		value: false,
 		config: {
@@ -50,7 +49,6 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	});
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
-		// private toastService: ToastService,
 		private modalService: NgbModal,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
@@ -59,7 +57,11 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
-		this.form.addControl('selectAllPage', this.inputsGenerator.generateFormControl(this.selectAllPage));
+		this.form.addControl('selectAllPagesInput', this.inputsGenerator.generateFormControl(this.selectAllPagesInput));
+		this.fillActions();
+	}
+
+	fillActions(): void {
 		this.actions = this.actions.filter(
 			action => this.currentUserService.hasFixedRole(action.key) || this.currentUserService.isSuperAdmin(),
 		);
@@ -112,8 +114,8 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 				interview_details: interview,
 			};
 			const params = {
-				job_post: this.otherInformaion.job_post,
-				stage: this.otherInformaion.stage_id,
+				job_post: this.otherInformation.job_post,
+				stage: this.otherInformation.stage_id,
 			};
 			this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe(_ => {
 				this.resetView();
@@ -136,7 +138,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 			centered: true,
 		});
 		modalReference.componentInstance.editMode = true;
-		modalReference.componentInstance.bulk = true;
+		modalReference.componentInstance.bulkInterview = true;
 		modalReference.result
 			.then(interviewData => {
 				this.actionOnItem(action.key, { interview_details: interviewData, applications: this.selectedItems });
@@ -175,7 +177,8 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		}
 		this.updateSelectionCounter();
 		if (checked) {
-			this.form.controls.selectAllPage.setValue(false);
+			this.selectAllPagesInput.value = false;
+			this.form.controls.selectAllPagesInput.setValue(false);
 		}
 	}
 

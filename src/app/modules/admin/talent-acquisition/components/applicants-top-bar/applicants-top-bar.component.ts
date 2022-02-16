@@ -52,7 +52,9 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.activeStage?.currentValue) {
-			this.interviewStage = !!this.activeStage?.actions?.filter(action => action.name === 'Interview')?.length;
+			this.interviewStage = !!this.activeStage?.actions?.filter(
+				action => action.name === APPLICATION_STAGES.INTERVIEW,
+			)?.length;
 		}
 	}
 

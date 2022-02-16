@@ -1,6 +1,6 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INTERVIEW_CHANNEL, TIME_ZONES } from '@shared/constants';
+import { INTERVIEW_CHANNEL } from '@shared/constants';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Interviewer } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -18,21 +18,20 @@ import { UTCToTimezone } from '@shared/utilities/dates';
 	templateUrl: './interview-slot-details.component.html',
 	styleUrls: ['./interview-slot-details.component.scss'],
 })
-export class InterviewSlotDetailsComponent implements OnInit, OnChanges {
+export class InterviewSlotDetailsComponent implements OnChanges {
 	@Input() activeInterview!: InterviewSlotGET;
 	@Input() interviewForm: FormGroup = new FormGroup({});
-	@Input() jobseekerView = false;
-	interviewersForActiveInterview: Interviewer[] = [];
+	@Input() jobSeekerView = false;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
+	interviewersForActiveInterview: Interviewer[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;
 	localizedDatePipe: LocalizedDatePipe;
-	TIME_ZONES = TIME_ZONES;
 	selectedInterview: InterviewSlotGET | null = null;
-	dateTimeDetailsForInterviewModalReference: any;
 	interviewLocation: LocationGetModel | undefined;
 	interviewTimeString = '';
 	interviewerList = '';
+	dateTimeDetailsForInterviewModalReference: any = '';
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -44,31 +43,33 @@ export class InterviewSlotDetailsComponent implements OnInit, OnChanges {
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
 	}
 
-	ngOnInit(): void {}
-
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.activeInterview && this.activeInterview) {
-			this.interviewerList = this.activeInterview?.interviewers
-				?.map(interviewer => this.fullNamePipe.transform(interviewer as any))
-				?.join(',');
-			this.activeInterview.start_from = UTCToTimezone(
-				this.activeInterview.start_from.toString(),
-				this.activeInterview.timezone || '',
-				this.localizedDatePipe,
-			);
-			this.activeInterview.ends_at = UTCToTimezone(
-				this.activeInterview.ends_at.toString(),
-				this.activeInterview.timezone || '',
-				this.localizedDatePipe,
-			);
-			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
-			if (
-				this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-				this.activeInterview.details.address &&
-				isObjectId(this.activeInterview.details.address) // if this is an id, then load location else it's old data
-			) {
-				this.loadLocation(this.activeInterview.details.address);
-			}
+			this.initInterviewDetails();
+		}
+	}
+
+	initInterviewDetails(): void {
+		this.interviewerList = this.activeInterview?.interviewers
+			?.map(interviewer => this.fullNamePipe.transform(interviewer as Interviewer))
+			?.join(',');
+		this.activeInterview.start_from = UTCToTimezone(
+			this.activeInterview.start_from.toString(),
+			this.activeInterview.timezone || '',
+			this.localizedDatePipe,
+		);
+		this.activeInterview.ends_at = UTCToTimezone(
+			this.activeInterview.ends_at.toString(),
+			this.activeInterview.timezone || '',
+			this.localizedDatePipe,
+		);
+		this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
+		if (
+			this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+			this.activeInterview.details.address &&
+			isObjectId(this.activeInterview.details.address) // if this is an id, then load location else it's old data
+		) {
+			this.loadLocation(this.activeInterview.details.address);
 		}
 	}
 
@@ -81,6 +82,7 @@ export class InterviewSlotDetailsComponent implements OnInit, OnChanges {
 		timeSlots = interview.time_slots.map((slot: string) => {
 			return { time: slot };
 		});
+		// append the time which is already picked from applications. into the timeslots.
 		if (interview?.applications?.length) {
 			interview.applications.forEach(application => {
 				if (application?.time) {
@@ -88,20 +90,19 @@ export class InterviewSlotDetailsComponent implements OnInit, OnChanges {
 				}
 			});
 		}
-		const html = timeSlots
+		return timeSlots
 			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
 			.map(slot => {
-				let formatedDate =
+				let formattedDate =
 					'<div>' + UTCToTimezone(slot.time.toString(), interview.timezone || '', this.localizedDatePipe);
 				if (slot?.application) {
-					formatedDate += `<a href='/admin/talent-acquisition/application-details/${slot?.application}'> ${
+					formattedDate += `<a href='/admin/talent-acquisition/application-details/${slot?.application}'> ${
 						slot?.jobseeker || ''
 					}</a>`;
 				}
-				return formatedDate + '</div>';
+				return formattedDate + '</div>';
 			})
 			.join('');
-		return html;
 	}
 
 	openTimeDetailsForInterview(interview: InterviewSlotGET): void {

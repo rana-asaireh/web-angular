@@ -14,6 +14,7 @@ import { RegistrationFormItemModel } from '@shared/models/registration-form-item
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
 import { InterviewDetails, Interviewer } from './interview.model';
+import { PaginatedResponse } from './paginated.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -216,13 +217,8 @@ export interface SelectionAction {
 	confirmationLabel: string;
 }
 
-export interface InterviewSlots {
-	docs?: InterviewSlot[] | InterviewSlotGET[];
-	totalDocs: number;
-	limit: number;
-	page: number;
-	totalPages: number;
-	nextPage: number;
+export interface InterviewSlots extends PaginatedResponse {
+	docs: InterviewSlot[] | InterviewSlotGET[];
 }
 export interface InterviewSlot {
 	_id: string;

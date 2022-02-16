@@ -30,7 +30,7 @@ import { ChecklistActionService } from './checklist-with-upload-action-form/chec
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
-import { getInterviewPayloadSlots } from '@shared/utilities/helpers';
+import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 
 @Component({
 	selector: 'hyr-application-hiring-process',

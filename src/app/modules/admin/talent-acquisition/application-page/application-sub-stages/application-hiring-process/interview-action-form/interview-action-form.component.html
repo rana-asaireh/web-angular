@@ -134,7 +134,7 @@
 		</div>
 		<div class="col-md-6 mt-3 px-0">
 			<div
-				*ngIf="!bulk"
+				*ngIf="!bulkInterview"
 				class="btn-group btn-group-toggle w-100"
 				ngbRadioGroup
 				name="interviewTimeType"
@@ -241,7 +241,7 @@
 					<div class="d-flex">
 						<hyr-form-input [input]="time" [form]="interviewForm" class="mt-3 col-md-6"></hyr-form-input>
 						<hyr-form-input
-							*ngIf="bulk"
+							*ngIf="bulkInterview"
 							[input]="toTime"
 							[form]="interviewForm"
 							class="mt-3 col-md-6"
@@ -290,13 +290,16 @@
 		></hyr-form-input>
 	</div>
 
-	<div *ngIf="bulk" class="modal-footer justify-content-center border-0 py-3">
-		<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
-			{{ 'others.cancel' | translate }}
-		</button>
-		<button type="button" ngbAutofocus class="btn btn-primary" (click)="submit()">
-			{{ 'others.ok' | translate }}
-		</button>
+	<div *ngIf="bulkInterview" class="modal-footer justify-content-center border-0 py-3">
+		<hyr-button
+			label="others.cancel"
+			type="button"
+			(clicked)="modal.dismiss(false)"
+			classes="btn btn-outline-primary"
+		>
+		</hyr-button>
+		<hyr-button label="others.ok" type="button" (clicked)="submit()" classes="btn btn-outline-primary">
+		</hyr-button>
 	</div>
 </div>
 

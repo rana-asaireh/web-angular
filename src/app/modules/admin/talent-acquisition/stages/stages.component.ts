@@ -64,7 +64,7 @@ export class StagesComponent implements OnInit {
 	interviewStage = false;
 	selectedAll = false;
 	selectionActions: SelectionAction[] = [];
-	selectionBarInfo: any = {};
+	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -172,11 +172,13 @@ export class StagesComponent implements OnInit {
 		this.selectedApplicantsIds = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
-		this.interviewStage = !!this.activeStage?.actions?.filter(action => action.name === 'Interview')?.length;
+		this.interviewStage = !!this.activeStage?.actions?.filter(
+			action => action.name === APPLICATION_STAGES.INTERVIEW,
+		)?.length;
 		if (this.interviewStage) {
 			this.selectionActions.push({
 				key: BULK_ACTIONS.INTERVIEW,
-				label: 'bulk interview',
+				label: 'talent_acquisition.bulk_interview',
 				roles: [FIXED_ROLES.recruiter.key],
 				confirmationLabel: '',
 			});

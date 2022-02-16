@@ -23,15 +23,15 @@
 
 			<div class="d-flex">
 				<div class="d-flex flex-column mr-2">
-					<label *ngIf="!jobseekerView">
+					<label *ngIf="!jobSeekerView">
 						{{ 'talent_acquisition.interview_date_and_time' | translate }}:
 					</label>
 					<label *ngIf="interviewerList"> {{ 'talent_acquisition.interviewers' | translate }}: </label>
-					<label *ngIf="!jobseekerView"> {{ 'talent_acquisition.start_time' | translate }}: </label>
-					<label *ngIf="!jobseekerView"> {{ 'talent_acquisition.end_time' | translate }}: </label>
+					<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.start_time' | translate }}: </label>
+					<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.end_time' | translate }}: </label>
 					<label> {{ 'talent_acquisition.timezone' | translate }}: </label>
 					<label> {{ 'talent_acquisition.duration' | translate }}: </label>
-					<label *ngIf="!jobseekerView"> {{ 'talent_acquisition.evaluation_form' | translate }}: </label>
+					<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.evaluation_form' | translate }}: </label>
 					<label> {{ 'talent_acquisition.type' | translate }}: </label>
 					<label *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
 						{{ 'talent_acquisition.interview_link' | translate }}:
@@ -41,7 +41,7 @@
 					</label>
 				</div>
 				<div class="d-flex flex-column">
-					<div class="mb-2" *ngIf="!jobseekerView && activeInterview.time_slots.length">
+					<div class="mb-2" *ngIf="!jobSeekerView && activeInterview.time_slots.length">
 						<a role="button" class="text-primary" (click)="openTimeDetailsForInterview(activeInterview)">
 							{{ 'talent_acquisition.open_interview_date_time' | translate }}
 						</a>
@@ -49,10 +49,10 @@
 					<div class="mb-2" *ngIf="interviewerList">
 						{{ interviewerList }}
 					</div>
-					<div class="mb-2" *ngIf="!jobseekerView">
+					<div class="mb-2" *ngIf="!jobSeekerView">
 						{{ activeInterview.start_from }}
 					</div>
-					<div class="mb-2" *ngIf="!jobseekerView">
+					<div class="mb-2" *ngIf="!jobSeekerView">
 						{{ activeInterview.ends_at }}
 					</div>
 					<div class="mb-2">
@@ -62,7 +62,7 @@
 						{{ activeInterview.details.duration }}
 						{{ 'talent_acquisition.min' | translate }}
 					</div>
-					<div class="mb-2" *ngIf="!jobseekerView">
+					<div class="mb-2" *ngIf="!jobSeekerView">
 						{{ activeInterview.evaluation_form }}
 					</div>
 					<div class="mb-2">
