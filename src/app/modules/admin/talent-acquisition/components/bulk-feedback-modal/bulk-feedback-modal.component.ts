@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -98,14 +98,13 @@ export class BulkFeedbackModalComponent implements OnInit {
 		],
 	};
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
 		this.getDestinationStages();
-		setTimeout(() => {
-			this.selectionCriteriaChanged();
-		}, 0);
+		this.ref.detectChanges();
+		this.selectionCriteriaChanged();
 	}
 
 	// get destination stages to move to

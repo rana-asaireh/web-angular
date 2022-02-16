@@ -73,7 +73,7 @@
 			[defaultCurrency]="defaultCurrency"
 			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
 			[showSelectCheckbox]="!!(activeStage?._id && !activeStage?.final_stage)"
-			[formGroup]="applicantFormGroups[applicantIndex]"
+			[formGroup]="applicantsSelectionFormGroups[applicantIndex]"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
 		></hyr-applicant-card>
 

@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-applicants-selection',
@@ -15,40 +14,28 @@ export class ApplicantsSelectionComponent implements OnInit {
 	@Input() formGroup!: FormGroup;
 	@Output() firstPageSelected: EventEmitter<boolean> = new EventEmitter();
 
-	selectFirstPage: InputBase = new Checkbox({
+	selectFirstPage: DynamicInput = {
 		key: 'selectFirstPage',
 		label: 'talent_acquisition.select_first_page',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
 		},
-	});
-
-	selectAllPages: InputBase = new Checkbox({
+	};
+	selectAllPages: DynamicInput = {
 		key: 'selectAllPages',
 		label: 'talent_acquisition.select_all_pages',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
 		},
-	});
+	};
 
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor() {}
 
-	ngOnInit(): void {
-		this.initForm();
-	}
+	ngOnInit(): void {}
 
-	initForm(): void {
-		this.formGroup.addControl(
-			this.selectFirstPage.key,
-			this.inputsGeneratorService.generateFormControl(this.selectFirstPage),
-		);
-		this.formGroup.addControl(
-			this.selectAllPages.key,
-			this.inputsGeneratorService.generateFormControl(this.selectAllPages),
-		);
-	}
-
-	selectAllPagesUpdated(value: boolean): void {
+	updateSelectFirstPageValue(value: boolean): void {
 		if (value) {
 			this.formGroup.patchValue({
 				selectFirstPage: true,

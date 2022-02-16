@@ -36,7 +36,7 @@ export class StagesComponent implements OnInit {
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
-	applicantFormGroups: FormGroup[] = [];
+	applicantsSelectionFormGroups: FormGroup[] = [];
 	jobId = '';
 	jobDetails!: JobPost;
 	jobRecruiters: Admin[] = [];
@@ -204,7 +204,7 @@ export class StagesComponent implements OnInit {
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
-			this.applicantFormGroups = response.responseData.docs?.map(() => new FormGroup({}));
+			this.applicantsSelectionFormGroups = response.responseData.docs?.map(() => new FormGroup({}));
 			this.applicantsList = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			setTimeout(() => {
@@ -570,7 +570,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	firstPageSelected(value: boolean): void {
-		this.applicantFormGroups.forEach((formGroup: FormGroup) => {
+		this.applicantsSelectionFormGroups.forEach((formGroup: FormGroup) => {
 			formGroup.patchValue({
 				selectApplicant: value,
 			});
