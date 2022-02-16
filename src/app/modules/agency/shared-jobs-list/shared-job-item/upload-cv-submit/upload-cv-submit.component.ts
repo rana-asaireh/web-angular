@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,7 +9,6 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
 import { AgencyService } from '../../../services/agency.service';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Certificate } from '@shared/models/certificate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -21,16 +20,16 @@ import { objectWithoutNullableData } from '@shared/utilities/object';
 	templateUrl: './upload-cv-submit.component.html',
 	styleUrls: ['./upload-cv-submit.component.scss'],
 })
-export class UploadCvSubmitComponent implements OnInit {
+export class UploadCvSubmitComponent implements OnInit, OnChanges {
 	@Input() formValue: any;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isLoading = false;
+	@Input() isAgency = true;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	jobPostId = '';
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: false };
-	isAgency = true;
 	certificates: Certificate[] = [];
 
 	constructor(
@@ -39,7 +38,6 @@ export class UploadCvSubmitComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private agencyService: AgencyService,
-		private currentUserService: CurrentUserService,
 		public modal: NgbActiveModal,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
@@ -48,14 +46,15 @@ export class UploadCvSubmitComponent implements OnInit {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobPostId = params.get('jobPost') as string;
 		});
-		if (this.currentUserService.getUserType() !== 'Agency' && !this.currentUserService.isSuperAdmin()) {
-			this.isAgency = false;
-		}
 		if (this.formValue && this.formValue.cv) {
 			this.filesUploaded.cvUploaded = true;
 		}
-		if (this.isAgency) {
-			this.getWebsiteSettings();
+		this.getWebsiteSettings();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.isAgency?.currentValue !== undefined) {
+			this.isAgency = changes.isAgency.currentValue;
 		}
 	}
 

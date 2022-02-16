@@ -62,6 +62,7 @@
 <ng-template #uploadCvModal>
 	<hyr-upload-cv-submit
 		[isLoading]="isLoading"
+		[isAgency]="false"
 		[websiteSettings]="websiteSettings"
 		(formSubmitted)="cvUploaded.emit($event)"
 		(closeModal)="closeModal()"
