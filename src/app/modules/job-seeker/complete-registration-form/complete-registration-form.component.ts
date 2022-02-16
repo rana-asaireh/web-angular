@@ -28,7 +28,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	selectedHighestEducation!: HighestEducation;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	websiteSettings!: WebsiteSettings;
-
+	isNextButtonDisabled = false;
+	nextButtonDisableDelay = 2000;
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 		private localStorageService: LocalStorageService,
@@ -89,15 +90,18 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 		this.formGroup.markAsUntouched();
 		this.getFormValues();
+		this.isNextButtonDisabled = false;
 	}
 
 	back(): void {
 		this.activateStep({
 			index: --this.activeStep,
 		});
+		this.isNextButtonDisabled = false;
 	}
 
 	onSubmit(): void {
+		this.isNextButtonDisabled = true;
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		this.completeRegistrationFormService
@@ -128,8 +132,12 @@ export class CompleteRegistrationFormComponent implements OnInit {
 						this.currentUserService.setUserData(userData, false);
 					}
 					this.router.navigate(['/job-seeker/profile']);
+					this.isNextButtonDisabled = false;
 				}
 			});
+		setTimeout(() => {
+			this.isNextButtonDisabled = false;
+		}, this.nextButtonDisableDelay);
 	}
 
 	updateSelectedHighestEducation(selectedHighestEducation: any): void {
