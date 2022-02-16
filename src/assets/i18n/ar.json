@@ -1710,7 +1710,8 @@
 	"employees": {},
 	"interview": {},
 	"registration": {
-		"select_registration_form": "اختر نموذج التسجيل"
+		"select_registration_form": "اختر نموذج التسجيل",
+        "register": "تسجيل"
 	},
 	"page": {},
 	"page_not_found": {
