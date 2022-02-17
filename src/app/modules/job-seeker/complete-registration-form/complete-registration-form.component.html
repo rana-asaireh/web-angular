@@ -122,6 +122,7 @@
 			<hyr-button
 				classes="btn-primary mx-2"
 				[label]="activeStep + 1 === numberOfSteps ? 'job_seeker.complete_registration' : 'job_seeker.next'"
+				[disabled]="isNextButtonDisabled"
 			>
 			</hyr-button>
 		</div>
