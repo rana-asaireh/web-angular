@@ -61,7 +61,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		}
 	}
 	getApplicationOffers(): void {
-		if (this.activeOffer) {
+		if (this?.activeOffer) {
 			if (!this.activeOffer) {
 				this.isGenerateNewOfferShown = true;
 				this.isOffersListShown = false;
