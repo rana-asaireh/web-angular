@@ -90,14 +90,16 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 		this.formGroup.markAsUntouched();
 		this.getFormValues();
-		this.isNextButtonDisabled = false;
+		setTimeout(() => {
+			this.isNextButtonDisabled = false;
+		}, this.isNextButtonEnableDelay);
 	}
 
 	back(): void {
+		this.isNextButtonDisabled = true;
 		this.activateStep({
 			index: --this.activeStep,
 		});
-		this.isNextButtonDisabled = false;
 	}
 
 	onSubmit(): void {
@@ -134,9 +136,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 						}
 						this.router.navigate(['/job-seeker/profile']);
 					}
-					setTimeout(() => {
-						this.isNextButtonDisabled = false;
-					}, this.isNextButtonEnableDelay);
 				},
 				() => {
 					this.isNextButtonDisabled = false;
