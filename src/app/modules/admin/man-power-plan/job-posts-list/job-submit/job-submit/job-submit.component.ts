@@ -58,6 +58,7 @@ export class JobSubmitComponent implements OnInit {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
+	submitButtonDelay = 2000;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -282,8 +283,10 @@ export class JobSubmitComponent implements OnInit {
 				);
 				this.doExtraActions().then(() => {
 					this.activeModal.close();
-					this.loading = false;
 				});
+				setTimeout(() => {
+					this.loading = false;
+				}, this.submitButtonDelay);
 			},
 			_ => {
 				this.loading = false;
@@ -314,11 +317,12 @@ export class JobSubmitComponent implements OnInit {
 					setTimeout(() => {
 						this.router.navigate(['/admin/man-power-plan']);
 					}, REDIRECT_AFTER_TIME);
+
+					setTimeout(() => {
+						this.loading = false;
+					}, this.submitButtonDelay);
 				},
 				_ => {
-					this.loading = false;
-				},
-				() => {
 					this.loading = false;
 				},
 			);
@@ -350,8 +354,10 @@ export class JobSubmitComponent implements OnInit {
 					});
 					this.doExtraActions().then(() => {
 						this.activeModal.close();
-						this.loading = false;
 					});
+					setTimeout(() => {
+						this.loading = false;
+					}, this.submitButtonDelay);
 				},
 				_ => {
 					this.loading = false;
