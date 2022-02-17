@@ -172,6 +172,7 @@ export interface Applicant {
 	uploaded_by?: UploadedBy;
 	rank?: number;
 	questionnaire: JobQuestionsGroup;
+	selected?: boolean;
 }
 
 export interface UploadedBy {
@@ -203,4 +204,12 @@ export interface JobSeekers {
 	hasNextPage?: boolean;
 	prevPage?: any;
 	nextPage?: any;
+}
+export interface SelectionAction {
+	key: string;
+	label: string;
+	roles: string[];
+	showConfirmationDialog?: boolean;
+	showRejectDialog?: boolean;
+	confirmationLabel?: string;
 }

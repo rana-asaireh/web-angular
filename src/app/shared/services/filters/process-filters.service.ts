@@ -79,8 +79,8 @@ export class ProcessFiltersService {
 		return null;
 	}
 
-	parseResponse(params: { data: any; page: number; customFields?: {} }): any {
-		const { data, page, customFields } = params;
+	parseResponse(params: { data: any; page: number; customFields?: {}; limit?: number }): any {
+		const { data, page, customFields, limit } = params;
 		// flatten elastic response
 		const applicantsList = data?.hits?.hits?.map((item: Hit) => {
 			return {
@@ -94,7 +94,7 @@ export class ProcessFiltersService {
 		const responseData = {
 			docs: applicantsList?.length ? applicantsList : [],
 			page: page || 1,
-			limit: 10,
+			limit: limit || 10,
 			// TODO: convert limit to dynamic
 			totalPages: (data?.hits?.total?.value || 10) / 10,
 			totalDocs: data?.hits?.total?.value,

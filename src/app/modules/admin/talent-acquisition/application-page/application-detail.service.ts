@@ -51,10 +51,10 @@ export class ApplicationDetailService {
 				map((data: any) => {
 					data.forEach((row: CalculatedBenefits) => {
 						row.benefits.forEach((benefit: CalculatedBenefit) => {
-							benefit.name = benefit.name
-								? benefit.name
-								: benefit.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
-										?.name;
+							benefit.name =
+								benefit.translations?.[
+									this.currentUserService.getCurrentLanguage().toUpperCase()
+								]?.name;
 						});
 					});
 					return data;

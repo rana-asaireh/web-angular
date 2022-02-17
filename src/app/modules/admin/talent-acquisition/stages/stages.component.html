@@ -57,23 +57,22 @@
 				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>
 		</div>
-		<div class="mb-3">
-			<hyr-applicants-selection
-				*ngIf="activeStage?._id && !activeStage?.final_stage"
-				[applicantsList]="applicantsList"
-				[formGroup]="formGroup"
-				(firstPageSelected)="firstPageSelected($event)"
-			></hyr-applicants-selection>
+		<div class="mb-3" *ngIf="activeStage?._id && !activeStage?.final_stage">
+			<hyr-selection-bar
+				[selectedItems]="selectedApplicantsIds"
+				(selectCurrentPage)="onSelectFirstPage($event)"
+				(selectAllPages)="onSelectAllPages($event)"
+			></hyr-selection-bar>
 		</div>
 		<hyr-applicant-card
 			[actions]="actions"
 			(applicantToggled)="applicantToggled($event)"
 			[applicantData]="applicantData"
 			[jobDetails]="jobDetails"
+			[isSelected]="applicantData?.selected"
 			[defaultCurrency]="defaultCurrency"
 			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
-			[showSelectCheckbox]="!!(activeStage?._id && !activeStage?.final_stage)"
-			[formGroup]="applicantsSelectionFormGroups[applicantIndex]"
+			[selectable]="!!(activeStage?._id && !activeStage?.final_stage)"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
 		></hyr-applicant-card>
 

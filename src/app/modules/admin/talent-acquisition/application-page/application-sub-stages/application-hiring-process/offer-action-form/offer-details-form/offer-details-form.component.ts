@@ -116,6 +116,8 @@ export class OfferDetailsFormComponent implements OnInit {
 		key: 'benefit',
 		label: '',
 	});
+	calculatedBenefits?: CalculatedBenefits;
+
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
@@ -185,7 +187,9 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	toggleYearlyBenefits(): void {
-		this.salaryToBeOfferUpdated(this.formGroup.value.salaryToBeOffer);
+		if (this.calculatedBenefits) {
+			this.assignBenefits(this.calculatedBenefits);
+		}
 	}
 
 	calculateBenefits(event: any): void {
@@ -223,6 +227,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
+		this.calculatedBenefits = calculatedBenefits;
 		const benefits = calculatedBenefits.benefits;
 		this.totalBenefitsValue = calculatedBenefits.sum;
 		this.noBenefits = !benefits?.length;
