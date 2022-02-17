@@ -21,6 +21,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
+import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
+import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
+import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-stages',
@@ -180,7 +183,6 @@ export class StagesComponent implements OnInit {
 				key: BULK_ACTIONS.INTERVIEW,
 				label: 'talent_acquisition.bulk_interview',
 				roles: [FIXED_ROLES.recruiter.key],
-				confirmationLabel: '',
 			});
 		}
 		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
@@ -216,7 +218,7 @@ export class StagesComponent implements OnInit {
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
 			if (this.selectedAll) {
-				this.setAllSelected();
+				this.setAllSelected(true);
 			}
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			scrollTo();
@@ -539,27 +541,80 @@ export class StagesComponent implements OnInit {
 		this.location.back();
 	}
 
-	onSelectFirstPage(selected: boolean): void {
+	onSelectFirstPage(event: { checked: boolean }): void {
 		this.selectedAll = false;
 		this.selectedApplicantsIds = [];
-		this.setAllSelected(selected);
-		if (!selected) {
+		this.setAllSelected(event.checked);
+		if (!event.checked) {
 			this.selectedApplicantsIds = [];
 		}
 	}
 
-	onSelectAllPages(selected: boolean): void {
-		this.selectedAll = selected;
+	onSelectAllPages(event: { checked: boolean }): void {
+		this.selectedAll = event.checked;
 		this.selectedApplicantsIds = [];
-		this.setAllSelected(selected);
+		this.setAllSelected(event?.checked || false);
 	}
 
-	setAllSelected(selected: boolean = true): void {
+	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll && !application?.interview && !application?.interview_slot) {
 				this.selectedApplicantsIds.push(application._id);
 			}
 			application.selected = selected;
+		});
+	}
+
+	selectionActionSubmit(): void {
+		this.openBulkInterview();
+	}
+
+	openBulkInterview(): void {
+		const modalReference = this.modalService.open(InterviewActionComponent, {
+			size: 'lg',
+			centered: true,
+		});
+		modalReference.componentInstance.editMode = true;
+		modalReference.componentInstance.bulkInterview = true;
+		modalReference.result
+			.then(interviewData => {
+				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });
+			})
+			.catch(() => {});
+	}
+
+	doBulkInterview(data: any): void {
+		const endsAt = dateToTimeZoneUTC(
+			Date.UTC(
+				data.interview_details.date.year,
+				data.interview_details.date.month - 1,
+				data.interview_details.date.day,
+				data.interview_details.toTime.hour,
+				data.interview_details.toTime.minute,
+				0,
+			),
+			data.interview_details.timeZone,
+		);
+
+		const interview = {
+			type: data.interview_details.interviewTimeType,
+			interviewers: data.interview_details.interviewers,
+			slots: getInterviewPayloadSlots(data.interview_details),
+			ends_at: endsAt,
+		};
+		const body = {
+			applications: data.applications,
+			interview_details: interview,
+		};
+		const params = {
+			job_post: this.jobId,
+			stage: this.activeStage._id,
+		};
+		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe(_ => {
+			// we need to delay reset inorder to index new data...
+			setTimeout(() => {
+				this.reset();
+			}, 1000);
 		});
 	}
 }

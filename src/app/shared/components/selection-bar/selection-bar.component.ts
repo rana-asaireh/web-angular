@@ -4,15 +4,10 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { BULK_ACTIONS } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { SelectionAction } from '@shared/models/applicant';
-import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
-import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
-import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 @Component({
 	selector: 'hyr-selection-bar',
 	templateUrl: './selection-bar.component.html',
@@ -22,11 +17,9 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Input() selectedItems: string[] = [];
 	@Input() totalPages = 0;
 	@Input() actions: SelectionAction[] = [];
-	// otherInformation hold any other data needed in this component, like job_post, stage_id ...etc
-	@Input() otherInformation: { job_post?: string; stage_id?: string } = {};
-	@Output() selectCurrentPage = new EventEmitter<boolean>();
-	@Output() selectAllPages = new EventEmitter<boolean>();
-	@Output() resetFormData = new EventEmitter();
+	@Output() selectCurrentPage = new EventEmitter<{ checked: boolean }>();
+	@Output() selectAllPages = new EventEmitter<{ checked: boolean }>();
+	@Output() actionSubmit = new EventEmitter<{ action: string; data: any }>();
 	form: FormGroup = new FormGroup({});
 	selectedCount = 0;
 	allSelected = false;
@@ -52,7 +45,6 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		private modalService: NgbModal,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
-		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -80,47 +72,21 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		}
 	}
 
+	// preform an action on selected item
 	performAction(action: SelectionAction): void {
-		if (action.key === BULK_ACTIONS.INTERVIEW) {
-			this.openBulkInterview(action);
-		} else {
+		if (action?.showConfirmationDialog) {
 			this.openActionConfirmationModal(action);
+		} else if (action?.showRejectDialog) {
+			this.openReasonForRejectionModal(action);
+		} else {
+			this.actionOnItem(action.key, {});
 		}
 	}
 
-	// preform an action on selected item
-	actionOnItem(action: string, data: any): void {
-		if (action === BULK_ACTIONS.INTERVIEW) {
-			const endsAt = dateToTimeZoneUTC(
-				Date.UTC(
-					data.interview_details.date.year,
-					data.interview_details.date.month - 1,
-					data.interview_details.date.day,
-					data.interview_details.toTime.hour,
-					data.interview_details.toTime.minute,
-					0,
-				),
-				data.interview_details.timeZone,
-			);
-
-			const interview = {
-				type: data.interview_details.interviewTimeType,
-				interviewers: data.interview_details.interviewers,
-				slots: getInterviewPayloadSlots(data.interview_details),
-				ends_at: endsAt,
-			};
-			const body = {
-				applications: data.applications,
-				interview_details: interview,
-			};
-			const params = {
-				job_post: this.otherInformation.job_post,
-				stage: this.otherInformation.stage_id,
-			};
-			this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe(_ => {
-				this.resetView();
-			});
-		}
+	actionOnItem(action: string, data: { reason?: string }): void {
+		// on rejection data will contain { reason: string } otherwise empty {}
+		this.actionSubmit.emit({ action, data });
+		this.resetView();
 	}
 
 	resetView(): void {
@@ -128,22 +94,6 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		this.selectFirstPage.value = false;
 		this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		this.selectedItems = [];
-		this.resetFormData.emit();
-	}
-
-	openBulkInterview(action: SelectionAction): void {
-		// will be replaced..
-		const modalReference = this.modalService.open(InterviewActionComponent, {
-			size: 'lg',
-			centered: true,
-		});
-		modalReference.componentInstance.editMode = true;
-		modalReference.componentInstance.bulkInterview = true;
-		modalReference.result
-			.then(interviewData => {
-				this.actionOnItem(action.key, { interview_details: interviewData, applications: this.selectedItems });
-			})
-			.catch(() => {});
 	}
 
 	openActionConfirmationModal(action: SelectionAction): void {
@@ -173,7 +123,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		this.selectFirstPage.value = checked;
 		this.form.controls.selectFirstPage.setValue(checked);
 		if (!event.control.selectAll) {
-			this.selectCurrentPage.emit(checked);
+			this.selectCurrentPage.emit({ checked });
 		}
 		this.updateSelectionCounter();
 		if (checked) {
@@ -185,6 +135,6 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	selectAllCheckboxUpdated(event: any): void {
 		this.checkboxUpdated({ control: { value: false, selectAll: true } });
 		this.allSelected = event.control.value;
-		this.selectAllPages.emit(this.allSelected);
+		this.selectAllPages.emit({ checked: this.allSelected });
 	}
 }

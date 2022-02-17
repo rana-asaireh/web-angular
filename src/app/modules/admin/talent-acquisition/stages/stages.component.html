@@ -60,11 +60,10 @@
 		<div class="mb-3" *ngIf="interviewStage">
 			<hyr-selection-bar
 				[selectedItems]="selectedApplicantsIds"
+				[actions]="selectionActions"
 				(selectCurrentPage)="onSelectFirstPage($event)"
 				(selectAllPages)="onSelectAllPages($event)"
-				(resetFormData)="reset()"
-				[actions]="selectionActions"
-				[otherInformation]="selectionBarInfo"
+				(actionSubmit)="selectionActionSubmit()"
 			></hyr-selection-bar>
 		</div>
 		<hyr-applicant-card
