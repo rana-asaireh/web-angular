@@ -71,10 +71,13 @@ export class JobTemplateService {
 			if (buffer) {
 				const rows: BulkJobTemplateObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
+					let header: Excel.Row;
 					const sheet = workbook.getWorksheet(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
-							rows.push(this.parseRow(row));
+							rows.push(this.parseRow(row, header));
+						} else {
+							header = row;
 						}
 					});
 					if (rows.length) {
@@ -100,7 +103,7 @@ export class JobTemplateService {
 		return subject.asObservable();
 	}
 
-	parseRow(row: Excel.Row): BulkJobTemplateObject {
+	parseRow(row: Excel.Row, header?: Excel.Row): BulkJobTemplateObject {
 		const values: string[] = [];
 		row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {
 			if (cell.value === 'TRUE' || cell.value === 'FALSE') {
@@ -108,8 +111,14 @@ export class JobTemplateService {
 			}
 			values.push(cell?.value?.toString() || '');
 		});
-		const fixedCols = 14;
-		const orgStructureUnits = values.splice(9, values.length - fixedCols).filter(value => value !== '');
+		const headers: string[] = (header?.values as string[]) || [];
+		const orgStructureColIndex = headers.findIndex(col => col?.includes('Org Structure'));
+		const salaryScaleColIndex = headers.findIndex(col => col?.includes('Salary Scale Units'));
+		const orgStructColsCount = salaryScaleColIndex - orgStructureColIndex - 1;
+		// remove units hearders
+		headers.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
+		// get units values
+		const orgStructureUnits = values.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		const [
 			title,
 			functionalArea,

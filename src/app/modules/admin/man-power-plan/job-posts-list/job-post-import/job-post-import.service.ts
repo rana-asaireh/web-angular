@@ -15,17 +15,21 @@ export class JobPostImportService {
 			}
 			values.push(cell?.value?.toString() || '');
 		});
-		const fixedCols = 49;
 		const headers: string[] = (header?.values as string[]) || [];
-		// remove levels hearders
-		// fixedCols + 1: to include the first column in excel #
-		headers.splice(4, headers.length - (fixedCols + 1));
-		const orgUnits = values.splice(4, values.length - fixedCols);
+		const orgStructureColIndex = headers.findIndex(col => col === 'Org Structure');
+		const recruiterColIndex = headers.findIndex(col => col === 'Recruiters');
+		const orgStructColsCount = recruiterColIndex - orgStructureColIndex - 1;
+
+		// remove units hearders
+		headers.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
+		// get units values
+		const orgUnits = values.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		const [
 			title,
 			jobCode,
 			visibleToJobseeker,
 			orgStructure,
+			// here will show orgUnits...
 			recruiters,
 			approvers,
 			hiringManagers,
