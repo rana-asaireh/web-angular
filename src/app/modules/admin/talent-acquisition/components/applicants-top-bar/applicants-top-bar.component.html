@@ -8,16 +8,11 @@
 		></hyr-button>
 		<!--TODO:: this should be refactored to depend on actions-->
 		<hyr-button
+			*ngIf="activeStage?._id && !activeStage?.final_stage"
 			icon="app_registration"
 			classes="btn-sm fs-12 bg-white mx-1"
 			label="talent_acquisition.bulk_feedback"
 			(clicked)="showModal(bulkFeedbackModal, 'md')"
-			*ngIf="
-				activeStage.name !== applicationStages.APPLICATION &&
-				activeStage.name !== applicationStages.REVIEWED &&
-				activeStage.name !== applicationStages.UNSUCCESSFUL &&
-				activeStage.name !== applicationStages.JUNK
-			"
 		></hyr-button>
 		<hyr-button
 			icon="upload_file"

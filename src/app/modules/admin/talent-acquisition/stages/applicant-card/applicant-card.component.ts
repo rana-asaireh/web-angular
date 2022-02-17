@@ -48,7 +48,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
-		this.formatTags(this.applicantData.jobseeker.tags);
+		this.formatTags(this.applicantData.jobseeker?.tags);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

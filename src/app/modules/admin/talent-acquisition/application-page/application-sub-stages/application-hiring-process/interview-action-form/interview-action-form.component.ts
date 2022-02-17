@@ -410,6 +410,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		if (name) {
 			params.push({ name: 'name', value: name });
 		}
+		params.push({ name: 'status', value: 'active' });
+
 		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key, params);
 	}
 

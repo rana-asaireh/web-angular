@@ -650,6 +650,11 @@ export const CONTROLLER_TYPES = {
 	COUNTER: 'counter',
 	PHONE_INPUT: 'phone-input',
 };
+export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
+	UPLOADED_DOCUMENT: 'Uploaded document',
+};
+
+export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 
 export const BULK_ACTIONS = {
 	INTERVIEW: 'Interview',
