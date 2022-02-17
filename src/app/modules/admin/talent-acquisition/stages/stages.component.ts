@@ -533,6 +533,10 @@ export class StagesComponent implements OnInit {
 	}
 
 	reset(): void {
+		this.selectedApplicantsIds = [];
+		this.selectedAll = false;
+		this.setAllSelected(false);
+
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
@@ -565,8 +569,10 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
-	selectionActionSubmit(): void {
-		this.openBulkInterview();
+	selectionActionSubmit(event: { action: string; data: any }): void {
+		if (event.action === BULK_ACTIONS.INTERVIEW) {
+			this.openBulkInterview();
+		}
 	}
 
 	openBulkInterview(): void {
@@ -611,10 +617,7 @@ export class StagesComponent implements OnInit {
 			stage: this.activeStage._id,
 		};
 		this.talentAcquisitionService.bulkMoveCandidateToInterview(body, params).subscribe(_ => {
-			// we need to delay reset inorder to index new data...
-			setTimeout(() => {
-				this.reset();
-			}, 1000);
+			this.reset();
 		});
 	}
 }

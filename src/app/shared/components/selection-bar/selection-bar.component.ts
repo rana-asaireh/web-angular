@@ -86,7 +86,6 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	actionOnItem(action: string, data: { reason?: string }): void {
 		// on rejection data will contain { reason: string } otherwise empty {}
 		this.actionSubmit.emit({ action, data });
-		this.resetView();
 	}
 
 	resetView(): void {

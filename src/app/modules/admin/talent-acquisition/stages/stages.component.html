@@ -57,13 +57,13 @@
 				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>
 		</div>
-		<div class="mb-3" *ngIf="interviewStage">
+		<div class="mb-3" *ngIf="selectionActions?.length">
 			<hyr-selection-bar
 				[selectedItems]="selectedApplicantsIds"
 				[actions]="selectionActions"
 				(selectCurrentPage)="onSelectFirstPage($event)"
 				(selectAllPages)="onSelectAllPages($event)"
-				(actionSubmit)="selectionActionSubmit()"
+				(actionSubmit)="selectionActionSubmit($event)"
 			></hyr-selection-bar>
 		</div>
 		<hyr-applicant-card
