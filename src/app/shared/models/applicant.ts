@@ -204,3 +204,11 @@ export interface JobSeekers {
 	prevPage?: any;
 	nextPage?: any;
 }
+export interface SelectionAction {
+	key: string;
+	label: string;
+	roles: string[];
+	showConfirmationDialog?: boolean;
+	showRejectDialog?: boolean;
+	confirmationLabel?: string;
+}
