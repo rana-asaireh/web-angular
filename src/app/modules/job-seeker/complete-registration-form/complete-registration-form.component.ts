@@ -29,6 +29,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	websiteSettings!: WebsiteSettings;
 	isNextButtonDisabled = false;
+	isNextButtonEnableDelay = 2000;
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 		private localStorageService: LocalStorageService,
@@ -89,14 +90,16 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 		this.formGroup.markAsUntouched();
 		this.getFormValues();
-		this.isNextButtonDisabled = false;
+		setTimeout(() => {
+			this.isNextButtonDisabled = false;
+		}, this.isNextButtonEnableDelay);
 	}
 
 	back(): void {
+		this.isNextButtonDisabled = true;
 		this.activateStep({
 			index: --this.activeStep,
 		});
-		this.isNextButtonDisabled = false;
 	}
 
 	onSubmit(): void {
@@ -133,7 +136,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 						}
 						this.router.navigate(['/job-seeker/profile']);
 					}
-					this.isNextButtonDisabled = false;
 				},
 				() => {
 					this.isNextButtonDisabled = false;
