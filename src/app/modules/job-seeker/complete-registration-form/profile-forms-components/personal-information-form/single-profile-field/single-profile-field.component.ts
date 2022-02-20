@@ -249,11 +249,10 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 						this.selectedNationalityId &&
 						this.selectedCountryId !== this.selectedNationalityId
 					) {
-						data?.docs.forEach((doc: any, index: number) => {
-							if (doc.job_seeker === VISA_STATUSES_KEYS.CITIZEN) {
-								data.docs.splice(index, 1);
-							}
-						});
+						const citizenVisaStatusKeyIndex = data?.docs.findIndex(
+							(doc: { job_seeker: string }) => doc.job_seeker === VISA_STATUSES_KEYS.CITIZEN,
+						);
+						data.docs.splice(citizenVisaStatusKeyIndex, 1);
 					}
 					this.fillDropDownOptions(data.docs);
 					resolve(data.docs);
