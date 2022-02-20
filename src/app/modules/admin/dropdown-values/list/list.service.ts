@@ -87,10 +87,9 @@ export class ListService {
 
 	translateDropDown(list: any): any {
 		const lang = this.currentUserService.getCurrentLanguage();
-		let formattedData = [];
 
 		if (lang !== LANGUAGE.EN) {
-			formattedData = list.map((item: DropdownListItem) => {
+			return list.map((item: DropdownListItem) => {
 				return {
 					...item,
 					job_post: item.translations?.AR?.job_post,
@@ -99,6 +98,6 @@ export class ListService {
 			});
 		}
 
-		return formattedData;
+		return list;
 	}
 }
