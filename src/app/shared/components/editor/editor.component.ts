@@ -11,7 +11,7 @@ import { apiPaths } from '@shared/api-paths.js';
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
 }
-declare var CKEDITOR: any;
+declare var CKEDITOR: CKEditor4.Editor;
 @Component({
 	selector: 'hyr-editor',
 	templateUrl: './editor.component.html',
@@ -93,7 +93,7 @@ export class EditorComponent implements OnInit, OnChanges {
 		}
 	}
 
-	public onNamespaceLoaded(): void {
+	ckeditorLoaded(): void {
 		CKEDITOR.plugins.add('simpleImageUpload', {
 			init: (editor: any) => {
 				const insertImageElement = (fileKey: string): void => {
@@ -117,7 +117,7 @@ export class EditorComponent implements OnInit, OnChanges {
 					label: 'Upload Image',
 					command: 'openDialog',
 					toolbar: 'insert,0',
-					icon: 'upload',
+					icon: '/assets/svg/upload-cloud-line.svg',
 				});
 				editor.addCommand('openDialog', {
 					exec: (): void => {
