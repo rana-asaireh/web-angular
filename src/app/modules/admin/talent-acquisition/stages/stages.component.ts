@@ -562,16 +562,13 @@ export class StagesComponent implements OnInit {
 
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
-			if (
-				selected &&
-				!this.selectedAll &&
-				this.interviewStage &&
-				!application?.interview &&
-				!application?.interview_slot
-			) {
-				this.selectedApplicantsIds.push(application._id);
-			} else if (!this.interviewStage && selected && !this.selectedAll) {
-				this.selectedApplicantsIds.push(application._id);
+			if (selected && !this.selectedAll) {
+				// in case of interview stage, we need to check that the application doesn't has interview or interview slot.
+				if (this.interviewStage && !application?.interview && !application?.interview_slot) {
+					this.selectedApplicantsIds.push(application._id);
+				} else if (!this.interviewStage) {
+					this.selectedApplicantsIds.push(application._id);
+				}
 			}
 			application.selected = selected;
 		});
