@@ -1,5 +1,6 @@
 {
 	"dashboard": {
+        "export_to_excel_tooltip": "سيتم تصدير تفاصيل الوظائف التي ظهرت من نتائج البحث ، ويمكنك تحديد الحقول من خلال الحقول القابلة للتصدير من الإعدادات",
 		"total_count": "المجموع الكلي",
 		"add_new_role": "أضف دورًا جديدًا",
 		"advanced_filter": "تصفية متقدم",
@@ -307,8 +308,7 @@
 			"age_groups": "الفئات العمرية",
 			"project_fields": "حقول المشروع",
 			"project_subfields": "الحقول الفرعية للمشروع",
-			"certificates": "الشهادات",
-			"benefits": "الميزات"
+			"certificates": "الشهادات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -1451,6 +1451,8 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+        "stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
+        "requested_by": "عرض طلب الوظيفة من قبل",
 		"current_job_questionnaire_group": "مجموعة استبيان للوظيفة الحالية",
 		"job_code": "كود الوظيفة",
 		"replacements": "الاستبدال",
