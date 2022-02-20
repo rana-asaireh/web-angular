@@ -2985,7 +2985,13 @@
 		"criteriaGender": "معايير الجنس",
 		"criteriaApplicantNationality": "معايير جنسية مقدم الطلب",
 		"date_of_birth": "تاريخ_الميلاد",
-		"marital_status": "الحالة_الزوجبة"
+		"marital_status": "الحالة_الزوجبة",
+		"microsoft_teams": {
+            "title": "Microsoft Teams",
+            "enabled": "فعال",
+            "api_link": "لنك الAPI",
+            "client_id": "رقم العميل"
+        }
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

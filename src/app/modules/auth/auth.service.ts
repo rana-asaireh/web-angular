@@ -117,4 +117,26 @@ export class AuthService {
 	getRegistrationFormMainData(formId: string): Observable<any> {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
 	}
+
+	microsoftAuth(clientId: string): Observable<{ accessToken: string }> {
+		return new Observable(subscribe => {
+			const iframe = document.createElement('iframe');
+			iframe.setAttribute('style', 'width:0px;height:0px;');
+			document.body.append(iframe);
+			iframe.src = window.location.origin + '/assets/html/microsoft-login.html';
+			iframe.onload = () => {
+				const loginWindow: any = iframe.contentWindow;
+				loginWindow
+					.msauth(clientId)
+					.then((res: { accessToken: string }) => {
+						iframe.remove();
+						subscribe.next(res);
+					})
+					.catch((error: any) => {
+						iframe.remove();
+						subscribe.error(error);
+					});
+			};
+		});
+	}
 }

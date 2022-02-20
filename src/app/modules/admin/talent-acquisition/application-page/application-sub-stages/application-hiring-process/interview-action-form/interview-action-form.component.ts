@@ -39,6 +39,8 @@ import { MapComponent } from '@shared/components/map/map.component';
 import { isObjectId } from '@shared/utilities/object';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -106,6 +108,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewLocation: LocationGetModel | undefined;
 	timezones: Timezone[] = [];
 	TIME_ZONES = TIME_ZONES;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -118,6 +121,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private locationsService: LocationsService,
 		private timezonesService: TimezonesService,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.modal = activeModal;
@@ -127,6 +131,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		const today = new Date();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
+		});
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -691,6 +702,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 		if (this.interviewForm.valid) {
 			this.modal.close(this.interviewForm.value);
+		}
+	}
+
+	meetingTypeUpdated(): void {
+		if (
+			this.websiteSettings?.msteams_settings?.enabled &&
+			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
+		) {
+			this.interviewForm.get(this.interviewId.key)?.disable();
+			this.interviewForm.get(this.interviewPassCode.key)?.disable();
+		} else {
+			this.interviewForm.get(this.interviewId.key)?.enable();
+			this.interviewForm.get(this.interviewPassCode.key)?.enable();
 		}
 	}
 }
