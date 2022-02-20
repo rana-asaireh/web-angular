@@ -12,9 +12,10 @@ import { upperCase } from '@shared/utilities/string';
 	styleUrls: ['./registration-forms-list.component.scss'],
 })
 export class RegistrationFormsListComponent implements OnInit {
+	// inputs should be small case to match dynamic html
 	@Input() title = 'registration.select_registration_form';
-	@Input() navigateByButton = false;
-	@Input() btnLabel = 'registration.register';
+	@Input() navigatebybutton = false;
+	@Input() btnlabel = 'registration.register';
 	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;
 	apiPaths = apiPaths;

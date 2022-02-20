@@ -9,13 +9,14 @@
 	<div class="row justify-content-center no-gutters">
 		<div
 			*ngFor="let form of registrationFormList"
-			class="card-container d-flex flex-column justify-content-center align-items-center bg-white m-2 p-1 cursor-pointer"
+			class="card-container d-flex flex-column justify-content-center align-items-center bg-white m-2 p-1"
 			[ngStyle]="{
 				'background-image': form.is_background
 					? 'url(' + apiPaths.files.getFile.replace('{file_key}', form.image) + ')'
 					: ''
 			}"
-			(click)="registrationFormClicked(router.url, form, !navigateByButton)"
+			[ngClass]="{ 'cursor-pointer': !navigatebybutton }"
+			(click)="registrationFormClicked(router.url, form, !navigatebybutton)"
 		>
 			<div class="assets-container" *ngIf="form.image || form.icon">
 				<img
@@ -28,10 +29,10 @@
 			<div class="card-content-wrapper">
 				<h5 class="text-capitalize text-center p-2">{{ form.name }}</h5>
 				<hyr-button
-					classes="btn-primary"
+					classes="btn-primary btn-sm"
 					(clicked)="registrationFormClicked(router.url, form, true)"
-					[label]="btnLabel"
-					*ngIf="navigateByButton"
+					[label]="btnlabel"
+					*ngIf="navigatebybutton"
 				></hyr-button>
 			</div>
 		</div>
