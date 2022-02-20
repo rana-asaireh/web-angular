@@ -1675,6 +1675,16 @@
 		"registration_forms": "نماذج التسجيل"
 	},
 	"talent_acquisition": {
+        "bulk_interview": "مقابلة جماعية",
+		"timezone": "المنطقة الزمنية",
+		"Invitations_details": "تفاصيل الدعوات",
+		"ends_must_greator_start": "وقت الانتهاء يجب ان يكون اكبر من وقت البداية",
+		"interview_selection_confirmation": "هل أنت متأكد أنك تريد اختيار الوقت المحدد؟",
+		"select_interview_time": "قم بتحديد الوقت الذي يناسبك",
+		"invitation_accepting_pending": "دعوة قبول معلقة",
+		"already_has_an_interview": "لديه مقابلة من قبل",
+		"start_time": "تبدأ من",
+		"end_time": "تنتهي عند",
 		"s": "",
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
 		"location": "موقع",

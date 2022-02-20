@@ -1821,6 +1821,16 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "bulk_interview": "Bulk interview",
+        "timezone": "Timezone",
+        "Invitations_details": "Invitations details",
+        "ends_must_greator_start": "Ends time must be greator than starts time",
+        "interview_selection_confirmation": "Are you sure that you want to pick the selected time?",
+        "select_interview_time": "Select interview time",
+        "invitation_accepting_pending": "Invitation accepting pending",
+        "already_has_an_interview": "Already has an interview",
+        "start_time": "Start At",
+        "end_time": "End At",
         "s": "'s",
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
         "location": "Location",

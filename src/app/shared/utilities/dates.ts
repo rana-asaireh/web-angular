@@ -1,4 +1,6 @@
 import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { TIME_ZONES } from '@shared/constants';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 /**
  * format date y-m-d
@@ -14,7 +16,9 @@ export function yearMonthDay(dateObject: any): string {
  * format date hh:mm:ss
  */
 export function hoursMinutesSeconds(timeObject: NgbTimeStruct): string {
-	return `${timeObject.hour}:${timeObject.minute}:${timeObject.second}`;
+	const minutes = timeObject.minute < 10 ? `0${timeObject.minute}` : timeObject.minute;
+	const seconds = timeObject.second < 10 ? `0${timeObject.second}` : timeObject.second;
+	return `${timeObject.hour}:${minutes}:${seconds}`;
 }
 
 export function generateDateObject(dateObject: any, local = false): any {
@@ -45,4 +49,23 @@ export function getDifferenceInDays(date1: Date, date2: Date): number {
 	const utc1 = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
 	const utc2 = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
 	return Math.floor(Math.abs(utc2 - utc1) / _MS_PER_DAY);
+}
+
+export function dateToTimeZoneUTC(utcDate: number, timeZone: string): Date {
+	const difference = TIME_ZONES[timeZone] * 3600 * 1000;
+	utcDate -= difference;
+	return new Date(utcDate);
+}
+
+export function UTCToTimezone(
+	utcDate: string,
+	timeZone: string,
+	localizedDatePipe: LocalizedDatePipe,
+	addTimezone: boolean = false,
+): string {
+	// Mon 15 Feb 2022, 05:15 AM
+	return (
+		(localizedDatePipe.transform(utcDate, 'EEE d MMM, y  h:mm a', 'GMT+' + TIME_ZONES[timeZone]) as string) +
+		(addTimezone ? ` ${timeZone}` : '')
+	);
 }
