@@ -28,6 +28,7 @@ export interface WebsiteSettings {
 	text_color: string;
 	favicon: string;
 	internal_database?: boolean;
+	dynamic_registration_form?: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

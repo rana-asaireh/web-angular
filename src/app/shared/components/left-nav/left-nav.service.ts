@@ -496,7 +496,7 @@ export class LeftNavService {
 					{
 						title: 'settings.form_builder.reg_form_builder',
 						link: '/admin/form-builder',
-						hasPermission: true,
+						hasPermission: websiteSettings.dynamic_registration_form,
 						children: [
 							{
 								title: 'settings.form_builder.fields_builder',
