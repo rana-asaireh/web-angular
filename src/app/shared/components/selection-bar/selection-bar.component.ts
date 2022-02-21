@@ -17,6 +17,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Input() selectedItems: string[] = [];
 	@Input() totalPages = 0;
 	@Input() actions: SelectionAction[] = [];
+	@Input() showSelectAllPages = true;
 	@Output() selectCurrentPage = new EventEmitter<{ checked: boolean }>();
 	@Output() selectAllPages = new EventEmitter<{ checked: boolean }>();
 	@Output() actionSubmit = new EventEmitter<{ action: string; data: any }>();

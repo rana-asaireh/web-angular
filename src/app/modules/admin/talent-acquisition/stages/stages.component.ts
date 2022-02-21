@@ -132,7 +132,7 @@ export class StagesComponent implements OnInit {
 		});
 
 		this.stagesList = stages;
-		this.getApplicantsList(this.jobId, undefined, undefined, this.urlParams);
+		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -208,7 +208,7 @@ export class StagesComponent implements OnInit {
 			if (this.selectedAll) {
 				this.setAllSelected(true);
 			}
-			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicantsList.limit);
 			scrollTo();
 		});
 	}
@@ -329,7 +329,6 @@ export class StagesComponent implements OnInit {
 				selectFirstPage: false,
 				selectAllPages: false,
 			});
-			this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 		});
 	}
 
