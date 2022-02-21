@@ -399,7 +399,7 @@ export const apiPaths = {
 			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
 			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 			reShareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
-			exportPublishedJobs: `${environment.apiPath}/job-post/export-published-jobs`,
+			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths

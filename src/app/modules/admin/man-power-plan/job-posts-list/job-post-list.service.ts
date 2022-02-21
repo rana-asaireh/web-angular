@@ -487,8 +487,8 @@ export class JobPostListService {
 		);
 	}
 
-	exportPublishedJobs(params: string): Observable<{ file_key: string }> {
-		return this.http.get(`${apiPaths.admin.jobPosting.exportPublishedJobs}?${params}`).pipe(
+	exportDashboardJobs(params: string): Observable<{ file_key: string }> {
+		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`).pipe(
 			map((data: any) => {
 				return data;
 			}),

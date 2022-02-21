@@ -349,7 +349,7 @@ export class AdvancedSearchComponent implements OnInit {
 	exportToExcel(): void {
 		this.generateQueryString();
 		this.queryString.set('lang', this.currentUserService?.getCurrentLanguage()?.toUpperCase());
-		this.jobPostListService.exportPublishedJobs(this.queryString.toString()).subscribe((data: any) => {
+		this.jobPostListService.exportDashboardJobs(this.queryString.toString()).subscribe((data: any) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
 		});
