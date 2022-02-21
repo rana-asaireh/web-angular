@@ -70,17 +70,6 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
 			this.jobPost = data;
 			if (this.isAdmin) {
-				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-					data.stages_clone.forEach((stage: Stage) => {
-						if (
-							stage.translations &&
-							stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
-						) {
-							stage.name =
-								stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
-						}
-					});
-				}
 				this.stages = data.stages_clone;
 			}
 			this.getHiringMgrString();

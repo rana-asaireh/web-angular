@@ -21,7 +21,7 @@
 				(applicationRated)="reloadApplication.emit()"
 				(applicationRanked)="reloadApplication.emit()"
 			></hyr-applicant-actions-list>
-			<span class="text-primary fs-13 pl-3">{{ translateField(applicantData.current_stage?.stage) }}</span>
+			<span class="text-primary fs-13 pl-3">{{ applicantData.current_stage?.stage?.name }}</span>
 		</div>
 	</div>
 
