@@ -36,6 +36,7 @@
 				<label *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
 					{{ 'talent_acquisition.interview_venue' | translate }}:
 				</label>
+				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.status' | translate }}: </label>
 			</div>
 			<div class="d-flex flex-column">
 				<div class="mb-2" *ngIf="!jobSeekerView && activeInterview.time_slots.length">
@@ -82,6 +83,9 @@
 					>
 						{{ interviewLocation.address }}
 					</a>
+				</div>
+				<div class="mb-2 text-warning" *ngIf="!jobSeekerView">
+					{{ 'talent_acquisition.invitation_accepting_pending' | translate }}
 				</div>
 			</div>
 		</div>

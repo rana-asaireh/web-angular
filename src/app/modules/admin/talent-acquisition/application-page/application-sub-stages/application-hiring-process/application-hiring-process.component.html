@@ -1,6 +1,6 @@
 <div class="bg-white">
 	<hyr-interview-action-form
-		*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
+		*ngIf="isInterviewActionVisible && !application?.interview_slot"
 		[application]="application"
 		[interviewForm]="interviewForm"
 		[activeInterview]="activeInterview"
@@ -10,32 +10,36 @@
 		[selectedDates]="selectedDates"
 		[jobPost]="jobPost"
 	></hyr-interview-action-form>
-
+	<div *ngIf="isInterviewActionVisible && application?.interview_slot">
+		<hyr-interview-slot-details
+			[interviewForm]="interviewForm"
+			[activeInterview]="interviewSlot"
+		></hyr-interview-slot-details>
+	</div>
 	<hyr-checklist-with-upload-action-form
 		[currentStage]="currentStage"
 		[application]="application"
 		[jobPost]="jobPost"
-		*ngIf="isActionVisible(ACTIONS.CHECKLIST_WITH_UPLOAD, application.current_stage)"
+		*ngIf="isChecklistWithUploadActionVisible"
 	>
 	</hyr-checklist-with-upload-action-form>
 
 	<hyr-offer-action-form
-		*ngIf="isActionVisible(ACTIONS.OFFER_CYCLE, application.current_stage)"
+		*ngIf="isOfferCycleActionVisible"
 		[applicationId]="application._id"
 		[application]="application"
 		[jobPost]="jobPost"
 	>
 	</hyr-offer-action-form>
 
-	<hyr-boarding-action-form *ngIf="isActionVisible(ACTIONS.BOARDING_LIST, application.current_stage)">
-	</hyr-boarding-action-form>
+	<hyr-boarding-action-form *ngIf="isBoardingListActionVisible"> </hyr-boarding-action-form>
 
 	<div class="row no-gutters p-3">
 		<div class="col-12">
 			<hyr-shared-action
 				[application]="application"
 				[jobPost]="jobPost"
-				*ngIf="isActionVisible(ACTIONS.PROFILE_APPROVAL, application.current_stage)"
+				*ngIf="isProfileApprovalActionVisible"
 				(refreshApplicant)="refreshApplicant.emit({})"
 			></hyr-shared-action>
 
@@ -56,7 +60,7 @@
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2 inviteToInterview"
-							*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
+							*ngIf="isInterviewActionVisible"
 							(clicked)="
 								activeInterview && !interviewActionFromEditMode
 									? enableInterviewEditMode()
