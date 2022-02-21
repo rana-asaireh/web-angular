@@ -291,9 +291,9 @@ export class OfferDetailsFormComponent implements OnInit {
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
 						const subBenefit = `<tr>
-                        <td ${this.cellBorder} class="ltr">${info.name}</td>  <td ${this.cellBorder}>${parseFloat(
-							info?.value,
-						).toFixed(2)} ${this.websiteSettings.default_currency}</td>
+                        <td ${this.cellBorder} class="ltr">${info?.translations.EN.name}</td>  <td ${
+							this.cellBorder
+						}>${parseFloat(info?.value).toFixed(2)} ${this.websiteSettings.default_currency}</td>
                         `;
 						let yearlySubBenefit = '';
 						// show sub yearly Benefits
@@ -305,8 +305,8 @@ export class OfferDetailsFormComponent implements OnInit {
 						this.benefitsList +=
 							subBenefit +
 							yearlySubBenefit +
-							`<td ${this.cellBorder} class="rtl">${info.name}</td>` +
-							'</tr>';
+							`<td ${this.cellBorder} class="rtl">${info?.translations.AR.name}</td>` +
+							`</tr>`;
 					});
 				}
 			});

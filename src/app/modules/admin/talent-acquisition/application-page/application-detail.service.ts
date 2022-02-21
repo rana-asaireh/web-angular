@@ -55,6 +55,12 @@ export class ApplicationDetailService {
 								benefit.translations?.[
 									this.currentUserService.getCurrentLanguage().toUpperCase()
 								]?.name;
+							benefit.sub_benefits?.forEach((subBenefit: CalculatedBenefit) => {
+								subBenefit.name =
+									subBenefit.translations?.[
+										this.currentUserService.getCurrentLanguage().toUpperCase()
+									]?.name;
+							});
 						});
 					});
 					return data;

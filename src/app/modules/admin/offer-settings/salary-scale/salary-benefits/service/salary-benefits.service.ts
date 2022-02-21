@@ -84,8 +84,15 @@ export class SalaryBenefitsService {
 						? SALARY_BENEFITS_VALUES.AMOUNT
 						: SALARY_BENEFITS_VALUES.FREE_TEXT,
 					sub_benefits: benefit?.subBenefits?.map((subBenefit: any) => {
+						const subBenefitTranslation = {};
+						subBenefit.translations.forEach((translation: any) => {
+							subBenefitTranslation[Object.keys(translation)[0]] = Object.values(translation)[0];
+						});
 						return {
-							name: subBenefit.name,
+							name: subBenefitTranslation[LANGUAGE.AR.toUpperCase()]?.name
+								? subBenefitTranslation[LANGUAGE.AR.toUpperCase()]?.name
+								: subBenefit[LANGUAGE.EN.toUpperCase()]?.name,
+							translations: subBenefitTranslation,
 							percentage: subBenefit.percentage,
 						};
 					}),

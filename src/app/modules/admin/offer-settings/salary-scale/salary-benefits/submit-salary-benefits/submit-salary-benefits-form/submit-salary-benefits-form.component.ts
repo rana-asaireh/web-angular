@@ -135,7 +135,15 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 							subBenefits: this.fb.array(
 								benefit?.sub_benefits?.map(() => {
 									return new FormGroup({
-										name: new FormControl(),
+										translations: this.fb.array(
+											this.availableLanguages.map((language: Language) => {
+												return new FormGroup({
+													[language.abbreviation]: new FormGroup({
+														name: new FormControl(),
+													}),
+												});
+											}),
+										),
 										percentage: this.inputsGenerator.generateFormControl(this.percentage),
 									});
 								}),
@@ -198,6 +206,11 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 					subBenefits: benefit?.sub_benefits?.map((subBenefit: any) => {
 						return {
 							name: subBenefit.name,
+							translations: this.availableLanguages?.map((lang: Language) => {
+								return {
+									[lang.abbreviation]: subBenefit?.translations?.[lang.abbreviation],
+								};
+							}),
 							percentage: subBenefit.percentage,
 						};
 					}),
