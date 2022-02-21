@@ -228,16 +228,10 @@ export class ApplicationDetailService {
 	 * @return Observable
 	 */
 	requiredApproveOfferFields(params: { offerId: string; query?: string }): Observable<any> {
-		return this.http
-			.get(
-				`${apiPaths.admin.talentAcquisition.requiredApproveOfferFields.replace('{id}', params.offerId)}?${
-					params.query
-				}`,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+		return this.http.get(
+			`${apiPaths.admin.talentAcquisition.requiredApproveOfferFields.replace('{id}', params.offerId)}?${
+				params.query
+			}`,
+		);
 	}
 }
