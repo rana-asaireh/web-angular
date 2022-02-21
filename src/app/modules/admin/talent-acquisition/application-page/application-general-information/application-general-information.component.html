@@ -52,11 +52,11 @@
 					>
 					<span class="text-body" *ngIf="schema.email">{{ fields.email }}</span>
 					<span class="text-body" *ngIf="schema.mobile_number">{{ fields?.mobile_number }}</span>
-					<span class="text-body" *ngIf="schema.created_at"
+					<span class="text-body" *ngIf="schema.created_at && fields?.created_at"
 						>{{ 'job_seeker.registration_date' | translate }}:
 						{{ fields?.created_at | localizedDate: 'd MMM, y' }}</span
 					>
-					<span class="text-body" *ngIf="schema.last_login_date"
+					<span class="text-body" *ngIf="schema.last_login_date && fields?.last_login_date"
 						>{{ 'job_seeker.last_seen' | translate }}:
 						{{ fields?.last_login_date | localizedDate: 'd MMM, y' }}</span
 					>
