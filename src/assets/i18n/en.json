@@ -3162,5 +3162,11 @@
     "user_settings": {
         "change_password": "Change Password",
         "change_profile_picture": "Change profile picture"
+    },
+    "landing_page": {
+        "key_words_search": "Keywords (Job Title, Skill or Company)",
+        "find_jobs": "Find Jobs",
+        "functional_area": "Functional Area"
+
     }
 }
