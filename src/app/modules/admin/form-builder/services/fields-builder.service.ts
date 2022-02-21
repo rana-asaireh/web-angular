@@ -30,9 +30,9 @@ export class FieldsBuilderService {
 			.get(
 				`${apiPaths.admin.fieldsBuilder.availableInputFieldsList}?page=${
 					payload.page ? payload.page : 1
-				}&limit=${payload.limit ? payload.limit : 10}&name=${payload.query ? payload.query : ''}&status=${
-					payload.filter ? payload.filter : FilterStatusOptions.ACTIVE
-				}`,
+				}&limit=${payload.limit ? payload.limit : 10}&name=${
+					payload.query ? decodeURIComponent(payload.query) : ''
+				}&status=${payload.filter ? payload.filter : FilterStatusOptions.ACTIVE}`,
 			)
 			.pipe(
 				map((data: any) => {
