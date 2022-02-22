@@ -35,8 +35,7 @@ export class RadioComponent implements OnChanges {
 		if (this.input.config) {
 			this.input.config.values = this.input?.config?.values.map((item: any, index: number) => {
 				return {
-					value: item.value,
-					label: item.label,
+					...item,
 					key: Math.random(),
 					order: index,
 				};
