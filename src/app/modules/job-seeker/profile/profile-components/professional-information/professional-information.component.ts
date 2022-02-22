@@ -22,9 +22,9 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 		experience_level: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
 		highest_education: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
 		current_job_type: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+		preferred_currency: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
 		last_month_salary: { existed: false, type: PROFILE_FIELD_TYPES.MONEY },
 		expected_monthly_salary: { existed: false, type: PROFILE_FIELD_TYPES.MONEY },
-		preferred_currency: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
 		notice_period: { existed: false, type: PROFILE_FIELD_TYPES.TEXT },
 	};
 

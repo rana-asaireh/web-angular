@@ -18,6 +18,7 @@ import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
 import { ADMIN_ROLES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -216,7 +217,7 @@ export class JobPostSubmitService {
 		} as JobPost;
 	}
 
-	fromAPIModelToFormModel(jobPost: JobPostGETModel): any {
+	fromAPIModelToFormModel(jobPost: JobPostGETModel, websiteSettings: WebsiteSettings): any {
 		// create level units from group
 		const orgStructureLevels = {};
 		jobPost.basic_details.org_structure_units.forEach(unit => {
@@ -290,7 +291,8 @@ export class JobPostSubmitService {
 					yearsOfExperienceTo: jobPost.extra_details.years_of_experience_to,
 					expectedMonthlySalaryFrom: jobPost.extra_details.expected_monthly_salary_from,
 					expectedMonthlySalaryTo: jobPost.extra_details.expected_monthly_salary_to,
-					salaryCurrency: jobPost.extra_details.salary_currency?._id,
+					salaryCurrency:
+						jobPost.extra_details.salary_currency?._id || websiteSettings.default_currency_obj?._id,
 					internalHiring: jobPost.extra_details.internal_hiring,
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,

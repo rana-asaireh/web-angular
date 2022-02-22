@@ -493,6 +493,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					classes: 'col-md-6',
 					key: 'salaryCurrency',
+					placeHolder: 'salary_currency',
 					options: [],
 					dropDownSearch: (event: any) => {
 						this.loadCurrencies({ term: event.data.term });

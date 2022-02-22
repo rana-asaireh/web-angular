@@ -1,5 +1,3 @@
-import { TranslateService } from '@ngx-translate/core';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
@@ -10,7 +8,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { Item, List } from '@shared/models/dropdown-values.model';
 
@@ -152,8 +149,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		private listService: ListService,
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
-		private websiteSettings: WebsiteSettingsService,
-		private translateService: TranslateService,
 		private currenciesService: CurrenciesService,
 	) {}
 
@@ -166,7 +161,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.getExperienceLevelsList();
 		this.getHighestEducationList();
 		this.getCurrencies();
-		this.loadCurrency();
 		this.getJobTypes();
 		this.formGroup.addControl(
 			'professional_experience',
@@ -208,17 +202,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		}
 	}
 
-	loadCurrency(): void {
-		this.websiteSettings.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
-			const currency = result.default_currency;
-			this.expectedMonthlySalary.label = `${this.translateService.instant(
-				'job_seeker.expected_monthly_salary',
-			)} (${currency})`;
-			this.lastMonthSalary.label = `${this.translateService.instant(
-				'job_seeker.last_month_salary',
-			)} (${currency})`;
-		});
-	}
 	getSectorsList(searchQuery: any = ''): void {
 		this.listService
 			.getList(

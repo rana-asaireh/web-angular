@@ -80,6 +80,7 @@ export class JobSubmitComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
+		this.getWebsiteSettings();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
@@ -128,7 +129,10 @@ export class JobSubmitComponent implements OnInit {
 						if (this.isCopy) {
 							response = this.setupUnitsApproversAndHiringManagers(response);
 						}
-						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+							response,
+							this.websiteSettings,
+						);
 						this.jobHiringManagers = response.basic_details.hiring_managers;
 						this.jobApprovers = response.basic_details.approvers;
 						this.numberOfApplications = response.applicants_count;
