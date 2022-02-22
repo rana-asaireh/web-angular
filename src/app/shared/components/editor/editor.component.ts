@@ -22,8 +22,9 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Input() editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript',
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify'],
-		height: 800,
+		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'autogrow'],
+		autoGrow_minHeight: 250,
+		autoGrow_maxHeight: 800,
 	};
 	data = '';
 	editor: ClassicEditor;
