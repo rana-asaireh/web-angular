@@ -120,22 +120,18 @@ export class AuthService {
 
 	microsoftAuth(clientId: string): Observable<{ accessToken: string }> {
 		return new Observable(subscribe => {
-			const iframe = document.createElement('iframe');
-			iframe.setAttribute('style', 'width:0px;height:0px;');
-			document.body.append(iframe);
-			iframe.src = window.location.origin + '/assets/html/microsoft-login.html';
-			iframe.onload = () => {
-				const loginWindow: any = iframe.contentWindow;
-				loginWindow
-					.msauth(clientId)
-					.then((res: { accessToken: string }) => {
-						iframe.remove();
-						subscribe.next(res);
-					})
-					.catch((error: any) => {
-						iframe.remove();
-						subscribe.error(error);
-					});
+			const loginWindow: any = window.open(window.location.origin + '/assets/html/microsoft-login.html');
+			loginWindow.onload = () => {
+				loginWindow.msauth(clientId);
+			};
+
+			const msalAuthChannel = new BroadcastChannel('msal');
+			msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
+				if (response.data.result) {
+					subscribe.next(response.data.response);
+				} else {
+					subscribe.error(response.data.response);
+				}
 			};
 		});
 	}
