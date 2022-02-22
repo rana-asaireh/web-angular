@@ -5,7 +5,6 @@ import { FormGroup } from '@angular/forms';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
-import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-tags-modal',
@@ -21,16 +20,12 @@ export class TagsModalComponent implements OnInit {
 		private profileService: ProfileService,
 		private toastService: ToastService,
 		public modal: NgbActiveModal,
-		private router: Router,
 	) {}
 
 	ngOnInit(): void {}
 
 	reloadCurrentRoute(): void {
-		const currentUrl = this.router.url;
-		this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-			this.router.navigate([currentUrl]);
-		});
+		window.location.reload();
 	}
 
 	submit(): void {
