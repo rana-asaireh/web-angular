@@ -1451,6 +1451,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"latest_status": "الحالة الاخيرة",
         "stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
         "requested_by": "عرض طلب الوظيفة من قبل",
 		"current_job_questionnaire_group": "مجموعة استبيان للوظيفة الحالية",

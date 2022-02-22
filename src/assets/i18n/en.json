@@ -1538,6 +1538,7 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "latest_status": "Latest status",
         "stages_clone": "JobPost Applications Stages details",
         "requested_by": "Requested By",
         "current_job_questionnaire_group": "Current Job Questionnaire Group",
