@@ -85,7 +85,12 @@
 					</a>
 				</div>
 				<div class="mb-2 text-warning" *ngIf="!jobSeekerView">
-					{{ 'talent_acquisition.invitation_accepting_pending' | translate }}
+					{{
+						(activeInterview?.applications?.length
+							? 'talent_acquisition.invitation_accepting_pending'
+							: 'talent_acquisition.there_are_no_applications'
+						) | translate
+					}}
 				</div>
 			</div>
 		</div>

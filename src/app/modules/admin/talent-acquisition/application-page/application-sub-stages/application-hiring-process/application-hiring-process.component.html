@@ -59,15 +59,15 @@
 						>
 						</hyr-button>
 						<hyr-button
-							classes="btn-primary mr-md-2 inviteToInterview"
+							classes="btn-primary mr-md-2"
 							*ngIf="isInterviewActionVisible"
 							(clicked)="
-								activeInterview && !interviewActionFromEditMode
+								(activeInterview && !interviewActionFromEditMode) || application?.interview_slot
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
 							[label]="
-								activeInterview && !interviewActionFromEditMode
+								(activeInterview && !interviewActionFromEditMode) || application?.interview_slot
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"

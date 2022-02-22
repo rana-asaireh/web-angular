@@ -1682,6 +1682,7 @@
 		"interview_selection_confirmation": "هل أنت متأكد أنك تريد اختيار الوقت المحدد؟",
 		"select_interview_time": "قم بتحديد الوقت الذي يناسبك",
 		"invitation_accepting_pending": "دعوة قبول معلقة",
+        "there_are_no_applications": "لا يوجد مشاركين لهذه الفترات الزمنية",
 		"already_has_an_interview": "لديه مقابلة من قبل",
 		"start_time": "تبدأ من",
 		"end_time": "تنتهي عند",
