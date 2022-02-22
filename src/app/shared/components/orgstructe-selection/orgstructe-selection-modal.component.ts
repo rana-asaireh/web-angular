@@ -40,6 +40,9 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 				validation: {
 					require: true,
 				},
+				config: {
+					isSearchable: true,
+				},
 			});
 			this.selectedOrgStructId = this.orgStructDropdown.value as string;
 			this.formGroup.addControl(
