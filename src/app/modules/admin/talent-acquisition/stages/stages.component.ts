@@ -296,6 +296,7 @@ export class StagesComponent implements OnInit {
 
 		if (
 			$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
+			!this.selectedAll &&
 			!this.selectedApplicantsIds?.length
 		) {
 			this.toastService.show(
