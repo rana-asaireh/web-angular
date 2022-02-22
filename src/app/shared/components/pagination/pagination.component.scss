@@ -7,12 +7,19 @@ ngb-pagination ::ng-deep ul.pagination {
 
 ngb-pagination ::ng-deep ul > li:not(.active) > a {
 	background-color: transparent !important;
+	&:hover {
+		background-color: var(--primary) !important;
+	}
 }
 
 ngb-pagination ::ng-deep ul > li.active > a {
 	z-index: 0 !important;
 	background-color: var(--primary) !important;
 	border-color: var(--primary) !important;
+	opacity: 0.9;
+	&:hover {
+		opacity: 1;
+	}
 }
 
 ngb-pagination ::ng-deep ul > li.disabled {

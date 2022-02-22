@@ -41,11 +41,8 @@
 						</li>
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
-							*ngIf="
-								currentUserService.isProfileCompleted() &&
-								currentUserService.getUserType() === userTypes.JOB_SEEKER
-							"
-							routerLink="/job-seeker/profile"
+							*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
+							[routerLink]="currentUserService.getUserDefaultPage()"
 						>
 							<span class="material-icons fs-19"> perm_identity </span>
 							<span class="fs-14 px-2">{{ 'others.profile' | translate }}</span>

@@ -40,7 +40,6 @@ import { Applicant } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { DynamicDocumentModalComponent } from 'src/app/modules/admin/dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
 
@@ -73,7 +72,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
 	isCandidate = false;
-	inputPainterData: DynamicInput | undefined;
 	isAdmin = false;
 	checklistItemInputDefinition: any = undefined;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
@@ -147,11 +145,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
 		if (this.item.input_definition) {
-			this.inputPainterData = { ...this.item.input_definition };
+			this.checklistItemInputDefinition = { ...this.item.input_definition };
 			// show as a dropdown list using dynamic-input-painter
-			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 			// do not show any selected values on the dropdown
-			this.inputPainterData.answer = undefined;
+			this.checklistItemInputDefinition.answer = undefined;
 			this.ref.detectChanges();
 			if (disableForm) {
 				this.formGroup?.disable();
@@ -410,8 +408,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.item.can_confirm &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
-			const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
-			return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+			let jobSeekerCanConfirm = false;
+			this.item.can_confirm.some(item => {
+				jobSeekerCanConfirm = item === IN_CHARGE.CANDIDATE;
+			});
+			if (jobSeekerCanConfirm) {
+				const lastItem = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+				return lastItem.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED;
+			}
 		}
 
 		return false;

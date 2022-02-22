@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <g id="Group_24196" data-name="Group 24196" transform="translate(-5679 916)">
+    <g id="one" transform="translate(5678.702 -916.005)">
+      <rect id="Rectangle_7026" data-name="Rectangle 7026" width="96" height="96" rx="48" transform="translate(0.298 0.005)" fill="#184a92" opacity="0.1"/>
+    </g>
+    <g id="briefcase-2-line" transform="translate(5711 -882)">
+      <path id="Path_44574" data-name="Path 44574" d="M0,0H32.495V28.549H0Z" fill="none"/>
+      <path id="Path_44575" data-name="Path 44575" d="M9.26,6.019V2.255A1.364,1.364,0,0,1,10.712,1H22.328A1.364,1.364,0,0,1,23.78,2.255V6.019h5.808A1.364,1.364,0,0,1,31.04,7.273V24.839a1.364,1.364,0,0,1-1.452,1.255H3.452A1.364,1.364,0,0,1,2,24.839V7.273A1.364,1.364,0,0,1,3.452,6.019ZM28.136,16.056H4.9v7.528H28.136Zm0-7.528H4.9v5.019H9.26V11.038h2.9v2.509h8.712V11.038h2.9v2.509h4.356ZM12.164,3.509V6.019h8.712V3.509Z" transform="translate(-0.272 -0.136)" fill="#184a92"/>
+    </g>
+  </g>
+</svg>

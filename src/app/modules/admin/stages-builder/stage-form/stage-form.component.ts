@@ -143,7 +143,9 @@ export class StageFormComponent implements OnInit {
 	}
 
 	translateField(item: StageAction): string {
-		return item.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || '';
+		return (
+			item?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || item?.name || ''
+		);
 	}
 
 	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {

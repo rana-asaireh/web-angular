@@ -23,7 +23,6 @@ import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
-import { SkillsService } from '../../../dropdown-values/skills/skills.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -175,7 +174,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private salaryScaleService: SalaryScaleService,
 		private ref: ChangeDetectorRef,
 		private listService: ListService,
-		private skillsService: SkillsService,
 		private jobTemplteService: JobTemplateService,
 	) {}
 
@@ -532,9 +530,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	getSkillList(term = ''): void {
-		this.skillsService.getSkillsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(data => {
-			this.setupDropDownOptions(data.docs || [], this.skills);
-		});
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.skills, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(data => {
+				this.setupDropDownOptions(data?.docs || [], this.skills);
+			});
 	}
 
 	yearsOfExperienceUpdated(event: any): void {

@@ -362,7 +362,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadSectors(this.sectorsInfo.sectorList.nextPage, true, this.sectorsInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 			configs: {
@@ -391,7 +390,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}
 			},
 			options: [],
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -516,7 +514,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			configs: {
 				multiple: true,
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -567,7 +564,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadVisaStatus(this.visaInfo.visaList.nextPage, true, this.visaInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -599,7 +595,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				multiple: true,
 				isSearchable: true,
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -622,7 +617,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadCountries(this.countryInfo.countryList.nextPage, true, 'country', this.countryInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -1286,6 +1280,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings.default_values) {
+			this.ref.detectChanges();
 			this.form.patchValue({
 				sector: websiteSettings.default_values.job_post_sector?._id,
 				...(websiteSettings.default_values.job_post_nationality?._id && {
