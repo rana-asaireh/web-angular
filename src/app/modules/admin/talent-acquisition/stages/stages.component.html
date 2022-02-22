@@ -59,9 +59,9 @@
 		</div>
 		<div class="mb-3" *ngIf="activeStage?._id && !activeStage?.final_stage">
 			<hyr-selection-bar
-				#selectionBar
 				[showSelectAllPages]="applicantsList.totalPages > 1"
 				[selectedItems]="selectedApplicantsIds"
+				[form]="formGroup"
 				(selectCurrentPage)="onSelectFirstPage($event)"
 				(selectAllPages)="onSelectAllPages($event)"
 			></hyr-selection-bar>

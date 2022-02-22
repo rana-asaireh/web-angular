@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
@@ -26,7 +26,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
-import { SelectionBarComponent } from '@shared/components/selection-bar/selection-bar.component';
 
 @Component({
 	selector: 'hyr-stages',
@@ -34,7 +33,6 @@ import { SelectionBarComponent } from '@shared/components/selection-bar/selectio
 	styleUrls: ['./stages.component.scss'],
 })
 export class StagesComponent implements OnInit {
-	@ViewChild('selectionBar') selectionBar!: SelectionBarComponent;
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
@@ -327,9 +325,11 @@ export class StagesComponent implements OnInit {
 			});
 			// refresh the stages
 			this.getJobDetails(this.jobId);
-			if (this.selectionBar) {
-				this.selectionBar.resetView();
-			}
+			this.formGroup.patchValue({
+				selectFirstPage: false,
+				selectAllPagesInput: false,
+			});
+			this.selectedApplicantsIds = [];
 		});
 	}
 
