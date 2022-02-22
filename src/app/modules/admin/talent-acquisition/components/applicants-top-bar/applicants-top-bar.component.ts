@@ -5,6 +5,8 @@ import { APPLICATION_STAGES } from '@shared/constants';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { FIXED_ROLES } from 'src/app/shared/constants';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -12,7 +14,11 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./applicants-top-bar.component.scss'],
 })
 export class ApplicantsTopBarComponent implements OnInit {
-	constructor(public modalService: NgbModal, private translate: TranslateService) {}
+	constructor(
+		public modalService: NgbModal,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
@@ -45,8 +51,14 @@ export class ApplicantsTopBarComponent implements OnInit {
 	questionnaireName = '';
 	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
+	canSuggestedCandidates = false;
+	canUploadCV = false;
+	canBulkFeedback = false;
+	canApplicantAnalysis = false;
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.initRoles();
+	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {
 		this.modalService.open(modalRef, { centered: true, size }).result.then(
@@ -59,7 +71,19 @@ export class ApplicantsTopBarComponent implements OnInit {
 		this.isLoading = false;
 		this.modalService.dismissAll();
 	}
+	initRoles(): void {
+		this.canSuggestedCandidates =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
 
+		this.canUploadCV =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+
+		this.canBulkFeedback =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+
+		this.canApplicantAnalysis =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
 		this.filters = questionnaireFilter.filters.map(
 			filter => `${this.translate.instant(filter?.label || '')} : ${filter.answer.join(', ')}`,
