@@ -1523,7 +1523,13 @@
         "maximum_value_should_be": "Maximum value should be ",
         "password_strength_validation": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
         "email already exists": "Email already exists",
-        "User not found": "User not found"
+        "User not found": "User not found",
+        "file_max_size": "The file you choose exceeded the maximum upload size of ({{size}} MB)",
+        "file_max_count": "The number of files exceeded the maximum number of files",
+        "total_max_size": "The total size of files exceeded the maximum total size",
+        "extensions": "The file extention isn't allowed",
+        "upload_type": "Wrong upload type",
+        "custom_validator": "An error occurred while uplaoding file"
     },
     "jobs": {},
     "candidates": {},
