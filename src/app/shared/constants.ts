@@ -659,3 +659,8 @@ export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 export const BULK_ACTIONS = {
 	INTERVIEW: 'Interview',
 };
+
+export const MEETING_LINK_SOURCE = {
+	GENERATED: 'generated',
+	MANUAL: 'manual',
+};

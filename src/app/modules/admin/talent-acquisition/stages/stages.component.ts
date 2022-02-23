@@ -7,6 +7,7 @@ import {
 	FIXED_ROLES,
 	getPaginationInitials,
 	LANGUAGE,
+	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
@@ -608,7 +609,8 @@ export class StagesComponent implements OnInit {
 	doBulkInterview(data: any): void {
 		if (
 			this.websiteSettings?.msteams_settings?.enabled &&
-			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
+			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
+			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
 			if (this.msalAuthSubscription) {
 				this.msalAuthSubscription.unsubscribe();

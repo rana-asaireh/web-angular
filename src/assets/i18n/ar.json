@@ -2080,7 +2080,11 @@
 		"job": "المسمى الوظيفي",
 		"view_job_details": "عرض تفاصيل الوظيفة",
 		"fill": "ملئ",
-		"confirm": "تأكيد"
+		"confirm": "تأكيد",
+		"meeting_link_source": "مصدر رابط الاجتماع",
+        "manual": "يدوي",
+        "generated": "تلقائي",
+        "generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

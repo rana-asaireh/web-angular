@@ -8,8 +8,10 @@ import { TimePicker } from '@shared/components/form-inputs/components/time-picke
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import {
 	FIXED_ROLES,
+	INPUT_BUILDER_TYPES,
 	INTERVIEW_CHANNEL,
 	INTERVIEW_DURATIONS_CUSTOM,
+	MEETING_LINK_SOURCE,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
 	TIME_ZONES,
@@ -41,6 +43,7 @@ import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -109,6 +112,31 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	timezones: Timezone[] = [];
 	TIME_ZONES = TIME_ZONES;
 	websiteSettings!: WebsiteSettings;
+	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
+	meetingLinkSource: DynamicInput = {
+		key: 'meetingLinkSource',
+		label: 'talent_acquisition.meeting_link_source',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		config: {
+			radioListClasses: 'flex-row',
+		},
+		validations: {
+			exists: true,
+		},
+		options: [
+			{
+				_id: MEETING_LINK_SOURCE.MANUAL,
+				option: MEETING_LINK_SOURCE.MANUAL,
+				label: `talent_acquisition.${MEETING_LINK_SOURCE.MANUAL.toLowerCase()}`,
+			},
+			{
+				_id: MEETING_LINK_SOURCE.GENERATED,
+				option: MEETING_LINK_SOURCE.GENERATED,
+				label: `talent_acquisition.${MEETING_LINK_SOURCE.GENERATED.toLowerCase()}`,
+			},
+		],
+		value: MEETING_LINK_SOURCE.MANUAL,
+	};
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -705,10 +733,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 	}
 
-	meetingTypeUpdated(): void {
-		if (
+	msteamsIntegrationEnabled(): boolean {
+		return (
 			this.websiteSettings?.msteams_settings?.enabled &&
 			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
+		);
+	}
+
+	meetingTypeUpdated(): void {
+		if (
+			this.msteamsIntegrationEnabled() &&
+			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 		) {
 			this.interviewForm.get(this.interviewId.key)?.disable();
 			this.interviewForm.get(this.interviewPassCode.key)?.disable();

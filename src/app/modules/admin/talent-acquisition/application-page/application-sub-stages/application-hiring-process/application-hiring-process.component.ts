@@ -11,6 +11,7 @@ import {
 	STAGE_ORDER,
 	DYNAMIC_DOCUMENT,
 	MEETING_LINK_TYPES,
+	MEETING_LINK_SOURCE,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -317,7 +318,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			const formValue = this.interviewForm.value;
 			if (
 				this.websiteSettings?.msteams_settings?.enabled &&
-				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
+				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
+				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
 			) {
 				if (this.msalAuthSubscription) {
 					this.msalAuthSubscription.unsubscribe();

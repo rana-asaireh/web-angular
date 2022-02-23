@@ -2227,7 +2227,11 @@
         "job": "Job",
         "view_job_details": "View Job Details",
         "fill": "Fill document",
-        "confirm": "Confirm"
+        "confirm": "Confirm",
+        "meeting_link_source": "Meeting Link Source",
+        "manual": "Manual",
+        "generated": "Generated",
+        "generated_hint": "Link generation is only supported to work and school accounts"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
