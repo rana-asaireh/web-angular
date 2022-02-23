@@ -21,7 +21,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
-import { DEBOUNCE_TIME } from '@shared/constants';
+import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -30,6 +30,7 @@ import { Unit } from '@shared/models/org-structure';
 import { Translation } from '@shared/models/translations.model';
 import { CalculatedBenefits } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -519,6 +520,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	replaceOfferVariables(offer: string): string {
+		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const variablesToReplace = [
 			{ name: '${Job_Title}', value: this.jobPost.basic_details.title },
 			{
@@ -532,7 +534,10 @@ export class OfferDetailsFormComponent implements OnInit {
 				name: '${Project_Location}',
 				value: `${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
 			},
-			{ name: '${Date}', value: yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)) },
+			{
+				name: '${Date}',
+				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, LANGUAGE.EN),
+			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
 				name: '${Monthly_Salary}',
@@ -553,7 +558,12 @@ export class OfferDetailsFormComponent implements OnInit {
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
 					? this.translateService.instant('settings.offer_settings.immediately')
-					: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
+					: formattedDate.transform(
+							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
+							'EE, MMM d, y',
+							undefined,
+							LANGUAGE.EN,
+					  ),
 			},
 			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
 			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },

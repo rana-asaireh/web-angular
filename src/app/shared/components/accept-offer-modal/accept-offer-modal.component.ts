@@ -1,0 +1,84 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { FormGroup } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+	selector: 'hyr-accept-offer-modal',
+	templateUrl: './accept-offer-modal.component.html',
+	styleUrls: ['./accept-offer-modal.component.scss'],
+})
+export class AcceptOfferModalComponent implements OnInit {
+	@Input() isJoiningDateRequired = false;
+	@Input() isSignatureRequired = false;
+	formGroup: FormGroup = new FormGroup({});
+	constructor(
+		public activeModal: NgbActiveModal,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+	) {}
+	reason: DynamicInput = {
+		key: 'reason',
+		placeholder: 'talent_acquisition.approve_comment',
+		label: 'talent_acquisition.approve_comment',
+		type: INPUT_BUILDER_TYPES.FREE_TEXT,
+		options: [],
+		validations: {
+			minLength: 10,
+			exists: true,
+		},
+	};
+	joiningDate: DynamicInput = {
+		key: 'joining_date',
+		label: 'talent_acquisition.joining_date',
+		type: INPUT_BUILDER_TYPES.DATE,
+		validations: {
+			min: generateDateObject(new Date()),
+		},
+	};
+	signatureImage: DynamicInput = {
+		key: 'signature_image',
+		placeholder: 'talent_acquisition.signature_image',
+		label: 'talent_acquisition.signature_image',
+		config: {
+			hideTopLabel: true,
+			accept: 'image/*',
+			showPreviewContainer: true,
+		},
+		type: INPUT_BUILDER_TYPES.UPLOAD,
+	};
+
+	ngOnInit(): void {}
+
+	submit(): void {
+		if (this.isJoiningDateRequired) {
+			this.formGroup.value.joining_date = yearMonthDay(this.formGroup.value.joining_date);
+		}
+
+		if (this.formGroup.value.signature_image) {
+			this.formGroup.value.pad_signature = '';
+		}
+		if (
+			!this.isSignatureRequired ||
+			(this.isSignatureRequired &&
+				(this.formGroup.value.pad_signature || this.formGroup.value.signature_image) &&
+				((this.isJoiningDateRequired && this.formGroup.value.joining_date) || !this.isJoiningDateRequired))
+		) {
+			this.activeModal.close(this.formGroup.value);
+		} else if (this.isJoiningDateRequired && !this.formGroup.value.joining_date) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_joining_date'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		} else {
+			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		}
+	}
+}

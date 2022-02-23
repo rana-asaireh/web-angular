@@ -916,7 +916,7 @@
             "in_range_offer_requisition": "In Range Offer Requisition",
             "above_range_offer_requisition": "Above Range Offer Requisition",
             "immediately": "Present",
-            "select_benefit": "Select Benifit"
+            "select_benefit": "Select Benefit"
         },
         "email_templates": {
             "email_templates": "Email Templates",
@@ -970,6 +970,9 @@
             "submit": "Submit"
         },
         "stages_builder": {
+            "joining_date_required": "Joining Date Required",
+            "candidate_signature_required": "Candidate Signature Required",
+            "final_approver_signature_required": "Final Approver Signature Required",
             "stages_builder": "Stages builder",
             "create_new": "Create New",
             "back": "Back",
@@ -1408,8 +1411,7 @@
         "project_product": "Project Product",
         "remark": "Remark",
         "agency": "Agency",
-        "agencies": "Agencies",
-        "benefits": "Benefits"
+        "agencies": "Agencies"
     },
     "others": {
         "to_the_system": "To The System",
@@ -1487,8 +1489,9 @@
         "print": "Print",
         "arabic": "Arabic",
         "english": "English",
+        "select": "Select",
         "submit_pdf": "Submit PDF",
-        "select": "Select"
+        "clear": "Clear"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -2109,6 +2112,12 @@
         "with_you": "with you",
         "reject_reason": "Reject Reason",
         "approve_comment": "Approve Comment",
+        "joining_date": "Joining Date",
+        "use_mouse_to_draw_signature": "Please use the mouse to draw your signature inside the below box",
+        "or_import_your_signature_image": "Or import your signature image",
+        "signature_image": "Signature Image",
+        "please_add_your_signature": "Please Add Your Signature",
+        "please_add_joining_date": "Please Add Your Joining Date",
         "approve_offer": "Approve Offer",
         "offer_shared_with_approver": "Offer Shared with approver",
         "at_stage": "At stage",
