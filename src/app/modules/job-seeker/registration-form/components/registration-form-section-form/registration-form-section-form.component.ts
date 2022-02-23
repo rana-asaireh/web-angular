@@ -391,6 +391,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		const subFieldControlValue = this.subFieldGroup(sectionIndex, fieldIndex, compositeIndex, fieldKey, subFieldKey)
 			.value;
 
+		// if is new then no value
+		if (subFieldControlValue.isNew) {
+			subfield.answer = undefined;
+			return subfield;
+		}
+
 		if (subfield.type !== INPUT_BUILDER_TYPES.DATE && this.profileData[fieldKey]?.[compositeIndex]) {
 			subfield.answer = this.profileData[fieldKey][compositeIndex][subFieldKey]?._id
 				? this.profileData[fieldKey][compositeIndex][subFieldKey]._id
@@ -472,6 +478,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				isHiddenByCompoField: new FormControl(subGroupItem.isHiddenByCompoField),
 				min: new FormControl(null),
 				max: new FormControl(null),
+				isNew: new FormControl(null),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
@@ -527,17 +534,18 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		} else {
 			fieldValue = String(value);
 		}
-
 		return fieldValue;
 	}
 
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
+
 		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
+			const fieldGroup: FormGroup = fieldControl.controls?.[fieldControl.controls.length - 1] as FormGroup;
+			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
 		});
-
 		if (fieldSchema) {
 			fieldControl?.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
 		}

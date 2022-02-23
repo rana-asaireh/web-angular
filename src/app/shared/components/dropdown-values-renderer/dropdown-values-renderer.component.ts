@@ -101,9 +101,6 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	initControl(): void {
-		if (this.dropdownKey === DROPDOWN_VALUES.SKILLS) {
-			console.log(this.dropdownKey);
-		}
 		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
 			this.fieldSchema = new Dropdown({
