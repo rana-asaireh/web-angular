@@ -535,6 +535,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.locationDropdown.key,
 				this.inputsGeneratorService.generateFormControl(this.locationDropdown),
 			);
+			this.interviewForm.removeControl(this.meetingLinkSource.key);
 		} else {
 			// here we need to remove locationDropdown input if it exist
 			this.interviewForm.removeControl(this.locationDropdown.key);
@@ -741,6 +742,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	meetingTypeUpdated(): void {
+		if (!this.msteamsIntegrationEnabled()) {
+			this.interviewForm.removeControl(this.meetingLinkSource.key);
+		}
 		if (
 			this.msteamsIntegrationEnabled() &&
 			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
