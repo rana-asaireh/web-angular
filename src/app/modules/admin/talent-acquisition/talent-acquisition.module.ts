@@ -75,6 +75,7 @@ import { JobQuestionnaireFilterModalComponent } from './components/job-questionn
 import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
 import { OfferBenefitsModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-benefits-modal/offer-benefits-modal.component';
 import { InterviewSlotDetailsComponent } from './components/bulk-interview-details-modal/interview-slot-details/interview-slot-details.component';
+import { ApplicationDocumentsComponent } from './application-page/application-sub-stages/application-documents/application-documents.component';
 
 const declarations = [
 	StagesComponent,
@@ -145,6 +146,9 @@ const declarations = [
 	CalculateBenchmarkFormComponent,
 	OfferBenefitsModalComponent,
 	DynamicDocumentModalComponent,
+	CalculateBenchmarkFormComponent,
+	DynamicDocumentModalComponent,
+	ApplicationDocumentsComponent,
 ];
 @NgModule({
 	declarations: [...declarations],

@@ -1,0 +1,18 @@
+.document-card {
+	::ng-deep {
+		.content-max-width {
+			width: calc(100% - 50px);
+			.label-max-width {
+				max-width: none !important;
+				width: 100%;
+				.date-label {
+					width: 280px;
+				}
+
+				.info-label {
+					font-weight: 600;
+				}
+			}
+		}
+	}
+}

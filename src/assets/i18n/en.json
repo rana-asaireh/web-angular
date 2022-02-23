@@ -1302,8 +1302,8 @@
         "profile_grade": "Grade: {{grade}} out of {{grading_system}}",
         "general_information": "General Information",
         "contact_information": "Contact information",
-		"registration_date": "Registration date",
-		"last_seen": "Last seen",
+        "registration_date": "Registration date",
+        "last_seen": "Last seen",
         "reference": "Reference Id:",
         "summary": "Summary",
         "tags": "#Tags",
@@ -1491,7 +1491,8 @@
         "english": "English",
         "select": "Select",
         "submit_pdf": "Submit PDF",
-        "clear": "Clear"
+        "clear": "Clear",
+        "download_all": "Download All"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -2249,7 +2250,9 @@
         "selected_candidates": "Selected Candidates",
         "select_all_pages": "Select all pages",
         "select_first_page": "Select first page",
-        "please_select_applications_first": "Please select applications first"
+        "please_select_applications_first": "Please select applications first",
+        "documents": "Documents",
+        "date_of_upload": "Date of upload"
     },
     "candidate_search": {
         "all_candidates": "All candidates",

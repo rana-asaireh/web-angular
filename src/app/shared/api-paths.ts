@@ -362,6 +362,7 @@ export const apiPaths = {
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
+			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
@@ -506,6 +507,7 @@ export const apiPaths = {
 	files: {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
+		getFiles: environment.apiPath + '/files/multiple',
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',
