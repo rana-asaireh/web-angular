@@ -654,4 +654,8 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 };
 
+export const BULK_FEEDBACK_SELECTION_CRITERIA = {
+	SELECTED_CANDIDATES: 'selected_candidates',
+	FILTER_BY: 'filter_by',
+};
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';

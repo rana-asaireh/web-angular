@@ -2071,7 +2071,9 @@
 		"job": "المسمى الوظيفي",
 		"view_job_details": "عرض تفاصيل الوظيفة",
 		"fill": "ملئ",
-		"confirm": "تأكيد"
+		"confirm": "تأكيد",
+		"selected_candidates": "المرشحون المختارون",
+        "please_select_applications_first": "الرجاء اختيار مرشحون"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

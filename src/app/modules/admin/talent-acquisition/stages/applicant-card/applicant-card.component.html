@@ -1,13 +1,12 @@
 <div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
 	<div class="page-head px-3 py-2">
-		<!--TODO:: will be shown after demo-->
-		<hyr-form-input
-			class="d-none"
-			[input]="selectApplicant"
-			[form]="formGroup"
-			(checkboxUpdated)="applicantToggled.emit(applicantData)"
-		></hyr-form-input>
 		<div class="d-flex fs-14">
+			<hyr-form-input
+				[ngClass]="{ 'd-none': !selectable }"
+				[input]="selectApplicant"
+				[form]="formGroup"
+				(checkboxUpdated)="checkboxUpdated($event)"
+			></hyr-form-input>
 			<span class="mr-1 text-headings">{{ 'talent_acquisition.rank' | translate }}:</span>
 			<span class="text-primary font-weight-bold" *ngIf="applicantData.rank">{{ applicantData.rank }}</span>
 			<span class="text-primary font-weight-bold" *ngIf="!applicantData.rank">-</span>
