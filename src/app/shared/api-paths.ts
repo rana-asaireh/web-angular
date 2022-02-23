@@ -346,7 +346,7 @@ export const apiPaths = {
 			interviewBulkAction: `${environment.apiPath}/interview-slots`,
 			interviewSlotDetails: `${environment.apiPath}/interview-slots/{id}`,
 			bookInterview: `${environment.apiPath}/interview-slots/book-interview`,
-			rejectInterview: `${environment.apiPath}/interviews-lots/reject-interview`,
+			rejectInterview: `${environment.apiPath}/interview-slots/reject-interview`,
 			getApplication: `${environment.apiPath}/job-applications/{id}`,
 			candidateHistory: `${environment.apiPath}/job-seeker/{id}/history`,
 			moveToStage: `${environment.apiPath}/job-applications/{id}/move-to-stage`,
