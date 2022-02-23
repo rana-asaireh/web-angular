@@ -4,12 +4,14 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { Approver, ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { CalculatedBenefit, CalculatedBenefits } from '@shared/models/benefits.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ApplicationDetailService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get offer letters list
@@ -39,15 +41,22 @@ export class ApplicationDetailService {
 	 * calculate benefits
 	 * @return Observable
 	 */
-	calculateBenefits(salary: string, applicationId: string): Observable<any> {
+	calculateBenefits(applicationId: string, params?: any): Observable<any> {
 		return this.http
 			.get(
-				`${apiPaths.admin.offerSettings.calculateBenefits
-					.replace('{id}', applicationId)
-					.replace('{salary}', salary)}`,
+				`${apiPaths.admin.offerSettings.calculateBenefits.replace('{id}', applicationId)}`,
+				params ? { params } : {},
 			)
 			.pipe(
 				map((data: any) => {
+					data.forEach((row: CalculatedBenefits) => {
+						row.benefits.forEach((benefit: CalculatedBenefit) => {
+							benefit.name =
+								benefit.translations?.[
+									this.currentUserService.getCurrentLanguage().toUpperCase()
+								]?.name;
+						});
+					});
 					return data;
 				}),
 			);
@@ -149,8 +158,8 @@ export class ApplicationDetailService {
 	 * generate salary scale
 	 * @return Observable
 	 */
-	generateSalaryScale(scaleRangeParam: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.offerSettings.generateSalaryRange}${scaleRangeParam}`).pipe(
+	generateSalaryScale(params?: any): Observable<any> {
+		return this.http.get(`${apiPaths.admin.offerSettings.generateSalaryRange}`, params ? { params } : {}).pipe(
 			map((data: any) => {
 				return data;
 			}),

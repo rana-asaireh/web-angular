@@ -15,7 +15,7 @@
 						{{ item?.count ? item.count : item.total_applications }}
 					</label>
 					<div
-						[ngbTooltip]="item.percentage && item.percentage < 20 ? item.name : ''"
+						[ngbTooltip]="item.percentage && item.percentage < 20 ? translateField(item) : ''"
 						class="bg-primary d-flex align-items-center position-relative mx-2 py-1 bar-container primary-radius overflow-y-hidden overflow-x-hidden"
 						[ngStyle]="{ width: (item.percentage ? item.percentage : 100) + '%' }"
 					></div>

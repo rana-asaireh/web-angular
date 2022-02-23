@@ -97,14 +97,14 @@
 					}}</label>
 					<hyr-button
 						[routerLink]="'./submit/' + benefit._id"
-						classes="primary-border text-danger mx-md-2"
+						classes="primary-border text-primary mx-md-2"
 						icon="create"
 						*ngIf="canUpdate && !benefit.deleted"
 					>
 					</hyr-button>
 					<hyr-button
 						[icon]="benefit.deleted ? 'restore' : 'delete'"
-						classes="primary-border text-primary mx-2 mx-md-0"
+						classes="primary-border text-danger mx-2 mx-md-0"
 						*ngIf="canDelete"
 						(clicked)="showConfirmDeleteRestoreModal(benefit, index)"
 					>

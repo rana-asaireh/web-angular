@@ -8,7 +8,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-// import {yearMonthDay} from "@shared/utilities/dates";
 
 @Component({
 	selector: 'hyr-work-experience-modal',
@@ -21,6 +20,7 @@ export class WorkExperienceModalComponent implements OnInit {
 	@Input() fields = [];
 	@Input() extendedFields: DynamicInput[] = [];
 	websiteSettings!: WebsiteSettings;
+	loading = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -37,6 +37,7 @@ export class WorkExperienceModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
+				this.loading = true;
 				this.formGroup.value.work_experiences.forEach((workExperience: any) => {
 					workExperience.currently_working = !!workExperience.currently_working;
 					workExperience.default = !!workExperience.default;
@@ -46,13 +47,18 @@ export class WorkExperienceModalComponent implements OnInit {
 						}
 					});
 				});
-				this.profileService.submitWorkExperiences(this.formGroup.value).subscribe(() => {
-					this.toastService.show('job_seeker.education_update_success', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.modal.close(true);
-				});
+				this.profileService.submitWorkExperiences(this.formGroup.value).subscribe(
+					() => {
+						this.toastService.show('job_seeker.education_update_success', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.modal.close(true);
+					},
+					() => {
+						this.loading = false;
+					},
+				);
 			}
 		}
 	}

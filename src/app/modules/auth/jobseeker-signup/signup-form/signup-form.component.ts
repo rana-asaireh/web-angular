@@ -84,7 +84,6 @@ export class SignupFormComponent implements OnInit {
 			}
 		});
 	}
-
 	// on submit signup form will send the data to signup page
 	onSubmit = () => {
 		this.formData = this.form.value;

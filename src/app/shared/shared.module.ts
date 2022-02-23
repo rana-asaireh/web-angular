@@ -8,6 +8,8 @@ import {
 	NgbDatepickerModule,
 	NgbModule,
 	NgbAccordionModule,
+	NgbNavModule,
+	NgbCollapseModule,
 } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { TranslateModule } from '@ngx-translate/core';
@@ -16,7 +18,6 @@ import { DndModule } from 'ngx-drag-drop';
 import { AlertComponent } from './components/alert/alert.component';
 import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
 import {
 	ButtonComponent,
 	CheckboxComponent,
@@ -80,6 +81,10 @@ import { SocialButtonsContentComponent } from './components/social-buttons/socia
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
 import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
+import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
+import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
+import { CKEditorModule } from 'ckeditor4-angular';
+import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
 
 const components = [
 	TextBoxComponent,
@@ -108,6 +113,7 @@ const components = [
 	SearchBarComponent,
 	PhoneInputComponent,
 	ListCardComponent,
+	ExportableFieldCardComponent,
 	LettersSelectorComponent,
 	ToastsContainerComponent,
 	ArrowStepperComponent,
@@ -131,6 +137,7 @@ const components = [
 	ReasonInputModalComponent,
 	MapComponent,
 	InputBuilderModalComponent,
+	JobExtraInputFieldModalComponent,
 	InputBuilderFormComponent,
 	DynamicInputPainterComponent,
 	TreeViewComponent,
@@ -149,6 +156,7 @@ const components = [
 	InputDependencyComponent,
 	InputDependencyFormComponent,
 	MaterialIconsListComponent,
+	SelectionBarComponent,
 ];
 
 @NgModule({
@@ -166,6 +174,8 @@ const components = [
 		RouterModule,
 		DndModule,
 		CKEditorModule,
+		NgbNavModule,
+		NgbCollapseModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

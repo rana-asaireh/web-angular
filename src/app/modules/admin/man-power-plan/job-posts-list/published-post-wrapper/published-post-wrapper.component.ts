@@ -62,7 +62,12 @@ export class PublishedPostWrapperComponent implements OnInit {
 
 	loadPublishedPosts(params = [], isOnLoad = false): void {
 		this.jobSeekerJobsService
-			.getPublicJobsList({ page: this.pagination.page, ...params, activity_status: 'published' })
+			.getPublicJobsList({
+				page: this.pagination.page,
+				...params,
+				activity_status: 'published',
+				sort: 'created_at:-1',
+			})
 			.subscribe((data: any) => {
 				const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
 				this.jobPostsList = response.responseData;
@@ -101,7 +106,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
-				name: 'org_structure',
+				name: 'org_structures',
 				control: formGroupValue?.org_structure,
 			},
 			{

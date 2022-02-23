@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
 import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { VisaManagementList } from '@shared/models/visa-management.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { downloadFile } from '@shared/utilities/download-file';
 import { VisaManagementService } from '../service/visa-management.service';
 
 @Component({
@@ -57,5 +59,18 @@ export class VisaManagementListComponent implements OnInit {
 		this.searchQuery = query;
 		this.searchFilter = filter;
 		this.getAllVisas();
+	}
+	exportToExcel(): void {
+		this.visaManagementService
+			.exportToExcel({
+				limit: 1000,
+				visa_number: this.searchQuery,
+				status: this.searchFilter,
+				lang: this.currentUserService.getCurrentLanguage().toUpperCase(),
+			})
+			.subscribe((data: any) => {
+				const fileName = data.fileKey.split('_').splice(-1).join('_');
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', data.fileKey), fileName);
+			});
 	}
 }

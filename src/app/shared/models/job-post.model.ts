@@ -15,14 +15,37 @@ import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
+import { JobExtraFieldInput } from './job-extra_fields.model';
+import { User } from './user.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface UnitApprover {
 	unit_id: string;
 	admins: string[];
+	status?: Status;
 }
 export interface JobRequestLimited {
 	from: string;
 	to: string;
+}
+export interface Translations {
+	AR: { name: string };
+	EN: { name: string };
+}
+export interface JobPostStatus {
+	name: string;
+	translations?: Translations;
+}
+export interface Status {
+	status: JobPostStatus;
+	reason: string;
+	by: User;
+	at: Date;
+}
+export interface FinalApprovers {
+	admins: Admin[];
+	order: number;
+	status?: Status;
 }
 export interface BasicDetails {
 	title: string;
@@ -30,6 +53,7 @@ export interface BasicDetails {
 	org_structure_units: string[];
 	recruiters?: string[];
 	approvers?: UnitApprover[];
+	final_approvers?: FinalApprovers[];
 	hiring_managers?: string[];
 	budgeted: boolean;
 	number_of_vacancies: number;
@@ -89,6 +113,7 @@ export interface JobPost {
 	preferable?: Preferable;
 	selection_criteria?: SelectionCriteria;
 	hidden_fields?: HiddenFields;
+	job_extra_fields?: JobExtraFieldInput[];
 }
 
 export interface JobPostField {
@@ -132,6 +157,7 @@ export interface OrgStructureUnit {
 	createdAt?: string;
 	updatedAt?: string;
 	parent?: string;
+	translations: Translation;
 }
 
 export interface Recruiter {
@@ -201,6 +227,7 @@ export interface BasicDetailsPopulated {
 	budgeted: boolean;
 	number_of_vacancies: number;
 	job_request_limited: JobRequestLimited;
+	final_approvers?: Approver[];
 }
 
 export interface ExtraDetailsPopulated {
@@ -271,6 +298,7 @@ export interface ExternalShare {
 export interface JobPostGETModel {
 	deleted: boolean;
 	_id: string;
+	current_approvers: string[];
 	basic_details: BasicDetailsPopulated;
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
@@ -292,6 +320,7 @@ export interface JobPostGETModel {
 	applicants_count: number;
 	external_shares?: ExternalShare[];
 	latest_status: StatusHistory;
+	job_extra_fields?: JobExtraFieldInput[];
 }
 
 export interface JobPosts {

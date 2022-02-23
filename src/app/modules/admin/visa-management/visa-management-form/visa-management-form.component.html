@@ -29,6 +29,13 @@
 					></hyr-form-input>
 				</div>
 				<div class="col-md-6 my-1">
+					<hyr-form-input
+						[form]="form"
+						[input]="issueDate"
+						(dateUpdated)="issueDateUpdated()"
+					></hyr-form-input>
+				</div>
+				<div class="col-md-6 my-1">
 					<hyr-form-input [form]="form" [input]="endDate"></hyr-form-input>
 				</div>
 				<div class="col-md-6 my-1">

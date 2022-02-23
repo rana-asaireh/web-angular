@@ -17,13 +17,12 @@
 			{{ input?.config?.description | translate }}
 		</div>
 	</label>
-
 	<div [ngSwitch]="input.controlType">
 		<!-- normal text input
 		     accept any input type[text, email, number] by providing input schema
 		     expose input updated event-->
 		<hyr-text-box
-			*ngSwitchCase="'textbox'"
+			*ngSwitchCase="CONTROLLER_TYPES.TEXTBOX"
 			[controlName]="controlName"
 			[fGroupName]="fGroupName"
 			[input]="input"
@@ -39,7 +38,7 @@
 		     for tags menu in config {isTagMenu: true}
 		     -->
 		<hyr-dropdown
-			*ngSwitchCase="'dropdown'"
+			*ngSwitchCase="CONTROLLER_TYPES.DROPDOWN"
 			[input]="input"
 			[form]="form"
 			[controlName]="controlName"
@@ -47,13 +46,15 @@
 			(dropdownChanged)="dropdownChanged.emit($event)"
 			(dropdownOpened)="dropdownOpened.emit($event)"
 			(dropdownCleared)="dropdownCleared.emit($event)"
+			(dropdownRemove)="dropdownRemove.emit($event)"
+			(addTag)="addTag.emit($event)"
 			(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
 			(dropdownScrolled)="dropdownScrolled.emit($event)"
 		>
 		</hyr-dropdown>
 
 		<hyr-checkbox
-			*ngSwitchCase="'checkbox'"
+			*ngSwitchCase="CONTROLLER_TYPES.CHECKBOX"
 			[controlName]="controlName"
 			[fGroupName]="fGroupName"
 			[input]="input"
@@ -63,7 +64,7 @@
 		</hyr-checkbox>
 
 		<hyr-radio
-			*ngSwitchCase="'radio'"
+			*ngSwitchCase="CONTROLLER_TYPES.RADIO"
 			[controlName]="controlName"
 			[input]="input"
 			[form]="form"
@@ -72,7 +73,7 @@
 		</hyr-radio>
 
 		<hyr-datepicker
-			*ngSwitchCase="'datepicker'"
+			*ngSwitchCase="CONTROLLER_TYPES.DATEPICKER"
 			[input]="input"
 			[form]="form"
 			[disabled]="datepickerDisabled"
@@ -82,7 +83,7 @@
 		</hyr-datepicker>
 
 		<hyr-time-picker
-			*ngSwitchCase="'timePicker'"
+			*ngSwitchCase="CONTROLLER_TYPES.TIMEPICKER"
 			[input]="input"
 			[form]="form"
 			(inputUpdated)="timePickerInputUpdated($event)"
@@ -90,14 +91,14 @@
 		</hyr-time-picker>
 
 		<hyr-textarea
-			*ngSwitchCase="'textarea'"
+			*ngSwitchCase="CONTROLLER_TYPES.TEXTAREA"
 			[input]="input"
 			[form]="form"
 			(inputUpdated)="textAreaInputUpdated($event)"
 		></hyr-textarea>
 
 		<hyr-counter
-			*ngSwitchCase="'counter'"
+			*ngSwitchCase="CONTROLLER_TYPES.COUNTER"
 			[input]="input"
 			[form]="form"
 			[fGroupName]="fGroupName"
@@ -107,19 +108,21 @@
 		</hyr-counter>
 
 		<hyr-file-upload
-			*ngSwitchCase="'file-upload'"
+			*ngSwitchCase="CONTROLLER_TYPES.FILE_UPLOAD"
 			[input]="input"
 			(inputUpdated)="fileInputUpdated($event)"
 			(fileRemoved)="fileRemoved.emit($event)"
+			(uploadStarted)="fileInputUploadStarted($event)"
 			[form]="form"
 		>
 		</hyr-file-upload>
 
 		<hyr-phone-input
-			*ngSwitchCase="'phone-input'"
+			*ngSwitchCase="CONTROLLER_TYPES.PHONE_INPUT"
 			[input]="input"
 			[form]="form"
 			(inputUpdated)="phoneInputUpdated($event)"
+			(inputChange)="phoneInputChanged($event)"
 		>
 		</hyr-phone-input>
 	</div>

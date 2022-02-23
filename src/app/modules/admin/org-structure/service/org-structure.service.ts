@@ -3,13 +3,14 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
+import { Level, OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class OrgStructureService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get org structure list
@@ -60,6 +61,18 @@ export class OrgStructureService {
 	}
 
 	/**
+	 * update org structure
+	 * @return Observable
+	 */
+	patch(subData: Partial<OrgStructure>, id: string): Observable<OrgStructure> {
+		return this.http.patch(apiPaths.admin.orgStructure.update.replace('{id}', id), subData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
 	 * delete org structure
 	 * @return Observable
 	 */
@@ -71,9 +84,17 @@ export class OrgStructureService {
 		);
 	}
 
-	getCurrentUserOrgStructures(limit = 1000): Observable<OrgStructure[]> {
-		return this.http.get(apiPaths.admin.orgStructure.currentUser + `?limit=${limit}`).pipe(
+	getCurrentUserOrgStructures(params?: any): Observable<OrgStructure[]> {
+		return this.http.get(apiPaths.admin.orgStructure.currentUser, params ? { params } : {}).pipe(
 			map((data: any) => {
+				const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+				data.forEach((orgStructure: OrgStructure) => {
+					orgStructure.levels.forEach((level: Level) => {
+						level.units.forEach((unit: any) => {
+							unit.name = unit.translations?.[currentLanguage]?.name;
+						});
+					});
+				});
 				return data;
 			}),
 		);

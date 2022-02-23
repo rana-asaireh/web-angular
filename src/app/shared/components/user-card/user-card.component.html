@@ -33,9 +33,7 @@
 					>
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
-							*ngIf="
-								currentUserService.getUserType() !== userTypes.JOB_SEEKER && location.pathname === '/'
-							"
+							*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 							[routerLink]="currentUserService.getUserDefaultPage()"
 						>
 							<span class="material-icons fs-19"> account_balance </span>
@@ -43,11 +41,8 @@
 						</li>
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
-							*ngIf="
-								currentUserService.isProfileCompleted() &&
-								currentUserService.getUserType() === userTypes.JOB_SEEKER
-							"
-							routerLink="/job-seeker/profile"
+							*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
+							[routerLink]="currentUserService.getUserDefaultPage()"
 						>
 							<span class="material-icons fs-19"> perm_identity </span>
 							<span class="fs-14 px-2">{{ 'others.profile' | translate }}</span>
@@ -55,10 +50,10 @@
 						<li
 							class="my-2 border-bottom fs-14 font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="
-								currentUserService.isProfileCompleted() &&
-								currentUserService.getUserType() === userTypes.JOB_SEEKER
+								currentUserService.isProfileCompleted() ||
+								currentUserService.getUserType() !== userTypes.JOB_SEEKER
 							"
-							routerLink="/job-seeker/settings/change-password"
+							routerLink="/user-settings/change-password"
 						>
 							<span class="material-icons fs-19"> settings </span>
 							<span class="fs-14 px-2 text-body">{{ 'others.settings' | translate }}</span>

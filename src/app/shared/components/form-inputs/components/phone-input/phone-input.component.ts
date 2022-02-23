@@ -15,6 +15,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@Input() public options: intlTelInput.Options = {};
 	@Input() public E164PhoneNumber!: string | null;
 	@Output() inputUpdated = new EventEmitter<any>();
+	@Output() inputChange = new EventEmitter<any>();
 	@ViewChild('intlTelInput') private inputElement!: ElementRef;
 	@ViewChild('containerDiv') private containerDiv!: ElementRef;
 	private privateIntlTelInput!: intlTelInput.Plugin;
@@ -70,6 +71,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 			this.form.controls[this.input.key].setValue(nationalNumber);
 		}
 	}
+
 	lookupCountry(): void {
 		if (!this.form.controls[this.input.key].value) {
 			this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
@@ -79,5 +81,9 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 				}
 			});
 		}
+	}
+
+	onChange(): void {
+		this.inputChange.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}
 }

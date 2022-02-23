@@ -8,8 +8,8 @@ export interface FilterOptions {
 	page?: number;
 	name?: string;
 	status?: FilterStatusOptions;
-	startWith?: string;
-	sortBy?: string;
+	start_with?: string;
+	sort?: string;
 	limit?: number;
 	max_order?: string;
 	exact_match?: boolean;

@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
-import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
@@ -19,13 +19,17 @@ import { apiPaths } from '@shared/api-paths';
 import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
 import { DEBOUNCE_TIME } from '@shared/constants';
-import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Unit } from '@shared/models/org-structure';
+import { Translation } from '@shared/models/translations.model';
+import { CalculatedBenefits } from '@shared/models/benefits.model';
+import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -43,7 +47,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private fileService: FilesService,
-		private editorService: EditorService,
+		private currentUserService: CurrentUserService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -93,7 +97,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		},
 	});
 	salaryScaleLevelInputs: any = [];
-	scaleRangeParam = '';
+	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
 	salaryScale = '';
 	offerLettersList!: OfferLetter[];
@@ -104,6 +108,15 @@ export class OfferDetailsFormComponent implements OnInit {
 	totalBenefitsValue = 0;
 	currentOfferLetter!: any;
 	websiteSettings!: WebsiteSettings;
+	tableStyle =
+		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";}</style>';
+	cellBorder = 'style="border: 1px solid #DCDBD4;"';
+	offerBenefitsModal!: NgbModalRef;
+	benefit: InputBase<string> = new TextBox({
+		key: 'benefit',
+		label: '',
+	});
+	calculatedBenefits?: CalculatedBenefits;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -168,125 +181,183 @@ export class OfferDetailsFormComponent implements OnInit {
 				this.calculateBenefits(filterQuery);
 			});
 		}
-		this.salaryChanged.next(filterText);
+		if (filterText.control.valid) {
+			this.salaryChanged.next(filterText);
+		}
 	}
 
 	toggleYearlyBenefits(): void {
-		this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
+		if (this.calculatedBenefits) {
+			this.assignBenefits(this.calculatedBenefits);
+		}
 	}
 
 	calculateBenefits(event: any): void {
-		this.applicationDetailService
-			.calculateBenefits(event?.control?.value || event, this.applicationId)
-			.subscribe(data => {
-				const benefits = data.benefits;
-				this.totalBenefitsValue = data.sum;
-				this.noBenefits = !benefits.length;
-				this.totalBenefitsValue = data.sum;
-				if (!this.noBenefits) {
-					const mainHeaders = `<table> <tbody>
-                                <tr>
-                                <th><strong>${this.translateService.instant(
-									'settings.offer_settings.salary_benefits',
-								)}</strong></th>
-                                <th><strong>${this.translateService.instant(
-									'settings.offer_settings.monthly',
-								)}</strong></th>`;
-
-					// show yearly header
-					let yearlyHeader = '';
-					if (this.formGroup.value.showYearlyBenefits) {
-						yearlyHeader = `<th><strong>${this.translateService.instant(
-							'settings.offer_settings.yearly',
-						)}</strong></th>`;
-					}
-
-					this.benefitsList = mainHeaders + yearlyHeader + '</tr>';
-
-					benefits.forEach((benefit: any) => {
-						const salaryBenefits = `<tr><td><strong>${benefit?.name}</strong></td>
-                        <td> ${
-							benefit.value
-								? parseFloat(benefit?.value).toFixed(2) +
-								  ' ' +
-								  this.websiteSettings.default_currency +
-								  '<span>' +
-								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
-								  '</span>'
-								: ''
-						}
-                    </td>`;
-
-						let yearlyBenefits = '';
-						// show yearly benefits
-						if (this.formGroup.value.showYearlyBenefits) {
-							yearlyBenefits = `
-                        <td> ${
-							benefit.value
-								? parseFloat(String(benefit?.value * 12)).toFixed(2) +
-								  ' ' +
-								  this.websiteSettings.default_currency +
-								  '<span>' +
-								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
-								  '</span>'
-								: ''
-						}
-                    </td>`;
-						}
-
-						this.benefitsList += salaryBenefits + yearlyBenefits + '</tr>';
-
-						// sub benefits
-						if (benefit.sub_benefits && benefit.sub_benefits.length) {
-							benefit.sub_benefits.forEach((info: any) => {
-								const subBenefit = `<tr>
-                        <td>${info.name}</td>  <td>${parseFloat(info?.value).toFixed(2)} ${
-									this.websiteSettings.default_currency
-								} <span>(${info?.percentage})</span></td>`;
-
-								let yearlySubBenefit = '';
-								// show sub yearly Benefits
-								if (this.formGroup.value.showYearlyBenefits) {
-									yearlySubBenefit = `<td> ${parseFloat(String(info?.value * 12)).toFixed(2)} ${
-										this.websiteSettings.default_currency
-									} <span>(${info?.percentage})</span></td>`;
-								}
-
-								this.benefitsList += subBenefit + yearlySubBenefit + '</tr>';
-							});
-						}
-					});
-
-					if (this.totalBenefitsValue) {
-						const totalBenefits = `<tr>
-                <td> <strong>${this.translateService.instant(
-					'settings.offer_settings.salary_to_be_offered',
-				)}</strong></td>
-                <td><strong>${
-					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
-				}</td></strong>`;
-
-						let totalYearlyBenefits = '';
-						// show total yearly Benefits
-						if (this.formGroup.value.showYearlyBenefits) {
-							totalYearlyBenefits = ` <td><strong>${
-								parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) +
-								' ' +
-								this.websiteSettings.default_currency
-							}</strong></td>`;
-						}
-
-						this.benefitsList += totalBenefits + totalYearlyBenefits + '</tr>';
-					}
-
-					this.benefitsList += `</tbody>
-                </tbody></table>`;
+		const salary = event?.control?.value || event;
+		const params = {
+			salary,
+			units: this.salaryScaleSelectedUnits,
+		};
+		this.benefitsList = '';
+		this.applicationDetailService.calculateBenefits(this.applicationId, params).subscribe(data => {
+			if (data.length === 0) {
+				this.assignBenefits({
+					_id: null,
+					benefits: [],
+					sum: 0,
+				});
+			} else if (data.length === 1) {
+				this.assignBenefits(data[0]);
+			} else if (data.length > 1) {
+				if (this.offerBenefitsModal) {
+					this.offerBenefitsModal.dismiss();
 				}
-
-				this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
-			});
+				this.offerBenefitsModal = this.modalService.open(OfferBenefitsModalComponent, {
+					size: 'lg',
+					centered: true,
+				});
+				this.offerBenefitsModal.componentInstance.benefits = data;
+				this.offerBenefitsModal.result
+					.then(result => {
+						this.assignBenefits(result);
+					})
+					.catch(() => {});
+			}
+		});
 	}
 
+	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
+		this.calculatedBenefits = calculatedBenefits;
+		const benefits = calculatedBenefits.benefits;
+		this.totalBenefitsValue = calculatedBenefits.sum;
+		this.noBenefits = !benefits?.length;
+
+		if (!this.noBenefits) {
+			const mainHeaders = `${this.tableStyle}<table class="main-table"> <tbody>
+                                <tr ${this.cellBorder}>
+                                <!--we need to keep this in english always for ltr-->
+                                <th ${this.cellBorder} class="ltr">${this.translateService.instant(
+				'settings.offer_settings.salary_benefits_en',
+			)}</th>
+                                <th ${this.cellBorder}>${this.translateService.instant(
+				'settings.offer_settings.monthly',
+			)}</th>
+                                `;
+
+			// show yearly header
+			let yearlyHeader = '';
+			if (this.formGroup.value.showYearlyBenefits) {
+				yearlyHeader = `<th ${this.cellBorder}>${this.translateService.instant(
+					'settings.offer_settings.yearly',
+				)}</th>`;
+			}
+			// we need to keep this in arabic always for rtl
+			const arabicBenefit = `<th ${this.cellBorder} class="rtl"><strong>
+                                        ${this.translateService.instant('settings.offer_settings.salary_benefits_ar')}
+                                 </th>`;
+			this.benefitsList = mainHeaders + yearlyHeader + arabicBenefit + '</tr>';
+
+			benefits.forEach((benefit: any) => {
+				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
+                        <td ${this.cellBorder}> ${
+					benefit.value
+						? parseFloat(benefit?.value).toFixed(2) + ' ' + this.websiteSettings.default_currency
+						: ''
+				}
+                    </td>
+                     `;
+
+				let yearlyBenefits = '';
+				// show yearly benefits
+				if (this.formGroup.value.showYearlyBenefits) {
+					yearlyBenefits = `
+                        <td ${this.cellBorder}> ${
+						benefit.value
+							? parseFloat(String(benefit?.value * 12)).toFixed(2) +
+							  ' ' +
+							  this.websiteSettings.default_currency
+							: ''
+					}
+                    </td>`;
+				}
+
+				this.benefitsList +=
+					salaryBenefits +
+					yearlyBenefits +
+					`<td ${this.cellBorder} class="rtl">${benefit?.translations.AR.name}</td>` +
+					'</tr>';
+
+				// sub benefits
+				if (benefit.sub_benefits && benefit.sub_benefits.length) {
+					benefit.sub_benefits.forEach((info: any) => {
+						const subBenefit = `<tr>
+                        <td ${this.cellBorder} class="ltr">${info.name}</td>  <td ${this.cellBorder}>${parseFloat(
+							info?.value,
+						).toFixed(2)} ${this.websiteSettings.default_currency}</td>
+                        `;
+						let yearlySubBenefit = '';
+						// show sub yearly Benefits
+						if (this.formGroup.value.showYearlyBenefits) {
+							yearlySubBenefit = `<td ${this.cellBorder} style="font-weight: bold;"><strong>${parseFloat(
+								String(info?.value * 12),
+							).toFixed(2)} ${this.websiteSettings.default_currency}</strong></td>`;
+						}
+						this.benefitsList +=
+							subBenefit +
+							yearlySubBenefit +
+							`<td ${this.cellBorder} class="rtl">${info.name}</td>` +
+							'</tr>';
+					});
+				}
+			});
+
+			if (this.totalBenefitsValue) {
+				const totalBenefits = `<tr>
+                <td ${this.cellBorder} class="ltr"> <strong>${this.translateService.instant(
+					'settings.offer_settings.salary_to_be_offered_en',
+				)}</strong></td>
+                <td ${this.cellBorder}><strong>${
+					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
+				}</strong></td> `;
+
+				let totalYearlyBenefits = '';
+				// show total yearly Benefits
+				if (this.formGroup.value.showYearlyBenefits) {
+					totalYearlyBenefits = ` <td ${this.cellBorder}><strong>${
+						parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) +
+						' ' +
+						this.websiteSettings.default_currency
+					}</strong></td>`;
+				}
+
+				this.benefitsList +=
+					totalBenefits +
+					totalYearlyBenefits +
+					`<td ${this.cellBorder} class="rtl"> <strong>${this.translateService.instant(
+						'settings.offer_settings.salary_to_be_offered_ar',
+					)}</strong></td></tr>`;
+			}
+
+			this.benefitsList += `</tbody>
+                </tbody></table>`;
+		}
+		this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
+	}
+
+	// format benefit table based on benefit variable
+	formatBenefitsTable(className: string = ''): string {
+		if (className) {
+			const parser = new DOMParser();
+			const generatedDomElement = parser.parseFromString(this.benefitsList, 'text/html');
+			const elements = generatedDomElement.body.getElementsByClassName(className) as any;
+			while (elements.length > 0) {
+				elements[0].parentNode.removeChild(elements[0]);
+			}
+			return generatedDomElement.body.innerHTML;
+		}
+
+		return this.benefitsList;
+	}
 	get benefits(): FormControl {
 		return this.formGroup.controls.benefitsInput as FormControl;
 	}
@@ -298,13 +369,16 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[], unitsList: any): void {
+		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		scalesLevelsList.forEach((scaleLevel: SalaryScaleLevel, index: number) => {
 			this.salaryScaleLevels.push(
 				new FormGroup({
 					name: this.inputsGenerator.generateFormControl(this.salaryScaleLevelInputs),
 				}),
 			);
-
+			scaleLevel.units.forEach((unit: SalaryRangeUnit) => {
+				unit.name = unit.translations?.[currentLanguage]?.name;
+			});
 			const dropDownList = this.talentAcquisitionService.fillDropDownOption(scaleLevel.units);
 
 			// to preselect value
@@ -328,6 +402,7 @@ export class OfferDetailsFormComponent implements OnInit {
 							id: index,
 							key: unit.key,
 							value: unit.value,
+							translations: unit.translations,
 						};
 					}),
 					config: {
@@ -338,13 +413,17 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 
 		setTimeout(() => {
-			this.generateSalaryScale();
+			this.salaryScaleLevelChanged();
 		});
 	}
 
 	getOfferInformation(): void {
 		this.applicationDetailService.getOfferInformation(this.applicationId).subscribe((data: any) => {
 			this.offerInformation = data;
+			const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+			data.job_post.extra_details.salary_scale_units.forEach((unit: Unit) => {
+				unit.name = unit.translations?.[currentLanguage]?.name;
+			});
 			this.getSalaryScaleUnits(data.job_post.extra_details.salary_scale_units);
 		});
 	}
@@ -367,37 +446,30 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	salaryScaleLevelChanged(): void {
-		this.generateSalaryScale();
+		this.salaryScaleSelectedUnits = Object.values(this.formGroup.value.salaryScaleLevels)
+			.map((selectedUnit: any) => selectedUnit.name)
+			.filter(unit => unit) as string[];
+		if (this.salaryScaleSelectedUnits.length) {
+			this.generateSalaryScale();
+		}
+		if (this.formGroup.value.salaryToBeOffer) {
+			this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
+		}
 	}
 
 	generateSalaryScale(): void {
-		let first = true;
-		this.formGroup.value.salaryScaleLevels.forEach((selectedUnit: any) => {
-			if (selectedUnit.name) {
-				if (first) {
-					this.scaleRangeParam = `?units=${selectedUnit.name}`;
-					first = false;
+		this.applicationDetailService.generateSalaryScale({ units: this.salaryScaleSelectedUnits }).subscribe(
+			(data: SalaryRange) => {
+				if (data.range_from && data.range_to) {
+					this.salaryScale = `${data.range_from} - ${data.range_to}`;
 				} else {
-					this.scaleRangeParam += `&units=${selectedUnit.name}`;
-				}
-			}
-		});
-		if (this.scaleRangeParam) {
-			this.applicationDetailService.generateSalaryScale(this.scaleRangeParam).subscribe(
-				(data: SalaryRange) => {
-					if (data.range_from && data.range_to) {
-						this.salaryScale = `${data.range_from} - ${data.range_to}`;
-					} else {
-						this.salaryScale = '-';
-					}
-				},
-				() => {
 					this.salaryScale = '-';
-				},
-			);
-		} else {
-			this.salaryScale = ' -';
-		}
+				}
+			},
+			() => {
+				this.salaryScale = '-';
+			},
+		);
 	}
 
 	editorInputChanged(editorContent: string): void {
@@ -439,7 +511,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 					return item.name;
 				}),
-				offer_letter_content: this.generateTemplate(false),
+				offer_letter_content: this.editorContent,
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
 				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 			});
@@ -455,7 +527,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					? this.jobPost.basic_details.org_structure?.name
 					: '${Company_Name}',
 			},
-			{ name: '${Applicant_Name}', value: this.application.jobseeker?.full_name },
+			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{
 				name: '${Project_Location}',
 				value: `${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
@@ -470,13 +542,13 @@ export class OfferDetailsFormComponent implements OnInit {
 				name: '${Yearly_Salary}',
 				value: (this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.websiteSettings.default_currency,
 			},
-			{ name: '${Candidate_Nationality}', value: this.application.jobseeker?.nationality?.job_seeker },
-			{ name: '${Candidate_ID_Number}', value: this.application.jobseeker?.national_id || '' },
+			{ name: '${Candidate_Nationality}', value: this.application?.jobseeker?.nationality?.job_seeker },
+			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
 			{
 				name: '${Candidate_Address}',
-				value: `${this.application.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application.jobseeker?.current_country_of_residence?.job_seeker}`,
+				value: `${this.application?.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application?.jobseeker?.current_country_of_residence?.job_seeker}`,
 			},
-			{ name: '${Candidate_Phone_Number}', value: this.application.jobseeker?.mobile_number },
+			{ name: '${Candidate_Phone_Number}', value: this.application?.jobseeker?.mobile_number },
 			{
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
@@ -484,29 +556,53 @@ export class OfferDetailsFormComponent implements OnInit {
 					: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
 			},
 			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
-			{ name: '${Candidate_Email}', value: this.application.jobseeker?.email },
-			{ name: '${Benefits}', value: this.benefitsList },
+			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },
+			{ name: '${Benefits}', value: this.formatBenefitsTable() },
+			{ name: '${Benefits_Ltr}', value: this.formatBenefitsTable('rtl') },
+			{ name: '${Benefits_Rtl}', value: this.formatBenefitsTable('ltr') },
 			{ name: '${Candidate_Gender}', value: this.application.jobseeker?.gender?.job_seeker },
 			{
 				name: '${Candidate_Country_Of_Residence}',
-				value: this.application.jobseeker?.current_country_of_residence.job_seeker,
+				value: this.application?.jobseeker?.current_country_of_residence?.job_seeker,
 			},
 			{
 				name: '${Candidate_City_Of_Residence}',
-				value: this.application.jobseeker?.current_city_of_residence.job_seeker,
+				value: this.application?.jobseeker?.current_city_of_residence?.job_seeker,
 			},
 			{
 				name: '${Candidate_Date_Of_Birth}',
-				value: yearMonthDay(generateDateObject(this.application.jobseeker?.date_of_birth)),
+				value: yearMonthDay(generateDateObject(this.application?.jobseeker?.date_of_birth)),
 			},
-			{ name: '${Candidate_Marital_Status}', value: this.application.jobseeker?.marital_status?.job_seeker },
+			{ name: '${Candidate_Marital_Status}', value: this.application?.jobseeker?.marital_status?.job_seeker },
 			{
 				name: '${Org_Structure_Units}',
 				value: this.generateOrgStructureUnits(this.application.job_post.basic_details.org_structure_units),
 			},
 			{
+				name: '${Org_Structure_Units_Ltr}',
+				value: this.generateOrgStructureUnits(
+					this.application.job_post.basic_details.org_structure_units,
+					'ltr',
+				),
+			},
+			{
+				name: '${Org_Structure_Units_Rtl}',
+				value: this.generateOrgStructureUnits(
+					this.application.job_post.basic_details.org_structure_units,
+					'rtl',
+				),
+			},
+			{
 				name: '${Salary_Scale_Units}',
-				value: this.generateSalaryScaleUnits(this.application.job_post.extra_details.salary_scale_units),
+				value: this.generateSalaryScaleUnits(),
+			},
+			{
+				name: '${Salary_Scale_Units_Ltr}',
+				value: this.generateSalaryScaleUnits('ltr'),
+			},
+			{
+				name: '${Salary_Scale_Units_Rtl}',
+				value: this.generateSalaryScaleUnits('rtl'),
 			},
 		];
 
@@ -520,118 +616,57 @@ export class OfferDetailsFormComponent implements OnInit {
 		return '';
 	}
 
-	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[]): string {
+	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[], className: string = ''): string {
 		if (!orgStructureUnits) {
 			return '';
 		}
-		let orgStructureUnitsString = '<table><tbody><tr>';
+		let orgStructureUnitsString = `${this.tableStyle} <table class="main-table"><tbody>`;
 		orgStructureUnits.forEach(orgStructureUnit => {
-			orgStructureUnitsString += '<td>' + orgStructureUnit.name + '</td>';
+			orgStructureUnitsString += '<tr>';
+			if (className === 'ltr' || !className) {
+				orgStructureUnitsString += ` <td ${this.cellBorder} class="ltr">${orgStructureUnit?.translations?.EN?.name}</td>`;
+			}
+			if (className === 'rtl' || !className) {
+				orgStructureUnitsString += `<td ${this.cellBorder} class="rtl">${orgStructureUnit?.translations?.AR?.name}</td>`;
+			}
+			orgStructureUnitsString += '<tr/>';
 		});
-		orgStructureUnitsString += '</tr></tbody></table>';
+		orgStructureUnitsString += '</tbody></table>';
 		return orgStructureUnitsString;
 	}
 
-	generateSalaryScaleUnits(salaryScaleUnits: any[]): string {
-		if (!salaryScaleUnits || !salaryScaleUnits.length) {
+	generateSalaryScaleUnits(className: string = ''): string {
+		// generate salary scale units from selected dropdowns
+		const selectedSalaryScaleUnits: { id: string; key: string; translations: Translation; value: string }[] = [];
+		this.salaryScaleSelectedUnits.forEach((selectedUnit: string) => {
+			this.salaryScaleLevelInputs.forEach((input: InputBase) => {
+				input?.options?.forEach((unitOption: any) => {
+					if (selectedUnit === unitOption.key) {
+						selectedSalaryScaleUnits.push(unitOption);
+					}
+				});
+			});
+		});
+
+		if (!selectedSalaryScaleUnits.length) {
 			return '';
 		}
-		let salaryScaleUnitsString = '<table><tbody><tr>';
-		salaryScaleUnits.forEach((salaryScaleUnit: any) => {
-			salaryScaleUnitsString += '<td>' + salaryScaleUnit.name + '</td>';
-		});
-		salaryScaleUnitsString += '</tr></tbody></table>';
+
+		let salaryScaleUnitsString = `${this.tableStyle}<table class="main-table"><tbody>`;
+		selectedSalaryScaleUnits.forEach(
+			(salaryScaleUnit: { id: string; key: string; translations: Translation; value: string }) => {
+				salaryScaleUnitsString += '<tr>';
+				if (className === 'ltr' || !className) {
+					salaryScaleUnitsString += ` <td ${this.cellBorder} class="ltr">${salaryScaleUnit?.translations?.EN?.name}</td>`;
+				}
+				if (className === 'rtl' || !className) {
+					salaryScaleUnitsString += `<td ${this.cellBorder} class="rtl">${salaryScaleUnit?.translations?.AR?.name}</td>`;
+				}
+				salaryScaleUnitsString += '<tr/>';
+			},
+		);
+		salaryScaleUnitsString += '</tbody></table>';
 		return salaryScaleUnitsString;
-	}
-
-	generateTemplate(preview: boolean): any {
-		this.isOfferEditModeActive = true;
-		const editorContent = document.createElement('div');
-		editorContent.innerHTML = this.editorContent;
-		this.editorService.formatBulletDirection(editorContent);
-
-		const arabicFont = preview ? 'FS-Albert-Arabic-Web' : 'FS Albert Arabic Web';
-		return `
-                    <!doctype html>
-                    <html lang="en">
-                    <head>
-                        <meta  http-equiv="Content-Type" content="text/html;charset=UTF-8">
-                        <title>Offer</title>
-                        <style>
-                        body {
-                            font-family: 'Ubuntu', ${arabicFont}, sans-serif;
-                        }
-                        table {
-                        width: 100%;
-                         border-collapse: collapse;
-                        border-spacing: 0;
-                        }
-                        tbody {
-                            width: 100%;
-                        }
-                        td, th {
-                            min-width: 3em!important;
-                               padding: 0 10px!important;
-                                border: 1px solid #bfbfbf;
-                                font-size: 15px;
-                                font-weight: normal!important;
-                                text-align: left;
-                        }
-                        img {
-                            max-width: 100%;
-                        }
-
-                         .image-style-align-right{
-                         float: right;
-                         }
-                          .image-style-align-left {
-
-                            float: left;
-                          }
-                          .offer-container  figure {
-                                margin: auto;
-                          }
-                          li {
-                            font-size: 15px;
-                            font-weight:400;
-                            margin:0;
-                            padding: 0;
-                          }
-                          p,li {
-                        text-align: left;
-                        line-height: 20px!important;
-                        }
-                        span {
-                        line-height: 20px!important;
-                        }
-                            ul,
-                          p {
-                            display: block!important;
-                            margin-block-start: 4px;
-                            margin-block-end: 4px;
-                            margin-inline-start: 0px;
-                            margin-inline-end: 0px;
-                            line-height: 20px !important;
-                            margin: 0!important;
-                            padding: 0;
-                            border-width: 0px;
-                            border-style: initial;
-                            border-color: initial;
-                            border-image: initial;
-                            font-size: 15px;
-                        }
-
-                        .ck-content .table {
-                            margin: 0!important;
-                        }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="offer-container">
-                            ${editorContent.innerHTML}
-                        </div>
-                    </body>
-                    </html>`;
 	}
 
 	offerLettersSearched(event: any): void {

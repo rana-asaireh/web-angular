@@ -7,6 +7,7 @@ import { DropdownValuesModule } from './dropdown-values/dropdown-values.module';
 import { SettingsModule } from './settings/settings.module';
 import { RolesModule } from './roles/roles.module';
 import { ManPowerPlanModule } from './man-power-plan/man-power-plan.module';
+import { DynamicDocumentsModule } from './dynamic-document/dynamic-documents.module';
 
 @NgModule({
 	imports: [
@@ -17,6 +18,7 @@ import { ManPowerPlanModule } from './man-power-plan/man-power-plan.module';
 		SettingsModule,
 		RolesModule,
 		ManPowerPlanModule,
+		DynamicDocumentsModule,
 	],
 })
 export class AdminModule {}

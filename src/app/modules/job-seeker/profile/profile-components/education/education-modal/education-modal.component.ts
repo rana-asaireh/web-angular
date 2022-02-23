@@ -32,6 +32,7 @@ export class EducationModalComponent implements OnInit {
 		key: '',
 	};
 	websiteSettings!: WebsiteSettings;
+	loading = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -47,6 +48,7 @@ export class EducationModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
+			this.loading = true;
 			this.formGroup.value.education_information.forEach((item: any) => {
 				item.currently_studying = !!item.currently_studying;
 				if (item?.university_or_school?.length) {
@@ -61,13 +63,18 @@ export class EducationModalComponent implements OnInit {
 					}
 				});
 			});
-			this.profileService.submitEducation(this.formGroup.value).subscribe(() => {
-				this.toastService.show('job_seeker.education_update_success', {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.modal.close(true);
-			});
+			this.profileService.submitEducation(this.formGroup.value).subscribe(
+				() => {
+					this.toastService.show('job_seeker.education_update_success', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.modal.close(true);
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 		}
 	}
 

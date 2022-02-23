@@ -6,6 +6,7 @@
 	(checkboxUpdated)="optionSelected($event, inputData)"
 	(radioUpdated)="optionSelected($event, inputData)"
 	(dropdownChanged)="dropDownUpdated($event, inputData)"
+	[datepickerDisabled]="disabled"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="countrySchema && renderCountryWithCity"
@@ -28,4 +29,4 @@
 	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
 ></hyr-dropdown-values-renderer>
-<hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown"></hyr-form-input>
+<hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>

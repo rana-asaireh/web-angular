@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -19,13 +19,15 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
+import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
 	templateUrl: './standard-evaluation-form.component.html',
 	styleUrls: ['./standard-evaluation-form.component.scss'],
 })
-export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
+export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, OnDestroy {
 	@Input() categories: Category[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
@@ -37,6 +39,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
 	@Input() evaluationFormName = '';
 	@Input() interviewId = '';
+	@Input() themeContent = '';
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -53,12 +56,17 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [],
+			isReadOnly: false,
 		},
 		validation: { required: true },
 	});
 	evaluationInformation: { categoryId: string; score: number; allFreeQuestions: boolean; weight: number }[] = [];
 	scoreFullMark = 5;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	themeVariables: ThemeVariables = {
+		isRadio: true,
+	};
+	isLoading = true;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -68,9 +76,11 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		private translateService: TranslateService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private evaluationFormThemeService: EvaluationFormThemeService,
 	) {}
 
 	ngOnInit(): void {
+		this.loadTheme();
 		this.initializeFormGroup();
 		this.prepareEvaluationInformation();
 		if (this.recommendationOptions && this.recommendationOptionsInput.config) {
@@ -83,11 +93,72 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		}
 	}
 
+	loadTheme(): void {
+		if (this.themeContent) {
+			this.applyTheme(this.themeContent);
+			this.isLoading = false;
+		} else {
+			this.evaluationFormThemeService.getActive().subscribe(theme => {
+				if (theme) {
+					this.applyTheme(theme.content);
+				}
+				this.isLoading = false;
+			});
+		}
+	}
+
+	applyTheme(content: string): void {
+		const style = document.createElement('style');
+		style.id = 'evaluationFormThemeDesign';
+		document.head.appendChild(style);
+		// Check if isRadio variable in theme or not
+		const isRadioMatch = content.match('isRadio [a-z]+');
+		if (isRadioMatch?.length) {
+			// This variable will define the type of radio inside the form
+			// if false it will be normal radio button
+			// if true it will be as buttons
+			this.themeVariables.isRadio = isRadioMatch[0].split(' ')[1] === 'true';
+			if (this.recommendationOptionsInput.config) {
+				this.recommendationOptionsInput.config.isNgbRadio = this.themeVariables.isRadio;
+			}
+
+			if (!this.themeVariables.isRadio) {
+				// Assign the width based on the number of criterias to maintain the general shape of design
+				const radioWidth = (1 / this.markingCriteria.length) * 100 + '%';
+				content += `.form-content .evaluation-category .evaluation-category-header .criteria-header > p { width: ${radioWidth} !important; }`;
+				this.categories.forEach((category, index) => {
+					const onlyYesOrNo = category.criteria.every(
+						criteria => criteria.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
+					);
+					if (onlyYesOrNo) {
+						// If this category only contains yes or no questions (hide criteria header)
+						content += `.standard-evaluation-form .category-${index} .evaluation-category .evaluation-category-header .criteria-header { display: none !important; }`;
+					} else {
+						// Modify the yes_or_no width to match the headers, to fix the alignment of questions
+						const modifyRadioSize =
+							category.criteria.some(
+								criteria => criteria.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION,
+							) &&
+							category.criteria.some(
+								criteria =>
+									criteria.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION ||
+									criteria.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
+							);
+						if (modifyRadioSize) {
+							content += `.category-${index} .custom-radio-container .custom-radio { width: ${radioWidth} !important; }`;
+						}
+					}
+				});
+			}
+		}
+
+		style.appendChild(document.createTextNode(content));
+	}
+
 	ngAfterViewInit(): void {
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 			this.setRecommendationOptionsValue(this.formValue);
-			this.setInterviewerDate(this.formValue);
 			this.ref.detectChanges();
 		}
 		if (this.disableForm) {
@@ -281,5 +352,12 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		});
 		// the calculated score is out of 100, convert it to out of 5
 		this.totalScore = this.totalScore / 20.0;
+	}
+
+	ngOnDestroy(): void {
+		const oldStyle = document.getElementById('evaluationFormThemeDesign');
+		if (oldStyle) {
+			oldStyle.remove();
+		}
 	}
 }

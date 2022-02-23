@@ -21,6 +21,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Output() dropdownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
 	@Output() dropdownScrolled = new EventEmitter<any>();
+	@Output() addTag = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
 	@ViewChild('select') select!: any;
@@ -94,7 +95,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		this.dropdownScrolled.emit({ event, input: this.input, scrollContainer });
 	}
 
-	ngOnInit(): void {		
+	ngOnInit(): void {
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;

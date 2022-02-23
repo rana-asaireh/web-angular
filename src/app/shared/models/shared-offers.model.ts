@@ -1,5 +1,7 @@
 import { WithFullName } from '@shared/models/with-full-name.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
+import { JobPost } from './job-post-item.model';
+import { JobSeeker } from './applicant';
 
 export interface ApprovedByJobseeker {
 	approved: number;
@@ -20,6 +22,8 @@ export interface SharedOffersModel {
 	createdAt: Date;
 	updatedAt: Date;
 	current_approver: string;
+	job_post: JobPost;
+	job_seeker: JobSeeker;
 }
 
 export interface SharedOffersModels extends PaginatedResponse {

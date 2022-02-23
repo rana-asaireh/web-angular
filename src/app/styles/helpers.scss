@@ -236,3 +236,17 @@ ngb-pagination {
 .d-contents {
 	display: contents;
 }
+
+.print-only {
+	display: none;
+}
+
+@media print {
+	.hide-on-print {
+		display: none !important;
+	}
+
+	.print-only {
+		display: block !important;
+	}
+}

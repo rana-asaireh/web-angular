@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { APPLICATION_STAGES } from '@shared/constants';
+import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -10,7 +12,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./applicants-top-bar.component.scss'],
 })
 export class ApplicantsTopBarComponent implements OnInit {
-	constructor(public modalService: NgbModal) {}
+	constructor(public modalService: NgbModal, private translate: TranslateService) {}
 
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
@@ -31,10 +33,16 @@ export class ApplicantsTopBarComponent implements OnInit {
 	};
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() jobQuestionnaireId: string | undefined;
+	@Input() isLoading = false;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
+	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
+	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
+	filters: string[] = [];
+	questionnaireName = '';
 	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
 
@@ -48,6 +56,25 @@ export class ApplicantsTopBarComponent implements OnInit {
 	}
 
 	closeModal(): void {
+		this.isLoading = false;
 		this.modalService.dismissAll();
+	}
+
+	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
+		this.filters = questionnaireFilter.filters.map(
+			filter => `${this.translate.instant(filter?.label || '')} : ${filter.answer.join(', ')}`,
+		);
+		this.questionnaireName = questionnaireFilter?.name || '';
+
+		this.questionnaireFilterSubmitted.emit(this.formatData(questionnaireFilter));
+	}
+	// this used to customize the data which will be sent through request query.
+	// remove not needed params.
+	formatData(data: JobQuestionsFilterResult): JobQuestionsFilterResult {
+		delete data.name;
+		data.filters = data.filters.map(filter => {
+			return { label: filter.label, answer: filter.answer };
+		});
+		return data;
 	}
 }

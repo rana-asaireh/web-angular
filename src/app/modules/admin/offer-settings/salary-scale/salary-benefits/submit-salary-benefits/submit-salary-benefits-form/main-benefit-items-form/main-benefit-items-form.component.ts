@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -8,6 +8,7 @@ import { SALARY_BENEFITS_TYPES } from '@shared/constants';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { BenefitTypeModalComponent } from './benefit-type-modal/benefit-type-modal.component';
+import { Language } from '@shared/models/language';
 
 @Component({
 	selector: 'hyr-main-benefit-items-form',
@@ -23,9 +24,9 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	) {}
 
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() name!: InputBase;
 	@Input() amount!: InputBase;
 	@Input() percentage!: InputBase;
+	@Input() availableLanguages: Language[] = [];
 	benefitTypeModalReference: NgbModalRef | null = null;
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
@@ -92,7 +93,15 @@ export class MainBenefitItemsFormComponent implements OnInit {
 			case this.SALARY_BENEFITS_TYPES.FREE_TEXT:
 				this.mainBenefits.push(
 					new FormGroup({
-						name: this.inputsGenerator.generateFormControl(this.name),
+						translations: this.fb.array(
+							this.availableLanguages.map((language: Language) => {
+								return new FormGroup({
+									[language.abbreviation]: new FormGroup({
+										name: new FormControl(),
+									}),
+								});
+							}),
+						),
 						index: this.inputsGenerator.generateFormControl(
 							new TextBox({
 								key: 'index',
@@ -108,7 +117,15 @@ export class MainBenefitItemsFormComponent implements OnInit {
 			case this.SALARY_BENEFITS_TYPES.AMOUNT:
 				this.mainBenefits.push(
 					new FormGroup({
-						name: this.inputsGenerator.generateFormControl(this.name),
+						translations: this.fb.array(
+							this.availableLanguages.map((language: Language) => {
+								return new FormGroup({
+									[language.abbreviation]: new FormGroup({
+										name: new FormControl(),
+									}),
+								});
+							}),
+						),
 						amount: this.inputsGenerator.generateFormControl(this.amount),
 						index: this.inputsGenerator.generateFormControl(
 							new TextBox({
@@ -126,7 +143,15 @@ export class MainBenefitItemsFormComponent implements OnInit {
 				this.activeTab = this.SALARY_BENEFITS_TYPES.PERCENTAGE;
 				this.mainBenefits.push(
 					new FormGroup({
-						name: this.inputsGenerator.generateFormControl(this.name),
+						translations: this.fb.array(
+							this.availableLanguages.map((language: Language) => {
+								return new FormGroup({
+									[language.abbreviation]: new FormGroup({
+										name: new FormControl(),
+									}),
+								});
+							}),
+						),
 						percentage: this.inputsGenerator.generateFormControl(this.percentage),
 						index: this.inputsGenerator.generateFormControl(
 							new TextBox({

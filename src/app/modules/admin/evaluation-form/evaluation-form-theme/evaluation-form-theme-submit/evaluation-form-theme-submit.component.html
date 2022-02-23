@@ -1,0 +1,48 @@
+<div class="h-100 d-flex flex-column mt-2 bg-white">
+	<div class="page-head align-items-center">
+		<h2 class="text-capitalize fs-20 m-0">
+			{{ 'settings.evaluation_form.theme.' + action | translate }}
+		</h2>
+	</div>
+
+	<div class="p-4">
+		<form
+			(ngSubmit)="onSubmit()"
+			class="d-flex flex-column flex-md-row align-content-center text-capitalize text-headings"
+			[formGroup]="formGroup"
+		>
+			<div class="w-100">
+				<div class="mb-2 row">
+					<div class="col-md-4">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="nameInput"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-md-4">
+						<div class="d-flex flex-column h-100">
+							<label>{{ 'settings.evaluation_form.theme.active' | translate }}</label>
+							<div class="d-flex align-items-center h-100">
+								<hyr-form-input [input]="activeInput" [form]="formGroup"></hyr-form-input>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="mb-2 row">
+					<div class="col-md-8">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="contentInput"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+				<hyr-button
+					type="submit"
+					[classes]="'btn btn-primary text-capitalize'"
+					label="{{ 'others.' + action | translate }}"
+				>
+				</hyr-button>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -34,6 +34,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
+	@Output() inputTypeChanged = new EventEmitter();
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
@@ -264,7 +265,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.max.value = this.inputData.validations?.max;
 			this.minDate.value = !!this.inputData.validations?.min;
 			this.maxDate.value = !!this.inputData.validations?.max;
-			this.inputTypes.value = this.inputData.type;
+			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
@@ -275,6 +276,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 		} else {
 			this.isRequired.value = this.isInputRequired;
+			this.inputTypes.value = this.availableInputTypes[0];
 		}
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
@@ -315,9 +317,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	removeAllControls(): void {
-		Object.keys(this.formGroup.controls).forEach((controlName: string) => {
-			this.formGroup.removeControl(controlName);
-		});
+		this.formGroup.removeControl('inputTypes');
+		this.formGroup.removeControl('inputLabel');
+		this.formGroup.removeControl('inputPlaceHolder');
+		this.formGroup.removeControl('isRequired');
+		this.formGroup.removeControl('isNumber');
+		this.formGroup.removeControl('inputLength');
+		this.formGroup.removeControl('maxLength');
+		this.formGroup.removeControl('withComment');
+		this.formGroup.removeControl('inputValues');
+		this.formGroup.removeControl('dropdownValues');
 	}
 
 	// list of answer options
@@ -385,6 +394,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		} else {
 			this.formGroup.removeControl('dropdownValues');
 		}
+
+		this.inputTypeChanged.emit($event);
 	}
 
 	dropDownValueChanged($event: any): void {

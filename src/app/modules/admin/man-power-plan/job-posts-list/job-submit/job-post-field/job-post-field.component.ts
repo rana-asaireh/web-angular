@@ -47,14 +47,20 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 			// here we have two fields related such as date from / to
 			if (this.field?.children) {
 				this.field?.children.forEach((fieldKey: JobPostField, index: number) => {
-					this.inputSchemas.push(this.jobPostFieldService.generateInputFieldSchema(fieldKey));
-					this.formGroup.addControl(
-						fieldKey.key || '',
-						this.inputsGeneratorService.generateFormControl(this.inputSchemas[index]),
-					);
+					if (fieldKey.key) {
+						this.inputSchemas.push(this.jobPostFieldService.generateInputFieldSchema(fieldKey));
+						// keep form value
+						this.inputSchemas[index].value = this.formGroup.value[fieldKey.key];
+						this.formGroup.addControl(
+							fieldKey.key,
+							this.inputsGeneratorService.generateFormControl(this.inputSchemas[index]),
+						);
+					}
 				});
-			} else if (this.field) {
+			} else if (this.field && this.field.key) {
 				this.inputSchema = this.jobPostFieldService.generateInputFieldSchema(this.field);
+				// keep form value
+				this.inputSchema.value = this.formGroup.value[this.field.key];
 				this.formGroup.addControl(
 					this.field?.key || '',
 					this.inputsGeneratorService.generateFormControl(this.inputSchema),

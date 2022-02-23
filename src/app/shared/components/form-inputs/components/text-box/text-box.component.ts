@@ -12,6 +12,7 @@ import {
 	AfterViewInit,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
@@ -142,5 +143,11 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 			// fire an event to get a list of suggestions on focus
 			this.inputElement.nativeElement.dispatchEvent(new Event('input'));
 		}
+	}
+
+	onItemSelected(event: NgbTypeaheadSelectItemEvent): void {
+		// selectItem is emitted right before an item is selected so we need to set the value for the form control
+		this.form.controls[this.input.key]?.setValue(event.item);
+		this.onChange();
 	}
 }

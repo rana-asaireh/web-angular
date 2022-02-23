@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DYNAMIC_DOCUMENT, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -67,6 +67,7 @@ export class StageFormComponent implements OnInit {
 	canAddNewCheckListItem = true;
 	creatingNewStage = false;
 	stageDetails: Stage | null = null;
+	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -142,10 +143,13 @@ export class StageFormComponent implements OnInit {
 	}
 
 	translateField(item: StageAction): string {
-		return item.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || '';
+		return (
+			item?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || item?.name || ''
+		);
 	}
 
 	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
+		const currentLang = this.translate.currentLang.toUpperCase();
 		return (
 			stageDetails.categories?.map(category => {
 				return {
@@ -156,15 +160,24 @@ export class StageFormComponent implements OnInit {
 							_id: item._id,
 							name: item.name,
 							selectedProjectLocations: item.project_locations?.map((projectLocation: any) => {
-								return { key: projectLocation._id, value: projectLocation.job_seeker };
+								return {
+									key: projectLocation._id,
+									value: projectLocation.translations?.[currentLang]?.job_seeker,
+								};
 							}),
 							selectedCandidateNationalities: item.candidate_nationalities?.map(
 								(candidateNationality: any) => {
-									return { key: candidateNationality._id, value: candidateNationality.job_seeker };
+									return {
+										key: candidateNationality._id,
+										value: candidateNationality.translations?.[currentLang]?.job_seeker,
+									};
 								},
 							),
 							selectedCountryOfResidence: item.countries_of_residence?.map((countryOfResidence: any) => {
-								return { key: countryOfResidence._id, value: countryOfResidence.job_seeker };
+								return {
+									key: countryOfResidence._id,
+									value: countryOfResidence.translations?.[currentLang]?.job_seeker,
+								};
 							}),
 							document: item.document,
 							exclude_project_locations: item.exclude_project_locations,
@@ -172,6 +185,7 @@ export class StageFormComponent implements OnInit {
 							exclude_countries_of_residence: item.exclude_countries_of_residence,
 							two_way_upload: item.two_way_upload,
 							available_for_job_seeker: item.available_for_job_seeker,
+							can_confirm: item.can_confirm,
 							incharge: item.incharge,
 							input_definition: item.input_definition,
 						};

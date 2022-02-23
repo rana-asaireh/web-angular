@@ -15,7 +15,7 @@ export class JobSeekerSettingsService {
 	 * @return Observable
 	 */
 	changePassword(changePasswordData: any): Observable<any> {
-		return this.http.put(apiPaths.jobSeeker.changePassword, changePasswordData).pipe(
+		return this.http.put(apiPaths.auth.changePassword, changePasswordData).pipe(
 			map((data: any) => {
 				return data;
 			}),

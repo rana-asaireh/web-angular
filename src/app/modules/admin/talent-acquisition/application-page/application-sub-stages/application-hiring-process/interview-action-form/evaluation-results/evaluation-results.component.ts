@@ -2,11 +2,12 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, FIXED_ROLES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { EvaluationFormLayoutService } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
+import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationResultsService } from './evaluation-results.service';
 
 @Component({
@@ -18,6 +19,7 @@ export class EvaluationResultsComponent implements OnInit {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
+	@Input() application!: Applicant;
 	canViewEvaluation = false;
 	allEvaluationResults: EvaluationResult[] = [];
 	averageScore = 0;

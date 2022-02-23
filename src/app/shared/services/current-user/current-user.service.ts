@@ -1,11 +1,14 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { LANGUAGE } from '@shared/constants';
 import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
 import { UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
 	providedIn: 'root',
@@ -14,6 +17,8 @@ export class CurrentUserService {
 	translationService: TranslateService | null = null;
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
+	private profilePictureObservable = new BehaviorSubject<any>({});
+	profilePictureObservable$ = this.profilePictureObservable.asObservable();
 	permissions = [];
 	// TODO: unify default language between here and translation service app module
 	private currentLanguage = new BehaviorSubject<any>('ar');
@@ -21,7 +26,12 @@ export class CurrentUserService {
 	headObserver: MutationObserver | null = null;
 	isDynamicRegistrationForm = false;
 
-	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
+	constructor(
+		private localStorageService: LocalStorageService,
+		private router: Router,
+		private injector: Injector,
+		private http: HttpClient,
+	) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
@@ -136,6 +146,7 @@ export class CurrentUserService {
 			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
+		this.profilePictureObservable.next(userData.user?.profile_picture);
 	}
 
 	/**
@@ -161,6 +172,14 @@ export class CurrentUserService {
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		parsedCurrentUserData.token = token;
 		this.setUserData(parsedCurrentUserData, rememberMe);
+	}
+
+	setProfilePicture(profilePicture: string): void {
+		const currentUserData = this.getUserData();
+		currentUserData.user.profile_picture = profilePicture;
+		const rememberMe = !!currentUserData;
+		this.setUserData(currentUserData, rememberMe);
+		this.profilePictureObservable.next(profilePicture);
 	}
 
 	// publish user data to subscribers
@@ -198,6 +217,14 @@ export class CurrentUserService {
 		this.removeUserData();
 		this.router.navigateByUrl('/auth');
 		window.location = window.location;
+	}
+
+	getAvailableLanguages(): Observable<any> {
+		return this.http.get(apiPaths.languages.getAvailableLanguages).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	getUserDefaultPage(): string {

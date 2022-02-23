@@ -3,14 +3,15 @@ import { User } from '@shared/models/user.model';
 import { JobSeeker } from '@shared/models/applicant';
 import { Admin } from '@shared/models/admin.model';
 import { WithFullName } from '@shared/models/with-full-name.model';
+import { AgencyEmployee } from '@shared/models/agency.model';
 
 @Pipe({
 	name: 'fullName',
 })
 export class FullNamePipe implements PipeTransform {
-	transform(user: User | JobSeeker | Admin | null | WithFullName): string {
+	transform(user: User | JobSeeker | Admin | null | WithFullName | AgencyEmployee): string {
 		if (user) {
-			return (user.first_name || '') + ' ' + (user.middle_name || '') + ' ' + (user.last_name || '');
+			return (user.first_name || '') + ' ' + (user?.middle_name || '') + ' ' + (user.last_name || '');
 		}
 		return '';
 	}

@@ -82,9 +82,10 @@ export interface CheckListItem {
 	deleted?: boolean;
 	input_definition?: DynamicInput;
 	// this need for frontend processing
-	selectedProjectLocations?: any;
-	selectedCandidateNationalities?: any;
-	selectedCountryOfResidence?: any;
+	selectedProjectLocations?: any[];
+	selectedCandidateNationalities?: any[];
+	selectedCountryOfResidence?: any[];
+	can_confirm: string[];
 }
 
 export interface ActionCategory {

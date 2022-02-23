@@ -70,6 +70,9 @@ import { InternalDatabaseSectionComponent } from './suggested-candidates/interna
 import { InternalDatabaseItemComponent } from './suggested-candidates/internal-database-section/internal-database-item/internal-database-item.component';
 import { InviteCandidateToJobModalComponent } from './stages/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
 import { CalculateBenchmarkFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/calculate-benchmark-form/calculate-benchmark-form.component';
+import { JobQuestionnaireFilterModalComponent } from './components/job-questionnaire-filter-modal/job-questionnaire-filter-modal.component';
+import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
+import { OfferBenefitsModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-benefits-modal/offer-benefits-modal.component';
 
 const declarations = [
 	StagesComponent,
@@ -108,6 +111,7 @@ const declarations = [
 	UploadCandidateCvModalComponent,
 	ApplicantAnalysisComponent,
 	BulkFeedbackModalComponent,
+	JobQuestionnaireFilterModalComponent,
 	ChecklistWithUploadFormComponent,
 	OfferActionFormComponent,
 	OfferDetailsFormComponent,
@@ -134,9 +138,12 @@ const declarations = [
 	InternalDatabaseSectionComponent,
 	InternalDatabaseItemComponent,
 	InviteCandidateToJobModalComponent,
+	CalculateBenchmarkFormComponent,
+	OfferBenefitsModalComponent,
+	DynamicDocumentModalComponent,
 ];
 @NgModule({
-	declarations: [declarations, CalculateBenchmarkFormComponent],
+	declarations: [...declarations],
 	imports: [
 		CommonModule,
 		TalentAcquisitionRoutingModule,

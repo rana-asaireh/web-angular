@@ -117,6 +117,7 @@ export class UploadCandidateCvModalComponent implements OnInit {
 		value: '',
 		config: {
 			hideTopLabel: true,
+			showPreviewContainer: true,
 			accept: 'image/*',
 			icon: 'portrait',
 			classes: 'text-primary fs-40',
@@ -217,8 +218,6 @@ export class UploadCandidateCvModalComponent implements OnInit {
 	}
 
 	fillDropDownOptions(list: any, dropDown: string): void {
-		this.talentAcquisitionService.fillDropDownOption(list).then((arrayList: any) => {
-			this[dropDown].options = arrayList;
-		});
+		this[dropDown].options = this.talentAcquisitionService.fillDropDownOption(list);
 	}
 }

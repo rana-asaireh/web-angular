@@ -76,7 +76,7 @@ export class LeftNavService {
 				id: '5',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
-				link: '/job-seeker/settings/change-password',
+				link: '/user-settings/change-password',
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
@@ -101,7 +101,7 @@ export class LeftNavService {
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
-				section: 'candidate-saerch',
+				section: 'candidate-search',
 				title: 'candidate_search.candidate_search',
 				id: '8',
 				icon: '<span class="icomoon-candidates"></span>',
@@ -446,6 +446,11 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
 					},
 					{
+						title: 'settings.dynamic_document.header_text',
+						link: '/admin/dynamic-documents',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_LIST),
+					},
+					{
 						title: 'settings.stages_builder.stages_builder',
 						link: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
@@ -477,6 +482,16 @@ export class LeftNavService {
 						title: 'settings.reminders.reminders',
 						link: '/admin/reminders',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
+					},
+					{
+						title: 'settings.extra_fields.extra_fields_menu_item',
+						link: '/admin/job-extra-fields',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
+					},
+					{
+						title: 'settings.exportable_fields.exportable_fields_menu_item',
+						link: '/admin/job-exportable-fields',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_LIST),
 					},
 					{
 						title: 'settings.form_builder.reg_form_builder',

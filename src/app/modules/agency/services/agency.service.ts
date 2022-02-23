@@ -3,10 +3,10 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Agency, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
+import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { Applicants } from '@shared/models/applicant';
-import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ErrorResponse } from '@shared/models/errors.model';
@@ -227,7 +227,7 @@ export class AgencyService {
 			if (buffer) {
 				const rows: BulkCVObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet(1);
+					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
 					const firstRow = sheet.getRow(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
@@ -293,7 +293,7 @@ export class AgencyService {
 	showErrorsListPopup(errorResponse: ErrorResponse): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const errorsMap = {};
-		errorResponse.error.errors.forEach(error => {
+		errorResponse.error?.errors?.forEach(error => {
 			const numberMatch = error.msg.match(/^\d+|\d+\b|\d+(?=\w)/g);
 			const rowNumber = numberMatch ? +numberMatch[0] : 0;
 			const regularExpression = new RegExp(`at row: ` + rowNumber.toString());
@@ -319,5 +319,26 @@ export class AgencyService {
 
 		modal.componentInstance.header = this.translateService.instant('others.validation_errors');
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
+	}
+
+	getDocuments(id: string): Observable<AgencyDocument[]> {
+		return this.http.get(apiPaths.agency.documents.getAll.replace('{id}', id)) as Observable<AgencyDocument[]>;
+	}
+
+	createDocument(document: AgencyDocument): Observable<AgencyDocument> {
+		return this.http.post(apiPaths.agency.documents.create, document) as Observable<AgencyDocument>;
+	}
+
+	updateDocument(id: string, document: AgencyDocument): Observable<AgencyDocument> {
+		return this.http.put(
+			apiPaths.agency.documents.update.replace('{id}', id),
+			document,
+		) as Observable<AgencyDocument>;
+	}
+
+	deleteDocument(agencyId: string, id: string): Observable<AgencyDocument> {
+		return this.http.delete(
+			apiPaths.agency.documents.delete.replace('{id}', id).replace('{agency_id}', agencyId),
+		) as Observable<AgencyDocument>;
 	}
 }

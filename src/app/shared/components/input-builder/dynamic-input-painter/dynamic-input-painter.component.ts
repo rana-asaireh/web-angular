@@ -26,6 +26,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() disabled = false;
 	@Input() renderCountryWithCity = true;
 	@Input() translationsPrefix = '';
+	@Input() showComment = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
@@ -326,9 +327,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 					type: 'phone-input',
 					label: this.inputData.label ? this.inputData.label : 'others.input.label.mobile',
 					config: {
-						isReadOnly: this.disabled,
 						acceptMultiplePhoneControl: this.acceptMultiplePhoneControl,
 						...this.inputData?.config,
+						isReadOnly: this.disabled,
 					},
 					value: this.inputData.answer
 						? Array.isArray(this.inputData.answer?.[0])

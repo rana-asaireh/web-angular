@@ -15,6 +15,7 @@ export interface Criterion {
 	weight: number;
 	type: string;
 	value?: number;
+	question_number?: number;
 }
 
 export interface Category {

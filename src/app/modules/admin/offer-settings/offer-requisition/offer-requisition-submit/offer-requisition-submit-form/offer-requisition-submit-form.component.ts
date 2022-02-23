@@ -196,10 +196,12 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 	}
 
 	loadUsers(searchQuery: any = ''): void {
-		this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: any) => {
-			this.users = users.docs;
-			this.setApprvoers();
-			this.updateSelectedUsers();
-		});
+		this.usersService
+			.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }) })
+			.subscribe((users: any) => {
+				this.users = users.docs;
+				this.setApprvoers();
+				this.updateSelectedUsers();
+			});
 	}
 }

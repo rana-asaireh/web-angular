@@ -11,11 +11,7 @@ import {
 import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import {
-	DROPDOWN_VALUES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
-} from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
@@ -31,7 +27,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup | null = null;
 	@Input() dropdownKey: DROPDOWN_VALUES | null = null;
 	// DROPDOWN_VALUES_SECTION_TYPES
-	@Input() dropdownType = '';
+	@Input() dropdownType = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
@@ -110,7 +106,6 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		}
 		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
-			this.hasTranslations = !DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.includes(this.dropdownKey as DROPDOWN_VALUES);
 			this.fieldSchema = new Dropdown({
 				...this.inputSchema,
 				...(!this.inputSchema?.options?.length && { options: [] }),
@@ -163,15 +158,10 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 						this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && {
 						selectedCountry: this.selectedCountry,
 					}),
-					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sortBy: 'min:asc' }),
+					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
 				};
 				this.listService
-					.getList(
-						apiPaths.admin.dropdownValues[this.dropdownKey],
-						options,
-						this.dropdownType,
-						this.hasTranslations,
-					)
+					.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
 					.subscribe(data => {
 						this.setupDropDownOptions(data.docs);
 					});
@@ -200,7 +190,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: option._id,
-					value: option.job_post || option.job_seeker || option.name,
+					value: option?.[this.dropdownType] || option.name,
 				};
 			}),
 		);

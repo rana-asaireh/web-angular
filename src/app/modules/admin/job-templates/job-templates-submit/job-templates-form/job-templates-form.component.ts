@@ -23,7 +23,6 @@ import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
-import { SkillsService } from '../../../dropdown-values/skills/skills.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -66,9 +65,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			isSearchable: true,
 			currentOption: {},
 		},
-		validation: {
-			required: true,
-		},
 	});
 	sector: InputBase<any> = new Dropdown({
 		key: 'sector',
@@ -80,21 +76,16 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			isSearchable: true,
 			currentOption: {},
 		},
-		validation: {
-			required: true,
-		},
 	});
 	jobRequirements: InputBase<string> = new TextArea({
 		key: 'job_requirements',
 		type: 'text',
 		label: 'settings.job_templates.job_requirements',
-		validation: { required: true },
 	});
 	jobDescription: InputBase<string> = new TextArea({
 		key: 'job_description',
 		type: 'text',
 		label: 'settings.job_templates.job_description',
-		validation: { required: true },
 	});
 	jobTitle: InputBase<string> = new TextBox({
 		key: 'job_title',
@@ -183,7 +174,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private salaryScaleService: SalaryScaleService,
 		private ref: ChangeDetectorRef,
 		private listService: ListService,
-		private skillsService: SkillsService,
 		private jobTemplteService: JobTemplateService,
 	) {}
 
@@ -194,22 +184,26 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.functionalArea.config &&
 			this.education.config
 		) {
-			this.sector = this.setupCurrentOption(
-				{
-					id: -1,
-					key: changes.formValue.currentValue.sector._id,
-					value: changes.formValue.currentValue.sector.job_post,
-				},
-				this.sector,
-			);
-			this.functionalArea = this.setupCurrentOption(
-				{
-					id: -1,
-					key: changes.formValue.currentValue.functional_area._id,
-					value: changes.formValue.currentValue.functional_area.job_post,
-				},
-				this.functionalArea,
-			);
+			if (changes.formValue.currentValue.sector) {
+				this.sector = this.setupCurrentOption(
+					{
+						id: -1,
+						key: changes.formValue.currentValue.sector._id,
+						value: changes.formValue.currentValue.sector.job_post,
+					},
+					this.sector,
+				);
+			}
+			if (changes.formValue.currentValue.functional_area) {
+				this.functionalArea = this.setupCurrentOption(
+					{
+						id: -1,
+						key: changes.formValue.currentValue.functional_area._id,
+						value: changes.formValue.currentValue.functional_area.job_post,
+					},
+					this.functionalArea,
+				);
+			}
 			if (changes.formValue.currentValue.minimum_education) {
 				this.education = this.setupCurrentOption(
 					{
@@ -261,8 +255,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.ref.detectChanges();
 			this.formGroup.patchValue({
 				...changes.formValue.currentValue,
-				sector: changes.formValue.currentValue.sector._id,
-				functional_area: changes.formValue.currentValue.functional_area._id,
+				sector: changes.formValue.currentValue.sector?._id,
+				functional_area: changes.formValue.currentValue.functional_area?._id,
 				org_structure_units: orgStructureLevels,
 				salary_scale_units: salaryScaleUnits,
 				...(changes.formValue.currentValue.minimum_education && {
@@ -536,9 +530,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	getSkillList(term = ''): void {
-		this.skillsService.getSkillsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(data => {
-			this.setupDropDownOptions(data.docs || [], this.skills);
-		});
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.skills, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(data => {
+				this.setupDropDownOptions(data?.docs || [], this.skills);
+			});
 	}
 
 	yearsOfExperienceUpdated(event: any): void {

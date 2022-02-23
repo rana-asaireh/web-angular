@@ -2,7 +2,6 @@ import { ActivatedRoute } from '@angular/router';
 import { Component, Input, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { Profile } from '@shared/models/profile.model';
-import { Tag } from '@shared/models/tag.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -14,6 +13,7 @@ import {
 } from '@shared/models/registration-form.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ProfileService } from '../../../../job-seeker/profile/services/profile.service';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 
 @Component({
 	selector: 'hyr-candidate-profile',
@@ -41,6 +41,7 @@ export class CandidateProfileComponent implements OnInit {
 		public modalService: NgbModal,
 		public talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private tagsService: TagsService,
 		private profileService: ProfileService,
 	) {}
 
@@ -72,7 +73,7 @@ export class CandidateProfileComponent implements OnInit {
 	}
 
 	addTags(event: any): void {
-		const tags = this.concatenateTags(event, this.profile);
+		const tags = this.tagsService.concatenateTags(event, this.profile);
 		this.submitTags(tags, this.profile._id);
 	}
 
@@ -84,23 +85,6 @@ export class CandidateProfileComponent implements OnInit {
 			});
 			this.closeModal();
 		});
-	}
-
-	concatenateTags($event: any, jobseeker: Profile): Tag[] {
-		const tags = $event?.tags?.map((tag: any) => {
-			return {
-				name: tag.label,
-			};
-		});
-
-		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
-			return {
-				name: tag.name,
-			};
-		});
-
-		const newTags = tags ? [...tags] : [];
-		return [...oldTags, ...newTags];
 	}
 
 	closeModal(): void {

@@ -2,7 +2,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials, USER_TYPES } from '@shared/constants';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -26,6 +26,8 @@ export class SharedJobsListComponent implements OnInit {
 	params: any = {};
 	filters: any;
 	formGroup: FormGroup = new FormGroup({});
+	USER_TYPES = USER_TYPES;
+
 	constructor(
 		private agencyService: AgencyService,
 		private filterService: FiltersSchemaService,
@@ -33,7 +35,7 @@ export class SharedJobsListComponent implements OnInit {
 		private translateService: TranslateService,
 		private ref: ChangeDetectorRef,
 		private translate: TranslateService,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
