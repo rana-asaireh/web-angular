@@ -89,6 +89,7 @@ export interface JobSeeker {
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
 	registration_form: RegistrationFormItemModel;
+	created_at?: Date;
 }
 
 export interface DocumentDetailRequested {

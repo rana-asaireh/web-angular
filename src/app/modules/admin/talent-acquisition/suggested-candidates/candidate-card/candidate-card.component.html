@@ -43,10 +43,14 @@
 				<span class="fs-14">
 					{{ profile?.registration_form?.name }}
 				</span>
-				<span class="fs-14"
-					>{{ 'talent_acquisition.last_seen' | translate }}:
-					{{ profile.last_activity_date | localizedDate: 'd MMMM, y' }}</span
-				>
+				<span class="fs-14" *ngIf="profile.created_at">
+					{{ 'job_seeker.registration_date' | translate }}:
+					{{ profile?.created_at | localizedDate: 'd MMM, y' }}
+				</span>
+				<span class="fs-14" *ngIf="profile.last_login_date">
+					{{ 'job_seeker.last_seen' | translate }}:
+					{{ profile?.last_login_date | localizedDate: 'd MMM, y' }}
+				</span>
 				<span class="fs-14 text-primary"
 					>{{ 'talent_acquisition.reference_id' | translate }}:
 					<span class="text-primary">{{ profile.job_seeker_sequential_id }}</span>
