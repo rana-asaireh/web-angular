@@ -325,7 +325,8 @@
             "age_groups": "Age Groups",
             "project_fields": "Project Fields",
             "project_subfields": "Project Subfields",
-            "certificates": "Certificates"
+            "certificates": "Certificates",
+            "currencies": "Currencies"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",

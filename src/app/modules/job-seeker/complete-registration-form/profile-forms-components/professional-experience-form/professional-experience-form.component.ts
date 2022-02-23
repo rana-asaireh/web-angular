@@ -6,11 +6,12 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
@@ -133,6 +134,15 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
+	preferredCurrency: DynamicInput = {
+		key: 'preferred_currency',
+		label: 'job_seeker.preferred_currency',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
+		validations: {
+			exists: true,
+		},
+	};
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -342,6 +352,11 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 											this.sectionFormData,
 									  ),
 						});
+					} else if (item.name === 'preferred_currency') {
+						this.professionalExperiencesForms.controls[item.name].patchValue(
+							this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData) ||
+								this.websiteSettings.default_currency_obj?._id,
+						);
 					} else {
 						this.professionalExperiencesForms.controls[item.name].patchValue(
 							this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData),

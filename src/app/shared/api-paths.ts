@@ -220,6 +220,9 @@ export const apiPaths = {
 				update: environment.apiPath + '/certifications/{id}?type={type}',
 				delete: environment.apiPath + '/certifications/{id}?type={type}',
 			},
+			currencies: {
+				list: `${environment.apiPath}/currency`,
+			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
 			update: `${environment.apiPath}/drop-downs/{id}?q={type}`,

@@ -308,7 +308,8 @@
 			"project_fields": "حقول المشروع",
 			"project_subfields": "الحقول الفرعية للمشروع",
 			"certificates": "الشهادات",
-			"benefits": "الميزات"
+			"benefits": "الميزات",
+			"currencies": "العملات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",

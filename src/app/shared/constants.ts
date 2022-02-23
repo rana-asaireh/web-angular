@@ -511,6 +511,7 @@ export enum DROPDOWN_VALUES {
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
+	CURRENCIES = 'currencies',
 }
 
 export const COPY_JOB_POST_TYPES = {

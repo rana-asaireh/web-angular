@@ -64,7 +64,8 @@
 					<span class="fs-14" *ngIf="item.label === 'driving_license'">
 						{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
 					</span>
-					<span class="fs-12 mx-2" *ngIf="item.extraValue">
+					<span *ngIf="item.extraValue"> - </span>
+					<span class="fs-12 font-italic" *ngIf="item.extraValue">
 						{{ item.extraValue }}
 					</span>
 				</div>
