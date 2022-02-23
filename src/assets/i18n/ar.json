@@ -3016,6 +3016,7 @@
 		"hidden_fields": "الحقول المخفية",
 		"job_application": "طلب الوظيفة",
 		"can_apply_candidate_to_job": "تقديم مرشح للوظيفة",
+        "prevent_apply_for_more_than_one_job": "المنع من التقديم لاكثر من وظيفة",
 		"nationalities": "الجنسيات",
 		"nationality": "الجنسية",
 		"age": "العمر",
