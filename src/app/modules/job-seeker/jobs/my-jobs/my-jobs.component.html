@@ -23,7 +23,7 @@
 			<hyr-my-job-item
 				[jobItem]="jobItem"
 				*ngFor="let jobItem of myJobsList.docs"
-				(offerUpdated)="loadMyJobs(1)"
+				(offerUpdated)="loadMyJobs(pagination.page)"
 			></hyr-my-job-item>
 			<hyr-pagination
 				*ngIf="myJobsList && myJobsList.totalPages > 1"
