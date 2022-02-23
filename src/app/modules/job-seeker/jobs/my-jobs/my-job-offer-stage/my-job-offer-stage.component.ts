@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ApplicationDetailService } from '../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -26,6 +26,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	@Input() jobItem!: Applicant;
 	@ViewChild('reasonModal') reasonModal: any;
+	@Output() itemUpdated = new EventEmitter();
 	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
@@ -71,6 +72,7 @@ export class MyJobOfferStageComponent implements OnInit {
 			})
 			.subscribe(() => {
 				this.isOfferActionButtonShown = false;
+				this.itemUpdated.emit();
 				this.toastService.show(
 					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
 					{
