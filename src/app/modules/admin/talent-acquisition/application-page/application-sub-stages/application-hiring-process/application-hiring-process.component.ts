@@ -10,13 +10,15 @@ import {
 	TOAST_DEFAULT_DELAY,
 	STAGE_ORDER,
 	DYNAMIC_DOCUMENT,
+	MEETING_LINK_TYPES,
+	MEETING_LINK_SOURCE,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { combineLatest, Observable } from 'rxjs';
+import { combineLatest, Observable, Subscription } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -31,6 +33,9 @@ import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { AuthService } from 'src/app/modules/auth/auth.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -71,6 +76,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isBoardingListActionVisible = false;
 	isProfileApprovalActionVisible = false;
 	interviewSlot!: InterviewSlotGET;
+	websiteSettings!: WebsiteSettings;
+	msalAuthSubscription!: Subscription;
+	inviteBtnDisabled = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -82,6 +90,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private processFilterService: ProcessFiltersService,
 		private checklistActionService: ChecklistActionService,
 		private dynamicDocumentService: DynamicDocumentService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
@@ -101,6 +111,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					});
 			}
 		}
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
+		});
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -333,14 +350,45 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				Object.keys(this.selectedDates).length)
 		) {
 			const formValue = this.interviewForm.value;
-			this.talentAcquisitionService
-				.inviteCandidate({
-					job_application: this.application._id,
-					type: formValue.interviewTimeType,
-					interviewers: formValue.interviewers,
-					slots: getInterviewPayloadSlots(formValue, this.selectedDates),
-				})
-				.subscribe(() => {
+			if (
+				this.websiteSettings?.msteams_settings?.enabled &&
+				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
+				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			) {
+				if (this.msalAuthSubscription) {
+					this.msalAuthSubscription.unsubscribe();
+				}
+				this.msalAuthSubscription = this.authService
+					.microsoftAuth(this.websiteSettings.msteams_settings.required_fields.client_id)
+					.subscribe(
+						(response: { accessToken: string }) => {
+							formValue.access_token = response.accessToken;
+							this.submitInviteInterview(formValue);
+						},
+						error => {
+							this.toastService.show(error.message, {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+					);
+			} else {
+				this.submitInviteInterview(formValue);
+			}
+		}
+	}
+
+	submitInviteInterview(formValue: any): void {
+		this.inviteBtnDisabled = true;
+		this.talentAcquisitionService
+			.inviteCandidate({
+				job_application: this.application._id,
+				type: formValue.interviewTimeType,
+				interviewers: formValue.interviewers,
+				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
+			})
+			.subscribe(
+				() => {
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
 						{
@@ -354,8 +402,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
-				});
-		}
+					this.inviteBtnDisabled = false;
+				},
+				() => (this.inviteBtnDisabled = false),
+			);
 	}
 
 	isCurrentUseAJobPostRecruiter(): boolean {

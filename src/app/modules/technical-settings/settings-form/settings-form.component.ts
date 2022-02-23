@@ -6,7 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -17,6 +17,7 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -157,6 +158,34 @@ export class SettingsFormComponent implements OnInit {
 			{ id: 11, key: 'marital_status', value: 'marital_status' },
 		],
 	});
+	msTeamsEnabled: DynamicInput = {
+		key: 'msteams_enabled',
+		label: 'technical_settings.microsoft_teams.enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		validations: {
+			exists: true,
+		},
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
+	msTeamsApiLink: DynamicInput = {
+		key: 'msteams_api_link',
+		label: 'technical_settings.microsoft_teams.api_link',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+	msTeamsClientId: DynamicInput = {
+		key: 'msteams_client_id',
+		label: 'technical_settings.microsoft_teams.client_id',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -224,6 +253,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.prevent_candidate_from_apply_more_than_job =
 				websiteSettings.prevent_candidate_from_apply_more_than_job;
 			formValue.hidden_fields = websiteSettings.hidden_fields;
+			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
+			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
+			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
@@ -300,6 +332,9 @@ export class SettingsFormComponent implements OnInit {
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
 				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
+				msteams_enabled: this.formGroup.value.msteams_enabled,
+				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
+				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),
@@ -383,6 +418,17 @@ export class SettingsFormComponent implements OnInit {
 				},
 				this.jobPostSector,
 			) as any;
+		}
+		this.msTeamsEnabledChanged(websiteSettings.msteams_settings?.enabled);
+	}
+
+	msTeamsEnabledChanged(value: boolean): void {
+		if (value) {
+			this.formGroup.get(this.msTeamsApiLink.key)?.enable();
+			this.formGroup.get(this.msTeamsClientId.key)?.enable();
+		} else {
+			this.formGroup.get(this.msTeamsApiLink.key)?.disable();
+			this.formGroup.get(this.msTeamsClientId.key)?.disable();
 		}
 	}
 }

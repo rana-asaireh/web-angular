@@ -32,6 +32,7 @@ export function getInterviewPayloadSlots(formValue: any, selectedDates?: Selecte
 									link: formValue.interviewId,
 									passcode: formValue.interviewPassCode || '',
 									type: formValue.meetingLinkType,
+									access_token: formValue.access_token,
 								},
 						  ]
 						: [],
@@ -70,6 +71,7 @@ export function getInterviewPayloadSlots(formValue: any, selectedDates?: Selecte
 											link: formValue.interviewId,
 											passcode: formValue.interviewPassCode || '',
 											type: formValue.meetingLinkType,
+											access_token: formValue.access_token,
 										},
 								  ]
 								: [],

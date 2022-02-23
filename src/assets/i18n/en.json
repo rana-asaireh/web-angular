@@ -2253,7 +2253,11 @@
         "select_first_page": "Select first page",
         "please_select_applications_first": "Please select applications first",
         "documents": "Documents",
-        "date_of_upload": "Date of upload"
+        "date_of_upload": "Date of upload",
+        "meeting_link_source": "Meeting Link Source",
+        "manual": "Manual",
+        "generated": "Generated",
+        "generated_hint": "Link generation is only supported to work and school accounts"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
@@ -3247,7 +3251,13 @@
         "criteriaGender": "criteriaGender",
         "criteriaApplicantNationality": "criteriaApplicantNationality",
         "date_of_birth": "date_of_birth",
-        "marital_status": "marital_status"
+        "marital_status": "marital_status",
+        "microsoft_teams": {
+            "title": "Microsoft Teams",
+            "enabled": "Enabled",
+            "api_link": "MSTeams API Link",
+            "client_id": "MSTeams Client Id"
+        }
     },
     "internal_database": {
         "current_status": "Current Status",

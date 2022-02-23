@@ -3,7 +3,15 @@ import { TalentAcquisitionService } from '../services/talent-acquisition.service
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants';
-import { BULK_ACTIONS, FIXED_ROLES, getPaginationInitials, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	BULK_ACTIONS,
+	FIXED_ROLES,
+	getPaginationInitials,
+	LANGUAGE,
+	MEETING_LINK_SOURCE,
+	MEETING_LINK_TYPES,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants, SelectionAction } from '@shared/models/applicant';
@@ -25,6 +33,8 @@ import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
+import { AuthService } from 'src/app/modules/auth/auth.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-stages',
@@ -69,6 +79,7 @@ export class StagesComponent implements OnInit {
 	interviewStage = false;
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
+	msalAuthSubscription!: Subscription;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -80,6 +91,7 @@ export class StagesComponent implements OnInit {
 		private permissionsService: PermissionsService,
 		private location: Location,
 		private currentUserService: CurrentUserService,
+		private authService: AuthService,
 	) {}
 
 	ngOnInit(): void {
@@ -626,6 +638,34 @@ export class StagesComponent implements OnInit {
 	}
 
 	doBulkInterview(data: any): void {
+		if (
+			this.websiteSettings?.msteams_settings?.enabled &&
+			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
+			data.interview_details.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		) {
+			if (this.msalAuthSubscription) {
+				this.msalAuthSubscription.unsubscribe();
+			}
+			this.msalAuthSubscription = this.authService
+				.microsoftAuth(this.websiteSettings.msteams_settings.required_fields?.client_id)
+				.subscribe(
+					(response: { accessToken: string }) => {
+						data.interview_details.access_token = response.accessToken;
+						this.submitBulkInterview(data);
+					},
+					error => {
+						this.toastService.show(error.message, {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+					},
+				);
+		} else {
+			this.submitBulkInterview(data);
+		}
+	}
+
+	submitBulkInterview(data: any): void {
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(
 				data.interview_details.date.year,

@@ -2106,7 +2106,11 @@
 		"selected_candidates": "المرشحون المختارون",
 		"please_select_applications_first": "الرجاء اختيار مرشحون",
 		"documents": "المستندات",
-		"date_of_upload": "تاريخ الرفع"
+		"date_of_upload": "تاريخ الرفع",
+		"meeting_link_source": "مصدر رابط الاجتماع",
+		"manual": "يدوي",
+		"generated": "تلقائي",
+		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -3058,7 +3062,13 @@
 		"criteriaGender": "معايير الجنس",
 		"criteriaApplicantNationality": "معايير جنسية مقدم الطلب",
 		"date_of_birth": "تاريخ_الميلاد",
-		"marital_status": "الحالة_الزوجبة"
+		"marital_status": "الحالة_الزوجبة",
+		"microsoft_teams": {
+			"title": "Microsoft Teams",
+			"enabled": "فعال",
+			"api_link": "لنك الAPI",
+			"client_id": "رقم العميل"
+		}
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
