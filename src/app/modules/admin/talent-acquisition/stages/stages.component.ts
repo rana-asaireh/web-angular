@@ -32,6 +32,7 @@ import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisiti
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { AuthService } from 'src/app/modules/auth/auth.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-stages',
@@ -76,6 +77,7 @@ export class StagesComponent implements OnInit {
 	selectedAll = false;
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
+	msalAuthSubscription!: Subscription;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -608,18 +610,23 @@ export class StagesComponent implements OnInit {
 			this.websiteSettings?.msteams_settings?.enabled &&
 			data.interview_details.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
 		) {
-			this.authService.microsoftAuth(this.websiteSettings.msteams_settings.required_fields?.client_id).subscribe(
-				(response: { accessToken: string }) => {
-					data.interview_details.access_token = response.accessToken;
-					this.submitBulkInterview(data);
-				},
-				error => {
-					this.toastService.show(error.message, {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-				},
-			);
+			if (this.msalAuthSubscription) {
+				this.msalAuthSubscription.unsubscribe();
+			}
+			this.msalAuthSubscription = this.authService
+				.microsoftAuth(this.websiteSettings.msteams_settings.required_fields?.client_id)
+				.subscribe(
+					(response: { accessToken: string }) => {
+						data.interview_details.access_token = response.accessToken;
+						this.submitBulkInterview(data);
+					},
+					error => {
+						this.toastService.show(error.message, {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+					},
+				);
 		} else {
 			this.submitBulkInterview(data);
 		}

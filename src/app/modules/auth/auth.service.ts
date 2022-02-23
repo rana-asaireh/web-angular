@@ -12,6 +12,8 @@ export class AuthService {
 	httpOptions = {
 		headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 	};
+	msalAuthChannel = new BroadcastChannel('msal');
+	msalLoginWindow: any;
 	constructor(private http: HttpClient, private currentUser: CurrentUserService) {}
 
 	/**
@@ -119,14 +121,16 @@ export class AuthService {
 	}
 
 	microsoftAuth(clientId: string): Observable<{ accessToken: string }> {
+		if (this.msalLoginWindow) {
+			this.msalLoginWindow.close();
+		}
 		return new Observable(subscribe => {
-			const loginWindow: any = window.open(window.location.origin + '/assets/html/microsoft-login.html');
-			loginWindow.onload = () => {
-				loginWindow.msauth(clientId);
+			this.msalLoginWindow = window.open(window.location.origin + '/assets/html/microsoft-login.html');
+			this.msalLoginWindow.onload = () => {
+				this.msalLoginWindow.msauth(clientId);
 			};
 
-			const msalAuthChannel = new BroadcastChannel('msal');
-			msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
+			this.msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
 				if (response.data.result) {
 					subscribe.next(response.data.response);
 				} else {

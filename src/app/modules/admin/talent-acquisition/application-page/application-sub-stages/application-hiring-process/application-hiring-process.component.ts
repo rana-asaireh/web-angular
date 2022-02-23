@@ -17,7 +17,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { combineLatest, Observable } from 'rxjs';
+import { combineLatest, Observable, Subscription } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -70,6 +70,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		},
 	};
 	websiteSettings!: WebsiteSettings;
+	msalAuthSubscription!: Subscription;
+	inviteBtnDisabled = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -317,7 +319,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.websiteSettings?.msteams_settings?.enabled &&
 				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
 			) {
-				this.authService
+				if (this.msalAuthSubscription) {
+					this.msalAuthSubscription.unsubscribe();
+				}
+				this.msalAuthSubscription = this.authService
 					.microsoftAuth(this.websiteSettings.msteams_settings.required_fields.client_id)
 					.subscribe(
 						(response: { accessToken: string }) => {
@@ -338,6 +343,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	submitInviteInterview(formValue: any): void {
+		this.inviteBtnDisabled = true;
 		this.talentAcquisitionService
 			.inviteCandidate({
 				job_application: this.application._id,
@@ -345,21 +351,25 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				interviewers: formValue.interviewers,
 				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
 			})
-			.subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				this.refreshApplicant.emit();
-				this.interviewActionFromEditMode = false;
-				this.loadActiveInterviewAndEvaluationResults(
-					this.application._id,
-					this.application.current_stage.stage._id,
-				);
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.refreshApplicant.emit();
+					this.interviewActionFromEditMode = false;
+					this.loadActiveInterviewAndEvaluationResults(
+						this.application._id,
+						this.application.current_stage.stage._id,
+					);
+					this.inviteBtnDisabled = false;
+				},
+				() => (this.inviteBtnDisabled = false),
+			);
 	}
 
 	isCurrentUseAJobPostRecruiter(): boolean {

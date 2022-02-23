@@ -62,6 +62,7 @@
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
+							[disabled]="inviteBtnDisabled"
 							[label]="
 								activeInterview && !interviewActionFromEditMode
 									? 'talent_acquisition.reschedule_interview'
