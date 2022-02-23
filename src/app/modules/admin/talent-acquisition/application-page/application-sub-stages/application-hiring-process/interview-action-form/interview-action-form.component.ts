@@ -34,10 +34,11 @@ import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel, LocationList } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId, listToHtmlTable } from '@shared/utilities/object';
+import { isObjectId } from '@shared/utilities/object';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { listToHtmlTable } from '@shared/utilities/interview-utils';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -419,7 +420,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		if (!interview || !interview?.slots?.length) {
 			return '';
 		}
-		const rows: any = [];
+		const rows: string[][] = [];
 		const headers = [this.translateService.instant('talent_acquisition.time_slots')];
 		interview.slots
 			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())

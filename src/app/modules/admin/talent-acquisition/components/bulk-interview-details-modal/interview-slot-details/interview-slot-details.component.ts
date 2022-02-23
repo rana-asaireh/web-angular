@@ -8,10 +8,11 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId, listToHtmlTable } from '@shared/utilities/object';
+import { isObjectId } from '@shared/utilities/object';
 import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
+import { listToHtmlTable } from '@shared/utilities/interview-utils';
 
 @Component({
 	selector: 'hyr-interview-slot-details',
@@ -90,7 +91,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 				}
 			});
 		}
-		const rows: any = [];
+		const rows: string[][] = [];
 		const headers = [
 			this.translateService.instant('talent_acquisition.time_slots'),
 			this.translateService.instant('talent_acquisition.candidates'),
