@@ -206,6 +206,7 @@ export class JobPostSubmitService {
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
 				age_group: !!formData.criteriaAgeGroup,
+				education_level: !!formData.criteriaEducationLevel,
 				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
 			},
 			nominated_candidates: formData.nominated_candidates,
@@ -330,6 +331,7 @@ export class JobPostSubmitService {
 					criteriaGender: !!jobPost.selection_criteria.gender,
 					criteriaLanguage: !!jobPost.selection_criteria.language,
 					criteriaAgeGroup: !!jobPost.selection_criteria.age_group,
+					criteriaEducationLevel: !!jobPost.selection_criteria.education_level,
 					criteriaJobseekerRegistrationForm: !!jobPost.selection_criteria.jobseeker_registration_form,
 			  }
 			: null;

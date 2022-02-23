@@ -54,6 +54,7 @@ export class JobPostFieldService {
 		'criteriaGender',
 		'criteriaLanguage',
 		'criteriaAgeGroup',
+		'criteriaEducationLevel',
 		'criteriaJobseekerRegistrationForm',
 	];
 	// TODO: make sure they render correctly after getting Ihab

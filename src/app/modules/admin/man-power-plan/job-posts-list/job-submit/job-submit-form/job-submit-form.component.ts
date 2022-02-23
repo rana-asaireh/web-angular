@@ -780,6 +780,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 			},
 		},
+		{
+			classes: 'col-md-3 mb-3',
+			key: 'criteriaEducationLevel',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
 	];
 	dropdownValuesLoaded = false;
 	salaryScaleLevelsSchemas: Dropdown[] = [];
