@@ -94,6 +94,7 @@ export class SharedJobItemComponent implements OnInit {
 	openApplyToJobModal(): void {
 		const modalReference = this.modalService.open(UploadCvSubmitComponent, { centered: true, size: 'xl' });
 		modalReference.componentInstance.formValue = {};
+		modalReference.componentInstance.isAgency = true;
 		modalReference.componentInstance.websiteSettings = this.websiteSettings;
 		modalReference.result.then(
 			formData => {

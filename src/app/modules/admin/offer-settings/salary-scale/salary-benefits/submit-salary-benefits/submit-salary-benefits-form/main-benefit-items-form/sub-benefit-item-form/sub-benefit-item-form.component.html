@@ -3,8 +3,17 @@
 		{{ 'settings.offer_settings.total_sub_percentage_should_be_less_than_100' | translate }}
 	</h5>
 	<div class="d-md-flex mb-2 bg-body p-3" *ngFor="let subBenefit of subBenefits.controls; let index = index">
-		<div class="w-100">
-			<hyr-form-input [controlName]="'name'" [input]="name" [form]="subBenefitFormGroup(index)"></hyr-form-input>
+		<div class="d-flex flex-wrap col-md-8 px-0">
+			<div
+				class="col-md-6 mb-2 px-1"
+				*ngFor="let benefitName of namesListArray(index).controls; let nameIndex = index"
+			>
+				<hyr-form-input
+					controlName="name"
+					[input]="getDynamicNameInput(nameIndex)"
+					[form]="nameGroup(index, nameIndex)"
+				></hyr-form-input>
+			</div>
 		</div>
 		<div class="w-100 mx-md-2 my-2 my-md-0">
 			<hyr-form-input
@@ -14,7 +23,7 @@
 				(textBoxUpdated)="percentageUpdated()"
 			></hyr-form-input>
 		</div>
-		<div class="w-auto mt-auto">
+		<div class="w-auto mt-4 pt-2">
 			<hyr-button
 				icon="delete_outline"
 				classes="btn-outline-danger p-1 fs-33"

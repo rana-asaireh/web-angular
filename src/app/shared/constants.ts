@@ -129,6 +129,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
+	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
@@ -566,6 +567,7 @@ export const REMINDERS_LIST = [
 ];
 export const LIMIT_10 = 10;
 export const LIMIT_1000 = 1000;
+export const UNLIMITED = 1000;
 
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
 export const PX_TO_CM = 0.026458;
@@ -654,4 +656,17 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 };
 
+export const BULK_FEEDBACK_SELECTION_CRITERIA = {
+	SELECTED_CANDIDATES: 'selected_candidates',
+	FILTER_BY: 'filter_by',
+};
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
+
+export const BULK_ACTIONS = {
+	INTERVIEW: 'Interview',
+};
+
+export const MEETING_LINK_SOURCE = {
+	GENERATED: 'generated',
+	MANUAL: 'manual',
+};

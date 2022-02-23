@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "export_to_excel_tooltip": "Filtered jobs details will be exported, you can specify the fields from exportable fields tab from settings",
         "total_count": "Total Count",
         "add_new_role": "Add new Role",
         "advanced_filter": "Advanced Filter",
@@ -884,7 +885,8 @@
             "salary_to_be_offered_ar": "الراتب الذي سيتم عرضه",
             "add_sub_benefit": "Add Sub Benefit",
             "sub_benefits": "Sub Benefits",
-            "name_of_sub_benefit": "Name Of Sub Benefit",
+            "name_of_sub_benefit_in_AR": "Name Of Sub Benefit In Arabic",
+            "name_of_sub_benefit_in_EN": "Name Of Sub Benefit In English",
             "are_you_sure_want_to_delete_this_main_benefit": "Are you sure you want to delete this main benefits/deduction?",
             "are_you_sure_want_to_delete_this_sub_benefit": "Are you sure you want to delete this sub benefits/deduction?",
             "are_you_sure_want_to_restore_this_benefit": "Are you sure you want to restore this benefits/deduction?",
@@ -916,7 +918,7 @@
             "in_range_offer_requisition": "In Range Offer Requisition",
             "above_range_offer_requisition": "Above Range Offer Requisition",
             "immediately": "Present",
-            "select_benefit": "Select Benifit"
+            "select_benefit": "Select Benefit"
         },
         "email_templates": {
             "email_templates": "Email Templates",
@@ -970,6 +972,9 @@
             "submit": "Submit"
         },
         "stages_builder": {
+            "joining_date_required": "Joining Date Required",
+            "candidate_signature_required": "Candidate Signature Required",
+            "final_approver_signature_required": "Final Approver Signature Required",
             "stages_builder": "Stages builder",
             "create_new": "Create New",
             "back": "Back",
@@ -1298,6 +1303,8 @@
         "profile_grade": "Grade: {{grade}} out of {{grading_system}}",
         "general_information": "General Information",
         "contact_information": "Contact information",
+        "registration_date": "Registration date",
+        "last_seen": "Last seen",
         "reference": "Reference Id:",
         "summary": "Summary",
         "tags": "#Tags",
@@ -1316,7 +1323,6 @@
         "job_requirements": "Job Requirements",
         "required_skills": "Required Skills",
         "benefits_and_deductions": "Benefits and Deductions",
-        "benefits": "Benefits",
         "interviews": "Interviews",
         "online_video_interview": "Online Video Interview",
         "interviewer": "Interviewer",
@@ -1406,8 +1412,7 @@
         "project_product": "Project Product",
         "remark": "Remark",
         "agency": "Agency",
-        "agencies": "Agencies",
-        "benefits": "Benefits"
+        "agencies": "Agencies"
     },
     "others": {
         "to_the_system": "To The System",
@@ -1485,8 +1490,10 @@
         "print": "Print",
         "arabic": "Arabic",
         "english": "English",
+        "select": "Select",
         "submit_pdf": "Submit PDF",
-        "select": "Select"
+        "clear": "Clear",
+        "download_all": "Download All"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -1539,6 +1546,9 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "latest_status": "Latest status",
+        "stages_clone": "JobPost Applications Stages details",
+        "requested_by": "Requested By",
         "current_job_questionnaire_group": "Current Job Questionnaire Group",
         "job_templates": "Job Templates",
         "job_question_groups": "Job Questions Groups",
@@ -1822,6 +1832,19 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "candidates": "Candidates",
+        "time_slots": "Time slots",
+        "bulk_interview": "Bulk interview",
+        "timezone": "Timezone",
+        "Invitations_details": "Invitations details",
+        "ends_must_greator_start": "Ends time must be greator than starts time",
+        "interview_selection_confirmation": "Are you sure that you want to pick the selected time?",
+        "select_interview_time": "Select interview time",
+        "pending_acceptance": "Pending acceptance",
+        "there_are_no_applications": "There is no application for this slots",
+        "already_has_an_interview": "Already has an interview",
+        "start_time": "Start At",
+        "end_time": "End At",
         "s": "'s",
         "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
         "location": "Location",
@@ -2094,6 +2117,12 @@
         "with_you": "with you",
         "reject_reason": "Reject Reason",
         "approve_comment": "Approve Comment",
+        "joining_date": "Joining Date",
+        "use_mouse_to_draw_signature": "Please use the mouse to draw your signature inside the below box",
+        "or_import_your_signature_image": "Or import your signature image",
+        "signature_image": "Signature Image",
+        "please_add_your_signature": "Please Add Your Signature",
+        "please_add_joining_date": "Please Add Your Joining Date",
         "approve_offer": "Approve Offer",
         "offer_shared_with_approver": "Offer Shared with approver",
         "at_stage": "At stage",
@@ -2218,7 +2247,17 @@
         "job": "Job",
         "view_job_details": "View Job Details",
         "fill": "Fill document",
-        "confirm": "Confirm"
+        "confirm": "Confirm",
+        "selected_candidates": "Selected Candidates",
+        "select_all_pages": "Select all pages",
+        "select_first_page": "Select first page",
+        "please_select_applications_first": "Please select applications first",
+        "documents": "Documents",
+        "date_of_upload": "Date of upload",
+        "meeting_link_source": "Meeting Link Source",
+        "manual": "Manual",
+        "generated": "Generated",
+        "generated_hint": "Link generation is only supported to work and school accounts"
     },
     "candidate_search": {
         "all_candidates": "All candidates",
@@ -3201,6 +3240,7 @@
         "hidden_fields": "Hidden Fields",
         "job_application": "Job Application",
         "can_apply_candidate_to_job": "Can Apply Candidate To Job",
+        "prevent_apply_for_more_than_one_job": "Prevent apply for more than active job",
         "nationalities": "nationalities",
         "nationality": "nationality",
         "age": "age",
@@ -3211,7 +3251,13 @@
         "criteriaGender": "criteriaGender",
         "criteriaApplicantNationality": "criteriaApplicantNationality",
         "date_of_birth": "date_of_birth",
-        "marital_status": "marital_status"
+        "marital_status": "marital_status",
+        "microsoft_teams": {
+            "title": "Microsoft Teams",
+            "enabled": "Enabled",
+            "api_link": "MSTeams API Link",
+            "client_id": "MSTeams Client Id"
+        }
     },
     "internal_database": {
         "current_status": "Current Status",

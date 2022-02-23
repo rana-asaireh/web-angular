@@ -55,6 +55,12 @@ export class ApplicationDetailService {
 								benefit.translations?.[
 									this.currentUserService.getCurrentLanguage().toUpperCase()
 								]?.name;
+							benefit.sub_benefits?.forEach((subBenefit: CalculatedBenefit) => {
+								subBenefit.name =
+									subBenefit.translations?.[
+										this.currentUserService.getCurrentLanguage().toUpperCase()
+									]?.name;
+							});
 						});
 					});
 					return data;
@@ -106,11 +112,14 @@ export class ApplicationDetailService {
 			active,
 		};
 		return this.http
-			.get(apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId), {
-				params,
-			})
+			.get<HiringOfferModel[]>(
+				apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
+				{
+					params,
+				},
+			)
 			.pipe(
-				map((data: any) => {
+				map((data: HiringOfferModel[]) => {
 					/*
 					 * approved = 3 => waiting [approver , jobseeker] still not required from them to approve
 					 * approved = 2 => pending should do action [accept, reject]
@@ -218,5 +227,17 @@ export class ApplicationDetailService {
 					return data;
 				}),
 			);
+	}
+
+	/**
+	 * check if the user can add his signature to the offer
+	 * @return Observable
+	 */
+	requiredApproveOfferFields(params: { offerId: string; query?: string }): Observable<any> {
+		return this.http.get(
+			`${apiPaths.admin.talentAcquisition.requiredApproveOfferFields.replace('{id}', params.offerId)}?${
+				params.query
+			}`,
+		);
 	}
 }

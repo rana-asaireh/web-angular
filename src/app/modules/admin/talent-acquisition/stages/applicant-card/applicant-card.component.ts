@@ -29,13 +29,16 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
+	@Input() selectable = false;
+	@Input() isSelected: boolean | undefined = false;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
+	@Input() interviewStage = false;
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
-		label: 'talent_acquisition.select',
-		value: false,
+		label: '',
+		value: this.isSelected,
 		config: {
 			hideTopLabel: true,
 			classes: 'text-headings fs-14',
@@ -55,6 +58,11 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();
 		}
+
+		if (simpleChanges?.isSelected?.currentValue !== undefined) {
+			this.selectApplicant.value = simpleChanges.isSelected.currentValue;
+			this.formGroup?.controls?.selectApplicant?.setValue(simpleChanges.isSelected.currentValue);
+		}
 	}
 
 	setCurrentStage(): void {
@@ -63,7 +71,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		);
 	}
 
-	formatTags(tagsToFormat: Tag[] = []): void {
+	formatTags(tagsToFormat: Tag[]): void {
 		this.applicantData.jobseeker.tags = tagsToFormat.map((tag: Tag) => {
 			return {
 				...tag,
@@ -129,5 +137,11 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			item?.name ||
 			''
 		);
+	}
+
+	checkboxUpdated(event: any): void {
+		this.applicantData.selected = event.control.value;
+		this.isSelected = event.control.value;
+		this.applicantToggled.emit(this.applicantData._id);
 	}
 }

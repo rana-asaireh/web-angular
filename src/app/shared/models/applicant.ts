@@ -13,6 +13,10 @@ import { InternalDatabaseFields } from './internal-database.model';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
+import { InterviewDetails, Interviewer } from './interview.model';
+import { PaginatedResponse } from './paginated.model';
+import { Item } from './dropdown-values.model';
+import { User } from './user.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -55,7 +59,7 @@ export interface JobSeeker {
 	driving_license: boolean;
 	nationality_id: string;
 	residency_id: string;
-	visa_status: string;
+	visa_status: string | Item;
 	first_name: string;
 	middle_name: string;
 	last_name: string;
@@ -89,6 +93,7 @@ export interface JobSeeker {
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
 	registration_form: RegistrationFormItemModel;
+	created_at?: Date;
 }
 
 export interface DocumentDetailRequested {
@@ -172,6 +177,9 @@ export interface Applicant {
 	uploaded_by?: UploadedBy;
 	rank?: number;
 	questionnaire: JobQuestionsGroup;
+	selected?: boolean;
+	interview_slot?: string;
+	interview?: string;
 }
 
 export interface UploadedBy {
@@ -203,4 +211,49 @@ export interface JobSeekers {
 	hasNextPage?: boolean;
 	prevPage?: any;
 	nextPage?: any;
+}
+
+export interface SelectionAction {
+	key: string;
+	label: string;
+	roles: string[];
+	showConfirmationDialog?: boolean;
+	showRejectDialog?: boolean;
+	confirmationLabel?: string;
+}
+
+export interface InterviewSlots extends PaginatedResponse {
+	docs: InterviewSlot[] | InterviewSlotGET[];
+}
+export interface InterviewSlot {
+	_id: string;
+	time_slots: Date[];
+	applications: [{ time: string; application: string }];
+	job_post: JobPostGETModel;
+	stage: string;
+	interview: any;
+	start_from: string;
+	ends_at: string;
+	created_by: string;
+	timezone: string;
+}
+
+export interface InterviewSlotGET {
+	_id: string;
+	start_from: string;
+	ends_at: string;
+	time_slots: string[];
+	applications: [{ time: string; jobseeker: string }];
+	interviewers: Interviewer[];
+	details: InterviewDetails;
+	timezone: string;
+	created_by: string;
+	evaluation_form: string;
+}
+export interface ApplicantDocument {
+	name: string;
+	file: string;
+	created_at: Date;
+	created_by: User;
+	roles: string;
 }

@@ -5,7 +5,6 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
-import { Applicants } from '@shared/models/applicant';
 import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -15,6 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -176,17 +176,7 @@ export class AgencyService {
 		);
 	}
 
-	getUploadedApplicationsToJobPost(
-		jobPostId: string,
-		options: { page: number; params: { name: string; value: string }[] },
-	): Observable<Applicants> {
-		let params = new HttpParams();
-		params = params.append('job_post', jobPostId);
-		params = params.append('page', options.page + '');
-		params = params.append('sort', 'createdAt:-1');
-		options.params.forEach(param => {
-			params = params.append(param.name, param.value);
-		});
+	getUploadedApplicationsToJobPost(params: {}): Observable<ElasticResponse> {
 		return this.http.get(apiPaths.agency.uploadedApplications, { params }).pipe(
 			map((data: any) => {
 				return data;

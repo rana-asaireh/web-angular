@@ -1,5 +1,6 @@
 {
 	"dashboard": {
+		"export_to_excel_tooltip": "سيتم تصدير تفاصيل الوظائف التي ظهرت من نتائج البحث ، ويمكنك تحديد الحقول من خلال الحقول القابلة للتصدير من الإعدادات",
 		"total_count": "المجموع الكلي",
 		"add_new_role": "أضف دورًا جديدًا",
 		"advanced_filter": "تصفية متقدم",
@@ -307,8 +308,7 @@
 			"age_groups": "الفئات العمرية",
 			"project_fields": "حقول المشروع",
 			"project_subfields": "الحقول الفرعية للمشروع",
-			"certificates": "الشهادات",
-			"benefits": "الميزات"
+			"certificates": "الشهادات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -821,7 +821,8 @@
 			"salary_to_be_offered_ar": "الراتب الذي سيتم عرضه",
 			"add_sub_benefit": "أضف ميزة فرعية",
 			"sub_benefits": "الفوائد الفرعية",
-			"name_of_sub_benefit": "اسم المنفقة الفرعية",
+			"name_of_sub_benefit_in_AR": "اسم المنفعة الفرعية بالعربية",
+			"name_of_sub_benefit_in_EN": "اسم المنفعة الفرعية بالانجليزية",
 			"are_you_sure_want_to_delete_this_main_benefit": "هل أنت متأكد أنك تريد حذف هذه الفوائد/الخصومات الرئيسية؟",
 			"are_you_sure_want_to_delete_this_sub_benefit": "هل أنت متأكد أنك تريد حذف هذه المزيا/الخصومات الفرعية؟",
 			"are_you_sure_want_to_restore_this_benefit": "هل أنت متأكد أنك تريد استعادة هذه الفوائد/الخصومات؟",
@@ -898,6 +899,9 @@
 			"submit": "حفظ"
 		},
 		"stages_builder": {
+			"joining_date_required": "تاريخ الانضمام مطلوب",
+			"candidate_signature_required": "توقيع المرشح مطلوب",
+			"final_approver_signature_required": "توقيع الموافق النهائي مطلوب",
 			"stages_builder": "منشئ المراحل",
 			"create_new": "انشاء جديد",
 			"back": "عودة",
@@ -1225,6 +1229,8 @@
 		"profile_grade": "الدرجة: {{grade}} من {{grading_system}}",
 		"general_information": "معلومات عامة",
 		"contact_information": "معلومات الاتصال",
+		"registration_date": "تاريخ التسجيل",
+		"last_seen": "اخر ظهور",
 		"reference": "الرقم المرجعي:",
 		"summary": "ملخص",
 		"tags": "# العلامات",
@@ -1396,8 +1402,10 @@
 		"print": "طباعة",
 		"arabic": "العربية",
 		"english": "الانجليزية",
+		"select": "اختر",
 		"submit_pdf": "حفظ PDF",
-		"select": "اختر"
+		"clear": "مسح",
+		"download_all": "تحميل الكل"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1452,6 +1460,9 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"latest_status": "الحالة الاخيرة",
+		"stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
+		"requested_by": "عرض طلب الوظيفة من قبل",
 		"current_job_questionnaire_group": "مجموعة استبيان للوظيفة الحالية",
 		"job_code": "كود الوظيفة",
 		"replacements": "الاستبدال",
@@ -1468,7 +1479,7 @@
 		"hiring_managers": "مديري التوظيف",
 		"approvers": "الموافقون",
 		"extra_approvers": "الموافقون الاضافيون",
-		"recruiters": "مسؤول التوظيفون",
+		"recruiters": "مسؤول التوظيف",
 		"no_budgeted_vacancies_found": "لم يتم العثور على وظائف شاغرة في الميزانية",
 		"salary_scale_levels": "مستويات سلم الرواتب",
 		"created_successfully": "تم إنشاؤه بنجاح",
@@ -1676,6 +1687,19 @@
 		"registration_forms": "نماذج التسجيل"
 	},
 	"talent_acquisition": {
+		"candidates": "المرشحون",
+		"time_slots": "الفترات الزمنية",
+		"bulk_interview": "مقابلة جماعية",
+		"timezone": "المنطقة الزمنية",
+		"Invitations_details": "تفاصيل الدعوات",
+		"ends_must_greator_start": "وقت الانتهاء يجب ان يكون اكبر من وقت البداية",
+		"interview_selection_confirmation": "هل أنت متأكد أنك تريد اختيار الوقت المحدد؟",
+		"select_interview_time": "قم بتحديد الوقت الذي يناسبك",
+		"pending_acceptance": "بانتظار الموافقات من قبل المرشحين",
+		"there_are_no_applications": "لا يوجد مشاركين لهذه الفترات الزمنية",
+		"already_has_an_interview": "لديه مقابلة من قبل",
+		"start_time": "تبدأ من",
+		"end_time": "تنتهي عند",
 		"s": "",
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
 		"location": "موقع",
@@ -1814,7 +1838,7 @@
 		"interview_date_time": "تاريخ ووقت المقابلة",
 		"duration": "مدة",
 		"interview_s": "الباحث (S)",
-		"type": "اكتب",
+		"type": "نوع المقابلة",
 		"interview_date": "موعد المقابلة",
 		"view_evaluation_form": "عرض استمارة التقييم",
 		"name_of_evaluator": "اسم المقيم",
@@ -1851,10 +1875,10 @@
 		"move_to_test": "تحرك للاختبار",
 		"interview_type": "نوع المقابلة",
 		"interview_duration": "مدة المقابلة",
-		"interviewers": "المحاورون",
+		"interviewers": "المقابلون",
 		"interview_channel": "قناة المقابلة",
 		"interview_channel.online_interview": "مقابلة عبر الإنترنت",
-		"interview_channel.face_to_face_interview": "وجها لوجه مقابلة",
+		"interview_channel.face_to_face_interview": "مقابلة وجها لوجه",
 		"address_details": "تفاصيل العنوان",
 		"time_zone": "وحدة زمنية",
 		"date": "تاريخ",
@@ -1956,6 +1980,13 @@
 		"reject_reason": "رفض السبب",
 		"approve_reason": "سبب الموافقة",
 		"approve_offer": "الموافقة على العرض",
+		"approve_comment": "تعليق الموافقه",
+		"joining_date": "تاريخ الانضمام",
+		"use_mouse_to_draw_signature": "الرجاء استخدام الفأره لرسم توقعيك في الصندوق الاسفل ",
+		"or_import_your_signature_image": "أو قم بجلب صورة لتوقيعك",
+		"signature_image": "صورة التوقيع",
+		"please_add_your_signature": "الرجاء اضافة توقيعك",
+		"please_add_joining_date": "الرجاء ادخال تاريخ انضمامك",
 		"offer_shared_with_approver": "عرض مشترك مع الموافق",
 		"at_stage": "في المرحلة",
 		"funnel_analytics": "تحليلات القمع",
@@ -2071,7 +2102,15 @@
 		"job": "المسمى الوظيفي",
 		"view_job_details": "عرض تفاصيل الوظيفة",
 		"fill": "ملئ",
-		"confirm": "تأكيد"
+		"confirm": "تأكيد",
+		"selected_candidates": "المرشحون المختارون",
+		"please_select_applications_first": "الرجاء اختيار مرشحون",
+		"documents": "المستندات",
+		"date_of_upload": "تاريخ الرفع",
+		"meeting_link_source": "مصدر رابط الاجتماع",
+		"manual": "يدوي",
+		"generated": "تلقائي",
+		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -3012,6 +3051,7 @@
 		"hidden_fields": "الحقول المخفية",
 		"job_application": "طلب الوظيفة",
 		"can_apply_candidate_to_job": "تقديم مرشح للوظيفة",
+		"prevent_apply_for_more_than_one_job": "المنع من التقديم لاكثر من وظيفة",
 		"nationalities": "الجنسيات",
 		"nationality": "الجنسية",
 		"age": "العمر",
@@ -3022,7 +3062,13 @@
 		"criteriaGender": "معايير الجنس",
 		"criteriaApplicantNationality": "معايير جنسية مقدم الطلب",
 		"date_of_birth": "تاريخ_الميلاد",
-		"marital_status": "الحالة_الزوجبة"
+		"marital_status": "الحالة_الزوجبة",
+		"microsoft_teams": {
+			"title": "Microsoft Teams",
+			"enabled": "فعال",
+			"api_link": "لنك الAPI",
+			"client_id": "رقم العميل"
+		}
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
