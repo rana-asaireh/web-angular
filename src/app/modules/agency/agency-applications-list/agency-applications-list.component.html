@@ -24,6 +24,7 @@
 				[formGroup]="formGroup"
 				(formSubmitted)="filterChanged($event)"
 				(filterChanged)="filterChanged($event)"
+				(queryChanged)="filterChanged($event)"
 				(searchReset)="reset()"
 			></hyr-left-side-filter>
 		</div>

@@ -21,6 +21,7 @@ import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { AgencyService } from '../services/agency.service';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Component({
 	selector: 'hyr-agency-applications-list',
@@ -82,10 +83,10 @@ export class AgencyApplicationsListComponent implements OnInit {
 		});
 	}
 
-	loadApplicationList(page = 1, params: { name: string; value: string }[] = []): void {
+	loadApplicationList(page = 1): void {
 		if (this.jobInfo) {
 			// if jobInfo exists then load uploaded cvs for this job
-			this.loadUploadedCVsList(this.jobInfo?.jobId || '', page, params);
+			this.loadUploadedCVsList(this.jobInfo?.jobId || '', page);
 		} else {
 			// else load shared applications with agency
 			this.loadSharedApplicationsList(page);
@@ -117,10 +118,27 @@ export class AgencyApplicationsListComponent implements OnInit {
 		});
 	}
 
-	loadUploadedCVsList(jobPostId: string, page: number, params: { name: string; value: string }[]): void {
-		this.agencyService.getUploadedApplicationsToJobPost(jobPostId, { page, params }).subscribe(data => {
-			this.applicationList = data;
-			this.setPagination({ page: data.page, collectionSize: data.totalDocs, pageSize: data.limit });
+	loadUploadedCVsList(jobPostId: string, page: number): void {
+		this.params = {
+			...this.params,
+			...(this.agencyId && { agency: this.agencyId }),
+			...(jobPostId && { job_post: jobPostId }),
+			sort: 'createdAt:-1',
+			page,
+		};
+		this.agencyService.getUploadedApplicationsToJobPost(this.params).subscribe((data: ElasticResponse) => {
+			const response = this.processFilterService.parseResponse({
+				data,
+				page: this.pagination.page,
+			});
+			const filters = response.filters;
+			this.fillFilterSections(filters);
+			this.applicationList = response.responseData;
+			this.setPagination({
+				page: this.pagination?.page,
+				collectionSize: data?.hits?.total?.value,
+				pageSize: this.pagination.pageSize,
+			});
 		});
 	}
 
@@ -129,6 +147,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 	}
 
 	fillFilterSections(filters: any): void {
+		const experienceKey = filters?.experience_level?.length ? 'experience_level' : 'experience_levels';
 		const filterSections = [
 			{
 				type: 'custom',
@@ -139,13 +158,19 @@ export class AgencyApplicationsListComponent implements OnInit {
 						type: 'subSection',
 						key: 'country',
 						title: this.translateService.instant('talent_acquisition.country'),
-						children: this.filterService.getSectionCheckboxesList(filters.country, 'country'),
+						children: this.filterService.getSectionCheckboxesList(
+							filters?.country?.length ? filters?.country : filters?.countries,
+							'country',
+						),
 					},
 					{
 						type: 'subSection',
 						key: 'city',
 						title: this.translateService.instant('talent_acquisition.city'),
-						children: this.filterService.getSectionCheckboxesList(filters.city, 'city'),
+						children: this.filterService.getSectionCheckboxesList(
+							filters?.city?.length ? filters.city : filters.cities,
+							'city',
+						),
 					},
 				],
 			},
@@ -195,10 +220,13 @@ export class AgencyApplicationsListComponent implements OnInit {
 			},
 			{
 				type: 'accordion',
-				key: 'experience_level',
+				key: experienceKey,
 				title: this.translateService.instant('job_seeker.experience_level'),
 				dropDownChildren: true,
-				children: this.filterService.getSectionCheckboxesList(filters.experience_level, 'experience_level'),
+				children: this.filterService.getSectionCheckboxesList(
+					filters?.experience_level?.length ? filters.experience_level : filters.experience_levels,
+					experienceKey,
+				),
 			},
 			{
 				type: 'accordion',
@@ -227,7 +255,30 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
 		const formGroupValue = data.formGroupValue || data;
+		const experienceContorl = formGroupValue?.experience_level?.length
+			? formGroupValue?.experience_level
+			: formGroupValue?.experience_levels;
 		const filterSchema = [
+			{
+				name: 'name',
+				control: formGroupValue?.personalInformation?.name,
+				single: true,
+			},
+			{
+				name: 'email',
+				control: formGroupValue?.personalInformation?.email,
+				single: true,
+			},
+			{
+				name: 'mobile',
+				control: formGroupValue?.personalInformation?.mobile_number,
+				single: true,
+			},
+			{
+				name: 'reference_id',
+				control: formGroupValue?.personalInformation?.reference_id,
+				single: true,
+			},
 			{
 				name: 'country',
 				control: formGroupValue?.location?.country,
@@ -238,7 +289,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 			},
 			{
 				name: 'experience_level',
-				control: formGroupValue?.experience_level,
+				control: experienceContorl,
 			},
 			{
 				name: 'gender',
@@ -252,6 +303,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 		];
 		this.params = this.processFilterService.processFilters(filterSchema);
 		this.loadApplicationList();
+		scrollTo();
 	}
 
 	setPagination(pagination: { page: number; collectionSize: number; pageSize: number }): void {
