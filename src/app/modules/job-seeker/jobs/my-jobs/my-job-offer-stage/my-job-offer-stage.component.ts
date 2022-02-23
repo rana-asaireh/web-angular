@@ -26,7 +26,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	@Input() jobItem!: Applicant;
 	@ViewChild('reasonModal') reasonModal: any;
-	@Output() itemUpdated = new EventEmitter();
+	@Output() offerUpdated = new EventEmitter();
 	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
@@ -72,7 +72,7 @@ export class MyJobOfferStageComponent implements OnInit {
 			})
 			.subscribe(() => {
 				this.isOfferActionButtonShown = false;
-				this.itemUpdated.emit();
+				this.offerUpdated.emit();
 				this.toastService.show(
 					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
 					{
