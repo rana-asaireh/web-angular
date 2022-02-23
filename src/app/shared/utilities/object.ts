@@ -13,3 +13,17 @@ export function objectWithoutNullableData(object: any): any {
 		});
 	return objectWithoutEmptyData;
 }
+
+/* listToHtmlTable([["header1","header2"],["col1_value", "col2_value"],["col1_value2", "col2_value"]]) */
+export function listToHtmlTable(data: any): string {
+	const result = ['<table class="w-100 table-striped">'];
+	for (const row of data) {
+		result.push('<tr>');
+		for (const cell of row) {
+			result.push(`<td>${cell}</td>`);
+		}
+		result.push('</tr>');
+	}
+	result.push('</table>');
+	return result.join('');
+}

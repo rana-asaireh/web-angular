@@ -23,7 +23,7 @@
 
 			<div class="d-flex">
 				<div class="d-flex flex-column mr-2">
-					<label> {{ 'talent_acquisition.interview_date_and_time' | translate }}: </label>
+					<label class="mb-4"> {{ 'talent_acquisition.interview_date_and_time' | translate }}: </label>
 					<label *ngIf="getInterviewersList(activeInterview)">
 						{{ 'talent_acquisition.interviewers' | translate }}:
 					</label>
@@ -37,11 +37,12 @@
 					</label>
 				</div>
 				<div class="d-flex flex-column">
-					<div class="mb-2" *ngIf="activeInterview.slots.length > 1">
-						<a role="button" class="text-primary" (click)="openTimeDetailsForInterview(activeInterview)">
-							{{ 'talent_acquisition.open_interview_date_time' | translate }}
-						</a>
-					</div>
+					<hyr-button
+						*ngIf="activeInterview.slots.length > 1"
+						classes="btn-primary mb-2"
+						(clicked)="openTimeDetailsForInterview(activeInterview)"
+						label="talent_acquisition.open_interview_date_time"
+					></hyr-button>
 					<div class="mb-2" *ngIf="activeInterview.slots.length === 1">
 						{{
 							activeInterview.slots[0].time
@@ -58,7 +59,12 @@
 						{{ 'talent_acquisition.min' | translate }}
 					</div>
 					<div class="mb-2">
-						{{ activeInterview.details.type }}
+						<span>{{
+							(activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE
+								? 'talent_acquisition.interview_channel.online_interview'
+								: 'talent_acquisition.interview_channel.face_to_face_interview'
+							) | translate
+						}}</span>
 					</div>
 					<div class="mb-2" *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
 						<a [href]="activeInterview.details.online_meetings[0].link" target="_blank">
@@ -306,7 +312,7 @@
 <ng-template #interviewDateTimePopup>
 	<div
 		*ngIf="selectedInterview"
-		class="d-flex p-3 justify-content-center"
+		class="p-3 justify-content-center text-center"
 		[innerHtml]="getInterviewTimeString(selectedInterview)"
 	></div>
 	<div class="d-flex justify-content-center p-3">

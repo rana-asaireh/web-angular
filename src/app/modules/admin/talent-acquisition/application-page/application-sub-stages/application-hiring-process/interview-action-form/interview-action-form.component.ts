@@ -25,10 +25,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
-import { User } from '@shared/models/user.model';
-import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate } from '@shared/utilities/dates';
+import { fromNgbDateToDate, UTCToTimezone } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -36,9 +34,10 @@ import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel, LocationList } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object';
+import { isObjectId, listToHtmlTable } from '@shared/utilities/object';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -106,7 +105,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewLocation: LocationGetModel | undefined;
 	timezones: Timezone[] = [];
 	TIME_ZONES = TIME_ZONES;
-
+	localizedDatePipe: LocalizedDatePipe;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -120,6 +119,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
+		this.localizedDatePipe = new LocalizedDatePipe(translateService);
 		this.modal = activeModal;
 	}
 
@@ -415,31 +415,20 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key, params);
 	}
 
-	getInterviewDescription(interview: InterviewGETModel): string {
-		return `<strong>${this.fullNamePipe.transform(interview.created_by as User)}</strong> setup a${
-			interview.type === INTERVIEW_CHANNEL.FACE_TO_FACE
-				? ' ' + INTERVIEW_CHANNEL.FACE_TO_FACE
-				: 'n ' + INTERVIEW_CHANNEL.ONLINE
-		} interview at: <br> ${this.getInterviewTimeString(interview)}`;
-	}
-
 	getInterviewTimeString(interview?: InterviewGETModel): string {
-		return (
-			(interview &&
-				interview.slots &&
-				interview?.slots
-					.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
-					.map(slot => {
-						return formatDate(
-							slot.time,
-							'd MMM, y - h:m a',
-							this.translateService.currentLang || this.translateService.langs[0],
-							slot.timezone,
-						);
-					})
-					.join('<br>')) ||
-			''
-		);
+		if (!interview || !interview?.slots?.length) {
+			return '';
+		}
+		const rows: any = [];
+		const headers = [this.translateService.instant('talent_acquisition.time_slots')];
+		interview.slots
+			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
+			.forEach(slot => {
+				rows.push([
+					UTCToTimezone(slot.time.toString(), interview.details.timezone || '', this.localizedDatePipe),
+				]);
+			});
+		return listToHtmlTable([headers, ...rows]);
 	}
 
 	loadEvaluationForms(params = {}): Observable<EvaluationForms> {

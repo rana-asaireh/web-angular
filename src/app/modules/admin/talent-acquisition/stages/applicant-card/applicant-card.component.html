@@ -10,7 +10,7 @@
 			<span
 				*ngIf="interviewStage && !applicantData?.interview && applicantData?.interview_slot"
 				class="mr-1 text-primary fs-13 pl-3"
-				>{{ 'talent_acquisition.invitation_accepting_pending' | translate }}</span
+				>{{ 'talent_acquisition.pending_acceptance' | translate }}</span
 			>
 			<span *ngIf="interviewStage && applicantData?.interview" class="mr-1 text-primary fs-13 pl-3">{{
 				'talent_acquisition.already_has_an_interview' | translate

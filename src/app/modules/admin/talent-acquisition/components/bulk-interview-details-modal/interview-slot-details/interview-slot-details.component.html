@@ -22,7 +22,9 @@
 
 		<div class="d-flex">
 			<div class="d-flex flex-column mr-2">
-				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.interview_date_and_time' | translate }}: </label>
+				<label class="mb-4" *ngIf="!jobSeekerView">
+					{{ 'talent_acquisition.interview_date_and_time' | translate }}:
+				</label>
 				<label *ngIf="interviewerList"> {{ 'talent_acquisition.interviewers' | translate }}: </label>
 				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.start_time' | translate }}: </label>
 				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.end_time' | translate }}: </label>
@@ -39,11 +41,12 @@
 				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.status' | translate }}: </label>
 			</div>
 			<div class="d-flex flex-column">
-				<div class="mb-2" *ngIf="!jobSeekerView && activeInterview.time_slots.length">
-					<a role="button" class="text-primary" (click)="openTimeDetailsForInterview(activeInterview)">
-						{{ 'talent_acquisition.open_interview_date_time' | translate }}
-					</a>
-				</div>
+				<hyr-button
+					*ngIf="!jobSeekerView && activeInterview.time_slots.length"
+					classes="btn-primary mb-2"
+					(clicked)="openTimeDetailsForInterview(activeInterview)"
+					label="talent_acquisition.open_interview_date_time"
+				></hyr-button>
 				<div class="mb-2" *ngIf="interviewerList">
 					{{ interviewerList }}
 				</div>
@@ -64,7 +67,12 @@
 					{{ activeInterview.evaluation_form }}
 				</div>
 				<div class="mb-2">
-					{{ activeInterview.details.type }}
+					<span>{{
+						(activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE
+							? 'talent_acquisition.interview_channel.online_interview'
+							: 'talent_acquisition.interview_channel.face_to_face_interview'
+						) | translate
+					}}</span>
 				</div>
 				<div class="mb-2" *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
 					<a [href]="activeInterview.details.online_meetings[0].link" target="_blank">
@@ -87,7 +95,7 @@
 				<div class="mb-2 text-warning" *ngIf="!jobSeekerView">
 					{{
 						(activeInterview?.applications?.length
-							? 'talent_acquisition.invitation_accepting_pending'
+							? 'talent_acquisition.pending_acceptance'
 							: 'talent_acquisition.there_are_no_applications'
 						) | translate
 					}}
@@ -98,7 +106,11 @@
 </div>
 
 <ng-template #interviewDateTimePopup>
-	<div *ngIf="selectedInterview" class="p-3 justify-content-center" [innerHtml]="interviewTimeString"></div>
+	<div
+		*ngIf="selectedInterview"
+		class="p-3 justify-content-center text-center"
+		[innerHtml]="interviewTimeString"
+	></div>
 	<div class="d-flex justify-content-center p-3">
 		<hyr-button
 			classes="btn-primary"

@@ -8,7 +8,7 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object';
+import { isObjectId, listToHtmlTable } from '@shared/utilities/object';
 import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
@@ -90,21 +90,29 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 				}
 			});
 		}
-		return timeSlots
+		const rows: any = [];
+		const headers = [
+			this.translateService.instant('talent_acquisition.time_slots'),
+			this.translateService.instant('talent_acquisition.candidates'),
+		];
+		timeSlots
 			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
-			.map(slot => {
-				let formattedDate =
-					'<div>' + UTCToTimezone(slot.time.toString(), interview.timezone || '', this.localizedDatePipe);
-				if (slot?.application) {
-					formattedDate += `<a href='/admin/talent-acquisition/application-details/${slot?.application}'> ${
-						slot?.jobseeker || ''
-					}</a>`;
-				}
-				return formattedDate + '</div>';
-			})
-			.join('');
+			.forEach(item => {
+				rows.push([
+					UTCToTimezone(item.time.toString(), interview.timezone || '', this.localizedDatePipe),
+					this.getApplicationLink(item),
+				]);
+			});
+		return listToHtmlTable([headers, ...rows]);
 	}
 
+	getApplicationLink(slot: { time: string; jobseeker?: string; application?: string }): string {
+		return slot?.application
+			? `<a href='/admin/talent-acquisition/application-details/${slot?.application}'> ${
+					slot?.jobseeker || ''
+			  }</a>`
+			: '';
+	}
 	openTimeDetailsForInterview(interview: InterviewSlotGET): void {
 		this.selectedInterview = interview;
 		this.interviewTimeString = this.getInterviewTimeString(interview);
