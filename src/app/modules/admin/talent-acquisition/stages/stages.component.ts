@@ -2,7 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	BULK_FEEDBACK_SELECTION_CRITERIA,
+	getPaginationInitials,
+	LANGUAGE,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -61,6 +66,7 @@ export class StagesComponent implements OnInit {
 	filterSchema: FilterValueSchema[] = [];
 	urlParams: any = {};
 	isLoading = false;
+	selectedAll = false;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -126,7 +132,7 @@ export class StagesComponent implements OnInit {
 		});
 
 		this.stagesList = stages;
-		this.getApplicantsList(this.jobId, undefined, undefined, this.urlParams);
+		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -199,7 +205,10 @@ export class StagesComponent implements OnInit {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
-			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+			if (this.selectedAll) {
+				this.setAllSelected(true);
+			}
+			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicantsList.limit);
 			scrollTo();
 		});
 	}
@@ -255,37 +264,73 @@ export class StagesComponent implements OnInit {
 		this.modalService.dismissAll();
 	}
 
-	applicantToggled(applicantData: Applicant): void {
+	applicantToggled(applicantData: string): void {
+		if (this.selectedAll) {
+			// if select all, we add prefix for id to indicate that this IDS is excluded from the selections.
+			applicantData = 'EX-' + applicantData;
+		}
+
 		const selectedApplicationIndex = this.selectedApplicantsIds.findIndex((id: string) => {
-			return applicantData._id === id;
+			return applicantData === id;
 		});
 
 		if (selectedApplicationIndex < 0) {
-			this.selectedApplicantsIds.push(applicantData._id);
+			this.selectedApplicantsIds.push(applicantData);
 		} else {
 			this.selectedApplicantsIds.splice(selectedApplicationIndex, 1);
 		}
+		this.selectedApplicantsIds = [...this.selectedApplicantsIds];
 	}
 
-	bulkFeedbackSubmitted($event: any): void {
+	bulkFeedbackSubmitted($event: {
+		filter: string;
+		selectedStage: string;
+		selectionCriteria: string;
+		range: { from: number; to: number };
+	}): void {
+		const params = {};
+		if ($event.filter) {
+			params[`${$event.filter}_from`] = $event.range.from;
+			params[`${$event.filter}_to`] = $event.range.to;
+		}
+
+		if (
+			$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
+			!this.selectedAll &&
+			!this.selectedApplicantsIds?.length
+		) {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.please_select_applications_first'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
+
 		const bulkFeedbackData = {
-			from: $event.range?.from,
-			to: $event.range?.to,
-			new_application_stage: $event?.selectedStage.stage,
+			new_application_stage: $event.selectedStage,
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
+			selection_criteria: $event.selectionCriteria,
+			selected_applications: this.selectedApplicantsIds,
+			all_applications: !!this.selectedAll,
+			search_query: this.searchQuery,
 		};
 		this.closeModal();
-
-		this.talentAcquisitionService.submitBulkFeedback(bulkFeedbackData).subscribe(() => {
+		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-
 			// refresh the stages
 			this.getJobDetails(this.jobId);
-			this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
+			this.formGroup.patchValue({
+				selectFirstPage: false,
+				selectAllPagesInput: false,
+			});
+			this.selectedApplicantsIds = [];
 		});
 	}
 
@@ -506,11 +551,39 @@ export class StagesComponent implements OnInit {
 	}
 
 	reset(): void {
+		this.selectedApplicantsIds = [];
+		this.selectedAll = false;
+		this.setAllSelected(false);
+
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 
 	goBack(): void {
 		this.location.back();
+	}
+
+	onSelectFirstPage(event: { checked: boolean }): void {
+		this.selectedAll = false;
+		this.selectedApplicantsIds = [];
+		this.setAllSelected(event.checked);
+		if (!event.checked) {
+			this.selectedApplicantsIds = [];
+		}
+	}
+
+	onSelectAllPages(event: { checked: boolean }): void {
+		this.selectedAll = event.checked;
+		this.selectedApplicantsIds = [];
+		this.setAllSelected(event?.checked || false);
+	}
+
+	setAllSelected(selected: boolean): void {
+		this.applicantsList?.docs.forEach((application: Applicant) => {
+			if (selected && !this.selectedAll) {
+				this.selectedApplicantsIds.push(application._id);
+			}
+			application.selected = selected;
+		});
 	}
 }

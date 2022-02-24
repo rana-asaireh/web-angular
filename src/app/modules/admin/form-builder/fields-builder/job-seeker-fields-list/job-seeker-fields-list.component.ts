@@ -19,6 +19,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Router } from '@angular/router';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
 import { FormGroup } from '@angular/forms';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-job-seeker-fields-list',
@@ -35,6 +37,7 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	jobSeekerFieldsList!: JobSeekerDynamicField;
 	icons = INPUT_BUILDER_INPUTS_ICONS;
 	noResultsFound = false;
+	isDynamicRegistrationForm = false;
 
 	constructor(
 		private fieldsBuilderService: FieldsBuilderService,
@@ -43,11 +46,19 @@ export class JobSeekerFieldsListComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
 		this.getJobSeekerFieldsList();
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+			this.isDynamicRegistrationForm = !!websiteSettings.dynamic_registration_form;
+			if (!websiteSettings.dynamic_registration_form) {
+				this.location.back();
+			}
+		});
 	}
 
 	initRoles(): void {

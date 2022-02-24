@@ -101,9 +101,6 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	initControl(): void {
-		if (this.dropdownKey === DROPDOWN_VALUES.SKILLS) {
-			console.log(this.dropdownKey);
-		}
 		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
 			this.fieldSchema = new Dropdown({
@@ -146,27 +143,26 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		if (this.dropdownKey === DROPDOWN_VALUES.NATIONALITIES) {
 			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
 		}
-		if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
-			this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
-				this.setupDropDownOptions(data.docs);
-			});
-		} else if (this.dropdownKey) {
-			const options = {
-				name: term,
-				...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
-					this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && { selectedCountry: this.selectedCountry }),
-				...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
-			};
-			const dropDownList = apiPaths.admin.dropdownValues[this.dropdownKey];
-			this.listService
-				.getList(
-					apiPaths.admin.dropdownValues[this.dropdownKey],
-					options,
-					dropDownList ? this.dropdownType : this.dropdownKey,
-				)
-				.subscribe(data => {
+		if (this.dropdownKey) {
+			if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
+				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);
 				});
+			} else if (this.dropdownKey) {
+				const options = {
+					name: term,
+					...((this.dropdownKey === DROPDOWN_VALUES.CITIES ||
+						this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) && {
+						selectedCountry: this.selectedCountry,
+					}),
+					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
+				};
+				this.listService
+					.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
+					.subscribe(data => {
+						this.setupDropDownOptions(data.docs);
+					});
+			}
 		}
 	}
 

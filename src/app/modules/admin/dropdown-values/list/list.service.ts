@@ -7,7 +7,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,19 +32,18 @@ export class ListService {
 			if (params[key] === undefined) {
 				delete params[key];
 			}
+			if (key === 'name' && params[key]) {
+				params[key] = encodeURIComponent(params[key]?.toString() || '');
+			}
 		});
 		return this.http
 			.get<List>(path, { params: params as any })
 			.pipe(
 				map((data: any) => {
-					let response;
-					// skills is not elastic search response shape
-					if (apiPathsObject === apiPaths.admin.dropdownValues.skills) {
-						return data;
-					}
-					response = this.processFilterService.parseResponse({
+					const response = this.processFilterService.parseResponse({
 						data,
 						page: params?.page || 1,
+						limit: params.limit,
 					});
 					return response.responseData;
 				}),
@@ -53,6 +51,7 @@ export class ListService {
 					if (this.translateDropDown(data.docs).length) {
 						data.docs = this.translateDropDown(data.docs);
 					}
+
 					return data;
 				}),
 			);
@@ -88,10 +87,9 @@ export class ListService {
 
 	translateDropDown(list: any): any {
 		const lang = this.currentUserService.getCurrentLanguage();
-		let formattedData = [];
 
 		if (lang !== LANGUAGE.EN) {
-			formattedData = list.map((item: DropdownListItem) => {
+			return list.map((item: DropdownListItem) => {
 				return {
 					...item,
 					job_post: item.translations?.AR?.job_post,
@@ -100,6 +98,6 @@ export class ListService {
 			});
 		}
 
-		return formattedData;
+		return list;
 	}
 }

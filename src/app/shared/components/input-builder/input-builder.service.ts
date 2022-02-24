@@ -49,8 +49,8 @@ export class InputBuilderService {
 				};
 			}),
 			dropdown_values_key: formValues.dropdownValues,
-			dynamic_document: formValues.dynamic_document,
 			dependency: formValues.dependency,
+			dynamic_document: formValues.dynamic_document,
 		};
 	}
 

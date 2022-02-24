@@ -9,6 +9,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { upperCase } from '@shared/utilities/string';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-registration-form-builder-list',
@@ -23,6 +25,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	selectedForms: RegistrationForm[] = [];
 	targetList: RegistrationForm[] = [];
 	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
+	isDynamicRegistrationForm = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -30,11 +33,19 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private registrationFormBuilderService: RegistrationFormBuilderService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
 		this.getRegistrationFormList();
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+			this.isDynamicRegistrationForm = !!websiteSettings.dynamic_registration_form;
+			if (!websiteSettings.dynamic_registration_form) {
+				this.location.back();
+			}
+		});
 	}
 
 	initRoles(): void {

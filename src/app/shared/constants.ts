@@ -153,6 +153,7 @@ export const ADMIN_ROLES = {
 	AGENCY_DOCUMENTS_UPDATE: 'agencies_documents_update',
 	AGENCY_DOCUMENTS_DELETE: 'agencies_documents_delete',
 	AGENCY_DOCUMENTS_LIST: 'agencies_documents_list',
+	AGENCY_SHARED_APPLICATIONS: 'agencies_shared_applications',
 	LOCATIONS_UPDATE: 'locations_update',
 	LOCATIONS_DELETE: 'locations_delete',
 	LOCATIONS_CREATE: 'locations_create',
@@ -193,11 +194,6 @@ export const ADMIN_ROLES = {
 	CERTIFICATIONS_CREATE: 'certifications_create',
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
-	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
-	DYNAMIC_DOCUMENT_LIST: 'dynamicDocuments_list',
-	DYNAMIC_DOCUMENT_CREATE: 'dynamicDocuments_create',
-	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
-	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	REGISTRATION_FORM_CREATE: 'registrationForm_create',
 	REGISTRATION_FORM_UPDATE: 'registrationForm_update',
 	REGISTRATION_FORM_DELETE: 'registrationForm_delete',
@@ -206,6 +202,11 @@ export const ADMIN_ROLES = {
 	REGISTRATION_FORM_FIELD_UPDATE: 'formField_update',
 	REGISTRATION_FORM_FIELD_DELETE: 'formField_delete',
 	REGISTRATION_FORM_FIELD_LIST: 'formField_list',
+	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
+	DYNAMIC_DOCUMENT_LIST: 'dynamicDocuments_list',
+	DYNAMIC_DOCUMENT_CREATE: 'dynamicDocuments_create',
+	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
+	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -432,12 +433,14 @@ export const CHECKLIST_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',
 	REJECTED: 'rejected',
+	CONFIRMED: 'confirmed',
 };
 
 export const CHECKLIST_STATUS_CODE = {
 	PENDING: 2,
 	ACCEPTED: 1,
 	REJECTED: 0,
+	CONFIRMED: 4,
 };
 
 export const SALARY_BENEFITS_TYPES = {
@@ -484,7 +487,6 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
-	DYNAMIC_DOCUMENT: 'dynamic_document',
 };
 
 export const INPUT_DEPENDENCY_ACTIONS = {
@@ -628,6 +630,7 @@ export const SERVICE_PROVIDER_GROUPS = {
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
+export const DYNAMIC_DOCUMENT = 'dynamic_document';
 
 export const DROPDOWN_MODELS = {
 	SECTORS: 'Sector',
@@ -688,6 +691,15 @@ export const CONTROLLER_TYPES = {
 	COUNTER: 'counter',
 	PHONE_INPUT: 'phone-input',
 };
+export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
+	UPLOADED_DOCUMENT: 'Uploaded document',
+};
+
+export const BULK_FEEDBACK_SELECTION_CRITERIA = {
+	SELECTED_CANDIDATES: 'selected_candidates',
+	FILTER_BY: 'filter_by',
+};
+export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 
 export const TEXT_INPUT_DEFAULT_MIN_MAX = {
 	min: 1,

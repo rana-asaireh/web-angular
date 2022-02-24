@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, ViewChild, SimpleChanges, OnChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
@@ -21,13 +21,14 @@ import { ShareWithJobProvidersModalComponent } from '../../share-with-job-provid
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
 	templateUrl: './published-post-item.component.html',
 	styleUrls: ['./published-post-item.component.scss'],
 })
-export class PublishedPostItemComponent implements OnInit {
+export class PublishedPostItemComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() websiteSettings!: WebsiteSettings;
@@ -44,6 +45,7 @@ export class PublishedPostItemComponent implements OnInit {
 	numberOfDaysOpen = 0;
 	agenciesString = '';
 	document = document;
+	lastStage = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -69,6 +71,17 @@ export class PublishedPostItemComponent implements OnInit {
 			this.translateCardFields();
 		}
 		this.init();
+		this.lastStage =
+			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
+	}
+
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (simpleChanges.jobPost.currentValue) {
+			this.lastStage =
+				simpleChanges.jobPost.currentValue.stages_clone?.find(
+					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,
+				)?.name || '';
+		}
 	}
 
 	init(): void {
@@ -82,9 +95,6 @@ export class PublishedPostItemComponent implements OnInit {
 		translateDropDownField(this.jobPost.extra_details?.job_country);
 		translateDropDownField(this.jobPost.extra_details?.job_city);
 		translateDropDownField(this.jobPost.extra_details?.sector);
-		if (this.jobPost.last_stage) {
-			this.jobPost.last_stage.name = this.jobPost.last_stage.translations?.AR.name || '';
-		}
 	}
 
 	getStatus(): void {

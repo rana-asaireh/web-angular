@@ -2,11 +2,11 @@
 	*ngIf="inputData && inputData.type != inputBuilderTypes.DROPDOWN_VALUES"
 	[input]="inputSchema"
 	[form]="formGroup"
-	[datepickerDisabled]="disabled"
 	(dateUpdated)="dateUpdated($event, inputData)"
 	(checkboxUpdated)="optionSelected($event, inputData)"
 	(radioUpdated)="optionSelected($event, inputData)"
 	(dropdownChanged)="dropDownUpdated($event, inputData)"
+	[datepickerDisabled]="disabled"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="countrySchema && renderCountryWithCity"

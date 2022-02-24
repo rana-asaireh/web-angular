@@ -37,6 +37,10 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 				this.to = this.toValue;
 			}
 		}
+		if (changes.max) {
+			this.from = this.min;
+			this.to = this.max;
+		}
 	}
 
 	sliderChanged(): void {

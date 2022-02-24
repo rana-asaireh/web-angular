@@ -5,8 +5,8 @@ import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../auth.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { environment } from 'src/environments/environment';
 import { RegistrationForm } from '@shared/models/registration-form.model';
+import { environment } from 'src/environments/environment';
 
 @Component({
 	selector: 'hyr-jobseeker-signup',

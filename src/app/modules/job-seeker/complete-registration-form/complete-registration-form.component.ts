@@ -28,7 +28,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	selectedHighestEducation!: HighestEducation;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	websiteSettings!: WebsiteSettings;
-
+	isNextButtonDisabled = false;
+	isNextButtonEnableDelay = 2000;
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 		private localStorageService: LocalStorageService,
@@ -93,15 +94,20 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 		this.formGroup.markAsUntouched();
 		this.getFormValues();
+		setTimeout(() => {
+			this.isNextButtonDisabled = false;
+		}, this.isNextButtonEnableDelay);
 	}
 
 	back(): void {
+		this.isNextButtonDisabled = true;
 		this.activateStep({
 			index: --this.activeStep,
 		});
 	}
 
 	onSubmit(): void {
+		this.isNextButtonDisabled = true;
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		this.completeRegistrationFormService
@@ -112,28 +118,33 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					this.activeStep,
 				),
 			)
-			.subscribe(() => {
-				const userData = this.currentUserService.getUserData();
+			.subscribe(
+				() => {
+					const userData = this.currentUserService.getUserData();
 
-				// increase the current complete step if its not activated already
-				if (this.activeStep >= userData.user.complete_step) {
-					userData.user.complete_step = userData.user.complete_step + 1;
-				}
+					// increase the current complete step if its not activated already
+					if (this.activeStep >= userData.user.complete_step) {
+						userData.user.complete_step = userData.user.complete_step + 1;
+					}
 
-				if (this.activeStep + 1 !== this.numberOfSteps) {
-					this.activateStep({ index: ++this.activeStep });
-					this.currentUserService.setUserData(userData, true);
-				} else {
-					userData.user.completed = true;
-
-					if (this.localStorageService.getLocalStorageItem('userData')) {
+					if (this.activeStep + 1 !== this.numberOfSteps) {
+						this.activateStep({ index: ++this.activeStep });
 						this.currentUserService.setUserData(userData, true);
 					} else {
-						this.currentUserService.setUserData(userData, false);
+						userData.user.completed = true;
+
+						if (this.localStorageService.getLocalStorageItem('userData')) {
+							this.currentUserService.setUserData(userData, true);
+						} else {
+							this.currentUserService.setUserData(userData, false);
+						}
+						this.router.navigate(['/job-seeker/profile']);
 					}
-					this.router.navigate(['/job-seeker/profile']);
-				}
-			});
+				},
+				() => {
+					this.isNextButtonDisabled = false;
+				},
+			);
 	}
 
 	updateSelectedHighestEducation(selectedHighestEducation: any): void {

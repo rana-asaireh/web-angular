@@ -80,10 +80,11 @@ import { InputDependencyFormComponent } from './components/input-builder/input-b
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
+import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
 import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
-import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
+import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
 
 const components = [
 	TextBoxComponent,
@@ -155,6 +156,7 @@ const components = [
 	InputDependencyComponent,
 	InputDependencyFormComponent,
 	MaterialIconsListComponent,
+	SelectionBarComponent,
 ];
 
 @NgModule({

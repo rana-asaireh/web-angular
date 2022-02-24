@@ -11,7 +11,7 @@
 		</hyr-left-side-filter>
 	</div>
 	<div class="col-md-9">
-		<div class="d-flex justify-content-end">
+		<div class="d-flex justify-content-end" *ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY">
 			<hyr-button
 				type="button"
 				class="w-100 w-sm-auto mt-2 mt-md-0"

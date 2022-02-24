@@ -1,12 +1,14 @@
 import { DropdownListItem } from './dropdown-list-item.model';
 import { JobTemplate } from './job-template.model';
 import { PaginatedResponse } from './paginated.model';
+import { User } from './user.model';
 
 export interface VisaManagementItem {
 	visa_number: number;
 	visa_job: string;
 	allowed_nationality: DropdownListItem[];
 	visa_end_date: string;
+	visa_issue_date: string;
 	visa_status: boolean;
 	notes?: string;
 }
@@ -16,12 +18,14 @@ export interface VisaManagementItemGetModel {
 	visa_job: JobTemplate;
 	allowed_nationality: DropdownListItem[];
 	visa_end_date: string;
+	visa_issue_date: string;
 	visa_status: boolean;
 	notes?: string;
 	deleted: boolean;
 	_id: string;
 	createdAt: Date;
 	updatedAt: Date;
+	jobseeker: User;
 	__v: number;
 }
 

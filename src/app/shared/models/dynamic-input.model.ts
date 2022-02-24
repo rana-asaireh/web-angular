@@ -23,12 +23,12 @@ export interface DynamicInput {
 	pre_defined?: boolean;
 	multiple?: boolean;
 	deleted?: boolean;
-	dynamic_document?: string;
 	dependency?: Dependency[];
 	keyReference?: number;
 	isHidden?: boolean;
 	isHiddenByCompoField?: boolean;
 	flat_field?: boolean;
+	dynamic_document?: string;
 }
 
 export interface DynamicInputConfigs {
