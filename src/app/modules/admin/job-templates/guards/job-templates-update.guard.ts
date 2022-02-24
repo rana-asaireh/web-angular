@@ -7,9 +7,9 @@ import { Observable } from 'rxjs';
 @Injectable({
 	providedIn: 'root',
 })
-export class JobTemplatesUpsertGuard implements CanActivate {
+export class JobTemplatesUpdateGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_CREATE_UPDATE_DELETE);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPDATE);
 	}
 }
