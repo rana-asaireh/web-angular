@@ -654,7 +654,7 @@ export class StagesComponent implements OnInit {
 						this.submitBulkInterview(data);
 					},
 					error => {
-						this.toastService.show(error.message, {
+						this.toastService.show(error?.message, {
 							classname: 'bg-danger text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});

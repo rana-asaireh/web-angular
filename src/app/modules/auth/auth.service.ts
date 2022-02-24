@@ -12,7 +12,7 @@ export class AuthService {
 	httpOptions = {
 		headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 	};
-	msalAuthChannel = new BroadcastChannel('msal');
+	msalAuthChannel: BroadcastChannel | null = null;
 	msalLoginWindow: any;
 	constructor(private http: HttpClient, private currentUser: CurrentUserService) {}
 
@@ -121,6 +121,14 @@ export class AuthService {
 	}
 
 	microsoftAuth(clientId: string): Observable<{ accessToken: string }> {
+		try {
+			this.msalAuthChannel = new BroadcastChannel('msal');
+		} catch (error) {
+			console.log(error);
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
 		if (this.msalLoginWindow) {
 			this.msalLoginWindow.close();
 		}
@@ -129,14 +137,15 @@ export class AuthService {
 			this.msalLoginWindow.onload = () => {
 				this.msalLoginWindow.msauth(clientId);
 			};
-
-			this.msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
-				if (response.data.result) {
-					subscribe.next(response.data.response);
-				} else {
-					subscribe.error(response.data.response);
-				}
-			};
+			if (this.msalAuthChannel) {
+				this.msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
+					if (response.data.result) {
+						subscribe.next(response.data.response);
+					} else {
+						subscribe.error(response.data.response);
+					}
+				};
+			}
 		});
 	}
 }
