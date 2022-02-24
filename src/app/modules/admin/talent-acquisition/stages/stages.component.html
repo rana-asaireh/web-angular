@@ -82,7 +82,6 @@
 			[isSelected]="applicantData?.selected"
 			[defaultCurrency]="defaultCurrency"
 			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
-			[selectable]="!!(activeStage?._id && !activeStage?.final_stage)"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
 		></hyr-applicant-card>
 
