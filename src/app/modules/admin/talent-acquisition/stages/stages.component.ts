@@ -629,6 +629,7 @@ export class StagesComponent implements OnInit {
 		});
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
+		modalReference.componentInstance.fullWidth = true;
 		modalReference.result
 			.then(interviewData => {
 				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });

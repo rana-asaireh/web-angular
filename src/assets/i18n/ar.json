@@ -2070,6 +2070,7 @@
 		"completed": "مكتمل",
 		"fill_evaluation": "تقييم التعبئة",
 		"min": "دقيقة",
+		"custom": "مخصص",
 		"in_number_of_days": "في {{days}} يوم",
 		"status": "حالة",
 		"evaluation_submitted_successfully": "تم إرسال التقييم بنجاح",

@@ -2193,6 +2193,7 @@
         "completed": "Completed",
         "fill_evaluation": "Fill Evaluation",
         "min": "Min",
+        "custom": "Custom",
         "in_number_of_days": "In {{days}} days",
         "status": "Status",
         "evaluation_submitted_successfully": "Evaluation submitted successfully",
