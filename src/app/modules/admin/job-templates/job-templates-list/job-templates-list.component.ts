@@ -30,9 +30,11 @@ export class JobTemplatesListComponent implements OnInit {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
-	canUpsert = false;
 	bulkCvs!: FileUpload;
 	formGroup: FormGroup = new FormGroup({});
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -83,7 +85,17 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.canUpsert = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_CREATE_UPDATE_DELETE);
+		this.canCreate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_CREATE) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canUpdate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPDATE) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canDelete =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DELETE) ||
+			this.currentUserService.isSuperAdmin();
 	}
 
 	getJobTemplates(page = 1, params = {}): void {
