@@ -156,9 +156,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				grade: item.grade,
 				grading_system: item.grading_system,
 				start_date: generateDateObject(item.start_date),
-				end_date: item.currently_studying
-					? generateDateObject(new Date().toISOString())
-					: generateDateObject(item.end_date),
+				end_date: item.currently_studying ? generateDateObject(new Date()) : generateDateObject(item.end_date),
 				currently_studying: item.currently_studying,
 				university_or_school: [
 					{

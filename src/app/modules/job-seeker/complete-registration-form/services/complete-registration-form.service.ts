@@ -91,7 +91,7 @@ export class CompleteRegistrationFormService {
 									}
 									if (education.end_date) {
 										education.end_date = education.currently_studying
-											? new Date().toISOString()
+											? new Date()
 											: yearMonthDay(education.end_date);
 									}
 									return education;
