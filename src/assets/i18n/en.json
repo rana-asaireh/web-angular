@@ -3222,6 +3222,8 @@
         }
     },
     "technical_settings": {
+        "interviews": "Interviews",
+        "interview_time_zone": "Interview Time Zone",
         "add_national_id": "Add National ID",
         "default_values": "Default Values",
         "job_seeker": "Job Seeker",

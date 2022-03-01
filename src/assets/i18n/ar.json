@@ -3035,6 +3035,8 @@
 		}
 	},
 	"technical_settings": {
+		"interviews": "المقابلات",
+        "interview_time_zone": "المنطقة الزمنية للمقابلة",
 		"add_national_id": "أضف الرقم الوطني",
 		"default_values": "القيم الافتراضية",
 		"job_seeker": "الباحث عن عمل",
