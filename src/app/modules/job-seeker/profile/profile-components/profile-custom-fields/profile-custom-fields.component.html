@@ -60,7 +60,7 @@
 						<img
 							*ngIf="
 								field.type === inputBuilderTypes.UPLOAD &&
-								!isDoc(profileData['custom_fields'][field.key])
+								isImage(profileData['custom_fields'][field.key])
 							"
 							[src]="getCustomFieldFile(profileData['custom_fields'][field.key])"
 							height="80"
@@ -72,7 +72,7 @@
 							(clicked)="downloadFile(profileData['custom_fields'][field.key])"
 							*ngIf="
 								field.type === inputBuilderTypes.UPLOAD &&
-								isDoc(profileData['custom_fields'][field.key])
+								!isImage(profileData['custom_fields'][field.key])
 							"
 							classes="btn-primary text-capitalize py-0 px-2 mt-1"
 							label="{{ 'others.get_file' | translate }}"
@@ -149,7 +149,7 @@
 								<img
 									*ngIf="
 										compositeField.type === inputBuilderTypes.UPLOAD &&
-										!isDoc(
+										isImage(
 											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
 										)
 									"
@@ -171,7 +171,7 @@
 									"
 									*ngIf="
 										compositeField.type === inputBuilderTypes.UPLOAD &&
-										isDoc(
+										!isImage(
 											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
 										)
 									"

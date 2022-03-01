@@ -71,7 +71,7 @@ export class RegistrationFormComponent implements OnInit {
 				// delay enable submit buttons until stabilize reg form data
 				setTimeout(() => {
 					this.isSubmitDisabled = false;
-				}, 3000);
+				}, 2000);
 			} else {
 				this.navigateToProfile();
 			}

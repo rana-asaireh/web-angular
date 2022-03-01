@@ -133,7 +133,8 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	}
 
 	createCustomSingleField($event: FormGroup): void {
-		this.fieldsBuilderService.addCustomField($event).subscribe(() => {
+		this.fieldsBuilderService.addCustomField($event).subscribe((data: DynamicInput) => {
+			this.translateService.set(data.key, data.value);
 			this.getJobSeekerFieldsList();
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.new_custom_field_added_successfully'),
@@ -146,7 +147,9 @@ export class JobSeekerFieldsListComponent implements OnInit {
 	}
 
 	updateSingleField($event: { formGroup: FormGroup; field: DynamicInput }): void {
-		this.fieldsBuilderService.updateSingleField($event).subscribe(() => {
+		this.fieldsBuilderService.updateSingleField($event).subscribe((data: DynamicInput) => {
+			console.log(data);
+			this.translateService.set(data.key, data.value);
 			this.getJobSeekerFieldsList();
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.single_field_added_successfully'),

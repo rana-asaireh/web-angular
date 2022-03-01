@@ -41,7 +41,12 @@ export class ExtendedFieldsItemsComponent implements OnChanges {
 		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
 	}
 
-	isDoc(file: string): boolean {
-		return file?.slice(-3) === 'pdf' || file?.slice(-3) === 'ocx' || file?.slice(-3) === 'doc';
+	isImage(file: string): boolean {
+		return (
+			file?.slice(-4) === 'jpeg' ||
+			file?.slice(-3) === 'jpg' ||
+			file?.slice(-3) === 'png' ||
+			file?.slice(-3) === 'gif'
+		);
 	}
 }
