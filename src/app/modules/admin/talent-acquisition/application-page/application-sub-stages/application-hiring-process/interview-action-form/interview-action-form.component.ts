@@ -444,10 +444,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				value: INTERVIEW_TIME_TYPE.FIXED,
 			},
 		});
-		this.setDefaultValues();
+		this.setInterviewTimeZoneDefaultValue();
 	}
 
-	setDefaultValues(): void {
+	setInterviewTimeZoneDefaultValue(): void {
 		if (this.websiteSettings.default_values?.interview_time_zone) {
 			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
 		}

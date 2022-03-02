@@ -82,7 +82,6 @@ export class SettingsFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			currentOption: {},
 		},
 	});
 	jobPostNationality = new Dropdown({
@@ -104,7 +103,6 @@ export class SettingsFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			currentOption: {},
 		},
 	});
 	jobPostSector = new Dropdown({
@@ -219,11 +217,9 @@ export class SettingsFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			currentOption: {},
 		},
 	});
 	selectedCountryId = '';
-	selectedCity = '';
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -329,30 +325,32 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	countryCleared(): void {
-		this.formGroup.controls.jobPostCity?.patchValue([]);
+		this.formGroup.controls.job_post_city?.patchValue(null);
 		this.jobPostCity.options = [];
 	}
 
 	getCitiesList(searchQuery: any = ''): void {
 		const userCity: City = this.websiteSettings.default_values?.job_post_city;
-		this.countriesAndCitiesService
-			.getCitiesList(
-				this.selectedCountryId,
-				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
-			.subscribe((data: any) => {
-				if (userCity) {
-					const userCityExist = data.docs.some((city: { key: any }) => city.key === userCity._id);
-					if (!userCityExist) {
-						data.docs.unshift({
-							...userCity,
-						});
+		if (this.selectedCountryId) {
+			this.countriesAndCitiesService
+				.getCitiesList(
+					this.selectedCountryId,
+					{ name: searchQuery?.data?.term },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				)
+				.subscribe((data: any) => {
+					if (userCity && userCity.country === this.selectedCountryId) {
+						const userCityExist = data.docs.some((city: { key: any }) => city.key === userCity._id);
+						if (!userCityExist) {
+							data.docs.unshift({
+								...userCity,
+							});
+						}
 					}
-				}
 
-				this.jobPostCity.options = populateDropDownItems(data.docs);
-			});
+					this.jobPostCity.options = populateDropDownItems(data.docs);
+				});
+		}
 	}
 
 	loadTimeZones(): void {
@@ -394,7 +392,7 @@ export class SettingsFormComponent implements OnInit {
 		this.selectedCountryId = event.id;
 		if (this.selectedCountryId) {
 			// reset cities and universities
-			this.formGroup.controls.city?.patchValue([]);
+			this.formGroup.controls.job_post_city?.patchValue(null);
 			this.getCitiesList();
 		}
 	}

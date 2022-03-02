@@ -287,6 +287,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			dropdownChanged: (event: any) => {
 				// here we need to load cities for selected country
 				this.selectedCountry = event.id;
+				this.form.controls.cityOfTheJob?.patchValue(null);
 				this.loadCountryCities(1, false);
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
@@ -1735,8 +1736,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.countriesAndCitiesService
 				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
-					if (userCity) {
-						const userCityExist = response.docs.some((city: { key: any }) => city.key === userCity?._id);
+					if (userCity && userCity.country === this.selectedCountry) {
+						const userCityExist = response.docs.some((city: { key: string }) => city.key === userCity?._id);
 						if (!userCityExist) {
 							response.docs.unshift({
 								...userCity,
