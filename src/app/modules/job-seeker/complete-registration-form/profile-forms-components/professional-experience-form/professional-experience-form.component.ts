@@ -312,7 +312,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 								value: this.completeRegistrationFormService.getFieldValue(
 									item.name,
 									this.sectionFormData,
-								)?.name,
+								)?.job_seeker,
 							});
 						} else if (item.name === 'functional_area') {
 							this.functionalArea.options?.push({
@@ -322,7 +322,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 								value: this.completeRegistrationFormService.getFieldValue(
 									item.name,
 									this.sectionFormData,
-								)?.name,
+								)?.job_seeker,
 							});
 						}
 
