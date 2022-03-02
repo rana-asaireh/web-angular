@@ -66,6 +66,7 @@ export interface FilterOptions {
 export interface UserFilterOptions extends FilterOptions {
 	roles?: string[];
 	org_structures?: string[];
+	[key: string]: string | string[] | number | undefined;
 }
 
 export enum FilterStatusOptions {

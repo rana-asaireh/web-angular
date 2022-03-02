@@ -49,7 +49,7 @@ export class UsersListComponent implements OnInit {
 			},
 			options: [],
 		},
-		{
+		/* 		{
 			key: 'org_structures',
 			placeholder: 'settings.admin.users.org_structure',
 			label: '',
@@ -60,7 +60,7 @@ export class UsersListComponent implements OnInit {
 				multiple: true,
 			},
 			options: [],
-		},
+		}, */
 	];
 
 	constructor(
@@ -116,8 +116,8 @@ export class UsersListComponent implements OnInit {
 					options: roles.docs?.map((role: Role) => {
 						return {
 							_id: role._id,
-							option: role.translations[userLanguage]?.name,
-							label: role.translations[userLanguage]?.name,
+							option: role.translations?.[userLanguage]?.name,
+							label: role.translations?.[userLanguage]?.name,
 						};
 					}),
 				};
