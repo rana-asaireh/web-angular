@@ -515,6 +515,20 @@ export enum DROPDOWN_VALUES {
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
+
+	JOBTYPE = 'jobType',
+	SECTOR = 'sector',
+	FUNCTIONAL_AREA = 'functionalArea',
+	MINIMUM_EDUCATION = 'minimumEducation',
+	EXPERIENCE_LEVEL = 'experienceLevel',
+	LANGUAGES_KNOWN = 'languagesKnown',
+	VISA_STATUS = 'visaStatus',
+	NATIONALITIES = 'nationalities',
+	COUNTRY_OF_THE_JOB = 'countryOfTheJob',
+	COUNTRY = 'country',
+	GENDER = 'gender',
+	MARITAL_STATUS = 'maritalStatus',
+	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
 }
 
 export const COPY_JOB_POST_TYPES = {
