@@ -988,14 +988,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
-				if (!sector?.options?.some(option => option.key === template.sector._id)) {
+				if (template.sector && !sector?.options?.some(option => option.key === template.sector._id)) {
 					sector?.options?.unshift({
 						id: -1,
 						key: template.sector._id || '',
 						value: template.sector.job_post || template.sector.job_seeker || '',
 					});
 				}
-				if (!functionalArea?.options?.some(option => option.key === template.functional_area._id)) {
+				if (
+					template.functional_area &&
+					!functionalArea?.options?.some(option => option.key === template.functional_area._id)
+				) {
 					functionalArea?.options?.unshift({
 						id: -1,
 						key: template.functional_area._id || '',
@@ -1062,9 +1065,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					title: template.job_title,
 					jobDescription: template.job_description,
 					jobRequirements: template.job_requirements,
-					sector: template.sector._id,
+					sector: template.sector?._id,
 					job_code: template.job_code,
-					functionalArea: template.functional_area._id,
+					functionalArea: template.functional_area?._id,
 					orgStructure: template.org_structure,
 					...(orgStructureLevels && { orgStructureLevels }),
 					salaryScaleLevels,
