@@ -61,10 +61,13 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		}
 	}
 	getApplicationOffers(): void {
+		// if the request to get active then fill active offer
 		if (!this.activeOffer) {
 			this.isGenerateNewOfferShown = true;
 			this.isOffersListShown = false;
-		} else {
+		}
+		// if no active offer then show offer form
+		else {
 			this.isOffersListShown = true;
 			this.activeOffer.Approvers.sort((firstApprover: ApproversData, secondApprover: ApproversData) => {
 				return firstApprover.order - secondApprover.order;

@@ -81,7 +81,8 @@ export class ChecklistActionService {
 				}),
 			);
 	}
-	checkIfCheckListWithUploadStageReady(checklistValues: ChecklistResponse[] | undefined): boolean {
+
+	checkIfCheckListWithUploadStageReady1(checklistValues: ChecklistResponse[] | undefined): boolean {
 		let isAllCheckListItemReady = true;
 		if (checklistValues) {
 			checklistValues.forEach(checklist => {
@@ -98,4 +99,15 @@ export class ChecklistActionService {
 		}
 		return isAllCheckListItemReady;
 	}
+	checkIfCheckListWithUploadStageReady(checklistValues: ChecklistResponse[] | undefined): boolean | undefined {
+		const result = checklistValues?.every(this.checkAllCheckListWithUploadReady);
+		return result;
+	}
+	checkAllCheckListWithUploadReady = (checklist: ChecklistResponse) => {
+		return (
+			!checklist.actions ||
+			(checklist.actions[0]?.input_definition?.answer !== undefined &&
+				checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.ACCEPTED)
+		);
+	};
 }

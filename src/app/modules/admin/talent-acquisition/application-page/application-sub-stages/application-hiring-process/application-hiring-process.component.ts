@@ -97,6 +97,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			}
 		}
 		if (this.application._id && this.currentStage._id) {
+			this.loadChecklistValues();
+		}
+	}
+
+	loadChecklistValues(): void {
+		const isChecklistWithUploadAction = this.currentStage.actions?.some(
+			action => action.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD,
+		);
+		if (isChecklistWithUploadAction) {
 			this.checklistActionService
 				.getChecklistValues(this.application._id, this.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
@@ -104,7 +113,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				});
 		}
 	}
-
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.application?.currentValue) {
 			if (this.application) {
@@ -442,15 +450,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				))
 		);
 	}
+	// 0 rejected 1 accepted 2 pending 3 waiting
 	getApplicationOffers(active: boolean = true): void {
-		if (this.application._id) {
+		const isOfferCycleAction = this.currentStage.actions?.some(action => action.name === this.ACTIONS.OFFER_CYCLE);
+		if (this.application._id && isOfferCycleAction) {
 			this.applicationDetailService
 				.getApplicationOffersHistory(this.application._id, this.application.current_stage.stage._id, active)
 				.subscribe((data: HiringOfferModel[]) => {
 					if (active) {
-						this.activeOffer = data.find((offer: HiringOfferModel) => {
-							return offer.active_offer;
-						});
+						this.activeOffer = data.find((offer: HiringOfferModel) => offer.active_offer);
 					}
 				});
 		}
@@ -458,30 +466,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
-		if (
-			this.checklistValues &&
-			this.isActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
-			this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)
-		) {
-			return true;
-		}
-
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
+		console.log(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES));
 		if (
-			this.isActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
-			this.activeOffer?.approved_by_approvers === 1 &&
-			this.activeOffer.approved_by_jobseeker.approved === 1
-		) {
-			return true;
-		}
-
-		if (
+			(this.checklistValues &&
+				this.isActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
+				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
+			(this.isActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
+				this.activeOffer?.approved_by_approvers === 1 &&
+				this.activeOffer.approved_by_jobseeker.approved === 1) ||
 			this.currentUserService.isSuperAdmin() ||
 			currentStage.stage.skippable ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES)
 		) {
 			return true;
 		}
+
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
 			// if in shared stage, show move to next stage button only if the profile is accepted
 			return this.application.shared[1] && this.application.shared[1].accepted;
