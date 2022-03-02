@@ -126,7 +126,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
 			label: 'man_power_plan.details',
-			roles: [FIXED_ROLES.hiring_manager.key],
+			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
 			icon: 'visibility',
 		},
 	];
