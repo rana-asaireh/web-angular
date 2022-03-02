@@ -134,7 +134,11 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	createCustomSingleField($event: FormGroup): void {
 		this.fieldsBuilderService.addCustomField($event).subscribe((data: DynamicInput) => {
-			this.translateService.set(data.key, data.value);
+			this.translateService.setTranslation(
+				this.translateService.currentLang,
+				{ fields_list: { [data.label]: data.label } },
+				true,
+			);
 			this.getJobSeekerFieldsList();
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.new_custom_field_added_successfully'),

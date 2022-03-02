@@ -1085,6 +1085,7 @@
             "is_unique": "فريد",
             "set_as_background": "وضع كخلفية",
             "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
+            "same_field_already_added": "الخقل المركب يحتوي نفس الحقل مضاف مسبقا",
             "flat_field": "حقل مسطح"
         },
 		"dictionary": {

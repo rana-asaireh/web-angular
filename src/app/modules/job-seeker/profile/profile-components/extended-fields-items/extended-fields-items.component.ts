@@ -22,7 +22,7 @@ export class ExtendedFieldsItemsComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		this.extendedFields?.forEach((extendedField: DynamicInput) => {
-			if (this.field && this.field[extendedField.key].year) {
+			if (this.field && this.field[extendedField.key]?.year) {
 				const formattedDate = new LocalizedDatePipe(this.translateService);
 				this.field[extendedField.key] = formattedDate.transform(yearMonthDay(this.field[extendedField.key]));
 			} else if (this.field && this.field[extendedField.key]?._id) {
