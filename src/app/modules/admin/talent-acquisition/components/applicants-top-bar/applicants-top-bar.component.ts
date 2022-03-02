@@ -51,10 +51,10 @@ export class ApplicantsTopBarComponent implements OnInit {
 	questionnaireName = '';
 	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
-	canSuggestedCandidates = false;
+	canAccessSuggestedCandidates = false;
 	canUploadCV = false;
 	canBulkFeedback = false;
-	canApplicantAnalysis = false;
+	canAccessApplicantAnalysis = false;
 
 	ngOnInit(): void {
 		this.initRoles();
@@ -72,7 +72,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 		this.modalService.dismissAll();
 	}
 	initRoles(): void {
-		this.canSuggestedCandidates =
+		this.canAccessSuggestedCandidates =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
 
 		this.canUploadCV =
@@ -81,7 +81,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 		this.canBulkFeedback =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
 
-		this.canApplicantAnalysis =
+		this.canAccessApplicantAnalysis =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
 	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
