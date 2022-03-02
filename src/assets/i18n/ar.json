@@ -1429,6 +1429,8 @@
 		"should_less_than": "يجب أن يكون أقل من",
 		"should_more_than": "يجب أن يكون أكثر من",
 		"invalid_credentials": "بيانات الاعتماد غير صالحة",
+		"Validation Error": "خطأ في صحة البيانات المدخلة",
+		"The email must be in a valid format": "يجب أن يكون البريد الإلكتروني مع بناء جملة صالح",
 		"error_happened": "حدث خطأ ، يرجى المحاولة مرة أخرى",
 		"email_should_be_valid_syntax": "يجب أن يكون البريد الإلكتروني مع بناء جملة صالح",
 		"phone_should_be_valid_syntax": "يجب أن يكون الهاتف ببنية صحيحة",
@@ -1445,11 +1447,11 @@
 		"email already exists": "البريد الالكتروني موجود بالفعل",
 		"User not found": "لم يتم العثور على المستخدم",
 		"file_max_size": "الملف الذي قمت باختياره تجاوز الحجم المسموح ({{size}} MB)",
-        "file_max_count": "عدد الملفات تجاوز الجد الأقصى للملفات",
-        "total_max_size": "الحجم الكلي للملفات تجاوز الحجم الكلي للملفات",
-        "extensions": "نوع الملف المختار غير مسموح",
-        "upload_type": "نوع التحميل خاطئ",
-        "custom_validator": "حدث خطأ أثناء رفع الملف"
+		"file_max_count": "عدد الملفات تجاوز الجد الأقصى للملفات",
+		"total_max_size": "الحجم الكلي للملفات تجاوز الحجم الكلي للملفات",
+		"extensions": "نوع الملف المختار غير مسموح",
+		"upload_type": "نوع التحميل خاطئ",
+		"custom_validator": "حدث خطأ أثناء رفع الملف"
 	},
 	"jobs": {},
 	"candidates": {},
@@ -1690,7 +1692,13 @@
 		"note": "ملاحظة",
 		"age_group": "الفئة العمرية",
 		"targeted_jobseeker_registration_forms": "استمارات تسجيل الباحثين عن عمل المستهدفة",
-		"registration_forms": "نماذج التسجيل"
+		"registration_forms": "نماذج التسجيل",
+		"copy_job": "نسخ الوظيفة",
+		"copy_job_button": "نسخ و طلب الوظيفة",
+		"new_vacancy": "وظيفة جديدة",
+		"replacement": "استبدال",
+		"applicants_names": "أسماء المقدِمين",
+		"copy_job_success": "تم نسخ و طلب الوظيفة بنجاح"
 	},
 	"talent_acquisition": {
 		"candidates": "المرشحون",

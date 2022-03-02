@@ -15,6 +15,7 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 	@Input() field: JobPostField | null = null;
 	@Output() dropDownSearch = new EventEmitter();
 	@Output() dropdownChanged = new EventEmitter();
+	@Output() dropdownCleared = new EventEmitter();
 	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() dropdownScrolled = new EventEmitter();
 	@Output() radioUpdated = new EventEmitter();
