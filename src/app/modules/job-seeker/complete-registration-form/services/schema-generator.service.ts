@@ -20,7 +20,7 @@ export class SchemaGeneratorService {
 	tagMenuFields = ['university_or_school'];
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
-	TextAreaFields = ['roles_and_responsibilities'];
+	textAreaFields = ['roles_and_responsibilities'];
 	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = '', config = {}): InputBase {
 		fieldLabel = fieldLabel ? fieldLabel : key;
 		if (this.datePickerFields.includes(key)) {
@@ -104,7 +104,7 @@ export class SchemaGeneratorService {
 					...config,
 				},
 			});
-		} else if (this.TextAreaFields.includes(key)) {
+		} else if (this.textAreaFields.includes(key)) {
 			return new TextArea({
 				key,
 				label: 'job_seeker.' + fieldLabel,
