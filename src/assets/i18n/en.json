@@ -1517,6 +1517,8 @@
         "should_less_than": "should be less than",
         "should_more_than": "should be more than",
         "invalid_credentials": "Invalid Credentials",
+        "Validation Error":"Validation Error",
+		"The email must be in a valid format":"The email must be in a valid format",
         "error_happened": "Error happened, please try again",
         "email_should_be_valid_syntax": "Email should be with a valid syntax",
         "phone_should_be_valid_syntax": "Phone should be with a valid syntax",

@@ -1429,6 +1429,8 @@
 		"should_less_than": "يجب أن يكون أقل من",
 		"should_more_than": "يجب أن يكون أكثر من",
 		"invalid_credentials": "بيانات الاعتماد غير صالحة",
+        "Validation Error":"خطأ في صحة البيانات المدخلة",
+		"The email must be in a valid format":"يجب أن يكون البريد الإلكتروني مع بناء جملة صالح",
 		"error_happened": "حدث خطأ ، يرجى المحاولة مرة أخرى",
 		"email_should_be_valid_syntax": "يجب أن يكون البريد الإلكتروني مع بناء جملة صالح",
 		"phone_should_be_valid_syntax": "يجب أن يكون الهاتف ببنية صحيحة",
