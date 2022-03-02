@@ -63,7 +63,9 @@ export class MyJobsComponent implements OnInit {
 			this.myJobsList = response.responseData;
 			this.filters = response.filters;
 			this.setPagination(this.myJobsList.page, this.myJobsList.totalDocs, this.myJobsList.limit);
-			this.fillFilterSections(isOnLoad);
+			if (isOnLoad) {
+				this.fillFilterSections(true);
+			}
 		});
 	}
 
