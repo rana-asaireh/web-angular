@@ -118,7 +118,9 @@ export class JobTemplateService {
 		// remove units hearders
 		headers.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		// get units values
-		const orgStructureUnits = values.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
+		const orgStructureUnits = values
+			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
+			.filter(item => item);
 		const [
 			title,
 			functionalArea,
@@ -139,9 +141,19 @@ export class JobTemplateService {
 		return {
 			title,
 			sector: sector || undefined,
-			languages: languages ? languages.split(',').map(item => item.trim()) : undefined,
+			languages: languages
+				? languages
+						.split(',')
+						.map(item => item.trim())
+						.filter(item => item)
+				: undefined,
 			skills: skills ? skills.split(',').map(item => item.trim()) : undefined,
-			salary_scale_units: salaryScaleUnits ? salaryScaleUnits.split(',').map(item => item.trim()) : undefined,
+			salary_scale_units: salaryScaleUnits
+				? salaryScaleUnits
+						.split(',')
+						.map(item => item.trim())
+						.filter(item => item)
+				: undefined,
 
 			functional_area: functionalArea || undefined,
 			minimum_education: minimumEducation || undefined,
@@ -193,7 +205,10 @@ export class JobTemplateService {
 	}
 	getCellValue(data: any): string {
 		if (data?.richText) {
-			data = data.richText.map((obj: any) => obj?.text?.trim()).join('');
+			data = data.richText
+				?.map((obj: any) => obj?.text?.trim())
+				?.filter((item: any) => item)
+				?.join('');
 		} else if (data?.formula) {
 			data = data.formula === 'TRUE()' ? true : false;
 		}

@@ -23,7 +23,9 @@ export class JobPostImportService {
 		// remove units hearders
 		headers.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		// get units values
-		const orgUnits = values.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
+		const orgUnits = values
+			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
+			.filter(item => item);
 		const [
 			title,
 			jobCode,
@@ -88,7 +90,8 @@ export class JobPostImportService {
 						extraValues[index]
 							?.toString()
 							?.split(',')
-							.map(item => item.trim()) || [],
+							.map(item => item.trim())
+							.filter(item => item) || [],
 				});
 			});
 		}
@@ -114,8 +117,14 @@ export class JobPostImportService {
 				functional_area: functionalArea,
 				minimum_education: minimumEducation,
 				experience_level: applicantExperienceLevel,
-				benefits: benefits?.split(',').map(item => item.trim()),
-				salary_scale_units: salaryScaleUnits?.split(',').map(item => item.trim()),
+				benefits: benefits
+					?.split(',')
+					?.map(item => item.trim())
+					?.filter(item => item),
+				salary_scale_units: salaryScaleUnits
+					?.split(',')
+					?.map(item => item.trim())
+					?.filter(item => item),
 				start_date: new Date(startDate).toISOString(),
 				expiry_date: new Date(expiryDate).toISOString(),
 				years_of_experience_from: yearsOfExperienceFrom,
@@ -132,11 +141,20 @@ export class JobPostImportService {
 				driving_license: preferableDrivingLicense,
 				country: preferableApplicantCountry,
 				marital_status: preferableMaritalStatus,
-				skills: preferableSkills?.split(',')?.map((skill: string) => skill?.trim()),
-				languages: preferableLanguages?.split(',')?.map((language: string) => language?.trim()),
+				skills: preferableSkills
+					?.split(',')
+					?.map((skill: string) => skill?.trim())
+					?.filter(item => item),
+				languages: preferableLanguages
+					?.split(',')
+					?.map((language: string) => language?.trim())
+					?.filter(item => item),
 				visa_status: preferableVisaStatus,
 				gender: preferableGender?.trim(),
-				nationalities: preferableNationalities?.split(',')?.map((country: string) => country?.trim()),
+				nationalities: preferableNationalities
+					?.split(',')
+					?.map((country: string) => country?.trim())
+					?.filter(item => item),
 			},
 			selection_criteria: {
 				applicant_location: selectionCriteriaApplicantCountry || false,
@@ -156,7 +174,13 @@ export class JobPostImportService {
 
 	getUnitsAdmin(units: string[], admins: string): any[] {
 		return units.map(unit => {
-			return { unit_id: unit, admins: admins?.split(',').map(item => item.trim()) };
+			return {
+				unit_id: unit,
+				admins: admins
+					?.split(',')
+					?.map(item => item.trim())
+					.filter(item => item),
+			};
 		});
 	}
 }
