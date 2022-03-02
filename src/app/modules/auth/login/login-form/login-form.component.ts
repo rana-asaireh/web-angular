@@ -5,6 +5,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EventEmitter } from '@angular/core';
+import { ServiceProvider } from '@shared/models/service-provider.model';
+import { LOGIN_PROVIDERS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-login-form',
@@ -14,7 +16,10 @@ import { EventEmitter } from '@angular/core';
 export class LoginFormComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() errorMsg = '';
+	@Input() loginProviders: ServiceProvider[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() facebookLogin = new EventEmitter<void>();
+	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 	form: FormGroup = new FormGroup({});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
@@ -51,4 +56,15 @@ export class LoginFormComponent implements OnInit {
 			this.isLoading = true;
 		}
 	};
+
+	loginByProvider(loginProvider: ServiceProvider): void {
+		if (this.isLoading) {
+			return;
+		}
+		if (loginProvider.name === LOGIN_PROVIDERS.FACEBOOK) {
+			this.facebookLogin.emit();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.LINKEDIN) {
+			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
+		}
+	}
 }

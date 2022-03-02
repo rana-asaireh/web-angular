@@ -119,7 +119,10 @@
 		"privacy_policy": "سياسة جوجل الخاصة",
 		"and": "و",
 		"terms_of_service": "شروط الخدمة",
-		"apply": "تطبق"
+		"apply": "تطبق",
+		"continue_with_facebook": "الإستمرار عن طريق فيسبوك",
+		"continue_with_linkedin": "الإستمرار عن طريق لنكد ان",
+		"no_email_found_please_enter_your_email":"لم يتم العثور على ايميل في حساب الفيسبوك، يرجى ادخال ايميل"
 	},
 	"settings": {
 		"exportable_fields": {
@@ -1405,7 +1408,8 @@
 		"select": "اختر",
 		"submit_pdf": "حفظ PDF",
 		"clear": "مسح",
-		"download_all": "تحميل الكل"
+		"download_all": "تحميل الكل",
+		"or": "أو"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -3074,6 +3078,12 @@
 			"enabled": "فعال",
 			"api_link": "لنك الAPI",
 			"client_id": "رقم العميل"
+		},
+		"login_providers": {
+			"login_providers": "مزودات تسجيل الدخول",
+			"client_id": "رقم العميل",
+			"client_secret": "سر العميل",
+			"app_id": "رقم التطبيق"
 		}
 	},
 	"data_translations": {

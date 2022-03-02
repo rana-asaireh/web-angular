@@ -590,6 +590,7 @@ export const TIME_ZONES: TimeZones = {
 
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
+	LOGIN_PROVIDERS: 'login_providers',
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
@@ -671,4 +672,9 @@ export const BULK_ACTIONS = {
 export const MEETING_LINK_SOURCE = {
 	GENERATED: 'generated',
 	MANUAL: 'manual',
+};
+
+export const LOGIN_PROVIDERS = {
+	FACEBOOK: 'facebook',
+	LINKEDIN: 'linkedin',
 };

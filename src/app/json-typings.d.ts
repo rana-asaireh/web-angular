@@ -3,3 +3,4 @@ declare module '*.json' {
 	export default value;
 }
 declare var grecaptcha: any;
+declare var FB: any;

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { UserData } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -147,5 +148,55 @@ export class AuthService {
 				};
 			}
 		});
+	}
+	linkedinLogin(code: string): Observable<UserData> {
+		return this.http.post<UserData>(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
+			map((userData: UserData) => {
+				this.currentUser.setUserData(userData, true);
+				return userData;
+			}),
+		);
+	}
+
+	getFacebookInformation(): Observable<{ email?: string; accessToken: string }> {
+		return new Observable(subscribe => {
+			FB.login(
+				(response: any) => {
+					if (response.status === 'connected') {
+						this.facebookStatus(response.authResponse.accessToken).subscribe(
+							() => {
+								FB.api('/me?fields=email', (profileInfo: { id: string; email?: string }) => {
+									subscribe.next({
+										email: profileInfo.email,
+										accessToken: response.authResponse.accessToken,
+									});
+								});
+							},
+							error => {
+								subscribe.error(error);
+							},
+						);
+					} else {
+						subscribe.error({ message: "Couldn't connect to facebook" });
+					}
+				},
+				{ scope: 'public_profile,email' },
+			);
+		});
+	}
+
+	facebookLogin(data: { access_token: string; email?: string }): Observable<UserData> {
+		return this.http.post<UserData>(apiPaths.auth.facebook, data, this.httpOptions).pipe(
+			map((userData: UserData) => {
+				if (userData.user.confirmed) {
+					this.currentUser.setUserData(userData, true);
+				}
+				return userData;
+			}),
+		);
+	}
+
+	facebookStatus(accessToken: string): Observable<boolean> {
+		return this.http.get(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`) as Observable<boolean>;
 	}
 }
