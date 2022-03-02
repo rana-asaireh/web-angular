@@ -47,7 +47,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'sectors',
 		},
 		validation: {
 			required: true,
