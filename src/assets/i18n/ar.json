@@ -500,7 +500,7 @@
 			"jobPost_requestLimit_update": "وظيفة - تحديث فترة السماح بطلب وظيفة",
 			"jobPost_request": "وظيفة - طلب",
 			"jobApplication_stages_control": "طلبات التوظيف - التحكم بالمراحل",
-			"jobApplication_skip_stage": "طلبات التؤظيف - تخطي المراحل",
+			"job_application_skip_stage": "طلبات التؤظيف - تخطي المراحل",
 			"jobOffer_update": "عرض العمل - تحديث",
 			"jobOffer_list": "عرض العمل - قائمة",
 			"stageBuilder_update": "منشئ المراحل - تحديث",
