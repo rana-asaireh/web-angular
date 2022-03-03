@@ -1,21 +1,5 @@
-<div class="h-100">
-	<div
-		*ngIf="!routingDocsList.docs.length && !searchQuery.name"
-		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
-	>
-		<div class="fs-20 mb-5 font-weight-bold text-headings">
-			{{ 'settings.offer_settings.routing_docs' | translate }}
-		</div>
-		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
-			<hyr-box-card
-				routerLink="./create"
-				fontIcon="add fs-40"
-				label="settings.offer_settings.create_new_routing_doc"
-			></hyr-box-card>
-		</div>
-	</div>
-
-	<div *ngIf="routingDocsList.docs.length || searchQuery.name" class="h-100 d-flex flex-column">
+<div class="h-100" *ngIf="routingDocsList">
+	<div class="h-100 d-flex flex-column">
 		<div class="page-head">
 			<h2 class="fs-20 text-headings m-0">{{ 'settings.offer_settings.routing_docs' | translate }}</h2>
 			<div
@@ -46,9 +30,14 @@
 				(edit)="onEdit(form._id)"
 				[canEdit]="canEdit && !form.deleted"
 				[canDelete]="canDelete"
+				[canRestore]="canDelete && form.deleted"
 				[deleted]="form.deleted"
 			></hyr-list-card>
 		</div>
+		<hyr-no-results-found
+			[noResultsFound]="!routingDocsList?.docs?.length"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="routingDocsList.docs && routingDocsList.totalDocs"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"

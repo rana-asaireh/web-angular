@@ -1,15 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
-import { RoutingDocs } from '@shared/models/routing-doc';
+import { RoutingDoc, RoutingDocs } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../service/routing-doc.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-routing-docs-list',
@@ -17,13 +17,7 @@ import { RoutingDocService } from '../service/routing-doc.service';
 	styleUrls: ['./routing-docs-list.component.scss'],
 })
 export class RoutingDocsListComponent implements OnInit {
-	routingDocsList: RoutingDocs = {
-		_id: '',
-		name: '',
-		docs: [{ _id: '', name: '', content: '', deleted: false }],
-		totalDocs: 0,
-		limit: 0,
-	};
+	routingDocsList: RoutingDocs | undefined = undefined;
 	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
@@ -41,6 +35,7 @@ export class RoutingDocsListComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private router: Router,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,14 +44,15 @@ export class RoutingDocsListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		// TODO:: update to routing permessions
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_CREATE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_DELETE);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_DELETE);
 	}
 
-	getAllList(): any {
-		this.routingDocService.getAll().subscribe(data => {
+	getAllList(
+		query: { name?: string; status?: string; page?: number } = { name: '', status: 'active', page: 1 },
+	): any {
+		this.routingDocService.getAll(query).subscribe(data => {
 			this.routingDocsList = data;
 			this.setPagination(1, data.totalDocs, data.limit);
 		});
@@ -67,14 +63,9 @@ export class RoutingDocsListComponent implements OnInit {
 	}
 
 	submitSearch({ query, filter }: any): void {
-		this.loading = true;
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
-		this.routingDocService.getAll({ name: query, status: filter }).subscribe(res => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.routingDocsList = res;
-			this.loading = false;
-		});
+		this.getAllList({ name: query, status: filter });
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -87,23 +78,15 @@ export class RoutingDocsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-
-		this.routingDocService
-			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
-			.subscribe(
-				data => {
-					this.routingDocsList = data;
-				},
-				() => {},
-			);
+		this.getAllList({ page: event, name: this.searchQuery.name, status: this.searchQuery.status });
 	}
 
-	onDelete(form: any): void {
-		const deleted = form.deleted;
-		const name = form.name;
+	onDelete(routingDoc: RoutingDoc): void {
+		console.log(routingDoc);
+		const name = routingDoc.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		if (deleted) {
+		if (routingDoc.deleted) {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.offer_settings.restore_form_modal_text',
 				{
@@ -123,25 +106,30 @@ export class RoutingDocsListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.loading = true;
-					this.routingDocService.delete(form._id, deleted).subscribe(
+					this.routingDocService.delete(routingDoc._id, routingDoc.deleted).subscribe(
 						() => {
-							// TODO:: update this
-							if (deleted) {
-								// this.alertMessage = this.translateService.instant(
-								// 	'settings.offer_settings.restore_form_success',
-								// 	{ form: name },
-								// );
+							if (routingDoc.deleted) {
+								this.toastService.show(
+									this.translateService.instant(
+										'settings.offer_settings.routing_doc_restored_successfully',
+									),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
 							} else {
-								// this.alertMessage = this.translateService.instant(
-								// 	'settings.offer_settings.delete_form_success',
-								// 	{ form: name },
-								// );
+								this.toastService.show(
+									this.translateService.instant(
+										'settings.offer_settings.routing_doc_deleted_successfully',
+									),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
 							}
-						},
-						(error: HttpErrorResponse) => {
-							this.loading = false;
-							// TODO:: remove this
-							console.log(error);
+							this.getAllList({ name: this.searchQuery.name, status: this.searchQuery.status });
 						},
 						() => {
 							// set search bar filter to active

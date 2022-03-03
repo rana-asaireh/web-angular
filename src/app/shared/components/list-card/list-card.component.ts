@@ -10,6 +10,7 @@ export class ListCardComponent implements OnInit {
 	@Input() canDelete = true;
 	@Input() canEdit = true;
 	@Input() canReorder = false;
+	@Input() canRestore = false;
 	@Input() deleted = false;
 	@Input() canDownload = false;
 	@Input() isActive = false;

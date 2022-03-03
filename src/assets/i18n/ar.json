@@ -738,6 +738,8 @@
 			"offer_settings": "إعدادات العروض",
             "routing_docs": "مستندات التوجيه",
             "create_new_routing_doc": "إنشاء مستند توجيه جديد",
+            "routing_doc_restored_successfully": "تم استرجاع مستند التوجيه بنجاح",
+            "routing_doc_deleted_successfully": "تم حذف مستند التوجيه بنجاح",
             "update_routing_doc": "تحديث مستند توجيه",
             "name_routing_doc": "إسم مستند التوجيه",
             "routing_doc": "مستند التوجيه",

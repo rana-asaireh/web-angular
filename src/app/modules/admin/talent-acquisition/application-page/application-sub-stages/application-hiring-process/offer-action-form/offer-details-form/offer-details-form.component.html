@@ -139,6 +139,9 @@
 							<h4 class="text-center my-3 mx-2 fs-18">
 								{{ 'talent_acquisition.offer_letter' | translate }}
 							</h4>
+							<div *ngIf="currentOfferLetter?.is_document" class="text-center my-3">
+								{{ 'talent_acquisition.word_document_hint' | translate }}
+							</div>
 							<div *ngIf="!currentOfferLetter?.is_document">
 								<hyr-editor
 									(changed)="offerEditorInputChanged($event)"
@@ -173,9 +176,6 @@
 
 				<div [ngbNavOutlet]="nav" class="mt-2"></div>
 
-				<div *ngIf="currentOfferLetter?.is_document" class="text-center">
-					{{ 'talent_acquisition.word_document_hint' | translate }}
-				</div>
 				<h6 class="my-3" *ngIf="!isOfferEditModeActive">
 					{{ 'settings.offer_settings.benefits_list' | translate }}
 				</h6>

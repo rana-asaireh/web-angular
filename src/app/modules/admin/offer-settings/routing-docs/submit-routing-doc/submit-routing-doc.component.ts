@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OfferLetter } from '@shared/models/offer-letter';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { RoutingDoc } from '@shared/models/routing-doc';
@@ -13,7 +13,7 @@ import { RoutingDocService } from '../service/routing-doc.service';
 	styleUrls: ['./submit-routing-doc.component.scss'],
 })
 export class SubmitRoutingDocComponent implements OnInit {
-	action = 'create';
+	action = INPUT_ACTION.CREATE;
 	isLoading = false;
 	mode = 'edit';
 	offerLetterId: string | null = '';
@@ -35,7 +35,7 @@ export class SubmitRoutingDocComponent implements OnInit {
 
 	ngOnInit(): void {
 		if (this.offerLetterId) {
-			this.action = 'update';
+			this.action = INPUT_ACTION.UPDATE;
 			this.getOfferLetterDetails();
 		}
 	}
@@ -46,7 +46,9 @@ export class SubmitRoutingDocComponent implements OnInit {
 		});
 	}
 
-	preview(): void {
+	preview($event: any): void {
+		console.log($event);
+		this.routingDocItemDetails.content = $event.editorContent;
 		this.mode = 'preview';
 	}
 
@@ -54,11 +56,11 @@ export class SubmitRoutingDocComponent implements OnInit {
 		this.mode = 'edit';
 	}
 
-	submitOfferLetterForm(offerLetterData: any): void {
+	submitRoutingDocForm(routingDocData: any): void {
 		this.isLoading = true;
-
-		if (this.action === 'create') {
-			this.routingDocService.create(offerLetterData).subscribe(
+		console.log(routingDocData);
+		if (this.action === INPUT_ACTION.CREATE) {
+			this.routingDocService.create(routingDocData).subscribe(
 				() => {
 					this.toastService.show(
 						this.translateService.instant('settings.offer_settings.new_routing_doc_added_successfully'),
@@ -67,7 +69,6 @@ export class SubmitRoutingDocComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					this.isLoading = false;
 					// redirect to list after success
 					setTimeout(() => {
 						this.router.navigate(['/admin/offer-settings/routing-docs']);
@@ -78,7 +79,7 @@ export class SubmitRoutingDocComponent implements OnInit {
 				},
 			);
 		} else {
-			this.routingDocService.update(offerLetterData, this.offerLetterId).subscribe(
+			this.routingDocService.update(routingDocData, this.offerLetterId).subscribe(
 				() => {
 					this.toastService.show(
 						this.translateService.instant('settings.offer_settings.routing_doc_updated_successfully'),
@@ -87,10 +88,9 @@ export class SubmitRoutingDocComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					this.isLoading = false;
 					// redirect to list after success
 					setTimeout(() => {
-						this.router.navigate(['/admin/offer-settings/offer-letter']);
+						this.router.navigate(['/admin/offer-settings/routing-docs']);
 					}, REDIRECT_AFTER_TIME);
 				},
 				() => {

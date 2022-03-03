@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RoutingDoc } from '@shared/models/routing-doc';
 
 @Component({
@@ -6,7 +6,7 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 	templateUrl: './routing-doc-preview.component.html',
 	styleUrls: ['./routing-doc-preview.component.scss'],
 })
-export class RoutingDocPreviewComponent implements OnInit {
+export class RoutingDocPreviewComponent {
 	@Output() exitPreviewClicked = new EventEmitter<any>();
 	@Input() routingDocItemDetails: RoutingDoc = {
 		_id: '',
@@ -16,8 +16,6 @@ export class RoutingDocPreviewComponent implements OnInit {
 	};
 
 	constructor() {}
-
-	ngOnInit(): void {}
 
 	exitPreview(): void {
 		this.exitPreviewClicked.emit();

@@ -7,9 +7,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 @Injectable({
 	providedIn: 'root',
 })
-export class OfferLetterListGuard implements CanActivate {
+export class RoutingDocListGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_LIST);
 	}
 }

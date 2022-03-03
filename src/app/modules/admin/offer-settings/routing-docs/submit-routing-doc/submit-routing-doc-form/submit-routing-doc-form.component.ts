@@ -11,6 +11,7 @@ import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { OfferLetterService } from '../../../offer-letter/service/offer-letter.service';
 import { RoutingDoc } from '@shared/models/routing-doc';
+import { INPUT_ACTION } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-submit-routing-doc-form',
@@ -22,11 +23,9 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() isLoading = false;
-	@Input() action = 'create';
+	@Input() action = INPUT_ACTION.CREATE;
 	editorContent = '';
 	offerLetterVariables!: OfferLetterVariables[];
-	// // will be available on update
-	// @Input() offerLetterNameVal = '';
 	@Input() routingDocItemDetails: RoutingDoc = {
 		_id: '',
 		name: '',
@@ -86,6 +85,10 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		public editorService: EditorService,
 	) {}
 
+	get isDocument(): FormControl {
+		return this.formGroup.get('is_document')?.value as FormControl;
+	}
+
 	ngOnChanges(): void {
 		if (!this.offerLetterVariables) {
 			this.getVariables();
@@ -125,7 +128,7 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 	}
 
 	preview(): void {
-		if (this.type?.value) {
+		if (this.isDocument) {
 			if (this.formGroup?.value?.document) {
 				this.fileService.getFile(this.formGroup?.value?.document).subscribe(file => {
 					downloadFileUsingBlob(this.formGroup?.value?.document || '', file);
@@ -134,24 +137,15 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 			return;
 		}
 		this.routingDocItemDetails.name = this.formGroup.value.name;
-
-		// // format preview before to fix bullets directions
-		// const editorContent = document.createElement('div');
-		// editorContent.innerHTML = this.editorContent;
-		// this.routingDocItemDetails.content = editorContent.innerHTML;
-		this.previewClicked.emit();
+		this.previewClicked.emit({ data: this.formGroup.value, editorContent: this.editorContent });
 	}
 
 	onSubmit(): void {
-		if (!this.type?.value) {
+		if (!this.isDocument) {
 			this.formGroup.value.content = this.editorContent;
-		} else if (this.type?.value) {
-			delete this.formGroup.value.content;
+		} else {
+			this.formGroup.value.content = null;
 		}
 		this.formSubmitted.emit(this.formGroup.value);
-	}
-
-	get type(): FormControl {
-		return this.formGroup.get('is_document') as FormControl;
 	}
 }
