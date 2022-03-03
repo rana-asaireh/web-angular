@@ -7,7 +7,7 @@
 			class="mt-3 city-search"
 			[renderCountryWithCity]="false"
 			[selectedCountry]="selectedcountry"
-			[ngClass]="{ 'col-md-12': showfunctionarea, 'col-md-11 px-0': !showfunctionarea }"
+			[ngClass]="{ 'col-md-12': showfunctionarea, 'col-md-11': !showfunctionarea }"
 			*ngIf="selectedcountry"
 			[formGroup]="formGroup"
 			[inputData]="city"

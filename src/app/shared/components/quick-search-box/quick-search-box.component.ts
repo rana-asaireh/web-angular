@@ -10,7 +10,6 @@ import { Router } from '@angular/router';
 	styleUrls: ['./quick-search-box.component.scss'],
 })
 export class QuickSearchBoxComponent implements OnInit {
-	@Input() country = '';
 	@Input() selectedcountry = '';
 	@Input() showfunctionarea = false;
 	formGroup: FormGroup = new FormGroup({});
