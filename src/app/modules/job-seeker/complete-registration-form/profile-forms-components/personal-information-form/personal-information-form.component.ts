@@ -17,10 +17,19 @@ export class PersonalInformationFormComponent implements OnInit, OnChanges {
 
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.checkIfNationlaityHaveDefaultValue();
+	}
 
 	ngOnChanges(): void {
 		this.formGroup.addControl('personal_information', new FormGroup({}));
+	}
+
+	checkIfNationlaityHaveDefaultValue(): void {
+		if (this.websiteSettings.default_values?.jobseeker_nationality) {
+			console.log('test');
+			this.selectedNationalityId = this.websiteSettings.default_values?.jobseeker_nationality._id;
+		}
 	}
 
 	get personalInformation(): any {
