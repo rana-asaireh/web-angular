@@ -123,6 +123,12 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.DETAILS,
+			label: 'man_power_plan.details',
+			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
+			icon: 'visibility',
+		},
 	];
 
 	constructor(
@@ -371,7 +377,8 @@ export class JobPostListService {
 			return this.receivedJobActionsArr.filter(action => {
 				return (
 					action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB) ||
-					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB)
+					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB) ||
+					action.key.includes(JOB_POST_ITEM_ACTIONS.DETAILS)
 				);
 			});
 		}
