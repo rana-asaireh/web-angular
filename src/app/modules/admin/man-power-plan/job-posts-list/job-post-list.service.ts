@@ -4,7 +4,9 @@ import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, JOB_STATUS, LANGUAGE } from '@shared/constants';
-import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
+
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -12,6 +14,8 @@ import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/cop
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
+import { Approver } from '@shared/models/approver.model';
+import { Admin } from '@shared/models/admin.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -23,6 +27,7 @@ export class JobPostListService {
 			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
 			label: 'man_power_plan.request_job',
 			roles: [FIXED_ROLES.hiring_manager.key],
+			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 		},
 		{
@@ -236,12 +241,21 @@ export class JobPostListService {
 		}
 		const roles = this.currentUserService.getUserRoles();
 		return this.allJobPostActions.filter(action => {
+			let hasPermission = false;
+			let hasRole = false;
 			if (action.permission) {
-				return this.currentUserService.hasPermission(action.permission);
+				if (Array.isArray(action.permission)) {
+					hasPermission = action.permission.some(permission => {
+						return this.currentUserService.hasPermission(permission);
+					});
+				} else {
+					hasPermission = this.currentUserService.hasPermission(action.permission);
+				}
 			}
-			return roles.find(role => {
+			hasRole = roles.some(role => {
 				return (action.roles as string[]).indexOf(role) > -1;
 			});
+			return hasPermission || hasRole;
 		});
 	}
 
@@ -339,17 +353,20 @@ export class JobPostListService {
 	}
 
 	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
+		const superAdmin = this.currentUserService.isSuperAdmin();
 		const jobPostApproved = this.isJobPostApproved(jobPost);
+		const jobPostRejected = this.isJobPostRejected(jobPost);
+		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
+		const currentUserActionTurn = superAdmin || this.isCurrentUserActionTurn(jobPost);
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
+			!superAdminTookAction &&
+			!jobPostRejected &&
 			!jobPostApproved &&
-			(this.currentUserService.isSuperAdmin() ||
-				jobPost.basic_details.approvers.some(approver => {
-					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
-				}) ||
-				jobPost.basic_details?.final_approvers?.some(approver => {
-					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
-				}))
+			currentUserActionTurn &&
+			(superAdmin ||
+				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
+				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return (
@@ -375,9 +392,34 @@ export class JobPostListService {
 		return [];
 	}
 
+	currentApproverExistsIn(approvers: Approver[] | FinalApprovers[]): boolean {
+		return approvers.some((approver: any) =>
+			approver.admins.some((admin: Admin) => admin._id === this.currentUserService.getUserData().user._id),
+		);
+	}
+
+	getJobLatestStatus(jobPost: JobPostGETModel | JobPostItem): any {
+		return jobPost.status_history.slice(-1).pop();
+	}
+
+	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
+		const currentUserId = this.currentUserService.getUserData().user._id.toString();
+		return jobPost?.current_approvers?.some(admin => admin === currentUserId);
+	}
+
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
-		const latestStatus = jobPost.status_history[jobPost.status_history.length - 1];
+		const latestStatus = this.getJobLatestStatus(jobPost);
 		return latestStatus.status.name === JOB_STATUS.REQUESTED_APPROVED;
+	}
+
+	isJobPostRejected(jobPost: JobPostGETModel): boolean {
+		const latestStatus = this.getJobLatestStatus(jobPost);
+		return latestStatus.status.name === JOB_STATUS.REQUESTED_REJECTED;
+	}
+
+	isLatestStatusBySuperAdmin(jobPost: JobPostGETModel): boolean {
+		const latestStatus = this.getJobLatestStatus(jobPost);
+		return latestStatus?.by?.roles?.some((role: { name: string }) => role.name === FIXED_ROLES.super_admin.name);
 	}
 
 	inviteNominatedCandidate(jobPostId: string, email: string): Observable<any> {
@@ -441,6 +483,14 @@ export class JobPostListService {
 		return this.http.put(apiPaths.admin.jobPosting.reShareWithJobPostingProviders, payload).pipe(
 			map((data: any) => {
 				return data as ShareJobRequestModel[];
+			}),
+		);
+	}
+
+	exportDashboardJobs(params: string): Observable<{ file_key: string }> {
+		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`).pipe(
+			map((data: any) => {
+				return data;
 			}),
 		);
 	}

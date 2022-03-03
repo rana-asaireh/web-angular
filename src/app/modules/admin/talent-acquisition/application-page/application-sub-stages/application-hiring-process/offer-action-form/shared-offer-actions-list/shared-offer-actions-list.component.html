@@ -4,10 +4,10 @@
 		<div class="w-100 p-1" *ngFor="let sharedOffer of sharedOffersList.docs">
 			<div class="d-md-flex flex-md-row justify-content-md-between primary-radius p-4 bg-white">
 				<div class="d-flex flex-column align-items-start flex-wrap mb-3">
-					<div class="text-capitalize">
+					<div>
 						<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
 						<span class="font-weight-bold mr-1"> {{ sharedOffer.created_by | fullName }} </span>
-						<span class="mr-1">{{ 'talent_acquisition.has_shared' | translate }}</span>
+						<span class="mr-1">{{ 'talent_acquisition.has_shared_offer' | translate }}</span>
 						<div class="d-inline-block" *ngIf="sharedOffer.offer_letter">
 							<hyr-button
 								classes="btn-sm px-0 font-weight-bold"
@@ -16,6 +16,29 @@
 							></hyr-button>
 						</div>
 						<span class="mr-1">{{ 'talent_acquisition.with_you' | translate }}</span>
+						<span class="mr-1">{{ 'talent_acquisition.for_candidate' | translate }}</span>
+						<a
+							[routerLink]="[
+								'/admin/talent-acquisition/candidate-search/profile/' + sharedOffer.job_seeker._id
+							]"
+							class="text-primary mr-1"
+							target="blank"
+						>
+							{{ sharedOffer.job_seeker | fullName }}
+							{{ 'talent_acquisition.s' | translate }}
+							<span class="ml-1">
+								{{ 'talent_acquisition.profile' | translate }}
+							</span>
+						</a>
+						<span class="mr-1">{{ 'talent_acquisition.on_the' | translate }}</span>
+						<a
+							[routerLink]="['/admin/man-power-plan/job-details/'] + sharedOffer.job_post._id"
+							class="text-primary mr-1"
+							target="blank"
+						>
+							{{ sharedOffer.job_post.basic_details.title | translate }}
+						</a>
+						<span class="mr-1">{{ 'talent_acquisition.position' | translate }}</span>
 					</div>
 					<span class="mt-1 fs-12 text-black">
 						{{ 'talent_acquisition.requested_at' | translate }}
@@ -23,7 +46,7 @@
 					</span>
 				</div>
 				<div
-					class="d-flex align-items-center"
+					class="d-flex align-items-center align-self-start pl-1"
 					*ngIf="sharedOffer.approved_by_jobseeker.approved === 0 || sharedOffer.approved_by_approvers === 0"
 				>
 					<span class="material-icons text-danger fs-18"> cancel </span>
@@ -32,14 +55,14 @@
 					</span>
 				</div>
 				<div
-					class="d-flex align-items-center"
+					class="d-flex align-items-center align-self-start pl-1"
 					*ngIf="sharedOffer.approved_by_jobseeker.approved === 1 && sharedOffer.approved_by_approvers === 1"
 				>
 					<span class="material-icons text-success fs-18" aria-hidden="true"> check_circle </span>
 					<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
 				</div>
 				<div
-					class="d-flex align-items-center mx-1 text-warning"
+					class="d-flex align-items-center text-warning align-self-start pl-1"
 					*ngIf="
 						(sharedOffer.approved_by_jobseeker.approved === 2 || sharedOffer.approved_by_approvers === 2) &&
 						!(
@@ -66,16 +89,16 @@
 				>
 					<hyr-button
 						type="button"
-						classes="btn-outline-danger mr-3"
+						classes="btn-outline-danger btn-sm mx-2"
 						label="talent_acquisition.reject"
-						(clicked)="openAcceptRejectModal(false, sharedOffer._id)"
+						(clicked)="openRejectModal(sharedOffer._id)"
 					>
 					</hyr-button>
 					<hyr-button
 						type="button"
-						classes="btn-outline-success mr-3"
+						classes="btn-outline-success btn-sm mx-2"
 						label="talent_acquisition.approve"
-						(clicked)="openAcceptRejectModal(true, sharedOffer._id)"
+						(clicked)="openAcceptOfferModal(sharedOffer._id)"
 					>
 					</hyr-button>
 				</div>

@@ -13,7 +13,7 @@
 				<hyr-button
 					type="button"
 					classes="btn-outline-primary text-capitalize py-2 px-3 mt-1 ml-2"
-					label="Cancel"
+					label="others.cancel"
 					(clicked)="modal.dismiss(false)"
 				>
 				</hyr-button>
@@ -21,8 +21,10 @@
 					[disabled]="!formGroup.valid"
 					type="button"
 					classes="btn-primary text-capitalize py-2 px-3 mt-1 ml-2"
-					label="Update"
+					label="others.update"
 					(clicked)="submit()"
+					[loading]="loading"
+					[disabled]="loading"
 				>
 				</hyr-button>
 			</div>

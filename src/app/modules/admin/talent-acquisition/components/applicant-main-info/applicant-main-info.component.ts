@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
@@ -7,18 +6,13 @@ import { JobSeeker } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-
 @Component({
 	selector: 'hyr-applicant-main-info',
 	templateUrl: './applicant-main-info.component.html',
 	styleUrls: ['./applicant-main-info.component.scss'],
 })
 export class ApplicantMainInfoComponent implements OnInit {
-	constructor(
-		private currentUserService: CurrentUserService,
-		public translateService: TranslateService,
-		private router: Router,
-	) {}
+	constructor(private currentUserService: CurrentUserService, public translateService: TranslateService) {}
 
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() applicationDate = new Date();
@@ -53,9 +47,5 @@ export class ApplicantMainInfoComponent implements OnInit {
 
 		// or return no company
 		return {};
-	}
-
-	goToApplicantInfo(): void {
-		this.router.navigate(['/admin/talent-acquisition/candidate-search/profile/' + this.jobSeekerData._id]);
 	}
 }

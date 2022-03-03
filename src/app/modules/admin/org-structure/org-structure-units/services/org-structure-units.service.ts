@@ -6,12 +6,13 @@ import { apiPaths } from '@shared/api-paths';
 import { Unit } from '@shared/models/org-structure';
 import { treeParser } from '@shared/utilities/tree-parser';
 import { AdminsList } from '@shared/models/admin.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class OrgStructureUnitsService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	get(id: string, filter: {}, topToBottom = false): Observable<any> {
 		return this.http.get(`${apiPaths.admin.orgStructure.units.replace('{id}', id)}`, { params: filter }).pipe(
@@ -27,6 +28,10 @@ export class OrgStructureUnitsService {
 			.get(`${apiPaths.admin.orgStructure.directLevelUnits.replace('{id}', id)}`, { params: filter })
 			.pipe(
 				map((response: any) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+					response.docs.forEach((unit: Unit) => {
+						unit.name = unit.translations?.[currentLanguage]?.name;
+					});
 					return response;
 				}),
 			);
@@ -37,6 +42,10 @@ export class OrgStructureUnitsService {
 			.get(`${apiPaths.admin.orgStructure.directUnitChildren.replace('{id}', id)}`, { params: filter })
 			.pipe(
 				map((response: any) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+					response.docs.forEach((unit: Unit) => {
+						unit.name = unit.translations?.[currentLanguage]?.name;
+					});
 					return response;
 				}),
 			);

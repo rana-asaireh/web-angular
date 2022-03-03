@@ -29,3 +29,12 @@
 		text-rendering: auto;
 	}
 }
+
+// TODO: improve the design more to hide the extra white space incase no options found
+.has-add-tag {
+	::ng-deep {
+		.total-padding {
+			min-height: 80px;
+		}
+	}
+}

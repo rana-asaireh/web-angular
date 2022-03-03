@@ -178,6 +178,10 @@ export class DashboardWrapperComponent implements OnInit {
 							value: data.hired.on_hold_count,
 							label: 'dashboard.jobs_on_hold',
 						},
+						{
+							value: data.hired.cancelled_count,
+							label: 'dashboard.jobs_canceled',
+						},
 					],
 				},
 				{
@@ -194,6 +198,10 @@ export class DashboardWrapperComponent implements OnInit {
 						{
 							value: data.non_hired.on_hold_count,
 							label: 'dashboard.jobs_on_hold',
+						},
+						{
+							value: data.non_hired.cancelled_count,
+							label: 'dashboard.jobs_canceled',
 						},
 					],
 				},

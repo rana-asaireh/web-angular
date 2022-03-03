@@ -12,6 +12,7 @@ import { SalaryScaleUnit, SalaryScaleUnitsModel } from '@shared/models/salary-sc
 import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { Language } from '@shared/models/language';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -30,6 +31,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	canDelete = false;
 	pagination: Pagination = getPaginationInitials();
 	form: FormGroup = new FormGroup({});
+	availableLanguages: Language[] = [];
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -40,6 +42,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.getAvailableSystemLanguages();
 		this.loadScaleLevels();
 		this.initRoles();
 	}
@@ -117,6 +120,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		});
 		createModal.componentInstance.levels = this.levels;
 		createModal.componentInstance.units = this.units;
+		createModal.componentInstance.availableLanguages = this.availableLanguages;
 		createModal.result.then(
 			(result: any) => {
 				if (result) {
@@ -134,14 +138,15 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 
 	openUpdateModal(unit: any): void {
-		const createModal = this.modalService.open(SalaryScaleUnitsSubmitComponent, {
+		const updateModal = this.modalService.open(SalaryScaleUnitsSubmitComponent, {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
-		createModal.componentInstance.levels = this.levels;
-		createModal.componentInstance.units = this.units;
-		createModal.componentInstance.selectedUnit = unit;
-		createModal.result.then(
+		updateModal.componentInstance.levels = this.levels;
+		updateModal.componentInstance.units = this.units;
+		updateModal.componentInstance.selectedUnit = unit;
+		updateModal.componentInstance.availableLanguages = this.availableLanguages;
+		updateModal.result.then(
 			(result: any) => {
 				if (result) {
 					this.salaryScaleService.updateSalaryScaleUnits(unit._id, result).subscribe(() => {
@@ -178,5 +183,11 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 			this.getSalaryScaleUnitsByLevel({ page: event });
 		}
+	}
+
+	getAvailableSystemLanguages(): Language[] | void {
+		this.currentUserService.getAvailableLanguages().subscribe((data: Language[]) => {
+			this.availableLanguages = data;
+		});
 	}
 }

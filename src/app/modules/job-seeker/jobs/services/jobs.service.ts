@@ -12,8 +12,8 @@ import { SuggestedJobs } from '@shared/models/suggested-jobs.model';
 export class JobsService {
 	constructor(private http: HttpClient) {}
 
-	getMyJobs(jobSeekerId: string): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.getJobs.replace('{jobSeekerId}', jobSeekerId)}`).pipe(
+	getMyJobs(jobSeekerId: string, params = {}): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.getJobs.replace('{jobSeekerId}', jobSeekerId)}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

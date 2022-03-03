@@ -1,14 +1,15 @@
 import { Unit } from '@shared/models/org-structure';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Role } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
+import { Language } from '@shared/models/language';
 
 @Component({
 	selector: 'hyr-org-unit-submit',
@@ -16,6 +17,7 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 	styleUrls: ['./org-unit-submit.component.scss'],
 })
 export class OrgUnitSubmitComponent implements OnInit {
+	@Input() availableLanguages: Language[] = [];
 	modal: NgbActiveModal;
 	form: NgForm | null = null;
 	hiringManagersList: any;
@@ -24,7 +26,6 @@ export class OrgUnitSubmitComponent implements OnInit {
 	// should be passed from caller
 	unitId = '';
 	organization: OrgStructure | null = null;
-
 	currentUnit: any;
 	adminsList: AdminsList | null = null;
 
@@ -91,9 +92,18 @@ export class OrgUnitSubmitComponent implements OnInit {
 		if (this.form) {
 			this.form.control.markAllAsTouched();
 			if (!this.form.invalid) {
+				const orgUnitTranslation = {};
+				this.form.value.translations.forEach((translation: any) => {
+					orgUnitTranslation[Object.keys(translation)[0]] = Object.values(translation)[0];
+				});
 				const formData = this.form.value;
+				// to keep support old data in the backend
+				formData.name = orgUnitTranslation[LANGUAGE.AR.toUpperCase()]?.name
+					? orgUnitTranslation[LANGUAGE.AR.toUpperCase()]?.name
+					: orgUnitTranslation[LANGUAGE.EN.toUpperCase()]?.name;
 				formData.hiring_managers = formData.hiringManagers || [];
 				formData.approvers = formData.approvers || [];
+				formData.translations = orgUnitTranslation;
 				this.loading = true;
 				if (this.unitId) {
 					formData._id = this.unitId;

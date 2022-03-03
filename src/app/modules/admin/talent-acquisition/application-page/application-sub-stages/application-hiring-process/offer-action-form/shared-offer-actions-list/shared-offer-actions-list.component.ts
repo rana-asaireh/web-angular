@@ -9,6 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -65,9 +66,12 @@ export class SharedOfferActionsListComponent implements OnInit {
 		});
 	}
 
-	acceptOffer(offerId: string, reason: string): void {
+	acceptOffer(
+		offerId: string,
+		approveData: { pad_signature?: string; signature_image: string; reason: string },
+	): void {
 		this.applicationDetailService
-			.offerActionForApprovers({ status: 1, offerId, ...(reason && { reason }) }) // send the reason if it exists
+			.offerActionForApprovers({ status: 1, offerId, ...(approveData.reason && { ...approveData }) }) // send the reason if it exists
 			.subscribe(() => {
 				this.getSharedOffersList();
 				this.toastService.show(
@@ -80,18 +84,10 @@ export class SharedOfferActionsListComponent implements OnInit {
 			});
 	}
 
-	openAcceptRejectModal(accept: boolean, offerId: string): void {
-		if (accept) {
-			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_comment';
-			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
-			this.modalConfigInput.validation.required = false;
-		} else {
-			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
-			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
-			this.modalConfigInput.validation.required = true;
-		}
+	openRejectModal(offerId: string): void {
+		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
+		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+		this.modalConfigInput.validation.required = true;
 		this.offerIdToBeAcceptedOrRejected = offerId;
 		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(
@@ -100,15 +96,27 @@ export class SharedOfferActionsListComponent implements OnInit {
 		);
 	}
 
+	openAcceptOfferModal(offerId: string): void {
+		this.applicationDetailService
+			.requiredApproveOfferFields({ offerId, query: 'signature=true' })
+			.subscribe(data => {
+				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				modal.componentInstance.isSignatureRequired = data.signature;
+
+				modal.result.then(
+					result => {
+						if (result) {
+							this.acceptOffer(offerId, result);
+						}
+					},
+					() => {},
+				);
+			});
+	}
+
 	modalConfirmed(event: any): void {
 		this.closeModal();
-		if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.approve_offer') {
-			// accept
-			this.acceptOffer(this.offerIdToBeAcceptedOrRejected, event);
-		} else {
-			// reject
-			this.rejectOffer(this.offerIdToBeAcceptedOrRejected, event);
-		}
+		this.rejectOffer(this.offerIdToBeAcceptedOrRejected, event);
 	}
 
 	rejectOffer(offerId: string, reason: string): void {

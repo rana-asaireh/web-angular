@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -86,12 +86,13 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		public editorService: EditorService,
 	) {}
 
-	ngOnInit(): void {}
-
-	ngOnChanges(): void {
+	ngOnInit(): void {
 		if (!this.offerLetterVariables) {
 			this.getVariables();
 		}
+	}
+
+	ngOnChanges(): void {
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 		this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
 		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.upload));
@@ -127,7 +128,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
-		if (this.type?.value) {
+		if (this.formGroup?.value.is_document) {
 			if (this.formGroup?.value?.document) {
 				this.fileService.getFile(this.formGroup?.value?.document).subscribe(file => {
 					downloadFileUsingBlob(this.formGroup?.value?.document || '', file);
@@ -140,21 +141,17 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		// format preview before to fix bullets directions
 		const editorContent = document.createElement('div');
 		editorContent.innerHTML = this.editorContent;
-		this.editorService.formatBulletDirection(editorContent);
 		this.offerLetterItemDetails.content = editorContent.innerHTML;
 		this.previewClicked.emit();
 	}
 
 	onSubmit(): void {
-		if (!this.type?.value) {
+		if (!this.formGroup?.value.is_document) {
 			this.formGroup.value.content = this.editorContent;
-		} else if (this.type?.value) {
-			delete this.formGroup.value.content;
+			this.formGroup.value.document = '';
+		} else {
+			this.formGroup.value.content = '';
 		}
 		this.formSubmitted.emit(this.formGroup.value);
-	}
-
-	get type(): FormControl {
-		return this.formGroup.get('is_document') as FormControl;
 	}
 }

@@ -1,5 +1,11 @@
-<div class="col-lg-4">
-	<hyr-form-input [controlName]="'name'" [input]="name" [form]="mainBenefitFormGroup"></hyr-form-input>
+<div class="col-lg-4 mb-2">
+	<div class="mb-2" *ngFor="let benefitName of namesList.controls; let index = index">
+		<hyr-form-input
+			controlName="name"
+			[input]="getDynamicNameInput(index)"
+			[form]="nameGroup(index)"
+		></hyr-form-input>
+	</div>
 </div>
 <div class="col-lg-4" *ngIf="mainBenefitFormGroup.get('percentage')">
 	<hyr-form-input
@@ -27,5 +33,6 @@
 	<hyr-sub-benefit-item-form
 		[mainBenefit]="mainBenefitFormGroup"
 		*ngIf="mainBenefitFormGroup.get('subBenefits')"
+		[availableLanguages]="availableLanguages"
 	></hyr-sub-benefit-item-form>
 </div>

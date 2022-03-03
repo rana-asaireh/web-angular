@@ -97,7 +97,6 @@ export class GeneralInformationFormComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
-			translationsPrefix: 'countries',
 		},
 		validation: { required: true },
 	});
@@ -108,7 +107,6 @@ export class GeneralInformationFormComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
-			translationsPrefix: 'cities',
 		},
 		options: [],
 		validation: { required: true },

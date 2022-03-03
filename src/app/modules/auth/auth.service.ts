@@ -12,6 +12,8 @@ export class AuthService {
 	httpOptions = {
 		headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 	};
+	msalAuthChannel: BroadcastChannel | null = null;
+	msalLoginWindow: any;
 	constructor(private http: HttpClient, private currentUser: CurrentUserService) {}
 
 	/**
@@ -116,5 +118,34 @@ export class AuthService {
 	 */
 	getRegistrationFormMainData(formId: string): Observable<any> {
 		return this.http.get(apiPaths.jobSeeker.getRegistrationFormMainData.replace('{id}', formId));
+	}
+
+	microsoftAuth(clientId: string): Observable<{ accessToken: string }> {
+		try {
+			this.msalAuthChannel = new BroadcastChannel('msal');
+		} catch (error) {
+			console.log(error);
+			return new Observable(subscribe => {
+				subscribe.error(error);
+			});
+		}
+		if (this.msalLoginWindow) {
+			this.msalLoginWindow.close();
+		}
+		return new Observable(subscribe => {
+			this.msalLoginWindow = window.open(window.location.origin + '/assets/html/microsoft-login.html');
+			this.msalLoginWindow.onload = () => {
+				this.msalLoginWindow.msauth(clientId);
+			};
+			if (this.msalAuthChannel) {
+				this.msalAuthChannel.onmessage = (response: MessageEvent<{ result: boolean; response: any }>) => {
+					if (response.data.result) {
+						subscribe.next(response.data.response);
+					} else {
+						subscribe.error(response.data.response);
+					}
+				};
+			}
+		});
 	}
 }

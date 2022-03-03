@@ -1,3 +1,5 @@
+import { Translation } from '@shared/models/translations.model';
+
 export interface SalaryScaleLevel {
 	deleted: boolean;
 	_id: string;
@@ -35,4 +37,5 @@ export interface SalaryRangeUnit {
 	level: string;
 	parent: string;
 	__v: number;
+	translations: Translation;
 }

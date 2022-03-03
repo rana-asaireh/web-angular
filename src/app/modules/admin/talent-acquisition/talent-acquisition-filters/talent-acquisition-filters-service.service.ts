@@ -425,6 +425,14 @@ export class TalentAcquisitionFiltersServiceService {
 						placeholder: 'talent_acquisition.enter_company_name',
 					}),
 					{
+						isRange: true,
+						min: 0,
+						max: 100,
+						step: 1,
+						key: 'matching_score',
+						label: 'talent_acquisition.matching_score',
+					},
+					{
 						type: 'subSection',
 						key: 'sectors',
 						title: this.translate.instant('talent_acquisition.sector'),

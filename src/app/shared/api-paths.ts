@@ -15,6 +15,7 @@ export const apiPaths = {
 		refreshToken: environment.apiPath + '/auth/refresh-token',
 		confirmation: `${environment.apiPath}/job-seeker/confirm/{id}`,
 		signupJobseeker: environment.apiPath + '/job-seeker',
+		changePassword: environment.apiPath + '/users/change-password',
 	},
 	admin: {
 		users: {
@@ -23,6 +24,7 @@ export const apiPaths = {
 			update: environment.apiPath + '/admins',
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
+			updateProfilePicture: environment.apiPath + '/users/profile-picture',
 		},
 		reminders: {
 			actionsList: `${environment.apiPath}/sla-reminders/actions`,
@@ -340,6 +342,11 @@ export const apiPaths = {
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 			moveToInterview: `${environment.apiPath}/job-applications/{id}/move-to-interview`,
 			interviews: `${environment.apiPath}/interviews/{id}`,
+			interviewBulkList: `${environment.apiPath}/interview-slots`,
+			interviewBulkAction: `${environment.apiPath}/interview-slots`,
+			interviewSlotDetails: `${environment.apiPath}/interview-slots/{id}`,
+			bookInterview: `${environment.apiPath}/interview-slots/book-interview`,
+			rejectInterview: `${environment.apiPath}/interview-slots/reject-interview`,
 			getApplication: `${environment.apiPath}/job-applications/{id}`,
 			candidateHistory: `${environment.apiPath}/job-seeker/{id}/history`,
 			moveToStage: `${environment.apiPath}/job-applications/{id}/move-to-stage`,
@@ -355,6 +362,7 @@ export const apiPaths = {
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
+			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
@@ -377,6 +385,7 @@ export const apiPaths = {
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,
 			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
+			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -397,6 +406,7 @@ export const apiPaths = {
 			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
 			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 			reShareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
+			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -434,21 +444,38 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
 		},
+		evaluationFormThemes: {
+			create: `${environment.apiPath}/evaluation-form-themes`,
+			getAll: `${environment.apiPath}/evaluation-form-themes`,
+			delete: `${environment.apiPath}/evaluation-form-themes/{id}`,
+			update: `${environment.apiPath}/evaluation-form-themes/{id}`,
+			getItem: `${environment.apiPath}/evaluation-form-themes/{id}`,
+			active: `${environment.apiPath}/evaluation-form-themes/active`,
+		},
 		visaManagement: {
 			create: `${environment.apiPath}/visa-management`,
 			getAll: `${environment.apiPath}/visa-management`,
 			delete: `${environment.apiPath}/visa-management/{id}`,
 			update: `${environment.apiPath}/visa-management/{id}`,
 			getItem: `${environment.apiPath}/visa-management/{id}`,
+			exportToExcel: `${environment.apiPath}/visa-management/export`,
 		},
 		internalDatabase: {
 			get: `${environment.apiPath}/job-seeker/{id}/internal-database`,
 			update: `${environment.apiPath}/job-seeker/{id}/internal-database`,
 			moveToInternalDatabase: `${environment.apiPath}/job-seeker/{id}/convert-to-internal-database`,
 		},
+		dynamicDocuments: {
+			getAll: `${environment.apiPath}/dynamic-documents`,
+			getById: `${environment.apiPath}/dynamic-documents/{id}`,
+			create: `${environment.apiPath}/dynamic-documents`,
+			update: `${environment.apiPath}/dynamic-documents/{id}`,
+			delete: `${environment.apiPath}/dynamic-documents/{id}`,
+			getVariables: `${environment.apiPath}/dynamic-documents/variables`,
+		},
 	},
 	jobSeeker: {
-		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-from`,
+		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
 		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-from/{id}`,
 		activateRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
@@ -468,7 +495,6 @@ export const apiPaths = {
 		publicJobPost: environment.apiPath + '/job-post/search',
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
-		changePassword: environment.apiPath + '/job-seeker/change-password',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
 		interview: `${environment.apiPath}/interviews`,
@@ -481,6 +507,7 @@ export const apiPaths = {
 	files: {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
+		getFiles: environment.apiPath + '/files/multiple',
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',
@@ -534,10 +561,16 @@ export const apiPaths = {
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,
 	},
+	languages: {
+		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
+	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
 		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
 		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
 		updateSMS: `${environment.apiPath}/technical-settings/sms`,
+	},
+	currency: {
+		getAll: `${environment.apiPath}/currency`,
 	},
 };

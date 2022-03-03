@@ -1,23 +1,21 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ReCaptchaV3Service } from 'ng-recaptcha';
-import { Subscription } from 'rxjs';
-
+import { environment } from 'src/environments/environment';
+import { ValidationMsgService } from '@shared/services/validation-error-msg/validation-error-msg.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
 	styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit, OnDestroy {
+export class LoginComponent implements OnInit {
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
-	recaptchaTokenSubscription!: Subscription;
 
 	constructor(
 		private authService: AuthService,
@@ -26,7 +24,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
-		private recaptchaV3Service: ReCaptchaV3Service,
+		private validationMsgService: ValidationMsgService,
 	) {}
 
 	ngOnInit(): void {
@@ -72,24 +70,17 @@ export class LoginComponent implements OnInit, OnDestroy {
 			},
 			error => {
 				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
+				this.errorMsg = this.validationMsgService.getValidationMsgFromErrorResponse(error);
 			},
 		);
 	};
 
 	loginFormSubmitted = (loginData: any) => {
-		if (this.recaptchaTokenSubscription) {
-			this.recaptchaTokenSubscription.unsubscribe();
-		}
-		this.recaptchaTokenSubscription = this.recaptchaV3Service.execute('login').subscribe(token => {
-			loginData.token = token;
-			this.submitLogin(loginData);
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'LOGIN' }).then((token: any) => {
+				loginData.token = token;
+				this.submitLogin(loginData);
+			});
 		});
 	};
-
-	ngOnDestroy(): void {
-		if (this.recaptchaTokenSubscription) {
-			this.recaptchaTokenSubscription.unsubscribe();
-		}
-	}
 }

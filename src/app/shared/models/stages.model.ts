@@ -15,6 +15,9 @@ export interface Stage {
 	deleted: boolean;
 	name: string;
 	final_stage: boolean;
+	joining_date_required?: boolean;
+	candidate_signature_required?: boolean;
+	final_approver_signature_required?: boolean;
 	order: number;
 	count: number;
 	translations?: Translation;
@@ -82,9 +85,10 @@ export interface CheckListItem {
 	deleted?: boolean;
 	input_definition?: DynamicInput;
 	// this need for frontend processing
-	selectedProjectLocations?: any;
-	selectedCandidateNationalities?: any;
-	selectedCountryOfResidence?: any;
+	selectedProjectLocations?: any[];
+	selectedCandidateNationalities?: any[];
+	selectedCountryOfResidence?: any[];
+	can_confirm: string[];
 }
 
 export interface ActionCategory {

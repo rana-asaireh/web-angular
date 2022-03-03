@@ -13,6 +13,7 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
 import {
+	FIXED_ROLES_KEYS,
 	INPUT_BUILDER_TYPES,
 	JOB_POST_ITEM_ACTIONS,
 	REDIRECT_AFTER_TIME,
@@ -28,6 +29,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -45,6 +47,7 @@ export class JobSubmitComponent implements OnInit {
 	loading = false;
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
+	hiringManagersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
@@ -70,6 +73,7 @@ export class JobSubmitComponent implements OnInit {
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
+		private usersService: UsersService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -89,38 +93,57 @@ export class JobSubmitComponent implements OnInit {
 
 	loadData(): void {
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures(1000),
+			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
 			this.orgStructureUnitsService.getAdmins({ status: 'active', limit: '1000' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
+				{ name: 'limit', value: '1000' },
+				{ name: 'status', value: 'active' },
+			]),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
+				{ name: 'limit', value: '1000' },
+				{ name: 'status', value: 'active' },
+			]),
 			this.jobExtraFieldsService.findOne(),
-		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsGroup]) => {
-			this.orgStructureList = currentUserOrgStructures;
-			this.admins = admins;
-			// if id passed, then we are editing job post
-			this.salaryScaleLevels = salaryScaleStructure;
-			if (this.id) {
-				this.isFullDetails = true;
-				// here we need to load job post data
-				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
-					if (this.isCopy) {
-						response = this.setupUnitsApproversAndHiringManagers(response);
-					}
-					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
-					this.jobHiringManagers = response.basic_details.hiring_managers;
-					this.jobApprovers = response.basic_details.approvers;
-					this.numberOfApplications = response.applicants_count;
-					if (response?.job_extra_fields?.length) {
-						this.fillExtraFieldsValuesFromResponse(
-							jobExtraFieldsGroup?.job_extra_fields,
-							response?.job_extra_fields,
-						);
-					} else {
-						this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields;
-					}
-				});
-			}
-		});
+		]).subscribe(
+			([
+				currentUserOrgStructures,
+				admins,
+				salaryScaleStructure,
+				hiringManagers,
+				recruiters,
+				jobExtraFieldsGroup,
+			]) => {
+				this.orgStructureList = currentUserOrgStructures;
+				this.admins = admins;
+				this.recruitersList = recruiters;
+				this.hiringManagersList = hiringManagers;
+				// if id passed, then we are editing job post
+				this.salaryScaleLevels = salaryScaleStructure;
+				if (this.id) {
+					this.isFullDetails = true;
+					// here we need to load job post data
+					this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
+						if (this.isCopy) {
+							response = this.setupUnitsApproversAndHiringManagers(response);
+						}
+						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+						this.jobHiringManagers = response.basic_details.hiring_managers;
+						this.jobApprovers = response.basic_details.approvers;
+						this.numberOfApplications = response.applicants_count;
+						if (response?.job_extra_fields?.length) {
+							this.fillExtraFieldsValuesFromResponse(
+								jobExtraFieldsGroup?.job_extra_fields,
+								response?.job_extra_fields,
+							);
+						} else {
+							this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+						}
+					});
+				}
+			},
+		);
 	}
 
 	// setup default unit approvers and hiring managers in case of copying a job post by manipulating job post details response
@@ -344,7 +367,7 @@ export class JobSubmitComponent implements OnInit {
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
 		this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
-			this.jobExtraFields = extraFields.job_extra_fields;
+			this.jobExtraFields = extraFields?.job_extra_fields || [];
 		});
 	}
 

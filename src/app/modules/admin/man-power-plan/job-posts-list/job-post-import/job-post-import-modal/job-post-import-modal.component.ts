@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { BULK_JOB_POST_IMPORT_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { BULK_JOB_POST_IMPORT_TYPE, BULK_UPLOAD_SHEET_NAME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Observable, Subject } from 'rxjs';
 import { JobPostListService } from '../../job-post-list.service';
@@ -105,7 +105,7 @@ export class JobPostImportModalComponent implements OnInit {
 			if (buffer) {
 				const rows: any[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet(1);
+					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							const rowObject = this.jobPostImportService.parseRow(row);

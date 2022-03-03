@@ -8,11 +8,14 @@ import { TimePicker } from '@shared/components/form-inputs/components/time-picke
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import {
 	FIXED_ROLES,
+	INPUT_BUILDER_TYPES,
 	INTERVIEW_CHANNEL,
 	INTERVIEW_DURATIONS_CUSTOM,
+	MEETING_LINK_SOURCE,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
 	TIME_ZONES,
+	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
@@ -24,11 +27,9 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
-import { User } from '@shared/models/user.model';
-import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate } from '@shared/utilities/dates';
-import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { fromNgbDateToDate, UTCToTimezone } from '@shared/utilities/dates';
+import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
@@ -36,6 +37,13 @@ import { LocationsService } from 'src/app/modules/admin/dropdown-values/location
 import { LocationGetModel, LocationList } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
 import { isObjectId } from '@shared/utilities/object';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { listToHtmlTable } from '@shared/utilities/interview-utils';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -54,10 +62,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
 	@Input() evaluationResults: EvaluationResult[] = [];
-	interviewersForActiveInterview: Interviewer[] = [];
 	@Input() jobPost!: JobPostGETModel;
-	@Input() timezones: Timezone[] = [];
+	@Input() bulkInterview = false;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
+	interviewersForActiveInterview: Interviewer[] = [];
+	modal: NgbActiveModal;
 
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
@@ -72,6 +81,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	INTERVIEW_TIME_TYPE = INTERVIEW_TIME_TYPE;
 	date!: Datepicker;
 	time!: TimePicker;
+	toTime!: TimePicker;
 	timeZoneDropdown!: Dropdown<{}>;
 	interviewTabInitialized = false;
 	customDuration!: TextBox<string>;
@@ -99,9 +109,38 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
 	interviewLocation: LocationGetModel | undefined;
+	timezones: Timezone[] = [];
 	TIME_ZONES = TIME_ZONES;
+	localizedDatePipe: LocalizedDatePipe;
+	websiteSettings!: WebsiteSettings;
+	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
+	meetingLinkSource: DynamicInput = {
+		key: 'meetingLinkSource',
+		label: 'talent_acquisition.meeting_link_source',
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		config: {
+			radioListClasses: 'flex-row',
+		},
+		validations: {
+			exists: true,
+		},
+		options: [
+			{
+				_id: MEETING_LINK_SOURCE.MANUAL,
+				option: MEETING_LINK_SOURCE.MANUAL,
+				label: `talent_acquisition.${MEETING_LINK_SOURCE.MANUAL.toLowerCase()}`,
+			},
+			{
+				_id: MEETING_LINK_SOURCE.GENERATED,
+				option: MEETING_LINK_SOURCE.GENERATED,
+				label: `talent_acquisition.${MEETING_LINK_SOURCE.GENERATED.toLowerCase()}`,
+			},
+		],
+		value: MEETING_LINK_SOURCE.MANUAL,
+	};
 
 	constructor(
+		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -109,28 +148,32 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private modalService: NgbModal,
 		private locationsService: LocationsService,
+		private timezonesService: TimezonesService,
+		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
+		this.localizedDatePipe = new LocalizedDatePipe(translateService);
+		this.modal = activeModal;
 	}
 
 	ngOnInit(): void {
 		const today = new Date();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
+		this.showInterviewSetup();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
+		});
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.editMode?.currentValue) {
 			if (this.editMode && !this.formPrepared) {
-				// if we do not have any interview, then show setup interview form
-				combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadLocations()]).subscribe(
-					([adminsList, evaluationFormsList, locationList]) => {
-						this.adminsList = adminsList;
-						this.evaluationFormsList = evaluationFormsList;
-						this.locationList = locationList;
-						this.prepareInterViewForm();
-						this.formPrepared = true;
-					},
-				);
+				this.showInterviewSetup();
 			} else if (this.editMode && this.formPrepared) {
 				this.interviewForm.reset();
 				// if the interview form is visible & the form is already created reload all interviewers
@@ -150,6 +193,28 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadLocation(this.activeInterview.details.address);
 			}
 		}
+	}
+
+	loadTimeZones(): Observable<Timezone[]> {
+		return this.timezonesService.loadTimeZones();
+	}
+
+	showInterviewSetup(): void {
+		// load timezones...
+		// if we do not have any interview, then show setup interview form
+		combineLatest([
+			this.loadInterviewers(),
+			this.loadEvaluationForms(),
+			this.loadLocations(),
+			this.loadTimeZones(),
+		]).subscribe(([adminsList, evaluationFormsList, locationList, timezones]) => {
+			this.adminsList = adminsList;
+			this.evaluationFormsList = evaluationFormsList;
+			this.locationList = locationList;
+			this.timezones = timezones;
+			this.prepareInterViewForm();
+			this.formPrepared = true;
+		});
 	}
 
 	setInterviewFormDefaultValues(): void {
@@ -257,14 +322,24 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 		this.time = new TimePicker({
 			key: 'time',
-			label: 'talent_acquisition.time',
-			placeholder: '',
+			label: this.bulkInterview ? 'talent_acquisition.start_time' : 'talent_acquisition.time',
 			validation: { required: true },
 			config: {
 				meridian: true,
 				spinners: false,
 			},
 		});
+
+		this.toTime = new TimePicker({
+			key: 'toTime',
+			label: 'talent_acquisition.end_time',
+			validation: { required: true },
+			config: {
+				meridian: true,
+				spinners: false,
+			},
+		});
+
 		this.timeZoneDropdown = new Dropdown({
 			key: 'timeZone',
 			label: 'talent_acquisition.time_zone',
@@ -376,34 +451,25 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		if (name) {
 			params.push({ name: 'name', value: name });
 		}
+		params.push({ name: 'status', value: 'active' });
+
 		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key, params);
 	}
 
-	getInterviewDescription(interview: InterviewGETModel): string {
-		return `<strong>${this.fullNamePipe.transform(interview.created_by as User)}</strong> setup a${
-			interview.type === INTERVIEW_CHANNEL.FACE_TO_FACE
-				? ' ' + INTERVIEW_CHANNEL.FACE_TO_FACE
-				: 'n ' + INTERVIEW_CHANNEL.ONLINE
-		} interview at: <br> ${this.getInterviewTimeString(interview)}`;
-	}
-
 	getInterviewTimeString(interview?: InterviewGETModel): string {
-		return (
-			(interview &&
-				interview.slots &&
-				interview?.slots
-					.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
-					.map(slot => {
-						return formatDate(
-							slot.time,
-							'd MMM, y - h:m a',
-							this.translateService.currentLang || this.translateService.langs[0],
-							slot.timezone,
-						);
-					})
-					.join('<br>')) ||
-			''
-		);
+		if (!interview || !interview?.slots?.length) {
+			return '';
+		}
+		const rows: string[][] = [];
+		const headers = [this.translateService.instant('talent_acquisition.time_slots')];
+		interview.slots
+			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
+			.forEach(slot => {
+				rows.push([
+					UTCToTimezone(slot.time.toString(), interview.details.timezone || '', this.localizedDatePipe),
+				]);
+			});
+		return listToHtmlTable([headers, ...rows]);
 	}
 
 	loadEvaluationForms(params = {}): Observable<EvaluationForms> {
@@ -435,9 +501,18 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.inputsGeneratorService.generateFormControl(this.timeZoneDropdown),
 			);
 			this.interviewForm.addControl(this.time.key, this.inputsGeneratorService.generateFormControl(this.time));
+			if (this.bulkInterview) {
+				this.interviewForm.addControl(
+					this.toTime.key,
+					this.inputsGeneratorService.generateFormControl(this.toTime),
+				);
+			}
 		} else {
 			this.interviewForm.removeControl(this.date.key);
 			this.interviewForm.removeControl(this.time.key);
+			if (this.bulkInterview) {
+				this.interviewForm.removeControl(this.toTime.key);
+			}
 		}
 	}
 
@@ -451,6 +526,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.locationDropdown.key,
 				this.inputsGeneratorService.generateFormControl(this.locationDropdown),
 			);
+			this.interviewForm.removeControl(this.meetingLinkSource.key);
 		} else {
 			// here we need to remove locationDropdown input if it exist
 			this.interviewForm.removeControl(this.locationDropdown.key);
@@ -630,5 +706,45 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			() => {},
 			() => {},
 		);
+	}
+
+	submit(): void {
+		this.interviewForm.markAllAsTouched();
+		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
+		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
+		if (endTime <= startTime) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+
+		if (this.interviewForm.valid) {
+			this.modal.close(this.interviewForm.value);
+		}
+	}
+
+	msteamsIntegrationEnabled(): boolean {
+		return (
+			this.websiteSettings?.msteams_settings?.enabled &&
+			this.interviewForm.value.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS
+		);
+	}
+
+	meetingTypeUpdated(): void {
+		if (!this.msteamsIntegrationEnabled()) {
+			this.interviewForm.removeControl(this.meetingLinkSource.key);
+		}
+		if (
+			this.msteamsIntegrationEnabled() &&
+			this.interviewForm.value.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+		) {
+			this.interviewForm.get(this.interviewId.key)?.disable();
+			this.interviewForm.get(this.interviewPassCode.key)?.disable();
+		} else {
+			this.interviewForm.get(this.interviewId.key)?.enable();
+			this.interviewForm.get(this.interviewPassCode.key)?.enable();
+		}
 	}
 }

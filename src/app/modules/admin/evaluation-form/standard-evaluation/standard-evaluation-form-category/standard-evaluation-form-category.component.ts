@@ -1,36 +1,42 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
-import { Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
+import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
+import { Category, Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-category',
 	templateUrl: './standard-evaluation-form-category.component.html',
 	styleUrls: ['./standard-evaluation-form-category.component.scss'],
 })
-export class StandardEvaluationFormCategoryComponent implements OnInit {
-	@Input() public category: any;
+export class StandardEvaluationFormCategoryComponent implements OnInit, AfterViewInit {
+	@Input() category!: Category;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() formValue: any;
+	@Input() themeVariables: ThemeVariables = { isRadio: true };
 	@Output() categoryScoreChanged = new EventEmitter<any>();
 	comments!: InputBase<string>;
 	categoryInformation: {
 		categoryId: string;
 		categoryWeight: number;
 		criteria: { id: string; weight: number; value: number; type: string }[];
+		comments: string;
 	} = {
 		categoryId: '',
 		categoryWeight: 0,
 		criteria: [],
+		comments: '',
 	};
 	categoryScore = 0;
 	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
 	categoryFreeQuestions: Criterion[] = [];
+	// yes_or_no_questions and weighted_questions
+	categoryNonFreeQuestions: Criterion[] = [];
 	weightedQuestionsWeightSum = 0;
 	weightsRestored = false;
 	showFreeQuestionNamesErrorMsg = false;
@@ -41,7 +47,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	ngOnInit(): void {
 		this.addCommentsToCategoryForm();
 		this.weightedQuestionsWeightSum = this.getSumOfWeightedQuestionsWeights(this.category.criteria);
-		this.getAllFreeQuestions(this.category.criteria);
+		this.getQuestions(this.category.criteria);
 		this.prepareCategoryInformation();
 	}
 
@@ -57,12 +63,15 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 			label: '',
 			config: {
 				rows: 7,
+				isReadOnly: this.isPreview,
 			},
+			value: this.category.comment,
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.comments));
 	}
 
 	prepareCategoryInformation(): void {
+		this.categoryInformation.comments = this.category?.comment || '';
 		this.categoryInformation.categoryId = this.category._id;
 		this.categoryInformation.categoryWeight = this.category.weight;
 		this.categoryInformation.criteria = (this.category.criteria as any[])
@@ -144,14 +153,15 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 		this.categoryScoreChanged.emit({ id: this.categoryInformation.categoryId, score: this.categoryScore });
 	}
 
-	getAllFreeQuestions(criteria: Criterion[]): void {
-		if (this.formValue) {
-			this.categoryFreeQuestions = [];
-		} else {
-			this.categoryFreeQuestions = criteria.filter(
-				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
-			);
-		}
+	getQuestions(criteria: Criterion[]): void {
+		criteria.forEach((criterion, index) => {
+			criterion.question_number = index;
+			if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
+				this.categoryFreeQuestions.push(criterion);
+			} else {
+				this.categoryNonFreeQuestions.push(criterion);
+			}
+		});
 	}
 
 	getSumOfWeightedQuestionsWeights(criteria: Criterion[]): number {
@@ -166,5 +176,13 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 			.filter(([objKey, objValue]) => objKey.includes('display_name_') && objValue)
 			.map(([, objValue]) => objValue);
 		this.showFreeQuestionNamesErrorMsg = new Set(freeQuestionNames).size !== freeQuestionNames.length;
+	}
+
+	ngAfterViewInit(): void {
+		// to fill the evaluation answers rate
+		// TODO: to be removed from here and fill inside hyr-standard-evaluation-form-criteria
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
+		}
 	}
 }

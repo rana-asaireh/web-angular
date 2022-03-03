@@ -98,6 +98,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					validation: {
+						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
 					},
 				};
@@ -266,6 +267,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					validation: {
+						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
 					},
 				});
@@ -278,6 +280,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: 'others.input.label.mobile',
 					config: {
 						...this.inputData?.config,
+						isReadOnly: this.disabled,
 					},
 					value:
 						typeof this.inputData.answer !== 'undefined'

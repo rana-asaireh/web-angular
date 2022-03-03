@@ -97,3 +97,20 @@ a:not(.btn-primary, .text-white),
 		color: var(--danger) !important;
 	}
 }
+
+.nav {
+	.nav-tabs,
+	a {
+		border: none !important;
+		a {
+			border: none;
+			font-size: 16px;
+			color: var(--headings) !important;
+
+			&.active {
+				color: var(--heading) !important;
+				font-weight: bold;
+			}
+		}
+	}
+}

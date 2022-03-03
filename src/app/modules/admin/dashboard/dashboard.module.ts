@@ -7,9 +7,17 @@ import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AcquisitionStatisticsComponent } from './dashboard-wrapper/acquisition-statistics/acquisition-statistics.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [DashboardWrapperComponent, AdvancedSearchComponent, AcquisitionStatisticsComponent],
-	imports: [CommonModule, DashboardRoutingModule, SharedModule, ReactiveFormsModule, AnalyticsModule],
+	imports: [
+		CommonModule,
+		DashboardRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		AnalyticsModule,
+		NgbTooltipModule,
+	],
 })
 export class DashboardModule {}

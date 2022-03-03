@@ -7,9 +7,12 @@ import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { LANGUAGE, USER_TYPES } from '@shared/constants';
+import { USER_TYPES } from '@shared/constants';
 import { Location } from '@angular/common';
-import { upperCase } from '@shared/utilities/string';
+import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -31,6 +34,9 @@ export class ApplicationPageComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private currentUserService: CurrentUserService,
 		private location: Location,
+		private candidateSearchService: CandidateSearchService,
+		private toastService: ToastService,
+		private tagsService: TagsService,
 	) {}
 
 	ngOnInit(): void {
@@ -63,17 +69,6 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
 			this.jobPost = data;
 			if (this.isAdmin) {
-				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-					data.stages_clone.forEach((stage: Stage) => {
-						if (
-							stage.translations &&
-							stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
-						) {
-							stage.name =
-								stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
-						}
-					});
-				}
 				this.stages = data.stages_clone;
 			}
 			this.getHiringMgrString();
@@ -109,5 +104,20 @@ export class ApplicationPageComponent implements OnInit {
 
 	goBack(): void {
 		this.location.back();
+	}
+
+	addTags(event: any): void {
+		const tags = this.tagsService.concatenateTags(event, this.profile);
+		this.submitTags(tags, this.profile._id);
+	}
+
+	submitTags(tags: any, id: string): void {
+		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
+			this.toastService.show('candidate_search.tags_success', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.loadApplication();
+		});
 	}
 }

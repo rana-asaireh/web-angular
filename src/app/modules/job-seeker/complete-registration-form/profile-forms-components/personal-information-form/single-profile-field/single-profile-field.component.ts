@@ -72,7 +72,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				this.getCitiesList(changes?.selectedCountryId?.previousValue);
 
 				if (changes?.selectedCountryId?.previousValue) {
-					this.formGroup.controls[this.fieldName].patchValue([]);
+					this.formGroup.controls[this.fieldName].patchValue(null);
 				}
 			}
 

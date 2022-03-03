@@ -31,4 +31,8 @@ input[readonly] {
 			padding-right: 0px !important;
 		}
 	}
+	ngb-datepicker {
+		width: -moz-fit-content;
+		width: fit-content;
+	}
 }

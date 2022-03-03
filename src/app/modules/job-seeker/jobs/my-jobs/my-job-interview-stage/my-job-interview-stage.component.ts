@@ -1,5 +1,5 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { Applicant } from '@shared/models/applicant';
+import { Component, Input, OnInit } from '@angular/core';
+import { Applicant, InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
 import { JobsService } from '../../services/jobs.service';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -23,6 +23,12 @@ import { LocationsService } from 'src/app/modules/admin/dropdown-values/location
 import { MapComponent } from '@shared/components/map/map.component';
 import { isObjectId } from '@shared/utilities/object';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
+import { UTCToTimezone } from '@shared/utilities/dates';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 @Component({
 	selector: 'hyr-my-job-interview-stage',
@@ -34,7 +40,6 @@ export class MyJobInterviewStageComponent implements OnInit {
 	@Input() jobItem!: Applicant;
 	interview!: InterviewGETModel;
 	interviewEndTime!: Date;
-	@ViewChild('reasonForRejection') reasonForRejection: any;
 	reasonForm: FormGroup = new FormGroup({});
 	slotForm: FormGroup = new FormGroup({});
 	reason = new TextArea({
@@ -52,6 +57,18 @@ export class MyJobInterviewStageComponent implements OnInit {
 	interviewChannel = INTERVIEW_CHANNEL;
 	interviewLocation: LocationGetModel | undefined;
 	TIME_ZONES = TIME_ZONES;
+	interviewAvailableTime: InputBase<any> = new Dropdown({
+		key: 'interviewAvailableTime',
+		value: '',
+		label: 'talent_acquisition.select_interview_time',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+		},
+	});
+	localizedDatePipe: LocalizedDatePipe;
+	interviewSlot!: InterviewSlotGET;
 
 	constructor(
 		private jobsService: JobsService,
@@ -62,11 +79,41 @@ export class MyJobInterviewStageComponent implements OnInit {
 		private datePipe: DatePipe,
 		private locationsService: LocationsService,
 		private processFilterService: ProcessFiltersService,
-	) {}
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {
+		this.localizedDatePipe = new LocalizedDatePipe(translate);
+	}
 
 	ngOnInit(): void {
-		this.reasonForm.addControl('reason', this.inputsGeneratorService.generateFormControl(this.reason));
 		this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+		if (this.jobItem?.interview_slot) {
+			this.talentAcquisitionService.findInterviewSlotsDetails(this.jobItem.interview_slot, {}).subscribe(data => {
+				if (!data.docs?.length) {
+					return;
+				}
+				this.fillInterviewDetails(data);
+			});
+		}
+	}
+
+	fillInterviewDetails(data: InterviewSlots): void {
+		this.interviewSlot = data.docs[0] as InterviewSlotGET;
+		this.interviewAvailableTime.options = this.interviewSlot.time_slots?.map((time, index) => {
+			return {
+				id: index,
+				key: time.toString(),
+				value: UTCToTimezone(
+					time.toString(),
+					this.interviewSlot?.timezone || '',
+					this.localizedDatePipe,
+					true,
+				) as string,
+			};
+		});
+		this.slotForm.addControl(
+			'interviewAvailableTime',
+			this.inputsGeneratorService.generateFormControl(this.interviewAvailableTime),
+		);
 	}
 
 	loadInterview(jobPostId: string, jobApplicationId: string): void {
@@ -191,15 +238,16 @@ export class MyJobInterviewStageComponent implements OnInit {
 	}
 
 	rejectInterview(): void {
-		this.reasonForm.reset();
-		this.modalService
-			.open(this.reasonForRejection, { ariaLabelledBy: 'modal-basic-title', centered: true })
-			.result.then(
-				() => {
-					this.acceptOrRejectInterview('reject', '', this.reasonForm.value.reason);
-				},
-				() => {},
-			);
+		const modal = this.modalService.open(ReasonForRejectionComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modal.componentInstance.form = this.reasonForm;
+		modal.result
+			.then(() => {
+				this.acceptOrRejectInterview('reject', '', this.reasonForm.value.reason);
+			})
+			.catch(() => {});
 	}
 
 	reasonFormSubmitted(modal: NgbActiveModal): void {
@@ -224,5 +272,43 @@ export class MyJobInterviewStageComponent implements OnInit {
 			() => {},
 			() => {},
 		);
+	}
+
+	selectInterviewTime(): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.body = this.translate.instant(
+			'talent_acquisition.interview_selection_confirmation',
+		);
+		modalReference.result
+			.then(() => {
+				const body = {
+					interview_slot: this.jobItem?.interview_slot,
+					interview_time: this.slotForm.controls.interviewAvailableTime.value,
+					job_application: this.jobItem._id,
+					jobseeker: this.jobItem.jobseeker,
+				};
+				this.talentAcquisitionService.bookAnInterview(body, {}).subscribe(_ => {
+					window.location.reload();
+				});
+			})
+			.catch(() => {});
+	}
+
+	rejectBulkInterview(): void {
+		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
+		modal.componentInstance.form = this.reasonForm;
+		modal.result
+			.then(() => {
+				const body = {
+					interview_slot: this.jobItem?.interview_slot,
+					job_application: this.jobItem._id,
+					jobseeker: this.jobItem.jobseeker,
+					reason: this.reasonForm.value.reason,
+				};
+				this.talentAcquisitionService.rejectBulkInterview(body, {}).subscribe(_ => {
+					window.location.reload();
+				});
+			})
+			.catch(() => {});
 	}
 }

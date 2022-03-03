@@ -10,7 +10,7 @@ const routes: Routes = [
 	{ path: 'add-vacancy', component: JobSubmitComponent },
 	{ path: 'edit-vacancy/:id', component: JobSubmitComponent },
 	{ path: 'details', component: JobPostDetailsPageComponent },
-	{ path: 'job-details', component: JobDetailsComponent },
+	{ path: 'job-details/:id', component: JobDetailsComponent },
 ];
 
 @NgModule({

@@ -17,6 +17,8 @@ import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
+import { downloadFile } from '@shared/utilities/download-file';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-advanced-search',
@@ -85,11 +87,13 @@ export class AdvancedSearchComponent implements OnInit {
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelsObj: any = {};
+	queryString!: URLSearchParams;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
 		private usersService: UsersService,
+		private currentUserService: CurrentUserService,
 		private listService: ListService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private orgStructureService: OrgStructureService,
@@ -133,9 +137,11 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	loadAdmins($event: any = ''): void {
-		this.usersService.getUsersList({ page: 1, name: $event?.data?.term }).subscribe((data: UsersList) => {
-			this.byUser.options = populateDropDownItems(data.docs);
-		});
+		this.usersService
+			.getUsersList({ page: 1, ...($event?.data?.term && { name: $event?.data?.term }) })
+			.subscribe((data: UsersList) => {
+				this.byUser.options = populateDropDownItems(data.docs);
+			});
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
@@ -309,8 +315,12 @@ export class AdvancedSearchComponent implements OnInit {
 
 	onSubmit(): void {
 		// generate query string
-		const params = new URLSearchParams();
+		this.generateQueryString();
+		this.searchSubmitted.emit(this.queryString.toString());
+	}
 
+	generateQueryString(): void {
+		this.queryString = new URLSearchParams();
 		if (this.formGroup.value.posted_from) {
 			this.formGroup.value.posted_from = yearMonthDay(this.formGroup.value.posted_from);
 		}
@@ -326,15 +336,22 @@ export class AdvancedSearchComponent implements OnInit {
 				if (key === 'org_structure_units') {
 					Object.values(this.formGroup.value[key]).forEach((levelId: any) => {
 						if (levelId) {
-							params.append(key, levelId);
+							this.queryString.append(key, levelId);
 						}
 					});
 				} else {
-					params.set(key, this.formGroup.value[key]);
+					this.queryString.set(key, this.formGroup.value[key]);
 				}
 			}
 		}
+	}
 
-		this.searchSubmitted.emit(params.toString());
+	exportToExcel(): void {
+		this.generateQueryString();
+		this.queryString.set('lang', this.currentUserService?.getCurrentLanguage()?.toUpperCase());
+		this.jobPostListService.exportDashboardJobs(this.queryString.toString()).subscribe((data: any) => {
+			const fileName = data.file_key.split('_').splice(-1).join('_');
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
+		});
 	}
 }

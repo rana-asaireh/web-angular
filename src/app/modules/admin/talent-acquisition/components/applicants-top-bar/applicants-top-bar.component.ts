@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { APPLICATION_STAGES } from '@shared/constants';
@@ -11,7 +11,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './applicants-top-bar.component.html',
 	styleUrls: ['./applicants-top-bar.component.scss'],
 })
-export class ApplicantsTopBarComponent implements OnInit {
+export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	constructor(public modalService: NgbModal, private translate: TranslateService) {}
 
 	@Input() jobId = '';
@@ -34,18 +34,29 @@ export class ApplicantsTopBarComponent implements OnInit {
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() jobQuestionnaireId: string | undefined;
+	@Input() isLoading = false;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
+	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
 	filters: string[] = [];
 	questionnaireName = '';
+	interviewStage = false;
 	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
 
 	ngOnInit(): void {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.activeStage?.currentValue) {
+			this.interviewStage = !!this.activeStage?.actions?.filter(
+				action => action.name === APPLICATION_STAGES.INTERVIEW,
+			)?.length;
+		}
+	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {
 		this.modalService.open(modalRef, { centered: true, size }).result.then(
@@ -55,6 +66,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 	}
 
 	closeModal(): void {
+		this.isLoading = false;
 		this.modalService.dismissAll();
 	}
 

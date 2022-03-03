@@ -91,6 +91,28 @@
 				</div>
 			</div>
 		</div>
+		<div class="col-12" *ngIf="!form.value.document">
+			<div class="d-flex flex-column">
+				<label class="mt-2">{{ 'settings.stages_builder.can_approve' | translate }}</label>
+				<div class="d-flex justify-content-between">
+					<hyr-form-input
+						[input]="recruiterCanConfirm"
+						[form]="form"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
+					></hyr-form-input>
+					<hyr-form-input
+						[input]="agencyCanConfirm"
+						[form]="form"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
+					></hyr-form-input>
+					<hyr-form-input
+						[input]="candidateCanConfirm"
+						[form]="form"
+						(checkboxUpdated)="canConfirmCheckboxUpdated()"
+					></hyr-form-input>
+				</div>
+			</div>
+		</div>
 		<hyr-form-input
 			[input]="documentUpload"
 			[form]="form"
@@ -108,7 +130,27 @@
 			[input]="availableForJobSeeker"
 			[form]="form"
 			class="col-auto"
-			*ngIf="form.value.document && !form.value.two_way_upload"
+			*ngIf="
+				(form.value.document &&
+					!form.value.two_way_upload &&
+					(!form.value.uploadFromCandidate ||
+						form.value.uploadFromRecruiter ||
+						form.value.uploadFromAgency)) ||
+				form.value?.inputTypes === DYNAMIC_DOCUMENT
+			"
+			(checkboxUpdated)="availableForJobSeekerUpdated()"
+		></hyr-form-input>
+		<hyr-form-input
+			[input]="candidateCanConfirm"
+			[form]="form"
+			(checkboxUpdated)="canConfirmCheckboxUpdated()"
+			class="col-auto"
+			*ngIf="
+				form.value.document &&
+				!form.value.two_way_upload &&
+				form.value.available_for_job_seeker &&
+				(!form.value.uploadFromCandidate || form.value.uploadFromRecruiter || form.value.uploadFromAgency)
+			"
 		></hyr-form-input>
 	</div>
 	<div class="my-2" *ngIf="form && !form.value.document">
@@ -117,7 +159,18 @@
 			[inputData]="itemObject?.input_definition"
 			[availableInputTypes]="availableInputTypes"
 			[additionalInputOptions]="additionalInputOptions"
+			(inputTypeChanged)="inputTypeChanged($event)"
 		></hyr-input-builder-form>
+		<div class="row">
+			<div class="col-md-7 border-right">
+				<hyr-form-input
+					*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT"
+					[form]="form"
+					[input]="dynamicDocument"
+					(dropdownScrolledToEnd)="dynamicDocumentsDropdownScrollEnd()"
+				></hyr-form-input>
+			</div>
+		</div>
 	</div>
 	<div class="mt-3 d-flex justify-content-center">
 		<hyr-button

@@ -1,17 +1,19 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { BenefitItem } from '@shared/models/job-benefit.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../service/salary-scale.service';
+import { Language } from '@shared/models/language';
+import { combineLatest } from 'rxjs';
+import { BenefitItem } from '@shared/models/job-benefit.model';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -33,20 +35,12 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() isLoading = false;
 	@Input() benefitId = '';
-
 	salaryScaleLevels: ScaleLevel[] = [];
 	benefitDetails!: BenefitItem;
 	canCreate = false;
 	canUpdate = false;
 	atLeastOneUnitRequired = false;
 	websiteSettings: WebsiteSettings | undefined;
-	name: InputBase<string> = new TextBox({
-		key: 'name',
-		label: 'settings.offer_settings.name_of_benefit',
-		validation: {
-			required: true,
-		},
-	});
 	percentage: InputBase<string> = new TextBox({
 		key: 'percentage',
 		label: 'settings.offer_settings.percentage_100',
@@ -65,15 +59,25 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	availableLanguages: Language[] = [];
 
 	ngOnInit(): void {
 		this.initRoles();
 		if (this.action === 'update' && this.benefitId) {
-			this.getBenefitDetails(this.benefitId);
-		} else {
+			combineLatest([
+				this.currentUserService.getAvailableLanguages(),
+				this.salaryBenefitsService.getSalaryBenefitItem(this.benefitId),
+			]).subscribe(([availableLanguages, benefitDetails]) => {
+				this.availableLanguages = availableLanguages;
+				this.benefitDetails = benefitDetails;
+				this.generateUpdateBenefitForm(benefitDetails);
+			});
+		} else if (this.action === 'create') {
 			this.initializeForm();
 			this.getWebsiteSettings();
+			this.getAvailableSystemLanguages();
 		}
+
 		this.getSalaryScalesLevels();
 	}
 
@@ -92,6 +96,12 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		});
 	}
 
+	getAvailableSystemLanguages(): any {
+		this.currentUserService.getAvailableLanguages().subscribe((data: Language[]) => {
+			this.availableLanguages = data;
+		});
+	}
+
 	getSalaryScalesLevels(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
 			this.salaryScaleLevels = data;
@@ -105,7 +115,15 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 				details.benefits.map((benefit: any, index: number) => {
 					if (benefit.details.percentage) {
 						return new FormGroup({
-							name: this.inputsGenerator.generateFormControl(this.name),
+							translations: this.fb.array(
+								this.availableLanguages.map((language: Language) => {
+									return new FormGroup({
+										[language.abbreviation]: new FormGroup({
+											name: new FormControl(),
+										}),
+									});
+								}),
+							),
 							percentage: this.inputsGenerator.generateFormControl(this.percentage),
 							index: this.inputsGenerator.generateFormControl(
 								new TextBox({
@@ -117,7 +135,15 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 							subBenefits: this.fb.array(
 								benefit?.sub_benefits?.map(() => {
 									return new FormGroup({
-										name: this.inputsGenerator.generateFormControl(this.name),
+										translations: this.fb.array(
+											this.availableLanguages.map((language: Language) => {
+												return new FormGroup({
+													[language.abbreviation]: new FormGroup({
+														name: new FormControl(),
+													}),
+												});
+											}),
+										),
 										percentage: this.inputsGenerator.generateFormControl(this.percentage),
 									});
 								}),
@@ -125,7 +151,15 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 						});
 					} else if (benefit.details.amount) {
 						return new FormGroup({
-							name: this.inputsGenerator.generateFormControl(this.name),
+							translations: this.fb.array(
+								this.availableLanguages.map((language: Language) => {
+									return new FormGroup({
+										[language.abbreviation]: new FormGroup({
+											name: new FormControl(),
+										}),
+									});
+								}),
+							),
 							amount: this.inputsGenerator.generateFormControl(this.amount),
 							index: this.inputsGenerator.generateFormControl(
 								new TextBox({
@@ -137,7 +171,15 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 						});
 					} else {
 						return new FormGroup({
-							name: this.inputsGenerator.generateFormControl(this.name),
+							translations: this.fb.array(
+								this.availableLanguages.map((language: Language) => {
+									return new FormGroup({
+										[language.abbreviation]: new FormGroup({
+											name: new FormControl(),
+										}),
+									});
+								}),
+							),
 							index: this.inputsGenerator.generateFormControl(
 								new TextBox({
 									key: 'index',
@@ -154,12 +196,21 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		this.mainBenefits.patchValue(
 			details.benefits.map((benefit: any) => {
 				return {
-					name: benefit.name,
+					translations: this.availableLanguages?.map((lang: Language) => {
+						return {
+							[lang.abbreviation]: benefit?.translations?.[lang.abbreviation],
+						};
+					}),
 					percentage: benefit.details.percentage,
 					amount: +benefit.details.amount,
 					subBenefits: benefit?.sub_benefits?.map((subBenefit: any) => {
 						return {
 							name: subBenefit.name,
+							translations: this.availableLanguages?.map((lang: Language) => {
+								return {
+									[lang.abbreviation]: subBenefit?.translations?.[lang.abbreviation],
+								};
+							}),
 							percentage: subBenefit.percentage,
 						};
 					}),
@@ -171,7 +222,6 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	getBenefitDetails(benefitId: string): void {
 		this.salaryBenefitsService.getSalaryBenefitItem(benefitId).subscribe((data: any) => {
 			this.benefitDetails = data;
-			this.generateUpdateBenefitForm(data);
 		});
 	}
 

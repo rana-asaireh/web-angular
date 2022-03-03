@@ -31,6 +31,9 @@ export interface User {
 	__v: number;
 	parent?: Agency;
 	admin_org_structures?: OrgStructure[];
+	profile_picture?: string;
+	name?: string;
+	job_seeker_sequential_id?: string;
 }
 export interface UsersList {
 	docs?: User[];
@@ -65,6 +68,7 @@ export interface FilterOptions {
 export interface UserFilterOptions extends FilterOptions {
 	roles?: string[];
 	org_structures?: string[];
+	[key: string]: string | string[] | number | undefined;
 }
 
 export enum FilterStatusOptions {

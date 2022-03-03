@@ -61,7 +61,7 @@ export class InternalDatabaseSectionComponent implements OnInit {
 			this.latestBaseSalary = latestCompensationAndBenefit.base_pay;
 		}
 
-		const statusTranslations = this.candidateData.internal_database_fields?.additional_info.current_status
+		const statusTranslations = this.candidateData.internal_database_fields?.additional_info?.current_status
 			?.translations;
 		this.status = statusTranslations ? statusTranslations[currentLang]?.name : '';
 	}

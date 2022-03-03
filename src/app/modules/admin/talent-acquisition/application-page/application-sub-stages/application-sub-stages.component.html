@@ -78,6 +78,15 @@
 				</div>
 			</ng-template>
 		</li>
+		<li [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)">
+			<a ngbNavLink>
+				{{ 'talent_acquisition.documents' | translate }}
+			</a>
+			<span class="separator font-weight-normal opacity-2">|</span>
+			<ng-template ngbNavContent>
+				<hyr-application-documents [applicationId]="application._id"></hyr-application-documents>
+			</ng-template>
+		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
 </div>

@@ -3,8 +3,8 @@
 		<div class="">
 			<hyr-form-input [input]="levelsInput" [form]="formGroup"></hyr-form-input>
 		</div>
-		<div class="mt-4">
-			<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+		<div class="my-2" *ngFor="let language of availableLanguages; let index = index">
+			<hyr-form-input [input]="getDynamicNameInput(index)" [form]="nameGroup(index)"></hyr-form-input>
 		</div>
 	</div>
 </form>

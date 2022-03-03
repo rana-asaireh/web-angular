@@ -4,6 +4,7 @@
 	[form]="formGroup"
 	(dropDownSearch)="dropDownSearch.emit($event)"
 	(dropdownChanged)="dropdownChanged.emit($event)"
+	(dropdownCleared)="dropdownCleared.emit($event)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
 	(dropdownScrolled)="dropdownScrolled.emit($event)"
 	(radioUpdated)="radioUpdated.emit($event)"
@@ -15,7 +16,15 @@
 
 <ng-container *ngIf="inputSchemas.length">
 	<div *ngIf="field && field.groupLabel">
-		<label [for]="inputSchemas[0].key">{{ 'man_power_plan.' + field.groupLabel | translate }}</label>
+		<label [for]="inputSchemas[0].key">
+			{{ 'man_power_plan.' + field.groupLabel | translate }}
+			<span
+				*ngIf="field?.validation?.required"
+				[ngbTooltip]="'validation.is_required' | translate"
+				class="text-danger fs-13"
+				>*</span
+			>
+		</label>
 	</div>
 	<div class="row">
 		<hyr-form-input
@@ -24,6 +33,7 @@
 			[form]="formGroup"
 			(dropDownSearch)="dropDownSearch.emit($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
+			(dropdownCleared)="dropdownCleared.emit($event)"
 			(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
 			(dropdownScrolled)="dropdownScrolled.emit($event)"
 			(radioUpdated)="radioUpdated.emit($event)"

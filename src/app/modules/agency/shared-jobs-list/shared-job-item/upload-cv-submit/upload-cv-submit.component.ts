@@ -9,7 +9,6 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
 import { AgencyService } from '../../../services/agency.service';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Certificate } from '@shared/models/certificate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -24,12 +23,13 @@ import { objectWithoutNullableData } from '@shared/utilities/object';
 export class UploadCvSubmitComponent implements OnInit {
 	@Input() formValue: any;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isLoading = false;
+	@Input() isAgency = true;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	jobPostId = '';
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: false };
-	isAgency = true;
 	certificates: Certificate[] = [];
 
 	constructor(
@@ -38,7 +38,6 @@ export class UploadCvSubmitComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private agencyService: AgencyService,
-		private currentUserService: CurrentUserService,
 		public modal: NgbActiveModal,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
@@ -47,28 +46,24 @@ export class UploadCvSubmitComponent implements OnInit {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobPostId = params.get('jobPost') as string;
 		});
-		if (this.currentUserService.getUserType() !== 'Agency') {
-			this.isAgency = false;
-		}
 		if (this.formValue && this.formValue.cv) {
 			this.filesUploaded.cvUploaded = true;
 		}
-		if (this.isAgency) {
-			this.getWebsiteSettings();
-		}
+		this.getWebsiteSettings();
 	}
 
 	upload(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
-			this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			return;
-		}
 		if (this.form.valid) {
+			if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
+				this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+			this.isLoading = true;
 			const submittedFormValue = this.form.getRawValue();
 			let candidateData: CandidateData = {
 				first_name: submittedFormValue.first_name,
@@ -113,25 +108,26 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	cancel(): void {
-		if (this.formValue) {
-			this.modal.dismiss();
-			return;
-		}
-		if (!this.isAgency) {
+		this.isLoading = false;
+		if (this.isAgency) {
+			this.location.back();
+		} else {
 			this.closeModal.emit();
-			return;
 		}
-		this.location.back();
 	}
 
 	uploadCV(candidateData: CandidateData): void {
-		this.agencyService.applyToJob(candidateData).subscribe(() => {
-			this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.location.back();
-		});
+		this.agencyService.applyToJob(candidateData).subscribe(
+			() => {
+				this.isLoading = false;
+				this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.location.back();
+			},
+			_ => (this.isLoading = false),
+		);
 	}
 
 	getWebsiteSettings(): void {

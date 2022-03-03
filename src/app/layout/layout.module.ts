@@ -10,6 +10,7 @@ import { AgencyLayoutComponent } from './agency-layout/agency-layout.component';
 import { PublicPagesLayoutComponent } from './public-pages-layout/public-pages-layout.component';
 import { LandingPageLayoutComponent } from './landing-page-layout/landing-page-layout.component';
 import { TechnicalSettingsLayoutComponent } from './technical-settings-layout/technical-settings-layout.component';
+import { UserSettingsLayoutComponent } from './user-settings-layout/user-settings-layout.component';
 @NgModule({
 	declarations: [
 		AdminLayoutComponent,
@@ -20,6 +21,7 @@ import { TechnicalSettingsLayoutComponent } from './technical-settings-layout/te
 		PublicPagesLayoutComponent,
 		LandingPageLayoutComponent,
 		TechnicalSettingsLayoutComponent,
+		UserSettingsLayoutComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule],
 })

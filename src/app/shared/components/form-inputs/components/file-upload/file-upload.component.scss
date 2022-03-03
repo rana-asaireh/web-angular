@@ -126,3 +126,17 @@
 		}
 	}
 }
+
+.read-only {
+	::ng-deep {
+		.file-drop-wrapper {
+			pointer-events: none !important;
+		}
+		#dropZone {
+			pointer-events: none !important;
+		}
+		file-drop {
+			pointer-events: none !important;
+		}
+	}
+}

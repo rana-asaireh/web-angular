@@ -35,12 +35,13 @@
 						{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
 					</h5>
 					<hyr-main-benefit-item-form
+						*ngIf="availableLanguages.length"
 						[mainBenefits]="mainBenefits"
+						[availableLanguages]="availableLanguages"
 						[mainBenefitFormGroup]="benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])"
 						(percentageUpdated)="percentageUpdated()"
 						(removeMainBenefit)="removeMainBenefit(benefit.value.index, benefitTypeTab)"
 						(showSelectBenefitType)="showSelectBenefitType()"
-						[name]="name"
 						[amount]="amount"
 						[percentage]="percentage"
 						class="row w-100 mb-3 pb-3 border-bottom"

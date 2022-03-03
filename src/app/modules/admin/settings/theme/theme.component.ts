@@ -19,7 +19,6 @@ export class ThemeComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	canUpdateTheme = false;
 	canUpdateSiteSettings = false;
-	canListEvaluationFormLayouts = false;
 	canListThemeSettings = false;
 	activeTab = '';
 
@@ -41,9 +40,6 @@ export class ThemeComponent implements OnInit {
 	initRoles(): void {
 		this.canUpdateTheme = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_UPDATE);
 		this.canUpdateSiteSettings = this.currentUserService.hasPermission(ADMIN_ROLES.WEBSITE_SETTINGS_CREATE_UPDATE);
-		this.canListEvaluationFormLayouts = this.currentUserService.hasPermission(
-			ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST,
-		);
 		this.canListThemeSettings = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST);
 	}
 
@@ -90,12 +86,8 @@ export class ThemeComponent implements OnInit {
 			this.activeTab = 'logo_and_theme';
 		} else if (currentRoute.includes('website_social_media') && this.canListThemeSettings) {
 			this.activeTab = 'website_social_media';
-		} else if (currentRoute.includes('evaluation_form_layouts') && this.canListEvaluationFormLayouts) {
-			this.activeTab = 'evaluation_form_layouts';
 		} else if (this.canListThemeSettings) {
 			this.activeTab = 'logo_and_theme';
-		} else if (this.canListEvaluationFormLayouts) {
-			this.activeTab = 'evaluation_form_layouts';
 		}
 	}
 

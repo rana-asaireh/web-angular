@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterStatusOptions, UserFilterOptions } from '@shared/models/user.model';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,16 +10,21 @@ import { FilterStatusOptions, UserFilterOptions } from '@shared/models/user.mode
 export class UsersService {
 	constructor(private http: HttpClient) {}
 
-	getUsersList(options: UserFilterOptions): Observable<any> {
-		const params: any = {
-			page: options.page || 1,
-			name: options.name || '',
-			email: options.email || '',
-			org_structures: options.org_structures || '',
-			roles: options.roles || '',
-			status: options.status || FilterStatusOptions.ACTIVE,
-		};
-		return this.http.get(apiPaths.admin.users.list, { params });
+	getUsersList(params?: { [param: string]: number | string | string[] | undefined }): Observable<any> {
+		if (params) {
+			Object.keys(params).forEach(param => {
+				if (param === undefined) {
+					delete params[param];
+				}
+			});
+		}
+		return this.http.get(`${apiPaths.admin.users.list}`, {
+			params: {
+				...params,
+				status: params?.status?.toString() || FilterStatusOptions.ACTIVE,
+				page: params?.page?.toString() || '1',
+			},
+		});
 	}
 	getUserData(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.users.find}/${id}`);
@@ -50,5 +55,9 @@ export class UsersService {
 			httpParams = httpParams.append(param.name, param.value);
 		});
 		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
+	}
+
+	updateProfilePicture(profilePicture: string): Observable<any> {
+		return this.http.put(apiPaths.admin.users.updateProfilePicture, { profile_picture: profilePicture });
 	}
 }

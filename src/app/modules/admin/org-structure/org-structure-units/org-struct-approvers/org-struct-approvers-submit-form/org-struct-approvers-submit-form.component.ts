@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output, OnInit, ChangeDetectorRef } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -22,10 +22,10 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() currentFinalApprovers: FinalApprovers[] = [];
-	adminsOptions: DropDownValue[] = [];
+	adminOptions: DropDownValue[] = [];
 	selectedUsers: string[] = [];
-	approversLevelsCounter = new Counter({
-		key: 'approversLevelsCounter',
+	approverLevelsCounter = new Counter({
+		key: 'approverLevelsCounter',
 		value: 1,
 		label: 'settings.offer_settings.number_of_approvers',
 		validation: {
@@ -36,8 +36,8 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 		},
 	});
 
-	admins: InputBase<string> = new Dropdown({
-		key: 'approvers',
+	adminsDropdown: InputBase<string> = new Dropdown({
+		key: 'admins',
 		label: '',
 		validation: {
 			required: true,
@@ -47,6 +47,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 			multiple: true,
 			isSearchable: true,
 		},
+		options: [],
 	});
 
 	constructor(
@@ -60,53 +61,60 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getUsersList();
-		this.approversLevelsCounter.value = this.currentFinalApprovers.length || 1;
+		this.approverLevelsCounter.value = this.currentFinalApprovers.length || 1;
+		let adminDropdownControls: FormGroup[] = [];
 		if (this.currentFinalApprovers?.length) {
-			this.addFields();
+			adminDropdownControls = this.currentFinalApprovers.map(() => {
+				return this.fb.group({ admins: this.inputsGenerator.generateFormControl(this.adminsDropdown) });
+			});
+		} else {
+			adminDropdownControls = [
+				this.fb.group({
+					admins: this.inputsGenerator.generateFormControl(this.adminsDropdown),
+				}),
+			];
 		}
+		this.formGroup = this.fb.group({
+			approverLevelsCounter: this.inputsGenerator.generateFormControl(this.approverLevelsCounter),
+			currentFinalApprovers: this.fb.array(adminDropdownControls),
+		});
+		this.getUsersList().then(() => {
+			if (this.currentFinalApprovers?.length) {
+				this.ref.detectChanges();
+				this.patchDropDownMenus();
+			}
+		});
 	}
 
-	patchDropDownMenues(): void {
+	getUsersList(searchQuery: any = ''): Promise<any> {
+		return new Promise(resolve => {
+			this.usersService
+				.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }), limit: 1000 })
+				.subscribe((users: { docs: User[] }) => {
+					this.adminOptions = users.docs.map((user: User, index: number) => {
+						return {
+							id: index,
+							key: user._id,
+							value: this.fullName.transform(user),
+						};
+					});
+					// set default options for approver
+					this.adminsDropdown.options?.splice(0, this.adminsDropdown.options.length, ...this.adminOptions);
+					resolve({});
+				});
+		});
+	}
+	patchDropDownMenus(): void {
 		this.currentFinalApprovers.forEach((level: FinalApprovers) => {
 			const currentSelected = level.admins.map(admin => admin._id).filter(admin => admin);
 			this.selectedUsers.push(...currentSelected);
-			this.levelGroup(level.order - 1).patchValue({
-				admins: currentSelected,
-			});
+			this.levelGroup(level.order - 1).patchValue({ admins: currentSelected });
 		});
-		this.admins.options = this.adminsOptions.filter(option => !this.selectedUsers.includes(option?.key));
-	}
-
-	getUsersList(searchQuery: any = ''): void {
-		this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: { docs: User[] }) => {
-			this.adminsOptions = users.docs.map((user: User, index: number) => {
-				return {
-					id: index,
-					key: user._id,
-					value: this.fullName.transform(user),
-				};
-			});
-			// set default options for approver
-			this.admins.options = this.adminsOptions;
-		});
-	}
-
-	addFields(): void {
-		const fields: FormGroup[] = [];
-		this.currentFinalApprovers.forEach(() => {
-			fields.push(
-				new FormGroup({
-					admins: this.inputsGenerator.generateFormControl(this.admins),
-				}),
-			);
-		});
-		this.formGroup = this.fb.group({
-			approversLevelsCounter: this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
-			currentFinalApprovers: this.fb.array(fields),
-		});
-		this.ref.detectChanges();
-		this.patchDropDownMenues();
+		this.adminsDropdown.options?.splice(
+			0,
+			this.adminsDropdown.options.length,
+			...this.adminOptions.filter(option => !this.selectedUsers.includes(option?.key)),
+		);
 	}
 
 	updateSelectedUsers(): void {
@@ -118,7 +126,11 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 				}
 			});
 		});
-		this.admins.options = this.adminsOptions.filter(option => !this.selectedUsers.includes(option?.key));
+		this.adminsDropdown.options?.splice(
+			0,
+			this.adminsDropdown.options.length,
+			...this.adminOptions.filter(option => !this.selectedUsers.includes(option?.key)),
+		);
 	}
 
 	get levels(): FormArray {
@@ -126,20 +138,19 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	}
 
 	levelGroup(index: number): FormGroup {
-		return this?.levels?.controls[index] as FormGroup;
+		return this?.levels?.controls?.[index] as FormGroup;
 	}
 
 	addLevel(): void {
-		if (this.selectedUsers.length !== this.adminsOptions?.length) {
+		if (this.selectedUsers.length !== this.adminOptions?.length) {
 			this.levels.push(
-				new FormGroup({
-					admins: this.inputsGenerator.generateFormControl(this.admins),
+				this.fb.group({
+					admins: new FormControl(this.inputsGenerator.generateFormControl(this.adminsDropdown)),
 				}),
 			);
-			this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
+			this.formGroup.controls.approverLevelsCounter.patchValue(this.levels.length);
 		} else {
-			const currentCounter = this.formGroup.controls.approversLevelsCounter.value;
-			this?.formGroup.controls.approversLevelsCounter.setValue(currentCounter);
+			this.formGroup.controls.approverLevelsCounter.patchValue(this.levels.length);
 			this.toastService.show(this.translateService.instant('settings.org_structure.no_approvers'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,

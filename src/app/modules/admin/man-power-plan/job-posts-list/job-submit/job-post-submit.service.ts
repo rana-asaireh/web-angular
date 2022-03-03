@@ -127,6 +127,7 @@ export class JobPostSubmitService {
 				},
 			};
 		}
+		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);
 		return {
 			job_code: formData.job_code,
 			job_template: formData.job_template,
@@ -155,7 +156,7 @@ export class JobPostSubmitService {
 				functional_area: formData.functionalArea,
 				minimum_education: formData.minimumEducation,
 				experience_level: formData.experienceLevel,
-				benefits: Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]),
+				...(benefits.length && { benefits }),
 				start_date: yearMonthDay(formData.jobStartDate),
 				expiry_date: yearMonthDay(formData.jobExpiryDate),
 				years_of_experience_from: formData.yearsOfExperienceFrom,
@@ -173,7 +174,7 @@ export class JobPostSubmitService {
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
-					: [],
+					: undefined,
 				...(formData.jobseeker_registration_form && {
 					jobseeker_registration_form: formData.jobseeker_registration_form,
 				}),
@@ -294,9 +295,9 @@ export class JobPostSubmitService {
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
-					age_group: jobPost.extra_details.age_group,
+					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
-					certificates: jobPost.extra_details.certifications,
+					certificates: jobPost.extra_details.certifications?.map((certificate: any) => certificate._id),
 			  }
 			: null;
 		const preferable = jobPost.preferable

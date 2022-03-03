@@ -2,13 +2,15 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { FilePickerComponent } from 'ngx-awesome-uploader';
+import { FilePickerComponent, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
-import { FILE_MAX_SIZE } from '@shared/constants';
+import { FILE_MAX_SIZE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Observable, of } from 'rxjs';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -21,11 +23,17 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
+	@Output() uploadStarted = new EventEmitter<any>();
 	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
 	maxFileSize = FILE_MAX_SIZE;
 	isButtonDisabled = false;
 
-	constructor(public httpClient: HttpClient, private uploadService: UploadService) {
+	constructor(
+		public httpClient: HttpClient,
+		private uploadService: UploadService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+	) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -63,6 +71,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	fileAdded(): void {
 		if (this.uploader) {
 			this.form?.controls[this.input?.key]?.setValue(this.uploader.files.map(file => file.fileName).join(','));
+			this.uploadStarted.emit({});
 		}
 	}
 
@@ -70,6 +79,16 @@ export class FileUploadComponent implements OnInit, OnChanges {
 		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
 	}
+
+	validationFailed(validationError: ValidationError): void {
+		this.toastService.show(
+			this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
+				size: this.input?.config?.fileMaxSize || this.maxFileSize,
+			}),
+			{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
+		);
+	}
+
 	getFiles(): any {
 		return this.uploader?.files;
 	}

@@ -157,4 +157,6 @@ export interface Profile {
 	second_nationality?: DropdownListItem;
 	home_number?: string;
 	joining_date?: Date;
+	created_at?: Date;
+	last_login_date?: Date;
 }

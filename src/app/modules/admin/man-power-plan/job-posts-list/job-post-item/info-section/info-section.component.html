@@ -20,7 +20,12 @@
 				class="mr-2 text-body fs-14"
 				*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 			>
-				{{ unit.name }} <span *ngIf="!last">,</span>
+				{{
+					unit.translations &&
+						unit.translations[currentUserLanguage] &&
+						unit.translations[currentUserLanguage].name
+				}}
+				<span *ngIf="!last">,</span>
 			</span>
 		</div>
 		<div *ngIf="recruiterStr">
@@ -82,7 +87,7 @@
 				<div class="d-md-flex justify-content-md-end mb-2 mx-n1 flex-wrap" *ngIf="showActions">
 					<hyr-button
 						*ngFor="let action of actions"
-						classes="btn-outline-primary btn-sm mx-1 mt-1"
+						classes="btn-outline-primary btn-sm mx-1 mt-1 mb-md-1"
 						[label]="action.label"
 						(clicked)="performAction(action)"
 					></hyr-button>

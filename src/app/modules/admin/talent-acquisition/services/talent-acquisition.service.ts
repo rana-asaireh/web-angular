@@ -4,7 +4,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Applicant, Applicants } from '@shared/models/applicant';
+import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
+import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
@@ -161,6 +162,7 @@ export class TalentAcquisitionService {
 				id: index,
 				key: item._id,
 				value: item.job_seeker || item.name,
+				translations: item.translations,
 			});
 		});
 
@@ -262,8 +264,8 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
-		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
+	submitBulkFeedback(params: any, bulkFeedbackData: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -335,6 +337,77 @@ export class TalentAcquisitionService {
 				}),
 			);
 	}
+
+	/**
+	 * Bulk move candidate to interview
+	 * @return Observable
+	 */
+	bulkMoveCandidateToInterview(body: {}, params: {}): Observable<InterviewSlot> {
+		return this.http
+			.post<InterviewSlot>(apiPaths.admin.talentAcquisition.interviewBulkAction, body, { params })
+			.pipe(
+				map((data: InterviewSlot) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * accept an interview from time slots
+	 * @return Observable
+	 */
+	bookAnInterview(body: {}, params: {}): Observable<InterviewSlot> {
+		return this.http
+			.put<InterviewSlot>(apiPaths.admin.talentAcquisition.bookInterview, body, { params })
+			.pipe(
+				map((data: InterviewSlot) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * Bulk reject interview slots
+	 * @return Observable
+	 */
+	rejectBulkInterview(body: {}, params: {}): Observable<InterviewSlot> {
+		return this.http
+			.put<InterviewSlot>(apiPaths.admin.talentAcquisition.rejectInterview, body, { params })
+			.pipe(
+				map((data: InterviewSlot) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * list interview slots
+	 * @return Observable
+	 */
+	listInterviewSlotsDetails(params: {}): Observable<InterviewSlots> {
+		return this.http
+			.get<InterviewSlots>(apiPaths.admin.talentAcquisition.interviewBulkAction, { params })
+			.pipe(
+				map((data: InterviewSlots) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * list interview slots
+	 * @return Observable
+	 */
+	findInterviewSlotsDetails(id: string, params: {}): Observable<InterviewSlots> {
+		return this.http
+			.get(apiPaths.admin.talentAcquisition.interviewSlotDetails.replace('{id}', id), { params })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
 	getTeamFeeds(applicationId: string): Observable<any> {
 		return this.http
 			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
@@ -557,5 +630,11 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	getApplicationDocuments(applicationId: string): Observable<ApplicantDocument[]> {
+		return this.http.get(
+			apiPaths.admin.talentAcquisition.findApplicationDocuments.replace('{id}', applicationId),
+		) as Observable<ApplicantDocument[]>;
 	}
 }

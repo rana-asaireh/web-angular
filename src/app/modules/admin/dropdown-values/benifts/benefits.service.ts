@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { BenefitsList, FilterOptions } from '@shared/models/benefits.model';
+import { BenefitsList } from '@shared/models/benefits.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Injectable({
@@ -11,12 +11,9 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 export class BenefitsService {
 	constructor(private http: HttpClient) {}
 
-	getBenefitsList(options: FilterOptions, type: string): Observable<BenefitsList> {
-		return this.http.get<BenefitsList>(
-			`${apiPaths.admin.dropdownValues.benefits.list.replace('{type}', type)}&page=${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
-		);
+	// not used in the system yet.
+	getBenefitsList(params: any): Observable<BenefitsList> {
+		return this.http.get<BenefitsList>(apiPaths.admin.dropdownValues.benefits.list, { params });
 	}
 	createBenefit(name: string, icon: string, type: string, order: number, translations: any): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.benefits.create.replace('{type}', type)}`, {

@@ -14,6 +14,7 @@ import { PublicPagesLayoutComponent } from './layout/public-pages-layout/public-
 import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing-page-layout.component';
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
+import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
 
 const routes: Routes = [
 	{
@@ -135,6 +136,13 @@ const routes: Routes = [
 						m => m.InternalDatabaseModule,
 					),
 			},
+			{
+				path: 'dynamic-documents',
+				loadChildren: () =>
+					import('./modules/admin/dynamic-document/dynamic-documents.module').then(
+						m => m.DynamicDocumentsModule,
+					),
+			},
 		],
 	},
 	{
@@ -184,6 +192,18 @@ const routes: Routes = [
 					import('./modules/technical-settings/technical-settings.module').then(
 						m => m.TechnicalSettingsModule,
 					),
+			},
+		],
+	},
+	{
+		path: 'user-settings',
+		component: UserSettingsLayoutComponent,
+		canActivate: [AuthenticatedGuard],
+		children: [
+			{
+				path: '',
+				loadChildren: () =>
+					import('./modules/user-settings/user-settings.module').then(m => m.UserSettingsModule),
 			},
 		],
 	},

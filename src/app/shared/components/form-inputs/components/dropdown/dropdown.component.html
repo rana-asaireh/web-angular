@@ -1,5 +1,9 @@
 <div [formGroup]="form">
-	<div class="input-group" *ngIf="!input?.config?.isTagMenu && !input?.config?.withCheckboxes">
+	<div
+		class="input-group"
+		[ngClass]="input?.config?.addTag ? 'has-add-tag' : ''"
+		*ngIf="!input?.config?.isTagMenu && !input?.config?.withCheckboxes"
+	>
 		<div class="w-100 primary-radius overflow-hidden" *ngIf="!input.options?.length && !isLoaderHidden">
 			<hyr-skeleton-loader></hyr-skeleton-loader>
 		</div>
@@ -51,6 +55,7 @@
 			[items]="input.options || tagsList"
 			[formControlName]="input.key"
 			(change)="dropdownChanged.emit($event)"
+			(add)="addTag.emit($event)"
 			[addTag]="addNewTag"
 			[hideSelected]="true"
 			[multiple]="true"
@@ -59,6 +64,8 @@
 			[placeholder]="input['placeholder'] || '' | translate"
 			(scrollToEnd)="scrolledToEnd()"
 			[maxSelectedItems]="input.config?.maxSelectedItems"
+			(remove)="removed($event)"
+			(clear)="cleared($event)"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
 				<b class="text-danger text-wrap fs-13">{{ input.config?.customTagHint | translate }}</b>
@@ -90,6 +97,7 @@
 			(remove)="removed($event)"
 			(clear)="cleared($event)"
 			(open)="opened($event)"
+			(add)="addTag.emit($event)"
 		>
 			<ng-template ng-option-tmp let-item="item" let-item$="item$">
 				<div class="form-check">

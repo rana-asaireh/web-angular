@@ -76,7 +76,7 @@ export class LeftNavService {
 				id: '5',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
-				link: '/job-seeker/settings/change-password',
+				link: '/user-settings/change-password',
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
@@ -101,7 +101,7 @@ export class LeftNavService {
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
-				section: 'candidate-saerch',
+				section: 'candidate-search',
 				title: 'candidate_search.candidate_search',
 				id: '8',
 				icon: '<span class="icomoon-candidates"></span>',
@@ -444,6 +444,11 @@ export class LeftNavService {
 						title: 'settings.job_templates.job_templates',
 						link: '/admin/job-templates',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
+					},
+					{
+						title: 'settings.dynamic_document.header_text',
+						link: '/admin/dynamic-documents',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_LIST),
 					},
 					{
 						title: 'settings.stages_builder.stages_builder',

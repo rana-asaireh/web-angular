@@ -34,6 +34,10 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_CREATE: 'evaluationForms_create',
 	EVALUATION_FORM_UPDATE: 'evaluationForms_update',
 	EVALUATION_FORM_DELETE: 'evaluationForms_delete',
+	EVALUATION_FORM_THEME_LIST: 'evaluationFormThemes_list',
+	EVALUATION_FORM_THEME_CREATE: 'evaluationFormThemes_create',
+	EVALUATION_FORM_THEME_UPDATE: 'evaluationFormThemes_update',
+	EVALUATION_FORM_THEME_DELETE: 'evaluationFormThemes_delete',
 	OFFER_LETTER_LIST: 'offerLetter_list',
 	INTERNAL_BENCHMARK_LIST: 'internalBenchmark_list',
 	INTERNAL_BENCHMARK_DELETE: 'internalBenchmark_delete',
@@ -49,7 +53,9 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_LEVEL_LIST: 'salaryScaleLevels_list',
 	SALARY_SCALE_LEVEL_UPDATE: 'salaryScaleLevel_upsert',
 	JOB_TEMPLATES_LIST: 'jobTemplates_list',
-	JOB_TEMPLATES_CREATE_UPDATE_DELETE: 'jobTemplates_create_update_delete',
+	JOB_TEMPLATES_CREATE: 'jobTemplates_create',
+	JOB_TEMPLATES_UPDATE: 'jobTemplates_update',
+	JOB_TEMPLATES_DELETE: 'jobTemplates_delete',
 	EMAIL_TEMPLATES_LIST: 'emailTemplates_list',
 	EMAIL_TEMPLATES_UPDATE: 'emailTemplates_update',
 	JOB_APPLICATION_LIST: 'jobApplication_list',
@@ -119,11 +125,13 @@ export const ADMIN_ROLES = {
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
+	JOB_POST_REQUEST_JOB: 'jobPost_request',
 	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
+	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
@@ -148,6 +156,7 @@ export const ADMIN_ROLES = {
 	AGENCY_DOCUMENTS_UPDATE: 'agencies_documents_update',
 	AGENCY_DOCUMENTS_DELETE: 'agencies_documents_delete',
 	AGENCY_DOCUMENTS_LIST: 'agencies_documents_list',
+	AGENCY_SHARED_APPLICATIONS: 'agencies_shared_applications',
 	LOCATIONS_UPDATE: 'locations_update',
 	LOCATIONS_DELETE: 'locations_delete',
 	LOCATIONS_CREATE: 'locations_create',
@@ -188,6 +197,11 @@ export const ADMIN_ROLES = {
 	CERTIFICATIONS_CREATE: 'certifications_create',
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
+	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
+	DYNAMIC_DOCUMENT_LIST: 'dynamicDocuments_list',
+	DYNAMIC_DOCUMENT_CREATE: 'dynamicDocuments_create',
+	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
+	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -414,12 +428,14 @@ export const CHECKLIST_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',
 	REJECTED: 'rejected',
+	CONFIRMED: 'confirmed',
 };
 
 export const CHECKLIST_STATUS_CODE = {
 	PENDING: 2,
 	ACCEPTED: 1,
 	REJECTED: 0,
+	CONFIRMED: 4,
 };
 
 export const SALARY_BENEFITS_TYPES = {
@@ -499,6 +515,20 @@ export enum DROPDOWN_VALUES {
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
+
+	JOBTYPE = 'jobType',
+	SECTOR = 'sector',
+	FUNCTIONAL_AREA = 'functionalArea',
+	MINIMUM_EDUCATION = 'minimumEducation',
+	EXPERIENCE_LEVEL = 'experienceLevel',
+	LANGUAGES_KNOWN = 'languagesKnown',
+	VISA_STATUS = 'visaStatus',
+	NATIONALITIES = 'nationalities',
+	COUNTRY_OF_THE_JOB = 'countryOfTheJob',
+	COUNTRY = 'country',
+	GENDER = 'gender',
+	MARITAL_STATUS = 'maritalStatus',
+	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
 }
 
 export const COPY_JOB_POST_TYPES = {
@@ -539,7 +569,6 @@ export const HIDDEN_FIELDS = {
 	CRITERIA_GENDER: 'criteriaGender',
 };
 
-export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = [DROPDOWN_VALUES.SKILLS];
 export const EVALUATION_FORM_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',
@@ -554,6 +583,7 @@ export const REMINDERS_LIST = [
 ];
 export const LIMIT_10 = 10;
 export const LIMIT_1000 = 1000;
+export const UNLIMITED = 1000;
 
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
 export const PX_TO_CM = 0.026458;
@@ -577,6 +607,7 @@ export const SERVICE_PROVIDER_GROUPS = {
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
+export const DYNAMIC_DOCUMENT = 'dynamic_document';
 
 export const DROPDOWN_MODELS = {
 	SECTORS: 'Sector',
@@ -623,4 +654,35 @@ export const JOB_STATUS = {
 	PUBLISHED_EXPIRED: 'Published - Expired',
 	PUBLISHED_ON_HOLD: 'Published - On Hold',
 	PUBLISHED_CANCELLED: 'Published - Cancelled',
+};
+
+export const CONTROLLER_TYPES = {
+	FILE_UPLOAD: 'file-upload',
+	TEXTBOX: 'textbox',
+	DROPDOWN: 'dropdown',
+	CHECKBOX: 'checkbox',
+	RADIO: 'radio',
+	DATEPICKER: 'datepicker',
+	TIMEPICKER: 'timePicker',
+	TEXTAREA: 'textarea',
+	COUNTER: 'counter',
+	PHONE_INPUT: 'phone-input',
+};
+export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
+	UPLOADED_DOCUMENT: 'Uploaded document',
+};
+
+export const BULK_FEEDBACK_SELECTION_CRITERIA = {
+	SELECTED_CANDIDATES: 'selected_candidates',
+	FILTER_BY: 'filter_by',
+};
+export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
+
+export const BULK_ACTIONS = {
+	INTERVIEW: 'Interview',
+};
+
+export const MEETING_LINK_SOURCE = {
+	GENERATED: 'generated',
+	MANUAL: 'manual',
 };
