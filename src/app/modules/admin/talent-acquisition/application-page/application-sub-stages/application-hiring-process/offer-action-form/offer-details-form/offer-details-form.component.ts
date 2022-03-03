@@ -21,7 +21,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
-import { DEBOUNCE_TIME } from '@shared/constants';
+import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -30,6 +30,7 @@ import { Unit } from '@shared/models/org-structure';
 import { Translation } from '@shared/models/translations.model';
 import { CalculatedBenefits } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -116,6 +117,8 @@ export class OfferDetailsFormComponent implements OnInit {
 		key: 'benefit',
 		label: '',
 	});
+	calculatedBenefits?: CalculatedBenefits;
+
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
@@ -185,7 +188,9 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	toggleYearlyBenefits(): void {
-		this.salaryToBeOfferUpdated(this.formGroup.value.salaryToBeOffer);
+		if (this.calculatedBenefits) {
+			this.assignBenefits(this.calculatedBenefits);
+		}
 	}
 
 	calculateBenefits(event: any): void {
@@ -223,6 +228,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
+		this.calculatedBenefits = calculatedBenefits;
 		const benefits = calculatedBenefits.benefits;
 		this.totalBenefitsValue = calculatedBenefits.sum;
 		this.noBenefits = !benefits?.length;
@@ -286,9 +292,9 @@ export class OfferDetailsFormComponent implements OnInit {
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
 						const subBenefit = `<tr>
-                        <td ${this.cellBorder} class="ltr">${info.name}</td>  <td ${this.cellBorder}>${parseFloat(
-							info?.value,
-						).toFixed(2)} ${this.websiteSettings.default_currency}</td>
+                        <td ${this.cellBorder} class="ltr">${info?.translations.EN.name}</td>  <td ${
+							this.cellBorder
+						}>${parseFloat(info?.value).toFixed(2)} ${this.websiteSettings.default_currency}</td>
                         `;
 						let yearlySubBenefit = '';
 						// show sub yearly Benefits
@@ -300,8 +306,8 @@ export class OfferDetailsFormComponent implements OnInit {
 						this.benefitsList +=
 							subBenefit +
 							yearlySubBenefit +
-							`<td ${this.cellBorder} class="rtl">${info.name}</td>` +
-							'</tr>';
+							`<td ${this.cellBorder} class="rtl">${info?.translations.AR.name}</td>` +
+							`</tr>`;
 					});
 				}
 			});
@@ -514,6 +520,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	replaceOfferVariables(offer: string): string {
+		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const variablesToReplace = [
 			{ name: '${Job_Title}', value: this.jobPost.basic_details.title },
 			{
@@ -527,7 +534,10 @@ export class OfferDetailsFormComponent implements OnInit {
 				name: '${Project_Location}',
 				value: `${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
 			},
-			{ name: '${Date}', value: yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)) },
+			{
+				name: '${Date}',
+				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, LANGUAGE.EN),
+			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
 				name: '${Monthly_Salary}',
@@ -548,7 +558,12 @@ export class OfferDetailsFormComponent implements OnInit {
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
 					? this.translateService.instant('settings.offer_settings.immediately')
-					: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
+					: formattedDate.transform(
+							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
+							'EE, MMM d, y',
+							undefined,
+							LANGUAGE.EN,
+					  ),
 			},
 			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
 			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },

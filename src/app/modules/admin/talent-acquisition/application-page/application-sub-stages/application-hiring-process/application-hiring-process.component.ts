@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import {
@@ -8,19 +8,17 @@ import {
 	FIXED_ROLES,
 	INTERVIEW_TIME_TYPE,
 	TOAST_DEFAULT_DELAY,
-	INTERVIEW_DURATIONS_CUSTOM,
-	INTERVIEW_CHANNEL,
 	STAGE_ORDER,
-	TIME_ZONES,
 	DYNAMIC_DOCUMENT,
+	MEETING_LINK_TYPES,
+	MEETING_LINK_SOURCE,
 } from '@shared/constants';
-import { Applicant, CurrentStage } from '@shared/models/applicant';
+import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { combineLatest, Observable } from 'rxjs';
+import { combineLatest, Observable, Subscription } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -30,12 +28,15 @@ import { PermissionsService } from '../../../services/permissions.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { Timezone } from '@shared/models/timezones.model';
-import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { DynamicDocumentService } from 'src/app/modules/admin/dynamic-document/dynamic-document.service';
 import { DynamicDocument } from '@shared/models/dynamic-document.model';
+import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { AuthService } from 'src/app/modules/auth/auth.service';
+import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { ADMIN_ROLES } from '@shared/constants';
 import { ApplicationDetailService } from '../../../application-page/application-detail.service';
 @Component({
@@ -52,6 +53,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	nextStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	checklistValues!: ChecklistResponse[];
+	activeOffer: HiringOfferModel | undefined;
 	currentStage!: Stage;
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
@@ -60,7 +62,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	evaluationResults: EvaluationResult[] = [];
 	unsuccessfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
-	activeOffer: HiringOfferModel | undefined;
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -73,10 +74,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			max: 255,
 		},
 	};
-	timezones: Timezone[] = [];
+	isInterviewActionVisible = false;
+	isChecklistWithUploadActionVisible = false;
+	isOfferCycleActionVisible = false;
+	isBoardingListActionVisible = false;
+	isProfileApprovalActionVisible = false;
+	interviewSlot!: InterviewSlotGET;
+	websiteSettings!: WebsiteSettings;
+	msalAuthSubscription!: Subscription;
+	inviteBtnDisabled = false;
 
 	constructor(
-		private applicationDetailService: ApplicationDetailService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
@@ -84,22 +92,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private permissionsService: PermissionsService,
 		private processFilterService: ProcessFiltersService,
-		private timezonesService: TimezonesService,
 		private checklistActionService: ChecklistActionService,
 		private dynamicDocumentService: DynamicDocumentService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
+		private applicationDetailService: ApplicationDetailService,
 	) {}
-	ngOnInit(): void {
-		if (this.application) {
-			this.nextStage = this.getNextStage(this.application, this.stages);
-			const currentStage = this.getCurrentStage(this.application);
-			if (currentStage) {
-				this.currentStage = currentStage;
-			}
-		}
-		if (this.application._id && this.currentStage._id) {
-			this.loadChecklistValues();
-		}
-	}
 
 	loadChecklistValues(): void {
 		const isChecklistWithUploadAction = this.currentStage.actions?.some(
@@ -107,14 +105,50 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 		if (isChecklistWithUploadAction) {
 			this.checklistActionService
-				.getChecklistValues(this.application._id, this.currentStage?._id || '')
+				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
 				});
 		}
 	}
+	ngOnInit(): void {
+		if (this.application) {
+			this.nextStage = this.getNextStage(this.application, this.stages);
+			const currentStage = this.getCurrentStage(this.application);
+			if (currentStage) {
+				this.currentStage = currentStage;
+			}
+			if (this.application?.interview_slot) {
+				this.talentAcquisitionService
+					.findInterviewSlotsDetails(this.application.interview_slot, {})
+					.subscribe(data => {
+						if (!data.docs?.length) {
+							return;
+						}
+						this.interviewSlot = data.docs[0] as InterviewSlotGET;
+					});
+			}
+		}
+		this.loadWebsiteSettings();
+		if (this.application._id && this.currentStage._id) {
+			this.loadChecklistValues();
+		}
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
+		});
+	}
+
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.application?.currentValue) {
+			this.isInterviewActionVisible = false;
+			this.isOfferCycleActionVisible = false;
+			this.isChecklistWithUploadActionVisible = false;
+			this.isBoardingListActionVisible = false;
+			this.isProfileApprovalActionVisible = false;
+
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 				this.nextStage = this.getNextStage(this.application, this.stages);
@@ -126,24 +160,41 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (currentStage) {
 					this.currentStage = currentStage;
 				}
-				if (this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage)) {
+				if (this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage)) {
+					this.isInterviewActionVisible = true;
 					// load the active interview and its evaluation results
 					this.loadActiveInterviewAndEvaluationResults(
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
-				}
-
-				if (
-					this.isActionVisible(this.ACTIONS.INTERVIEW, this.application.current_stage) &&
-					!this.timezones?.length
+				} else if (
+					this.checkActionVisible(STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage)
 				) {
-					this.loadTimeZones();
+					this.isChecklistWithUploadActionVisible = true;
+				} else if (this.checkActionVisible(STAGE_ACTIONS.OFFER_CYCLE, this.application.current_stage)) {
+					this.isOfferCycleActionVisible = true;
+				} else if (this.checkActionVisible(STAGE_ACTIONS.BOARDING_LIST, this.application.current_stage)) {
+					this.isBoardingListActionVisible = true;
+				} else if (this.checkActionVisible(STAGE_ACTIONS.PROFILE_APPROVAL, this.application.current_stage)) {
+					this.isProfileApprovalActionVisible = true;
 				}
 			}
 		}
 		if (simpleChanges.application?.currentValue) {
 			this.getApplicationOffers();
+		}
+	}
+	// 0 rejected 1 accepted 2 pending 3 waiting
+	getApplicationOffers(active: boolean = true): void {
+		const isOfferCycleAction = this.currentStage.actions?.some(action => action.name === this.ACTIONS.OFFER_CYCLE);
+		if (this.application._id && isOfferCycleAction) {
+			this.applicationDetailService
+				.getApplicationOffersHistory(this.application._id, this.application.current_stage.stage._id, active)
+				.subscribe((data: HiringOfferModel[]) => {
+					if (active) {
+						this.activeOffer = data.find((offer: HiringOfferModel) => offer.active_offer);
+					}
+				});
 		}
 	}
 
@@ -292,7 +343,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return null;
 	}
 
-	isActionVisible(action: string, currentStage: CurrentStage): boolean {
+	checkActionVisible(action: string, currentStage: CurrentStage): boolean {
 		// TODO: do not depend on fixed_name
 		if (
 			!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action) ||
@@ -315,6 +366,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	enableInterviewEditMode(): void {
+		this.application.interview_slot = undefined;
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
@@ -335,14 +387,45 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				Object.keys(this.selectedDates).length)
 		) {
 			const formValue = this.interviewForm.value;
-			this.talentAcquisitionService
-				.inviteCandidate({
-					job_application: this.application._id,
-					type: formValue.interviewTimeType,
-					interviewers: formValue.interviewers,
-					slots: this.getInterviewPayloadSlots(formValue, this.selectedDates),
-				})
-				.subscribe(() => {
+			if (
+				this.websiteSettings?.msteams_settings?.enabled &&
+				formValue.meetingLinkType === MEETING_LINK_TYPES.MICROSOFT_TEAMS &&
+				formValue.meetingLinkSource === MEETING_LINK_SOURCE.GENERATED
+			) {
+				if (this.msalAuthSubscription) {
+					this.msalAuthSubscription.unsubscribe();
+				}
+				this.msalAuthSubscription = this.authService
+					.microsoftAuth(this.websiteSettings.msteams_settings.required_fields.client_id)
+					.subscribe(
+						(response: { accessToken: string }) => {
+							formValue.access_token = response.accessToken;
+							this.submitInviteInterview(formValue);
+						},
+						error => {
+							this.toastService.show(error?.message, {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+					);
+			} else {
+				this.submitInviteInterview(formValue);
+			}
+		}
+	}
+
+	submitInviteInterview(formValue: any): void {
+		this.inviteBtnDisabled = true;
+		this.talentAcquisitionService
+			.inviteCandidate({
+				job_application: this.application._id,
+				type: formValue.interviewTimeType,
+				interviewers: formValue.interviewers,
+				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
+			})
+			.subscribe(
+				() => {
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
 						{
@@ -356,87 +439,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.application._id,
 						this.application.current_stage.stage._id,
 					);
-				});
-		}
-	}
-	getInterviewPayloadSlots(formValue: any, selectedDates: SelectedDates): any {
-		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
-			formValue.time.second = 0;
-			return [
-				{
-					type: formValue.interviewChannel,
-					duration:
-						formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
-							? formValue.customDuration
-							: formValue.interviewDuration,
-					time: this.dateToTimeZoneUTC(
-						Date.UTC(
-							formValue.date.year,
-							formValue.date.month - 1,
-							formValue.date.day,
-							formValue.time.hour,
-							formValue.time.minute,
-							formValue.time.second,
-						),
-						formValue.timeZone,
-					),
-					timezone: formValue.timeZone,
-					online_meetings:
-						formValue.interviewChannel === INTERVIEW_CHANNEL.ONLINE
-							? [
-									{
-										link: formValue.interviewId,
-										passcode: formValue.interviewPassCode || '',
-										type: formValue.meetingLinkType,
-									},
-							  ]
-							: [],
-					evaluation_form: formValue.evaluationForms,
-					address: formValue.locationDropdown,
+					this.inviteBtnDisabled = false;
 				},
-			];
-		} else {
-			const slotsArray: any[] = [];
-			Object.keys(selectedDates).forEach(selectedDateString => {
-				if (selectedDates[selectedDateString]) {
-					selectedDates[selectedDateString]?.slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
-						slotsArray.push({
-							type: formValue.interviewChannel,
-							duration:
-								formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
-									? formValue.customDuration
-									: formValue.interviewDuration,
-							time: this.dateToTimeZoneUTC(
-								Date.UTC(
-									selectedDates[selectedDateString]?.year || 0,
-									selectedDates[selectedDateString]?.month - 1 || 0,
-									selectedDates[selectedDateString]?.day || 0,
-									slotTime.time.hour,
-									slotTime.time.minute,
-									0,
-								),
-								formValue.timeZone,
-							),
-
-							timezone: formValue.timeZone,
-							online_meetings:
-								formValue.interviewChannel === INTERVIEW_CHANNEL.ONLINE
-									? [
-											{
-												link: formValue.interviewId,
-												passcode: formValue.interviewPassCode || '',
-												type: formValue.meetingLinkType,
-											},
-									  ]
-									: [],
-							evaluation_form: formValue.evaluationForms,
-							address: formValue.locationDropdown,
-						});
-					});
-				}
-			});
-			return slotsArray;
-		}
+				() => (this.inviteBtnDisabled = false),
+			);
 	}
 
 	isCurrentUseAJobPostRecruiter(): boolean {
@@ -450,29 +456,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				))
 		);
 	}
-	// 0 rejected 1 accepted 2 pending 3 waiting
-	getApplicationOffers(active: boolean = true): void {
-		const isOfferCycleAction = this.currentStage.actions?.some(action => action.name === this.ACTIONS.OFFER_CYCLE);
-		if (this.application._id && isOfferCycleAction) {
-			this.applicationDetailService
-				.getApplicationOffersHistory(this.application._id, this.application.current_stage.stage._id, active)
-				.subscribe((data: HiringOfferModel[]) => {
-					if (active) {
-						this.activeOffer = data.find((offer: HiringOfferModel) => offer.active_offer);
-					}
-				});
-		}
-	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
-		console.log(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES));
 		if (
 			(this.checklistValues &&
-				this.isActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
+				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
-			(this.isActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
+			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
 				this.activeOffer?.approved_by_approvers === 1 &&
 				this.activeOffer.approved_by_jobseeker.approved === 1) ||
 			this.currentUserService.isSuperAdmin() ||
@@ -512,17 +504,5 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
-	}
-
-	loadTimeZones(): void {
-		this.timezonesService.loadTimeZones().subscribe(data => {
-			this.timezones = data;
-		});
-	}
-
-	dateToTimeZoneUTC(utcDate: number, timeZone: string): Date {
-		const difference = TIME_ZONES[timeZone] * 3600 * 1000;
-		utcDate -= difference;
-		return new Date(utcDate);
 	}
 }

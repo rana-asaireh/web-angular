@@ -43,6 +43,7 @@ export class ListService {
 					const response = this.processFilterService.parseResponse({
 						data,
 						page: params?.page || 1,
+						limit: params.limit,
 					});
 					return response.responseData;
 				}),
@@ -57,7 +58,15 @@ export class ListService {
 	}
 
 	getItem(apiPathsObject: ApiPaths, id: string, type: string): Observable<any> {
-		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`);
+		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`).pipe(
+			map((data: any) => {
+				if (data) {
+					return this.translateDropDown([data])[0];
+				}
+
+				return data;
+			}),
+		);
 	}
 
 	createItem(apiPathsObject: ApiPaths, body: any, type: string, order: number): Observable<any> {
@@ -86,10 +95,9 @@ export class ListService {
 
 	translateDropDown(list: any): any {
 		const lang = this.currentUserService.getCurrentLanguage();
-		let formattedData = [];
 
 		if (lang !== LANGUAGE.EN) {
-			formattedData = list.map((item: DropdownListItem) => {
+			return list.map((item: DropdownListItem) => {
 				return {
 					...item,
 					job_post: item.translations?.AR?.job_post,
@@ -98,6 +106,6 @@ export class ListService {
 			});
 		}
 
-		return formattedData;
+		return list;
 	}
 }

@@ -1,0 +1,80 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Microsoft login</title>
+	</head>
+
+	<body>
+		<script
+			src="https://alcdn.msauth.net/browser/2.16.1/js/msal-browser.min.js"
+			integrity="sha384-bPBovDNeUf0pJstTMwF5tqVhjDS5DZPtI1qFzQI9ooDIAnK8ZCYox9HowDsKvz4i"
+			crossorigin="anonymous"
+		></script>
+		<script>
+			const msalAuthChannel = new BroadcastChannel('msal');
+
+			window.msauth = id => {
+				localStorage.setItem('MSAL_CLIENT_Id', id);
+				const msalInstance = new msal.PublicClientApplication({
+					auth: {
+						clientId: id,
+					},
+				});
+				msalInstance.loginRedirect({
+					scopes: ['user.read', 'calendars.readwrite'],
+				});
+			};
+
+			const loadToken = () => {
+				const id = localStorage.getItem('MSAL_CLIENT_Id');
+				if (id) {
+					const msalInstance = new msal.PublicClientApplication({
+						auth: {
+							clientId: id,
+						},
+					});
+
+					msalInstance
+						.handleRedirectPromise()
+						.then(loginResponse => {
+							if (loginResponse) {
+								msalInstance.setActiveAccount(loginResponse.account);
+								msalInstance
+									.acquireTokenSilent({
+										scopes: ['user.read', 'calendars.readwrite'],
+									})
+									.then(tokenResponse => {
+										msalAuthChannel.postMessage({
+											result: true,
+											response: tokenResponse,
+										});
+										localStorage.removeItem('MSAL_CLIENT_Id');
+										window.close();
+									})
+									.catch(tokenError => {
+										msalAuthChannel.postMessage({
+											result: false,
+											response: tokenError,
+										});
+										localStorage.removeItem('MSAL_CLIENT_Id');
+										window.close();
+									});
+							}
+						})
+						.catch(error => {
+							msalAuthChannel.postMessage({
+								result: false,
+								response: tokenError,
+							});
+							localStorage.removeItem('MSAL_CLIENT_Id');
+							window.close();
+						});
+				}
+			};
+
+			loadToken();
+		</script>
+	</body>
+</html>

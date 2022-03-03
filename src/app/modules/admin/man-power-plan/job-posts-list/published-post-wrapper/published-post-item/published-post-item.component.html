@@ -29,11 +29,14 @@
 					<span *ngIf="!last">,</span>
 				</span>
 			</div>
-			<div *ngIf="jobPost.extra_details" class="text-body fs-14">
-				{{ jobPost.extra_details.sector.job_post }}
+			<div *ngIf="jobPost.extra_details?.sector" class="text-body fs-14">
+				{{ jobPost.extra_details?.sector?.job_post || '' }}
 			</div>
 			<div *ngIf="jobPost.extra_details" class="text-body fs-14">
-				{{ jobPost.extra_details.job_city.job_post + ', ' + jobPost.extra_details.job_country.job_post }}
+				{{
+					(jobPost.extra_details.job_city?.job_post ? jobPost.extra_details.job_city?.job_post + ', ' : '') +
+						jobPost.extra_details.job_country?.job_post
+				}}
 			</div>
 			<div class="d-flex">
 				<span class="text-headings mr-1">{{ 'man_power_plan.job_posted_by' | translate }}:</span>
@@ -60,7 +63,7 @@
 			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
 			<div *ngIf="jobPost.last_stage">
 				<span class="text-headings mr-1">{{ 'agency.last_stage' | translate }}:</span>
-				<span class="text-body fs-14">{{ jobPost.last_stage.name }}</span>
+				<span class="text-body fs-14">{{ lastStage }}</span>
 			</div>
 		</div>
 	</div>

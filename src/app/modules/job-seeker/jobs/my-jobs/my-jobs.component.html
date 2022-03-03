@@ -20,7 +20,11 @@
 				[noResultsFound]="!myJobsList.totalDocs"
 				wraperClasses="min-vh-100"
 			></hyr-no-results-found>
-			<hyr-my-job-item [jobItem]="jobItem" *ngFor="let jobItem of myJobsList.docs"></hyr-my-job-item>
+			<hyr-my-job-item
+				[jobItem]="jobItem"
+				*ngFor="let jobItem of myJobsList.docs"
+				(offerUpdated)="loadMyJobs(pagination.page)"
+			></hyr-my-job-item>
 			<hyr-pagination
 				*ngIf="myJobsList && myJobsList.totalPages > 1"
 				class="d-flex align-items-end justify-content-end text-capitalize flex-fill"

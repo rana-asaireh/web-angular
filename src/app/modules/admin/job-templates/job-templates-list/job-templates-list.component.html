@@ -11,7 +11,7 @@
 				classes="btn-primary text-capitalize rounded px-4 my-1"
 				label="settings.admin.users.create_new"
 				routerLink="./create"
-				*ngIf="canUpsert"
+				*ngIf="canCreate"
 			>
 			</hyr-button>
 			<hyr-button
@@ -40,8 +40,8 @@
 			[deleted]="template.deleted || false"
 			(delete)="deleteModal(template)"
 			(edit)="onEdit(template._id)"
-			[canDelete]="canUpsert"
-			[canEdit]="!template.deleted && canUpsert"
+			[canDelete]="canDelete"
+			[canEdit]="!template.deleted && canUpdate"
 		></hyr-list-card>
 	</div>
 	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>

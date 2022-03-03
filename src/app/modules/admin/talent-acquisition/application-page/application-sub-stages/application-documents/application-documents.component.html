@@ -1,0 +1,17 @@
+<div class="h-100 d-flex flex-column">
+	<div class="page-head justify-content-end mb-1 py-2">
+		<hyr-button label="others.download_all" classes="btn-primary" (clicked)="downloadAllFiles()"></hyr-button>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
+	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-2 mx-n1" *ngIf="documents?.length">
+		<div *ngFor="let document of documents" class="p-1 document-card">
+			<hyr-list-card
+				[label]="renderLabel(document)"
+				[canDelete]="false"
+				[canEdit]="false"
+				[canDownload]="true"
+				(download)="downloadFile(document)"
+			></hyr-list-card>
+		</div>
+	</div>
+</div>

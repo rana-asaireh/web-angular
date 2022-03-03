@@ -20,21 +20,23 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
+	checklistItems: CheckListItem[] = [];
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {
+	ngOnInit(): void {}
+
+	ngOnChanges(): void {
 		if (this.category) {
-			this.category.check_list = this.category?.check_list?.filter(item => {
-				return this.showChecklistItem(item);
-			});
+			this.fillItems();
 		}
 	}
 
-	ngOnChanges(): void {
-		this.category.check_list = this.category?.check_list?.filter(item => {
-			return this.showChecklistItem(item);
-		});
+	fillItems(): void {
+		this.checklistItems =
+			this.category?.check_list?.filter(item => {
+				return this.showChecklistItem(item);
+			}) || [];
 	}
 
 	getChecklistItemValueById(checklistItemId: string): ChecklistResponse | undefined {

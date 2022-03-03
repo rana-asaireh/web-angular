@@ -53,7 +53,9 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_LEVEL_LIST: 'salaryScaleLevels_list',
 	SALARY_SCALE_LEVEL_UPDATE: 'salaryScaleLevel_upsert',
 	JOB_TEMPLATES_LIST: 'jobTemplates_list',
-	JOB_TEMPLATES_CREATE_UPDATE_DELETE: 'jobTemplates_create_update_delete',
+	JOB_TEMPLATES_CREATE: 'jobTemplates_create',
+	JOB_TEMPLATES_UPDATE: 'jobTemplates_update',
+	JOB_TEMPLATES_DELETE: 'jobTemplates_delete',
 	EMAIL_TEMPLATES_LIST: 'emailTemplates_list',
 	EMAIL_TEMPLATES_UPDATE: 'emailTemplates_update',
 	JOB_APPLICATION_LIST: 'jobApplication_list',
@@ -130,6 +132,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
+	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
@@ -154,6 +157,7 @@ export const ADMIN_ROLES = {
 	AGENCY_DOCUMENTS_UPDATE: 'agencies_documents_update',
 	AGENCY_DOCUMENTS_DELETE: 'agencies_documents_delete',
 	AGENCY_DOCUMENTS_LIST: 'agencies_documents_list',
+	AGENCY_SHARED_APPLICATIONS: 'agencies_shared_applications',
 	LOCATIONS_UPDATE: 'locations_update',
 	LOCATIONS_DELETE: 'locations_delete',
 	LOCATIONS_CREATE: 'locations_create',
@@ -566,6 +570,7 @@ export const REMINDERS_LIST = [
 ];
 export const LIMIT_10 = 10;
 export const LIMIT_1000 = 1000;
+export const UNLIMITED = 1000;
 
 export const NUMBER_ROUND_2_DIGITS = '1.2-2';
 export const PX_TO_CM = 0.026458;
@@ -654,4 +659,17 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 };
 
+export const BULK_FEEDBACK_SELECTION_CRITERIA = {
+	SELECTED_CANDIDATES: 'selected_candidates',
+	FILTER_BY: 'filter_by',
+};
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
+
+export const BULK_ACTIONS = {
+	INTERVIEW: 'Interview',
+};
+
+export const MEETING_LINK_SOURCE = {
+	GENERATED: 'generated',
+	MANUAL: 'manual',
+};

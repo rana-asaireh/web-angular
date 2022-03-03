@@ -28,7 +28,7 @@
 							class="variable-wrapper text-headings p-3 primary-border primary-radius mb-2"
 							*ngFor="let variable of dynamicDocumentVariables"
 						>
-							<span>{{ variable.name }}</span>
+							<span>{{ '${' + variable.name + '}' }}</span>
 						</div>
 					</div>
 				</div>

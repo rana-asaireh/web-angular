@@ -14,8 +14,9 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobSeekerSkill, Skill } from '@shared/models/skills.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { SkillsService } from '../../../../admin/dropdown-values/skills/skills.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-skills-form',
@@ -61,8 +62,8 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
-		private skillsService: SkillsService,
 		private ref: ChangeDetectorRef,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -131,8 +132,12 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	}
 
 	getSkillsList(searchQuery: any = ''): void {
-		this.skillsService
-			.getSkillsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.skills,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.skillsList.forEach((selectedSkill: any) => {
 					data.docs.forEach((item: any, index: number) => {

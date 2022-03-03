@@ -44,6 +44,8 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		summary: { existed: false, type: 'text' },
 		cvs: { existed: false, type: 'text' },
 		facebook_url: { existed: false, type: 'social', icon: 'facebook' },
+		created_at: { existed: false, type: 'text' },
+		last_login_date: { existed: false, type: 'text' },
 		linkedin_url: { existed: false, type: 'social', icon: 'linkedin' },
 		twitter_url: { existed: false, type: 'social', icon: 'twitter' },
 		skype_id: { existed: false, type: 'social', icon: 'skype' },

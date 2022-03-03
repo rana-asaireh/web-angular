@@ -11,11 +11,18 @@
 		<div class="col-12 mt-3">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
-				[inputData]="filter"
-				(radioChanged)="filterChanged($event)"
+				[inputData]="selectionCriteria"
+				(checkboxUpdated)="selectionCriteriaChanged()"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="col-12 my-3">
+		<div class="col-12 ml-4 mt-2">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="filter"
+				(checkboxUpdated)="filterChanged()"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-12 ml-4 my-3">
 			<hyr-slider-range
 				[min]="0"
 				[max]="sliderRangeMax"

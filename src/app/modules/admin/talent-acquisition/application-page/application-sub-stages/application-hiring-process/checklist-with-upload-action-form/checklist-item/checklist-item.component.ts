@@ -40,7 +40,6 @@ import { Applicant } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { DynamicDocumentModalComponent } from 'src/app/modules/admin/dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
 
@@ -73,7 +72,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	needsVisa = false;
 	visa: VisaManagementItemGetModel | undefined;
 	isCandidate = false;
-	inputPainterData: DynamicInput | undefined;
 	isAdmin = false;
 	checklistItemInputDefinition: any = undefined;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
@@ -147,11 +145,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
 		if (this.item.input_definition) {
-			this.inputPainterData = { ...this.item.input_definition };
+			this.checklistItemInputDefinition = { ...this.item.input_definition };
 			// show as a dropdown list using dynamic-input-painter
-			this.inputPainterData.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
+			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 			// do not show any selected values on the dropdown
-			this.inputPainterData.answer = undefined;
+			this.checklistItemInputDefinition.answer = undefined;
 			this.ref.detectChanges();
 			if (disableForm) {
 				this.formGroup?.disable();
@@ -303,7 +301,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
-			if (this.item.document) {
+			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 				return (
 					(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 						this.lastAction.created_by._id === this.currentUserObject?._id) ||

@@ -35,6 +35,8 @@ export interface DynamicInputConfigs {
 	focus?: boolean;
 	radioListClasses?: string;
 	multiple?: boolean;
+	accept?: string;
+	showPreviewContainer?: boolean;
 }
 
 export interface Validations {
@@ -44,6 +46,7 @@ export interface Validations {
 	email?: boolean;
 	max_date?: string;
 	is_number?: boolean;
+	min?: string;
 }
 
 export interface Option {

@@ -28,7 +28,7 @@ import { CountriesAndCitiesService } from '../../../../dropdown-values/countries
 import { ListService } from '../../../../dropdown-values/list/list.service';
 import { User } from '@shared/models/user.model';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, UNLIMITED } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
@@ -362,7 +362,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadSectors(this.sectorsInfo.sectorList.nextPage, true, this.sectorsInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 			configs: {
@@ -391,7 +390,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}
 			},
 			options: [],
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -516,7 +514,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			configs: {
 				multiple: true,
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -567,7 +564,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadVisaStatus(this.visaInfo.visaList.nextPage, true, this.visaInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -599,7 +595,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				multiple: true,
 				isSearchable: true,
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -622,7 +617,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadCountries(this.countryInfo.countryList.nextPage, true, 'country', this.countryInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -994,14 +988,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
-				if (!sector?.options?.some(option => option.key === template.sector._id)) {
+				if (template.sector && !sector?.options?.some(option => option.key === template.sector._id)) {
 					sector?.options?.unshift({
 						id: -1,
 						key: template.sector._id || '',
 						value: template.sector.job_post || template.sector.job_seeker || '',
 					});
 				}
-				if (!functionalArea?.options?.some(option => option.key === template.functional_area._id)) {
+				if (
+					template.functional_area &&
+					!functionalArea?.options?.some(option => option.key === template.functional_area._id)
+				) {
 					functionalArea?.options?.unshift({
 						id: -1,
 						key: template.functional_area._id || '',
@@ -1068,9 +1065,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					title: template.job_title,
 					jobDescription: template.job_description,
 					jobRequirements: template.job_requirements,
-					sector: template.sector._id,
+					sector: template.sector?._id,
 					job_code: template.job_code,
-					functionalArea: template.functional_area._id,
+					functionalArea: template.functional_area?._id,
 					orgStructure: template.org_structure,
 					...(orgStructureLevels && { orgStructureLevels }),
 					salaryScaleLevels,
@@ -1869,6 +1866,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				apiPaths.admin.dropdownValues.benefits,
 				{
 					name: term,
+					limit: UNLIMITED,
 				},
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)

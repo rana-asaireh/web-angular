@@ -88,7 +88,7 @@
 		<div class="bg-white p-4" [innerHTML]="jobDetails?.extra_details?.job_requirements"></div>
 	</div>
 
-	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.preferable?.skills">
+	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.preferable?.skills?.length">
 		<div class="page-head">
 			{{ 'job_seeker.required_skills' | translate }}
 		</div>
@@ -103,7 +103,7 @@
 		</div>
 	</div>
 
-	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.benefits">
+	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.benefits?.length">
 		<div class="page-head">
 			{{ 'job_seeker.benefits_and_deductions' | translate }}
 		</div>
@@ -112,21 +112,25 @@
 				class="col-md-2 m-2 py-4 d-flex flex-column primary-radius primary-border justify-content-center align-items-center"
 				*ngFor="let benefit of jobDetails?.extra_details?.benefits"
 			>
-				<div class="bg-white mb-3" *ngIf="benefit.icon">
+				<div class="bg-white mb-3">
 					<img
+						*ngIf="benefit.icon"
 						draggable="false"
 						[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
 						alt=""
 						(error)="benefit.imageLoadError = true"
 					/>
 				</div>
-				<div class="font-weight-bold text-black">
+				<div
+					class="d-inline-block mw-75 text-truncate font-weight-bold text-black"
+					[ngbTooltip]="benefit.job_post"
+				>
 					{{ benefit.job_post }}
 				</div>
 			</div>
 		</div>
 	</div>
-	<div class="row no-gutters mt-4" *ngIf="jobDetails?.job_extra_fields">
+	<div class="row no-gutters mt-4" *ngIf="jobDetails?.job_extra_fields?.length">
 		<div class="page-head mb-3">
 			{{ 'man_power_plan.extra_fields' | translate }}
 		</div>
