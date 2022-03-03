@@ -19,7 +19,20 @@
 		[classes]="'btn-primary w-100'"
 		[disabled]="!form.valid || isLoading"
 	></hyr-button>
-	<div class="login-divider" attr.data-label="{{ 'others.or' | translate }}" *ngIf="loginProviders.length"></div>
+	<div
+		class="login-divider"
+		attr.data-label="{{ 'others.or' | translate }}"
+		*ngIf="loginProviders.length || webisteSettings?.sso_settings?.enabled"
+	></div>
+	<hyr-button
+		*ngIf="webisteSettings?.sso_settings?.enabled"
+		label="login.sign_in_sso"
+		type="button"
+		[classes]="'btn-primary w-100 mb-2'"
+		[loading]="isLoading"
+		[disabled]="isLoading"
+		(clicked)="loginSso()"
+	></hyr-button>
 	<div class="d-flex flex-column align-items-center" *ngIf="loginProviders.length">
 		<button
 			*ngFor="let loginProvider of loginProviders"

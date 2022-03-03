@@ -124,7 +124,8 @@
         "apply": "apply",
         "continue_with_facebook": "Continue with Facebook",
         "continue_with_linkedin": "Continue with Linkedin",
-        "no_email_found_please_enter_your_email":"No email was found in your facebook account, Please enter an email"
+        "no_email_found_please_enter_your_email":"No email was found in your facebook account, Please enter an email",
+        "sign_in_sso": "Sign In using SSO"
     },
     "settings": {
         "exportable_fields": {
@@ -3273,6 +3274,15 @@
             "client_id": "Client id",
             "client_secret": "Client Secret",
             "app_id": "App id"
+        },
+        "sso_settings": {
+            "title": "SSO Settings",
+            "enabled": "Enabled",
+            "client_id": "Client Id",
+            "client_secret": "Client Secret",
+            "issuer": "Issuer",
+            "login_url": "Login URL",
+            "logout_url": "Logout URL"
         }
     },
     "internal_database": {

@@ -1,10 +1,12 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { UserData } from '@shared/models/user.model';
+import { ActiveService } from '@shared/models/service-provider.model';
+import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,7 +17,8 @@ export class AuthService {
 	};
 	msalAuthChannel: BroadcastChannel | null = null;
 	msalLoginWindow: any;
-	constructor(private http: HttpClient, private currentUser: CurrentUserService) {}
+	oAuthService!: OAuthService;
+	constructor(private http: HttpClient, private currentUser: CurrentUserService, private injector: Injector) {}
 
 	/**
 	 * Submit login request to get user data
@@ -198,5 +201,80 @@ export class AuthService {
 
 	facebookStatus(accessToken: string): Observable<boolean> {
 		return this.http.get(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`) as Observable<boolean>;
+	}
+
+	/**
+	 * Retrieves the token and sends it to backend to process SSO login token
+	 *
+	 * @returns Logged in user
+	 */
+	ssoLogin(): Observable<UserData> {
+		return new Observable(subscriber => {
+			this.oAuthService
+				.tryLogin()
+				.then(() => {
+					const accessToken = this.oAuthService.getAccessToken();
+					if (!accessToken) {
+						subscriber.next();
+						return;
+					}
+					this.http
+						.post<UserData>(apiPaths.auth.ssoLogin, { access_token: accessToken }, this.httpOptions)
+						.pipe(
+							map((userData: UserData) => {
+								this.currentUser.setUserData(userData, true);
+								return userData;
+							}),
+						)
+						.subscribe(
+							(userData: UserData) => subscriber.next(userData),
+							error => subscriber.error(error),
+						);
+				})
+				.catch(err => {
+					subscriber.error(err);
+				});
+		});
+	}
+
+	/**
+	 * Initialize the SSO configuration
+	 * @param ssoProvider SSO Provider
+	 * @returns Observable
+	 */
+	initSso(ssoProvider: ActiveService): Observable<void> {
+		if (!this.oAuthService) {
+			this.oAuthService = this.injector.get(OAuthService);
+		}
+		return new Observable(subscriber => {
+			const authCodeFlowConfig: AuthConfig = {
+				issuer: ssoProvider.required_fields.issuer,
+				redirectUri: window.location.origin + '/auth/sso',
+				clientId: ssoProvider.required_fields.client_id,
+				responseType: 'code',
+				scope: 'openid profile email offline_access api',
+				showDebugInformation: true,
+				strictDiscoveryDocumentValidation: false,
+				loginUrl: ssoProvider.required_fields.login_url,
+				logoutUrl: ssoProvider.required_fields.logout_url,
+				skipIssuerCheck: true,
+			};
+			this.oAuthService.configure(authCodeFlowConfig);
+			this.oAuthService
+				.loadDiscoveryDocument()
+				.then(() => {
+					subscriber.next();
+				})
+				.catch(error => {
+					subscriber.error(error);
+				});
+		});
+	}
+
+	/**
+	 * Redirects to the SSO login screen to start with the login process
+	 */
+	loginToSSO(): void {
+		this.oAuthService.initImplicitFlow();
 	}
 }

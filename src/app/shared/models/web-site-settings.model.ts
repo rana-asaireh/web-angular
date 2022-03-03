@@ -30,6 +30,11 @@ export interface WebsiteSettings {
 	favicon: string;
 	internal_database?: boolean;
 	msteams_settings: ActiveService;
+	sso_settings: ActiveService;
+	job_seeker_can_see_stages: boolean;
+	can_apply_candidate_to_job: boolean;
+	prevent_candidate_from_apply_more_than_job: boolean;
+	hidden_fields: string[];
 }
 
 export interface WebsiteSettingsDefaultValues {

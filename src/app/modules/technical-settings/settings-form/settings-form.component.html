@@ -98,12 +98,47 @@
 						(checkboxUpdated)="msTeamsEnabledChanged($event.event.control.value)"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div class="col-md-4">
+				<div class="col-md-6">
 					<hyr-dynamic-input-painter [inputData]="msTeamsApiLink" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
 				</div>
-				<div class="col-md-4">
+				<div class="col-md-6">
 					<hyr-dynamic-input-painter [inputData]="msTeamsClientId" [formGroup]="formGroup">
+					</hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
+		<hr />
+		<div class="my-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.sso_settings.title' | translate }}
+			</h6>
+			<div class="row">
+				<div class="col-md-12 d-flex justify-content-start mb-2">
+					<hyr-dynamic-input-painter
+						[inputData]="ssoEnabled"
+						[formGroup]="formGroup"
+						(checkboxUpdated)="ssoEnabledChanged()"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-md-6">
+					<hyr-dynamic-input-painter [inputData]="ssoClientId" [formGroup]="formGroup">
+					</hyr-dynamic-input-painter>
+				</div>
+				<div class="col-md-6">
+					<hyr-dynamic-input-painter [inputData]="ssoClientSecret" [formGroup]="formGroup">
+					</hyr-dynamic-input-painter>
+				</div>
+				<div class="col-md-6">
+					<hyr-dynamic-input-painter [inputData]="ssoIssuer" [formGroup]="formGroup">
+					</hyr-dynamic-input-painter>
+				</div>
+				<div class="col-md-6">
+					<hyr-dynamic-input-painter [inputData]="ssoLoginUrl" [formGroup]="formGroup">
+					</hyr-dynamic-input-painter>
+				</div>
+				<div class="col-md-6">
+					<hyr-dynamic-input-painter [inputData]="ssoLogoutUrl" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
 				</div>
 			</div>
