@@ -16,6 +16,7 @@ export interface Stage {
 	name: string;
 	final_stage: boolean;
 	joining_date_required?: boolean;
+	with_routing_doc?: boolean;
 	candidate_signature_required?: boolean;
 	final_approver_signature_required?: boolean;
 	order: number;

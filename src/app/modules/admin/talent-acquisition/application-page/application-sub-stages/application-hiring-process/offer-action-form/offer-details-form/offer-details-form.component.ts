@@ -31,6 +31,8 @@ import { Translation } from '@shared/models/translations.model';
 import { CalculatedBenefits } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { RoutingDoc } from '@shared/models/routing-doc';
+import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -41,6 +43,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private applicationDetailService: ApplicationDetailService,
+		private routingDocService: RoutingDocService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -58,13 +61,23 @@ export class OfferDetailsFormComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isGenerateNewOfferDisabled = false;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
-	editorContent = '';
+	offerEditorContent = '';
+	routingDocEditorContent = '';
 	selectedOfferId = '';
+	selectedRoutingDocId = '';
 	benefitsList = '';
 	isOfferEditModeActive = false;
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
 		label: 'talent_acquisition.select_offer_letter',
+		options: [],
+		config: {
+			isSearchable: true,
+		},
+	});
+	routingDocInput = new Dropdown({
+		key: 'routingDocs',
+		label: 'talent_acquisition.select_routing_doc',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -102,12 +115,14 @@ export class OfferDetailsFormComponent implements OnInit {
 	offerInformation: any;
 	salaryScale = '';
 	offerLettersList!: OfferLetter[];
+	routingDocsList!: RoutingDoc[];
 	salaryChanged: Subject<string> = new Subject<string>();
 	noBenefits = false;
 	logoFullPath: any;
 	submitted = false;
 	totalBenefitsValue = 0;
 	currentOfferLetter!: any;
+	currentRoutingDoc!: RoutingDoc;
 	websiteSettings!: WebsiteSettings;
 	tableStyle =
 		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";}</style>';
@@ -118,10 +133,11 @@ export class OfferDetailsFormComponent implements OnInit {
 		label: '',
 	});
 	calculatedBenefits?: CalculatedBenefits;
-
+	active = 1;
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
+		this.getRoutingDocs();
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
@@ -129,6 +145,10 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	get offerLetters(): FormArray {
 		return this.formGroup.get('offerLetters') as FormArray;
+	}
+
+	get routingDocs(): FormArray {
+		return this.formGroup.get('routingDocs') as FormArray;
 	}
 
 	get salaryScaleLevels(): FormArray {
@@ -150,6 +170,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	initializeForm(): void {
 		this.formGroup = this.fb.group({
 			offerLetters: new FormControl(this.offerLetters),
+			routingDocs: new FormControl(this.routingDocs),
 			salaryScaleLevels: this.fb.array([]),
 			salaryToBeOffer: this.inputsGenerator.generateFormControl(this.salaryToBeOffer),
 			benefitsInput: this.inputsGenerator.generateFormControl(this.benefitsInput),
@@ -168,6 +189,21 @@ export class OfferDetailsFormComponent implements OnInit {
 				this.selectedOfferId = data.docs[0]._id;
 				this.offerLetters.patchValue(data.docs[0]._id);
 				this.offerLetterChanged({ id: this.selectedOfferId });
+			}
+		});
+	}
+
+	getRoutingDocs(name = ''): void {
+		this.routingDocService.getAll({ name }).subscribe((data: any) => {
+			const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
+			this.routingDocsList = data.docs;
+			this.routingDocInput.options = dropDownList;
+
+			// preselect first routing doc
+			if (data.docs && data.docs[0]) {
+				this.selectedRoutingDocId = data.docs[0]._id;
+				this.routingDocs.patchValue(data.docs[0]._id);
+				this.routingDocChanged({ id: this.selectedRoutingDocId });
 			}
 		});
 	}
@@ -440,9 +476,24 @@ export class OfferDetailsFormComponent implements OnInit {
 			return offerLetter._id === $event.id;
 		});
 		this.currentOfferLetter = offer;
+		console.log(this.currentOfferLetter);
 		if (!offer?.is_document) {
-			this.editorContent =
+			this.offerEditorContent =
 				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
+		}
+	}
+
+	routingDocChanged($event: any): void {
+		const routingDoc = this.routingDocsList?.find((routingDocItem: RoutingDoc) => {
+			return routingDocItem._id === $event.id;
+		});
+		if (routingDoc) {
+			this.currentRoutingDoc = routingDoc;
+		}
+		if (!routingDoc?.is_document) {
+			this.routingDocEditorContent =
+				routingDoc?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) ||
+				'';
 		}
 	}
 
@@ -473,13 +524,18 @@ export class OfferDetailsFormComponent implements OnInit {
 		);
 	}
 
-	editorInputChanged(editorContent: string): void {
-		this.editorContent = editorContent;
+	offerEditorInputChanged(offerEditorContent: string): void {
+		this.offerEditorContent = offerEditorContent;
+	}
+
+	routingDocEditorInputChanged(routingDocEditorContent: string): void {
+		this.routingDocEditorContent = routingDocEditorContent;
 	}
 
 	replaceOfferVariablesAndPreview(): void {
 		this.isOfferEditModeActive = true;
-		this.editorContent = this.replaceOfferVariables(this.editorContent);
+		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
+		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 	}
 
 	previewDocumentBasedOffer(): void {
@@ -502,17 +558,22 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.submitted = true;
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.controls.salaryToBeOffer.value) {
-			if (this.editorContent) {
-				this.editorContent = this.replaceOfferVariables(this.editorContent);
+			if (this.offerEditorContent) {
+				this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
+			}
+			if (this.routingDocEditorContent) {
+				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 			}
 			this.formSubmitted.emit({
 				is_document: this.currentOfferLetter?.is_document || false,
 				document: this.currentOfferLetter?.document,
 				offer_letter: this.formGroup.value.offerLetters,
+				routing_doc: this.formGroup.value.routingDocs,
 				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 					return item.name;
 				}),
-				offer_letter_content: this.editorContent,
+				offer_letter_content: this.offerEditorContent,
+				routing_doc_content: this.routingDocEditorContent,
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
 				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 			});
@@ -681,5 +742,9 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	offerLettersSearched(event: any): void {
 		this.getOfferLetters(event.data.term);
+	}
+
+	routingDocsSearched(event: any): void {
+		this.getRoutingDocs(event.data.term);
 	}
 }

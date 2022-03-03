@@ -387,6 +387,12 @@ export class LeftNavService {
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST),
 							},
 							{
+								title: 'settings.offer_settings.routing_docs',
+								link: '/admin/offer-settings/routing-docs',
+								// TODO :: to be updated later
+								hasPermission: true, // this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_LIST),
+							},
+							{
 								title: 'settings.offer_settings.offer_requisition',
 								link: '/admin/offer-settings/offer-requisition',
 								hasPermission: this.currentUserService.hasPermission(

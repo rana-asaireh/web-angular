@@ -55,6 +55,13 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	withRoutingDoc: InputBase<boolean> = new Checkbox({
+		key: 'with_routing_doc',
+		label: 'settings.stages_builder.with_routing_doc',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	joiningDateRequired: InputBase<boolean> = new Checkbox({
 		key: 'joining_date_required',
 		label: 'settings.stages_builder.joining_date_required',
@@ -120,6 +127,7 @@ export class StageFormComponent implements OnInit {
 					action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
 					skippable: stageDetails.skippable,
 					final_stage: stageDetails.final_stage,
+					with_routing_doc: stageDetails.with_routing_doc,
 					joining_date_required: stageDetails.joining_date_required,
 					candidate_signature_required: stageDetails.candidate_signature_required,
 					final_approver_signature_required: stageDetails.final_approver_signature_required,
@@ -145,6 +153,7 @@ export class StageFormComponent implements OnInit {
 			this.canBeSkipped,
 			this.associatedAction,
 			this.finalStage,
+			this.withRoutingDoc,
 			this.joiningDateRequired,
 			this.finalApproverSignatureRequired,
 			this.candidateSignatureRequired,
@@ -235,6 +244,7 @@ export class StageFormComponent implements OnInit {
 					skippable: !!this.form.value.skippable,
 					final_stage: !!this.form.value.final_stage,
 					joining_date_required: !!this.form.value.joining_date_required,
+					with_routing_doc: !!this.form.value.with_routing_doc,
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action || undefined,
@@ -269,6 +279,7 @@ export class StageFormComponent implements OnInit {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
 					final_stage: !!this.form.value.final_stage,
+					with_routing_doc: !!this.form.value.with_routing_doc,
 					joining_date_required: !!this.form.value.joining_date_required,
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
