@@ -93,7 +93,6 @@ export interface JobSeeker {
 	registration_form: RegistrationForm;
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
-	registration_form: RegistrationFormItemModel;
 	created_at?: Date;
 }
 

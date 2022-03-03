@@ -61,7 +61,6 @@ export interface Validations {
 	min?: number;
 	isIn?: any;
 	isBoolean?: boolean;
-	min?: string;
 }
 
 export interface Option {
