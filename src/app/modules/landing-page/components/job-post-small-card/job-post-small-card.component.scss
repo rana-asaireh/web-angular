@@ -22,3 +22,23 @@
 .line-h-1-5 {
 	line-height: 1.5;
 }
+
+.small-job-card-list-container {
+	.site-logo {
+		width: 140px;
+	}
+}
+
+@include media-breakpoint-down('md') {
+	.small-job-card-list-container {
+		.site-logo {
+			width: auto;
+			height: 140px;
+			::ng-deep {
+				a {
+					height: 140px;
+				}
+			}
+		}
+	}
+}

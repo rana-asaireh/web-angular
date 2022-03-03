@@ -48,6 +48,8 @@ export interface DynamicInputConfigs {
 	with_bar?: boolean;
 	vertical?: boolean;
 	enum?: true;
+	accept?: string;
+	showPreviewContainer?: boolean;
 }
 
 export interface Validations {
@@ -59,6 +61,7 @@ export interface Validations {
 	min?: number;
 	isIn?: any;
 	isBoolean?: boolean;
+	min?: string;
 }
 
 export interface Option {

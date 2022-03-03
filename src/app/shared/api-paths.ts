@@ -358,6 +358,11 @@ export const apiPaths = {
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 			moveToInterview: `${environment.apiPath}/job-applications/{id}/move-to-interview`,
 			interviews: `${environment.apiPath}/interviews/{id}`,
+			interviewBulkList: `${environment.apiPath}/interview-slots`,
+			interviewBulkAction: `${environment.apiPath}/interview-slots`,
+			interviewSlotDetails: `${environment.apiPath}/interview-slots/{id}`,
+			bookInterview: `${environment.apiPath}/interview-slots/book-interview`,
+			rejectInterview: `${environment.apiPath}/interview-slots/reject-interview`,
 			getApplication: `${environment.apiPath}/job-applications/{id}`,
 			candidateHistory: `${environment.apiPath}/job-seeker/{id}/history`,
 			moveToStage: `${environment.apiPath}/job-applications/{id}/move-to-stage`,
@@ -373,6 +378,7 @@ export const apiPaths = {
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
+			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
@@ -395,6 +401,7 @@ export const apiPaths = {
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,
 			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
+			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -415,6 +422,7 @@ export const apiPaths = {
 			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
 			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 			reShareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
+			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -521,6 +529,7 @@ export const apiPaths = {
 	files: {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',
+		getFiles: environment.apiPath + '/files/multiple',
 	},
 	categories: {
 		getAll: environment.apiPath + '/evaluation-form-categories/',

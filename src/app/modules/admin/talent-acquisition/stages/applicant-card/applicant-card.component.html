@@ -7,9 +7,17 @@
 				[form]="formGroup"
 				(checkboxUpdated)="checkboxUpdated($event)"
 			></hyr-form-input>
+			<span
+				*ngIf="interviewStage && !applicantData?.interview && applicantData?.interview_slot"
+				class="mr-1 text-primary fs-13 pl-3"
+				>{{ 'talent_acquisition.pending_acceptance' | translate }}</span
+			>
+			<span *ngIf="interviewStage && applicantData?.interview" class="mr-1 text-primary fs-13 pl-3">{{
+				'talent_acquisition.already_has_an_interview' | translate
+			}}</span>
 			<span class="mr-1 text-headings">{{ 'talent_acquisition.rank' | translate }}:</span>
 			<span class="text-primary font-weight-bold" *ngIf="applicantData.rank">{{ applicantData.rank }}</span>
-			<span class="text-primary font-weight-bold" *ngIf="!applicantData.rank">-</span>
+			<span class="text-primary font-weight-bold" *ngIf="!applicantData.rank"> - </span>
 		</div>
 		<div class="d-md-flex flex-row align-items-center">
 			<hyr-applicant-actions-list

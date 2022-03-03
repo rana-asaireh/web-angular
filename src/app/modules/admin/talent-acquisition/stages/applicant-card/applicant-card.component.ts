@@ -33,6 +33,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() isSelected: boolean | undefined = false;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
+	@Input() interviewStage = false;
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
@@ -70,7 +71,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		);
 	}
 
-	formatTags(tagsToFormat: Tag[] = []): void {
+	formatTags(tagsToFormat: Tag[]): void {
 		this.applicantData.jobseeker.tags = tagsToFormat.map((tag: Tag) => {
 			return {
 				...tag,

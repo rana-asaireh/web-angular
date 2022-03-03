@@ -159,4 +159,6 @@ export interface Profile {
 	joining_date?: Date;
 	registration_form: RegistrationForm;
 	custom_fields: any;
+	created_at?: Date;
+	last_login_date?: Date;
 }

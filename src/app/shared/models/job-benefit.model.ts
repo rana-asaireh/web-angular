@@ -39,6 +39,7 @@ export interface SubBenefit {
 	name: string;
 	value: number;
 	percentage: number;
+	translations: Translation;
 }
 
 export interface Benefit {

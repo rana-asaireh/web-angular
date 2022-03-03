@@ -561,7 +561,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings.default_values && websiteSettings.default_values.job_post_sector) {
-			this.formGroup.controls.sector.patchValue(websiteSettings.default_values.job_post_sector._id);
+			this.formGroup.controls.sector?.patchValue(websiteSettings.default_values.job_post_sector._id);
 			this.sector = this.setupCurrentOption(
 				{
 					id: -1,

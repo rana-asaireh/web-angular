@@ -56,7 +56,9 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 
 	fillActions(): void {
 		this.actions = this.actions.filter(
-			action => this.currentUserService.hasFixedRole(action.key) || this.currentUserService.isSuperAdmin(),
+			action =>
+				this.currentUserService.isSuperAdmin() ||
+				(action?.roles?.length && action.roles.every(role => this.currentUserService.hasFixedRole(role))),
 		);
 	}
 

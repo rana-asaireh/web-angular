@@ -42,6 +42,10 @@ export class OrgStructureUnitsService {
 			.get(`${apiPaths.admin.orgStructure.directUnitChildren.replace('{id}', id)}`, { params: filter })
 			.pipe(
 				map((response: any) => {
+					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+					response.docs.forEach((unit: Unit) => {
+						unit.name = unit.translations?.[currentLanguage]?.name;
+					});
 					return response;
 				}),
 			);

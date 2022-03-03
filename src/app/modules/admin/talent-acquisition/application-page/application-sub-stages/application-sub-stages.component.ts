@@ -24,6 +24,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	TEAM_FEEDS = 'team_feeds';
 	RATING = 'rating';
 	QUESTIONNAIRE = 'questionnaire';
+	DOCUMENTS = 'documents';
 	activeTab = this.HIRING_PROCESS;
 	isHiringProcessTabVisible = false;
 	isProfileTabVisible = false;

@@ -1,8 +1,13 @@
 <div class="bg-white primary-radius light-shadows">
 	<div class="page-head">
 		<label class="fs-16 m-0">{{ 'dashboard.advanced_filter' | translate }}</label>
-		<!--TODO:: we be implemented later-->
-		<!--		<hyr-button label="dashboard.export_as_excel" classes="btn-primary"></hyr-button>-->
+		<hyr-button
+			[ngbTooltip]="'dashboard.export_to_excel_tooltip' | translate"
+			classes="btn-primary text-capitalize rounded px-4 my-1 mx-1"
+			label="talent_acquisition.export_to_excel"
+			(clicked)="exportToExcel()"
+		>
+		</hyr-button>
 	</div>
 	<div class="p-3">
 		<form class="d-md-flex row-cols-md-5 mx-n2 flex-wrap" [formGroup]="formGroup">

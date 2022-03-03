@@ -3,7 +3,7 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
 import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
@@ -17,6 +17,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class MyJobItemComponent implements OnInit {
 	@Input() jobItem!: Applicant;
+	@Output() offerUpdated = new EventEmitter();
 	public isCollapsed = true;
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;

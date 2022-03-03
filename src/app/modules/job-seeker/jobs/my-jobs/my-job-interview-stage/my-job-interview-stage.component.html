@@ -93,33 +93,28 @@
 		</div>
 	</div>
 </div>
-<div *ngIf="!interview" class="text-headings fs-16">
+<div *ngIf="!interview && !interviewSlot" class="text-headings fs-16">
 	{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
 </div>
-
-<ng-template #reasonForRejection let-modal>
-	<div class="modal-header">
-		<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-			{{ 'job_seeker.reason_for_rejection_title' | translate }}
-		</h6>
-	</div>
-	<div class="modal-body">
-		<div class="form-group">
-			<hyr-form-input [input]="reason" [form]="reasonForm"></hyr-form-input>
-		</div>
-	</div>
-	<div class="modal-footer d-flex justify-content-center">
-		<hyr-button
-			(clicked)="modal.dismiss()"
-			type="button"
-			classes="btn-outline-primary"
-			label="talent_acquisition.cancel"
-		></hyr-button>
-		<hyr-button
-			type="button"
-			label="job_seeker.save"
-			classes="btn-primary"
-			(clicked)="reasonFormSubmitted(modal)"
-		></hyr-button>
-	</div>
-</ng-template>
+<hyr-interview-slot-details
+	[interviewForm]="slotForm"
+	[activeInterview]="interviewSlot"
+	[jobSeekerView]="true"
+></hyr-interview-slot-details>
+<div class="d-flex mb-3" *ngIf="interviewSlot">
+	<hyr-form-input [input]="interviewAvailableTime" [form]="slotForm" class="w-100 mx-2"></hyr-form-input>
+	<hyr-button
+		(clicked)="selectInterviewTime()"
+		type="button"
+		class="mt-auto mx-2"
+		classes="btn-outline-primary"
+		label="others.submit"
+	></hyr-button>
+	<hyr-button
+		type="button"
+		class="mt-auto"
+		classes="btn-outline-primary"
+		label="talent_acquisition.reject"
+		(clicked)="rejectBulkInterview()"
+	></hyr-button>
+</div>

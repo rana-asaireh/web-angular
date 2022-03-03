@@ -52,6 +52,9 @@
 .overflow-x-hidden {
 	overflow-x: hidden;
 }
+.ltr {
+	direction: ltr;
+}
 
 /*this shouldn't be here cause its not helper*/
 ngb-pagination {

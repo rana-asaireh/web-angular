@@ -267,7 +267,7 @@
 	position: absolute;
 	z-index: 2;
 	list-style: none;
-	text-align: right;
+	text-align: left;
 	padding: 0;
 	margin: 0 -1px 0 0;
 	box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.2);
@@ -13475,7 +13475,7 @@ hyr-toasts-container {
 	position: absolute;
 	z-index: 2;
 	list-style: none;
-	text-align: right;
+	text-align: left;
 	padding: 0;
 	margin: 0 -1px 0 0;
 	box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.2);
@@ -13539,15 +13539,14 @@ hyr-toasts-container {
 .iti--separate-dial-code input,
 .iti--separate-dial-code input[type=text],
 .iti--separate-dial-code input[type=tel] {
-	padding-left: 6px;
+	padding-left: 45px;
 	padding-right: 52px;
 	margin-right: 0;
 }
 
 .iti--allow-dropdown .iti__flag-container,
 .iti--separate-dial-code .iti__flag-container {
-	left: auto;
-	right: 0;
+	left: 0;
 }
 
 .iti--allow-dropdown .iti__flag-container:hover {

@@ -117,6 +117,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						? 'email'
 						: 'text',
 					validation: {
+						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
 						max: this.inputData?.validations?.max,
 						min: this.inputData?.validations?.min,
@@ -314,8 +315,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					validation: {
-						min: this.inputData?.validations?.min,
-						max: this.inputData?.validations?.max,
+						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
 					},
 				});
