@@ -152,8 +152,11 @@ export class JobSeekerFieldsListComponent implements OnInit {
 
 	updateSingleField($event: { formGroup: FormGroup; field: DynamicInput }): void {
 		this.fieldsBuilderService.updateSingleField($event).subscribe((data: DynamicInput) => {
-			console.log(data);
-			this.translateService.set(data.key, data.value);
+			this.translateService.setTranslation(
+				this.translateService.currentLang,
+				{ fields_list: { [data.label]: data.label } },
+				true,
+			);
 			this.getJobSeekerFieldsList();
 			this.toastService.show(
 				this.translateService.instant('settings.form_builder.single_field_added_successfully'),

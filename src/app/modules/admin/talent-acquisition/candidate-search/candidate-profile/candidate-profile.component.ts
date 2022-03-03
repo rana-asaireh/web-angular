@@ -62,8 +62,6 @@ export class CandidateProfileComponent implements OnInit {
 	loadCandidateData(id: string): void {
 		this.candidateSearchService.profile(id).subscribe(result => {
 			this.profile = result;
-			console.log(result.registration_form);
-			console.log(result.registration_form?.dynamic_registration_form);
 			// call dynamic registration form fields schema just for new dynamic reg forms
 			if (result.registration_form?.dynamic_registration_form) {
 				this.getRegistrationFormDetails(result.registration_form._id);
