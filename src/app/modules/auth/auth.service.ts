@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { UserData } from '@shared/models/user.model';
+import { UserData, User } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 
@@ -168,13 +168,20 @@ export class AuthService {
 				(response: any) => {
 					if (response.status === 'connected') {
 						this.facebookStatus(response.authResponse.accessToken).subscribe(
-							() => {
-								FB.api('/me?fields=email', (profileInfo: { id: string; email?: string }) => {
+							(user: User) => {
+								if (user) {
 									subscribe.next({
-										email: profileInfo.email,
+										email: user.email,
 										accessToken: response.authResponse.accessToken,
 									});
-								});
+								} else {
+									FB.api('/me?fields=email', (profileInfo: { id: string; email?: string }) => {
+										subscribe.next({
+											email: profileInfo.email,
+											accessToken: response.authResponse.accessToken,
+										});
+									});
+								}
 							},
 							error => {
 								subscribe.error(error);
@@ -200,8 +207,14 @@ export class AuthService {
 		);
 	}
 
-	facebookStatus(accessToken: string): Observable<boolean> {
-		return this.http.get(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`) as Observable<boolean>;
+	/**
+	 * Checks if the user already exists in our system
+	 *
+	 * @param accessToken Facebook access token
+	 * @returns Observable
+	 */
+	facebookStatus(accessToken: string): Observable<User> {
+		return this.http.get<User>(`${apiPaths.auth.facebookStatus}?access_token=${accessToken}`);
 	}
 
 	/**

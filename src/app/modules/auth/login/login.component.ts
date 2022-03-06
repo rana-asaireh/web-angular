@@ -172,7 +172,7 @@ export class LoginComponent implements OnInit {
 		);
 	};
 
-	facebookLogin = (): void => {
+	facebookLoginSubmitted = (): void => {
 		this.authService.getFacebookInformation().subscribe(
 			(data: { email?: string; accessToken: string }) => {
 				if (!data.email) {
@@ -221,6 +221,7 @@ export class LoginComponent implements OnInit {
 	}
 
 	continueWithFacebookLogin(data: { access_token: string; email?: string }): void {
+		this.errorMsg = '';
 		this.isLoading = true;
 		this.authService.facebookLogin(data).subscribe(
 			(userData: UserData) => {

@@ -19,8 +19,7 @@ export class LoginFormComponent implements OnInit {
 	@Input() errorMsg = '';
 	@Input() loginProviders: ServiceProvider[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Output() facebookLogin = new EventEmitter<void>();
-	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
+	@Output() facebookLoginSubmitted = new EventEmitter<void>();
 	form: FormGroup = new FormGroup({});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
@@ -41,6 +40,7 @@ export class LoginFormComponent implements OnInit {
 		config: { hideTopLabel: true },
 	});
 	formData = {};
+	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private authService: AuthService) {}
 
@@ -63,7 +63,7 @@ export class LoginFormComponent implements OnInit {
 			return;
 		}
 		if (loginProvider.name === LOGIN_PROVIDERS.FACEBOOK) {
-			this.facebookLogin.emit();
+			this.facebookLoginSubmitted.emit();
 		} else if (loginProvider.name === LOGIN_PROVIDERS.LINKEDIN) {
 			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
 		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
