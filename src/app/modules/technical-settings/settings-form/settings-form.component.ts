@@ -186,58 +186,7 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
-	ssoEnabled: DynamicInput = {
-		key: 'sso_enabled',
-		label: 'technical_settings.sso_settings.enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		validations: {
-			exists: true,
-		},
-		config: {
-			isSwitch: true,
-			hideTopLabel: true,
-		},
-	};
-	ssoClientId: DynamicInput = {
-		key: 'sso_client_id',
-		label: 'technical_settings.sso_settings.client_id',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
-	ssoClientSecret: DynamicInput = {
-		key: 'sso_client_secret',
-		label: 'technical_settings.sso_settings.client_secret',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
-	ssoIssuer: DynamicInput = {
-		key: 'sso_issuer',
-		label: 'technical_settings.sso_settings.issuer',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
-	ssoLoginUrl: DynamicInput = {
-		key: 'sso_login_url',
-		label: 'technical_settings.sso_settings.login_url',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
-	ssoLogoutUrl: DynamicInput = {
-		key: 'sso_logout_url',
-		label: 'technical_settings.sso_settings.logout_url',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
-	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -308,12 +257,6 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
-			formValue.sso_enabled = !!websiteSettings.sso_settings?.enabled;
-			formValue.sso_client_id = websiteSettings.sso_settings?.required_fields?.client_id;
-			formValue.sso_client_secret = websiteSettings.sso_settings?.required_fields?.client_secret;
-			formValue.sso_issuer = websiteSettings.sso_settings?.required_fields?.issuer;
-			formValue.sso_login_url = websiteSettings.sso_settings?.required_fields?.login_url;
-			formValue.sso_logout_url = websiteSettings.sso_settings?.required_fields?.logout_url;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
@@ -393,12 +336,6 @@ export class SettingsFormComponent implements OnInit {
 				msteams_enabled: this.formGroup.value.msteams_enabled,
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
-				sso_enabled: this.formGroup.value.sso_enabled,
-				sso_client_id: this.formGroup.getRawValue().sso_client_id,
-				sso_client_secret: this.formGroup.getRawValue().sso_client_secret,
-				sso_issuer: this.formGroup.getRawValue().sso_issuer,
-				sso_login_url: this.formGroup.getRawValue().sso_login_url,
-				sso_logout_url: this.formGroup.getRawValue().sso_logout_url,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),
@@ -484,7 +421,6 @@ export class SettingsFormComponent implements OnInit {
 			) as any;
 		}
 		this.msTeamsEnabledChanged(websiteSettings.msteams_settings?.enabled);
-		this.ssoEnabledChanged();
 	}
 
 	msTeamsEnabledChanged(value: boolean): void {
@@ -494,22 +430,6 @@ export class SettingsFormComponent implements OnInit {
 		} else {
 			this.formGroup.get(this.msTeamsApiLink.key)?.disable();
 			this.formGroup.get(this.msTeamsClientId.key)?.disable();
-		}
-	}
-
-	ssoEnabledChanged(): void {
-		if (this.formGroup.value.sso_enabled) {
-			this.formGroup.get(this.ssoClientId.key)?.enable();
-			this.formGroup.get(this.ssoClientSecret.key)?.enable();
-			this.formGroup.get(this.ssoIssuer.key)?.enable();
-			this.formGroup.get(this.ssoLoginUrl.key)?.enable();
-			this.formGroup.get(this.ssoLogoutUrl.key)?.enable();
-		} else {
-			this.formGroup.get(this.ssoClientId.key)?.disable();
-			this.formGroup.get(this.ssoClientSecret.key)?.disable();
-			this.formGroup.get(this.ssoIssuer.key)?.disable();
-			this.formGroup.get(this.ssoLoginUrl.key)?.disable();
-			this.formGroup.get(this.ssoLogoutUrl.key)?.disable();
 		}
 	}
 }

@@ -152,6 +152,7 @@ export class AuthService {
 			}
 		});
 	}
+
 	linkedinLogin(code: string): Observable<UserData> {
 		return this.http.post<UserData>(apiPaths.auth.linkedin, { code }, this.httpOptions).pipe(
 			map((userData: UserData) => {

@@ -677,4 +677,5 @@ export const MEETING_LINK_SOURCE = {
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
 	LINKEDIN: 'linkedin',
+	SSO: 'sso',
 };

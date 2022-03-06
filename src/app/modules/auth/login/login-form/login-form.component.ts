@@ -7,8 +7,6 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { EventEmitter } from '@angular/core';
 import { ServiceProvider } from '@shared/models/service-provider.model';
 import { LOGIN_PROVIDERS } from '@shared/constants';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { AuthService } from '../../auth.service';
 
 @Component({
@@ -43,20 +41,12 @@ export class LoginFormComponent implements OnInit {
 		config: { hideTopLabel: true },
 	});
 	formData = {};
-	webisteSettings!: WebsiteSettings;
 
-	constructor(
-		private inputsGenerator: InputsGeneratorService,
-		private webisteSettingsService: WebsiteSettingsService,
-		private authService: AuthService,
-	) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private authService: AuthService) {}
 
 	ngOnInit(): void {
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
-		this.webisteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.webisteSettings = data;
-		});
 	}
 
 	// on submit login form will send the data to login page
@@ -76,10 +66,8 @@ export class LoginFormComponent implements OnInit {
 			this.facebookLogin.emit();
 		} else if (loginProvider.name === LOGIN_PROVIDERS.LINKEDIN) {
 			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
+		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
+			this.authService.loginToSSO();
 		}
-	}
-
-	loginSso(): void {
-		this.authService.loginToSSO();
 	}
 }

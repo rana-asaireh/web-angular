@@ -1,3 +1,5 @@
+@import '../../../../styles/variables.scss';
+
 .login-divider {
 	height: 1px;
 	width: 100%;
@@ -21,10 +23,10 @@
 	height: 40px;
 
 	&.facebook {
-		background-color: #1877f2;
+		background-color: $facebook !important;
 	}
 
 	&.linkedin {
-		background-color: #0077b5;
+		background-color: $linkedin !important;
 	}
 }

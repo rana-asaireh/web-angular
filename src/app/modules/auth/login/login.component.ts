@@ -11,8 +11,6 @@ import { ServiceProvider } from '@shared/models/service-provider.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { UserData } from '@shared/models/user.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 
 @Component({
@@ -36,7 +34,6 @@ export class LoginComponent implements OnInit {
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,22 +59,18 @@ export class LoginComponent implements OnInit {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
 		this.loadLoginProviders();
-		this.loadWebsiteSettings();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			if (websiteSettings.sso_settings?.enabled) {
-				this.initializeSSO(websiteSettings.sso_settings);
-			}
-		});
 	}
 
 	loadLoginProviders(): void {
-		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ServiceProvider[]) => {
+		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
 			const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
 			if (facebookProvider) {
 				this.loadFacebookScript(facebookProvider);
+			}
+
+			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
+			if (ssoProvider) {
+				this.initializeSSO(ssoProvider);
 			}
 			this.loginProviders = data;
 		});
