@@ -15,7 +15,7 @@
 <div class="modal-footer justify-content-center border-0">
 	<hyr-button
 		type="button"
-		classes="btn btn-outline-primary px-2"
+		classes="btn-outline-primary px-2"
 		(clicked)="modal.dismiss(false)"
 		[label]="'others.cancel' | translate"
 	>
@@ -23,7 +23,7 @@
 	<hyr-button
 		*ngIf="type === modalTypes.CONFIRMATION"
 		type="button"
-		classes="btn btn-primary px-4"
+		classes="btn-primary px-4"
 		(clicked)="modal.close(true)"
 		[label]="'others.ok' | translate"
 	>
@@ -31,7 +31,7 @@
 	<hyr-button
 		*ngIf="type === modalTypes.FORM"
 		type="button"
-		classes="btn btn-primary px-4"
+		classes="btn-primary px-4"
 		(clicked)="submitForm()"
 		[label]="'others.submit' | translate"
 	>

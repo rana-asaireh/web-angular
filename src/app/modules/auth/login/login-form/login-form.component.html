@@ -19,12 +19,17 @@
 		[classes]="'btn-primary w-100'"
 		[disabled]="!form.valid || isLoading"
 	></hyr-button>
-	<div class="login-divider" attr.data-label="{{ 'others.or' | translate }}" *ngIf="loginProviders.length"></div>
+	<div
+		class="login-divider w-100"
+		attr.data-label="{{ 'others.or' | translate }}"
+		*ngIf="loginProviders.length"
+	></div>
 	<div class="d-flex flex-column align-items-center" *ngIf="loginProviders.length">
 		<button
 			*ngFor="let loginProvider of loginProviders"
 			[ngClass]="
-				'btn social-login-btn d-flex align-items-center justify-content-center w-100 mb-2 ' + loginProvider.name
+				'btn social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
+				loginProvider.name
 			"
 			(click)="loginByProvider(loginProvider)"
 			type="button"

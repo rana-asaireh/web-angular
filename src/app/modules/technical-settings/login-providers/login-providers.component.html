@@ -7,7 +7,7 @@
 			<div class="d-flex align-items-center">
 				<h6 class="my-2 mr-3 fs-16 text-capitalize">{{ provider.name }}</h6>
 				<hyr-form-input
-					[input]="inputs[provider.name].enabled"
+					[input]="loginProviderInputs[provider.name].enabled"
 					[form]="getFormGroup(provider, false)"
 					(checkboxUpdated)="onEnabledChange(provider, $event.control.value)"
 				>
@@ -16,7 +16,7 @@
 			<div class="row p-2">
 				<div class="col-md-4" *ngFor="let field of provider.required_fields | keyvalue">
 					<hyr-form-input
-						[input]="inputs[provider.name][field.key + '']"
+						[input]="loginProviderInputs[provider.name][field.key + '']"
 						[form]="getFormGroup(provider, true)"
 					>
 					</hyr-form-input>

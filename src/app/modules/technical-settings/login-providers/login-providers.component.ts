@@ -30,7 +30,9 @@ export class LoginProvidersComponent implements OnInit {
 		},
 	});
 
-	inputs: { [param: string]: { [param: string]: InputBase } } = {};
+	// This map will contain the inputs for each login provider
+	// key as provider name, value as array of inputs
+	loginProviderInputs: { [param: string]: { [param: string]: InputBase } } = {};
 
 	constructor(
 		private serviceProviderService: ServiceProviderService,
@@ -68,7 +70,7 @@ export class LoginProvidersComponent implements OnInit {
 			});
 			providerGroup.addControl('required_fields', requiredFieldsGroup);
 			this.formGroup.addControl(loginProvider.name, providerGroup);
-			this.inputs[loginProvider.name] = inputs;
+			this.loginProviderInputs[loginProvider.name] = inputs;
 			if (!loginProvider.enabled) {
 				this.onEnabledChange(loginProvider, false);
 			}
