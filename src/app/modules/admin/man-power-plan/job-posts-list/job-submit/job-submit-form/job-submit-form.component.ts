@@ -1129,78 +1129,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.selectedOrgStructure?.levels.forEach(level => {
 					this.onOrgStructureLevelUnitSelected(level, false);
 				});
-				this.disableFieldsPopulatedByJobTemplate(template);
 			});
 		}
 	}
 
-	disableFieldsPopulatedByJobTemplate(template: JobTemplate): void {
-		this.form.enable();
-		this.form.get('title')?.disable();
-		this.form.get('jobDescription')?.disable();
-		this.form.get('jobRequirements')?.disable();
-		this.form.get('sector')?.disable();
-		this.form.get('job_code')?.disable();
-		this.form.get('functionalArea')?.disable();
-
-		if (template.org_structure) {
-			this.form.get('orgStructure')?.disable();
-		}
-		if (template.org_structure_units && template.org_structure_units.length) {
-			const orgStructureLevelsControl = this.form.get('orgStructureLevels');
-			const orgStructureLevelsControlKeys = Object.keys(orgStructureLevelsControl?.value || {});
-			template.org_structure_units.map(unit => {
-				const controlKey = orgStructureLevelsControlKeys.find(
-					key => orgStructureLevelsControl?.value[key] === unit,
-				);
-				if (controlKey) {
-					// disable only the unit that has a value
-					orgStructureLevelsControl?.get(controlKey)?.disable();
-				}
-			});
-			const orgStructureLevelApprovers = this.form.get('orgStructureLevelApprovers') as FormGroup;
-			const orgStructureLevelHiringManagers = this.form.get('orgStructureLevelHiringManagers') as FormGroup;
-			// disable hiring managers and approvers controls with no values
-			Object.values(orgStructureLevelApprovers?.controls || {}).forEach(control => {
-				if (!control.value) {
-					control.disable();
-				}
-			});
-			Object.values(orgStructureLevelHiringManagers?.controls || {}).forEach(control => {
-				if (!control.value) {
-					control.disable();
-				}
-			});
-		}
-		if (template.salary_scale_units && template.salary_scale_units.length) {
-			const salaryScaleLevelsControl = this.form.get('salaryScaleLevels');
-			const salaryScaleLevelsControlKeys = Object.keys(salaryScaleLevelsControl?.value || {});
-			template.salary_scale_units.map(unit => {
-				const controlKey = salaryScaleLevelsControlKeys.find(
-					key => salaryScaleLevelsControl?.value[key] === (unit._id || unit),
-				);
-				if (controlKey) {
-					// disable only the unit that has a value
-					salaryScaleLevelsControl?.get(controlKey)?.disable();
-				}
-			});
-		}
-		if (template.minimum_education) {
-			this.form.get('minimumEducation')?.disable();
-		}
-		if (template.languages && template.languages.length) {
-			this.form.get('languagesKnown')?.disable();
-		}
-		if (template.skills && template.skills.length) {
-			this.form.get('skills')?.disable();
-		}
-		if (template.years_of_experience_from) {
-			this.form.get('yearsOfExperienceFrom')?.disable();
-		}
-		if (template.years_of_experience_to) {
-			this.form.get('yearsOfExperienceTo')?.disable();
-		}
-	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.jobExtraFields?.currentValue) {
 			this.jobExtraFields = changes.jobExtraFields.currentValue;
@@ -1268,9 +1200,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					joiningDate.disabled = true;
 					this.form.controls.joiningDate.disable();
 				}
-			}
-			if (this.formInitialValue.job_template) {
-				this.disableFieldsPopulatedByJobTemplate(this.formInitialValue.job_template);
 			}
 		}
 		if (changes.recruitersList?.currentValue) {
