@@ -162,7 +162,6 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	isOfferWithRoutingDoc(): void {
 		this.withRoutingDoc = this.jobPost.stages_clone.some((stage: Stage) => {
-			console.log(stage);
 			return stage.with_routing_doc;
 		});
 	}

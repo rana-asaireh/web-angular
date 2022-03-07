@@ -17,6 +17,7 @@ import { InterviewDetails, Interviewer } from './interview.model';
 import { PaginatedResponse } from './paginated.model';
 import { Item } from './dropdown-values.model';
 import { User } from './user.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -256,4 +257,5 @@ export interface ApplicantDocument {
 	created_at: Date;
 	created_by: User;
 	roles: string;
+	translations: Translation;
 }

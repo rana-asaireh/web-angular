@@ -14,12 +14,15 @@ import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { upperCase } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class TalentAcquisitionService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
@@ -633,8 +636,19 @@ export class TalentAcquisitionService {
 	}
 
 	getApplicationDocuments(applicationId: string): Observable<ApplicantDocument[]> {
-		return this.http.get(
-			apiPaths.admin.talentAcquisition.findApplicationDocuments.replace('{id}', applicationId),
-		) as Observable<ApplicantDocument[]>;
+		return this.http
+			.get(apiPaths.admin.talentAcquisition.findApplicationDocuments.replace('{id}', applicationId))
+			.pipe(
+				map((data: any) => {
+					const lang = upperCase(this.currentUserService.getCurrentLanguage());
+					data.forEach((item: DropdownListItem) => {
+						if (item.translations) {
+							item.name = item.translations[lang].name;
+						}
+					});
+
+					return data;
+				}),
+			) as Observable<ApplicantDocument[]>;
 	}
 }

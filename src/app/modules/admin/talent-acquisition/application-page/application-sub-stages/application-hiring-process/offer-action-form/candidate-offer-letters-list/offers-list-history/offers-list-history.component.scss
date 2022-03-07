@@ -2,3 +2,9 @@
 	max-height: 400px;
 	overflow-x: auto;
 }
+
+::ng-deep {
+	.preview-btn {
+		min-width: 176px;
+	}
+}

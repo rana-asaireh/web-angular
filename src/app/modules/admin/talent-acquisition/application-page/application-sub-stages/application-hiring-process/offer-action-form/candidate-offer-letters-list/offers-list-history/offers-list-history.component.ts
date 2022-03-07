@@ -14,6 +14,7 @@ import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 export class OffersListHistoryComponent implements OnInit {
 	@Input() applicationId!: string;
 	@Input() currentStageId = '';
+	@Input() withRoutingDoc = false;
 	offersList!: HiringOfferModel[];
 
 	constructor(
@@ -41,6 +42,14 @@ export class OffersListHistoryComponent implements OnInit {
 		if (fileName && fileName.offer_file) {
 			this.filesService.getFile(fileName.offer_file).subscribe(res => {
 				downloadFileUsingBlob(fileName.offer_file, res);
+			});
+		}
+	}
+
+	previewRoutingDoc(fileName: any): void {
+		if (fileName && fileName.routing_doc_file) {
+			this.filesService.getFile(fileName.routing_doc_file).subscribe(res => {
+				downloadFileUsingBlob(fileName.routing_doc_file, res);
 			});
 		}
 	}
