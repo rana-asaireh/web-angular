@@ -37,3 +37,7 @@ pipelines:
             - docker
           caches:
             - pip
+definitions:
+  services:
+    docker:
+      memory: 1056  # reduce memory for docker-in-docker from 1GB to 512MB
