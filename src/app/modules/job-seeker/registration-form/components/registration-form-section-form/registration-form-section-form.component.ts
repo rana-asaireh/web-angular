@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -39,8 +39,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
-	isButtonDisabled = true;
-
+	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
+	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,

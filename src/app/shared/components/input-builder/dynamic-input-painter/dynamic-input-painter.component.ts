@@ -30,6 +30,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
+	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
+	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;

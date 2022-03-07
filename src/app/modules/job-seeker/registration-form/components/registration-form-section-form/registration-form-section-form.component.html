@@ -25,6 +25,8 @@
 				(checkboxUpdated)="checkboxUpdated($event)"
 				(dropDownChanged)="dropDownChanged($event, sectionIndex, fieldIndex)"
 				(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex)"
+				(uploadStarted)="uploadStarted.emit()"
+				(uploadEnded)="uploadEnded.emit()"
 				[keyReference]="field.keyReference"
 				translationsPrefix="fields_list"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
@@ -71,6 +73,8 @@
 					(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
 					(dropDownChanged)="dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)"
 					(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, subIndex)"
+					(uploadStarted)="uploadStarted.emit()"
+					(uploadEnded)="uploadEnded.emit()"
 				></hyr-dynamic-input-painter>
 			</ng-container>
 		</ng-container>
@@ -166,6 +170,8 @@
 									(dateChanged)="
 										dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, subIndex)
 									"
+									(uploadStarted)="uploadStarted.emit()"
+									(uploadEnded)="uploadEnded.emit()"
 								></hyr-dynamic-input-painter>
 							</ng-container>
 						</div>
@@ -204,8 +210,5 @@
 				*ngIf="field.multiple"
 			></hyr-button>
 		</div>
-		<!--        <ng-template #elseBlock>-->
-
-		<!--        </ng-template>-->
 	</div>
 </div>

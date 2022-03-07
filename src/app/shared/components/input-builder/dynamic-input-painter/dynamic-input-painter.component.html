@@ -7,6 +7,8 @@
 	(radioUpdated)="optionSelected($event, inputData)"
 	(dropdownChanged)="dropDownUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
+	(uploadStarted)="uploadStarted.emit()"
+	(fileUpdated)="uploadEnded.emit()"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="countrySchema && renderCountryWithCity"

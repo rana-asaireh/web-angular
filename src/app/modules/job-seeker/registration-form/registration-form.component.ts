@@ -175,6 +175,14 @@ export class RegistrationFormComponent implements OnInit {
 		}
 	}
 
+	uploadStarted(): void {
+		this.isSubmitDisabled = true;
+	}
+
+	uploadEnded(): void {
+		this.isSubmitDisabled = false;
+	}
+
 	redirectToAllJobsPage(): void {
 		this.router.navigate(['/jobs']);
 	}
