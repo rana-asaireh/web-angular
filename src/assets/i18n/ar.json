@@ -3045,6 +3045,8 @@
 		}
 	},
 	"technical_settings": {
+        "show_routing_docs": "عرض مستندات التوجيه",
+        "stages_settings": "اعدادات المراحل",
 		"add_national_id": "أضف الرقم الوطني",
 		"default_values": "القيم الافتراضية",
 		"job_seeker": "الباحث عن عمل",

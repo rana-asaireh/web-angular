@@ -15,15 +15,8 @@
 			</div>
 			<div class="col-12 col-md-8 pt-3">
 				<h4 class="text-center my-5 fs-18">{{ 'settings.offer_settings.routing_doc' | translate }}</h4>
-				<div class="d-flex justify-content-start">
-					<hyr-form-input [input]="templateType" [form]="formGroup"></hyr-form-input>
-				</div>
 				<div class="my-5">
-					<div *ngIf="isDocument">
-						<hyr-form-input [input]="upload" [form]="formGroup"></hyr-form-input>
-					</div>
 					<hyr-editor
-						*ngIf="!isDocument"
 						(changed)="editorInputChanged($event)"
 						[editorData]="routingDocItemDetails?.content || ''"
 					></hyr-editor>
@@ -32,23 +25,10 @@
 
 			<div class="d-flex col-12 justify-content-end border-top mt-4">
 				<hyr-button
-					label="settings.offer_settings.preview"
-					type="button"
-					(clicked)="preview()"
-					classes="btn-primary mx-2 mt-3 px-3"
-					[disabled]="(!editorContent && !isDocument) || (isDocument && !formGroup?.value?.document)"
-				>
-				</hyr-button>
-				<hyr-button
 					[label]="action === 'create' ? 'settings.offer_settings.save' : 'settings.offer_settings.update'"
 					classes="btn-primary mt-3 px-3"
 					[loading]="isLoading"
-					[disabled]="
-						isLoading ||
-						formGroup.invalid ||
-						(!editorContent && !isDocument) ||
-						(isDocument && !formGroup?.value?.document)
-					"
+					[disabled]="isLoading || !editorContent"
 				>
 				</hyr-button>
 			</div>

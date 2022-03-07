@@ -389,8 +389,9 @@ export class LeftNavService {
 							{
 								title: 'settings.offer_settings.routing_docs',
 								link: '/admin/offer-settings/routing-docs',
-								// TODO :: to be updated later
-								hasPermission: true, // this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_LIST),
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_LIST) &&
+									websiteSettings.show_routing_docs,
 							},
 							{
 								title: 'settings.offer_settings.offer_requisition',

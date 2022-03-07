@@ -43,7 +43,11 @@
 						[input]="withRoutingDoc"
 						[form]="form"
 						class="col-auto mt-md-4"
-						*ngIf="!stageDetails?.fixed"
+						*ngIf="
+							selectedAction &&
+							selectedAction.name === ACTIONS.OFFER_CYCLE &&
+							websiteSettings.show_routing_docs
+						"
 					></hyr-form-input>
 					<hyr-form-input
 						[input]="joiningDateRequired"

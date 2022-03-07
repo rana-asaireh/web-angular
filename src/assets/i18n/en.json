@@ -3232,6 +3232,8 @@
         }
     },
     "technical_settings": {
+        "show_routing_docs": "Show Routing Docs",
+        "stages_settings": "Stages Settings",
         "add_national_id": "Add National ID",
         "default_values": "Default Values",
         "job_seeker": "Job Seeker",

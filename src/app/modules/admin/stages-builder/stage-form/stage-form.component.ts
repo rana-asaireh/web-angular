@@ -17,6 +17,8 @@ import { combineLatest, Observable } from 'rxjs';
 import { StagesBuilderService } from '../stages-builder.service';
 import { StageActionCategoryFormComponent } from './stage-action-category-form/stage-action-category-form.component';
 import { StageChecklistItemFormComponent } from './stage-checklist-item-form/stage-checklist-item-form.component';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -96,6 +98,7 @@ export class StageFormComponent implements OnInit {
 	creatingNewStage = false;
 	stageDetails: Stage | null = null;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -106,6 +109,7 @@ export class StageFormComponent implements OnInit {
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -140,6 +144,10 @@ export class StageFormComponent implements OnInit {
 				}
 				this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 			});
+		});
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
+			this.websiteSettings = webSiteSettings;
+			console.log(this.websiteSettings);
 		});
 	}
 

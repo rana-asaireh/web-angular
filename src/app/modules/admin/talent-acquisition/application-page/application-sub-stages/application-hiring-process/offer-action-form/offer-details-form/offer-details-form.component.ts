@@ -33,6 +33,7 @@ import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benef
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -133,14 +134,18 @@ export class OfferDetailsFormComponent implements OnInit {
 		label: '',
 	});
 	calculatedBenefits?: CalculatedBenefits;
-	active = 1;
+	withRoutingDoc = false;
+
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
-		this.getRoutingDocs();
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
+		if (this.websiteSettings.show_routing_docs) {
+			this.getRoutingDocs();
+			this.isOfferWithRoutingDoc();
+		}
 	}
 
 	get offerLetters(): FormArray {
@@ -153,6 +158,13 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	get salaryScaleLevels(): FormArray {
 		return this.formGroup.get('salaryScaleLevels') as FormArray;
+	}
+
+	isOfferWithRoutingDoc(): void {
+		this.withRoutingDoc = this.jobPost.stages_clone.some((stage: Stage) => {
+			console.log(stage);
+			return stage.with_routing_doc;
+		});
 	}
 
 	getCurrentUserData(): void {

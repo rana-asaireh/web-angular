@@ -30,6 +30,7 @@ export interface WebsiteSettings {
 	favicon: string;
 	internal_database?: boolean;
 	msteams_settings: ActiveService;
+	show_routing_docs?: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

@@ -1,14 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OfferLetterVariables } from '@shared/models/offer-letter';
-import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { FilesService } from '@shared/services/files.service';
 import { EditorService } from '@shared/components/editor/editor.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { OfferLetterService } from '../../../offer-letter/service/offer-letter.service';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { INPUT_ACTION } from '@shared/constants';
@@ -20,7 +16,6 @@ import { INPUT_ACTION } from '@shared/constants';
 })
 export class SubmitRoutingDocFormComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() isLoading = false;
 	@Input() action = INPUT_ACTION.CREATE;
@@ -40,62 +35,17 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		},
 	});
 
-	templateType = new Radio({
-		key: 'is_document',
-		label: 'settings.offer_settings.routing_doc_type',
-		value: false,
-		config: {
-			classes: 'align-items-baseline',
-			values: [
-				{
-					value: false,
-					label: '.text',
-				},
-				{
-					value: true,
-					label: '.document',
-				},
-			],
-		},
-		validation: { required: true },
-	});
-
-	upload: InputBase = new FileUpload({
-		key: 'document',
-		label: 'settings.offer_settings.routing_doc_document',
-		validation: { required: false },
-		config: {
-			persist: true,
-			hideInnerLabel: true,
-			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-			extensions: ['docx'],
-			icon: 'upload_file',
-			classes: 'text-primary fs-40',
-			subHint: 'job_seeker.maximum_upload_3_mb',
-			fileMaxSize: 3,
-			showPreviewContainer: true,
-			showPreviewFile: true,
-		},
-	});
-
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
-		private fileService: FilesService,
 		public editorService: EditorService,
 	) {}
-
-	get isDocument(): FormControl {
-		return this.formGroup.get('is_document')?.value as FormControl;
-	}
 
 	ngOnChanges(): void {
 		if (!this.offerLetterVariables) {
 			this.getVariables();
 		}
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
-		this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
-		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.upload));
 		// fill data in update case
 		if (this.routingDocItemDetails.name) {
 			this.formGroup.controls.name.patchValue(this.routingDocItemDetails.name);
@@ -104,10 +54,6 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		// fill data in update case
 		if (this.routingDocItemDetails.content) {
 			this.editorContent = this.routingDocItemDetails.content;
-		}
-
-		if (!this.routingDocItemDetails.is_document) {
-			this.formGroup.get('is_document')?.patchValue(false);
 		}
 	}
 
@@ -127,25 +73,8 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		this.editorContent = editorContent;
 	}
 
-	preview(): void {
-		if (this.isDocument) {
-			if (this.formGroup?.value?.document) {
-				this.fileService.getFile(this.formGroup?.value?.document).subscribe(file => {
-					downloadFileUsingBlob(this.formGroup?.value?.document || '', file);
-				});
-			}
-			return;
-		}
-		this.routingDocItemDetails.name = this.formGroup.value.name;
-		this.previewClicked.emit({ data: this.formGroup.value, editorContent: this.editorContent });
-	}
-
 	onSubmit(): void {
-		if (!this.isDocument) {
-			this.formGroup.value.content = this.editorContent;
-		} else {
-			this.formGroup.value.content = null;
-		}
+		this.formGroup.value.content = this.editorContent;
 		this.formSubmitted.emit(this.formGroup.value);
 	}
 }

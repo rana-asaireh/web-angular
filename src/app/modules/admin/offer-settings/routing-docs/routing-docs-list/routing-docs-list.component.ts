@@ -54,7 +54,7 @@ export class RoutingDocsListComponent implements OnInit {
 	): any {
 		this.routingDocService.getAll(query).subscribe(data => {
 			this.routingDocsList = data;
-			this.setPagination(1, data.totalDocs, data.limit);
+			this.setPagination(data.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -82,7 +82,6 @@ export class RoutingDocsListComponent implements OnInit {
 	}
 
 	onDelete(routingDoc: RoutingDoc): void {
-		console.log(routingDoc);
 		const name = routingDoc.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
