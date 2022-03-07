@@ -18,7 +18,7 @@ export interface SharedOffersModel {
 	approved_by_jobseeker: ApprovedByJobseeker;
 	approved_by_approvers: number;
 	offer_letter: OfferLetter;
-	routing_doc?: RoutingDoc;
+	routing_doc: RoutingDoc;
 	created_by: WithFullName;
 	offer_file: string;
 	routing_doc_file: string;
