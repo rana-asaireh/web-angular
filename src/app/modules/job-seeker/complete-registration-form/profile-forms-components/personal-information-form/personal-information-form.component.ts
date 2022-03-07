@@ -26,13 +26,11 @@ export class PersonalInformationFormComponent implements OnInit, OnChanges {
 	}
 
 	checkNationalityDefaultValue(): void {
-		const NationalityHasPreviousValue = this.fields.some(
+		const nationalityHasPreviousValue = this.fields.find(
 			(field: any) => field.name === 'nationality' && field.name?.value,
 		);
-		if (!NationalityHasPreviousValue) {
-			if (this.websiteSettings.default_values?.jobseeker_nationality) {
-				this.selectedNationalityId = this.websiteSettings.default_values?.jobseeker_nationality._id;
-			}
+		if (!nationalityHasPreviousValue && this.websiteSettings.default_values?.jobseeker_nationality) {
+			this.selectedNationalityId = this.websiteSettings.default_values?.jobseeker_nationality._id;
 		}
 	}
 
