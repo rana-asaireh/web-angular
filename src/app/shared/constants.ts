@@ -654,4 +654,6 @@ export const EMAIL_VALIDATOR_REGEX = new RegExp('^[a-z0-9._%+-]+@[a-z0-9-]{3,}[.
 export const ALPHA_REGEX = /^[a-zA-Z0-9\-.'_ ]+$/;
 export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9-]*(?<!-)$/;
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
+export const URL_REGEX =
+	'^(http://www.|https://www.|http://|https://)?[a-z0-9]+([-.]{1}[a-z0-9]+)*.[a-z]{2,5}(:[0-9]{1,5})?(/.*)?$';
 export const WILD_REGREX = /.*/;
