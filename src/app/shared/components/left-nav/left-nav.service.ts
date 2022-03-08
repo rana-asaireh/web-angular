@@ -508,7 +508,10 @@ export class LeftNavService {
 							{
 								title: 'settings.form_builder.reg_form_builder',
 								link: '/admin/form-builder/registration-form',
-								hasPermission: true,
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE),
 							},
 						],
 					},

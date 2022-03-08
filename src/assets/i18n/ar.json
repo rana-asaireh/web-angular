@@ -574,7 +574,19 @@
 			"certifications_update": "الشهادات - تحديث",
 			"certifications_delete": "الشهادات - حذف",
 			"candidate": "المرشح",
-			"candidate_convert": "المرشح - تحويل"
+			"candidate_convert": "المرشح - تحويل",
+            "formField_list": "قائمة الحقول",
+            "formField_create": "انشاء حقل",
+            "formField_update": "تعديل حقل",
+            "formField_delete": "حذف حقل",
+            "formField": "الحقول",
+            "registrationForm": "نموذج التسجيل",
+            "Registration Form": "نموذج التسجيل",
+            "registrationForm_update": "تعديل نموذج التسجيل",
+            "registrationForm_create": "انشاء نموذج التسجيل",
+            "registrationForm_delete": "حذف نموذج التسجيل",
+            "registrationForm_reorder": "ترتيب نموذج التسجيل",
+            "registrationForm_action": "احداث نموذج التسجيل"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",

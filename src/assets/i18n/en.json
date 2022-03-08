@@ -639,7 +639,19 @@
             "certifications_update": "Certifications - Update",
             "certifications_delete": "Certifications - Delete",
             "candidate": "Candidate",
-            "candidate_convert": "Candidate - convert"
+            "candidate_convert": "Candidate - convert",
+            "formField_list": "Form Fields List",
+            "formField_create": "Form Field Create",
+            "formField_update": "Form Field Update",
+            "formField_delete": "Form Field Delete",
+            "formField": "Form Fields",
+            "registrationForm": "Registration Form",
+            "Registration Form": "Registration Form",
+            "registrationForm_update": "Registration Form Update",
+            "registrationForm_create": "Registration Form Create",
+            "registrationForm_delete": "Registration Form Delete",
+            "registrationForm_reorder": "Registration Form Reorder",
+            "registrationForm_action": "Registration Form Action"
         },
         "evaluation_form": {
             "select_category": "Select Category",
