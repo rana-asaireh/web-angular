@@ -147,7 +147,6 @@ export class StageFormComponent implements OnInit {
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.websiteSettings = webSiteSettings;
-			console.log(this.websiteSettings);
 		});
 	}
 
