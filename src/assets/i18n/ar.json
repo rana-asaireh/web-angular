@@ -863,7 +863,8 @@
 			"immediately": "فوراً",
 			"in_range_offer_requisition": "طلب عرض في النطاق",
 			"above_range_offer_requisition": "طلب العرض فوق النطاق",
-			"select_benefit": "اختر الفائدة"
+			"select_benefit": "اختر الفائدة",
+            "content_is_required": "المحتوى مطلوب"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الإلكتروني",

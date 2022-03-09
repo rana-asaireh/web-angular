@@ -7,7 +7,9 @@ import { OfferLetterVariables } from '@shared/models/offer-letter';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { OfferLetterService } from '../../../offer-letter/service/offer-letter.service';
 import { RoutingDoc } from '@shared/models/routing-doc';
-import { INPUT_ACTION } from '@shared/constants';
+import { INPUT_ACTION, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-submit-routing-doc-form',
@@ -16,17 +18,17 @@ import { INPUT_ACTION } from '@shared/constants';
 })
 export class SubmitRoutingDocFormComponent implements OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() isLoading = false;
 	@Input() action = INPUT_ACTION.CREATE;
-	editorContent = '';
-	offerLetterVariables!: OfferLetterVariables[];
 	@Input() routingDocItemDetails: RoutingDoc = {
 		_id: '',
 		name: '',
 		content: '',
 		deleted: false,
 	};
+	@Output() formSubmitted = new EventEmitter<any>();
+	editorContent = '';
+	offerLetterVariables!: OfferLetterVariables[];
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.offer_settings.name_routing_doc',
@@ -39,6 +41,8 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
 		public editorService: EditorService,
+		private toastService: ToastService,
+		private translate: TranslateService,
 	) {}
 
 	ngOnChanges(): void {
@@ -74,7 +78,14 @@ export class SubmitRoutingDocFormComponent implements OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formGroup.value.content = this.editorContent;
-		this.formSubmitted.emit(this.formGroup.value);
+		if (!this.editorContent) {
+			this.toastService.show(this.translate.instant('settings.offer_settings.content_is_required'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		} else {
+			this.formGroup.value.content = this.editorContent;
+			this.formSubmitted.emit(this.formGroup.value);
+		}
 	}
 }

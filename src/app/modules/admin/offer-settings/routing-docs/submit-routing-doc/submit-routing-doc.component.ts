@@ -47,7 +47,6 @@ export class SubmitRoutingDocComponent implements OnInit {
 	}
 
 	preview($event: any): void {
-		console.log($event);
 		this.routingDocItemDetails.content = $event.editorContent;
 		this.mode = 'preview';
 	}
@@ -58,7 +57,6 @@ export class SubmitRoutingDocComponent implements OnInit {
 
 	submitRoutingDocForm(routingDocData: any): void {
 		this.isLoading = true;
-		console.log(routingDocData);
 		if (this.action === INPUT_ACTION.CREATE) {
 			this.routingDocService.create(routingDocData).subscribe(
 				() => {

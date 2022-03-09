@@ -7,13 +7,13 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 	styleUrls: ['./routing-doc-preview.component.scss'],
 })
 export class RoutingDocPreviewComponent {
-	@Output() exitPreviewClicked = new EventEmitter<any>();
 	@Input() routingDocItemDetails: RoutingDoc = {
 		_id: '',
 		name: '',
 		content: '',
 		deleted: false,
 	};
+	@Output() exitPreviewClicked = new EventEmitter<any>();
 
 	constructor() {}
 

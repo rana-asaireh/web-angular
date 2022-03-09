@@ -18,7 +18,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 })
 export class RoutingDocsListComponent implements OnInit {
 	routingDocsList: RoutingDocs | undefined = undefined;
-	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
@@ -104,7 +103,6 @@ export class RoutingDocsListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.loading = true;
 					this.routingDocService.delete(routingDoc._id, routingDoc.deleted).subscribe(
 						() => {
 							if (routingDoc.deleted) {
@@ -134,7 +132,6 @@ export class RoutingDocsListComponent implements OnInit {
 							// set search bar filter to active
 							this.formGroup.controls.filter.setValue('active');
 							this.getAllList();
-							this.loading = false;
 						},
 					);
 				}

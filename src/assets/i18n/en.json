@@ -931,7 +931,8 @@
             "in_range_offer_requisition": "In Range Offer Requisition",
             "above_range_offer_requisition": "Above Range Offer Requisition",
             "immediately": "Present",
-            "select_benefit": "Select Benefit"
+            "select_benefit": "Select Benefit",
+            "content_is_required": "Content Is Required"
         },
         "email_templates": {
             "email_templates": "Email Templates",

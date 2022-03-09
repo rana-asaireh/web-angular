@@ -54,12 +54,10 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	// emit change input event with the new content
 	inputChanged({ editor }: CKEditor4.EventInfo): void {
-		if (editor?.getData()) {
-			setTimeout(() => {
-				this.changed.emit(editor?.getData());
-				this.generatePageBreaks();
-			});
-		}
+		setTimeout(() => {
+			this.changed.emit(editor?.getData());
+			this.generatePageBreaks();
+		});
 	}
 
 	generatePageBreaks(): void {

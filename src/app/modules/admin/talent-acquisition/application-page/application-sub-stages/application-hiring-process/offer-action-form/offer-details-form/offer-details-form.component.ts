@@ -487,7 +487,6 @@ export class OfferDetailsFormComponent implements OnInit {
 			return offerLetter._id === $event.id;
 		});
 		this.currentOfferLetter = offer;
-		console.log(this.currentOfferLetter);
 		if (!offer?.is_document) {
 			this.offerEditorContent =
 				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
