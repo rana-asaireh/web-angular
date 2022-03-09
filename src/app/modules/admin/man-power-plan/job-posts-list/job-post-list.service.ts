@@ -124,7 +124,7 @@ export class JobPostListService {
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 		},
 		{
-			key: JOB_POST_ITEM_ACTIONS.DETAILS,
+			key: JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS,
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
 			icon: 'visibility',
