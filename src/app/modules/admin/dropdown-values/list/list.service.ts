@@ -18,36 +18,37 @@ export class ListService {
 		private processFilterService: ProcessFiltersService,
 	) {}
 
-	getList(apiPathsObject: ApiPaths, params: FilterOptions, type: string, hasTranslations = true): Observable<List> {
-		const path = params?.selectedCountry
+	getList(apiPathsObject: ApiPaths, params: FilterOptions, type: string): Observable<List> {
+		const path = params.selectedCountry
 			? apiPathsObject.list.replace('{type}', type).replace('{country_id}', params.selectedCountry)
 			: apiPathsObject.list.replace('{type}', type);
 		if (!params.limit) {
 			params.limit = LIMIT_10;
 		}
 		if (!params.sort) {
-			params.sort = '_id: asc, createdAt:asc';
+			params.sort = '_id: asc';
 		}
 		Object.keys(params).forEach(key => {
 			if (params[key] === undefined) {
 				delete params[key];
+			}
+			if (key === 'name' && params[key]) {
+				params[key] = encodeURIComponent(params[key]?.toString() || '');
 			}
 		});
 		return this.http
 			.get<List>(path, { params: params as any })
 			.pipe(
 				map((data: any) => {
-					if (!hasTranslations) {
-						return data;
-					}
 					const response = this.processFilterService.parseResponse({
 						data,
 						page: params?.page || 1,
+						limit: params.limit,
 					});
 					return response.responseData;
 				}),
 				map((data: any) => {
-					if (hasTranslations && this.translateDropDown(data.docs).length) {
+					if (this.translateDropDown(data.docs).length) {
 						data.docs = this.translateDropDown(data.docs);
 					}
 
@@ -57,7 +58,15 @@ export class ListService {
 	}
 
 	getItem(apiPathsObject: ApiPaths, id: string, type: string): Observable<any> {
-		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`);
+		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`).pipe(
+			map((data: any) => {
+				if (data) {
+					return this.translateDropDown([data])[0];
+				}
+
+				return data;
+			}),
+		);
 	}
 
 	createItem(apiPathsObject: ApiPaths, body: any, type: string, order: number): Observable<any> {
@@ -86,10 +95,9 @@ export class ListService {
 
 	translateDropDown(list: any): any {
 		const lang = this.currentUserService.getCurrentLanguage();
-		let formattedData = [];
 
 		if (lang !== LANGUAGE.EN) {
-			formattedData = list.map((item: DropdownListItem) => {
+			return list.map((item: DropdownListItem) => {
 				return {
 					...item,
 					job_post: item.translations?.AR?.job_post,
@@ -98,6 +106,6 @@ export class ListService {
 			});
 		}
 
-		return formattedData;
+		return list;
 	}
 }

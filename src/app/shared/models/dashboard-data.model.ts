@@ -49,7 +49,7 @@ export interface JobAnalysis {
 
 export interface AnalysisItemValue {
 	percentage: number;
-	name: string;
+	name: string | object;
 	total_applications?: number;
 	count?: number;
 }

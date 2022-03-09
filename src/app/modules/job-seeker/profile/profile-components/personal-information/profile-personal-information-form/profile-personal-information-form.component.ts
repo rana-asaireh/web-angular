@@ -37,7 +37,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'countries',
 		},
 		validation: {
 			required: true,
@@ -51,7 +50,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'maritalStatuses',
 		},
 		validation: {
 			required: true,
@@ -65,7 +63,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'genders',
 		},
 		validation: {
 			required: true,
@@ -79,7 +76,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'visaStatuses',
 		},
 		validation: {
 			required: true,

@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DYNAMIC_DOCUMENT, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -55,6 +55,27 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	joiningDateRequired: InputBase<boolean> = new Checkbox({
+		key: 'joining_date_required',
+		label: 'settings.stages_builder.joining_date_required',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	candidateSignatureRequired: InputBase<boolean> = new Checkbox({
+		key: 'candidate_signature_required',
+		label: 'settings.stages_builder.candidate_signature_required',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	finalApproverSignatureRequired: InputBase<boolean> = new Checkbox({
+		key: 'final_approver_signature_required',
+		label: 'settings.stages_builder.final_approver_signature_required',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
@@ -67,6 +88,7 @@ export class StageFormComponent implements OnInit {
 	canAddNewCheckListItem = true;
 	creatingNewStage = false;
 	stageDetails: Stage | null = null;
+	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -98,6 +120,9 @@ export class StageFormComponent implements OnInit {
 					action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
 					skippable: stageDetails.skippable,
 					final_stage: stageDetails.final_stage,
+					joining_date_required: stageDetails.joining_date_required,
+					candidate_signature_required: stageDetails.candidate_signature_required,
+					final_approver_signature_required: stageDetails.final_approver_signature_required,
 				});
 				// disable all inputs except name if fixed stage
 				if (this.stageDetails?.fixed) {
@@ -120,6 +145,9 @@ export class StageFormComponent implements OnInit {
 			this.canBeSkipped,
 			this.associatedAction,
 			this.finalStage,
+			this.joiningDateRequired,
+			this.finalApproverSignatureRequired,
+			this.candidateSignatureRequired,
 		]);
 	}
 
@@ -142,7 +170,9 @@ export class StageFormComponent implements OnInit {
 	}
 
 	translateField(item: StageAction): string {
-		return item.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || '';
+		return (
+			item?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || item?.name || ''
+		);
 	}
 
 	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
@@ -182,6 +212,7 @@ export class StageFormComponent implements OnInit {
 							exclude_countries_of_residence: item.exclude_countries_of_residence,
 							two_way_upload: item.two_way_upload,
 							available_for_job_seeker: item.available_for_job_seeker,
+							can_confirm: item.can_confirm,
 							incharge: item.incharge,
 							input_definition: item.input_definition,
 						};
@@ -203,6 +234,9 @@ export class StageFormComponent implements OnInit {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
 					final_stage: !!this.form.value.final_stage,
+					joining_date_required: !!this.form.value.joining_date_required,
+					candidate_signature_required: !!this.form.value.candidate_signature_required,
+					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action || undefined,
 					order: 3,
 				},
@@ -235,6 +269,9 @@ export class StageFormComponent implements OnInit {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
 					final_stage: !!this.form.value.final_stage,
+					joining_date_required: !!this.form.value.joining_date_required,
+					candidate_signature_required: !!this.form.value.candidate_signature_required,
+					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action,
 					order: this.stageDetails?.order || 3,
 				},

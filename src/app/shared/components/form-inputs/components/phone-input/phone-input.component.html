@@ -1,4 +1,4 @@
-<div class="input-group" [formGroup]="form" *ngIf="form" #containerDiv>
+<div class="input-group ltr" [formGroup]="form" *ngIf="form" #containerDiv>
 	<input
 		class="form-control"
 		[name]="input.key"
@@ -6,5 +6,7 @@
 		[required]="input.validation?.required"
 		#intlTelInput
 		(change)="onChange()"
+		[attr.readOnly]="input?.config?.isReadOnly ? false : null"
+		[attr.disabled]="input?.config?.disabled ? false : null"
 	/>
 </div>

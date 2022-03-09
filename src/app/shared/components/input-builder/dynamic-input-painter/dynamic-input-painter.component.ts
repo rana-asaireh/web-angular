@@ -27,6 +27,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() renderCountryWithCity = true;
 	@Input() showComment = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
+	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
+	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
@@ -96,6 +98,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					validation: {
+						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
 					},
 				};
@@ -209,6 +212,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
+					placeholder: this.inputData.placeholder || '',
 					value:
 						this.inputData.answer && Array.isArray(this.inputData.answer)
 							? this.inputData.answer[0]
@@ -263,6 +267,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						...this.inputData?.config,
 					},
 					validation: {
+						...this.inputData?.validations,
 						required: this.inputData?.validations?.exists,
 					},
 				});
@@ -275,6 +280,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: 'others.input.label.mobile',
 					config: {
 						...this.inputData?.config,
+						isReadOnly: this.disabled,
 					},
 					value:
 						typeof this.inputData.answer !== 'undefined'

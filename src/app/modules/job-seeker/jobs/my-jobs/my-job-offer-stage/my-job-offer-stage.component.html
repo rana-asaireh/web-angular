@@ -63,14 +63,14 @@
 				type="button"
 				classes="btn-outline-primary"
 				label="job_seeker.reject_offer"
-				(clicked)="openAcceptRejectModal(false)"
+				(clicked)="openRejectModal()"
 				*ngIf="isOfferActionButtonShown"
 			></hyr-button>
 			<hyr-button
 				type="button"
 				classes="mx-3 btn-primary"
 				label="job_seeker.accept_offer"
-				(clicked)="openAcceptRejectModal(true)"
+				(clicked)="openAcceptOfferModal(activeOffer._id)"
 				*ngIf="isOfferActionButtonShown"
 			></hyr-button>
 		</div>

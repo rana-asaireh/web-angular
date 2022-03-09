@@ -4,7 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
-import { Benefit, BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
+import { Benefit, BenefitItem, JobBenefit, SubBenefit } from '@shared/models/job-benefit.model';
 import { LANGUAGE, SALARY_BENEFITS_VALUES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -29,6 +29,9 @@ export class SalaryBenefitsService {
 					data.docs.forEach((benefitItem: BenefitItem) => {
 						benefitItem.benefits.forEach((benefit: Benefit) => {
 							benefit.name = benefit.translations?.[currentLanguage]?.name;
+							benefit.sub_benefits.forEach((subBenefit: SubBenefit) => {
+								subBenefit.name = subBenefit.translations?.[currentLanguage]?.name;
+							});
 						});
 					});
 					return data as JobBenefit;
@@ -84,8 +87,15 @@ export class SalaryBenefitsService {
 						? SALARY_BENEFITS_VALUES.AMOUNT
 						: SALARY_BENEFITS_VALUES.FREE_TEXT,
 					sub_benefits: benefit?.subBenefits?.map((subBenefit: any) => {
+						const subBenefitTranslation = {};
+						subBenefit.translations.forEach((translation: any) => {
+							subBenefitTranslation[Object.keys(translation)[0]] = Object.values(translation)[0];
+						});
 						return {
-							name: subBenefit.name,
+							name: subBenefitTranslation[LANGUAGE.AR.toUpperCase()]?.name
+								? subBenefitTranslation[LANGUAGE.AR.toUpperCase()]?.name
+								: subBenefit[LANGUAGE.EN.toUpperCase()]?.name,
+							translations: subBenefitTranslation,
 							percentage: subBenefit.percentage,
 						};
 					}),

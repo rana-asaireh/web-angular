@@ -3,12 +3,13 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
 import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-
+import { STAGE_ORDER, USER_TYPES } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -16,12 +17,13 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class MyJobItemComponent implements OnInit {
 	@Input() jobItem!: Applicant;
+	@Output() offerUpdated = new EventEmitter();
 	public isCollapsed = true;
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 	canSeeStages = true;
-
 	constructor(
+		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private jobSeekerJobService: JobSeekerJobsService,
 		private toastService: ToastService,
@@ -35,7 +37,27 @@ export class MyJobItemComponent implements OnInit {
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage._id === this.jobItem.current_stage.stage._id;
 			}) || null;
+		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
+		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
 		this.getWebsiteSettings();
+	}
+
+	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {
+		if (
+			stages[stages.length - 1].order === STAGE_ORDER.JUNK &&
+			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
+		) {
+			stages.pop();
+		}
+	}
+
+	replaceJunkStageWithUnsuccessfulStageIfNeeded(jobItem: Applicant): void {
+		if (this.currentStage?.order === STAGE_ORDER.JUNK) {
+			this.currentStage =
+				jobItem.job_post.stages_clone.find(stage => {
+					return stage.order === STAGE_ORDER.UNSUCCESSFUL && this.currentStage?.order === STAGE_ORDER.JUNK;
+				}) || this.currentStage;
+		}
 	}
 
 	getWebsiteSettings(): void {

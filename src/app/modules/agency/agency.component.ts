@@ -25,6 +25,7 @@ export class AgencyComponent implements OnInit {
 	canDelete = false;
 	isAgencyAdmin = true;
 	addAgencyModalReference: NgbModalRef | null = null;
+	canListSharedApplication = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -61,6 +62,10 @@ export class AgencyComponent implements OnInit {
 	}
 
 	initRoles(): void {
+		this.canListSharedApplication =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.getUserType() === USER_TYPES.AGENCY ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_SHARED_APPLICATIONS);
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}
@@ -112,13 +117,7 @@ export class AgencyComponent implements OnInit {
 		this.addAgencyModalReference.componentInstance.agency = this.agency;
 
 		this.addAgencyModalReference.result.then(
-			(value: any) => {
-				this.agencyService.updateAgency(value.value, this.agencyId).subscribe(() => {
-					this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-				});
+			() => {
 				this.getAgencyDetails(this.agencyId);
 			},
 			() => {},

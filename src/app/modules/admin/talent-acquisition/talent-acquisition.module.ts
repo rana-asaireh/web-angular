@@ -41,6 +41,7 @@ import { RatingReviewComponent } from './application-page/application-sub-stages
 import { RatingReviewFormComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/rating-review-form/rating-review-form.component';
 import { ApplicantsTopBarComponent } from './components/applicants-top-bar/applicants-top-bar.component';
 import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bulk-feedback-modal.component';
+import { BulkInterviewDetailsModalComponent } from './components/bulk-interview-details-modal/bulk-interview-details-modal.component';
 import { SharedActionComponent } from './application-page/application-sub-stages/application-hiring-process/shared-action/shared-action.component';
 import { ReviewsBarComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/reviews-bar/reviews-bar.component';
 import { UploadCandidateCvModalComponent } from './components/upload-candidate-cv-modal/upload-candidate-cv-modal.component';
@@ -72,6 +73,9 @@ import { InviteCandidateToJobModalComponent } from './stages/action-modals/invit
 import { CalculateBenchmarkFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/calculate-benchmark-form/calculate-benchmark-form.component';
 import { JobQuestionnaireFilterModalComponent } from './components/job-questionnaire-filter-modal/job-questionnaire-filter-modal.component';
 import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
+import { OfferBenefitsModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-benefits-modal/offer-benefits-modal.component';
+import { InterviewSlotDetailsComponent } from './components/bulk-interview-details-modal/interview-slot-details/interview-slot-details.component';
+import { ApplicationDocumentsComponent } from './application-page/application-sub-stages/application-documents/application-documents.component';
 
 const declarations = [
 	StagesComponent,
@@ -110,6 +114,8 @@ const declarations = [
 	UploadCandidateCvModalComponent,
 	ApplicantAnalysisComponent,
 	BulkFeedbackModalComponent,
+	BulkInterviewDetailsModalComponent,
+	InterviewSlotDetailsComponent,
 	JobQuestionnaireFilterModalComponent,
 	ChecklistWithUploadFormComponent,
 	OfferActionFormComponent,
@@ -137,9 +143,15 @@ const declarations = [
 	InternalDatabaseSectionComponent,
 	InternalDatabaseItemComponent,
 	InviteCandidateToJobModalComponent,
+	CalculateBenchmarkFormComponent,
+	OfferBenefitsModalComponent,
+	DynamicDocumentModalComponent,
+	CalculateBenchmarkFormComponent,
+	DynamicDocumentModalComponent,
+	ApplicationDocumentsComponent,
 ];
 @NgModule({
-	declarations: [declarations, CalculateBenchmarkFormComponent, DynamicDocumentModalComponent],
+	declarations: [...declarations],
 	imports: [
 		CommonModule,
 		TalentAcquisitionRoutingModule,

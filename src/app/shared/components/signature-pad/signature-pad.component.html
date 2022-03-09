@@ -1,0 +1,9 @@
+<div>
+	<signature-pad
+		[options]="signaturePadOptions"
+		(onBeginEvent)="drawStart()"
+		(onEndEvent)="drawComplete()"
+	></signature-pad>
+
+	<hyr-button classes="btn-sm" label="others.clear" type="button" (clicked)="clear()"></hyr-button>
+</div>

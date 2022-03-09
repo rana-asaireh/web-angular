@@ -1,15 +1,15 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, UrlTree } from '@angular/router';
+import { Observable } from 'rxjs';
 import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
-export class JobTemplatesUpsertGuard implements CanActivate {
+export class CreateGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_CREATE_UPDATE_DELETE);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.DYNAMIC_DOCUMENT_CREATE);
 	}
 }

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ApplicationDetailService } from '../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -8,6 +8,7 @@ import { FilesService } from '@shared/services/files.service';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -25,6 +26,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	@Input() jobItem!: Applicant;
 	@ViewChild('reasonModal') reasonModal: any;
+	@Output() offerUpdated = new EventEmitter();
 	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
@@ -61,11 +63,16 @@ export class MyJobOfferStageComponent implements OnInit {
 		}
 	}
 
-	acceptOffer(reason: string): void {
+	acceptOffer(acceptOfferData: { pad_signature?: string; signature_image?: string; reason?: string }): void {
 		this.applicationDetailService
-			.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id, ...(reason && { reason }) })
+			.offerActionForSeeker({
+				status: 1,
+				offerId: this.activeOffer?._id,
+				...(acceptOfferData && { ...acceptOfferData }),
+			})
 			.subscribe(() => {
 				this.isOfferActionButtonShown = false;
+				this.offerUpdated.emit();
 				this.toastService.show(
 					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
 					{
@@ -99,18 +106,11 @@ export class MyJobOfferStageComponent implements OnInit {
 		this.modalService.dismissAll();
 	}
 
-	openAcceptRejectModal(accept: boolean): void {
-		if (accept) {
-			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_comment';
-			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
-			this.modalConfigInput.validation.required = false;
-		} else {
-			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
-			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
-			this.modalConfigInput.validation.required = true;
-		}
+	openRejectModal(): void {
+		this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
+		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
+		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+		this.modalConfigInput.validation.required = true;
 		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(
 			() => {},
@@ -118,14 +118,27 @@ export class MyJobOfferStageComponent implements OnInit {
 		);
 	}
 
+	openAcceptOfferModal(offerId: string): void {
+		this.applicationDetailService
+			.requiredApproveOfferFields({ offerId, query: 'signature=true&joining_date=true' })
+			.subscribe(data => {
+				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+				modal.componentInstance.isSignatureRequired = data.signature;
+				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+
+				modal.result.then(
+					result => {
+						if (result) {
+							this.acceptOffer(result);
+						}
+					},
+					() => {},
+				);
+			});
+	}
+
 	modalConfirmed(event: any): void {
 		this.closeModal();
-		if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.approve_offer') {
-			// accept
-			this.acceptOffer(event);
-		} else {
-			// reject
-			this.rejectOffer(event);
-		}
+		this.rejectOffer(event);
 	}
 }

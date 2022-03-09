@@ -4,7 +4,7 @@
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
-	<div class="row flex-row mx-0" [ngClass]="{ 'as-button': input.config?.asButton }">
+	<div class="row flex-row mx-0" [ngClass]="{ 'as-button': input.config?.asButton, 'read-only': isButtonDisabled }">
 		<ngx-awesome-uploader
 			#uploader
 			[adapter]="adapter"
@@ -14,6 +14,7 @@
 			[accept]="input.config?.accept ? input.config?.accept : ''"
 			[fileExtensions]="input?.config?.extensions"
 			(uploadSuccess)="fileUploaded($event)"
+			(validationError)="validationFailed($event)"
 			class="uploader-wrapper d-flex"
 			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
 			[ngClass]="(input.config?.bottomPreview ? '' : 'flex-column-reverse') + ' ' + input.config?.classes"

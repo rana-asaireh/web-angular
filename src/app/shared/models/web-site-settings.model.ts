@@ -1,4 +1,5 @@
 import { DropdownListItem } from './dropdown-list-item.model';
+import { ActiveService } from './service-provider.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -28,6 +29,7 @@ export interface WebsiteSettings {
 	text_color: string;
 	favicon: string;
 	internal_database?: boolean;
+	msteams_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {
