@@ -44,7 +44,6 @@ export class SchemaGeneratorService {
 				},
 				config: {
 					isSearchable: true,
-					translationsPrefix: this.mapTranslationsPrefix(key),
 				},
 			});
 		} else if (this.dropdownFields.includes(key)) {

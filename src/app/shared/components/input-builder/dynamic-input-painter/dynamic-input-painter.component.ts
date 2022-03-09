@@ -27,6 +27,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() renderCountryWithCity = true;
 	@Input() showComment = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
+	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
+	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
@@ -210,6 +212,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
+					placeholder: this.inputData.placeholder || '',
 					value:
 						this.inputData.answer && Array.isArray(this.inputData.answer)
 							? this.inputData.answer[0]
