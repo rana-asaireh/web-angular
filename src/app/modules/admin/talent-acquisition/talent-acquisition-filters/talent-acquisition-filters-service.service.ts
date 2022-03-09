@@ -1052,6 +1052,7 @@ export class TalentAcquisitionFiltersServiceService {
 					item.value.job_seeker = this.translate.instant(
 						`talent_acquisition.notice_period.${item?.value?.job_seeker.toLowerCase()}`,
 					);
+					item.id = item?.value?.job_seeker;
 				}
 			});
 		}
