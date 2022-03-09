@@ -1030,8 +1030,10 @@ export class TalentAcquisitionFiltersServiceService {
 		if (prefix === 'notice_period') {
 			list?.docs?.forEach((item: any) => {
 				if (item?.value) {
+					item._id = item?.value?.job_seeker || item?.value;
+					item.id = item?.value?.job_seeker || item?.value;
 					item.value = this.translate.instant(
-						`talent_acquisition.notice_period.${item?.value?.toLowerCase()}`,
+						`talent_acquisition.notice_period.${item?.value?.toLowerCase() || item?.value?.toLowerCase()}`,
 					);
 				}
 			});
@@ -1049,10 +1051,13 @@ export class TalentAcquisitionFiltersServiceService {
 		if (fieldKey === 'notice_period') {
 			list?.map((item: any) => {
 				if (item?.value?.job_seeker) {
+					item._id = item?.value?.job_seeker || item?.value;
+					item.id = item?.value?.job_seeker || item?.value;
 					item.value.job_seeker = this.translate.instant(
-						`talent_acquisition.notice_period.${item?.value?.job_seeker.toLowerCase()}`,
+						`talent_acquisition.notice_period.${
+							item?.value?.job_seeker.toLowerCase() || item?.value?.toLowerCase()
+						}`,
 					);
-					item.id = item?.value?.job_seeker;
 				}
 			});
 		}
