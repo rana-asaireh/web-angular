@@ -476,9 +476,9 @@ export const apiPaths = {
 	},
 	jobSeeker: {
 		getRegistrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
-		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-from/{id}`,
+		getRegistrationFormMainData: `${environment.apiPath}/job-seeker-registration-form/{id}`,
 		activateRegistrationForm: `${environment.apiPath}/job-seeker/active-registration-form`,
-		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
+		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-form/main',
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
 		profile: environment.apiPath + '/job-seeker/profile/',
