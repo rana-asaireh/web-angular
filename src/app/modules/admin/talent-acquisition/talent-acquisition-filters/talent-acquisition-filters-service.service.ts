@@ -1030,18 +1030,25 @@ export class TalentAcquisitionFiltersServiceService {
 		if (prefix === 'notice_period') {
 			list?.docs?.forEach((item: any) => {
 				if (item?.value) {
-					item._id = item?.value?.job_seeker || item?.value;
-					item.id = item?.value?.job_seeker || item?.value;
-					item.value = this.translate.instant(
-						`talent_acquisition.notice_period.${item?.value?.toLowerCase() || item?.value?.toLowerCase()}`,
-					);
+					item._id = item.value._id;
+					item.notice_period = {
+						job_seeker: this.translate.instant(
+							`talent_acquisition.notice_period.${item.value.job_seeker?.toLowerCase()}`,
+						),
+					};
 				}
 			});
 		}
 		return list.docs.map((item: any) => {
 			return {
 				id: item._id || item.value,
-				name: item.job_seeker || item.job_post || item.value || item.name,
+				name:
+					item.job_seeker ||
+					item.job_post ||
+					item.value ||
+					item.name ||
+					item[prefix || '']?.job_seeker ||
+					item[prefix || '']?.job_post,
 			};
 		});
 	}
@@ -1050,14 +1057,13 @@ export class TalentAcquisitionFiltersServiceService {
 		// attach notice period translations directly from translations files as notice period values are fixed
 		if (fieldKey === 'notice_period') {
 			list?.map((item: any) => {
-				if (item?.value?.job_seeker) {
-					item._id = item?.value?.job_seeker || item?.value;
-					item.id = item?.value?.job_seeker || item?.value;
-					item.value.job_seeker = this.translate.instant(
-						`talent_acquisition.notice_period.${
-							item?.value?.job_seeker.toLowerCase() || item?.value?.toLowerCase()
-						}`,
-					);
+				if (item?.value) {
+					item._id = item.value._id;
+					item.notice_period = {
+						job_seeker: this.translate.instant(
+							`talent_acquisition.notice_period.${item.value.job_seeker?.toLowerCase()}`,
+						),
+					};
 				}
 			});
 		}
