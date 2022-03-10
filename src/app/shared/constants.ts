@@ -253,6 +253,7 @@ export const USER_TYPES = {
 	JOB_SEEKER: 'Jobseeker',
 	AGENCY: 'Agency',
 	SYSTEM: 'SystemUser',
+	OFFICER: 'Officer',
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -297,6 +298,12 @@ export const FIXED_ROLES = {
 		fixed: true,
 		key: 'approver',
 	},
+	officer: {
+		name: 'Onboarding officer',
+		permissions: [],
+		fixed: true,
+		key: 'onboarding_officer',
+	},
 };
 
 export const FIXED_ROLES_KEYS = {
@@ -305,6 +312,7 @@ export const FIXED_ROLES_KEYS = {
 	INTERVIEWER: 'interviewer',
 	SUPER_ADMIN: 'super_admin',
 	APPROVER: 'approver',
+	OFFICER: 'onboarding_officer',
 };
 
 export const NOTICE_PERIODS = [
@@ -454,6 +462,7 @@ export const IN_CHARGE = {
 	RECRUITER: 'Recruiter',
 	AGENCY: 'Agency',
 	CANDIDATE: 'Candidate',
+	OFFICER: 'Officer',
 };
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 
@@ -685,4 +694,14 @@ export const BULK_ACTIONS = {
 export const MEETING_LINK_SOURCE = {
 	GENERATED: 'generated',
 	MANUAL: 'manual',
+};
+
+export const JOBS_TABS = {
+	JOB_REQUISITIONS: 'job_requisitions',
+	PUBLISHED_JOBS: 'published_jobs',
+	INTERVIEWS: 'interviews',
+	SHARED_PROFILES: 'shared_profiles',
+	SHARED_OFFERS: 'shared_offers',
+	BUDGETED_VACANCIES: 'budgeted_vacancies',
+	SHARED_APPLICANTS: 'shared_applicants',
 };

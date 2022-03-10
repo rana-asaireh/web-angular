@@ -55,6 +55,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() currentCategory!: ActionCategory;
 	@Input() itemValue: ChecklistResponse | undefined;
 	@Input() application!: Applicant;
+	@Input() fullWidth = false;
 	@Output() checklistItemUpdated = new EventEmitter();
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	formGroup: FormGroup | undefined;
@@ -63,6 +64,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	currentUserObject: User | undefined;
 	lastAction: ChecklistAction | undefined;
 	inChargePriorityRankMatrix = {
+		[IN_CHARGE.OFFICER]: 4,
 		[IN_CHARGE.RECRUITER]: 3,
 		[IN_CHARGE.AGENCY]: 2,
 		[IN_CHARGE.CANDIDATE]: 1,
@@ -75,6 +77,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isAdmin = false;
 	checklistItemInputDefinition: any = undefined;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
+	isOfficerAndCanApprove = false;
+	isOfficerAndInCharge = false;
+	waitingMessage = '';
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -92,8 +97,31 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.currentUserObject = this.currentUserService.getUserData().user;
 		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.isOfficerAndCanApprove =
+			(this.item.document || this.item.two_way_upload || this.item.input_definition?.type === DYNAMIC_DOCUMENT) &&
+			this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
+		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
 		this.prepareForm();
 		this.prepareVisaConditions();
+		this.waitingMessage = this.item.two_way_upload
+			? this.getTwoWayUploadCurrentIncharge()
+			: this.getInchargePendingMessage();
+	}
+
+	getInchargePendingMessage(): string {
+		const separator = ` ${this.translateService.instant('talent_acquisition.or')} `;
+		const inchargeOfficers =
+			this.currentCategory?.check_list?.find(list => list?._id === this.item?._id)?.incharge_officers || [];
+		let message = inchargeOfficers?.map((admin: any) => admin?.full_name)?.join(separator) || '';
+		if (message) {
+			message += ', ' + this.translateService.instant('talent_acquisition.with_roles');
+		}
+		message += ': ' + this.item.incharge.join(separator);
+		return message;
+	}
+
+	checkOfficersCanDoActions(officers: User[]): boolean {
+		return !!officers.find((officer: User) => (officer?._id || officer) === this.currentUserObject?._id);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -280,19 +308,34 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	isEnabledChecklistItem(): boolean {
 		if (this.item.two_way_upload) {
-			const firstUploader = this.inchargeSortedByPriority[0];
-			const secondUploader = this.inchargeSortedByPriority[1];
+			const firstUploader = this.inchargeSortedByPriority[this.lastAction ? 1 : 0];
+			const secondUploader = this.inchargeSortedByPriority[this.lastAction ? 0 : 1];
 			if (this.lastAction) {
 				return (
 					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
 						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
 						this.currentUserObject?._id === this.lastAction.created_by._id) ||
+					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
+						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
+						(this.currentUserObject?.type === USER_TYPES.JOB_SEEKER ||
+							this.currentUserObject?.type === USER_TYPES.AGENCY)) ||
 					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED &&
 						this.currentUserObject?._id !== this.lastAction.created_by._id &&
+						(this.item?.officer_approvers?.some(
+							officer => officer._id === this.lastAction?.created_by?._id,
+						) ||
+							false) &&
 						this.mapUserTypeToIncharge() === secondUploader)
 				);
 			} else {
-				return this.mapUserTypeToIncharge() === firstUploader;
+				if (firstUploader === IN_CHARGE.OFFICER) {
+					// make sure that current user is the same user that can do upload
+					const officerInChargeTurn =
+						this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id) ||
+						false;
+					return officerInChargeTurn;
+				}
+				return this.currentUserService.isSuperAdmin() || this.mapUserTypeToIncharge() === firstUploader;
 			}
 		}
 		if (this.currentUserService.isSuperAdmin()) {
@@ -300,12 +343,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
+			const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
+			const userInCharge = this.item.incharge.some((incharegRole: string) =>
+				userRoles.includes(incharegRole.toLowerCase()),
+			);
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 				return (
 					(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+						this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 						this.lastAction.created_by._id === this.currentUserObject?._id) ||
-					this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
+					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
 				);
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
@@ -315,11 +363,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				);
 			}
 		}
-		return this.isCurrentUserIncharge();
+		return this.isOfficerAndInCharge || this.isCurrentUserIncharge();
 	}
 
+	// return true if the current user role is listed in the "incharge" roles
 	isCurrentUserIncharge(): boolean {
-		// return true if the current user role is listed in the "incharge" roles
 		// check if recruiter
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
 			return this.item.incharge.includes(IN_CHARGE.RECRUITER);
@@ -342,7 +390,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 			return this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
 		} else {
-			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
+			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER) || this.isOfficerAndCanApprove;
 		}
 	}
 
@@ -353,7 +401,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		// If user incharge or superadmin return true
-		if (this.isCurrentUserIncharge() || this.isCurrentUserCanConfirm() || this.currentUserService.isSuperAdmin()) {
+		if (
+			this.isOfficerAndInCharge ||
+			this.isCurrentUserIncharge() ||
+			this.isCurrentUserCanConfirm() ||
+			this.currentUserService.isSuperAdmin()
+		) {
 			return true;
 		}
 
@@ -370,19 +423,27 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	getTwoWayUploadCurrentIncharge(): string {
-		if (this.lastAction) {
-			return this.inchargeSortedByPriority[1];
+		const role: string = this.inchargeSortedByPriority[this.lastAction ? 1 : 0];
+		if (role === IN_CHARGE.OFFICER) {
+			return this.item?.incharge_officers?.map(officer => officer.full_name).join(', ') || role;
 		}
-		return this.inchargeSortedByPriority[0];
+		return role;
 	}
 
 	canApproveReject(): boolean {
-		// recruiter can always reject/approve if one way upload or if two ways upload but the first has uploaded
+		const officerApproversTurn = this.item?.officer_approvers?.some(
+			officer => officer._id === this.currentUserObject?._id,
+		);
+		const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
+		const userRoleInCanApprove = this.item?.can_confirm?.some((incharegRole: string) =>
+			userRoles.includes(incharegRole.toLowerCase()),
+		);
 		if (
 			this.item.document &&
-			(this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&
-			this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN &&
+			(this.currentUserService.isSuperAdmin() || userRoleInCanApprove || officerApproversTurn) &&
+			// NOTES: I added this officerApproversTurn in below, since if we have case that Officer need to approve Recruiter doc.
+			(officerApproversTurn ||
+				this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN) &&
 			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
 		) {
 			return true;
@@ -405,11 +466,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	canConfirm(): boolean {
 		if (
 			this.item.document &&
-			this.item.can_confirm &&
+			this.item?.can_confirm?.length &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
 			let jobSeekerCanConfirm = false;
-			this.item.can_confirm.some(item => {
+			this.item?.can_confirm?.some(item => {
 				jobSeekerCanConfirm = item === IN_CHARGE.CANDIDATE;
 			});
 			if (jobSeekerCanConfirm) {
@@ -470,6 +531,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	mapUserTypeToIncharge(): string {
 		if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
+			if (this.currentUserService.getUserRoles().includes(FIXED_ROLES.officer.key)) {
+				return IN_CHARGE.OFFICER;
+			}
 			return IN_CHARGE.RECRUITER;
 		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 			return IN_CHARGE.AGENCY;
@@ -486,7 +550,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
 				return (
 					this.item.incharge.includes(IN_CHARGE.RECRUITER) ||
-					this.item.can_confirm.includes(IN_CHARGE.RECRUITER)
+					this.item.can_confirm.includes(IN_CHARGE.RECRUITER) ||
+					this.item.can_confirm.includes(IN_CHARGE.OFFICER)
 				);
 			}
 

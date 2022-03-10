@@ -76,6 +76,14 @@
 				<hyr-shared-offer-actions-list></hyr-shared-offer-actions-list>
 			</ng-template>
 		</li>
+		<li *ngIf="canViewSharedApplications" ngbNavItem="shared_applicants" (click)="changeTab('shared_applicants')">
+			<a ngbNavLink class="text-body">
+				{{ 'talent_acquisition.shared_applicants' | translate }}
+			</a>
+			<ng-template ngbNavContent>
+				<hyr-advanced-shared-applications-list></hyr-advanced-shared-applications-list>
+			</ng-template>
+		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
 </div>

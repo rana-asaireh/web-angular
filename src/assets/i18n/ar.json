@@ -592,7 +592,8 @@
 			"certifications_update": "الشهادات - تحديث",
 			"certifications_delete": "الشهادات - حذف",
 			"candidate": "المرشح",
-			"candidate_convert": "المرشح - تحويل"
+			"candidate_convert": "المرشح - تحويل",
+			"Onboarding officer": "اخصائي التهيئة"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
@@ -901,6 +902,10 @@
 			"submit": "حفظ"
 		},
 		"stages_builder": {
+			"officer": "مسؤول التهيئة",
+			"candidate_approve_tooltip": "متاح عندما يكون المستند متاحًا للمرشح فقط",
+			"officers": "اخصائيو التهيئة",
+			"onboarding_officer": "اخصائي التهيئة",
 			"joining_date_required": "تاريخ الانضمام مطلوب",
 			"candidate_signature_required": "توقيع المرشح مطلوب",
 			"final_approver_signature_required": "توقيع الموافق النهائي مطلوب",
@@ -944,6 +949,7 @@
 			"category_deleted_successfully": "تم حذف الفئة بنجاح",
 			"category_item_deleted_successfully": "تم حذف عنصر الفئة بنجاح",
 			"in_charge_required": "المسؤول المطلوب",
+            "can_confirmed_required": "المسؤول المطلوب",
 			"update": "تحديث",
 			"is_two_way_upload": "هو اتجاهين للتحميل",
 			"exclude_project_locations": "استبعاد مواقع المشروع",
@@ -953,8 +959,8 @@
 			"available_for_job_seeker": "متوفر للمرشح",
 			"criteria": "المعايير",
 			"confirm": "تأكيد",
-			"can_confirm": "يستطيع التأكيد",
-			"can_approve": "يستطيع الموافقة",
+			"can_confirm": "يستطيع التأكيد على الوثيقة",
+			"can_approve": "يستطيع الموافقة على الوثائق",
 			"variable_name": "إسم المتغير"
 		},
 		"job_questions": {
@@ -1703,6 +1709,10 @@
 		"copy_job_success": "تم نسخ و طلب الوظيفة بنجاح"
 	},
 	"talent_acquisition": {
+        "handled_by": "تمت من خلال {{handledBy}}",
+		"or": "او",
+		"with_roles": "لديه صلاحيات",
+		"shared_applicants": "الطلبات المشاركة",
 		"candidates": "المرشحون",
 		"time_slots": "الفترات الزمنية",
 		"bulk_interview": "مقابلة جماعية",
@@ -2129,6 +2139,7 @@
 		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط"
 	},
 	"candidate_search": {
+		"show_job_details": "اظهار تفاصيل الوظيفة",
 		"all_candidates": "كل المرشحين",
 		"search_by": "البحث عن طريق المعرف المرجعي ، الهاتف المحمول ...",
 		"show_profile": "تظهر بيانات",

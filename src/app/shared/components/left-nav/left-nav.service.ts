@@ -48,6 +48,7 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 					this.currentUserService.isSuperAdmin(),
 			},
 			{

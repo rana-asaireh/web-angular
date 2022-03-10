@@ -21,6 +21,7 @@ import { InternalDatabaseService } from 'src/app/modules/admin/internal-database
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -59,7 +60,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
 	@Input() applicantData!: Applicant;
-	@Input() jobDetails!: JobPost;
+	@Input() jobDetails!: JobPost | JobPostGETModel;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: any = [];
 	activeModalAction = '';
@@ -228,6 +229,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 						applicationData: this.applicantData,
 						websiteSettings: this.websiteSettings,
 					}),
+			},
+			{
+				key: 'show_job_details',
+				icon: 'feed',
+				type: 'custom',
+				action: () => {
+					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
+				},
+				title: 'candidate_search.show_job_details',
+				isAllowed: this.permissionsService.isAllowedAction('show_job_details'),
 			},
 		];
 

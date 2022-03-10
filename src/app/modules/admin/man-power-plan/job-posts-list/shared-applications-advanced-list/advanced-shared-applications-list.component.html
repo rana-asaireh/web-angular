@@ -1,0 +1,41 @@
+<div class="row">
+	<div class="col-lg-3">
+		<hyr-talent-acquisition-filters
+			*hyrStickySideBar="{}"
+			(filter)="filter($event)"
+			(searchReset)="reset()"
+			[filters]="filters || null"
+		>
+		</hyr-talent-acquisition-filters>
+	</div>
+
+	<div *ngIf="!applicantsList" class="col-lg-9">
+		<hyr-spinner></hyr-spinner>
+	</div>
+
+	<div class="col-lg-9" *ngIf="applicantsList">
+		<hyr-applicant-card
+			[actions]="actions"
+			[applicantData]="applicantData"
+			[jobDetails]="applicantData.job_post"
+			[defaultCurrency]="defaultCurrency"
+			(reloadApplication)="getApplicantsList(pagination.page)"
+			[openApplicationDetails]="false"
+			[hideTags]="true"
+			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
+		></hyr-applicant-card>
+		<hyr-no-results-found
+			[noResultsFound]="!applicantsList?.totalDocs"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
+		<hyr-pagination
+			*ngIf="applicantsList && applicantsList.totalPages > 1"
+			class="d-flex align-items-end justify-content-end flex-fill"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>
