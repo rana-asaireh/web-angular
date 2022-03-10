@@ -29,7 +29,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() filterSubmitted = new EventEmitter();
 	@Output() searchReset = new EventEmitter();
-
+	@Input() reInitFilterCategoryList = false;
 	searchBarForm: FormGroup = new FormGroup({});
 	currency = '';
 	filterSchema!: FilterValueSchema[];
@@ -89,9 +89,11 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean }): void {
 		this.filterSchema = $event.filterSchema;
 		this.filterSubmitted.emit(this.processFilterService.processFilters($event.filterSchema, $event.isOnLoad));
+		this.reInitFilterCategoryList = false;
 	}
 
 	reset(): void {
+		this.reInitFilterCategoryList = true;
 		this.processFilterService.resetUrlFilters([
 			...(this.filterSchema || []),
 			// reset search bar term
@@ -111,6 +113,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 			},
 			this.filterSchema,
 		);
+		this.reInitFilterCategoryList = true;
 		this.searchSubmitted.emit($event);
 	}
 }

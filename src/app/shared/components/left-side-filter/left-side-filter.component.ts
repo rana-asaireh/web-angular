@@ -24,6 +24,8 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() searchTerm = '';
 	@Input() hideSearchBar = false;
 	@Input() showSubmitButton = true;
+	@Input() reInitFilterCategoryList = false;
+	@Input() updateCachedSection = true;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
@@ -43,6 +45,8 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	});
 	expandedSections: string[] = [];
 	expandSectionsAboveWindowSize = 1025;
+	cachedSections: any = {};
+	clickedFilterCategoryName = '';
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
@@ -51,6 +55,9 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.reInitFilterCategoryList) {
+			this.cachedSections = {};
+		}
 		if (changes.sections) {
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
@@ -70,6 +77,45 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	generateFieldsInputs(): void {
+		if (this.updateCachedSection) {
+			this.sections?.forEach((section: any) => {
+				if (section.dropDownChildren) {
+					if (this.clickedFilterCategoryName !== section.key || this.reInitFilterCategoryList) {
+						this.cachedSections[section.key] = {};
+						this.cachedSections[section.key].checkboxes = section.checkboxes;
+						this.cachedSections[section.key].children = section.children;
+					}
+				} else {
+					section.children?.forEach((child: any) => {
+						if (this.clickedFilterCategoryName !== child.key || this.reInitFilterCategoryList) {
+							this.cachedSections[child.key] = {};
+							this.cachedSections[child.key].checkboxes = child.checkboxes;
+							this.cachedSections[child.key].children = child.children;
+						}
+					});
+				}
+			});
+		}
+
+		if (Object.entries(this.cachedSections).length) {
+			this.sections.forEach((section: any) => {
+				if (section.children) {
+					const clickedCategoryFilter = section.children?.filter((child: any) => {
+						return child.key === this.clickedFilterCategoryName;
+					});
+
+					if (clickedCategoryFilter.length && this.cachedSections[this.clickedFilterCategoryName]) {
+						clickedCategoryFilter[0].children = [
+							...this.cachedSections[this.clickedFilterCategoryName]?.children,
+						];
+						clickedCategoryFilter[0].checkboxes = [
+							...this.cachedSections[this.clickedFilterCategoryName]?.checkboxes,
+						];
+					}
+				}
+			});
+		}
+
 		this.sections.forEach((section: any) => {
 			if (section.type === 'dropdown') {
 				const inputSchema = new Dropdown({
@@ -95,7 +141,9 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(section));
 			}
 		});
+		this.reInitFilterCategoryList = false;
 	}
+
 	removeOldControls(previousSections: any[]): void {
 		this.dropdowns = [];
 		for (const section of previousSections) {
@@ -118,6 +166,11 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		this.dropdownUpdated.emit(event);
 	}
 
+	resetFilters(): void {
+		this.cachedSections = {};
+		this.searchReset.emit();
+	}
+
 	emitDropDownSearch(event: any): void {
 		this.dropDownSearch.emit(event);
 	}
@@ -134,7 +187,15 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		}
 	}
 
-	emitFilterChanged(section: any, formGroupValue: any): void {
+	emitFilterChanged(section: any, formGroupValue: any, $event: any): void {
+		this.reInitFilterCategoryList = false;
+		// this.updateCachedSection = false;
+		if ($event) {
+			this.clickedFilterCategoryName = $event?.childKey ? $event?.childKey : $event.key;
+		} else {
+			// this.updateCachedSection = true;
+		}
+
 		this.filterChanged.emit({ section, formGroupValue });
 	}
 

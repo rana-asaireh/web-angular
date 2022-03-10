@@ -26,6 +26,8 @@ export class CandidateSearchComponent implements OnInit {
 	term = '';
 	filterFormGroupValue = {};
 	customParams = {};
+	updateCachedSection = true;
+	reInitFilterCategoryList = true;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -73,6 +75,8 @@ export class CandidateSearchComponent implements OnInit {
 	}
 
 	searchForCandidate($event?: any, page = 1): void {
+		this.updateCachedSection = true;
+		this.reInitFilterCategoryList = true;
 		if ($event) {
 			this.term = $event?.query || '';
 		}
@@ -96,9 +100,12 @@ export class CandidateSearchComponent implements OnInit {
 		this.filterFormGroupValue = $event;
 		this.searchForCandidate();
 	}
+
 	reset(): void {
 		this.filters = null;
 		this.candidates = undefined;
+		this.updateCachedSection = true;
+		this.reInitFilterCategoryList = true;
 		this.searchQuery = {
 			page: 1,
 			term: '',

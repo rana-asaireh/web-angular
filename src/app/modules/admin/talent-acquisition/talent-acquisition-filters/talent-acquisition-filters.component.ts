@@ -24,6 +24,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	@Input() filters: Filters | null = null;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() loadDefaultValues = false;
+	@Input() reInitFilterCategoryList = false;
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
 	webSiteSettings: WebsiteSettings | null = null;

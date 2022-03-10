@@ -6,7 +6,7 @@
 				[form]="formGroup"
 				(formSubmitted)="emitFormData()"
 				[hasReset]="true"
-				(searchReset)="searchReset.emit()"
+				(searchReset)="resetFilters()"
 				[ngbTooltip]="'others.search_bar_hint' | translate"
 				class="w-100"
 			></hyr-search-bar>
@@ -31,7 +31,10 @@
 							[form]="formGroup"
 							[searchTerm]="searchTerm"
 							[isStatus]="!!section.isStatus"
-							(filterChanged)="emitFilterChanged(section, formGroup.value)"
+							[cachedSections]="cachedSections"
+							[clickedFilterCategoryName]="clickedFilterCategoryName"
+							[reInitFilterCategoryList]="reInitFilterCategoryList"
+							(filterChanged)="emitFilterChanged(section, formGroup.value, $event)"
 							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
 							(searchTermUpdated)="searchChanged($event)"
 						>
@@ -55,7 +58,10 @@
 							[section]="section"
 							[form]="formGroup"
 							[searchTerm]="searchTerm"
-							(filterChanged)="emitFilterChanged(section, formGroup.value)"
+							[cachedSections]="cachedSections"
+							[clickedFilterCategoryName]="clickedFilterCategoryName"
+							[reInitFilterCategoryList]="reInitFilterCategoryList"
+							(filterChanged)="emitFilterChanged(section, formGroup.value, $event)"
 							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
 						>
 						</hyr-job-post-accordion-content>
