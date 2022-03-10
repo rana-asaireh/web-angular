@@ -396,12 +396,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
-	offerApproved(): void {
-		this.offerReadyAndApproved = true;
-	}
-
-	offerPending(): void {
-		this.offerReadyAndApproved = false;
+	offerApproved(event: boolean): void {
+		this.offerReadyAndApproved = event;
 	}
 
 	submitInviteInterview(formValue: any): void {

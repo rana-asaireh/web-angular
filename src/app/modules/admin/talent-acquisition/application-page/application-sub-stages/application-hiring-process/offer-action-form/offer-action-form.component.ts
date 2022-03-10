@@ -27,8 +27,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	isGenerateNewOfferDisabled = false;
 	isOfferApprovedByApprovers = false;
 	isOfferApprovedByJobseeker = false;
-	@Output() offerApproved = new EventEmitter();
-	@Output() offerPending = new EventEmitter();
+	@Output() offerApproved = new EventEmitter<boolean>();
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -67,6 +66,8 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	// 0 rejected 1 accepted 2 pending 3 waiting
 	getApplicationOffers(active: boolean = true): void {
 		if (this.applicationId) {
+			this.isOfferApprovedByJobseeker = false;
+			this.isOfferApprovedByApprovers = false;
 			this.applicationDetailService
 				.getApplicationOffersHistory(this.applicationId, this.application.current_stage.stage._id, active)
 				.subscribe((data: HiringOfferModel[]) => {
@@ -94,9 +95,9 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 								this.isOfferApprovedByJobseeker = true;
 							}
 							if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {
-								this.offerApproved.emit();
+								this.offerApproved.emit(true);
 							} else {
-								this.offerPending.emit();
+								this.offerApproved.emit(false);
 							}
 						}
 					}
