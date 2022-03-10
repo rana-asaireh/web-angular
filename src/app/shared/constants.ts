@@ -342,6 +342,16 @@ export const NOTICE_PERIODS = [
 		key: '2 months',
 		value: '2 months',
 	},
+	{
+		id: 5,
+		key: '3 months',
+		value: '3 months',
+	},
+	{
+		id: 6,
+		key: '6 months',
+		value: '6 months',
+	},
 ];
 
 export const APPLICATION_STAGES = {

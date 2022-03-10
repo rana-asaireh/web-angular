@@ -105,9 +105,9 @@ export class StagesComponent implements OnInit {
 	getJobDetails(jobId: string, isOnLoad = false): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobDetails = data;
+			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.setupStagesList(data.stages_clone);
 			this.loadJobRecruiters(data.basic_details.recruiters);
-			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 		});
 	}
 
@@ -366,10 +366,6 @@ export class StagesComponent implements OnInit {
 		formGroupValue = formGroupValue?.formValue;
 		this.leftSideFilterFormValue = formGroupValue;
 		this.filterSchema = [
-			{
-				name: 'agency',
-				control: formGroupValue?.agency,
-			},
 			{
 				name: 'registration_form',
 				control: formGroupValue?.registration_form,

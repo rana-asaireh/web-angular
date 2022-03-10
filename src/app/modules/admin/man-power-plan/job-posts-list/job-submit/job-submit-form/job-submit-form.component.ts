@@ -988,7 +988,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
-				if (template.sector && !sector?.options?.some(option => option.key === template.sector._id)) {
+				if (template.sector && !sector?.options?.some(option => option.key === template.sector?._id)) {
 					sector?.options?.unshift({
 						id: -1,
 						key: template.sector._id || '',

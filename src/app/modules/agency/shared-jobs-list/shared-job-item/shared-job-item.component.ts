@@ -24,6 +24,7 @@ import { UploadCvSubmitComponent } from './upload-cv-submit/upload-cv-submit.com
 })
 export class SharedJobItemComponent implements OnInit {
 	@Input() sharedJob!: AgencySharedJob;
+	@Input() agency = '';
 	bulkCvs!: FileUpload;
 	formGroup: FormGroup = new FormGroup({});
 	isAdmin = false;
