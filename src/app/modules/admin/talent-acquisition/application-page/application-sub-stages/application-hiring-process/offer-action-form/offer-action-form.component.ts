@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -25,11 +25,14 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
-
+	isOfferApprovedByApprovers = false;
+	isOfferApprovedByJobseeker = false;
+	@Output() offerApproved = new EventEmitter();
+	@Output() offerPending = new EventEmitter();
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.application?.currentValue || changes.activeOffer?.currentValue) {
+		if (changes.application?.currentValue) {
 			this.getApplicationOffers();
 		}
 	}
@@ -60,18 +63,44 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 			);
 		}
 	}
-	getApplicationOffers(): void {
-		// if the request to get active then fill active offer
-		if (!this.activeOffer) {
-			this.isGenerateNewOfferShown = true;
-			this.isOffersListShown = false;
-		}
-		// if no active offer then show offer form
-		else {
-			this.isOffersListShown = true;
-			this.activeOffer.Approvers.sort((firstApprover: ApproversData, secondApprover: ApproversData) => {
-				return firstApprover.order - secondApprover.order;
-			});
+
+	// 0 rejected 1 accepted 2 pending 3 waiting
+	getApplicationOffers(active: boolean = true): void {
+		if (this.applicationId) {
+			this.applicationDetailService
+				.getApplicationOffersHistory(this.applicationId, this.application.current_stage.stage._id, active)
+				.subscribe((data: HiringOfferModel[]) => {
+					// if the request to get active then fill active offer
+					if (active) {
+						this.activeOffer = data.find((offer: HiringOfferModel) => {
+							return offer.active_offer;
+						});
+
+						// if no active offer then show offer form
+						if (!this.activeOffer) {
+							this.isGenerateNewOfferShown = true;
+							this.isOffersListShown = false;
+						} else {
+							this.isOffersListShown = true;
+							this.activeOffer?.Approvers.sort(
+								(firstApprover: ApproversData, secondApprover: ApproversData) => {
+									return firstApprover.order - secondApprover.order;
+								},
+							);
+							if (this.activeOffer.approved_by_approvers === 1) {
+								this.isOfferApprovedByApprovers = true;
+							}
+							if (this.activeOffer.approved_by_jobseeker.approved === 1) {
+								this.isOfferApprovedByJobseeker = true;
+							}
+							if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {
+								this.offerApproved.emit();
+							} else {
+								this.offerPending.emit();
+							}
+						}
+					}
+				});
 		}
 	}
 

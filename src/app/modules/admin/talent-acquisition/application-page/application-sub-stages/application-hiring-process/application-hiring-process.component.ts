@@ -36,9 +36,7 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { ADMIN_ROLES } from '@shared/constants';
-import { ApplicationDetailService } from '../../../application-page/application-detail.service';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -53,7 +51,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	nextStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	checklistValues!: ChecklistResponse[];
-	activeOffer: HiringOfferModel | undefined;
 	currentStage!: Stage;
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
@@ -83,6 +80,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	websiteSettings!: WebsiteSettings;
 	msalAuthSubscription!: Subscription;
 	inviteBtnDisabled = false;
+	offerReadyAndApproved = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -96,7 +94,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private dynamicDocumentService: DynamicDocumentService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
-		private applicationDetailService: ApplicationDetailService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -179,22 +176,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.isProfileApprovalActionVisible = true;
 				}
 			}
-		}
-		if (simpleChanges.application?.currentValue) {
-			this.getApplicationOffers();
-		}
-	}
-	// 0 rejected 1 accepted 2 pending 3 waiting
-	getApplicationOffers(active: boolean = true): void {
-		const isOfferCycleAction = this.currentStage.actions?.some(action => action.name === this.ACTIONS.OFFER_CYCLE);
-		if (this.application._id && isOfferCycleAction) {
-			this.applicationDetailService
-				.getApplicationOffersHistory(this.application._id, this.application.current_stage.stage._id, active)
-				.subscribe((data: HiringOfferModel[]) => {
-					if (active) {
-						this.activeOffer = data.find((offer: HiringOfferModel) => offer.active_offer);
-					}
-				});
 		}
 	}
 
@@ -415,6 +396,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
+	offerApproved(): void {
+		this.offerReadyAndApproved = true;
+	}
+
+	offerPending(): void {
+		this.offerReadyAndApproved = false;
+	}
+
 	submitInviteInterview(formValue: any): void {
 		this.inviteBtnDisabled = true;
 		this.talentAcquisitionService
@@ -465,8 +454,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
-				this.activeOffer?.approved_by_approvers === 1 &&
-				this.activeOffer.approved_by_jobseeker.approved === 1) ||
+				this.offerReadyAndApproved) ||
 			this.currentUserService.isSuperAdmin() ||
 			currentStage.stage.skippable ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES)

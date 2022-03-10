@@ -29,7 +29,8 @@
 		[applicationId]="application._id"
 		[application]="application"
 		[jobPost]="jobPost"
-		[activeOffer]="activeOffer"
+		(offerApproved)="offerApproved()"
+		(offerPending)="offerPending()"
 	>
 	</hyr-offer-action-form>
 
