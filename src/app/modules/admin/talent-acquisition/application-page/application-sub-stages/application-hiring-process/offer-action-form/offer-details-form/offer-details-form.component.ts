@@ -20,7 +20,6 @@ import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { FilesService } from '@shared/services/files.service';
 import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -47,7 +46,6 @@ export class OfferDetailsFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
-		private fileService: FilesService,
 		private currentUserService: CurrentUserService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
