@@ -4,7 +4,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { FilesService } from '@shared/services/files.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -32,11 +33,10 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 
 	previewOffer(): void {
 		if (this.activeOffer.offer_file) {
-			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
-				if (this.activeOffer.offer_file) {
-					downloadFileUsingBlob(this.activeOffer.offer_file, res);
-				}
-			});
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', this.activeOffer.offer_file),
+				this.activeOffer.offer_file,
+			);
 		}
 	}
 

@@ -7,9 +7,9 @@ import { OfferLetterService } from '../../service/offer-letter.service';
 import { OfferLetter, OfferLetterVariables } from '@shared/models/offer-letter';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { FilesService } from '@shared/services/files.service';
 import { EditorService } from '@shared/components/editor/editor.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -82,7 +82,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private offerLetterService: OfferLetterService,
-		private fileService: FilesService,
 		public editorService: EditorService,
 	) {}
 
@@ -130,9 +129,10 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	preview(): void {
 		if (this.formGroup?.value.is_document) {
 			if (this.formGroup?.value?.document) {
-				this.fileService.getFile(this.formGroup?.value?.document).subscribe(file => {
-					downloadFileUsingBlob(this.formGroup?.value?.document || '', file);
-				});
+				downloadFile(
+					apiPaths.files.getFile.replace('{file_key}', this.formGroup?.value?.document),
+					this.formGroup?.value?.document,
+				);
 			}
 			return;
 		}
