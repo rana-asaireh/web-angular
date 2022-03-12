@@ -20,9 +20,7 @@ import { ThemeService } from '../../../../../../settings/theme/theme.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { FilesService } from '@shared/services/files.service';
 import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -31,6 +29,7 @@ import { Translation } from '@shared/models/translations.model';
 import { CalculatedBenefits } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -47,7 +46,6 @@ export class OfferDetailsFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
-		private fileService: FilesService,
 		private currentUserService: CurrentUserService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
@@ -285,14 +283,14 @@ export class OfferDetailsFormComponent implements OnInit {
 				this.benefitsList +=
 					salaryBenefits +
 					yearlyBenefits +
-					`<td ${this.cellBorder} class="rtl">${benefit?.translations.AR.name}</td>` +
+					`<td ${this.cellBorder} class="rtl">${benefit?.translations?.AR.name}</td>` +
 					'</tr>';
 
 				// sub benefits
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
 						const subBenefit = `<tr>
-                        <td ${this.cellBorder} class="ltr">${info?.translations.EN.name}</td>  <td ${
+                        <td ${this.cellBorder} class="ltr">${info?.translations?.EN.name}</td>  <td ${
 							this.cellBorder
 						}>${parseFloat(info?.value).toFixed(2)} ${this.websiteSettings.default_currency}</td>
                         `;
@@ -306,7 +304,7 @@ export class OfferDetailsFormComponent implements OnInit {
 						this.benefitsList +=
 							subBenefit +
 							yearlySubBenefit +
-							`<td ${this.cellBorder} class="rtl">${info?.translations.AR.name}</td>` +
+							`<td ${this.cellBorder} class="rtl">${info?.translations?.AR.name}</td>` +
 							`</tr>`;
 					});
 				}
@@ -491,9 +489,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 				})
 				.subscribe((response: any) => {
-					this.fileService.getFile(response.file).subscribe(buffer => {
-						downloadFileUsingBlob(response.file, buffer);
-					});
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', response.file), response.file);
 				});
 		}
 	}
