@@ -28,7 +28,7 @@ export class AcceptOfferModalComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		options: [],
 		validations: {
-			minLength: 10,
+			min: 10,
 			exists: true,
 		},
 	};

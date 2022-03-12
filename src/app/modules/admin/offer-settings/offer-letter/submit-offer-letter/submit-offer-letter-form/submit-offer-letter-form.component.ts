@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -85,13 +85,12 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		public editorService: EditorService,
 	) {}
 
-	ngOnInit(): void {
+	ngOnInit(): void {}
+
+	ngOnChanges(): void {
 		if (!this.offerLetterVariables) {
 			this.getVariables();
 		}
-	}
-
-	ngOnChanges(): void {
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 		this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
 		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.upload));
@@ -127,7 +126,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
-		if (this.formGroup?.value.is_document) {
+		if (this.type?.value) {
 			if (this.formGroup?.value?.document) {
 				downloadFile(
 					apiPaths.files.getFile.replace('{file_key}', this.formGroup?.value?.document),
@@ -146,12 +145,15 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
-		if (!this.formGroup?.value.is_document) {
+		if (!this.type?.value) {
 			this.formGroup.value.content = this.editorContent;
-			this.formGroup.value.document = '';
-		} else {
-			this.formGroup.value.content = '';
+		} else if (this.type?.value) {
+			delete this.formGroup.value.content;
 		}
 		this.formSubmitted.emit(this.formGroup.value);
+	}
+
+	get type(): FormControl {
+		return this.formGroup.get('is_document') as FormControl;
 	}
 }

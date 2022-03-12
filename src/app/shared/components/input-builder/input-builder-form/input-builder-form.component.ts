@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES, TEXT_INPUT_DEFAULT_MIN_MAX } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -19,16 +19,25 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 })
 export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() showValidations = false;
+	@Input() showDependency = false;
+	@Input() showWithComment = true;
+	@Input() showWithBar = false;
 	@Input() isInputRequired = true;
 	@Input() hideMainFields = false; // to prevent edit pre-defined fields
 	@Input() availableInputTypes: string[] = Object.values(INPUT_BUILDER_TYPES);
 	@Input() additionalInputOptions: { key: string; value: string }[] = [];
 	@Input() inputData: DynamicInput | undefined;
+	@Input() formFields: DynamicInput[] | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
+	selectedDropDownValue: DROPDOWN_VALUES | undefined;
+	selectedInputTypeValue: string | undefined;
+	inputBuilderTypes = INPUT_BUILDER_TYPES;
+	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
+	document = document;
 	@Output() inputTypeChanged = new EventEmitter();
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
-		label: 'settings.form_builder.input_type',
+		label: 'input_type',
 		value: 'text_input',
 		options: [],
 		validation: {
@@ -56,6 +65,22 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			isSearchable: true,
 		},
 	});
+	acceptedUploadTypes: InputBase<string> = new Dropdown({
+		key: 'accepted_upload_types',
+		label: 'settings.form_builder.accepted_types',
+		value: '',
+		options: [
+			{ id: 1, key: 'image/*', value: 'image' },
+			{ id: 2, key: 'video/*', value: 'video' },
+			{ id: 3, key: '.pdf', value: 'pdf' },
+			{ id: 4, key: '.doc', value: 'doc' },
+			{ id: 5, key: '.docx', value: 'docx' },
+		],
+		config: {
+			multiple: true,
+			isSearchable: true,
+		},
+	});
 	inputLabel: InputBase<string> = new TextArea({
 		key: 'inputLabel',
 		label: 'settings.form_builder.label',
@@ -78,6 +103,42 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			switchSize: 'sm',
 		},
 	});
+	withBar: DynamicInput = {
+		key: 'withBar',
+		label: 'settings.form_builder.with_bar',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	vertical: DynamicInput = {
+		key: 'vertical',
+		label: 'settings.form_builder.vertical',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	multiple: DynamicInput = {
+		key: 'multiple',
+		label: 'settings.form_builder.multiple',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
 		label: 'settings.form_builder.placeholder',
@@ -89,10 +150,22 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: 'settings.form_builder.is_required',
 		config: { hideTopLabel: true },
 	});
-	isNumber: InputBase<boolean> = new Checkbox({
+	isFloat: InputBase<boolean> = new Checkbox({
 		value: false,
-		key: 'isNumber',
+		key: 'isFloat',
 		label: 'settings.form_builder.number',
+		config: { hideTopLabel: true },
+	});
+	isEmail: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'isEmail',
+		label: 'settings.form_builder.email',
+		config: { hideTopLabel: true },
+	});
+	isUnique: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'isUnique',
+		label: 'settings.form_builder.is_unique',
 		config: { hideTopLabel: true },
 	});
 	inputLength: InputBase<boolean> = new Checkbox({
@@ -101,23 +174,41 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: 'settings.form_builder.length',
 		config: { hideTopLabel: true },
 	});
-	maxLength: InputBase<boolean> = new Checkbox({
-		value: false,
-		key: 'maxLength',
-		type: 'number',
-		label: 'settings.form_builder.maxLength',
+	min: InputBase<number> = new TextBox({
+		value: TEXT_INPUT_DEFAULT_MIN_MAX.min,
+		key: 'min',
+		label: '',
 		config: { hideTopLabel: true },
 	});
-	choice: InputBase<string> = new TextArea({
-		key: 'choice',
-		label: 'settings.form_builder.answer_choice',
-		validation: {
-			required: true,
-		},
-		config: { hideTopLabel: true, rows: 1 },
+	max: InputBase<number> = new TextBox({
+		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,
+		key: 'min',
+		type: 'number',
+		label: '',
+		config: { hideTopLabel: true },
 	});
+	minDate: DynamicInput = {
+		key: 'min_date',
+		label: 'settings.form_builder.min_date_is_today',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+		},
+	};
+	maxDate: DynamicInput = {
+		key: 'max_date',
+		label: 'settings.form_builder.max_date_is_today',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+		},
+	};
+	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
-	sliderRange = null;
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
 
 	constructor(
@@ -132,6 +223,19 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	}
 
 	initializeForm(): void {
+		this.choice = new TextArea({
+			key: 'choice',
+			label: 'settings.form_builder.answer_choice',
+			validation: {
+				required: true,
+			},
+			config: {
+				hideTopLabel: true,
+				rows: 1,
+				isReadOnly: this.inputData?.pre_defined && this.inputData?.validations?.isBoolean,
+			},
+		});
+
 		// show sub/all input types options
 		this.inputTypes.options = this.availableInputTypes.map((inputType: string, index: number) => {
 			return {
@@ -140,7 +244,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 				value: inputType,
 			};
 		});
-
 		if (this.additionalInputOptions.length) {
 			this.additionalInputOptions.forEach((additionalOption, index) => {
 				this.inputTypes.options?.push({
@@ -153,13 +256,24 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 		// in update case init the values
 		if (this.inputData) {
-			this.isRequired.value = this.inputData?.validations?.exists;
-			// TODO :: check the values for validations
-			this.isNumber.value = this.inputData?.validations?.is_number;
+			this.isRequired.value = this.inputData.validations?.exists;
+			this.isFloat.value = this.inputData.validations?.isFloat;
+			this.isEmail.value = this.inputData.validations?.isEmail;
+			this.isUnique.value = this.inputData.validations?.isUnique;
+			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
+			this.min.value = this.inputData.validations?.min;
+			this.max.value = this.inputData.validations?.max;
+			this.minDate.value = !!this.inputData.validations?.min;
+			this.maxDate.value = !!this.inputData.validations?.max;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
+			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
+			this.withBar.value = this.inputData.config?.with_bar;
+			this.vertical.value = this.inputData.config?.vertical;
+			this.multiple.value = this.inputData.multiple;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
+			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -169,22 +283,32 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
-		this.formGroup.addControl('isNumber', this.inputsGenerator.generateFormControl(this.isNumber));
+		this.formGroup.addControl('isFloat', this.inputsGenerator.generateFormControl(this.isFloat));
+		this.formGroup.addControl('isEmail', this.inputsGenerator.generateFormControl(this.isEmail));
+		this.formGroup.addControl('isUnique', this.inputsGenerator.generateFormControl(this.isUnique));
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
-		this.formGroup.addControl('maxLength', this.inputsGenerator.generateFormControl(this.maxLength));
+		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
+		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
+		this.formGroup.addControl(
+			'accepted_upload_types',
+			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
+		);
 
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
-			this.choice.value = option.option;
-			this.withComment.value = option.with_comment;
-			this.inputValues.push(
-				new FormGroup({
-					choice: this.inputsGenerator.generateFormControl(this.choice),
-					withComment: this.inputsGenerator.generateFormControl(this.withComment),
-				}),
-			);
+			if (this.choice) {
+				this.choice.value = option.option;
+				this.withComment.value = option.with_comment;
+				this.inputValues.push(
+					new FormGroup({
+						_id: new FormControl(option._id),
+						choice: this.inputsGenerator.generateFormControl(this.choice),
+						withComment: this.inputsGenerator.generateFormControl(this.withComment),
+					}),
+				);
+			}
 		});
 
 		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
@@ -214,25 +338,57 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		return this.inputValues.controls[index] as FormGroup;
 	}
 
+	updateMinDate($event: any): void {
+		!$event.event.control.value
+			? this.formGroup.patchValue({ min: null })
+			: this.formGroup.patchValue({ min: 'now' });
+	}
+
+	updateMaxDate($event: any): void {
+		!$event.event.control.value
+			? this.formGroup.patchValue({ max: null })
+			: this.formGroup.patchValue({ max: 'now' });
+	}
+
+	multipleToggleUpdated(): void {
+		// reset Dependencies
+		if (this.formGroup.value.multiple) {
+			let dependencyArray: FormArray = this.formGroup.get('dependency') as FormArray;
+			dependencyArray?.clear();
+			dependencyArray = new FormArray([]);
+		}
+	}
+
 	insertAnswer(): void {
-		this.choice.value = '';
-		this.inputValues.push(
-			new FormGroup({
-				choice: this.inputsGenerator.generateFormControl(this.choice),
-				withComment: this.inputsGenerator.generateFormControl(this.withComment),
-			}),
-		);
+		if (this.choice) {
+			this.choice.value = '';
+			this.inputValues.push(
+				new FormGroup({
+					choice: this.inputsGenerator.generateFormControl(this.choice),
+					withComment: this.inputsGenerator.generateFormControl(this.withComment),
+				}),
+			);
+		}
 	}
 
 	removeInputValue(index: number): void {
 		this.inputValues.removeAt(index);
 	}
 
+	inputLengthUpdated($event: any): void {
+		if ($event.control.value) {
+			this.formGroup.get('min')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.min);
+			this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
+		}
+	}
+
 	lengthSliderRangeChanged($event: any): void {
-		this.sliderRange = $event;
+		this.formGroup.get('min')?.patchValue($event.from);
+		this.formGroup.get('max')?.patchValue($event.to);
 	}
 
 	inputTypesChanged($event: any): void {
+		this.selectedInputTypeValue = $event.id;
 		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else {
@@ -240,6 +396,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		}
 
 		this.inputTypeChanged.emit($event);
+	}
+
+	dropDownValueChanged($event: any): void {
+		this.selectedDropDownValue = $event.id;
 	}
 
 	ngOnDestroy(): void {

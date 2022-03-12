@@ -7,7 +7,12 @@
 			<hyr-button type="button" icon="close" classes="modal-close" (clicked)="modal.dismiss(false)"></hyr-button>
 		</div>
 		<hr />
-		<hyr-certificates-form class="" [formGroup]="formGroup" [sectionData]="sectionData"></hyr-certificates-form>
+		<hyr-certificates-form
+			class=""
+			[formGroup]="formGroup"
+			[sectionData]="sectionData"
+			[extendedFields]="extendedFields"
+		></hyr-certificates-form>
 		<div class="mt-4">
 			<div class="row">
 				<hyr-button
@@ -18,7 +23,6 @@
 				>
 				</hyr-button>
 				<hyr-button
-					[disabled]="!formGroup.valid"
 					type="button"
 					classes="btn-primary text-capitalize py-2 px-3 mt-1 ml-2"
 					label="others.update"

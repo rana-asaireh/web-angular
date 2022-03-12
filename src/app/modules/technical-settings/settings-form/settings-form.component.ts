@@ -186,6 +186,21 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+	newDynamicRegistrationForm: DynamicInput = {
+		key: 'dynamic_registration_form',
+		label: 'technical_settings.show_dynamic_registration_form',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -246,6 +261,7 @@ export class SettingsFormComponent implements OnInit {
 					jobseeker_sector: websiteSettings.default_values.jobseeker_sector?._id,
 				};
 			}
+			formValue.dynamic_registration_form = websiteSettings.dynamic_registration_form;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.script = websiteSettings.script;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
@@ -328,6 +344,7 @@ export class SettingsFormComponent implements OnInit {
 					return item.label || item;
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
+				dynamic_registration_form: this.formGroup.value.dynamic_registration_form,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,

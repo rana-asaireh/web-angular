@@ -1,23 +1,40 @@
 <div
 	class="d-flex flex-column registration-form-list-container"
-	*ngIf="(isUserLoggedIn && router.url === '/job-seeker/registration-forms-list') || !isUserLoggedIn"
+	*ngIf="
+		((isUserLoggedIn && router.url === '/job-seeker/registration-forms-list') || !isUserLoggedIn) &&
+		registrationFormList?.length
+	"
 >
 	<h4 class="text-center my-3">{{ title | translate }}</h4>
 	<div class="row justify-content-center no-gutters">
 		<div
 			*ngFor="let form of registrationFormList"
-			class="card-container d-flex flex-column justify-content-center align-items-center bg-white m-2 p-1 cursor-pointer"
-			(click)="registrationFormClicked(router.url, form._id)"
+			class="card-container d-flex flex-column justify-content-center align-items-center bg-white m-2 p-1"
+			[ngStyle]="{
+				'background-image': form.is_background
+					? 'url(' + apiPaths.files.getFile.replace('{file_key}', form.image) + ')'
+					: ''
+			}"
+			[ngClass]="{ 'cursor-pointer': !navigatebybutton }"
+			(click)="registrationFormClicked(router.url, form, !navigatebybutton)"
 		>
 			<div class="assets-container" *ngIf="form.image || form.icon">
 				<img
 					[src]="apiPaths.files.getFile.replace('{file_key}', form.image)"
 					[alt]="form.image"
-					*ngIf="form.image"
+					*ngIf="form.image && !form.is_background"
 				/>
 				<i class="material-icons fs-40 card-icon" *ngIf="form.icon">{{ form.icon }}</i>
 			</div>
-			<h5 class="text-capitalize text-center p-2">{{ form.name }}</h5>
+			<div class="card-content-wrapper">
+				<h5 class="text-capitalize text-center p-2">{{ form.name }}</h5>
+				<hyr-button
+					classes="btn-primary btn-sm"
+					(clicked)="registrationFormClicked(router.url, form, true)"
+					[label]="btnlabel"
+					*ngIf="navigatebybutton"
+				></hyr-button>
+			</div>
 		</div>
 	</div>
 </div>

@@ -24,7 +24,13 @@ export class CandidateSearchService {
 	profile(id = ''): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}${id}`).pipe(
 			map((result: any) => {
-				return result;
+				if (!result.custom_fields) {
+					result.custom_fields = {};
+				}
+				return {
+					...result,
+					...JSON.parse(JSON.stringify(result.custom_fields)),
+				};
 			}),
 		);
 	}

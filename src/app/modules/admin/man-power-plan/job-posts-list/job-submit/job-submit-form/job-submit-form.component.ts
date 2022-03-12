@@ -35,7 +35,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { JobTemplate, JobTemplates } from '@shared/models/job-template.model';
+import { JobTemplate } from '@shared/models/job-template.model';
 import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -847,53 +847,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		options: [],
 	};
 
-	dropDownValues = {
-		[DROPDOWN_VALUES.JOBTYPE]: () => {
-			this.loadJobTypes(1, false);
-		},
-		[DROPDOWN_VALUES.SECTOR]: () => {
-			this.loadSectors(1, true);
-		},
-		[DROPDOWN_VALUES.FUNCTIONAL_AREA]: () => {
-			this.loadFunctionalArea(1, false);
-		},
-		[DROPDOWN_VALUES.MINIMUM_EDUCATION]: () => {
-			this.loadMinimumEducation(1, false);
-		},
-		[DROPDOWN_VALUES.EXPERIENCE_LEVEL]: () => {
-			this.loadExperienceLevels(1, false);
-		},
-		[DROPDOWN_VALUES.SKILLS]: () => {
-			this.loadSkills(1, false);
-		},
-		[DROPDOWN_VALUES.LANGUAGES_KNOWN]: () => {
-			this.loadLanguages(1, false);
-		},
-		[DROPDOWN_VALUES.VISA_STATUS]: () => {
-			this.loadVisaStatus(1, false);
-		},
-
-		[DROPDOWN_VALUES.NATIONALITIES]: () => {
-			this.loadCountries(1, false, DROPDOWN_VALUES.NATIONALITIES);
-		},
-		[DROPDOWN_VALUES.COUNTRY_OF_THE_JOB]: () => {
-			this.loadCountries(1, false, DROPDOWN_VALUES.COUNTRY_OF_THE_JOB);
-		},
-		[DROPDOWN_VALUES.COUNTRY]: () => {
-			this.loadCountries(1, false, DROPDOWN_VALUES.COUNTRY);
-		},
-
-		[DROPDOWN_VALUES.GENDER]: () => {
-			this.loadGender(1, false);
-		},
-		[DROPDOWN_VALUES.MARITAL_STATUS]: () => {
-			this.loadMartialStatuses(1, false);
-		},
-		[DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS]: () => {
-			this.loadJobQuestionGroups();
-		},
-	};
-
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -970,7 +923,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	getRegistrationForms(): void {
-		this.registrationFormService.getRegistrationFormList().subscribe(data => {
+		this.registrationFormService.getRegistrationFormList().subscribe((data: any) => {
 			this.registrationForms = data;
 			this.registrationFormsDropdown.options = this.registrationForms.map((registrationForm, index) => {
 				return {
@@ -983,17 +936,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadJobTemplates(event?: any): void {
-		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: JobTemplates) => {
-			if (templates.docs.length) {
-				this.jobTemplatesList = templates.docs;
-				this.jobTemplates.options = templates.docs?.map((template: JobTemplate, index: number) => {
-					return {
-						id: index,
-						key: template._id,
-						value: template.title,
-					};
-				});
-			}
+		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: any) => {
+			this.jobTemplatesList = templates.docs;
+			this.jobTemplates.options = templates?.docs?.map((template: any, index: number) => {
+				return {
+					id: index,
+					key: template._id,
+					value: template.title,
+				};
+			});
 		});
 	}
 
@@ -1385,21 +1336,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	loadDropdownByFieldName(fieldName?: any): void {
-		const dropdownFn = this.dropDownValues?.[fieldName];
-		if (dropdownFn) {
-			dropdownFn();
-		}
-	}
 	loadFullDetailsDropdownValues(): void {
 		// make sure to load them one time only
 		if (!this.dropdownValuesLoaded) {
 			this.dropdownValuesLoaded = true;
-			this.extraDetailsFields.forEach(field => this.loadDropdownByFieldName(field.key));
-			this.getRegistrationForms();
-			this.loadBenefits();
-			this.getStages();
+			this.loadCountries(1, false, 'countryOfTheJob');
+			this.loadCountries(1, false, 'country');
+			this.loadCountries(1, false, 'nationalities');
+			this.loadSectors(1, true);
+			this.loadFunctionalArea(1, false);
+			this.loadExperienceLevels(1, false);
+			this.loadSkills(1, false);
+			this.loadLanguages(1, false);
+			this.loadVisaStatus(1, false);
+			this.loadGender(1, false);
+			this.loadMartialStatuses(1, false);
 			this.loadAssessmentTestForCandidates();
+			this.loadBenefits();
+			this.loadJobTypes(1, false);
+			this.loadMinimumEducation(1, false);
+			this.loadJobQuestionGroups();
+			this.getStages();
+			this.getRegistrationForms();
 		}
 	}
 
@@ -1961,9 +1919,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 
 		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
-			// if keepOldValues == false and there is no data from search we must keep the old data.
-			// otherwise the data will be lost.
-			keepOldValues = !keepOldValues && !response.docs?.length ? true : false;
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
 					this.extraDetailsFields[fieldIndex].options?.push({
@@ -2030,14 +1985,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			field.dropdownChanged(event);
 		}
 	}
-
-	dropdownCleared(field: JobPostField): void {
-		if (field.options) {
-			field.options.length = 0;
-		}
-		this.loadDropdownByFieldName(field.key);
-	}
-
 	dropDownSearch(event: any, field: JobPostField): void {
 		if (typeof field.dropDownSearch === 'function') {
 			field.dropDownSearch(event, field);

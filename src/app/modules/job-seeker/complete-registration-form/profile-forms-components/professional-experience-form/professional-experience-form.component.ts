@@ -60,7 +60,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'functionalAreas',
 		},
 		validation: {
 			required: true,
@@ -74,7 +73,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'experienceLevels',
 		},
 		validation: {
 			required: true,
@@ -311,7 +309,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 								value: this.completeRegistrationFormService.getFieldValue(
 									item.name,
 									this.sectionFormData,
-								)?.job_seeker,
+								)?.name,
 							});
 						} else if (item.name === 'functional_area') {
 							this.functionalArea.options?.push({
@@ -321,7 +319,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 								value: this.completeRegistrationFormService.getFieldValue(
 									item.name,
 									this.sectionFormData,
-								)?.job_seeker,
+								)?.name,
 							});
 						}
 

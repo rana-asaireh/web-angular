@@ -1,48 +1,48 @@
 image: python:3.7.4-alpine3.10
 options:
-  docker: true
-  size: 2x
-  
+    docker: true
+    size: 2x
+
 pipelines:
-  branches:
-    master:
-      - step:
-          script:
-            - pip3 install awscli
-            - ECR_REGISTRY="896854566326.dkr.ecr.us-east-1.amazonaws.com"
-            - ECR_REPOSITORY="test/web/prod"
-            - aws configure set aws_access_key_id "${AWS_ACCESS_KEY}"
-            - aws configure set aws_secret_access_key "${AWS_SECRET_ACCESS_KEY}"
-            - eval $(aws ecr get-login --no-include-email --region us-east-1 | sed 's;https://;;g')
-            - docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER .
-            - docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER $ECR_REGISTRY/$ECR_REPOSITORY:latest
-            - docker push $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER
-            - docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
-          services:
-            - docker
-          size: 2x
-          caches:
-            - pip
-  pull-requests:
-    staging:
-      - step:
-          script:
-            - pip3 install awscli
-            - ECR_REGISTRY="896854566326.dkr.ecr.us-east-1.amazonaws.com"
-            - ECR_REPOSITORY="test/web/staging"
-            - aws configure set aws_access_key_id "${AWS_ACCESS_KEY}"
-            - aws configure set aws_secret_access_key "${AWS_SECRET_ACCESS_KEY}"
-            - eval $(aws ecr get-login --no-include-email --region us-east-1 | sed 's;https://;;g')
-            - docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER .
-            - docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER $ECR_REGISTRY/$ECR_REPOSITORY:latest
-            - docker push $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER
-            - docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
-          services:
-            - docker
-          size: 2x
-          caches:
-            - pip
+    branches:
+        master:
+            - step:
+                  script:
+                      - pip3 install awscli
+                      - ECR_REGISTRY="896854566326.dkr.ecr.us-east-1.amazonaws.com"
+                      - ECR_REPOSITORY="test/web/prod"
+                      - aws configure set aws_access_key_id "${AWS_ACCESS_KEY}"
+                      - aws configure set aws_secret_access_key "${AWS_SECRET_ACCESS_KEY}"
+                      - eval $(aws ecr get-login --no-include-email --region us-east-1 | sed 's;https://;;g')
+                      - docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER .
+                      - docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER $ECR_REGISTRY/$ECR_REPOSITORY:latest
+                      - docker push $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER
+                      - docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+                  services:
+                      - docker
+                  size: 2x
+                  caches:
+                      - pip
+    pull-requests:
+        staging:
+            - step:
+                  script:
+                      - pip3 install awscli
+                      - ECR_REGISTRY="896854566326.dkr.ecr.us-east-1.amazonaws.com"
+                      - ECR_REPOSITORY="test/web/staging"
+                      - aws configure set aws_access_key_id "${AWS_ACCESS_KEY}"
+                      - aws configure set aws_secret_access_key "${AWS_SECRET_ACCESS_KEY}"
+                      - eval $(aws ecr get-login --no-include-email --region us-east-1 | sed 's;https://;;g')
+                      - docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER .
+                      - docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER $ECR_REGISTRY/$ECR_REPOSITORY:latest
+                      - docker push $ECR_REGISTRY/$ECR_REPOSITORY:$BITBUCKET_BUILD_NUMBER
+                      - docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+                  services:
+                      - docker
+                  size: 2x
+                  caches:
+                      - pip
 definitions:
-  services:
-    docker:
-      memory: 4056  # reduce memory for docker-in-docker from 1GB to 512MB
+    services:
+        docker:
+            memory: 4056 # reduce memory for docker-in-docker from 1GB to 512MB

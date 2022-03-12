@@ -1,6 +1,11 @@
 <div [formGroup]="form" class="d-flex flex-column" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
-	<label class="mb-1" *ngIf="input?.config?.mainRadioLabel">
-		{{ input?.config?.mainRadioLabel | translate }}
+	<label class="mb-2" *ngIf="input?.config?.mainRadioLabel">
+		<span *ngIf="input?.config?.translationsPrefix">
+			{{ input?.config?.translationsPrefix + '.' + input?.config?.mainRadioLabel | translate }}
+		</span>
+		<span *ngIf="!input?.config?.translationsPrefix">
+			{{ input?.config?.mainRadioLabel | translate }}
+		</span>
 		<span
 			*ngIf="input?.validation?.required"
 			[ngbTooltip]="'validation.is_required' | translate"
@@ -8,15 +13,21 @@
 			>*</span
 		>
 	</label>
-	<div class="d-flex custom-radio-container" [ngClass]="input.config?.radioListClasses">
+	<div class="d-flex flex-wrap custom-radio-container" [ngClass]="input.config?.radioListClasses">
 		<div
 			*ngFor="let radio of input?.config?.values; index as i"
 			[ngClass]="radio.classes"
-			class="custom-control custom-radio mx-2"
+			class="custom-control custom-radio mx-2 mb-1 flex-grow-1"
 		>
+			<ngb-progressbar
+				height="10px"
+				[value]="getProgressBarValue(radio)"
+				class="mb-1 ml-n4 bar"
+				*ngIf="input.config?.with_bar"
+			></ngb-progressbar>
 			<input
 				type="radio"
-				[id]="input.key + id + i"
+				[id]="radio.key"
 				[formControlName]="input.key"
 				[value]="radio.value"
 				aria-label="radio"
@@ -26,11 +37,16 @@
 			/>
 			<label
 				[ngClass]="input?.config?.isReadOnly ? '' : 'clickable'"
-				[for]="input.key + id + i"
-				*ngIf="radio.label || radio.imageSrc"
+				[for]="radio.key"
+				*ngIf="radio.label !== '' || radio.imageSrc"
 				class="custom-control-label"
 			>
-				<span>{{ input.label + radio.label | translate }}</span>
+				<span *ngIf="input?.config?.translationsPrefix">
+					{{ input?.config?.translationsPrefix + '.' + radio.label | translate }}
+				</span>
+				<span *ngIf="!input?.config?.translationsPrefix">
+					{{ input.label + radio.label | translate }}
+				</span>
 				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" [ngClass]="radio.imageClasses" />
 			</label>
 			<span class="checkmark"></span>

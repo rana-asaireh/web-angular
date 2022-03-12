@@ -26,7 +26,7 @@ export interface User {
 	last_sign_in_ip: string;
 	preferred_lang: string;
 	nationality?: string;
-	registration_form?: string;
+	registration_form?: any;
 	__v: number;
 	parent?: Agency;
 	profile_picture?: string;
@@ -62,13 +62,6 @@ export interface FilterOptions {
 	id?: string;
 	status?: FilterStatusOptions;
 }
-
-export interface UserFilterOptions extends FilterOptions {
-	roles?: string[];
-	org_structures?: string[];
-	[key: string]: string | string[] | number | undefined;
-}
-
 export enum FilterStatusOptions {
 	DELETED = 'deleted',
 	ALL = 'all',

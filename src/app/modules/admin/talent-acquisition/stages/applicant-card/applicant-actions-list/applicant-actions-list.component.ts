@@ -148,7 +148,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'show_applicant_history',
 				icon: 'format_align_justify',
-				title: 'talent_acquisition.show_history',
+				title: 'talent_acquisition.SHOW_HISTORY',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				isAllowed: this.permissionsService.isAllowedAction('show_applicant_history'),
@@ -512,8 +512,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadApplicantCV(): void {
-		const fileKey =
-			this.applicantData.job_seeker_cv || this.applicantData.jobseeker.cvs.find(cv => cv.default)?.file;
+		let fileKey = '';
+
+		if (this.applicantData.jobseeker.cvs.find(cv => cv.default)) {
+			fileKey = this.applicantData.jobseeker.cvs.find(cv => cv.default).file;
+		} else if (this.applicantData.jobseeker.cvs[0]) {
+			fileKey = this.applicantData.jobseeker.cvs[0]?.file;
+		} else if (this.applicantData.job_seeker_cv) {
+			fileKey = this.applicantData.job_seeker_cv;
+		}
+
 		const fullNamePipe = new FullNamePipe();
 		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {

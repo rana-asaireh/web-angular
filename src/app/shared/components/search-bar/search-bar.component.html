@@ -1,6 +1,6 @@
 <form
 	(ngSubmit)="onSubmit()"
-	class="d-sm-flex flex-xl-row align-content-start align-items-md-stretch"
+	class="d-sm-flex flex-xl-row align-content-start align-items-md-stretch fs-16"
 	[formGroup]="form"
 >
 	<!-- TODO add input class here -->
@@ -12,14 +12,6 @@
 		(textBoxUpdated)="queryFieldChanged($event)"
 	>
 	</hyr-form-input>
-	<hyr-dynamic-input-painter
-		*ngFor="let extraFilter of extraFilters"
-		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
-		[inputData]="extraFilter"
-		[formGroup]="form"
-		(dropDownSearch)="extraFilterSearch.emit($event)"
-	>
-	</hyr-dynamic-input-painter>
 	<hyr-form-input
 		*ngIf="!hideFilter"
 		class="mr-0 mr-sm-1 mb-1 mb-lg-0"

@@ -137,6 +137,11 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'form-builder',
+				loadChildren: () =>
+					import('./modules/admin/form-builder/form-builder.module').then(m => m.FormBuilderModule),
+			},
+			{
 				path: 'dynamic-documents',
 				loadChildren: () =>
 					import('./modules/admin/dynamic-document/dynamic-documents.module').then(

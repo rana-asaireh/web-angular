@@ -6,7 +6,6 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { environment } from 'src/environments/environment';
-import { ValidationMsgService } from '@shared/services/validation-error-msg/validation-error-msg.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -24,7 +23,6 @@ export class LoginComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
-		private validationMsgService: ValidationMsgService,
 	) {}
 
 	ngOnInit(): void {
@@ -70,7 +68,7 @@ export class LoginComponent implements OnInit {
 			},
 			error => {
 				this.isLoading = false;
-				this.errorMsg = this.validationMsgService.getValidationMsgFromErrorResponse(error);
+				this.errorMsg = error?.error?.message;
 			},
 		);
 	};

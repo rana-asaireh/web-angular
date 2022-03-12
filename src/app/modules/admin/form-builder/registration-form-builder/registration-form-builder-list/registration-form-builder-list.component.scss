@@ -1,0 +1,25 @@
+@import 'src/app/styles/variables';
+
+.registration-form-card {
+	min-height: 90px;
+
+	&:hover {
+		box-shadow: $light-shadow;
+	}
+}
+
+.template-wrapper {
+	min-height: 250px;
+	overflow-y: auto;
+	max-height: 75vh;
+}
+
+.dnd-placeholder {
+	background-color: $body-bg;
+	min-height: 50px;
+	border: 1px dashed green;
+}
+
+.no-results-msg {
+	min-height: inherit;
+}

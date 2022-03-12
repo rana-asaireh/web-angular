@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { TextBox } from '../form-inputs/components/text-box/text-box';
 import { InputBase } from '../form-inputs/input-base';
@@ -24,12 +23,10 @@ export class SearchBarComponent implements OnInit {
 	@Input() filterPlaceHolder = '';
 	@Input() filter = '';
 	@Input() searchLabel = '';
-	@Input() extraFilters: DynamicInput[] = [];
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
 	@Output() searchReset = new EventEmitter<any>();
-	@Output() extraFilterSearch = new EventEmitter<any>();
 
 	@Input() form: FormGroup = new FormGroup({});
 	formData = {};

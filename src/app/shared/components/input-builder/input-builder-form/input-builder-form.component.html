@@ -1,5 +1,5 @@
 <form class="row" [formGroup]="formGroup">
-	<div class="col-md-7 border-right" [ngClass]="{ 'd-none': hideMainFields }">
+	<div class="col-md-7 px-0" [ngClass]="{ 'd-none': hideMainFields }">
 		<div class="mb-2" *ngIf="inputTypes.options?.length">
 			<hyr-form-input
 				[form]="formGroup"
@@ -8,7 +8,11 @@
 			></hyr-form-input>
 		</div>
 		<div class="mb-2" *ngIf="formGroup.value.inputTypes === inputBuilderInputs.DROPDOWN_VALUES">
-			<hyr-form-input [form]="formGroup" [input]="dropdownValues"></hyr-form-input>
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="dropdownValues"
+				(dropdownChanged)="dropDownValueChanged($event)"
+			></hyr-form-input>
 		</div>
 		<div class="mb-2">
 			<hyr-form-input [form]="formGroup" [input]="inputLabel"></hyr-form-input>
@@ -22,32 +26,72 @@
 		>
 			<hyr-form-input [form]="formGroup" [input]="inputPlaceHolder"></hyr-form-input>
 		</div>
+		<div *ngIf="formGroup.value.inputTypes === inputBuilderInputs.UPLOAD">
+			<hyr-form-input [form]="formGroup" [input]="acceptedUploadTypes"></hyr-form-input>
+		</div>
 	</div>
 
-	<div class="d-flex flex-wrap col-md-5 mt-3" *ngIf="showValidations">
-		<div class="w-100">
-			<h4 class="fs-14 px-3 font-weight-bold">{{ 'settings.form_builder.input_validation' | translate }}</h4>
-			<div class="col-12">
+	<div [ngClass]="hideMainFields ? 'px-0' : ''" class="d-flex flex-wrap col-md-5 mt-3" *ngIf="showValidations">
+		<div
+			class="w-100"
+			[ngClass]="[
+				document.dir === 'rtl' ? 'border-left border-right-0' : 'border-left',
+				hideMainFields ? 'border-0' : ''
+			]"
+		>
+			<h4 [ngClass]="hideMainFields ? 'px-0' : 'px-3'" class="fs-14 font-weight-bold">
+				{{ 'settings.form_builder.input_validation' | translate }}
+			</h4>
+			<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12">
 				<hyr-form-input [form]="formGroup" [input]="isRequired"></hyr-form-input>
 			</div>
-			<!--TODO:: make advanced validation optional-->
-			<div class="col-12" *ngIf="formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT">
-				<hyr-form-input [form]="formGroup" [input]="isNumber"></hyr-form-input>
-			</div>
-			<div class="d-flex col-12" *ngIf="formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT">
-				<hyr-form-input [form]="formGroup" [input]="inputLength"></hyr-form-input>
-				<hyr-slider-range
-					*ngIf="formGroup.value?.inputLength"
-					[min]="0"
-					[max]="1000"
-					class="w-100"
-					(changed)="lengthSliderRangeChanged($event)"
-				></hyr-slider-range>
+			<ng-container *ngIf="formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT">
+				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isEmail">
+					<hyr-form-input [form]="formGroup" [input]="isFloat"></hyr-form-input>
+				</div>
+				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isFloat">
+					<hyr-form-input [form]="formGroup" [input]="isEmail"></hyr-form-input>
+				</div>
+				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="formGroup.value.isEmail">
+					<hyr-form-input [form]="formGroup" [input]="isUnique"></hyr-form-input>
+				</div>
+				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="d-flex col-12">
+					<hyr-form-input
+						[form]="formGroup"
+						[input]="inputLength"
+						(checkboxUpdated)="inputLengthUpdated($event)"
+					></hyr-form-input>
+					<hyr-slider-range
+						*ngIf="formGroup.value?.inputLength"
+						[fromValue]="min.value"
+						[toValue]="max.value"
+						[min]="textInputMinMax.min"
+						[max]="textInputMinMax.max"
+						class="w-100"
+						(changed)="lengthSliderRangeChanged($event)"
+					></hyr-slider-range>
+				</div>
+			</ng-container>
+			<div
+				[ngClass]="hideMainFields ? 'px-0' : ''"
+				class="col-12"
+				*ngIf="formGroup.value.inputTypes === inputBuilderInputs.DATE"
+			>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="minDate"
+					(checkboxUpdated)="updateMinDate($event)"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="maxDate"
+					(checkboxUpdated)="updateMaxDate($event)"
+				></hyr-dynamic-input-painter>
 			</div>
 		</div>
 	</div>
 	<div
-		class="col-12 d-flex flex-column mt-3"
+		class="d-flex flex-column mt-3 w-100"
 		*ngIf="
 			(formGroup.value.inputTypes === inputBuilderInputs.MULTIPLE_CHOICES ||
 				formGroup.value.inputTypes === inputBuilderInputs.SINGLE_CHOICES ||
@@ -55,18 +99,32 @@
 			!hideMainFields
 		"
 	>
-		<div class="col-md-7 pt-3 pl-0">
+		<div class="d-flex mb-3" *ngIf="formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_LIST">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="multiple"
+				(checkboxUpdated)="multipleToggleUpdated()"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="col-md-7 pt-3 pl-0" *ngIf="inputValues.controls.length">
 			<h4 class="fs-16 font-weight-bold">{{ 'settings.form_builder.choices_list' | translate }}</h4>
 			<div class="col-11 px-0 form-group" *ngFor="let inputControl of inputValues.controls; let index = index">
-				<hyr-form-input controlName="choice" [input]="choice" [form]="inputValuesGroup(index)"></hyr-form-input>
+				<hyr-form-input
+					controlName="choice"
+					[input]="choice"
+					[form]="inputValuesGroup(index)"
+					*ngIf="choice"
+				></hyr-form-input>
 				<div class="position-absolute remove-btn z-index-1" *ngIf="this.inputValues.length > 1">
 					<hyr-button
 						icon="delete"
+						font="12"
 						classes="p-1 primary-border primary-radius btn-sm"
 						(clicked)="removeInputValue(index)"
+						*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"
 					></hyr-button>
 				</div>
-				<div class="d-flex mb-3">
+				<div class="d-flex mb-3" *ngIf="showWithComment">
 					<hyr-form-input
 						controlName="withComment"
 						[input]="withComment"
@@ -74,11 +132,49 @@
 					></hyr-form-input>
 				</div>
 			</div>
+			<div
+				class="d-flex mb-3"
+				*ngIf="showWithBar && formGroup.value.inputTypes === inputBuilderTypes.SINGLE_CHOICES"
+			>
+				<hyr-dynamic-input-painter [inputData]="withBar" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			</div>
+			<div
+				class="d-flex mb-3"
+				*ngIf="
+					formGroup.value.inputTypes === inputBuilderTypes.SINGLE_CHOICES ||
+					formGroup.value.inputTypes === inputBuilderTypes.MULTIPLE_CHOICES
+				"
+			>
+				<hyr-dynamic-input-painter [inputData]="vertical" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			</div>
 		</div>
 		<hyr-button
-			classes="btn-light btn-sm mt-2"
+			classes="btn-light btn-sm my-2"
 			label="settings.form_builder.insert_choice"
 			(clicked)="insertAnswer()"
+			*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"
 		></hyr-button>
+	</div>
+	<div
+		class="col-md-12 mt-3 px-0"
+		*ngIf="
+			inputData &&
+			!formGroup.value.multiple &&
+			showDependency &&
+			(formGroup.value.inputTypes === inputBuilderTypes.DATE ||
+				formGroup.value.inputTypes === inputBuilderTypes.SINGLE_CHOICES ||
+				formGroup.value.inputTypes === inputBuilderTypes.MULTIPLE_CHOICES ||
+				formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_VALUES ||
+				formGroup.value.inputTypes === inputBuilderTypes.DROPDOWN_LIST)
+		"
+	>
+		<hyr-input-dependency
+			[inputDependencies]="inputData.dependency ? inputData.dependency : []"
+			[inputValues]="inputValues"
+			[selectedInputTypeValue]="selectedInputTypeValue"
+			[formGroup]="formGroup"
+			[selectedDropDownValue]="selectedDropDownValue"
+			[formFields]="formFields"
+		></hyr-input-dependency>
 	</div>
 </form>
