@@ -3,8 +3,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
-import { FilesService } from '@shared/services/files.service';
-import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -13,11 +12,7 @@ import { apiPaths } from '@shared/api-paths';
 	styleUrls: ['./candidate-offer-letters-list.component.scss'],
 })
 export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
-	constructor(
-		public modalService: NgbModal,
-		private filesService: FilesService,
-		public translateService: TranslateService,
-	) {}
+	constructor(public modalService: NgbModal, public translateService: TranslateService) {}
 
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
