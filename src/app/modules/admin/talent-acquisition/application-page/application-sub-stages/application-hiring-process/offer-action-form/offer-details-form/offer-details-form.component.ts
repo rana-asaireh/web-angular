@@ -22,7 +22,6 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
 import { DEBOUNCE_TIME, LANGUAGE } from '@shared/constants';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -31,6 +30,7 @@ import { Translation } from '@shared/models/translations.model';
 import { CalculatedBenefits } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -491,9 +491,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 				})
 				.subscribe((response: any) => {
-					this.fileService.getFile(response.file).subscribe(buffer => {
-						downloadFileUsingBlob(response.file, buffer);
-					});
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', response.file), response.file);
 				});
 		}
 	}
