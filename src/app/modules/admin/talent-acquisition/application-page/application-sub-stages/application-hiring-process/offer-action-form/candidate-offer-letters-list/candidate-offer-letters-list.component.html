@@ -20,43 +20,45 @@
 				<div class="d-flex">
 					<hyr-button
 						type="button"
-						classes="btn-primary m-2 mt-lg-0 btn-sm"
+						classes="btn-primary mt-2 btn-sm mx-1"
 						label="job_seeker.preview_offer"
 						(clicked)="previewOffer()"
 					></hyr-button>
 					<hyr-button
 						*ngIf="withRoutingDoc"
 						type="button"
-						classes="btn-primary mt-2 mt-lg-0 btn-sm"
+						classes="btn-primary mt-2 btn-sm mx-1"
 						label="job_seeker.preview_routing_doc"
 						(clicked)="previewRoutingDoc()"
 					></hyr-button>
 				</div>
-				<div class="mx-2" *ngIf="canShareOfferToApprovers() || canShareOfferToCandidate()">
+				<div *ngIf="canShareOfferToApprovers() || canShareOfferToCandidate()">
 					<hyr-button
 						*ngIf="canShareOfferToApprovers()"
 						label="talent_acquisition.share_with_approvers"
-						classes=" btn-sm mt-2 mt-lg-0 btn-primary"
+						classes="btn-sm mt-2 btn-primary mx-1"
 						(clicked)="showShareOfferModal(activeOffer._id, true)"
 					></hyr-button>
 					<hyr-button
 						*ngIf="canShareOfferToCandidate()"
 						label="talent_acquisition.share_with_candidate"
-						classes=" btn-sm mt-2 mt-lg-0 btn-primary"
+						classes="btn-sm mt-2 btn-primary mx-1"
 						(clicked)="showShareOfferModal(activeOffer._id, false)"
 					></hyr-button>
 				</div>
-				<hyr-button
-					label="talent_acquisition.re_generate_new_offer"
-					classes="btn-sm btn-primary mt-2 mt-lg-0"
-					*ngIf="canGenerateNewOffer()"
-					(clicked)="regenerateNewOffer()"
-				></hyr-button>
-				<hyr-button
-					label="talent_acquisition.offers_history"
-					(clicked)="showOffersHistoryModal()"
-					classes="btn-sm btn-outline-primary mt-2 mt-lg-0 mx-2"
-				></hyr-button>
+				<div class="d-flex">
+					<hyr-button
+						label="talent_acquisition.re_generate_new_offer"
+						classes="btn-sm btn-primary mt-2 mx-1"
+						*ngIf="canGenerateNewOffer()"
+						(clicked)="regenerateNewOffer()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.offers_history"
+						(clicked)="showOffersHistoryModal()"
+						classes="btn-sm btn-outline-primary mt-2 mx-1"
+					></hyr-button>
+				</div>
 			</div>
 		</div>
 	</div>
