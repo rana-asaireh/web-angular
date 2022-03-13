@@ -1412,6 +1412,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.getStages();
 			this.getRegistrationForms();
 			this.loadCurrencies({ loadDefault: true });
+			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 
