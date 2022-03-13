@@ -131,7 +131,7 @@
 							{{ 'man_power_plan.recruiters' | translate }}
 						</label>
 						<div class="col-md-3">
-							<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
+							<hyr-form-input *ngIf="recruiters" [input]="recruiters" [form]="form"></hyr-form-input>
 						</div>
 					</div>
 				</div>

@@ -36,3 +36,10 @@ export class InputBase<T = {}> {
 		this.config = options.config;
 	}
 }
+
+export interface Option {
+	id: number;
+	key: string;
+	value: string;
+	[key: string]: any;
+}
