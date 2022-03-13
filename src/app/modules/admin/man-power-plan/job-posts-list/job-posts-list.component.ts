@@ -38,7 +38,7 @@ export class JobPostsListComponent implements OnInit {
 	isInterviewTabVisible = false;
 	isSharedTabVisible = false;
 	canViewSharedApplications = false;
-
+	JOBS_TABS = JOBS_TABS;
 	constructor(
 		private modalService: NgbModal,
 		private activatedRoute: ActivatedRoute,
