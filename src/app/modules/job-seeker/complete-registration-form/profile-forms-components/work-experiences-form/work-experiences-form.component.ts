@@ -216,7 +216,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		// get city id from form
 		const fromCityId = this.workExperiencesFormGroup(index).controls.city?.value;
 		// get city id from data to get label
-		const userCity = this.sectionFormData?.value[index].city;
+		const userCity = this.sectionFormData?.value[index]?.city;
 
 		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
 			if (fromCityId && userCity) {
