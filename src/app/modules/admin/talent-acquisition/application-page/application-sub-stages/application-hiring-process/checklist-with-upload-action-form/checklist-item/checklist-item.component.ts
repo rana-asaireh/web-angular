@@ -98,12 +98,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.currentUserObject = this.currentUserService.getUserData().user;
 		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 		this.isOfficerAndCanApprove =
-			(this.item.document || this.item.two_way_upload || this.item.input_definition?.type === DYNAMIC_DOCUMENT) &&
+			(this.item?.document ||
+				this.item?.two_way_upload ||
+				this.item?.input_definition?.type === DYNAMIC_DOCUMENT) &&
 			this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
 		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
 		this.prepareForm();
 		this.prepareVisaConditions();
-		this.waitingMessage = this.item.two_way_upload
+		this.waitingMessage = this.item?.two_way_upload
 			? this.getTwoWayUploadCurrentIncharge()
 			: this.getInchargePendingMessage();
 	}
@@ -116,7 +118,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (message) {
 			message += ', ' + this.translateService.instant('talent_acquisition.with_roles');
 		}
-		message += ': ' + this.item.incharge.join(separator);
+		message += ': ' + this.item?.incharge.join(separator);
 		return message;
 	}
 
@@ -146,9 +148,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	prepareVisaConditions(): void {
-		this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
+		this.isVisaDropdown = this.item?.input_definition?.type === VISA_MANAGEMENT;
 		if (!this.isVisaDropdown) {
-			this.checklistItemInputDefinition = this.item.input_definition;
+			this.checklistItemInputDefinition = this.item?.input_definition;
 		}
 		this.needsVisa =
 			this.isVisaDropdown &&
@@ -172,8 +174,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
-		if (this.item.input_definition) {
-			this.checklistItemInputDefinition = { ...this.item.input_definition };
+		if (this.item?.input_definition) {
+			this.checklistItemInputDefinition = { ...this.item?.input_definition };
 			// show as a dropdown list using dynamic-input-painter
 			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 			// do not show any selected values on the dropdown
@@ -187,7 +189,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getSuitableVisas(jobSeekerId: string, jobPostId: string): void {
 		this.checklistAction.getSuitableVisas(jobSeekerId, jobPostId).subscribe(visaList => {
-			if (this.item.input_definition) {
+			if (this.item?.input_definition) {
 				this.item.input_definition.options = visaList.map(visa => {
 					return {
 						_id: visa._id,
@@ -209,22 +211,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareForm(): void {
 		this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
-		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
+		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item?.incharge);
 		const inputsArray: InputBase[] = [];
 		if (this.item) {
-			if (this.item.document && this.item.input_definition) {
+			if (this.item?.document && this.item?.input_definition) {
 				// this is necessary because old document items were stored with input_definition
 				this.item.input_definition = undefined;
 			}
 			if (!this.formGroup) {
-				if (!this.item.input_definition?.type) {
+				if (!this.item?.input_definition?.type) {
 					this.inputField = this.checklistItemService.getItemInput(this.item);
 					inputsArray.push(this.inputField);
 				}
 				this.formGroup = this.inputsGeneratorService.generateFormGroup(inputsArray);
 			}
 			this.enabledChecklistItem = this.isEnabledChecklistItem();
-			if (!this.item.input_definition?.type) {
+			if (!this.item?.input_definition?.type) {
 				if (this.enabledChecklistItem) {
 					this.formGroup.get(this.inputField.key)?.enable();
 				} else {
@@ -235,7 +237,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 			}
 			// special case for checkboxes that was built in the old way
-			if (this.itemValue && this.formGroup && !this.item?.document && !this.item.input_definition?.type) {
+			if (this.itemValue && this.formGroup && !this.item?.document && !this.item?.input_definition?.type) {
 				Promise.resolve().then(() => {
 					this.formGroup?.patchValue({
 						[this.inputField.key]: this.lastAction?.checked,
@@ -249,11 +251,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
-			checklist_id: this.item._id,
+			checklist_id: this.item?._id,
 			checked: false,
 			file: '',
 		};
-		if (this.item.document) {
+		if (this.item?.document) {
 			updateChecklistItemPayload.file = event?.uploadResponse?.file_key || '';
 		} else {
 			updateChecklistItemPayload.checked = event?.control?.value || false;
@@ -283,7 +285,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const checklistApprovalPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
-			checklist_id: this.item._id,
+			checklist_id: this.item?._id,
 			status: accepted ? CHECKLIST_STATUS_CODE.ACCEPTED : CHECKLIST_STATUS_CODE.REJECTED,
 			reason,
 		};
@@ -303,11 +305,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	isFileUploaded(): boolean {
-		return !!(this.item.document && this.itemValue?.actions?.length);
+		return !!(this.item?.document && this.itemValue?.actions?.length);
 	}
 
 	isEnabledChecklistItem(): boolean {
-		if (this.item.two_way_upload) {
+		if (this.item?.two_way_upload) {
 			const firstUploader = this.inchargeSortedByPriority[this.lastAction ? 1 : 0];
 			const secondUploader = this.inchargeSortedByPriority[this.lastAction ? 0 : 1];
 			if (this.lastAction) {
@@ -331,7 +333,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				if (firstUploader === IN_CHARGE.OFFICER) {
 					// make sure that current user is the same user that can do upload
 					const officerInChargeTurn =
-						this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id) ||
+						this.item?.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id) ||
 						false;
 					return officerInChargeTurn;
 				}
@@ -344,11 +346,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
 			const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
-			const userInCharge = this.item.incharge.some((incharegRole: string) =>
+			const userInCharge = this.item?.incharge.some((incharegRole: string) =>
 				userRoles.includes(incharegRole.toLowerCase()),
 			);
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
-			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
+			if (this.item?.document || this.item?.input_definition?.type === DYNAMIC_DOCUMENT) {
 				return (
 					(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 						this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
@@ -370,15 +372,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isCurrentUserIncharge(): boolean {
 		// check if recruiter
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return this.item.incharge.includes(IN_CHARGE.RECRUITER);
+			return this.item?.incharge.includes(IN_CHARGE.RECRUITER);
 		}
 		// check if candidate
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return this.item.incharge.includes(IN_CHARGE.CANDIDATE);
+			return this.item?.incharge.includes(IN_CHARGE.CANDIDATE);
 		}
 		// check if agency
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return this.item.incharge.includes(IN_CHARGE.AGENCY);
+			return this.item?.incharge.includes(IN_CHARGE.AGENCY);
 		}
 
 		return false;
@@ -386,11 +388,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	isCurrentUserCanConfirm(): boolean {
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return this.item.can_confirm?.includes(IN_CHARGE.CANDIDATE);
+			return this.item?.can_confirm?.includes(IN_CHARGE.CANDIDATE);
 		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
+			return this.item?.can_confirm?.includes(IN_CHARGE.AGENCY);
 		} else {
-			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER) || this.isOfficerAndCanApprove;
+			return this.item?.can_confirm?.includes(IN_CHARGE.RECRUITER) || this.isOfficerAndCanApprove;
 		}
 	}
 
@@ -412,14 +414,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 		// if user is jobseeker and is available return true
 		return (
-			this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+			this.item?.input_definition?.type === DYNAMIC_DOCUMENT &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
-			this.item.available_for_job_seeker
+			this.item?.available_for_job_seeker
 		);
 	}
 
 	isCurrentUserTheFirstUploader(): boolean {
-		return this.item.two_way_upload && !this.lastAction;
+		return this.item?.two_way_upload && !this.lastAction;
 	}
 
 	getTwoWayUploadCurrentIncharge(): string {
@@ -439,19 +441,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			userRoles.includes(incharegRole.toLowerCase()),
 		);
 		if (
-			this.item.document &&
+			this.item?.document &&
 			(this.currentUserService.isSuperAdmin() || userRoleInCanApprove || officerApproversTurn) &&
 			// NOTES: I added this officerApproversTurn in below, since if we have case that Officer need to approve Recruiter doc.
 			(officerApproversTurn ||
 				this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN) &&
-			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
+			(!this.item?.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
 		) {
 			return true;
 		}
 
-		if (!this.item.document) {
+		if (!this.item?.document) {
 			if (
-				this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+				this.item?.input_definition?.type === DYNAMIC_DOCUMENT &&
 				!this.getLastItem(this.itemValue?.actions || [])?.file
 			) {
 				return false;
@@ -465,7 +467,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	canConfirm(): boolean {
 		if (
-			this.item.document &&
+			this.item?.document &&
 			this.item?.can_confirm?.length &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
@@ -546,25 +548,25 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isFieldStatusVisible(): boolean {
 		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
 		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
-		if (this.item.incharge?.length && this.item.can_confirm?.length) {
+		if (this.item?.incharge?.length && this.item?.can_confirm?.length) {
 			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
 				return (
 					this.item.incharge.includes(IN_CHARGE.RECRUITER) ||
-					this.item.can_confirm.includes(IN_CHARGE.RECRUITER) ||
-					this.item.can_confirm.includes(IN_CHARGE.OFFICER)
+					this.item?.can_confirm.includes(IN_CHARGE.RECRUITER) ||
+					this.item?.can_confirm.includes(IN_CHARGE.OFFICER)
 				);
 			}
 
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 				return (
-					this.item.incharge.includes(IN_CHARGE.AGENCY) || this.item.can_confirm.includes(IN_CHARGE.AGENCY)
+					this.item?.incharge.includes(IN_CHARGE.AGENCY) || this.item?.can_confirm.includes(IN_CHARGE.AGENCY)
 				);
 			}
 
 			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
 				return (
-					this.item.incharge.includes(IN_CHARGE.CANDIDATE) ||
-					this.item.can_confirm.includes(IN_CHARGE.CANDIDATE)
+					this.item?.incharge.includes(IN_CHARGE.CANDIDATE) ||
+					this.item?.can_confirm.includes(IN_CHARGE.CANDIDATE)
 				);
 			}
 		}
@@ -588,7 +590,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.formGroup?.markAllAsTouched();
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
-				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
+				this.useVisa(this.formGroup.value[this.item?.input_definition?.label || ''], this.application._id);
 			} else {
 				this.saveItem();
 			}
@@ -599,12 +601,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
-			checklist_id: this.item._id,
+			checklist_id: this.item?._id,
 			checked: false,
 			file: '',
-			...(this.item.input_definition && {
+			...(this.item?.input_definition && {
 				input_definition: {
-					...this.item.input_definition,
+					...this.item?.input_definition,
 					answer: this.getInputDefinitionAnswers(),
 				},
 			}),
@@ -613,8 +615,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		// multiple or single choice and comment exists send comment
 		if (
 			updateChecklistItemPayload.input_definition &&
-			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
-				this.item.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES)
+			(this.item?.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+				this.item?.input_definition?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES)
 		) {
 			const commentControl = this.formGroup?.get(this.checklistItemInputDefinition?.label + '_comment');
 			updateChecklistItemPayload.input_definition.comment = commentControl?.value || '';
@@ -631,22 +633,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	getInputDefinitionAnswers(): any[] {
-		if (this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
-			return this.item.input_definition.answer || [];
+		if (this.item?.input_definition?.type === DYNAMIC_DOCUMENT) {
+			return this.item?.input_definition.answer || [];
 		}
 		const formValues = this.formGroup?.value;
-		if (this.item.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
-			return formValues[this.item.input_definition.label];
+		if (this.item?.input_definition?.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
+			return formValues[this.item?.input_definition.label];
 		}
 		if (
-			this.item.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
-			(this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
-				this.item.input_definition?.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
+			this.item?.input_definition?.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES &&
+			(this.item?.input_definition?.dropdown_values_key === DROPDOWN_VALUES.CITIES ||
+				this.item?.input_definition?.dropdown_values_key === DROPDOWN_VALUES.UNIVERSITIES)
 		) {
 			// save selected country + city
-			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item.input_definition.label]];
+			return [formValues.countryForCityOrUniversity + ',' + formValues[this.item?.input_definition.label]];
 		}
-		return [formValues[this.item.input_definition?.label || '']];
+		return [formValues[this.item?.input_definition?.label || '']];
 	}
 
 	useVisa(visaId: string, applicationId: string): void {
@@ -678,7 +680,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.result
 			.then(
 				(result: { answer: any; document_content?: string }) => {
-					if (this.item.input_definition) {
+					if (this.item?.input_definition) {
 						this.item.input_definition.answer = result.answer;
 						this.saveItem({
 							document_content: result.document_content,

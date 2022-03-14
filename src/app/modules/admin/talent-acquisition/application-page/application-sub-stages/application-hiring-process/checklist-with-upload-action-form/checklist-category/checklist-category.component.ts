@@ -86,7 +86,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			}
 			// check for agency
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				return item.incharge.includes(USER_TYPES.AGENCY) || item.can_confirm?.includes(IN_CHARGE.AGENCY);
+				return item?.incharge?.includes(USER_TYPES.AGENCY) || item?.can_confirm?.includes(IN_CHARGE.AGENCY);
 			}
 		}
 		return false;
@@ -102,8 +102,8 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			this.category.check_list = this.category.check_list?.filter(
 				item =>
 					item.available_for_job_seeker ||
-					item.incharge.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
-					item.can_confirm.some(canConfirm => canConfirm === IN_CHARGE.CANDIDATE),
+					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
+					item?.can_confirm?.some(canConfirm => canConfirm === IN_CHARGE.CANDIDATE),
 			);
 		}
 	}
