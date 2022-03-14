@@ -444,6 +444,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				value: INTERVIEW_TIME_TYPE.FIXED,
 			},
 		});
+		this.setInterviewTimeZoneDefaultValue();
+	}
+
+	setInterviewTimeZoneDefaultValue(): void {
+		if (this.websiteSettings.default_values?.interview_time_zone) {
+			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
+		}
 	}
 
 	loadInterviewers(name = ''): Observable<any> {

@@ -36,6 +36,16 @@
 						[input]="jobPostCountryOfResidence"
 						[form]="formGroup"
 						(dropDownSearch)="dropdownSearched($event, jobPostCountryOfResidence)"
+						(dropdownChanged)="countryChanged($event)"
+						(dropdownCleared)="countryCleared()"
+					></hyr-form-input>
+				</div>
+				<div class="my-3">
+					<hyr-form-input
+						[input]="jobPostCity"
+						[form]="formGroup"
+						(dropDownSearch)="getCitiesList($event)"
+						(dropdownCleared)="getCitiesList()"
 					></hyr-form-input>
 				</div>
 				<div class="my-3">
@@ -47,9 +57,29 @@
 				</div>
 				<div class="my-3">
 					<hyr-form-input
+						[input]="jobPostVisaStatus"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, jobPostCountryOfResidence)"
+					></hyr-form-input>
+				</div>
+				<div class="my-3">
+					<hyr-form-input
 						[input]="jobPostSector"
 						[form]="formGroup"
 						(dropDownSearch)="dropdownSearched($event, jobPostSector)"
+					></hyr-form-input>
+				</div>
+			</div>
+		</div>
+		<h6 class="my-2 fs-16">{{ 'technical_settings.interviews' | translate }}:</h6>
+		<div class="row p-2">
+			<div class="col-md-12 bg-body p-2">
+				<span class="font-weight-bold fs-15">{{ 'technical_settings.interviews' | translate }}</span>
+				<div class="my-3">
+					<hyr-form-input
+						[input]="interviewTimeZone"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, interviewTimeZone)"
 					></hyr-form-input>
 				</div>
 			</div>
