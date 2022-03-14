@@ -58,7 +58,6 @@ export class JobSubmitComponent implements OnInit {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
-
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -269,6 +268,7 @@ export class JobSubmitComponent implements OnInit {
 			...data,
 			...copyJobObject,
 		};
+		this.loading = true;
 		this.jobPostListService.createWithFullDetails(data).subscribe(
 			() => {
 				this.toastService.show(
@@ -282,7 +282,6 @@ export class JobSubmitComponent implements OnInit {
 				);
 				this.doExtraActions().then(() => {
 					this.activeModal.close();
-					this.loading = false;
 				});
 			},
 			_ => {
@@ -318,9 +317,6 @@ export class JobSubmitComponent implements OnInit {
 				_ => {
 					this.loading = false;
 				},
-				() => {
-					this.loading = false;
-				},
 			);
 	}
 
@@ -350,7 +346,6 @@ export class JobSubmitComponent implements OnInit {
 					});
 					this.doExtraActions().then(() => {
 						this.activeModal.close();
-						this.loading = false;
 					});
 				},
 				_ => {
