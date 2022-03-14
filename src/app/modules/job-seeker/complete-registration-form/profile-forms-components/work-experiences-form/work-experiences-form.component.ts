@@ -206,16 +206,21 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 				)
 				.subscribe((data: any) => {
+					this.citiesInputArray[index].options = [];
 					this.fillCityDropdown(data.docs, index);
 				});
 		}
 	}
 
 	fillCityDropdown(list: any, index: number): void {
-		const userCity = this.fields.value[0]?.city;
+		// get city id from form
+		const fromCityId = this.workExperiencesFormGroup(index).controls.city?.value;
+		// get city id from data to get label
+		const userCity = this.sectionFormData?.value[index].city;
+
 		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
-			if (userCity) {
-				const userCityExist = arrayList.some((city: { key: any }) => city.key === userCity._id);
+			if (fromCityId && userCity) {
+				const userCityExist = arrayList.some((city: { key: any }) => city.key === fromCityId);
 				if (!userCityExist) {
 					arrayList.unshift({
 						id: arrayList.length + 1,
@@ -249,18 +254,17 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	// update cities list on country change
 	countryChanged(event: any, workExperienceIndex: number = 0, resetCity = true): void {
 		this.selectedCountries[workExperienceIndex] = event.id;
-
+		if (resetCity) {
+			// reset cities and universities
+			this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue('');
+		}
 		if (this.selectedCountries[workExperienceIndex]) {
-			if (resetCity) {
-				// reset cities and universities
-				this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
-			}
 			this.getCitiesList(workExperienceIndex);
 		}
 	}
 
 	countryCleared(workExperienceIndex: number = 0): void {
-		this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
+		this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue('');
 		this.citiesInputArray[workExperienceIndex].options = [];
 		this.getCountriesList();
 	}
