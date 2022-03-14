@@ -10,10 +10,10 @@ import {
 	SimpleChanges,
 } from '@angular/core';
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
-import { AdminsList } from '@shared/models/admin.model';
+import { Admin, AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -28,7 +28,13 @@ import { CountriesAndCitiesService } from '../../../../dropdown-values/countries
 import { ListService } from '../../../../dropdown-values/list/list.service';
 import { User } from '@shared/models/user.model';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, UNLIMITED } from '@shared/constants';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	FIXED_ROLES_KEYS,
+	INPUT_BUILDER_TYPES,
+	UNLIMITED,
+} from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
@@ -48,8 +54,11 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { combineLatest, Observable } from 'rxjs';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -61,8 +70,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
-	@Input() recruitersList: AdminsList | null = null;
-	@Input() hiringManagersList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
@@ -74,6 +81,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() fixedStages!: string[];
 	@Input() jobExtraFields: JobExtraFieldInput[] = [];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	recruitersList: AdminsList | null = null;
+	hiringManagersList: AdminsList | null = null;
 	today = new Date();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -120,17 +129,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			labelSize: 'fs-15',
 		},
 	});
-	recruiters: InputBase<string> = new Dropdown({
-		key: 'recruiters',
-		label: '',
-		config: {
-			hideTopLabel: true,
-			multiple: true,
-			inputClasses: 'mb-3',
-			labelSize: 'fs-15',
-			isSearchable: true,
-		},
-	});
+	recruiters?: InputBase<string>;
 	numberOfVacancies: InputBase<number> = new TextBox({
 		key: 'numberOfVacancies',
 		type: 'number',
@@ -910,8 +909,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		public websiteSettingsService: WebsiteSettingsService,
 		private applicationDetailService: ApplicationDetailService,
 		private registrationFormService: RegistrationFormService,
+		private usersService: UsersService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
@@ -919,7 +920,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.form.addControl('job_questions_groups', new FormControl(''));
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
 		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
-		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
 		this.form.addControl('numberOfVacancies', this.inputsGenerator.generateFormControl(this.numberOfVacancies));
 		this.form.addControl('budgeted', this.inputsGenerator.generateFormControl(this.budgeted));
 		this.form.addControl('isJobRequestLimited', this.inputsGenerator.generateFormControl(this.isJobRequestLimited));
@@ -1233,8 +1233,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.ref.detectChanges();
-				this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
-				this.ref.detectChanges();
+				this.updateOrgStructureRelatedData({ id: this.formInitialValue.orgStructure }).subscribe(() => {
+					this.ref.detectChanges();
+					this.form.patchValue({
+						...this.formInitialValue,
+						job_template: this.formInitialValue?.job_template?._id,
+					});
+					this.selectedOrgStructure?.levels.forEach(level => {
+						this.onOrgStructureLevelUnitSelected(level, true);
+					});
+				});
 			}
 			if (this.formInitialValue?.job_template) {
 				this.jobTemplates = {
@@ -1249,10 +1257,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 				};
 			}
-			this.form.patchValue({ ...this.formInitialValue, job_template: this.formInitialValue?.job_template?._id });
-			this.selectedOrgStructure?.levels.forEach(level => {
-				this.onOrgStructureLevelUnitSelected(level, true);
-			});
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
@@ -1272,9 +1276,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue.job_template) {
 				this.disableFieldsPopulatedByJobTemplate(this.formInitialValue.job_template);
 			}
-		}
-		if (changes.recruitersList?.currentValue) {
-			this.setRecruitersInDropdown();
 		}
 		if (changes.jobTemplatesList?.currentValue) {
 			this.jobTemplates.options = changes.jobTemplatesList?.currentValue?.docs?.map(
@@ -1404,26 +1405,43 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	onOrgStructureChange(event: { id: string; input?: Input }): void {
-		this.selectedOrgStructure =
-			this.orgStructureList.find(orgStructure => {
-				return orgStructure._id === event.id;
-			}) || null;
-		if (this.selectedOrgStructure) {
-			this.addLevelsFormGroup();
-		} else {
-			this.form.removeControl('orgStructureLevels');
-			this.orgStructureLevelSchemas = [];
-		}
+		this.updateOrgStructureRelatedData(event).subscribe(() => {});
+	}
 
-		this.addLevelApproversFormGroup();
-
-		this.addLevelHiringManagersFormGroup();
-
-		this.orgStructureLevelsObj = {};
-		this.selectedOrgStructure?.levels.forEach(level => {
-			this.orgStructureLevelsObj[level._id] = {};
-			this.orgStructureLevelsObj[level._id].hiringManager = '';
-			this.orgStructureLevelsObj[level._id].approver = '';
+	updateOrgStructureRelatedData(event: { id: string; input?: Input }): Observable<void> {
+		return new Observable(subscriber => {
+			this.selectedOrgStructure =
+				this.orgStructureList.find(orgStructure => {
+					return orgStructure._id === event.id;
+				}) || null;
+			this.orgStructureLevelsObj = {};
+			this.selectedOrgStructure?.levels.forEach(level => {
+				this.orgStructureLevelsObj[level._id] = {};
+				this.orgStructureLevelsObj[level._id].hiringManager = '';
+				this.orgStructureLevelsObj[level._id].approver = '';
+			});
+			if (this.selectedOrgStructure) {
+				const params = [
+					{ name: 'limit', value: '1000' },
+					{ name: 'org_structures', value: this.selectedOrgStructure._id },
+				];
+				this.addLevelsFormGroup();
+				combineLatest([
+					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, params),
+					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params),
+				]).subscribe(([hiringManagers, recruiters]) => {
+					this.hiringManagersList = hiringManagers;
+					this.recruitersList = recruiters;
+					this.addLevelApproversFormGroup();
+					this.setRecruitersInDropdown();
+					this.addLevelHiringManagersFormGroup();
+					subscriber.next();
+				});
+			} else {
+				this.form.removeControl('orgStructureLevels');
+				this.orgStructureLevelSchemas = [];
+				subscriber.next();
+			}
 		});
 	}
 
@@ -1530,13 +1548,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						currentOption: this.hiringManagersOptions,
 					},
 					// here we need to filter approvers dropdown to show the selected
-					options: this.hiringManagersList?.docs.map((admin, adminIndex) => {
-						return {
-							id: adminIndex,
-							key: admin._id,
-							value: this.fullNamePipe.transform(admin as any),
-						};
-					}),
+					options: [],
 				});
 				this.orgStructureLevelHiringManagersSchemas.push(schema);
 				formGroup[
@@ -1587,6 +1599,47 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 				?.enable();
 
+			const hiringManagerSchema = this.orgStructureLevelHiringManagersSchemas.find(
+				schema =>
+					schema.key ===
+					this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
+			);
+			if (hiringManagerSchema) {
+				hiringManagerSchema.options = this.convertAdminsToOptions(selectedUnit.hiring_managers || []);
+
+				if (
+					!hiringManagerSchema.options?.length &&
+					(this.currentUserService.isSuperAdmin() ||
+						!this.currentUserService.getUserData().user.admin_org_structures?.length)
+				) {
+					// If no HMs are assigned to this unit
+					const parentUnit = (level.units as Array<Unit>).find(unit => {
+						return unit._id === selectedUnit.parent;
+					});
+
+					if (parentUnit?.hiring_managers?.length) {
+						hiringManagerSchema.options = this.convertAdminsToOptions(parentUnit.hiring_managers || []);
+					} else {
+						if (this.hiringManagersList?.docs?.length) {
+							hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList.docs);
+						} else {
+							this.usersService
+								.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
+									{
+										name: 'limit',
+										value: '1000',
+									},
+								])
+								.subscribe((allHiringManagers: AdminsList) => {
+									hiringManagerSchema.options = this.convertAdminsToOptions(allHiringManagers.docs);
+								});
+						}
+					}
+				}
+			}
+
+			this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level);
+
 			if (this.selectedOrgStructure) {
 				// for the next level, only show units that selectedUnit is its parent
 				const nextLevelIndex = this.selectedOrgStructure.levels.indexOf(level) + 1;
@@ -1636,6 +1689,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				);
 			}
 		}
+	}
+
+	convertAdminsToOptions(admins: Admin[]): Option[] {
+		if (!admins?.length) {
+			return [];
+		}
+		return admins.map((admin: Admin, index) => {
+			return {
+				id: index,
+				key: admin._id,
+				value: admin.full_name,
+			};
+		});
 	}
 
 	onOrgStructureLevelUnitRemoved(level: Level, index: number): void {
@@ -1741,13 +1807,51 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {}
 
 	setRecruitersInDropdown(): void {
-		this.recruiters.options = this.recruitersList?.docs.map((recruiter, index) => {
-			return {
-				key: recruiter._id,
-				id: index,
-				value: this.fullNamePipe.transform(recruiter),
-			};
+		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
+		if (
+			!options.length &&
+			(this.currentUserService.isSuperAdmin() ||
+				!this.currentUserService.getUserData().user.admin_org_structures?.length)
+		) {
+			this.usersService
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }])
+				.subscribe((allRecruitres: AdminsList) => {
+					this.prepareRecruitersInput(this.convertAdminsToOptions(allRecruitres.docs));
+				});
+		} else {
+			this.prepareRecruitersInput(options);
+		}
+	}
+
+	/**
+	 * Prepares the recruiters input
+	 */
+	prepareRecruitersInput(options: Option[]): void {
+		const currentOption: Option[] = [];
+		this.formInitialValue?.recruitersItem?.forEach((recruiterItem: User, index: number) => {
+			const exists = options?.some(recruiter => recruiter.key === recruiterItem._id);
+			if (!exists) {
+				currentOption.push({
+					id: options.length + index,
+					key: recruiterItem._id,
+					value: recruiterItem.full_name || '',
+				});
+			}
 		});
+		this.recruiters = new Dropdown({
+			key: 'recruiters',
+			label: '',
+			config: {
+				hideTopLabel: true,
+				multiple: true,
+				inputClasses: 'mb-3',
+				labelSize: 'fs-15',
+				isSearchable: true,
+				currentOption,
+			},
+			options,
+		});
+		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
 	}
 
 	loadCountries(page: number, keepOldValues: boolean, fieldName: string, term?: string): void {

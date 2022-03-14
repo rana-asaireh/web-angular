@@ -1,5 +1,6 @@
 import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
+import { OrgStructure } from './org-structure';
 
 export interface User {
 	roles: Role[];
@@ -29,6 +30,7 @@ export interface User {
 	registration_form?: string;
 	__v: number;
 	parent?: Agency;
+	admin_org_structures?: OrgStructure[];
 	profile_picture?: string;
 	name?: string;
 	job_seeker_sequential_id?: string;

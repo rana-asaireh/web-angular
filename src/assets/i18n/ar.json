@@ -189,6 +189,7 @@
 			"users.create_button": "اصنع الان",
 			"users.last_active_on": "آخر نشاط في",
 			"users.user_roles_title": "أدوار المستخدمين",
+			"users.org_structures_title": "الهيكل",
 			"users.delete_user_label": "مسح المستخدم",
 			"users.delete_user_text": "هل أنت متأكد أنك تريد حذف {{user}}؟",
 			"users.restore_user_text": "هل أنت متأكد أنك تريد استعادة {{user}}؟",
