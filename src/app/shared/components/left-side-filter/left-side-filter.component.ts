@@ -189,11 +189,9 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 
 	emitFilterChanged(section: any, formGroupValue: any, $event: any): void {
 		this.reInitFilterCategoryList = false;
-		// this.updateCachedSection = false;
 		if ($event) {
 			this.clickedFilterCategoryName = $event?.childKey ? $event?.childKey : $event.key;
 		} else {
-			// this.updateCachedSection = true;
 		}
 
 		this.filterChanged.emit({ section, formGroupValue });
