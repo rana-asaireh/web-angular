@@ -140,6 +140,7 @@ export class ProcessFiltersService {
 					const section = filterSections.find(
 						(filterSection: FilterAccordionSection) => filterSection.key === key,
 					);
+
 					if (section) {
 						if ((section as any).isRange) {
 							const fromValue = this.route.snapshot.queryParams[`${section.key}_from`];
@@ -168,7 +169,19 @@ export class ProcessFiltersService {
 							}
 						} else if (this.route.snapshot.queryParams[section.key]) {
 							if (section.type === 'accordion' || section.type === 'subSection') {
-								formGroup.get(key)?.get(this.route.snapshot.queryParams[section.key])?.patchValue(true);
+								const filterItems: FormGroup = formGroup.get(key) as FormGroup;
+								if (Array.isArray(this.route.snapshot.queryParams[section.key])) {
+									this.route.snapshot.queryParams[section.key]?.forEach((param: string) => {
+										if (filterItems.controls[param]) {
+											filterItems.controls[param].patchValue(true);
+										}
+									});
+								} else {
+									formGroup
+										.get(key)
+										?.get(this.route.snapshot.queryParams[section.key])
+										?.patchValue(true);
+								}
 							} else {
 								let value = this.route.snapshot.queryParams[section.key];
 								if (section.key === 'recommended') {
