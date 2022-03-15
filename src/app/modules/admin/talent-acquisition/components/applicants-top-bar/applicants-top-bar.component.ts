@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { APPLICATION_STAGES } from '@shared/constants';
+import { ADMIN_ROLES, APPLICATION_STAGES } from '@shared/constants';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -12,7 +13,11 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./applicants-top-bar.component.scss'],
 })
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
-	constructor(public modalService: NgbModal, private translate: TranslateService) {}
+	constructor(
+		public modalService: NgbModal,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
@@ -86,5 +91,26 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			return { label: filter.label, answer: filter.answer };
 		});
 		return data;
+	}
+
+	canViewSuggestedCandidates(): boolean {
+		return (
+			this.currentUserService.hasAnyFixedRole() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SUGGESTED_CANDIDATES)
+		);
+	}
+
+	canUploadCv(): boolean {
+		return (
+			this.currentUserService.hasAnyFixedRole() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPLOAD_CV)
+		);
+	}
+
+	canViewAnalytics(): boolean {
+		return (
+			this.currentUserService.hasAnyFixedRole() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_ANALYTICS)
+		);
 	}
 }

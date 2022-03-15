@@ -34,7 +34,9 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/dashboard',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.isSuperAdmin(),
+				hasPermission:
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW),
 			},
 			{
 				section: 'man_power_plane',
@@ -48,7 +50,8 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					this.currentUserService.isSuperAdmin(),
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
 			},
 			{
 				section: 'man_power_plane',

@@ -4,7 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { ADMIN_ROLES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { JobPostListService } from '../../../man-power-plan/job-posts-list/job-post-list.service';
 import { UsersList } from '@shared/models/user.model';
 import { UsersService } from '../../../users/services/users.service';
@@ -104,9 +104,14 @@ export class AdvancedSearchComponent implements OnInit {
 		this.initializeForm();
 		this.loadJobTypes();
 		this.loadJobStatuses();
-		this.loadAdmins();
 		this.getCountriesList();
-		this.getOrgStructureList();
+		if (this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL)) {
+			this.loadAdmins();
+			this.getOrgStructureList();
+		} else {
+			this.formGroup.controls[this.byUser.key].disable();
+			this.formGroup.controls[this.orgStructure.key].disable();
+		}
 	}
 
 	initializeForm(): void {

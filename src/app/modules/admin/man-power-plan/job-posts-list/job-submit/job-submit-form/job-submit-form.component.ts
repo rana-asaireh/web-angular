@@ -83,6 +83,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
+	jobRecruiters: Admin[] = [];
 	today = new Date();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -1302,6 +1303,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// this means this is a new job, set the default values according to website settings
 			this.setDefaultValues(this.websiteSettings);
 		}
+
+		if (changes.formInitialValue?.currentValue?.recruitersItem) {
+			this.jobRecruiters = changes.formInitialValue?.currentValue.recruitersItem;
+		}
 	}
 
 	salaryScaleUnitChanged(): void {
@@ -1852,6 +1857,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
+		if (this.formInitialValue?.recruiters) {
+			this.ref.detectChanges();
+			this.form.patchValue({
+				recruiters: this.formInitialValue.recruiters,
+			});
+		}
 	}
 
 	loadCountries(page: number, keepOldValues: boolean, fieldName: string, term?: string): void {

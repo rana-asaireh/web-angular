@@ -12,6 +12,7 @@ import {
 	DYNAMIC_DOCUMENT,
 	MEETING_LINK_TYPES,
 	MEETING_LINK_SOURCE,
+	ADMIN_ROLES,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -411,6 +412,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isCurrentUseAJobPostRecruiter(): boolean {
 		return (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			// if there is no recruiters, allow any one
 			!this.jobPost.basic_details.recruiters.length ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
