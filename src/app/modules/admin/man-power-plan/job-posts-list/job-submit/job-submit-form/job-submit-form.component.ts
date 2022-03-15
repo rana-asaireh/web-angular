@@ -59,6 +59,7 @@ import { combineLatest, Observable } from 'rxjs';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1233,16 +1234,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.ref.detectChanges();
-				this.updateOrgStructureRelatedData({ id: this.formInitialValue.orgStructure }).subscribe(() => {
-					this.ref.detectChanges();
-					this.form.patchValue({
-						...this.formInitialValue,
-						job_template: this.formInitialValue?.job_template?._id,
-					});
-					this.selectedOrgStructure?.levels.forEach(level => {
-						this.onOrgStructureLevelUnitSelected(level, true);
-					});
-				});
+				this.assignOrgStructure();
 			}
 			if (this.formInitialValue?.job_template) {
 				this.jobTemplates = {
@@ -1302,6 +1294,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// this means this is a new job, set the default values according to website settings
 			this.setDefaultValues(this.websiteSettings);
 		}
+	}
+
+	assignOrgStructure(): void {
+		this.updateOrgStructureRelatedData({ id: this.formInitialValue.orgStructure }).subscribe(() => {
+			this.ref.detectChanges();
+			this.form.patchValue({
+				...this.formInitialValue,
+				job_template: this.formInitialValue?.job_template?._id,
+			});
+			this.selectedOrgStructure?.levels.forEach(level => {
+				this.onOrgStructureLevelUnitSelected(level, true);
+			});
+		});
 	}
 
 	salaryScaleUnitChanged(): void {
@@ -1695,13 +1700,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (!admins?.length) {
 			return [];
 		}
-		return admins.map((admin: Admin, index) => {
-			return {
-				id: index,
-				key: admin._id,
-				value: admin.full_name,
-			};
-		});
+		return populateDropDownItems(admins, 'full_name');
 	}
 
 	onOrgStructureLevelUnitRemoved(level: Level, index: number): void {
