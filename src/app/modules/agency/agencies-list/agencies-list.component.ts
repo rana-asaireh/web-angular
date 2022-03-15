@@ -41,6 +41,7 @@ export class AgenciesListComponent implements OnInit {
 	params = {}; // search api query params
 	websiteSettings!: WebsiteSettings;
 	selectedFilter = FilterStatusOptions.ACTIVE;
+	reInitFilterCategoryList = false;
 
 	constructor(
 		private translateService: TranslateService,
@@ -224,6 +225,7 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	filterChanged(event: any, isOnLoad = false): void {
+		this.reInitFilterCategoryList = false;
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
@@ -289,8 +291,9 @@ export class AgenciesListComponent implements OnInit {
 		this.formGroup.patchValue({
 			filter: 'active',
 		});
-		this.route.snapshot.queryParams = {};
+		this.reInitFilterCategoryList = true;
 		this.filtersFormGroup.reset();
+		this.getAgenciesList();
 		this.router.navigate([], {
 			relativeTo: this.route,
 			skipLocationChange: false,
