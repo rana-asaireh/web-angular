@@ -20,15 +20,16 @@
 			aria-describedby="ats-text-input"
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
+			[pattern]="input?.validation?.pattern || '.*'"
 		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
 			{{ input.config?.addonLabel }}
 		</span>
 	</div>
-	<label *ngIf="minErrorMsg" class="error-messages text-danger fs-11 my-1"
+	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
 		>{{ 'validation.minimum_value_should_be' | translate }} {{ input?.validation?.min }}</label
 	>
-	<label *ngIf="maxErrorMsg" class="error-messages text-danger fs-11 my-1"
+	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1"
 		>{{ 'validation.maximum_value_should_be' | translate }} {{ input?.validation?.max }}</label
 	>
 </div>
@@ -57,10 +58,10 @@
 			</span>
 		</div>
 	</div>
-	<label *ngIf="minErrorMsg" class="error-messages text-danger fs-11 my-1"
+	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
 		>{{ 'validation.minimum_value_should_be' | translate }} {{ input?.validation?.min }}</label
 	>
-	<label *ngIf="maxErrorMsg" class="error-messages text-danger fs-11 my-1"
+	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1"
 		>{{ 'validation.maximum_value_should_be' | translate }} {{ input?.validation?.max }}</label
 	>
 </div>

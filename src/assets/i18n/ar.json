@@ -1434,7 +1434,7 @@
 		"Validation Error": "خطأ في صحة البيانات المدخلة",
 		"The email must be in a valid format": "يجب أن يكون البريد الإلكتروني مع بناء جملة صالح",
 		"error_happened": "حدث خطأ ، يرجى المحاولة مرة أخرى",
-		"email_should_be_valid_syntax": "يجب أن يكون البريد الإلكتروني مع بناء جملة صالح",
+		"should_be_valid_syntax": "يجب أن يكون ببنية صحيحة",
 		"phone_should_be_valid_syntax": "يجب أن يكون الهاتف ببنية صحيحة",
 		"confirm_not_match_password": "تأكيد كلمة المرور يجب أن يتطابق مع تأكيد كلمة المرور",
 		"should_match": "يجب أن تتطابق مع",
