@@ -36,6 +36,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() searchReset = new EventEmitter<any>();
 	dropdowns: any = {};
 	inputRanges: any = [];
+	@Input() selectedCheckboxes: any = {};
 	searchInput: InputBase<string> = new TextBox({
 		key: 'searchInput',
 		label: 'search',
@@ -56,6 +57,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (this.reInitFilterCategoryList) {
+			this.selectedCheckboxes = {};
 			this.cachedSections = {};
 		}
 		if (changes.sections) {
@@ -93,25 +95,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 							this.cachedSections[child.key].children = child.children;
 						}
 					});
-				}
-			});
-		}
-
-		if (Object.entries(this.cachedSections).length) {
-			this.sections.forEach((section: any) => {
-				if (section.children) {
-					const clickedCategoryFilter = section.children?.filter((child: any) => {
-						return child.key === this.clickedFilterCategoryName;
-					});
-
-					if (clickedCategoryFilter.length && this.cachedSections[this.clickedFilterCategoryName]) {
-						clickedCategoryFilter[0].children = [
-							...this.cachedSections[this.clickedFilterCategoryName]?.children,
-						];
-						clickedCategoryFilter[0].checkboxes = [
-							...this.cachedSections[this.clickedFilterCategoryName]?.checkboxes,
-						];
-					}
 				}
 			});
 		}
@@ -167,6 +150,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	resetFilters(): void {
+		this.formGroup.reset();
 		this.cachedSections = {};
 		this.searchReset.emit();
 	}
@@ -191,10 +175,25 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		this.reInitFilterCategoryList = false;
 		if ($event) {
 			this.clickedFilterCategoryName = $event?.childKey ? $event?.childKey : $event.key;
-		} else {
+
+			// cache all active checkboxes
+			if (!this.selectedCheckboxes[this.clickedFilterCategoryName]) {
+				this.selectedCheckboxes[this.clickedFilterCategoryName] = [];
+			}
+			if ($event.data.control.value) {
+				this.selectedCheckboxes[this.clickedFilterCategoryName].push($event.data.input.key);
+			} else {
+				const index = this.selectedCheckboxes[this.clickedFilterCategoryName].findIndex((data: string) => {
+					return data === $event.data.input.key;
+				});
+
+				if (index > -1) {
+					this.selectedCheckboxes[this.clickedFilterCategoryName].splice(index, 1);
+				}
+			}
 		}
 
-		this.filterChanged.emit({ section, formGroupValue });
+		this.filterChanged.emit({ section, formGroupValue, selectedCheckboxes: this.selectedCheckboxes });
 	}
 
 	rangeChanged(section: any, $event: any): void {

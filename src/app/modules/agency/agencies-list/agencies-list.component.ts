@@ -19,6 +19,7 @@ import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-sch
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -51,6 +52,8 @@ export class AgenciesListComponent implements OnInit {
 		private translate: TranslateService,
 		private filterService: FiltersSchemaService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private route: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -286,7 +289,13 @@ export class AgenciesListComponent implements OnInit {
 		this.formGroup.patchValue({
 			filter: 'active',
 		});
+		this.route.snapshot.queryParams = {};
 		this.filtersFormGroup.reset();
+		this.router.navigate([], {
+			relativeTo: this.route,
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
 	}
 
 	getWebsiteSettings(): void {

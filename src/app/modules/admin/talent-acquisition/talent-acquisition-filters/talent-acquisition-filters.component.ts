@@ -52,11 +52,12 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (this.reInitFilterCategoryList) {
+			this.formGroup.reset();
+		}
 		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
 			if (simpleChanges.filters?.currentValue && this.filters && this.webSiteSettings) {
 				this.fillFilterSections();
-			} else {
-				this.setupDefaultFiltersData();
 			}
 		});
 	}
@@ -72,26 +73,16 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				this.registrationForms || undefined,
 			);
 			// attach selected values to the form
-			this.processFiltersService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, true);
+			this.processFiltersService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, true, {});
 		}
 	}
 
-	setupDefaultFiltersData(): void {
-		if (this.loadDefaultValues) {
-			this.talentAcquisitionFilterService.getDefaultFilters().subscribe((value: FilterAccordionSection[]) => {
-				this.filterSections = value;
-			});
-		} else {
-			this.filterSections = this.talentAcquisitionFilterService.getFilterFacets({}, undefined);
-		}
+	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any; selectedCheckboxes: {} }): void {
+		this.filterFormSubmitted(data.formGroupValue, data.selectedCheckboxes);
 	}
 
-	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
-		this.filterFormSubmitted(data.formGroupValue);
-	}
-
-	filterFormSubmitted(formGroupValue: any): void {
-		this.filterSubmit(formGroupValue);
+	filterFormSubmitted(formGroupValue: any, selectedCheckboxes = {}): void {
+		this.filterSubmit(formGroupValue, false, selectedCheckboxes);
 	}
 
 	getFilterItemIndex(key: string): number {
@@ -109,7 +100,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		});
 	}
 
-	filterSubmit(formGroupValue: any, isOnLoad = false): void {
+	filterSubmit(formGroupValue: any, isOnLoad = false, selectedCheckboxes = {}): void {
 		this.filterSchema = [
 			{
 				name: 'registration_form',
@@ -281,6 +272,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				filterSchema: this.filterSchema,
 				isOnLoad,
 				formValue: this.formGroup.value,
+				selectedCheckboxes,
 			});
 		}
 	}

@@ -11,6 +11,7 @@ import { CandidateSearchService } from './services/candidate-search.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-candidate-search',
@@ -28,15 +29,18 @@ export class CandidateSearchComponent implements OnInit {
 	customParams = {};
 	updateCachedSection = true;
 	reInitFilterCategoryList = true;
+	selectedCheckboxes: any = {};
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
 		private currentUserService: CurrentUserService,
+		public route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.initializeCandidateSearch();
 		this.loadCandidateSubject
 			.pipe(
 				debounceTime(DEBOUNCE_TIME),
@@ -45,16 +49,28 @@ export class CandidateSearchComponent implements OnInit {
 			.subscribe(() => {});
 	}
 
-	loadCandidates(): Observable<any> {
+	initializeCandidateSearch(): void {
+		this.loadCandidates(false).subscribe();
+	}
+
+	loadCandidates(listCandidates: boolean = true): Observable<any> {
+		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
 		this.searchQuery.page = this.pagination?.page;
-		return this.candidateSearchService.get(this.searchQuery).pipe(
+		this.searchQuery = {
+			...this.searchQuery,
+			...activeCheckboxes,
+		};
+
+		return this.candidateSearchService.get({ ...this.searchQuery, ...this.route.snapshot.queryParams }).pipe(
 			map((data: ElasticResponse) => {
 				const response = this.processFilterService.parseResponse({
 					data,
 					page: this.pagination.page,
 					customFields: this.customParams,
 				});
-				this.candidates = response.responseData;
+				if (listCandidates) {
+					this.candidates = response.responseData;
+				}
 				this.filters = response.filters;
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				scrollTo();
@@ -114,5 +130,8 @@ export class CandidateSearchComponent implements OnInit {
 		};
 		this.term = '';
 		this.filterFormGroupValue = '';
+		this.selectedCheckboxes = {};
+		this.route.snapshot.queryParams = {};
+		this.initializeCandidateSearch();
 	}
 }

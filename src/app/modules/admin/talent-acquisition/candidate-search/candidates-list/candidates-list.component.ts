@@ -86,9 +86,11 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		this.modalService.dismissAll();
 	}
 
-	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean }): void {
+	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean; selectedCheckboxes: any }): void {
 		this.filterSchema = $event.filterSchema;
-		this.filterSubmitted.emit(this.processFilterService.processFilters($event.filterSchema, $event.isOnLoad));
+		this.filterSubmitted.emit(
+			this.processFilterService.processFilters($event.filterSchema, $event.isOnLoad, $event.selectedCheckboxes),
+		);
 		this.reInitFilterCategoryList = false;
 	}
 

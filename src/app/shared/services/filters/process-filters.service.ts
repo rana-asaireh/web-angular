@@ -10,8 +10,8 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 })
 export class ProcessFiltersService {
 	constructor(private route: ActivatedRoute, private router: Router) {}
-
-	processFilters(schema: FilterValueSchema[], onLoad = false): any {
+	// selectedItem: any = {};
+	processFilters(schema: FilterValueSchema[], onLoad = false, selectedCheckboxes = {}): any {
 		let queryParams = {};
 		schema?.forEach((item: FilterValueSchema) => {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
@@ -29,14 +29,13 @@ export class ProcessFiltersService {
 				...this.route.snapshot.queryParams,
 			};
 		} else {
-			this.setupURLFilters(queryParams, schema);
+			this.setupURLFilters(queryParams, schema, selectedCheckboxes);
 		}
-
 		return queryParams;
 	}
 
 	// assign filters values to the url above
-	setupURLFilters(queryParams = {}, schema: FilterValueSchema[]): void {
+	setupURLFilters(queryParams = {}, schema: FilterValueSchema[], selectedCheckboxes = {}): void {
 		const params = {};
 		// detect url query parameter that not still existed in filter
 		Object.keys(this.route.snapshot.queryParams).forEach((key: string) => {
@@ -49,6 +48,7 @@ export class ProcessFiltersService {
 		queryParams = {
 			...params,
 			...queryParams,
+			...selectedCheckboxes,
 		};
 
 		// manipulate url query paramters
@@ -131,6 +131,7 @@ export class ProcessFiltersService {
 		filters: any,
 		filterSections: FilterAccordionSection[],
 		isOnLoad = false,
+		selectedCheckboxes: any = {},
 	): void {
 		setTimeout(() => {
 			formGroup.patchValue(filters);
@@ -199,6 +200,7 @@ export class ProcessFiltersService {
 									(filterSection: FilterAccordionSection) => filterSection.key === key,
 								)?.children as FilterAccordionSection[],
 								true,
+								selectedCheckboxes,
 							);
 						}
 					}

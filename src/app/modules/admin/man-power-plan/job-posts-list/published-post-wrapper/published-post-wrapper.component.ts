@@ -18,6 +18,7 @@ import { FilterAccordionSection } from '@shared/models/filterAccordionSection.mo
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -37,7 +38,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	filters = {};
 	formGroup: FormGroup = new FormGroup({});
 	params = [];
-
+	selectedCheckboxes: any = {};
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -48,6 +49,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		private changeRef: ChangeDetectorRef,
 		private processFilterService: ProcessFiltersService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -60,11 +62,12 @@ export class PublishedPostWrapperComponent implements OnInit {
 		});
 	}
 
-	loadPublishedPosts(params = [], isOnLoad = false): void {
+	loadPublishedPosts(params = []): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				page: this.pagination.page,
 				...params,
+				...this.selectedCheckboxes,
 				activity_status: 'published',
 				sort: 'created_at:-1',
 			})
@@ -73,19 +76,25 @@ export class PublishedPostWrapperComponent implements OnInit {
 				this.jobPostsList = response.responseData;
 				this.filters = response.filters;
 				this.postCount = data?.hits?.total?.value;
-				this.fillFilterSections(isOnLoad);
+				this.fillFilterSections();
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				scrollTo();
 			});
 	}
 
-	fillFilterSections(isOnLoad = false): void {
+	fillFilterSections(): void {
 		if (this.filters) {
 			// make a copy of teh previous selected filters
 			const preFilters = { ...this.formGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
 			// patch pre selected values
-			this.processFilterService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, isOnLoad);
+			this.processFilterService.patchPreviousFilters(
+				this.formGroup,
+				preFilters,
+				this.filterSections,
+				true,
+				this.selectedCheckboxes,
+			);
 		}
 	}
 
@@ -145,11 +154,22 @@ export class PublishedPostWrapperComponent implements OnInit {
 				single: true,
 			},
 		];
+
 		if (reset) {
+			this.selectedCheckboxes = {};
+			this.route.snapshot.queryParams = {};
+			this.formGroup.reset();
 			this.processFilterService.resetUrlFilters(filterSchema);
+			this.loadPublishedPosts();
+		} else {
+			this.selectedCheckboxes = event?.selectedCheckboxes ? event?.selectedCheckboxes : {};
+			this.params = this.processFilterService.processFilters(
+				filterSchema,
+				isOnLoad,
+				event?.selectedCheckboxes && !reset ? event.selectedCheckboxes : {},
+			);
+			this.loadPublishedPosts(this.params);
 		}
-		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
-		this.loadPublishedPosts(this.params, isOnLoad);
 	}
 
 	getFiltersSchema(): FilterAccordionSection[] {
