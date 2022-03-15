@@ -1852,6 +1852,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			options,
 		});
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
+		if (this.formInitialValue?.recruiters) {
+			this.ref.detectChanges();
+			this.form.patchValue({
+				recruiters: this.formInitialValue.recruiters,
+			});
+		}
 	}
 
 	loadCountries(page: number, keepOldValues: boolean, fieldName: string, term?: string): void {
