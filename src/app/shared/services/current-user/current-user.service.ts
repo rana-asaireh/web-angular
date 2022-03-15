@@ -131,10 +131,6 @@ export class CurrentUserService {
 		return fixedRoles.indexOf(role) > -1;
 	}
 
-	hasAnyFixedRole(): boolean {
-		return !!this.getUserRoles().length;
-	}
-
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */
