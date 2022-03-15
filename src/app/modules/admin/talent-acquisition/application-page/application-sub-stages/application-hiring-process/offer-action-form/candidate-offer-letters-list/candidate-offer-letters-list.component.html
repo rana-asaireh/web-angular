@@ -25,7 +25,7 @@
 						(clicked)="previewOffer()"
 					></hyr-button>
 					<hyr-button
-						*ngIf="withRoutingDoc"
+						*ngIf="withRoutingDoc && activeOffer.routing_doc_file"
 						type="button"
 						classes="btn-primary mt-2 btn-sm mx-1"
 						label="job_seeker.preview_routing_doc"
