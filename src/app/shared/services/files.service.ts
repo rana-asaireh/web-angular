@@ -17,4 +17,11 @@ export class FilesService {
 			}),
 		);
 	}
+
+	uploadFile(file: File, persist: boolean = false): Observable<{ file_key: string }> {
+		const formData = new FormData();
+		formData.append('file', file);
+		formData.append('persist', persist + '');
+		return this.http.post(apiPaths.files.upload, formData) as Observable<{ file_key: string }>;
+	}
 }
