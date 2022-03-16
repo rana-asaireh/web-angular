@@ -526,7 +526,6 @@ export enum DROPDOWN_VALUES {
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
-
 	JOBTYPE = 'jobType',
 	SECTOR = 'sector',
 	FUNCTIONAL_AREA = 'functionalArea',
@@ -540,6 +539,7 @@ export enum DROPDOWN_VALUES {
 	GENDER = 'gender',
 	MARITAL_STATUS = 'maritalStatus',
 	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
+	CURRENCIES = 'currencies',
 }
 
 export const COPY_JOB_POST_TYPES = {
@@ -616,6 +616,7 @@ export const TIME_ZONES: TimeZones = {
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
 	LOGIN_PROVIDERS: 'login_providers',
+	CURRENCY_EXCHANGE_SERVICES: 'currency_exchange_services',
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
@@ -681,6 +682,17 @@ export const CONTROLLER_TYPES = {
 	PHONE_INPUT: 'phone-input',
 	EMAIL: 'email',
 };
+
+export const PROFILE_FIELD_TYPES = {
+	DROPDOWN: 'dropdown',
+	MONEY: 'money',
+	NUMBER: 'number',
+	TEXT: 'text',
+	BOOLEAN: 'boolean',
+	AGE: 'age',
+	LANGUAGES: 'languages',
+};
+
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 };

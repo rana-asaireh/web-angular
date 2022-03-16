@@ -50,11 +50,6 @@
 				<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
 					<h6 class="text-capitalize">
 						{{ 'job_seeker.' + item.label | translate }}
-						{{
-							item.label === 'monthly_salary_range'
-								? '(' + websiteSettingsData.default_currency + ')'
-								: ''
-						}}
 					</h6>
 					<span
 						class="fs-14 text-capitalize"
@@ -68,6 +63,10 @@
 					}}</span>
 					<span class="fs-14" *ngIf="item.label === 'driving_license'">
 						{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
+					</span>
+					<span *ngIf="item.extraValue"> - </span>
+					<span class="fs-12 font-italic" *ngIf="item.extraValue">
+						{{ item.extraValue }}
 					</span>
 				</div>
 			</div>

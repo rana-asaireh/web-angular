@@ -10,6 +10,7 @@ import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
+import { Currency } from './currency.model';
 import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
@@ -94,6 +95,7 @@ export interface JobSeeker {
 	from_internal_database?: boolean;
 	registration_form: RegistrationFormItemModel;
 	created_at?: Date;
+	preferred_currency?: Currency;
 }
 
 export interface DocumentDetailRequested {

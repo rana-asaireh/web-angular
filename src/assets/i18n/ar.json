@@ -123,7 +123,7 @@
 		"continue_with_facebook": "الإستمرار عن طريق فيسبوك",
 		"continue_with_linkedin": "الإستمرار عن طريق لنكد ان",
 		"continue_with_sso": "الإستمرار عن طريق الSSO",
-		"no_email_found_please_enter_your_email":"لم يتم العثور على ايميل في حساب الفيسبوك، يرجى ادخال ايميل"
+		"no_email_found_please_enter_your_email": "لم يتم العثور على ايميل في حساب الفيسبوك، يرجى ادخال ايميل"
 	},
 	"settings": {
 		"exportable_fields": {
@@ -315,7 +315,8 @@
 			"age_groups": "الفئات العمرية",
 			"project_fields": "حقول المشروع",
 			"project_subfields": "الحقول الفرعية للمشروع",
-			"certificates": "الشهادات"
+			"certificates": "الشهادات",
+			"currencies": "العملات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -858,6 +859,7 @@
 			"immediately": "فوراً",
 			"in_range_offer_requisition": "طلب عرض في النطاق",
 			"above_range_offer_requisition": "طلب العرض فوق النطاق",
+			"generate_in_candidate_currency": "إنشاء بعملة المرشح",
 			"select_benefit": "اختر الفائدة"
 		},
 		"email_templates": {
@@ -1343,7 +1345,8 @@
 		"project_product": "منتج المشروع",
 		"remark": "ملاحظة",
 		"agency": "الوكالة",
-		"agencies": "الوكالات"
+		"agencies": "الوكالات",
+		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
 		"to_the_system": "الى النظام",
@@ -1526,6 +1529,7 @@
 		"immediate": "فوري",
 		"expected_monthly_salary_from": "من",
 		"expected_monthly_salary_to": "ل",
+		"salary_currency": "عملة الراتب",
 		"years_of_experience_from": "من",
 		"years_of_experience_to": "ل",
 		"skills": "مهارات",
@@ -3192,9 +3196,13 @@
 			"client_secret": "سر العميل",
 			"app_id": "رقم التطبيق",
 			"issuer": "المزود",
-            "login_url": "رابط تسجيل الدخول",
-            "logout_url": "رابط تسجيل الخروج"
-		}
+			"login_url": "رابط تسجيل الدخول",
+			"logout_url": "رابط تسجيل الخروج"
+		},
+		"default_currency": "العملة الافتراضية",
+		"currency_exchange_settings": "إعدادات تبادل العملات",
+		"currency_exchange_url": "رابط خدمة تبادل العملات",
+		"currency_exchange_key": "مفتاح خدمة تبادل العملات"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

@@ -125,7 +125,7 @@
         "continue_with_facebook": "Continue with Facebook",
         "continue_with_linkedin": "Continue with Linkedin",
         "continue_with_sso": "Continue with SSO",
-        "no_email_found_please_enter_your_email":"No email was found in your facebook account, Please enter an email"
+        "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email"
     },
     "settings": {
         "exportable_fields": {
@@ -333,7 +333,8 @@
             "age_groups": "Age Groups",
             "project_fields": "Project Fields",
             "project_subfields": "Project Subfields",
-            "certificates": "Certificates"
+            "certificates": "Certificates",
+            "currencies": "Currencies"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -926,7 +927,8 @@
             "in_range_offer_requisition": "In Range Offer Requisition",
             "above_range_offer_requisition": "Above Range Offer Requisition",
             "immediately": "Present",
-            "select_benefit": "Select Benefit"
+            "select_benefit": "Select Benefit",
+            "generate_in_candidate_currency": "Generate in candidate currency"
         },
         "email_templates": {
             "email_templates": "Email Templates",
@@ -1420,7 +1422,9 @@
         "project_product": "Project Product",
         "remark": "Remark",
         "agency": "Agency",
-        "agencies": "Agencies"
+        "agencies": "Agencies",
+        "benefits": "Benefits",
+        "preferred_currency": "Preferred Currency"
     },
     "others": {
         "to_the_system": "To The System",
@@ -1602,6 +1606,7 @@
         "immediate": "Immediate",
         "expected_monthly_salary_from": "Expected Monthly Salary From",
         "expected_monthly_salary_to": "Expected Monthly Salary To",
+        "salary_currency": "Salary currency",
         "years_of_experience_from": "Years Of Experience From",
         "years_of_experience_to": "Years Of Experience To",
         "skills": "Skills",
@@ -3387,7 +3392,11 @@
             "issuer": "Issuer",
             "login_url": "Login URL",
             "logout_url": "Logout URL"
-        }
+        },
+        "default_currency": "Default Currency",
+        "currency_exchange_settings": "Currency Exchange Settings",
+        "currency_exchange_url": "Currency Exchange Url",
+        "currency_exchange_key": "Currency Exchange Key"
     },
     "internal_database": {
         "current_status": "Current Status",

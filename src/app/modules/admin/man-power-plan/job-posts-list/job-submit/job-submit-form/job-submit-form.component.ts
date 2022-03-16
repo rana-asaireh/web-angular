@@ -61,6 +61,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { City } from '@shared/models/countries-and-cities.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
+import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -468,7 +469,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'monthly_salary_range',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
@@ -482,6 +483,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'to',
 					validation: { min: 1 },
+				},
+			],
+		},
+		{
+			groupLabel: 'salary_currency',
+			groupClasses: 'col-md-6',
+			children: [
+				{
+					classes: 'col-md-6',
+					key: 'salaryCurrency',
+					placeHolder: 'salary_currency',
+					options: [],
+					dropDownSearch: (event: any) => {
+						this.loadCurrencies({ term: event.data.term });
+					},
 				},
 			],
 		},
@@ -923,7 +939,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private currenciesService: CurrenciesService,
 	) {}
+
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
@@ -992,6 +1010,38 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
+		this.currenciesService.getAllCurrencies({ name: params.term || '' }).subscribe(data => {
+			this.populateDropdownValues(data, 'salaryCurrency');
+			if (
+				params.loadDefault &&
+				!this.form.value.salaryCurrency &&
+				this.websiteSettings?.default_currency_obj?._id
+			) {
+				this.assignDefaultCurrency();
+			}
+		});
+	}
+
+	assignDefaultCurrency(): void {
+		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
+		if (currencyField) {
+			const defaultCurrencyExistsInOptions = currencyField.options?.some(
+				option => option.key === this.websiteSettings.default_currency_obj?._id,
+			);
+			if (!defaultCurrencyExistsInOptions) {
+				currencyField.options?.push({
+					id: -1,
+					key: this.websiteSettings.default_currency_obj?._id,
+					value: this.websiteSettings.default_currency_obj?.name,
+				});
+			}
+			this.form.patchValue({
+				salaryCurrency: this.websiteSettings.default_currency_obj?._id,
+			});
+		}
+	}
+
 	loadJobTemplates(event?: any): void {
 		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: JobTemplates) => {
 			if (templates.docs.length) {
@@ -1031,7 +1081,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	getExtraDetailsFieldSchema(key: string): JobPostField | undefined {
-		return this.extraDetailsFields?.find((field: JobPostField) => field?.key === key);
+		return this.getFieldByName(key, this.extraDetailsFields);
 	}
 
 	selectJobTemplate(event?: any): void {
@@ -1345,7 +1395,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.getRegistrationForms();
 			this.loadBenefits();
 			this.getStages();
-			this.loadAssessmentTestForCandidates();
+			this.loadCurrencies({ loadDefault: true });
+			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 
@@ -1962,9 +2013,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.populateDropdownValues(response, 'minimumEducation', keepOldValues);
 			});
 	}
-	loadAssessmentTestForCandidates(/* term?: string */): void {
-		// TODO: Load Assessment Test For Candidates
-	}
 
 	loadBenefits(term: string = ''): void {
 		this.listService
@@ -2020,17 +2068,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {
-		const fieldIndex = this.extraDetailsFields.findIndex(field => {
-			return field.key === fieldName;
-		});
+		const field = this.getFieldByName(fieldName, this.extraDetailsFields);
 
-		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
-			// if keepOldValues == false and there is no data from search we must keep the old data.
-			// otherwise the data will be lost.
-			keepOldValues = !keepOldValues && !response.docs?.length ? true : false;
+		if (field && field.options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
-					this.extraDetailsFields[fieldIndex].options?.push({
+					field.options?.push({
 						id: index,
 						key: fieldObject._id,
 						value: fieldObject.job_post || fieldObject.name,
@@ -2038,9 +2081,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 			} else {
 				// i have to use splice to maintain options array reference
-				this.extraDetailsFields?.[fieldIndex]?.options?.splice(
+				field?.options?.splice(
 					0,
-					this.extraDetailsFields[fieldIndex].options?.length || 0,
+					field.options?.length || 0,
 					...(response?.docs?.map((fieldObject: any, index: number) => {
 						return {
 							id: index,
@@ -2051,8 +2094,33 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				);
 			}
 
-			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
+			this.checkIfOptionsContainItem(field.options || [], fieldName);
 		}
+	}
+
+	/**
+	 * This function will go through the list of fields (recursively)
+	 * and get the field by its name
+	 * If no matchings were found undefined will be returned
+	 *
+	 * @param fieldName Field name
+	 * @param fields list of fields
+	 * @returns Field if found, undefined if no field was found
+	 */
+	getFieldByName(fieldName: string, fields: JobPostField[]): JobPostField | undefined {
+		for (const field of fields) {
+			if (field.key === fieldName) {
+				return field;
+			}
+			if (field.children?.length) {
+				const childField = this.getFieldByName(fieldName, field.children);
+				if (childField) {
+					return childField;
+				}
+			}
+		}
+
+		return undefined;
 	}
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
@@ -2276,7 +2344,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadExtraFields(): void {
 		this.jobExtraFieldsService.findOne().subscribe(response => {
-			this.jobExtraFields = response.job_extra_fields;
+			this.jobExtraFields = response?.job_extra_fields;
 		});
 	}
 }

@@ -28,7 +28,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Unit } from '@shared/models/org-structure';
 import { Translation } from '@shared/models/translations.model';
-import { CalculatedBenefits } from '@shared/models/benefits.model';
+import { CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
@@ -97,6 +97,17 @@ export class OfferDetailsFormComponent implements OnInit {
 			isSwitch: true,
 		},
 	});
+	generateInCandidateCurrency = new Checkbox({
+		key: 'generateInCandidateCurrency',
+		label: 'settings.offer_settings.generate_in_candidate_currency',
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-0',
+			inputClasses: 'mt-3',
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	});
 	salaryScaleLevelInputs: any = [];
 	salaryScaleSelectedUnits: string[] = [];
 	offerInformation: any;
@@ -112,6 +123,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	tableStyle =
 		'<style>.main-table{font-size:9px; width:100%; border-collapse: collapse;} .main-table strong{width: 100%} .main-table .cke_show_borders table.cke_show_border > tbody > tr > td{border: 1px solid #DCDBD4;} .main-table th, .main-table td{text-align: center;padding: 0 5px;} .main-table .ltr {text-align: left} .main-table .rtl {text-align: right;font-family: "Loew Next Arabic";} .main-table .ltr * {text-align: left} .main-table .rtl * {text-align: right; font-family: "Loew Next Arabic";}</style>';
 	cellBorder = 'style="border: 1px solid #DCDBD4;"';
+	generatedCurrency?: string;
 	offerBenefitsModal!: NgbModalRef;
 	benefit: InputBase<string> = new TextBox({
 		key: 'benefit',
@@ -153,6 +165,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			salaryScaleLevels: this.fb.array([]),
 			salaryToBeOffer: this.inputsGenerator.generateFormControl(this.salaryToBeOffer),
 			benefitsInput: this.inputsGenerator.generateFormControl(this.benefitsInput),
+			generateInCandidateCurrency: this.inputsGenerator.generateFormControl(this.generateInCandidateCurrency),
 			showYearlyBenefits: this.inputsGenerator.generateFormControl(this.showYearlyBenefits),
 		});
 	}
@@ -198,39 +211,47 @@ export class OfferDetailsFormComponent implements OnInit {
 		const params = {
 			salary,
 			units: this.salaryScaleSelectedUnits,
+			use_preferred_currency: this.formGroup.value.generateInCandidateCurrency,
 		};
 		this.benefitsList = '';
-		this.applicationDetailService.calculateBenefits(this.applicationId, params).subscribe(data => {
-			if (data.length === 0) {
-				this.assignBenefits({
-					_id: null,
-					benefits: [],
-					sum: 0,
-				});
-			} else if (data.length === 1) {
-				this.assignBenefits(data[0]);
-			} else if (data.length > 1) {
-				if (this.offerBenefitsModal) {
-					this.offerBenefitsModal.dismiss();
+		this.applicationDetailService
+			.calculateBenefits(this.applicationId, params)
+			.subscribe((data: CalculatedBenefitsResponse) => {
+				this.generatedCurrency = data.is_converted
+					? this.application.jobseeker.preferred_currency?.abbreviation ||
+					  this.websiteSettings.default_currency
+					: this.websiteSettings.default_currency;
+				if (data.all_benefits.length === 0) {
+					this.assignBenefits({
+						_id: null,
+						benefits: [],
+						sum: 0,
+					});
+				} else if (data.all_benefits.length === 1) {
+					this.assignBenefits(data.all_benefits[0]);
+				} else if (data.all_benefits.length > 1) {
+					if (this.offerBenefitsModal) {
+						this.offerBenefitsModal.dismiss();
+					}
+					this.offerBenefitsModal = this.modalService.open(OfferBenefitsModalComponent, {
+						size: 'lg',
+						centered: true,
+					});
+					this.offerBenefitsModal.componentInstance.benefits = data.all_benefits;
+					this.offerBenefitsModal.componentInstance.currency = this.generatedCurrency;
+					this.offerBenefitsModal.result
+						.then(result => {
+							this.assignBenefits(result);
+						})
+						.catch(() => {});
 				}
-				this.offerBenefitsModal = this.modalService.open(OfferBenefitsModalComponent, {
-					size: 'lg',
-					centered: true,
-				});
-				this.offerBenefitsModal.componentInstance.benefits = data;
-				this.offerBenefitsModal.result
-					.then(result => {
-						this.assignBenefits(result);
-					})
-					.catch(() => {});
-			}
-		});
+			});
 	}
 
 	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
 		this.calculatedBenefits = calculatedBenefits;
 		const benefits = calculatedBenefits.benefits;
-		this.totalBenefitsValue = calculatedBenefits.sum;
+		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
 
 		if (!this.noBenefits) {
@@ -261,9 +282,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			benefits.forEach((benefit: any) => {
 				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
                         <td ${this.cellBorder}> ${
-					benefit.value
-						? parseFloat(benefit?.value).toFixed(2) + ' ' + this.websiteSettings.default_currency
-						: ''
+					benefit.value ? parseFloat(benefit?.value).toFixed(2) + ' ' + this.generatedCurrency : ''
 				}
                     </td>
                      `;
@@ -274,9 +293,7 @@ export class OfferDetailsFormComponent implements OnInit {
 					yearlyBenefits = `
                         <td ${this.cellBorder}> ${
 						benefit.value
-							? parseFloat(String(benefit?.value * 12)).toFixed(2) +
-							  ' ' +
-							  this.websiteSettings.default_currency
+							? parseFloat(String(benefit?.value * 12)).toFixed(2) + ' ' + this.generatedCurrency
 							: ''
 					}
                     </td>`;
@@ -294,14 +311,14 @@ export class OfferDetailsFormComponent implements OnInit {
 						const subBenefit = `<tr>
                         <td ${this.cellBorder} class="ltr">${info?.translations.EN.name}</td>  <td ${
 							this.cellBorder
-						}>${parseFloat(info?.value).toFixed(2)} ${this.websiteSettings.default_currency}</td>
+						}>${parseFloat(info?.value).toFixed(2)} ${this.generatedCurrency}</td>
                         `;
 						let yearlySubBenefit = '';
 						// show sub yearly Benefits
 						if (this.formGroup.value.showYearlyBenefits) {
 							yearlySubBenefit = `<td ${this.cellBorder} style="font-weight: bold;"><strong>${parseFloat(
 								String(info?.value * 12),
-							).toFixed(2)} ${this.websiteSettings.default_currency}</strong></td>`;
+							).toFixed(2)} ${this.generatedCurrency}</strong></td>`;
 						}
 						this.benefitsList +=
 							subBenefit +
@@ -318,16 +335,14 @@ export class OfferDetailsFormComponent implements OnInit {
 					'settings.offer_settings.salary_to_be_offered_en',
 				)}</strong></td>
                 <td ${this.cellBorder}><strong>${
-					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.websiteSettings.default_currency
+					this.totalBenefitsValue.toFixed(2) + ' ' + this.generatedCurrency
 				}</strong></td> `;
 
 				let totalYearlyBenefits = '';
 				// show total yearly Benefits
 				if (this.formGroup.value.showYearlyBenefits) {
 					totalYearlyBenefits = ` <td ${this.cellBorder}><strong>${
-						parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) +
-						' ' +
-						this.websiteSettings.default_currency
+						(this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.generatedCurrency
 					}</strong></td>`;
 				}
 
@@ -458,6 +473,12 @@ export class OfferDetailsFormComponent implements OnInit {
 		}
 	}
 
+	generatedCurrencyChanged(): void {
+		if (this.formGroup.value.salaryToBeOffer) {
+			this.calculateBenefits(this.formGroup.value.salaryToBeOffer);
+		}
+	}
+
 	generateSalaryScale(): void {
 		this.applicationDetailService.generateSalaryScale({ units: this.salaryScaleSelectedUnits }).subscribe(
 			(data: SalaryRange) => {
@@ -541,11 +562,11 @@ export class OfferDetailsFormComponent implements OnInit {
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
 				name: '${Monthly_Salary}',
-				value: this.totalBenefitsValue.toFixed(2) + ' ' + this.websiteSettings.default_currency,
+				value: this.totalBenefitsValue.toFixed(2) + ' ' + this.generatedCurrency,
 			},
 			{
 				name: '${Yearly_Salary}',
-				value: (this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.websiteSettings.default_currency,
+				value: (this.totalBenefitsValue * 12).toFixed(2) + ' ' + this.generatedCurrency,
 			},
 			{ name: '${Candidate_Nationality}', value: this.application?.jobseeker?.nationality?.job_seeker },
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },

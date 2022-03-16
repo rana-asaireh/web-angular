@@ -70,6 +70,13 @@
 					></hyr-form-input>
 				</div>
 			</div>
+			<div class="col-md-6 my-3">
+				<hyr-form-input
+					[input]="defaultCurrency"
+					[form]="formGroup"
+					(dropDownSearch)="dropdownSearched($event, defaultCurrency)"
+				></hyr-form-input>
+			</div>
 		</div>
 		<h6 class="my-2 fs-16">{{ 'technical_settings.interviews' | translate }}:</h6>
 		<div class="row p-2">
@@ -135,6 +142,23 @@
 				<div class="col-md-6">
 					<hyr-dynamic-input-painter [inputData]="msTeamsClientId" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
+				</div>
+			</div>
+			<h6>
+				{{ 'technical_settings.currency_exchange_settings' | translate }}
+			</h6>
+			<div class="row">
+				<div class="col-md-4">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="currencyExchangeServiceUrl"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-md-4">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="currencyExchangeServiceKey"
+					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 		</div>

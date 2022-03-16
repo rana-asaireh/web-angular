@@ -90,7 +90,10 @@ export class JobSeekerJobsService {
 		) {
 			this.mainInfoList.push({
 				label: name,
-				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to}`,
+				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to} (${extraDetails?.salary_currency?.abbreviation})`,
+				extraValue: extraDetails?.converted_expected_monthly_salary_from
+					? `${extraDetails?.converted_expected_monthly_salary_from} - ${extraDetails?.converted_expected_monthly_salary_to} (${extraDetails?.converted_currency})`
+					: null,
 			});
 		} else if (name === 'languages') {
 			this.mainInfoList.push({
