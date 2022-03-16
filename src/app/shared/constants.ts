@@ -313,6 +313,12 @@ export const FIXED_ROLES = {
 		fixed: true,
 		key: 'approver',
 	},
+	officer: {
+		name: 'Onboarding officer',
+		permissions: [],
+		fixed: true,
+		key: 'onboarding_officer',
+	},
 };
 
 export const FIXED_ROLES_KEYS = {
