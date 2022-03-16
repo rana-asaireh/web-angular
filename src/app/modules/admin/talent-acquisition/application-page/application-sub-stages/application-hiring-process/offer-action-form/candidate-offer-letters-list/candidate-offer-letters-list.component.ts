@@ -9,6 +9,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -20,6 +21,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
 	@Input() activeOffer!: HiringOfferModel;
 	@Input() applicationId!: string;
+	@Input() application!: Applicant;
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
@@ -58,9 +60,11 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	}
 
 	isOfferWithRoutingDoc(): void {
-		this.withRoutingDoc = this.jobPost.stages_clone.some((stage: Stage) => {
-			return stage.with_routing_doc;
+		const currentClonedStage = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
 		});
+
+		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
 	}
 
 	// TODO:: hide when routing doc disabled

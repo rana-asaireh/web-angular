@@ -33,6 +33,7 @@ import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benef
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -141,14 +142,19 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
-		if (this.websiteSettings.show_routing_docs) {
+		if (this.websiteSettings?.show_routing_docs) {
 			this.getRoutingDocs();
 			this.isOfferWithRoutingDoc();
 		}
 	}
 
 	ngOnChanges(): void {
-		this.isOfferWithRoutingDoc();
+		if (this.websiteSettings?.show_routing_docs) {
+			this.getRoutingDocs();
+			this.isOfferWithRoutingDoc();
+		} else {
+			this.withRoutingDoc = false;
+		}
 	}
 
 	get offerLetters(): FormArray {
@@ -164,9 +170,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	isOfferWithRoutingDoc(): void {
-		this.withRoutingDoc = this.application?.current_stage.stage.with_routing_doc
-			? this.application?.current_stage.stage.with_routing_doc
-			: false;
+		const currentClonedStage = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
+
+		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
 	}
 
 	getCurrentUserData(): void {
