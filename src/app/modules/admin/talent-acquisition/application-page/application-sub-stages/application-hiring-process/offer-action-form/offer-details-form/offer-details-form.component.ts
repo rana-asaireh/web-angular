@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -33,14 +33,13 @@ import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benef
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
-import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
 	styleUrls: ['./offer-details-form.component.scss'],
 })
-export class OfferDetailsFormComponent implements OnInit {
+export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private applicationDetailService: ApplicationDetailService,
@@ -148,6 +147,10 @@ export class OfferDetailsFormComponent implements OnInit {
 		}
 	}
 
+	ngOnChanges(): void {
+		this.isOfferWithRoutingDoc();
+	}
+
 	get offerLetters(): FormArray {
 		return this.formGroup.get('offerLetters') as FormArray;
 	}
@@ -161,9 +164,9 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	isOfferWithRoutingDoc(): void {
-		this.withRoutingDoc = this.jobPost.stages_clone.some((stage: Stage) => {
-			return stage.with_routing_doc;
-		});
+		this.withRoutingDoc = this.application?.current_stage.stage.with_routing_doc
+			? this.application?.current_stage.stage.with_routing_doc
+			: false;
 	}
 
 	getCurrentUserData(): void {
