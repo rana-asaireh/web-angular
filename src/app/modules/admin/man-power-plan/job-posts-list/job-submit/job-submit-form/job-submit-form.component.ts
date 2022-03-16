@@ -50,6 +50,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { TranslateService } from '@ngx-translate/core';
+import { City } from '@shared/models/countries-and-cities.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -286,6 +287,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			dropdownChanged: (event: any) => {
 				// here we need to load cities for selected country
 				this.selectedCountry = event.id;
+				this.form.controls.cityOfTheJob?.patchValue(null);
 				this.loadCountryCities(1, false);
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
@@ -1269,6 +1271,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}),
 				country: websiteSettings.default_values.job_post_country_of_residence?._id,
 				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
+				cityOfTheJob: websiteSettings.default_values.job_post_city?._id,
+				visaStatus: websiteSettings.default_values.job_post_visa_status?._id,
 			});
 			if (websiteSettings.default_values.job_post_country_of_residence) {
 				this.selectedCountry = websiteSettings.default_values.job_post_country_of_residence._id;
@@ -1700,10 +1704,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadCountryCities(page: number, keepOldValues: boolean, term?: string): void {
+		const userCity: City | undefined = this.websiteSettings.default_values?.job_post_city;
+
 		if (this.selectedCountry) {
 			this.countriesAndCitiesService
 				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
+					if (userCity && userCity.country === this.selectedCountry) {
+						const userCityExist = response.docs.some((city: { key: string }) => city.key === userCity?._id);
+						if (!userCityExist) {
+							response.docs.unshift({
+								...userCity,
+							});
+						}
+					}
 					this.cityOfTheJobInfo = { cityOfTheJobList: response, term: term || '' };
 					this.populateDropdownValues(response, 'cityOfTheJob', keepOldValues);
 				});

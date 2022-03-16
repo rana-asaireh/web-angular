@@ -40,4 +40,7 @@ export interface WebsiteSettingsDefaultValues {
 	jobseeker_country_of_residence?: DropdownListItem;
 	jobseeker_nationality?: DropdownListItem;
 	jobseeker_sector?: DropdownListItem;
+	job_post_city?: DropdownListItem;
+	job_post_visa_status?: DropdownListItem;
+	interview_time_zone?: DropdownListItem;
 }

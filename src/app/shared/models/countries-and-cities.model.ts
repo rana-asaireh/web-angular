@@ -21,6 +21,7 @@ export interface City {
 	job_seeker?: string;
 	_id: string;
 	deleted?: boolean;
+	country?: string;
 }
 export interface CountriesList {
 	docs: Country[];

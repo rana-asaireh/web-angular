@@ -18,6 +18,9 @@ import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { City } from '@shared/models/countries-and-cities.model';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -71,6 +74,16 @@ export class SettingsFormComponent implements OnInit {
 			currentOption: {},
 		},
 	});
+	jobPostCity = new Dropdown({
+		key: 'job_post_city',
+		value: '',
+		label: 'man_power_plan.city_of_the_job',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+		},
+	});
 	jobPostNationality = new Dropdown({
 		key: 'job_post_nationality',
 		value: '',
@@ -80,6 +93,16 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			isSearchable: true,
 			currentOption: {},
+		},
+	});
+	jobPostVisaStatus = new Dropdown({
+		key: 'job_post_visa_status',
+		value: '',
+		label: 'man_power_plan.visa_status',
+		placeholder: 'man_power_plan.select',
+		options: [],
+		config: {
+			isSearchable: true,
 		},
 	});
 	jobPostSector = new Dropdown({
@@ -186,6 +209,17 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+	interviewTimeZone = new Dropdown({
+		key: 'interview_time_zone',
+		value: '',
+		label: 'technical_settings.interview_time_zone',
+		placeholder: 'man_power_plan.select',
+		options: [],
+		config: {
+			isSearchable: true,
+		},
+	});
+	selectedCountryId = '';
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -194,6 +228,8 @@ export class SettingsFormComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private listService: ListService,
 		private ref: ChangeDetectorRef,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private timezonesService: TimezonesService,
 	) {}
 
 	ngOnInit(): void {
@@ -207,7 +243,9 @@ export class SettingsFormComponent implements OnInit {
 			this.jobSeekerNationality,
 			this.jobSeekerSector,
 			this.jobPostCountryOfResidence,
+			this.jobPostCity,
 			this.jobPostNationality,
+			this.jobPostVisaStatus,
 			this.jobPostSector,
 			this.addNationalId,
 			this.canSeeStages,
@@ -215,6 +253,7 @@ export class SettingsFormComponent implements OnInit {
 			this.preventApplyForMoreThanOneJob,
 			this.scriptsTextArea,
 			this.hiddenFields,
+			this.interviewTimeZone,
 		]);
 
 		combineLatest([
@@ -222,13 +261,16 @@ export class SettingsFormComponent implements OnInit {
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
-		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost]) => {
+			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
+			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
+		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost, visaStatusJobPost]) => {
 			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
 			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
 			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
 			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
 			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
 			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
+			this.jobPostVisaStatus.options = populateDropDownItems(visaStatusJobPost.docs, 'job_post');
 		});
 	}
 
@@ -244,6 +286,9 @@ export class SettingsFormComponent implements OnInit {
 					jobseeker_country_of_residence: websiteSettings.default_values.jobseeker_country_of_residence?._id,
 					jobseeker_nationality: websiteSettings.default_values.jobseeker_nationality?._id,
 					jobseeker_sector: websiteSettings.default_values.jobseeker_sector?._id,
+					job_post_city: websiteSettings.default_values.job_post_city?._id,
+					job_post_visa_status: websiteSettings.default_values.job_post_visa_status?._id,
+					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
@@ -258,6 +303,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
+			if (formValue.job_post_country_of_residence) {
+				this.selectedCountryId = formValue.job_post_country_of_residence;
+				this.getCitiesList();
+			}
+			this.loadTimeZones();
 			this.setupFormInputsOptions(websiteSettings);
 		});
 	}
@@ -268,6 +318,45 @@ export class SettingsFormComponent implements OnInit {
 
 	loadCountries(type: string, term?: string): Observable<List> {
 		return this.listService.getList(apiPaths.admin.dropdownValues.countries, { name: term }, type);
+	}
+
+	loadVisaStatus(type: string, term?: string): Observable<List> {
+		return this.listService.getList(apiPaths.admin.dropdownValues.visaStatuses, { name: term }, type);
+	}
+
+	countryCleared(): void {
+		this.formGroup.controls.job_post_city?.patchValue(null);
+		this.jobPostCity.options = [];
+	}
+
+	getCitiesList(searchQuery: any = ''): void {
+		const userCity: City = this.websiteSettings.default_values?.job_post_city;
+		if (this.selectedCountryId) {
+			this.countriesAndCitiesService
+				.getCitiesList(
+					this.selectedCountryId,
+					{ name: searchQuery?.data?.term },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				)
+				.subscribe((data: any) => {
+					if (userCity && userCity.country === this.selectedCountryId) {
+						const userCityExist = data.docs.some((city: { key: any }) => city.key === userCity._id);
+						if (!userCityExist) {
+							data.docs.unshift({
+								...userCity,
+							});
+						}
+					}
+
+					this.jobPostCity.options = populateDropDownItems(data.docs);
+				});
+		}
+	}
+
+	loadTimeZones(): void {
+		this.timezonesService.loadTimeZones().subscribe(data => {
+			this.interviewTimeZone.options = populateDropDownItems(data);
+		});
 	}
 
 	dropdownSearched(event: any, input: InputBase): void {
@@ -299,6 +388,15 @@ export class SettingsFormComponent implements OnInit {
 		});
 	}
 
+	countryChanged(event: any): void {
+		this.selectedCountryId = event.id;
+		if (this.selectedCountryId) {
+			// reset cities and universities
+			this.formGroup.controls.job_post_city?.patchValue(null);
+			this.getCitiesList();
+		}
+	}
+
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
@@ -322,6 +420,15 @@ export class SettingsFormComponent implements OnInit {
 					}),
 					...(this.formGroup.value.jobseeker_sector && {
 						jobseeker_sector: this.formGroup.value.jobseeker_sector,
+					}),
+					...(this.formGroup.value.job_post_city && {
+						job_post_city: this.formGroup.value.job_post_city,
+					}),
+					...(this.formGroup.value.job_post_visa_status && {
+						job_post_visa_status: this.formGroup.value.job_post_visa_status,
+					}),
+					...(this.formGroup.value.interview_time_zone && {
+						interview_time_zone: this.formGroup.value.interview_time_zone,
 					}),
 				},
 				hidden_fields: this.formGroup.value.hidden_fields?.map((item: any) => {

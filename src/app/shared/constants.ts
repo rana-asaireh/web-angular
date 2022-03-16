@@ -677,6 +677,7 @@ export const CONTROLLER_TYPES = {
 	TEXTAREA: 'textarea',
 	COUNTER: 'counter',
 	PHONE_INPUT: 'phone-input',
+	EMAIL: 'email',
 };
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
@@ -696,3 +697,9 @@ export const MEETING_LINK_SOURCE = {
 	GENERATED: 'generated',
 	MANUAL: 'manual',
 };
+
+export const EMAIL_VALIDATOR_REGEX = new RegExp('^[a-z0-9._%+-]+@[a-z0-9-]{3,}[.]+[a-z]{2,4}$', 'i');
+export const ALPHA_REGEX = /^[a-zA-Z0-9\-.'_ ]+$/;
+export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9-]*(?<!-)$/;
+export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
+export const WILD_REGREX = /.*/;
