@@ -58,6 +58,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
+	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost;
 	shareToAgencyModalReference: NgbModalRef | null = null;
@@ -88,6 +89,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
+			{
+				key: 'view_documents',
+				icon: 'description',
+				modal: this.viewDocumentsModal,
+				size: 'lg',
+				title: 'talent_acquisition.view_documents',
+				isAllowed: this.permissionsService.isAllowedAction('view_documents'),
+			},
 			{
 				key: 'rank_application',
 				icon: 'trending_up',
@@ -151,6 +160,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.show_history',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
+				size: 'lg',
 				isAllowed: this.permissionsService.isAllowedAction('show_applicant_history'),
 			},
 			{
@@ -260,7 +270,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	showModal(action: any): void {
 		this.activeModalAction = action.action;
-		const modalSize = action.actionName === 'showHistory' ? 'lg' : 'md';
+		const modalSize = action.size || 'md';
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -358,6 +368,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	shareProfileVideo(): void {}
+
+	closeViewDocumentsModal(): void {
+		this.closeModal();
+	}
 
 	shortToJob(selectedJob: string): void {
 		this.talentAcquisitionService.shortToJob(this.applicantData._id, selectedJob).subscribe(() => {

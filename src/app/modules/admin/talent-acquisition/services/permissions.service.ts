@@ -68,6 +68,11 @@ export class PermissionsService {
 			action === 'add_to_folder'
 		) {
 			return !this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
+		} else if (action === 'view_documents') {
+			return (
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS)
+			);
 		}
 		return true;
 	}
