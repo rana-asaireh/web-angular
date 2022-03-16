@@ -1422,11 +1422,12 @@
         "project_product": "Project Product",
         "remark": "Remark",
         "agency": "Agency",
-        "agencies": "Agencies",
         "benefits": "Benefits",
-        "preferred_currency": "Preferred Currency"
+        "preferred_currency": "Preferred Currency",
+        "agencies": "Agencies"
     },
     "others": {
+        "orgstruct_selection": "Organization structure selection",
         "to_the_system": "To The System",
         "import": "Import",
         "submit": "Submit",

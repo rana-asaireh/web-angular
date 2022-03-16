@@ -106,10 +106,23 @@ export class JobPostImportModalComponent implements OnInit {
 				const rows: any[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
+					let header: Excel.Row;
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
-							const rowObject = this.jobPostImportService.parseRow(row);
-							rows.push(rowObject);
+							try {
+								const rowObject = this.jobPostImportService.parseRow(row, header);
+								rows.push(rowObject);
+							} catch (e: any) {
+								this.toastService.show(
+									this.translateService.instant(`${e?.message} at row: ${index}`),
+									{
+										classname: 'bg-danger text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
+							}
+						} else {
+							header = row;
 						}
 					});
 					if (rows.length) {

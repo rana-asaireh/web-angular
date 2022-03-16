@@ -5,9 +5,14 @@ export interface Error {
 	param: string;
 	location: string;
 }
+export interface ErrorWrapper {
+	message: string;
+	error: string;
+	status: number;
+}
 
 export interface ErrorResponse extends HttpErrorResponse {
 	message: string;
-	error: { errors: Error[] };
+	error: { errors: Error[]; error?: ErrorWrapper };
 	status_code: number;
 }

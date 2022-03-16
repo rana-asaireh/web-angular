@@ -1349,6 +1349,7 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
+        "orgstruct_selection": "اختيار الهيكل التنظيمي",
 		"to_the_system": "الى النظام",
 		"import": "استيراد",
 		"submit": "حفظ",
