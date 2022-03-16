@@ -220,6 +220,14 @@ export class SettingsFormComponent implements OnInit {
 		},
 	});
 	selectedCountryId = '';
+	companyDomain: DynamicInput = {
+		key: 'company_domain',
+		label: 'technical_settings.company_domain',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -301,6 +309,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
+			formValue.company_domain = websiteSettings?.company_domain || '';
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -445,6 +454,7 @@ export class SettingsFormComponent implements OnInit {
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),
+				company_domain: this.formGroup.getRawValue().company_domain,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

@@ -3085,6 +3085,7 @@
         }
 	},
 	"technical_settings": {
+		"company_domain": "دومين الشركة",
 		"interviews": "المقابلات",
         "interview_time_zone": "المنطقة الزمنية للمقابلة",
 		"add_national_id": "أضف الرقم الوطني",

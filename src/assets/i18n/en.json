@@ -3266,6 +3266,7 @@
         }
     },
     "technical_settings": {
+        "company_domain": "Company domain",
         "interviews": "Interviews",
         "interview_time_zone": "Interview Time Zone",
         "add_national_id": "Add National ID",
