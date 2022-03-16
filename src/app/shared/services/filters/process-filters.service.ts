@@ -105,16 +105,29 @@ export class ProcessFiltersService {
 			// prepare filters aggregations
 			Object.keys(data?.aggregations).forEach(key => {
 				const item: Aggregations = data.aggregations[key];
-				filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
-					return {
-						_id: bucket.key,
-						count: bucket.doc_count,
-						value: {
+				if (item.value) {
+					filters[key] = item.value.buckets?.map((bucket: AggregationBucket) => {
+						return {
 							_id: bucket.key,
-							job_seeker: bucket.value?.buckets[0]?.key,
-						},
-					};
-				});
+							count: bucket.doc_count,
+							value: {
+								_id: bucket.key,
+								job_seeker: bucket.value?.buckets[0]?.key,
+							},
+						};
+					});
+				} else {
+					filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
+						return {
+							_id: bucket.key,
+							count: bucket.doc_count,
+							value: {
+								_id: bucket.key,
+								job_seeker: bucket.value?.buckets[0]?.key,
+							},
+						};
+					});
+				}
 			});
 		}
 		// scroll to top on filters response
