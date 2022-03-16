@@ -129,6 +129,7 @@ export const ADMIN_ROLES = {
 	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
+	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',

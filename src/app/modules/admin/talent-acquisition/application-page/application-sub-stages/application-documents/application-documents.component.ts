@@ -43,7 +43,7 @@ export class ApplicationDocumentsComponent implements OnInit {
 		documents.forEach(document => {
 			if (document.created_by.type === USER_TYPES.ADMIN) {
 				document.roles = document.created_by.roles
-					.map(role => role.translations[lang]?.name || role.name)
+					.map(role => (role?.translations ? role.translations[lang].name : role.name))
 					.join(', ');
 			} else {
 				document.roles = document.created_by.type;
