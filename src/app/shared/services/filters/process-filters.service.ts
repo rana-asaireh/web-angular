@@ -10,7 +10,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 })
 export class ProcessFiltersService {
 	constructor(private route: ActivatedRoute, private router: Router) {}
-	// selectedItem: any = {};
+
 	processFilters(schema: FilterValueSchema[], onLoad = false, selectedCheckboxes = {}): any {
 		let queryParams = {};
 		schema?.forEach((item: FilterValueSchema) => {

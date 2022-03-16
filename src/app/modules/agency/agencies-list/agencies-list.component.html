@@ -6,7 +6,7 @@
 				class="pr-3"
 				[formGroup]="filtersFormGroup"
 				[sections]="filterSections"
-				(formSubmitted)="filterChanged($event)"
+				(formSubmitted)="filterChanged($event, true)"
 				(filterChanged)="filterChanged($event)"
 				(searchReset)="reset()"
 				[reInitFilterCategoryList]="reInitFilterCategoryList"

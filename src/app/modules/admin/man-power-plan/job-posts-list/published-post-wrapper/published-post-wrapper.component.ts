@@ -39,6 +39,8 @@ export class PublishedPostWrapperComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	params = [];
 	selectedCheckboxes: any = {};
+	reInitFilterCategoryList = false;
+
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -109,6 +111,14 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		}
+	}
+
+	// TODO:: to be enhanced on refactor
+	reInitFilterCategory(): void {
+		this.reInitFilterCategoryList = false;
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
 	}
 
 	filterFormSubmitted(event: any, isOnLoad = false, reset = false): void {

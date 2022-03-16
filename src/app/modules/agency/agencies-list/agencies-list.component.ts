@@ -225,7 +225,7 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	filterChanged(event: any, isOnLoad = false): void {
-		this.reInitFilterCategoryList = false;
+		this.reInitFilterCategoryList = isOnLoad;
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
@@ -287,11 +287,14 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	reset(): void {
+		this.reInitFilterCategoryList = false;
 		this.params = {};
 		this.formGroup.patchValue({
 			filter: 'active',
 		});
-		this.reInitFilterCategoryList = true;
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
 		this.filtersFormGroup.reset();
 		this.getAgenciesList();
 		this.router.navigate([], {

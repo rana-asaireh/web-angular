@@ -81,7 +81,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	generateFieldsInputs(): void {
 		if (this.updateCachedSection) {
 			this.sections?.forEach((section: any) => {
-				if (section.dropDownChildren) {
+				if (section.dropDownChildren || section.type === 'accordion') {
 					if (this.clickedFilterCategoryName !== section.key || this.reInitFilterCategoryList) {
 						this.cachedSections[section.key] = {};
 						this.cachedSections[section.key].checkboxes = section.checkboxes;
