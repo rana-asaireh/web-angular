@@ -1,12 +1,19 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, NgZone } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { environment } from 'src/environments/environment';
 import { ValidationMsgService } from '@shared/services/validation-error-msg/validation-error-msg.service';
+import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
+import { ServiceProvider } from '@shared/models/service-provider.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
+import { UserData } from '@shared/models/user.model';
+import { ActiveService } from '@shared/models/service-provider.model';
+
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -16,6 +23,7 @@ export class LoginComponent implements OnInit {
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
+	loginProviders: ServiceProvider[] = [];
 
 	constructor(
 		private authService: AuthService,
@@ -25,6 +33,9 @@ export class LoginComponent implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private validationMsgService: ValidationMsgService,
+		private serviceProviderService: ServiceProviderService,
+		private modalService: NgbModal,
+		private ngZone: NgZone,
 	) {}
 
 	ngOnInit(): void {
@@ -45,6 +56,65 @@ export class LoginComponent implements OnInit {
 		} else if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
+		const type = this.activatedRoute.snapshot.queryParams.type;
+		if (type === LOGIN_PROVIDERS.LINKEDIN) {
+			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
+		}
+		this.loadLoginProviders();
+	}
+
+	loadLoginProviders(): void {
+		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
+			const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
+			if (facebookProvider) {
+				this.loadFacebookScript(facebookProvider);
+			}
+
+			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
+			if (ssoProvider) {
+				this.initializeSSO(ssoProvider);
+			}
+			this.loginProviders = data;
+		});
+	}
+
+	loadFacebookScript(facebook: ServiceProvider): void {
+		const initFuncName = 'fbAsyncInit';
+		window[initFuncName] = () => {
+			FB.init({
+				appId: facebook.required_fields.app_id,
+				autoLogAppEvents: true,
+				xfbml: true,
+				version: 'v12.0',
+			});
+		};
+		const facebookScript = document.createElement('script');
+		facebookScript.src = 'https://connect.facebook.net/en_US/all.js';
+		facebookScript.async = true;
+		facebookScript.defer = true;
+		facebookScript.crossOrigin = 'anonymous';
+		document.head.appendChild(facebookScript);
+	}
+
+	initializeSSO(ssoProvider: ActiveService): void {
+		this.authService.initSso(ssoProvider).subscribe(() => {
+			if (this.activatedRoute.routeConfig?.path === 'sso') {
+				this.isLoading = true;
+				this.errorMsg = '';
+				this.authService.ssoLogin().subscribe(
+					(userData: UserData) => {
+						if (userData) {
+							this.isLoading = false;
+							this.onLoginPassed();
+						}
+					},
+					error => {
+						this.isLoading = false;
+						this.errorMsg = error?.error?.message;
+					},
+				);
+			}
+		});
 	}
 
 	submitLogin = (loginData: any) => {
@@ -53,26 +123,30 @@ export class LoginComponent implements OnInit {
 		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;
-				if (this.returnUrl) {
-					this.router.navigate([this.returnUrl]).then(
-						success => {
-							if (!success) {
-								this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-							}
-						},
-						() => {
-							this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-						},
-					);
-				} else {
-					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-				}
+				this.onLoginPassed();
 			},
 			error => {
 				this.isLoading = false;
 				this.errorMsg = this.validationMsgService.getValidationMsgFromErrorResponse(error);
 			},
 		);
+	};
+
+	onLoginPassed = (): void => {
+		if (this.returnUrl) {
+			this.router.navigate([this.returnUrl]).then(
+				success => {
+					if (!success) {
+						this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+					}
+				},
+				() => {
+					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				},
+			);
+		} else {
+			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+		}
 	};
 
 	loginFormSubmitted = (loginData: any) => {
@@ -83,4 +157,91 @@ export class LoginComponent implements OnInit {
 			});
 		});
 	};
+
+	linkedinLogin = (code: string): void => {
+		if (!code) {
+			return;
+		}
+		this.isLoading = true;
+		this.authService.linkedinLogin(code).subscribe(
+			() => {
+				this.onLoginPassed();
+			},
+			error => {
+				this.isLoading = false;
+				this.errorMsg = error?.error?.message;
+			},
+		);
+	};
+
+	facebookLoginSubmitted = (): void => {
+		this.authService.getFacebookInformation().subscribe(
+			(data: { email?: string; accessToken: string }) => {
+				if (!data.email) {
+					this.ngZone.run(() => {
+						this.openEmailDialog(data.accessToken);
+					});
+				} else {
+					this.continueWithFacebookLogin({ access_token: data.accessToken });
+				}
+			},
+			error => {
+				this.toastService.show(this.translateService.instant(`validation.${error.error.message}`), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
+	};
+
+	openEmailDialog(accessToken: string): void {
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.header = this.translateService.instant('login.enter_your_email');
+		modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
+			'login.no_email_found_please_enter_your_email',
+		)}</h5>`;
+		modal.componentInstance.type = MODAL_TYPES.FORM;
+		modal.componentInstance.inputs = [
+			{
+				key: 'email',
+				label: 'login.email',
+				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				validations: {
+					exists: true,
+					email: true,
+				},
+			},
+		];
+		modal.result
+			.then((result: { email: string }) => {
+				this.continueWithFacebookLogin({
+					access_token: accessToken,
+					email: result.email,
+				});
+			})
+			.catch(() => {});
+	}
+
+	continueWithFacebookLogin(data: { access_token: string; email?: string }): void {
+		this.errorMsg = '';
+		this.isLoading = true;
+		this.authService.facebookLogin(data).subscribe(
+			(userData: UserData) => {
+				// If user is confirmed continue with login
+				if (userData.user.confirmed) {
+					this.onLoginPassed();
+				} else {
+					this.toastService.show(this.translateService.instant('validation.please_confirm_your_account'), {
+						classname: 'bg-warning text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				}
+				this.isLoading = false;
+			},
+			error => {
+				this.errorMsg = error?.error?.message;
+				this.isLoading = false;
+			},
+		);
+	}
 }

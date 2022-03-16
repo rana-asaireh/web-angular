@@ -121,7 +121,11 @@
         "privacy_policy": "Privacy Policy",
         "and": "and",
         "terms_of_service": "Terms of Service",
-        "apply": "apply"
+        "apply": "apply",
+        "continue_with_facebook": "Continue with Facebook",
+        "continue_with_linkedin": "Continue with Linkedin",
+        "continue_with_sso": "Continue with SSO",
+        "no_email_found_please_enter_your_email":"No email was found in your facebook account, Please enter an email"
     },
     "settings": {
         "exportable_fields": {
@@ -1495,7 +1499,8 @@
         "select": "Select",
         "submit_pdf": "Submit PDF",
         "clear": "Clear",
-        "download_all": "Download All"
+        "download_all": "Download All",
+        "or": "Or"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -3370,6 +3375,15 @@
             "enabled": "Enabled",
             "api_link": "MSTeams API Link",
             "client_id": "MSTeams Client Id"
+        },
+        "login_providers": {
+            "login_providers": "Login Providers",
+            "client_id": "Client id",
+            "client_secret": "Client Secret",
+            "app_id": "App id",
+            "issuer": "Issuer",
+            "login_url": "Login URL",
+            "logout_url": "Logout URL"
         }
     },
     "internal_database": {

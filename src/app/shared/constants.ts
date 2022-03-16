@@ -614,6 +614,7 @@ export const TIME_ZONES: TimeZones = {
 
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
+	LOGIN_PROVIDERS: 'login_providers',
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
@@ -703,3 +704,8 @@ export const ALPHA_REGEX = /^[a-zA-Z0-9\-.'_ ]+$/;
 export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9-]*(?<!-)$/;
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 export const WILD_REGREX = /.*/;
+export const LOGIN_PROVIDERS = {
+	FACEBOOK: 'facebook',
+	LINKEDIN: 'linkedin',
+	SSO: 'sso',
+};

@@ -220,6 +220,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	});
 	selectedCountryId = '';
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -275,7 +276,7 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
 			if (websiteSettings.default_values) {
