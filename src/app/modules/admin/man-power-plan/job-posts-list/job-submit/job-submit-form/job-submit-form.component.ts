@@ -1429,6 +1429,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const params = [
 					{ name: 'limit', value: '1000' },
 					{ name: 'org_structures', value: this.selectedOrgStructure._id },
+					{ name: 'status', value: 'active' },
 				];
 				this.addLevelsFormGroup();
 				combineLatest([
@@ -1634,6 +1635,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 										name: 'limit',
 										value: '1000',
 									},
+									{ name: 'status', value: 'active' },
 								])
 								.subscribe((allHiringManagers: AdminsList) => {
 									hiringManagerSchema.options = this.convertAdminsToOptions(allHiringManagers.docs);
@@ -1813,7 +1815,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				!this.currentUserService.getUserData().user.admin_org_structures?.length)
 		) {
 			this.usersService
-				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }])
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
+					{ name: 'limit', value: '1000' },
+					{ name: 'status', value: 'active' },
+				])
 				.subscribe((allRecruitres: AdminsList) => {
 					this.prepareRecruitersInput(this.convertAdminsToOptions(allRecruitres.docs));
 				});
