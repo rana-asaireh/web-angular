@@ -35,6 +35,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() actions: string[] = [];
 	@Input() openApplicationDetails = true;
 	@Input() hideTags = false;
+	@Input() showJobTitle = false;
 	@Input() selectable = false;
 	@Input() isSelected: boolean | undefined = false;
 	@Output() applicantToggled = new EventEmitter();

@@ -389,8 +389,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return this.item.can_confirm?.includes(IN_CHARGE.CANDIDATE);
 		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 			return this.item.can_confirm?.includes(IN_CHARGE.AGENCY);
+		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
+			return this.isOfficerAndCanApprove;
 		} else {
-			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER) || this.isOfficerAndCanApprove;
+			// check if recruiter
+			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
 		}
 	}
 
