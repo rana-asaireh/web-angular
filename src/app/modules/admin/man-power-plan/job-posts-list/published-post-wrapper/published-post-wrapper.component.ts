@@ -74,7 +74,10 @@ export class PublishedPostWrapperComponent implements OnInit {
 				sort: 'created_at:-1',
 			})
 			.subscribe((data: any) => {
-				const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
+				const response = this.processFilterService.parseResponse(
+					{ data, page: this.pagination.page },
+					this.filterSections,
+				);
 				this.jobPostsList = response.responseData;
 				this.filters = response.filters;
 				this.postCount = data?.hits?.total?.value;
@@ -130,7 +133,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 			},
 			{
 				name: 'availability_status',
-				control: formGroupValue?.status,
+				control: formGroupValue?.availability_status,
 			},
 			{
 				name: 'job_type',
@@ -215,7 +218,8 @@ export class PublishedPostWrapperComponent implements OnInit {
 			},
 			{
 				type: 'accordion',
-				key: 'org_structure',
+				key: 'org_structures',
+				mapperKey: 'org_structure',
 				title: this.translate.instant('man_power_plan.orgStructures'),
 				children: [],
 				scope: this.userOrgStructures,
@@ -231,7 +235,8 @@ export class PublishedPostWrapperComponent implements OnInit {
 			},
 			{
 				type: 'accordion',
-				key: 'status',
+				key: 'availability_status',
+				mapperKey: 'status',
 				title: this.translate.instant('man_power_plan.status'),
 				children: [],
 				dropDownChildren: true,

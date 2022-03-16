@@ -79,7 +79,7 @@ export class ProcessFiltersService {
 		return null;
 	}
 
-	parseResponse(params: { data: any; page: number; customFields?: {}; limit?: number }): any {
+	parseResponse(params: { data: any; page: number; customFields?: {}; limit?: number }, filterSections?: any[]): any {
 		const { data, page, customFields, limit } = params;
 		// flatten elastic response
 		const applicantsList = data?.hits?.hits?.map((item: Hit) => {
@@ -104,8 +104,10 @@ export class ProcessFiltersService {
 		if (data?.aggregations) {
 			// prepare filters aggregations
 			Object.keys(data?.aggregations).forEach(key => {
+				// get section key from filter sections based on elasticSearchKey property, if there is no property, take aggregation key
+				const section = filterSections?.find(sectionObject => sectionObject.mapperKey === key);
 				const item: Aggregations = data.aggregations[key];
-				filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
+				filters[section?.key || key] = item.buckets?.map((bucket: AggregationBucket) => {
 					return {
 						_id: bucket.key,
 						count: bucket.doc_count,

@@ -46,6 +46,7 @@ export type FilterAccordionSectionChild =
 export interface FilterAccordionSection {
 	type: 'accordion' | 'dropdown' | 'custom' | 'input-range' | 'date-range' | 'subSection';
 	key: string;
+	mapperKey?: string;
 	title: string;
 	children: FilterAccordionSectionChild[];
 	itemLimit?: number;
