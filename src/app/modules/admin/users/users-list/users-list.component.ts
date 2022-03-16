@@ -49,7 +49,7 @@ export class UsersListComponent implements OnInit {
 			},
 			options: [],
 		},
-		/* 		{
+		{
 			key: 'org_structures',
 			placeholder: 'settings.admin.users.org_structure',
 			label: '',
@@ -60,7 +60,7 @@ export class UsersListComponent implements OnInit {
 				multiple: true,
 			},
 			options: [],
-		}, */
+		},
 	];
 
 	constructor(
