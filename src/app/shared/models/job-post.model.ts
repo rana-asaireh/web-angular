@@ -277,6 +277,7 @@ export interface SelectionCriteriaPopulated {
 	gender: boolean;
 	language: boolean;
 	age_group: boolean;
+	education_level: boolean;
 	jobseeker_registration_form: boolean;
 	_id: string;
 }
