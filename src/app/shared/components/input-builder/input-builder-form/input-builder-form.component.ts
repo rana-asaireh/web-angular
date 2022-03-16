@@ -25,6 +25,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() additionalInputOptions: { key: string; value: string }[] = [];
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() fullWidth = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',

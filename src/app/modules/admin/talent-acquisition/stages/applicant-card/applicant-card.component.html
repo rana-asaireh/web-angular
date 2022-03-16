@@ -33,10 +33,10 @@
 	</div>
 
 	<div class="row no-gutters w-100">
-		<div
-			class="col-md-5 d-flex p-3 outline-none cursor-pointer"
-			routerLink="/admin/talent-acquisition/application-details/{{ applicantData._id }}"
-		>
+		<div class="col-md-5 p-3 outline-none cursor-pointer" (click)="openApplication()">
+			<div *ngIf="showJobTitle">
+				{{ jobDetails.basic_details.title }}
+			</div>
 			<hyr-applicant-main-info
 				*ngIf="applicantData.jobseeker"
 				[applicationDate]="applicantData.createdAt"
@@ -44,10 +44,7 @@
 			>
 			</hyr-applicant-main-info>
 		</div>
-		<div
-			class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3"
-			routerLink="/admin/talent-acquisition/application-details/{{ applicantData._id }}"
-		>
+		<div class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3" (click)="openApplication()">
 			<div class="d-flex flex-column col-md-5 px-0 px-md-2" *ngIf="applicantData?.jobseeker?.skills?.length">
 				<span class="text-headings fs-16 font-weight-bold text-right">{{
 					'talent_acquisition.skills' | translate
@@ -110,7 +107,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="d-flex py-3 px-2 flex-wrap">
+		<div class="d-flex py-3 px-2 flex-wrap" *ngIf="!hideTags">
 			<hyr-tags-content
 				[tags]="applicantData.jobseeker?.tags"
 				[enableRemove]="true"

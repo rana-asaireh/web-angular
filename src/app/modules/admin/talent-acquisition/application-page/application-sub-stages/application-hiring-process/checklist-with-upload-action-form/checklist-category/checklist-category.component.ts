@@ -21,13 +21,13 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
 	checklistItems: CheckListItem[] = [];
-
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {
 		if (this.category) {
+			this.filterJobseekerFields();
 			this.fillItems();
 		}
 	}
@@ -86,15 +86,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			}
 			// check for agency
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-				return item.incharge.includes(USER_TYPES.AGENCY) || item.can_confirm?.includes(IN_CHARGE.AGENCY);
-			}
-			// check if candidate
-			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-				return (
-					item.incharge.includes(IN_CHARGE.CANDIDATE) ||
-					item.can_confirm?.includes(IN_CHARGE.CANDIDATE) ||
-					item.available_for_job_seeker
-				);
+				return item?.incharge?.includes(USER_TYPES.AGENCY) || item?.can_confirm?.includes(IN_CHARGE.AGENCY);
 			}
 		}
 		return false;
@@ -102,5 +94,17 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 
 	trackById(_: number, item: CheckListItem): string {
 		return item._id;
+	}
+
+	filterJobseekerFields(): void {
+		const jobseeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+		if (jobseeker && this.category.check_list?.length) {
+			this.category.check_list = this.category.check_list?.filter(
+				item =>
+					item.available_for_job_seeker ||
+					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
+					item?.can_confirm?.some(canConfirm => canConfirm === IN_CHARGE.CANDIDATE),
+			);
+		}
 	}
 }

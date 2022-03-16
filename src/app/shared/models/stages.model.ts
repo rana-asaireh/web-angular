@@ -1,5 +1,6 @@
 import { DynamicInput } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
+import { User } from './user.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -89,6 +90,8 @@ export interface CheckListItem {
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
 	can_confirm: string[];
+	incharge_officers?: User[];
+	officer_approvers?: User[];
 }
 
 export interface ActionCategory {

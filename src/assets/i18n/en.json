@@ -664,7 +664,8 @@
             "certifications_update": "Certifications - Update",
             "certifications_delete": "Certifications - Delete",
             "candidate": "Candidate",
-            "candidate_convert": "Candidate - convert"
+            "candidate_convert": "Candidate - convert",
+            "Onboarding officer": "Onboarding officer"
         },
         "evaluation_form": {
             "select_category": "Select Category",
@@ -982,6 +983,9 @@
             "submit": "Submit"
         },
         "stages_builder": {
+            "candidate_approve_tooltip": "Available when the document is available for job seeker only",
+            "officers": "Officers",
+            "onboarding_officer": "Onboarding officer",
             "joining_date_required": "Joining Date Required",
             "candidate_signature_required": "Candidate Signature Required",
             "final_approver_signature_required": "Final Approver Signature Required",
@@ -1025,6 +1029,7 @@
             "category_deleted_successfully": "Category deleted successfully",
             "category_item_deleted_successfully": "Category item deleted successfully",
             "in_charge_required": "In charge required",
+            "can_confirmed_required": "Can approve required",
             "update": "Update",
             "is_two_way_upload": "Is two way upload",
             "exclude_project_locations": "Exclude project locations",
@@ -1034,8 +1039,8 @@
             "available_for_job_seeker": "Available for Job Seeker",
             "criteria": "Criteria",
             "confirm": "Confirm",
-            "can_confirm": "Can Confirm",
-            "can_approve": "Can Approve",
+            "can_confirm": "Can Confirm Document",
+            "can_approve": "Can Approve Document",
             "variable_name": "Variable name"
         },
         "job_questions": {
@@ -1856,6 +1861,9 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "or": "or",
+        "with_roles": "With roles",
+        "shared_applicants": "Shared applicants",
         "candidates": "Candidates",
         "time_slots": "Time slots",
         "bulk_interview": "Bulk interview",
@@ -2285,6 +2293,7 @@
         "generated_hint": "Link generation is only supported to work and school accounts"
     },
     "candidate_search": {
+        "show_job_details": "Show job details",
         "all_candidates": "All candidates",
         "search_by": "Search by Reference ID, Mobile ...",
         "show_profile": "Show profile",
