@@ -1558,7 +1558,7 @@
         "total_max_size": "The total size of files exceeded the maximum total size",
         "extensions": "The file extention isn't allowed",
         "upload_type": "Wrong upload type",
-        "custom_validator": "An error occurred while uplaoding file"
+        "custom_validator": "The documents contain some invalid links"
     },
     "jobs": {},
     "candidates": {},
