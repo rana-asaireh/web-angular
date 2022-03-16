@@ -225,7 +225,11 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	filterChanged(event: any, isOnLoad = false): void {
-		this.reInitFilterCategoryList = isOnLoad;
+		// TODO:: to be enhanced on refactor
+		this.reInitFilterCategoryList = false;
+		setTimeout(() => {
+			this.reInitFilterCategoryList = isOnLoad;
+		});
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{

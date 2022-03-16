@@ -95,7 +95,6 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	}
 
 	reset(): void {
-		this.reInitFilterCategoryList = true;
 		this.processFilterService.resetUrlFilters([
 			...(this.filterSchema || []),
 			// reset search bar term
