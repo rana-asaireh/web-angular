@@ -28,7 +28,7 @@
 		<button
 			*ngFor="let loginProvider of loginProviders"
 			[ngClass]="
-				'btn bg-primary social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
+				'btn social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
 				loginProvider.name
 			"
 			(click)="loginByProvider(loginProvider)"
