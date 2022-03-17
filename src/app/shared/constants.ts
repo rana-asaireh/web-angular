@@ -426,6 +426,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	DELETE_JOB: 'delete_job',
 	MODIFY_JOB: 'modify_job',
 	DETAILS: 'details',
+	RECEIVE_DETAILS: 'receive_details',
 	PUT_ON_HOLD: 'put_on_hold',
 	CANCEL_JOB: 'cancel_job',
 	CLOSE_JOB: 'close_job',
