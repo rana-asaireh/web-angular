@@ -215,4 +215,21 @@ export class ProcessFiltersService {
 	resetUrlFilters(schema: FilterValueSchema[]): void {
 		this.setupURLFilters({}, schema);
 	}
+
+	resetURLExceptActiveTab(): void {
+		const urlSearchParams = new URLSearchParams(window.location.search);
+		const params = (Object as any).fromEntries((urlSearchParams as any).entries());
+		const paramsWithNull = Object.keys(params).reduce((acc: any, key: string) => {
+			acc[key] = null;
+			return acc;
+		}, {} as any) as object;
+		// manipulate url query paramters
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: { ...paramsWithNull, 'selected-tab': params['selected-tab'] },
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
+	}
 }

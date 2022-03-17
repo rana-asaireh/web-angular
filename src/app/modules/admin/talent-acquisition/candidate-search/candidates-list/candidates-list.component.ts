@@ -104,6 +104,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 			},
 		]);
 		this.reInitFilterCategoryList = true;
+		this.processFilterService.resetURLExceptActiveTab();
 		this.searchReset.emit();
 	}
 

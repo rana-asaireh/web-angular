@@ -173,6 +173,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.route.snapshot.queryParams = {};
 			this.formGroup.reset();
 			this.processFilterService.resetUrlFilters(filterSchema);
+			this.processFilterService.resetURLExceptActiveTab();
 			this.loadPublishedPosts();
 		} else {
 			this.selectedCheckboxes = event?.selectedCheckboxes ? event?.selectedCheckboxes : {};
@@ -219,7 +220,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 			{
 				type: 'accordion',
 				key: 'org_structures',
-				mapperKey: 'org_structure',
 				title: this.translate.instant('man_power_plan.orgStructures'),
 				children: [],
 				scope: this.userOrgStructures,
