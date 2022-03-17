@@ -1,6 +1,7 @@
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { Pipe, PipeTransform } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { PROFILE_FIELD_TYPES } from '@shared/constants';
 
 @Pipe({
 	name: 'fieldParser',
@@ -11,14 +12,14 @@ export class FieldParserPipe implements PipeTransform {
 	transform(value: any, ...args: any[]): string {
 		const prefix = args[1] || '';
 		switch (args[0]) {
-			case 'age':
+			case PROFILE_FIELD_TYPES.AGE:
 				return (Number(this.agePipe.transform(value)) || '') + '';
-			case 'number':
-			case 'money':
+			case PROFILE_FIELD_TYPES.NUMBER:
+			case PROFILE_FIELD_TYPES.MONEY:
 				return (Number(value) || '') + '';
-			case 'languages':
+			case PROFILE_FIELD_TYPES.LANGUAGES:
 				return this.parseLanguages(value);
-			case 'boolean':
+			case PROFILE_FIELD_TYPES.BOOLEAN:
 				if (prefix) {
 					// translate booleans to Yes/No instead of true/false
 					const translatedBoolean = this.translateService.instant(`${prefix}.${Boolean(value)}`);
@@ -27,8 +28,8 @@ export class FieldParserPipe implements PipeTransform {
 					}
 				}
 				return Boolean(value) + '';
-			case 'dropdown':
-				return value?.job_seeker || value?.job_post || '';
+			case PROFILE_FIELD_TYPES.DROPDOWN:
+				return value?.job_seeker || value?.job_post || value?.name || '';
 			default:
 				return value;
 		}

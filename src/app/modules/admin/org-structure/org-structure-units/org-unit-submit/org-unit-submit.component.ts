@@ -39,16 +39,22 @@ export class OrgUnitSubmitComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.orgStructureUnitsService.getAdmins('active', 1000).subscribe(
-			data => {
-				this.adminsList = { ...data };
-				this.hiringManagersList = { ...data };
-				this.hiringManagersList.docs = data.docs.filter(admin =>
-					(admin.roles as Role[]).some(role => role.name === 'Hiring Manager'),
-				);
-			},
-			() => {},
-		);
+		this.orgStructureUnitsService
+			.getAdmins({
+				status: 'active',
+				limit: '1000',
+				org_structures: this.organization?._id ? [this.organization._id] : [],
+			})
+			.subscribe(
+				data => {
+					this.adminsList = { ...data };
+					this.hiringManagersList = { ...data };
+					this.hiringManagersList.docs = data.docs.filter(admin =>
+						(admin.roles as Role[]).some(role => role.name === 'Hiring Manager'),
+					);
+				},
+				() => {},
+			);
 		if (this.unitId) {
 			this.orgStructureUnitsService.getUnit(this.unitId).subscribe(result => {
 				this.currentUnit = result;

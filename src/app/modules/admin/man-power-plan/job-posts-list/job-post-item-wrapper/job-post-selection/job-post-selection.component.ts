@@ -6,7 +6,7 @@ import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY, FIXED_ROLES } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY, FIXED_ROLES } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
@@ -40,6 +40,15 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+
+	selectAllPage = new Checkbox({
+		key: 'selectAllPage',
+		label: 'man_power_plan.select_all_pages',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
@@ -51,6 +60,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
+		this.form.addControl('selectAllPage', this.inputsGenerator.generateFormControl(this.selectAllPage));
 		this.setJobActions();
 		this.setInitSelectionCounter();
 	}
@@ -85,15 +95,6 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		if (!this.selectedCount) {
 			this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		}
-	}
-
-	selectAllPagesMethod(): void {
-		this.allSelected = true;
-		this.selectAllPages.emit();
-		this.toastService.show(this.translate.instant('man_power_plan.select_all_pages'), {
-			classname: 'bg-success text-light',
-			delay: REDIRECT_AFTER_TIME,
-		});
 	}
 
 	performAction(action: JobAction): void {
@@ -179,16 +180,20 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 
 	checkboxUpdated(event: any): void {
 		const checked = event.control.value;
-		if (checked && this.selectFirstPage.config) {
-			this.selectFirstPage.config.hideTopLabel = true;
-			this.selectFirstPage.label = '';
-		} else {
-			this.selectFirstPage.label = 'man_power_plan.select_first_page';
-		}
 		this.allSelected = false;
 		this.selectFirstPage.value = checked;
+		this.form.controls.selectFirstPage.setValue(checked);
 		this.updateSelectionCounter();
 		this.selectCurrentPage.emit(checked);
+		if (checked) {
+			this.form.controls.selectAllPage.setValue(false);
+		}
+	}
+
+	selectAllCheckboxUpdated(event: any): void {
+		this.checkboxUpdated({ control: { value: false } });
+		this.allSelected = event.control.value;
+		this.selectAllPages.emit();
 	}
 
 	rejectSelected(): void {

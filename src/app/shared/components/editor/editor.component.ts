@@ -61,12 +61,10 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	// emit change input event with the new content
 	inputChanged({ editor }: CKEditor4.EventInfo): void {
-		if (editor?.getData()) {
-			setTimeout(() => {
-				this.changed.emit(editor?.getData());
-				this.generatePageBreaks();
-			});
-		}
+		setTimeout(() => {
+			this.changed.emit(editor?.getData());
+			this.generatePageBreaks();
+		});
 	}
 
 	generatePageBreaks(): void {
@@ -105,13 +103,16 @@ export class EditorComponent implements OnInit, OnChanges {
 				const fileDialog = document.createElement('input');
 				fileDialog.type = 'file';
 				fileDialog.accept = 'image/*';
+				fileDialog.multiple = true;
 				fileDialog.onchange = () => {
 					if (fileDialog.files?.length) {
-						this.filesService
-							.uploadFile(fileDialog.files[0], true)
-							.subscribe((uploadResponse: { file_key: string }) => {
-								insertImageElement(uploadResponse.file_key);
-							});
+						Array.from(fileDialog.files).forEach(file => {
+							this.filesService
+								.uploadFile(file, true)
+								.subscribe((uploadResponse: { file_key: string }) => {
+									insertImageElement(uploadResponse.file_key);
+								});
+						});
 					}
 				};
 				editor.ui.addButton('SimpleImageUpload', {

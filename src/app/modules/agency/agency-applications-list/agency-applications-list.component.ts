@@ -14,7 +14,7 @@ import { getPaginationInitials } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Observable, combineLatest } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -22,6 +22,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { AgencyService } from '../services/agency.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-agency-applications-list',
@@ -40,6 +41,8 @@ export class AgencyApplicationsListComponent implements OnInit {
 	bulkCVFormGroup: FormGroup = new FormGroup({});
 	bulkCvs!: FileUpload;
 	registrationForms!: RegistrationFormItemModel[];
+	reInitFilterCategoryList = false;
+
 	constructor(
 		private location: Location,
 		private translateService: TranslateService,
@@ -237,7 +240,6 @@ export class AgencyApplicationsListComponent implements OnInit {
 		const preFilters = { ...this.formGroup.value };
 
 		this.filterSections = this.filterService.getFilterFacets(filters, filterSections);
-
 		this.ref.detectChanges();
 		this.formGroup.patchValue(preFilters);
 	}
@@ -295,6 +297,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 	reset(): void {
 		this.params = {};
 		this.formGroup.reset();
+		this.reInitFilterCategoryList = true;
 		this.loadApplicationList();
 	}
 
@@ -317,11 +320,8 @@ export class AgencyApplicationsListComponent implements OnInit {
 	}
 
 	downloadBulkCvTemplate(): void {
-		this.agencyService.getBulkCvTemplate().subscribe(fileData => {
-			const blob = new Blob([fileData], {
-				type: 'application/octet-stream',
-			});
-			downloadFileUsingBlob('template.xls', blob);
+		this.agencyService.getBulkCvTemplate().subscribe((fileData: { file_key: string }) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
 		});
 	}
 }

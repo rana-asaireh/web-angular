@@ -7,6 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
@@ -40,6 +41,9 @@ export class ListService {
 			.get<List>(path, { params: params as any })
 			.pipe(
 				map((data: any) => {
+					if (apiPathsObject === apiPaths.admin.dropdownValues.currencies) {
+						return data;
+					}
 					const response = this.processFilterService.parseResponse({
 						data,
 						page: params?.page || 1,

@@ -121,7 +121,11 @@
         "privacy_policy": "Privacy Policy",
         "and": "and",
         "terms_of_service": "Terms of Service",
-        "apply": "apply"
+        "apply": "apply",
+        "continue_with_facebook": "Continue with Facebook",
+        "continue_with_linkedin": "Continue with Linkedin",
+        "continue_with_sso": "Continue with SSO",
+        "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email"
     },
     "settings": {
         "exportable_fields": {
@@ -199,6 +203,7 @@
             "users.create_button": "create now",
             "users.last_active_on": "Last active on",
             "users.user_roles_title": "User roles",
+            "users.org_structures_title": "Organization Structures",
             "users.delete_user_label": "delete user",
             "users.delete_user_text": "are you sure you want to delete {{user}} ?",
             "users.restore_user_text": "are you sure you want to restore {{user}} ?",
@@ -328,7 +333,8 @@
             "age_groups": "Age Groups",
             "project_fields": "Project Fields",
             "project_subfields": "Project Subfields",
-            "certificates": "Certificates"
+            "certificates": "Certificates",
+            "currencies": "Currencies"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -520,6 +526,7 @@
             "jobPost_requestLimit_update": "Job Post Request Limitation - Update",
             "job_request_limitation_title": "Job Post Request is limited within timeframe",
             "jobApplication_stages_control": "Job Application - Stage Control",
+            "jobApplication_view_documents": "Job Applications - View Documents",
             "jobOffer_update": "Job Offer - Update",
             "jobOffer_list": "Job Offer - List",
             "stageBuilder_update": "Stage Builder - Update",
@@ -657,7 +664,8 @@
             "certifications_update": "Certifications - Update",
             "certifications_delete": "Certifications - Delete",
             "candidate": "Candidate",
-            "candidate_convert": "Candidate - convert"
+            "candidate_convert": "Candidate - convert",
+            "Onboarding officer": "Onboarding officer"
         },
         "evaluation_form": {
             "select_category": "Select Category",
@@ -798,6 +806,10 @@
         "offer_settings": {
             "benefit_languages": "Offer Languages",
             "offer_settings": "Offer Settings",
+            "routing_docs": "Routing Docs",
+            "create_new_routing_doc": "Create New Routing Doc",
+            "routing_doc_restored_successfully": "Routing Doc Restored Successfully",
+            "routing_doc_deleted_successfully": "Routing Doc Deleted Successfully",
             "offer_type": "Offer Type",
             "offer_letter_document": "Offer Letter Document (docx)",
             "offer_type.text": "Text",
@@ -826,6 +838,15 @@
             "salary_scale.to": "To",
             "salary_scale.range_created_successfully": "Range created successfully",
             "salary_scale.range_updated_successfully": "Range updated successfully",
+            "new_routing_doc_added_successfully": "Routing Doc created successfully",
+            "routing_doc_updated_successfully": "Routing Doc updated successfully",
+            "name_routing_doc": "Name of Routing Doc",
+            "update_routing_doc": "Update Routing Doc",
+            "routing_doc": "Routing Doc",
+            "routing_doc_type": "Routing Doc Type",
+            "routing_doc_type.text": "Text",
+            "routing_doc_type.document": "Word Document",
+            "routing_doc_document": "Routing Doc document",
             "create_new": "Create New",
             "from": "from",
             "to": "to",
@@ -920,7 +941,9 @@
             "in_range_offer_requisition": "In Range Offer Requisition",
             "above_range_offer_requisition": "Above Range Offer Requisition",
             "immediately": "Present",
-            "select_benefit": "Select Benefit"
+            "select_benefit": "Select Benefit",
+            "generate_in_candidate_currency": "Generate in candidate currency",
+            "content_is_required": "Content Is Required"
         },
         "email_templates": {
             "email_templates": "Email Templates",
@@ -974,6 +997,9 @@
             "submit": "Submit"
         },
         "stages_builder": {
+            "candidate_approve_tooltip": "Available when the document is available for job seeker only",
+            "officers": "Officers",
+            "onboarding_officer": "Onboarding officer",
             "joining_date_required": "Joining Date Required",
             "candidate_signature_required": "Candidate Signature Required",
             "final_approver_signature_required": "Final Approver Signature Required",
@@ -986,6 +1012,7 @@
             "associated_action": "Associated action",
             "normal_stage": "Normal stage",
             "final_stage": "Final stage",
+            "with_routing_doc": "With Routing Doc",
             "drag_tip": "Make Order Using Click Hold And Move",
             "add_new_category": "Add New Category",
             "Project location": "Project location",
@@ -1017,6 +1044,7 @@
             "category_deleted_successfully": "Category deleted successfully",
             "category_item_deleted_successfully": "Category item deleted successfully",
             "in_charge_required": "In charge required",
+            "can_confirmed_required": "Can approve required",
             "update": "Update",
             "is_two_way_upload": "Is two way upload",
             "exclude_project_locations": "Exclude project locations",
@@ -1026,8 +1054,8 @@
             "available_for_job_seeker": "Available for Job Seeker",
             "criteria": "Criteria",
             "confirm": "Confirm",
-            "can_confirm": "Can Confirm",
-            "can_approve": "Can Approve",
+            "can_confirm": "Can Confirm Document",
+            "can_approve": "Can Approve Document",
             "variable_name": "Variable name"
         },
         "job_questions": {
@@ -1351,6 +1379,8 @@
         "education_certificates": "Education Certificates",
         "health_certificates": "Health Certificates",
         "preview": "Preview",
+        "preview_offer": "Preview Offer",
+        "preview_routing_doc": "Preview Routing Doc",
         "offer_letter": "Offer Letter",
         "accept_offer": "Accept Offer",
         "reject_offer": "Reject Offer",
@@ -1414,9 +1444,12 @@
         "project_product": "Project Product",
         "remark": "Remark",
         "agency": "Agency",
+        "benefits": "Benefits",
+        "preferred_currency": "Preferred Currency",
         "agencies": "Agencies"
     },
     "others": {
+        "orgstruct_selection": "Organization structure selection",
         "to_the_system": "To The System",
         "import": "Import",
         "submit": "Submit",
@@ -1495,7 +1528,8 @@
         "select": "Select",
         "submit_pdf": "Submit PDF",
         "clear": "Clear",
-        "download_all": "Download All"
+        "download_all": "Download All",
+        "or": "Or"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -1595,6 +1629,7 @@
         "immediate": "Immediate",
         "expected_monthly_salary_from": "Expected Monthly Salary From",
         "expected_monthly_salary_to": "Expected Monthly Salary To",
+        "salary_currency": "Salary currency",
         "years_of_experience_from": "Years Of Experience From",
         "years_of_experience_to": "Years Of Experience To",
         "skills": "Skills",
@@ -1618,6 +1653,7 @@
         "criteriaGender": "Criteria Gender",
         "criteriaLanguage": "Criteria Language",
         "criteriaAgeGroup": "Criteria Age Group",
+        "criteriaEducationLevel": "Criteria Education Level",
         "criteriaJobseekerRegistrationForm": "Criteria Registration Form",
         "benefits_and_deductions": "Benefits and Deductions",
         "extra_fields": "Extra Fields",
@@ -1842,6 +1878,11 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "or": "or",
+        "with_roles": "With roles",
+        "shared_applicants": "Shared applicants",
+        "select_routing_doc": "Select Routing Doc",
+        "routing_doc": "Routing Doc",
         "candidates": "Candidates",
         "time_slots": "Time slots",
         "bulk_interview": "Bulk interview",
@@ -1856,7 +1897,7 @@
         "start_time": "Start At",
         "end_time": "End At",
         "s": "'s",
-        "word_document_hint": "a word document based offer letter is attached here, please click on prereview button to review",
+        "word_document_hint": "A word document based offer letter is attached here, please click on preview button to review",
         "location": "Location",
         "active": "Active",
         "professional_information": "Professional Information",
@@ -2122,6 +2163,7 @@
         "waiting_to_offer_to_be_shared": "Waiting offer to be shared",
         "waiting_approver_action": "Waiting approver action",
         "has_shared_offer": "has shared an offer",
+        "has_shared_routing_doc": "has shared a routing doc",
         "the_offer": "the offer",
         "position": "position",
         "with_you": "with you",
@@ -2218,6 +2260,7 @@
         "reason?": "Reason?",
         "matching_score": "Matching Score",
         "rank_application": "Rank Application",
+        "view_documents": "View Documents",
         "rank": "Rank",
         "the_following_jobseekers_have_the_same_rank": "The following jobseekers have the same rank",
         "are_you_sure_you_want_to_rank_application_with_same_value": "Are you sure you want to rank this application with the same value?",
@@ -2270,6 +2313,7 @@
         "generated_hint": "Link generation is only supported to work and school accounts"
     },
     "candidate_search": {
+        "show_job_details": "Show job details",
         "all_candidates": "All candidates",
         "search_by": "Search by Reference ID, Mobile ...",
         "show_profile": "Show profile",
@@ -3328,6 +3372,8 @@
     "technical_settings": {
         "interviews": "Interviews",
         "interview_time_zone": "Interview Time Zone",
+        "show_routing_docs": "Show Routing Docs",
+        "stages_settings": "Stages Settings",
         "add_national_id": "Add National ID",
         "default_values": "Default Values",
         "job_seeker": "Job Seeker",
@@ -3369,7 +3415,20 @@
             "enabled": "Enabled",
             "api_link": "MSTeams API Link",
             "client_id": "MSTeams Client Id"
-        }
+        },
+        "login_providers": {
+            "login_providers": "Login Providers",
+            "client_id": "Client id",
+            "client_secret": "Client Secret",
+            "app_id": "App id",
+            "issuer": "Issuer",
+            "login_url": "Login URL",
+            "logout_url": "Logout URL"
+        },
+        "default_currency": "Default Currency",
+        "currency_exchange_settings": "Currency Exchange Settings",
+        "currency_exchange_url": "Currency Exchange Url",
+        "currency_exchange_key": "Currency Exchange Key"
     },
     "internal_database": {
         "current_status": "Current Status",

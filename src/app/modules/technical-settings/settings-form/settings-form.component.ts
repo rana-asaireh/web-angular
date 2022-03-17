@@ -6,7 +6,12 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	SERVICE_PROVIDER_GROUPS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -17,10 +22,13 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { List } from '@shared/models/dropdown-values.model';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { City } from '@shared/models/countries-and-cities.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { CurrenciesService } from '@shared/services/currencies/currencies.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
+import { ActiveService } from '@shared/models/service-provider.model';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -116,6 +124,14 @@ export class SettingsFormComponent implements OnInit {
 			currentOption: {},
 		},
 	});
+	defaultCurrency = new Dropdown({
+		key: 'default_currency',
+		label: 'technical_settings.default_currency',
+		options: [],
+		config: {
+			isSearchable: true,
+		},
+	});
 	addNationalId = new Checkbox({
 		key: 'show_national_id',
 		label: 'technical_settings.add_national_id',
@@ -190,6 +206,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 		config: {
 			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+	showRoutingDocs: DynamicInput = {
+		key: 'show_routing_docs',
+		label: 'technical_settings.show_routing_docs',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -201,9 +228,25 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+	currencyExchangeServiceUrl: DynamicInput = {
+		key: 'currency_exchange_url',
+		label: 'technical_settings.currency_exchange_url',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
 	msTeamsClientId: DynamicInput = {
 		key: 'msteams_client_id',
 		label: 'technical_settings.microsoft_teams.client_id',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
+	currencyExchangeServiceKey: DynamicInput = {
+		key: 'currency_exchange_key',
+		label: 'technical_settings.currency_exchange_key',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			exists: true,
@@ -220,6 +263,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	});
 	selectedCountryId = '';
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -230,6 +274,8 @@ export class SettingsFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private timezonesService: TimezonesService,
+		private currenciesService: CurrenciesService,
+		private serviceProvidersService: ServiceProviderService,
 	) {}
 
 	ngOnInit(): void {
@@ -254,6 +300,7 @@ export class SettingsFormComponent implements OnInit {
 			this.scriptsTextArea,
 			this.hiddenFields,
 			this.interviewTimeZone,
+			this.defaultCurrency,
 		]);
 
 		combineLatest([
@@ -263,19 +310,42 @@ export class SettingsFormComponent implements OnInit {
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
-		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost, visaStatusJobPost]) => {
-			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
-			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
-			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
-			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
-			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
-			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
-			this.jobPostVisaStatus.options = populateDropDownItems(visaStatusJobPost.docs, 'job_post');
-		});
+			this.loadCurrencies(),
+			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
+		]).subscribe(
+			([
+				sectorsJobSeeker,
+				sectorsJobPost,
+				countriesJobSeeker,
+				countriesJobPost,
+				visaStatusJobPost,
+				currencies,
+				currencyExchangeService,
+			]) => {
+				this.jobSeekerSector.options = populateDropDownItems((sectorsJobSeeker as List).docs, 'job_seeker');
+				this.jobPostSector.options = populateDropDownItems((sectorsJobPost as List).docs, 'job_post');
+				this.jobSeekerNationality.options = populateDropDownItems(
+					(countriesJobSeeker as List).docs,
+					'job_seeker',
+				);
+				this.jobSeekerCountryOfResidence.options = populateDropDownItems(
+					(countriesJobSeeker as List).docs,
+					'job_seeker',
+				);
+				this.jobPostNationality.options = populateDropDownItems((countriesJobPost as List).docs, 'job_post');
+				this.jobPostCountryOfResidence.options = populateDropDownItems(
+					(countriesJobPost as List).docs,
+					'job_post',
+				);
+				this.jobPostVisaStatus.options = populateDropDownItems((visaStatusJobPost as List).docs, 'job_post');
+				this.defaultCurrency.options = populateDropDownItems((currencies as List).docs, 'name');
+				this.assignCurrencyExchangeSettings(currencyExchangeService as ActiveService);
+			},
+		);
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
 			if (websiteSettings.default_values) {
@@ -292,6 +362,7 @@ export class SettingsFormComponent implements OnInit {
 				};
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
+			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.script = websiteSettings.script;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
@@ -301,6 +372,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_enabled = !!websiteSettings.msteams_settings?.enabled;
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
+			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -358,6 +430,9 @@ export class SettingsFormComponent implements OnInit {
 			this.interviewTimeZone.options = populateDropDownItems(data);
 		});
 	}
+	loadCurrencies(term: string = ''): Observable<List> {
+		return this.currenciesService.getAllCurrencies({ name: term });
+	}
 
 	dropdownSearched(event: any, input: InputBase): void {
 		let loadData: Observable<any> = new Observable();
@@ -379,6 +454,9 @@ export class SettingsFormComponent implements OnInit {
 				break;
 			case this.jobPostSector.key:
 				loadData = this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST, event.data.term);
+				break;
+			case this.defaultCurrency.key:
+				loadData = this.loadCurrencies(event.data.term);
 				break;
 			default:
 				break;
@@ -435,6 +513,7 @@ export class SettingsFormComponent implements OnInit {
 					return item.label || item;
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
+				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
@@ -442,9 +521,12 @@ export class SettingsFormComponent implements OnInit {
 				msteams_enabled: this.formGroup.value.msteams_enabled,
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
+				default_currency: this.formGroup.value.default_currency,
 				...(this.formGroup.value.script && {
 					script: this.formGroup.value.script,
 				}),
+				currency_exchange_url: this.formGroup.value.currency_exchange_url,
+				currency_exchange_key: this.formGroup.value.currency_exchange_key,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
@@ -536,6 +618,15 @@ export class SettingsFormComponent implements OnInit {
 		} else {
 			this.formGroup.get(this.msTeamsApiLink.key)?.disable();
 			this.formGroup.get(this.msTeamsClientId.key)?.disable();
+		}
+	}
+
+	assignCurrencyExchangeSettings(currencyExchangeService: ActiveService): void {
+		if (currencyExchangeService) {
+			this.formGroup.patchValue({
+				[this.currencyExchangeServiceUrl.key]: currencyExchangeService.required_fields.api_link,
+				[this.currencyExchangeServiceKey.key]: currencyExchangeService.required_fields.api_key,
+			});
 		}
 	}
 }

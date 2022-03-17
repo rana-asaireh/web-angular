@@ -48,6 +48,7 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 					this.currentUserService.isSuperAdmin(),
 			},
 			{
@@ -387,6 +388,13 @@ export class LeftNavService {
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST),
 							},
 							{
+								title: 'settings.offer_settings.routing_docs',
+								link: '/admin/offer-settings/routing-docs',
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_LIST) &&
+									websiteSettings.show_routing_docs,
+							},
+							{
 								title: 'settings.offer_settings.offer_requisition',
 								link: '/admin/offer-settings/offer-requisition',
 								hasPermission: this.currentUserService.hasPermission(
@@ -535,6 +543,16 @@ export class LeftNavService {
 				icon: '<span class="material-icons-outlined">sms</span>',
 				children: [],
 				link: '/system-admin/sms-settings',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'login-providers',
+				title: 'technical_settings.login_providers.login_providers',
+				id: '14',
+				icon: '<span class="material-icons-outlined">input</span>',
+				children: [],
+				link: '/system-admin/login-providers',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
