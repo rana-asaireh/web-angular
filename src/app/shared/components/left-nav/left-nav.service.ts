@@ -388,6 +388,13 @@ export class LeftNavService {
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST),
 							},
 							{
+								title: 'settings.offer_settings.routing_docs',
+								link: '/admin/offer-settings/routing-docs',
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_LIST) &&
+									websiteSettings.show_routing_docs,
+							},
+							{
 								title: 'settings.offer_settings.offer_requisition',
 								link: '/admin/offer-settings/offer-requisition',
 								hasPermission: this.currentUserService.hasPermission(

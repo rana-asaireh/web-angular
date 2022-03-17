@@ -316,6 +316,11 @@ export const apiPaths = {
 			deleteSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
 			restoreSalaryBenefit: `${environment.apiPath}/job-benefits/{id}?_restore=true`,
 			calculateBenefits: `${environment.apiPath}/job-benefits/calculate/{id}`,
+			routingDocsList: `${environment.apiPath}/routing-docs`,
+			getRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
+			createRoutingDoc: `${environment.apiPath}/routing-docs`,
+			updateRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
+			deleteRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,

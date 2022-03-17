@@ -37,6 +37,7 @@ export interface WebsiteSettings {
 	can_apply_candidate_to_job: boolean;
 	prevent_candidate_from_apply_more_than_job: boolean;
 	hidden_fields: string[];
+	show_routing_docs?: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

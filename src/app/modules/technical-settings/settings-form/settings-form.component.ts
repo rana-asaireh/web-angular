@@ -206,6 +206,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 		config: {
 			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+	showRoutingDocs: DynamicInput = {
+		key: 'show_routing_docs',
+		label: 'technical_settings.show_routing_docs',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -351,6 +362,7 @@ export class SettingsFormComponent implements OnInit {
 				};
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
+			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.script = websiteSettings.script;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
@@ -501,6 +513,7 @@ export class SettingsFormComponent implements OnInit {
 					return item.label || item;
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
+				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,

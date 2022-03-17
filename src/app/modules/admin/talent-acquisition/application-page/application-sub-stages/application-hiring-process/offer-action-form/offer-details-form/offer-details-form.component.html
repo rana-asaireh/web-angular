@@ -9,6 +9,14 @@
 					(dropdownChanged)="offerLetterChanged($event)"
 					(dropDownSearch)="offerLettersSearched($event)"
 				></hyr-form-input>
+				<div class="mt-3" *ngIf="withRoutingDoc">
+					<hyr-form-input
+						[input]="routingDocInput"
+						[form]="formGroup"
+						(dropdownChanged)="routingDocChanged($event)"
+						(dropDownSearch)="routingDocsSearched($event)"
+					></hyr-form-input>
+				</div>
 				<div class="mt-3 font-weight-bold border-top pt-3">
 					<h5 class="fs-16">{{ 'talent_acquisition.offer_information' | translate }}</h5>
 					<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
@@ -135,21 +143,52 @@
 			<div class="d-flex justify-content-end mt-2 px-4">
 				<hyr-logo></hyr-logo>
 			</div>
-			<h4 class="text-center my-5 mx-2 fs-18">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
-			<div class="mb-3 mx-4 d-flex flex-column h-100">
-				<div *ngIf="!currentOfferLetter?.is_document">
-					<hyr-editor
-						(changed)="editorInputChanged($event)"
-						[editorData]="editorContent"
-						[isDisabled]="!isOfferEditModeActive"
-					></hyr-editor>
-					<label class="text-danger fs-13 my-2" *ngIf="!editorContent && submitted">
-						{{ 'validation.is_required' | translate }}
-					</label>
-				</div>
-				<div *ngIf="currentOfferLetter?.is_document" class="text-center">
-					{{ 'talent_acquisition.word_document_hint' | translate }}
-				</div>
+
+			<div class="my-3 mx-4 d-flex flex-column h-100">
+				<ul ngbNav #nav="ngbNav" activeId="offer_letter" class="nav-tabs mb-4 border-bottom">
+					<li ngbNavItem="offer_letter">
+						<a ngbNavLink *ngIf="withRoutingDoc">{{ 'talent_acquisition.offer_letter' | translate }}</a>
+						<ng-template ngbNavContent>
+							<h4 class="text-center my-3 mx-2 fs-18">
+								{{ 'talent_acquisition.offer_letter' | translate }}
+							</h4>
+							<div *ngIf="currentOfferLetter?.is_document" class="text-center my-3">
+								{{ 'talent_acquisition.word_document_hint' | translate }}
+							</div>
+							<div *ngIf="!currentOfferLetter?.is_document">
+								<hyr-editor
+									(changed)="offerEditorInputChanged($event)"
+									[editorData]="offerEditorContent"
+									[isDisabled]="!isOfferEditModeActive"
+								></hyr-editor>
+								<label class="text-danger fs-13 my-2" *ngIf="!offerEditorContent && submitted">
+									{{ 'validation.is_required' | translate }}
+								</label>
+							</div>
+						</ng-template>
+					</li>
+					<li ngbNavItem="routing_doc" *ngIf="withRoutingDoc">
+						<a ngbNavLink>{{ 'talent_acquisition.routing_doc' | translate }}</a>
+						<ng-template ngbNavContent>
+							<h4 class="text-center my-3 mx-2 fs-18">
+								{{ 'talent_acquisition.routing_doc' | translate }}
+							</h4>
+							<div *ngIf="!currentRoutingDoc?.is_document">
+								<hyr-editor
+									(changed)="routingDocEditorInputChanged($event)"
+									[editorData]="routingDocEditorContent"
+									[isDisabled]="!isOfferEditModeActive"
+								></hyr-editor>
+								<label class="text-danger fs-13 my-2" *ngIf="!routingDocEditorContent && submitted">
+									{{ 'validation.is_required' | translate }}
+								</label>
+							</div>
+						</ng-template>
+					</li>
+				</ul>
+
+				<div [ngbNavOutlet]="nav" class="mt-2"></div>
+
 				<h6 class="my-3" *ngIf="!isOfferEditModeActive">
 					{{ 'settings.offer_settings.benefits_list' | translate }}
 				</h6>
