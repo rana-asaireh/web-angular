@@ -219,7 +219,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 			},
 			{
 				type: 'accordion',
-				key: 'org_structures',
+				key: 'org_structure',
 				title: this.translate.instant('man_power_plan.orgStructures'),
 				children: [],
 				scope: this.userOrgStructures,
