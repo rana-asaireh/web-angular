@@ -579,6 +579,7 @@ export class StagesComponent implements OnInit {
 		this.setAllSelected(false);
 
 		this.processFilterService.resetUrlFilters(this.filterSchema);
+		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 

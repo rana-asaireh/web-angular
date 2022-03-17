@@ -24,6 +24,8 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() searchTerm = '';
 	@Input() hideSearchBar = false;
 	@Input() showSubmitButton = true;
+	@Input() reInitFilterCategoryList = false;
+	@Input() updateCachedSection = true;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
@@ -34,6 +36,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() searchReset = new EventEmitter<any>();
 	dropdowns: any = {};
 	inputRanges: any = [];
+	@Input() selectedCheckboxes: any = {};
 	searchInput: InputBase<string> = new TextBox({
 		key: 'searchInput',
 		label: 'search',
@@ -43,6 +46,8 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	});
 	expandedSections: string[] = [];
 	expandSectionsAboveWindowSize = 1025;
+	cachedSections: any = {};
+	clickedFilterCategoryName = '';
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
@@ -51,6 +56,10 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.reInitFilterCategoryList) {
+			this.selectedCheckboxes = {};
+			this.cachedSections = {};
+		}
 		if (changes.sections) {
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
@@ -70,6 +79,26 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	generateFieldsInputs(): void {
+		if (this.updateCachedSection) {
+			this.sections?.forEach((section: any) => {
+				if (section.dropDownChildren || section.type === 'accordion') {
+					if (this.clickedFilterCategoryName !== section.key || this.reInitFilterCategoryList) {
+						this.cachedSections[section.key] = {};
+						this.cachedSections[section.key].checkboxes = section.checkboxes;
+						this.cachedSections[section.key].children = section.children;
+					}
+				} else {
+					section.children?.forEach((child: any) => {
+						if (this.clickedFilterCategoryName !== child.key || this.reInitFilterCategoryList) {
+							this.cachedSections[child.key] = {};
+							this.cachedSections[child.key].checkboxes = child.checkboxes;
+							this.cachedSections[child.key].children = child.children;
+						}
+					});
+				}
+			});
+		}
+
 		this.sections.forEach((section: any) => {
 			if (section.type === 'dropdown') {
 				const inputSchema = new Dropdown({
@@ -95,7 +124,9 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(section));
 			}
 		});
+		this.reInitFilterCategoryList = false;
 	}
+
 	removeOldControls(previousSections: any[]): void {
 		this.dropdowns = [];
 		for (const section of previousSections) {
@@ -118,6 +149,12 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		this.dropdownUpdated.emit(event);
 	}
 
+	resetFilters(): void {
+		this.formGroup.reset();
+		this.cachedSections = {};
+		this.searchReset.emit();
+	}
+
 	emitDropDownSearch(event: any): void {
 		this.dropDownSearch.emit(event);
 	}
@@ -134,8 +171,29 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		}
 	}
 
-	emitFilterChanged(section: any, formGroupValue: any): void {
-		this.filterChanged.emit({ section, formGroupValue });
+	emitFilterChanged(section: any, formGroupValue: any, $event: any): void {
+		this.reInitFilterCategoryList = false;
+		if ($event) {
+			this.clickedFilterCategoryName = $event?.childKey ? $event?.childKey : $event.key;
+
+			// cache all active checkboxes
+			if (!this.selectedCheckboxes[this.clickedFilterCategoryName]) {
+				this.selectedCheckboxes[this.clickedFilterCategoryName] = [];
+			}
+			if ($event.data.control.value) {
+				this.selectedCheckboxes[this.clickedFilterCategoryName].push($event.data.input.key);
+			} else {
+				const index = this.selectedCheckboxes[this.clickedFilterCategoryName].findIndex((data: string) => {
+					return data === $event.data.input.key;
+				});
+
+				if (index > -1) {
+					this.selectedCheckboxes[this.clickedFilterCategoryName].splice(index, 1);
+				}
+			}
+		}
+
+		this.filterChanged.emit({ section, formGroupValue, selectedCheckboxes: this.selectedCheckboxes });
 	}
 
 	rangeChanged(section: any, $event: any): void {

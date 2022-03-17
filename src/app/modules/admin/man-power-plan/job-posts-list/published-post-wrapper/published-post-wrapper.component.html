@@ -4,10 +4,12 @@
 			*hyrStickySideBar="{}"
 			[showSubmitButton]="false"
 			[sections]="filterSections"
-			(formSubmitted)="filterFormSubmitted($event)"
+			[selectedCheckboxes]="selectedCheckboxes"
+			(formSubmitted)="reInitFilterCategory(); filterFormSubmitted($event)"
 			(filterChanged)="filterFormSubmitted($event)"
+			[reInitFilterCategoryList]="reInitFilterCategoryList"
 			[formGroup]="formGroup"
-			(searchReset)="filterFormSubmitted($event, false, true)"
+			(searchReset)="reInitFilterCategory(); filterFormSubmitted($event, false, true)"
 			(queryChanged)="filterFormSubmitted($event)"
 		>
 		</hyr-left-side-filter>

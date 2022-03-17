@@ -19,6 +19,7 @@ import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-sch
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -40,6 +41,7 @@ export class AgenciesListComponent implements OnInit {
 	params = {}; // search api query params
 	websiteSettings!: WebsiteSettings;
 	selectedFilter = FilterStatusOptions.ACTIVE;
+	reInitFilterCategoryList = false;
 
 	constructor(
 		private translateService: TranslateService,
@@ -51,6 +53,8 @@ export class AgenciesListComponent implements OnInit {
 		private translate: TranslateService,
 		private filterService: FiltersSchemaService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private route: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -223,6 +227,11 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	filterChanged(event: any, isOnLoad = false): void {
+		// TODO:: to be enhanced on refactor
+		this.reInitFilterCategoryList = false;
+		setTimeout(() => {
+			this.reInitFilterCategoryList = isOnLoad;
+		});
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
@@ -284,11 +293,21 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	reset(): void {
+		this.reInitFilterCategoryList = false;
 		this.params = {};
 		this.formGroup.patchValue({
 			filter: 'active',
 		});
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
 		this.filtersFormGroup.reset();
+		this.getAgenciesList();
+		this.router.navigate([], {
+			relativeTo: this.route,
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
 	}
 
 	getWebsiteSettings(): void {

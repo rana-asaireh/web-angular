@@ -41,6 +41,8 @@ export class AgencyApplicationsListComponent implements OnInit {
 	bulkCVFormGroup: FormGroup = new FormGroup({});
 	bulkCvs!: FileUpload;
 	registrationForms!: RegistrationFormItemModel[];
+	reInitFilterCategoryList = false;
+
 	constructor(
 		private location: Location,
 		private translateService: TranslateService,
@@ -238,7 +240,6 @@ export class AgencyApplicationsListComponent implements OnInit {
 		const preFilters = { ...this.formGroup.value };
 
 		this.filterSections = this.filterService.getFilterFacets(filters, filterSections);
-
 		this.ref.detectChanges();
 		this.formGroup.patchValue(preFilters);
 	}
@@ -296,6 +297,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 	reset(): void {
 		this.params = {};
 		this.formGroup.reset();
+		this.reInitFilterCategoryList = true;
 		this.loadApplicationList();
 	}
 
