@@ -707,7 +707,7 @@ export const PROFILE_FIELD_TYPES = {
 	LANGUAGES: 'languages',
 };
 
-export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9-]*(?<!-)$/;
+export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9\-]$/;
 
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 
