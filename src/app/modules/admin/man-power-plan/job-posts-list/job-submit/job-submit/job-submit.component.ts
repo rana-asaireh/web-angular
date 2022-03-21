@@ -79,7 +79,6 @@ export class JobSubmitComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
-		this.getWebsiteSettings();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
@@ -128,21 +127,25 @@ export class JobSubmitComponent implements OnInit {
 						if (this.isCopy) {
 							response = this.setupUnitsApproversAndHiringManagers(response);
 						}
-						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-							response,
-							this.websiteSettings,
+						this.websiteSettingsService.websiteSettingsObservable$.subscribe(
+							(websiteSettings: WebsiteSettings) => {
+								this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+									response,
+									websiteSettings,
+								);
+								this.jobHiringManagers = response.basic_details.hiring_managers;
+								this.jobApprovers = response.basic_details.approvers;
+								this.numberOfApplications = response.applicants_count;
+								if (response?.job_extra_fields?.length) {
+									this.fillExtraFieldsValuesFromResponse(
+										jobExtraFieldsGroup?.job_extra_fields,
+										response?.job_extra_fields,
+									);
+								} else {
+									this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+								}
+							},
 						);
-						this.jobHiringManagers = response.basic_details.hiring_managers;
-						this.jobApprovers = response.basic_details.approvers;
-						this.numberOfApplications = response.applicants_count;
-						if (response?.job_extra_fields?.length) {
-							this.fillExtraFieldsValuesFromResponse(
-								jobExtraFieldsGroup?.job_extra_fields,
-								response?.job_extra_fields,
-							);
-						} else {
-							this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
-						}
 					});
 				}
 			},

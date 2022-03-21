@@ -1013,31 +1013,29 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
 		this.currenciesService.getAllCurrencies({ name: params.term || '' }).subscribe(data => {
 			this.populateDropdownValues(data, 'salaryCurrency');
-			if (
-				params.loadDefault &&
-				!this.form.value.salaryCurrency &&
-				this.websiteSettings?.default_currency_obj?._id
-			) {
-				this.assignDefaultCurrency();
+			if (params.loadDefault && !this.form.value.salaryCurrency) {
+				this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+					this.assignDefaultCurrency(websiteSettings);
+				});
 			}
 		});
 	}
 
-	assignDefaultCurrency(): void {
+	assignDefaultCurrency(websiteSettings: WebsiteSettings): void {
 		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
 		if (currencyField) {
 			const defaultCurrencyExistsInOptions = currencyField.options?.some(
-				option => option.key === this.websiteSettings.default_currency_obj?._id,
+				option => option.key === websiteSettings.default_currency_obj?._id,
 			);
 			if (!defaultCurrencyExistsInOptions) {
 				currencyField.options?.push({
 					id: -1,
-					key: this.websiteSettings.default_currency_obj?._id,
-					value: this.websiteSettings.default_currency_obj?.name,
+					key: websiteSettings.default_currency_obj?._id,
+					value: websiteSettings.default_currency_obj?.name,
 				});
 			}
 			this.form.patchValue({
-				salaryCurrency: this.websiteSettings.default_currency_obj?._id,
+				salaryCurrency: websiteSettings.default_currency_obj?._id,
 			});
 		}
 	}
@@ -1145,12 +1143,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						});
 					}
 				});
-				this.onOrgStructureChange({ id: template.org_structure });
-				const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
-					const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);
-					acc[key] = template.org_structure_units ? template.org_structure_units[index] : undefined;
-					return acc;
-				}, {});
 				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
 					(acc: any, current) => {
 						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
@@ -1164,10 +1156,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 					{},
 				);
-				if (!orgStructureLevels) {
-					this.form.get('orgStructureLevels')?.reset();
-					this.form.get('orgStructureLevels')?.enable();
-				}
 				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
@@ -1178,7 +1166,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					job_code: template.job_code,
 					functionalArea: template.functional_area?._id,
 					orgStructure: template.org_structure,
-					...(orgStructureLevels && { orgStructureLevels }),
 					salaryScaleLevels,
 					minimumEducation: template.minimum_education ? template.minimum_education?._id : null,
 					languagesKnown: template.languages ? template.languages?.map(language => language._id) : null,
@@ -1186,9 +1173,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceFrom: template.years_of_experience_from,
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
-				this.selectedOrgStructure?.levels.forEach(level => {
-					this.onOrgStructureLevelUnitSelected(level, false);
-				});
+				this.assignTemplateOrgStructure(template);
 			});
 		}
 	}
@@ -1297,6 +1282,27 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	assignTemplateOrgStructure(template: JobTemplate): void {
+		this.updateOrgStructureRelatedData({ id: template.org_structure }).subscribe(() => {
+			this.ref.detectChanges();
+			const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
+				const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);
+				acc[key] = template.org_structure_units ? template.org_structure_units[index] : undefined;
+				return acc;
+			}, {});
+			this.form.patchValue({
+				...(orgStructureLevels && { orgStructureLevels }),
+			});
+			if (!orgStructureLevels) {
+				this.form.get('orgStructureLevels')?.reset();
+				this.form.get('orgStructureLevels')?.enable();
+			}
+			this.selectedOrgStructure?.levels.forEach(level => {
+				this.onOrgStructureLevelUnitSelected(level, false);
+			});
+		});
+	}
+
 	salaryScaleUnitChanged(): void {
 		// get selected scale units from salaryScaleLevels control
 		const selectedScaleUnits: string[] = Object.values(this.form.value.salaryScaleLevels).filter(
@@ -1396,7 +1402,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadBenefits();
 			this.getStages();
 			this.loadCurrencies({ loadDefault: true });
-			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 
@@ -1649,13 +1654,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							item.key === this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel)
 						);
 					});
-					if (!firstCall) {
-						const control = this.orgStructureLevelControlLevels.get(
-							this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel),
-						);
-						control?.reset();
-						this.onOrgStructureLevelUnitRemoved(nextLevel, nextLevelIndex);
-					}
 					if (schema) {
 						schema.options?.splice(0, schema.options?.length);
 						nextLevel.units.forEach((un, index) => {
