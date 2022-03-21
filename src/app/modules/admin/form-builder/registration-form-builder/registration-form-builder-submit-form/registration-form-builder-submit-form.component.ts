@@ -266,7 +266,7 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 			const canAddField = this.checkIfSameFieldAlreadyAdded($event.event.data);
 
 			if (!canAddField) {
-				this.showAlertModal('settings.form_builder.same_field_already_added');
+				this.showAlertModal('fields_list.same_field_already_added');
 				return;
 			}
 		}

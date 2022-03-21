@@ -16,6 +16,7 @@ export class InputBuilderModalComponent implements OnInit {
 	@Input() inputData: DynamicInput | undefined;
 	@Input() hideMainFields = false;
 	@Input() showValidations = false;
+	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
 	@Input() showWithComment = true;
 	@Input() showWithBar = false;

@@ -29,6 +29,7 @@ export interface DynamicInput {
 	isHiddenByCompoField?: boolean;
 	flat_field?: boolean;
 	dynamic_document?: string;
+	searchable?: boolean;
 }
 
 export interface DynamicInputConfigs {

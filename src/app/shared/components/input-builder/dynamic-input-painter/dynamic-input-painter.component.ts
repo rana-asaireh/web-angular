@@ -30,13 +30,16 @@ export class DynamicInputPainterComponent implements OnChanges {
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
-	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
-	@Input() acceptMultiplePhoneControl = true;
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
+	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
+	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
+	@Output() textBoxChanged: EventEmitter<any> = new EventEmitter();
+	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
+	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
@@ -255,7 +258,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					placeholder: this.inputData.placeholder,
+					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					value:
 						this.inputData?.answer &&
 						Array.isArray(this.inputData?.answer) &&
@@ -414,6 +417,18 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	dateUpdated($event: any, inputData: DynamicInput): void {
 		this.dateChanged.emit({ event: $event, input: inputData });
+	}
+
+	textBoxUpdated($event: any, inputData: DynamicInput): void {
+		this.textBoxChanged.emit({ event: $event, input: inputData });
+	}
+
+	phoneUpdated($event: any, inputData: DynamicInput): void {
+		this.phoneChanged.emit({ event: $event, input: inputData });
+	}
+
+	sliderRangeUpdated($event: any, inputData: DynamicInput): void {
+		this.sliderRangeChanged.emit({ event: $event, input: inputData });
 	}
 
 	dropDownUpdated($event: any, inputData: DynamicInput): void {

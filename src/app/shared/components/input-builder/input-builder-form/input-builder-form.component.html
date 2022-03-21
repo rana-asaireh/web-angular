@@ -31,7 +31,11 @@
 		</div>
 	</div>
 
-	<div [ngClass]="hideMainFields ? 'px-0' : ''" class="d-flex flex-wrap col-md-5 mt-3" *ngIf="showValidations">
+	<div
+		[ngClass]="hideMainFields ? 'px-0' : ''"
+		class="d-flex flex-wrap col-md-5 mt-3"
+		*ngIf="showValidations || showFilterConfig"
+	>
 		<div
 			class="w-100"
 			[ngClass]="[
@@ -103,6 +107,27 @@
 					(checkboxUpdated)="updateMaxDate($event)"
 				></hyr-dynamic-input-painter>
 			</div>
+		</div>
+		<div
+			class="w-100 d-flex flex-column align-items-start border-left px-3"
+			[ngClass]="[
+				document.dir === 'rtl' ? 'border-left border-right-0' : 'border-left',
+				hideMainFields ? 'border-0' : ''
+			]"
+			*ngIf="showFilterConfig"
+		>
+			<h4 class="mt-2 fs-15">{{ 'settings.form_builder.configs' | translate }}</h4>
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="isSearchable"
+				(checkboxUpdated)="isSearchableToggleUpdated()"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="mt-3"
+				*ngIf="formGroup.value.searchable && showFilterAs"
+				[formGroup]="formGroup"
+				[inputData]="showFilterAs"
+			></hyr-dynamic-input-painter>
 		</div>
 	</div>
 	<div

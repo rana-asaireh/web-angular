@@ -1,0 +1,12 @@
+<div class="p-3" *ngFor="let dynamicField of dynamicFilterFields">
+	<hyr-dynamic-input-painter
+		[formGroup]="formGroup"
+		[inputData]="dynamicField"
+		(dateChanged)="dateUpdated($event)"
+		(textBoxChanged)="textBoxUpdated($event)"
+		(dropDownChanged)="dropDownUpdated($event)"
+		(checkboxUpdated)="checkboxUpdated($event)"
+		(phoneChanged)="phoneUpdated($event)"
+		(sliderRangeChanged)="sliderRangeUpdated($event)"
+	></hyr-dynamic-input-painter>
+</div>

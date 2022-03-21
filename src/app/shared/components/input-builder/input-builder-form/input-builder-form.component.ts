@@ -19,6 +19,7 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 })
 export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showValidations = false;
+	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
 	@Input() showWithComment = true;
 	@Input() showWithBar = false;
@@ -140,6 +141,19 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			switchSize: 'sm',
 		},
 	};
+	isSearchable: DynamicInput = {
+		key: 'searchable',
+		label: 'settings.form_builder.use_as_filter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	showFilterAs: undefined | DynamicInput;
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
 		label: 'settings.form_builder.placeholder',
@@ -383,6 +397,59 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			let dependencyArray: FormArray = this.formGroup.get('dependency') as FormArray;
 			dependencyArray?.clear();
 			dependencyArray = new FormArray([]);
+		}
+	}
+
+	isSearchableToggleUpdated(): void {
+		if (this.formGroup.value.is_filter) {
+			this.showFilterAs = {
+				key: 'show_filter_as',
+				label: 'settings.form_builder.show_filter_as',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				value: false,
+				config: {
+					labelClasses: 'font-weight-bold mx-1',
+					hideTopLabel: true,
+				},
+				options: [
+					{
+						_id: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+						label: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+						option: this.translateService.instant(
+							`settings.form_builder.${INPUT_BUILDER_TYPES.MULTIPLE_CHOICES}`,
+						),
+					},
+					{
+						_id: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+						label: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+						option: this.translateService.instant(
+							`settings.form_builder.${INPUT_BUILDER_TYPES.SINGLE_CHOICES}`,
+						),
+					},
+					{
+						_id: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						label: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						option: this.translateService.instant(
+							`settings.form_builder.${INPUT_BUILDER_TYPES.TEXT_INPUT}`,
+						),
+					},
+					{
+						_id: INPUT_BUILDER_TYPES.DATE,
+						label: INPUT_BUILDER_TYPES.DATE,
+						option: this.translateService.instant(`settings.form_builder.${INPUT_BUILDER_TYPES.DATE}`),
+					},
+					{
+						_id: INPUT_BUILDER_TYPES.PHONE,
+						label: INPUT_BUILDER_TYPES.PHONE,
+						option: this.translateService.instant(`settings.form_builder.${INPUT_BUILDER_TYPES.PHONE}`),
+					},
+					{
+						_id: INPUT_BUILDER_TYPES.SLIDER,
+						label: INPUT_BUILDER_TYPES.SLIDER,
+						option: this.translateService.instant(`settings.form_builder.${INPUT_BUILDER_TYPES.SLIDER}`),
+					},
+				],
+			};
 		}
 	}
 

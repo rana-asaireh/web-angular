@@ -90,6 +90,7 @@ import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
 import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
 import { JoinArrayPipe } from './pipes/join-array.pipe';
+import { DynamicFiltersComponent } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filters.component';
 
 const components = [
 	TextBoxComponent,
@@ -166,6 +167,7 @@ const components = [
 	SignaturePadComponent,
 	OrgStructeSelectionModalComponent,
 	JoinArrayPipe,
+	DynamicFiltersComponent,
 ];
 
 @NgModule({

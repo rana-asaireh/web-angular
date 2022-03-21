@@ -503,6 +503,7 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
+	SLIDER: 'slider',
 };
 
 export const INPUT_DEPENDENCY_ACTIONS = {

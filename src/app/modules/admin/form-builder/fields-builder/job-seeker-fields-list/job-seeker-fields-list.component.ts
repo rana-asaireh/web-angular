@@ -109,6 +109,10 @@ export class JobSeekerFieldsListComponent implements OnInit {
 			inputConfigModalReference.componentInstance.inputData = field;
 		}
 
+		if (!field?.pre_defined) {
+			inputConfigModalReference.componentInstance.showFilterConfig = true;
+		}
+
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showWithBar = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
