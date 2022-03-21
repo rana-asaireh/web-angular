@@ -16,9 +16,6 @@
 		</hyr-button>
 	</header>
 	<form (ngSubmit)="submitExtraFieldsGroup()" [formGroup]="formGroup" class="p-3 border-top h-100">
-		<h5 class="red-text" *ngIf="extraFieldsList.length">
-			{{ 'settings.extra_fields.you_have_made_some_changes' | translate }}
-		</h5>
 		<div class="row no-gutters mt-4" *ngIf="extraFieldsList?.length">
 			<div class="col-md-6 col-lg-3 mb-2" *ngFor="let extraField of extraFieldsList; index as i">
 				<div class="h-100 my-1 mx-1 p-3 bg-white primary-border primary-radius main-info-card">
@@ -63,6 +60,9 @@
 			label="settings.extra_fields.insert_new_field"
 			(clicked)="showExtraFieldsBuilderModal()"
 		></hyr-button>
+		<h6 class="text-warning mt-3" *ngIf="showWarningMsg">
+			{{ 'settings.extra_fields.you_have_made_some_changes' | translate }}
+		</h6>
 		<div class="d-flex mt-4 border-top pt-3 float-right">
 			<hyr-button
 				classes="btn-primary"

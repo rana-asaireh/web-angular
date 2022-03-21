@@ -5,13 +5,13 @@ import { JobExtraFieldsService } from '../service/job-extra-fields.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Router } from '@angular/router';
+import { NavigationStart, Router } from '@angular/router';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobExtraInputFieldModalComponent } from './job-extra-input-field-modal/job-extra-input-field-modal.component';
-
+import { comparObject } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-submit-job-extra-fields-group-form',
 	templateUrl: './submit-job-extra-fields-group-form.component.html',
@@ -21,13 +21,18 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	inputBuilderModalReference: NgbModalRef | null = null;
 	extraFieldsList: JobExtraFieldInput[] = [];
+	extraFieldsListClone: JobExtraFieldInput[] = [];
 	extraFieldsGroupId = '';
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
 	INPUT_ACTION = INPUT_ACTION;
 	action = '';
-
+	extraFieldChanges = false;
+	dismissChanges = false;
+	deleteAllExtraFields = false;
+	submitChangesClicked = false;
+	showWarningMsg = false;
 	constructor(
 		private jobExtraFieldsService: JobExtraFieldsService,
 		public modalService: NgbModal,
@@ -40,7 +45,40 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.initRoles();
 		this.getJobExtraFieldsGroupsList();
-		console.log(this.formGroup);
+		this.router.events.subscribe(event => {
+			if (event instanceof NavigationStart) {
+				this.extraFieldChanges = comparObject(this.extraFieldsList, this.extraFieldsListClone);
+				if (
+					!this.extraFieldChanges &&
+					!this.dismissChanges &&
+					!this.deleteAllExtraFields &&
+					!this.submitChangesClicked
+				) {
+					const currentRoute = this.router.routerState;
+					this.router.navigateByUrl(currentRoute.snapshot.url, { skipLocationChange: true });
+					this.checkRedirection(event);
+				}
+			}
+		});
+	}
+
+	checkRedirection(event: any): void {
+		const modalReference = this.modalService.open(ModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.header = this.translateService.instant(
+			'There are some changes that have not been preserved',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'You have made some changes, do you want to leave without saving?',
+		);
+		modalReference.result.then(
+			() => {
+				this.dismissChanges = true;
+				this.router.navigateByUrl(event.url);
+			},
+			() => {},
+		);
 	}
 
 	getJobExtraFieldsGroupsList(): void {
@@ -50,6 +88,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 				this.action = this.INPUT_ACTION.UPDATE;
 				data.job_extra_fields.forEach((extraField: JobExtraFieldInput) => {
 					this.extraFieldsList.push(extraField);
+					this.extraFieldsListClone.push(extraField);
 				});
 			} else {
 				this.extraFieldsGroupId = '';
@@ -95,7 +134,11 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 					}
 					this.extraFieldsList.push(modalData.value);
 				}
+				this.showWarningMsg = !comparObject(this.extraFieldsList, this.extraFieldsListClone);
+				this.deleteAllExtraFields = false;
+				this.submitChangesClicked = false;
 			},
+
 			() => {},
 		);
 	}
@@ -110,6 +153,9 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.extraFieldsList.splice(index, 1);
+					this.showWarningMsg = !comparObject(this.extraFieldsList, this.extraFieldsListClone);
+					this.deleteAllExtraFields = false;
+					this.submitChangesClicked = false;
 					this.toastService.show(
 						this.translateService.instant('settings.extra_fields.field_deleted_successfully'),
 						{
@@ -130,6 +176,8 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			this.jobExtraFieldsService
 				.create({ job_extra_fields: this.extraFieldsList })
 				.subscribe((data: JobExtraFieldsGroup) => {
+					this.submitChangesClicked = true;
+					this.showWarningMsg = false;
 					this.toastService.show(
 						this.translateService.instant('settings.extra_fields.extra_field_added_successfully'),
 						{
@@ -144,6 +192,8 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			this.jobExtraFieldsService
 				.update({ job_extra_fields: this.extraFieldsList }, this.extraFieldsGroupId)
 				.subscribe(() => {
+					this.submitChangesClicked = true;
+					this.showWarningMsg = false;
 					this.toastService.show(
 						this.translateService.instant('settings.extra_fields.extra_field_updated_successfully'),
 						{
@@ -169,6 +219,8 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 				if (result) {
 					this.jobExtraFieldsService.delete(this.extraFieldsGroupId).subscribe(
 						() => {
+							this.deleteAllExtraFields = true;
+							this.showWarningMsg = false;
 							this.action = this.INPUT_ACTION.CREATE;
 							this.toastService.show(
 								this.translateService.instant('settings.extra_fields.group_deleted_successfully'),
