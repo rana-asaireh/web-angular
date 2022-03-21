@@ -9,7 +9,14 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 export class UsersService {
 	constructor(private http: HttpClient) {}
 
-	getUsersList(params?: { [param: string]: number | string | string[] }): Observable<any> {
+	getUsersList(params?: { [param: string]: number | string | string[] | undefined }): Observable<any> {
+		if (params) {
+			Object.keys(params).forEach(param => {
+				if (params[param] === undefined || params[param] === null) {
+					delete params[param];
+				}
+			});
+		}
 		return this.http.get(`${apiPaths.admin.users.list}`, {
 			params: {
 				...params,

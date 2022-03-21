@@ -99,4 +99,16 @@
 			(closeModal)="closeModal()"
 		></hyr-add-rank-modal>
 	</ng-template>
+
+	<ng-template #viewDocumentsModal>
+		<hyr-application-documents [applicationId]="applicantData._id"></hyr-application-documents>
+		<div class="modal-footer justify-content-right">
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary"
+				label="others.cancel"
+				(clicked)="closeViewDocumentsModal()"
+			></hyr-button>
+		</div>
+	</ng-template>
 </div>

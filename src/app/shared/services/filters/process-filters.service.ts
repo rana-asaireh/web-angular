@@ -11,7 +11,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 export class ProcessFiltersService {
 	constructor(private route: ActivatedRoute, private router: Router) {}
 
-	processFilters(schema: FilterValueSchema[], onLoad = false): any {
+	processFilters(schema: FilterValueSchema[], onLoad = false, selectedCheckboxes = {}): any {
 		let queryParams = {};
 		schema?.forEach((item: FilterValueSchema) => {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
@@ -29,14 +29,13 @@ export class ProcessFiltersService {
 				...this.route.snapshot.queryParams,
 			};
 		} else {
-			this.setupURLFilters(queryParams, schema);
+			this.setupURLFilters(queryParams, schema, selectedCheckboxes);
 		}
-
 		return queryParams;
 	}
 
 	// assign filters values to the url above
-	setupURLFilters(queryParams = {}, schema: FilterValueSchema[]): void {
+	setupURLFilters(queryParams = {}, schema: FilterValueSchema[], selectedCheckboxes = {}): void {
 		const params = {};
 		// detect url query parameter that not still existed in filter
 		Object.keys(this.route.snapshot.queryParams).forEach((key: string) => {
@@ -49,6 +48,7 @@ export class ProcessFiltersService {
 		queryParams = {
 			...params,
 			...queryParams,
+			...selectedCheckboxes,
 		};
 
 		// manipulate url query paramters
@@ -79,7 +79,7 @@ export class ProcessFiltersService {
 		return null;
 	}
 
-	parseResponse(params: { data: any; page: number; customFields?: {}; limit?: number }): any {
+	parseResponse(params: { data: any; page: number; customFields?: {}; limit?: number }, filterSections?: any[]): any {
 		const { data, page, customFields, limit } = params;
 		// flatten elastic response
 		const applicantsList = data?.hits?.hits?.map((item: Hit) => {
@@ -104,8 +104,10 @@ export class ProcessFiltersService {
 		if (data?.aggregations) {
 			// prepare filters aggregations
 			Object.keys(data?.aggregations).forEach(key => {
+				// get section key from filter sections based on elasticSearchKey property, if there is no property, take aggregation key
+				const section = filterSections?.find(sectionObject => sectionObject.mapperKey === key);
 				const item: Aggregations = data.aggregations[key];
-				filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
+				filters[section?.key || key] = item.buckets?.map((bucket: AggregationBucket) => {
 					return {
 						_id: bucket.key,
 						count: bucket.doc_count,
@@ -131,6 +133,7 @@ export class ProcessFiltersService {
 		filters: any,
 		filterSections: FilterAccordionSection[],
 		isOnLoad = false,
+		selectedCheckboxes: any = {},
 	): void {
 		setTimeout(() => {
 			formGroup.patchValue(filters);
@@ -140,6 +143,7 @@ export class ProcessFiltersService {
 					const section = filterSections.find(
 						(filterSection: FilterAccordionSection) => filterSection.key === key,
 					);
+
 					if (section) {
 						if ((section as any).isRange) {
 							const fromValue = this.route.snapshot.queryParams[`${section.key}_from`];
@@ -168,7 +172,19 @@ export class ProcessFiltersService {
 							}
 						} else if (this.route.snapshot.queryParams[section.key]) {
 							if (section.type === 'accordion' || section.type === 'subSection') {
-								formGroup.get(key)?.get(this.route.snapshot.queryParams[section.key])?.patchValue(true);
+								const filterItems: FormGroup = formGroup.get(key) as FormGroup;
+								if (Array.isArray(this.route.snapshot.queryParams[section.key])) {
+									this.route.snapshot.queryParams[section.key]?.forEach((param: string) => {
+										if (filterItems.controls[param]) {
+											filterItems.controls[param].patchValue(true);
+										}
+									});
+								} else {
+									formGroup
+										.get(key)
+										?.get(this.route.snapshot.queryParams[section.key])
+										?.patchValue(true);
+								}
 							} else {
 								let value = this.route.snapshot.queryParams[section.key];
 								if (section.key === 'recommended') {
@@ -186,6 +202,7 @@ export class ProcessFiltersService {
 									(filterSection: FilterAccordionSection) => filterSection.key === key,
 								)?.children as FilterAccordionSection[],
 								true,
+								selectedCheckboxes,
 							);
 						}
 					}
@@ -197,5 +214,22 @@ export class ProcessFiltersService {
 
 	resetUrlFilters(schema: FilterValueSchema[]): void {
 		this.setupURLFilters({}, schema);
+	}
+
+	resetURLExceptActiveTab(): void {
+		const urlSearchParams = new URLSearchParams(window.location.search);
+		const params = (Object as any).fromEntries((urlSearchParams as any).entries());
+		const paramsWithNull = Object.keys(params).reduce((acc: any, key: string) => {
+			acc[key] = null;
+			return acc;
+		}, {} as any) as object;
+		// manipulate url query paramters
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: { ...paramsWithNull, 'selected-tab': params['selected-tab'] },
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
 	}
 }

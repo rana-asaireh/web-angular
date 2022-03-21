@@ -6,11 +6,12 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -33,6 +34,32 @@ export class UsersListComponent implements OnInit {
 	loaded = false;
 	noResultsFound = false;
 	form: FormGroup = new FormGroup({});
+	extraFilters: DynamicInput[] = [
+		{
+			key: 'roles',
+			placeholder: 'settings.admin.users.role',
+			label: '',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			validations: {},
+			config: {
+				hideTopLabel: true,
+				multiple: true,
+			},
+			options: [],
+		},
+		{
+			key: 'org_structures',
+			placeholder: 'settings.admin.users.org_structure',
+			label: '',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			validations: {},
+			config: {
+				hideTopLabel: true,
+				multiple: true,
+			},
+			options: [],
+		},
+	];
 
 	constructor(
 		private usersService: UsersService,

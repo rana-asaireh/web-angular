@@ -1,5 +1,4 @@
 <div class="user-create-container h-100 d-flex flex-column mt-2 bg-white">
-	<hyr-alert [alertType]="alertType" [message]="alertMessage"></hyr-alert>
 	<div class="page-head user-create-container-header rounded-bottom align-items-center">
 		<h2 class="text-capitalize fs-20 m-0">
 			{{ 'settings.admin.users.user_details.' + action | translate }}
@@ -27,7 +26,14 @@
 						[class]="'w-100'"
 						[input]="roles"
 						[form]="form"
-						(dropDownSearch)="dropDownSearch($event)"
+						(dropDownSearch)="rolesSearch($event)"
+					></hyr-form-input>
+					<hyr-form-input
+						class="col-md-4 text-capitalize w-100 px-2"
+						[class]="'w-100'"
+						[input]="orgStructures"
+						[form]="form"
+						(dropDownSearch)="orgStructuresSearch($event)"
 					></hyr-form-input>
 				</div>
 				<div class="mt-2 row">

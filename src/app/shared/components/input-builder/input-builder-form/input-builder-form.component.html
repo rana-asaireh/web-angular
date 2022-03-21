@@ -1,5 +1,5 @@
-<form class="row" [formGroup]="formGroup">
-	<div class="col-md-7 px-0" [ngClass]="{ 'd-none': hideMainFields }">
+<form [ngClass]="{ row: !fullWidth }" [formGroup]="formGroup">
+	<div class="px-0" [ngClass]="{ 'd-none': hideMainFields, 'col-md-7': !fullWidth }">
 		<div class="mb-2" *ngIf="inputTypes.options?.length">
 			<hyr-form-input
 				[form]="formGroup"

@@ -130,7 +130,7 @@
 						<label class="text-headings mb-0 px-3 mt-2">
 							{{ 'man_power_plan.recruiters' | translate }}
 						</label>
-						<div class="col-md-3">
+						<div class="col-md-3" *ngIf="recruiters">
 							<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
 						</div>
 					</div>
@@ -222,6 +222,7 @@
 									[field]="field"
 									class="w-100"
 									(dropdownChanged)="dropdownChanged($event, field)"
+									(dropdownCleared)="dropdownCleared(field)"
 									(dropDownSearch)="dropDownSearch($event, field)"
 									(checkboxUpdated)="checkboxUpdated($event, field)"
 									(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
@@ -315,7 +316,10 @@
 			[numberOfApplications]="numberOfApplications"
 		></hyr-job-stage-list>
 	</div>
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+	<div
+		class="bg-white primary-border primary-radius light-shadow mt-3"
+		*ngIf="isFullDetails && registrationFormsDropdown.options && registrationFormsDropdown.options.length > 1"
+	>
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
 				{{ 'man_power_plan.targeted_jobseeker_registration_forms' | translate }}
@@ -392,7 +396,7 @@
 					</hyr-form-input>
 				</div>
 			</div>
-			<div class="error-messages text-danger fs-11">
+			<div class="text-danger fs-11">
 				<div
 					*ngIf="
 						form.controls.benefitsFormGroup?.touched && form.controls.benefitsFormGroup?.errors?.required

@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -124,7 +124,7 @@ export class JobPostListService {
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 		},
 		{
-			key: JOB_POST_ITEM_ACTIONS.DETAILS,
+			key: JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS,
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
 			icon: 'visibility',
@@ -439,9 +439,8 @@ export class JobPostListService {
 			);
 	}
 
-	getBulkJobPostTemplate(): Observable<any> {
-		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
-		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate, { headers, responseType: 'blob' }).pipe(
+	getBulkJobPostTemplate(params: {}): Observable<any> {
+		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

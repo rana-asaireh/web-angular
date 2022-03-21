@@ -21,6 +21,7 @@ import { InternalDatabaseService } from 'src/app/modules/admin/internal-database
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -58,8 +59,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
+	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 	@Input() applicantData!: Applicant;
-	@Input() jobDetails!: JobPost;
+	@Input() jobDetails!: JobPost | JobPostGETModel;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: any = [];
 	activeModalAction = '';
@@ -88,6 +90,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
+			{
+				key: 'view_documents',
+				icon: 'description',
+				modal: this.viewDocumentsModal,
+				size: 'lg',
+				title: 'talent_acquisition.view_documents',
+				isAllowed: this.permissionsService.isAllowedAction('view_documents'),
+			},
 			{
 				key: 'rank_application',
 				icon: 'trending_up',
@@ -151,6 +161,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.SHOW_HISTORY',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
+				size: 'lg',
 				isAllowed: this.permissionsService.isAllowedAction('show_applicant_history'),
 			},
 			{
@@ -229,6 +240,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 						websiteSettings: this.websiteSettings,
 					}),
 			},
+			{
+				key: 'show_job_details',
+				icon: 'feed',
+				type: 'custom',
+				action: () => {
+					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
+				},
+				title: 'candidate_search.show_job_details',
+				isAllowed: this.permissionsService.isAllowedAction('show_job_details'),
+			},
 		];
 
 		// check from settings if we able to apply candidate or invite him to the job
@@ -260,7 +281,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	showModal(action: any): void {
 		this.activeModalAction = action.action;
-		const modalSize = action.actionName === 'showHistory' ? 'lg' : 'md';
+		const modalSize = action.size || 'md';
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -358,6 +379,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	shareProfileVideo(): void {}
+
+	closeViewDocumentsModal(): void {
+		this.closeModal();
+	}
 
 	shortToJob(selectedJob: string): void {
 		this.talentAcquisitionService.shortToJob(this.applicantData._id, selectedJob).subscribe(() => {

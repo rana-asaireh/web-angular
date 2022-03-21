@@ -225,6 +225,7 @@ export class MyJobsComponent implements OnInit {
 
 	reset(): void {
 		this.processFilterService.resetUrlFilters(this.filterSchema);
+		this.processFilterService.resetURLExceptActiveTab();
 		this.params = {};
 		this.formGroup.reset();
 		this.loadMyJobs(1);

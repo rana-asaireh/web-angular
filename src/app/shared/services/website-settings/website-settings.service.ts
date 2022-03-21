@@ -32,6 +32,7 @@ export class WebsiteSettingsService {
 	getWebsiteSettings(): Observable<WebsiteSettings> {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
 			map((data: any) => {
+				data.default_currency_obj = data.default_currency;
 				if (
 					data.default_currency.translations &&
 					this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN

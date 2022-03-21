@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { Approver, ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { CalculatedBenefit, CalculatedBenefits } from '@shared/models/benefits.model';
+import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -41,15 +41,15 @@ export class ApplicationDetailService {
 	 * calculate benefits
 	 * @return Observable
 	 */
-	calculateBenefits(applicationId: string, params?: any): Observable<any> {
+	calculateBenefits(applicationId: string, params?: any): Observable<CalculatedBenefitsResponse> {
 		return this.http
-			.get(
+			.get<CalculatedBenefitsResponse>(
 				`${apiPaths.admin.offerSettings.calculateBenefits.replace('{id}', applicationId)}`,
 				params ? { params } : {},
 			)
 			.pipe(
-				map((data: any) => {
-					data.forEach((row: CalculatedBenefits) => {
+				map((data: CalculatedBenefitsResponse) => {
+					data.all_benefits.forEach((row: CalculatedBenefits) => {
 						row.benefits.forEach((benefit: CalculatedBenefit) => {
 							benefit.name =
 								benefit.translations?.[

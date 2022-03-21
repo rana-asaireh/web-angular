@@ -24,6 +24,10 @@ export class TagsModalComponent implements OnInit {
 
 	ngOnInit(): void {}
 
+	reloadCurrentRoute(): void {
+		window.location.reload();
+	}
+
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
@@ -51,6 +55,7 @@ export class TagsModalComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.modal.close(true);
+						this.reloadCurrentRoute();
 					},
 					() => (this.loading = false),
 				);

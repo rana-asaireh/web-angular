@@ -11,6 +11,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Location } from '@angular/common';
 import { MetaService } from '@shared/services/meta.service';
 import { Title } from '@angular/platform-browser';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-post-details-page',
@@ -19,6 +21,7 @@ import { Title } from '@angular/platform-browser';
 })
 export class JobPostDetailsPageComponent implements OnInit {
 	jobPost!: JobPost;
+	websiteSettings!: WebsiteSettings;
 	id = '';
 	units: { unitName: string; levelName: string }[] = [];
 	showDeleteButton = true;
@@ -35,6 +38,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 		private location: Location,
 		private metaService: MetaService,
 		private titleService: Title,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -43,6 +47,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 			this.loadJobPost();
 		});
 		this.isAdmin = this.currentUserService.getUserType() === 'Admin';
+		this.loadWebsiteSettings();
 	}
 
 	loadJobPost(): void {
@@ -64,6 +69,12 @@ export class JobPostDetailsPageComponent implements OnInit {
 				{ name: META_TAGS_NAMES.TYPE, content: 'article' },
 			]);
 			this.titleService.setTitle(data.basic_details.title);
+		});
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
 		});
 	}
 

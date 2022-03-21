@@ -3,6 +3,10 @@ import { Sector } from './sectors.model';
 import { FunctionalArea } from './functional-areas.model';
 import { Language } from './languages.model';
 import { DropdownListItem } from './dropdown-list-item.model';
+
+export interface JobTemplates extends PaginatedResponse {
+	docs: JobTemplate[];
+}
 export interface JobTemplate {
 	_id: string;
 	job_code: string;
@@ -32,8 +36,8 @@ export interface BulkJobTemplateObject {
 	functional_area?: string;
 	sector?: string;
 	minimum_education?: string;
-	language?: string[];
-	skill?: string[];
+	languages?: string[];
+	skills?: string[];
 	years_of_experience_from?: string;
 	years_of_experience_to?: string;
 	org_structure?: string;

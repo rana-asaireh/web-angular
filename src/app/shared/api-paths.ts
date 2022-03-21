@@ -16,6 +16,10 @@ export const apiPaths = {
 		confirmation: `${environment.apiPath}/job-seeker/confirm/{id}`,
 		signupJobseeker: environment.apiPath + '/job-seeker',
 		changePassword: environment.apiPath + '/users/change-password',
+		linkedin: environment.apiPath + '/auth/linkedin',
+		facebook: environment.apiPath + '/auth/facebook',
+		facebookStatus: environment.apiPath + '/auth/facebook-status',
+		ssoLogin: environment.apiPath + '/auth/sso-login',
 	},
 	admin: {
 		users: {
@@ -236,6 +240,9 @@ export const apiPaths = {
 				update: environment.apiPath + '/certifications/{id}?type={type}',
 				delete: environment.apiPath + '/certifications/{id}?type={type}',
 			},
+			currencies: {
+				list: `${environment.apiPath}/currency`,
+			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
 			update: `${environment.apiPath}/drop-downs/{id}?q={type}`,
@@ -325,6 +332,11 @@ export const apiPaths = {
 			deleteSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
 			restoreSalaryBenefit: `${environment.apiPath}/job-benefits/{id}?_restore=true`,
 			calculateBenefits: `${environment.apiPath}/job-benefits/calculate/{id}`,
+			routingDocsList: `${environment.apiPath}/routing-docs`,
+			getRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
+			createRoutingDoc: `${environment.apiPath}/routing-docs`,
+			updateRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
+			deleteRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
@@ -591,6 +603,8 @@ export const apiPaths = {
 		serviceProviders: `${environment.apiPath}/service-providers/{group}`,
 		getActiveService: `${environment.apiPath}/service-providers/{group}/active`,
 		updateSMS: `${environment.apiPath}/technical-settings/sms`,
+		updateLogin: `${environment.apiPath}/technical-settings/login-provider`,
+		loginProviders: `${environment.apiPath}/service-providers/login`,
 	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,

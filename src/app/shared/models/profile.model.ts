@@ -4,6 +4,7 @@ import { Tag } from '@shared/models/tag.model';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
+import { Currency } from './currency.model';
 
 export interface ProfileSkill {
 	_id: string;
@@ -161,4 +162,5 @@ export interface Profile {
 	custom_fields: any;
 	created_at?: Date;
 	last_login_date?: Date;
+	preferred_currency?: Currency;
 }

@@ -274,7 +274,7 @@ export class JobDetailsComponent implements OnInit {
 		}
 
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
+		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false) {
 			return false;
 		}
 

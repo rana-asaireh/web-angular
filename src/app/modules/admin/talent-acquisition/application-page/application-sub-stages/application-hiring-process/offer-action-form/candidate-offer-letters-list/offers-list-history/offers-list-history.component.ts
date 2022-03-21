@@ -3,8 +3,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { ApplicationDetailService } from '../../../../../application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-offers-list-history',
@@ -14,12 +15,14 @@ import { apiPaths } from '@shared/api-paths';
 export class OffersListHistoryComponent implements OnInit {
 	@Input() applicationId!: string;
 	@Input() currentStageId = '';
+	@Input() withRoutingDoc = false;
 	offersList!: HiringOfferModel[];
 
 	constructor(
 		public modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
 		public translateService: TranslateService,
+		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -39,6 +42,14 @@ export class OffersListHistoryComponent implements OnInit {
 	previewOffer(fileName: any): void {
 		if (fileName && fileName.offer_file) {
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileName.offer_file), fileName.offer_file);
+		}
+	}
+
+	previewRoutingDoc(fileName: any): void {
+		if (fileName && fileName.routing_doc_file) {
+			this.filesService.getFile(fileName.routing_doc_file).subscribe(res => {
+				downloadFileUsingBlob(fileName.routing_doc_file, res);
+			});
 		}
 	}
 

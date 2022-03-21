@@ -32,6 +32,10 @@ import { SalaryBenefitsListComponent } from './salary-scale/salary-benefits/sala
 import { BenefitTypeModalComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/benefit-type-modal/benefit-type-modal.component';
 import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { MainBenefitItemFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/main-benefit-item-form/main-benefit-item-form.component';
+import { RoutingDocsListComponent } from './routing-docs/routing-docs-list/routing-docs-list.component';
+import { SubmitRoutingDocFormComponent } from './routing-docs/submit-routing-doc/submit-routing-doc-form/submit-routing-doc-form.component';
+import { RoutingDocPreviewComponent } from './routing-docs/submit-routing-doc/routing-doc-preview/routing-doc-preview.component';
+import { SubmitRoutingDocComponent } from './routing-docs/submit-routing-doc/submit-routing-doc.component';
 
 @NgModule({
 	declarations: [
@@ -64,6 +68,10 @@ import { MainBenefitItemFormComponent } from './salary-scale/salary-benefits/sub
 		SalaryBenefitsListComponent,
 		BenefitTypeModalComponent,
 		MainBenefitItemFormComponent,
+		RoutingDocsListComponent,
+		SubmitRoutingDocComponent,
+		SubmitRoutingDocFormComponent,
+		RoutingDocPreviewComponent,
 	],
 	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule, NgbNavModule],
 })

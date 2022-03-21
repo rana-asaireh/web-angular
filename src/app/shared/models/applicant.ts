@@ -10,6 +10,7 @@ import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
+import { Currency } from './currency.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
 import { InterviewDetails, Interviewer } from './interview.model';
@@ -17,6 +18,7 @@ import { PaginatedResponse } from './paginated.model';
 import { Item } from './dropdown-values.model';
 import { User } from './user.model';
 import { RegistrationForm } from '@shared/models/registration-form.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -94,6 +96,7 @@ export interface JobSeeker {
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
 	created_at?: Date;
+	preferred_currency?: Currency;
 }
 
 export interface DocumentDetailRequested {
@@ -256,4 +259,5 @@ export interface ApplicantDocument {
 	created_at: Date;
 	created_by: User;
 	roles: string;
+	translations: Translation;
 }

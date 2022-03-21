@@ -19,6 +19,7 @@ import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { Translation } from '@shared/models/translations.model';
 import { DropdownItem } from './dropdown-list-item.model';
+import { Currency } from './currency.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -75,8 +76,12 @@ export interface ExtraDetails {
 	expiry_date: string;
 	years_of_experience_from: number;
 	years_of_experience_to: number;
+	salary_currency: Currency;
 	expected_monthly_salary_from: number;
 	expected_monthly_salary_to: number;
+	converted_expected_monthly_salary_from?: number;
+	converted_expected_monthly_salary_to?: number;
+	converted_currency?: string;
 	internal_hiring: boolean;
 	job_description: string;
 	job_requirements: string;
@@ -247,6 +252,10 @@ export interface ExtraDetailsPopulated {
 	years_of_experience_to: number;
 	expected_monthly_salary_from: number;
 	expected_monthly_salary_to: number;
+	salary_currency: Currency;
+	converted_expected_monthly_salary_from?: number;
+	converted_expected_monthly_salary_to?: number;
+	converted_currency?: string;
 	internal_hiring: boolean;
 	job_description: string;
 	job_requirements: string;
@@ -280,6 +289,7 @@ export interface SelectionCriteriaPopulated {
 	gender: boolean;
 	language: boolean;
 	age_group: boolean;
+	education_level: boolean;
 	jobseeker_registration_form: boolean;
 	_id: string;
 }

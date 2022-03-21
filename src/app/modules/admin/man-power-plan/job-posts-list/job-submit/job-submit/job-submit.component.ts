@@ -24,12 +24,12 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
-import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -70,15 +70,16 @@ export class JobSubmitComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private location: Location,
 		private router: Router,
-		private usersService: UsersService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
+		private usersService: UsersService,
 	) {
 		this.jobExtraFields = [];
 	}
 
 	ngOnInit(): void {
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
+		this.getWebsiteSettings();
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
@@ -93,7 +94,7 @@ export class JobSubmitComponent implements OnInit {
 	loadData(): void {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
-			this.orgStructureUnitsService.getAdmins('active', 1000),
+			this.orgStructureUnitsService.getAdmins({ status: 'active', limit: '1000' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
@@ -127,7 +128,10 @@ export class JobSubmitComponent implements OnInit {
 						if (this.isCopy) {
 							response = this.setupUnitsApproversAndHiringManagers(response);
 						}
-						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+							response,
+							this.websiteSettings,
+						);
 						this.jobHiringManagers = response.basic_details.hiring_managers;
 						this.jobApprovers = response.basic_details.approvers;
 						this.numberOfApplications = response.applicants_count;
@@ -396,7 +400,11 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	isFullDetailsChanged(isFullDetails: boolean): void {
-		this.isFullDetails = isFullDetails;
+		if (isFullDetails) {
+			this.seeFullDetails();
+		} else {
+			this.isFullDetails = isFullDetails;
+		}
 	}
 
 	getWebsiteSettings(): void {

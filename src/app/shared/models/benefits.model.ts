@@ -32,6 +32,11 @@ export interface FilterOptions {
 	status?: FilterStatusOptions;
 }
 
+export interface CalculatedBenefitsResponse {
+	is_converted: boolean;
+	all_benefits: CalculatedBenefits[];
+}
+
 export interface CalculatedBenefits {
 	_id: string | null;
 	benefits: CalculatedBenefit[];
