@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
-import { CONTROLLER_TYPES, EMAIL_VALIDATOR_REGEX, WILD_REGREX } from '@shared/constants';
+import { CONTROLLER_TYPES, WILD_REGREX } from '@shared/constants';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
@@ -116,9 +116,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		if (!this.input?.validation) {
 			this.input.validation = {};
 		}
-		if (this.input.type === CONTROLLER_TYPES.EMAIL) {
-			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || EMAIL_VALIDATOR_REGEX });
-		} else {
+		if (this.input.type !== CONTROLLER_TYPES.EMAIL) {
 			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGREX });
 		}
 	}
