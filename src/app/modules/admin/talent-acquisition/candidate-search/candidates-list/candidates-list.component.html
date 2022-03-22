@@ -28,6 +28,7 @@
 				[hideSearchBar]="true"
 				[filters]="filters || null"
 				(filter)="filter($event)"
+				(queryParamsChanged)="queryParamsUpdated()"
 				[loadDefaultValues]="true"
 				[reInitFilterCategoryList]="reInitFilterCategoryList"
 			></hyr-talent-acquisition-filters>

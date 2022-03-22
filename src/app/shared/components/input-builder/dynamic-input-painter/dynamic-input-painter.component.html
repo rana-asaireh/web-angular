@@ -24,7 +24,10 @@
 	[keyReference]="keyReference"
 ></hyr-dropdown-values-renderer>
 <hyr-dropdown-values-renderer
-	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES"
+	*ngIf="
+		inputData &&
+		(inputData.type === inputBuilderTypes.DROPDOWN_VALUES || inputData.type === inputBuilderTypes.DROPDOWN_VALUES)
+	"
 	[inputSchema]="inputSchema"
 	[form]="formGroup"
 	[dropdownKey]="inputData.dropdown_values_key || null"
@@ -36,7 +39,7 @@
 ></hyr-dropdown-values-renderer>
 <hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>
 <hyr-slider-range
-	*ngIf="inputData && inputData.type === inputBuilderTypes.SLIDER"
+	*ngIf="inputData && inputData.type === extendedInputBuilderTypes.SLIDER"
 	[min]="inputData.validations?.min"
 	[max]="inputData.validations?.max"
 	class="w-100"

@@ -1182,6 +1182,7 @@
 			"dropdown_list": "قائمة منسدلة",
 			"upload": "تحميل",
 			"date": "التاريخ",
+            "date_range": "نطاق التاريخ",
 			"phone": "الهاتف",
 			"composite": " مركب",
             "configs": "الاعدادات",

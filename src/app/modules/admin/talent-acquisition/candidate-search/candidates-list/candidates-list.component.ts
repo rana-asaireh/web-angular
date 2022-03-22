@@ -30,6 +30,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() filterSubmitted = new EventEmitter();
 	@Output() searchReset = new EventEmitter();
+	@Output() queryParamsChanged = new EventEmitter();
 	searchBarForm: FormGroup = new FormGroup({});
 	currency = '';
 	filterSchema!: FilterValueSchema[];
@@ -57,6 +58,10 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	}
 
 	ngOnChanges(): void {}
+
+	queryParamsUpdated(): void {
+		this.queryParamsChanged.emit();
+	}
 
 	ngAfterViewInit(): void {
 		const term = this.route.snapshot?.queryParams?.term;

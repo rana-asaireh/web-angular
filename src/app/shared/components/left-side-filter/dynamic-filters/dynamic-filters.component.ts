@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { DynamicFilterService } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filter.service';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { HttpParams } from '@angular/common/http';
 
@@ -29,6 +29,46 @@ export class DynamicFiltersComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getFilterFields();
+
+		this.router.events.subscribe((event: any) => {
+			if (event instanceof NavigationEnd) {
+				if (
+					Object.entries(this.activatedRoute.snapshot.queryParams).length === 0 ||
+					!this.dynamicFilterService.isThereSharedElements(
+						this.formFieldKeys,
+						Object.keys(this.activatedRoute.snapshot.queryParams),
+					)
+				) {
+					this.formGroup.reset();
+					this.dynamicFilterFields.forEach((dynamicFilterField: DynamicInput) => {
+						// TODO:: handle this for normal types
+						dynamicFilterField.value = [];
+						dynamicFilterField.answer = [];
+						dynamicFilterField.keyReference = Math.random();
+					});
+				}
+
+				// if there shared strings thenm we have to handle and loop toreset
+				// Object.entries(this.activatedRoute.snapshot.queryParams).forEach(([key, value]: [string, string] ) => {
+				//     console.log(key, value)
+				//     console.log(this.formGroup)
+				//     this.formGroup.patchValue({key: value})
+				//     const matchedField = this.dynamicFilterFields.find((field: DynamicInput) => {
+				//         return field.key === key;
+				//     })
+				//     if (matchedField) {
+				//         matchedField.value = value;
+				//         matchedField.answer = [value];
+				//     }
+				//
+				//     console.log('matchedField', matchedField)
+				// });
+				// Hide progress spinner or progress bar
+				// this.currentRoute = event.url;
+				// console.log(event);
+				// console.log(this.formGroup)
+			}
+		});
 	}
 
 	dateUpdated($event: any): void {

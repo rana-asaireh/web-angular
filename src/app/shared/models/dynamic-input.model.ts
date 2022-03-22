@@ -52,6 +52,7 @@ export interface DynamicInputConfigs {
 	accept?: string;
 	showPreviewContainer?: boolean;
 	currentOption?: {};
+	show_filter_as?: string;
 }
 
 export interface Validations {

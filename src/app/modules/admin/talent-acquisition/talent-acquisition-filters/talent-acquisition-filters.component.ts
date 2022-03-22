@@ -25,6 +25,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() loadDefaultValues = false;
 	@Input() reInitFilterCategoryList = false;
+	@Output() queryParamsChanged: EventEmitter<any> = new EventEmitter();
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
 	webSiteSettings: WebsiteSettings | null = null;
@@ -34,7 +35,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		private websiteSettingsService: WebsiteSettingsService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
 		public processFiltersService: ProcessFiltersService,
-		private route: ActivatedRoute,
+		private activatedRoute: ActivatedRoute,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private registrationFormService: RegistrationFormService,
@@ -60,6 +61,19 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				this.fillFilterSections();
 			}
 		});
+	}
+
+	queryParamsUpdated(): void {
+		console.log(this.activatedRoute.snapshot.queryParams);
+		// check if all query params removed
+		// const filtersKeys = this.filterSchema.map((filter: any) => {
+		//     return filter.name;
+		// })
+		// if no shared query params between our schema or snapshot params is 0 then will reset
+		// const isReset = !this.dynamicFilterService.isThereSharedElements(filtersKeys, Object.keys(this.activatedRoute.snapshot.queryParams)) || Object.keys(this.activatedRoute.snapshot.queryParams).length
+		// console.log('isReset', isReset);
+		this.queryParamsChanged.emit();
+		console.log('this.queryParamsChanged.emit()');
 	}
 
 	fillFilterSections(): void {
@@ -267,7 +281,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			},
 			...this.talentAcquisitionFilterService.getInternalDatabaseFilterValues(formGroupValue),
 		];
-		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name]) || !isOnLoad) {
+		if (this.filterSchema.some((item: any) => this.activatedRoute.snapshot.queryParams[item.name]) || !isOnLoad) {
 			this.filter.emit({
 				filterSchema: this.filterSchema,
 				isOnLoad,

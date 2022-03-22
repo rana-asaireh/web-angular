@@ -1219,6 +1219,7 @@
             "dropdown_list": "Dropdown List",
             "upload": "Upload",
             "date": "Date",
+            "date_range": "Date Range",
             "phone": "Phone",
             "slider": "Slider",
             "composite": "Composite",

@@ -51,7 +51,11 @@
 			</div>
 			<ng-container *ngIf="formGroup.value.inputTypes === inputBuilderInputs.TEXT_INPUT">
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isEmail">
-					<hyr-form-input [form]="formGroup" [input]="isFloat"></hyr-form-input>
+					<hyr-form-input
+						[form]="formGroup"
+						[input]="isFloat"
+						(checkboxUpdated)="isFloatUpdated()"
+					></hyr-form-input>
 				</div>
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isFloat">
 					<hyr-form-input [form]="formGroup" [input]="isEmail"></hyr-form-input>
@@ -109,12 +113,16 @@
 			</div>
 		</div>
 		<div
-			class="w-100 d-flex flex-column align-items-start border-left px-3"
+			class="w-100 d-flex flex-column align-items-start border-left"
 			[ngClass]="[
 				document.dir === 'rtl' ? 'border-left border-right-0' : 'border-left',
-				hideMainFields ? 'border-0' : ''
+				hideMainFields ? 'border-0' : 'px-3'
 			]"
-			*ngIf="showFilterConfig"
+			*ngIf="
+				showFilterConfig &&
+				formGroup.value.inputTypes !== inputBuilderInputs.UPLOAD &&
+				formGroup.value.inputTypes !== inputBuilderInputs.FREE_TEXT
+			"
 		>
 			<h4 class="mt-2 fs-15">{{ 'settings.form_builder.configs' | translate }}</h4>
 			<hyr-dynamic-input-painter

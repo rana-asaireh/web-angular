@@ -51,7 +51,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		private changeRef: ChangeDetectorRef,
 		private processFilterService: ProcessFiltersService,
 		private currentUserService: CurrentUserService,
-		private route: ActivatedRoute,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -70,6 +70,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				page: this.pagination.page,
 				...params,
 				...this.selectedCheckboxes,
+				...this.activatedRoute?.snapshot?.queryParams,
 				activity_status: 'published',
 				sort: 'created_at:-1',
 			})
@@ -124,6 +125,10 @@ export class PublishedPostWrapperComponent implements OnInit {
 		});
 	}
 
+	queryParamsChanged(): void {
+		this.loadPublishedPosts();
+	}
+
 	filterFormSubmitted(event: any, isOnLoad = false, reset = false): void {
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
@@ -170,11 +175,11 @@ export class PublishedPostWrapperComponent implements OnInit {
 
 		if (reset) {
 			this.selectedCheckboxes = {};
-			this.route.snapshot.queryParams = {};
+			this.activatedRoute.snapshot.queryParams = {};
 			this.formGroup.reset();
 			this.processFilterService.resetUrlFilters(filterSchema);
 			this.processFilterService.resetURLExceptActiveTab();
-			this.loadPublishedPosts();
+			// this.loadPublishedPosts();
 		} else {
 			this.selectedCheckboxes = event?.selectedCheckboxes ? event?.selectedCheckboxes : {};
 			this.params = this.processFilterService.processFilters(

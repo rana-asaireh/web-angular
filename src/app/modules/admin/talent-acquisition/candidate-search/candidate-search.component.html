@@ -3,6 +3,7 @@
 	(searchReset)="reset()"
 	(filterSubmitted)="filter($event)"
 	(pageChanged)="changePage($event)"
+	(queryParamsChanged)="loadCandidates()"
 	[filters]="filters"
 	[reInitFilterCategoryList]="reInitFilterCategoryList"
 	[title]="'candidate_search.all_candidates'"

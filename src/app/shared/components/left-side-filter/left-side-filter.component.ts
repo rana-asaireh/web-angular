@@ -15,6 +15,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { NavigationEnd, Router } from '@angular/router';
 @Component({
 	selector: 'hyr-left-side-filter',
 	templateUrl: './left-side-filter.component.html',
@@ -41,6 +42,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() queryChanged = new EventEmitter<any>();
 	@Output() searchReset = new EventEmitter<any>();
 	@Output() fillFilterSections = new EventEmitter<any>();
+	@Output() queryParamsChanged = new EventEmitter<any>();
 	allFiltersAggregations: Filters | null = null;
 	dropdowns: any = {};
 	inputRanges: any = [];
@@ -62,12 +64,18 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
+		private router: Router,
 
 		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.searchInput));
+		this.router.events.subscribe((event: any) => {
+			if (event instanceof NavigationEnd) {
+				this.queryParamsChanged.emit();
+			}
+		});
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -214,6 +222,9 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	emitFilterChanged(section: any, formGroupValue: any, $event: any): void {
+		console.log('section', section);
+		console.log('$event', $event);
+		console.log('formGroupValue', formGroupValue);
 		this.reInitFilterCategoryList = false;
 		if ($event) {
 			this.clickedFilterCategoryName = $event?.childKey ? $event?.childKey : $event.key;

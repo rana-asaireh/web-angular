@@ -8,5 +8,7 @@
 		(checkboxUpdated)="checkboxUpdated($event)"
 		(phoneChanged)="phoneUpdated($event)"
 		(sliderRangeChanged)="sliderRangeUpdated($event)"
+		[keyReference]="dynamicField.keyReference"
+		[renderCountryWithCity]="true"
 	></hyr-dynamic-input-painter>
 </div>

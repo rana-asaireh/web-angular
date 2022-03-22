@@ -5,12 +5,18 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES, TEXT_INPUT_DEFAULT_MIN_MAX } from '@shared/constants';
+import {
+	DROPDOWN_VALUES,
+	EXTENDED_INPUT_BUILDER_TYPES,
+	INPUT_BUILDER_TYPES,
+	TEXT_INPUT_DEFAULT_MIN_MAX,
+} from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -311,6 +317,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.inputLabel.value = this.inputData.label;
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
+			this.isSearchable.value = this.inputData?.searchable;
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
@@ -354,6 +361,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
+		}
+
+		if (this.isSearchable.value) {
+			this.initShowFilterAsInput(this.inputData);
 		}
 	}
 
@@ -401,56 +412,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	}
 
 	isSearchableToggleUpdated(): void {
-		if (this.formGroup.value.is_filter) {
-			this.showFilterAs = {
-				key: 'show_filter_as',
-				label: 'settings.form_builder.show_filter_as',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				value: false,
-				config: {
-					labelClasses: 'font-weight-bold mx-1',
-					hideTopLabel: true,
-				},
-				options: [
-					{
-						_id: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-						label: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-						option: this.translateService.instant(
-							`settings.form_builder.${INPUT_BUILDER_TYPES.MULTIPLE_CHOICES}`,
-						),
-					},
-					{
-						_id: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-						label: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-						option: this.translateService.instant(
-							`settings.form_builder.${INPUT_BUILDER_TYPES.SINGLE_CHOICES}`,
-						),
-					},
-					{
-						_id: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						option: this.translateService.instant(
-							`settings.form_builder.${INPUT_BUILDER_TYPES.TEXT_INPUT}`,
-						),
-					},
-					{
-						_id: INPUT_BUILDER_TYPES.DATE,
-						label: INPUT_BUILDER_TYPES.DATE,
-						option: this.translateService.instant(`settings.form_builder.${INPUT_BUILDER_TYPES.DATE}`),
-					},
-					{
-						_id: INPUT_BUILDER_TYPES.PHONE,
-						label: INPUT_BUILDER_TYPES.PHONE,
-						option: this.translateService.instant(`settings.form_builder.${INPUT_BUILDER_TYPES.PHONE}`),
-					},
-					{
-						_id: INPUT_BUILDER_TYPES.SLIDER,
-						label: INPUT_BUILDER_TYPES.SLIDER,
-						option: this.translateService.instant(`settings.form_builder.${INPUT_BUILDER_TYPES.SLIDER}`),
-					},
-				],
-			};
+		if (this.formGroup.value.searchable) {
+			this.initShowFilterAsInput();
 		}
+	}
+
+	isFloatUpdated(): void {
+		this.initShowFilterAsInput();
 	}
 
 	insertAnswer(): void {
@@ -489,11 +457,141 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.removeControl('dropdownValues');
 		}
 
+		this.initShowFilterAsInput();
 		this.inputTypeChanged.emit($event);
+	}
+
+	resetInputFilterInput(): void {
+		// hide filter for textarea and upload inputs
+		if (
+			this.inputData &&
+			this.inputData.config &&
+			(this.selectedInputTypeValue === INPUT_BUILDER_TYPES.UPLOAD ||
+				this.selectedInputTypeValue === INPUT_BUILDER_TYPES.FREE_TEXT)
+		) {
+			this.inputData.searchable = false;
+			this.formGroup.patchValue({ searchable: false });
+			this.formGroup.patchValue({ show_filter_as: null });
+		}
+
+		if (this.formGroup.value.searchable) {
+			this.formGroup.patchValue({ show_filter_as: this.selectedInputTypeValue });
+		}
 	}
 
 	dropDownValueChanged($event: any): void {
 		this.selectedDropDownValue = $event.id;
+	}
+
+	initShowFilterAsInput(inputData?: DynamicInput | undefined): void {
+		this.showFilterAs = {
+			key: 'show_filter_as',
+			label: 'settings.form_builder.show_filter_as',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			value: false,
+			config: {
+				labelClasses: 'font-weight-bold mx-1',
+				hideTopLabel: true,
+			},
+			answer: inputData?.config?.show_filter_as
+				? [inputData?.config?.show_filter_as]
+				: this.formGroup.value.inputTypes
+				? [this.formGroup.value.inputTypes]
+				: [],
+			options: [
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
+				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
+					? [
+							{
+								_id: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								label: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								option: this.translateService.instant(
+									`settings.form_builder.${INPUT_BUILDER_TYPES.MULTIPLE_CHOICES}`,
+								),
+							},
+					  ]
+					: []),
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.SINGLE_CHOICES
+					? [
+							{
+								_id: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+								label: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+								option: this.translateService.instant(
+									`settings.form_builder.${INPUT_BUILDER_TYPES.SINGLE_CHOICES}`,
+								),
+							},
+					  ]
+					: []),
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+					? [
+							{
+								_id: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								label: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								option: this.translateService.instant(
+									`settings.form_builder.${INPUT_BUILDER_TYPES.DROPDOWN_LIST}`,
+								),
+							},
+					  ]
+					: []),
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT
+					? [
+							{
+								_id: INPUT_BUILDER_TYPES.TEXT_INPUT,
+								label: INPUT_BUILDER_TYPES.TEXT_INPUT,
+								option: this.translateService.instant(
+									`settings.form_builder.${INPUT_BUILDER_TYPES.TEXT_INPUT}`,
+								),
+							},
+					  ]
+					: []),
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+					? [
+							{
+								_id: INPUT_BUILDER_TYPES.DATE,
+								label: INPUT_BUILDER_TYPES.DATE,
+								option: this.translateService.instant(
+									`settings.form_builder.${INPUT_BUILDER_TYPES.DATE}`,
+								),
+							},
+					  ]
+					: []),
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+					? [
+							{
+								_id: EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE,
+								label: EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE,
+								option: this.translateService.instant(
+									`settings.form_builder.${EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE}`,
+								),
+							},
+					  ]
+					: []),
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.PHONE
+					? [
+							{
+								_id: INPUT_BUILDER_TYPES.PHONE,
+								label: INPUT_BUILDER_TYPES.PHONE,
+								option: this.translateService.instant(
+									`settings.form_builder.${INPUT_BUILDER_TYPES.PHONE}`,
+								),
+							},
+					  ]
+					: []),
+				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT && this.formGroup.value.isFloat
+					? [
+							{
+								_id: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+								label: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+								option: this.translateService.instant(
+									`settings.form_builder.${EXTENDED_INPUT_BUILDER_TYPES.SLIDER}`,
+								),
+							},
+					  ]
+					: []),
+			],
+		};
 	}
 
 	ngOnDestroy(): void {

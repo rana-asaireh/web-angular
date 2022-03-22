@@ -18,7 +18,6 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
@@ -53,7 +52,7 @@ export class AgenciesListComponent implements OnInit {
 		private translate: TranslateService,
 		private filterService: FiltersSchemaService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private route: ActivatedRoute,
+		private activatedRoute: ActivatedRoute,
 		private router: Router,
 	) {}
 
@@ -145,7 +144,13 @@ export class AgenciesListComponent implements OnInit {
 		isOnLoad = false,
 	): void {
 		this.agencyService
-			.searchAgencies({ page, ...filters, status, lang: this.currentUserService.getCurrentLanguage() })
+			.searchAgencies({
+				page,
+				...filters,
+				status,
+				lang: this.currentUserService.getCurrentLanguage(),
+				...this.activatedRoute.snapshot.queryParams,
+			})
 			.subscribe((data: any) => {
 				const response = this.processFilterService.parseResponse({
 					data,
@@ -292,6 +297,10 @@ export class AgenciesListComponent implements OnInit {
 		this.getAgenciesList(page, this.params, this.selectedFilter);
 	}
 
+	queryParamsChanged(): void {
+		this.getAgenciesList();
+	}
+
 	reset(): void {
 		this.reInitFilterCategoryList = false;
 		this.params = {};
@@ -301,10 +310,10 @@ export class AgenciesListComponent implements OnInit {
 		setTimeout(() => {
 			this.reInitFilterCategoryList = true;
 		});
+		this.processFilterService.resetURLExceptActiveTab();
 		this.filtersFormGroup.reset();
-		this.getAgenciesList();
 		this.router.navigate([], {
-			relativeTo: this.route,
+			relativeTo: this.activatedRoute,
 			skipLocationChange: false,
 			replaceUrl: true,
 		});
