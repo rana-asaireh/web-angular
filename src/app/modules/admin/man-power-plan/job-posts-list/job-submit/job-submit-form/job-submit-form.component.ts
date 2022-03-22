@@ -1241,6 +1241,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 				};
 			}
+			this.form.patchValue({
+				...this.formInitialValue,
+			});
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
