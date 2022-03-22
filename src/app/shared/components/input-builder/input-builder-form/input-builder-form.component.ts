@@ -404,9 +404,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	multipleToggleUpdated(): void {
 		// reset Dependencies
 		if (this.formGroup.value.multiple) {
-			let dependencyArray: FormArray = this.formGroup.get('dependency') as FormArray;
+			const dependencyArray: FormArray = this.formGroup.get('dependency') as FormArray;
 			dependencyArray?.clear();
-			dependencyArray = new FormArray([]);
 		}
 	}
 
