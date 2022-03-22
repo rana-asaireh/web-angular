@@ -141,6 +141,8 @@
 			"add_new_field": "اضافة حقل جديد",
 			"extra_fields_menu_item": "الحقول الاضافية للوظائف",
 			"add_new_job_extra_field": "حفظ التغيرات",
+			"warning": "تحذير",
+            "warning_msg": "لقد أجريت بعض التغييرات ، هل انت متأكد انك تريد المغادرة دون حفظ؟",
 			"create_new_job_extra_fields": "انشاء حقول اضافية جديدة",
 			"update_job_extra_fields": "تحديث الحقول الاضافية",
 			"insert_new_field": "إنشاء حقل إضافي جديد",

@@ -32,6 +32,8 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	dismissChanges = false;
 	deleteAllExtraFields = false;
 	submitChangesClicked = false;
+	/* showWarningMsg Set when the first version of the extra fields array is not equal to the current 
+	extra fields array (there are some modifications to the array)*/
 	showWarningMsg = false;
 	constructor(
 		private jobExtraFieldsService: JobExtraFieldsService,
@@ -45,6 +47,22 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.initRoles();
 		this.getJobExtraFieldsGroupsList();
+		this.checkIfRedirectionAllowed();
+	}
+
+	checkIfRedirectionAllowed(): void {
+		/*
+		When starting any attempt to redirection from this page, the following fields are checked:
+			1. redirection are allowed only if the user is not create, update or delete job extra fields
+			2. extraFieldChanges set if the first clone of extra fields does not equal the current extra fields
+			3. deleteAllExtraFields set if the user delete all extra fields
+			4. submitChangesClicked set if the user click on submit changes button
+			5. dismissChanges set if the user click on the ok button on the modal that appears when the 
+			user tries to navigate to another page and have unsaved changes 
+
+		The user is prevented from existing this page if they have any changes that have not been saved yet, 
+		or if t hey chooses to exit without saving these changes
+		*/
 		this.router.events.subscribe(event => {
 			if (event instanceof NavigationStart) {
 				this.extraFieldChanges = comparObject(this.extraFieldsList, this.extraFieldsListClone);
@@ -56,22 +74,17 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 				) {
 					const currentRoute = this.router.routerState;
 					this.router.navigateByUrl(currentRoute.snapshot.url, { skipLocationChange: true });
-					this.checkRedirection(event);
+					this.showRedirectionConfirmation(event);
 				}
 			}
 		});
 	}
-
-	checkRedirection(event: any): void {
+	showRedirectionConfirmation(event: any): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			size: 'lg',
 		});
-		modalReference.componentInstance.header = this.translateService.instant(
-			'There are some changes that have not been preserved',
-		);
-		modalReference.componentInstance.body = this.translateService.instant(
-			'You have made some changes, do you want to leave without saving?',
-		);
+		modalReference.componentInstance.header = this.translateService.instant('settings.extra_fields.warning');
+		modalReference.componentInstance.body = this.translateService.instant('settings.extra_fields.warning_msg');
 		modalReference.result.then(
 			() => {
 				this.dismissChanges = true;

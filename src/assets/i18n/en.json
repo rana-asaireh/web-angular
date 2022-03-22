@@ -150,6 +150,8 @@
             "add_new_field": "Add New Field",
             "extra_fields_menu_item": "Job Post Extra Fields",
             "add_new_job_extra_field": "Submit Changes",
+            "warning": "Warning",
+            "warning_msg": "You have made some changes, do you want to leave without saving?",
             "create_new_job_extra_fields": "Create New Job Extra Fields",
             "update_job_extra_fields": "Update Job Extra Fields",
             "you_have_made_some_changes": "you have made some changes, press on Submit button to save",

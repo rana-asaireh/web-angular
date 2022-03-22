@@ -15,7 +15,7 @@ export function objectWithoutNullableData(object: any): any {
 }
 
 export function comparObject(object1: any, object2: any): boolean {
-	if (!object1 || !object2) {
+	if (object1 === undefined || object2 === undefined) {
 		return false;
 	}
 	if (typeof object1 !== typeof object2) {
@@ -30,12 +30,9 @@ export function comparObject(object1: any, object2: any): boolean {
 	if (Object.keys(object1).length !== Object.keys(object2).length) {
 		return false;
 	}
-
 	if (Array.isArray(object1)) {
-		// loop through all array items and compare based on index, need to use recursion
-		return object1.every((field: any, index) => comparObject(field, object2[index]));
+		return object1.every((field, index) => comparObject(field, object2[index]));
 	}
-
 	if (
 		typeof object1 === 'bigint' ||
 		typeof object1 === 'boolean' ||
@@ -44,25 +41,12 @@ export function comparObject(object1: any, object2: any): boolean {
 	) {
 		return object1 === object2;
 	}
-
 	if (typeof object1 === 'object') {
-		return deepEqual(object1, object2);
-	}
-	return true;
-}
-
-function deepEqual(object1: any, object2: any): boolean {
-	const keys1 = Object.keys(object1);
-	const keys2 = Object.keys(object2);
-	if (keys1.length !== keys2.length) {
-		return false;
-	}
-	for (const key of keys1) {
-		const val1 = object1[key];
-		const val2 = object2[key];
-		const areObjects = typeof val1 === 'object' && typeof val2 === 'object';
-		if ((areObjects && !deepEqual(val1, val2)) || (!areObjects && val1 !== val2)) {
-			return false;
+		const keys = Object.keys(object1);
+		if (keys.length) {
+			return keys.every(key => {
+				return comparObject(object1[key], object2[key]);
+			});
 		}
 	}
 	return true;
