@@ -16,7 +16,6 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
-import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-input-builder-form',
