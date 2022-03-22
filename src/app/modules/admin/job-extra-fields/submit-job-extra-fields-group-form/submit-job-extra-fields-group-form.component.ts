@@ -11,7 +11,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobExtraInputFieldModalComponent } from './job-extra-input-field-modal/job-extra-input-field-modal.component';
-import { comparObject } from '@shared/utilities/object';
+import { compareObject } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-submit-job-extra-fields-group-form',
 	templateUrl: './submit-job-extra-fields-group-form.component.html',
@@ -65,7 +65,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 		*/
 		this.router.events.subscribe(event => {
 			if (event instanceof NavigationStart) {
-				this.extraFieldChanges = comparObject(this.extraFieldsList, this.extraFieldsListClone);
+				this.extraFieldChanges = compareObject(this.extraFieldsList, this.extraFieldsListClone);
 				if (
 					!this.extraFieldChanges &&
 					!this.dismissChanges &&
@@ -147,7 +147,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 					}
 					this.extraFieldsList.push(modalData.value);
 				}
-				this.showWarningMsg = !comparObject(this.extraFieldsList, this.extraFieldsListClone);
+				this.showWarningMsg = !compareObject(this.extraFieldsList, this.extraFieldsListClone);
 				this.deleteAllExtraFields = false;
 				this.submitChangesClicked = false;
 			},
@@ -166,7 +166,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.extraFieldsList.splice(index, 1);
-					this.showWarningMsg = !comparObject(this.extraFieldsList, this.extraFieldsListClone);
+					this.showWarningMsg = !compareObject(this.extraFieldsList, this.extraFieldsListClone);
 					this.deleteAllExtraFields = false;
 					this.submitChangesClicked = false;
 					this.toastService.show(

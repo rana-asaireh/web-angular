@@ -14,7 +14,7 @@ export function objectWithoutNullableData(object: any): any {
 	return objectWithoutEmptyData;
 }
 
-export function comparObject(object1: any, object2: any): boolean {
+export function compareObject(object1: any, object2: any): boolean {
 	if (object1 === undefined || object2 === undefined) {
 		return false;
 	}
@@ -31,7 +31,7 @@ export function comparObject(object1: any, object2: any): boolean {
 		return false;
 	}
 	if (Array.isArray(object1)) {
-		return object1.every((field, index) => comparObject(field, object2[index]));
+		return object1.every((field, index) => compareObject(field, object2[index]));
 	}
 	if (
 		typeof object1 === 'bigint' ||
@@ -45,7 +45,7 @@ export function comparObject(object1: any, object2: any): boolean {
 		const keys = Object.keys(object1);
 		if (keys.length) {
 			return keys.every(key => {
-				return comparObject(object1[key], object2[key]);
+				return compareObject(object1[key], object2[key]);
 			});
 		}
 	}
