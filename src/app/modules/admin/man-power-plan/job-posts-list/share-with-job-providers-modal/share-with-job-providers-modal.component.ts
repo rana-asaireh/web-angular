@@ -1,11 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ExternalShare } from '@shared/models/job-post.model';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { JobPostListService } from '../job-post-list.service';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -15,7 +19,14 @@ import { JobPostListService } from '../job-post-list.service';
 export class ShareWithJobProvidersModalComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() jobExternalShares: ExternalShare[] | undefined;
-
+	form: FormGroup = new FormGroup({});
+	email: InputBase<string> = new TextBox({
+		key: 'email',
+		type: 'email',
+		label: '',
+		placeholder: 'man_power_plan.email',
+		validation: { email: true },
+	});
 	formGroup: FormGroup = new FormGroup({});
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	isLoading = false;
@@ -25,10 +36,12 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		private jobPostListService: JobPostListService,
 		public translateService: TranslateService,
 		private modalService: NgbModal,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
 		this.getJobPostingProviders();
+		this.form.addControl('email', new FormControl(''));
 	}
 
 	getJobPostingProviders(): void {
@@ -64,6 +77,18 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		];
 	}
 
+	onEmailShareClicked(): void {
+		console.log(this.jobPostId);
+		this.jobPostListService
+			.shareJobViaEmail({ email: this.form.controls.email.value, jobId: this.jobPostId })
+			.subscribe(() => {
+				this.toastService.show(this.translateService.instant('others.share_via_email_msg'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.activeModal.dismiss();
+			});
+	}
 	shareJobPost(payload: ShareJobRequestModel[]): void {
 		this.isLoading = true;
 		this.jobPostListService.shareWithJobPostingProviders(payload).subscribe(

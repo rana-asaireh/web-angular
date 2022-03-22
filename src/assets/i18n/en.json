@@ -1449,6 +1449,7 @@
         "agencies": "Agencies"
     },
     "others": {
+        "share_via_email_msg": "Job successfully shared",
         "orgstruct_selection": "Organization structure selection",
         "to_the_system": "To The System",
         "import": "Import",
