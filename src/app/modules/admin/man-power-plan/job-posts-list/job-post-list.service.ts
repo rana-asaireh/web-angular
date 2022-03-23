@@ -485,7 +485,7 @@ export class JobPostListService {
 		);
 	}
 
-	shareJobViaEmail(data: any): Observable<any> {
+	shareJobViaEmail(data: { email: string; jobId: string }): Observable<any> {
 		return this.http.post(apiPaths.admin.jobPosting.shareWithJobSeekerViaEmail, {
 			email: data.email,
 			jobId: data.jobId,
