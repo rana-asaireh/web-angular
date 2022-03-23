@@ -1,5 +1,5 @@
 <div class="w-100 text-headings bg-white d-md-flex justify-content-between fs-14">
-	<div class="w-35 mr-3">
+	<div class="w-25 mr-3">
 		<h6 class="text-headings opacity-4 font-weight-normal">
 			<hyr-form-input
 				*ngIf="received && jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING"
@@ -10,7 +10,7 @@
 			</hyr-form-input>
 			{{ '#' + jobPost.job_post_number }}
 		</h6>
-		<h6 class="text-headings fs-16 text-truncate w-250">{{ jobPost.basic_details.title }}</h6>
+		<h6 class="text-headings fs-16 text-truncate">{{ jobPost.basic_details.title }}</h6>
 		<div class="text-headings fs-14">
 			{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
 		</div>
@@ -46,10 +46,10 @@
 		</div>
 	</div>
 
-	<div class="w-100 d-flex flex-column flex-md-column-reverse">
+	<div class="w-75 d-flex flex-column flex-md-column-reverse">
 		<div class="d-md-flex justify-content-md-end w-100">
 			<div
-				class="h-150 w-25 fixed-rectangle primary-border mr-md-2 mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
+				class="w-33 fixed-rectangle primary-border mr-md-2 mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
 			>
 				<div class="font-weight-bold text-headings f-16">{{ jobPost.basic_details.number_of_vacancies }}</div>
 				<div class="fs-14 text-body">{{ 'man_power_plan.number_of_vacancies' | translate }}</div>
@@ -60,7 +60,7 @@
 					jobPost.extra_details?.expected_monthly_salary_to ||
 					jobPost.extra_details?.expected_monthly_salary_from
 				"
-				class="h-150 w-25 fixed-rectangle primary-border mr-2 d-flex flex-column justify-content-center align-items-center"
+				class="w-33 fixed-rectangle primary-border mr-2 d-flex flex-column justify-content-center align-items-center"
 			>
 				<div class="d-flex">
 					<span class="mr-2">{{ websiteSettings?.default_currency }}</span>
@@ -81,10 +81,10 @@
 					</div>
 				</div>
 			</div>
-			<div class="w-50">
+			<div class="w-33">
 				<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
 				<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
-				<div class="d-md-flex justify-content-md-end mb-2 mx-n1 flex-wrap w-350" *ngIf="showActions">
+				<div class="d-md-flex justify-content-md-end mb-2 mx-n1 flex-wrap" *ngIf="showActions">
 					<hyr-button
 						*ngFor="let action of actions"
 						classes="btn-outline-primary btn-sm mx-1 mt-1 mb-md-1"
