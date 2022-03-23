@@ -27,8 +27,6 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		validations: {
 			email: true,
 			exists: true,
-			minLength: 5,
-			maxLength: 20,
 		},
 	};
 	formGroup: FormGroup = new FormGroup({});
