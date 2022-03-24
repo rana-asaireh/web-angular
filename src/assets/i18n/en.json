@@ -549,7 +549,7 @@
             "job_extra_fields_update": "Job Extra Fields - Update",
             "job_extra_fields_delete": "Job Extra Fields - Delete",
             "job_extra_fields_list": "Job Extra Fields - List",
-            "dashboard_advanced_filter": "Dashboard Advanced Filter",
+            "dashboard_filter_control": "Dashboard Advanced Filter",
             "dashboard_view": "Dashboard View",
             "salaryRange_delete": "Salary Range - Delete",
             "emailTemplates_list": "Email Templates - List",

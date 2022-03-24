@@ -9,7 +9,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -46,6 +46,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	agenciesString = '';
 	document = document;
 	lastStage = '';
+	canSeeApplications = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -88,6 +89,11 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		this.agenciesString = this.getAgenciesString(this.jobPost);
+		this.canSeeApplications =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST);
 	}
 
 	translateCardFields(): void {

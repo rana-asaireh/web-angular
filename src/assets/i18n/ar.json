@@ -531,7 +531,7 @@
 			"job_extra_fields_update": "حقول اضافية للوظائف - تحديث",
 			"job_extra_fields_delete": "حقول اضافية للوظائف - حذف",
 			"job_extra_fields_list": "حقول اضافية للوظائف - قائمة",
-			"dashboard_advanced_filter": "تصنيف لوحة القيادة المتقدم",
+			"dashboard_filter_control": "تصنيف لوحة القيادة المتقدم",
 			"dashboard_view": "عرض لوحة القيادة",
 			"salaryRange_delete": "نطاق المرتبات - حذف",
 			"emailTemplates_list": "قوالب البريد الإلكتروني - قائمة",

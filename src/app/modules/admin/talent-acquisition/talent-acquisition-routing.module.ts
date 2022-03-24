@@ -14,6 +14,7 @@ import { CandidateProfileComponent } from './candidate-search/candidate-profile/
 import { CandidateProfileGuard } from './guards/candidate-profile.guard';
 import { SuggestedCandidatesGuard } from './guards/suggested-candidates.guard';
 import { ApplicantAnalysisGuard } from './guards/applicant-analysis.guard';
+import { ApplicantDetailsGuard } from './guards/applicant-details.guard';
 
 const routes: Routes = [
 	{
@@ -27,7 +28,7 @@ const routes: Routes = [
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesComponent },
 	{
 		path: 'application-details/:applicationId',
-		canActivate: [AccessGuard],
+		canActivate: [ApplicantDetailsGuard],
 		component: ApplicationPageComponent,
 	},
 	{

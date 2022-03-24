@@ -34,8 +34,10 @@
 
 	<div class="row no-gutters w-100">
 		<div
-			class="col-md-5 d-flex p-3 outline-none cursor-pointer"
-			routerLink="/admin/talent-acquisition/application-details/{{ applicantData._id }}"
+			class="col-md-5 d-flex p-3 outline-none {{ canViewApplicantDetails ? 'cursor-pointer' : '' }}"
+			[routerLink]="
+				canViewApplicantDetails ? ['/admin/talent-acquisition/application-details/' + applicantData._id] : []
+			"
 		>
 			<hyr-applicant-main-info
 				*ngIf="applicantData.jobseeker"
@@ -46,7 +48,9 @@
 		</div>
 		<div
 			class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3"
-			routerLink="/admin/talent-acquisition/application-details/{{ applicantData._id }}"
+			[routerLink]="
+				canViewApplicantDetails ? ['/admin/talent-acquisition/application-details/' + applicantData._id] : []
+			"
 		>
 			<div class="d-flex flex-column col-md-5 px-0 px-md-2" *ngIf="applicantData?.jobseeker?.skills?.length">
 				<span class="text-headings fs-16 font-weight-bold text-right">{{

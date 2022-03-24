@@ -9,6 +9,7 @@ import { Tag } from '@shared/models/tag.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
+import { ADMIN_ROLES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -46,12 +47,16 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	});
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
+	canViewApplicantDetails = false;
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
+		this.canViewApplicantDetails =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
