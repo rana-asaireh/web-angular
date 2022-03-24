@@ -3,16 +3,16 @@
 		min-width: 400px;
 	}
 }
+:host-context([dir='rtl']) {
+	.remove-btn {
+		top: 0px;
+		left: 50px;
+	}
+}
 
-.remove-btn {
-	top: 1px;
-	right: 1px;
-	height: 90%;
-	background-color: #ffffff;
-	:host-context([dir='rtl']) {
-		.remove-btn {
-			right: initial;
-			left: 1px;
-		}
+:host-context([dir='ltr']) {
+	.remove-btn {
+		top: 0px;
+		right: 40px;
 	}
 }
