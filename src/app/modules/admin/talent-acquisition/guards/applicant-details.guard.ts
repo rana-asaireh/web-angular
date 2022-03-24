@@ -14,15 +14,11 @@ export class ApplicantDetailsGuard implements CanActivate {
 		if (
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
-			this.checkInApplication()
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		) {
 			return true;
 		}
 
 		return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
-	}
-
-	checkInApplication(): boolean {
-		return this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER);
 	}
 }

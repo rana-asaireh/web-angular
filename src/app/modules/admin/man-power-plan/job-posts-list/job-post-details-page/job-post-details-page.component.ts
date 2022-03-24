@@ -47,11 +47,11 @@ export class JobPostDetailsPageComponent implements OnInit {
 			this.id = params.get('jobPostId') as string;
 			this.loadJobPost();
 		});
-		this.initPermissions();
+		this.initRoles();
 		this.loadWebsiteSettings();
 	}
 
-	initPermissions(): void {
+	initRoles(): void {
 		this.canUpdate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||

@@ -90,7 +90,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		this.agenciesString = this.getAgenciesString(this.jobPost);
 		this.canSeeApplications =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST);
