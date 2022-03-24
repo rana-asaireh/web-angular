@@ -24,7 +24,7 @@
 			(clear)="cleared($event)"
 			(open)="opened($event)"
 			[readonly]="input?.config?.isReadOnly"
-			[placeholder]="input['placeholder'] || '' | translate"
+			[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
 			[notFoundText]="input.config?.notFoundText || 'others.shared.select.no_items_found' | translate"
 			[addTag]="input?.config?.addTag"
 			[virtualScroll]="true"

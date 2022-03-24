@@ -165,6 +165,9 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 	}
 
 	getEducationQualificationsList(searchQuery: any = '', order: number = -1): void {
+		if (this?.selectedHighestEducation?.id) {
+			order = this.selectedHighestEducation.id;
+		}
 		this.listService
 			.getList(
 				apiPaths.admin.dropdownValues.educationLevels,

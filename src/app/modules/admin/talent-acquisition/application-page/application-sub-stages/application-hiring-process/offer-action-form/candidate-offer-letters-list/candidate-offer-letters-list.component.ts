@@ -1,40 +1,78 @@
-import { Component, Input, EventEmitter, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, Input, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { Stage } from '@shared/models/stages.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
 	templateUrl: './candidate-offer-letters-list.component.html',
 	styleUrls: ['./candidate-offer-letters-list.component.scss'],
 })
-export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
-	constructor(
-		public modalService: NgbModal,
-		private filesService: FilesService,
-		public translateService: TranslateService,
-	) {}
-
+export class CandidateOfferLettersListComponent implements OnInit {
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
 	@Input() activeOffer!: HiringOfferModel;
 	@Input() applicationId!: string;
+	@Input() application!: Applicant;
 	@Input() currentStageId = '';
+	@Input() jobPost!: JobPostGETModel;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
 	selectedOfferId = '';
+	websiteSettings!: WebsiteSettings;
+	withRoutingDoc = false;
 
-	ngOnInit(): void {}
+	constructor(
+		public modalService: NgbModal,
+		private filesService: FilesService,
+		public translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
 
-	ngOnChanges(): void {}
+	ngOnInit(): void {
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.websiteSettings = settings;
+			if (settings.show_routing_docs) {
+				this.isOfferWithRoutingDoc();
+			}
+		});
+	}
 
 	previewOffer(): void {
 		if (this.activeOffer.offer_file) {
 			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
 				if (this.activeOffer.offer_file) {
 					downloadFileUsingBlob(this.activeOffer.offer_file, res);
+				}
+			});
+		}
+	}
+
+	isOfferWithRoutingDoc(): void {
+		const currentClonedStage = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
+
+		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
+	}
+
+	// TODO:: hide when routing doc disabled
+	previewRoutingDoc(): void {
+		if (this.activeOffer.routing_doc_file) {
+			this.filesService.getFile(this.activeOffer.routing_doc_file).subscribe(res => {
+				if (this.activeOffer.routing_doc_file) {
+					downloadFileUsingBlob(this.activeOffer.routing_doc_file, res);
 				}
 			});
 		}

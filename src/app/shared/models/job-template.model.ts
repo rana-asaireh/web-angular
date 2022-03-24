@@ -36,8 +36,8 @@ export interface BulkJobTemplateObject {
 	functional_area?: string;
 	sector?: string;
 	minimum_education?: string;
-	language?: string[];
-	skill?: string[];
+	languages?: string[];
+	skills?: string[];
 	years_of_experience_from?: string;
 	years_of_experience_to?: string;
 	org_structure?: string;

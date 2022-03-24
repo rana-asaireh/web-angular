@@ -15,6 +15,7 @@ import {
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
 	TIME_ZONES,
+	URL_REGEX,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
@@ -290,7 +291,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
-			validation: { required: true },
+			validation: {
+				required: true,
+				pattern: URL_REGEX,
+			},
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
@@ -444,6 +448,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				value: INTERVIEW_TIME_TYPE.FIXED,
 			},
 		});
+		this.setInterviewTimeZoneDefaultValue();
+	}
+
+	setInterviewTimeZoneDefaultValue(): void {
+		if (this.websiteSettings.default_values?.interview_time_zone) {
+			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
+		}
 	}
 
 	loadInterviewers(name = ''): Observable<any> {

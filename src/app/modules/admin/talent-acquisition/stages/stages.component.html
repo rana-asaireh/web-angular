@@ -84,14 +84,10 @@
 			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
 		></hyr-applicant-card>
-
-		<div class="no-results-msg text-capitalize bg-white py-5" *ngIf="!applicantsList?.totalDocs">
-			<img src="/assets/images/no-result/no-result.svg" class="w-12_5" alt="" />
-			<span class="mt-2 fs-16 text-body">
-				{{ 'talent_acquisition.no_applicants_in_this_stage' | translate }}
-			</span>
-		</div>
-
+		<hyr-no-results-found
+			[noResultsFound]="!applicantsList?.totalDocs"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="applicantsList && applicantsList.totalPages > 1"
 			class="d-flex align-items-end justify-content-end flex-fill"

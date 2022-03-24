@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ADMIN_ROLES, FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, TOAST_DEFAULT_DELAY, JOBS_TABS } from '@shared/constants';
 import { Status } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -21,7 +21,7 @@ import { JobPostListService } from './job-post-list.service';
 })
 export class JobPostsListComponent implements OnInit {
 	@ViewChild('nav') ngbNav: any;
-	activeTab = 'budgeted_vacancies';
+	activeTab = JOBS_TABS.BUDGETED_VACANCIES;
 	posts: any[] = [];
 	jobPostModalReference: NgbModalRef | null = null;
 	filterSections: any[] = [];
@@ -38,7 +38,8 @@ export class JobPostsListComponent implements OnInit {
 	isRequisitionJobsTabVisible = false;
 	isInterviewTabVisible = false;
 	isSharedTabVisible = false;
-
+	canViewSharedApplications = false;
+	JOBS_TABS = JOBS_TABS;
 	constructor(
 		private modalService: NgbModal,
 		private activatedRoute: ActivatedRoute,
@@ -58,6 +59,14 @@ export class JobPostsListComponent implements OnInit {
 				this.openJobPostSubmit(params['jop-post-id']);
 			}
 		});
+
+		if (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+			this.currentUserService.isSuperAdmin()
+		) {
+			this.canViewSharedApplications = true;
+		}
 
 		this.jobPostListService.getStatuses().subscribe((data: any) => {
 			this.statusList = data;
@@ -106,22 +115,24 @@ export class JobPostsListComponent implements OnInit {
 
 	setActiveTab(): void {
 		const currentRoute = this.router.url;
-		if (currentRoute.includes('job_requisitions')) {
-			this.activeTab = 'job_requisitions';
-		} else if (currentRoute.includes('published_jobs') && this.isPublishedJobsTabVisible) {
-			this.activeTab = 'published_jobs';
-		} else if (currentRoute.includes('interviews') && this.isInterviewTabVisible) {
-			this.activeTab = 'interviews';
-		} else if (currentRoute.includes('shared_profiles') && this.isSharedTabVisible) {
-			this.activeTab = 'shared_profiles';
-		} else if (currentRoute.includes('shared_offers')) {
-			this.activeTab = 'shared_offers';
+		if (currentRoute.includes(JOBS_TABS.JOB_REQUISITIONS)) {
+			this.activeTab = JOBS_TABS.JOB_REQUISITIONS;
+		} else if (currentRoute.includes(JOBS_TABS.PUBLISHED_JOBS) && this.isPublishedJobsTabVisible) {
+			this.activeTab = JOBS_TABS.PUBLISHED_JOBS;
+		} else if (currentRoute.includes(JOBS_TABS.INTERVIEWS) && this.isInterviewTabVisible) {
+			this.activeTab = JOBS_TABS.INTERVIEWS;
+		} else if (currentRoute.includes(JOBS_TABS.SHARED_PROFILES) && this.isSharedTabVisible) {
+			this.activeTab = JOBS_TABS.SHARED_PROFILES;
+		} else if (currentRoute.includes(JOBS_TABS.SHARED_OFFERS)) {
+			this.activeTab = JOBS_TABS.SHARED_OFFERS;
+		} else if (currentRoute.includes(JOBS_TABS.SHARED_APPLICANTS)) {
+			this.activeTab = JOBS_TABS.SHARED_APPLICANTS;
 		} else if (this.isBudgetedVacanciesTabVisible) {
-			this.activeTab = 'budgeted_vacancies';
+			this.activeTab = JOBS_TABS.BUDGETED_VACANCIES;
 		} else if (this.isRequisitionJobsTabVisible) {
-			this.activeTab = 'job_requisitions';
+			this.activeTab = JOBS_TABS.JOB_REQUISITIONS;
 		} else {
-			this.activeTab = 'shared_profiles';
+			this.activeTab = JOBS_TABS.SHARED_APPLICANTS;
 		}
 	}
 

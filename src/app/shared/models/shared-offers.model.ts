@@ -2,6 +2,7 @@ import { WithFullName } from '@shared/models/with-full-name.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { JobPost } from './job-post-item.model';
 import { JobSeeker } from './applicant';
+import { RoutingDoc } from '@shared/models/routing-doc';
 
 export interface ApprovedByJobseeker {
 	approved: number;
@@ -17,8 +18,10 @@ export interface SharedOffersModel {
 	approved_by_jobseeker: ApprovedByJobseeker;
 	approved_by_approvers: number;
 	offer_letter: OfferLetter;
+	routing_doc: RoutingDoc;
 	created_by: WithFullName;
 	offer_file: string;
+	routing_doc_file: string;
 	createdAt: Date;
 	updatedAt: Date;
 	current_approver: string;

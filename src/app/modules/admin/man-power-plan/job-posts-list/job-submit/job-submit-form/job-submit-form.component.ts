@@ -58,7 +58,10 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { combineLatest, Observable } from 'rxjs';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { TranslateService } from '@ngx-translate/core';
+import { City } from '@shared/models/countries-and-cities.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { populateDropDownItems } from '@shared/utilities/drop-down-items';
+import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -286,6 +289,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			dropdownChanged: (event: any) => {
 				// here we need to load cities for selected country
 				this.selectedCountry = event.id;
+				this.form.controls.cityOfTheJob?.patchValue(null);
 				this.loadCountryCities(1, false);
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
@@ -466,7 +470,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'monthly_salary_range',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
@@ -480,6 +484,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'to',
 					validation: { min: 1 },
+				},
+			],
+		},
+		{
+			groupLabel: 'salary_currency',
+			groupClasses: 'col-md-6',
+			children: [
+				{
+					classes: 'col-md-6',
+					key: 'salaryCurrency',
+					placeHolder: 'salary_currency',
+					options: [],
+					dropDownSearch: (event: any) => {
+						this.loadCurrencies({ term: event.data.term });
+					},
 				},
 			],
 		},
@@ -780,6 +799,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 			},
 		},
+		{
+			classes: 'col-md-3 mb-3',
+			key: 'criteriaEducationLevel',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
 	];
 	dropdownValuesLoaded = false;
 	salaryScaleLevelsSchemas: Dropdown[] = [];
@@ -914,7 +940,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private jobExtraFieldsService: JobExtraFieldsService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private currenciesService: CurrenciesService,
 	) {}
+
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
@@ -983,6 +1011,38 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
+		this.currenciesService.getAllCurrencies({ name: params.term || '' }).subscribe(data => {
+			this.populateDropdownValues(data, 'salaryCurrency');
+			if (
+				params.loadDefault &&
+				!this.form.value.salaryCurrency &&
+				this.websiteSettings?.default_currency_obj?._id
+			) {
+				this.assignDefaultCurrency();
+			}
+		});
+	}
+
+	assignDefaultCurrency(): void {
+		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
+		if (currencyField) {
+			const defaultCurrencyExistsInOptions = currencyField.options?.some(
+				option => option.key === this.websiteSettings.default_currency_obj?._id,
+			);
+			if (!defaultCurrencyExistsInOptions) {
+				currencyField.options?.push({
+					id: -1,
+					key: this.websiteSettings.default_currency_obj?._id,
+					value: this.websiteSettings.default_currency_obj?.name,
+				});
+			}
+			this.form.patchValue({
+				salaryCurrency: this.websiteSettings.default_currency_obj?._id,
+			});
+		}
+	}
+
 	loadJobTemplates(event?: any): void {
 		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: JobTemplates) => {
 			if (templates.docs.length) {
@@ -1022,7 +1082,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	getExtraDetailsFieldSchema(key: string): JobPostField | undefined {
-		return this.extraDetailsFields?.find((field: JobPostField) => field?.key === key);
+		return this.getFieldByName(key, this.extraDetailsFields);
 	}
 
 	selectJobTemplate(event?: any): void {
@@ -1130,78 +1190,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.selectedOrgStructure?.levels.forEach(level => {
 					this.onOrgStructureLevelUnitSelected(level, false);
 				});
-				this.disableFieldsPopulatedByJobTemplate(template);
 			});
 		}
 	}
 
-	disableFieldsPopulatedByJobTemplate(template: JobTemplate): void {
-		this.form.enable();
-		this.form.get('title')?.disable();
-		this.form.get('jobDescription')?.disable();
-		this.form.get('jobRequirements')?.disable();
-		this.form.get('sector')?.disable();
-		this.form.get('job_code')?.disable();
-		this.form.get('functionalArea')?.disable();
-
-		if (template.org_structure) {
-			this.form.get('orgStructure')?.disable();
-		}
-		if (template.org_structure_units && template.org_structure_units.length) {
-			const orgStructureLevelsControl = this.form.get('orgStructureLevels');
-			const orgStructureLevelsControlKeys = Object.keys(orgStructureLevelsControl?.value || {});
-			template.org_structure_units.map(unit => {
-				const controlKey = orgStructureLevelsControlKeys.find(
-					key => orgStructureLevelsControl?.value[key] === unit,
-				);
-				if (controlKey) {
-					// disable only the unit that has a value
-					orgStructureLevelsControl?.get(controlKey)?.disable();
-				}
-			});
-			const orgStructureLevelApprovers = this.form.get('orgStructureLevelApprovers') as FormGroup;
-			const orgStructureLevelHiringManagers = this.form.get('orgStructureLevelHiringManagers') as FormGroup;
-			// disable hiring managers and approvers controls with no values
-			Object.values(orgStructureLevelApprovers?.controls || {}).forEach(control => {
-				if (!control.value) {
-					control.disable();
-				}
-			});
-			Object.values(orgStructureLevelHiringManagers?.controls || {}).forEach(control => {
-				if (!control.value) {
-					control.disable();
-				}
-			});
-		}
-		if (template.salary_scale_units && template.salary_scale_units.length) {
-			const salaryScaleLevelsControl = this.form.get('salaryScaleLevels');
-			const salaryScaleLevelsControlKeys = Object.keys(salaryScaleLevelsControl?.value || {});
-			template.salary_scale_units.map(unit => {
-				const controlKey = salaryScaleLevelsControlKeys.find(
-					key => salaryScaleLevelsControl?.value[key] === (unit._id || unit),
-				);
-				if (controlKey) {
-					// disable only the unit that has a value
-					salaryScaleLevelsControl?.get(controlKey)?.disable();
-				}
-			});
-		}
-		if (template.minimum_education) {
-			this.form.get('minimumEducation')?.disable();
-		}
-		if (template.languages && template.languages.length) {
-			this.form.get('languagesKnown')?.disable();
-		}
-		if (template.skills && template.skills.length) {
-			this.form.get('skills')?.disable();
-		}
-		if (template.years_of_experience_from) {
-			this.form.get('yearsOfExperienceFrom')?.disable();
-		}
-		if (template.years_of_experience_to) {
-			this.form.get('yearsOfExperienceTo')?.disable();
-		}
-	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.jobExtraFields?.currentValue) {
 			this.jobExtraFields = changes.jobExtraFields.currentValue;
@@ -1234,16 +1226,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.ref.detectChanges();
-				this.updateOrgStructureRelatedData({ id: this.formInitialValue.orgStructure }).subscribe(() => {
-					this.ref.detectChanges();
-					this.form.patchValue({
-						...this.formInitialValue,
-						job_template: this.formInitialValue?.job_template?._id,
-					});
-					this.selectedOrgStructure?.levels.forEach(level => {
-						this.onOrgStructureLevelUnitSelected(level, true);
-					});
-				});
+				this.assignOrgStructure();
 			}
 			if (this.formInitialValue?.job_template) {
 				this.jobTemplates = {
@@ -1258,6 +1241,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 				};
 			}
+			this.form.patchValue({
+				...this.formInitialValue,
+			});
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
 				if (fieldObject) {
@@ -1273,9 +1259,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					joiningDate.disabled = true;
 					this.form.controls.joiningDate.disable();
 				}
-			}
-			if (this.formInitialValue.job_template) {
-				this.disableFieldsPopulatedByJobTemplate(this.formInitialValue.job_template);
 			}
 		}
 		if (changes.jobTemplatesList?.currentValue) {
@@ -1307,6 +1290,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.formInitialValue?.currentValue?.recruitersItem) {
 			this.jobRecruiters = changes.formInitialValue?.currentValue.recruitersItem;
 		}
+	}
+
+	assignOrgStructure(): void {
+		this.updateOrgStructureRelatedData({ id: this.formInitialValue.orgStructure }).subscribe(() => {
+			this.ref.detectChanges();
+			this.form.patchValue({
+				...this.formInitialValue,
+				job_template: this.formInitialValue?.job_template?._id,
+			});
+			this.selectedOrgStructure?.levels.forEach(level => {
+				this.onOrgStructureLevelUnitSelected(level, true);
+			});
+		});
 	}
 
 	salaryScaleUnitChanged(): void {
@@ -1346,6 +1342,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}),
 				country: websiteSettings.default_values.job_post_country_of_residence?._id,
 				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
+				cityOfTheJob: websiteSettings.default_values.job_post_city?._id,
+				visaStatus: websiteSettings.default_values.job_post_visa_status?._id,
 			});
 			if (websiteSettings.default_values.job_post_country_of_residence) {
 				this.selectedCountry = websiteSettings.default_values.job_post_country_of_residence._id;
@@ -1405,7 +1403,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.getRegistrationForms();
 			this.loadBenefits();
 			this.getStages();
-			this.loadAssessmentTestForCandidates();
+			this.loadCurrencies({ loadDefault: true });
+			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 
@@ -1429,6 +1428,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const params = [
 					{ name: 'limit', value: '1000' },
 					{ name: 'org_structures', value: this.selectedOrgStructure._id },
+					{ name: 'status', value: 'active' },
 				];
 				this.addLevelsFormGroup();
 				combineLatest([
@@ -1634,6 +1634,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 										name: 'limit',
 										value: '1000',
 									},
+									{ name: 'status', value: 'active' },
 								])
 								.subscribe((allHiringManagers: AdminsList) => {
 									hiringManagerSchema.options = this.convertAdminsToOptions(allHiringManagers.docs);
@@ -1700,13 +1701,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (!admins?.length) {
 			return [];
 		}
-		return admins.map((admin: Admin, index) => {
-			return {
-				id: index,
-				key: admin._id,
-				value: admin.full_name,
-			};
-		});
+		return populateDropDownItems(admins, 'full_name');
 	}
 
 	onOrgStructureLevelUnitRemoved(level: Level, index: number): void {
@@ -1819,7 +1814,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				!this.currentUserService.getUserData().user.admin_org_structures?.length)
 		) {
 			this.usersService
-				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }])
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
+					{ name: 'limit', value: '1000' },
+					{ name: 'status', value: 'active' },
+				])
 				.subscribe((allRecruitres: AdminsList) => {
 					this.prepareRecruitersInput(this.convertAdminsToOptions(allRecruitres.docs));
 				});
@@ -1886,10 +1884,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadCountryCities(page: number, keepOldValues: boolean, term?: string): void {
+		const userCity: City | undefined = this.websiteSettings.default_values?.job_post_city;
+
 		if (this.selectedCountry) {
 			this.countriesAndCitiesService
 				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
+					if (userCity && userCity.country === this.selectedCountry) {
+						const userCityExist = response.docs.some((city: { key: string }) => city.key === userCity?._id);
+						if (!userCityExist) {
+							response.docs.unshift({
+								...userCity,
+							});
+						}
+					}
 					this.cityOfTheJobInfo = { cityOfTheJobList: response, term: term || '' };
 					this.populateDropdownValues(response, 'cityOfTheJob', keepOldValues);
 				});
@@ -2013,9 +2021,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.populateDropdownValues(response, 'minimumEducation', keepOldValues);
 			});
 	}
-	loadAssessmentTestForCandidates(/* term?: string */): void {
-		// TODO: Load Assessment Test For Candidates
-	}
 
 	loadBenefits(term: string = ''): void {
 		this.listService
@@ -2071,17 +2076,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {
-		const fieldIndex = this.extraDetailsFields.findIndex(field => {
-			return field.key === fieldName;
-		});
+		const field = this.getFieldByName(fieldName, this.extraDetailsFields);
 
-		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
-			// if keepOldValues == false and there is no data from search we must keep the old data.
-			// otherwise the data will be lost.
-			keepOldValues = !keepOldValues && !response.docs?.length ? true : false;
+		if (field && field.options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
-					this.extraDetailsFields[fieldIndex].options?.push({
+					field.options?.push({
 						id: index,
 						key: fieldObject._id,
 						value: fieldObject.job_post || fieldObject.name,
@@ -2089,9 +2089,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				});
 			} else {
 				// i have to use splice to maintain options array reference
-				this.extraDetailsFields?.[fieldIndex]?.options?.splice(
+				field?.options?.splice(
 					0,
-					this.extraDetailsFields[fieldIndex].options?.length || 0,
+					field.options?.length || 0,
 					...(response?.docs?.map((fieldObject: any, index: number) => {
 						return {
 							id: index,
@@ -2102,8 +2102,33 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				);
 			}
 
-			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
+			this.checkIfOptionsContainItem(field.options || [], fieldName);
 		}
+	}
+
+	/**
+	 * This function will go through the list of fields (recursively)
+	 * and get the field by its name
+	 * If no matchings were found undefined will be returned
+	 *
+	 * @param fieldName Field name
+	 * @param fields list of fields
+	 * @returns Field if found, undefined if no field was found
+	 */
+	getFieldByName(fieldName: string, fields: JobPostField[]): JobPostField | undefined {
+		for (const field of fields) {
+			if (field.key === fieldName) {
+				return field;
+			}
+			if (field.children?.length) {
+				const childField = this.getFieldByName(fieldName, field.children);
+				if (childField) {
+					return childField;
+				}
+			}
+		}
+
+		return undefined;
 	}
 
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
@@ -2327,7 +2352,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadExtraFields(): void {
 		this.jobExtraFieldsService.findOne().subscribe(response => {
-			this.jobExtraFields = response.job_extra_fields;
+			this.jobExtraFields = response?.job_extra_fields;
 		});
 	}
 }

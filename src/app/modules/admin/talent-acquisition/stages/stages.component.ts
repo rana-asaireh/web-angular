@@ -97,7 +97,9 @@ export class StagesComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
-			this.getJobDetails(this.jobId, true);
+			if (this.jobId) {
+				this.getJobDetails(this.jobId, true);
+			}
 		});
 		this.getWebsiteSettings();
 	}
@@ -577,6 +579,7 @@ export class StagesComponent implements OnInit {
 		this.setAllSelected(false);
 
 		this.processFilterService.resetUrlFilters(this.filterSchema);
+		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 

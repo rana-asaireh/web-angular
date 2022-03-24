@@ -139,8 +139,8 @@
 								</label>
 							</div>
 						</div>
-						<div class="col-md-3" *ngIf="jobPostSubmitService.canEditRecruiters">
-							<hyr-form-input *ngIf="recruiters" [input]="recruiters" [form]="form"></hyr-form-input>
+						<div class="col-md-3" *ngIf="jobPostSubmitService.canEditRecruiters && recruiters">
+							<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
 						</div>
 					</div>
 				</div>
@@ -405,7 +405,7 @@
 					</hyr-form-input>
 				</div>
 			</div>
-			<div class="error-messages text-danger fs-11">
+			<div class="text-danger fs-11">
 				<div
 					*ngIf="
 						form.controls.benefitsFormGroup?.touched && form.controls.benefitsFormGroup?.errors?.required

@@ -39,6 +39,10 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_THEME_UPDATE: 'evaluationFormThemes_update',
 	EVALUATION_FORM_THEME_DELETE: 'evaluationFormThemes_delete',
 	OFFER_LETTER_LIST: 'offerLetter_list',
+	ROUTING_DOC_LIST: 'routingDoc_list',
+	ROUTING_DOC_CREATE: 'routingDoc_create',
+	ROUTING_DOC_DELETE: 'routingDoc_delete',
+	ROUTING_DOC_UPDATE: 'routingDoc_update',
 	INTERNAL_BENCHMARK_LIST: 'internalBenchmark_list',
 	INTERNAL_BENCHMARK_DELETE: 'internalBenchmark_delete',
 	INTERNAL_BENCHMARK_IMPORT: 'internalBenchmark_import',
@@ -143,6 +147,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	JOB_APPLICATION_HIRING_PROCESS: 'jobApplication_hiring_process',
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
+	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
@@ -269,6 +274,7 @@ export const USER_TYPES = {
 	JOB_SEEKER: 'Jobseeker',
 	AGENCY: 'Agency',
 	SYSTEM: 'SystemUser',
+	OFFICER: 'Officer',
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -327,6 +333,7 @@ export const FIXED_ROLES_KEYS = {
 	INTERVIEWER: 'interviewer',
 	SUPER_ADMIN: 'super_admin',
 	APPROVER: 'approver',
+	OFFICER: 'onboarding_officer',
 };
 
 export const NOTICE_PERIODS = [
@@ -435,6 +442,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	DELETE_JOB: 'delete_job',
 	MODIFY_JOB: 'modify_job',
 	DETAILS: 'details',
+	RECEIVE_DETAILS: 'receive_details',
 	PUT_ON_HOLD: 'put_on_hold',
 	CANCEL_JOB: 'cancel_job',
 	CLOSE_JOB: 'close_job',
@@ -486,6 +494,7 @@ export const IN_CHARGE = {
 	RECRUITER: 'Recruiter',
 	AGENCY: 'Agency',
 	CANDIDATE: 'Candidate',
+	OFFICER: 'Officer',
 };
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 
@@ -547,7 +556,6 @@ export enum DROPDOWN_VALUES {
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
 	CERTIFICATES = 'certificates',
-
 	JOBTYPE = 'jobType',
 	SECTOR = 'sector',
 	FUNCTIONAL_AREA = 'functionalArea',
@@ -561,6 +569,7 @@ export enum DROPDOWN_VALUES {
 	GENDER = 'gender',
 	MARITAL_STATUS = 'maritalStatus',
 	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
+	CURRENCIES = 'currencies',
 }
 
 export const COPY_JOB_POST_TYPES = {
@@ -636,6 +645,8 @@ export const TIME_ZONES: TimeZones = {
 
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
+	LOGIN_PROVIDERS: 'login_providers',
+	CURRENCY_EXCHANGE_SERVICES: 'currency_exchange_services',
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
@@ -699,7 +710,26 @@ export const CONTROLLER_TYPES = {
 	TEXTAREA: 'textarea',
 	COUNTER: 'counter',
 	PHONE_INPUT: 'phone-input',
+	EMAIL: 'email',
 };
+
+export const PROFILE_FIELD_TYPES = {
+	DROPDOWN: 'dropdown',
+	MONEY: 'money',
+	NUMBER: 'number',
+	TEXT: 'text',
+	BOOLEAN: 'boolean',
+	AGE: 'age',
+	LANGUAGES: 'languages',
+};
+
+export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9\-]$/;
+
+export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
+
+export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
+export const WILD_REGREX = /.*/;
+
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 };
@@ -708,6 +738,7 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
 	FILTER_BY: 'filter_by',
 };
+
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 
 export const BULK_ACTIONS = {
@@ -717,4 +748,22 @@ export const BULK_ACTIONS = {
 export const MEETING_LINK_SOURCE = {
 	GENERATED: 'generated',
 	MANUAL: 'manual',
+};
+
+export const EMAIL_VALIDATOR_REGEX = new RegExp('^[a-z0-9._%+-]+@[a-z0-9-]{3,}[.]+[a-z]{2,4}$', 'i');
+export const ALPHA_REGEX = /^[a-zA-Z0-9\-.'_ ]+$/;
+
+export const LOGIN_PROVIDERS = {
+	FACEBOOK: 'facebook',
+	LINKEDIN: 'linkedin',
+	SSO: 'sso',
+};
+export const JOBS_TABS = {
+	JOB_REQUISITIONS: 'job_requisitions',
+	PUBLISHED_JOBS: 'published_jobs',
+	INTERVIEWS: 'interviews',
+	SHARED_PROFILES: 'shared_profiles',
+	SHARED_OFFERS: 'shared_offers',
+	BUDGETED_VACANCIES: 'budgeted_vacancies',
+	SHARED_APPLICANTS: 'shared_applicants',
 };

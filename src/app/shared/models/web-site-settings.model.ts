@@ -1,5 +1,6 @@
 import { DropdownListItem } from './dropdown-list-item.model';
 import { ActiveService } from './service-provider.model';
+import { Currency } from './currency.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -15,6 +16,7 @@ export interface WebsiteSettings {
 	employer_registration: boolean;
 	job_approval: boolean;
 	default_currency: string;
+	default_currency_obj: Currency;
 	default_values?: WebsiteSettingsDefaultValues;
 	show_national_id?: boolean;
 	script?: string;
@@ -30,6 +32,12 @@ export interface WebsiteSettings {
 	favicon: string;
 	internal_database?: boolean;
 	msteams_settings: ActiveService;
+	sso_settings: ActiveService;
+	job_seeker_can_see_stages: boolean;
+	can_apply_candidate_to_job: boolean;
+	prevent_candidate_from_apply_more_than_job: boolean;
+	hidden_fields: string[];
+	show_routing_docs?: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
@@ -40,4 +48,7 @@ export interface WebsiteSettingsDefaultValues {
 	jobseeker_country_of_residence?: DropdownListItem;
 	jobseeker_nationality?: DropdownListItem;
 	jobseeker_sector?: DropdownListItem;
+	job_post_city?: DropdownListItem;
+	job_post_visa_status?: DropdownListItem;
+	interview_time_zone?: DropdownListItem;
 }

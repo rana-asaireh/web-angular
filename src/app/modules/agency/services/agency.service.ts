@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
@@ -193,8 +193,7 @@ export class AgencyService {
 	}
 
 	getBulkCvTemplate(): Observable<any> {
-		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
-		return this.http.get(apiPaths.agency.bulkCvsTemplate, { headers, responseType: 'blob' }).pipe(
+		return this.http.get(apiPaths.agency.bulkCvsTemplate).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -283,24 +282,23 @@ export class AgencyService {
 	showErrorsListPopup(errorResponse: ErrorResponse): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const errorsMap = {};
-		errorResponse.error?.errors?.forEach(error => {
-			const numberMatch = error.msg.match(/^\d+|\d+\b|\d+(?=\w)/g);
+		const errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
+		errors.forEach((error: any) => {
+			let message = error?.msg || error || '';
+			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);
 			const rowNumber = numberMatch ? +numberMatch[0] : 0;
 			const regularExpression = new RegExp(`at row: ` + rowNumber.toString());
+			if (rowNumber) {
+				message = message.replace(regularExpression, '');
+			}
 			if (errorsMap[rowNumber]) {
-				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${error.msg.replace(
-					regularExpression,
-					'',
-				)}</span>`;
+				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			} else {
 				errorsMap[
 					rowNumber
 				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
 					'row',
-				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${error.msg.replace(
-					regularExpression,
-					'',
-				)}</span>`;
+				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			}
 		});
 		modal.componentInstance.body = `<div> ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {

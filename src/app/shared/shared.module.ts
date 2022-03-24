@@ -84,6 +84,7 @@ import { SelectionBarComponent } from './components/selection-bar/selection-bar.
 import { SignaturePadModule } from 'angular2-signaturepad';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
+import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
 
 const components = [
 	TextBoxComponent,
@@ -154,6 +155,7 @@ const components = [
 	SelectionBarComponent,
 	AcceptOfferModalComponent,
 	SignaturePadComponent,
+	OrgStructeSelectionModalComponent,
 ];
 
 @NgModule({

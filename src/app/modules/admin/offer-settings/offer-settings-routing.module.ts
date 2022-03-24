@@ -22,11 +22,19 @@ import { SalaryBenefitsListComponent } from './salary-scale/salary-benefits/sala
 import { SalaryBenefitsListGuard } from './salary-scale/salary-benefits/guards/salary-benefits-list.guard';
 import { SalaryBenefitsUpdateGuard } from './salary-scale/salary-benefits/guards/salary-benefits-update.guard';
 import { SalaryBenefitsCreateGuard } from './salary-scale/salary-benefits/guards/salary-benefits-create.guard';
+import { RoutingDocsListComponent } from './routing-docs/routing-docs-list/routing-docs-list.component';
+import { SubmitRoutingDocComponent } from './routing-docs/submit-routing-doc/submit-routing-doc.component';
+import { RoutingDocListGuard } from './routing-docs/guards/list.guard';
+import { RoutingDocCreateGuard } from './routing-docs/guards/routing-doc-create.guard';
+import { RoutingDocUpdateGuard } from './routing-docs/guards/routing-doc-update.guard';
 
 const routes: Routes = [
 	{ path: 'offer-letter', component: OfferLettersListComponent, canActivate: [OfferLetterListGuard] },
 	{ path: 'offer-letter/create', component: SubmitOfferLetterComponent, canActivate: [CreateGuard] },
 	{ path: 'offer-letter/update/:id', component: SubmitOfferLetterComponent, canActivate: [UpdateGuard] },
+	{ path: 'routing-docs', component: RoutingDocsListComponent, canActivate: [RoutingDocListGuard] },
+	{ path: 'routing-docs/create', component: SubmitRoutingDocComponent, canActivate: [RoutingDocCreateGuard] },
+	{ path: 'routing-docs/update/:id', component: SubmitRoutingDocComponent, canActivate: [RoutingDocUpdateGuard] },
 	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent, canActivate: [SalaryScaleUnitsListGuard] },
 	{ path: 'salary-scale/structure', component: SalaryScaleStructureComponent, canActivate: [UpdateSalaryScaleGuard] },
 	{

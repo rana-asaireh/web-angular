@@ -1,8 +1,8 @@
 <div class="d-flex flex-column">
 	<ul ngbNav #nav="ngbNav" class="border-bottom py-1 mb-3" [(activeId)]="activeTab">
 		<li
-			ngbNavItem="budgeted_vacancies"
-			(click)="changeTab('budgeted_vacancies')"
+			[ngbNavItem]="JOBS_TABS.BUDGETED_VACANCIES"
+			(click)="changeTab(JOBS_TABS.BUDGETED_VACANCIES)"
 			*ngIf="isBudgetedVacanciesTabVisible"
 		>
 			<a ngbNavLink class="text-body px-0">
@@ -12,7 +12,7 @@
 				<hyr-spinner *ngIf="!statusList.length"></hyr-spinner>
 				<hyr-job-post-item-wrapper
 					*ngIf="statusList && statusList.length && userOrgStructures"
-					[type]="'budgeted_vacancies'"
+					[type]="JOBS_TABS.BUDGETED_VACANCIES"
 					[events]="reloadBudgetedVacanciesPostsSubject.asObservable()"
 					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
 					(deleteJobPostItem)="deleteJobPostItem($event._id)"
@@ -22,7 +22,11 @@
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
-		<li ngbNavItem="job_requisitions" (click)="changeTab('job_requisitions')" *ngIf="isRequisitionJobsTabVisible">
+		<li
+			[ngbNavItem]="JOBS_TABS.JOB_REQUISITIONS"
+			(click)="changeTab(JOBS_TABS.JOB_REQUISITIONS)"
+			*ngIf="isRequisitionJobsTabVisible"
+		>
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.job_requisitions' | translate }}
 			</a>
@@ -30,7 +34,7 @@
 				<hyr-spinner *ngIf="!statusList.length"></hyr-spinner>
 				<hyr-job-post-item-wrapper
 					*ngIf="statusList && statusList.length && userOrgStructures"
-					[type]="'job_requisitions'"
+					[type]="JOBS_TABS.JOB_REQUISITIONS"
 					[events]="reloadJobRequisitionsPostsSubject.asObservable()"
 					[statusList]="statusList"
 					[userOrgStructures]="userOrgStructures"
@@ -39,7 +43,11 @@
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
-		<li ngbNavItem="published_jobs" (click)="changeTab('published_jobs')" *ngIf="isPublishedJobsTabVisible">
+		<li
+			[ngbNavItem]="JOBS_TABS.PUBLISHED_JOBS"
+			(click)="changeTab(JOBS_TABS.PUBLISHED_JOBS)"
+			*ngIf="isPublishedJobsTabVisible"
+		>
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.published_jobs' | translate }}
 			</a>
@@ -52,7 +60,7 @@
 				></hyr-published-post-wrapper>
 			</ng-template>
 		</li>
-		<li ngbNavItem="interviews" (click)="changeTab('interviews')" *ngIf="isInterviewTabVisible">
+		<li [ngbNavItem]="JOBS_TABS.INTERVIEWS" (click)="changeTab(JOBS_TABS.INTERVIEWS)" *ngIf="isInterviewTabVisible">
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.interviews' | translate }}
 			</a>
@@ -60,7 +68,11 @@
 				<hyr-scheduled-interviews></hyr-scheduled-interviews>
 			</ng-template>
 		</li>
-		<li ngbNavItem="shared_profiles" (click)="changeTab('shared_profiles')" *ngIf="isSharedTabVisible">
+		<li
+			[ngbNavItem]="JOBS_TABS.SHARED_PROFILES"
+			(click)="changeTab(JOBS_TABS.SHARED_PROFILES)"
+			*ngIf="isSharedTabVisible"
+		>
 			<a ngbNavLink class="text-body">
 				{{ 'talent_acquisition.shared_profiles' | translate }}
 			</a>
@@ -68,12 +80,24 @@
 				<hyr-shared-applications-list></hyr-shared-applications-list>
 			</ng-template>
 		</li>
-		<li ngbNavItem="shared_offers" (click)="changeTab('shared_offers')">
+		<li [ngbNavItem]="JOBS_TABS.SHARED_OFFERS" (click)="changeTab(JOBS_TABS.SHARED_OFFERS)">
 			<a ngbNavLink class="text-body">
 				{{ 'talent_acquisition.shared_offers' | translate }}
 			</a>
 			<ng-template ngbNavContent>
 				<hyr-shared-offer-actions-list></hyr-shared-offer-actions-list>
+			</ng-template>
+		</li>
+		<li
+			*ngIf="canViewSharedApplications"
+			[ngbNavItem]="JOBS_TABS.SHARED_APPLICANTS"
+			(click)="changeTab(JOBS_TABS.SHARED_APPLICANTS)"
+		>
+			<a ngbNavLink class="text-body">
+				{{ 'talent_acquisition.shared_applicants' | translate }}
+			</a>
+			<ng-template ngbNavContent>
+				<hyr-advanced-shared-applications-list></hyr-advanced-shared-applications-list>
 			</ng-template>
 		</li>
 	</ul>

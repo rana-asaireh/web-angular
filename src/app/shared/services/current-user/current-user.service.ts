@@ -236,6 +236,7 @@ export class CurrentUserService {
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW) ||
+					this.hasFixedRole(FIXED_ROLES.officer.key) ||
 					this.isSuperAdmin()
 				) {
 					return '/admin/man-power-plan';
