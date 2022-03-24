@@ -32,7 +32,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	isLoading = false;
-
+	disabledEmailShare = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -83,15 +83,21 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		if (this.form.invalid) {
 			return;
 		}
+		this.disabledEmailShare = true;
 		this.jobPostListService
 			.shareJobViaEmail({ email: this.form.controls.email.value, jobId: this.jobPostId })
-			.subscribe(() => {
-				this.toastService.show(this.translateService.instant('others.share_via_email_msg'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.activeModal.dismiss();
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('others.share_via_email_msg'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.activeModal.dismiss();
+				},
+				() => {
+					this.disabledEmailShare = false;
+				},
+			);
 	}
 	shareJobPost(payload: ShareJobRequestModel[]): void {
 		this.isLoading = true;
