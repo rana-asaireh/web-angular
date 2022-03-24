@@ -13,15 +13,21 @@ export class JobPostImportService {
 			if (cell.value === 'TRUE' || cell.value === 'FALSE') {
 				cell.value = cell.value === 'TRUE';
 			}
-			values.push(cell?.value?.toString() || '');
+			if (typeof cell.value === 'object') {
+				let value: any = cell.value;
+				value = value?.richText?.map((item: any) => item.text)?.join(',') || value?.toString();
+				values.push(value);
+			} else {
+				values.push(cell?.value?.toString() || '');
+			}
 		});
 		const headers: string[] = (header?.values as string[]) || [];
 		const orgStructureColIndex = headers.findIndex(col => col === 'Org Structure');
 		const recruiterColIndex = headers.findIndex(col => col === 'Recruiters');
 		const orgStructColsCount = recruiterColIndex - orgStructureColIndex - 1;
 
-		// remove units hearders
-		headers.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
+		// remove units hearders, + 1 for first heard for counts
+		headers.splice(orgStructureColIndex + 1, orgStructColsCount > 0 ? orgStructColsCount : 0);
 		// get units values
 		const orgUnits = values
 			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
@@ -96,14 +102,16 @@ export class JobPostImportService {
 				});
 			});
 		}
-
 		return {
 			basic_details: {
 				title,
 				org_structure: orgStructure,
 				org_structure_units: orgUnits,
 				recruiters: recruiters
-					? recruiters?.split(',')?.map((recruiter: string) => recruiter?.trim())
+					? recruiters
+							?.split(',')
+							?.map((recruiter: string) => recruiter?.trim())
+							?.filter(item => item)
 					: undefined,
 				approvers: formatedApprovers || undefined,
 				hiring_managers: formatedHiring || undefined,
