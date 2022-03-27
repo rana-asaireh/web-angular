@@ -9,6 +9,7 @@ import { NgbCarouselModule, NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap
 import { CarouselComponent } from './components/carousel/carousel.component';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
+import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
 
 @NgModule({
 	declarations: [
@@ -18,6 +19,7 @@ import { BurgerMenuComponent } from './components/burger-menu/burger-menu.compon
 		CarouselComponent,
 		LoginBarComponent,
 		BurgerMenuComponent,
+		QuickSearchBoxComponent,
 	],
 	imports: [CommonModule, LandingPageRoutingModule, SharedModule, NgbCarouselModule, NgbCollapseModule],
 })
