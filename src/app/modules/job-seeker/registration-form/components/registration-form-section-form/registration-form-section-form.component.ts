@@ -116,6 +116,16 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				field.answer = this.generateCastFieldValue(this.profileData[field.key], field);
 			}
 
+			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+				field.config = {
+					...field.config,
+					currentOption: {
+						key: this.profileData[field.key]?._id,
+						value: this.profileData[field.key]?.job_seeker,
+					},
+				};
+			}
+
 			if (field.children?.length) {
 				field.children.forEach((compositeField: DynamicInput) => {
 					compositeField.value = this.generateCastFieldValue(

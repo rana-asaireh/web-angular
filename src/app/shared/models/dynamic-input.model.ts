@@ -50,6 +50,7 @@ export interface DynamicInputConfigs {
 	enum?: true;
 	accept?: string;
 	showPreviewContainer?: boolean;
+	currentOption?: {};
 }
 
 export interface Validations {
