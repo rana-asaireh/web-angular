@@ -58,6 +58,7 @@ export class CandidateProfileComponent implements OnInit {
 
 	addTags(event: any): void {
 		const tags = this.tagsService.concatenateTags(event, this.profile);
+		this.profile.tags = [...tags];
 		this.submitTags(tags, this.profile._id);
 	}
 
