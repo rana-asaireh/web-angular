@@ -39,7 +39,7 @@
 				classes="btn-outline-primary"
 				label="man_power_plan.share_via_email"
 				(clicked)="onEmailShareClicked()"
-				[disabled]="disabledEmailShare || form.invalid"
+				[disabled]="isLoading || form.invalid"
 			></hyr-button>
 		</div>
 	</div>
