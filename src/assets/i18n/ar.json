@@ -3331,5 +3331,10 @@
 	"user_settings": {
 		"change_password": "تعديل كلمة السر",
 		"change_profile_picture": "تغيير الصورة الشخصية"
-	}
+	},
+    "landing_page": {
+        "key_words_search": "كلمات مفتاحية(عنوان الوظيفة المهارة او الشركة)",
+        "find_jobs": "ايجاد وظائف",
+        "functional_area": "المجال الوظيفي"
+    }
 }
