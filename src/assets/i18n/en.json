@@ -3639,7 +3639,23 @@
             "job_openings": "job openings",
             "head_office_job": "HEAD OFFICE JOB",
             "restaurent_job": "RESTAURENT JOB",
-            "search": "SEARCH"
+            "search": "SEARCH",
+            "working_here": "Working here at Cool Inc. has been great because I love the people working here. Everybody here is very friendly, open-minded, and driven to make a difference.",
+            "jacopo_rigolia": "Jacopo Rigolio",
+            "restaurant_manager": "Restaurant Manager",
+            "is_taking_on": "Cool Inc. is taking on a very big goal on a very large scale, I feel blessed working in such a dynamic environment where I get the chance to collaborate with amazing international brands and people.",
+            "has_been_so_something": "Working at Cool Inc. has been so empowering. I’ve never worked in a company with such an inspiring CEO, who makes noticeable efforts to connect with us – He has an office lunch with the team regularly.",
+            "rafik_boudina": "Rafik Boudina",
+            "kitchen_head": "Kitchen Head",
+            "if_feels_great_working": "It feels great working at Cool Inc. because I know that all the effort, I put into my work is going towards the betterment of my own country. I love that I am taking part in bringing restaurants and places that I love from abroad to the KSA.",
+            "faisal_alaqeel": "Faisal Alaqeel",
+            "maintenance_specialist": "Maintenance Specialist",
+            "i_love_working_for_cool_inc": " I love working for Cool Inc because it offers an exciting and challenging environment that exposes you to constant learning and growth. It also encompasses a fun culture full of positive energy and a supportive ecosystem that ensures you are provided with the appropriate tools for collective success.",
+            "redha_alkhalaf": "Redha Alkhalaf",
+            "head_of_legal_affairs": "Head of Legal Affairs",
+            "when_recruiting_for_cool": "When recruiting for Cool Inc. we search for talents with passion, drive and personality. The team we have built is made up of great people from all over and t feels amazing to able to work with such individuals.",
+            "munira_alsanie": "Munira Alsanie",
+            "corporate_recruitment_management": "Corporate Recruitment Management"
         }
     },
     "technical_settings": {
@@ -3777,5 +3793,11 @@
     "user_settings": {
         "change_password": "Change Password",
         "change_profile_picture": "Change profile picture"
+    },
+    "landing_page": {
+        "key_words_search": "Keywords (Job Title, Skill or Company)",
+        "find_jobs": "Find Jobs",
+        "functional_area": "Functional Area"
+
     }
 }
