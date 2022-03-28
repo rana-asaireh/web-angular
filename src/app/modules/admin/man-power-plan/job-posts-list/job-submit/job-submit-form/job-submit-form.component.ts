@@ -918,6 +918,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadJobQuestionGroups();
 		},
 	};
+	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
 
 	constructor(
