@@ -918,6 +918,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadJobQuestionGroups();
 		},
 	};
+	finishAddingBasicDetailsControls = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -980,6 +981,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.addSalaryScaleLevels(this.salaryScaleLevels);
 		}
 		this.loadJobTemplates();
+		this.finishAddingBasicDetailsControls = true;
 	}
 
 	fillOrgStructValues(selected: string = ''): void {
