@@ -389,6 +389,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 
 		if (!this.item.document) {
+			if (this.item.input_definition?.type === DYNAMIC_DOCUMENT && this.item.can_confirm) {
+				return this.isCurrentUserCanConfirm();
+			}
+
 			if (
 				this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
 				!this.getLastItem(this.itemValue?.actions || [])?.file

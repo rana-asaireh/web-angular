@@ -106,8 +106,13 @@ export class ChecklistActionService {
 	checkAllCheckListWithUploadReady = (checklist: ChecklistResponse) => {
 		return (
 			!checklist.actions ||
-			((checklist.actions[0]?.input_definition?.answer !== undefined || checklist.actions[0]?.file) &&
-				checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.ACCEPTED)
+			((checklist.actions[0]?.input_definition?.answer !== undefined ||
+				checklist.actions[0]?.file ||
+				checklist.actions[0]?.input_definition.dynamic_document) &&
+				(checklist.checklist.can_confirm.length
+					? checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.ACCEPTED ||
+					  checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.CONFIRMED
+					: true))
 		);
 	};
 }
