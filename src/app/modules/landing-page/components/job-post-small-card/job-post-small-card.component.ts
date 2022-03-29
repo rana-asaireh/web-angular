@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { City } from '@shared/models/countries-and-cities.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
@@ -33,7 +34,9 @@ export class JobPostSmallCardComponent implements OnInit {
 			})
 			.subscribe((data: any) => {
 				data?.docs.forEach((jobPost: any) => {
-					jobPost.extra_details.job_city.job_post = this.translateField(jobPost.extra_details?.job_city);
+					jobPost.extra_details.job_city.map((jobCity: City) => {
+						jobCity.job_post = this.translateField(jobCity);
+					});
 					jobPost.extra_details.job_country.job_post = this.translateField(
 						jobPost.extra_details?.job_country,
 					);

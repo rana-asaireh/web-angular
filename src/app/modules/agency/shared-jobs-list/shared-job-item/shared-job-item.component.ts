@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { LANGUAGE, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
-import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
+import { AgencySharedJob, JobCity } from '@shared/models/agency-shared-jobs.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -75,7 +75,11 @@ export class SharedJobItemComponent implements OnInit {
 
 	translateCardFields(): void {
 		translateDropDownField(this.sharedJob.job_post.extra_details.job_country);
-		translateDropDownField(this.sharedJob.job_post.extra_details.job_city);
+		if (this.sharedJob.job_post.extra_details.job_city?.length) {
+			this.sharedJob.job_post.extra_details.job_city.map((jobCity: JobCity) => {
+				translateDropDownField(jobCity);
+			});
+		}
 	}
 
 	uploadCVClicked(): void {

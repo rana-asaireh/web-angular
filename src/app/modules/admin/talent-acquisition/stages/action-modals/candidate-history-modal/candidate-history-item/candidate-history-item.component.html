@@ -2,7 +2,7 @@
 	<div class="d-flex flex-column">
 		<span class="fs-15 gray-text">{{ historyItem.job_post.basic_details.title }}</span>
 		<span class="fs-14">
-			{{ translateField(historyItem.job_post.extra_details?.job_city) }}
+			{{ historyItem.job_post.extra_details?.job_city | join: true }}
 			<span *ngIf="historyItem.job_post.extra_details?.job_country?.job_post">
 				, {{ translateField(historyItem.job_post.extra_details?.job_country) }}
 			</span>

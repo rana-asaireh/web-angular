@@ -335,6 +335,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
+			configs: {
+				multiple: true,
+			},
 		},
 		{
 			key: 'jobQuestionsGroups',

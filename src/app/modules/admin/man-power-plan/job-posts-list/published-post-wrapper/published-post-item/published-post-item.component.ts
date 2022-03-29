@@ -22,6 +22,7 @@ import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { Stage } from '@shared/models/stages.model';
+import { City } from '@shared/models/countries-and-cities.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -93,7 +94,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	translateCardFields(): void {
 		translateDropDownField(this.jobPost.extra_details?.experience_level);
 		translateDropDownField(this.jobPost.extra_details?.job_country);
-		translateDropDownField(this.jobPost.extra_details?.job_city);
+		this.jobPost.extra_details?.job_city?.forEach((jobCity: City) => {
+			translateDropDownField(jobCity);
+		});
 		translateDropDownField(this.jobPost.extra_details?.sector);
 	}
 

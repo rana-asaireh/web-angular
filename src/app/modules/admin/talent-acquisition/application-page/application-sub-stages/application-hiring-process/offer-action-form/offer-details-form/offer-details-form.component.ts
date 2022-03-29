@@ -34,6 +34,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
+import { City } from '@shared/models/countries-and-cities.model';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -635,7 +636,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{ name: '${Applicant_Name}', value: this.application?.jobseeker?.full_name },
 			{
 				name: '${Project_Location}',
-				value: `${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
+				value: `${this.jobPost.extra_details?.job_city
+					?.map((jobCity: City) => jobCity.job_post)
+					?.join(', ')} - ${this.jobPost.extra_details?.job_country?.job_post}`,
 			},
 			{
 				name: '${Date}',
@@ -679,7 +682,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 							LANGUAGE.EN,
 					  ),
 			},
-			{ name: '${The_City_Of_Work}', value: this.application.job_post?.extra_details?.job_city?.job_post },
+			{
+				name: '${The_City_Of_Work}',
+				value: this.application.job_post?.extra_details?.job_city
+					?.map((jobCity: City) => jobCity.job_post)
+					?.join(', '),
+			},
 			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },
 			{ name: '${Benefits}', value: this.formatBenefitsTable() },
 			{ name: '${Benefits_Ltr}', value: this.formatBenefitsTable('rtl') },

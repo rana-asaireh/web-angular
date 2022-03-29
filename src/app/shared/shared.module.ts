@@ -85,6 +85,7 @@ import { SignaturePadModule } from 'angular2-signaturepad';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
 import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
+import { JoinPipe } from './pipes/join.pipe';
 
 const components = [
 	TextBoxComponent,
@@ -156,6 +157,7 @@ const components = [
 	AcceptOfferModalComponent,
 	SignaturePadComponent,
 	OrgStructeSelectionModalComponent,
+	JoinPipe,
 ];
 
 @NgModule({
@@ -177,7 +179,7 @@ const components = [
 		NgbCollapseModule,
 		SignaturePadModule,
 	],
-	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
+	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}

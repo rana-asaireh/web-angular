@@ -19,6 +19,7 @@ import { META_TAGS_NAMES } from '@shared/constants';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobCity } from '@shared/models/agency-shared-jobs.model';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -112,6 +113,10 @@ export class JobDetailsComponent implements OnInit {
 						if (value === 'languages') {
 							this.jobDetails.preferable.languages.forEach((language: Language) => {
 								translateDropDownField(language);
+							});
+						} else if (value === 'job_city') {
+							this.jobDetails.extra_details.job_city.forEach((jobCity: JobCity) => {
+								translateDropDownField(jobCity);
 							});
 						} else if (this.jobDetails.extra_details[value]) {
 							translateDropDownField(this.jobDetails.extra_details[value]);

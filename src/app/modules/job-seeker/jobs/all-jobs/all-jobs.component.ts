@@ -13,6 +13,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { City } from '@shared/models/countries-and-cities.model';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -144,7 +145,9 @@ export class AllJobsComponent implements OnInit {
 			// if arabic then translate data values
 			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 				response.responseData.docs.map((item: any) => {
-					translateDropDownField(item.extra_details.job_city);
+					item.extra_details.job_city?.map((jobCity: City) => {
+						translateDropDownField(jobCity);
+					});
 					translateDropDownField(item.extra_details.job_country);
 				});
 			}
