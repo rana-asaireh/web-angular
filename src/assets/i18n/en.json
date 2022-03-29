@@ -1582,7 +1582,11 @@
     "call": {},
     "centre": {},
     "employees": {},
-    "interview": {},
+    "interview": {
+        "select_evaluation_form": "Select Evaluation Form",
+        "multipe_forms_found_please_select": "Please select evaluation form to fill",
+        "no_interviewers_selected": "No Interviewers Selected"
+    },
     "registration": {},
     "page": {},
     "page_not_found": {

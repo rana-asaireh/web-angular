@@ -52,7 +52,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 
 	initInterviewDetails(): void {
 		this.interviewerList = this.activeInterview?.interviewers
-			?.map(interviewer => this.fullNamePipe.transform(interviewer as Interviewer))
+			?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
 			?.join(',');
 		this.activeInterview.start_from = UTCToTimezone(
 			this.activeInterview.start_from.toString(),

@@ -1497,7 +1497,11 @@
 	"call": {},
 	"centre": {},
 	"employees": {},
-	"interview": {},
+	"interview": {
+        "select_evaluation_form": "اختر اختبار التقييم",
+        "multipe_forms_found_please_select": "الرجاء اختيار اختبار التقييم الذي تريد ملؤه",
+        "no_interviewers_selected": "لا يوجد مقابلين مختارين"
+    },
 	"registration": {
 		"select_registration_form": "اختر نموذج التسجيل"
 	},

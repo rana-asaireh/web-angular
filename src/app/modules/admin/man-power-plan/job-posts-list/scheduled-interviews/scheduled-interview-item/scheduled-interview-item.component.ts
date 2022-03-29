@@ -5,9 +5,16 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
-import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, NUMBER_ROUND_2_DIGITS, TIME_ZONES } from '@shared/constants';
+import {
+	DAYS_OF_WEEK,
+	FIXED_ROLES,
+	INPUT_BUILDER_TYPES,
+	INTERVIEW_CHANNEL,
+	NUMBER_ROUND_2_DIGITS,
+	TIME_ZONES,
+} from '@shared/constants';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
+import { Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -16,6 +23,8 @@ import { isObjectId } from '@shared/utilities/object';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
+import { Option } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -51,6 +60,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private locationsService: LocationsService,
 		private router: Router,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -70,7 +80,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	formatInterviewerStr(): void {
 		const arr: string[] = [];
 		this.interview.interviewers.forEach(interviewer => {
-			arr.push(this.fullNamePipe.transform(interviewer as any));
+			arr.push(this.fullNamePipe.transform(interviewer.interviewer));
 		});
 		this.interviewerStr = arr.join(', ');
 	}
@@ -125,13 +135,64 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	openEvaluationFormModal(formValue?: any, score?: number, evaluationForm?: EvaluationFormGetModel): void {
 		if (!evaluationForm) {
-			const evaluationFormId = this.interview.details?.evaluation_form;
-			this.evaluationFormService.getItem(evaluationFormId).subscribe(data => {
-				this.viewEvaluationFormContent(data);
-			});
+			if (!this.currentUserService.isSuperAdmin()) {
+				// If not super admin find the corresponded form
+				const interviewer = this.interview.interviewers.find(
+					interviewerObject =>
+						interviewerObject.interviewer._id === this.currentUserService.getUserData().user._id,
+				);
+				if (interviewer) {
+					this.loadEvaluationFormDetails(interviewer.evaluation_form._id);
+				}
+			} else {
+				const availableEvaluationForms: { [key: string]: Option } = {};
+				this.interview.interviewers.forEach((interviewer: Interviewer) => {
+					availableEvaluationForms[interviewer.evaluation_form._id] = {
+						_id: interviewer.evaluation_form._id,
+						option: interviewer.evaluation_form.name,
+					};
+				});
+				// If super admin show list of available forms
+				if (Object.keys(availableEvaluationForms).length === 1) {
+					this.loadEvaluationFormDetails(this.interview.interviewers[0].evaluation_form._id);
+				} else {
+					const modal = this.modalService.open(ModalComponent);
+					modal.componentInstance.header = this.translateService.instant('interview.select_evaluation_form');
+					modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
+						'interview.multipe_forms_found_please_select',
+					)}</h5>`;
+					modal.componentInstance.type = MODAL_TYPES.FORM;
+					modal.componentInstance.inputs = [
+						{
+							key: 'evaluationFormId',
+							label: 'talent_acquisition.evaluation_form',
+							config: {
+								classes: 'text-align',
+							},
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							options: Object.values(availableEvaluationForms),
+							validations: {
+								exists: true,
+								email: true,
+							},
+						},
+					];
+					modal.result
+						.then((result: { evaluationFormId: string }) => {
+							this.loadEvaluationFormDetails(result.evaluationFormId);
+						})
+						.catch(() => {});
+				}
+			}
 		} else {
 			this.viewEvaluationFormContent(evaluationForm, formValue, score);
 		}
+	}
+
+	loadEvaluationFormDetails(evaluationFormId: string): void {
+		this.evaluationFormService.getItem(evaluationFormId).subscribe(data => {
+			this.viewEvaluationFormContent(data);
+		});
 	}
 
 	viewEvaluationFormContent(evaluationForm: EvaluationFormGetModel, formValue?: any, score?: number): void {
