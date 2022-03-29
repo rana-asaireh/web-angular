@@ -113,8 +113,7 @@ export class CandidateSearchComponent implements OnInit {
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
 		};
-		console.log('searc f c', this.searchQuery);
-		console.log('this.filterFormGroupValue', this.filterFormGroupValue);
+
 		if (this.filterFormGroupValue) {
 			this.searchQuery = {
 				...this.searchQuery,

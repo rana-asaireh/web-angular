@@ -13,8 +13,6 @@ import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES } from '@shared/const
 export class DynamicFilterService {
 	constructor(private http: HttpClient) {}
 
-	// TODO:: update displayed elastice data on change query url
-	// TODO:: add spliced to last
 	getFilterFields(searchData: ElasticResponse): Observable<any> {
 		return this.http.get(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
 			map((searchableFields: any) => {
@@ -25,7 +23,6 @@ export class DynamicFilterService {
 						!field.key.endsWith('-to') &&
 						!field.key.endsWith('-from')
 					) {
-						// TODO:: validation make its min date more than min date
 						searchableFields.splice(index + 1, 0, {
 							...field,
 							key: `${field.key}-to`,
@@ -52,7 +49,6 @@ export class DynamicFilterService {
 						field.type = field.config?.show_filter_as;
 					}
 				});
-				console.log('searchableFields', searchableFields);
 				return searchableFields;
 			}),
 		);

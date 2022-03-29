@@ -65,18 +65,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		});
 	}
 
-	queryParamsUpdated(): void {
-		console.log(this.activatedRoute.snapshot.queryParams);
-		// check if all query params removed
-		// const filtersKeys = this.filterSchema.map((filter: any) => {
-		//     return filter.name;
-		// })
-		// if no shared query params between our schema or snapshot params is 0 then will reset
-		// const isReset = !this.dynamicFilterService.isThereSharedElements(filtersKeys, Object.keys(this.activatedRoute.snapshot.queryParams)) || Object.keys(this.activatedRoute.snapshot.queryParams).length
-		// console.log('isReset', isReset);
-		this.queryParamsChanged.emit();
-	}
-
 	fillFilterSections(): void {
 		if (this.filters) {
 			// make a copy of the previous selected filters

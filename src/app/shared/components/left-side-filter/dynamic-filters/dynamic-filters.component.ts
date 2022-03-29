@@ -16,6 +16,7 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: ElasticResponse;
 	@Input() resetFilters = false;
+	@Input() reInitFilterCategoryList = false;
 	dynamicFilterFields: DynamicInput[] = [];
 	queryKeyTypes = {
 		SPECIFIC: 'specific',
@@ -35,8 +36,6 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.getFilterFields();
-
 		this.router.events.subscribe((event: any) => {
 			if (event instanceof NavigationEnd) {
 				if (
@@ -48,7 +47,6 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 				) {
 					this.formGroup.reset();
 					this.dynamicFilterFields.forEach((dynamicFilterField: DynamicInput) => {
-						// TODO:: handle this for normal types
 						dynamicFilterField.value = [];
 						dynamicFilterField.answer = [];
 						if (dynamicFilterField.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
@@ -61,38 +59,18 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 									? this.activatedRoute.snapshot.queryParams[dynamicFilterField.key + '-to']
 									: SLIDER_INITIAL_VALUES.MAX,
 							};
-							// console.log(dynamicFilterField)
 						}
 						dynamicFilterField.keyReference = Math.random();
 					});
-					// console.log(this.dynamicFilterFields)
 				}
-
-				// if there shared strings thenm we have to handle and loop toreset
-				// Object.entries(this.activatedRoute.snapshot.queryParams).forEach(([key, value]: [string, string] ) => {
-				//     console.log(key, value)
-				//     console.log(this.formGroup)
-				//     // this.formGroup.patchValue({key: value})
-				//     const matchedField = this.dynamicFilterFields.find((field: DynamicInput) => {
-				//         return field.key === key;
-				//     })
-				//     console.log('matchedField', matchedField)
-				//     if (!matchedField) {
-				//         console.log('read new data from api')
-				//     }
-				//
-				//
-				//
-				// });
-				// Hide progress spinner or progress bar
-				// this.currentRoute = event.url;
-				// console.log(event);
-				// console.log(this.formGroup)
 			}
 		});
 	}
 
 	ngOnChanges(): void {
+		if (this.reInitFilterCategoryList) {
+			this.getFilterFields();
+		}
 		this.updateFilterFieldsData();
 	}
 
@@ -178,7 +156,6 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 				return field.key;
 			});
 
-			// TODO:: split this into seperated method
 			Object.entries(this.activatedRoute.snapshot.queryParams).forEach(([key, value]: [string, string]) => {
 				const matchedField = data.find((field: DynamicInput) => {
 					if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
