@@ -301,6 +301,7 @@ export interface ExternalShare {
 	_id: string;
 	with: string;
 	at: Date;
+	action?: string;
 }
 
 export interface JobPostGETModel {
