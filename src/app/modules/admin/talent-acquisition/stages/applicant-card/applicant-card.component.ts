@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants';
 import { Tag } from '@shared/models/tag.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
@@ -63,6 +63,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.setCurrentStage();
 		this.canViewApplicantDetails =
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
 	}
 
