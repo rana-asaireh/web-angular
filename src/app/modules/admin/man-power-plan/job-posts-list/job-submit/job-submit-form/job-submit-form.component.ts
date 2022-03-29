@@ -1015,7 +1015,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.populateDropdownValues(data, 'salaryCurrency');
 			if (params.loadDefault && !this.form.value.salaryCurrency) {
 				this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-					this.assignDefaultCurrency(websiteSettings);
+					if (websiteSettings.default_currency_obj) {
+						this.assignDefaultCurrency(websiteSettings);
+					}
 				});
 			}
 		});
@@ -1024,16 +1026,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	assignDefaultCurrency(websiteSettings: WebsiteSettings): void {
 		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
 		if (currencyField) {
-			const defaultCurrencyExistsInOptions = currencyField.options?.some(
-				option => option.key === websiteSettings.default_currency_obj?._id,
-			);
-			if (!defaultCurrencyExistsInOptions) {
-				currencyField.options?.push({
+			currencyField.configs = {
+				currentOption: {
 					id: -1,
 					key: websiteSettings.default_currency_obj?._id,
 					value: websiteSettings.default_currency_obj?.name,
-				});
-			}
+				},
+			};
 			this.form.patchValue({
 				salaryCurrency: websiteSettings.default_currency_obj?._id,
 			});
