@@ -24,6 +24,7 @@ export class SearchBarComponent implements OnInit {
 	@Input() filterPlaceHolder = '';
 	@Input() filter = '';
 	@Input() searchLabel = '';
+	@Input() disableReset = false;
 	@Input() extraFilters: DynamicInput[] = [];
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();

@@ -13,6 +13,8 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Filters } from '@shared/models/filterAccordionSection.model';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 @Component({
 	selector: 'hyr-left-side-filter',
 	templateUrl: './left-side-filter.component.html',
@@ -26,6 +28,10 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() showSubmitButton = true;
 	@Input() reInitFilterCategoryList = false;
 	@Input() updateCachedSection = true;
+	@Input() filters: Filters | null = null;
+	@Input() originalFilters: Filters | null = null;
+	@Input() selectedCheckboxes: any = {};
+	@Input() disableReset = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
@@ -34,9 +40,13 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() queryChanged = new EventEmitter<any>();
 	@Output() searchReset = new EventEmitter<any>();
+	@Output() fillFilterSections = new EventEmitter<any>();
+	allFiltersAggregations: Filters | null = null;
 	dropdowns: any = {};
 	inputRanges: any = [];
-	@Input() selectedCheckboxes: any = {};
+	currentSelectedCategory = '';
+	selectedOptionValue = false;
+
 	searchInput: InputBase<string> = new TextBox({
 		key: 'searchInput',
 		label: 'search',
@@ -49,17 +59,27 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	cachedSections: any = {};
 	clickedFilterCategoryName = '';
 
-	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private ref: ChangeDetectorRef,
+
+		private processFilterService: ProcessFiltersService,
+	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.searchInput));
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.filters && !this.allFiltersAggregations) {
+			this.allFiltersAggregations = this.processFilterService.getAllAggregations();
+		}
+
 		if (this.reInitFilterCategoryList) {
 			this.selectedCheckboxes = {};
 			this.cachedSections = {};
 		}
+
 		if (changes.sections) {
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
@@ -75,6 +95,27 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 			(changes.sections.currentValue || []).forEach((_: any, index: number) => {
 				this.expandedSections.push('panel-' + (index + 1));
 			});
+		}
+
+		// if no countries and no cities selected then reset their lists to the default
+		if (
+			!this.selectedCheckboxes.country?.length &&
+			!this.selectedCheckboxes.city?.length &&
+			!this.selectedOptionValue &&
+			this.clickedFilterCategoryName
+		) {
+			this.resetCountriesAndCitiesFilters();
+		}
+	}
+
+	resetCountriesAndCitiesFilters(): void {
+		if (this.filters) {
+			this.filters.countries = this.allFiltersAggregations?.countries
+				? [...this.allFiltersAggregations?.countries]
+				: [];
+			this.filters.cities = this.allFiltersAggregations?.cities ? [...this.allFiltersAggregations?.cities] : [];
+			this.fillFilterSections.emit({ filters: this.filters });
+			this.clickedFilterCategoryName = '';
 		}
 	}
 
@@ -193,6 +234,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 			}
 		}
 
+		this.selectedOptionValue = $event.data.control.value;
 		this.filterChanged.emit({ section, formGroupValue, selectedCheckboxes: this.selectedCheckboxes });
 	}
 
