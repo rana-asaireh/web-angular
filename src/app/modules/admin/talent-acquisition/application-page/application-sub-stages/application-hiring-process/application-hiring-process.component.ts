@@ -442,11 +442,24 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
+	getCheckListItems(): number {
+		let checkListItemsLength = 0;
+		if (this.currentStage?.categories) {
+			this.currentStage.categories.forEach(category => {
+				if (category?.check_list) {
+					checkListItemsLength += category.check_list.length;
+				}
+			});
+		}
+		return checkListItemsLength;
+	}
+
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
 		if (
 			(this.checklistValues &&
+				this.getCheckListItems() === this.checklistValues.length &&
 				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
