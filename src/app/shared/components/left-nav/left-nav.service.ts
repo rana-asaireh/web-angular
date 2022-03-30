@@ -36,7 +36,8 @@ export class LeftNavService {
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW),
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+					this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key),
 			},
 			{
 				section: 'man_power_plane',
