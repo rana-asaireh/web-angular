@@ -174,7 +174,7 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	getOrgStructureList(): void {
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: OrgStructure[]) => {
+		this.orgStructureService.getCurrentUserOrgStructures({ dashboard: true }).subscribe((data: OrgStructure[]) => {
 			this.orgStructureList = data;
 			this.orgStructure.options = populateDropDownItems(data);
 		});
