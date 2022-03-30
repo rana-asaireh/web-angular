@@ -25,7 +25,6 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: '',
 		validations: {
-			email: true,
 			exists: true,
 		},
 	};
