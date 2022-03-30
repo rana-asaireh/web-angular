@@ -20,9 +20,9 @@
 				</a>
 				<div class="fs-11" *ngIf="getLatestShare(service) as latestShare">
 					{{
-						latestShare.action === 'share'
-							? ('man_power_plan.latest_share_at' | translate)
-							: ('man_power_plan.share_removed_at' | translate)
+						latestShare.action === 'undo'
+							? ('man_power_plan.share_removed_at' | translate)
+							: ('man_power_plan.latest_share_at' | translate)
 					}}
 					{{ latestShare.at | localizedDate: 'd MMMM, y' }}
 				</div>

@@ -53,9 +53,9 @@
 						<span class="mr-1">{{ service.with }}</span>
 						<span class="font-italic fs-12"
 							>({{
-								(service.action === 'share'
-									? 'man_power_plan.latest_share_at'
-									: 'man_power_plan.share_removed_at'
+								(service.action === 'undo'
+									? 'man_power_plan.share_removed_at'
+									: 'man_power_plan.latest_share_at'
 								) | translate
 							}}
 							{{ service.at | localizedDate: 'd MMMM y, h:mm a' }})</span

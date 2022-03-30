@@ -87,6 +87,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 			?.filter(share => share.with === service.name)
 			.sort((dateA, dateB) => new Date(dateB.at).getTime() - new Date(dateA.at).getTime())?.[0];
 	}
+
 	reShareJobPost(payload: ShareJobRequestModel[]): void {
 		this.jobPostListService.reShareWithJobPostingProviders(payload).subscribe(
 			data => {
