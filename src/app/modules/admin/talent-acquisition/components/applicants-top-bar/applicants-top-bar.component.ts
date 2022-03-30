@@ -52,8 +52,14 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	interviewStage = false;
 	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
+	canAccessSuggestedCandidates = false;
+	canUploadCV = false;
+	canBulkFeedback = false;
+	canAccessApplicantAnalysis = false;
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.initRoles();
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.activeStage?.currentValue) {
@@ -74,7 +80,19 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.isLoading = false;
 		this.modalService.dismissAll();
 	}
+	initRoles(): void {
+		this.canAccessSuggestedCandidates =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
 
+		this.canUploadCV =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+
+		this.canBulkFeedback =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+
+		this.canAccessApplicantAnalysis =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
 		this.filters = questionnaireFilter.filters.map(
 			filter => `${this.translate.instant(filter?.label || '')} : ${filter.answer.join(', ')}`,
