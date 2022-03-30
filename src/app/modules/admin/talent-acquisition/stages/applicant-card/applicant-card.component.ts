@@ -7,6 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants';
 import { Tag } from '@shared/models/tag.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
@@ -53,12 +54,17 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	});
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
+	canViewApplicantDetails = false;
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
+		this.canViewApplicantDetails =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -154,7 +160,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	openApplication(): void {
 		if (this.openApplicationDetails) {
-			this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`]);
+			if (this.canViewApplicantDetails) {
+				this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`]);
+			}
 		} else {
 			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
 				centered: true,

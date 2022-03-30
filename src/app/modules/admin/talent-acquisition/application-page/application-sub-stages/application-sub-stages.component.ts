@@ -32,6 +32,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	isTeamFeedsTabVisible = false;
 	isRatingTabVisible = false;
 	isQuestionnaireTabVisible = false;
+	isDocumentsTabVisible = false;
 	formGroup: FormGroup = new FormGroup({});
 	questionsList: DynamicInput[] = [];
 
@@ -44,6 +45,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 		this.isTeamFeedsTabVisible = this.canAccessTab(this.TEAM_FEEDS);
 		this.isRatingTabVisible = this.canAccessTab(this.RATING);
 		this.isQuestionnaireTabVisible = this.canAccessTab(this.QUESTIONNAIRE);
+		this.isDocumentsTabVisible = this.canAccessTab(this.DOCUMENTS);
 
 		// generate questions list
 		this.application.questionnaire?.questions?.forEach((question: DynamicInput) => {

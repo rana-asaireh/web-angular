@@ -58,6 +58,7 @@ export class JobPostListService {
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			icon: 'visibility',
+			permission: ADMIN_ROLES.JOB_POST_DETAILS,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
@@ -65,6 +66,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
 			icon: 'block',
+			permission: ADMIN_ROLES.JOB_POST_ON_HOLD,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
@@ -72,6 +74,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
 			icon: 'remove',
+			permission: ADMIN_ROLES.JOB_POST_CANCEL,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
@@ -79,6 +82,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
 			icon: 'close',
+			permission: ADMIN_ROLES.JOB_POST_CLOSE,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB,
@@ -363,7 +367,10 @@ export class JobPostListService {
 		const jobPostApproved = this.isJobPostApproved(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
-		const currentUserActionTurn = superAdmin || this.isCurrentUserActionTurn(jobPost);
+		const currentUserActionTurn =
+			superAdmin ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
+			this.isCurrentUserActionTurn(jobPost);
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
 			!superAdminTookAction &&
@@ -371,6 +378,7 @@ export class JobPostListService {
 			!jobPostApproved &&
 			currentUserActionTurn &&
 			(superAdmin ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
 				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
 				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
 		) {
@@ -390,7 +398,8 @@ export class JobPostListService {
 					return recruiter._id === this.currentUserService.getUserData().user._id;
 				}) ||
 				(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-					!jobPost.basic_details.recruiters.length))
+					!jobPost.basic_details.recruiters.length) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH))
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);

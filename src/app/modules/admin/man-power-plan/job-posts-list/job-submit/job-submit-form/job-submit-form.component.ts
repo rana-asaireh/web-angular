@@ -86,6 +86,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
+	jobRecruiters: Admin[] = [];
 	today = new Date();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -1287,6 +1288,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.websiteSettings?.currentValue) {
 			// this means this is a new job, set the default values according to website settings
 			this.setDefaultValues(this.websiteSettings);
+		}
+
+		if (changes.formInitialValue?.currentValue?.recruitersItem) {
+			this.jobRecruiters = changes.formInitialValue?.currentValue.recruitersItem;
 		}
 	}
 

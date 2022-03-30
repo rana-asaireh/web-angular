@@ -16,7 +16,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -26,14 +26,23 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class JobPostSubmitService {
 	canEditHiringManagers = false;
 	canEditApprovers = false;
+	canEditRecruiters = false;
 	canEditJobRequestTimeFrame = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private fullNamePipe: FullNamePipe,
 	) {
-		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
-		this.canEditApprovers = this.currentUserService.isSuperAdmin();
+		this.canEditHiringManagers =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_HIRING_MANAGERS);
+		this.canEditApprovers =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_APPROVERS);
+		this.canEditRecruiters =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_RECRUITERS);
 		this.canEditJobRequestTimeFrame = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_REQUEST_LIMIT_UPDATE);
 	}
 

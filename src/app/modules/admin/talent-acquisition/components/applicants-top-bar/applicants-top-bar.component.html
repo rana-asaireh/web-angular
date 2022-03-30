@@ -1,6 +1,7 @@
 <div class="d-md-flex flex-wrap justify-content-md-between">
 	<div class="d-md-flex mx-n1">
 		<hyr-button
+			*ngIf="canViewSuggestedCandidates()"
 			icon="perm_identity"
 			classes="btn-sm fs-12 bg-white mx-1"
 			label="talent_acquisition.suggested_Candidates"
@@ -15,6 +16,7 @@
 			(clicked)="showModal(bulkFeedbackModal, 'md')"
 		></hyr-button>
 		<hyr-button
+			*ngIf="canUploadCv()"
 			icon="upload_file"
 			classes="btn-sm fs-12 bg-white mx-1"
 			label="talent_acquisition.upload_cv"
@@ -29,6 +31,7 @@
 			(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
 		></hyr-button>
 		<hyr-button
+			*ngIf="canViewAnalytics()"
 			classes="btn-sm btn-primary fs-12 mx-1"
 			label="talent_acquisition.applicant_analysis"
 			routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"

@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { FIXED_ROLES, TOAST_DEFAULT_DELAY, JOBS_TABS } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, TOAST_DEFAULT_DELAY, JOBS_TABS } from '@shared/constants';
 import { Status } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -35,6 +35,7 @@ export class JobPostsListComponent implements OnInit {
 	websiteSettings: any;
 	isBudgetedVacanciesTabVisible = false;
 	isPublishedJobsTabVisible = false;
+	isRequisitionJobsTabVisible = false;
 	isInterviewTabVisible = false;
 	isSharedTabVisible = false;
 	canViewSharedApplications = false;
@@ -78,19 +79,30 @@ export class JobPostsListComponent implements OnInit {
 		this.isBudgetedVacanciesTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
 
 		this.isPublishedJobsTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
+
+		this.isRequisitionJobsTabVisible =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST);
 
 		this.isInterviewTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
 
 		this.isSharedTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
 
 		this.setActiveTab();
 	}
@@ -113,12 +125,14 @@ export class JobPostsListComponent implements OnInit {
 			this.activeTab = JOBS_TABS.SHARED_PROFILES;
 		} else if (currentRoute.includes(JOBS_TABS.SHARED_OFFERS)) {
 			this.activeTab = JOBS_TABS.SHARED_OFFERS;
-		} else if (this.isBudgetedVacanciesTabVisible) {
-			this.activeTab = JOBS_TABS.BUDGETED_VACANCIES;
 		} else if (currentRoute.includes(JOBS_TABS.SHARED_APPLICANTS)) {
 			this.activeTab = JOBS_TABS.SHARED_APPLICANTS;
-		} else {
+		} else if (this.isBudgetedVacanciesTabVisible) {
+			this.activeTab = JOBS_TABS.BUDGETED_VACANCIES;
+		} else if (this.isRequisitionJobsTabVisible) {
 			this.activeTab = JOBS_TABS.JOB_REQUISITIONS;
+		} else {
+			this.activeTab = JOBS_TABS.SHARED_APPLICANTS;
 		}
 	}
 

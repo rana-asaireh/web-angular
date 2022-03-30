@@ -8,6 +8,7 @@ import {
 	DROPDOWN_VALUES,
 	VISA_MANAGEMENT,
 	DYNAMIC_DOCUMENT,
+	ADMIN_ROLES,
 } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -338,7 +339,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return this.currentUserService.isSuperAdmin() || this.mapUserTypeToIncharge() === firstUploader;
 			}
 		}
-		if (this.currentUserService.isSuperAdmin()) {
+		if (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
+		) {
 			return true;
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
@@ -408,7 +412,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.isOfficerAndInCharge ||
 			this.isCurrentUserIncharge() ||
 			this.isCurrentUserCanConfirm() ||
-			this.currentUserService.isSuperAdmin()
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
 			return true;
 		}
@@ -443,7 +448,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		);
 		if (
 			this.item.document &&
-			(this.currentUserService.isSuperAdmin() || userRoleInCanApprove || officerApproversTurn) &&
+			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+				userRoleInCanApprove ||
+				officerApproversTurn) &&
 			// NOTES: I added this officerApproversTurn in below, since if we have case that Officer need to approve Recruiter doc.
 			(officerApproversTurn ||
 				this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN) &&
@@ -583,7 +591,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// if agency did the last action, admin can see it
 				(this.currentUserService.getUserType() === USER_TYPES.ADMIN &&
 					whoDidTheLastAction?.type === USER_TYPES.AGENCY) ||
-				this.currentUserService.isSuperAdmin())
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS))
 		);
 	}
 

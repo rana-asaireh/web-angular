@@ -130,7 +130,16 @@
 						<label class="text-headings mb-0 px-3 mt-2">
 							{{ 'man_power_plan.recruiters' | translate }}
 						</label>
-						<div class="col-md-3" *ngIf="recruiters">
+						<div class="d-flex flex-wrap px-3 mt-2" *ngIf="!jobPostSubmitService.canEditRecruiters">
+							<div class="d-flex" *ngFor="let recruiter of jobRecruiters">
+								<label
+									class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
+								>
+									{{ recruiter.full_name }}
+								</label>
+							</div>
+						</div>
+						<div class="col-md-3" *ngIf="jobPostSubmitService.canEditRecruiters && recruiters">
 							<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
 						</div>
 					</div>

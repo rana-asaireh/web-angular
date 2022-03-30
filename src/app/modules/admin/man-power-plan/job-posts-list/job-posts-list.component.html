@@ -22,7 +22,11 @@
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
-		<li [ngbNavItem]="JOBS_TABS.JOB_REQUISITIONS" (click)="changeTab(JOBS_TABS.JOB_REQUISITIONS)">
+		<li
+			[ngbNavItem]="JOBS_TABS.JOB_REQUISITIONS"
+			(click)="changeTab(JOBS_TABS.JOB_REQUISITIONS)"
+			*ngIf="isRequisitionJobsTabVisible"
+		>
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.job_requisitions' | translate }}
 			</a>
