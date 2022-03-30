@@ -17,9 +17,12 @@
 				<hyr-work-experience-item
 					[field]="field"
 					[websiteSettings]="websiteSettings"
+					[extendedFields]="extendedFields"
 				></hyr-work-experience-item>
 			</div>
-			<hyr-empty-profile-section *ngIf="!fields?.work_experiences?.length"></hyr-empty-profile-section>
+			<hyr-empty-profile-section
+				*ngIf="!fields?.work_experiences?.length && !extendedFields?.length"
+			></hyr-empty-profile-section>
 		</div>
 	</div>
 </div>

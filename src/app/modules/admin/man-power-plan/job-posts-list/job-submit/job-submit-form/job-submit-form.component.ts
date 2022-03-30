@@ -62,6 +62,7 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -830,7 +831,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
 	stageList!: Stage[];
-	registrationForms: { main: boolean; name: string; _id: string }[] = [];
+	registrationForms: RegistrationForm[] = [];
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.registration_forms',

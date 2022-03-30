@@ -30,7 +30,6 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 		},
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'educationalLevels',
 		},
 	});
 

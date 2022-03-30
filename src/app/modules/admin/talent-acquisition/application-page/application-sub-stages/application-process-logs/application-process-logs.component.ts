@@ -4,8 +4,6 @@ import { apiPaths } from '@shared/api-paths';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ProcessLogs } from '@shared/models/process-logs.model';
-import { FilesService } from '@shared/services/files.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 
 @Component({
@@ -22,7 +20,6 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public translateService: TranslateService,
-		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -33,12 +30,6 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
 			this.logs.stages.reverse();
-		});
-	}
-
-	downloadFile(fileKey: string): void {
-		this.filesService.getFile(fileKey).subscribe(res => {
-			downloadFileUsingBlob(fileKey, res);
 		});
 	}
 }

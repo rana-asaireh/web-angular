@@ -32,18 +32,19 @@ export class CheckboxComponent implements OnInit, OnChanges {
 		};
 	}
 
-	ngOnInit(): void {
+	ngOnInit(): void {}
+
+	ngOnChanges(): void {
 		// preselect checkboxes for related checkboxes
 		if (this.input.config?.checkedValues) {
 			this.selectedCheckboxes = [...this.input.config?.checkedValues];
 			const checkBoxesArray: FormArray = this.form.get(this.input.key) as FormArray;
+			checkBoxesArray.clear();
 			this.selectedCheckboxes.forEach(selectedCheckbox => {
 				checkBoxesArray.push(new FormControl(selectedCheckbox));
 			});
 		}
 	}
-
-	ngOnChanges(): void {}
 
 	inputChanged(targetValue: string = ''): void {
 		// this.form.controls['name'] will be available for dynamic array of groups of checkboxes

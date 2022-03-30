@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -16,7 +26,7 @@ import { TranslateService } from '@ngx-translate/core';
 	templateUrl: './file-upload.component.html',
 	styleUrls: ['./file-upload.component.scss'],
 })
-export class FileUploadComponent implements OnInit, OnChanges {
+export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	showDeleteIcon = false;
 	adapter = new FileUploadAdapter(this.httpClient);
 	@Input() input: InputBase<any>;
@@ -65,6 +75,14 @@ export class FileUploadComponent implements OnInit, OnChanges {
 					] as FilePreviewModel[];
 				}
 			});
+		}
+	}
+
+	ngAfterViewInit(): void {
+		if (this.input.config?.isReadOnly) {
+			const uploaderId = document.querySelector('#' + this.input.key) as any;
+			const uploadInput = uploaderId.querySelector('#fileInput') as any;
+			uploadInput.disabled = true;
 		}
 	}
 

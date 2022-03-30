@@ -14,6 +14,7 @@ import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { HighestEducation } from '@shared/models/profile.model';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -23,6 +24,7 @@ import { apiPaths } from '@shared/api-paths';
 export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	@Input() educationForm: any;
 	@Input() fields: any;
 	@Input() index!: number;
@@ -308,5 +310,10 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 				currentOption,
 			},
 		};
+	}
+	getInputData(field: DynamicInput): DynamicInput {
+		field.value = this.educationFormValue?.[field.key];
+		field.answer = this.educationFormValue?.[field.key];
+		return field;
 	}
 }

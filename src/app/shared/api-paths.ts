@@ -38,6 +38,22 @@ export const apiPaths = {
 			update: `${environment.apiPath}/sla-reminders/{id}`,
 			delete: `${environment.apiPath}/sla-reminders/{id}`,
 		},
+		fieldsBuilder: {
+			availableInputFieldsList: `${environment.apiPath}/job-seeker-form-fields`,
+			addCustomField: `${environment.apiPath}/job-seeker-form-fields`,
+			updateField: `${environment.apiPath}/job-seeker-form-fields/{id}`,
+			getFieldDetails: `${environment.apiPath}/job-seeker-form-fields/{id}`,
+			deleteCustomField: `${environment.apiPath}/job-seeker-form-fields/{id}`,
+		},
+		registrationForm: {
+			registrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
+			createRegistrationForm: `${environment.apiPath}/job-seeker-registration-form`,
+			registrationFormDetails: `${environment.apiPath}/job-seeker-registration-form/{id}`,
+			updateRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}`,
+			deleteRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}`,
+			updateRegistrationFormSelectionStatus: `${environment.apiPath}/job-seeker-registration-form/{id}/action/{action}`,
+			reorderRegistrationForms: `${environment.apiPath}/job-seeker-registration-form/reorder`,
+		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
@@ -494,6 +510,7 @@ export const apiPaths = {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-form/main',
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
+		submitOldProfileStepData: environment.apiPath + '/job-seeker/complete-registration-legacy/',
 		profile: environment.apiPath + '/job-seeker/profile/',
 		submitSkills: `${environment.apiPath}/job-seeker/skills/`,
 		submitTags: `${environment.apiPath}/job-seeker/tags/`,
@@ -516,6 +533,11 @@ export const apiPaths = {
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
 		suggestedJobs: `${environment.apiPath}/job-post/suggested`,
 		withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
+		registrationForm: {
+			getStepData: environment.apiPath + '/job-seeker/step',
+		},
+		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
+		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

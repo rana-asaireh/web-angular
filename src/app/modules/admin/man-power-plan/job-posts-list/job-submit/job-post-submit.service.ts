@@ -311,7 +311,7 @@ export class JobPostSubmitService {
 					salaryScaleLevels,
 					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
-					certificates: jobPost.extra_details.certifications?.map((certificate: any) => certificate._id),
+					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 			  }
 			: null;
 		const preferable = jobPost.preferable

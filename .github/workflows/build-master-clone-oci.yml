@@ -1,13 +1,13 @@
-name: master-production-oci-ci
+name: master-clone-oci-ci
 
-# Run this workflow every time a new push to master branch
+# Run this workflow every time a new PR to repository
 on:
-    push:
+    pull_request:
         branches:
-            - master
+            - master-clone
 jobs:
-    master-production-oci-ci:
-        name: master production oci ci
+    master-clone-oci-ci:
+        name: master clone oci ci
         runs-on: ubuntu-latest
 
         steps:
@@ -21,19 +21,21 @@ jobs:
                   username: ${{ secrets.OCI_REG_USERNAME }}
                   password: ${{ secrets.OCI_REG_PASSWORD }}
 
-            - name: Build, tag, and push image to OCI
+            - name: Build, tag, and push image to Amazon ECR
               id: build-image
               env:
-                  REG: me-jeddah-1.ocir.io/axovx8rlacme
-                  REPOSITORY: master_web
+                  REGISTRY: me-jeddah-1.ocir.io/axovx8rlacme
+                  REPOSITORY: master_clone_web
                   IMAGE_TAG: ${{ github.sha }}
               run: |
-                  # Build a docker container
-                  docker build -t $REG/$REPOSITORY:$IMAGE_TAG .
-                  docker tag  $REG/$REPOSITORY:$IMAGE_TAG $REG/$REPOSITORY:latest
-                  docker push $REG/$REPOSITORY:$IMAGE_TAG
-                  docker push $REG/$REPOSITORY:latest
-                  echo "::set-output name=image::$REG/$REPOSITORY:$IMAGE_TAG"
+                  # Build a docker container and
+                  # push it to ECR so that it can
+                  # be deployed to ECS.
+                  docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
+                  docker tag $REGISTRY/$REPOSITORY:$IMAGE_TAG $REGISTRY/$REPOSITORY:latest
+                  docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
+                  docker push $REGISTRY/$REPOSITORY:latest
+                  echo "::set-output name=image::$REGISTRY/$REPOSITORY:$IMAGE_TAG"
 
             - name: Notify slack success
               if: success()

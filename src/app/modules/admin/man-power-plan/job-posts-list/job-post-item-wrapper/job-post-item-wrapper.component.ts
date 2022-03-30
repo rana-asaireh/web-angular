@@ -55,7 +55,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		],
 		config: {
 			classes: 'mt-2',
-			translationsPrefix: 'man_power_plan',
 		},
 	});
 	canCreate = false;

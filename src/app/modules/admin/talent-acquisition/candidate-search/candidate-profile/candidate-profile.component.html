@@ -19,9 +19,28 @@
 	<div class="col-12 col-lg-8 col-xl-9 p-0 px-lg-3">
 		<hyr-professional-information [fields]="profile" [editable]="false"></hyr-professional-information>
 		<hyr-personal-information [fields]="profile" [editable]="false"></hyr-personal-information>
-		<hyr-work-experience [fields]="profile" [editable]="false"></hyr-work-experience>
+		<hyr-work-experience
+			[fields]="profile"
+			[editable]="false"
+			[extendedFields]="extendedFields?.work_experiences"
+		></hyr-work-experience>
 		<hyr-summary [fields]="profile" [editable]="false" [fullHeight]="false"></hyr-summary>
-		<hyr-education [fields]="profile" [editable]="false"></hyr-education>
-		<hyr-certificates [fields]="profile" [editable]="false"></hyr-certificates>
+		<hyr-education
+			[fields]="profile"
+			[editable]="false"
+			[extendedFields]="extendedFields?.education_information"
+		></hyr-education>
+		<hyr-certificates
+			[fields]="profile"
+			[editable]="false"
+			[extendedFields]="extendedFields?.certificates"
+		></hyr-certificates>
+		<hyr-profile-custom-fields
+			[editable]="false"
+			[profileData]="profile"
+			[customSections]="customSections"
+			*ngIf="customSections?.length"
+		></hyr-profile-custom-fields>
+		<hyr-tags [fields]="profile" [editable]="false"></hyr-tags>
 	</div>
 </div>

@@ -216,6 +216,14 @@ export const ADMIN_ROLES = {
 	CERTIFICATIONS_CREATE: 'certifications_create',
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
+	REGISTRATION_FORM_CREATE: 'registrationForm_create',
+	REGISTRATION_FORM_UPDATE: 'registrationForm_update',
+	REGISTRATION_FORM_DELETE: 'registrationForm_delete',
+	REGISTRATION_FORM_LIST: '',
+	REGISTRATION_FORM_FIELD_CREATE: 'formField_create',
+	REGISTRATION_FORM_FIELD_UPDATE: 'formField_update',
+	REGISTRATION_FORM_FIELD_DELETE: 'formField_delete',
+	REGISTRATION_FORM_FIELD_LIST: 'formField_list',
 	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
 	DYNAMIC_DOCUMENT_LIST: 'dynamicDocuments_list',
 	DYNAMIC_DOCUMENT_CREATE: 'dynamicDocuments_create',
@@ -511,10 +519,8 @@ export const MEETING_LINK_TYPES = {
 	OTHER: 'Other',
 };
 
-export const WEBSITE_FAV_ICONS = {
-	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
-	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
-};
+export const COMPOSITE = 'composite';
+
 export const INPUT_BUILDER_TYPES = {
 	TEXT_INPUT: 'text_input',
 	FREE_TEXT: 'free_text',
@@ -526,6 +532,40 @@ export const INPUT_BUILDER_TYPES = {
 	DATE: 'date',
 	PHONE: 'phone',
 };
+
+export const INPUT_DEPENDENCY_ACTIONS = {
+	DISABLE: 'disable',
+	ENABLE: 'enable',
+	OPTIONAL: 'optional',
+	REQUIRED: 'required',
+	HIDE: 'hide',
+	SHOW: 'show',
+	SET_VALUE: 'set_value',
+	GREATER_THAN: 'greater_than',
+	LESS_THAN: 'less_than',
+	MAX_IS_AFFECTING: 'max_is_affecting',
+};
+
+export const INPUT_DEPENDENCY_CONDITIONS = {
+	HAS_VALUE: 'has_value',
+	VALUE_EQUAL: 'value_equal',
+	TWO_INPUTS_EQUALS_VALUE: 'two_inputs_equals_value',
+	TWO_INPUTS_SAME_VALUE: 'two_inputs_same_value',
+};
+
+export const INPUT_BUILDER_INPUTS_ICONS = {
+	text_input: 'description',
+	date: 'event_available',
+	upload: 'upload_file',
+	composite: 'widgets',
+	phone: 'phone_in_talk',
+	single_choices: 'radio_button_checked',
+	dropdown_values: 'list_alt',
+	dropdown_list: 'list_alt',
+	free_text: 'text_snippet',
+	multiple_choices: 'library_add_check',
+};
+
 export enum DROPDOWN_VALUES {
 	SECTORS = 'sectors',
 	FUNCTIONAL_AREAS = 'functionalAreas',
@@ -615,7 +655,7 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
-export const DEBOUNCE_TIME = 200;
+export const DEBOUNCE_TIME = 400;
 
 export const REMINDERS_LIST = [
 	{ _id: 'hour', option: 'settings.reminders.hour/s' },
@@ -723,7 +763,7 @@ export const PROFILE_FIELD_TYPES = {
 	LANGUAGES: 'languages',
 };
 
-export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9\-]$/;
+export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9\-]{6,}$/;
 
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 
@@ -740,6 +780,11 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 };
 
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
+
+export const TEXT_INPUT_DEFAULT_MIN_MAX = {
+	min: 1,
+	max: 1000,
+};
 
 export const BULK_ACTIONS = {
 	INTERVIEW: 'Interview',

@@ -33,7 +33,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { FilesService } from '@shared/services/files.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
@@ -41,8 +40,9 @@ import { Applicant } from '@shared/models/applicant';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { VisaManagementService } from 'src/app/modules/admin/visa-management/service/visa-management.service';
 import { VisaDetailsComponent } from 'src/app/modules/admin/visa-management/visa-management-list/visa-management-item/visa-details/visa-details.component';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { DynamicDocumentModalComponent } from 'src/app/modules/admin/dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -89,7 +89,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private checklistAction: ChecklistActionService,
-		private filesService: FilesService,
 		private modalService: NgbModal,
 		private ref: ChangeDetectorRef,
 		private visaManagementService: VisaManagementService,
@@ -496,9 +495,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			this.filesService.getFile(fileName).subscribe(res => {
-				downloadFileUsingBlob(fileName, res);
-			});
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileName), fileName);
 		}
 	}
 

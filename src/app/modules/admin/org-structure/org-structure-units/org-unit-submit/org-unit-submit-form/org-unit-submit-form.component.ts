@@ -18,7 +18,6 @@ import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Language } from '@shared/models/language';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DropDownValue } from '@shared/models/marital.model';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -126,7 +125,13 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
-	mapUnitsToDropOptions(unitList: any[]): DropDownValue[] {
+	mapUnitsToDropOptions(
+		unitList: any[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
 		return unitList.map((unit, index) => {
 			return {
 				id: index,
@@ -136,7 +141,13 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
-	mapHiringMangersToDropOptions(hiringMangers: any[]): DropDownValue[] {
+	mapHiringMangersToDropOptions(
+		hiringMangers: any[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
 		return hiringMangers.map((hiringManger, index) => {
 			return {
 				id: index,

@@ -31,6 +31,7 @@ export interface WebsiteSettings {
 	text_color: string;
 	favicon: string;
 	internal_database?: boolean;
+	dynamic_registration_form?: boolean;
 	msteams_settings: ActiveService;
 	sso_settings: ActiveService;
 	job_seeker_can_see_stages: boolean;

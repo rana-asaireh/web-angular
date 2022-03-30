@@ -7,6 +7,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ProfileService } from '../../../services/profile.service';
 import { HighestEducation } from '@shared/models/profile.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-education-modal',
@@ -16,6 +18,7 @@ import { HighestEducation } from '@shared/models/profile.model';
 export class EducationModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	@Input() fields = [];
 	@Input() selectedHighestEducation: HighestEducation = {
 		__v: 0,
@@ -45,30 +48,33 @@ export class EducationModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
-			if (this.formGroup.valid) {
-				this.loading = true;
-				this.formGroup.value.education_information.map((item: any) => {
-					item.currently_studying = !!item.currently_studying;
-					if (item?.university_or_school?.length) {
-						item.university_or_school =
-							item.university_or_school[0]?.id ||
-							item.university_or_school[0]?.name ||
-							item.university_or_school[0];
+			this.loading = true;
+			this.formGroup.value.education_information.forEach((item: any) => {
+				item.currently_studying = !!item.currently_studying;
+				if (item?.university_or_school?.length) {
+					item.university_or_school =
+						item.university_or_school[0]?.id ||
+						item.university_or_school[0]?.name ||
+						item.university_or_school[0];
+				}
+				Object.keys(item).forEach((key: string) => {
+					if (item?.[key]?.year) {
+						item[key].year = yearMonthDay(item[key].year);
 					}
 				});
-				this.profileService.submitEducation(this.formGroup.value).subscribe(
-					() => {
-						this.toastService.show('job_seeker.education_update_success', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.modal.close(true);
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			}
+			});
+			this.profileService.submitEducation(this.formGroup.value).subscribe(
+				() => {
+					this.toastService.show('job_seeker.education_update_success', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.modal.close(true);
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 		}
 	}
 
