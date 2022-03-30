@@ -57,7 +57,10 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		modal.result
 			.then(() => {
 				const payload = this.formatShareJobPayload(this.jobPostId, [{ name }]);
-				if (this.jobExternalShares?.length) {
+				if (
+					this.jobExternalShares?.length &&
+					this.getLatestShare({ name } as JobPostingServiceGetModel)?.action !== 'undo'
+				) {
 					// reShare
 					this.reShareJobPost(payload);
 				} else {
@@ -114,9 +117,12 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		return window.location.origin + '/jobs/details/' + this.jobPostId;
 	}
 
-	getLatestShare(service: JobPostingServiceGetModel): string | Date {
-		return this.jobExternalShares?.find(share => share.with === service.name)?.at || '';
+	getLatestShare(service: JobPostingServiceGetModel): ExternalShare | undefined {
+		return this.jobExternalShares
+			?.filter(share => share.with === service.name)
+			.sort((dateA, dateB) => new Date(dateB.at).getTime() - new Date(dateA.at).getTime())?.[0];
 	}
+
 	reShareJobPost(payload: ShareJobRequestModel[]): void {
 		this.jobPostListService.reShareWithJobPostingProviders(payload).subscribe(
 			data => {
