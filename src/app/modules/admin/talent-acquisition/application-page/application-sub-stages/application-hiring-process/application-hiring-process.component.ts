@@ -37,6 +37,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ADMIN_ROLES } from '@shared/constants';
+import { ActionCategory } from '@shared/models/stages.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -445,7 +446,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	getCheckListItems(): number {
 		let checkListItemsLength = 0;
 		if (this.currentStage?.categories) {
-			this.currentStage.categories.forEach(category => {
+			this.currentStage.categories.forEach((category: ActionCategory) => {
 				if (category?.check_list) {
 					checkListItemsLength += category.check_list.length;
 				}
