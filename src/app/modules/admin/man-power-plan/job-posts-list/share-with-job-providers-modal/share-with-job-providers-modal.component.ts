@@ -6,6 +6,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ExternalShare } from '@shared/models/job-post.model';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { JobPostListService } from '../job-post-list.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -15,16 +18,26 @@ import { JobPostListService } from '../job-post-list.service';
 export class ShareWithJobProvidersModalComponent implements OnInit {
 	@Input() jobPostId = '';
 	@Input() jobExternalShares: ExternalShare[] | undefined;
-
+	form: FormGroup = new FormGroup({});
+	email: DynamicInput = {
+		key: 'email',
+		placeholder: 'man_power_plan.email',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: '',
+		validations: {
+			email: true,
+			exists: true,
+		},
+	};
 	formGroup: FormGroup = new FormGroup({});
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	isLoading = false;
-
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
 		public translateService: TranslateService,
 		private modalService: NgbModal,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -64,6 +77,27 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		];
 	}
 
+	onEmailShareClicked(): void {
+		this.form.markAllAsTouched();
+		if (this.form.invalid) {
+			return;
+		}
+		this.isLoading = true;
+		this.jobPostListService
+			.shareJobViaEmail({ email: this.form.controls.email.value, jobId: this.jobPostId })
+			.subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('others.share_via_email_msg'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.activeModal.dismiss();
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+	}
 	shareJobPost(payload: ShareJobRequestModel[]): void {
 		this.isLoading = true;
 		this.jobPostListService.shareWithJobPostingProviders(payload).subscribe(

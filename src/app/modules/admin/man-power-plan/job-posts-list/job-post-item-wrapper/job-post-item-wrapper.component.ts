@@ -94,7 +94,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-			!this.currentUserService.isSuperAdmin()
+			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
 				this.form.controls.jobRequisitionType.setValue('received');

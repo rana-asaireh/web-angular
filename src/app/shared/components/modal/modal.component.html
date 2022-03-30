@@ -3,7 +3,7 @@
 </div>
 <div class="modal-body text-center font-weight-bold">
 	<div [innerHTML]="body | safeHtml"></div>
-	<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length">
+	<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length" class="text-left">
 		<hyr-dynamic-input-painter
 			*ngFor="let dynamicInput of inputs"
 			[formGroup]="formGroup"
@@ -18,6 +18,7 @@
 		classes="btn-outline-primary px-2"
 		(clicked)="modal.dismiss(false)"
 		[label]="'others.cancel' | translate"
+		ngbAutofocus
 	>
 	</hyr-button>
 	<hyr-button

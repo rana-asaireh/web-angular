@@ -6,7 +6,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { META_TAGS_NAMES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, META_TAGS_NAMES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
 import { MetaService } from '@shared/services/meta.service';
@@ -25,7 +25,8 @@ export class JobPostDetailsPageComponent implements OnInit {
 	id = '';
 	units: { unitName: string; levelName: string }[] = [];
 	showDeleteButton = true;
-	isAdmin = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -46,8 +47,20 @@ export class JobPostDetailsPageComponent implements OnInit {
 			this.id = params.get('jobPostId') as string;
 			this.loadJobPost();
 		});
-		this.isAdmin = this.currentUserService.getUserType() === 'Admin';
+		this.initRoles();
 		this.loadWebsiteSettings();
+	}
+
+	initRoles(): void {
+		this.canUpdate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+
+		this.canDelete =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 	}
 
 	loadJobPost(): void {
