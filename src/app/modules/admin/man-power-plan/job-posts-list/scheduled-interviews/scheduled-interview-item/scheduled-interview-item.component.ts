@@ -173,7 +173,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 							options: Object.values(availableEvaluationForms),
 							validations: {
 								exists: true,
-								email: true,
 							},
 						},
 					];

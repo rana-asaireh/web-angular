@@ -116,18 +116,21 @@
 			(dropDownSearch)="interviewersDropdownSearched($event)"
 			(dropdownChanged)="interviewersDropdownChanged()"
 		></hyr-form-input>
-		<div class="col-md-6 d-flex flex-wrap">
-			<p class="col-md-6 font-weight-bold text-center">
+		<div class="col-md-6 d-flex flex-wrap px-0">
+			<p class="w-50 font-weight-bold">
 				{{ 'talent_acquisition.interviewer' | translate }}
 			</p>
-			<p class="col-md-6 font-weight-bold text-center">
+			<p class="w-50 font-weight-bold px-0">
 				{{ 'talent_acquisition.evaluation_form' | translate }}
 			</p>
-			<p *ngIf="!evaluationFormInputs?.length" class="text-center w-100">
+			<p *ngIf="!evaluationFormInputs?.length" class="text-left w-100">
 				{{ 'interview.no_interviewers_selected' | translate }}
 			</p>
-			<div class="d-flex col-12 mb-3" *ngFor="let evaluationFormInput of evaluationFormInputs">
-				<label class="w-50">{{ evaluationFormInput.label }}</label>
+			<div
+				class="d-flex align-items-center w-100 mb-3 px-0"
+				*ngFor="let evaluationFormInput of evaluationFormInputs"
+			>
+				<label class="w-50 mb-0">{{ evaluationFormInput.label }}</label>
 				<hyr-dynamic-input-painter
 					[inputData]="evaluationFormInput"
 					[formGroup]="evaluationFormsFormGroup"
@@ -135,6 +138,7 @@
 					(dropDownSearch)="searchEvaluationForms($event)"
 				></hyr-dynamic-input-painter>
 			</div>
+			<hr class="w-100" />
 		</div>
 		<div class="col-md-6 px-0">
 			<label class="mb-1 w-100">{{ 'talent_acquisition.interview_duration' | translate }}</label>
