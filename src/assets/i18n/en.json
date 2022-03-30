@@ -1474,6 +1474,7 @@
         "agencies": "Agencies"
     },
     "others": {
+        "share_via_email_msg": "Job successfully shared",
         "orgstruct_selection": "Organization structure selection",
         "to_the_system": "To The System",
         "import": "Import",
@@ -1831,6 +1832,7 @@
         "application_stages": "Application Stages",
         "select_the_stages_you_want_to_use": "Select the stages you want to use:",
         "share": "Share",
+        "share_via_email": "Share via email",
         "share_with_job_posting_services": "Share With Job Posting Services",
         "share_with_job_posting_services_confirmation": "Are you sure you want to share on this job posting service?",
         "select_job_posting_service_error_msg": "Please select the job posting services",

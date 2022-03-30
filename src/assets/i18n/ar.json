@@ -1397,6 +1397,7 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
+		"share_via_email_msg": "تمت مشاركة الوظيفة بنجاح",
 		"orgstruct_selection": "اختيار الهيكل التنظيمي",
 		"to_the_system": "الى النظام",
 		"import": "استيراد",
@@ -1753,6 +1754,7 @@
 		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
 		"units": "الوحدات",
 		"share": "مشاركة",
+		"share_via_email": "مشاركة عبر البريد الإلكتروني",
 		"share_with_job_posting_services": "مشاركة مع موفري الوظائف",
 		"select_job_posting_service_error_msg": "يرجى تحديد موفري الوظائف",
 		"latest_share_on": "أحدث مشاركة في",
