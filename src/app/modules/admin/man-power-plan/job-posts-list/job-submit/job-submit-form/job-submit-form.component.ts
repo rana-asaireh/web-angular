@@ -922,6 +922,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
+	language = 'EN';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -947,6 +948,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
 		this.form.addControl('job_questions_groups', new FormControl(''));
@@ -1383,12 +1385,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	translateField(item: any, key: string): string {
+		return item?.translations?.[this.language]?.[key] || item?.[key];
+	}
+
 	setupFieldCurrentOption(field: JobPostField, valueFromSettings: DropdownListItem): void {
 		if (!field.options?.some(option => option.key === valueFromSettings._id)) {
 			field.options?.push({
 				id: -1,
 				key: valueFromSettings._id,
-				value: valueFromSettings.job_post,
+				value: this.translateField(valueFromSettings, 'job_post'),
 			});
 		}
 	}
@@ -1895,7 +1901,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
 					if (userCity && userCity.country === this.selectedCountry) {
-						const userCityExist = response.docs.some((city: { key: string }) => city.key === userCity?._id);
+						const userCityExist = response.docs.some((city: { _id: string }) => city._id === userCity?._id);
 						if (!userCityExist) {
 							response.docs.unshift({
 								...userCity,

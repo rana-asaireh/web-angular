@@ -29,6 +29,7 @@ import { CurrenciesService } from '@shared/services/currencies/currencies.servic
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ActiveService } from '@shared/models/service-provider.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -278,6 +279,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	});
 	selectedCountryId = '';
+	language = 'EN';
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -291,9 +293,11 @@ export class SettingsFormComponent implements OnInit {
 		private timezonesService: TimezonesService,
 		private currenciesService: CurrenciesService,
 		private serviceProvidersService: ServiceProviderService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.initializeForm();
 		this.getWebsiteSettings();
 	}
@@ -427,7 +431,7 @@ export class SettingsFormComponent implements OnInit {
 				)
 				.subscribe((data: any) => {
 					if (userCity && userCity.country === this.selectedCountryId) {
-						const userCityExist = data.docs.some((city: { key: any }) => city.key === userCity._id);
+						const userCityExist = data.docs.some((city: { _id: any }) => city._id === userCity._id);
 						if (!userCityExist) {
 							data.docs.unshift({
 								...userCity,
@@ -563,13 +567,19 @@ export class SettingsFormComponent implements OnInit {
 		};
 	}
 
+	translateField(item: any, key: string): string {
+		return item?.translations?.[this.language]?.[key] || item?.[key];
+	}
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
 			this.jobSeekerCountryOfResidence = this.setupCurrentOption(
 				{
 					id: -1,
 					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
-					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+					value: this.translateField(
+						websiteSettings.default_values.jobseeker_country_of_residence,
+						'job_seeker',
+					),
 				},
 				this.jobSeekerCountryOfResidence,
 			) as any;
@@ -579,7 +589,10 @@ export class SettingsFormComponent implements OnInit {
 				{
 					id: -1,
 					key: websiteSettings.default_values.job_post_country_of_residence._id,
-					value: websiteSettings.default_values.job_post_country_of_residence.job_post,
+					value: this.translateField(
+						websiteSettings.default_values.job_post_country_of_residence,
+						'job_post',
+					),
 				},
 				this.jobPostCountryOfResidence,
 			) as any;
@@ -589,7 +602,7 @@ export class SettingsFormComponent implements OnInit {
 				{
 					id: -1,
 					key: websiteSettings.default_values.jobseeker_nationality._id,
-					value: websiteSettings.default_values.jobseeker_nationality.job_seeker,
+					value: this.translateField(websiteSettings.default_values.jobseeker_nationality, 'job_seeker'),
 				},
 				this.jobSeekerNationality,
 			) as any;
@@ -599,7 +612,7 @@ export class SettingsFormComponent implements OnInit {
 				{
 					id: -1,
 					key: websiteSettings.default_values.job_post_nationality._id,
-					value: websiteSettings.default_values.job_post_nationality.job_post,
+					value: this.translateField(websiteSettings.default_values.job_post_nationality, 'job_post'),
 				},
 				this.jobPostNationality,
 			) as any;
@@ -609,7 +622,7 @@ export class SettingsFormComponent implements OnInit {
 				{
 					id: -1,
 					key: websiteSettings.default_values.jobseeker_sector._id,
-					value: websiteSettings.default_values.jobseeker_sector.job_seeker,
+					value: this.translateField(websiteSettings.default_values.jobseeker_sector, 'job_seeker'),
 				},
 				this.jobSeekerSector,
 			) as any;
@@ -619,7 +632,7 @@ export class SettingsFormComponent implements OnInit {
 				{
 					id: -1,
 					key: websiteSettings.default_values.job_post_sector._id,
-					value: websiteSettings.default_values.job_post_sector.job_post,
+					value: this.translateField(websiteSettings.default_values.job_post_sector, 'job_post'),
 				},
 				this.jobPostSector,
 			) as any;
