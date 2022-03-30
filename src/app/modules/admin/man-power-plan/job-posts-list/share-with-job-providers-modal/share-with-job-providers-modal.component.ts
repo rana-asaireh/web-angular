@@ -46,7 +46,10 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		modal.result
 			.then(() => {
 				const payload = this.formatShareJobPayload(this.jobPostId, [{ name }]);
-				if (this.jobExternalShares?.length) {
+				if (
+					this.jobExternalShares?.length &&
+					this.getLatestShare({ name } as JobPostingServiceGetModel)?.action != 'undo'
+				) {
 					// reShare
 					this.reShareJobPost(payload);
 				} else {
