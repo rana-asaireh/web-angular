@@ -19,12 +19,12 @@ import { ApplicantDetailsGuard } from './guards/applicant-details.guard';
 const routes: Routes = [
 	{
 		path: 'suggested-candidates/:jobId',
-		canActivate: [SuggestedCandidatesGuard],
 		component: SuggestedCandidatesComponent,
+		canActivate: [SuggestedCandidatesGuard],
 	},
 	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
 	{ path: 'folders/:id', component: FoldersDetailsComponent, canActivate: [FoldersListGuard] },
-	{ path: 'applicant-analysis/:jobId', canActivate: [ApplicantAnalysisGuard], component: ApplicantAnalysisComponent },
+	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesComponent },
 	{
 		path: 'application-details/:applicationId',

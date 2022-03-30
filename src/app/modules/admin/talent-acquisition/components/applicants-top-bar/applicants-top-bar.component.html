@@ -9,7 +9,7 @@
 		></hyr-button>
 		<!--TODO:: this should be refactored to depend on actions-->
 		<hyr-button
-			*ngIf="activeStage?._id && !activeStage?.final_stage"
+			*ngIf="activeStage?._id && !activeStage?.final_stage && canBulkFeedback"
 			icon="app_registration"
 			classes="btn-sm fs-12 bg-white mx-1"
 			label="talent_acquisition.bulk_feedback"
