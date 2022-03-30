@@ -696,7 +696,39 @@ export class TalentAcquisitionFiltersServiceService {
 			(!this.router.url.includes('talent-acquisition/application') &&
 				!this.router.url.includes('candidate-search'))
 		) {
-			return [];
+			return [
+				{
+					type: 'custom',
+					key: 'status',
+					title: this.translate.instant('talent_acquisition.status'),
+					children: [
+						new Checkbox({
+							key: 'active_complete',
+							label: 'talent_acquisition.active_complete',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'active_incomplete',
+							label: 'talent_acquisition.active_incomplete',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'inactive',
+							label: 'talent_acquisition.inactive',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+					],
+				},
+			];
 		}
 
 		if (this.router.url.includes('talent-acquisition/application')) {
