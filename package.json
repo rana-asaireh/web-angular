@@ -3,7 +3,7 @@
 	"version": "0.0.0",
 	"scripts": {
 		"ng": "ng",
-		"start": "ng serve",
+		"start": "ng serve --host 0.0.0.0",
 		"build": "ng build --prod && node src/prepare-sync-dictionary.script.js && rtlcss -d dist/hyrdd",
 		"build-validation": "ng build --aot=false --source-map=false --build-optimizer=false --optimization=false",
 		"buildProd": "ng build --configuration=production --prod --aot=true --output-path=dist && node src/prepare-sync-dictionary.script.js && rtlcss -d dist/hyrdd",
@@ -92,7 +92,7 @@
 	},
 	"lint-staged": {
 		"src/**/*.ts": [
-			"node .\\src\\node-scripts\\ng-lint-staged\\ng-lint-staged.js lint -- "
+			"node ./src/node-scripts/ng-lint-staged/ng-lint-staged.js lint -- "
 		],
 		"*": [
 			"prettier --write"

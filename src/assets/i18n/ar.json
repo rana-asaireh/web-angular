@@ -3505,6 +3505,7 @@
 		}
 	},
 	"technical_settings": {
+		"company_domain": "دومين الشركة",
 		"interviews": "المقابلات",
 		"interview_time_zone": "المنطقة الزمنية للمقابلة",
 		"show_routing_docs": "عرض مستندات التوجيه",
