@@ -13,7 +13,10 @@ export function upperCase(str: string): string {
  * Convert string to snake text.
  */
 export function snakeCase(str: string): string {
-	return lowerCase(str.replace(' ', '_')).trim();
+	if (str) {
+		return lowerCase(str.replace(/ /g, '_')).trim();
+	}
+	return '';
 }
 
 /**

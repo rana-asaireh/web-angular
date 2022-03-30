@@ -4,11 +4,11 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { FilesService } from '@shared/services/files.service';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -21,7 +21,6 @@ export class MyJobOfferStageComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private filesService: FilesService,
 	) {}
 
 	@Input() jobItem!: Applicant;
@@ -55,11 +54,10 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.activeOffer && this.activeOffer.offer_file) {
-			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
-				if (this.activeOffer) {
-					downloadFileUsingBlob(this.activeOffer.offer_file, res);
-				}
-			});
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', this.activeOffer.offer_file),
+				this.activeOffer.offer_file,
+			);
 		}
 	}
 

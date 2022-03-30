@@ -11,13 +11,13 @@ import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
 import { Currency } from './currency.model';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
 import { InterviewDetails, Interviewer } from './interview.model';
 import { PaginatedResponse } from './paginated.model';
 import { Item } from './dropdown-values.model';
 import { User } from './user.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Translation } from '@shared/models/translations.model';
 
 export interface JobSeeker {
@@ -92,9 +92,9 @@ export interface JobSeeker {
 	score?: number;
 	jobseekers_skills?: DropdownListItem[];
 	national_id: string;
+	registration_form: RegistrationForm;
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
-	registration_form: RegistrationFormItemModel;
 	created_at?: Date;
 	preferred_currency?: Currency;
 }

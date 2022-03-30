@@ -32,9 +32,7 @@
 		id="submit-btn"
 		[loading]="isLoading"
 		[classes]="'btn-primary w-100 text-capitalize'"
-		[disabled]="
-			!form.valid || isLoading || weakPassword || form.value.password !== form.value.password_confirmation
-		"
+		[disabled]="!form.valid || isLoading || weakPassword"
 	></hyr-button>
 	<div class="text-center my-4 text-capitalize">
 		<a routerLink="/auth" id="cancel"> {{ 'signup.cancel' | translate }}</a>

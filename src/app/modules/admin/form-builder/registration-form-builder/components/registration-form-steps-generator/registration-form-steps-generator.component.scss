@@ -1,0 +1,15 @@
+@import 'src/app/styles/variables';
+
+a {
+	width: 40px;
+	height: 40px;
+	border: 2px solid #fff;
+
+	&:hover {
+		color: var(--primary);
+	}
+}
+
+.active-step {
+	border: 2px solid var(--primary);
+}

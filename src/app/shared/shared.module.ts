@@ -74,9 +74,13 @@ import { MapComponent } from './components/map/map.component';
 import { LocalizedDatePipe } from './pipes/localized-date.pipe';
 import { StickySideBareDirective } from './components/sticky-side-bar/sticky-side-bar.directive';
 import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
+import { BackComponent } from '@shared/components/back/back.component';
+import { InputDependencyComponent } from '@shared/components/input-builder/input-builder-form/input-dependency/input-dependency.component';
+import { InputDependencyFormComponent } from './components/input-builder/input-builder-form/input-dependency/input-dependency-form/input-dependency-form.component';
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
+import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
 import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
@@ -152,6 +156,10 @@ const components = [
 	SocialButtonsContentComponent,
 	DateRangeComponent,
 	JobPostPrettyStatusComponent,
+	BackComponent,
+	InputDependencyComponent,
+	InputDependencyFormComponent,
+	MaterialIconsListComponent,
 	SelectionBarComponent,
 	AcceptOfferModalComponent,
 	SignaturePadComponent,

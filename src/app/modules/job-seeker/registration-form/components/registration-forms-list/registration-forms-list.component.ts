@@ -1,9 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { RegistrationFormService } from '../../services/registration-form.service';
 import { Router } from '@angular/router';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
+import { upperCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -11,8 +12,11 @@ import { apiPaths } from '@shared/api-paths';
 	styleUrls: ['./registration-forms-list.component.scss'],
 })
 export class RegistrationFormsListComponent implements OnInit {
+	// inputs should be small case to match dynamic html
 	@Input() title = 'registration.select_registration_form';
-	registrationFormList!: RegistrationFormItemModel[];
+	@Input() navigatebybutton = false;
+	@Input() btnlabel = 'registration.register';
+	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;
 	apiPaths = apiPaths;
 
@@ -28,29 +32,43 @@ export class RegistrationFormsListComponent implements OnInit {
 	}
 
 	getRegistrationFormsList(): void {
-		this.registrationFormService.getRegistrationFormList().subscribe((data: any) => {
-			this.registrationFormList = data;
+		this.registrationFormService.getRegistrationFormList().subscribe((registrationForms: RegistrationForm[]) => {
+			registrationForms.forEach((form: RegistrationForm) => {
+				form.name = form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
+					? form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
+					: form.name;
+			});
+			this.registrationFormList = registrationForms;
 		});
 	}
 
-	registrationFormClicked(url: string, id: string): void {
+	registrationFormClicked(url: string, form: RegistrationForm, navigateByButton: boolean): void {
+		// prevent navigation from card itself if has button
+		if (!navigateByButton) {
+			return;
+		}
+
 		// from landing page redirect to sign up form
 		if (url === '/') {
 			this.router.navigate(['./auth/jobseeker/signup'], {
 				queryParams: {
-					id,
+					id: form._id,
 				},
 			});
 		} else {
-			this.registrationFormService.activateRegistrationForm(id).subscribe(() => {
+			this.registrationFormService.activateRegistrationForm(form._id).subscribe(() => {
 				// update user data in local storage
 				const userData = JSON.parse(localStorage.getItem('user') as string);
-				userData.user.registration_form = id;
+				userData.user.registration_form = {
+					_id: form._id,
+					dynamic_registration_form: form.dynamic_registration_form,
+				};
+
 				localStorage.setItem('user', JSON.stringify(userData));
 
 				this.router.navigate(['/job-seeker'], {
 					queryParams: {
-						id,
+						id: form._id,
 					},
 				});
 			});

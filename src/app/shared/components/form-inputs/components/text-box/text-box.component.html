@@ -1,14 +1,21 @@
 <div *ngIf="!fGroupName" class="textbox-wrapper">
 	<div class="input-group" [formGroup]="form">
 		<input
-			#textBox
 			class="form-control"
 			[readOnly]="input.config?.isReadOnly"
 			[name]="input.key"
 			autocomplete="off"
 			[type]="input['type'] || 'text'"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
-			[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+			[placeholder]="
+				input['placeholder']
+					? input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+						: (input['placeholder'] | translate)
+					: input?.config?.translationsPrefix
+					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+					: (input['label'] | translate)
+			"
 			aria-label="text-box"
 			[ngClass]="input.config?.classes"
 			(keyup)="keyup()"
@@ -18,6 +25,7 @@
 			[min]="input?.validation?.min"
 			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"
+			#inputElement
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
 			[pattern]="input?.validation?.pattern || '.*'"
@@ -47,7 +55,15 @@
 				[max]="input?.validation?.max"
 				[type]="input['type'] || 'text'"
 				[formControlName]="controlName ? controlName : input['key']"
-				[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+				[placeholder]="
+					input['placeholder']
+						? input?.config?.translationsPrefix
+							? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+							: (input['placeholder'] | translate)
+						: input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+						: (input['label'] | translate)
+				"
 				aria-label="text-box"
 				[ngClass]="input.config?.classes"
 				(keyup)="keyup()"

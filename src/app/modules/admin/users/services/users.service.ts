@@ -3,7 +3,6 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { FilterStatusOptions } from '@shared/models/user.model';
-
 @Injectable({
 	providedIn: 'root',
 })

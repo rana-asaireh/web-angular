@@ -1,6 +1,11 @@
 <div class="form-inputs-container" [ngClass]="input?.config?.inputClasses" *ngIf="input">
-	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel"
-		>{{ input['label'] | translate }}
+	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel">
+		<span *ngIf="input?.config?.translationsPrefix">
+			{{ input?.config?.translationsPrefix + '.' + input['label'] | translate }}
+		</span>
+		<span *ngIf="!input?.config?.translationsPrefix">
+			{{ input['label'] | translate }}
+		</span>
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
 		<span
 			*ngIf="input?.validation?.required && input.label"

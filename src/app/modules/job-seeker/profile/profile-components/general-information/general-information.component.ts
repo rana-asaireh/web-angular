@@ -34,6 +34,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		profile_picture: { existed: false, type: 'text' },
 		profile_video: { existed: false, type: 'text' },
 		first_name: { existed: false, type: 'text' },
+		middle_name: { existed: false, type: 'text' },
 		last_name: { existed: false, type: 'text' },
 		job_by_title: { existed: false, type: 'text' },
 		job_seeker_sequential_id: { existed: false, type: 'text' },
@@ -79,6 +80,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	getCv(): void {
 		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
 			const fileKey = this.fields.cvs.find(item => item.default).file;
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
+		} else if (this.fields?.cvs?.[0]) {
+			const fileKey = this.fields.cvs[0]?.file;
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
 		}
 	}

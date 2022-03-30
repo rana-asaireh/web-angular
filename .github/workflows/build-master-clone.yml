@@ -1,13 +1,14 @@
-name: master-staging-ci
+name: master-clone-ci
 
 # Run this workflow every time a new PR to repository.
 on:
     pull_request:
         branches:
-            - staging
+            - master-clone
+
 jobs:
-    master-staging-ci:
-        name: master staging ci
+    master-clone-ci:
+        name: master clone ci
         runs-on: ubuntu-latest
 
         steps:
@@ -21,7 +22,7 @@ jobs:
               with:
                   aws-access-key-id: ${{ secrets.NEW_AWS_ECR_ACCESS_KEY_ID }}
                   aws-secret-access-key: ${{ secrets.NEW_AWS_ECR_SECRET_ACCESS_KEY }}
-                  aws-region: us-east-1
+                  aws-region: me-south-1
 
             - name: Login to Amazon ECR
               id: login-ecr
@@ -30,8 +31,8 @@ jobs:
             - name: Build, tag, and push image to Amazon ECR
               id: build-image
               env:
-                  ECR_REGISTRY: 896854566326.dkr.ecr.us-east-1.amazonaws.com
-                  ECR_REPOSITORY: master/web/staging
+                  ECR_REGISTRY: 896854566326.dkr.ecr.me-south-1.amazonaws.com
+                  ECR_REPOSITORY: master-clone/web/production
                   IMAGE_TAG: ${{github.event.number}}-${{ github.event.pull_request.head.sha }}
               run: |
                   # Build a docker container and
@@ -42,7 +43,6 @@ jobs:
                   docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
                   docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
                   echo "::set-output name=image::$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
-
             - name: Notify slack success
               if: success()
               env:

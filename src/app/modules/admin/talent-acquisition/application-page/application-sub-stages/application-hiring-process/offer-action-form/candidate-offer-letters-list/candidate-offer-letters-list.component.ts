@@ -3,6 +3,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -51,11 +53,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.activeOffer.offer_file) {
-			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
-				if (this.activeOffer.offer_file) {
-					downloadFileUsingBlob(this.activeOffer.offer_file, res);
-				}
-			});
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', this.activeOffer.offer_file),
+				this.activeOffer.offer_file,
+			);
 		}
 	}
 
