@@ -3704,6 +3704,7 @@
         }
     },
     "technical_settings": {
+        "company_domain": "Company domain",
         "interviews": "Interviews",
         "interview_time_zone": "Interview Time Zone",
         "show_routing_docs": "Show Routing Docs",
