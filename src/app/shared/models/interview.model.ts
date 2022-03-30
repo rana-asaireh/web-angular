@@ -1,6 +1,7 @@
 import { Applicant } from './applicant';
 import { EvaluationFormGetModel } from './evaluation-forms.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
+import { Admin } from './admin.model';
 
 export interface OnlineMeeting {
 	_id: string;
@@ -32,7 +33,6 @@ export interface InterviewDetails {
 	time: Date;
 	timezone: string;
 	online_meetings: OnlineMeeting[];
-	evaluation_form: string;
 	created_at: Date;
 	updated_at: Date;
 	address?: string;
@@ -65,10 +65,8 @@ export interface Evaluation {
 }
 
 export interface Interviewer {
-	first_name: string;
-	middle_name: string;
-	last_name: string;
-	_id: string;
+	evaluation_form: EvaluationFormGetModel;
+	interviewer: Admin;
 }
 
 export interface Evaluator {

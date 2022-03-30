@@ -1522,7 +1522,11 @@
 	"call": {},
 	"centre": {},
 	"employees": {},
-	"interview": {},
+	"interview": {
+        "select_evaluation_form": "اختر اختبار التقييم",
+        "multipe_forms_found_please_select": "الرجاء اختيار اختبار التقييم الذي تريد ملؤه",
+        "no_interviewers_selected": "لا يوجد مقابلين مختارين"
+    },
 	"registration": {
 		"select_registration_form": "اختر نموذج التسجيل"
 	},
@@ -2091,6 +2095,7 @@
 		"completed": "مكتمل",
 		"fill_evaluation": "تقييم التعبئة",
 		"min": "دقيقة",
+		"custom": "مخصص",
 		"in_number_of_days": "في {{days}} يوم",
 		"status": "حالة",
 		"evaluation_submitted_successfully": "تم إرسال التقييم بنجاح",

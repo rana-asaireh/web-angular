@@ -380,12 +380,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	submitInviteInterview(formValue: any): void {
+		const interviewers: { evaluation_form: string; interviewer: string }[] = [];
+		formValue.interviewers.forEach((interviewer: string) => {
+			interviewers.push({
+				interviewer,
+				evaluation_form: formValue.evaluationForms[`evaluationForm${interviewer}`],
+			});
+		});
 		this.inviteBtnDisabled = true;
 		this.talentAcquisitionService
 			.inviteCandidate({
 				job_application: this.application._id,
 				type: formValue.interviewTimeType,
-				interviewers: formValue.interviewers,
+				interviewers,
 				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
 			})
 			.subscribe(

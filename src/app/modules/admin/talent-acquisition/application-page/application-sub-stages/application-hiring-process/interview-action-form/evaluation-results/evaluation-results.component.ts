@@ -58,13 +58,17 @@ export class EvaluationResultsComponent implements OnInit {
 			this.averageScore = this.averageScore / 20.0;
 		}
 		this.interviewers.forEach(interviewer => {
-			if (!this.evaluationResults.find(evaluationResult => evaluationResult.by._id === interviewer._id)) {
+			if (
+				!this.evaluationResults.find(
+					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
+				)
+			) {
 				// add the interviewers that didn't submit any evaluation yet
 				this.allEvaluationResults.push({
 					by: {
-						first_name: interviewer.first_name,
-						middle_name: interviewer.middle_name,
-						last_name: interviewer.last_name,
+						first_name: interviewer.interviewer.first_name,
+						middle_name: interviewer.interviewer.middle_name,
+						last_name: interviewer.interviewer.last_name,
 					},
 				} as any);
 			}
