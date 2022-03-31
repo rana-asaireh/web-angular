@@ -4,8 +4,8 @@ import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
-import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
-import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JobCity } from '@shared/models/agency-shared-jobs.model';
+import { BULK_UPLOAD_SHEET_NAME, LANGUAGE, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ErrorResponse } from '@shared/models/errors.model';
@@ -14,7 +14,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Injectable({
 	providedIn: 'root',
@@ -160,12 +161,24 @@ export class AgencyService {
 		);
 	}
 
-	getSharedJobs(params = {}): Observable<AgencySharedJobsGetModel> {
-		return this.http.get(apiPaths.agency.sharedJobs, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getSharedJobs(params = {}): Observable<ElasticResponse> {
+		return this.http
+			.get<ElasticResponse>(apiPaths.agency.sharedJobs, { params })
+			.pipe(
+				map((data: ElasticResponse) => {
+					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+						data.hits?.hits?.forEach((hit: Hit) => {
+							translateDropDownField(hit._source?.job_post.extra_details.job_country);
+							if (hit._source?.job_post?.extra_details?.job_city?.length) {
+								hit._source?.job_post.extra_details.job_city.forEach((jobCity: JobCity) => {
+									translateDropDownField(jobCity);
+								});
+							}
+						});
+					}
+					return data;
+				}),
+			);
 	}
 
 	applyToJob(candidateData: CandidateData): Observable<any> {
