@@ -9,19 +9,19 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -68,9 +68,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 				new Date(this.jobPost.extra_details.start_date),
 			);
 		}
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			this.translateCardFields();
-		}
 		this.init();
 		this.lastStage =
 			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
@@ -93,13 +90,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST);
-	}
-
-	translateCardFields(): void {
-		translateDropDownField(this.jobPost.extra_details?.experience_level);
-		translateDropDownField(this.jobPost.extra_details?.job_country);
-		translateDropDownField(this.jobPost.extra_details?.job_city);
-		translateDropDownField(this.jobPost.extra_details?.sector);
 	}
 
 	getStatus(): void {

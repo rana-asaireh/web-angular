@@ -337,6 +337,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
+			configs: {
+				multiple: true,
+			},
 		},
 		{
 			key: 'jobQuestionsGroups',
@@ -1885,7 +1888,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadCountryCities(page: number, keepOldValues: boolean, term?: string): void {
-		const userCity: City | undefined = this.websiteSettings.default_values?.job_post_city;
+		const userCity: City | undefined = this.websiteSettings?.default_values?.job_post_city;
 
 		if (this.selectedCountry) {
 			this.countriesAndCitiesService

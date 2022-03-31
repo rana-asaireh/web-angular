@@ -12,7 +12,7 @@
 				{{ jobDetails?.basic_details?.org_structure?.name }}
 			</span>
 			<span class=""
-				>{{ jobDetails?.extra_details?.job_city?.job_post }}
+				>{{ jobDetails?.extra_details?.job_city | joinArray }}
 				<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
 				{{ jobDetails?.extra_details?.job_country?.job_post }}</span
 			>
