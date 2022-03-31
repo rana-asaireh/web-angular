@@ -751,3 +751,16 @@ export const JOBS_TABS = {
 	BUDGETED_VACANCIES: 'budgeted_vacancies',
 	SHARED_APPLICANTS: 'shared_applicants',
 };
+
+export const JOB_DETAILS_FIELDS = {
+	LANGUAGES: 'languages',
+	JOB_CITY: 'job_city',
+	JOB_COUNTRY: 'job_country',
+	EXPERIENCE_LEVEL: 'experience_level',
+	FUNCTIONAL_AREA: 'functional_area',
+	SECTOR: 'sector',
+	MINIMUM_EDUCATION: 'minimum_education',
+	JOB_TYPE: 'job_type',
+	GENDER: 'gender',
+	MARITAL_STATUS: 'marital_status',
+};

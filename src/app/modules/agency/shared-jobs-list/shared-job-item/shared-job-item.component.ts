@@ -5,8 +5,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { LANGUAGE, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
-import { AgencySharedJob, JobCity } from '@shared/models/agency-shared-jobs.model';
+import { TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
+import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -14,7 +14,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { AgencyService } from '../../services/agency.service';
-import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { UploadCvSubmitComponent } from './upload-cv-submit/upload-cv-submit.component';
 
 @Component({
@@ -63,22 +62,9 @@ export class SharedJobItemComponent implements OnInit {
 		});
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			this.translateCardFields();
-		}
-
 		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
 		if (this.isAdmin) {
 			this.getWebsiteSettings();
-		}
-	}
-
-	translateCardFields(): void {
-		translateDropDownField(this.sharedJob.job_post.extra_details.job_country);
-		if (this.sharedJob.job_post.extra_details.job_city?.length) {
-			this.sharedJob.job_post.extra_details.job_city.map((jobCity: JobCity) => {
-				translateDropDownField(jobCity);
-			});
 		}
 	}
 

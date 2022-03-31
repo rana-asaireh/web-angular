@@ -34,8 +34,9 @@
 			</div>
 			<div *ngIf="jobPost.extra_details" class="text-body fs-14">
 				{{
-					(jobPost.extra_details.job_city?.length ? (jobPost.extra_details.job_city | join) + ', ' : '') +
-						jobPost.extra_details.job_country?.job_post
+					(jobPost.extra_details.job_city?.length
+						? (jobPost.extra_details.job_city | joinArray) + ', '
+						: '') + jobPost.extra_details.job_country?.job_post
 				}}
 			</div>
 			<div class="d-flex">

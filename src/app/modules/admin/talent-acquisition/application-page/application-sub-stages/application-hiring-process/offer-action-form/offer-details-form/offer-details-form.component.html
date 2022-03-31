@@ -44,7 +44,7 @@
 					</div>
 					<div class="mt-3 mb-2">
 						<h6>{{ 'talent_acquisition.project_location' | translate }}</h6>
-						<span>{{ offerInformation?.job_post.extra_details?.job_city | join }}</span>
+						<span>{{ offerInformation?.job_post.extra_details?.job_city | joinArray }}</span>
 						<span
 							*ngIf="
 								offerInformation?.job_post.extra_details?.job_city?.length &&

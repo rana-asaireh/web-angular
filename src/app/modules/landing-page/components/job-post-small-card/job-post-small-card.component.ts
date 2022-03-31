@@ -1,7 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { City } from '@shared/models/countries-and-cities.model';
 import { JobPosts } from '@shared/models/job-post.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 
 @Component({
@@ -18,7 +16,7 @@ export class JobPostSmallCardComponent implements OnInit {
 	@Input() sectors = '';
 	jobPosts!: JobPosts;
 
-	constructor(private jobSeekerJobsService: JobSeekerJobsService, private currentUserService: CurrentUserService) {}
+	constructor(private jobSeekerJobsService: JobSeekerJobsService) {}
 
 	ngOnInit(): void {
 		this.getJobsList(this.limit);
@@ -33,20 +31,7 @@ export class JobPostSmallCardComponent implements OnInit {
 				sector: this.sectors.split(',').map(sector => sector.trim()),
 			})
 			.subscribe((data: any) => {
-				data?.docs.forEach((jobPost: any) => {
-					jobPost.extra_details.job_city.map((jobCity: City) => {
-						jobCity.job_post = this.translateField(jobCity);
-					});
-					jobPost.extra_details.job_country.job_post = this.translateField(
-						jobPost.extra_details?.job_country,
-					);
-				});
 				this.jobPosts = data;
 			});
-	}
-
-	translateField(item: any): string {
-		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		return item.translations?.[language]?.job_post || item?.job_post;
 	}
 }

@@ -9,20 +9,17 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { City } from '@shared/models/countries-and-cities.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -57,7 +54,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		private translate: TranslateService,
 		private agencyService: AgencyService,
 		private toastService: ToastService,
-		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -67,9 +63,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 				new Date(this.jobPost.extra_details.expiry_date),
 				new Date(this.jobPost.extra_details.start_date),
 			);
-		}
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			this.translateCardFields();
 		}
 		this.init();
 		this.lastStage =
@@ -89,15 +82,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		this.agenciesString = this.getAgenciesString(this.jobPost);
-	}
-
-	translateCardFields(): void {
-		translateDropDownField(this.jobPost.extra_details?.experience_level);
-		translateDropDownField(this.jobPost.extra_details?.job_country);
-		this.jobPost.extra_details?.job_city?.forEach((jobCity: City) => {
-			translateDropDownField(jobCity);
-		});
-		translateDropDownField(this.jobPost.extra_details?.sector);
 	}
 
 	getStatus(): void {

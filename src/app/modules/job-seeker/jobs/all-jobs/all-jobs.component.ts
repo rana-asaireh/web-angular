@@ -2,7 +2,7 @@ import { FiltersSchemaService } from './filters-schema.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { TranslateService } from '@ngx-translate/core';
-import { getPaginationInitials, LANGUAGE } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
@@ -11,9 +11,7 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { City } from '@shared/models/countries-and-cities.model';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -141,17 +139,6 @@ export class AllJobsComponent implements OnInit {
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
-
-			// if arabic then translate data values
-			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-				response.responseData.docs.map((item: any) => {
-					item.extra_details.job_city?.map((jobCity: City) => {
-						translateDropDownField(jobCity);
-					});
-					translateDropDownField(item.extra_details.job_country);
-				});
-			}
-
 			this.jobPosts = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			if (isOnLoad) {
