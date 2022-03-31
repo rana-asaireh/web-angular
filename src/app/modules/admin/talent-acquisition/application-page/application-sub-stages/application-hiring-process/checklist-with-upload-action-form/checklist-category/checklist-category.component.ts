@@ -27,7 +27,6 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 
 	ngOnChanges(): void {
 		if (this.category) {
-			this.filterJobseekerFields();
 			this.fillItems();
 		}
 	}
@@ -52,13 +51,13 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 		const candidateNationalityMatched = item?.candidate_nationalities?.some(
 			(nationality: any) =>
 				nationality._id ===
-				(this.application.jobseeker.nationality._id || this.application.jobseeker.nationality),
+				(this.application.jobseeker.nationality?._id || this.application.jobseeker.nationality),
 		);
 		// check if candidate country of residence matches
 		const candidateCountryOfResidenceMatched = item?.countries_of_residence?.some(
 			(country: any) =>
 				country._id ===
-				(this.application.jobseeker.current_country_of_residence._id ||
+				(this.application.jobseeker.current_country_of_residence?._id ||
 					this.application.jobseeker.current_country_of_residence),
 		);
 
@@ -88,23 +87,19 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 				return item?.incharge?.includes(USER_TYPES.AGENCY) || item?.can_confirm?.includes(IN_CHARGE.AGENCY);
 			}
+			// check for jobseeker
+			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+				return (
+					item.available_for_job_seeker ||
+					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
+					item?.can_confirm?.some(canConfirm => canConfirm === IN_CHARGE.CANDIDATE)
+				);
+			}
 		}
 		return false;
 	}
 
 	trackById(_: number, item: CheckListItem): string {
 		return item._id;
-	}
-
-	filterJobseekerFields(): void {
-		const jobseeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-		if (jobseeker && this.category.check_list?.length) {
-			this.category.check_list = this.category.check_list?.filter(
-				item =>
-					item.available_for_job_seeker ||
-					item?.incharge?.some(incharge => incharge === IN_CHARGE.CANDIDATE) ||
-					item?.can_confirm?.some(canConfirm => canConfirm === IN_CHARGE.CANDIDATE),
-			);
-		}
 	}
 }
