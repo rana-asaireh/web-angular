@@ -283,9 +283,6 @@ export class SettingsFormComponent implements OnInit {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		validations: {
-			exists: true,
-		},
 	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
