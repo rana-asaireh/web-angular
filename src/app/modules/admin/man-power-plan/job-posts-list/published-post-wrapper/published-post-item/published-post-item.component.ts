@@ -9,8 +9,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';

@@ -610,4 +610,7 @@ export const apiPaths = {
 	currency: {
 		getAll: `${environment.apiPath}/currency`,
 	},
+	lookups: {
+		getByName: `${environment.apiPath}/lookups`,
+	},
 };
