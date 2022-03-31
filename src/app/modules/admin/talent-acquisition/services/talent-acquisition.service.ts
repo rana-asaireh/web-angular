@@ -1,4 +1,4 @@
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +7,7 @@ import { map } from 'rxjs/operators';
 import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
-import { APPLICATION_STAGES } from '@shared/constants';
+import { APPLICATION_STAGES, LANGUAGE } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
@@ -17,6 +17,8 @@ import { UsedRanks } from '@shared/models/used-rank.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { upperCase } from '@shared/utilities/string';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { JobCity } from '@shared/models/agency-shared-jobs.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -291,12 +293,22 @@ export class TalentAcquisitionService {
 	 * get candidate history
 	 * @return Observable
 	 */
-	getCandidateHistory(jobSeekerId: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getCandidateHistory(jobSeekerId: string): Observable<ElasticResponse> {
+		return this.http
+			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`)
+			.pipe(
+				map((data: ElasticResponse) => {
+					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+						data.hits?.hits?.forEach((hit: Hit) => {
+							translateDropDownField(hit._source?.job_post?.extra_details?.job_country);
+							hit._source?.job_post?.extra_details?.job_city?.forEach((jobCity: JobCity) => {
+								translateDropDownField(jobCity);
+							});
+						});
+					}
+					return data;
+				}),
+			);
 	}
 
 	/**

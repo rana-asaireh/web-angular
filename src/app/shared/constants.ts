@@ -812,3 +812,22 @@ export const JOBS_TABS = {
 	BUDGETED_VACANCIES: 'budgeted_vacancies',
 	SHARED_APPLICANTS: 'shared_applicants',
 };
+
+export const JOB_DETAILS_FIELDS = {
+	LANGUAGES: 'languages',
+	JOB_CITY: 'job_city',
+	JOB_COUNTRY: 'job_country',
+	EXPERIENCE_LEVEL: 'experience_level',
+	FUNCTIONAL_AREA: 'functional_area',
+	SECTOR: 'sector',
+	MINIMUM_EDUCATION: 'minimum_education',
+	JOB_TYPE: 'job_type',
+	GENDER: 'gender',
+	MARITAL_STATUS: 'marital_status',
+};
+
+export const ALL_OPTIONS_ID = '000000000000000000000000';
+export const LOOKUPS = {
+	ALL_CITIES_OPTION: 'ALL_CITIES_OPTION',
+	BOTH_GENDER_OPTION: 'BOTH_GENDER_OPTION',
+};

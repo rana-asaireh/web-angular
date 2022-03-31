@@ -5,7 +5,7 @@ import { LandingPageRoutingModule } from './landing-page-routing.module';
 import { LandingPageWrapperComponent } from './landing-page-wrapper/landing-page-wrapper.component';
 import { JobPostSmallCardComponent } from './components/job-post-small-card/job-post-small-card.component';
 import { ContentViewerComponent } from './dynamic-content-viewer';
-import { NgbCarouselModule, NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCarouselModule, NgbCollapseModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { CarouselComponent } from './components/carousel/carousel.component';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
@@ -21,6 +21,13 @@ import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/qui
 		BurgerMenuComponent,
 		QuickSearchBoxComponent,
 	],
-	imports: [CommonModule, LandingPageRoutingModule, SharedModule, NgbCarouselModule, NgbCollapseModule],
+	imports: [
+		CommonModule,
+		LandingPageRoutingModule,
+		SharedModule,
+		NgbCarouselModule,
+		NgbCollapseModule,
+		NgbTooltipModule,
+	],
 })
 export class LandingPageModule {}

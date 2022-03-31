@@ -121,7 +121,10 @@ export class JobPostImportService {
 			extra_details: {
 				job_type: jobType,
 				job_country: jobCountry,
-				job_city: jobCity.split(':')[1]?.trim(),
+				job_city: jobCity
+					?.split(',')
+					?.map((city: string) => city.split(':')[1]?.trim())
+					?.filter(item => item),
 				sector,
 				functional_area: functionalArea,
 				minimum_education: minimumEducation,

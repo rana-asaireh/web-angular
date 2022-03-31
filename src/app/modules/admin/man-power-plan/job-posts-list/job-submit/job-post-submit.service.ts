@@ -19,6 +19,7 @@ import { Stage } from '@shared/models/stages.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { City } from '@shared/models/countries-and-cities.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -281,7 +282,7 @@ export class JobPostSubmitService {
 					jobTypeItem: jobPost.extra_details.job_type,
 					countryOfTheJob: jobPost.extra_details.job_country?._id,
 					countryOfTheJobItem: jobPost.extra_details.job_country,
-					cityOfTheJob: jobPost.extra_details.job_city?._id,
+					cityOfTheJob: jobPost.extra_details.job_city?.map((city: City) => city._id),
 					cityOfTheJobItem: jobPost.extra_details.job_city,
 					sector: jobPost.extra_details.sector?._id,
 					sectorItem: jobPost.extra_details.sector,

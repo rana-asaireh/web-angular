@@ -29,10 +29,12 @@ import { ListService } from '../../../../dropdown-values/list/list.service';
 import { User } from '@shared/models/user.model';
 import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import {
+	ALL_OPTIONS_ID,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	FIXED_ROLES_KEYS,
 	INPUT_BUILDER_TYPES,
+	LOOKUPS,
 	UNLIMITED,
 } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
@@ -63,6 +65,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
+import { LookupsService } from '@shared/services/lookups/lookups.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -337,6 +340,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
+			configs: {
+				multiple: true,
+			},
 		},
 		{
 			key: 'jobQuestionsGroups',
@@ -432,16 +438,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
 					placeHolder: 'from',
-					validation: { required: true, min: 0 },
+					validation: { min: 0 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'yearsOfExperienceTo',
 					placeHolder: 'to',
-					validation: { required: true, min: 0 },
+					validation: { min: 0 },
 				},
 			],
-			validation: { required: true },
 		},
 		{
 			classes: 'col-md-3 mb-3',
@@ -465,7 +470,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -561,7 +565,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				multiple: true,
 				isSearchable: true,
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -944,6 +947,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private currenciesService: CurrenciesService,
+		private lookupsService: LookupsService,
 	) {}
 
 	ngOnInit(): void {
@@ -985,6 +989,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		this.loadJobTemplates();
 		this.finishAddingBasicDetailsControls = true;
+		this.loadLookups();
 	}
 
 	fillOrgStructValues(selected: string = ''): void {
@@ -1059,6 +1064,43 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					};
 				});
 			}
+		});
+	}
+
+	loadLookups(): void {
+		this.lookupsService.getLookup([LOOKUPS.ALL_CITIES_OPTION, LOOKUPS.BOTH_GENDER_OPTION]).subscribe(lookups => {
+			const allCitiesOption = lookups[LOOKUPS.ALL_CITIES_OPTION];
+			const bothGendersOption = lookups[LOOKUPS.BOTH_GENDER_OPTION];
+			const jobCityIndex = this.extraDetailsFields.findIndex(schema => schema.key === 'cityOfTheJob');
+
+			const jobCitySchema = this.extraDetailsFields[jobCityIndex];
+			this.extraDetailsFields[jobCityIndex] = {
+				...jobCitySchema,
+				configs: {
+					...jobCitySchema?.configs,
+					allOption: {
+						_id: allCitiesOption._id,
+						label:
+							allCitiesOption.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]
+								?.job_post,
+					},
+				},
+			};
+
+			const genderSchemaIndex = this.extraDetailsFields.findIndex(schema => schema.key === 'gender');
+			const genderSchema = this.extraDetailsFields[genderSchemaIndex];
+			this.extraDetailsFields[genderSchemaIndex] = {
+				...genderSchema,
+				configs: {
+					...genderSchema?.configs,
+					allOption: {
+						_id: bothGendersOption._id,
+						label:
+							bothGendersOption.translations[this.currentUserService.getCurrentLanguage().toUpperCase()]
+								?.job_post,
+					},
+				},
+			};
 		});
 	}
 
@@ -1885,7 +1927,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadCountryCities(page: number, keepOldValues: boolean, term?: string): void {
-		const userCity: City | undefined = this.websiteSettings.default_values?.job_post_city;
+		const userCity: City | undefined = this.websiteSettings?.default_values?.job_post_city;
 
 		if (this.selectedCountry) {
 			this.countriesAndCitiesService
@@ -2141,25 +2183,29 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					options.splice(
 						options.length,
 						0,
-						...this.formInitialValue[fieldName + 'Item'].map((fieldObject: any, index: number) => {
-							return {
-								id: index,
-								key: fieldObject._id,
-								value: fieldObject.job_post,
-							};
-						}),
+						...this.formInitialValue[fieldName + 'Item']
+							.filter((fieldObject: any) => fieldObject._id !== ALL_OPTIONS_ID)
+							.map((fieldObject: any, index: number) => {
+								return {
+									id: index,
+									key: fieldObject._id,
+									value: fieldObject.job_post,
+								};
+							}),
 					);
 				} else {
 					options.splice(
 						options.length,
 						0,
-						...[this.formInitialValue[fieldName + 'Item']].map((fieldObject: any, index: number) => {
-							return {
-								id: index,
-								key: fieldObject._id,
-								value: fieldObject.job_post,
-							};
-						}),
+						...[this.formInitialValue[fieldName + 'Item']]
+							.filter((fieldObject: any) => fieldObject._id !== ALL_OPTIONS_ID)
+							.map((fieldObject: any, index: number) => {
+								return {
+									id: index,
+									key: fieldObject._id,
+									value: fieldObject.job_post,
+								};
+							}),
 					);
 				}
 			}
