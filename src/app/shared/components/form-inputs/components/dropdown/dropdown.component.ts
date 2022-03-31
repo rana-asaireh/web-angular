@@ -65,8 +65,20 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	changed(id: string): void {
-		// TODO :: should update dependent components
-		this.dropdownChanged.emit({ id, input: this.input });
+		if (
+			this.input.config?.allOption &&
+			this.input.config?.multiple &&
+			id.includes(this.input.config?.allOption?._id)
+		) {
+			this.form.patchValue({
+				[this.input.key]: [this.input.config?.allOption?._id],
+			});
+			// TODO :: should update dependent components
+			this.dropdownChanged.emit({ id: [this.input.config?.allOption?._id], input: this.input });
+		} else {
+			// TODO :: should update dependent components
+			this.dropdownChanged.emit({ id, input: this.input });
+		}
 	}
 
 	removed(id: string): void {
