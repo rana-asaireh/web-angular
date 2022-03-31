@@ -122,7 +122,7 @@ export class JobSeekerJobsService {
 					? `${extraDetails?.converted_expected_monthly_salary_from} - ${extraDetails?.converted_expected_monthly_salary_to} (${extraDetails?.converted_currency})`
 					: null,
 			});
-		} else if (name === 'languages') {
+		} else if (name === 'languages' && preferable?.languages?.length) {
 			this.mainInfoList.push({
 				label: name,
 				value: preferable.languages.map((language: any) => {

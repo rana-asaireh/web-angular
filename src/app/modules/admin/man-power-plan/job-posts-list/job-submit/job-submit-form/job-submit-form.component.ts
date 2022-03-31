@@ -435,16 +435,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
 					placeHolder: 'from',
-					validation: { required: true, min: 0 },
+					validation: { min: 0 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'yearsOfExperienceTo',
 					placeHolder: 'to',
-					validation: { required: true, min: 0 },
+					validation: { min: 0 },
 				},
 			],
-			validation: { required: true },
 		},
 		{
 			classes: 'col-md-3 mb-3',
@@ -468,7 +467,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -564,7 +562,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				multiple: true,
 				isSearchable: true,
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
