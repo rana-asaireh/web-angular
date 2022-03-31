@@ -5,11 +5,16 @@
 			<div class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo">
 				<hyr-logo></hyr-logo>
 			</div>
-			<div class="text-truncate">
+			<div class="text-truncate job-information">
 				<h4 class="text-truncate text-capitalize max-w-90 fs-19 mt-3 text-primary text-left line-h-1-5">
 					{{ jobPost.basic_details.title }}
 				</h4>
-				<div class="text-left">
+				<div
+					class="text-left text-truncate"
+					ngbTooltip="{{ jobPost.extra_details?.job_city | joinArray }}, {{
+						jobPost.extra_details?.job_country?.job_post
+					}}"
+				>
 					{{ jobPost.extra_details?.job_city | joinArray }},
 					{{ jobPost.extra_details?.job_country?.job_post }}
 				</div>

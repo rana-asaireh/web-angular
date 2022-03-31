@@ -8,7 +8,7 @@ export class JoinArrayPipe implements PipeTransform {
 
 	transform(data: any[]): string {
 		if (data?.length) {
-			return data.map(item => item.job_post).join(', ');
+			return data.map(item => item.job_post).join(' | ');
 		}
 		return '';
 	}
