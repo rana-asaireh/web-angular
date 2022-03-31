@@ -20,7 +20,6 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
-	checklistItems: CheckListItem[] = [];
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {}
@@ -32,7 +31,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	}
 
 	fillItems(): void {
-		this.checklistItems =
+		this.category.check_list =
 			this.category?.check_list?.filter(item => {
 				return this.showChecklistItem(item);
 			}) || [];
@@ -75,6 +74,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 				(!item.exclude_countries_of_residence && candidateCountryOfResidenceMatched) ||
 				!item?.countries_of_residence?.length)
 		) {
+			console.log('item.name', item.name);
 			// return true if the current user role is listed in the "incharge" roles
 			// if super admin, can do anything, if recruiter, need to see it to approve/reject
 			if (
