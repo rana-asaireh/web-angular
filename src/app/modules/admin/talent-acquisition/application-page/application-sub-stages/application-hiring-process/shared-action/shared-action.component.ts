@@ -110,7 +110,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
-			this.modalConfigInput.validation.required = false;
+			this.modalConfigInput.validation.required = true;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';

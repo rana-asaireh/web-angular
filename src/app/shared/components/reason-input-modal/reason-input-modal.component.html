@@ -20,5 +20,6 @@
 		classes="btn-primary"
 		[label]="config.labels.confirmButtonLabel"
 		(clicked)="confirmClicked()"
+		[disabled]="!formGroup.valid"
 	></hyr-button>
 </div>
