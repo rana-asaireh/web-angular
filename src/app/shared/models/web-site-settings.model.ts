@@ -40,6 +40,7 @@ export interface WebsiteSettings {
 	prevent_candidate_from_apply_more_than_job: boolean;
 	hidden_fields: string[];
 	show_routing_docs?: boolean;
+	filter_by_org: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

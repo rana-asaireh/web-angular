@@ -100,15 +100,14 @@
 				<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
 			</div>
 		</div>
+		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
 		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
 			<hyr-form-input [input]="canApplyCandidate" [form]="formGroup"></hyr-form-input>
+			<hyr-form-input [input]="preventApplyForMoreThanOneJob" [form]="formGroup"></hyr-form-input>
 		</div>
+		<h6 class="fs-16">{{ 'technical_settings.job_post' | translate }}:</h6>
 		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
-			<div>
-				<hyr-form-input [input]="preventApplyForMoreThanOneJob" [form]="formGroup"></hyr-form-input>
-			</div>
+			<hyr-dynamic-input-painter [inputData]="filterByOrg" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 		</div>
 		<div class="my-3">
 			<hyr-form-input [input]="hiddenFields" [form]="formGroup"></hyr-form-input>
@@ -148,6 +147,7 @@
 					</hyr-dynamic-input-painter>
 				</div>
 			</div>
+			<hr class="w-100" />
 			<h6>
 				{{ 'technical_settings.currency_exchange_settings' | translate }}
 			</h6>
