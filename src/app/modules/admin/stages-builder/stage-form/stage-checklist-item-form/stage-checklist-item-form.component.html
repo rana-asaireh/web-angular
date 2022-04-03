@@ -77,17 +77,20 @@
 						[input]="uploadFromAgency"
 						[form]="form"
 						(checkboxUpdated)="inChargeCheckBoxUpdated()"
+						*ngIf="selectedInputType != BAYANATI_GRADE"
 					></hyr-form-input>
 					<hyr-form-input
 						[input]="uploadFromCandidate"
 						[form]="form"
 						(checkboxUpdated)="inChargeCheckBoxUpdated()"
+						*ngIf="selectedInputType != BAYANATI_GRADE"
 					></hyr-form-input>
 					<div class="d-flex">
 						<hyr-form-input
 							[input]="uploadFromOfficer"
 							[form]="form"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
+							*ngIf="selectedInputType != BAYANATI_GRADE"
 						></hyr-form-input>
 						<hyr-form-input
 							class="officer-list"
@@ -95,6 +98,7 @@
 							[form]="form"
 							(dropdownChanged)="officersListUpdated()"
 							(dropDownSearch)="loadOfficers($event.data.term)"
+							*ngIf="selectedInputType != BAYANATI_GRADE"
 						></hyr-form-input>
 					</div>
 				</div>
