@@ -10,6 +10,8 @@ import { Role } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 import { Language } from '@shared/models/language';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-org-unit-submit',
@@ -28,33 +30,39 @@ export class OrgUnitSubmitComponent implements OnInit {
 	organization: OrgStructure | null = null;
 	currentUnit: any;
 	adminsList: AdminsList | null = null;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		public activeModal: NgbActiveModal,
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.modal = activeModal;
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
+			this.websiteSettings = websiteSettings;
+		});
 	}
 
 	ngOnInit(): void {
-		this.orgStructureUnitsService
-			.getAdmins({
-				status: 'active',
-				limit: '1000',
-				org_structures: this.organization?._id ? [this.organization._id] : [],
-			})
-			.subscribe(
-				data => {
-					this.adminsList = { ...data };
-					this.hiringManagersList = { ...data };
-					this.hiringManagersList.docs = data.docs.filter(admin =>
-						(admin.roles as Role[]).some(role => role.name === 'Hiring Manager'),
-					);
-				},
-				() => {},
-			);
+		const params: { [param: string]: string | string[] } = {
+			status: 'active',
+			limit: '1000',
+		};
+		if (this.websiteSettings?.filter_by_org) {
+			params.org_structures = this.organization?._id ? [this.organization._id] : [];
+		}
+		this.orgStructureUnitsService.getAdmins(params).subscribe(
+			data => {
+				this.adminsList = { ...data };
+				this.hiringManagersList = { ...data };
+				this.hiringManagersList.docs = data.docs.filter(admin =>
+					(admin.roles as Role[]).some(role => role.name === 'Hiring Manager'),
+				);
+			},
+			() => {},
+		);
 		if (this.unitId) {
 			this.orgStructureUnitsService.getUnit(this.unitId).subscribe(result => {
 				this.currentUnit = result;
