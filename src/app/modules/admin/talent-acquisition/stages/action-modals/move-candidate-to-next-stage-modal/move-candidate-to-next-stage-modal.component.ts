@@ -60,6 +60,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 					},
 				);
 				this.closeModal.emit();
+				window.location.reload();
 			},
 			() => {
 				this.isLoading = false;
