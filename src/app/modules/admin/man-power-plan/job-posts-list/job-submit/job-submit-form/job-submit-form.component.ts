@@ -1666,7 +1666,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				?.enable();
 
 			if (hiringManagerSchema) {
-				if (this.filterByOrg && this.currentUserService.isSuperAdmin()) {
+				if (!this.filterByOrg && this.currentUserService.isSuperAdmin()) {
 					hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList?.docs || []);
 				} else {
 					hiringManagerSchema.options = this.convertAdminsToOptions(selectedUnit.hiring_managers || []);
