@@ -15,7 +15,8 @@ RUN npm run lint
 #RUN npm run test
 RUN npm run buildProd
 
-FROM nginx:1.15
+# production
+FROM nginx:1.15 AS production
 
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 

@@ -92,6 +92,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	hiringManagersList: AdminsList | null = null;
 	jobRecruiters: Admin[] = [];
 	today = new Date();
+	filterByOrg = false;
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -990,6 +991,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.loadJobTemplates();
 		this.finishAddingBasicDetailsControls = true;
 		this.loadLookups();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.filterByOrg = websiteSettings.filter_by_org;
+		});
 	}
 
 	fillOrgStructValues(selected: string = ''): void {
@@ -1473,9 +1481,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (this.selectedOrgStructure) {
 				const params = [
 					{ name: 'limit', value: '1000' },
-					{ name: 'org_structures', value: this.selectedOrgStructure._id },
 					{ name: 'status', value: 'active' },
 				];
+				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
+					params.push({
+						name: 'org_structures',
+						value: this.selectedOrgStructure._id,
+					});
+				}
 				this.addLevelsFormGroup();
 				combineLatest([
 					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, params),
@@ -1629,6 +1642,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			return unit._id === selectedUnitId;
 		});
 		if (selectedUnit) {
+			const hiringManagerSchema = this.orgStructureLevelHiringManagersSchemas.find(
+				schema =>
+					schema.key ===
+					this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
+			);
 			if (!firstCall) {
 				this.orgStructureLevelControlLevelApprover
 					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
@@ -1647,43 +1665,51 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 				?.enable();
 
-			const hiringManagerSchema = this.orgStructureLevelHiringManagersSchemas.find(
-				schema =>
-					schema.key ===
-					this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
-			);
 			if (hiringManagerSchema) {
-				hiringManagerSchema.options = this.convertAdminsToOptions(selectedUnit.hiring_managers || []);
+				if (!this.filterByOrg && this.currentUserService.isSuperAdmin()) {
+					hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList?.docs || []);
+				} else {
+					hiringManagerSchema.options = this.convertAdminsToOptions(selectedUnit.hiring_managers || []);
 
-				if (
-					!hiringManagerSchema.options?.length &&
-					(this.currentUserService.isSuperAdmin() ||
-						!this.currentUserService.getUserData().user.admin_org_structures?.length)
-				) {
-					// If no HMs are assigned to this unit
-					const parentUnit = (level.units as Array<Unit>).find(unit => {
-						return unit._id === selectedUnit.parent;
-					});
+					if (
+						!hiringManagerSchema.options?.length &&
+						(this.currentUserService.isSuperAdmin() ||
+							!this.currentUserService.getUserData().user.admin_org_structures?.length)
+					) {
+						// If no HMs are assigned to this unit
+						const parentUnit = (level.units as Array<Unit>).find(unit => {
+							return unit._id === selectedUnit.parent;
+						});
 
-					if (parentUnit?.hiring_managers?.length) {
-						hiringManagerSchema.options = this.convertAdminsToOptions(parentUnit.hiring_managers || []);
-					} else {
-						if (this.hiringManagersList?.docs?.length) {
-							hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList.docs);
+						if (parentUnit?.hiring_managers?.length) {
+							hiringManagerSchema.options = this.convertAdminsToOptions(parentUnit.hiring_managers || []);
 						} else {
-							this.usersService
-								.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
-									{
-										name: 'limit',
-										value: '1000',
-									},
-									{ name: 'status', value: 'active' },
-								])
-								.subscribe((allHiringManagers: AdminsList) => {
-									hiringManagerSchema.options = this.convertAdminsToOptions(allHiringManagers.docs);
-								});
+							if (this.hiringManagersList?.docs?.length) {
+								hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList.docs);
+							} else {
+								this.usersService
+									.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
+										{
+											name: 'limit',
+											value: '1000',
+										},
+										{ name: 'status', value: 'active' },
+									])
+									.subscribe((allHiringManagers: AdminsList) => {
+										hiringManagerSchema.options = this.convertAdminsToOptions(
+											allHiringManagers.docs,
+										);
+										if (!firstCall) {
+											this.assignDefaultHiringManagers(level);
+										}
+									});
+							}
 						}
 					}
+				}
+
+				if (!firstCall) {
+					this.assignDefaultHiringManagers(level);
 				}
 			}
 
@@ -1745,6 +1771,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			return [];
 		}
 		return populateDropDownItems(admins, 'full_name');
+	}
+
+	assignDefaultHiringManagers(level: Level): void {
+		const hiringManagerSchema = this.orgStructureLevelHiringManagersSchemas.find(
+			schema =>
+				schema.key === this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
+		);
+		const selectedUnitId = this.orgStructureLevelControlLevels.get(
+			this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
+		)?.value;
+		const selectedUnit = (level.units as Array<Unit>).find(unit => {
+			return unit._id === selectedUnitId;
+		});
+		selectedUnit?.hiring_managers?.forEach((hiringManager: Admin) => {
+			if (!hiringManagerSchema.options.some((option: Option) => hiringManager._id === option.key)) {
+				hiringManagerSchema.options.push({
+					id: hiringManagerSchema.options.length,
+					key: hiringManager._id,
+					value: hiringManager.full_name,
+				});
+			}
+		});
 	}
 
 	onOrgStructureLevelUnitRemoved(level: Level, index: number): void {

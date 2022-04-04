@@ -174,10 +174,12 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	getOrgStructureList(): void {
-		this.orgStructureService.getCurrentUserOrgStructures({ dashboard: true }).subscribe((data: OrgStructure[]) => {
-			this.orgStructureList = data;
-			this.orgStructure.options = populateDropDownItems(data);
-		});
+		this.orgStructureService
+			.getCurrentUserOrgStructures({ showAllOrgs: true })
+			.subscribe((data: OrgStructure[]) => {
+				this.orgStructureList = data;
+				this.orgStructure.options = populateDropDownItems(data);
+			});
 	}
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
