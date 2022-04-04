@@ -148,6 +148,8 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_HIRING_PROCESS: 'jobApplication_hiring_process',
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
+	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
+
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',

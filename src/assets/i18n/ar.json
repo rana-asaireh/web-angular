@@ -545,6 +545,7 @@
 			"jobPost_delete": "وظيفة - حذف",
 			"jobPost_requestLimit_update": "وظيفة - تحديث فترة السماح بطلب وظيفة",
 			"jobPost_request": "وظيفة - طلب",
+			
 			"jobPost_list": "وظيفة - قائمة",
 			"jobPost_details": "وظيفة - تفاصيل",
 			"jobPost_close": "وظيفة - إغلاق",
@@ -557,6 +558,7 @@
 			"jobApplication_stages_control": "طلبات التوظيف - التحكم بالمراحل",
 			"jobApplication_hiring_process": "طلبات التوظيف - عملية التوظيف",
 			"jobApplication_view_documents": "طلبات التوظيف - عرض الوثائق",
+			"jobApplication_skip_bulk_feedback_stage": "طلبات التوظيف - تخطي المرحلة المرجعية الجماعية",
 			"jobOffer_update": "عرض العمل - تحديث",
 			"jobOffer_list": "عرض العمل - قائمة",
 			"jobOffer_history": "عرض العمل - السجل",
