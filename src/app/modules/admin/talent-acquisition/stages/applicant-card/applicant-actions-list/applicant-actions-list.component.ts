@@ -5,7 +5,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
@@ -60,6 +60,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
+	@ViewChild('moveCandidateToNextStageModal') moveCandidateToNextStageModal: any;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	shareToAgencyModalReference: NgbModalRef | null = null;
@@ -97,6 +98,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				size: 'lg',
 				title: 'talent_acquisition.view_documents',
 				isAllowed: this.permissionsService.isAllowedAction('view_documents'),
+			},
+			{
+				key: 'move_candidate_to_next_stage',
+				icon: 'description',
+				modal: this.moveCandidateToNextStageModal,
+				title: 'talent_acquisition.move_candidate_to_next_stage',
+				isAllowed: this.permissionsService.isAllowedAction('move_candidate_to_next_stage'),
 			},
 			{
 				key: 'rank_application',
@@ -279,7 +287,40 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
+	checkIfActionMoveCandidateToNextStageValid(): boolean {
+		if (this.applicantData.current_stage.stage.order === STAGE_ORDER.JUNK) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.cant_move_candidate_from_junk'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return false;
+		} else if (this.applicantData.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL) {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.cant_move_candidate_from_unsuccessful'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return false;
+		} else if (this.applicantData.current_stage.stage.order === STAGE_ORDER.SUCCESSFUL) {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.cant_move_candidate_from_successful'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return false;
+		}
+		return true;
+	}
 	showModal(action: any): void {
+		if (action.key === 'move_candidate_to_next_stage') {
+			if (!this.checkIfActionMoveCandidateToNextStageValid()) {
+				return;
+			}
+		}
 		this.activeModalAction = action.action;
 		const modalSize = action.size || 'md';
 		if (action.actionName === 'addToFolder') {
@@ -381,6 +422,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	shareProfileVideo(): void {}
 
 	closeViewDocumentsModal(): void {
+		this.closeModal();
+	}
+
+	closeMoveCandidateToNextStageModal(): void {
 		this.closeModal();
 	}
 

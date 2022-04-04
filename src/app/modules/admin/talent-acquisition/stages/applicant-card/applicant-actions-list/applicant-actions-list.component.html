@@ -111,4 +111,13 @@
 			></hyr-button>
 		</div>
 	</ng-template>
+
+	<ng-template #moveCandidateToNextStageModal>
+		<hyr-move-candidate-to-next-stage-modal
+			(closeModal)="closeModal()"
+			[jobDetails]="jobDetails"
+			[applicantData]="applicantData"
+		>
+		</hyr-move-candidate-to-next-stage-modal>
+	</ng-template>
 </div>
