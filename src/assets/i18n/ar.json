@@ -1795,7 +1795,8 @@
 		"submit_pdf": "حفظ PDF",
 		"clear": "مسح",
 		"download_all": "تحميل الكل",
-		"or": "أو"
+		"or": "أو",
+		"advanced_filter": "تصفية متقدم"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

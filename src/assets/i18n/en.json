@@ -1883,7 +1883,8 @@
         "clear": "Clear",
         "download_all": "Download All",
         "get_file": "Get File",
-        "or": "Or"
+        "or": "Or",
+        "advanced_filter": "Advanced Filter"
     },
     "forget_password": {
         "forget_password": "Forget Password",
