@@ -48,6 +48,9 @@ export class EducationModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
+			if (this.formGroup.invalid) {
+				return;
+			}
 			this.loading = true;
 			this.formGroup.value.education_information.forEach((item: any) => {
 				item.currently_studying = !!item.currently_studying;
