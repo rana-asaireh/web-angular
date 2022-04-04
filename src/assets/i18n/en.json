@@ -2536,7 +2536,7 @@
         "signature_image": "Signature Image",
         "please_add_your_signature": "Please Add Your Signature",
         "please_add_joining_date": "Please Add Your Joining Date",
-        "some_fields_are_empty": "Some fields are empty",
+        "some_fields_are_empty": "Some fields are empty\\invalid",
         "approve_offer": "Approve Offer",
         "offer_shared_with_approver": "Offer Shared with approver",
         "at_stage": "At stage",
