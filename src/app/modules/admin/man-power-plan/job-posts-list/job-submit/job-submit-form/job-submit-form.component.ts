@@ -1483,7 +1483,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					{ name: 'limit', value: '1000' },
 					{ name: 'status', value: 'active' },
 				];
-				if (this.filterByOrg && this.currentUserService.isSuperAdmin()) {
+				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
 					params.push({
 						name: 'org_structures',
 						value: this.selectedOrgStructure._id,
