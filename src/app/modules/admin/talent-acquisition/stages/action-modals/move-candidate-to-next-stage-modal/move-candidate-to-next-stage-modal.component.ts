@@ -19,6 +19,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	modalBody = '';
 	nextStage!: Stage;
 	@Output() closeModal = new EventEmitter<any>();
+	@Output() candidateMovedToNextStage = new EventEmitter<any>();
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() applicantData!: Applicant;
 	isLoading = false;
@@ -66,6 +67,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 					},
 				);
 				this.closeModal.emit();
+				this.candidateMovedToNextStage.emit();
 			},
 			() => {
 				this.isLoading = false;

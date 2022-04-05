@@ -50,6 +50,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() applicationRanked = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
+	@Output() candidateMovedToNextStage = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
