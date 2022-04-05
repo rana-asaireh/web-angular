@@ -298,7 +298,8 @@
 			"certificates": "الشهادات",
 			"nationalities": "الجامعات",
 			"genders": "الجنس",
-			"currencies": "العملات"
+			"currencies": "العملات",
+			"notice_periods": "Notice Periods"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",

@@ -15,6 +15,7 @@ import { HiringTypesComponent } from '../hiring-types/hiring-types.component';
 import { UniversitiesComponent } from '../universities/universities.component';
 import { VisaManagementComponent } from '../visa-management/visa-management.component';
 import { VisaStatusesComponent } from '../visa-status/visa-statuses.component';
+import { NoticePeriodsComponent } from '../notice-periods/notice-periods.component';
 
 const routes: Routes = [
 	{ path: 'sectors', component: SectorsComponent },
@@ -33,6 +34,7 @@ const routes: Routes = [
 	{ path: 'hiring-types', component: HiringTypesComponent },
 	{ path: 'visa-management', component: VisaManagementComponent },
 	{ path: 'locations', component: LocationsComponent },
+	{ path: 'notice-periods', component: NoticePeriodsComponent },
 ];
 
 export default routes;

@@ -316,7 +316,8 @@
             "project_fields": "Project Fields",
             "project_subfields": "Project Subfields",
             "certificates": "Certificates",
-            "currencies": "Currencies"
+            "currencies": "Currencies",
+            "notice_periods": "Notice Periods"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
