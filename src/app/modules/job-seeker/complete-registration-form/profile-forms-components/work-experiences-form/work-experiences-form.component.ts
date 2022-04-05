@@ -151,6 +151,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				for (const [key] of Object.entries(item)) {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
+				let rolesAndResponsibilities = '';
+				item.roles_and_responsibilities.forEach((role: string) => (rolesAndResponsibilities += role + '\n'));
 				this.workExperiencesList.push({
 					city: item.city?._id,
 					company: item.company,
@@ -159,7 +161,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					end_date: generateDateObject(item.end_date),
 					currently_working: item.currently_working,
 					job: item.job,
-					roles_and_responsibilities: item.roles_and_responsibilities,
+					roles_and_responsibilities: rolesAndResponsibilities,
 					sector: item.sector?._id,
 					default: item.default,
 				});
