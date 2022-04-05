@@ -9,6 +9,7 @@
 			[application]="application"
 			[checklistValues]="getChecklistValueByCategory(category._id)"
 			(checklistItemUpdated)="loadChecklistValues()"
+			(noVisaNeeded)="noVisaNeeded.emit()"
 			[jobPost]="jobPost"
 		></hyr-checklist-category>
 	</div>

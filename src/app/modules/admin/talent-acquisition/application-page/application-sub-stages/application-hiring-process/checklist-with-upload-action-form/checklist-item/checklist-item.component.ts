@@ -56,6 +56,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() itemValue: ChecklistResponse | undefined;
 	@Input() application!: Applicant;
 	@Output() checklistItemUpdated = new EventEmitter();
+	@Output() noVisaNeeded = new EventEmitter();
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	formGroup: FormGroup | undefined;
 	inputField!: InputBase;
@@ -140,6 +141,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			} else {
 				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
 			}
+		}
+		if (this.isVisaDropdown && !this.needsVisa) {
+			this.noVisaNeeded.emit();
 		}
 	}
 

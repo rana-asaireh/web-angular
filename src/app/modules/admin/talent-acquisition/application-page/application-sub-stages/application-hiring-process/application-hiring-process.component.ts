@@ -443,7 +443,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	getCheckListItems(): number {
+	getCheckListItems(visaNeeded = true): number {
 		let checkListItemsLength = 0;
 		if (this.currentStage?.categories) {
 			this.currentStage.categories.forEach((category: ActionCategory) => {
@@ -452,15 +452,28 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				}
 			});
 		}
+		if (!visaNeeded) {
+			checkListItemsLength = checkListItemsLength - 1;
+		}
 		return checkListItemsLength;
 	}
 
-	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
+	checklistItemUpdated(): void {
+		this.loadChecklistValues();
+		this.canShowMoveToNextStageButton(this.application.current_stage);
+	}
+
+	noVisaNeeded(): void {
+		this.loadChecklistValues();
+		this.canShowMoveToNextStageButton(this.application.current_stage, false);
+	}
+
+	canShowMoveToNextStageButton(currentStage: CurrentStage, visaNeeded = true): boolean {
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
 		if (
 			(this.checklistValues &&
-				this.getCheckListItems() === this.checklistValues.length &&
+				this.getCheckListItems(visaNeeded) === this.checklistValues.length &&
 				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
