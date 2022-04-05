@@ -9,6 +9,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
+	LANGUAGE,
 	SERVICE_PROVIDER_GROUPS,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
@@ -30,7 +31,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -279,7 +280,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	});
 	selectedCountryId = '';
-	language = 'EN';
+	language = LANGUAGE.EN;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -294,6 +295,7 @@ export class SettingsFormComponent implements OnInit {
 		private currenciesService: CurrenciesService,
 		private serviceProvidersService: ServiceProviderService,
 		private currentUserService: CurrentUserService,
+		private translateFieldService: TranslateFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -568,8 +570,9 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	translateField(item: any, key: string): string {
-		return item?.translations?.[this.language]?.[key] || item?.[key];
+		return this.translateFieldService.translateField(item, key);
 	}
+
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
 			this.jobSeekerCountryOfResidence = this.setupCurrentOption(

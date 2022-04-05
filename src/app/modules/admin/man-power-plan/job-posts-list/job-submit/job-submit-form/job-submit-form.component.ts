@@ -33,6 +33,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	FIXED_ROLES_KEYS,
 	INPUT_BUILDER_TYPES,
+	LANGUAGE,
 	UNLIMITED,
 } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
@@ -63,6 +64,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -922,7 +924,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
-	language = 'EN';
+	language = LANGUAGE.EN;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -945,6 +947,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private currenciesService: CurrenciesService,
+		private translateFieldService: TranslateFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -1386,7 +1389,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	translateField(item: any, key: string): string {
-		return item?.translations?.[this.language]?.[key] || item?.[key];
+		return this.translateFieldService.translateField(item, key);
 	}
 
 	setupFieldCurrentOption(field: JobPostField, valueFromSettings: DropdownListItem): void {
