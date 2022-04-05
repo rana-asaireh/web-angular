@@ -22,6 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -40,6 +41,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private translateFieldService: TranslateFieldService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -286,26 +288,19 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			}
 		});
 	}
-
-	checkIfActionMoveCandidateToNextStageValid(): boolean {
-		if (this.applicantData.current_stage.stage.order === STAGE_ORDER.JUNK) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.cant_move_candidate_from_junk'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			return false;
-		} else if (this.applicantData.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL) {
+	translateField(item: any, key: string): string {
+		return this.translateFieldService.translateField(item, key);
+	}
+	canMoveCandidateToNextStage(): boolean {
+		if (
+			this.applicantData.current_stage.stage.order === STAGE_ORDER.JUNK ||
+			this.applicantData.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL ||
+			this.applicantData.current_stage.stage.order === STAGE_ORDER.SUCCESSFUL
+		) {
 			this.toastService.show(
-				this.translateService.instant('talent_acquisition.cant_move_candidate_from_unsuccessful'),
-				{
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			return false;
-		} else if (this.applicantData.current_stage.stage.order === STAGE_ORDER.SUCCESSFUL) {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.cant_move_candidate_from_successful'),
+				this.translateService.instant('talent_acquisition.cant_move_candidate_from_stage', {
+					current_stage: this.translateField(this.applicantData.current_stage.stage, 'name'),
+				}),
 				{
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,
@@ -317,7 +312,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 	showModal(action: any): void {
 		if (action.key === 'move_candidate_to_next_stage') {
-			if (!this.checkIfActionMoveCandidateToNextStageValid()) {
+			if (!this.canMoveCandidateToNextStage()) {
 				return;
 			}
 		}
@@ -422,10 +417,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	shareProfileVideo(): void {}
 
 	closeViewDocumentsModal(): void {
-		this.closeModal();
-	}
-
-	closeMoveCandidateToNextStageModal(): void {
 		this.closeModal();
 	}
 
