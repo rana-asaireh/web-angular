@@ -104,7 +104,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				key: 'move_candidate_to_next_stage',
-				icon: 'description',
+				icon: 'arrow_forward',
 				modal: this.moveCandidateToNextStageModal,
 				title: 'talent_acquisition.move_candidate_to_next_stage',
 				isAllowed: this.permissionsService.isAllowedAction('move_candidate_to_next_stage'),
