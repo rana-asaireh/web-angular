@@ -222,7 +222,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
 			if (fromCityId && userCity) {
-				const userCityExist = arrayList.some((city: { key: any }) => city.key === fromCityId);
+				const userCityExist = arrayList.some((city: { _id: any }) => city._id === fromCityId);
 				if (!userCityExist) {
 					arrayList.unshift({
 						id: arrayList.length + 1,
