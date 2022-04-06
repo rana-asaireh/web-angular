@@ -245,7 +245,7 @@ export class JobDetailsComponent implements OnInit {
 
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
-		modal.componentInstance.url = window.location.href;
+		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobDetails._id}`;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
