@@ -2688,6 +2688,7 @@
         "no_video_found": "no video was uploaded for this profile",
         "candidate_added_to_job_successfully": "Candidate added to job successfully",
         "candidate_search": "Candidate Search",
+        "download_profile": "Download Profile",
         "job_id": "Job ID",
         "org_name": "Org. Name",
         "internal_database": "Internal Database",

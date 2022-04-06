@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
+import { InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { APPLICATION_STAGES, LANGUAGE } from '@shared/constants';
@@ -19,12 +19,17 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { upperCase } from '@shared/utilities/string';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class TalentAcquisitionService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private translate: TranslateService,
+	) {}
 
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
@@ -662,5 +667,260 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			) as Observable<ApplicantDocument[]>;
+	}
+
+	generatePdfTemplate(jobSeeker: JobSeeker): void {
+		console.log(jobSeeker);
+		const currentLang = this.translate.currentLang.toUpperCase();
+		console.log(`<html lang="en">
+<head>
+    <title>pdf</title>
+    <style>
+        body {
+            margin: 15px;
+        }
+        .d-flex {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .flex-column {
+            flex-direction: column;
+        }
+        .flex-row {
+            flex-direction: row!important;
+        }
+        .justify-content-between{
+            justify-content: space-between;
+        }
+        .w-100 {
+            width: 100%;
+        }
+        .mt-5 {
+            margin-top: 5px;
+        }
+        .mx-10 {
+            margin-right: 10px;
+            margin-left: 10px;
+        }
+        .section-body {
+            margin-top: 20px;
+        }
+        .section-body h2{
+            padding-bottom: 5px;
+           border-bottom: 1px solid silver;
+        }
+        .section-body div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .section-item {
+            display: flex;
+            flex-direction: column;
+            margin-right: 10px;
+            margin-top: 15px;
+            width: 300px;
+        }
+        .extended-fields-container {
+            border-top: 1px solid silver;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex flex-column w-100">
+        <div class="d-flex">
+            <img src="https://picsum.photos/200" alt="profile-pic">
+            <div class="mx-10">
+                <h2>${jobSeeker.full_name}</h2>
+                <h6>current-work experience</h6>
+                <h6>${jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker} - ${
+			jobSeeker.current_country_of_residence?.translations?.[currentLang]?.job_seeker
+		}</h6>
+                <h6>${jobSeeker.employee_id}</h6>
+                <p>${jobSeeker.summary}</p>
+            </div>
+        </div>
+        <div class="section-body">
+            <h2>Contact Details</h2>
+            <div class="d-flex w-100">
+                <div class="d-flex w-100">
+                    <div class="section-item flex-row">
+                        <label>Email</label>
+                        <p>${jobSeeker.email}</p>
+                    </div>
+                    <div class="section-item flex-row">
+                        <label>Phone</label>
+                        <p>${jobSeeker.mobile_number}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-body">
+            <h2>General Information</h2>
+            <div class="d-flex w-100">
+                <div class="section-item">
+                    <label>Nationality</label>
+                    <p>${jobSeeker.nationality?.translations?.[currentLang].job_seeker}</p>
+                </div>
+                <div class="section-item">
+                    <label>Marital Status</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Date Of Birth</label>
+                    <p>${jobSeeker.date_of_birth}</p>
+                </div>
+                <div class="section-item">
+                    <label>Home Address</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Residence Id</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Gender</label>
+                    <p>${jobSeeker.gender?.translations?.[currentLang].job_seeker}</p>
+                </div>
+                <div class="section-item">
+                    <label>Visa Status</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Driving Licence</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Sector</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Functional Area</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Highest Education</label>
+                    <p>${jobSeeker.highest_education?.translations?.[currentLang].job_seeker}</p>
+                </div>
+                <div class="section-item">
+                    <label>Experience Level</label>
+                    <p>-</p>
+                </div>
+                 <div class="section-item">
+                    <label>Years of Experience</label>
+                    <p>${jobSeeker.years_of_experience}</p>
+                </div>
+                <div class="section-item">
+                    <label>Languages</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Residency Status</label>
+                    <p>-</p>
+                </div>
+                <div class="section-item">
+                    <label>Driving License Issued From</label>
+                    <p>-</p>
+                </div>
+            </div>
+        </div>
+        <div class="section-body">
+            <h2>Work Experience</h2>
+            <div class="d-flex w-100">
+                <div class="d-flex w-100">
+                    <div class="section-item">
+                        <label>Job</label>
+                    </div>
+                    <div class="section-item">
+                        <label>company</label>
+                    </div>
+                    <div class="section-item">
+                        <label>sector</label>
+                    </div>
+                    <div class="section-item">
+                        <label>city, country</label>
+                    </div>
+                    <div class="section-item">
+                        <label>start date - end date</label>
+                    </div>
+                    <div class="section-item">
+                        <label>Roles and Responsibilities</label>
+                        <div><span>Role 1</span><span> Role 2</span></div>
+                    </div>
+                    <div> extended fields ...</div>
+                </div>
+            </div>
+        </div>
+        <div class="section-body">
+            <h2>${this.translate.instant('job_seeker.education')}</h2>
+            <div class="d-flex w-100">
+                <div class="d-flex w-100">
+                    <div class="section-item">
+                        <label>city, country</label>
+                    </div>
+                    <div class="section-item">
+                        <label>Education Qualification</label>
+                    </div>
+                    <div class="section-item">
+                        <label>Grading System</label>
+                    </div>
+                    <div class="section-item">
+                        <label>Grade</label>
+                    </div>
+                    <div class="section-item">
+                        <label>start date - end date</label>
+                    </div>
+                    <div> extended fields ...</div>
+                </div>
+            </div>
+        </div>
+        <div class="section-body">
+            <h2>Education</h2>
+            <div class="d-flex w-100">
+                <div class="d-flex w-100">
+                    <div class="section-item">
+                        <label>certificate</label>
+                    </div>
+                    <div class="section-item">
+                        <label>Institute Name</label>
+                    </div>
+                    <div class="section-item">
+                        <label>start date - end date</label>
+                    </div>
+                    <div class="section-item">
+                        <label>Doc link</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-body">
+            <h2>Skill</h2>
+            <div class="d-flex w-100">
+                <div class="d-flex w-100">
+                    <div class="section-item">
+                        <label>Skill</label>
+                        <p>Level</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-body extended-fields-container">
+            <div class="d-flex w-100">
+                <div class="d-flex w-100">
+                    <div class="section-item">
+                        <label>Extended Field 1</label>
+                        <p>Value</p>
+                    </div>
+                    <div class="section-item">
+                        <label>Extended Field 2</label>
+                        <p>Value</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+`);
 	}
 }

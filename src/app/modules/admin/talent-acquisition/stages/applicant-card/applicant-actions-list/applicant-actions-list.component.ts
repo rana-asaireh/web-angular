@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -104,6 +104,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				modal: this.rankApplicationModal,
 				title: 'talent_acquisition.rank_application',
 				isAllowed: this.permissionsService.isAllowedAction('rank_application'),
+			},
+			{
+				key: 'picture_as_pdf',
+				icon: 'picture_as_pdf',
+				type: 'custom',
+				action: () => {
+					this.downloadJobSeekerProfile(this.applicantData.jobseeker);
+				},
+				title: 'candidate_search.download_profile',
+				isAllowed: this.permissionsService.isAllowedAction('download_profile'),
 			},
 			{
 				key: 'show_profile',
@@ -561,6 +571,11 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			apiPaths.files.getFile.replace('{file_key}', fileKey),
 			fileName + '.' + fileExtension[fileExtension.length - 1],
 		);
+	}
+
+	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
+		console.log('jobSeeker', jobSeeker);
+		this.talentAcquisitionService.generatePdfTemplate(jobSeeker);
 	}
 
 	removeFromFolder(): void {
