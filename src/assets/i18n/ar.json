@@ -299,7 +299,7 @@
 			"nationalities": "الجامعات",
 			"genders": "الجنس",
 			"currencies": "العملات",
-			"notice_periods": "Notice Periods"
+			"notice_periods": "فترات الإشعار"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
