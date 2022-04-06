@@ -63,6 +63,13 @@ export const ADMIN_ROLES = {
 	EMAIL_TEMPLATES_LIST: 'emailTemplates_list',
 	EMAIL_TEMPLATES_UPDATE: 'emailTemplates_update',
 	JOB_APPLICATION_LIST: 'jobApplication_list',
+	JOB_APPLICATION_ADD_TAG: 'jobApplication_add_tag',
+	JOB_APPLICATION_RATE_APPLICANT: 'jobApplication_rate_applicant',
+	JOB_APPLICATION_SHOW_APPLICANT_HISTORY: 'jobApplication_show_applicant_history',
+	JOB_APPLICATION_REJECT_APPLICANT: 'jobApplication_reject_applicant',
+	JOB_APPLICATION_SHOW_APPLICANT_CV: 'show_applicant_cv',
+	JOB_APPLICATION_SHARE_WITH_AGENCY: 'share_to_agency',
+	JOB_APPLICATION_APPLY_APPLICANT: 'apply_applicant',
 	SECTORS_DELETE: 'sectors_delete',
 	SECTORS_UPDATE: 'sectors_update',
 	SECTORS_CREATE: 'sectors_create',
@@ -117,6 +124,8 @@ export const ADMIN_ROLES = {
 	FOLDERS_CREATE: 'folders_create',
 	FOLDERS_UPDATE: 'folders_update',
 	FOLDERS_DELETE: 'folders_delete',
+	FOLDERS_ADD_TO_FOLDER: 'folders_add_to_folder',
+	FOLDERS_REMOVE_FROM_FOLDER: 'remove_from_folder',
 	SALARY_RANGE_LIST: 'salaryRange_list',
 	SALARY_RANGE_CREATE: 'salaryRange_create',
 	SALARY_RANGE_UPDATE: 'salaryRange_update',
@@ -148,6 +157,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_HIRING_PROCESS: 'jobApplication_hiring_process',
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
+	JOB_APPLICATION_RANK: 'jobApplication_rank',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
@@ -231,6 +241,9 @@ export const ADMIN_ROLES = {
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	DASHBOARD_VIEW: 'dashboard_view',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
+	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
+	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
+	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -343,45 +356,6 @@ export const FIXED_ROLES_KEYS = {
 	APPROVER: 'approver',
 	OFFICER: 'onboarding_officer',
 };
-
-export const NOTICE_PERIODS = [
-	// hardcoded based on BE team request
-	{
-		id: 0,
-		key: '1 week',
-		value: '1 week',
-	},
-	{
-		id: 1,
-		key: '2 weeks',
-		value: '2 weeks',
-	},
-	{
-		id: 2,
-		key: '3 weeks',
-		value: '3 weeks',
-	},
-	{
-		id: 3,
-		key: '1 month',
-		value: '1 month',
-	},
-	{
-		id: 4,
-		key: '2 months',
-		value: '2 months',
-	},
-	{
-		id: 5,
-		key: '3 months',
-		value: '3 months',
-	},
-	{
-		id: 6,
-		key: '6 months',
-		value: '6 months',
-	},
-];
 
 export const APPLICATION_STAGES = {
 	APPLICATION: 'Applications',
@@ -610,6 +584,7 @@ export enum DROPDOWN_VALUES {
 	MARITAL_STATUS = 'maritalStatus',
 	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
 	CURRENCIES = 'currencies',
+	NOTICE_PERIODS = 'noticePeriods',
 }
 
 export const COPY_JOB_POST_TYPES = {

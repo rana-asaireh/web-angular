@@ -65,6 +65,7 @@ export class ProfileBaseComponent implements OnInit {
 				'marital_status',
 				'current_job_type',
 				'second_nationality',
+				'notice_period',
 			].map((value: string) => {
 				if (this.fields && this.fields[value]) {
 					if (value === 'languages') {

@@ -1,7 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { LANGUAGE } from '@shared/constants';
+import { FIXED_ROLES_KEYS, LANGUAGE } from '@shared/constants';
 import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
 import { UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
@@ -130,6 +130,11 @@ export class CurrentUserService {
 	hasFixedRole(role: string): boolean {
 		const fixedRoles = this.getUserRoles();
 		return fixedRoles.indexOf(role) > -1;
+	}
+
+	hasOnlyOneFixedRole(role: string): boolean {
+		const fixedRoles = this.getUserRoles();
+		return fixedRoles.length === 1 && fixedRoles[0] === role;
 	}
 
 	/**
@@ -265,5 +270,37 @@ export class CurrentUserService {
 				return '/system-admin';
 		}
 		return '';
+	}
+
+	/**
+	 * check if the current user roles has recruiter
+	 * @returns boolean
+	 */
+	isRecruiter(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER);
+	}
+
+	/**
+	 * check if the current user roles has hiring manager
+	 * @returns boolean
+	 */
+	isHiringManager(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
+	}
+
+	/**
+	 * check if the current user roles has interviewer
+	 * @returns boolean
+	 */
+	isInterviewer(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
+	}
+
+	/**
+	 * check if the current user roles has onboarding
+	 * @returns boolean
+	 */
+	isOnBoarding(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.OFFICER);
 	}
 }

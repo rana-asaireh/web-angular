@@ -109,22 +109,7 @@ export class StagesComponent implements OnInit {
 			this.jobDetails = data;
 			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.setupStagesList(data.stages_clone);
-			this.loadJobRecruiters(data.basic_details.recruiters);
 		});
-	}
-
-	loadJobRecruiters(jobRecruiters: Admin[]): void {
-		this.jobRecruiters = jobRecruiters;
-		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
-		   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
-		   access correctly */
-		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
-			// this means this is the hiring manager of the job
-			// show only the download cv action
-			this.actions.push('show_applicant_cv');
-		} else {
-			this.actions = [];
-		}
 	}
 
 	getWebsiteSettings(): void {
