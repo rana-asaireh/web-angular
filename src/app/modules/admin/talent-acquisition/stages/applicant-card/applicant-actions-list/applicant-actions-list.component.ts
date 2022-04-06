@@ -22,7 +22,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -41,7 +40,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private translateFieldService: TranslateFieldService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -289,9 +287,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			}
 		});
 	}
-	translateField(item: any, key: string): string {
-		return this.translateFieldService.translateField(item, key);
-	}
 	canMoveCandidateToNextStage(): boolean {
 		if (
 			this.applicantData.current_stage.stage.order === STAGE_ORDER.JUNK ||
@@ -300,7 +295,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		) {
 			this.toastService.show(
 				this.translateService.instant('talent_acquisition.cant_move_candidate_from_stage', {
-					current_stage: this.translateField(this.applicantData.current_stage.stage, 'name'),
+					current_stage: this.applicantData.current_stage.stage.name,
 				}),
 				{
 					classname: 'bg-danger text-light',

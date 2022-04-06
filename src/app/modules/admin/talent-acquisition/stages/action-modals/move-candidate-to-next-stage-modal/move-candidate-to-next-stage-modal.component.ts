@@ -7,7 +7,6 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Stage } from '@shared/models/stages.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
@@ -28,7 +27,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private talentAcquisitionService: TalentAcquisitionService,
-		private translateFieldService: TranslateFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,16 +40,12 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.getModalData();
 	}
 
-	translateField(item: any, key: string): string {
-		return this.translateFieldService.translateField(item, key);
-	}
-
 	getModalData(): void {
 		this.modalHeader = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_header', {
-			next_stage: this.translateField(this.nextStage, 'name'),
+			next_stage: this.nextStage.name,
 		});
 		this.modalBody = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_body', {
-			next_stage: this.translateField(this.nextStage, 'name'),
+			next_stage: this.nextStage.name,
 		});
 	}
 

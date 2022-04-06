@@ -37,7 +37,6 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -94,7 +93,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private dynamicDocumentService: DynamicDocumentService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
-		private translateFieldService: TranslateFieldService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
@@ -202,21 +200,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	translateField(item: any, key: string): string {
-		return this.translateFieldService.translateField(item, key);
-	}
-
 	moveToTheNextStage(): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			size: 'lg',
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
 			'talent_acquisition.move_to_stage_confirmation_popup_header',
-			{ next_stage: this.translateField(this.nextStage, 'name') },
+			{ next_stage: this.nextStage?.name },
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.move_to_stage_confirmation_popup_body',
-			{ next_stage: this.translateField(this.nextStage, 'name') },
+			{ next_stage: this.nextStage?.name },
 		);
 		modalReference.result.then(
 			() => {
