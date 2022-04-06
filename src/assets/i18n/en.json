@@ -844,6 +844,7 @@
             "create": "Create New Organization",
             "update": "Update Organization",
             "name": "Name",
+            "level_name":"Level Name",
             "unit_name_in_AR": "Unit Name in Arabic",
             "unit_name_in_EN": "Unit Name in English",
             "Actions": "Actions",
