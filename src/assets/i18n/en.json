@@ -316,7 +316,8 @@
             "project_fields": "Project Fields",
             "project_subfields": "Project Subfields",
             "certificates": "Certificates",
-            "currencies": "Currencies"
+            "currencies": "Currencies",
+            "notice_periods": "Notice Periods"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -1665,6 +1666,7 @@
         "linkedin_url": "linkedin",
         "facebook_url": "facebook",
         "twitter_url": "twitter",
+        "whatsapp_url": "whatsapp",
         "skype": "skype",
         "linkedin_url_placeholder": "https://linkedin.com/in/",
         "facebook_url_placeholder": "https://facebook.com/",
@@ -1883,7 +1885,8 @@
         "clear": "Clear",
         "download_all": "Download All",
         "get_file": "Get File",
-        "or": "Or"
+        "or": "Or",
+        "advanced_filter": "Advanced Filter"
     },
     "forget_password": {
         "forget_password": "Forget Password",
