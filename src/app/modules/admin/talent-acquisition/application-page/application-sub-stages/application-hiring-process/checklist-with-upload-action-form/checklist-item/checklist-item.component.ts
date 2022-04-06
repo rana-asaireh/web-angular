@@ -4,7 +4,6 @@ import {
 	CHECKLIST_STATUS_CODE,
 	IN_CHARGE,
 	INPUT_BUILDER_TYPES,
-	VISA_STATUSES_KEYS,
 	DROPDOWN_VALUES,
 	VISA_MANAGEMENT,
 	DYNAMIC_DOCUMENT,
@@ -56,7 +55,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() itemValue: ChecklistResponse | undefined;
 	@Input() application!: Applicant;
 	@Output() checklistItemUpdated = new EventEmitter();
-	@Output() noVisaNeeded = new EventEmitter();
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	formGroup: FormGroup | undefined;
 	inputField!: InputBase;
@@ -123,28 +121,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (!this.isVisaDropdown) {
 			this.checklistItemInputDefinition = this.item.input_definition;
 		}
-		this.needsVisa =
-			this.isVisaDropdown &&
-			// if jobseeker current country of residence is not same as job location
-			(this.application.jobseeker.current_country_of_residence?._id !==
-				this.application.job_post.extra_details.job_country._id ||
-				// if jobseeker current country of residence is same as job location and visa is not transferable
-				(this.application.jobseeker.current_country_of_residence._id ===
-					this.application.job_post.extra_details.job_country._id &&
-					(this.application.jobseeker.visa_status as any).key !==
-						VISA_STATUSES_KEYS.RESIDENT_VISA_TRANSFERABLE)) &&
-			// if jobseeker nationality is not same as job location
-			this.application.jobseeker.nationality._id !== this.application.job_post.extra_details.job_country._id;
-		if (this.needsVisa) {
-			if (this.isCandidate) {
-				this.prepareInputPainterDataForVisaItem(true);
-			} else {
-				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
-			}
-		}
-		if (this.isVisaDropdown && !this.needsVisa) {
-			this.noVisaNeeded.emit();
-		}
+		this.needsVisa = this.checklistAction.isVisaNeeded(this.application, this.item);
 	}
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {

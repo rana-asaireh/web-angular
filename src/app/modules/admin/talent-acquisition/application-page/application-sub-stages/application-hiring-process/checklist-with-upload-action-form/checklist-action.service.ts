@@ -5,7 +5,9 @@ import { Observable } from 'rxjs';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { map } from 'rxjs/operators';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { CHECKLIST_STATUS_CODE } from '@shared/constants';
+import { CHECKLIST_STATUS_CODE, VISA_MANAGEMENT, VISA_STATUSES_KEYS } from '@shared/constants';
+import { Applicant } from '@shared/models/applicant';
+import { CheckListItem } from '@shared/models/stages.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -82,23 +84,24 @@ export class ChecklistActionService {
 			);
 	}
 
-	checkIfCheckListWithUploadStageReady1(checklistValues: ChecklistResponse[] | undefined): boolean {
-		let isAllCheckListItemReady = true;
-		if (checklistValues) {
-			checklistValues.forEach(checklist => {
-				if (checklist.actions) {
-					if (checklist.actions[0].input_definition?.answer !== undefined) {
-						if (checklist.actions[0].response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED) {
-							isAllCheckListItemReady = false;
-						}
-					} else {
-						isAllCheckListItemReady = false;
-					}
-				}
-			});
-		}
-		return isAllCheckListItemReady;
+	isVisaNeeded(application: Applicant, item: CheckListItem): boolean {
+		const isVisaDropdown = item.input_definition?.type === VISA_MANAGEMENT;
+		const needsVisa =
+			isVisaDropdown &&
+			// if jobseeker current country of residence is not same as job location
+			(application.jobseeker.current_country_of_residence?._id !==
+				application.job_post.extra_details.job_country._id ||
+				// if jobseeker current country of residence is same as job location and visa is not transferable
+				(application.jobseeker.current_country_of_residence._id ===
+					application.job_post.extra_details.job_country._id &&
+					(application.jobseeker.visa_status as any).key !==
+						VISA_STATUSES_KEYS.RESIDENT_VISA_TRANSFERABLE)) &&
+			// if jobseeker nationality is not same as job location
+			application.jobseeker.nationality._id !== application.job_post.extra_details.job_country._id;
+
+		return isVisaDropdown && needsVisa;
 	}
+
 	checkIfCheckListWithUploadStageReady(checklistValues: ChecklistResponse[] | undefined): boolean | undefined {
 		const result = checklistValues?.every(this.checkAllCheckListWithUploadReady);
 		return result;

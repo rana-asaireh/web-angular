@@ -20,7 +20,6 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
-	@Output() noVisaNeeded = new EventEmitter();
 	checklistItems: CheckListItem[] = [];
 
 	constructor(private currentUserService: CurrentUserService) {}
