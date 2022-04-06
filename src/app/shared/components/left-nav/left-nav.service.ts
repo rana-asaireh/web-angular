@@ -232,6 +232,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/locations',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.notice_periods',
+										link: '/admin/dropdown-values/job-seeker/notice-periods',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -321,6 +326,11 @@ export class LeftNavService {
 									{
 										title: 'settings.dropdown_values.age_groups',
 										link: '/admin/dropdown-values/job-post/age-groups',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.notice_periods',
+										link: '/admin/dropdown-values/job-post/notice-periods',
 										hasPermission: true,
 									},
 								],
