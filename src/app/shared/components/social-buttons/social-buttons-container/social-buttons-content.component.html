@@ -11,8 +11,14 @@
 	[ngbTooltip]="'job_seeker.twitter_url' | translate"
 ></a>
 <a
-	class="btn-link icomoon-linkedin fs-40"
+	class="btn-link icomoon-linkedin fs-40 mr-3"
 	[href]="'https://www.linkedin.com/sharing/share-offsite/?url=' + url"
 	target="_blank"
 	[ngbTooltip]="'job_seeker.linkedin_url' | translate"
+></a>
+<a
+	class="btn-link icomoon-whatsapp fs-40"
+	[href]="'https://api.whatsapp.com/send?text=' + url"
+	target="_blank"
+	[ngbTooltip]="'job_seeker.whatsapp_url' | translate"
 ></a>

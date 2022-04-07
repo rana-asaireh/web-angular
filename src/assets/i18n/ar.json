@@ -298,7 +298,8 @@
 			"certificates": "الشهادات",
 			"nationalities": "الجامعات",
 			"genders": "الجنس",
-			"currencies": "العملات"
+			"currencies": "العملات",
+			"notice_periods": "فترات الإشعار"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -1592,6 +1593,7 @@
 		"linkedin_url": "ينكدين",
 		"facebook_url": "فيسبوك",
 		"twitter_url": "تويتر",
+		"whatsapp_url": "واتس اب",
 		"skype": "سكايب",
 		"linkedin_url_placeholder": "https://linkedin.com/in/",
 		"facebook_url_placeholder": "https://facebook.com/",
@@ -1795,7 +1797,8 @@
 		"submit_pdf": "حفظ PDF",
 		"clear": "مسح",
 		"download_all": "تحميل الكل",
-		"or": "أو"
+		"or": "أو",
+		"advanced_filter": "تصفية متقدم"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

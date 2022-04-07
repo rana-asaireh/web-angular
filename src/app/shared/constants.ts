@@ -231,6 +231,9 @@ export const ADMIN_ROLES = {
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	DASHBOARD_VIEW: 'dashboard_view',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
+	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
+	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
+	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -343,45 +346,6 @@ export const FIXED_ROLES_KEYS = {
 	APPROVER: 'approver',
 	OFFICER: 'onboarding_officer',
 };
-
-export const NOTICE_PERIODS = [
-	// hardcoded based on BE team request
-	{
-		id: 0,
-		key: '1 week',
-		value: '1 week',
-	},
-	{
-		id: 1,
-		key: '2 weeks',
-		value: '2 weeks',
-	},
-	{
-		id: 2,
-		key: '3 weeks',
-		value: '3 weeks',
-	},
-	{
-		id: 3,
-		key: '1 month',
-		value: '1 month',
-	},
-	{
-		id: 4,
-		key: '2 months',
-		value: '2 months',
-	},
-	{
-		id: 5,
-		key: '3 months',
-		value: '3 months',
-	},
-	{
-		id: 6,
-		key: '6 months',
-		value: '6 months',
-	},
-];
 
 export const APPLICATION_STAGES = {
 	APPLICATION: 'Applications',
@@ -610,6 +574,7 @@ export enum DROPDOWN_VALUES {
 	MARITAL_STATUS = 'maritalStatus',
 	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
 	CURRENCIES = 'currencies',
+	NOTICE_PERIODS = 'noticePeriods',
 }
 
 export const COPY_JOB_POST_TYPES = {
