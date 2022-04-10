@@ -62,18 +62,18 @@ export class AcceptOfferModalComponent implements OnInit {
 			this.formGroup.value.pad_signature = '';
 		}
 		if (
-			!this.isSignatureRequired ||
+			(this.formGroup.valid && !this.isSignatureRequired) ||
 			(this.isSignatureRequired &&
 				(this.formGroup.value.pad_signature || this.formGroup.value.signature_image) &&
 				((this.isJoiningDateRequired && this.formGroup.value.joining_date) || !this.isJoiningDateRequired))
 		) {
-			return;
+			this.activeModal.close(this.formGroup.value);
 		} else if (this.isJoiningDateRequired && !this.formGroup.value.joining_date) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_joining_date'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-		} else {
+		} else if (this.isSignatureRequired) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
