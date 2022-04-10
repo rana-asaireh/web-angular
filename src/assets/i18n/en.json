@@ -232,7 +232,9 @@
             "users.create.user_created_success": "User created successfully",
             "users.create.user_updated_success": "User updated successfully",
             "users": "Users",
-            "users.profile_picture_updated_successfully": "Profile picture was updated succesfully!"
+            "users.profile_picture_updated_successfully": "Profile picture was updated successfully!",
+            "users.org_structure": "Select Organization",
+            "users.role": "Select Role"
         },
         "dropdown_values": {
             "sectors": "Sectors",
