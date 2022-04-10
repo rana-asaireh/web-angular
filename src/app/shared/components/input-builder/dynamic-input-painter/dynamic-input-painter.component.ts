@@ -255,6 +255,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
+					placeholder: this.inputData.placeholder,
 					value:
 						this.inputData?.answer &&
 						Array.isArray(this.inputData?.answer) &&

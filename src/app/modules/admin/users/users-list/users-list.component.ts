@@ -116,8 +116,8 @@ export class UsersListComponent implements OnInit {
 					options: roles.docs?.map((role: Role) => {
 						return {
 							_id: role._id,
-							option: role.translations[userLanguage]?.name,
-							label: role.translations[userLanguage]?.name,
+							option: role.translations?.[userLanguage]?.name,
+							label: role.translations?.[userLanguage]?.name,
 						};
 					}),
 				};
