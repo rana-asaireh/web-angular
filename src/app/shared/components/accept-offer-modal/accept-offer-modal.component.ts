@@ -58,12 +58,6 @@ export class AcceptOfferModalComponent implements OnInit {
 		if (this.isJoiningDateRequired) {
 			this.formGroup.value.joining_date = yearMonthDay(this.formGroup.value.joining_date);
 		}
-		if (!this.formGroup.valid) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.some_fields_are_empty'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-		}
 		if (this.formGroup.value.signature_image) {
 			this.formGroup.value.pad_signature = '';
 		}
@@ -73,7 +67,7 @@ export class AcceptOfferModalComponent implements OnInit {
 				(this.formGroup.value.pad_signature || this.formGroup.value.signature_image) &&
 				((this.isJoiningDateRequired && this.formGroup.value.joining_date) || !this.isJoiningDateRequired))
 		) {
-			this.activeModal.close(this.formGroup.value);
+			return;
 		} else if (this.isJoiningDateRequired && !this.formGroup.value.joining_date) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_joining_date'), {
 				classname: 'bg-danger text-light',
