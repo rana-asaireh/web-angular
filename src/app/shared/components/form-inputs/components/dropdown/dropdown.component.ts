@@ -11,7 +11,7 @@ import { DEBOUNCE_TIME } from '@shared/constants';
 	styleUrls: ['./dropdown.component.scss'],
 })
 export class DropdownComponent implements OnInit, OnChanges {
-	menuModel: null | string = null;
+	menuModel: undefined | string | string[];
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
