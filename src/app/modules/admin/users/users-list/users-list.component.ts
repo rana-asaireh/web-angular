@@ -205,6 +205,7 @@ export class UsersListComponent implements OnInit {
 			page: 1,
 			name: $event.query,
 			email: $event.query,
+			status: $event.filter,
 			...$event,
 		};
 		this.loadUsers();
