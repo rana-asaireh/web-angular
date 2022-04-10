@@ -23,6 +23,7 @@ import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-sch
 import { AgencyService } from '../services/agency.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { apiPaths } from '@shared/api-paths';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-agency-applications-list',
@@ -55,6 +56,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private registrationFormService: RegistrationFormService,
+		private localStorageService: LocalStorageService,
 	) {}
 
 	ngOnInit(): void {
@@ -128,6 +130,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 			...(jobPostId && { job_post: jobPostId }),
 			sort: 'createdAt:-1',
 			page,
+			lang: this.localStorageService.getLocalStorageItem('language'),
 		};
 		this.agencyService.getUploadedApplicationsToJobPost(this.params).subscribe((data: ElasticResponse) => {
 			const response = this.processFilterService.parseResponse({
