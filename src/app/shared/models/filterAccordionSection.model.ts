@@ -4,6 +4,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Item } from './dropdown-values.model';
 import { Agency } from './agency.model';
 import { DynamicInput } from './dynamic-input.model';
+import { NoticePeriod } from './notice-period.model';
 
 export interface FilterAccordionSectionBasicChild {
 	name?: string;
@@ -165,7 +166,7 @@ export interface Filters {
 	marital_statuses?: MaritalStatus[];
 	type_of_user?: TypeOfUser[];
 	current_job_type?: CurrentJobType[];
-	notice_period?: any[];
+	notice_period?: NoticePeriod[];
 	agency?: Agency[];
 }
 

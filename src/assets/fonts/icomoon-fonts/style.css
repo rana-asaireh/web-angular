@@ -89,3 +89,6 @@
 .icomoon-project-base:before {
 	content: '\e914';
 }
+.icomoon-whatsapp:before {
+	content: "\e915";
+}
