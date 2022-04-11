@@ -135,6 +135,7 @@ export class AllJobsComponent implements OnInit {
 			...this.params,
 			page,
 			lang: this.currentUserService.getCurrentLanguage(),
+			public_jobs: true,
 		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
