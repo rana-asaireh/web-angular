@@ -16,6 +16,9 @@ export class PermissionsService {
 	) {}
 
 	isAllowedAction(action: string = '', additionalData: any = {}): boolean {
+		if (this.currentUserService.isSuperAdmin()) {
+			return true;
+		}
 		if (action === 'share_to_agency') {
 			// get matched object from stages_clone with current stage
 			const matchedCurrentStageCopy = additionalData.jobDetails?.stages_clone?.find((stage: Stage) => {
@@ -60,21 +63,17 @@ export class PermissionsService {
 				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT)
 			);
 		} else if (
-			action === 'rank_application' ||
 			action === 'reject_applicant' ||
+			action === 'show_applicant_cv' ||
 			action === 'add_tag' ||
 			action === 'rate_applicant' ||
 			action === 'show_applicant_history' ||
 			action === 'add_to_folder'
 		) {
-			return !this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
-		} else if (action === 'view_documents') {
-			return (
-				this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS)
-			);
+			return !this.currentUserService.hasOnlyOneFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
+		} else {
+			return this.currentUserService.isSuperAdmin() || this.currentUserService.hasPermission(action);
 		}
-		return true;
 	}
 
 	hasAccessToAllStages(recruiters: Admin[]): boolean {

@@ -5,7 +5,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
@@ -22,6 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -40,6 +41,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private userService: CurrentUserService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -96,14 +98,18 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				modal: this.viewDocumentsModal,
 				size: 'lg',
 				title: 'talent_acquisition.view_documents',
-				isAllowed: this.permissionsService.isAllowedAction('view_documents'),
+				isAllowed:
+					this.userService.isRecruiter() ||
+					this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
 			},
 			{
 				key: 'rank_application',
 				icon: 'trending_up',
 				modal: this.rankApplicationModal,
 				title: 'talent_acquisition.rank_application',
-				isAllowed: this.permissionsService.isAllowedAction('rank_application'),
+				isAllowed:
+					this.userService.isRecruiter() ||
+					this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RANK),
 			},
 			{
 				key: 'show_profile',
@@ -115,14 +121,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					);
 				},
 				title: 'candidate_search.show_profile',
-				isAllowed: this.permissionsService.isAllowedAction('show_profile'),
+				isAllowed: true,
 			},
 			{
 				key: 'profile_video',
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
-				isAllowed: this.permissionsService.isAllowedAction('profile_video'),
+				isAllowed: true,
 			},
 			{
 				key: 'reject_applicant',
@@ -179,7 +185,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
-				isAllowed: this.permissionsService.isAllowedAction('remove_from_folder'),
+				isAllowed:
+					this.userService.isRecruiter() || this.permissionsService.isAllowedAction('remove_from_folder'),
 			},
 			{
 				actionName: 'shareToAgency',
@@ -191,10 +198,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.share_with_agency',
 				message: 'share_with_agency',
 				type: 'custom',
-				isAllowed: this.permissionsService.isAllowedAction('share_to_agency', {
-					applicationData: this.applicantData,
-					jobDetails: this.jobDetails,
-				}),
+				isAllowed:
+					this.userService.isRecruiter() ||
+					this.permissionsService.isAllowedAction('share_to_agency', {
+						applicationData: this.applicantData,
+						jobDetails: this.jobDetails,
+					}),
 			},
 			{
 				key: 'view_internal_database_fields',
@@ -248,7 +257,11 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
 				title: 'candidate_search.show_job_details',
-				isAllowed: this.permissionsService.isAllowedAction('show_job_details'),
+				isAllowed:
+					this.userService.isRecruiter() ||
+					this.userService.isHiringManager() ||
+					this.userService.isOnBoarding() ||
+					this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_POST_DETAILS),
 			},
 		];
 
@@ -271,11 +284,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
-			if (!this.actions.length) {
-				this.actions = this.actionsList;
-			} else {
-				this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.key) > -1);
-			}
+			// if (!this.actions.length) {
+			// 	this.actions = this.actionsList;
+			// } else {
+			// 	this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.key) > -1);
+			// }
+			this.actions = this.actionsList;
 		});
 	}
 
