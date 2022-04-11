@@ -256,3 +256,15 @@
 		right: 10px;
 	}
 }
+
+.filter-style {
+	display: flex;
+	justify-content: space-between;
+	flex-direction: row-reverse;
+	> span {
+		margin: 0 !important;
+	}
+	.title-header {
+		font-weight: bold;
+	}
+}

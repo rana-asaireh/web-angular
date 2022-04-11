@@ -75,7 +75,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		// const isReset = !this.dynamicFilterService.isThereSharedElements(filtersKeys, Object.keys(this.activatedRoute.snapshot.queryParams)) || Object.keys(this.activatedRoute.snapshot.queryParams).length
 		// console.log('isReset', isReset);
 		this.queryParamsChanged.emit();
-		console.log('this.queryParamsChanged.emit()');
 	}
 
 	fillFilterSections(): void {

@@ -35,6 +35,7 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -82,6 +83,8 @@ export class StagesComponent implements OnInit {
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	msalAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
+	searchData!: ElasticResponse;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -235,6 +238,7 @@ export class StagesComponent implements OnInit {
 		}
 
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
+			this.searchData = JSON.parse(JSON.stringify(data));
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;

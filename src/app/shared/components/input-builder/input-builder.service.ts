@@ -49,7 +49,7 @@ export class InputBuilderService {
 					with_comment: option.withComment || false,
 				};
 			}),
-			searchable: formValues.searchable,
+			searchable: !!formValues.searchable,
 			dropdown_values_key: formValues.dropdownValues,
 			dependency: formValues.dependency,
 			dynamic_document: formValues.dynamic_document,

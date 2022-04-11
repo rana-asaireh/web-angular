@@ -6,7 +6,8 @@
 	(checkboxUpdated)="optionSelected($event, inputData)"
 	(radioUpdated)="optionSelected($event, inputData)"
 	(dropdownChanged)="dropDownUpdated($event, inputData)"
-	(textBoxUpdated)="textBoxUpdated($event, inputData)"
+	(dropdownCleared)="dropDownItemCleared($event, inputData)"
+	(textBoxChange)="textBoxUpdated($event, inputData)"
 	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
@@ -38,10 +39,3 @@
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
 ></hyr-dropdown-values-renderer>
 <hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>
-<hyr-slider-range
-	*ngIf="inputData && inputData.type === extendedInputBuilderTypes.SLIDER"
-	[fromValue]="inputData.config?.min ? inputData.config?.min : 0"
-	[toValue]="inputData.config?.max ? inputData.config?.max : 10000"
-	class="w-100"
-	(changed)="sliderRangeUpdated($event, inputData)"
-></hyr-slider-range>

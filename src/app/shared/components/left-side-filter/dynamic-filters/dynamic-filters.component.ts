@@ -25,6 +25,8 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	params: any = {};
 	formFieldKeys: string[] = [];
 	currentClickedInput = '';
+	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
+	sliderInitialValues = SLIDER_INITIAL_VALUES;
 
 	constructor(
 		private dynamicFilterService: DynamicFilterService,
@@ -52,12 +54,18 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 						if (dynamicFilterField.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
 							dynamicFilterField.config = {
 								...dynamicFilterField.config,
-								min: SLIDER_INITIAL_VALUES.MIN,
-								max: SLIDER_INITIAL_VALUES.MAX,
+								min: this.activatedRoute.snapshot.queryParams[dynamicFilterField.key + '-from']
+									? this.activatedRoute.snapshot.queryParams[dynamicFilterField.key + '-from']
+									: SLIDER_INITIAL_VALUES.MIN,
+								max: this.activatedRoute.snapshot.queryParams[dynamicFilterField.key + '-to']
+									? this.activatedRoute.snapshot.queryParams[dynamicFilterField.key + '-to']
+									: SLIDER_INITIAL_VALUES.MAX,
 							};
+							// console.log(dynamicFilterField)
 						}
 						dynamicFilterField.keyReference = Math.random();
 					});
+					// console.log(this.dynamicFilterFields)
 				}
 
 				// if there shared strings thenm we have to handle and loop toreset
@@ -95,7 +103,7 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 
 	dropDownUpdated($event: any): void {
 		this.currentClickedInput = $event.event.input.key;
-		this.updateRoute({ key: $event.event.input.key, value: $event.event.id });
+		this.updateRoute({ key: $event.event.input.key, value: $event.event.id ? $event.event.id : null });
 	}
 
 	checkboxUpdated($event: any): void {
@@ -108,16 +116,19 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 
 	phoneUpdated($event: any): void {
 		this.currentClickedInput = $event.event.input.key;
-		this.updateRoute({ key: $event.event.input.key, value: $event.event.control.value });
+		this.updateRoute({
+			key: $event.event.input.key,
+			value: $event.event.control.value ? $event.event.control.value : null,
+		});
 	}
 
-	sliderRangeUpdated($event: any): void {
-		this.currentClickedInput = $event.input.key;
+	sliderRangeUpdated($event: any, input: DynamicInput): void {
+		this.currentClickedInput = input.key;
 		this.updateRoute({
 			key: '',
 			value: {
-				[$event.input.key + '-from']: $event.event.from ? $event.event.from : SLIDER_INITIAL_VALUES.MIN,
-				[$event.input.key + '-to']: $event.event.to ? $event.event.to : SLIDER_INITIAL_VALUES.MAX,
+				[input.key + '-from']: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
+				[input.key + '-to']: $event.to ? $event.to : SLIDER_INITIAL_VALUES.MAX,
 			},
 			type: this.queryKeyTypes.RANGE,
 		});
@@ -125,7 +136,10 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 
 	textBoxUpdated($event: any): void {
 		this.currentClickedInput = $event.input.key;
-		this.updateRoute({ key: $event.event.input.key, value: $event.event.date });
+		this.updateRoute({
+			key: $event.input.key,
+			value: $event.event.control.value ? $event.event.control.value : null,
+		});
 	}
 
 	updateRoute(query: { key: string; value?: any; type?: string }): void {

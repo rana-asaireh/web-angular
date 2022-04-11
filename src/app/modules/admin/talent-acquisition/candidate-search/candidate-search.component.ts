@@ -55,6 +55,12 @@ export class CandidateSearchComponent implements OnInit {
 	loadCandidates(listCandidates: boolean = true): any {
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
 		this.searchQuery.page = this.pagination?.page;
+		Object.keys(this.searchQuery).forEach((prop: string) => {
+			if (!activeCheckboxes[prop] && prop !== 'lang' && prop !== 'page') {
+				delete this.searchQuery[prop];
+			}
+		});
+
 		this.searchQuery = {
 			...this.searchQuery,
 			...activeCheckboxes,
@@ -107,6 +113,8 @@ export class CandidateSearchComponent implements OnInit {
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
 		};
+		console.log('searc f c', this.searchQuery);
+		console.log('this.filterFormGroupValue', this.filterFormGroupValue);
 		if (this.filterFormGroupValue) {
 			this.searchQuery = {
 				...this.searchQuery,

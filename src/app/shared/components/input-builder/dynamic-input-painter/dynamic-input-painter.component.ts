@@ -35,6 +35,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
+	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
@@ -443,6 +444,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	dropDownUpdated($event: any, inputData: DynamicInput): void {
 		this.dropDownChanged.emit({ event: $event, input: inputData });
+	}
+
+	dropDownItemCleared($event: any, inputData: DynamicInput): void {
+		this.dropDownCleared.emit({ event: $event, input: inputData });
 	}
 
 	addCommentControl(): void {
