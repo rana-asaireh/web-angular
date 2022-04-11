@@ -514,7 +514,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			groupClasses: 'col-md-6 mb-3',
 			children: [
 				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
-				{ classes: 'col-md-5 ml-0.5', key: 'immediately' },
+				{ classes: 'col-md-5', key: 'immediately' },
 			],
 			disabled: false,
 		},
