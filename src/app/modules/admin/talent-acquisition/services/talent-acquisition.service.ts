@@ -689,8 +689,10 @@ export class TalentAcquisitionService {
         body {
             margin: 35px;
         }
-        .d-flex {
-            display: flex;
+        .d-block {
+  display: block;
+
+  -webkit-flex-wrap: wrap;
             flex-wrap: wrap;
         }
         .flex-column {
@@ -714,8 +716,9 @@ export class TalentAcquisitionService {
         }
         .section-body {
             margin-top: 20px;
+            min-height: 50px;
         }
-        .section-body h2{
+        .section-body h2 {
             padding-bottom: 5px;
            border-bottom: 1px solid silver;
         }
@@ -723,12 +726,13 @@ export class TalentAcquisitionService {
           align-items: center;
         }
         .section-body div {
-            display: flex;
+            -webkit-flex-wrap: wrap;
             justify-content: space-between;
 
         }
         .section-item {
-             display: flex;
+display: inline-block;
+  -webkit-flex-wrap: wrap;
             flex-direction: column;
             margin-right: 10px;
             margin-top: 6px;
@@ -736,12 +740,15 @@ export class TalentAcquisitionService {
             width: 300px;
             background: #fafafaa3;
             box-sizing: border-box;
+            break-inside: avoid!important;
         }
       section {
-            display: flex;
+display: block;
+  -webkit-flex-wrap: wrap;
             flex-wrap: wrap;
             background: #fafafaa3;
             margin-bottom: 10px;
+
         }
         p {
         padding: 1px 0;
@@ -749,39 +756,42 @@ export class TalentAcquisitionService {
         }
         .section-item label {
         font-weight: bold;
-        }
-        .extended-fields-container {
-            border-top: 1px solid silver;
+        word-break: break-all;
         }
         .main-container {
             color: #ffff;
             padding: 10px 15px;
+        }
+        .d-inline-block {
+         display: inline-block;
         }
         .d-none {
          display: none!important;
         }
         * {
             overflow-wrap: break-word;
-        }
-         *{
             font-family: "Loew Next Arabic";
+
         }
         h2, h6 {
             margin: 4px 0;
         }
+
     </style>
 </head>
 <body class="${translate.currentLang}">
-    <div class="d-flex flex-column w-100">
+    <div class="d-block flex-column w-100">
         <img src="${logo}" alt="profile-pic" style="max-width: 180px; max-height: 180px;margin-bottom: 15px">
-        <div class="d-flex align-items-center main-container" style="background-color: ${document.documentElement.style.getPropertyValue(
+        <div class="align-items-center main-container" style="background-color: ${document.documentElement.style.getPropertyValue(
 			'--primary',
 		)}">
-            <img src="${apiPaths.files.getFile.replace(
-				'{file_key}',
-				jobSeeker.profile_picture,
-			)}" alt="profile-pic" width="120" height="120" class="${jobSeeker.profile_picture ? '' : 'd-none'}">
-            <div class="mx-10">
+            <img class="d-inline-block ${
+				jobSeeker.profile_picture ? '' : 'd-none'
+			}" src="${apiPaths.files.getFile.replace(
+			'{file_key}',
+			jobSeeker.profile_picture,
+		)}" alt="profile-pic" width="120" height="120">
+            <div class="mx-10 d-inline-block">
                 <h2 class="${jobSeeker.full_name ? '' : 'd-none'}">${jobSeeker.full_name}</h2>
                 <h6> <span class="${
 					jobSeeker.current_city_of_residence?.translations?.[currentLang].job_seeker ? '' : 'd-none'
@@ -801,8 +811,8 @@ export class TalentAcquisitionService {
         </div>
         <div class="section-body">
             <h2>${this.translate.instant('job_seeker.contact_details')}</h2>
-            <div class="d-flex w-100">
-                <div class="d-flex w-100">
+            <div class="d-block w-100">
+                <div class="d-block w-100">
                     <div class="section-item">
                         <label>${this.translate.instant('job_seeker.email')}</label>
                         <p>${jobSeeker.email}</p>
@@ -816,7 +826,7 @@ export class TalentAcquisitionService {
         </div>
         <div class="section-body">
             <h2>${this.translate.instant('job_seeker.general_information')}</h2>
-            <div class="d-flex w-100">
+            <div class="d-block w-100">
                 <div class="section-item ${
 					jobSeeker.nationality?.translations?.[currentLang].job_seeker ? '' : 'd-none'
 				}">
@@ -850,10 +860,6 @@ export class TalentAcquisitionService {
 				}">
                     <label>${this.translate.instant('job_seeker.visa_status')}</label>
                     <p>${jobSeeker.visa_status?.translations?.[currentLang].job_seeker}</p>
-                </div>
-                <div class="section-item ${jobSeeker.driving_license ? '' : 'd-none'}">
-                    <label>${this.translate.instant('job_seeker.driving_license')}</label>
-                    <p>${this.translate.instant('fields_list.' + String(jobSeeker.driving_license))}</p>
                 </div>
                 <div class="section-item ${
 					jobSeeker.sector_experience?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
@@ -893,9 +899,15 @@ export class TalentAcquisitionService {
 							.join(', ');
 					})()}</p>
                 </div>
-                <div class="section-item">
-                    <label>Driving License Issued From</label>
-                    <p>---backend don't return it---</p>
+                 <div class="section-item ${jobSeeker.driving_license ? '' : 'd-none'}">
+                    <label>${this.translate.instant('job_seeker.driving_license')}</label>
+                    <p>${this.translate.instant('fields_list.' + String(jobSeeker.driving_license))}</p>
+                </div>
+                <div class="section-item ${
+					jobSeeker.country_of_issue?.translations?.[currentLang]?.job_seeker ? '' : 'd-none'
+				}">
+                    <label>${this.translate.instant('job_seeker.country_of_issue')}</label>
+                    <p>${jobSeeker.country_of_issue?.translations?.[currentLang]?.job_seeker}</p>
                 </div>
                  <div class="section-item ${jobSeeker.tags?.length ? '' : 'd-none'}">
                     <label>${this.translate.instant('job_seeker.tags')}</label>
@@ -911,7 +923,7 @@ export class TalentAcquisitionService {
         </div>
         <div class="section-body ${jobSeeker.work_experiences?.length ? '' : 'd-none'}">
             <h2>${this.translate.instant('job_seeker.work_experiences')}</h2>
-            <div class="d-flex w-100">
+            <div class="d-block w-100">
             ${(function workExperiences(): any {
 				return jobSeeker.work_experiences
 					?.map((workExperience: any) => {
@@ -955,7 +967,7 @@ export class TalentAcquisitionService {
         </div>
         <div class="section-body ${jobSeeker.education_information?.length ? '' : 'd-none'}">
             <h2>${this.translate.instant('job_seeker.education')}</h2>
-            <div class="d-flex w-100">
+            <div class="d-block w-100">
                  ${(function getEducations(): any {
 						return jobSeeker.education_information
 							.map((education: any) => {
@@ -1000,7 +1012,7 @@ export class TalentAcquisitionService {
         </div>
         <div class="section-body ${jobSeeker.certificates?.length ? '' : 'd-none'}">
             <h2>${this.translate.instant('job_seeker.certificates')}</h2>
-              <div class="d-flex w-100">
+              <div class="d-block w-100">
                  ${(function getCertificates(): any {
 						return jobSeeker.certificates
 							.map((certificate: any) => {
@@ -1045,7 +1057,7 @@ export class TalentAcquisitionService {
         </div>
         <div class="section-body ${jobSeeker.skills?.length ? '' : 'd-none'}">
             <h2>${translate.instant('fields_list.skills')}</h2>
-            <div class="d-flex w-100">
+            <div class="d-block w-100">
                <div class="section-item">
                     ${(function getSkills(): string {
 						return jobSeeker.skills
@@ -1063,9 +1075,10 @@ export class TalentAcquisitionService {
                 </div>
             </div>
         </div>
-        <div class="section-body extended-fields-container">
-            <div class="d-flex w-100">
-                <div class="d-flex w-100">
+        <div class="section-body ${Object.keys(jobSeeker?.custom_fields || {})?.length ? '' : 'd-none'}">
+        <h2>${translate.instant('fields_list.additional_information')}</h2>
+            <div class="d-block w-100">
+                <div class="d-block w-100">
                 ${(function getCustomFields(): any {
 					return Object.keys(jobSeeker?.custom_fields || {})
 						?.map((fieldKey: any) => {

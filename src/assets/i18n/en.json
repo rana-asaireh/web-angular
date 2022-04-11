@@ -1383,6 +1383,7 @@
         }
     },
     "fields_list": {
+        "additional_information": "Additional Information",
         "insert_languages": "Insert Languages",
         "cvs": "Upload CV",
         "registration_form": "Registration Form",

@@ -1309,6 +1309,7 @@
 		}
 	},
 	"fields_list": {
+        "additional_information": "معلومة اضافية",
 		"view_all_jobs": "عرض جميع الوظائف",
 		"registration_form": "نموذج التسجيل",
 		"work_experiences": "خبرة في العمل",
