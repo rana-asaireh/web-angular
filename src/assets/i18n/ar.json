@@ -1479,6 +1479,7 @@
 		"Document": "المستند"
 	},
 	"job_seeker": {
+        "contact_details": "معلومات التواصل",
 		"view_all_jobs": "عرض جميع الوظائف",
 		"registration_form": "نموذج التسجيل",
 		"cvs": "تحميل السيرة الذاتية",

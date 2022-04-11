@@ -1553,6 +1553,7 @@
         "Document": "Document"
     },
     "job_seeker": {
+        "contact_details": "Contact Details",
         "insert_languages": "Insert Languages",
         "cvs": "Upload CV",
         "registration_form": "Registration Form",

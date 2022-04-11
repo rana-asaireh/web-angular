@@ -574,8 +574,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
-		console.log('jobSeeker', jobSeeker);
-		this.talentAcquisitionService.generatePdfTemplate(jobSeeker);
+		this.talentAcquisitionService.generatePdfTemplate(jobSeeker).subscribe((data: any) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
+		});
 	}
 
 	removeFromFolder(): void {
