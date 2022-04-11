@@ -785,9 +785,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	submit(): void {
 		this.interviewForm.markAllAsTouched();
 		if (
-			this.interviewForm.value?.toDate.year < this.interviewForm.value?.date.year ||
-			this.interviewForm.value?.toDate.month < this.interviewForm.value?.date.month ||
-			this.interviewForm.value?.toDate.day < this.interviewForm.value?.date.day
+			this.fromNgbDateToDate(this.interviewForm.value.date).getTime() >
+			fromNgbDateToDate(this.interviewForm.value?.toDate).getTime()
 		) {
 			this.toastService.show(
 				this.translateService.instant('talent_acquisition.ends_date_must_greater_than_start_date'),
