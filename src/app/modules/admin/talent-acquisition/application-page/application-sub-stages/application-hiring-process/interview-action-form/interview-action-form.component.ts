@@ -785,7 +785,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	submit(): void {
 		this.interviewForm.markAllAsTouched();
 		if (
-			this.fromNgbDateToDate(this.interviewForm.value.date).getTime() >
+			fromNgbDateToDate(this.interviewForm.value?.date).getTime() >
 			fromNgbDateToDate(this.interviewForm.value?.toDate).getTime()
 		) {
 			this.toastService.show(
