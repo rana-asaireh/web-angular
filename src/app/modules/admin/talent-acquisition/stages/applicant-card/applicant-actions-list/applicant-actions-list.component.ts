@@ -98,18 +98,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				modal: this.viewDocumentsModal,
 				size: 'lg',
 				title: 'talent_acquisition.view_documents',
-				isAllowed:
-					this.userService.isRecruiter() ||
-					this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
+				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
 			},
 			{
 				key: 'rank_application',
 				icon: 'trending_up',
 				modal: this.rankApplicationModal,
 				title: 'talent_acquisition.rank_application',
-				isAllowed:
-					this.userService.isRecruiter() ||
-					this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RANK),
+				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_RANK),
 			},
 			{
 				key: 'show_profile',
@@ -185,8 +181,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
-				isAllowed:
-					this.userService.isRecruiter() || this.permissionsService.isAllowedAction('remove_from_folder'),
+				isAllowed: this.checkIfActionForRecruiter('remove_from_folder'),
 			},
 			{
 				actionName: 'shareToAgency',
@@ -198,12 +193,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.share_with_agency',
 				message: 'share_with_agency',
 				type: 'custom',
-				isAllowed:
-					this.userService.isRecruiter() ||
-					this.permissionsService.isAllowedAction('share_to_agency', {
-						applicationData: this.applicantData,
-						jobDetails: this.jobDetails,
-					}),
+				isAllowed: this.checkIfActionForRecruiter('share_to_agency', {
+					applicationData: this.applicantData,
+					jobDetails: this.jobDetails,
+				}),
 			},
 			{
 				key: 'view_internal_database_fields',
@@ -258,10 +251,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				},
 				title: 'candidate_search.show_job_details',
 				isAllowed:
-					this.userService.isRecruiter() ||
+					this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_POST_DETAILS) ||
 					this.userService.isHiringManager() ||
-					this.userService.isOnBoarding() ||
-					this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_POST_DETAILS),
+					this.userService.isOnBoarding(),
 			},
 		];
 
@@ -291,6 +283,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			// }
 			this.actions = this.actionsList;
 		});
+	}
+
+	checkIfActionForRecruiter(action: string, additionalData: any = {}): boolean {
+		return this.userService.isRecruiter() || this.permissionsService.isAllowedAction(action, additionalData);
 	}
 
 	showModal(action: any): void {
