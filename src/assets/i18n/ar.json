@@ -374,6 +374,7 @@
 			"job-extra-fields_update": "تحديث الحقول الإضافية للوظيفة",
 			"job-extra-fields_delete": "حذف الحقول الإضافية للوظيفة",
 			"job-exportable-fields": "اذونات الحقول القابلة للتصدير الى اكسل",
+			"job-exportable-fields_list": "قائمة حقول  الوظائف القابلة للتصدير",
 			"job-exportable-fields_create": "إنشاء حقول الوظائف القابلة للتصدير",
 			"job-exportable-fields_update": "تحديث حقول العمل القابلة للتصدير",
 			"evaluationFormThemes": "موضوعات استمارة التقييم",
