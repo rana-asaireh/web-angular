@@ -142,6 +142,8 @@ export class JobDetailsComponent implements OnInit {
 					this.getMainInfoList();
 				}
 				this.updateMeta(data);
+
+				// This code is to handle edge cases in case the cron job didn't run yet
 				const expiryDate = new Date(this.jobDetails.extra_details.expiry_date);
 				const startDate = new Date(this.jobDetails.extra_details.start_date);
 				const currentDate = new Date();
