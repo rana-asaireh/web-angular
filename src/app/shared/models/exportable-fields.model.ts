@@ -1,4 +1,5 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
+import { Translation } from './translations.model';
 export interface ExportableField {
 	_id: string;
 	name: string;
@@ -8,6 +9,7 @@ export interface ExportableField {
 	deleted: boolean;
 	label: string;
 	extra: boolean;
+	translations: Translation;
 }
 
 export interface ExportableFieldsList extends PaginatedResponse {

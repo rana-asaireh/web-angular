@@ -1,6 +1,6 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
 import { LeftNavItem } from '@shared/models/left-nav.model';
-import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
+import { ADMIN_ROLES, EXPORTABLE_FIELD_TYPE, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
@@ -506,14 +506,25 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
 					},
 					{
-						title: 'settings.extra_fields.extra_fields_menu_item',
-						link: '/admin/job-extra-fields',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
-					},
-					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
-						link: '/admin/job-exportable-fields',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_LIST),
+						link: '',
+						children: [
+							{
+								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_POST}_exportable_fields`,
+								link: '/admin/exportable-fields/' + EXPORTABLE_FIELD_TYPE.JOB_POST,
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_LIST,
+								),
+							},
+							{
+								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_APPLICATION}_exportable_fields`,
+								link: '/admin/exportable-fields/' + EXPORTABLE_FIELD_TYPE.JOB_APPLICATION,
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_LIST,
+								),
+							},
+						],
 					},
 					{
 						title: 'settings.form_builder.reg_form_builder',

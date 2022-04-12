@@ -128,11 +128,13 @@
 	"settings": {
 		"exportable_fields": {
 			"extra": "حقل اضافي",
-			"exportable_fields_menu_item": "حقول الوظيفة المصدرة الى الاكسل",
+			"exportable_fields_menu_item": "الحقول المصدرة الى الإكسل",
 			"exportable_fields": "الحقول المصّدرة",
 			"not_exportable_fields": "الحقول المستثنى",
 			"updated_successfully": "تمت العمليه بنجاح",
-			"update": "تعديل"
+			"update": "تعديل",
+			"job-post_exportable_fields": "حقول الوظيفة المصدرة الى الاكسل",
+            "job-application_exportable_fields": "حقول الطلب المصدرة الى الاكسل"
 		},
 		"extra_fields": {
 			"is_exportable": "عرض في الاكسل؟",
@@ -405,6 +407,7 @@
 			"formField_delete": "حذف حقل النموذج",
 			"jobApplication_skip_stage": "طلب وظيفة - تخطي المرحلة",
 			"jobApplication_view_documents": "طلب توظيف - عرض الوثيقة",
+			"jobApplication_export": "طلب توظيف - تصدير",
 			"interview_slots_create": "انشاء مقابلة جماعية",
 			"interview_slots_list": "قائمة المقابلات الجماعية",
 			"candidateInterviewSlot": "خانة مقابلة المرشح",
@@ -2098,7 +2101,8 @@
 		"note": "ملاحظة",
 		"age_group": "الفئة العمرية",
 		"targeted_jobseeker_registration_forms": "استمارات تسجيل الباحثين عن عمل المستهدفة",
-		"registration_forms": "نماذج التسجيل"
+		"registration_forms": "نماذج التسجيل",
+		"export_applications": "تصدير الطلبات"
 	},
 	"talent_acquisition": {
 		"handled_by": "تمت من خلال {{handledBy}}",

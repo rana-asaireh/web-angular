@@ -148,6 +148,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_HIRING_PROCESS: 'jobApplication_hiring_process',
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
+	JOB_APPLICATION_EXPORT: 'jobApplication_export',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
@@ -426,6 +427,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	COPY_JOB_POST: 'copy_job_post',
 	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
 	EXPORT_JOB: 'export_job',
+	EXPORT_APPLICATIONS: 'export_applications',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [
@@ -795,4 +797,9 @@ export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const LOOKUPS = {
 	ALL_CITIES_OPTION: 'ALL_CITIES_OPTION',
 	BOTH_GENDER_OPTION: 'BOTH_GENDER_OPTION',
+};
+
+export const EXPORTABLE_FIELD_TYPE = {
+	JOB_POST: 'job-post',
+	JOB_APPLICATION: 'job-application',
 };
