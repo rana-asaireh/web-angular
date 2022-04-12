@@ -26,11 +26,6 @@
 							placement="bottom"
 						></hyr-search-bar>
 					</div>
-					<hyr-dynamic-filters
-						[searchData]="searchData"
-						[reInitFilterCategoryList]="reInitFilterCategoryList"
-						*ngIf="searchData"
-					></hyr-dynamic-filters>
 					<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
 						<ngb-panel
 							id="panel-{{ i + 1 }}"
@@ -93,6 +88,11 @@
 							</ng-template>
 						</ngb-panel>
 					</ngb-accordion>
+					<hyr-dynamic-filters
+						[searchData]="searchData"
+						[reInitFilterCategoryList]="reInitFilterCategoryList"
+						*ngIf="searchData"
+					></hyr-dynamic-filters>
 				</form>
 			</ng-template>
 		</ngb-panel>

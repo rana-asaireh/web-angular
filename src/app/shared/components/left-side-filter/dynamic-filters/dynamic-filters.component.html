@@ -14,6 +14,7 @@
 	></hyr-dynamic-input-painter>
 
 	<div *ngIf="dynamicField.type === extendedInputBuilderTypes.SLIDER">
+		<label>{{ 'fields_list.' + dynamicField.label | translate }}</label>
 		<hyr-slider-range
 			[from]="dynamicField.config?.min ? dynamicField.config?.min : sliderInitialValues.MIN"
 			[to]="dynamicField.config?.max ? dynamicField.config?.max : sliderInitialValues.MAX"
