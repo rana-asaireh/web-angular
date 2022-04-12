@@ -40,12 +40,6 @@ export class CandidateSearchComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeCandidateSearch();
-		// this.loadCandidateSubject
-		// 	.pipe(
-		// 		debounceTime(DEBOUNCE_TIME),
-		// 		switchMap(() => this.loadCandidates()),
-		// 	)
-		// 	.subscribe(() => {});
 	}
 
 	initializeCandidateSearch(): void {
@@ -81,11 +75,6 @@ export class CandidateSearchComponent implements OnInit {
 				this.filters = response.filters;
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 			});
-		// .pipe(
-		// 	map((data: ElasticResponse) => {
-		//
-		// 	}),
-		// )
 	}
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);

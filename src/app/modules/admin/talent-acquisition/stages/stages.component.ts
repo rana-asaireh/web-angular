@@ -229,6 +229,7 @@ export class StagesComponent implements OnInit {
 				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
 			}),
 			...params,
+			...this.route.snapshot.queryParams,
 		};
 		if (stageId) {
 			this.searchQuery = {
