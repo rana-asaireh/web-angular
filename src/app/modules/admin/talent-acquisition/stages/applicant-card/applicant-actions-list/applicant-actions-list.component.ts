@@ -22,6 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { DownloadProfileService } from '../../../services/download-profile.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -40,6 +41,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private downloadProfileService: DownloadProfileService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -574,7 +576,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
-		this.talentAcquisitionService.generatePdfTemplate(jobSeeker).subscribe((data: any) => {
+		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((data: any) => {
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
 		});
 	}

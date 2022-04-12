@@ -232,7 +232,6 @@ export class StagesComponent implements OnInit {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
-			console.log('applicants', this.applicantsList.docs[0].jobseeker);
 			if (this.selectedAll) {
 				this.setAllSelected(true);
 			}
