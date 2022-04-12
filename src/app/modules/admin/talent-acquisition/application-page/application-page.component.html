@@ -32,16 +32,16 @@
 				>
 			</div>
 		</div>
-		<hyr-applicant-actions-list
-			[applicantData]="application"
-			[jobDetails]="jobPost"
-			(applicationRated)="loadApplication()"
-			*ngIf="isAdmin && jobPost"
-			(tagsAdded)="addTags($event)"
-		></hyr-applicant-actions-list>
-		<div class="align-self-start" *ngIf="isAgency">
-			<hyr-button type="button" classes="btn-primary btn-sm" label="talent_acquisition.back" (clicked)="goBack()">
-			</hyr-button>
+		<div class="d-flex flex-column align-items-end">
+			<hyr-back class="mb-1"></hyr-back>
+
+			<hyr-applicant-actions-list
+				[applicantData]="application"
+				[jobDetails]="jobPost"
+				(applicationRated)="loadApplication()"
+				*ngIf="isAdmin && jobPost"
+				(tagsAdded)="addTags($event)"
+			></hyr-applicant-actions-list>
 		</div>
 	</div>
 	<div class="row mt-2">
