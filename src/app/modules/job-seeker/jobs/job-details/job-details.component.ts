@@ -49,7 +49,7 @@ export class JobDetailsComponent implements OnInit {
 	iconUrl = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
-	ExtraFields: JobExtraFieldInput[] | undefined = [];
+	extraFields: JobExtraFieldInput[] | undefined = [];
 	USER_TYPES = USER_TYPES;
 	websiteSettingsData!: WebsiteSettings;
 
@@ -64,7 +64,7 @@ export class JobDetailsComponent implements OnInit {
 	}
 
 	formatExtraFields(): void {
-		this.ExtraFields = this.jobDetails?.job_extra_fields?.map(field => {
+		this.extraFields = this.jobDetails?.job_extra_fields?.map(field => {
 			field.values = field?.values?.map((value: any) => {
 				const currentValue = { value: '', comment: '' };
 				if (value?.option) {
@@ -83,7 +83,7 @@ export class JobDetailsComponent implements OnInit {
 			}
 			return field;
 		});
-		this.ExtraFields = this.ExtraFields?.filter(
+		this.extraFields = this.extraFields?.filter(
 			field =>
 				this.checkExtraFieldIfExists(field) &&
 				!this.websiteSettingsService.isHiddenField(field.label) &&
