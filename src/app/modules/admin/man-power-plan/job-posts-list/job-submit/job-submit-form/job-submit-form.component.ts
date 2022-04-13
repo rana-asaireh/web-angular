@@ -475,23 +475,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			groupLabel: 'salary_currency',
-			groupClasses: 'col-md-3',
-			children: [
-				{
-					classes: 'col-md',
-					key: 'salaryCurrency',
-					placeHolder: 'salary_currency',
-					options: [],
-					dropDownSearch: (event: any) => {
-						this.loadCurrencies({ term: event.data.term });
-					},
-				},
-			],
-		},
-		{
 			groupLabel: 'monthly_salary_range',
-			groupClasses: 'col-md-6 mb-3',
+			groupClasses: 'col-md-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
@@ -508,7 +493,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				},
 			],
 		},
-
+		{
+			groupLabel: 'salary_currency',
+			groupClasses: 'col-md-3',
+			children: [
+				{
+					classes: 'col-md',
+					key: 'salaryCurrency',
+					placeHolder: 'salary_currency',
+					options: [],
+					dropDownSearch: (event: any) => {
+						this.loadCurrencies({ term: event.data.term });
+					},
+				},
+			],
+		},
 		{
 			groupLabel: 'joining_date',
 			groupClasses: 'col-md-6 mb-3',
