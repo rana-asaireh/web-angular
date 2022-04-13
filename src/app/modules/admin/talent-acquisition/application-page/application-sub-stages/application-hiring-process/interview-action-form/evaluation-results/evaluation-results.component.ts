@@ -39,10 +39,7 @@ export class EvaluationResultsComponent implements OnInit {
 		this.canViewEvaluation =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-				!!this.jobPost.basic_details.recruiters.find(
-					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
-				));
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 		this.prepareAllEvaluationResultsArray();
 		this.getActiveLayout();
 	}
