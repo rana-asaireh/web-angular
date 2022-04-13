@@ -577,11 +577,6 @@ export enum DROPDOWN_VALUES {
 	NOTICE_PERIODS = 'noticePeriods',
 }
 
-export const COPY_JOB_POST_TYPES = {
-	NEW_VACANCY: 'new_vacancy',
-	REPLACEMENT: 'replacement',
-};
-
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',
 	APPROVED: 'approved',
@@ -795,4 +790,10 @@ export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const LOOKUPS = {
 	ALL_CITIES_OPTION: 'ALL_CITIES_OPTION',
 	BOTH_GENDER_OPTION: 'BOTH_GENDER_OPTION',
+};
+
+export const REQUISITION_TYPES = {
+	NEW_VACANCY: 'new_vacancy',
+	REPLACEMENT: 'replacement',
+	ADDITIONAL: 'additional',
 };

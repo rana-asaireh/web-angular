@@ -2098,7 +2098,10 @@
 		"note": "ملاحظة",
 		"age_group": "الفئة العمرية",
 		"targeted_jobseeker_registration_forms": "استمارات تسجيل الباحثين عن عمل المستهدفة",
-		"registration_forms": "نماذج التسجيل"
+		"registration_forms": "نماذج التسجيل",
+		"additional": "إضافي",
+		"requisition_type": "نوع الطلب",
+		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
 		"handled_by": "تمت من خلال {{handledBy}}",

@@ -2241,7 +2241,10 @@
         "applicant_nationality": "Applicant Nationality",
         "age": "Age",
         "applicant_city": "Applicant city",
-        "languages": "Languages"
+        "languages": "Languages",
+        "additional": "Additional",
+        "requisition_type": "Requisition Type",
+        "additional_information": "Additional Information"
     },
     "talent_acquisition": {
         "or": "or",
