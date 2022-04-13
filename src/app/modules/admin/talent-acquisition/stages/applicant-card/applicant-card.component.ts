@@ -13,6 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -27,6 +28,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	@Input() applicantData!: Applicant;
@@ -65,6 +67,21 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
+		this.loadActiveInterviewAndEvaluationResults(
+			this.applicantData._id,
+			this.applicantData.current_stage.stage._id,
+		);
+	}
+
+	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
+		this.talentAcquisitionService
+			.getInterviews({ active_interview: 'active' }, applicationId, '', stageId)
+			.subscribe(activeInterview => {
+				const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
+					.responseData;
+
+				this.selectable = !responseData.docs.length;
+			});
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
