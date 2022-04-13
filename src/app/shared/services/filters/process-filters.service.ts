@@ -107,16 +107,29 @@ export class ProcessFiltersService {
 				// get section key from filter sections based on elasticSearchKey property, if there is no property, take aggregation key
 				const section = filterSections?.find(sectionObject => sectionObject.mapperKey === key);
 				const item: Aggregations = data.aggregations[key];
-				filters[section?.key || key] = item.buckets?.map((bucket: AggregationBucket) => {
-					return {
-						_id: bucket.key,
-						count: bucket.doc_count,
-						value: {
+				if (item.value) {
+					filters[section?.key || key] = item.value.buckets?.map((bucket: AggregationBucket) => {
+						return {
 							_id: bucket.key,
-							job_seeker: bucket.value?.buckets[0]?.key,
-						},
-					};
-				});
+							count: bucket.doc_count,
+							value: {
+								_id: bucket.key,
+								job_seeker: bucket.value?.buckets[0]?.key,
+							},
+						};
+					});
+				} else {
+					filters[section?.key || key] = item.buckets?.map((bucket: AggregationBucket) => {
+						return {
+							_id: bucket.key,
+							count: bucket.doc_count,
+							value: {
+								_id: bucket.key,
+								job_seeker: bucket.value?.buckets[0]?.key,
+							},
+						};
+					});
+				}
 			});
 		}
 		// scroll to top on filters response
