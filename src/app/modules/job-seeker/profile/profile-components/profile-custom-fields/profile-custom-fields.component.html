@@ -150,7 +150,7 @@
 								<img
 									*ngIf="
 										compositeField.type === inputBuilderTypes.UPLOAD &&
-										profileData['custom_fields']?.[field.key]?.[compositeIndex]?.[compositeField.key] &&
+										profileData['custom_fields'][field.key][compositeIndex][compositeField.key] &&
 										isImage(
 											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
 										)
