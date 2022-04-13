@@ -117,21 +117,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					);
 				},
 				title: 'candidate_search.show_profile',
-				isAllowed: true,
+				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS),
 			},
 			{
 				key: 'profile_video',
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
-				isAllowed: true,
+				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS),
 			},
 			{
 				key: 'reject_applicant',
 				icon: 'highlight_off',
 				modal: this.rejectCandidateModal,
 				title: 'talent_acquisition.reject_candidate',
-				isAllowed: this.permissionsService.isAllowedAction('reject_applicant'),
+				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT),
 			},
 			{
 				key: 'show_applicant_cv',
@@ -147,7 +147,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_tags',
 				modal: this.addTagModal,
 				actionName: 'addTag',
-				isAllowed: this.permissionsService.isAllowedAction('add_tag'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
 			},
 			{
 				key: 'rate_applicant',
@@ -155,7 +155,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
-				isAllowed: this.permissionsService.isAllowedAction('rate_applicant'),
+				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
 			},
 			{
 				key: 'show_applicant_history',
@@ -164,7 +164,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				size: 'lg',
-				isAllowed: this.permissionsService.isAllowedAction('show_applicant_history'),
+				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_HISTORY),
 			},
 			{
 				key: 'add_to_folder',
@@ -172,7 +172,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
-				isAllowed: this.permissionsService.isAllowedAction('add_to_folder'),
+				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
 			},
 			{
 				key: 'remove_from_folder',

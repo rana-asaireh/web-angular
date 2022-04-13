@@ -62,17 +62,10 @@ export class PermissionsService {
 				!additionalData?.applicationData?.jobseeker?.from_internal_database &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT)
 			);
-		} else if (
-			action === 'reject_applicant' ||
-			action === 'show_applicant_cv' ||
-			action === 'add_tag' ||
-			action === 'rate_applicant' ||
-			action === 'show_applicant_history' ||
-			action === 'add_to_folder'
-		) {
+		} else if (action === 'show_applicant_cv') {
 			return !this.currentUserService.hasOnlyOneFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
 		} else {
-			return this.currentUserService.isSuperAdmin() || this.currentUserService.hasPermission(action);
+			return this.currentUserService.hasPermission(action);
 		}
 	}
 
