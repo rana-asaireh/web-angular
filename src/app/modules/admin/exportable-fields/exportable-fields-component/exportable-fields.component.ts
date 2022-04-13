@@ -14,7 +14,7 @@ import {
 import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
-	selector: 'hyr-xportable-fields',
+	selector: 'hyr-exportable-fields',
 	templateUrl: './exportable-fields.component.html',
 	styleUrls: ['./exportable-fields.component.scss'],
 })
