@@ -47,6 +47,15 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		private router: Router,
 		private tagsService: TagsService,
 	) {}
+
+	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.currency = settings.default_currency;
+			this.websiteSettings = settings;
+		});
+		this.isCandidateSearch = this.router.url.includes('candidate-search');
+	}
+
 	ngOnChanges(): void {}
 
 	ngAfterViewInit(): void {
@@ -57,14 +66,6 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 			});
 			this.submitSearch(this.searchBarForm.value);
 		}
-	}
-
-	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.currency = settings.default_currency;
-			this.websiteSettings = settings;
-		});
-		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
 
 	addTags(event: any, jobseeker: JobSeeker): void {
