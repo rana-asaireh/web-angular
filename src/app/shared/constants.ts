@@ -67,6 +67,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_RATE_APPLICANT: 'jobApplication_rate_applicant',
 	JOB_APPLICATION_SHOW_APPLICANT_HISTORY: 'jobApplication_show_applicant_history',
 	JOB_APPLICATION_REJECT_APPLICANT: 'jobApplication_reject_applicant',
+
 	SECTORS_DELETE: 'sectors_delete',
 	SECTORS_UPDATE: 'sectors_update',
 	SECTORS_CREATE: 'sectors_create',
@@ -121,6 +122,7 @@ export const ADMIN_ROLES = {
 	FOLDERS_CREATE: 'folders_create',
 	FOLDERS_UPDATE: 'folders_update',
 	FOLDERS_DELETE: 'folders_delete',
+	FOLDERS_ADD_TO_FOLDER: 'folders_add_to_folder',
 	SALARY_RANGE_LIST: 'salaryRange_list',
 	SALARY_RANGE_CREATE: 'salaryRange_create',
 	SALARY_RANGE_UPDATE: 'salaryRange_update',

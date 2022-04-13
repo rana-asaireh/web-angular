@@ -614,6 +614,7 @@
             "salaryRange_update": "Salary Range - Update",
             "folders_list": "Folders - List",
             "folders_delete": "Folders - Delete",
+            "folders_add_to_folder": "Folders - Add to Folder",
             "candidateSearch_list": "Candidate Search - List",
             "candidateSearch_apply": "Candidate Search - Apply",
             "candidateSearch_internal_benchmark": "Candidate Search - Internal Benchmark",
