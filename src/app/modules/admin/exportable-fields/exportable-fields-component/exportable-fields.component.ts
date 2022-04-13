@@ -43,17 +43,17 @@ export class ExportableFieldsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_UPDATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_UPDATE);
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.type = params.get('type') as string;
-			this.loadFields();
+			this.loadFields(this.type);
 		});
 	}
 
-	loadFields(): void {
+	loadFields(type: string): void {
 		this.exportableFieldsService
 			.getList({
-				type: this.type,
+				type,
 				page: this.pagination?.page,
 				sort: 'order:asc',
 				limit: 1000,
@@ -91,7 +91,7 @@ export class ExportableFieldsComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadFields();
+		this.loadFields(this.type);
 	}
 
 	onMoveUp(item: ExportableField): void {
