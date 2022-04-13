@@ -559,7 +559,7 @@
 			"jobPost_change_approvers": "وظيفة - تعديل الموافقين",
 			"jobApplication_stages_control": "طلبات التوظيف - التحكم بالمراحل",
 			"jobApplication_hiring_process": "طلبات التوظيف - عملية التوظيف",
-			"jobApplication_view_documents": "طلبات التوظيف - عرض الوثائق",
+			"job_application_skip_stage": "طلبات التؤظيف - تخطي المراحل",
 			"jobOffer_update": "عرض العمل - تحديث",
 			"jobOffer_list": "عرض العمل - قائمة",
 			"jobOffer_history": "عرض العمل - السجل",
