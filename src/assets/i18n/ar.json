@@ -678,9 +678,13 @@
 			"registrationForm_action": "احداث نموذج التسجيل",
 			"Onboarding officer": "اخصائي التهيئة",
 			"noticePeriods":"فترات الاخطار",
-            "noticePeriods_create":"فترات الاخطار - انشاء",
-            "noticePeriods_update":"فترات الاخطار - تحديث",
-            "noticePeriods_delete":"فترات الاخطار - حذف"
+            "noticePeriods_create":"انشاء فترات الاخطار",
+            "noticePeriods_update":"تحديث فترات الاخطار",
+            "noticePeriods_delete":"حذف فترات الاخطار",
+			"exportableFields": "حقول قابلة للتصدير",
+            "exportableFields_list": "قائمة الحقول قابلة للتصدير",
+            "exportableFields_create": "انشاء الحقول قابلة للتصدير",
+            "exportableFields_update": "تحديث الحقول قابلة للتصدير"
 		},
 		"evaluation_form": {
 			"select_category": "اختر الفئة",
