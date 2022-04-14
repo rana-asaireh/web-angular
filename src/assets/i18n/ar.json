@@ -676,7 +676,11 @@
 			"registrationForm_delete": "حذف نموذج التسجيل",
 			"registrationForm_reorder": "ترتيب نموذج التسجيل",
 			"registrationForm_action": "احداث نموذج التسجيل",
-			"Onboarding officer": "اخصائي التهيئة"
+			"Onboarding officer": "اخصائي التهيئة",
+			"noticePeriods":"فترات الاخطار",
+            "noticePeriods_create":"فترات الاخطار - انشاء",
+            "noticePeriods_update":"فترات الاخطار - تحديث",
+            "noticePeriods_delete":"فترات الاخطار - حذف"
 		},
 		"evaluation_form": {
 			"select_category": "اختر الفئة",

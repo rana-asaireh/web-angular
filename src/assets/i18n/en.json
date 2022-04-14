@@ -743,7 +743,11 @@
             "registrationForm_delete": "Registration Form Delete",
             "registrationForm_reorder": "Registration Form Reorder",
             "registrationForm_action": "Registration Form Action",
-            "Onboarding officer": "Onboarding officer"
+            "Onboarding officer": "Onboarding officer",
+            "noticePeriods":"Notice Periods",
+            "noticePeriods_create":"Notice Periods Create",
+            "noticePeriods_update":"Notice Periods Update ",
+            "noticePeriods_delete":"Notice Periods Delete "
         },
         "evaluation_form": {
             "select_category": "Select Category",
