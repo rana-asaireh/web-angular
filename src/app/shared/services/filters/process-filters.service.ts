@@ -9,9 +9,16 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 	providedIn: 'root',
 })
 export class ProcessFiltersService {
+	allAggregations: Filters = {};
+	elasticKeyMapper = {
+		country: 'countries',
+		city: 'cities',
+		sector: 'sectors',
+	};
+
 	constructor(private route: ActivatedRoute, private router: Router) {}
 
-	processFilters(schema: FilterValueSchema[], onLoad = false, selectedCheckboxes = {}): any {
+	processFilters(schema: FilterValueSchema[], onLoad = false, selectedCheckboxes = {}, keepUrl = false): any {
 		let queryParams = {};
 		schema?.forEach((item: FilterValueSchema) => {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
@@ -28,6 +35,9 @@ export class ProcessFiltersService {
 				...queryParams,
 				...this.route.snapshot.queryParams,
 			};
+			if (keepUrl) {
+				this.setupURLFilters(queryParams, schema, selectedCheckboxes);
+			}
 		} else {
 			this.setupURLFilters(queryParams, schema, selectedCheckboxes);
 		}
@@ -107,7 +117,39 @@ export class ProcessFiltersService {
 				// get section key from filter sections based on elasticSearchKey property, if there is no property, take aggregation key
 				const section = filterSections?.find(sectionObject => sectionObject.mapperKey === key);
 				const item: Aggregations = data.aggregations[key];
-				filters[section?.key || key] = item.buckets?.map((bucket: AggregationBucket) => {
+				if (item.value) {
+					filters[section?.key || key] = item.value.buckets?.map((bucket: AggregationBucket) => {
+						return {
+							_id: bucket.key,
+							count: bucket.doc_count,
+							value: {
+								_id: bucket.key,
+								job_seeker: bucket.value?.buckets[0]?.key,
+							},
+						};
+					});
+				} else {
+					filters[section?.key || key] = item.buckets?.map((bucket: AggregationBucket) => {
+						return {
+							_id: bucket.key,
+							count: bucket.doc_count,
+							value: {
+								_id: bucket.key,
+								job_seeker: bucket.value?.buckets[0]?.key,
+							},
+						};
+					});
+				}
+			});
+		}
+
+		if (data?.all_aggregations?.aggregations) {
+			// prepare filters aggregations
+			Object.keys(data?.all_aggregations?.aggregations || {})?.forEach(key => {
+				// get section key from filter sections based on elasticSearchKey property, if there is no property, take aggregation key
+				const section = filterSections?.find(sectionObject => sectionObject.mapperKey === key);
+				const item: Aggregations = data?.all_aggregations?.aggregations[key];
+				this.allAggregations[section?.key || key] = item.buckets?.map((bucket: AggregationBucket) => {
 					return {
 						_id: bucket.key,
 						count: bucket.doc_count,
@@ -119,13 +161,21 @@ export class ProcessFiltersService {
 				});
 			});
 		}
-		// scroll to top on filters response
+
 		return {
 			// paginated response
 			responseData,
 			// aggregation filters data
 			filters,
 		};
+	}
+
+	getElasticFilterKey(key: string): string {
+		return this.elasticKeyMapper[key];
+	}
+
+	getAllAggregations(): Filters {
+		return this.allAggregations;
 	}
 
 	patchPreviousFilters(

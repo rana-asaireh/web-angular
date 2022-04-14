@@ -1,5 +1,5 @@
 import { ChecklistActionService } from './checklist-action.service';
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
@@ -14,6 +14,7 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() currentStage: Stage | null = null;
 	@Input() jobPost!: JobPostGETModel;
+	@Output() checklistItemUpdated = new EventEmitter();
 	checklistValues!: ChecklistResponse[];
 	loaded = false;
 
@@ -31,6 +32,7 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	}
 
 	loadChecklistValues(): void {
+		this.checklistItemUpdated.emit();
 		this.checklistActionService.getChecklistValues(this.application._id, this.currentStage?._id || '').subscribe(
 			(response: ChecklistResponse[]) => {
 				this.checklistValues = response;

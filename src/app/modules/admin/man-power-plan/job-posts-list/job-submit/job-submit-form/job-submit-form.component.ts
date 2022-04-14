@@ -1306,11 +1306,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 			if (this.formInitialValue.immediately) {
 				this.form.get('immediately')?.setValue(true);
-				const joiningDate = this.extraDetailsFields.find(field => {
+				const joiningDateIndex = this.extraDetailsFields.findIndex(field => {
 					return field.groupLabel === 'joining_date';
 				});
+				const joiningDate = this.extraDetailsFields[joiningDateIndex];
+
 				if (joiningDate) {
 					joiningDate.disabled = true;
+					joiningDate.children = [{ classes: 'col-md-5', key: 'immediately' }];
+					this.extraDetailsFields.splice(joiningDateIndex, 1, { ...joiningDate });
+					this.ref.detectChanges();
 					this.form.controls.joiningDate.disable();
 				}
 			}
@@ -2323,10 +2328,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.isJobRequestLimited.value = event.control.value;
 			this.setJobRequestEndDateValidators(event.control.value);
 		} else if (field?.groupLabel === 'joining_date') {
+			const joiningDateIndex = this.extraDetailsFields.findIndex(extraDetailsField => {
+				return extraDetailsField.groupLabel === 'joining_date';
+			});
 			if (event.control.value) {
+				field.children = [{ classes: 'col-md-5', key: 'immediately' }];
+				this.extraDetailsFields.splice(joiningDateIndex, 1, { ...field });
 				field.disabled = true;
 				this.form.controls.joiningDate.disable();
 			} else {
+				field.children = [
+					{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
+					{ classes: 'col-md-5 p-0', key: 'immediately' },
+				];
+				this.extraDetailsFields.splice(joiningDateIndex, 1, { ...field });
 				field.disabled = false;
 				this.form.controls.joiningDate.enable();
 			}
