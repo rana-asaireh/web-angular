@@ -57,6 +57,7 @@
 			icon="restart_alt"
 			*ngIf="hasReset"
 			(clicked)="reset()"
+			[disabled]="disableReset"
 			[ngbTooltip]="'others.reset' | translate"
 		>
 		</hyr-button>

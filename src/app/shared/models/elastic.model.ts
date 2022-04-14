@@ -12,6 +12,7 @@ export interface AggregationBucket {
 	value: ValueBucket;
 }
 export interface Aggregations {
+	value?: Aggregations;
 	buckets: AggregationBucket[];
 }
 export interface Hit {

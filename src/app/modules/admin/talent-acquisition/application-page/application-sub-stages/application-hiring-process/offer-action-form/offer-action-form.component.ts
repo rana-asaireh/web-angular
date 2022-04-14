@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -18,15 +18,16 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private translationService: TranslateService,
 	) {}
-
 	@Input() applicationId = '';
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
-	activeOffer: HiringOfferModel | undefined;
+	@Input() activeOffer: HiringOfferModel | undefined;
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
-
+	isOfferApprovedByApprovers = false;
+	isOfferApprovedByJobseeker = false;
+	@Output() offerApproved = new EventEmitter<boolean>();
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -65,6 +66,8 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	// 0 rejected 1 accepted 2 pending 3 waiting
 	getApplicationOffers(active: boolean = true): void {
 		if (this.applicationId) {
+			this.isOfferApprovedByJobseeker = false;
+			this.isOfferApprovedByApprovers = false;
 			this.applicationDetailService
 				.getApplicationOffersHistory(this.applicationId, this.application.current_stage.stage._id, active)
 				.subscribe((data: HiringOfferModel[]) => {
@@ -85,6 +88,17 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 									return firstApprover.order - secondApprover.order;
 								},
 							);
+							if (this.activeOffer.approved_by_approvers === 1) {
+								this.isOfferApprovedByApprovers = true;
+							}
+							if (this.activeOffer.approved_by_jobseeker.approved === 1) {
+								this.isOfferApprovedByJobseeker = true;
+							}
+							if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {
+								this.offerApproved.emit(true);
+							} else {
+								this.offerApproved.emit(false);
+							}
 						}
 					}
 				});

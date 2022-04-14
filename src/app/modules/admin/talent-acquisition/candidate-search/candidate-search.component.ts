@@ -121,7 +121,10 @@ export class CandidateSearchComponent implements OnInit {
 		this.filters = null;
 		this.candidates = undefined;
 		this.updateCachedSection = true;
-		this.reInitFilterCategoryList = true;
+		this.reInitFilterCategoryList = false;
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
 		this.searchQuery = {
 			page: 1,
 			term: '',
