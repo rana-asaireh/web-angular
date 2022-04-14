@@ -22,7 +22,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -41,7 +40,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private userService: CurrentUserService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
