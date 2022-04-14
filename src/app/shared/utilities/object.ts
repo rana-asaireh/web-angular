@@ -20,3 +20,40 @@ export function isNotNullable(item: any): boolean {
 	}
 	return false;
 }
+export function compareObject(object1: any, object2: any): boolean {
+	if (object1 === undefined || object2 === undefined) {
+		return false;
+	}
+	if (typeof object1 !== typeof object2) {
+		return false;
+	}
+	if (typeof object1 === 'function' || typeof object2 === 'function') {
+		return false;
+	}
+	if (Array.isArray(object1) && Array.isArray(object2) && object1.length !== object2.length) {
+		return false;
+	}
+	if (Object.keys(object1).length !== Object.keys(object2).length) {
+		return false;
+	}
+	if (Array.isArray(object1)) {
+		return object1.every((field, index) => compareObject(field, object2[index]));
+	}
+	if (
+		typeof object1 === 'bigint' ||
+		typeof object1 === 'boolean' ||
+		typeof object1 === 'number' ||
+		typeof object1 === 'string'
+	) {
+		return object1 === object2;
+	}
+	if (typeof object1 === 'object') {
+		const keys = Object.keys(object1);
+		if (keys.length) {
+			return keys.every(key => {
+				return compareObject(object1[key], object2[key]);
+			});
+		}
+	}
+	return true;
+}
