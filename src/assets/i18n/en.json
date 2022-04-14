@@ -2246,6 +2246,7 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "sort_applicants_by": "Sort Applicants By",
         "or": "or",
         "with_roles": "With roles",
         "shared_applicants": "Shared applicants",

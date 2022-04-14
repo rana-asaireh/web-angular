@@ -235,7 +235,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 			}
 		}
 
-		this.selectedOptionValue = $event.data.control.value;
+		this.selectedOptionValue = $event?.data?.control?.value ? $event?.data?.control?.value : false;
 		this.filterChanged.emit({ section, formGroupValue, selectedCheckboxes: this.selectedCheckboxes });
 	}
 

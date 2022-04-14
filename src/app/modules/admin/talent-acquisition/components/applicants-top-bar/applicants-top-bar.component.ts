@@ -1,11 +1,13 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, APPLICATION_STAGES, FIXED_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, APPLICATION_STAGES, FIXED_ROLES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -36,12 +38,14 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		final_stage: false,
 		count: 0,
 	};
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() jobQuestionnaireId: string | undefined;
 	@Input() isLoading = false;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
+	@Output() sortApplicantsClicked = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
@@ -56,9 +60,36 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	canUploadCV = false;
 	canBulkFeedback = false;
 	canAccessApplicantAnalysis = false;
+	sortApplicantsByList: DynamicInput = {
+		key: 'sort_applicants_by',
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		placeholder: 'talent_acquisition.sort_applicants_by',
+		options: [
+			{ _id: 'rank:desc', option: this.translate.instant('talent_acquisition.rank') },
+			{ _id: 'matching_score:desc', option: this.translate.instant('talent_acquisition.matching_score') },
+			{
+				_id: 'years_of_experience:desc',
+				option: this.translate.instant('talent_acquisition.years_of_experience'),
+			},
+			{
+				_id: 'expected_monthly_salary:desc',
+				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
+			},
+			{ _id: 'application_date:desc', option: this.translate.instant('talent_acquisition.application_date') },
+		],
+		config: {
+			hideTopLabel: true,
+			classes: 'w-100',
+		},
+	};
 
 	ngOnInit(): void {
 		this.initRoles();
+	}
+
+	sortApplicantsBy($event: any): void {
+		this.sortApplicantsClicked.emit({ rank: $event.event.id });
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
