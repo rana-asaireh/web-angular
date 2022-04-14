@@ -98,14 +98,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				modal: this.viewDocumentsModal,
 				size: 'lg',
 				title: 'talent_acquisition.view_documents',
-				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
 			},
 			{
 				key: 'rank_application',
 				icon: 'trending_up',
 				modal: this.rankApplicationModal,
 				title: 'talent_acquisition.rank_application',
-				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_RANK),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RANK),
 			},
 			{
 				key: 'show_profile',
@@ -117,21 +117,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					);
 				},
 				title: 'candidate_search.show_profile',
-				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS),
 			},
 			{
 				key: 'profile_video',
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
-				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS),
 			},
 			{
 				key: 'reject_applicant',
 				icon: 'highlight_off',
 				modal: this.rejectCandidateModal,
 				title: 'talent_acquisition.reject_candidate',
-				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT),
 			},
 			{
 				key: 'show_applicant_cv',
@@ -139,7 +139,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.show_cv',
 				actionName: 'showCV',
 				type: 'link',
-				isAllowed: this.permissionsService.isAllowedAction('show_applicant_cv'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_CV),
 			},
 			{
 				key: 'add_tag',
@@ -155,7 +155,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
-				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
 			},
 			{
 				key: 'show_applicant_history',
@@ -164,7 +164,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				size: 'lg',
-				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_HISTORY),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_HISTORY),
 			},
 			{
 				key: 'add_to_folder',
@@ -172,7 +172,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
-				isAllowed: this.checkIfActionForRecruiter(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
 			},
 			{
 				key: 'remove_from_folder',
@@ -181,7 +181,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
-				isAllowed: this.checkIfActionForRecruiter('remove_from_folder'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER),
 			},
 			{
 				actionName: 'shareToAgency',
@@ -193,7 +193,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.share_with_agency',
 				message: 'share_with_agency',
 				type: 'custom',
-				isAllowed: this.checkIfActionForRecruiter('share_to_agency', {
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY, {
 					applicationData: this.applicantData,
 					jobDetails: this.jobDetails,
 				}),
@@ -250,10 +250,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
 				title: 'candidate_search.show_job_details',
-				isAllowed:
-					this.checkIfActionForRecruiter(ADMIN_ROLES.JOB_POST_DETAILS) ||
-					this.userService.isHiringManager() ||
-					this.userService.isOnBoarding(),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_POST_DETAILS),
 			},
 		];
 
@@ -283,10 +280,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			// }
 			this.actions = this.actionsList;
 		});
-	}
-
-	checkIfActionForRecruiter(action: string, additionalData: any = {}): boolean {
-		return this.userService.isRecruiter() || this.permissionsService.isAllowedAction(action, additionalData);
 	}
 
 	showModal(action: any): void {

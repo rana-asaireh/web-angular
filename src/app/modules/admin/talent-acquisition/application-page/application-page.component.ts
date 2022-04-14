@@ -13,7 +13,6 @@ import { CandidateSearchService } from '../candidate-search/services/candidate-s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
-import { PermissionsService } from '../services/permissions.service';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -39,7 +38,6 @@ export class ApplicationPageComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		private tagsService: TagsService,
-		private permissionsService: PermissionsService,
 	) {}
 
 	ngOnInit(): void {
@@ -76,7 +74,6 @@ export class ApplicationPageComponent implements OnInit {
 			}
 			this.getHiringMgrString();
 			this.getRecruiterString();
-			this.loadJobRecruitersActions(data.basic_details.recruiters);
 		});
 	}
 
@@ -123,15 +120,5 @@ export class ApplicationPageComponent implements OnInit {
 			});
 			this.loadApplication();
 		});
-	}
-
-	loadJobRecruitersActions(jobRecruiters: any[]): void {
-		if (!this.permissionsService.hasAccessToAllStages(jobRecruiters)) {
-			// this means this is the hiring manager of the job
-			// show only the download cv action
-			this.actions.push('show_applicant_cv');
-		} else {
-			this.actions = [];
-		}
 	}
 }
