@@ -1318,6 +1318,7 @@
 		"last_name": "الكنية",
 		"email": "بريد إلكتروني",
 		"date_of_birth": "تاريخ الولادة",
+        "still_working": "ما زلت اعمل",
 		"current_country_of_residence": "بلد الإقامة الحالي",
 		"current_city_of_residence": "مدينة الإقامة الحالية",
 		"visa_status": "حالة التأشيرة",

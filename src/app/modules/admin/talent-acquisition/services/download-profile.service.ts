@@ -323,7 +323,7 @@ display: block;
 </head>
 <body class="${translate.currentLang}">
     <div class="d-block flex-column w-100">
-        <img src="${logo}" alt="profile-pic" style="max-width: 180px; max-height: 180px;margin-bottom: 15px">
+        <img src="${logo}" alt="profile-pic" style="max-width: 150px; max-height: 150px;margin-bottom: 15px">
         <div class="align-items-center main-container" style="background-color: ${document.documentElement.style.getPropertyValue(
 			'--primary',
 		)}">
@@ -432,7 +432,6 @@ display: block;
                     <p>${jobSeeker.years_of_experience}</p>
                 </div>
                 <div class="section-item ${jobSeeker.languages?.length ? '' : 'd-none'}">
-                ${jobSeeker.languages?.length} ---
                     <label>${this.translate.instant('job_seeker.languages')}</label>
                     <p>${this.getLanguages(jobSeeker)}</p>
                 </div>
