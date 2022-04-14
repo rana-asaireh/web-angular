@@ -28,9 +28,6 @@ export class PermissionsService {
 	}
 
 	isAllowedAction(action: string = '', additionalData: any = {}): boolean {
-		if (this.currentUserService.isSuperAdmin()) {
-			return true;
-		}
 		if (action === ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY) {
 			// get matched object from stages_clone with current stage
 			const matchedCurrentStageCopy = additionalData.jobDetails?.stages_clone?.find((stage: Stage) => {
@@ -53,19 +50,22 @@ export class PermissionsService {
 				return;
 			});
 			// show share to agency in case the object has action checlist with upload and categories - inCharge array has agency type
-			return !!(checklistWithUploadAction && inChargeAgency);
+			return this.currentUserService.isSuperAdmin() || !!(checklistWithUploadAction && inChargeAgency);
 		} else if (action === ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER) {
 			// show this action only if in folders page
 			return (
 				this.router.url.includes('folders') &&
-				!this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
+				!this.currentUserService.hasOnlyOneFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
 			);
 		} else if (
 			action === ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT &&
 			this.router.url.includes('candidate-search')
 		) {
 			// if we're in candidate search, show this action only for users with apply permission
-			return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY);
+			return (
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY)
+			);
 		} else if (action === 'view_internal_database_fields' || action === 'edit_internal_database_fields') {
 			return (
 				additionalData?.websiteSettings?.internal_database &&
@@ -81,6 +81,7 @@ export class PermissionsService {
 			return !this.currentUserService.hasOnlyOneFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
 		} else if (action === ADMIN_ROLES.JOB_POST_DETAILS) {
 			return (
+				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.isRecruiter() ||
 				this.currentUserService.hasPermission(action) ||
 				this.currentUserService.isHiringManager() ||
@@ -88,9 +89,13 @@ export class PermissionsService {
 			);
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {
-				return this.currentUserService.isRecruiter() || this.currentUserService.hasPermission(action);
+				return (
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action)
+				);
 			}
-			return this.currentUserService.hasPermission(action);
+			return this.currentUserService.isSuperAdmin() || this.currentUserService.hasPermission(action);
 		}
 	}
 
