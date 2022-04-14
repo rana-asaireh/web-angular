@@ -462,8 +462,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	resetInputFilterInput(): void {
 		// hide filter for textarea and upload inputs
 		if (
-			this.inputData &&
-			this.inputData.config &&
+			this.inputData?.config &&
 			(this.selectedInputTypeValue === INPUT_BUILDER_TYPES.UPLOAD ||
 				this.selectedInputTypeValue === INPUT_BUILDER_TYPES.FREE_TEXT)
 		) {
