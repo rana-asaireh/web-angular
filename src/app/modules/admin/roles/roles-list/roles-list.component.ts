@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { Item } from '@shared/models/dropdown-values.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions, Role, Roles } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -44,7 +45,14 @@ export class RolesListComponent implements OnInit {
 		this.rolesService.get({}).subscribe(
 			roles => {
 				this.loaded = true;
-				this.roles = roles;
+				this.roles = roles.map((role: Item) => {
+					return role.fixed
+						? role
+						: {
+								...role,
+								name: role.translations[this.currentUserService.getCurrentLanguage()].name || role.name,
+						  };
+				});
 				this.noResultsFound = !this.roles.docs.length;
 				this.setPagination(1, roles.totalDocs, roles.limit);
 			},
