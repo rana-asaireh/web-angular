@@ -47,6 +47,16 @@
 					[showPlusOnMax]="true"
 					[fromValue]="form.get(section.key)?.get(child.key || '')?.value?.from"
 					[toValue]="form.get(section.key)?.get(child.key || '')?.value?.to"
+					[from]="
+						form.get(section.key)?.get(child.key || '')?.value?.from
+							? form.get(section.key)?.get(child.key || '')?.value?.from
+							: child.min
+					"
+					[to]="
+						form.get(section.key)?.get(child.key || '')?.value?.to
+							? form.get(section.key)?.get(child.key || '')?.value?.to
+							: child.max
+					"
 					class="w-100"
 					(changed)="rangeChanged(child, $event)"
 				>
