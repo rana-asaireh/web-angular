@@ -679,9 +679,11 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
 		const inCharge = this.getInCharge(this.form?.getRawValue());
+		const isApprover = this.getCanConfirm(this.form?.getRawValue());
 		this.canApproveError =
 			this.showCanApprove &&
-			(inCharge.length > 1 || (inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER));
+			(inCharge.length > 1 || (inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER)) &&
+			isApprover.length === 0;
 		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
 			this.form?.removeControl(this.dynamicDocument.key);
 		}
