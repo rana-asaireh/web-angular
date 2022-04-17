@@ -13,7 +13,9 @@ export class LeftNavService {
 	showLeftNav = false;
 	private triggerShowLeftNavSubject: Subject<boolean> = new Subject();
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService) {
+		console.log(this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key));
+	}
 
 	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
 
@@ -37,7 +39,8 @@ export class LeftNavService {
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key),
+					this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
 			},
 			{
 				section: 'man_power_plane',
