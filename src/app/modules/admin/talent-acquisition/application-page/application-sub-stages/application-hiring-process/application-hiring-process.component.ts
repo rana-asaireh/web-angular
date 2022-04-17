@@ -264,10 +264,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.submitMoveToStage();
 				}
 			},
-			event => {
-				if (event === false || event === 0) {
-					this.isLoading = false;
-				}
+			() => {
+				this.isLoading = false;
 			},
 		);
 	}
