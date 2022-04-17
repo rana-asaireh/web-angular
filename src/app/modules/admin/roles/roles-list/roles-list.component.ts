@@ -50,7 +50,9 @@ export class RolesListComponent implements OnInit {
 						? role
 						: {
 								...role,
-								name: role.translations[this.currentUserService.getCurrentLanguage()].name || role.name,
+								name:
+									role?.translations?.[this.currentUserService.getCurrentLanguage()]?.name ||
+									role.name,
 						  };
 				});
 				this.noResultsFound = !this.roles.docs.length;
