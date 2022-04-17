@@ -477,7 +477,12 @@ export class LeftNavService {
 						title: 'settings.stages_builder.stages_builder',
 						link: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
-						hasPermission: true,
+						hasPermission:
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_DELETE),
 					},
 					{
 						title: 'settings.theme.branding_theme',
