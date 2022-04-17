@@ -53,6 +53,7 @@ export class JobDetailsComponent implements OnInit {
 	USER_TYPES = USER_TYPES;
 	websiteSettingsData!: WebsiteSettings;
 	canApply = false;
+	canShare = false;
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -93,7 +94,7 @@ export class JobDetailsComponent implements OnInit {
 	}
 
 	getJobDetails(id: null | string): any {
-		this.jobSeekerJobsService.getJobDetails(id, true).subscribe(
+		this.jobSeekerJobsService.getJobDetails(id).subscribe(
 			(data: any) => {
 				this.jobDetails = data as JobPostGETModel;
 				this.formatExtraFields();
@@ -142,21 +143,25 @@ export class JobDetailsComponent implements OnInit {
 					this.getMainInfoList();
 				}
 				this.updateMeta(data);
-
-				// This code is to handle edge cases in case the cron job didn't run yet
-				const expiryDate = new Date(this.jobDetails.extra_details.expiry_date);
-				const startDate = new Date(this.jobDetails.extra_details.start_date);
-				const currentDate = new Date();
-				if (
-					expiryDate >= currentDate &&
-					startDate <= currentDate &&
-					this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE
-				) {
-					this.canApply = true;
-				}
+				this.initRoles();
 			},
 			() => {},
 		);
+	}
+
+	initRoles(): void {
+		// This code is to handle edge cases in case the cron job didn't run yet
+		const expiryDate = new Date(this.jobDetails.extra_details.expiry_date);
+		const startDate = new Date(this.jobDetails.extra_details.start_date);
+		const currentDate = new Date();
+		if (
+			expiryDate >= currentDate &&
+			startDate <= currentDate &&
+			this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE
+		) {
+			this.canApply = true;
+		}
+		this.canShare = this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE;
 	}
 
 	updateMeta(data: JobPostGETModel): void {

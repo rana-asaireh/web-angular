@@ -73,16 +73,12 @@ export class JobSeekerJobsService {
 	 * get job details
 	 * @return Observable
 	 */
-	getJobDetails(id: string | null, publicJob = false): Observable<any> {
-		return this.http
-			.get(`${apiPaths.jobSeeker.jobDetails.replace('{id}', id as string)}`, {
-				params: { public_job: publicJob + '' },
-			})
-			.pipe(
-				map((details: any) => {
-					return details;
-				}),
-			);
+	getJobDetails(id: string | null): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.jobDetails.replace('{id}', id as string)}`).pipe(
+			map((details: any) => {
+				return details;
+			}),
+		);
 	}
 
 	/**
