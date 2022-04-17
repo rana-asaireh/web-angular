@@ -3,23 +3,22 @@
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ 'settings.dropdown_values.benefits' | translate }}
 		</h2>
-		<hyr-button
-			type="button"
-			classes="btn btn-primary"
-			label="settings.dropdown_values.create_new"
-			(clicked)="createNew()"
-			*ngIf="canCreate"
-		>
-		</hyr-button>
+		<div class="d-flex justify-content-end align-items-center form-control-md">
+			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
+			<hyr-button
+				type="button"
+				classes="btn btn-primary"
+				label="settings.dropdown_values.create_new"
+				(clicked)="createNew()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
 	</div>
 	<div class="px-4 py-3 border-bottom border-top">
 		<div
 			class="benefit-list-container-header rounded-bottom my-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
-		>
-			<div class="d-flex flex-column flex-md-row">
-				<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
-			</div>
-		</div>
+		></div>
 	</div>
 	<div class="p-4" *ngIf="benefitsList && benefitsList.docs && benefitsList.docs.length">
 		<div class="row align-items-start">
