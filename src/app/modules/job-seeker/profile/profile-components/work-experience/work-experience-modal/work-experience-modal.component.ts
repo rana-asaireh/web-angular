@@ -54,9 +54,6 @@ export class WorkExperienceModalComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						});
 						this.modal.close(true);
-						// setTimeout(() => {
-						// 	window.location.reload();
-						// }, 1000);
 					},
 					() => {
 						this.loading = false;
