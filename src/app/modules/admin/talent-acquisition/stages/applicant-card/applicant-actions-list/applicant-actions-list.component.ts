@@ -271,11 +271,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
-			// if (!this.actions.length) {
-			// 	this.actions = this.actionsList;
-			// } else {
-			// 	this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.key) > -1);
-			// }
 			this.actions = this.actionsList;
 		});
 	}
