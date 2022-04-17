@@ -656,10 +656,12 @@ export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
 	LOGIN_PROVIDERS: 'login_providers',
 	CURRENCY_EXCHANGE_SERVICES: 'currency_exchange_services',
+	BAYANATI: 'bayanati',
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
 export const DYNAMIC_DOCUMENT = 'dynamic_document';
+export const BAYANATI_GRADE = 'bayanati_grade';
 
 export const DROPDOWN_MODELS = {
 	SECTORS: 'Sector',

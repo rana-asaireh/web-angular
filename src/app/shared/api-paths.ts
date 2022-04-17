@@ -622,4 +622,7 @@ export const apiPaths = {
 	lookups: {
 		getByName: `${environment.apiPath}/lookups`,
 	},
+	integrations: {
+		bayanati: `${environment.apiPath}/integrations/bayanati`,
+	},
 };
