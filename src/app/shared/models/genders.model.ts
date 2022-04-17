@@ -1,3 +1,5 @@
+import { Translation } from '@shared/models/translations.model';
+
 export interface Gender {
 	deleted?: boolean;
 	_id: string;
@@ -8,6 +10,7 @@ export interface Gender {
 	createdAt?: string;
 	updatedAt?: string;
 	order?: number;
+	translations: Translation;
 }
 
 export interface GendersList {

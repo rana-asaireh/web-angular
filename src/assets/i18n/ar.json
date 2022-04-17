@@ -1363,6 +1363,7 @@
 		}
 	},
 	"fields_list": {
+        "additional_information": "معلومة اضافية",
 		"view_all_jobs": "عرض جميع الوظائف",
 		"registration_form": "نموذج التسجيل",
 		"work_experiences": "خبرة في العمل",
@@ -1371,6 +1372,7 @@
 		"last_name": "الكنية",
 		"email": "بريد إلكتروني",
 		"date_of_birth": "تاريخ الولادة",
+        "still_working": "ما زلت اعمل",
 		"current_country_of_residence": "بلد الإقامة الحالي",
 		"current_city_of_residence": "مدينة الإقامة الحالية",
 		"visa_status": "حالة التأشيرة",
@@ -1533,6 +1535,7 @@
 		"Document": "المستند"
 	},
 	"job_seeker": {
+        "contact_details": "معلومات التواصل",
 		"view_all_jobs": "عرض جميع الوظائف",
 		"registration_form": "نموذج التسجيل",
 		"cvs": "تحميل السيرة الذاتية",
@@ -2600,6 +2603,7 @@
 		"no_video_found": "لم يتم تحميل أي فيديو لهذا الملف الشخصي",
 		"candidate_added_to_job_successfully": "تمت إضافة المرشح إلى الوظيفة بنجاح",
 		"candidate_search": "بحث المرشح",
+        "download_profile": "تحميل الملف الشخصي",
 		"last_seen": "آخر ظهور",
 		"reference_id": "Reference ID",
 		"questionnaire": "استبيان",

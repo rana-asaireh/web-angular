@@ -36,7 +36,7 @@ export interface WorkExperience {
 	city: City;
 	start_date: Date;
 	end_date: Date;
-	roles_and_responsibilities: string;
+	roles_and_responsibilities: string[];
 	project_field?: DropdownItem;
 	project_sub_field?: DropdownItem;
 	project_product?: DropdownItem;

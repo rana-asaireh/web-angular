@@ -1389,6 +1389,7 @@
         }
     },
     "fields_list": {
+        "additional_information": "Additional Information",
         "insert_languages": "Insert Languages",
         "cvs": "Upload CV",
         "registration_form": "Registration Form",
@@ -1549,6 +1550,7 @@
         "Responsibilities": "Responsibilities",
         "Still Working?": "Still Working?",
         "University Or School": "University Or School",
+        "still_working": "Still Working",
         "Field Of Study": "Field Of Study",
         "Educational Qualification": "Educational Qualification",
         "Grading System": "Grading System",
@@ -1559,6 +1561,7 @@
         "Document": "Document"
     },
     "job_seeker": {
+        "contact_details": "Contact Details",
         "insert_languages": "Insert Languages",
         "cvs": "Upload CV",
         "registration_form": "Registration Form",
@@ -2696,6 +2699,7 @@
         "no_video_found": "no video was uploaded for this profile",
         "candidate_added_to_job_successfully": "Candidate added to job successfully",
         "candidate_search": "Candidate Search",
+        "download_profile": "Download Profile",
         "job_id": "Job ID",
         "org_name": "Org. Name",
         "internal_database": "Internal Database",
