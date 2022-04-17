@@ -581,6 +581,7 @@
             "job_request_limitation_title": "Job Post Request is limited within timeframe",
             "jobApplication_stages_control": "Job Application - Stage Control",
             "jobApplication_hiring_process": "Job Application - Hiring Process",
+            "jobApplication_skip_bulk_feedback_stage": "Job Applications - Skip Bulk Feedback Stage",
             "jobOffer_update": "Job Offer - Update",
             "jobOffer_list": "Job Offer - List",
             "jobOffer_history": "Job Offer - History",
