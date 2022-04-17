@@ -10,7 +10,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { getPaginationInitials } from '@shared/constants';
+import { EXCEL_EXTENSIONS, getPaginationInitials } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -63,6 +63,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 			label: 'agency.import_bulk_cv',
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				asButton: true,
 				buttonClasses: 'btn-primary w-100',

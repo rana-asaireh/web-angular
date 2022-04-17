@@ -9,7 +9,7 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, VISA_STATUSES_KEYS } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, IMAGE_EXTENSIONS, PDF_EXTENSIONS, VISA_STATUSES_KEYS } from '@shared/constants';
 import { Certificate } from '@shared/models/certificate.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { VisaStatus } from '@shared/models/visa-status.model';
@@ -182,6 +182,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			config: {
 				hideTopLabel: true,
 				accept: 'image/*',
+				extensions: IMAGE_EXTENSIONS,
 				icon: 'portrait',
 				classes: 'text-primary fs-40',
 				mainHint: 'agency.profile_picture',
@@ -197,6 +198,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			config: {
 				hideTopLabel: true,
 				accept: '.pdf',
+				extensions: PDF_EXTENSIONS,
 				icon: 'upload_file',
 				classes: 'text-primary fs-40',
 				mainHint: 'agency.upload_cv',

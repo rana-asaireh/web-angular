@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -47,6 +47,7 @@ export class AcceptOfferModalComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 		},
 		type: INPUT_BUILDER_TYPES.UPLOAD,
