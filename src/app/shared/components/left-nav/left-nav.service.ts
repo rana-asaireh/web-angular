@@ -13,9 +13,7 @@ export class LeftNavService {
 	showLeftNav = false;
 	private triggerShowLeftNavSubject: Subject<boolean> = new Subject();
 
-	constructor(private currentUserService: CurrentUserService) {
-		console.log(this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key));
-	}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
 
