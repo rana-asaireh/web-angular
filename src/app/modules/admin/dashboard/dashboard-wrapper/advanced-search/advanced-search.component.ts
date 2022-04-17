@@ -4,7 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ADMIN_ROLES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { ADMIN_ROLES, DROPDOWN_VALUES_SECTION_TYPES, FIXED_ROLES_KEYS } from '@shared/constants';
 import { JobPostListService } from '../../../man-power-plan/job-posts-list/job-post-list.service';
 import { UsersList } from '@shared/models/user.model';
 import { UsersService } from '../../../users/services/users.service';
@@ -41,6 +41,7 @@ export class AdvancedSearchComponent implements OnInit {
 		label: 'dashboard.by_user',
 		config: {
 			isSearchable: true,
+			isReadOnly: false,
 		},
 	});
 	country: InputBase<string> = new Dropdown({
@@ -105,7 +106,10 @@ export class AdvancedSearchComponent implements OnInit {
 		this.loadJobTypes();
 		this.loadJobStatuses();
 		this.getCountriesList();
-		if (this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL)) {
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+		) {
 			this.loadAdmins();
 			this.getOrgStructureList();
 		} else {
@@ -125,6 +129,12 @@ export class AdvancedSearchComponent implements OnInit {
 			this.city,
 			this.orgStructure,
 		]);
+		if (this.byUser.config) {
+			this.byUser.config.isReadOnly =
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
+				!this.currentUserService.isSuperAdmin() &&
+				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL);
+		}
 	}
 
 	loadJobTypes(term?: string): void {
@@ -145,7 +155,14 @@ export class AdvancedSearchComponent implements OnInit {
 		this.usersService
 			.getUsersList({ page: 1, ...($event?.data?.term && { name: $event?.data?.term }) })
 			.subscribe((data: UsersList) => {
-				this.byUser.options = populateDropDownItems(data.docs);
+				if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)) {
+					const currentUser = this.currentUserService.getUserData().user;
+					this.formGroup.get('by_user')?.setValue(currentUser._id);
+					this.byUser.options = populateDropDownItems([currentUser]);
+					this.onSubmit();
+				} else {
+					this.byUser.options = populateDropDownItems(data.docs);
+				}
 			});
 	}
 

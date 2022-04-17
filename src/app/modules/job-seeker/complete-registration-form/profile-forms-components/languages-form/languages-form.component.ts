@@ -87,18 +87,22 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 			this.formGroup.addControl(
 				'languages',
 				this.fb.array(
-					changes?.sectionFormData?.currentValue?.value.map((item: any) => {
-						this.language?.options?.push({
-							id: this.language?.options.length,
-							key: item.language._id,
-							value: item.language.job_seeker,
-						});
+					changes?.sectionFormData?.currentValue.value
+						.filter((item: any) => {
+							return item.skill;
+						})
+						?.value.map((item: any) => {
+							this.language?.options?.push({
+								id: this.language?.options.length,
+								key: item.language._id,
+								value: item.language.job_seeker,
+							});
 
-						this.languagesList.push({ language: item.language._id, level: item.level });
-						return new FormGroup({
-							language: this.inputsGenerator.generateFormControl(this.language),
-						});
-					}),
+							this.languagesList.push({ language: item.language._id, level: item.level });
+							return new FormGroup({
+								language: this.inputsGenerator.generateFormControl(this.language),
+							});
+						}),
 				),
 			);
 
