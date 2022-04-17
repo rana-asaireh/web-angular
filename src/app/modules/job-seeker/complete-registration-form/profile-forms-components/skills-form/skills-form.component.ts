@@ -91,18 +91,22 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			this.formGroup.addControl(
 				'skills',
 				this.fb.array(
-					changes?.sectionFormData?.currentValue?.value.map((item: any) => {
-						this.skill?.options?.push({
-							id: this.skill?.options.length,
-							key: item.skill._id,
-							value: item.skill.job_seeker,
-						});
+					changes?.sectionFormData?.currentValue.value
+						.filter((item: any) => {
+							return item.skill;
+						})
+						?.map((item: any) => {
+							this.skill?.options?.push({
+								id: this.skill?.options.length,
+								key: item.skill?._id,
+								value: item.skill?.job_seeker,
+							});
 
-						this.skillsList.push({ skill: item.skill._id, level: item.level });
-						return new FormGroup({
-							skill: this.inputsGenerator.generateFormControl(this.skill),
-						});
-					}),
+							this.skillsList.push({ skill: item.skill._id, level: item.level });
+							return new FormGroup({
+								skill: this.inputsGenerator.generateFormControl(this.skill),
+							});
+						}),
 					[Validators.minLength(3), Validators.maxLength(5)],
 				),
 			);

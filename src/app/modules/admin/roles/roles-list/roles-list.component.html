@@ -1,4 +1,4 @@
-<hyr-spinner *ngIf="!roles.docs.length"></hyr-spinner>
+<hyr-spinner *ngIf="loading"></hyr-spinner>
 <div
 	*ngIf="loaded && !roles.docs.length && !searchQuery.name && !searchQuery.status"
 	class="user-list-container h-100 d-flex flex-column"

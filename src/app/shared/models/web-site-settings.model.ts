@@ -41,6 +41,9 @@ export interface WebsiteSettings {
 	hidden_fields: string[];
 	show_routing_docs?: boolean;
 	filter_by_org: boolean;
+	bayanati_settings?: {
+		enabled: boolean;
+	};
 }
 
 export interface WebsiteSettingsDefaultValues {

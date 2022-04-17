@@ -546,6 +546,7 @@ export const apiPaths = {
 		},
 		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
 		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
+		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -620,5 +621,8 @@ export const apiPaths = {
 	},
 	lookups: {
 		getByName: `${environment.apiPath}/lookups`,
+	},
+	integrations: {
+		bayanati: `${environment.apiPath}/integrations/bayanati`,
 	},
 };

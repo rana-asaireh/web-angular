@@ -1,3 +1,5 @@
+import { Translation } from '@shared/models/translations.model';
+
 export interface MaritalStatus {
 	deleted?: boolean;
 	_id: string;
@@ -8,6 +10,7 @@ export interface MaritalStatus {
 	createdAt?: string;
 	updatedAt?: string;
 	order?: number;
+	translations: Translation;
 }
 
 export interface MaritalStatusesList {

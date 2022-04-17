@@ -43,7 +43,14 @@
 			(checkboxUpdated)="checkboxUpdated($event)"
 			(fileUpdated)="checkboxUpdated($event)"
 		></hyr-form-input>
-		<div [ngClass]="{ 'w-100': fullWidth }" *ngIf="item.input_definition?.type && (!isVisaDropdown || needsVisa)">
+		<div
+			[ngClass]="{ 'w-100': fullWidth }"
+			*ngIf="
+				item.input_definition?.type &&
+				(!isVisaDropdown || needsVisa) &&
+				(!isBayanatiGrade || (bayanatiGradeAvailable && !itemValue?.actions?.length))
+			"
+		>
 			<div class="d-flex align-items-center my-1" *ngIf="visa">
 				{{ 'settings.visa_management.selected_visa' | translate }}:
 				<a class="cursor-pointer text-decoration-underline-hover mx-2" (click)="openVisaDetailsModal(visa)">{{
@@ -101,65 +108,85 @@
 		<div class="my-1" *ngIf="isVisaDropdown && !needsVisa">
 			{{ 'settings.visa_management.no_visa_needed_for_application' | translate }}
 		</div>
+		<div class="my-1" *ngIf="isBayanatiGrade && !bayanatiGradeAvailable">
+			{{ 'settings.job_templates.no_bayanati_grades_available' | translate }}
+		</div>
+		<div class="my-1 d-flex flex-column" *ngIf="isBayanatiGrade && itemValue?.actions?.length">
+			<span> {{ item?.input_definition?.label }} </span>
+			<div class="ml-2 d-flex flex-column">
+				<span class="fs-12">
+					{{ 'settings.job_templates.bayanati_grade_pushed_by' | translate }}:
+					{{ getCreatedByFromLatestAction() }}
+				</span>
+				<span class="fs-12" *ngIf="getCreatedAtFromLatestAction()">
+					{{ 'settings.job_templates.bayanati_grade_pushed_at' | translate }}:
+					{{ getCreatedAtFromLatestAction() | date: 'dd MMM, yyyy - HH:mma' }}
+				</span>
+			</div>
+		</div>
 	</form>
 </div>
 <!-- STATUS -->
-<label
-	class="font-weight-bold text-warning mb-0 align-self-end"
-	*ngIf="((item.document && !isFileUploaded()) || !lastAction) && (!isVisaDropdown || (needsVisa && !isCandidate))"
->
-	{{ 'talent_acquisition.pending' | translate }}
-	<span class="fs-12 font-italic">
-		{{ 'talent_acquisition.waiting_to_be_handled' | translate: { incharge: waitingMessage } }}
-	</span>
-	<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
-		{{ 'talent_acquisition.first' | translate }}
-	</span>
-</label>
-<label
-	class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
-	[ngClass]="{ 'align-self-center': item.document }"
-	*ngIf="lastAction?.created_by?.name && (!isVisaDropdown || needsVisa)"
->
-	{{ 'talent_acquisition.handled_by' | translate: { handledBy: lastAction?.created_by?.name } }}
-</label>
-<label
-	class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
-	[ngClass]="{ 'align-self-center': item.document }"
-	*ngIf="
-		lastAction &&
-		item.document &&
-		item.two_way_upload &&
-		item.can_confirm?.length &&
-		getFieldStatus() === CHECKLIST_STATUS.PENDING &&
-		!canApproveReject()
-	"
->
-	{{ 'talent_acquisition.waiting_confirmation' | translate }}
-</label>
-<label
-	class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
-	[ngClass]="{ 'align-self-center': item.document }"
-	*ngIf="
-		(item.document && item.can_confirm?.length && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) ||
-		getFieldStatus() === CHECKLIST_STATUS.CONFIRMED
-	"
->
-	{{
-		'talent_acquisition.confirmed_by'
-			| translate
-				: {
-						confirmedBy: lastAction?.response?.by?.name
-				  }
-	}}
-	({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
-</label>
-<div *ngIf="isFieldStatusVisible()">
-	<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
-		>{{ 'talent_acquisition.rejected' | translate }}
-		<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
+<ng-container *ngIf="!isBayanatiGrade">
+	<label
+		class="font-weight-bold text-warning mb-0 align-self-end"
+		*ngIf="
+			((item.document && !isFileUploaded()) || !lastAction) && (!isVisaDropdown || (needsVisa && !isCandidate))
+		"
 	>
-	<label class="font-weight-bold text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED">{{
-		'talent_acquisition.approved' | translate
-	}}</label>
-</div>
+		{{ 'talent_acquisition.pending' | translate }}
+		<span class="fs-12 font-italic">
+			{{ 'talent_acquisition.waiting_to_be_handled' | translate: { incharge: waitingMessage } }}
+		</span>
+		<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
+			{{ 'talent_acquisition.first' | translate }}
+		</span>
+	</label>
+	<label
+		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
+		[ngClass]="{ 'align-self-center': item.document }"
+		*ngIf="lastAction?.created_by?.name && (!isVisaDropdown || needsVisa)"
+	>
+		{{ 'talent_acquisition.handled_by' | translate: { handledBy: lastAction?.created_by?.name } }}
+	</label>
+	<label
+		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
+		[ngClass]="{ 'align-self-center': item.document }"
+		*ngIf="
+			lastAction &&
+			item.document &&
+			item.two_way_upload &&
+			item.can_confirm?.length &&
+			getFieldStatus() === CHECKLIST_STATUS.PENDING &&
+			!canApproveReject()
+		"
+	>
+		{{ 'talent_acquisition.waiting_confirmation' | translate }}
+	</label>
+	<label
+		class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
+		[ngClass]="{ 'align-self-center': item.document }"
+		*ngIf="
+			(item.document && item.can_confirm?.length && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) ||
+			getFieldStatus() === CHECKLIST_STATUS.CONFIRMED
+		"
+	>
+		{{
+			'talent_acquisition.confirmed_by'
+				| translate
+					: {
+							confirmedBy: lastAction?.response?.by?.name
+					  }
+		}}
+		({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
+	</label>
+	<div *ngIf="isFieldStatusVisible()">
+		<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
+			>{{ 'talent_acquisition.rejected' | translate }}
+			<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
+		>
+		<label class="font-weight-bold text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED">{{
+			'talent_acquisition.approved' | translate
+		}}</label>
+	</div>
+</ng-container>
