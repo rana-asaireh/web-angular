@@ -79,7 +79,6 @@
 			[applicantData]="applicantData"
 			[isSelected]="applicantData?.selected"
 			[jobDetails]="jobDetails"
-			[isSelected]="applicantData?.selected"
 			[defaultCurrency]="defaultCurrency"
 			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"

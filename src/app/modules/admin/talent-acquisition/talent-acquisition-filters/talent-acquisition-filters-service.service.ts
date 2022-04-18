@@ -487,7 +487,13 @@ export class TalentAcquisitionFiltersServiceService {
 						title: this.translate.instant('talent_acquisition.notice_period'),
 						children: this.getSectionCheckboxesList(filters.notice_period, 'notice_period'),
 					},
-				],
+				].filter((items: any) => {
+					// hide matching score in candidate search
+					return (
+						(this.router.url.includes('candidate-search') && items.key !== 'matching_score') ||
+						this.router.url.includes('application')
+					);
+				}),
 			},
 			{
 				type: 'custom',
