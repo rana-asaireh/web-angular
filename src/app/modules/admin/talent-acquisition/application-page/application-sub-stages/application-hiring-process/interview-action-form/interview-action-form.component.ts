@@ -143,6 +143,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormsFormGroup = new FormGroup({});
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
+	interviewersLabels: any[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -724,11 +725,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		const removedInterviewers = oldSelectedInterviewers.filter(id => !currentInterviewers.includes(id));
 
 		addedInterviewers.forEach(interviewerId => {
-			const interviewerObject = this.interviewersDropdown.options?.find(option => option.key === interviewerId);
 			this.evaluationFormInputs.push({
 				...evaluationFormInput,
 				key: `evaluationForm${interviewerId}`,
-				label: interviewerObject?.value || '',
+				label: '',
 			});
 		});
 
@@ -739,6 +739,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
 				this.evaluationFormsFormGroup.removeControl(inputKey);
 			}
+		});
+		this.interviewersLabels = [];
+		currentInterviewers.forEach(interviewerId => {
+			const interviewerObject = this.interviewersDropdown.options?.find(option => option.key === interviewerId);
+			this.interviewersLabels.push(interviewerObject?.value);
 		});
 	}
 
