@@ -45,14 +45,14 @@ export class RolesListComponent implements OnInit {
 		this.rolesService.get({}).subscribe(
 			roles => {
 				this.loaded = true;
-				this.roles = roles.map((role: Item) => {
+				this.roles.docs = roles.docs.map((role: Item) => {
 					return role.fixed
 						? role
 						: {
 								...role,
 								name:
-									role?.translations?.[this.currentUserService.getCurrentLanguage()]?.name ||
-									role.name,
+									role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
+										?.name || role.name,
 						  };
 				});
 				this.noResultsFound = !this.roles.docs.length;
