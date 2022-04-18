@@ -223,7 +223,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.initializeForm();
 	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.additionalInputOptions.currentValue) {
+		if (simpleChanges?.additionalInputOptions?.currentValue) {
 			this.additionalInputOptions.forEach((additionalOption, index) => {
 				if (!this.inputTypes.options?.find(option => option.key === additionalOption.key)) {
 					this.inputTypes.options?.push({
