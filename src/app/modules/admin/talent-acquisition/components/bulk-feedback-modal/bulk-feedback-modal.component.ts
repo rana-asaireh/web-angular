@@ -3,9 +3,10 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
+import { ADMIN_ROLES, BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -98,7 +99,11 @@ export class BulkFeedbackModalComponent implements OnInit {
 		],
 	};
 
-	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private ref: ChangeDetectorRef,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
@@ -110,7 +115,10 @@ export class BulkFeedbackModalComponent implements OnInit {
 	// get destination stages to move to
 	getDestinationStages(): void {
 		const options = [];
-		if (!this.activeStage.actions?.length) {
+		if (
+			!this.activeStage.actions?.length ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE)
+		) {
 			// add next stage as an option
 			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 			const nextStage = this.stagesList[currentStageIndex + 1];

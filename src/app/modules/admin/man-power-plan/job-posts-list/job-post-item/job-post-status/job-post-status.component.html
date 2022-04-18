@@ -1,6 +1,6 @@
-<div class="text-headings fs-14">
+<div class="text-headings fs-14 justify-content-end d-flex">
 	<div class="mb-3">
-		<div *ngIf="!hideTopLabel && jobPost.requisition_date && approvers.length" class="font-weight-bold">
+		<div *ngIf="!hideTopLabel" class="font-weight-bold">
 			{{ 'man_power_plan.current_requisition_status' | translate }}
 		</div>
 		<hyr-colored-arrow-stepper [steps]="approvers"></hyr-colored-arrow-stepper>

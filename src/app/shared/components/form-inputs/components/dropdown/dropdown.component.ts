@@ -11,7 +11,7 @@ import { DEBOUNCE_TIME } from '@shared/constants';
 	styleUrls: ['./dropdown.component.scss'],
 })
 export class DropdownComponent implements OnInit, OnChanges {
-	menuModel: null | string = null;
+	menuModel: undefined | string | string[];
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
@@ -65,8 +65,20 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	changed(id: string): void {
-		// TODO :: should update dependent components
-		this.dropdownChanged.emit({ id, input: this.input });
+		if (
+			this.input.config?.allOption &&
+			this.input.config?.multiple &&
+			id.includes(this.input.config?.allOption?._id)
+		) {
+			this.form.patchValue({
+				[this.input.key]: [this.input.config?.allOption?._id],
+			});
+			// TODO :: should update dependent components
+			this.dropdownChanged.emit({ id: [this.input.config?.allOption?._id], input: this.input });
+		} else {
+			// TODO :: should update dependent components
+			this.dropdownChanged.emit({ id, input: this.input });
+		}
 	}
 
 	removed(id: string): void {
@@ -96,11 +108,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		// init the value
-		if (this.input.value) {
-			this.menuModel = this.input.value;
-		}
-
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;
@@ -108,6 +115,10 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		// init the value
+		if (this.input.value) {
+			this.menuModel = this.input.value;
+		}
 		// if currentOption property available in config and the current value not available in options list , then will push it
 		if (changes.input && changes.input.currentValue.config && changes.input.currentValue.config.currentOption) {
 			let currentOptions: any = [];

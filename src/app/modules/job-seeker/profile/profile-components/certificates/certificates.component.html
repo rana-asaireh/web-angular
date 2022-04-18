@@ -13,8 +13,10 @@
 	<div class="card-body">
 		<div *ngFor="let field of fields?.certificates; let index = index">
 			<hr *ngIf="index !== 0" />
-			<hyr-certificates-item [field]="field"></hyr-certificates-item>
+			<hyr-certificates-item [field]="field" [extendedFields]="extendedFields"></hyr-certificates-item>
 		</div>
-		<hyr-empty-profile-section *ngIf="!fields?.certificates?.length"></hyr-empty-profile-section>
+		<hyr-empty-profile-section
+			*ngIf="!fields?.certificates?.length && !extendedFields?.length"
+		></hyr-empty-profile-section>
 	</div>
 </div>

@@ -7,12 +7,13 @@ import {
 	KeyValueDiffer,
 	KeyValueDiffers,
 	DoCheck,
-	ViewChild,
 	ElementRef,
+	ViewChild,
+	AfterViewInit,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
-import { CONTROLLER_TYPES, EMAIL_VALIDATOR_REGEX, WILD_REGREX } from '@shared/constants';
+import { CONTROLLER_TYPES, WILD_REGREX } from '@shared/constants';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
@@ -21,7 +22,7 @@ import { InputBase } from '../../input-base';
 	templateUrl: './text-box.component.html',
 	styleUrls: ['./text-box.component.scss'],
 })
-export class TextBoxComponent implements OnInit, DoCheck {
+export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -29,7 +30,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	@Output() inputBlur = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
-	@ViewChild('textBox') textBox!: ElementRef;
+	@ViewChild('inputElement') private inputElement: ElementRef | undefined;
 	minErrorMsg = false;
 	maxErrorMsg = false;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
@@ -77,6 +78,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 			this.validateMin();
 			this.validateMax();
 		}
+
 		this.inputUpdated.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	};
 
@@ -97,6 +99,12 @@ export class TextBoxComponent implements OnInit, DoCheck {
 		}
 	}
 
+	ngAfterViewInit(): void {
+		if (this.input.config?.focus) {
+			this.inputElement?.nativeElement.focus();
+		}
+	}
+
 	ngDoCheck(): void {
 		if (this.input.validation && this.validationDiffer) {
 			// detect changes in this.input.validation
@@ -108,9 +116,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 		if (!this.input?.validation) {
 			this.input.validation = {};
 		}
-		if (this.input.type === CONTROLLER_TYPES.EMAIL) {
-			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || EMAIL_VALIDATOR_REGEX });
-		} else {
+		if (this.input.type !== CONTROLLER_TYPES.EMAIL) {
 			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGREX });
 		}
 	}
@@ -141,9 +147,9 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	};
 
 	onFocus(): void {
-		if (this.input.config?.typeAheadOperatorFunction && this.textBox) {
+		if (this.input.config?.typeAheadOperatorFunction && this.inputElement) {
 			// fire an event to get a list of suggestions on focus
-			this.textBox.nativeElement.dispatchEvent(new Event('input'));
+			this.inputElement.nativeElement.dispatchEvent(new Event('input'));
 		}
 	}
 

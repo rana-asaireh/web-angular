@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { APPLICATION_STAGES } from '@shared/constants';
+import { ADMIN_ROLES, APPLICATION_STAGES, FIXED_ROLES } from '@shared/constants';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -12,7 +13,11 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./applicants-top-bar.component.scss'],
 })
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
-	constructor(public modalService: NgbModal, private translate: TranslateService) {}
+	constructor(
+		public modalService: NgbModal,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
@@ -47,8 +52,14 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	interviewStage = false;
 	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
+	canAccessSuggestedCandidates = false;
+	canUploadCV = false;
+	canBulkFeedback = false;
+	canAccessApplicantAnalysis = false;
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.initRoles();
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.activeStage?.currentValue) {
@@ -69,7 +80,21 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.isLoading = false;
 		this.modalService.dismissAll();
 	}
+	initRoles(): void {
+		this.canAccessSuggestedCandidates =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
 
+		this.canUploadCV =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+
+		this.canBulkFeedback =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE);
+
+		this.canAccessApplicantAnalysis =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
 		this.filters = questionnaireFilter.filters.map(
 			filter => `${this.translate.instant(filter?.label || '')} : ${filter.answer.join(', ')}`,
@@ -86,5 +111,38 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			return { label: filter.label, answer: filter.answer };
 		});
 		return data;
+	}
+
+	canViewSuggestedCandidates(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SUGGESTED_CANDIDATES)
+		);
+	}
+
+	canUploadCv(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPLOAD_CV)
+		);
+	}
+
+	canViewAnalytics(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_ANALYTICS)
+		);
 	}
 }

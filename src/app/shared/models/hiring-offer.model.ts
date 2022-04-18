@@ -1,4 +1,5 @@
 import { WithFullName } from './with-full-name.model';
+import { RoutingDoc } from '@shared/models/routing-doc';
 
 export interface ApprovedByJobseeker {
 	approved: number;
@@ -48,6 +49,7 @@ export interface HiringOfferModel {
 	approvers_first: boolean;
 	active_offer: boolean;
 	offer_letter: OfferLetter;
+	routing_doc: RoutingDoc;
 	offer_letter_content: string;
 	created_by: CreatedBy;
 	approvers: Approver[];
@@ -58,4 +60,5 @@ export interface HiringOfferModel {
 	job_seeker: JobSeeker;
 	Approvers: ApproversData[];
 	offer_file?: string;
+	routing_doc_file?: string;
 }

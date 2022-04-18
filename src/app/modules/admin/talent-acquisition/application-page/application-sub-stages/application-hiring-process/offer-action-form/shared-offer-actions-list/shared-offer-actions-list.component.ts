@@ -4,12 +4,12 @@ import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { FilesService } from '@shared/services/files.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { Pagination } from '@shared/models/pagination.model';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -43,7 +43,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private filesService: FilesService,
 		private userService: CurrentUserService,
 	) {}
 
@@ -61,27 +60,27 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	previewOffer(fileName: string): void {
-		this.filesService.getFile(fileName).subscribe(res => {
-			downloadFileUsingBlob(fileName, res);
-		});
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileName), fileName);
 	}
 
 	acceptOffer(
 		offerId: string,
 		approveData: { pad_signature?: string; signature_image: string; reason: string },
 	): void {
-		this.applicationDetailService
-			.offerActionForApprovers({ status: 1, offerId, ...(approveData.reason && { ...approveData }) }) // send the reason if it exists
-			.subscribe(() => {
-				this.getSharedOffersList();
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-			});
+		if (approveData.reason) {
+			this.applicationDetailService
+				.offerActionForApprovers({ status: 1, offerId, ...(approveData.reason && { ...approveData }) }) // send the reason if it exists
+				.subscribe(() => {
+					this.getSharedOffersList();
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				});
+		}
 	}
 
 	openRejectModal(offerId: string): void {

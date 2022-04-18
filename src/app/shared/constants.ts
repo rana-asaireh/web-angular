@@ -39,6 +39,10 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_THEME_UPDATE: 'evaluationFormThemes_update',
 	EVALUATION_FORM_THEME_DELETE: 'evaluationFormThemes_delete',
 	OFFER_LETTER_LIST: 'offerLetter_list',
+	ROUTING_DOC_LIST: 'routingDoc_list',
+	ROUTING_DOC_CREATE: 'routingDoc_create',
+	ROUTING_DOC_DELETE: 'routingDoc_delete',
+	ROUTING_DOC_UPDATE: 'routingDoc_update',
 	INTERNAL_BENCHMARK_LIST: 'internalBenchmark_list',
 	INTERNAL_BENCHMARK_DELETE: 'internalBenchmark_delete',
 	INTERNAL_BENCHMARK_IMPORT: 'internalBenchmark_import',
@@ -121,15 +125,32 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_UNITS_CREATE: 'salaryScaleUnits_create',
 	SALARY_SCALE_UNITS_UPDATE: 'salaryScaleUnits_update',
 	SALARY_SCALE_UNITS_DELETE: 'salaryScaleUnits_delete',
+	JOB_POST_TAB_VIEW: 'jobPost_tab_view',
 	JOB_POST_LIST: 'jobPost_list',
+	JOB_POST_DETAILS: 'jobPost_details',
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
 	JOB_POST_REQUEST_JOB: 'jobPost_request',
+	JOB_POST_CLOSE: 'jobPost_close',
+	JOB_POST_CANCEL: 'jobPost_cancel',
+	JOB_POST_ON_HOLD: 'jobPost_on_hold',
+	JOB_POST_PUBLISH: 'jobPost_publish',
+	JOB_POST_APPROVE: 'jobPost_Approve',
+	JOB_POST_CHANGE_HIRING_MANAGERS: 'jobPost_change_hiring_managers',
+	JOB_POST_CHANGE_APPROVERS: 'jobPost_change_approvers',
+	JOB_POST_CHANGE_RECRUITERS: 'jobPost_change_recruiters',
+	JOB_POST_SUGGESTED_CANDIDATES: 'jobPost_suggested_candidates',
+	JOB_POST_ANALYTICS: 'jobPost_analytics',
 	JOB_REQUEST_LIMIT_UPDATE: 'jobPost_requestLimit_update',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
+	JOB_APPLICATION_HIRING_PROCESS: 'jobApplication_hiring_process',
+	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
+	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
+	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
+
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
@@ -140,6 +161,7 @@ export const ADMIN_ROLES = {
 	STAGE_BUILDER_CREATE: 'stageBuilder_create',
 	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
+	STAGE_BUILDER_LIST: 'stageBuilder_forJobPost',
 	DICTIONARY_SYNC: 'dictionary_sync',
 	DICTIONARY_LIST: 'dictionary_list',
 	DICTIONARY_CREATE: 'dictionary_create',
@@ -198,11 +220,24 @@ export const ADMIN_ROLES = {
 	CERTIFICATIONS_CREATE: 'certifications_create',
 	CERTIFICATIONS_UPDATE: 'certifications_update',
 	CERTIFICATIONS_DELETE: 'certifications_delete',
+	REGISTRATION_FORM_CREATE: 'registrationForm_create',
+	REGISTRATION_FORM_UPDATE: 'registrationForm_update',
+	REGISTRATION_FORM_DELETE: 'registrationForm_delete',
+	REGISTRATION_FORM_LIST: '',
+	REGISTRATION_FORM_FIELD_CREATE: 'formField_create',
+	REGISTRATION_FORM_FIELD_UPDATE: 'formField_update',
+	REGISTRATION_FORM_FIELD_DELETE: 'formField_delete',
+	REGISTRATION_FORM_FIELD_LIST: 'formField_list',
 	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
 	DYNAMIC_DOCUMENT_LIST: 'dynamicDocuments_list',
 	DYNAMIC_DOCUMENT_CREATE: 'dynamicDocuments_create',
 	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
+	DASHBOARD_VIEW: 'dashboard_view',
+	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
+	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
+	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
+	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -316,45 +351,6 @@ export const FIXED_ROLES_KEYS = {
 	OFFICER: 'onboarding_officer',
 };
 
-export const NOTICE_PERIODS = [
-	// hardcoded based on BE team request
-	{
-		id: 0,
-		key: '1 week',
-		value: '1 week',
-	},
-	{
-		id: 1,
-		key: '2 weeks',
-		value: '2 weeks',
-	},
-	{
-		id: 2,
-		key: '3 weeks',
-		value: '3 weeks',
-	},
-	{
-		id: 3,
-		key: '1 month',
-		value: '1 month',
-	},
-	{
-		id: 4,
-		key: '2 months',
-		value: '2 months',
-	},
-	{
-		id: 5,
-		key: '3 months',
-		value: '3 months',
-	},
-	{
-		id: 6,
-		key: '6 months',
-		value: '6 months',
-	},
-];
-
 export const APPLICATION_STAGES = {
 	APPLICATION: 'Applications',
 	APPLIED: 'Applied',
@@ -422,6 +418,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	DELETE_JOB: 'delete_job',
 	MODIFY_JOB: 'modify_job',
 	DETAILS: 'details',
+	RECEIVE_DETAILS: 'receive_details',
 	PUT_ON_HOLD: 'put_on_hold',
 	CANCEL_JOB: 'cancel_job',
 	CLOSE_JOB: 'close_job',
@@ -490,10 +487,8 @@ export const MEETING_LINK_TYPES = {
 	OTHER: 'Other',
 };
 
-export const WEBSITE_FAV_ICONS = {
-	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
-	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
-};
+export const COMPOSITE = 'composite';
+
 export const INPUT_BUILDER_TYPES = {
 	TEXT_INPUT: 'text_input',
 	FREE_TEXT: 'free_text',
@@ -505,6 +500,40 @@ export const INPUT_BUILDER_TYPES = {
 	DATE: 'date',
 	PHONE: 'phone',
 };
+
+export const INPUT_DEPENDENCY_ACTIONS = {
+	DISABLE: 'disable',
+	ENABLE: 'enable',
+	OPTIONAL: 'optional',
+	REQUIRED: 'required',
+	HIDE: 'hide',
+	SHOW: 'show',
+	SET_VALUE: 'set_value',
+	GREATER_THAN: 'greater_than',
+	LESS_THAN: 'less_than',
+	MAX_IS_AFFECTING: 'max_is_affecting',
+};
+
+export const INPUT_DEPENDENCY_CONDITIONS = {
+	HAS_VALUE: 'has_value',
+	VALUE_EQUAL: 'value_equal',
+	TWO_INPUTS_EQUALS_VALUE: 'two_inputs_equals_value',
+	TWO_INPUTS_SAME_VALUE: 'two_inputs_same_value',
+};
+
+export const INPUT_BUILDER_INPUTS_ICONS = {
+	text_input: 'description',
+	date: 'event_available',
+	upload: 'upload_file',
+	composite: 'widgets',
+	phone: 'phone_in_talk',
+	single_choices: 'radio_button_checked',
+	dropdown_values: 'list_alt',
+	dropdown_list: 'list_alt',
+	free_text: 'text_snippet',
+	multiple_choices: 'library_add_check',
+};
+
 export enum DROPDOWN_VALUES {
 	SECTORS = 'sectors',
 	FUNCTIONAL_AREAS = 'functionalAreas',
@@ -549,6 +578,7 @@ export enum DROPDOWN_VALUES {
 	MARITAL_STATUS = 'maritalStatus',
 	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
 	CURRENCIES = 'currencies',
+	NOTICE_PERIODS = 'noticePeriods',
 }
 
 export const COPY_JOB_POST_TYPES = {
@@ -594,7 +624,7 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
-export const DEBOUNCE_TIME = 200;
+export const DEBOUNCE_TIME = 400;
 
 export const REMINDERS_LIST = [
 	{ _id: 'hour', option: 'settings.reminders.hour/s' },
@@ -626,10 +656,12 @@ export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
 	LOGIN_PROVIDERS: 'login_providers',
 	CURRENCY_EXCHANGE_SERVICES: 'currency_exchange_services',
+	BAYANATI: 'bayanati',
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
 export const DYNAMIC_DOCUMENT = 'dynamic_document';
+export const BAYANATI_GRADE = 'bayanati_grade';
 
 export const DROPDOWN_MODELS = {
 	SECTORS: 'Sector',
@@ -702,6 +734,13 @@ export const PROFILE_FIELD_TYPES = {
 	LANGUAGES: 'languages',
 };
 
+export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9\-]{6,}$/;
+
+export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
+
+export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
+export const WILD_REGREX = /.*/;
+
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 };
@@ -710,7 +749,13 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
 	FILTER_BY: 'filter_by',
 };
+
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
+
+export const TEXT_INPUT_DEFAULT_MIN_MAX = {
+	min: 1,
+	max: 1000,
+};
 
 export const BULK_ACTIONS = {
 	INTERVIEW: 'Interview',
@@ -723,9 +768,7 @@ export const MEETING_LINK_SOURCE = {
 
 export const EMAIL_VALIDATOR_REGEX = new RegExp('^[a-z0-9._%+-]+@[a-z0-9-]{3,}[.]+[a-z]{2,4}$', 'i');
 export const ALPHA_REGEX = /^[a-zA-Z0-9\-.'_ ]+$/;
-export const NATIONAL_ID_REGEX = /^[a-zA-Z0-9-]*(?<!-)$/;
-export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
-export const WILD_REGREX = /.*/;
+
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
 	LINKEDIN: 'linkedin',
@@ -739,4 +782,23 @@ export const JOBS_TABS = {
 	SHARED_OFFERS: 'shared_offers',
 	BUDGETED_VACANCIES: 'budgeted_vacancies',
 	SHARED_APPLICANTS: 'shared_applicants',
+};
+
+export const JOB_DETAILS_FIELDS = {
+	LANGUAGES: 'languages',
+	JOB_CITY: 'job_city',
+	JOB_COUNTRY: 'job_country',
+	EXPERIENCE_LEVEL: 'experience_level',
+	FUNCTIONAL_AREA: 'functional_area',
+	SECTOR: 'sector',
+	MINIMUM_EDUCATION: 'minimum_education',
+	JOB_TYPE: 'job_type',
+	GENDER: 'gender',
+	MARITAL_STATUS: 'marital_status',
+};
+
+export const ALL_OPTIONS_ID = '000000000000000000000000';
+export const LOOKUPS = {
+	ALL_CITIES_OPTION: 'ALL_CITIES_OPTION',
+	BOTH_GENDER_OPTION: 'BOTH_GENDER_OPTION',
 };

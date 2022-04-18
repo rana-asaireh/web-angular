@@ -78,7 +78,7 @@
 				</div>
 			</ng-template>
 		</li>
-		<li [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)">
+		<li [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)" *ngIf="isDocumentsTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.documents' | translate }}
 			</a>

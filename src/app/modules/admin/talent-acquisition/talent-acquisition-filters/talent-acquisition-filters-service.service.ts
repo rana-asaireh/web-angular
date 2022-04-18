@@ -1,4 +1,4 @@
-import { RegistrationFormItemModel } from './../../../../shared/models/registration-form-item.model';
+import { RegistrationForm } from './../../../../shared/models/registration-form.model';
 import { RegistrationFormService } from '../../../job-seeker/registration-form/services/registration-form.service';
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,7 +9,6 @@ import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	INPUT_BUILDER_TYPES,
-	NOTICE_PERIODS,
 	HIDDEN_FIELDS,
 	DEBOUNCE_TIME,
 } from '@shared/constants';
@@ -175,12 +174,6 @@ export class TalentAcquisitionFiltersServiceService {
 									' (' +
 									(websiteSettings as WebsiteSettings)?.default_currency +
 									')',
-							},
-							{
-								type: 'subSection',
-								key: 'notice_period',
-								title: this.translate.instant('talent_acquisition.notice_period'),
-								children: this.getSectionChildren({ docs: NOTICE_PERIODS.slice() }, 'notice_period'),
 							},
 						],
 					},
@@ -387,7 +380,7 @@ export class TalentAcquisitionFiltersServiceService {
 	getFilterFacets(
 		filters: Filters,
 		webSiteSettings?: WebsiteSettings,
-		registrationForms?: RegistrationFormItemModel[],
+		registrationForms?: RegistrationForm[],
 	): FilterAccordionSection[] {
 		const facets: FilterAccordionSection[] = [
 			{
@@ -696,7 +689,39 @@ export class TalentAcquisitionFiltersServiceService {
 			(!this.router.url.includes('talent-acquisition/application') &&
 				!this.router.url.includes('candidate-search'))
 		) {
-			return [];
+			return [
+				{
+					type: 'custom',
+					key: 'status',
+					title: this.translate.instant('talent_acquisition.status'),
+					children: [
+						new Checkbox({
+							key: 'active_complete',
+							label: 'talent_acquisition.active_complete',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'active_incomplete',
+							label: 'talent_acquisition.active_incomplete',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'inactive',
+							label: 'talent_acquisition.inactive',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+					],
+				},
+			];
 		}
 
 		if (this.router.url.includes('talent-acquisition/application')) {
@@ -1027,18 +1052,6 @@ export class TalentAcquisitionFiltersServiceService {
 		return this.agencyService.getAgenciesList({ name: term });
 	}
 	getSectionChildren(list: any, prefix?: string): any {
-		if (prefix === 'notice_period') {
-			list?.docs?.forEach((item: any) => {
-				if (item?.value) {
-					item._id = item.value._id;
-					item.notice_period = {
-						job_seeker: this.translate.instant(
-							`talent_acquisition.notice_period.${item.value.job_seeker?.toLowerCase()}`,
-						),
-					};
-				}
-			});
-		}
 		return list.docs.map((item: any) => {
 			return {
 				id: item._id || item.value,
@@ -1054,19 +1067,6 @@ export class TalentAcquisitionFiltersServiceService {
 	}
 
 	getSectionCheckboxesList(list: any, fieldKey: string): any {
-		// attach notice period translations directly from translations files as notice period values are fixed
-		if (fieldKey === 'notice_period') {
-			list?.map((item: any) => {
-				if (item?.value) {
-					item._id = item.value._id;
-					item.notice_period = {
-						job_seeker: this.translate.instant(
-							`talent_acquisition.notice_period.${item.value.job_seeker?.toLowerCase()}`,
-						),
-					};
-				}
-			});
-		}
 		return (
 			(list &&
 				list.map((item: any) => {

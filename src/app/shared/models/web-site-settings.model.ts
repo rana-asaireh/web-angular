@@ -6,6 +6,7 @@ export interface WebsiteSettings {
 	_id: string;
 	company_name: string;
 	company_website: string;
+	company_domain: string;
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -31,12 +32,18 @@ export interface WebsiteSettings {
 	text_color: string;
 	favicon: string;
 	internal_database?: boolean;
+	dynamic_registration_form?: boolean;
 	msteams_settings: ActiveService;
 	sso_settings: ActiveService;
 	job_seeker_can_see_stages: boolean;
 	can_apply_candidate_to_job: boolean;
 	prevent_candidate_from_apply_more_than_job: boolean;
 	hidden_fields: string[];
+	show_routing_docs?: boolean;
+	filter_by_org: boolean;
+	bayanati_settings?: {
+		enabled: boolean;
+	};
 }
 
 export interface WebsiteSettingsDefaultValues {

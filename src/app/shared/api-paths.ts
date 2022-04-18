@@ -38,6 +38,22 @@ export const apiPaths = {
 			update: `${environment.apiPath}/sla-reminders/{id}`,
 			delete: `${environment.apiPath}/sla-reminders/{id}`,
 		},
+		fieldsBuilder: {
+			availableInputFieldsList: `${environment.apiPath}/job-seeker-form-fields`,
+			addCustomField: `${environment.apiPath}/job-seeker-form-fields`,
+			updateField: `${environment.apiPath}/job-seeker-form-fields/{id}`,
+			getFieldDetails: `${environment.apiPath}/job-seeker-form-fields/{id}`,
+			deleteCustomField: `${environment.apiPath}/job-seeker-form-fields/{id}`,
+		},
+		registrationForm: {
+			registrationFormsList: `${environment.apiPath}/job-seeker-registration-form`,
+			createRegistrationForm: `${environment.apiPath}/job-seeker-registration-form`,
+			registrationFormDetails: `${environment.apiPath}/job-seeker-registration-form/{id}`,
+			updateRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}`,
+			deleteRegistrationForm: `${environment.apiPath}/job-seeker-registration-form/{id}`,
+			updateRegistrationFormSelectionStatus: `${environment.apiPath}/job-seeker-registration-form/{id}/action/{action}`,
+			reorderRegistrationForms: `${environment.apiPath}/job-seeker-registration-form/reorder`,
+		},
 		roles: `${environment.apiPath}/roles`,
 		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
@@ -232,6 +248,14 @@ export const apiPaths = {
 			update: `${environment.apiPath}/drop-downs/{id}?q={type}`,
 			delete: `${environment.apiPath}/drop-downs/{id}?q={type}`,
 			get: `${environment.apiPath}/drop-downs/{id}?q={type}`,
+			noticePeriods: {
+				get: environment.apiPath + '/notice-periods/{id}?type={type}',
+				list: environment.apiPath + '/notice-periods?type={type}',
+				find: environment.apiPath + '/notice-periods?type={type}',
+				create: environment.apiPath + '/notice-periods?type={type}',
+				delete: environment.apiPath + '/notice-periods/{id}?type={type}',
+				update: environment.apiPath + '/notice-periods/{id}?type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -316,6 +340,11 @@ export const apiPaths = {
 			deleteSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
 			restoreSalaryBenefit: `${environment.apiPath}/job-benefits/{id}?_restore=true`,
 			calculateBenefits: `${environment.apiPath}/job-benefits/calculate/{id}`,
+			routingDocsList: `${environment.apiPath}/routing-docs`,
+			getRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
+			createRoutingDoc: `${environment.apiPath}/routing-docs`,
+			updateRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
+			deleteRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
@@ -413,6 +442,7 @@ export const apiPaths = {
 			getJobPostingProviders: `${environment.apiPath}/job-posting-services/`,
 			shareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 			reShareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
+			shareWithJobSeekerViaEmail: `${environment.apiPath}/job-post/share-via-email`,
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 		},
 		stagesBuilder: {
@@ -488,6 +518,7 @@ export const apiPaths = {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-form/main',
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
+		submitOldProfileStepData: environment.apiPath + '/job-seeker/complete-registration-legacy/',
 		profile: environment.apiPath + '/job-seeker/profile/',
 		submitSkills: `${environment.apiPath}/job-seeker/skills/`,
 		submitTags: `${environment.apiPath}/job-seeker/tags/`,
@@ -510,6 +541,12 @@ export const apiPaths = {
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
 		suggestedJobs: `${environment.apiPath}/job-post/suggested`,
 		withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
+		registrationForm: {
+			getStepData: environment.apiPath + '/job-seeker/step',
+		},
+		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
+		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',
+		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -581,5 +618,11 @@ export const apiPaths = {
 	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,
+	},
+	lookups: {
+		getByName: `${environment.apiPath}/lookups`,
+	},
+	integrations: {
+		bayanati: `${environment.apiPath}/integrations/bayanati`,
 	},
 };

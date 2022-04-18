@@ -7,24 +7,44 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { LANGUAGE } from '@shared/constants';
 import { SuggestionItem } from '@shared/models/suggestion-item.model';
 import { InternalBenchmarkItem } from '@shared/models/internal-database.model';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { Filters } from '@shared/models/filterAccordionSection.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CandidateSearchService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	allFiltersAggregations: Filters | null = null;
+
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private processFilterService: ProcessFiltersService,
+	) {}
 
 	get(params: { lang: string } = { lang: 'en' }): Observable<any> {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			params.lang = this.currentUserService.getCurrentLanguage();
 		}
-		return this.http.get(apiPaths.candidate_search.get, { params });
+
+		// will use allFiltersAggregations as a caching ref to avoid backend recalculate it all times
+		if (Object.keys(this.processFilterService.getAllAggregations()).length) {
+			this.allFiltersAggregations = this.processFilterService.getAllAggregations();
+		}
+
+		return this.http.get(`${apiPaths.candidate_search.get}?page_load=${!this.allFiltersAggregations}`, { params });
 	}
 
 	profile(id = ''): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}${id}`).pipe(
 			map((result: any) => {
-				return result;
+				if (!result.custom_fields) {
+					result.custom_fields = {};
+				}
+				return {
+					...result,
+					...JSON.parse(JSON.stringify(result.custom_fields)),
+				};
 			}),
 		);
 	}

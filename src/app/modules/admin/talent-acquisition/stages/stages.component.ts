@@ -579,6 +579,7 @@ export class StagesComponent implements OnInit {
 		this.setAllSelected(false);
 
 		this.processFilterService.resetUrlFilters(this.filterSchema);
+		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 
@@ -628,6 +629,7 @@ export class StagesComponent implements OnInit {
 		});
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
+		modalReference.componentInstance.fullWidth = true;
 		modalReference.result
 			.then(interviewData => {
 				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });

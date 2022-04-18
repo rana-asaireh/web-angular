@@ -1,3 +1,4 @@
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
@@ -14,7 +15,13 @@ export class ProfileService {
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
 			map((result: any) => {
-				return result;
+				if (!result.custom_fields) {
+					result.custom_fields = {};
+				}
+				return {
+					...result,
+					...JSON.parse(JSON.stringify(result.custom_fields)),
+				};
 			}),
 		);
 	}
@@ -69,5 +76,17 @@ export class ProfileService {
 			return experience;
 		});
 		return this.http.put(apiPaths.jobSeeker.workExperiences, data);
+	}
+
+	getProfileSchema(id: string): Observable<RegistrationForm> {
+		return this.http.get(`${apiPaths.jobSeeker.profileSchema.replace('{id}', id)}`).pipe(
+			map((result: any) => {
+				return result;
+			}),
+		);
+	}
+
+	updateCustomField(data: any): Observable<any> {
+		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
 	}
 }

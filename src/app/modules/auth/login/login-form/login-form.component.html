@@ -9,7 +9,7 @@
 		<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
 		<a routerLink="/auth/forget-password" id="forget-password">{{ 'login.forget_password' | translate }}</a>
 	</div>
-	<span class="text-danger fs-12" *ngIf="errorMsg" [innerHTML]="errorMsg"></span>
+	<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
 	<hyr-button
 		label="login.sign_in"
 		type="submit"
@@ -28,7 +28,7 @@
 		<button
 			*ngFor="let loginProvider of loginProviders"
 			[ngClass]="
-				'btn social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
+				'btn btn-primary social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
 				loginProvider.name
 			"
 			(click)="loginByProvider(loginProvider)"

@@ -25,10 +25,12 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isStatus = false;
 	@Input() searchTerm = '';
+	@Input() clickedFilterCategoryName = '';
+	@Input() cachedSections: any = {};
+	@Input() reInitFilterCategoryList = false;
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() searchTermUpdated = new EventEmitter<any>();
-
 	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
 	itemLimit = 5;
@@ -155,6 +157,13 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 
 	generateCheckboxes(section: FilterAccordionSection, formGroup: FormGroup | null): Checkbox[] {
 		const checkboxes: Checkbox[] = [];
+		if (
+			this.clickedFilterCategoryName === section.key &&
+			this.cachedSections[this.clickedFilterCategoryName] &&
+			!this.reInitFilterCategoryList
+		) {
+			section.children = [...this.cachedSections[this.clickedFilterCategoryName].children];
+		}
 		section.children.forEach(item => {
 			const checkbox = new Checkbox({
 				key: (item as FilterAccordionSectionBasicChild).id || '',

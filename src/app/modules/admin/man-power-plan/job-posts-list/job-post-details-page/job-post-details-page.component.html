@@ -31,14 +31,14 @@
 			{{ 'man_power_plan.vacancy_details' | translate }}
 			<div>
 				<hyr-button
-					*ngIf="isAdmin && showDeleteButton"
+					*ngIf="canDelete && showDeleteButton"
 					type="button"
 					classes="p-1 m-1 text-body border-body"
 					icon="delete"
 					(clicked)="deleteJobPostItem(jobPost._id)"
 				></hyr-button>
 				<hyr-button
-					*ngIf="isAdmin"
+					*ngIf="canUpdate"
 					type="button"
 					classes="p-1 m-1 text-body border-body"
 					icon="edit"
@@ -116,7 +116,7 @@
 
 		<div class="w-100 d-flex justify-content-center align-items-center mt-5 p-3">
 			<hyr-button
-				*ngIf="isAdmin"
+				*ngIf="canUpdate"
 				type="button"
 				classes="btn-outline-primary btn-sm px-5"
 				label="man_power_plan.add_full_details"

@@ -5,7 +5,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
@@ -91,7 +91,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		value: '',
 		label: 'job_seeker.notice_period',
 		placeholder: 'job_seeker.notice_period',
-		options: NOTICE_PERIODS.slice(),
+		options: [],
 		config: {
 			isSearchable: true,
 		},
@@ -157,6 +157,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.getHighestEducationList();
 		this.getCurrencies();
 		this.getJobTypes();
+		this.getNoticePeriods();
 		this.formGroup.addControl(
 			'professional_experience',
 			this.fb.group({
@@ -232,6 +233,19 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				this.fillFieldsService.fillDropDownValues(this.jobType, this.sectionFormData, data.docs);
 			});
 	}
+
+	getNoticePeriods(): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.noticePeriods,
+				{ limit: 200 },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe((data: List) => {
+				this.fillFieldsService.fillDropDownValues(this.noticePeriod, this.sectionFormData, data.docs);
+			});
+	}
+
 	getExperienceLevelsList(searchQuery: any = ''): void {
 		this.listService
 			.getList(

@@ -9,6 +9,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import {
+	BAYANATI_GRADE,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	FIXED_ROLES,
@@ -246,6 +247,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	officers: User[] = [];
 	showCanApprove = false;
 	dropDownOptions: DropDownValue[] = [];
+	selectedInputType = '';
+	BAYANATI_GRADE = BAYANATI_GRADE;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -301,6 +304,15 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			});
 		});
 		this.buildForm();
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+			if (websiteSettings.bayanati_settings?.enabled) {
+				this.additionalInputOptions.push({
+					key: BAYANATI_GRADE,
+					value: BAYANATI_GRADE,
+				});
+				this.additionalInputOptions = [...this.additionalInputOptions];
+			}
+		});
 		this.loadOfficers();
 		Promise.resolve().then(() => {
 			if (this.itemObject) {
@@ -373,6 +385,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.selectedCountryOfResidence = this.itemObject?.selectedCountryOfResidence?.slice() || [];
 		this.documentUploadUpdated({ control: { value: !!itemObject.document } });
 		this.canConfirmCheckboxUpdated();
+		this.selectedInputType = this.itemObject?.input_definition?.type || '';
 	}
 
 	buildForm(): void {
@@ -809,6 +822,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		} else {
 			this.showCanApprove = false;
 		}
+		if (this.selectedInputType === BAYANATI_GRADE) {
+			// reset incharge to be only recruiter
+			this.resetCheckboxes();
+			this.form?.get(this.uploadFromRecruiter.key)?.setValue(true);
+		}
+		this.selectedInputType = $event.id;
 	}
 
 	dynamicDocumentsDropdownScrollEnd(): void {

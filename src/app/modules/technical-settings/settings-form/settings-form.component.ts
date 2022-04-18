@@ -206,6 +206,17 @@ export class SettingsFormComponent implements OnInit {
 		},
 		config: {
 			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+	showRoutingDocs: DynamicInput = {
+		key: 'show_routing_docs',
+		label: 'technical_settings.show_routing_docs',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -233,6 +244,21 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+	newDynamicRegistrationForm: DynamicInput = {
+		key: 'dynamic_registration_form',
+		label: 'technical_settings.show_dynamic_registration_form',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -253,6 +279,19 @@ export class SettingsFormComponent implements OnInit {
 	});
 	selectedCountryId = '';
 
+	companyDomain: DynamicInput = {
+		key: 'company_domain',
+		label: 'technical_settings.company_domain',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+	filterByOrg: DynamicInput = {
+		key: 'filter_by_org',
+		label: 'technical_settings.filter_by_org',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -297,7 +336,6 @@ export class SettingsFormComponent implements OnInit {
 			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
-			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadVisaStatus(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			this.loadCurrencies(),
 			this.serviceProvidersService.getActiveService(SERVICE_PROVIDER_GROUPS.CURRENCY_EXCHANGE_SERVICES),
@@ -350,7 +388,9 @@ export class SettingsFormComponent implements OnInit {
 					interview_time_zone: websiteSettings.default_values.interview_time_zone?._id,
 				};
 			}
+			formValue.dynamic_registration_form = websiteSettings.dynamic_registration_form;
 			formValue.show_national_id = websiteSettings.show_national_id;
+			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.script = websiteSettings.script;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
@@ -361,6 +401,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.msteams_api_link = websiteSettings.msteams_settings?.required_fields?.api_link;
 			formValue.msteams_client_id = websiteSettings.msteams_settings?.required_fields?.client_id;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
+			formValue.company_domain = websiteSettings?.company_domain || '';
+			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -501,6 +543,8 @@ export class SettingsFormComponent implements OnInit {
 					return item.label || item;
 				}),
 				show_national_id: this.formGroup.value.show_national_id || false,
+				dynamic_registration_form: this.formGroup.value.dynamic_registration_form,
+				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
@@ -514,6 +558,8 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				currency_exchange_url: this.formGroup.value.currency_exchange_url,
 				currency_exchange_key: this.formGroup.value.currency_exchange_key,
+				company_domain: this.formGroup.getRawValue().company_domain,
+				filter_by_org: this.formGroup.value.filter_by_org,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

@@ -17,18 +17,19 @@ export class CompleteRegistrationFormService {
 	 * @return Observable
 	 */
 	getFormValues(order: number): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order + 1 > 4 ? 4 : order + 1}`).pipe(
-			map((data: any) => {
-				data.sections.map((section: any) => {
-					if (section.value) {
-						section.fields.value = section.value;
-					}
-					this.stepSectionsValues[section.label] = section.fields;
-				});
-
-				return { sectionSchema: data, stepSectionsValues: this.stepSectionsValues };
-			}),
-		);
+		return this.http
+			.get(`${apiPaths.jobSeeker.registrationForm.getStepData}/${order + 1 > 4 ? 4 : order + 1}`)
+			.pipe(
+				map((data: any) => {
+					data.sections.map((section: any) => {
+						if (section.value) {
+							section.fields.value = section.value;
+						}
+						this.stepSectionsValues[section.label] = section.fields;
+					});
+					return { sectionSchema: data, stepSectionsValues: this.stepSectionsValues };
+				}),
+			);
 	}
 
 	// generate complete registration payload dynamically
@@ -182,7 +183,7 @@ export class CompleteRegistrationFormService {
 			}
 		});
 
-		return this.http.put(apiPaths.jobSeeker.submitProfileStepData, stepData).pipe(
+		return this.http.put(apiPaths.jobSeeker.submitOldProfileStepData, stepData).pipe(
 			map((data: any) => {
 				return data;
 			}),

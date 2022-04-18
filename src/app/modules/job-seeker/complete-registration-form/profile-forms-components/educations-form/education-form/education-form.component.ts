@@ -14,6 +14,7 @@ import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { HighestEducation } from '@shared/models/profile.model';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -23,6 +24,7 @@ import { apiPaths } from '@shared/api-paths';
 export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	@Input() educationForm: any;
 	@Input() fields: any;
 	@Input() index!: number;
@@ -96,7 +98,7 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 			this.selectedEducationQualification = changes.selectedHighestEducation?.currentValue?.value;
 			this.educationForms.controls.forEach((_, index: number) => {
 				setTimeout(() => {
-					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);
+					this.educationFormGroup(index).controls.educational_qualification.patchValue(null);
 					this.getEducationQualificationsList('', changes.selectedHighestEducation?.currentValue.id);
 				});
 			});
@@ -242,16 +244,16 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 		this.selectedCountryId = event.id;
 		if (this.selectedCountryId) {
 			// reset cities and universities
-			this.educationFormGroup(educationIndex).controls.city?.patchValue([]);
-			this.educationFormGroup(educationIndex).controls.university_or_school?.patchValue([]);
+			this.educationFormGroup(educationIndex).controls.city?.patchValue(null);
+			this.educationFormGroup(educationIndex).controls.university_or_school?.patchValue(null);
 			this.getCitiesList();
 			this.getUniversitiesList('', this.selectedCountryId);
 		}
 	}
 
 	countryCleared(educationIndex: number = 0): void {
-		this.educationFormGroup(educationIndex).controls.city?.patchValue([]);
-		this.educationFormGroup(educationIndex).controls.university_or_school?.patchValue([]);
+		this.educationFormGroup(educationIndex).controls.city?.patchValue(null);
+		this.educationFormGroup(educationIndex).controls.university_or_school?.patchValue(null);
 		this.universityOrSchool.options = [];
 		this.city.options = [];
 		this.getCountriesList();
@@ -308,5 +310,10 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 				currentOption,
 			},
 		};
+	}
+	getInputData(field: DynamicInput): DynamicInput {
+		field.value = this.educationFormValue?.[field.key];
+		field.answer = this.educationFormValue?.[field.key];
+		return field;
 	}
 }

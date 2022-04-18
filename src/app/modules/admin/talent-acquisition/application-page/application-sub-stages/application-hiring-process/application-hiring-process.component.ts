@@ -12,6 +12,8 @@ import {
 	DYNAMIC_DOCUMENT,
 	MEETING_LINK_TYPES,
 	MEETING_LINK_SOURCE,
+	ADMIN_ROLES,
+	VISA_MANAGEMENT,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -36,7 +38,7 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
-
+import { ActionCategory } from '@shared/models/stages.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -50,6 +52,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
 	nextStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
+	checklistValues!: ChecklistResponse[];
 	currentStage!: Stage;
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
@@ -79,6 +82,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	websiteSettings!: WebsiteSettings;
 	msalAuthSubscription!: Subscription;
 	inviteBtnDisabled = false;
+	offerReadyAndApproved = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -93,6 +97,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
 	) {}
+
+	loadChecklistValues(): void {
+		const isChecklistWithUploadAction = this.currentStage.actions?.some(
+			action => action.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD,
+		);
+		if (isChecklistWithUploadAction) {
+			this.checklistActionService
+				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
+				.subscribe((responseList: ChecklistResponse[]) => {
+					this.checklistValues = responseList;
+				});
+		}
+	}
 	ngOnInit(): void {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
@@ -112,6 +129,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			}
 		}
 		this.loadWebsiteSettings();
+		if (this.application._id && this.currentStage._id) {
+			this.loadChecklistValues();
+		}
 	}
 
 	loadWebsiteSettings(): void {
@@ -378,13 +398,24 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
+	offerApproved(event: boolean): void {
+		this.offerReadyAndApproved = event;
+	}
+
 	submitInviteInterview(formValue: any): void {
+		const interviewers: { evaluation_form: string; interviewer: string }[] = [];
+		formValue.interviewers.forEach((interviewer: string) => {
+			interviewers.push({
+				interviewer,
+				evaluation_form: formValue.evaluationForms[`evaluationForm${interviewer}`],
+			});
+		});
 		this.inviteBtnDisabled = true;
 		this.talentAcquisitionService
 			.inviteCandidate({
 				job_application: this.application._id,
 				type: formValue.interviewTimeType,
-				interviewers: formValue.interviewers,
+				interviewers,
 				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
 			})
 			.subscribe(
@@ -411,6 +442,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isCurrentUseAJobPostRecruiter(): boolean {
 		return (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			// if there is no recruiters, allow any one
 			!this.jobPost.basic_details.recruiters.length ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
@@ -420,13 +452,53 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
-		if (currentStage.stage.final_stage) {
-			return false;
+	getCheckListItems(): number {
+		let checkListItemsLength = 0;
+		let visaNeeded = true;
+		if (this.currentStage?.categories) {
+			this.currentStage.categories.forEach((category: ActionCategory) => {
+				if (category?.check_list) {
+					checkListItemsLength += category.check_list.length;
+					const visaItemIndex = category.check_list.findIndex(
+						item => item.input_definition?.type === VISA_MANAGEMENT,
+					);
+					if (visaItemIndex !== -1) {
+						visaNeeded = this.checklistActionService.isVisaNeeded(
+							this.application,
+							category.check_list[visaItemIndex],
+						);
+					}
+				}
+			});
 		}
-		if (this.currentUserService.isSuperAdmin() || currentStage.stage.skippable) {
+		if (!visaNeeded) {
+			checkListItemsLength--;
+		}
+		return checkListItemsLength;
+	}
+
+	checklistItemUpdated(): void {
+		this.loadChecklistValues();
+		this.canShowMoveToNextStageButton(this.application.current_stage);
+	}
+
+	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
+		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
+		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
+		if (
+			(this.checklistValues &&
+				this.getCheckListItems() === this.checklistValues.length &&
+				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
+				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
+			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
+				this.offerReadyAndApproved) ||
+			this.currentUserService.isSuperAdmin() ||
+			currentStage.stage.skippable ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES)
+		) {
 			return true;
 		}
+
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
 			// if in shared stage, show move to next stage button only if the profile is accepted
 			return this.application.shared[1] && this.application.shared[1].accepted;
@@ -434,7 +506,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
 			return !!(this.activeInterview && this.activeInterview.evaluation.length);
 		}
-		return true;
+		return false;
 	}
 
 	isCurrentUserAnAgencyWithInchargeChecklistItem(): boolean {

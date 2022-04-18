@@ -78,6 +78,9 @@
 				></hyr-form-input>
 			</div>
 		</div>
+		<div>
+			<hyr-dynamic-input-painter [inputData]="companyDomain" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+		</div>
 		<h6 class="my-2 fs-16">{{ 'technical_settings.interviews' | translate }}:</h6>
 		<div class="row p-2">
 			<div class="col-md-12 bg-body p-2">
@@ -97,15 +100,14 @@
 				<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
 			</div>
 		</div>
+		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
 		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
 			<hyr-form-input [input]="canApplyCandidate" [form]="formGroup"></hyr-form-input>
+			<hyr-form-input [input]="preventApplyForMoreThanOneJob" [form]="formGroup"></hyr-form-input>
 		</div>
+		<h6 class="fs-16">{{ 'technical_settings.job_post' | translate }}:</h6>
 		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
-			<div>
-				<hyr-form-input [input]="preventApplyForMoreThanOneJob" [form]="formGroup"></hyr-form-input>
-			</div>
+			<hyr-dynamic-input-painter [inputData]="filterByOrg" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 		</div>
 		<div class="my-3">
 			<hyr-form-input [input]="hiddenFields" [form]="formGroup"></hyr-form-input>
@@ -116,6 +118,7 @@
 				<hyr-form-input [input]="scriptsTextArea" [form]="formGroup"></hyr-form-input>
 			</div>
 		</div>
+
 		<div class="my-3">
 			<h6 class="fs-16">{{ 'technical_settings.job_seeker_settings' | translate }}:</h6>
 			<div>
@@ -144,6 +147,7 @@
 					</hyr-dynamic-input-painter>
 				</div>
 			</div>
+			<hr class="w-100" />
 			<h6>
 				{{ 'technical_settings.currency_exchange_settings' | translate }}
 			</h6>
@@ -162,6 +166,23 @@
 				</div>
 			</div>
 		</div>
-		<hyr-button label="others.submit" classes="btn-primary" (clicked)="formSubmitted()"></hyr-button>
+		<div class="d-flex flex-column align-items-start border-top mt-4 mb-3 pt-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.stages_settings' | translate }}
+			</h6>
+			<div>
+				<hyr-dynamic-input-painter
+					[inputData]="showRoutingDocs"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<div class="d-flex w-100 my-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="newDynamicRegistrationForm"
+			></hyr-dynamic-input-painter>
+		</div>
+		<hyr-button label="others.submit" classes="btn-primary mt-3" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

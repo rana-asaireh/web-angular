@@ -66,11 +66,11 @@ export class ApplicationDocumentsComponent implements OnInit {
     			</div>
 				<div class='d-flex justify-content-between'>
     				<div class='font-italic fs-10 text-truncate mr-2'>
-      					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span> 
+      					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span>
 						${document.created_by.name} (${document.roles})
     				</div>
     				<div class='font-italic fs-10 text-truncate date-label'>
-    					<span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span> 
+    					<span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span>
 						${formatDate(document.created_at, 'dd MMM, yyyy - HH:mma', 'en-US')}
     				</div>
 				</div>`;

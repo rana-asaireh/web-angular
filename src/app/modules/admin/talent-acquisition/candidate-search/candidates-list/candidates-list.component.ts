@@ -24,12 +24,12 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 	@Input() title = '';
 	@Input() hideStatus = false;
 	@Input() filters: Filters | null = null;
+	@Input() reInitFilterCategoryList = false;
 	@Output() removedFromFolder = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() filterSubmitted = new EventEmitter();
 	@Output() searchReset = new EventEmitter();
-
 	searchBarForm: FormGroup = new FormGroup({});
 	currency = '';
 	filterSchema!: FilterValueSchema[];
@@ -47,6 +47,15 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		private router: Router,
 		private tagsService: TagsService,
 	) {}
+
+	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.currency = settings.default_currency;
+			this.websiteSettings = settings;
+		});
+		this.isCandidateSearch = this.router.url.includes('candidate-search');
+	}
+
 	ngOnChanges(): void {}
 
 	ngAfterViewInit(): void {
@@ -57,14 +66,6 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 			});
 			this.submitSearch(this.searchBarForm.value);
 		}
-	}
-
-	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.currency = settings.default_currency;
-			this.websiteSettings = settings;
-		});
-		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
 
 	addTags(event: any, jobseeker: JobSeeker): void {
@@ -86,9 +87,12 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		this.modalService.dismissAll();
 	}
 
-	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean }): void {
+	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean; selectedCheckboxes: any }): void {
 		this.filterSchema = $event.filterSchema;
-		this.filterSubmitted.emit(this.processFilterService.processFilters($event.filterSchema, $event.isOnLoad));
+		this.filterSubmitted.emit(
+			this.processFilterService.processFilters($event.filterSchema, $event.isOnLoad, $event.selectedCheckboxes),
+		);
+		this.reInitFilterCategoryList = false;
 	}
 
 	reset(): void {
@@ -100,10 +104,13 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 				control: undefined,
 			},
 		]);
+		this.reInitFilterCategoryList = true;
+		this.processFilterService.resetURLExceptActiveTab();
 		this.searchReset.emit();
 	}
 
 	submitSearch($event: any): void {
+		this.reInitFilterCategoryList = false;
 		this.processFilterService.setupURLFilters(
 			{
 				term: $event.query,
@@ -111,6 +118,9 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 			},
 			this.filterSchema,
 		);
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
 		this.searchSubmitted.emit($event);
 	}
 }

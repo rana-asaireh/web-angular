@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { LANGUAGE } from '@shared/constants';
 import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
-import { UserData } from '../../models/user.model';
+import { UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
@@ -24,6 +24,7 @@ export class CurrentUserService {
 	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
 	headObserver: MutationObserver | null = null;
+	isDynamicRegistrationForm = false;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -186,6 +187,10 @@ export class CurrentUserService {
 		this.userData.next(userData);
 	}
 
+	showDynamicRegistrationForm(): boolean | undefined {
+		return this.getUserData()?.user?.registration_form?.dynamic_registration_form;
+	}
+
 	getUserType(): string {
 		return this.getUserData()?.user?.type;
 	}
@@ -225,12 +230,17 @@ export class CurrentUserService {
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
-				if (this.isSuperAdmin() || this.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
+				if (
+					this.isSuperAdmin() ||
+					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
+				) {
 					return '/admin/dashboard';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW) ||
 					this.hasFixedRole(FIXED_ROLES.officer.key) ||
 					this.isSuperAdmin()
 				) {
@@ -243,7 +253,7 @@ export class CurrentUserService {
 					return '/job-seeker/profile';
 				} else {
 					if (this.getRegistrationForm()) {
-						return '/job-seeker';
+						return this.showDynamicRegistrationForm() ? '/job-seeker' : '/job-seeker/complete-registration';
 					} else {
 						// show registration forms list to select from in case upload CV
 						return '/job-seeker/registration-forms-list';

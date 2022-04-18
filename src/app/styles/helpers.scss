@@ -203,12 +203,12 @@ ngb-pagination {
 }
 
 .form-control {
-	font-size: 16px !important;
+	font-size: 16px;
 }
 
 .form-control-md {
 	input,
-	button {
+	button:not(.btn-sm) {
 		height: 40px;
 	}
 }
@@ -235,6 +235,9 @@ ngb-pagination {
 
 .mh-100-per {
 	min-height: 100%;
+}
+.d-contents {
+	display: contents;
 }
 
 .print-only {

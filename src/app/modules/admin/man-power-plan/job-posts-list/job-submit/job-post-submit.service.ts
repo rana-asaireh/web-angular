@@ -16,9 +16,10 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { City } from '@shared/models/countries-and-cities.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -26,14 +27,23 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class JobPostSubmitService {
 	canEditHiringManagers = false;
 	canEditApprovers = false;
+	canEditRecruiters = false;
 	canEditJobRequestTimeFrame = false;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private fullNamePipe: FullNamePipe,
 	) {
-		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
-		this.canEditApprovers = this.currentUserService.isSuperAdmin();
+		this.canEditHiringManagers =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_HIRING_MANAGERS);
+		this.canEditApprovers =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_APPROVERS);
+		this.canEditRecruiters =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_RECRUITERS);
 		this.canEditJobRequestTimeFrame = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_REQUEST_LIMIT_UPDATE);
 	}
 
@@ -272,7 +282,7 @@ export class JobPostSubmitService {
 					jobTypeItem: jobPost.extra_details.job_type,
 					countryOfTheJob: jobPost.extra_details.job_country?._id,
 					countryOfTheJobItem: jobPost.extra_details.job_country,
-					cityOfTheJob: jobPost.extra_details.job_city?._id,
+					cityOfTheJob: jobPost.extra_details.job_city?.map((city: City) => city._id),
 					cityOfTheJobItem: jobPost.extra_details.job_city,
 					sector: jobPost.extra_details.sector?._id,
 					sectorItem: jobPost.extra_details.sector,
@@ -302,7 +312,7 @@ export class JobPostSubmitService {
 					salaryScaleLevels,
 					age_group: jobPost.extra_details.age_group?._id,
 					jobseeker_registration_form: jobPost.extra_details.jobseeker_registration_form,
-					certificates: jobPost.extra_details.certifications?.map((certificate: any) => certificate._id),
+					certificates: jobPost.extra_details.certifications?.map(certificate => certificate._id),
 			  }
 			: null;
 		const preferable = jobPost.preferable

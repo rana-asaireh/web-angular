@@ -1,4 +1,4 @@
-import { RegistrationFormItemModel } from './../../../shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { RegistrationFormService } from './../../job-seeker/registration-form/services/registration-form.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
@@ -40,7 +40,9 @@ export class AgencyApplicationsListComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	bulkCVFormGroup: FormGroup = new FormGroup({});
 	bulkCvs!: FileUpload;
-	registrationForms!: RegistrationFormItemModel[];
+	registrationForms!: RegistrationForm[];
+	reInitFilterCategoryList = false;
+
 	constructor(
 		private location: Location,
 		private translateService: TranslateService,
@@ -126,6 +128,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 			...(jobPostId && { job_post: jobPostId }),
 			sort: 'createdAt:-1',
 			page,
+			lang: this.currentUserService.getCurrentLanguage(),
 		};
 		this.agencyService.getUploadedApplicationsToJobPost(this.params).subscribe((data: ElasticResponse) => {
 			const response = this.processFilterService.parseResponse({
@@ -238,7 +241,6 @@ export class AgencyApplicationsListComponent implements OnInit {
 		const preFilters = { ...this.formGroup.value };
 
 		this.filterSections = this.filterService.getFilterFacets(filters, filterSections);
-
 		this.ref.detectChanges();
 		this.formGroup.patchValue(preFilters);
 	}
@@ -296,6 +298,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 	reset(): void {
 		this.params = {};
 		this.formGroup.reset();
+		this.reInitFilterCategoryList = true;
 		this.loadApplicationList();
 	}
 

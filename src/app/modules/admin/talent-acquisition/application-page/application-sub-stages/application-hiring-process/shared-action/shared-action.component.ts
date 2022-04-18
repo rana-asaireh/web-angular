@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
@@ -98,6 +98,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	isCurrentUserAHiringManagerAtThisJobPost(): boolean {
 		return (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 				!!this.jobPost.basic_details.hiring_managers.find(hiringManager =>
 					hiringManager.admins.find(admin => admin._id === this.currentUserService.getUserData().user._id),
@@ -109,7 +110,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
-			this.modalConfigInput.validation.required = false;
+			this.modalConfigInput.validation.required = true;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';

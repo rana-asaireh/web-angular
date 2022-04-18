@@ -1,67 +1,94 @@
 <div class="bg-white left-side-filter border">
-	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
-		<div *ngIf="!hideSearchBar" class="align-items-center p-3 page-head border-bottom-0">
-			<hyr-search-bar
-				[hideFilter]="true"
-				[form]="formGroup"
-				(formSubmitted)="emitFormData()"
-				[hasReset]="true"
-				(searchReset)="searchReset.emit()"
-				[ngbTooltip]="'others.search_bar_hint' | translate"
-				class="w-100"
-			></hyr-search-bar>
-		</div>
-		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
-			<ngb-panel id="panel-{{ i + 1 }}" *ngFor="let section of sections; index as i" [ngSwitch]="section.type">
-				<ng-template ngbPanelHeader let-opened="opened">
-					<button
-						class="text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-0 px-0"
-						ngbPanelToggle
-					>
-						{{ section.title }}
-						<span class="material-icons" *ngIf="!opened"> add </span>
-						<span class="material-icons" *ngIf="opened"> remove </span>
-					</button>
-				</ng-template>
-				<ng-template ngbPanelContent>
-					<div *ngSwitchCase="'accordion'">
-						<!-- TODO: change dropDownSearch to dropDownSearched  -->
-						<hyr-job-post-accordion-content
-							[section]="section"
+	<ngb-accordion [activeIds]="expandedSections" [destroyOnHide]="false">
+		<ngb-panel id="main-tab">
+			<ng-template ngbPanelHeader let-opened="opened" class="d-md-none">
+				<button
+					class="text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-0 px-0"
+					ngbPanelToggle
+				>
+					{{ 'others.advanced_filter' | translate }}
+					<span class="material-icons" *ngIf="!opened"> add </span>
+					<span class="material-icons" *ngIf="opened"> remove </span>
+				</button>
+			</ng-template>
+			<ng-template ngbPanelContent>
+				<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
+					<div *ngIf="!hideSearchBar" class="align-items-center p-3 page-head border-bottom-0">
+						<hyr-search-bar
+							[hideFilter]="true"
 							[form]="formGroup"
-							[searchTerm]="searchTerm"
-							[isStatus]="!!section.isStatus"
-							(filterChanged)="emitFilterChanged(section, formGroup.value)"
-							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
-							(searchTermUpdated)="searchChanged($event)"
+							(formSubmitted)="emitFormData()"
+							[hasReset]="true"
+							(searchReset)="resetFilters()"
+							[disableReset]="disableReset"
+							[ngbTooltip]="'others.search_bar_hint' | translate"
+							class="w-100"
+						></hyr-search-bar>
+					</div>
+					<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
+						<ngb-panel
+							id="panel-{{ i + 1 }}"
+							*ngFor="let section of sections; index as i"
+							[ngSwitch]="section.type"
 						>
-						</hyr-job-post-accordion-content>
-					</div>
-					<div *ngSwitchCase="'input-range'">
-						<div *ngIf="inputRanges[section.key]" class="d-flex flex-row">
-							<hyr-slider-range
-								[step]="section.step"
-								[min]="section.min"
-								[max]="section.max"
-								[showPlusOnMax]="true"
-								class="w-100"
-								(changed)="rangeChanged(section, $event)"
-							>
-							</hyr-slider-range>
-						</div>
-					</div>
-					<div *ngSwitchCase="'custom'">
-						<hyr-job-post-accordion-content
-							[section]="section"
-							[form]="formGroup"
-							[searchTerm]="searchTerm"
-							(filterChanged)="emitFilterChanged(section, formGroup.value)"
-							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
-						>
-						</hyr-job-post-accordion-content>
-					</div>
-				</ng-template>
-			</ngb-panel>
-		</ngb-accordion>
-	</form>
+							<ng-template ngbPanelHeader let-opened="opened">
+								<button
+									class="text-headings text-capitalize font-weight-bold fs-16 d-flex align-items-center justify-content-between w-100 border-0 px-0"
+									ngbPanelToggle
+								>
+									{{ section.title }}
+									<span class="material-icons" *ngIf="!opened"> add </span>
+									<span class="material-icons" *ngIf="opened"> remove </span>
+								</button>
+							</ng-template>
+							<ng-template ngbPanelContent>
+								<div *ngSwitchCase="'accordion'">
+									<!-- TODO: change dropDownSearch to dropDownSearched  -->
+									<hyr-job-post-accordion-content
+										[section]="section"
+										[form]="formGroup"
+										[searchTerm]="searchTerm"
+										[isStatus]="!!section.isStatus"
+										[cachedSections]="cachedSections"
+										[clickedFilterCategoryName]="clickedFilterCategoryName"
+										[reInitFilterCategoryList]="reInitFilterCategoryList"
+										(filterChanged)="emitFilterChanged(section, formGroup.value, $event)"
+										(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
+										(searchTermUpdated)="searchChanged($event)"
+									>
+									</hyr-job-post-accordion-content>
+								</div>
+								<div *ngSwitchCase="'input-range'">
+									<div *ngIf="inputRanges[section.key]" class="d-flex flex-row">
+										<hyr-slider-range
+											[step]="section.step"
+											[min]="section.min"
+											[max]="section.max"
+											[showPlusOnMax]="true"
+											class="w-100"
+											(changed)="rangeChanged(section, $event)"
+										>
+										</hyr-slider-range>
+									</div>
+								</div>
+								<div *ngSwitchCase="'custom'">
+									<hyr-job-post-accordion-content
+										[section]="section"
+										[form]="formGroup"
+										[searchTerm]="searchTerm"
+										[cachedSections]="cachedSections"
+										[clickedFilterCategoryName]="clickedFilterCategoryName"
+										[reInitFilterCategoryList]="reInitFilterCategoryList"
+										(filterChanged)="emitFilterChanged(section, formGroup.value, $event)"
+										(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
+									>
+									</hyr-job-post-accordion-content>
+								</div>
+							</ng-template>
+						</ngb-panel>
+					</ngb-accordion>
+				</form>
+			</ng-template>
+		</ngb-panel>
+	</ngb-accordion>
 </div>

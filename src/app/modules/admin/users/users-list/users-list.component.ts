@@ -86,7 +86,7 @@ export class UsersListComponent implements OnInit {
 
 	loadUsers(): void {
 		this.loading = true;
-		this.usersService.getUsersList(this.searchQuery).subscribe(
+		this.usersService.getUsersList({ ...this.searchQuery }).subscribe(
 			(res: UsersList) => {
 				this.loaded = true;
 				this.loading = false;
@@ -203,8 +203,9 @@ export class UsersListComponent implements OnInit {
 	submitSearch($event: any): void {
 		this.searchQuery = {
 			page: 1,
-			...($event.query && { name: $event.query, email: $event.query }),
-			status: $event.status,
+			name: $event.query,
+			email: $event.query,
+			status: $event.filter,
 			...$event,
 		};
 		this.loadUsers();

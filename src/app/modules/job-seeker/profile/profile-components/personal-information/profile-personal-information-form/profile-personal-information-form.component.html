@@ -39,6 +39,12 @@
 	<div class="row mt-3">
 		<hyr-form-input class="col-lg-4" [form]="personalInformationForm" [input]="homeAddress"></hyr-form-input>
 		<hyr-form-input class="col-lg-4" [form]="personalInformationForm" [input]="drivingLicense"></hyr-form-input>
+		<hyr-dynamic-input-painter
+			*ngIf="personalInformationForm.value.driving_license"
+			class="col-lg-4"
+			[formGroup]="personalInformationForm"
+			[inputData]="countryOfIssue"
+		></hyr-dynamic-input-painter>
 	</div>
 	<hyr-internal-database-personal-information-form
 		*ngIf="websiteSettings?.internal_database && profile && nationalitiesList"

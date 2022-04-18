@@ -2,20 +2,24 @@
 	*ngIf="inputData && inputData.type != inputBuilderTypes.DROPDOWN_VALUES"
 	[input]="inputSchema"
 	[form]="formGroup"
+	(dateUpdated)="dateUpdated($event, inputData)"
 	(checkboxUpdated)="optionSelected($event, inputData)"
 	(radioUpdated)="optionSelected($event, inputData)"
-	(dropdownChanged)="dropDownChanged.emit($event)"
-	(dropDownSearch)="dropDownSearch.emit($event)"
+	(dropdownChanged)="dropDownUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
+	(uploadStarted)="uploadStarted.emit()"
+	(fileUpdated)="uploadEnded.emit()"
+	(dropDownSearch)="dropDownSearch.emit($event)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
-	*ngIf="countrySchema"
+	*ngIf="countrySchema && renderCountryWithCity"
 	[inputSchema]="countrySchema"
 	[form]="formGroup"
 	[dropdownKey]="DROPDOWN_VALUES.COUNTRIES"
 	[dropdownType]="inputData?.dropdown_values_type || DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
 	(dropDownChanged)="countryChanged($event)"
 	(dropDownCleared)="countryCleared()"
+	[keyReference]="keyReference"
 ></hyr-dropdown-values-renderer>
 <hyr-dropdown-values-renderer
 	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES"
@@ -24,6 +28,8 @@
 	[dropdownKey]="inputData.dropdown_values_key || null"
 	[dropdownType]="inputData?.dropdown_values_type || DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
 	[selectedCountry]="selectedCountry"
+	[keyReference]="keyReference"
+	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
 ></hyr-dropdown-values-renderer>
 <hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>

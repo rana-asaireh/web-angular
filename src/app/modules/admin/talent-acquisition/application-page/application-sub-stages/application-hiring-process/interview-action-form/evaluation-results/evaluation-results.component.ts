@@ -39,10 +39,7 @@ export class EvaluationResultsComponent implements OnInit {
 		this.canViewEvaluation =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-				!!this.jobPost.basic_details.recruiters.find(
-					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
-				));
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 		this.prepareAllEvaluationResultsArray();
 		this.getActiveLayout();
 	}
@@ -58,13 +55,17 @@ export class EvaluationResultsComponent implements OnInit {
 			this.averageScore = this.averageScore / 20.0;
 		}
 		this.interviewers.forEach(interviewer => {
-			if (!this.evaluationResults.find(evaluationResult => evaluationResult.by._id === interviewer._id)) {
+			if (
+				!this.evaluationResults.find(
+					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
+				)
+			) {
 				// add the interviewers that didn't submit any evaluation yet
 				this.allEvaluationResults.push({
 					by: {
-						first_name: interviewer.first_name,
-						middle_name: interviewer.middle_name,
-						last_name: interviewer.last_name,
+						first_name: interviewer.interviewer.first_name,
+						middle_name: interviewer.interviewer.middle_name,
+						last_name: interviewer.interviewer.last_name,
 					},
 				} as any);
 			}
