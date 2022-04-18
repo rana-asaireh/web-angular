@@ -143,12 +143,12 @@ export class ProcessFiltersService {
 			});
 		}
 
-		if (data?.all_aggregations?.aggregations) {
+		if (data?.all_aggregations) {
 			// prepare filters aggregations
-			Object.keys(data?.all_aggregations?.aggregations || {})?.forEach(key => {
+			Object.keys(data?.all_aggregations || {})?.forEach(key => {
 				// get section key from filter sections based on elasticSearchKey property, if there is no property, take aggregation key
 				const section = filterSections?.find(sectionObject => sectionObject.mapperKey === key);
-				const item: Aggregations = data?.all_aggregations?.aggregations[key];
+				const item: Aggregations = data?.all_aggregations?.[key];
 				this.allAggregations[section?.key || key] = item.buckets?.map((bucket: AggregationBucket) => {
 					return {
 						_id: bucket.key,
