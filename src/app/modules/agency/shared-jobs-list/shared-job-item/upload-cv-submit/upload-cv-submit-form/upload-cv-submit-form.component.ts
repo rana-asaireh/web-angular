@@ -9,7 +9,13 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, IMAGE_EXTENSIONS, PDF_EXTENSIONS, VISA_STATUSES_KEYS } from '@shared/constants';
+import {
+	DOC_EXTENSIONS,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	IMAGE_EXTENSIONS,
+	PDF_EXTENSIONS,
+	VISA_STATUSES_KEYS,
+} from '@shared/constants';
 import { Certificate } from '@shared/models/certificate.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { VisaStatus } from '@shared/models/visa-status.model';
@@ -197,8 +203,8 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			value: '',
 			config: {
 				hideTopLabel: true,
-				accept: '.pdf',
-				extensions: PDF_EXTENSIONS,
+				accept: '.pdf,.doc,.docx',
+				extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 				icon: 'upload_file',
 				classes: 'text-primary fs-40',
 				mainHint: 'agency.upload_cv',

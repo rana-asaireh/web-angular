@@ -8,7 +8,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, IMAGE_EXTENSIONS, PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants';
+import {
+	DOC_EXTENSIONS,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	IMAGE_EXTENSIONS,
+	PDF_EXTENSIONS,
+	VIDEO_EXTENSIONS,
+} from '@shared/constants';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
@@ -28,8 +34,8 @@ export class GeneralInformationFormComponent implements OnInit {
 		value: '',
 		config: {
 			hideTopLabel: true,
-			accept: '.pdf',
-			extensions: PDF_EXTENSIONS,
+			accept: '.pdf,.doc,.docx',
+			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			bg: '#ffffff',

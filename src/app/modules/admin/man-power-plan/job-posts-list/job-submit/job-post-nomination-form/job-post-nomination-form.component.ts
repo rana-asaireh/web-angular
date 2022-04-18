@@ -8,7 +8,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { PDF_EXTENSIONS } from '@shared/constants';
+import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-job-post-nomination-form',
@@ -57,8 +57,8 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			value: '',
 			config: {
 				hideTopLabel: true,
-				accept: '.pdf',
-				extensions: PDF_EXTENSIONS,
+				accept: '.pdf,.doc,.docx',
+				extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 				icon: 'upload_file',
 				classes: 'text-primary fs-40',
 				mainHint: 'man_power_plan.upload_cv',
