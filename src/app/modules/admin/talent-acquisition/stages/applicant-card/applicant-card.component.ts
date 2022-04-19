@@ -37,7 +37,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() openApplicationDetails = true;
 	@Input() hideTags = false;
 	@Input() showJobTitle = false;
-	@Input() selectable = false;
+	@Input() selectable = true;
 	@Input() isSelected: boolean | undefined = false;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
@@ -65,8 +65,16 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
+		this.checkIfApplicantHasInterview();
 	}
 
+	checkIfApplicantHasInterview(): void {
+		if (this.applicantData.interview_object) {
+			if (this.applicantData.interview_object.stage === this.applicantData.current_stage.stage._id) {
+				this.selectable = !this.applicantData.interview_object.active;
+			}
+		}
+	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();

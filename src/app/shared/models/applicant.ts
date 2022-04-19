@@ -13,7 +13,7 @@ import { InternalDatabaseFields } from './internal-database.model';
 import { Currency } from './currency.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
-import { InterviewDetails, Interviewer } from './interview.model';
+import { InterviewDetails, Interviewer, InterviewGETModel } from './interview.model';
 import { PaginatedResponse } from './paginated.model';
 import { Item } from './dropdown-values.model';
 import { User } from './user.model';
@@ -186,6 +186,7 @@ export interface Applicant {
 	selected?: boolean;
 	interview_slot?: string;
 	interview?: string;
+	interview_object?: InterviewGETModel;
 }
 
 export interface UploadedBy {

@@ -606,8 +606,16 @@ export class StagesComponent implements OnInit {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
 				// in case of interview stage, we need to check that the application doesn't has interview or interview slot.
-				if (this.interviewStage && !application?.interview && !application?.interview_slot) {
+				if (
+					this.interviewStage &&
+					application.interview_object?.stage !== application.current_stage.stage._id
+				) {
 					this.selectedApplicantsIds.push(application._id);
+				} else if (
+					this.interviewStage &&
+					application.interview_object?.stage === application.current_stage.stage._id &&
+					!application.interview_object.active
+				) {
 				} else if (!this.interviewStage) {
 					this.selectedApplicantsIds.push(application._id);
 				}
