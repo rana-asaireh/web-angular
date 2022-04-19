@@ -552,8 +552,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 					!formValue[this.uploadFromAgency.key] &&
 					recAndOfficerCondition,
 			);
-			// By Default recruiter as approver
-			this?.form?.get(this.recruiterCanConfirm.key)?.setValue(true);
 
 			this.enableDisableControl(this.recruiterCanConfirm.key, !formValue[this.officerCanConfirm.key]);
 			this.enableDisableControl(this.agencyCanConfirm.key, false);
@@ -693,7 +691,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
-		this.canApproveError = this.showCanApprove && !this.getCanConfirm(this?.form?.getRawValue())?.length;
+		const inCharge = this.getInCharge(this.form?.getRawValue());
+		const isApprover = this.getCanConfirm(this.form?.getRawValue());
+		this.canApproveError =
+			this.showCanApprove &&
+			(inCharge.length > 1 || (inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER)) &&
+			isApprover.length === 0;
 		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
 			this.form?.removeControl(this.dynamicDocument.key);
 		}
