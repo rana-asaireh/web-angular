@@ -2263,6 +2263,7 @@
         "candidates": "Candidates",
         "time_slots": "Time slots",
         "bulk_interview": "Bulk interview",
+        "cant_bulk_interview_msg": "One or more of the selected applications already has an interview",
         "timezone": "Timezone",
         "Invitations_details": "Invitations details",
         "ends_must_greator_start": "Ends time must be greator than starts time",

@@ -69,10 +69,6 @@
 			></hyr-selection-bar>
 		</div>
 		<hyr-applicant-card
-			[selectable]="
-				!!(activeStage?._id && !activeStage?.final_stage && !interviewStage) ||
-				(interviewStage && !applicantData?.interview_slot && !applicantData?.interview)
-			"
 			[interviewStage]="interviewStage"
 			[actions]="actions"
 			(applicantToggled)="applicantToggled($event)"

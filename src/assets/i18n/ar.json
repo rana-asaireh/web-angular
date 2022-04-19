@@ -2164,6 +2164,7 @@
 		"candidates": "المرشحون",
 		"time_slots": "الفترات الزمنية",
 		"bulk_interview": "مقابلة جماعية",
+		"cant_bulk_interview_msg" : "واحد أو أكثر من التطبيقات المختارة لديه مقابلة بالفعل",
 		"timezone": "المنطقة الزمنية",
 		"Invitations_details": "تفاصيل الدعوات",
 		"ends_must_greator_start": "وقت الانتهاء يجب ان يكون اكبر من وقت البداية",

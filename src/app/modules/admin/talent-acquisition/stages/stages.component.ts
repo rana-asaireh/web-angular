@@ -605,20 +605,7 @@ export class StagesComponent implements OnInit {
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
-				// in case of interview stage, we need to check that the application doesn't has interview or interview slot.
-				if (
-					this.interviewStage &&
-					application.interview_object?.stage !== application.current_stage.stage._id
-				) {
-					this.selectedApplicantsIds.push(application._id);
-				} else if (
-					this.interviewStage &&
-					application.interview_object?.stage === application.current_stage.stage._id &&
-					!application.interview_object.active
-				) {
-				} else if (!this.interviewStage) {
-					this.selectedApplicantsIds.push(application._id);
-				}
+				this.selectedApplicantsIds.push(application._id);
 			}
 			application.selected = selected;
 		});
@@ -631,6 +618,13 @@ export class StagesComponent implements OnInit {
 	}
 
 	openBulkInterview(): void {
+		if (this.checkIfApplicationsHasActiveInterview(this.selectedApplicantsIds)) {
+			this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			size: 'lg',
 			centered: true,
@@ -645,6 +639,21 @@ export class StagesComponent implements OnInit {
 			.catch(() => {});
 	}
 
+	checkIfApplicationsHasActiveInterview(applications: string[]): number {
+		let applicationWithActiveInterview = 0;
+
+		applications.forEach(application => {
+			const jobApplication = this.applicantsList.docs.find(applicant => applicant._id === application);
+			console.log(jobApplication?.interview_slot_object);
+			if (
+				jobApplication?.interview ||
+				jobApplication?.interview_slot_object?.stage === jobApplication?.current_stage.stage._id
+			) {
+				applicationWithActiveInterview++;
+			}
+		});
+		return applicationWithActiveInterview;
+	}
 	doBulkInterview(data: any): void {
 		if (
 			this.websiteSettings?.msteams_settings?.enabled &&
