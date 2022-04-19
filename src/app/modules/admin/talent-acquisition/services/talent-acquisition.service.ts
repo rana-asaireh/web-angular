@@ -509,7 +509,7 @@ export class TalentAcquisitionService {
 							if (value.name === 'Unknown') {
 								value.name = this.translateService.instant('others.unknown');
 							} else if (!value.translations) {
-								value.name = this.translateService.instant(`others.Under 18`);
+								value.name = this.translateService.instant(`others.${value.name}`);
 							} else {
 								value.name = this.translateFieldService.translateField(value);
 							}
