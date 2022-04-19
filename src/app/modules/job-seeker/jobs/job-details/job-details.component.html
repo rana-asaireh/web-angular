@@ -12,7 +12,7 @@
 				{{ jobDetails?.basic_details?.org_structure?.name }}
 			</span>
 			<span class=""
-				>{{ jobDetails?.extra_details?.job_city?.job_post }}
+				>{{ jobDetails?.extra_details?.job_city | joinArray }}
 				<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
 				{{ jobDetails?.extra_details?.job_country?.job_post }}</span
 			>
@@ -50,11 +50,6 @@
 				<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
 					<h6 class="text-capitalize">
 						{{ 'job_seeker.' + item.label | translate }}
-						{{
-							item.label === 'monthly_salary_range'
-								? '(' + websiteSettingsData.default_currency + ')'
-								: ''
-						}}
 					</h6>
 					<span
 						class="fs-14 text-capitalize"
@@ -68,6 +63,10 @@
 					}}</span>
 					<span class="fs-14" *ngIf="item.label === 'driving_license'">
 						{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
+					</span>
+					<span *ngIf="item.extraValue"> - </span>
+					<span class="fs-12 font-italic" *ngIf="item.extraValue">
+						{{ item.extraValue }}
 					</span>
 				</div>
 			</div>
@@ -112,19 +111,15 @@
 				class="col-md-2 m-2 py-4 d-flex flex-column primary-radius primary-border justify-content-center align-items-center"
 				*ngFor="let benefit of jobDetails?.extra_details?.benefits"
 			>
-				<div class="bg-white mb-3">
+				<div class="bg-white mb-3" *ngIf="benefit.icon">
 					<img
-						*ngIf="benefit.icon"
 						draggable="false"
 						[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
 						alt=""
 						(error)="benefit.imageLoadError = true"
 					/>
 				</div>
-				<div
-					class="d-inline-block mw-75 text-truncate font-weight-bold text-black"
-					[ngbTooltip]="benefit.job_post"
-				>
+				<div class="font-weight-bold text-black">
 					{{ benefit.job_post }}
 				</div>
 			</div>

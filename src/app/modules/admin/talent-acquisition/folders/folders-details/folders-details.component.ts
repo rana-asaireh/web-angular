@@ -21,10 +21,10 @@ export class FoldersDetailsComponent extends CandidateSearchComponent implements
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
 		processFilterService: ProcessFiltersService,
-		private route: ActivatedRoute,
+		route: ActivatedRoute,
 		currentUserService: CurrentUserService,
 	) {
-		super(candidateSearchService, talentAcquisitionService, processFilterService, currentUserService);
+		super(candidateSearchService, talentAcquisitionService, processFilterService, currentUserService, route);
 	}
 
 	ngOnInit(): void {

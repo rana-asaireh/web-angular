@@ -19,6 +19,7 @@ import { LoginBarComponent } from './components/login-bar/login-bar.component';
 import { ButtonComponent } from '@shared/components/form-inputs';
 import { BurgerMenuComponent } from './components/burger-menu/burger-menu.component';
 import { RegistrationFormsListComponent } from '../job-seeker/registration-form/components/registration-forms-list/registration-forms-list.component';
+import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
@@ -37,6 +38,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		ButtonComponent,
 		BurgerMenuComponent,
 		RegistrationFormsListComponent,
+		QuickSearchBoxComponent,
 	];
 	xmlDoc: Document | null = null;
 

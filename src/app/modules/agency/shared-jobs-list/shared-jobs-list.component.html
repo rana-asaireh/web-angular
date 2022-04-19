@@ -26,6 +26,7 @@
 			<hyr-shared-job-item
 				*ngFor="let sharedJob of sharedJobsList.docs"
 				[sharedJob]="sharedJob"
+				[agency]="agencyId"
 			></hyr-shared-job-item>
 		</div>
 		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="h-100"></hyr-no-results-found>

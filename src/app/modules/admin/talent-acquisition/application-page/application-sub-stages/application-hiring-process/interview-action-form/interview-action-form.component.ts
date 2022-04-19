@@ -15,10 +15,11 @@ import {
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
 	TIME_ZONES,
+	URL_REGEX,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
-import { EvaluationForms } from '@shared/models/evaluation-forms.model';
+import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { combineLatest, Observable } from 'rxjs';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
@@ -43,7 +44,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { listToHtmlTable } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -64,6 +65,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() bulkInterview = false;
+	@Input() fullWidth = false;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -138,6 +140,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		],
 		value: MEETING_LINK_SOURCE.MANUAL,
 	};
+	evaluationFormsFormGroup = new FormGroup({});
+	evaluationFormOptions: Option[] = [];
+	evaluationFormInputs: DynamicInput[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -210,6 +215,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		]).subscribe(([adminsList, evaluationFormsList, locationList, timezones]) => {
 			this.adminsList = adminsList;
 			this.evaluationFormsList = evaluationFormsList;
+			this.evaluationFormOptions = this.evaluationFormsList.docs?.map((form: EvaluationForm) => {
+				return {
+					_id: form._id,
+					option: form.name,
+				};
+			});
 			this.locationList = locationList;
 			this.timezones = timezones;
 			this.prepareInterViewForm();
@@ -290,7 +301,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
-			validation: { required: true },
+			validation: {
+				required: true,
+				pattern: URL_REGEX,
+			},
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
@@ -428,10 +442,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.interviewPassCode.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
 		);
-		this.interviewForm.addControl(
-			this.evaluationFormsDropdown.key,
-			this.inputsGeneratorService.generateFormControl(this.evaluationFormsDropdown),
-		);
 		this.interviewForm.addControl('interviewDuration', new FormControl(''));
 		this.interviewForm.addControl(
 			this.meetingLinkType.key,
@@ -444,6 +454,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				value: INTERVIEW_TIME_TYPE.FIXED,
 			},
 		});
+		this.interviewForm.addControl('evaluationForms', this.evaluationFormsFormGroup);
+		this.setInterviewTimeZoneDefaultValue();
+	}
+
+	setInterviewTimeZoneDefaultValue(): void {
+		if (this.websiteSettings.default_values?.interview_time_zone) {
+			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
+		}
 	}
 
 	loadInterviewers(name = ''): Observable<any> {
@@ -488,7 +506,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					};
 				},
 			);
-			this.evaluationFormsDropdown.options?.splice(0, this.evaluationFormsDropdown.options?.length, ...options);
+			event.input.options?.splice(0, this.evaluationFormsDropdown.options?.length, ...options);
 		});
 	}
 
@@ -647,7 +665,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	getInterviewersList(interview: InterviewGETModel): string {
-		return interview.interviewers.map(interviewer => this.fullNamePipe.transform(interviewer as any)).join(',');
+		return interview.interviewers
+			.map(
+				interviewer =>
+					`${this.fullNamePipe.transform(interviewer.interviewer)} (${interviewer.evaluation_form.name})`,
+			)
+			.join(',');
 	}
 
 	selectedDatesTrackByFunction(_: number, item: SelectedDate): string {
@@ -678,6 +701,44 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersDropdownSearched(event: any): void {
 		this.loadInterviewers(event.data.term).subscribe(data => {
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
+		});
+	}
+
+	interviewersDropdownChanged(): void {
+		const evaluationFormInput: DynamicInput = {
+			key: '',
+			label: '',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: this.evaluationFormOptions,
+			validations: {
+				exists: true,
+			},
+			config: {
+				hideTopLabel: true,
+				classes: 'w-100',
+			},
+		};
+		const oldSelectedInterviewers = this.evaluationFormInputs.map(input => input.key.replace('evaluationForm', ''));
+		const currentInterviewers = (this.interviewForm.value.interviewers as string[]) || [];
+		const addedInterviewers = currentInterviewers.filter(id => !oldSelectedInterviewers.includes(id));
+		const removedInterviewers = oldSelectedInterviewers.filter(id => !currentInterviewers.includes(id));
+
+		addedInterviewers.forEach(interviewerId => {
+			const interviewerObject = this.interviewersDropdown.options?.find(option => option.key === interviewerId);
+			this.evaluationFormInputs.push({
+				...evaluationFormInput,
+				key: `evaluationForm${interviewerId}`,
+				label: interviewerObject?.value || '',
+			});
+		});
+
+		removedInterviewers.forEach(interviewerId => {
+			const inputKey = `evaluationForm${interviewerId}`;
+			const evaluationFormInputIndex = this.evaluationFormInputs.findIndex(input => input.key === inputKey);
+			if (evaluationFormInputIndex !== -1) {
+				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
+				this.evaluationFormsFormGroup.removeControl(inputKey);
+			}
 		});
 	}
 
@@ -719,9 +780,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			});
 			return;
 		}
-
 		if (this.interviewForm.valid) {
-			this.modal.close(this.interviewForm.value);
+			const formValue = this.interviewForm.value;
+			const interviewers: { interviewer: string; evaluation_form: string }[] = [];
+			formValue.interviewers.forEach((interviewer: string) => {
+				interviewers.push({
+					interviewer,
+					evaluation_form: formValue.evaluationForms[`evaluationForm${interviewer}`],
+				});
+			});
+			formValue.interviewers = interviewers;
+			this.modal.close(formValue);
 		}
 	}
 

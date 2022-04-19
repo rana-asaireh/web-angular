@@ -1,14 +1,21 @@
 <div *ngIf="!fGroupName" class="textbox-wrapper">
 	<div class="input-group" [formGroup]="form">
 		<input
-			#textBox
 			class="form-control"
 			[readOnly]="input.config?.isReadOnly"
 			[name]="input.key"
 			autocomplete="off"
 			[type]="input['type'] || 'text'"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
-			[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+			[placeholder]="
+				input['placeholder']
+					? input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+						: (input['placeholder'] | translate)
+					: input?.config?.translationsPrefix
+					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+					: (input['label'] | translate)
+			"
 			aria-label="text-box"
 			[ngClass]="input.config?.classes"
 			(keyup)="keyup()"
@@ -18,17 +25,19 @@
 			[min]="input?.validation?.min"
 			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"
+			#inputElement
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
+			[pattern]="input?.validation?.pattern || '.*'"
 		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
 			{{ input.config?.addonLabel }}
 		</span>
 	</div>
-	<label *ngIf="minErrorMsg" class="error-messages text-danger fs-11 my-1"
+	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
 		>{{ 'validation.minimum_value_should_be' | translate }} {{ input?.validation?.min }}</label
 	>
-	<label *ngIf="maxErrorMsg" class="error-messages text-danger fs-11 my-1"
+	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1"
 		>{{ 'validation.maximum_value_should_be' | translate }} {{ input?.validation?.max }}</label
 	>
 </div>
@@ -46,7 +55,15 @@
 				[max]="input?.validation?.max"
 				[type]="input['type'] || 'text'"
 				[formControlName]="controlName ? controlName : input['key']"
-				[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+				[placeholder]="
+					input['placeholder']
+						? input?.config?.translationsPrefix
+							? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
+							: (input['placeholder'] | translate)
+						: input?.config?.translationsPrefix
+						? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+						: (input['label'] | translate)
+				"
 				aria-label="text-box"
 				[ngClass]="input.config?.classes"
 				(keyup)="keyup()"
@@ -57,10 +74,10 @@
 			</span>
 		</div>
 	</div>
-	<label *ngIf="minErrorMsg" class="error-messages text-danger fs-11 my-1"
+	<label *ngIf="minErrorMsg" class="text-danger fs-11 my-1"
 		>{{ 'validation.minimum_value_should_be' | translate }} {{ input?.validation?.min }}</label
 	>
-	<label *ngIf="maxErrorMsg" class="error-messages text-danger fs-11 my-1"
+	<label *ngIf="maxErrorMsg" class="text-danger fs-11 my-1"
 		>{{ 'validation.maximum_value_should_be' | translate }} {{ input?.validation?.max }}</label
 	>
 </div>

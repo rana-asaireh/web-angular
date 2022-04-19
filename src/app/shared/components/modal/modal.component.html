@@ -1,19 +1,40 @@
 <div *ngIf="header" class="modal-header border-0">
 	<h5 class="modal-title m-auto text-nowrap" id="modal-title">{{ header }}</h5>
 </div>
-<div class="modal-body text-center font-weight-bold" [innerHTML]="body | safeHtml"></div>
-
+<div class="modal-body text-center font-weight-bold">
+	<div [innerHTML]="body | safeHtml"></div>
+	<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length" class="text-left">
+		<hyr-dynamic-input-painter
+			*ngFor="let dynamicInput of inputs"
+			[formGroup]="formGroup"
+			[inputData]="dynamicInput"
+		>
+		</hyr-dynamic-input-painter>
+	</form>
+</div>
 <div class="modal-footer justify-content-center border-0">
-	<button type="button" class="btn btn-outline-primary px-2" (click)="modal.dismiss(false)">
-		{{ 'others.cancel' | translate }}
-	</button>
-	<button
+	<hyr-button
+		type="button"
+		classes="btn-outline-primary px-2"
+		(clicked)="modal.dismiss(false)"
+		[label]="'others.cancel' | translate"
+		ngbAutofocus
+	>
+	</hyr-button>
+	<hyr-button
 		*ngIf="type === modalTypes.CONFIRMATION"
 		type="button"
-		ngbAutofocus
-		class="btn btn-primary px-4"
-		(click)="modal.close(true)"
+		classes="btn-primary px-4"
+		(clicked)="modal.close(true)"
+		[label]="'others.ok' | translate"
 	>
-		{{ 'others.ok' | translate }}
-	</button>
+	</hyr-button>
+	<hyr-button
+		*ngIf="type === modalTypes.FORM"
+		type="button"
+		classes="btn-primary px-4"
+		(clicked)="submitForm()"
+		[label]="'others.submit' | translate"
+	>
+	</hyr-button>
 </div>

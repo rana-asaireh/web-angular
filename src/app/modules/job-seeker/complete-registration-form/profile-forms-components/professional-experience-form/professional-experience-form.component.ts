@@ -6,11 +6,13 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
@@ -60,7 +62,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'functionalAreas',
 		},
 		validation: {
 			required: true,
@@ -74,7 +75,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
-			translationsPrefix: 'experienceLevels',
 		},
 		validation: {
 			required: true,
@@ -124,7 +124,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		value: '',
 		label: 'job_seeker.notice_period',
 		placeholder: 'job_seeker.notice_period',
-		options: NOTICE_PERIODS.slice(),
+		options: [],
 		config: {
 			isSearchable: true,
 		},
@@ -132,6 +132,15 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
+	preferredCurrency: DynamicInput = {
+		key: 'preferred_currency',
+		label: 'job_seeker.preferred_currency',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
+		validations: {
+			exists: true,
+		},
+	};
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -145,6 +154,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		this.getSectorsList();
 		this.getExperienceLevelsList();
 		this.getFunctionalAreasList();
+		this.getNoticePeriodsList();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -205,6 +215,18 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'functionalArea');
+			});
+	}
+
+	getNoticePeriodsList(): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.noticePeriods,
+				{ limit: 200 },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((data: List) => {
+				this.fillDropDownOptions(data.docs, 'noticePeriod');
 			});
 	}
 
@@ -311,7 +333,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 								value: this.completeRegistrationFormService.getFieldValue(
 									item.name,
 									this.sectionFormData,
-								)?.job_seeker,
+								)?.name,
 							});
 						} else if (item.name === 'functional_area') {
 							this.functionalArea.options?.push({
@@ -321,7 +343,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 								value: this.completeRegistrationFormService.getFieldValue(
 									item.name,
 									this.sectionFormData,
-								)?.job_seeker,
+								)?.name,
 							});
 						}
 
@@ -341,6 +363,11 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 											this.sectionFormData,
 									  ),
 						});
+					} else if (item.name === 'preferred_currency') {
+						this.professionalExperiencesForms.controls[item.name].patchValue(
+							this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData) ||
+								this.websiteSettings.default_currency_obj?._id,
+						);
 					} else {
 						this.professionalExperiencesForms.controls[item.name].patchValue(
 							this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData),

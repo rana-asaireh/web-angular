@@ -14,7 +14,6 @@ export class DashboardService {
 	}
 
 	getAnalyticsDetails(data: any): Observable<any> {
-		console.log(data);
 		return this.http.get(
 			`${apiPaths.dashboard[data.api].replace('{id}', data?.id)}?${data.query ? data.query + '&' : ''}page=${
 				data.page || 1

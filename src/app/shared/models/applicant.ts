@@ -10,13 +10,15 @@ import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { DropdownListItem } from './dropdown-list-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { Currency } from './currency.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
 import { InterviewDetails, Interviewer } from './interview.model';
 import { PaginatedResponse } from './paginated.model';
 import { Item } from './dropdown-values.model';
 import { User } from './user.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -38,7 +40,7 @@ export interface JobSeeker {
 	last_month_salary: number;
 	highest_education: EducationLevel;
 	gender: Gender;
-	experience_level: string;
+	experience_level: Item;
 	marital_status: MaritalStatus;
 	profile_picture: string;
 	profile_video: string;
@@ -50,16 +52,16 @@ export interface JobSeeker {
 	linkedin_url: string;
 	twitter_url: string;
 	skype_id: string;
-	sector_experience: string;
+	sector_experience: Item;
 	job_title: string;
-	functional_area: string;
+	functional_area: Item;
 	current_country_of_residence: Country;
 	current_city_of_residence: City;
 	nationality: Country;
 	driving_license: boolean;
 	nationality_id: string;
 	residency_id: string;
-	visa_status: string | Item;
+	visa_status: Item;
 	first_name: string;
 	middle_name: string;
 	last_name: string;
@@ -90,10 +92,14 @@ export interface JobSeeker {
 	score?: number;
 	jobseekers_skills?: DropdownListItem[];
 	national_id: string;
+	registration_form: RegistrationForm;
 	internal_database_fields?: InternalDatabaseFields;
 	from_internal_database?: boolean;
-	registration_form: RegistrationFormItemModel;
 	created_at?: Date;
+	preferred_currency?: Currency;
+	home_address?: string;
+	custom_fields?: any;
+	country_of_issue: Item;
 }
 
 export interface DocumentDetailRequested {
@@ -256,4 +262,5 @@ export interface ApplicantDocument {
 	created_at: Date;
 	created_by: User;
 	roles: string;
+	translations: Translation;
 }

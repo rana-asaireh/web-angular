@@ -13,12 +13,13 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { Language } from '@shared/models/languages.model';
-import { INPUT_BUILDER_TYPES, LANGUAGE, USER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, JOB_DETAILS_FIELDS, LANGUAGE, USER_TYPES } from '@shared/constants';
 import { MetaService } from '@shared/services/meta.service';
 import { META_TAGS_NAMES } from '@shared/constants';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobCity } from '@shared/models/agency-shared-jobs.model';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -97,21 +98,14 @@ export class JobDetailsComponent implements OnInit {
 				this.formatExtraFields();
 				// translate main sections
 				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-					[
-						'languages',
-						'job_city',
-						'job_country',
-						'experience_level',
-						'functional_area',
-						'sector',
-						'minimum_education',
-						'job_type',
-						'gender',
-						'marital_status',
-					].map((value: string) => {
-						if (value === 'languages') {
+					Object.values(JOB_DETAILS_FIELDS).map((value: string) => {
+						if (value === JOB_DETAILS_FIELDS.LANGUAGES) {
 							this.jobDetails.preferable.languages.forEach((language: Language) => {
 								translateDropDownField(language);
+							});
+						} else if (value === JOB_DETAILS_FIELDS.JOB_CITY) {
+							this.jobDetails.extra_details.job_city.forEach((jobCity: JobCity) => {
+								translateDropDownField(jobCity);
 							});
 						} else if (this.jobDetails.extra_details[value]) {
 							translateDropDownField(this.jobDetails.extra_details[value]);
@@ -251,7 +245,7 @@ export class JobDetailsComponent implements OnInit {
 
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
-		modal.componentInstance.url = window.location.href;
+		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobDetails._id}`;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
@@ -274,7 +268,7 @@ export class JobDetailsComponent implements OnInit {
 		}
 
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
+		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false) {
 			return false;
 		}
 

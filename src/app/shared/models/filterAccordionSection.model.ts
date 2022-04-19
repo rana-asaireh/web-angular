@@ -1,9 +1,10 @@
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Item } from './dropdown-values.model';
 import { Agency } from './agency.model';
 import { DynamicInput } from './dynamic-input.model';
+import { NoticePeriod } from './notice-period.model';
 
 export interface FilterAccordionSectionBasicChild {
 	name?: string;
@@ -46,6 +47,7 @@ export type FilterAccordionSectionChild =
 export interface FilterAccordionSection {
 	type: 'accordion' | 'dropdown' | 'custom' | 'input-range' | 'date-range' | 'subSection';
 	key: string;
+	mapperKey?: string;
 	title: string;
 	children: FilterAccordionSectionChild[];
 	itemLimit?: number;
@@ -158,13 +160,13 @@ export interface Filters {
 	fields_of_study?: FieldsOfStudy[];
 	languages?: Language[];
 	nationalities?: Nationality[];
-	registration_form?: RegistrationFormItemModel[];
+	registration_form?: RegistrationForm[];
 	visa_statuses?: VisaStatus[];
 	gender?: Gender[];
 	marital_statuses?: MaritalStatus[];
 	type_of_user?: TypeOfUser[];
 	current_job_type?: CurrentJobType[];
-	notice_period?: any[];
+	notice_period?: NoticePeriod[];
 	agency?: Agency[];
 }
 

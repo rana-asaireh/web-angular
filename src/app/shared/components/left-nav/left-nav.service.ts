@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
-import { LeftNavItem } from '../../models/left-nav.model';
+import { LeftNavItem } from '@shared/models/left-nav.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
@@ -34,7 +34,11 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/dashboard',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.isSuperAdmin(),
+				hasPermission:
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+					this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
 			},
 			{
 				section: 'man_power_plane',
@@ -48,7 +52,9 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					this.currentUserService.isSuperAdmin(),
+					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
 			},
 			{
 				section: 'man_power_plane',
@@ -120,7 +126,7 @@ export class LeftNavService {
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
-				hasPermission: true,
+				hasPermission: this.currentUserService.isSuperAdmin(),
 				children: [
 					{
 						title: 'settings.admin.users.user_roles_title',
@@ -227,6 +233,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/locations',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.notice_periods',
+										link: '/admin/dropdown-values/job-seeker/notice-periods',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -318,6 +329,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/age-groups',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.notice_periods',
+										link: '/admin/dropdown-values/job-post/notice-periods',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -387,6 +403,13 @@ export class LeftNavService {
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST),
 							},
 							{
+								title: 'settings.offer_settings.routing_docs',
+								link: '/admin/offer-settings/routing-docs',
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_LIST) &&
+									websiteSettings.show_routing_docs,
+							},
+							{
 								title: 'settings.offer_settings.offer_requisition',
 								link: '/admin/offer-settings/offer-requisition',
 								hasPermission: this.currentUserService.hasPermission(
@@ -454,7 +477,12 @@ export class LeftNavService {
 						title: 'settings.stages_builder.stages_builder',
 						link: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
-						hasPermission: true,
+						hasPermission:
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_DELETE),
 					},
 					{
 						title: 'settings.theme.branding_theme',
@@ -492,6 +520,33 @@ export class LeftNavService {
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						link: '/admin/job-exportable-fields',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_LIST),
+					},
+					{
+						title: 'settings.form_builder.reg_form_builder',
+						link: '/admin/form-builder',
+						hasPermission:
+							websiteSettings.dynamic_registration_form &&
+							(this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE)),
+						children: [
+							{
+								title: 'settings.form_builder.fields_builder',
+								link: '/admin/form-builder/fields-builder',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST,
+								),
+							},
+							{
+								title: 'settings.form_builder.reg_form_builder',
+								link: '/admin/form-builder/registration-form',
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE),
+							},
+						],
 					},
 					{
 						title: 'settings.dictionary.dictionary',
@@ -535,6 +590,16 @@ export class LeftNavService {
 				icon: '<span class="material-icons-outlined">sms</span>',
 				children: [],
 				link: '/system-admin/sms-settings',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'login-providers',
+				title: 'technical_settings.login_providers.login_providers',
+				id: '14',
+				icon: '<span class="material-icons-outlined">input</span>',
+				children: [],
+				link: '/system-admin/login-providers',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},

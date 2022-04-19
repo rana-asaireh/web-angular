@@ -24,7 +24,7 @@ export interface JobCity {
 
 export interface ExtraDetails {
 	job_country: JobCountry;
-	job_city: JobCity;
+	job_city: JobCity[];
 	job_type: string;
 	sector: string;
 	functional_area: string;

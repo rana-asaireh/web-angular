@@ -152,13 +152,18 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	showDetails(): void {
+	jobRequisitionsSentShowDetails(): void {
 		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
 	}
 
+	jobRequisitionsReceivedShowDetails(): void {
+		this.router.navigate([`jobs/details/${this.jobPost._id}`]);
+	}
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.showDetails();
+			this.jobRequisitionsSentShowDetails();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
+			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {

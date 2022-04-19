@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Step } from '../../models/wizard-step.model';
+import { Step } from '@shared/models/wizard-step.model';
 
 @Component({
 	selector: 'hyr-wizard-number',

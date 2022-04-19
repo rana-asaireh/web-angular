@@ -1,0 +1,19 @@
+<div *ngFor="let dependency of dependencyArray.controls; let index = index">
+	<hyr-input-dependency-form
+		[inputDependencies]="inputDependencies"
+		[inputValues]="inputValues"
+		[formGroup]="formGroup"
+		[selectedDropDownValue]="selectedDropDownValue"
+		[formFields]="formFields"
+		[dependencyArray]="dependencyArray"
+		[dependencyIndex]="index"
+		[selectedInputTypeValue]="selectedInputTypeValue"
+		(removeDependency)="removeDependency($event)"
+	></hyr-input-dependency-form>
+</div>
+<hyr-button
+	label="settings.form_builder.add_dependency"
+	classes="btn-sm btn-outline-primary"
+	type="button"
+	(clicked)="addDependency()"
+></hyr-button>

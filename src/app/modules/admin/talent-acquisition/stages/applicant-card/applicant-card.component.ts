@@ -1,14 +1,18 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
-import { Tag } from '@shared/models/tag.model';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants';
+import { Tag } from '@shared/models/tag.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -18,6 +22,7 @@ import { Stage } from '@shared/models/stages.model';
 export class ApplicantCardComponent implements OnInit, OnChanges {
 	currentStageName: Stage | undefined;
 	constructor(
+		private router: Router,
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
@@ -25,10 +30,13 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	) {}
 
 	@Input() applicantData!: Applicant;
-	@Input() jobDetails!: JobPost;
+	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
+	@Input() openApplicationDetails = true;
+	@Input() hideTags = false;
+	@Input() showJobTitle = false;
 	@Input() selectable = false;
 	@Input() isSelected: boolean | undefined = false;
 	@Output() applicantToggled = new EventEmitter();
@@ -46,12 +54,17 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	});
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
+	canViewApplicantDetails = false;
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
+		this.canViewApplicantDetails =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -143,5 +156,25 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.applicantData.selected = event.control.value;
 		this.isSelected = event.control.value;
 		this.applicantToggled.emit(this.applicantData._id);
+	}
+
+	openApplication(): void {
+		if (this.openApplicationDetails) {
+			if (this.canViewApplicantDetails) {
+				this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`]);
+			}
+		} else {
+			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {
+				centered: true,
+				size: 'lg',
+			});
+			modal.componentInstance.currentStage = this.currentStageName;
+			modal.componentInstance.application = this.applicantData;
+			modal.componentInstance.jobPost = this.jobDetails;
+			modal.result.then(
+				_ => {},
+				() => {},
+			);
+		}
 	}
 }

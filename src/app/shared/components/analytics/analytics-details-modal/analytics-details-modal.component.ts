@@ -25,12 +25,6 @@ export class AnalyticsDetailsModalComponent implements OnInit {
 	}
 
 	getAnalyticsDetails(): void {
-		console.log({
-			id: this.id,
-			page: this.pagination.page,
-			searchQuery: this.searchQuery,
-			api: this.api,
-		});
 		this.dashboardService
 			.getAnalyticsDetails({
 				id: this.id,

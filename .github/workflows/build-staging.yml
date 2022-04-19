@@ -5,6 +5,8 @@ on:
     pull_request:
         branches:
             - staging
+            - temp-build
+
 jobs:
     master-staging-ci:
         name: master staging ci

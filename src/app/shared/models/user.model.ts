@@ -1,5 +1,6 @@
 import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
+import { OrgStructure } from './org-structure';
 
 export interface User {
 	roles: Role[];
@@ -26,9 +27,10 @@ export interface User {
 	last_sign_in_ip: string;
 	preferred_lang: string;
 	nationality?: string;
-	registration_form?: string;
+	registration_form?: any;
 	__v: number;
 	parent?: Agency;
+	admin_org_structures?: OrgStructure[];
 	profile_picture?: string;
 	name?: string;
 	job_seeker_sequential_id?: string;
@@ -66,7 +68,6 @@ export interface FilterOptions {
 export interface UserFilterOptions extends FilterOptions {
 	roles?: string[];
 	org_structures?: string[];
-	[key: string]: string | string[] | number | undefined;
 }
 
 export enum FilterStatusOptions {

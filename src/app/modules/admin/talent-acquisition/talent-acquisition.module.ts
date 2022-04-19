@@ -76,6 +76,7 @@ import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-docum
 import { OfferBenefitsModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-benefits-modal/offer-benefits-modal.component';
 import { InterviewSlotDetailsComponent } from './components/bulk-interview-details-modal/interview-slot-details/interview-slot-details.component';
 import { ApplicationDocumentsComponent } from './application-page/application-sub-stages/application-documents/application-documents.component';
+import { ChecklistWithUploadModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 
 const declarations = [
 	StagesComponent,
@@ -118,6 +119,7 @@ const declarations = [
 	InterviewSlotDetailsComponent,
 	JobQuestionnaireFilterModalComponent,
 	ChecklistWithUploadFormComponent,
+	ChecklistWithUploadModalComponent,
 	OfferActionFormComponent,
 	OfferDetailsFormComponent,
 	CandidateOfferLettersListComponent,

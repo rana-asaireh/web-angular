@@ -174,7 +174,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 	}
 
 	actionChanged(event: any): void {
-		this.setSelectedAction(event.id);
+		this.setSelectedAction(event.event.id);
 	}
 
 	translateField(item: ReminderActionModel, key: string): string {

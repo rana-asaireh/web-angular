@@ -2,7 +2,7 @@ import { FiltersSchemaService } from './filters-schema.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { TranslateService } from '@ngx-translate/core';
-import { getPaginationInitials, LANGUAGE } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
@@ -11,7 +11,6 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
@@ -37,6 +36,9 @@ export class AllJobsComponent implements OnInit {
 	defaultFiltersData: FilterAccordionSection[] = [];
 	webSiteSettings: WebsiteSettings | null = null;
 	filterSchema!: FilterValueSchema[];
+	reInitFilterCategoryList = false;
+	disableReset = false;
+
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private translate: TranslateService,
@@ -140,20 +142,12 @@ export class AllJobsComponent implements OnInit {
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
-
-			// if arabic then translate data values
-			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-				response.responseData.docs.map((item: any) => {
-					translateDropDownField(item.extra_details.job_city);
-					translateDropDownField(item.extra_details.job_country);
-				});
-			}
-
 			this.jobPosts = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
-			if (isOnLoad) {
-				this.fillFilterSections(isOnLoad);
+			if (isOnLoad || this.reInitFilterCategoryList) {
+				this.fillFilterSections(true);
 			}
+			this.disableReset = false;
 			scrollTo();
 		});
 	}
@@ -181,7 +175,16 @@ export class AllJobsComponent implements OnInit {
 		this.getJobsList(page);
 	}
 
-	filterChanged(event: any, isOnLoad = false): void {
+	submitSearch(event: any): void {
+		this.reInitFilterCategoryList = false;
+
+		this.filterChanged(event, false, true);
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
+	}
+
+	filterChanged(event: any, isOnLoad = true, keepUrl = false): void {
 		const formGroupValue = event?.formGroupValue || event;
 		this.filterSchema = [
 			{
@@ -237,18 +240,26 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue?.expected_monthly_salary?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad);
+		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad, keepUrl);
+
 		this.params = {
 			...this.params,
 			lang: this.currentUserService.getCurrentLanguage(),
 		};
+
 		this.getJobsList(1, isOnLoad);
 	}
 
 	reset(): void {
+		this.disableReset = true;
+		this.reInitFilterCategoryList = false;
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.params = {};
+		this.filterSections = this.loadFiltersSchema();
 		this.formGroup.reset();
-		this.getJobsList(1);
+		this.getJobsList(1, true);
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
 	}
 }

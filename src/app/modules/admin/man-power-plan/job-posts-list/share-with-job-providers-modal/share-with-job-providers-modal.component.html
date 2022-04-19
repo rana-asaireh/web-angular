@@ -18,9 +18,13 @@
 				>
 					<img class="service-image" [src]="'/assets/job-posting-services-icons/' + service.icon + '.png'" />
 				</a>
-				<div class="fs-11" *ngIf="getLatestShare(service) as date">
-					{{ 'man_power_plan.latest_share_on' | translate }}
-					{{ date | localizedDate: 'd MMMM, y' }}
+				<div class="fs-11" *ngIf="getLatestShare(service) as latestShare">
+					{{
+						latestShare.action === 'undo'
+							? ('man_power_plan.share_removed_at' | translate)
+							: ('man_power_plan.latest_share_at' | translate)
+					}}
+					{{ latestShare.at | localizedDate: 'd MMMM, y' }}
 				</div>
 			</div>
 		</div>
@@ -29,7 +33,22 @@
 		<span class="fs-16 mb-2">{{ 'others.share_on_social_media' | translate }}</span>
 		<hyr-social-buttons-content [url]="url"></hyr-social-buttons-content>
 	</div>
+	<div class="mt-3 justify-content-center">
+		<div class="justify-content-center align-items-center mb-1 mx-2">
+			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="email"></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex justify-content-center align-items-center mt-3 mx-2">
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary"
+				label="man_power_plan.share_via_email"
+				(clicked)="onEmailShareClicked()"
+				[disabled]="isLoading || form.invalid"
+			></hyr-button>
+		</div>
+	</div>
 </div>
+
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
 		type="button"

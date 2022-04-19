@@ -9,6 +9,7 @@ import {
 	VISA_MANAGEMENT,
 } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
 import { Education } from '@shared/models/education.model';
@@ -134,7 +135,10 @@ export class DynamicDocumentService {
 							{ name: '${Candidate_Phone_Number}', value: application?.jobseeker?.mobile_number },
 							{
 								name: '${The_City_Of_Work}',
-								value: application?.job_post?.extra_details?.job_city?.job_post,
+								value:
+									application?.job_post?.extra_details?.job_city
+										?.map((jobCity: City) => jobCity.job_post)
+										?.join(', ') || '',
 							},
 							{ name: '${Candidate_Email}', value: application?.jobseeker?.email },
 							{ name: '${Candidate_Gender}', value: application?.jobseeker?.gender?.job_seeker },

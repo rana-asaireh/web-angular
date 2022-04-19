@@ -7,14 +7,37 @@ import * as Excel from 'exceljs';
 export class JobPostImportService {
 	constructor() {}
 
-	parseRow(row: Excel.Row): any {
+	parseRow(row: Excel.Row, header?: Excel.Row): any {
+		const values: string[] = [];
+		row.eachCell({ includeEmpty: true }, (cell: Excel.Cell) => {
+			if (cell.value === 'TRUE' || cell.value === 'FALSE') {
+				cell.value = cell.value === 'TRUE';
+			}
+			if (typeof cell.value === 'object') {
+				let value: any = cell.value;
+				value = value?.richText?.map((item: any) => item.text)?.join(',') || value?.toString();
+				values.push(value);
+			} else {
+				values.push(cell?.value?.toString() || '');
+			}
+		});
+		const headers: string[] = (header?.values as string[]) || [];
+		const orgStructureColIndex = headers.findIndex(col => col === 'Org Structure');
+		const recruiterColIndex = headers.findIndex(col => col === 'Recruiters');
+		const orgStructColsCount = recruiterColIndex - orgStructureColIndex - 1;
+
+		// remove units hearders, + 1 for first heard for counts
+		headers.splice(orgStructureColIndex + 1, orgStructColsCount > 0 ? orgStructColsCount : 0);
+		// get units values
+		const orgUnits = values
+			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
+			.filter(item => item);
 		const [
-			,
 			title,
 			jobCode,
 			visibleToJobseeker,
 			orgStructure,
-			orgStructureUnits,
+			// here will show orgUnits...
 			recruiters,
 			approvers,
 			hiringManagers,
@@ -37,6 +60,7 @@ export class JobPostImportService {
 			yearsOfExperienceTo,
 			expectedMonthlySalaryFrom,
 			expectedMonthlySalaryTo,
+			salaryCurrency,
 			internalHiring,
 			jobDescription,
 			jobRequirements,
@@ -56,80 +80,120 @@ export class JobPostImportService {
 			selectionCriteriaApplicantExperienceLevel,
 			selectionCriteriaApplicantGender,
 			selectionCriteriaApplicantLanguage,
-		] = row.values as string[];
+			// if you want to add new field, must be added before firstExtraFieldValue
+			...extraValues
+		] = values;
+
+		const formatedApprovers = approvers && this.getUnitsAdmin(orgUnits, approvers);
+		const formatedHiring = hiringManagers && this.getUnitsAdmin(orgUnits, hiringManagers);
+		const jobExtraFields: { label: string; answer: string[] }[] = [];
+		if (extraValues.length) {
+			const extraLabels = headers.slice(-1 * extraValues.length);
+			extraLabels.forEach((label, index) => {
+				// remove optional word if exists
+				jobExtraFields.push({
+					label: label?.split('/')?.[0]?.trim() || '',
+					answer:
+						extraValues[index]
+							?.toString()
+							?.split(',')
+							.map(item => item.trim())
+							.filter(item => item) || [],
+				});
+			});
+		}
 		return {
 			basic_details: {
 				title,
 				org_structure: orgStructure,
-				org_structure_units: orgStructureUnits?.split(',')?.map((unit: string) => unit?.trim()),
-				recruiters: recruiters?.split(',')?.map((recruiter: string) => recruiter?.trim()),
-				approvers: this.parseManagerData(approvers),
-				hiring_managers: this.parseManagerData(hiringManagers),
+				org_structure_units: orgUnits,
+				recruiters: recruiters
+					? recruiters
+							?.split(',')
+							?.map((recruiter: string) => recruiter?.trim())
+							?.filter(item => item)
+					: undefined,
+				approvers: formatedApprovers || undefined,
+				hiring_managers: formatedHiring || undefined,
 				budgeted,
 				number_of_vacancies: numberOfVacancies,
 			},
 			extra_details: {
 				job_type: jobType,
 				job_country: jobCountry,
-				job_city: jobCity,
+				job_city: jobCity
+					?.split(',')
+					?.map((city: string) => city.split(':')[1]?.trim())
+					?.filter(item => item),
 				sector,
 				functional_area: functionalArea,
 				minimum_education: minimumEducation,
 				experience_level: applicantExperienceLevel,
-				benefits: benefits?.split(','),
-				salary_scale_units: salaryScaleUnits?.split(','),
-				start_date: startDate,
-				expiry_date: expiryDate,
+				benefits: benefits
+					?.split(',')
+					?.map(item => item.trim())
+					?.filter(item => item),
+				salary_scale_units: salaryScaleUnits
+					?.split(',')
+					?.map(item => item.trim())
+					?.filter(item => item),
+				start_date: new Date(startDate).toISOString(),
+				expiry_date: new Date(expiryDate).toISOString(),
 				years_of_experience_from: yearsOfExperienceFrom,
 				years_of_experience_to: yearsOfExperienceTo,
 				expected_monthly_salary_from: expectedMonthlySalaryFrom,
 				expected_monthly_salary_to: expectedMonthlySalaryTo,
+				salary_currency: salaryCurrency,
 				internal_hiring: internalHiring,
 				job_description: jobDescription,
 				job_requirements: jobRequirements,
-				joining_date: joiningDate,
+				joining_date: new Date(joiningDate).toISOString(),
 				immediately,
 			},
 			preferable: {
 				driving_license: preferableDrivingLicense,
 				country: preferableApplicantCountry,
 				marital_status: preferableMaritalStatus,
-				skills: preferableSkills?.split(',')?.map((skill: string) => skill?.trim()),
-				languages: preferableLanguages?.split(',')?.map((language: string) => language?.trim()),
+				skills: preferableSkills
+					?.split(',')
+					?.map((skill: string) => skill?.trim())
+					?.filter(item => item),
+				languages: preferableLanguages
+					?.split(',')
+					?.map((language: string) => language?.trim())
+					?.filter(item => item),
 				visa_status: preferableVisaStatus,
 				gender: preferableGender?.trim(),
-				nationalities: preferableNationalities?.split(',')?.map((country: string) => country?.trim()),
+				nationalities: preferableNationalities
+					?.split(',')
+					?.map((country: string) => country?.trim())
+					?.filter(item => item),
 			},
 			selection_criteria: {
-				applicant_location: selectionCriteriaApplicantCountry,
-				applicant_city: selectionCriteriaApplicantCity,
-				age: selectionCriteriaApplicantAge,
-				years_of_experience: selectionCriteriaApplicantYearsOfExperience,
-				applicant_nationality: selectionCriteriaApplicantNationality,
-				experience_level: selectionCriteriaApplicantExperienceLevel,
-				gender: selectionCriteriaApplicantGender,
-				language: selectionCriteriaApplicantLanguage,
+				applicant_location: selectionCriteriaApplicantCountry || false,
+				applicant_city: selectionCriteriaApplicantCity || false,
+				age: selectionCriteriaApplicantAge || false,
+				years_of_experience: selectionCriteriaApplicantYearsOfExperience || false,
+				applicant_nationality: selectionCriteriaApplicantNationality || false,
+				experience_level: selectionCriteriaApplicantExperienceLevel || false,
+				gender: selectionCriteriaApplicantGender || false,
+				language: selectionCriteriaApplicantLanguage || false,
 			},
 			job_code: jobCode,
 			visible_to_jobseeker: visibleToJobseeker,
+			...(jobExtraFields.length && { job_extra_fields: jobExtraFields }),
 		};
 	}
 
-	parseManagerData(managers: string): any[] {
-		return managers?.split(',')?.reduce((arr: any[], managerObject: string) => {
-			const managerItems = managerObject?.split(':');
-			if (managerItems.length === 2) {
-				const object = arr.find((item: any) => item.unit_id === managerItems[0]?.trim());
-				if (object) {
-					object.admins.push(managerItems[1]?.trim());
-				} else {
-					arr.push({
-						unit_id: managerItems[0]?.trim(),
-						admins: [managerItems[1]?.trim()],
-					});
-				}
-			}
-			return arr;
-		}, []);
+	getUnitsAdmin(units: string[], admins: string): any[] {
+		return units.map(unit => {
+			return {
+				unit_id: unit,
+				admins: admins
+					?.split(',')
+					?.map(item => item.trim())
+					.filter(item => item),
+			};
+		});
 	}
 }

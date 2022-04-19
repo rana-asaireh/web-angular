@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
-import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
-import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JobCity } from '@shared/models/agency-shared-jobs.model';
+import { BULK_UPLOAD_SHEET_NAME, LANGUAGE, SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ErrorResponse } from '@shared/models/errors.model';
@@ -14,7 +14,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Injectable({
 	providedIn: 'root',
@@ -160,12 +161,24 @@ export class AgencyService {
 		);
 	}
 
-	getSharedJobs(params = {}): Observable<AgencySharedJobsGetModel> {
-		return this.http.get(apiPaths.agency.sharedJobs, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getSharedJobs(params = {}): Observable<ElasticResponse> {
+		return this.http
+			.get<ElasticResponse>(apiPaths.agency.sharedJobs, { params })
+			.pipe(
+				map((data: ElasticResponse) => {
+					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+						data.hits?.hits?.forEach((hit: Hit) => {
+							translateDropDownField(hit._source?.job_post.extra_details.job_country);
+							if (hit._source?.job_post?.extra_details?.job_city?.length) {
+								hit._source?.job_post.extra_details.job_city.forEach((jobCity: JobCity) => {
+									translateDropDownField(jobCity);
+								});
+							}
+						});
+					}
+					return data;
+				}),
+			);
 	}
 
 	applyToJob(candidateData: CandidateData): Observable<any> {
@@ -193,8 +206,7 @@ export class AgencyService {
 	}
 
 	getBulkCvTemplate(): Observable<any> {
-		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
-		return this.http.get(apiPaths.agency.bulkCvsTemplate, { headers, responseType: 'blob' }).pipe(
+		return this.http.get(apiPaths.agency.bulkCvsTemplate).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -283,24 +295,23 @@ export class AgencyService {
 	showErrorsListPopup(errorResponse: ErrorResponse): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const errorsMap = {};
-		errorResponse.error?.errors?.forEach(error => {
-			const numberMatch = error.msg.match(/^\d+|\d+\b|\d+(?=\w)/g);
+		const errors = errorResponse.error?.errors || [errorResponse?.error?.error] || [];
+		errors.forEach((error: any) => {
+			let message = error?.msg || error || '';
+			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);
 			const rowNumber = numberMatch ? +numberMatch[0] : 0;
 			const regularExpression = new RegExp(`at row: ` + rowNumber.toString());
+			if (rowNumber) {
+				message = message.replace(regularExpression, '');
+			}
 			if (errorsMap[rowNumber]) {
-				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${error.msg.replace(
-					regularExpression,
-					'',
-				)}</span>`;
+				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			} else {
 				errorsMap[
 					rowNumber
 				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
 					'row',
-				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${error.msg.replace(
-					regularExpression,
-					'',
-				)}</span>`;
+				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			}
 		});
 		modal.componentInstance.body = `<div> ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {

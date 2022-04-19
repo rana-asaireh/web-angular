@@ -97,7 +97,9 @@ export class StagesComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
-			this.getJobDetails(this.jobId, true);
+			if (this.jobId) {
+				this.getJobDetails(this.jobId, true);
+			}
 		});
 		this.getWebsiteSettings();
 	}
@@ -105,9 +107,9 @@ export class StagesComponent implements OnInit {
 	getJobDetails(jobId: string, isOnLoad = false): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobDetails = data;
+			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.setupStagesList(data.stages_clone);
 			this.loadJobRecruiters(data.basic_details.recruiters);
-			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 		});
 	}
 
@@ -367,10 +369,6 @@ export class StagesComponent implements OnInit {
 		this.leftSideFilterFormValue = formGroupValue;
 		this.filterSchema = [
 			{
-				name: 'agency',
-				control: formGroupValue?.agency,
-			},
-			{
 				name: 'registration_form',
 				control: formGroupValue?.registration_form,
 			},
@@ -432,14 +430,14 @@ export class StagesComponent implements OnInit {
 			},
 			{
 				name: 'years_of_experience_from',
-				control: formGroupValue?.professionalInformation?.yearsOfExperience?.from,
+				control: formGroupValue?.professionalInformation?.years_of_experience?.from,
 				single: true,
 			},
 			{
 				name: 'years_of_experience_to',
-				control: formGroupValue?.professionalInformation?.yearsOfExperience?.to,
+				control: formGroupValue?.professionalInformation?.years_of_experience?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.yearsOfExperience?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.years_of_experience?.toEqualsMax,
 			},
 			{
 				name: 'matching_score_from',
@@ -454,25 +452,25 @@ export class StagesComponent implements OnInit {
 			},
 			{
 				name: 'salary_from',
-				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.salary?.from,
 				single: true,
 			},
 			{
 				name: 'salary_to',
-				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.salary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.salary?.toEqualsMax,
 			},
 			{
 				name: 'expected_salary_from',
-				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.expected_salary?.from,
 				single: true,
 			},
 			{
 				name: 'expected_salary_to',
-				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.expected_salary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.expected_salary?.toEqualsMax,
 			},
 			{
 				name: 'company_name',
@@ -486,14 +484,14 @@ export class StagesComponent implements OnInit {
 			},
 			{
 				name: 'age_from',
-				control: formGroupValue?.demographicallyInformation?.ageRange?.from,
+				control: formGroupValue?.demographicallyInformation?.age?.from,
 				single: true,
 			},
 			{
 				name: 'age_to',
-				control: formGroupValue?.demographicallyInformation?.ageRange?.to,
+				control: formGroupValue?.demographicallyInformation?.age?.to,
 				single: true,
-				limit: formGroupValue?.demographicallyInformation?.ageRange?.toEqualsMax,
+				limit: formGroupValue?.demographicallyInformation?.age?.toEqualsMax,
 			},
 			{
 				name: 'name',
@@ -581,6 +579,7 @@ export class StagesComponent implements OnInit {
 		this.setAllSelected(false);
 
 		this.processFilterService.resetUrlFilters(this.filterSchema);
+		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 
@@ -630,6 +629,7 @@ export class StagesComponent implements OnInit {
 		});
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
+		modalReference.componentInstance.fullWidth = true;
 		modalReference.result
 			.then(interviewData => {
 				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });

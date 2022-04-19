@@ -70,8 +70,8 @@ export class CandidateCardComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.currentExperience =
-			this.profile?.work_experiences.find((item: any) => item.default) ??
-			this.profile?.work_experiences.find((item: any) => item.currently_working);
+			this.profile?.work_experiences?.find((item: any) => item.default) ??
+			this.profile?.work_experiences?.find((item: any) => item.currently_working);
 
 		const latestPosition = this.profile?.internal_database_fields?.additional_info?.latest_position;
 		if (latestPosition) {

@@ -4,6 +4,7 @@
 		[name]="input.key"
 		[formControlName]="input.key"
 		[required]="input.validation?.required"
+		[readOnly]="input.config?.isReadOnly"
 		#intlTelInput
 		(change)="onChange()"
 		[attr.readOnly]="input?.config?.isReadOnly ? false : null"

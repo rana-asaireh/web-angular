@@ -18,6 +18,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DropdownItems } from '@shared/models/dropdown-list-item.model';
 import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { combineLatest } from 'rxjs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -31,6 +32,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() sectionFormData: any;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isProfile = false;
+	@Input() extendedFields: DynamicInput[] = [];
 	fieldsList = [];
 	workExperiencesList: any = [];
 	company = this.schemaGeneratorService.generateSchema('company');
@@ -206,21 +208,28 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 				)
 				.subscribe((data: any) => {
+					this.citiesInputArray[index].options = [];
 					this.fillCityDropdown(data.docs, index);
 				});
 		}
 	}
 
 	fillCityDropdown(list: any, index: number): void {
-		const userCity = this.fields.value[0].city;
+		// get city id from form
+		const fromCityId = this.workExperiencesFormGroup(index).controls.city?.value;
+		// get city id from data to get label
+		const userCity = this.sectionFormData?.value[index]?.city;
+
 		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
-			const userCityExist = arrayList.some((city: { key: any }) => city.key === userCity._id);
-			if (!userCityExist) {
-				arrayList.unshift({
-					id: arrayList.length + 1,
-					key: userCity._id,
-					value: userCity.job_seeker,
-				});
+			if (fromCityId && userCity) {
+				const userCityExist = arrayList.some((city: { _id: string }) => city._id === fromCityId);
+				if (!userCityExist) {
+					arrayList.unshift({
+						id: arrayList.length + 1,
+						key: userCity._id,
+						value: userCity.job_seeker,
+					});
+				}
 			}
 			this.citiesInputArray[index].options = arrayList;
 		});
@@ -247,18 +256,17 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	// update cities list on country change
 	countryChanged(event: any, workExperienceIndex: number = 0, resetCity = true): void {
 		this.selectedCountries[workExperienceIndex] = event.id;
-
+		if (resetCity) {
+			// reset cities and universities
+			this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue('');
+		}
 		if (this.selectedCountries[workExperienceIndex]) {
-			if (resetCity) {
-				// reset cities and universities
-				this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
-			}
 			this.getCitiesList(workExperienceIndex);
 		}
 	}
 
 	countryCleared(workExperienceIndex: number = 0): void {
-		this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
+		this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue('');
 		this.citiesInputArray[workExperienceIndex].options = [];
 		this.getCountriesList();
 	}
@@ -399,5 +407,18 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.ref.detectChanges();
 			this.workExperiencesForms.patchValue(internalDatabaseFieldsValues);
 		});
+	}
+
+	getInputData(field: DynamicInput, formGroupIndex: number): DynamicInput {
+		if (this.sectionFormData.value?.[formGroupIndex]?.[field.key]?._id) {
+			field.value = this.sectionFormData.value?.[formGroupIndex]?.[field.key]?._id;
+			field.answer = [this.sectionFormData.value?.[formGroupIndex]?.[field.key]?._id];
+			this.formGroup.patchValue({ [field.key]: this.sectionFormData.value?.[formGroupIndex]?.[field.key]?._id });
+		} else {
+			field.value = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+			field.answer = this.sectionFormData.value?.[formGroupIndex]?.[field.key];
+		}
+
+		return field;
 	}
 }

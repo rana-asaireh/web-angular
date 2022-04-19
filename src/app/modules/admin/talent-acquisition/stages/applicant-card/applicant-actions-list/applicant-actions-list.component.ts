@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -21,6 +21,8 @@ import { InternalDatabaseService } from 'src/app/modules/admin/internal-database
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { DownloadProfileService } from '../../../services/download-profile.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -39,6 +41,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private downloadProfileService: DownloadProfileService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -60,7 +63,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 	@Input() applicantData!: Applicant;
-	@Input() jobDetails!: JobPost;
+	@Input() jobDetails!: JobPost | JobPostGETModel;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: any = [];
 	activeModalAction = '';
@@ -103,6 +106,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				modal: this.rankApplicationModal,
 				title: 'talent_acquisition.rank_application',
 				isAllowed: this.permissionsService.isAllowedAction('rank_application'),
+			},
+			{
+				key: 'picture_as_pdf',
+				icon: 'picture_as_pdf',
+				type: 'custom',
+				action: () => {
+					this.downloadJobSeekerProfile(this.applicantData.jobseeker);
+				},
+				title: 'candidate_search.download_profile',
+				isAllowed: this.permissionsService.isAllowedAction('download_profile'),
 			},
 			{
 				key: 'show_profile',
@@ -157,7 +170,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'show_applicant_history',
 				icon: 'format_align_justify',
-				title: 'talent_acquisition.show_history',
+				title: 'talent_acquisition.SHOW_HISTORY',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				size: 'lg',
@@ -238,6 +251,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 						applicationData: this.applicantData,
 						websiteSettings: this.websiteSettings,
 					}),
+			},
+			{
+				key: 'show_job_details',
+				icon: 'feed',
+				type: 'custom',
+				action: () => {
+					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
+				},
+				title: 'candidate_search.show_job_details',
+				isAllowed: this.permissionsService.isAllowedAction('show_job_details'),
 			},
 		];
 
@@ -526,8 +549,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadApplicantCV(): void {
-		const fileKey =
-			this.applicantData.job_seeker_cv || this.applicantData.jobseeker.cvs.find(cv => cv.default)?.file;
+		let fileKey = '';
+
+		if (this.applicantData.jobseeker.cvs.find(cv => cv.default)) {
+			fileKey = this.applicantData.jobseeker.cvs.find(cv => cv.default).file;
+		} else if (this.applicantData.jobseeker.cvs[0]) {
+			fileKey = this.applicantData.jobseeker.cvs[0]?.file;
+		} else if (this.applicantData.job_seeker_cv) {
+			fileKey = this.applicantData.job_seeker_cv;
+		}
+
 		const fullNamePipe = new FullNamePipe();
 		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {
@@ -542,6 +573,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			apiPaths.files.getFile.replace('{file_key}', fileKey),
 			fileName + '.' + fileExtension[fileExtension.length - 1],
 		);
+	}
+
+	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
+		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((data: any) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
+		});
 	}
 
 	removeFromFolder(): void {

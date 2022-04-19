@@ -6,6 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { LANGUAGE } from '@shared/constants';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-profile-base',
@@ -15,8 +16,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class ProfileBaseComponent implements OnInit {
 	@Input() fields: Profile | undefined;
 	@Input() editable = true;
+	@Input() extendedFields: any;
 	@Output() sectionUpdated = new EventEmitter<any>();
-
+	populatedFields: any;
 	schema = {};
 	sectionExisted = false;
 	modalOptions = {
@@ -37,6 +39,7 @@ export class ProfileBaseComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.populatedFields = { ...JSON.parse(JSON.stringify(this.fields)) };
 		this.translateFieldsValues();
 		[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);
 	}
@@ -62,6 +65,7 @@ export class ProfileBaseComponent implements OnInit {
 				'marital_status',
 				'current_job_type',
 				'second_nationality',
+				'notice_period',
 			].map((value: string) => {
 				if (this.fields && this.fields[value]) {
 					if (value === 'languages') {
@@ -99,11 +103,12 @@ export class ProfileBaseComponent implements OnInit {
 		return [sectionExisted, schema];
 	}
 
-	openModal(content: any, type: string, fields: any[] = []): void {
+	openModal(content: any, type: string, fields: any[] = [], extendedFields: DynamicInput[] = []): void {
 		if (this.fields) {
 			const modal = this.modalService.open(content, this.modalOptions);
 			if (this.fields[type]) {
-				modal.componentInstance.sectionData = { value: this.fields[type] };
+				const sectionValue = [...JSON.parse(JSON.stringify(this.populatedFields[type]))];
+				modal.componentInstance.sectionData = { value: sectionValue };
 			} else {
 				if (this.fields) {
 					const values = Object.keys(this.schema).map((field: any) => {
@@ -124,6 +129,9 @@ export class ProfileBaseComponent implements OnInit {
 			if (modal.componentInstance.fields) {
 				modal.componentInstance.fields = fields;
 				modal.componentInstance.selectedHighestEducation = this.fields.highest_education;
+			}
+			if (extendedFields?.length) {
+				modal.componentInstance.extendedFields = extendedFields;
 			}
 			modal.componentInstance.profile = this.fields;
 			modal.result.then(

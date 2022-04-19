@@ -25,6 +25,14 @@ export interface JobTemplate {
 	org_structure_units?: any[];
 	salary_scale_units?: any[];
 	org_structure?: any;
+	job_degrees?: JobDegree[];
+}
+
+export interface JobDegree {
+	_id: string;
+	name: string;
+	ar_name: string;
+	fahr_grade_id: string;
 }
 
 export interface JobTemplateResponse extends PaginatedResponse {
@@ -36,8 +44,8 @@ export interface BulkJobTemplateObject {
 	functional_area?: string;
 	sector?: string;
 	minimum_education?: string;
-	language?: string[];
-	skill?: string[];
+	languages?: string[];
+	skills?: string[];
 	years_of_experience_from?: string;
 	years_of_experience_to?: string;
 	org_structure?: string;

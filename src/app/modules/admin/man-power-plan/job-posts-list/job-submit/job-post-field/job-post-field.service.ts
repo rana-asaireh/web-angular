@@ -40,6 +40,7 @@ export class JobPostFieldService {
 		'nationalities',
 		'assessmentTestForCandidates',
 		'jobQuestionsGroups',
+		'salaryCurrency',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
 	public checkboxFields: string[] = [
@@ -54,6 +55,7 @@ export class JobPostFieldService {
 		'criteriaGender',
 		'criteriaLanguage',
 		'criteriaAgeGroup',
+		'criteriaEducationLevel',
 		'criteriaJobseekerRegistrationForm',
 	];
 	// TODO: make sure they render correctly after getting Ihab

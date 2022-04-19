@@ -13,7 +13,7 @@ export class UsersService {
 	getUsersList(params?: { [param: string]: number | string | string[] | undefined }): Observable<any> {
 		if (params) {
 			Object.keys(params).forEach(param => {
-				if (param === undefined) {
+				if (params[param] === undefined || params[param] === null) {
 					delete params[param];
 				}
 			});
@@ -23,6 +23,10 @@ export class UsersService {
 				...params,
 				status: params?.status?.toString() || FilterStatusOptions.ACTIVE,
 				page: params?.page?.toString() || '1',
+				name: params?.name?.toString() || '',
+				email: params?.email?.toString() || '',
+				org_structures: params?.org_structures?.toString() || '',
+				roles: params?.roles?.toString() || '',
 			},
 		});
 	}

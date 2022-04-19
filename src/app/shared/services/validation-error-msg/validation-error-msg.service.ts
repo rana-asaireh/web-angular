@@ -9,7 +9,7 @@ export class ValidationMsgService {
 	constructor(private translateService: TranslateService) {}
 
 	getValidationMsgFromErrorResponse(error: HttpErrorResponse): string {
-		let errorMsg = this.translateService?.instant(error?.error?.message || '');
+		let errorMsg = error?.error?.message ? this.translateService?.instant(error?.error?.message) : '';
 		const translatedErrorMessage = this.translateService?.instant('validation.' + errorMsg);
 		if (!translatedErrorMessage.includes('validation.')) {
 			errorMsg = translatedErrorMessage;
