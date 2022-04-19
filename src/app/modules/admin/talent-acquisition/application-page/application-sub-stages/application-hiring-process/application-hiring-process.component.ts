@@ -83,7 +83,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	msalAuthSubscription!: Subscription;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
-
+	isLoading = false;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -264,11 +264,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.submitMoveToStage();
 				}
 			},
-			() => {},
+			() => {
+				this.isLoading = false;
+			},
 		);
 	}
 
 	submitMoveToStage(): void {
+		this.isLoading = true;
 		this.talentAcquisitionService.moveToStage(this.application._id, this.nextStage?._id || '').subscribe(() => {
 			this.toastService.show(
 				this.translateService
@@ -280,6 +283,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				},
 			);
 			this.refreshApplicant.emit({});
+			this.isLoading = false;
 		});
 	}
 

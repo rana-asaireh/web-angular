@@ -58,6 +58,7 @@
 							classes="btn-primary mr-md-2"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
 							(clicked)="moveToTheNextStage()"
+							[disabled]="isLoading"
 						>
 						</hyr-button>
 						<hyr-button
