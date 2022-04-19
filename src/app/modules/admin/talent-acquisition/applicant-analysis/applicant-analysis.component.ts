@@ -36,6 +36,6 @@ export class ApplicantAnalysisComponent implements OnInit {
 	}
 
 	print(): void {
-		print({ areaClassName: 'analytics-area' });
+		print({ areaIdName: 'analytics-area' });
 	}
 }

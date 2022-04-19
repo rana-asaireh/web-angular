@@ -73,6 +73,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	}
 
 	print(): void {
-		print({ areaClassName: 'evaluation-form' });
+		print({ areaIdName: 'evaluation-form' });
 	}
 }

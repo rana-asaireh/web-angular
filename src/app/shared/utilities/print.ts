@@ -1,6 +1,6 @@
-export function print(params: { areaClassName: string }): void {
-	if (params.areaClassName) {
-		const form = document.getElementById(params.areaClassName)?.cloneNode(true);
+export function print(params: { areaIdName: string }): void {
+	if (params.areaIdName) {
+		const form = document.getElementById(params.areaIdName)?.cloneNode(true);
 		if (form) {
 			const oldBodyClass = document.body.className;
 			document.body.className = 'bg-white';
