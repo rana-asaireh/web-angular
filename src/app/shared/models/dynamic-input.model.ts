@@ -56,6 +56,8 @@ export interface DynamicInputConfigs {
 	show_filter_as?: string;
 	min?: number;
 	max?: number;
+	extensions?: string[];
+	checkboxListClasses?: string;
 }
 
 export interface Validations {

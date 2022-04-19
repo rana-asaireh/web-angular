@@ -47,6 +47,12 @@ export class DynamicFilterService {
 						field.config?.show_filter_as !== EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE
 					) {
 						field.type = field.config?.show_filter_as;
+						if (field.config?.show_filter_as === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) {
+							field.config = {
+								...field.config,
+								checkboxListClasses: 'flex-column filter-style-wrapper',
+							};
+						}
 					}
 				});
 				return searchableFields;

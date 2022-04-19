@@ -124,7 +124,7 @@
 				[ngClass]="input.config?.classes"
 			/>
 			<span class="fs-14 label mt-1 mx-1" [ngClass]="'px-2' + ' ' + input.config?.labelClasses">
-				<span *ngIf="input?.config?.translationsPrefix" class="title-header text-headings">
+				<span *ngIf="input?.config?.translationsPrefix" class="title-header">
 					{{
 						(checkBox.label
 							? input?.config?.translationsPrefix + '.' + checkBox.label
