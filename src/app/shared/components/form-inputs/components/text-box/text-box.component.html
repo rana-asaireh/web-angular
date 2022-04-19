@@ -18,6 +18,7 @@
 			"
 			aria-label="text-box"
 			[ngClass]="input.config?.classes"
+			(keydown)="keyDown($event)"
 			(keyup)="keyup()"
 			(change)="onChange()"
 			(blur)="onBlur()"

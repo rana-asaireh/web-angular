@@ -63,13 +63,28 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 
 	validateMax(): void {
 		if (
+			this.input?.validation?.max &&
 			this.form.controls[this.input.key]?.value &&
 			Number(this.form.controls[this.input.key]?.value) > Number(this.input?.validation?.max)
 		) {
 			this.form.controls[this.input.key].setErrors({ maxError: true });
 			this.maxErrorMsg = true;
+			this.form.controls[this.input.key].setValue('');
 		}
 	}
+
+	keyDown = (event: any) => {
+		if (this.input?.type === 'number') {
+			const key = event.keyCode || event.which;
+			if ((key >= 48 && key <= 57) || (key >= 96 && key <= 105) || key === 8 || key === 110) {
+			} else {
+				event.returnValue = false;
+				if (event.preventDefault) {
+					event.preventDefault();
+				}
+			}
+		}
+	};
 
 	keyup = () => {
 		if (this.input?.type === 'number') {
