@@ -231,6 +231,7 @@ export const ADMIN_ROLES = {
 	DYNAMIC_DOCUMENT_DELETE: 'dynamicDocuments_delete',
 	DASHBOARD_VIEW: 'dashboard_view',
 	DASHBOARD_FILTER_CONTROL: 'dashboard_filter_control',
+	JOB_POST_REPORT: 'jobPost_report',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -462,6 +463,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	COPY_JOB_POST: 'copy_job_post',
 	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
 	EXPORT_JOB: 'export_job',
+	GENERATE_REPORT: 'generate_report',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [

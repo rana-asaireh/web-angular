@@ -21,6 +21,8 @@ import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -198,9 +200,17 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			this.shareWithJobProvider();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
+			this.generateReport();
 		} else {
 			this.openConfirmation(action);
 		}
+	}
+
+	generateReport(): void {
+		this.jobPostListService.generateJobReport(this.id).subscribe((data: { file_key: string }) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
+		});
 	}
 
 	openConfirmation(action: any): void {

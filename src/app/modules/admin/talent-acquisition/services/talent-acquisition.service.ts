@@ -19,12 +19,19 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { upperCase } from '@shared/utilities/string';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class TalentAcquisitionService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private translateFieldService: TranslateFieldService,
+		private translateService: TranslateService,
+	) {}
 
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
@@ -494,6 +501,18 @@ export class TalentAcquisitionService {
 					return !otherBars.includes(item.name);
 				});
 
+				mainBarsData.forEach((item: any) => {
+					item.name = this.translateFieldService.translateField(item, 'name');
+					if (Array.isArray(item.values)) {
+						item.values?.forEach((value: any) => {
+							if (value.name === 'Unknown') {
+								value.name = this.translateService.instant('others.unknown');
+							} else {
+								value.name = this.translateFieldService.translateField(value);
+							}
+						});
+					}
+				});
 				// calculate total and other value
 				mainBarsData.forEach((value: any) => {
 					value.total = 0;
@@ -503,7 +522,7 @@ export class TalentAcquisitionService {
 
 					if (100 - Math.ceil(value.total)) {
 						value.values.push({
-							name: 'Other',
+							name: this.translateService.instant('others.other'),
 							percentage: 100 - Math.ceil(value.total),
 						});
 					}

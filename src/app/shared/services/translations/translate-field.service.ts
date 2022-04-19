@@ -6,7 +6,7 @@ import { CurrentUserService } from '../current-user/current-user.service';
 })
 export class TranslateFieldService {
 	constructor(private currentUserService: CurrentUserService) {}
-	translateField(item: { translations: { [key: string]: string } }, key?: string): string {
+	translateField(item: { translations: { [key: string]: string } }, key: string = 'job_post'): string {
 		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		return key ? item.translations?.[language]?.[key] || item?.[key] : item.translations?.[language] || item;
 	}
