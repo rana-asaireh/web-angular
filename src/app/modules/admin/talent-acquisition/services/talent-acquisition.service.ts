@@ -503,10 +503,13 @@ export class TalentAcquisitionService {
 
 				mainBarsData.forEach((item: any) => {
 					item.name = this.translateFieldService.translateField(item, 'name');
+					console.log(item);
 					if (Array.isArray(item.values)) {
 						item.values?.forEach((value: any) => {
 							if (value.name === 'Unknown') {
 								value.name = this.translateService.instant('others.unknown');
+							} else if (!value.translations) {
+								value.name = this.translateService.instant(`others.Under 18`);
 							} else {
 								value.name = this.translateFieldService.translateField(value);
 							}

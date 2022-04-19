@@ -1712,6 +1712,8 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
+        "Under 18": "تحت 18",
+        "Over 50": "فوق 50",
         "other": "أخرى",
         "unknown": "غير معروف",
 		"share_via_email_msg": "تمت مشاركة الوظيفة بنجاح",

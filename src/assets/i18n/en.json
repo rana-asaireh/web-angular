@@ -1792,6 +1792,8 @@
         "agencies": "Agencies"
     },
     "others": {
+        "Under 18": "Under 18",
+        "Over 50": "Over 50",
         "other": "Other",
         "unknown": "Unknown",
         "share_via_email_msg": "Job successfully shared",
