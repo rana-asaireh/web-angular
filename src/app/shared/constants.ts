@@ -767,7 +767,7 @@ export const MEETING_LINK_SOURCE = {
 };
 
 export const EMAIL_VALIDATOR_REGEX = new RegExp('^[a-z0-9._%+-]+@[a-z0-9-]{3,}[.]+[a-z]{2,4}$', 'i');
-export const ALPHA_REGEX = /^[a-zA-Z0-9\-.'_ ]+$/;
+export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
