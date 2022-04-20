@@ -28,7 +28,7 @@ export class CurrentUserService {
 	headObserver: MutationObserver | null = null;
 	isDynamicRegistrationForm = false;
 	websiteSettingsService: WebsiteSettingsService | null = null;
-	defaultLanguage: any;
+	defaultLanguage = '';
 
 	constructor(
 		private localStorageService: LocalStorageService,
