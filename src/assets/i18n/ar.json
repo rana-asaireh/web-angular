@@ -3795,7 +3795,8 @@
 		"currency_exchange_settings": "إعدادات تبادل العملات",
 		"currency_exchange_url": "رابط خدمة تبادل العملات",
 		"currency_exchange_key": "مفتاح خدمة تبادل العملات",
-		"filter_by_org": "الفلترة حسب الهيكل التنظيمي"
+		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
+		"default_language": "اللغة الافتراضية"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

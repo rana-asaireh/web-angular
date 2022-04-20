@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
+import { WebsiteSettingsService } from '../website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -25,13 +26,22 @@ export class CurrentUserService {
 	currentLanguage$ = this.currentLanguage.asObservable();
 	headObserver: MutationObserver | null = null;
 	isDynamicRegistrationForm = false;
+	websiteSettingsService: WebsiteSettingsService | null = null;
+	defaultLanguage: any;
 
 	constructor(
 		private localStorageService: LocalStorageService,
 		private router: Router,
 		private injector: Injector,
 		private http: HttpClient,
-	) {}
+	) {
+		setTimeout(() => {
+			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
+			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+				this.defaultLanguage = settings.default_language;
+			});
+		}, 0);
+	}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
@@ -80,7 +90,7 @@ export class CurrentUserService {
 
 	getCurrentLanguage(): string {
 		// TODO: read from user data then from local storage
-		return this.localStorageService.getLocalStorageItem('language') || 'en';
+		return this.localStorageService.getLocalStorageItem('language') || this.defaultLanguage || 'en';
 	}
 	getUserPermissions(): string[] {
 		const userData = this.getUserData();
