@@ -10,6 +10,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { WebsiteSettingsService } from '../website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -37,10 +38,10 @@ export class CurrentUserService {
 	) {
 		setTimeout(() => {
 			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
-			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 				this.defaultLanguage = settings.default_language;
 			});
-		}, 0);
+		});
 	}
 
 	isCurrentUserLoggedIn(): boolean {
@@ -90,7 +91,7 @@ export class CurrentUserService {
 
 	getCurrentLanguage(): string {
 		// TODO: read from user data then from local storage
-		return this.localStorageService.getLocalStorageItem('language') || this.defaultLanguage || 'en';
+		return this.localStorageService.getLocalStorageItem('language') || this.defaultLanguage || LANGUAGE.EN;
 	}
 	getUserPermissions(): string[] {
 		const userData = this.getUserData();
