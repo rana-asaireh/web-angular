@@ -613,8 +613,7 @@ export class StagesComponent implements OnInit {
 
 	selectionActionSubmit(event: { action: string; data: any }): void {
 		if (event.action === BULK_ACTIONS.INTERVIEW) {
-			console.log(this.NumberOfApplicationWithActiveInterview(this.selectedApplicantsIds));
-			if (this.NumberOfApplicationWithActiveInterview(this.selectedApplicantsIds)) {
+			if (this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds)) {
 				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,
@@ -640,19 +639,18 @@ export class StagesComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	NumberOfApplicationWithActiveInterview(applications: string[]): number {
-		let applicationWithActiveInterview = 0;
-
+	numberOfApplicationWithActiveInterview(applications: string[]): number {
+		let numberOfApplicationWithActiveInterview = 0;
 		applications.forEach(application => {
 			const jobApplication = this.applicantsList.docs.find(applicant => applicant._id === application);
 			if (
 				jobApplication?.interview ||
 				jobApplication?.interview_slot_object?.stage === jobApplication?.current_stage.stage._id
 			) {
-				applicationWithActiveInterview++;
+				numberOfApplicationWithActiveInterview++;
 			}
 		});
-		return applicationWithActiveInterview;
+		return numberOfApplicationWithActiveInterview;
 	}
 	doBulkInterview(data: any): void {
 		if (
