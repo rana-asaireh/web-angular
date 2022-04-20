@@ -679,9 +679,9 @@ export class StagesComponent implements OnInit {
 	submitBulkInterview(data: any): void {
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(
-				data.interview_details.date.year,
-				data.interview_details.date.month - 1,
-				data.interview_details.date.day,
+				data.interview_details.toDate.year,
+				data.interview_details.toDate.month - 1,
+				data.interview_details.toDate.day,
 				data.interview_details.toTime.hour,
 				data.interview_details.toTime.minute,
 				0,
