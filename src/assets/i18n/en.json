@@ -2256,7 +2256,10 @@
         "age": "Age",
         "applicant_city": "Applicant city",
         "languages": "Languages",
-        "export_applications": "Export Applications"
+        "export_applications": "Export Applications",
+        "additional": "Additional",
+        "requisition_type": "Requisition Type",
+        "additional_information": "Additional Information"
     },
     "talent_acquisition": {
         "or": "or",

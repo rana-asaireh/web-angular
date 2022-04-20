@@ -16,10 +16,11 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, REQUISITION_TYPES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
+import { Params } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -158,6 +159,8 @@ export class JobPostSubmitService {
 						to: yearMonthDay(formData.jobRequestEndDate),
 					},
 				}),
+				requisition_type: formData.requisition_type,
+				applicants_names: formData.applicants_names,
 			},
 			extra_details: {
 				job_type: formData.jobType,
@@ -228,7 +231,7 @@ export class JobPostSubmitService {
 		} as JobPost;
 	}
 
-	fromAPIModelToFormModel(jobPost: JobPostGETModel, websiteSettings: WebsiteSettings): any {
+	fromAPIModelToFormModel(jobPost: JobPostGETModel, websiteSettings: WebsiteSettings, queryParams: Params): any {
 		// create level units from group
 		const orgStructureLevels = {};
 		jobPost.basic_details.org_structure_units.forEach(unit => {
@@ -399,6 +402,15 @@ export class JobPostSubmitService {
 			hiddenFields: jobPost.hidden_fields,
 			// stages clone
 			stages_clone: jobPost.stages_clone,
+			requisition_type: queryParams?.requisition_type
+				? queryParams?.requisition_type
+				: jobPost.basic_details.requisition_type || REQUISITION_TYPES.NEW_VACANCY,
+			applicants_names: queryParams?.requisition_type
+				? queryParams?.applicants_names
+				: jobPost.basic_details.applicants_names,
+			number_of_applicants: queryParams?.requisition_type
+				? queryParams?.applicants_names?.length
+				: jobPost.basic_details.applicants_names?.length,
 		};
 		return jobPostFormModel;
 	}

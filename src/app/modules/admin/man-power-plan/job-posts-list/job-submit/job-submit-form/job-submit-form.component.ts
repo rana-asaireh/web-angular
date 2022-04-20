@@ -838,7 +838,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationForms: RegistrationForm[] = [];
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
-		label: 'man_power_plan.registration_forms',
+		label: 'man_power_plan.targeted_jobseeker_registration_forms',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -848,7 +848,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	certificates: DynamicInput = {
 		key: 'certificates',
 		placeholder: '',
-		label: '',
+		label: 'settings.dropdown_values.certificates',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.CERTIFICATES,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -856,7 +856,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			exists: false,
 		},
 		config: {
-			hideTopLabel: true,
 			multiple: true,
 		},
 		options: [],
@@ -865,15 +864,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	ageGroup: DynamicInput = {
 		key: 'age_group',
 		placeholder: '',
-		label: '',
+		label: 'man_power_plan.age_group',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.AGE_GROUPS,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		validations: {
 			exists: false,
-		},
-		config: {
-			hideTopLabel: true,
 		},
 		options: [],
 	};

@@ -134,7 +134,7 @@
 			"updated_successfully": "تمت العمليه بنجاح",
 			"update": "تعديل",
 			"job-post_exportable_fields": "حقول الوظيفة المصدرة الى الاكسل",
-            "job-application_exportable_fields": "حقول الطلب المصدرة الى الاكسل"
+			"job-application_exportable_fields": "حقول الطلب المصدرة الى الاكسل"
 		},
 		"extra_fields": {
 			"is_exportable": "عرض في الاكسل؟",
@@ -2156,7 +2156,10 @@
 		"age_group": "الفئة العمرية",
 		"targeted_jobseeker_registration_forms": "استمارات تسجيل الباحثين عن عمل المستهدفة",
 		"registration_forms": "نماذج التسجيل",
-		"export_applications": "تصدير الطلبات"
+		"export_applications": "تصدير الطلبات",
+		"additional": "إضافي",
+		"requisition_type": "نوع الطلب",
+		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
 		"handled_by": "تمت من خلال {{handledBy}}",

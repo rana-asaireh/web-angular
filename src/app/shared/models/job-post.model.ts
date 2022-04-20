@@ -60,6 +60,8 @@ export interface BasicDetails {
 	budgeted: boolean;
 	number_of_vacancies: number;
 	job_request_limited: JobRequestLimited;
+	requisition_type?: string;
+	applicants_names?: string[];
 }
 
 export interface ExtraDetails {
@@ -234,6 +236,8 @@ export interface BasicDetailsPopulated {
 	number_of_vacancies: number;
 	job_request_limited: JobRequestLimited;
 	final_approvers?: Approver[];
+	requisition_type?: string;
+	applicants_names?: string[];
 }
 
 export interface ExtraDetailsPopulated {
