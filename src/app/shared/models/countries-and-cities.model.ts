@@ -22,6 +22,7 @@ export interface City {
 	_id: string;
 	deleted?: boolean;
 	country?: string;
+	translations?: Translation;
 }
 export interface CountriesList {
 	docs: Country[];

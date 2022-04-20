@@ -128,6 +128,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 			...(jobPostId && { job_post: jobPostId }),
 			sort: 'createdAt:-1',
 			page,
+			lang: this.currentUserService.getCurrentLanguage(),
 		};
 		this.agencyService.getUploadedApplicationsToJobPost(this.params).subscribe((data: ElasticResponse) => {
 			const response = this.processFilterService.parseResponse({

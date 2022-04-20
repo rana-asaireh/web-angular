@@ -37,7 +37,8 @@ export class LeftNavService {
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key),
+					this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
 			},
 			{
 				section: 'man_power_plane',
@@ -125,7 +126,7 @@ export class LeftNavService {
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
-				hasPermission: true,
+				hasPermission: this.currentUserService.isSuperAdmin(),
 				children: [
 					{
 						title: 'settings.admin.users.user_roles_title',
@@ -476,7 +477,12 @@ export class LeftNavService {
 						title: 'settings.stages_builder.stages_builder',
 						link: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
-						hasPermission: true,
+						hasPermission:
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_DELETE),
 					},
 					{
 						title: 'settings.theme.branding_theme',

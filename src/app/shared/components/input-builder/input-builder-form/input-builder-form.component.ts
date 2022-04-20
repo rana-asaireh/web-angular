@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -17,7 +17,7 @@ import { convertCamelToSnake } from '@shared/utilities/string';
 	templateUrl: './input-builder-form.component.html',
 	styleUrls: ['./input-builder-form.component.scss'],
 })
-export class InputBuilderFormComponent implements OnInit, OnDestroy {
+export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showValidations = false;
 	@Input() showDependency = false;
 	@Input() showWithComment = true;
@@ -221,6 +221,19 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.initializeForm();
+	}
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (simpleChanges.additionalInputOptions?.currentValue) {
+			this.additionalInputOptions.forEach((additionalOption, index) => {
+				if (!this.inputTypes.options?.find(option => option.key === additionalOption.key)) {
+					this.inputTypes.options?.push({
+						id: this.inputTypes.options.length + index,
+						key: additionalOption.key,
+						value: additionalOption.value,
+					});
+				}
+			});
+		}
 	}
 
 	initializeForm(): void {

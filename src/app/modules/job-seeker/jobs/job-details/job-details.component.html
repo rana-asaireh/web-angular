@@ -32,14 +32,20 @@
 					classes="btn-primary"
 					(clicked)="applyJob()"
 					*ngIf="
-						!currentUserService.isCurrentUserLoggedIn() ||
-						(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
+						canApply &&
+						(!currentUserService.isCurrentUserLoggedIn() ||
+							(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))
 					"
 				></hyr-button>
 				<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails.applied">{{
 					'job_seeker.applied' | translate
 				}}</label>
-				<hyr-button classes="btn-primary ml-2" icon="share" (clicked)="openSocialSharePopup()"></hyr-button>
+				<hyr-button
+					*ngIf="canShare"
+					classes="btn-primary ml-2"
+					icon="share"
+					(clicked)="openSocialSharePopup()"
+				></hyr-button>
 			</div>
 		</div>
 	</div>

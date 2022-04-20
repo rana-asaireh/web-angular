@@ -67,18 +67,20 @@ export class SharedOfferActionsListComponent implements OnInit {
 		offerId: string,
 		approveData: { pad_signature?: string; signature_image: string; reason: string },
 	): void {
-		this.applicationDetailService
-			.offerActionForApprovers({ status: 1, offerId, ...(approveData.reason && { ...approveData }) }) // send the reason if it exists
-			.subscribe(() => {
-				this.getSharedOffersList();
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-			});
+		if (approveData.reason) {
+			this.applicationDetailService
+				.offerActionForApprovers({ status: 1, offerId, ...(approveData.reason && { ...approveData }) }) // send the reason if it exists
+				.subscribe(() => {
+					this.getSharedOffersList();
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				});
+		}
 	}
 
 	openRejectModal(offerId: string): void {

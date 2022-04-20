@@ -158,6 +158,9 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
 	JOB_APPLICATION_RANK: 'jobApplication_rank',
+	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
+	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
+
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
@@ -168,6 +171,7 @@ export const ADMIN_ROLES = {
 	STAGE_BUILDER_CREATE: 'stageBuilder_create',
 	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
+	STAGE_BUILDER_LIST: 'stageBuilder_forJobPost',
 	DICTIONARY_SYNC: 'dictionary_sync',
 	DICTIONARY_LIST: 'dictionary_list',
 	DICTIONARY_CREATE: 'dictionary_create',
@@ -662,10 +666,12 @@ export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
 	LOGIN_PROVIDERS: 'login_providers',
 	CURRENCY_EXCHANGE_SERVICES: 'currency_exchange_services',
+	BAYANATI: 'bayanati',
 };
 
 export const VISA_MANAGEMENT = 'visa_management';
 export const DYNAMIC_DOCUMENT = 'dynamic_document';
+export const BAYANATI_GRADE = 'bayanati_grade';
 
 export const DROPDOWN_MODELS = {
 	SECTORS: 'Sector',
@@ -771,7 +777,7 @@ export const MEETING_LINK_SOURCE = {
 };
 
 export const EMAIL_VALIDATOR_REGEX = new RegExp('^[a-z0-9._%+-]+@[a-z0-9-]{3,}[.]+[a-z]{2,4}$', 'i');
-export const ALPHA_REGEX = /^[a-zA-Z0-9\-.'_ ]+$/;
+export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',

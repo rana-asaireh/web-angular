@@ -9,6 +9,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import {
+	BAYANATI_GRADE,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	FIXED_ROLES,
@@ -246,6 +247,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	officers: User[] = [];
 	showCanApprove = false;
 	dropDownOptions: DropDownValue[] = [];
+	selectedInputType = '';
+	BAYANATI_GRADE = BAYANATI_GRADE;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -301,6 +304,15 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			});
 		});
 		this.buildForm();
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+			if (websiteSettings.bayanati_settings?.enabled) {
+				this.additionalInputOptions.push({
+					key: BAYANATI_GRADE,
+					value: BAYANATI_GRADE,
+				});
+				this.additionalInputOptions = [...this.additionalInputOptions];
+			}
+		});
 		this.loadOfficers();
 		Promise.resolve().then(() => {
 			if (this.itemObject) {
@@ -373,6 +385,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.selectedCountryOfResidence = this.itemObject?.selectedCountryOfResidence?.slice() || [];
 		this.documentUploadUpdated({ control: { value: !!itemObject.document } });
 		this.canConfirmCheckboxUpdated();
+		this.selectedInputType = this.itemObject?.input_definition?.type || '';
 	}
 
 	buildForm(): void {
@@ -539,8 +552,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 					!formValue[this.uploadFromAgency.key] &&
 					recAndOfficerCondition,
 			);
-			// By Default recruiter as approver
-			this?.form?.get(this.recruiterCanConfirm.key)?.setValue(true);
 
 			this.enableDisableControl(this.recruiterCanConfirm.key, !formValue[this.officerCanConfirm.key]);
 			this.enableDisableControl(this.agencyCanConfirm.key, false);
@@ -680,7 +691,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
-		this.canApproveError = this.showCanApprove && !this.getCanConfirm(this?.form?.getRawValue())?.length;
+		const inCharge = this.getInCharge(this.form?.getRawValue());
+		const isApprover = this.getCanConfirm(this.form?.getRawValue());
+		this.canApproveError =
+			this.showCanApprove &&
+			(inCharge.length > 1 || (inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER)) &&
+			isApprover.length === 0;
 		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
 			this.form?.removeControl(this.dynamicDocument.key);
 		}
@@ -809,6 +825,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		} else {
 			this.showCanApprove = false;
 		}
+		if (this.selectedInputType === BAYANATI_GRADE) {
+			// reset incharge to be only recruiter
+			this.resetCheckboxes();
+			this.form?.get(this.uploadFromRecruiter.key)?.setValue(true);
+		}
+		this.selectedInputType = $event.id;
 	}
 
 	dynamicDocumentsDropdownScrollEnd(): void {

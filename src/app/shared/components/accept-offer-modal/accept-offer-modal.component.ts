@@ -58,15 +58,16 @@ export class AcceptOfferModalComponent implements OnInit {
 		if (this.isJoiningDateRequired) {
 			this.formGroup.value.joining_date = yearMonthDay(this.formGroup.value.joining_date);
 		}
-
 		if (this.formGroup.value.signature_image) {
 			this.formGroup.value.pad_signature = '';
 		}
 		if (
-			!this.isSignatureRequired ||
-			(this.isSignatureRequired &&
-				(this.formGroup.value.pad_signature || this.formGroup.value.signature_image) &&
-				((this.isJoiningDateRequired && this.formGroup.value.joining_date) || !this.isJoiningDateRequired))
+			(!this.isSignatureRequired ||
+				(this.isSignatureRequired &&
+					(this.formGroup.value.pad_signature || this.formGroup.value.signature_image) &&
+					((this.isJoiningDateRequired && this.formGroup.value.joining_date) ||
+						!this.isJoiningDateRequired))) &&
+			this.formGroup.valid
 		) {
 			this.activeModal.close(this.formGroup.value);
 		} else if (this.isJoiningDateRequired && !this.formGroup.value.joining_date) {
@@ -74,7 +75,10 @@ export class AcceptOfferModalComponent implements OnInit {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-		} else {
+		} else if (
+			this.isSignatureRequired &&
+			!(this.formGroup.value.pad_signature || this.formGroup.value.signature_image)
+		) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,

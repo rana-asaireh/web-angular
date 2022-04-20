@@ -36,6 +36,9 @@ export class AllJobsComponent implements OnInit {
 	defaultFiltersData: FilterAccordionSection[] = [];
 	webSiteSettings: WebsiteSettings | null = null;
 	filterSchema!: FilterValueSchema[];
+	reInitFilterCategoryList = false;
+	disableReset = false;
+
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private translate: TranslateService,
@@ -135,13 +138,17 @@ export class AllJobsComponent implements OnInit {
 			...this.params,
 			page,
 			lang: this.currentUserService.getCurrentLanguage(),
+			public_jobs: true,
 		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.jobPosts = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
-			this.fillFilterSections(isOnLoad);
+			if (isOnLoad || this.reInitFilterCategoryList) {
+				this.fillFilterSections(true);
+			}
+			this.disableReset = false;
 			scrollTo();
 		});
 	}
@@ -169,7 +176,16 @@ export class AllJobsComponent implements OnInit {
 		this.getJobsList(page);
 	}
 
-	filterChanged(event: any, isOnLoad = false): void {
+	submitSearch(event: any): void {
+		this.reInitFilterCategoryList = false;
+
+		this.filterChanged(event, false, true);
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
+	}
+
+	filterChanged(event: any, isOnLoad = true, keepUrl = false): void {
 		const formGroupValue = event?.formGroupValue || event;
 		this.filterSchema = [
 			{
@@ -225,18 +241,26 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue?.expected_monthly_salary?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad);
+		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad, keepUrl);
+
 		this.params = {
 			...this.params,
 			lang: this.currentUserService.getCurrentLanguage(),
 		};
+
 		this.getJobsList(1, isOnLoad);
 	}
 
 	reset(): void {
+		this.disableReset = true;
+		this.reInitFilterCategoryList = false;
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.params = {};
+		this.filterSections = this.loadFiltersSchema();
 		this.formGroup.reset();
-		this.getJobsList(1);
+		this.getJobsList(1, true);
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
 	}
 }
