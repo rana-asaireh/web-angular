@@ -113,6 +113,9 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
+	candidateMovedToNextStage(): void {
+		this.getJobDetails(this.jobId, true);
+	}
 	loadJobRecruiters(jobRecruiters: Admin[]): void {
 		this.jobRecruiters = jobRecruiters;
 		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed

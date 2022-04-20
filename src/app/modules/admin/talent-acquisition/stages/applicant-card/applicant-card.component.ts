@@ -41,6 +41,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() isSelected: boolean | undefined = false;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
+	@Output() candidateMovedToNextStage = new EventEmitter();
 	@Input() interviewStage = false;
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
