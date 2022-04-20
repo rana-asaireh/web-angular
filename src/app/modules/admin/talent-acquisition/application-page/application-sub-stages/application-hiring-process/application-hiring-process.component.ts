@@ -500,7 +500,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.offerReadyAndApproved) ||
 			this.currentUserService.isSuperAdmin() ||
 			currentStage.stage.skippable ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES)
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES) ||
+			!currentStage.actions.length
 		) {
 			return true;
 		}
