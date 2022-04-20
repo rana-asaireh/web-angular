@@ -115,7 +115,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					this.downloadJobSeekerProfile(this.applicantData.jobseeker);
 				},
 				title: 'candidate_search.download_profile',
-				isAllowed: this.permissionsService.isAllowedAction('download_profile'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE),
 			},
 			{
 				key: 'show_profile',
@@ -216,12 +216,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed:
-					this.router.url.includes('candidate-search') &&
-					this.permissionsService.isAllowedAction('view_internal_database_fields', {
-						applicationData: this.applicantData,
-						websiteSettings: this.websiteSettings,
-					}),
+				isAllowed: this.permissionsService.isAllowedAction('view_internal_database_fields', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
 			},
 			{
 				key: 'edit_internal_database_fields',
@@ -231,12 +229,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				action: () => {
 					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed:
-					this.router.url.includes('candidate-search') &&
-					this.permissionsService.isAllowedAction('edit_internal_database_fields', {
-						applicationData: this.applicantData,
-						websiteSettings: this.websiteSettings,
-					}),
+				isAllowed: this.permissionsService.isAllowedAction('edit_internal_database_fields', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
 			},
 			{
 				key: 'move_to_internal_database',
@@ -245,12 +241,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_database',
 				actionName: 'moveToInternalDatabase',
-				isAllowed:
-					this.router.url.includes('candidate-search') &&
-					this.permissionsService.isAllowedAction('move_to_internal_database', {
-						applicationData: this.applicantData,
-						websiteSettings: this.websiteSettings,
-					}),
+				isAllowed: this.permissionsService.isAllowedAction('move_to_internal_database', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
 			},
 			{
 				key: 'show_job_details',
@@ -277,7 +271,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					? 'supre_to_move_this_candidate_to_applied'
 					: 'invite_candidate_to_apply',
 				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
 			});
 		});
 

@@ -17,9 +17,7 @@ export class PermissionsService {
 	) {
 		this.actionsListForRecruiter = [
 			ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS,
-			ADMIN_ROLES.JOB_APPLICATION_RANK,
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
-			ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
 			ADMIN_ROLES.JOB_APPLICATION_ADD_TAG,
 			ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER,
 			ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT,
@@ -50,7 +48,10 @@ export class PermissionsService {
 				return;
 			});
 			// show share to agency in case the object has action checlist with upload and categories - inCharge array has agency type
-			return this.currentUserService.isSuperAdmin() || !!(checklistWithUploadAction && inChargeAgency);
+			return (
+				(this.isApplicationPages() && this.currentUserService.isSuperAdmin()) ||
+				!!(checklistWithUploadAction && inChargeAgency)
+			);
 		} else if (action === ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER) {
 			// show this action only if in folders page
 			return (
@@ -64,15 +65,20 @@ export class PermissionsService {
 			// if we're in candidate search, show this action only for users with apply permission
 			return (
 				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isRecruiter() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY)
 			);
 		} else if (action === 'view_internal_database_fields' || action === 'edit_internal_database_fields') {
 			return (
+				this.router.url.includes('candidate-search') &&
+				!this.router.url.includes('profile') &&
 				additionalData?.websiteSettings?.internal_database &&
 				additionalData?.applicationData?.jobseeker?.from_internal_database
 			);
 		} else if (action === 'move_to_internal_database') {
 			return (
+				this.router.url.includes('candidate-search') &&
+				!this.router.url.includes('profile') &&
 				additionalData?.websiteSettings?.internal_database &&
 				!additionalData?.applicationData?.jobseeker?.from_internal_database &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT)
@@ -81,11 +87,25 @@ export class PermissionsService {
 			return !this.currentUserService.hasOnlyOneFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
 		} else if (action === ADMIN_ROLES.JOB_POST_DETAILS) {
 			return (
-				this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.isRecruiter() ||
-				this.currentUserService.hasPermission(action) ||
-				this.currentUserService.isHiringManager() ||
-				this.currentUserService.isOnBoarding()
+				this.isApplicationPages() &&
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action) ||
+					this.currentUserService.isHiringManager() ||
+					this.currentUserService.isOnBoarding())
+			);
+		} else if (
+			[
+				ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE,
+				ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
+				ADMIN_ROLES.JOB_APPLICATION_RANK,
+			].indexOf(action) > -1
+		) {
+			return (
+				this.isApplicationPages() &&
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action))
 			);
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {
@@ -116,5 +136,9 @@ export class PermissionsService {
 			}
 		}
 		return false;
+	}
+
+	isApplicationPages(): boolean {
+		return this.router.url.includes('application-details') || this.router.url.includes('application');
 	}
 }
