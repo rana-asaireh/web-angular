@@ -69,7 +69,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		) {
 			this.form.controls[this.input.key].setErrors({ maxError: true });
 			this.maxErrorMsg = true;
-			this.form.controls[this.input.key].setValue('');
+			this.form.controls[this.input.key].setValue(null);
 		}
 	}
 
