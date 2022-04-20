@@ -138,11 +138,13 @@
             "move_down": "Move Down",
             "move_first": "Move To First",
             "move_last": "Move To Last",
-            "exportable_fields_menu_item": "Job Post Exportable Fields",
+            "exportable_fields_menu_item": "Exportable Fields",
             "exportable_fields": "Exportable Fields",
             "not_exportable_fields": "Excluded Fields",
             "updated_successfully": "Updated successfully!",
-            "update": "update"
+            "update": "update",
+            "job-post_exportable_fields": "Job Post Exportable Fields",
+            "job-application_exportable_fields": "Job Application Exportable Fields"
         },
         "extra_fields": {
             "is_exportable": "Is Exportable",
@@ -427,6 +429,7 @@
             "formField_delete": "Form field delete",
             "jobApplication_skip_stage": "Job Application - skip stage",
             "jobApplication_view_documents": "Job Application - view doc",
+            "jobApplication_export": "Job Application - Export",
             "candidateInterviewSlot": "Candidate interview slot",
             "interview_slots_create": "Interview slots create",
             "interview_slots_list": "Interview slots list",
@@ -2252,7 +2255,8 @@
         "applicant_nationality": "Applicant Nationality",
         "age": "Age",
         "applicant_city": "Applicant city",
-        "languages": "Languages"
+        "languages": "Languages",
+        "export_applications": "Export Applications"
     },
     "talent_acquisition": {
         "or": "or",
