@@ -613,18 +613,19 @@ export class StagesComponent implements OnInit {
 
 	selectionActionSubmit(event: { action: string; data: any }): void {
 		if (event.action === BULK_ACTIONS.INTERVIEW) {
+			console.log(this.NumberOfApplicationWithActiveInterview(this.selectedApplicantsIds));
+			if (this.NumberOfApplicationWithActiveInterview(this.selectedApplicantsIds)) {
+				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
 			this.openBulkInterview();
 		}
 	}
 
 	openBulkInterview(): void {
-		if (this.checkIfApplicationsHasActiveInterview(this.selectedApplicantsIds)) {
-			this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			return;
-		}
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			size: 'lg',
 			centered: true,
@@ -639,12 +640,11 @@ export class StagesComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	checkIfApplicationsHasActiveInterview(applications: string[]): number {
+	NumberOfApplicationWithActiveInterview(applications: string[]): number {
 		let applicationWithActiveInterview = 0;
 
 		applications.forEach(application => {
 			const jobApplication = this.applicantsList.docs.find(applicant => applicant._id === application);
-			console.log(jobApplication?.interview_slot_object);
 			if (
 				jobApplication?.interview ||
 				jobApplication?.interview_slot_object?.stage === jobApplication?.current_stage.stage._id
