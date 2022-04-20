@@ -113,6 +113,9 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
+	candidateMovedToNextStage(): void {
+		this.getJobDetails(this.jobId, true);
+	}
 	loadJobRecruiters(jobRecruiters: Admin[]): void {
 		this.jobRecruiters = jobRecruiters;
 		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
@@ -277,6 +280,14 @@ export class StagesComponent implements OnInit {
 				_ => (this.isLoading = false),
 			);
 		}
+	}
+
+	sortApplicantsClicked($event: any): void {
+		this.urlParams = {
+			...this.urlParams,
+			sort: $event.rank ? $event.rank : null,
+		};
+		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {

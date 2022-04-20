@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ExportableFieldsService } from '../job-exportable-fields.service';
+import { ExportableFieldsService } from '../exportable-fields.service';
 import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import {
@@ -11,13 +11,14 @@ import {
 	ExportableFieldsDropEvent,
 	ExportableFieldsList,
 } from '@shared/models/exportable-fields.model';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
-	selector: 'hyr-job-exportable-fields',
-	templateUrl: './job-exportable-fields.component.html',
-	styleUrls: ['./job-exportable-fields.component.scss'],
+	selector: 'hyr-exportable-fields',
+	templateUrl: './exportable-fields.component.html',
+	styleUrls: ['./exportable-fields.component.scss'],
 })
-export class JobExportableFieldsComponent implements OnInit {
+export class ExportableFieldsComponent implements OnInit {
 	document = document;
 	list!: ExportableFieldsList;
 	excludeList: ExportableField[] = [];
@@ -31,21 +32,28 @@ export class JobExportableFieldsComponent implements OnInit {
 		'years_of_experience_from',
 		'expected_monthly_salary_from',
 	];
+	type!: string;
+
 	constructor(
 		private exportableFieldsService: ExportableFieldsService,
 		private translate: TranslateService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_UPDATE);
-		this.loadFelid();
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_UPDATE);
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.type = params.get('type') as string;
+			this.loadFields(this.type);
+		});
 	}
 
-	loadFelid(): void {
+	loadFields(type: string): void {
 		this.exportableFieldsService
 			.getList({
+				type,
 				page: this.pagination?.page,
 				sort: 'order:asc',
 				limit: 1000,
@@ -83,7 +91,7 @@ export class JobExportableFieldsComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadFelid();
+		this.loadFields(this.type);
 	}
 
 	onMoveUp(item: ExportableField): void {

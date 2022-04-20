@@ -37,6 +37,7 @@ import { ShareJobWithProviderResponseModalComponent } from './job-posts-list/sha
 import { CloseJobPostModalComponent } from './job-posts-list/close-job-post-modal/close-job-post-modal.component';
 import { JobPostSelectionComponent } from './job-posts-list/job-post-item-wrapper/job-post-selection/job-post-selection.component';
 import { AdvancedSharedApplicantsComponent } from './job-posts-list/shared-applications-advanced-list/advanced-shared-applications-list.component';
+import { JobRequisitionFormComponent } from './job-posts-list/job-actions/job-requisition-form/job-requisition-form.component';
 
 @NgModule({
 	declarations: [
@@ -72,6 +73,7 @@ import { AdvancedSharedApplicantsComponent } from './job-posts-list/shared-appli
 		ShareJobWithProviderResponseModalComponent,
 		CloseJobPostModalComponent,
 		AdvancedSharedApplicantsComponent,
+		JobRequisitionFormComponent,
 	],
 	imports: [
 		CommonModule,

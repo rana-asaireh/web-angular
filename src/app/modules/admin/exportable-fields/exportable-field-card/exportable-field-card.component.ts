@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ExportableField } from '@shared/models/exportable-fields.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-exportable-field-card',
 	templateUrl: './exportable-field-card.component.html',
@@ -25,11 +26,16 @@ export class ExportableFieldCardComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	lang!: string;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(
+		private inputsGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.form.addControl('selectCard', this.inputsGeneratorService.generateFormControl(this.selectCard));
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	onSelect(event: any): void {

@@ -1,0 +1,24 @@
+<div class="d-flex justify-content-center">
+	<hyr-form-input
+		[input]="requisitionType"
+		[form]="formGroup"
+		(radioUpdated)="requisitionTypeChanged()"
+	></hyr-form-input>
+</div>
+<div *ngIf="formGroup.value?.requisition_type === REQUISITION_TYPES.REPLACEMENT">
+	<div class="mt-2">
+		<hyr-form-input
+			[input]="numberOfApplicants"
+			[form]="formGroup"
+			(increment)="addApplicant()"
+			(decrement)="removeLastApplicant()"
+		></hyr-form-input>
+		<div [formGroup]="formGroup">
+			<div formArrayName="applicants_names">
+				<div *ngFor="let input of applicantsNamesInputs" class="mt-2">
+					<hyr-form-input [input]="input" [form]="applicantNamesFormGroup"></hyr-form-input>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

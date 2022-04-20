@@ -663,4 +663,8 @@ export class TalentAcquisitionService {
 				}),
 			) as Observable<ApplicantDocument[]>;
 	}
+
+	exportApplications(params: { [key: string]: string | string[] } = {}): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportApplications, { params });
+	}
 }

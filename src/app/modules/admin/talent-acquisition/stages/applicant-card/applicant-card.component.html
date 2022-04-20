@@ -27,6 +27,7 @@
 				(tagsAdded)="concatenateTags($event)"
 				(applicationRated)="reloadApplication.emit()"
 				(applicationRanked)="reloadApplication.emit()"
+				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
 			></hyr-applicant-actions-list>
 			<span class="text-primary fs-13 pl-3">{{ currentStageName?.name }}</span>
 		</div>

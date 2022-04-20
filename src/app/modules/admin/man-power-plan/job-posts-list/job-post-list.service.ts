@@ -61,6 +61,13 @@ export class JobPostListService {
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
 		},
 		{
+			key: JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS,
+			label: 'man_power_plan.export_applications',
+			roles: [FIXED_ROLES.recruiter.key],
+			icon: 'file_download',
+			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT,
+		},
+		{
 			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
 			label: 'man_power_plan.put_on_hold',
 			roles: [FIXED_ROLES.hiring_manager.key],
@@ -324,7 +331,8 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
-					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER
+					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED) {
@@ -334,7 +342,8 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
-					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ON_HOLD) {
@@ -344,14 +353,17 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
-					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_CANCELLED) {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS || action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS
 				);
 			});
 		} else {
