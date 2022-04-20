@@ -1811,6 +1811,10 @@
         "agencies": "Agencies"
     },
     "others": {
+        "Under 18": "Under 18",
+        "Over 50": "Over 50",
+        "other": "Other",
+        "unknown": "Unknown",
         "share_via_email_msg": "Job successfully shared",
         "orgstruct_selection": "Organization structure selection",
         "to_the_system": "To The System",
@@ -1969,6 +1973,7 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "generate_report": "Generate Report",
         "latest_status": "Latest status",
         "stages_clone": "JobPost Applications Stages details",
         "requested_by": "Requested By",

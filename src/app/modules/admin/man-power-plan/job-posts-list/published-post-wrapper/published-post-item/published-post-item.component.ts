@@ -204,6 +204,8 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			this.openCloseJobPostModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
 			this.exportApplications();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
+			this.generateReport();
 		} else {
 			this.openConfirmation(action);
 		}
@@ -216,6 +218,12 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.talentAcquisitionService.exportApplications(params).subscribe((data: { file_key: string }) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
+		});
+	}
+
+	generateReport(): void {
+		this.jobPostListService.generateJobReport(this.id).subscribe((data: { file_key: string }) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
 		});
 	}
 

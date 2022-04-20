@@ -239,6 +239,7 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
+	JOB_POST_REPORT: 'jobPost_report',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -432,6 +433,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
 	EXPORT_JOB: 'export_job',
 	EXPORT_APPLICATIONS: 'export_applications',
+	GENERATE_REPORT: 'generate_report',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [

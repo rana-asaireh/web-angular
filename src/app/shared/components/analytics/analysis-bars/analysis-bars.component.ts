@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { ANALYTICS_BARS_DEFAULT_LIMIT, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-analysis-bars',
@@ -15,7 +14,7 @@ export class AnalysisBarsComponent implements OnChanges {
 	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor() {}
 
 	ngOnChanges(): void {
 		this.getLimitedValues();
@@ -33,15 +32,5 @@ export class AnalysisBarsComponent implements OnChanges {
 	showLess(): void {
 		this.limit = this.defaultListLimit;
 		this.getLimitedValues();
-	}
-
-	translateField(item: any): string {
-		return (
-			(item &&
-				(item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_seeker ||
-					item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_post ||
-					item[this.currentUserService.getCurrentLanguage().toUpperCase()])) ||
-			item
-		);
 	}
 }

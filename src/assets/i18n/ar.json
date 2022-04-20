@@ -1774,6 +1774,10 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
+        "Under 18": "تحت 18",
+        "Over 50": "فوق 50",
+        "other": "أخرى",
+        "unknown": "غير معروف",
 		"share_via_email_msg": "تمت مشاركة الوظيفة بنجاح",
 		"orgstruct_selection": "اختيار الهيكل التنظيمي",
 		"to_the_system": "الى النظام",
@@ -1924,6 +1928,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+        "generate_report": "اصدار تقرير",
 		"latest_status": "الحالة الاخيرة",
 		"stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
 		"requested_by": "عرض طلب الوظيفة من قبل",
