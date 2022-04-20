@@ -53,6 +53,12 @@ export class DynamicFilterService {
 								checkboxListClasses: 'flex-column filter-style-wrapper',
 							};
 						}
+						if (field.config?.show_filter_as === INPUT_BUILDER_TYPES.PHONE) {
+							field.config = {
+								...field.config,
+								acceptMultiplePhoneControl: true,
+							};
+						}
 					}
 				});
 				return searchableFields;

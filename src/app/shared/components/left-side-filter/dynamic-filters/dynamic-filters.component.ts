@@ -68,7 +68,7 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		if (this.reInitFilterCategoryList) {
+		if (this.reInitFilterCategoryList || !this.dynamicFilterFields.length) {
 			this.getFilterFields();
 		}
 		this.updateFilterFieldsData();
@@ -187,7 +187,10 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 					}
 				}
 			});
-			this.dynamicFilterFields = data;
+
+			if (!this.dynamicFilterFields.length) {
+				this.dynamicFilterFields = data;
+			}
 		});
 	}
 }

@@ -89,6 +89,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		if (this.reInitFilterCategoryList) {
 			this.selectedCheckboxes = {};
 			this.cachedSections = {};
+			this.clickedFilterCategoryName = '';
 		}
 
 		if (changes.sections) {
@@ -205,6 +206,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	resetFilters(): void {
 		this.formGroup.reset();
 		this.cachedSections = {};
+		this.clickedFilterCategoryName = '';
 		this.searchReset.emit();
 	}
 

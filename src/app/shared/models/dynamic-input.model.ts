@@ -58,6 +58,7 @@ export interface DynamicInputConfigs {
 	max?: number;
 	extensions?: string[];
 	checkboxListClasses?: string;
+	acceptMultiplePhoneControl?: boolean;
 }
 
 export interface Validations {

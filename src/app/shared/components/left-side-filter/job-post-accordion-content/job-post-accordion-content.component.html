@@ -80,13 +80,15 @@
 						<label [for]="child.checkboxes[i].key" class="fs-14 text-capitalize text-body px-2">
 							<span [innerHtml]="item.name"></span>
 						</label>
-						<hyr-form-input
-							[input]="child.checkboxes[i]"
-							[form]="getSubSectionFormGroup(child)"
-							(checkboxUpdated)="
-								checkboxInputUpdated({ data: $event, key: section?.key, childKey: child.key })
-							"
-						></hyr-form-input>
+						<div class="mx-n3">
+							<hyr-form-input
+								[input]="child.checkboxes[i]"
+								[form]="getSubSectionFormGroup(child)"
+								(checkboxUpdated)="
+									checkboxInputUpdated({ data: $event, key: section?.key, childKey: child.key })
+								"
+							></hyr-form-input>
+						</div>
 					</div>
 				</div>
 				<hyr-button
@@ -142,7 +144,7 @@
 					<span [class]="statusInfo[i].color">{{ statusInfo[i].coloredName }}</span>
 				</label>
 			</div>
-			<div>
+			<div class="mx-n3">
 				<hyr-form-input
 					[input]="checkboxes[i]"
 					[form]="formGroup"

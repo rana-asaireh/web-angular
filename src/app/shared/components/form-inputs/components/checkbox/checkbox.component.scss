@@ -9,6 +9,9 @@
 	-moz-user-select: none;
 	-ms-user-select: none;
 	user-select: none;
+	align-items: center;
+	justify-content: start;
+	flex-direction: row-reverse;
 
 	/* Hide the browser's default checkbox */
 	input {
@@ -59,10 +62,10 @@
 
 	/* Create a custom checkbox */
 	.checkmark {
-		position: absolute;
-		top: 50%;
-		transform: translateY(-8px);
-		left: 2px;
+		//position: absolute;
+		//top: 50%;
+		transform: translateY(0);
+		//left: 2px;
 		height: 17px;
 		width: 17px;
 		background-color: #f1f1f1;
@@ -260,7 +263,7 @@
 .filter-style-wrapper .filter-style {
 	display: flex;
 	justify-content: space-between;
-	flex-direction: row-reverse;
+	flex-direction: row;
 	> span {
 		margin: 0 !important;
 	}
