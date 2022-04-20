@@ -67,6 +67,7 @@ export class StagesComponent implements OnInit {
 	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
+	selectedApplicantsIdsForBulkInterview: string[] = [];
 	filters: Filters | null = null;
 	searchQuery: { page?: number; job_post?: string; stage?: string; questionnaire_filters?: string } = {};
 	websiteSettings!: WebsiteSettings;
@@ -606,6 +607,12 @@ export class StagesComponent implements OnInit {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
 				this.selectedApplicantsIds.push(application._id);
+				if (
+					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
+					!application.interview_slot_object
+				) {
+					this.selectedApplicantsIdsForBulkInterview.push(application._id);
+				}
 			}
 			application.selected = selected;
 		});
@@ -637,7 +644,10 @@ export class StagesComponent implements OnInit {
 		modalReference.componentInstance.selectedInterviewees = allowedSelectedIds;
 		modalReference.result
 			.then(interviewData => {
-				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });
+				this.doBulkInterview({
+					interview_details: interviewData,
+					applications: this.selectedApplicantsIdsForBulkInterview,
+				});
 			})
 			.catch(() => {});
 	}
@@ -684,6 +694,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	submitBulkInterview(data: any): void {
+		console.log(data.applications);
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(
 				data.interview_details.date.year,
