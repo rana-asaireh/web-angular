@@ -2162,6 +2162,7 @@
 		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
+        "sort_applicants_by": "ترتيب المتقدمين حسب",
 		"handled_by": "تمت من خلال {{handledBy}}",
 		"or": "او",
 		"with_roles": "لديه صلاحيات",

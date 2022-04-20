@@ -279,6 +279,14 @@ export class StagesComponent implements OnInit {
 		}
 	}
 
+	sortApplicantsClicked($event: any): void {
+		this.urlParams = {
+			...this.urlParams,
+			sort: $event.rank ? $event.rank : null,
+		};
+		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
+	}
+
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
 		this.questionnaireFilters = questionnaireFilters;
 		if (this.leftSideFilterFormValue) {
