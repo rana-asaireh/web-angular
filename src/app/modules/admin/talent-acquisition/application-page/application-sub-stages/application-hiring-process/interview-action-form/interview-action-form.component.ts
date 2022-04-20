@@ -143,7 +143,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormsFormGroup = new FormGroup({});
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
-	interviewersLabels: any[] = [];
+	interviewersLabels: string[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -743,7 +743,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewersLabels = [];
 		currentInterviewers.forEach(interviewerId => {
 			const interviewerObject = this.interviewersDropdown.options?.find(option => option.key === interviewerId);
-			this.interviewersLabels.push(interviewerObject?.value);
+			if (interviewerObject && interviewerObject.value) {
+				this.interviewersLabels.push(interviewerObject.value);
+			}
 		});
 	}
 
