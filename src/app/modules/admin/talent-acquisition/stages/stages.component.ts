@@ -612,19 +612,21 @@ export class StagesComponent implements OnInit {
 	}
 
 	selectionActionSubmit(event: { action: string; data: any }): void {
+		const numberOfInterviewees = this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds);
+		const allowedSelectedIds = this.selectedApplicantsIds.length - numberOfInterviewees;
 		if (event.action === BULK_ACTIONS.INTERVIEW) {
-			if (this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds)) {
+			if (!allowedSelectedIds) {
 				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				return;
 			}
-			this.openBulkInterview();
+			this.openBulkInterview(allowedSelectedIds);
 		}
 	}
 
-	openBulkInterview(): void {
+	openBulkInterview(allowedSelectedIds: number): void {
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			size: 'lg',
 			centered: true,
@@ -632,6 +634,7 @@ export class StagesComponent implements OnInit {
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
 		modalReference.componentInstance.fullWidth = true;
+		modalReference.componentInstance.selectedInterviewees = allowedSelectedIds;
 		modalReference.result
 			.then(interviewData => {
 				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });

@@ -184,7 +184,7 @@ export interface Applicant {
 	rank?: number;
 	questionnaire: JobQuestionsGroup;
 	selected?: boolean;
-	interview_slot?: string;
+	interview_slot?: Slot;
 	interview?: string;
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;

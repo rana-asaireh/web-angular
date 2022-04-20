@@ -87,12 +87,14 @@ export class MyJobInterviewStageComponent implements OnInit {
 	ngOnInit(): void {
 		this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
 		if (this.jobItem?.interview_slot) {
-			this.talentAcquisitionService.findInterviewSlotsDetails(this.jobItem.interview_slot, {}).subscribe(data => {
-				if (!data.docs?.length) {
-					return;
-				}
-				this.fillInterviewDetails(data);
-			});
+			this.talentAcquisitionService
+				.findInterviewSlotsDetails(this.jobItem.interview_slot._id, {})
+				.subscribe(data => {
+					if (!data.docs?.length) {
+						return;
+					}
+					this.fillInterviewDetails(data);
+				});
 		}
 	}
 
@@ -282,7 +284,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				const body = {
-					interview_slot: this.jobItem?.interview_slot,
+					interview_slot: this.jobItem?.interview_slot?._id,
 					interview_time: this.slotForm.controls.interviewAvailableTime.value,
 					job_application: this.jobItem._id,
 					jobseeker: this.jobItem.jobseeker,
@@ -300,7 +302,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 		modal.result
 			.then(() => {
 				const body = {
-					interview_slot: this.jobItem?.interview_slot,
+					interview_slot: this.jobItem?.interview_slot?._id,
 					job_application: this.jobItem._id,
 					jobseeker: this.jobItem.jobseeker,
 					reason: this.reasonForm.value.reason,

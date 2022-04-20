@@ -56,6 +56,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	currentStage!: Stage;
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
+	hasActiveInterview = false;
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
 	evaluationResults: EvaluationResult[] = [];
@@ -119,7 +120,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			}
 			if (this.application?.interview_slot) {
 				this.talentAcquisitionService
-					.findInterviewSlotsDetails(this.application.interview_slot, {})
+					.findInterviewSlotsDetails(this.application.interview_slot._id, {})
 					.subscribe(data => {
 						if (!data.docs?.length) {
 							return;
@@ -131,6 +132,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
 			this.loadChecklistValues();
+		}
+		if (this.application.interview_slot?.stage === this.application.current_stage.stage._id) {
+			this.hasActiveInterview = true;
 		}
 	}
 
