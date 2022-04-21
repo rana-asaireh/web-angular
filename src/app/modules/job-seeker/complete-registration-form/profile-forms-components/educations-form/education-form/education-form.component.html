@@ -42,6 +42,7 @@
 		[input]="universityOrSchool"
 		(dropDownSearch)="getUniversitiesList($event, educationFormGroup(index).value.country)"
 		(dropdownCleared)="getUniversitiesList()"
+		(dropdownRemove)="onUniversityClear()"
 	></hyr-form-input>
 </div>
 
