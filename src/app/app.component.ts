@@ -15,13 +15,14 @@ export class AppComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
 	}
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+			this.currentUserService.defaultLanguage = settings.default_language;
+			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 			if (settings.script) {
 				const fragment = document.createRange().createContextualFragment(settings.script);
 				document.getElementsByTagName('head')[0].appendChild(fragment);

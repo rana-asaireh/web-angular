@@ -292,6 +292,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	defaultLanguage: DynamicInput = {
+		key: 'default_language',
+		label: 'technical_settings.default_language',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			exists: true,
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -403,6 +411,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || '';
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
+			formValue.default_language = websiteSettings.default_language;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -560,6 +569,7 @@ export class SettingsFormComponent implements OnInit {
 				currency_exchange_key: this.formGroup.value.currency_exchange_key,
 				company_domain: this.formGroup.getRawValue().company_domain,
 				filter_by_org: this.formGroup.value.filter_by_org,
+				default_language: this.formGroup.value.default_language,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
