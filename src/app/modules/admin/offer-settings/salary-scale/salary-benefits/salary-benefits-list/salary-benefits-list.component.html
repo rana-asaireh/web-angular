@@ -49,13 +49,11 @@
 								</label>
 								<span class="text-body px-3"> {{ getBenefitNationalities(benefit) }}</span>
 							</div>
-							<div *ngFor="let unit of benefit.salary_scale_units">
-								<div class="border-bottom py-2 mb-2">
-									<label class="font-weight-bold text-headings">
-										{{ unit.level.name }}
-									</label>
-									<span class="text-body px-3"> {{ unit.name }}</span>
-								</div>
+							<div class="border-bottom py-2 mb-2" *ngFor="let unit of benefit.salary_scale_units">
+								<label class="font-weight-bold text-headings">
+									{{ unit.level.name }}
+								</label>
+								<span class="text-body px-3"> {{ unit.name }}</span>
 							</div>
 						</div>
 					</div>
