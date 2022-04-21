@@ -1,7 +1,6 @@
 <div class="row no-gutters mx-md-n1">
 	<ng-container *ngFor="let section of customSections; let sectionIndex = index">
 		<hyr-registration-form-section-form
-			[ngClass]="{ 'd-none': activeFieldIndex === -1 }"
 			[registrationSection]="section"
 			[formSections]="customSections"
 			[sectionIndex]="sectionIndex"
@@ -9,6 +8,7 @@
 			[profileData]="profileData"
 			[sectionsFormArray]="sectionsFormArray"
 			[acceptMultiplePhoneControl]="false"
+			[noRender]="true"
 		></hyr-registration-form-section-form>
 
 		<div

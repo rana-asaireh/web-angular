@@ -27,7 +27,6 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	registrationFormStep: any;
 	composite = COMPOSITE;
-	@Input() activeFieldIndex = -1;
 	lang = '';
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	constructor(
@@ -67,29 +66,31 @@ export class ProfileCustomFieldsComponent implements OnInit {
 		fieldIndex: number,
 		field: DynamicInput,
 	): void {
-		const inputConfigModalReference = this.modalService.open(EditCustomProfileSectionModalComponent, {
-			size: field.type === COMPOSITE ? 'xl' : 'lg',
-			centered: true,
-			backdrop: 'static',
-		});
+		setTimeout(() => {
+			const inputConfigModalReference = this.modalService.open(EditCustomProfileSectionModalComponent, {
+				size: field.type === COMPOSITE ? 'xl' : 'lg',
+				centered: true,
+				backdrop: 'static',
+			});
 
-		inputConfigModalReference.componentInstance.customSections = this.customSections;
-		inputConfigModalReference.componentInstance.sectionsFormArray = this.sectionsFormArray;
-		inputConfigModalReference.componentInstance.section = section;
-		inputConfigModalReference.componentInstance.sectionIndex = sectionIndex;
-		inputConfigModalReference.componentInstance.profileData = this.profileData;
-		inputConfigModalReference.componentInstance.fieldToEdit = field;
-		inputConfigModalReference.componentInstance.activeFieldIndex = fieldIndex;
-		inputConfigModalReference.result.then(
-			(updatedField: any) => {
-				this.profileData[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
-				this.profileData.custom_fields[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
-				this.toastService.show(this.translate.instant('settings.form_builder.field_updated_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-			() => {},
-		);
+			inputConfigModalReference.componentInstance.customSections = this.customSections;
+			inputConfigModalReference.componentInstance.sectionsFormArray = this.sectionsFormArray;
+			inputConfigModalReference.componentInstance.section = section;
+			inputConfigModalReference.componentInstance.sectionIndex = sectionIndex;
+			inputConfigModalReference.componentInstance.profileData = this.profileData;
+			inputConfigModalReference.componentInstance.fieldToEdit = field;
+			inputConfigModalReference.componentInstance.activeFieldIndex = fieldIndex;
+			inputConfigModalReference.result.then(
+				(updatedField: any) => {
+					this.profileData[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
+					this.profileData.custom_fields[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
+					this.toastService.show(this.translate.instant('settings.form_builder.field_updated_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+				() => {},
+			);
+		});
 	}
 }
