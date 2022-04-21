@@ -16,7 +16,7 @@ import {
 	VISA_MANAGEMENT,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -119,21 +119,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 			}
 			if (this.application?.interview_slot) {
-				this.talentAcquisitionService
-					.findInterviewSlotsDetails(this.application.interview_slot._id, {})
-					.subscribe(data => {
-						if (!data.docs?.length) {
-							return;
-						}
-						this.interviewSlot = data.docs[0] as InterviewSlotGET;
-					});
+				const interviewSlotId: string = (this.application.interview_slot as Slot)?._id
+					? (this.application.interview_slot as Slot)?._id
+					: (this.application.interview_slot as string);
+				this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
+					if (!data.docs?.length) {
+						return;
+					}
+					this.interviewSlot = data.docs[0] as InterviewSlotGET;
+				});
 			}
 		}
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
 			this.loadChecklistValues();
 		}
-		if (this.application.interview_slot?.stage === this.application.current_stage.stage._id) {
+		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
 	}

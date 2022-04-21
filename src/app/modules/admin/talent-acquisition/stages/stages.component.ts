@@ -189,11 +189,12 @@ export class StagesComponent implements OnInit {
 			return;
 		}
 		this.selectedApplicantsIds = [];
+		this.selectedApplicantsIdsForBulkInterview = [];
+		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
-		this.interviewStage = !!this.activeStage?.actions?.filter(
-			action => action.name === APPLICATION_STAGES.INTERVIEW,
-		)?.length;
+		this.interviewStage =
+			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
 		if (this.interviewStage) {
 			this.selectionActions.push({
 				key: BULK_ACTIONS.INTERVIEW,
