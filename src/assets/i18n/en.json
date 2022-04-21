@@ -3963,7 +3963,8 @@
         "currency_exchange_settings": "Currency Exchange Settings",
         "currency_exchange_url": "Currency Exchange Url",
         "currency_exchange_key": "Currency Exchange Key",
-        "filter_by_org": "Filter by Org Structure"
+        "filter_by_org": "Filter by Org Structure",
+        "default_language": "Default Language"
     },
     "internal_database": {
         "current_status": "Current Status",
