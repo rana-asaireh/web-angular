@@ -165,7 +165,9 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 						name: item.university_or_school?.job_seeker,
 						id: item.university_or_school?._id,
 					},
-				],
+				].filter(() => {
+					return item.university_or_school?.job_seeker && item.university_or_school?._id;
+				}),
 			});
 		});
 
