@@ -612,7 +612,12 @@ export class StagesComponent implements OnInit {
 					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
 					!application.interview_slot_object
 				) {
-					this.selectedApplicantsIdsForBulkInterview.push(application._id);
+					if (
+						!application.interview ||
+						application.current_stage.stage._id !== application.interview_object?.stage
+					) {
+						this.selectedApplicantsIdsForBulkInterview.push(application._id);
+					}
 				}
 			}
 			application.selected = selected;
@@ -658,7 +663,8 @@ export class StagesComponent implements OnInit {
 		applications.forEach(application => {
 			const jobApplication = this.applicantsList.docs.find(applicant => applicant._id === application);
 			if (
-				jobApplication?.interview ||
+				(jobApplication?.interview &&
+					jobApplication.interview_object?.stage === jobApplication?.current_stage.stage._id) ||
 				jobApplication?.interview_slot_object?.stage === jobApplication?.current_stage.stage._id
 			) {
 				numberOfApplicationWithActiveInterview++;
@@ -695,7 +701,6 @@ export class StagesComponent implements OnInit {
 	}
 
 	submitBulkInterview(data: any): void {
-		console.log(data.applications);
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(
 				data.interview_details.date.year,
