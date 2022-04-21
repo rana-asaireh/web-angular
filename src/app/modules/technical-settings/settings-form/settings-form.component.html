@@ -183,6 +183,12 @@
 				[inputData]="newDynamicRegistrationForm"
 			></hyr-dynamic-input-painter>
 		</div>
+		<div class="d-flex w-100 my-3">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="defaultLanguage"
+			></hyr-dynamic-input-painter>
+		</div>
 		<hyr-button label="others.submit" classes="btn-primary mt-3" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

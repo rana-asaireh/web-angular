@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { JobExportableFieldsComponent } from './job-exportable-fields.component';
+import { ExportableFieldsComponent } from './exportable-fields.component';
 
 describe('JobExportableFieldsComponent', () => {
-	let component: JobExportableFieldsComponent;
-	let fixture: ComponentFixture<JobExportableFieldsComponent>;
+	let component: ExportableFieldsComponent;
+	let fixture: ComponentFixture<ExportableFieldsComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [JobExportableFieldsComponent],
+			declarations: [ExportableFieldsComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(JobExportableFieldsComponent);
+		fixture = TestBed.createComponent(ExportableFieldsComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

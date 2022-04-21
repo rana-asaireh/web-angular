@@ -223,12 +223,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(ModalComponent, {
 			size: 'lg',
 		});
-		modalReference.componentInstance.header = this.translateService
-			.instant('talent_acquisition.move_to_stage_confirmation_popup_header')
-			.replace('{next_stage}', this.nextStage?.name);
-		modalReference.componentInstance.body = this.translateService
-			.instant('talent_acquisition.move_to_stage_confirmation_popup_body')
-			.replace('{next_stage}', this.nextStage?.name);
+		modalReference.componentInstance.header = this.translateService.instant(
+			'talent_acquisition.move_to_stage_confirmation_popup_header',
+			{ next_stage: this.nextStage?.name },
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.move_to_stage_confirmation_popup_body',
+			{ next_stage: this.nextStage?.name },
+		);
 		modalReference.result.then(
 			() => {
 				// Check if this stage has any dynamic document
@@ -498,7 +500,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.offerReadyAndApproved) ||
 			this.currentUserService.isSuperAdmin() ||
 			currentStage.stage.skippable ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES)
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES) ||
+			!currentStage.actions.length
 		) {
 			return true;
 		}

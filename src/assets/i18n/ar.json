@@ -128,11 +128,13 @@
 	"settings": {
 		"exportable_fields": {
 			"extra": "حقل اضافي",
-			"exportable_fields_menu_item": "حقول الوظيفة المصدرة الى الاكسل",
+			"exportable_fields_menu_item": "الحقول المصدرة الى الإكسل",
 			"exportable_fields": "الحقول المصّدرة",
 			"not_exportable_fields": "الحقول المستثنى",
 			"updated_successfully": "تمت العمليه بنجاح",
-			"update": "تعديل"
+			"update": "تعديل",
+			"job-post_exportable_fields": "حقول الوظيفة المصدرة الى الاكسل",
+			"job-application_exportable_fields": "حقول الطلب المصدرة الى الاكسل"
 		},
 		"extra_fields": {
 			"is_exportable": "عرض في الاكسل؟",
@@ -408,7 +410,7 @@
 			"formField_update": "تعديل حقل النموذج",
 			"formField_delete": "حذف حقل النموذج",
 			"jobApplication_skip_stage": "طلب وظيفة - تخطي المرحلة",
-			"jobApplication_view_documents": "طلب توظيف - عرض الوثيقة",
+			"jobApplication_export": "طلب توظيف - تصدير",
 			"interview_slots_create": "انشاء مقابلة جماعية",
 			"interview_slots_list": "قائمة المقابلات الجماعية",
 			"candidateInterviewSlot": "خانة مقابلة المرشح",
@@ -598,6 +600,8 @@
 			"jobApplication_hiring_process": "طلبات التوظيف - عملية التوظيف",
 			"job_application_skip_stage": "طلبات التؤظيف - تخطي المراحل",
 			"jobApplication_skip_bulk_feedback_stage": "طلبات التوظيف - تخطي المرحلة المرجعية الجماعية",
+			"jobApplication_view_documents": "طلبات التوظيف - عرض الوثائق",
+			"jobApplication_move_candidate_to_next_stage": "طلبات التوظيف - نقل المرشح الى المرحلة التالية",
 			"jobOffer_update": "عرض العمل - تحديث",
 			"jobOffer_list": "عرض العمل - قائمة",
 			"jobOffer_history": "عرض العمل - السجل",
@@ -1770,6 +1774,10 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
+		"Under 18": "تحت 18",
+		"Over 50": "فوق 50",
+		"other": "أخرى",
+		"unknown": "غير معروف",
 		"share_via_email_msg": "تمت مشاركة الوظيفة بنجاح",
 		"orgstruct_selection": "اختيار الهيكل التنظيمي",
 		"to_the_system": "الى النظام",
@@ -1920,6 +1928,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"generate_report": "اصدار تقرير",
 		"latest_status": "الحالة الاخيرة",
 		"stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
 		"requested_by": "عرض طلب الوظيفة من قبل",
@@ -2152,9 +2161,14 @@
 		"note": "ملاحظة",
 		"age_group": "الفئة العمرية",
 		"targeted_jobseeker_registration_forms": "استمارات تسجيل الباحثين عن عمل المستهدفة",
-		"registration_forms": "نماذج التسجيل"
+		"registration_forms": "نماذج التسجيل",
+		"export_applications": "تصدير الطلبات",
+		"additional": "إضافي",
+		"requisition_type": "نوع الطلب",
+		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
+		"sort_applicants_by": "ترتيب المتقدمين حسب",
 		"handled_by": "تمت من خلال {{handledBy}}",
 		"or": "او",
 		"with_roles": "لديه صلاحيات",
@@ -2167,6 +2181,7 @@
 		"timezone": "المنطقة الزمنية",
 		"Invitations_details": "تفاصيل الدعوات",
 		"ends_must_greator_start": "وقت الانتهاء يجب ان يكون اكبر من وقت البداية",
+		"ends_date_must_greater_than_start_date": "يجب أن يكون تاريخ الانتهاء أكبر من تاريخ البدء",
 		"interview_selection_confirmation": "هل أنت متأكد أنك تريد اختيار الوقت المحدد؟",
 		"select_interview_time": "قم بتحديد الوقت الذي يناسبك",
 		"pending_acceptance": "بانتظار الموافقات من قبل المرشحين",
@@ -2174,6 +2189,8 @@
 		"already_has_an_interview": "لديه مقابلة من قبل",
 		"start_time": "تبدأ من",
 		"end_time": "تنتهي عند",
+		"start_date": "تاريخ البدء",
+		"end_date": "تاريخ الانتهاء",
 		"s": "",
 		"word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
 		"location": "موقع",
@@ -2360,7 +2377,7 @@
 		"custom_duration": "المدة المخصصة (دقيقة)",
 		"invite_to_interview": "ادعُ لإجراء مقابلة",
 		"invitation_to_interview_sent": "تم إرسال دعوة لإجراء مقابلة",
-		"candidate_moved_to_next_stage_successfully": "تم نقل المرشح إلى المرحلة {next_stage} بنجاح",
+		"candidate_moved_to_next_stage_successfully": "تم نقل المرشح إلى المرحلة {{next_stage}} بنجاح",
 		"reschedule_interview": "إعادة تحديد موعد المقابلة",
 		"one_date_should_be_selected_at_least": "يجب تحديد تاريخ واحد على الأقل",
 		"interview_date_and_time": "تاريخ ووقت المقابلة",
@@ -2370,8 +2387,8 @@
 		"by_recruiter": "بواسطة مسؤول التوظيف",
 		"profile_has_been_rejected_by_hiring_manager": "تم رفض الملف الشخصي من قبل مدير التوظيف",
 		"profile_has_been_accepted_by_hiring_manager": "تم قبول الملف الشخصي من قبل مدير التوظيف",
-		"move_to_stage_confirmation_popup_header": "الانتقال إلى تأكيد المرحلة {next_stage}",
-		"move_to_stage_confirmation_popup_body": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى المرحلة {next_stage}؟",
+		"move_to_stage_confirmation_popup_header": "الانتقال إلى تأكيد المرحلة {{next_stage}}",
+		"move_to_stage_confirmation_popup_body": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى المرحلة {{next_stage}}؟",
 		"accept": "قبول",
 		"reject": "رفض",
 		"has_shared_with_you": "شارك معك",
@@ -2387,6 +2404,8 @@
 		"number_of_stars": "{{stars}} النجوم",
 		"fields_rating": "تصنيف {{rating}}",
 		"candidate_s_moved_successfully": "تم نقل المرشح (المرشحين) بنجاح",
+		"candidate_moved_successfully": "تم نقل المرشح بنجاح",
+		"cant_move_candidate_from_stage": "لا يمكن نقل المرشح من القائمة {{current_stage}}",
 		"moved_interview_successfully": "انتقلت المقابلة بنجاح",
 		"interview_pass_code": "رمز مرور المقابلة",
 		"no_cv_found_for_this_candidate": "لا توجد سيرة ذاتية لهذا المرشح",
@@ -2550,6 +2569,7 @@
 		"rank": "التقييم",
 		"rank_application": "تقييم الطلب",
 		"view_documents": "عرض الوثائق",
+		"move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية",
 		"save_item": "Save Item",
 		"questionnaire": "استبيان",
 		"current_stage": "المرحلة الحالية",
@@ -3783,7 +3803,8 @@
 		"currency_exchange_settings": "إعدادات تبادل العملات",
 		"currency_exchange_url": "رابط خدمة تبادل العملات",
 		"currency_exchange_key": "مفتاح خدمة تبادل العملات",
-		"filter_by_org": "الفلترة حسب الهيكل التنظيمي"
+		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
+		"default_language": "اللغة الافتراضية"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
