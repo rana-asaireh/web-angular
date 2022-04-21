@@ -86,12 +86,10 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 			this.grade.validation.max = this.educationFormValue?.grading_system;
 		}
 	}
-	onUniversityClear(): void {
+	onUniversityClear(index: number): void {
 		this.getUniversitiesList();
 
-		this.educationForms.controls.forEach((_, index: number) => {
-			this.educationFormGroup(index).controls.university_or_school.patchValue(null);
-		});
+		this.educationFormGroup(index).controls.university_or_school.patchValue(null);
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
