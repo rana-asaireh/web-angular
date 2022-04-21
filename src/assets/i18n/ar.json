@@ -1774,10 +1774,10 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
-        "Under 18": "تحت 18",
-        "Over 50": "فوق 50",
-        "other": "أخرى",
-        "unknown": "غير معروف",
+		"Under 18": "تحت 18",
+		"Over 50": "فوق 50",
+		"other": "أخرى",
+		"unknown": "غير معروف",
 		"share_via_email_msg": "تمت مشاركة الوظيفة بنجاح",
 		"orgstruct_selection": "اختيار الهيكل التنظيمي",
 		"to_the_system": "الى النظام",
@@ -1928,7 +1928,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
-        "generate_report": "اصدار تقرير",
+		"generate_report": "اصدار تقرير",
 		"latest_status": "الحالة الاخيرة",
 		"stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
 		"requested_by": "عرض طلب الوظيفة من قبل",
@@ -2377,7 +2377,7 @@
 		"custom_duration": "المدة المخصصة (دقيقة)",
 		"invite_to_interview": "ادعُ لإجراء مقابلة",
 		"invitation_to_interview_sent": "تم إرسال دعوة لإجراء مقابلة",
-		"candidate_moved_to_next_stage_successfully": "تم نقل المرشح إلى المرحلة {next_stage} بنجاح",
+		"candidate_moved_to_next_stage_successfully": "تم نقل المرشح إلى المرحلة {{next_stage}} بنجاح",
 		"reschedule_interview": "إعادة تحديد موعد المقابلة",
 		"one_date_should_be_selected_at_least": "يجب تحديد تاريخ واحد على الأقل",
 		"interview_date_and_time": "تاريخ ووقت المقابلة",
