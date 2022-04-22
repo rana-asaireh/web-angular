@@ -7,6 +7,7 @@
 		[readOnly]="input.config?.isReadOnly"
 		#intlTelInput
 		(change)="onChange()"
+		(input)="syncValueWithNationalNumberValue()"
 		[attr.readOnly]="input?.config?.isReadOnly ? false : null"
 		[attr.disabled]="input?.config?.disabled ? false : null"
 	/>

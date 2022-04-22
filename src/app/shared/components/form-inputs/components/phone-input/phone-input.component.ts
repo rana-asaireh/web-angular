@@ -12,7 +12,12 @@ import * as intlTelInput from 'intl-tel-input';
 export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() public options: intlTelInput.Options = {};
+	@Input() public options: intlTelInput.Options = {
+		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
+		nationalMode: false,
+		autoHideDialCode: false,
+		autoPlaceholder: 'aggressive',
+	};
 	@Input() public E164PhoneNumber!: string | null;
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
@@ -60,6 +65,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	syncValueWithNationalNumberValue(value?: string): void {
 		value = value || this.form.controls[this.input.key].value;
 		const nationalNumber = this.privateIntlTelInput.getNumber();
+		console.log('nationalNumber', nationalNumber);
 		// use set number to trigger country detection
 		this.privateIntlTelInput.setNumber(nationalNumber);
 		if (
