@@ -38,6 +38,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() showCompositeWrapper = true;
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
+	@Input() noRender = false;
 	@Input() websiteSettings: any;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
