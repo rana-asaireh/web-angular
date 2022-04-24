@@ -11,7 +11,7 @@
 				class="mr-1 text-primary fs-13 pl-3"
 				>{{ 'talent_acquisition.pending_acceptance' | translate }}</span
 			>
-			<span *ngIf="interviewStage && applicantData?.interview" class="mr-1 text-primary fs-13 pl-3">{{
+			<span *ngIf="interviewStage && hasActiveInterview()" class="mr-1 text-primary fs-13 pl-3">{{
 				'talent_acquisition.already_has_an_interview' | translate
 			}}</span>
 			<span class="mr-1 text-headings">{{ 'talent_acquisition.rank' | translate }}:</span>

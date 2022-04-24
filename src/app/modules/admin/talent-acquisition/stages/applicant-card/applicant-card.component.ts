@@ -108,6 +108,12 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		);
 	}
 
+	hasActiveInterview(): boolean {
+		if (this.applicantData.interview) {
+			return this.applicantData.interview_object?.stage === this.applicantData.current_stage.stage._id;
+		}
+		return false;
+	}
 	concatenateTags($event: any): void {
 		this.isTagSubmitButtonDisabled = true;
 		const tags = $event?.tags?.map((tag: any) => {
