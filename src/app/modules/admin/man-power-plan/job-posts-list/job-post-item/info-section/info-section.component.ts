@@ -181,6 +181,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.shareWithJobProvider();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
+			console.log(this.jobPost);
 		} else {
 			this.openConfirmation(action);
 		}

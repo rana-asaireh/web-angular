@@ -18,6 +18,7 @@ import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Language } from '@shared/models/language';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -74,6 +75,16 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			isSearchable: true,
 		},
 	});
+	canAssignRecruiter: InputBase<string | boolean> = new Checkbox({
+		key: 'can_assign_recruiter',
+		label: 'man_power_plan.assign_recruiter',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	});
 	selectedLevel: Level | undefined;
 	currentLanguage = '';
 
@@ -91,6 +102,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.parent,
 			this.hiringManagers,
 			this.approvers,
+			this.canAssignRecruiter,
 		]);
 
 		this.form.addControl(
@@ -179,6 +191,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				parent: this.unit?.parent,
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
+				can_assign_recruiter: this.unit?.can_assign_recruiter,
 			});
 			if (this.level?.config) {
 				this.level.config.isReadOnly = true;
