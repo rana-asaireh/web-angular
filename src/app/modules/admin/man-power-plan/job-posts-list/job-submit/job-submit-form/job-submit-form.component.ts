@@ -476,7 +476,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'monthly_salary_range',
-			groupClasses: 'col-md-6 mb-3',
+			groupClasses: 'col-md-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
@@ -495,10 +495,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'salary_currency',
-			groupClasses: 'col-md-6',
+			groupClasses: 'col-md-3',
 			children: [
 				{
-					classes: 'col-md-6',
+					classes: 'col-md',
 					key: 'salaryCurrency',
 					placeHolder: 'salary_currency',
 					options: [],
@@ -510,10 +510,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'joining_date',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6 mb-3',
 			children: [
 				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
-				{ classes: 'col-md-5 p-0', key: 'immediately' },
+				{ classes: 'col-md-5', key: 'immediately' },
 			],
 			disabled: false,
 		},
