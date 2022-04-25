@@ -11,8 +11,7 @@ import {
 	NgbNavModule,
 	NgbCollapseModule,
 } from '@ng-bootstrap/ng-bootstrap';
-// import { NgSelectModule } from '@ng-select/ng-select';
-import { NgSelectModule } from './scripts/ng-select/lib/ng-select.module';
+import { NgSelectModule } from './scripts/ng-select/ng-select.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { FilePickerModule } from 'ngx-awesome-uploader';
 import { DndModule } from 'ngx-drag-drop';

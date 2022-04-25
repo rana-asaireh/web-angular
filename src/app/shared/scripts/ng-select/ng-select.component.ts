@@ -538,8 +538,9 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		}
 	}
 
-	showClear() {
-		return this.clearable && (this.hasValue || this.searchTerm) && !this.disabled;
+	showClear(item: any) {
+		const isMongoId = this.checkValue(item) === '';
+		return this.clearable && (this.hasValue || this.searchTerm) && !this.disabled && isMongoId;
 	}
 
 	trackByOption = (_: number, item: any) => {
