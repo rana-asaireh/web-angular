@@ -244,6 +244,16 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			this.listService
 				.getList(apiPaths.admin.dropdownValues.visaStatuses, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 				.subscribe((data: any) => {
+					if (
+						this.selectedCountryId &&
+						this.selectedNationalityId &&
+						this.selectedCountryId !== this.selectedNationalityId
+					) {
+						const citizenVisaStatusKeyIndex = data?.docs.findIndex(
+							(doc: { job_seeker: string }) => doc.job_seeker === VISA_STATUSES_KEYS.CITIZEN,
+						);
+						data.docs.splice(citizenVisaStatusKeyIndex, 1);
+					}
 					this.fillDropDownOptions(data.docs);
 					resolve(data.docs);
 				});
