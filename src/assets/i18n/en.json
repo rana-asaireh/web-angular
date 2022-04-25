@@ -2277,6 +2277,8 @@
         "candidates": "Candidates",
         "time_slots": "Time slots",
         "bulk_interview": "Bulk interview",
+        "cant_bulk_interview_msg": "All selected applications already have interviews",
+        "number_of_selected_interviewees": "Number of selected interviewees : ",
         "timezone": "Timezone",
         "Invitations_details": "Invitations details",
         "ends_must_greator_start": "Ends time must be greator than starts time",

@@ -117,6 +117,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	localizedDatePipe: LocalizedDatePipe;
 	websiteSettings!: WebsiteSettings;
 	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
+	selectedInterviewees = 0;
 	meetingLinkSource: DynamicInput = {
 		key: 'meetingLinkSource',
 		label: 'talent_acquisition.meeting_link_source',

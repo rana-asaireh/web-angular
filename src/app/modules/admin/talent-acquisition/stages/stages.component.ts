@@ -67,6 +67,7 @@ export class StagesComponent implements OnInit {
 	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
+	selectedApplicantsIdsForBulkInterview: string[] = [];
 	filters: Filters | null = null;
 	searchQuery: { page?: number; job_post?: string; stage?: string; questionnaire_filters?: string } = {};
 	websiteSettings!: WebsiteSettings;
@@ -191,11 +192,12 @@ export class StagesComponent implements OnInit {
 			return;
 		}
 		this.selectedApplicantsIds = [];
+		this.selectedApplicantsIdsForBulkInterview = [];
+		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
-		this.interviewStage = !!this.activeStage?.actions?.filter(
-			action => action.name === APPLICATION_STAGES.INTERVIEW,
-		)?.length;
+		this.interviewStage =
+			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
 		if (this.interviewStage) {
 			this.selectionActions.push({
 				key: BULK_ACTIONS.INTERVIEW,
@@ -616,11 +618,17 @@ export class StagesComponent implements OnInit {
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
-				// in case of interview stage, we need to check that the application doesn't has interview or interview slot.
-				if (this.interviewStage && !application?.interview && !application?.interview_slot) {
-					this.selectedApplicantsIds.push(application._id);
-				} else if (!this.interviewStage) {
-					this.selectedApplicantsIds.push(application._id);
+				this.selectedApplicantsIds.push(application._id);
+				if (
+					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
+					!application.interview_slot_object
+				) {
+					if (
+						!application.interview ||
+						application.current_stage.stage._id !== application.interview_object?.stage
+					) {
+						this.selectedApplicantsIdsForBulkInterview.push(application._id);
+					}
 				}
 			}
 			application.selected = selected;
@@ -628,12 +636,21 @@ export class StagesComponent implements OnInit {
 	}
 
 	selectionActionSubmit(event: { action: string; data: any }): void {
+		const numberOfInterviewees = this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds);
+		const allowedSelectedIds = this.selectedApplicantsIds.length - numberOfInterviewees;
 		if (event.action === BULK_ACTIONS.INTERVIEW) {
-			this.openBulkInterview();
+			if (!allowedSelectedIds) {
+				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+			this.openBulkInterview(allowedSelectedIds);
 		}
 	}
 
-	openBulkInterview(): void {
+	openBulkInterview(allowedSelectedIds: number): void {
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			size: 'lg',
 			centered: true,
@@ -641,13 +658,31 @@ export class StagesComponent implements OnInit {
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
 		modalReference.componentInstance.fullWidth = true;
+		modalReference.componentInstance.selectedInterviewees = allowedSelectedIds;
 		modalReference.result
 			.then(interviewData => {
-				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });
+				this.doBulkInterview({
+					interview_details: interviewData,
+					applications: this.selectedApplicantsIdsForBulkInterview,
+				});
 			})
 			.catch(() => {});
 	}
 
+	numberOfApplicationWithActiveInterview(applications: string[]): number {
+		let numberOfApplicationWithActiveInterview = 0;
+		applications.forEach(application => {
+			const jobApplication = this.applicantsList.docs.find(applicant => applicant._id === application);
+			if (
+				(jobApplication?.interview &&
+					jobApplication.interview_object?.stage === jobApplication?.current_stage.stage._id) ||
+				jobApplication?.interview_slot_object?.stage === jobApplication?.current_stage.stage._id
+			) {
+				numberOfApplicationWithActiveInterview++;
+			}
+		});
+		return numberOfApplicationWithActiveInterview;
+	}
 	doBulkInterview(data: any): void {
 		if (
 			this.websiteSettings?.msteams_settings?.enabled &&

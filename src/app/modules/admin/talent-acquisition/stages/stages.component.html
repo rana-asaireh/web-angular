@@ -60,6 +60,7 @@
 		</div>
 		<div class="mb-3" *ngIf="selectionActions?.length || (activeStage?._id && !activeStage?.final_stage)">
 			<hyr-selection-bar
+				[activeStage]="activeStage"
 				[showSelectAllPages]="applicantsList.totalPages > 1"
 				[selectedItems]="selectedApplicantsIds"
 				[actions]="selectionActions"
@@ -70,10 +71,6 @@
 			></hyr-selection-bar>
 		</div>
 		<hyr-applicant-card
-			[selectable]="
-				!!(activeStage?._id && !activeStage?.final_stage && !interviewStage) ||
-				(interviewStage && !applicantData?.interview_slot && !applicantData?.interview)
-			"
 			[interviewStage]="interviewStage"
 			[actions]="actions"
 			(applicantToggled)="applicantToggled($event)"
