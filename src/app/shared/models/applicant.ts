@@ -13,7 +13,7 @@ import { InternalDatabaseFields } from './internal-database.model';
 import { Currency } from './currency.model';
 import { Gender } from './genders.model';
 import { MaritalStatus } from './marital.model';
-import { InterviewDetails, Interviewer } from './interview.model';
+import { InterviewDetails, Interviewer, InterviewGETModel, Slot } from './interview.model';
 import { PaginatedResponse } from './paginated.model';
 import { Item } from './dropdown-values.model';
 import { User } from './user.model';
@@ -184,8 +184,10 @@ export interface Applicant {
 	rank?: number;
 	questionnaire: JobQuestionsGroup;
 	selected?: boolean;
-	interview_slot?: string;
+	interview_slot?: Slot | string;
 	interview?: string;
+	interview_object?: InterviewGETModel;
+	interview_slot_object?: Slot;
 }
 
 export interface UploadedBy {

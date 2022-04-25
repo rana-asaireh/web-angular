@@ -2,7 +2,6 @@ import { Applicant } from './applicant';
 import { EvaluationFormGetModel } from './evaluation-forms.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Admin } from './admin.model';
-
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -50,6 +49,7 @@ export interface Slot {
 	created_at: Date;
 	updated_at: Date;
 	response?: SlotResponse;
+	stage?: string;
 }
 
 export interface By {
@@ -92,6 +92,7 @@ export interface InterviewGETModel {
 	};
 	evaluation: Evaluation[];
 	active: boolean;
+	stage: string;
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {

@@ -13,6 +13,7 @@ import { USER_TYPES } from '@shared/constants';
 export class TagsContentComponent implements OnInit {
 	@Input() tags: Tag[] | undefined;
 	@Input() enableRemove = false;
+	@Input() userType = this.currentUserService.getUserType();
 	@Output() tagRemoved = new EventEmitter();
 	USER_TYPES = USER_TYPES;
 	constructor(
