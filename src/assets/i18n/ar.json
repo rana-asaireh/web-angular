@@ -380,6 +380,7 @@
 			"job-extra-fields_update": "تحديث الحقول الإضافية للوظيفة",
 			"job-extra-fields_delete": "حذف الحقول الإضافية للوظيفة",
 			"job-exportable-fields": "اذونات الحقول القابلة للتصدير الى اكسل",
+			"job-exportable-fields_list": "قائمة حقول  الوظائف القابلة للتصدير",
 			"job-exportable-fields_create": "إنشاء حقول الوظائف القابلة للتصدير",
 			"job-exportable-fields_update": "تحديث حقول العمل القابلة للتصدير",
 			"evaluationFormThemes": "موضوعات استمارة التقييم",
@@ -730,7 +731,15 @@
 			"registrationForm_delete": "حذف نموذج التسجيل",
 			"registrationForm_reorder": "ترتيب نموذج التسجيل",
 			"registrationForm_action": "احداث نموذج التسجيل",
-			"Onboarding officer": "اخصائي التهيئة"
+			"Onboarding officer": "اخصائي التهيئة",
+			"noticePeriods":"فترات الاخطار",
+            "noticePeriods_create":"انشاء فترات الاخطار",
+            "noticePeriods_update":"تحديث فترات الاخطار",
+            "noticePeriods_delete":"حذف فترات الاخطار",
+			"exportableFields": "حقول قابلة للتصدير",
+            "exportableFields_list": "قائمة الحقول قابلة للتصدير",
+            "exportableFields_create": "انشاء الحقول قابلة للتصدير",
+            "exportableFields_update": "تحديث الحقول قابلة للتصدير"
 		},
 		"evaluation_form": {
 			"select_category": "اختر الفئة",
