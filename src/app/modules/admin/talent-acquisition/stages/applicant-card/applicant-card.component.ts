@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
-import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants';
+import { ADMIN_ROLES, APPLICATION_STAGES, FIXED_ROLES_KEYS } from '@shared/constants';
 import { Tag } from '@shared/models/tag.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
@@ -30,6 +30,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	) {}
 
 	@Input() applicantData!: Applicant;
+	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -66,6 +67,23 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
+
+		const interviewStage = !!this.applicantData.current_stage?.actions?.filter(
+			action => action.name === APPLICATION_STAGES.INTERVIEW,
+		)?.length;
+
+		if (interviewStage) {
+			this.canSelectApplication();
+		}
+	}
+
+	canSelectApplication(): void {
+		const app = this.jobApplicationInterview.find(
+			application => (application.application._id = this.applicantData._id),
+		);
+		if (app) {
+			this.selectable = !app.activeInterview;
+		}
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
