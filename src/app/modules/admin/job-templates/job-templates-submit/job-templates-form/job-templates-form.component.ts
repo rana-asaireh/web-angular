@@ -99,6 +99,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
+			isSearchable: true,
 		},
 	});
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
