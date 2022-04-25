@@ -80,11 +80,17 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 				this.profileVideoControl.patchValue(changes.fields.currentValue[1].value);
 				this.profilePhoto.value = changes.fields.currentValue[0].value;
 				if (changes.fields.currentValue[0].validations?.exists) {
-					this.profilePhoto.validation = { required: true };
+					this.profilePhoto.validation = {
+						...this.profilePhoto.validation,
+						required: true,
+					};
 				}
 				this.profileVideo.value = changes.fields.currentValue[1].value;
 				if (changes.fields.currentValue[1].validations?.exists) {
-					this.profileVideo.validation = { required: true };
+					this.profileVideo.validation = {
+						...this.profileVideo.validation,
+						required: true,
+					};
 				}
 				// trigger ngOnChange
 				this.profilePhoto = { ...this.profilePhoto };
