@@ -35,6 +35,7 @@ import {
 	FIXED_ROLES_KEYS,
 	INPUT_BUILDER_TYPES,
 	LOOKUPS,
+	LANGUAGE,
 	UNLIMITED,
 } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
@@ -66,6 +67,7 @@ import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -922,6 +924,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
+	language = LANGUAGE.EN;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -945,9 +948,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private currenciesService: CurrenciesService,
 		private lookupsService: LookupsService,
+		private translateFieldService: TranslateFieldService,
 	) {}
 
 	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
 		this.form.addControl('job_questions_groups', new FormControl(''));
@@ -1434,12 +1439,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	translateField(item: any, key: string): string {
+		return this.translateFieldService.translateField(item, key);
+	}
+
 	setupFieldCurrentOption(field: JobPostField, valueFromSettings: DropdownListItem): void {
 		if (!field.options?.some(option => option.key === valueFromSettings._id)) {
 			field.options?.push({
 				id: -1,
 				key: valueFromSettings._id,
-				value: valueFromSettings.job_post,
+				value: this.translateField(valueFromSettings, 'job_post'),
 			});
 		}
 	}
@@ -1983,7 +1992,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
 					if (userCity && userCity.country === this.selectedCountry) {
-						const userCityExist = response.docs.some((city: { key: string }) => city.key === userCity?._id);
+						const userCityExist = response.docs.some((city: { _id: string }) => city._id === userCity?._id);
 						if (!userCityExist) {
 							response.docs.unshift({
 								...userCity,
