@@ -17,6 +17,7 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	@Input() searchData!: ElasticResponse;
 	@Input() resetFilters = false;
 	@Input() reInitFilterCategoryList = false;
+	@Input() isStaticFilterChanged = false;
 	dynamicFilterFields: DynamicInput[] = [];
 	queryKeyTypes = {
 		SPECIFIC: 'specific',
@@ -70,6 +71,10 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	ngOnChanges(): void {
 		if (this.reInitFilterCategoryList || !this.dynamicFilterFields.length) {
 			this.getFilterFields();
+		}
+		if (this.isStaticFilterChanged) {
+			this.currentClickedInput = '';
+			this.isStaticFilterChanged = false;
 		}
 		this.updateFilterFieldsData();
 	}

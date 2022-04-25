@@ -47,6 +47,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() fillFilterSections = new EventEmitter<any>();
 	@Output() queryParamsChanged = new EventEmitter<any>();
 	allFiltersAggregations: Filters | null = null;
+	isStaticFilterChanged = false;
 	dropdowns: any = {};
 	inputRanges: any = [];
 	currentSelectedCategory = '';
@@ -207,6 +208,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		this.formGroup.reset();
 		this.cachedSections = {};
 		this.clickedFilterCategoryName = '';
+		this.isStaticFilterChanged = true;
 		this.searchReset.emit();
 	}
 
@@ -228,6 +230,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 
 	emitFilterChanged(section: any, formGroupValue: any, $event: any): void {
 		this.reInitFilterCategoryList = false;
+		this.isStaticFilterChanged = true;
 		if ($event) {
 			this.clickedFilterCategoryName = $event?.childKey ? $event?.childKey : $event.key;
 
