@@ -3,7 +3,15 @@
 /*reset and customize file uploader*/
 .uploader-wrapper {
 	height: initial;
-	max-width: 130px;
+	@media screen and (min-width: map-get($grid-breakpoints,md)) {
+		max-width: 130px;
+	}
+}
+ngx-awesome-uploader {
+	max-width: 100% !important;
+	@media screen and(min-width: map-get($grid-breakpoints,md)) {
+		max-width: 440px !important;
+	}
 }
 
 .file-placeholder {
@@ -115,6 +123,10 @@
 		background: none !important;
 		border: none !important;
 		padding: 2px !important;
+		max-width: 100% !important;
+		@media screen and(min-width: map-get($grid-breakpoints,md)) {
+			max-width: 440px !important;
+		}
 	}
 }
 .file-upload-component {
