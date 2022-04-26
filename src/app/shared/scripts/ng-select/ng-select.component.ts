@@ -251,12 +251,17 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		return this.itemsList.selectedItems;
 	}
 
-	canShowClear(value: any): boolean {
+	canShowClear(value: any) {
 		const checkForHexRegExp = new RegExp('^[0-9a-fA-F]{24}$');
-		return (
+
+		if (
 			(Array.isArray(value) && value.length === 1 && checkForHexRegExp.test(value[0].label)) ||
 			checkForHexRegExp.test(value)
-		);
+		) {
+			return false;
+		} else {
+			return this.clearable && (this.hasValue || this.searchTerm) && !this.disabled;
+		}
 	}
 
 	isMongoId(value: any): boolean {

@@ -68,7 +68,7 @@
 		<ng-template [ngTemplateOutlet]="loadingSpinnerTemplate || defaultLoadingSpinnerTemplate"> </ng-template>
 	</ng-container>
 
-	<span class="ng-clear-wrapper" *ngIf="!canShowClear(selectedItems)" title="{{ clearAllText }}">
+	<span class="ng-clear-wrapper" *ngIf="canShowClear(selectedItems)" title="{{ clearAllText }}">
 		<span class="ng-clear" aria-hidden="true">×</span>
 	</span>
 	<span class="ng-arrow-wrapper">
