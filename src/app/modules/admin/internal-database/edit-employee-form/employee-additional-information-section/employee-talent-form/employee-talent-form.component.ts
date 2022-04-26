@@ -6,9 +6,8 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SelectedTalent } from '@shared/models/internal-database.model';
+import { EmployeeTalentFormModalComponent } from '../employee-talent-form-modal/employee-talent-form-modal.component';
 
 @Component({
 	selector: 'hyr-employee-talent-form',
@@ -20,54 +19,12 @@ export class EmployeeTalentFormComponent implements OnInit {
 	@Input() isEditMode = false;
 	@Input() selectedTalents: SelectedTalent[] = [];
 	talentFormGroup: FormGroup = new FormGroup({});
-	lastSelectedKeyTalentName = '';
-	lastSelectedPerformanceResultName = '';
+	lastSelectedKeyTalentName!: string;
+	lastSelectedPerformanceResultName!: string;
 	selectedTalentForEdit: SelectedTalent | undefined;
 	public tableCollapsed = false;
 	formEmpty = false;
 
-	keyTalent: DynamicInput = {
-		key: 'key_talent',
-		placeholder: '',
-		label: 'internal_database.key_talent',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-		dropdown_values_key: DROPDOWN_VALUES.KEY_TALENT,
-		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
-		validations: {
-			exists: false,
-		},
-		options: [],
-	};
-	keyTalentRemark: DynamicInput = {
-		key: 'key_talent_remark',
-		placeholder: '',
-		label: 'internal_database.remark',
-		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		validations: {
-			exists: false,
-		},
-	};
-	performanceResult: DynamicInput = {
-		key: 'performance_result',
-		placeholder: '',
-		label: 'internal_database.performance_result',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-		dropdown_values_key: DROPDOWN_VALUES.PERFORMANCE_RESULT,
-		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
-		validations: {
-			exists: false,
-		},
-		options: [],
-	};
-	performanceResultRemark: DynamicInput = {
-		key: 'performance_result_remark',
-		placeholder: '',
-		label: 'internal_database.remark',
-		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		validations: {
-			exists: false,
-		},
-	};
 	year = new TextBox({
 		key: 'year',
 		label: 'internal_database.year',
@@ -77,6 +34,15 @@ export class EmployeeTalentFormComponent implements OnInit {
 			max: new Date().getFullYear(),
 		},
 	});
+
+	modalOptions = {
+		ariaLabelledBy: 'modal-basic-title',
+		centered: true,
+		scrollable: true,
+		size: 'xl',
+		animation: true,
+		windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
+	};
 
 	constructor(
 		private modalService: NgbModal,
@@ -143,6 +109,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 		});
 		this.lastSelectedKeyTalentName = this.selectedTalents[index].keyTalent.name || '';
 		this.lastSelectedPerformanceResultName = this.selectedTalents[index].performanceResult.name || '';
+		this.showTalentFormModal(true);
 	}
 
 	keyTalentChanged(event: { id: string; input: Dropdown }): void {
@@ -180,5 +147,19 @@ export class EmployeeTalentFormComponent implements OnInit {
 		this.lastSelectedPerformanceResultName = '';
 		this.selectedTalentForEdit = undefined;
 		this.talentFormGroup.reset();
+	}
+
+	showTalentFormModal(isEditMode: boolean): void {
+		const modal = this.modalService.open(EmployeeTalentFormModalComponent, this.modalOptions);
+		modal.componentInstance.form = this.form;
+		modal.componentInstance.isEditMode = this.isEditMode;
+		modal.componentInstance.selectedTalents = this.selectedTalents;
+		this.isEditMode = isEditMode;
+		if (this.isEditMode) {
+			modal.componentInstance.talentFormGroup = this.talentFormGroup;
+			modal.componentInstance.selectedTalentForEdit = this.selectedTalentForEdit;
+			modal.componentInstance.lastSelectedKeyTalentName = this.lastSelectedKeyTalentName;
+			modal.componentInstance.lastSelectedPerformanceResultName = this.lastSelectedPerformanceResultName;
+		}
 	}
 }
