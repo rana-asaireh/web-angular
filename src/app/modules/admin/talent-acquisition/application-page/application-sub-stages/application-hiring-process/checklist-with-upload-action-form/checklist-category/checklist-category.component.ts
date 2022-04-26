@@ -94,6 +94,19 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 					item?.can_confirm?.some(canConfirm => canConfirm === IN_CHARGE.CANDIDATE)
 				);
 			}
+			// check for officer
+			if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
+				return (
+					(item?.incharge?.includes(IN_CHARGE.OFFICER) &&
+						!!item?.incharge_officers?.some(
+							officer => officer._id === this.currentUserService.getUserData().user._id,
+						)) ||
+					(item?.can_confirm?.includes(IN_CHARGE.OFFICER) &&
+						!!item?.officer_approvers?.some(
+							officer => officer._id === this.currentUserService.getUserData().user._id,
+						))
+				);
+			}
 		}
 		return false;
 	}

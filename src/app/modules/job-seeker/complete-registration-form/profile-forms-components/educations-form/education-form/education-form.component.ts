@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormGroup, Validators } from '@angular/forms';
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { UniversitiesService } from '../../../../../admin/dropdown-values/universities/universities.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -86,7 +86,11 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 			this.grade.validation.max = this.educationFormValue?.grading_system;
 		}
 	}
+	onUniversityClear(index: number): void {
+		this.getUniversitiesList();
 
+		this.educationFormGroup(index).controls.university_or_school.patchValue(null);
+	}
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
 		if (changes.fields?.currentValue) {
@@ -164,6 +168,24 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 		this.selectedEducationQualification = $event.input.options.find((option: any) => {
 			return option.key === $event.id;
 		})?.value;
+		this.updateUniversityAndFieldOfStudyValidation();
+	}
+
+	updateUniversityAndFieldOfStudyValidation(): void {
+		if (
+			this.selectedEducationQualification === 'High School' ||
+			this.selectedEducationQualification === 'المدرسة الثانوية'
+		) {
+			this.educationForm.get('university_or_school')?.clearValidators();
+			this.educationForm.get('university_or_school')?.updateValueAndValidity();
+			this.educationForm.get('field_of_study')?.clearValidators();
+			this.educationForm.get('field_of_study')?.updateValueAndValidity();
+		} else {
+			this.educationForm.get('university_or_school')?.setValidators(Validators.required);
+			this.educationForm.get('university_or_school')?.updateValueAndValidity();
+			this.educationForm.get('field_of_study')?.setValidators(Validators.required);
+			this.educationForm.get('field_of_study')?.updateValueAndValidity();
+		}
 	}
 
 	getEducationQualificationsList(searchQuery: any = '', order: number = -1): void {
@@ -193,6 +215,7 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 				})?.job_seeker;
 
 				this.fillDropDownOptions(educationsLessThanHighestEducation, 'educationalQualification');
+				this.updateUniversityAndFieldOfStudyValidation();
 			});
 	}
 

@@ -92,12 +92,12 @@ export class ChecklistActionService {
 			(application.jobseeker.current_country_of_residence?._id !==
 				application.job_post.extra_details.job_country._id ||
 				// if jobseeker current country of residence is same as job location and visa is not transferable
-				(application.jobseeker.current_country_of_residence._id ===
+				(application.jobseeker.current_country_of_residence?._id ===
 					application.job_post.extra_details.job_country._id &&
-					(application.jobseeker.visa_status as any).key !==
+					(application.jobseeker.visa_status as any)?.key !==
 						VISA_STATUSES_KEYS.RESIDENT_VISA_TRANSFERABLE)) &&
 			// if jobseeker nationality is not same as job location
-			application.jobseeker.nationality._id !== application.job_post.extra_details.job_country._id;
+			application.jobseeker.nationality?._id !== application.job_post.extra_details.job_country._id;
 
 		return isVisaDropdown && needsVisa;
 	}

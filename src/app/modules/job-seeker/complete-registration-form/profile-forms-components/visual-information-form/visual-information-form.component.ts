@@ -77,11 +77,11 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 			this.fieldsList = changes.fields.currentValue;
 
 			setTimeout(() => {
-				this.profilePictureControl.patchValue(changes.fields.currentValue[0].value);
-				this.profileVideoControl.patchValue(changes.fields.currentValue[1].value);
+				this.profilePictureControl.patchValue(changes.fields.currentValue[0]?.value);
+				this.profileVideoControl.patchValue(changes.fields.currentValue[1]?.value);
 
-				this.profilePhoto.value = changes.fields.currentValue[0].value;
-				this.profileVideo.value = changes.fields.currentValue[1].value;
+				this.profilePhoto.value = changes.fields.currentValue[0]?.value;
+				this.profileVideo.value = changes.fields.currentValue[1]?.value;
 				// trigger ngOnChange
 				this.profilePhoto = { ...this.profilePhoto };
 				this.profileVideo = { ...this.profileVideo };
