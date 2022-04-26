@@ -9,7 +9,8 @@
 <div *ngIf="section.type === 'custom'">
 	<div *ngFor="let child of section.children">
 		<div
-			class="d-flex justify-content-between align-items-baseline w-100 mb-3"
+			class="d-flex justify-content-between align-items-baseline w-100"
+			[ngClass]="{ 'mb-3': !isCheckbox(child) }"
 			*ngIf="!websiteSettingsService.isHiddenField(child.key) && !child?.skip"
 		>
 			<hyr-form-input
