@@ -742,7 +742,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.evaluationFormInputs.push({
 				...evaluationFormInput,
 				key: `evaluationForm${interviewerId}`,
-				label: '',
+				label: 'talent_acquisition.evaluation_form',
 			});
 		});
 
