@@ -72,6 +72,7 @@
 							(clicked)="downloadFile(profileData['custom_fields'][field.key])"
 							*ngIf="
 								field.type === inputBuilderTypes.UPLOAD &&
+								profileData['custom_fields'][field.key] &&
 								!isImage(profileData['custom_fields'][field.key])
 							"
 							classes="btn-primary text-capitalize py-0 px-2 mt-1"
@@ -149,6 +150,7 @@
 								<img
 									*ngIf="
 										compositeField.type === inputBuilderTypes.UPLOAD &&
+										profileData['custom_fields'][field.key][compositeIndex][compositeField.key] &&
 										isImage(
 											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
 										)
@@ -171,6 +173,7 @@
 									"
 									*ngIf="
 										compositeField.type === inputBuilderTypes.UPLOAD &&
+										compositeField.answer &&
 										!isImage(
 											profileData['custom_fields'][field.key][compositeIndex][compositeField.key]
 										)
