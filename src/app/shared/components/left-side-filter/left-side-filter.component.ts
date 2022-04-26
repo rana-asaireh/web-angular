@@ -216,6 +216,14 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		this.dropDownSearch.emit(event);
 	}
 
+	dynamicFilterChanged(): void {
+		this.clickedFilterCategoryName = '';
+	}
+
+	resetIsStaticFilterChanged(): void {
+		this.isStaticFilterChanged = false;
+	}
+
 	checkBoxChanged(event: any): void {
 		this.checkBoxUpdated.emit(event);
 	}

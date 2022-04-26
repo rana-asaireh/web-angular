@@ -92,6 +92,8 @@
 						[searchData]="searchData"
 						[reInitFilterCategoryList]="reInitFilterCategoryList"
 						[isStaticFilterChanged]="isStaticFilterChanged"
+						(dynamicFilterChanged)="dynamicFilterChanged()"
+						(resetIsStaticFilterChanged)="resetIsStaticFilterChanged()"
 						*ngIf="searchData"
 					></hyr-dynamic-filters>
 				</form>

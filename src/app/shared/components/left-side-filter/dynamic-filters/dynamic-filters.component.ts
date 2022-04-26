@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { DynamicFilterService } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filter.service';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -18,6 +18,9 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	@Input() resetFilters = false;
 	@Input() reInitFilterCategoryList = false;
 	@Input() isStaticFilterChanged = false;
+	@Output() dynamicFilterChanged = new EventEmitter<any>();
+	@Output() resetIsStaticFilterChanged = new EventEmitter<any>();
+
 	dynamicFilterFields: DynamicInput[] = [];
 	queryKeyTypes = {
 		SPECIFIC: 'specific',
@@ -71,10 +74,14 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	ngOnChanges(): void {
 		if (this.reInitFilterCategoryList || !this.dynamicFilterFields.length) {
 			this.getFilterFields();
+			this.currentClickedInput = '';
 		}
+
 		if (this.isStaticFilterChanged) {
 			this.currentClickedInput = '';
-			this.isStaticFilterChanged = false;
+			setTimeout(() => {
+				this.resetIsStaticFilterChanged.emit();
+			});
 		}
 		this.updateFilterFieldsData();
 	}
@@ -126,6 +133,7 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 	}
 
 	updateRoute(query: { key: string; value?: any; type?: string }): void {
+		this.dynamicFilterChanged.emit();
 		const queryParamsValue = query.value;
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
