@@ -84,6 +84,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	date!: Datepicker;
 	time!: TimePicker;
 	toTime!: TimePicker;
+	toDate!: Datepicker;
 	timeZoneDropdown!: Dropdown<{}>;
 	interviewTabInitialized = false;
 	customDuration!: TextBox<string>;
@@ -116,6 +117,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	localizedDatePipe: LocalizedDatePipe;
 	websiteSettings!: WebsiteSettings;
 	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
+	selectedInterviewees = 0;
 	meetingLinkSource: DynamicInput = {
 		key: 'meetingLinkSource',
 		label: 'talent_acquisition.meeting_link_source',
@@ -331,7 +333,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.date = new Datepicker({
 			key: 'date',
 			value: this.minDate as any,
-			label: 'talent_acquisition.date',
+			label: this.bulkInterview ? 'talent_acquisition.start_date' : 'talent_acquisition.date',
+			placeholder: '',
+			validation: { required: true, min: this.minDate },
+		});
+		this.toDate = new Datepicker({
+			key: 'toDate',
+			value: this.minDate as any,
+			label: 'talent_acquisition.end_date',
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 		});
@@ -525,12 +534,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					this.toTime.key,
 					this.inputsGeneratorService.generateFormControl(this.toTime),
 				);
+				this.interviewForm.addControl(
+					this.toDate.key,
+					this.inputsGeneratorService.generateFormControl(this.toDate),
+				);
 			}
 		} else {
 			this.interviewForm.removeControl(this.date.key);
 			this.interviewForm.removeControl(this.time.key);
 			if (this.bulkInterview) {
 				this.interviewForm.removeControl(this.toTime.key);
+				this.interviewForm.removeControl(this.toDate.key);
 			}
 		}
 	}
@@ -778,6 +792,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	submit(): void {
 		this.interviewForm.markAllAsTouched();
+		if (
+			fromNgbDateToDate(this.interviewForm.value?.date).getTime() >
+			fromNgbDateToDate(this.interviewForm.value?.toDate).getTime()
+		) {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.ends_date_must_greater_than_start_date'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
 		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
 		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
 		if (endTime <= startTime) {
@@ -797,6 +824,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				});
 			});
 			formValue.interviewers = interviewers;
+			console.log('formValue = ', formValue);
 			this.modal.close(formValue);
 		}
 	}

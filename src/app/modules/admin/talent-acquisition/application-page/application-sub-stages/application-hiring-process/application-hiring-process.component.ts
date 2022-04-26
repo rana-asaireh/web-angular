@@ -16,7 +16,7 @@ import {
 	VISA_MANAGEMENT,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -56,6 +56,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	currentStage!: Stage;
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
+	hasActiveInterview = false;
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
 	evaluationResults: EvaluationResult[] = [];
@@ -83,7 +84,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	msalAuthSubscription!: Subscription;
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
-
+	isLoading = false;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -118,19 +119,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 			}
 			if (this.application?.interview_slot) {
-				this.talentAcquisitionService
-					.findInterviewSlotsDetails(this.application.interview_slot, {})
-					.subscribe(data => {
-						if (!data.docs?.length) {
-							return;
-						}
-						this.interviewSlot = data.docs[0] as InterviewSlotGET;
-					});
+				const interviewSlotId: string = (this.application.interview_slot as Slot)?._id
+					? (this.application.interview_slot as Slot)?._id
+					: (this.application.interview_slot as string);
+				this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
+					if (!data.docs?.length) {
+						return;
+					}
+					this.interviewSlot = data.docs[0] as InterviewSlotGET;
+				});
 			}
 		}
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
 			this.loadChecklistValues();
+		}
+		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
+			this.hasActiveInterview = true;
 		}
 	}
 
@@ -223,12 +228,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(ModalComponent, {
 			size: 'lg',
 		});
-		modalReference.componentInstance.header = this.translateService
-			.instant('talent_acquisition.move_to_stage_confirmation_popup_header')
-			.replace('{next_stage}', this.nextStage?.name);
-		modalReference.componentInstance.body = this.translateService
-			.instant('talent_acquisition.move_to_stage_confirmation_popup_body')
-			.replace('{next_stage}', this.nextStage?.name);
+		modalReference.componentInstance.header = this.translateService.instant(
+			'talent_acquisition.move_to_stage_confirmation_popup_header',
+			{ next_stage: this.nextStage?.name },
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.move_to_stage_confirmation_popup_body',
+			{ next_stage: this.nextStage?.name },
+		);
 		modalReference.result.then(
 			() => {
 				// Check if this stage has any dynamic document
@@ -264,11 +271,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.submitMoveToStage();
 				}
 			},
-			() => {},
+			() => {
+				this.isLoading = false;
+			},
 		);
 	}
 
 	submitMoveToStage(): void {
+		this.isLoading = true;
 		this.talentAcquisitionService.moveToStage(this.application._id, this.nextStage?._id || '').subscribe(() => {
 			this.toastService.show(
 				this.translateService
@@ -280,6 +290,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				},
 			);
 			this.refreshApplicant.emit({});
+			this.isLoading = false;
 		});
 	}
 
@@ -494,7 +505,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.offerReadyAndApproved) ||
 			this.currentUserService.isSuperAdmin() ||
 			currentStage.stage.skippable ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES)
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES) ||
+			!currentStage.actions.length
 		) {
 			return true;
 		}

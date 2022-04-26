@@ -87,7 +87,10 @@ export class MyJobInterviewStageComponent implements OnInit {
 	ngOnInit(): void {
 		this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
 		if (this.jobItem?.interview_slot) {
-			this.talentAcquisitionService.findInterviewSlotsDetails(this.jobItem.interview_slot, {}).subscribe(data => {
+			const interviewSlotId: string = (this.jobItem.interview_slot as Slot)?._id
+				? (this.jobItem.interview_slot as Slot)?._id
+				: (this.jobItem.interview_slot as string);
+			this.talentAcquisitionService.findInterviewSlotsDetails(interviewSlotId, {}).subscribe(data => {
 				if (!data.docs?.length) {
 					return;
 				}
@@ -282,7 +285,9 @@ export class MyJobInterviewStageComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				const body = {
-					interview_slot: this.jobItem?.interview_slot,
+					interview_slot: (this.jobItem.interview_slot as Slot)?._id
+						? (this.jobItem.interview_slot as Slot)?._id
+						: (this.jobItem.interview_slot as string),
 					interview_time: this.slotForm.controls.interviewAvailableTime.value,
 					job_application: this.jobItem._id,
 					jobseeker: this.jobItem.jobseeker,
@@ -300,7 +305,9 @@ export class MyJobInterviewStageComponent implements OnInit {
 		modal.result
 			.then(() => {
 				const body = {
-					interview_slot: this.jobItem?.interview_slot,
+					interview_slot: (this.jobItem.interview_slot as Slot)?._id
+						? (this.jobItem.interview_slot as Slot)?._id
+						: (this.jobItem.interview_slot as string),
 					job_application: this.jobItem._id,
 					jobseeker: this.jobItem.jobseeker,
 					reason: this.reasonForm.value.reason,

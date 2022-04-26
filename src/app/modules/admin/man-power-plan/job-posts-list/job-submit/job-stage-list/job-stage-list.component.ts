@@ -39,7 +39,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		const isCopy = this.router.url.includes('copy_type');
+		const isCopy = this.router.url.includes('requisition_type');
 		if (changes.stageClone?.currentValue) {
 			this.initializeStageListAndStagesDropdown(isCopy);
 		}

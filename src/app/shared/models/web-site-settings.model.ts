@@ -44,6 +44,7 @@ export interface WebsiteSettings {
 	bayanati_settings?: {
 		enabled: boolean;
 	};
+	default_language: string;
 }
 
 export interface WebsiteSettingsDefaultValues {

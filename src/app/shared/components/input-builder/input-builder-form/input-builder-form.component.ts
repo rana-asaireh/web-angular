@@ -177,16 +177,17 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	});
 	min: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.min,
+		label: 'others.min',
 		key: 'min',
-		label: '',
-		config: { hideTopLabel: true },
+		type: 'number',
+		placeholder: 'others.min',
 	});
 	max: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,
-		key: 'min',
+		label: 'others.max',
+		placeholder: 'others.max',
+		key: 'max',
 		type: 'number',
-		label: '',
-		config: { hideTopLabel: true },
 	});
 	minDate: DynamicInput = {
 		key: 'min_date',
@@ -222,8 +223,20 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	ngOnInit(): void {
 		this.initializeForm();
 	}
+
+	minValueChanges(event: any): void {
+		this.min.validation = { max: this.max.value };
+		this.min.value = event.control.value;
+	}
+
+	maxValueChanges(event: any): void {
+		this.max.validation = {
+			min: this.min.value,
+		};
+		this.max.value = event.control.value;
+	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.additionalInputOptions.currentValue) {
+		if (simpleChanges?.additionalInputOptions?.currentValue) {
 			this.additionalInputOptions.forEach((additionalOption, index) => {
 				if (!this.inputTypes.options?.find(option => option.key === additionalOption.key)) {
 					this.inputTypes.options?.push({

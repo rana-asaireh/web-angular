@@ -67,6 +67,7 @@ export class StagesComponent implements OnInit {
 	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
+	selectedApplicantsIdsForBulkInterview: string[] = [];
 	filters: Filters | null = null;
 	searchQuery: { page?: number; job_post?: string; stage?: string; questionnaire_filters?: string } = {};
 	websiteSettings!: WebsiteSettings;
@@ -80,6 +81,7 @@ export class StagesComponent implements OnInit {
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	msalAuthSubscription!: Subscription;
+	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -113,6 +115,9 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
+	candidateMovedToNextStage(): void {
+		this.getJobDetails(this.jobId, true);
+	}
 	loadJobRecruiters(jobRecruiters: Admin[]): void {
 		this.jobRecruiters = jobRecruiters;
 		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
@@ -188,11 +193,12 @@ export class StagesComponent implements OnInit {
 			return;
 		}
 		this.selectedApplicantsIds = [];
+		this.selectedApplicantsIdsForBulkInterview = [];
+		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
-		this.interviewStage = !!this.activeStage?.actions?.filter(
-			action => action.name === APPLICATION_STAGES.INTERVIEW,
-		)?.length;
+		this.interviewStage =
+			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
 		if (this.interviewStage) {
 			this.selectionActions.push({
 				key: BULK_ACTIONS.INTERVIEW,
@@ -238,6 +244,7 @@ export class StagesComponent implements OnInit {
 			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicantsList.limit);
 			scrollTo();
 		});
+		this.loadApplicationActiveInterview();
 	}
 
 	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
@@ -277,6 +284,14 @@ export class StagesComponent implements OnInit {
 				_ => (this.isLoading = false),
 			);
 		}
+	}
+
+	sortApplicantsClicked($event: any): void {
+		this.urlParams = {
+			...this.urlParams,
+			sort: $event.rank ? $event.rank : null,
+		};
+		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
@@ -430,14 +445,14 @@ export class StagesComponent implements OnInit {
 			},
 			{
 				name: 'years_of_experience_from',
-				control: formGroupValue?.professionalInformation?.yearsOfExperience?.from,
+				control: formGroupValue?.professionalInformation?.years_of_experience?.from,
 				single: true,
 			},
 			{
 				name: 'years_of_experience_to',
-				control: formGroupValue?.professionalInformation?.yearsOfExperience?.to,
+				control: formGroupValue?.professionalInformation?.years_of_experience?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.yearsOfExperience?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.years_of_experience?.toEqualsMax,
 			},
 			{
 				name: 'matching_score_from',
@@ -452,25 +467,25 @@ export class StagesComponent implements OnInit {
 			},
 			{
 				name: 'salary_from',
-				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.salary?.from,
 				single: true,
 			},
 			{
 				name: 'salary_to',
-				control: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.salary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.currentlyMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.salary?.toEqualsMax,
 			},
 			{
 				name: 'expected_salary_from',
-				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.from,
+				control: formGroupValue?.professionalInformation?.expected_salary?.from,
 				single: true,
 			},
 			{
 				name: 'expected_salary_to',
-				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.to,
+				control: formGroupValue?.professionalInformation?.expected_salary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.expected_salary?.toEqualsMax,
 			},
 			{
 				name: 'company_name',
@@ -484,14 +499,14 @@ export class StagesComponent implements OnInit {
 			},
 			{
 				name: 'age_from',
-				control: formGroupValue?.demographicallyInformation?.ageRange?.from,
+				control: formGroupValue?.demographicallyInformation?.age?.from,
 				single: true,
 			},
 			{
 				name: 'age_to',
-				control: formGroupValue?.demographicallyInformation?.ageRange?.to,
+				control: formGroupValue?.demographicallyInformation?.age?.to,
 				single: true,
-				limit: formGroupValue?.demographicallyInformation?.ageRange?.toEqualsMax,
+				limit: formGroupValue?.demographicallyInformation?.age?.toEqualsMax,
 			},
 			{
 				name: 'name',
@@ -602,27 +617,64 @@ export class StagesComponent implements OnInit {
 		this.setAllSelected(event?.checked || false);
 	}
 
+	loadApplicationActiveInterview(): void {
+		this.applicantsList?.docs.forEach((application: Applicant) => {
+			const activeInterview = this.loadActiveInterviewAndEvaluationResults(
+				application._id,
+				application.current_stage.stage._id,
+			);
+			this.jobApplicationInterview.push({ application, activeInterview });
+		});
+	}
+
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
-				// in case of interview stage, we need to check that the application doesn't has interview or interview slot.
-				if (this.interviewStage && !application?.interview && !application?.interview_slot) {
-					this.selectedApplicantsIds.push(application._id);
-				} else if (!this.interviewStage) {
-					this.selectedApplicantsIds.push(application._id);
+				this.selectedApplicantsIds.push(application._id);
+				if (
+					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
+					!application.interview_slot_object
+				) {
+					if (
+						!application.interview ||
+						application.current_stage.stage._id !== application.interview_object?.stage
+					) {
+						this.selectedApplicantsIdsForBulkInterview.push(application._id);
+					}
 				}
 			}
 			application.selected = selected;
 		});
 	}
 
+	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): boolean {
+		let hasActiveInterview = false;
+		this.talentAcquisitionService
+			.getInterviews({ active_interview: 'active' }, applicationId, '', stageId)
+			.subscribe(activeInterview => {
+				const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
+					.responseData;
+				hasActiveInterview = responseData.docs.length;
+			});
+		return hasActiveInterview;
+	}
+
 	selectionActionSubmit(event: { action: string; data: any }): void {
+		const numberOfInterviewees = this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds);
+		const allowedSelectedIds = this.selectedApplicantsIds.length - numberOfInterviewees;
 		if (event.action === BULK_ACTIONS.INTERVIEW) {
-			this.openBulkInterview();
+			if (!allowedSelectedIds) {
+				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+			this.openBulkInterview(allowedSelectedIds);
 		}
 	}
 
-	openBulkInterview(): void {
+	openBulkInterview(allowedSelectedIds: number): void {
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			size: 'lg',
 			centered: true,
@@ -630,13 +682,31 @@ export class StagesComponent implements OnInit {
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
 		modalReference.componentInstance.fullWidth = true;
+		modalReference.componentInstance.selectedInterviewees = allowedSelectedIds;
 		modalReference.result
 			.then(interviewData => {
-				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });
+				this.doBulkInterview({
+					interview_details: interviewData,
+					applications: this.selectedApplicantsIdsForBulkInterview,
+				});
 			})
 			.catch(() => {});
 	}
 
+	numberOfApplicationWithActiveInterview(applications: string[]): number {
+		let numberOfApplicationWithActiveInterview = 0;
+		applications.forEach(application => {
+			const jobApplication = this.applicantsList.docs.find(applicant => applicant._id === application);
+			if (
+				(jobApplication?.interview &&
+					jobApplication.interview_object?.stage === jobApplication?.current_stage.stage._id) ||
+				jobApplication?.interview_slot_object?.stage === jobApplication?.current_stage.stage._id
+			) {
+				numberOfApplicationWithActiveInterview++;
+			}
+		});
+		return numberOfApplicationWithActiveInterview;
+	}
 	doBulkInterview(data: any): void {
 		if (
 			this.websiteSettings?.msteams_settings?.enabled &&
@@ -668,9 +738,9 @@ export class StagesComponent implements OnInit {
 	submitBulkInterview(data: any): void {
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(
-				data.interview_details.date.year,
-				data.interview_details.date.month - 1,
-				data.interview_details.date.day,
+				data.interview_details.toDate.year,
+				data.interview_details.toDate.month - 1,
+				data.interview_details.toDate.day,
 				data.interview_details.toTime.hour,
 				data.interview_details.toTime.minute,
 				0,

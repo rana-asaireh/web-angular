@@ -1,6 +1,6 @@
 <div class="bg-white">
 	<hyr-interview-action-form
-		*ngIf="isInterviewActionVisible && !application?.interview_slot"
+		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
 		[interviewForm]="interviewForm"
 		[activeInterview]="activeInterview"
@@ -10,7 +10,7 @@
 		[selectedDates]="selectedDates"
 		[jobPost]="jobPost"
 	></hyr-interview-action-form>
-	<div *ngIf="isInterviewActionVisible && application?.interview_slot">
+	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details
 			[interviewForm]="interviewForm"
 			[activeInterview]="interviewSlot"
@@ -58,19 +58,20 @@
 							classes="btn-primary mr-md-2"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
 							(clicked)="moveToTheNextStage()"
+							[disabled]="isLoading"
 						>
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2"
 							*ngIf="isInterviewActionVisible"
 							(clicked)="
-								(activeInterview && !interviewActionFromEditMode) || application?.interview_slot
+								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
 							[disabled]="inviteBtnDisabled"
 							[label]="
-								(activeInterview && !interviewActionFromEditMode) || application?.interview_slot
+								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"

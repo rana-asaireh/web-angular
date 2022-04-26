@@ -11,27 +11,27 @@
 		[showValidations]="showValidations"
 		[isInputRequired]="isInputRequired"
 	></hyr-input-builder-form>
-	<hyr-form-input
-		(checkboxUpdated)="checkboxUpdated($event, isExportable)"
-		[input]="isExportable"
-		[form]="formGroup"
-		class="d-flex mt-3"
-	>
-	</hyr-form-input>
-	<hyr-form-input
-		(checkboxUpdated)="checkboxUpdated($event, isImportable)"
-		[input]="isImportable"
-		[form]="formGroup"
-		class="d-flex"
-	>
-	</hyr-form-input>
-	<hyr-form-input
-		(checkboxUpdated)="checkboxUpdated($event, isVisibleForJobSeeker)"
-		[input]="isVisibleForJobSeeker"
-		[form]="formGroup"
-		class="d-flex"
-	>
-	</hyr-form-input>
+	<div class="d-flex flex-column align-items-start">
+		<hyr-form-input
+			(checkboxUpdated)="checkboxUpdated($event, isExportable)"
+			[input]="isExportable"
+			[form]="formGroup"
+			class="mt-3"
+		>
+		</hyr-form-input>
+		<hyr-form-input
+			(checkboxUpdated)="checkboxUpdated($event, isImportable)"
+			[input]="isImportable"
+			[form]="formGroup"
+		>
+		</hyr-form-input>
+		<hyr-form-input
+			(checkboxUpdated)="checkboxUpdated($event, isVisibleForJobSeeker)"
+			[input]="isVisibleForJobSeeker"
+			[form]="formGroup"
+		>
+		</hyr-form-input>
+	</div>
 </div>
 
 <div class="modal-footer d-flex justify-content-center">

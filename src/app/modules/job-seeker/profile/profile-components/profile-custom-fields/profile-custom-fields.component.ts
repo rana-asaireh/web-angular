@@ -27,7 +27,6 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	@Input() sectionsFormArray: FormArray = new FormArray([]);
 	registrationFormStep: any;
 	composite = COMPOSITE;
-	@Input() activeFieldIndex = -1;
 	lang = '';
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	constructor(

@@ -107,6 +107,7 @@ export class ProfileBaseComponent implements OnInit {
 		if (this.fields) {
 			const modal = this.modalService.open(content, this.modalOptions);
 			if (this.fields[type]) {
+				this.populatedFields = { ...JSON.parse(JSON.stringify(this.fields)) };
 				const sectionValue = [...JSON.parse(JSON.stringify(this.populatedFields[type]))];
 				modal.componentInstance.sectionData = { value: sectionValue };
 			} else {

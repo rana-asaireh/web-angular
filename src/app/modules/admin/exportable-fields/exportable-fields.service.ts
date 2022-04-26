@@ -12,7 +12,7 @@ export class ExportableFieldsService {
 	constructor(private http: HttpClient) {}
 
 	getList(params?: { [param: string]: number | string | string[] }): Observable<ExportableFieldsList> {
-		return this.http.get<ExportableFieldsList>(`${apiPaths.admin.jobExportableFields.getAll}`, {
+		return this.http.get<ExportableFieldsList>(`${apiPaths.admin.exportableFields.getAll}`, {
 			params: {
 				...params,
 				status: params?.status?.toString() || FilterStatusOptions.ACTIVE,
@@ -22,6 +22,6 @@ export class ExportableFieldsService {
 	}
 
 	update(fields: ExportableField[]): Observable<any> {
-		return this.http.put(`${apiPaths.admin.jobExportableFields.updateAll}`, { fields });
+		return this.http.put(`${apiPaths.admin.exportableFields.updateAll}`, { fields });
 	}
 }

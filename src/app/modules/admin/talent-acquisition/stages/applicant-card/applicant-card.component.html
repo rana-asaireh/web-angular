@@ -2,17 +2,16 @@
 	<div class="page-head px-3 py-2">
 		<div class="d-flex fs-14">
 			<hyr-form-input
-				[ngClass]="{ 'd-none': !selectable }"
 				[input]="selectApplicant"
 				[form]="formGroup"
 				(checkboxUpdated)="checkboxUpdated($event)"
 			></hyr-form-input>
 			<span
-				*ngIf="interviewStage && !applicantData?.interview && applicantData?.interview_slot"
+				*ngIf="interviewStage && !applicantData?.interview && hasPendingInterview"
 				class="mr-1 text-primary fs-13 pl-3"
 				>{{ 'talent_acquisition.pending_acceptance' | translate }}</span
 			>
-			<span *ngIf="interviewStage && applicantData?.interview" class="mr-1 text-primary fs-13 pl-3">{{
+			<span *ngIf="interviewStage && hasActiveInterview()" class="mr-1 text-primary fs-13 pl-3">{{
 				'talent_acquisition.already_has_an_interview' | translate
 			}}</span>
 			<span class="mr-1 text-headings">{{ 'talent_acquisition.rank' | translate }}:</span>
@@ -27,6 +26,7 @@
 				(tagsAdded)="concatenateTags($event)"
 				(applicationRated)="reloadApplication.emit()"
 				(applicationRanked)="reloadApplication.emit()"
+				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
 			></hyr-applicant-actions-list>
 			<span class="text-primary fs-13 pl-3">{{ currentStageName?.name }}</span>
 		</div>

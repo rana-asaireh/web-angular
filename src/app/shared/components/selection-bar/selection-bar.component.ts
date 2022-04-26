@@ -8,6 +8,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { SelectionAction } from '@shared/models/applicant';
+import { Stage } from '@shared/models/stages.model';
 @Component({
 	selector: 'hyr-selection-bar',
 	templateUrl: './selection-bar.component.html',
@@ -22,6 +23,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	@Output() selectCurrentPage = new EventEmitter<{ checked: boolean }>();
 	@Output() selectAllPages = new EventEmitter<{ checked: boolean }>();
 	@Output() actionSubmit = new EventEmitter<{ action: string; data: any }>();
+	@Input() activeStage!: Stage;
 	selectedCount = 0;
 	allSelected = false;
 	selectFirstPage = new Checkbox({
@@ -66,6 +68,9 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		if (changes?.selectedItems?.currentValue) {
 			this.updateSelectionCounter();
 		}
+		if (changes?.activeStage?.currentValue) {
+			this.resetView();
+		}
 	}
 
 	updateSelectionCounter(): void {
@@ -93,6 +98,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 
 	resetView(): void {
 		this.form?.controls?.selectFirstPage?.setValue(false);
+		this.form?.controls?.selectAllPagesInput?.setValue(false);
 		this.selectFirstPage.value = false;
 		this.selectFirstPage.label = 'man_power_plan.select_first_page';
 		this.selectedItems = [];

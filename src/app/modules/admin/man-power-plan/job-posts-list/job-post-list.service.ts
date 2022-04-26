@@ -22,6 +22,14 @@ import { Admin } from '@shared/models/admin.model';
 })
 export class JobPostListService {
 	allJobPostActions = [
+		{
+			key: JOB_POST_ITEM_ACTIONS.GENERATE_REPORT,
+			label: 'man_power_plan.generate_report',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			permission: [ADMIN_ROLES.JOB_POST_REPORT],
+			confirmationLabel: 'man_power_plan.generate_report',
+			icon: 'assignment',
+		},
 		{ key: JOB_POST_ITEM_ACTIONS.CREATE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
 			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
@@ -59,6 +67,13 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			icon: 'visibility',
 			permission: ADMIN_ROLES.JOB_POST_DETAILS,
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS,
+			label: 'man_power_plan.export_applications',
+			roles: [FIXED_ROLES.recruiter.key],
+			icon: 'file_download',
+			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
@@ -306,7 +321,8 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.REQUESTED_CANCELLED) {
@@ -324,7 +340,9 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
-					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER
+					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED) {
@@ -334,7 +352,9 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
-					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ON_HOLD) {
@@ -344,14 +364,19 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
-					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_CANCELLED) {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS || action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else {
@@ -511,6 +536,14 @@ export class JobPostListService {
 
 	exportDashboardJobs(params: string): Observable<{ file_key: string }> {
 		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	generateJobReport(id: string): Observable<{ file_key: string }> {
+		return this.http.get(`${apiPaths.admin.jobPosting.jobReport.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
