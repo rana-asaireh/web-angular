@@ -251,10 +251,22 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		return this.itemsList.selectedItems;
 	}
 
+	canShowClear(value: any): boolean {
+		const checkForHexRegExp = new RegExp('^[0-9a-fA-F]{24}$');
+		return (
+			(Array.isArray(value) && value.length === 1 && checkForHexRegExp.test(value[0].label)) ||
+			checkForHexRegExp.test(value)
+		);
+	}
+
+	isMongoId(value: any): boolean {
+		const checkForHexRegExp = new RegExp('^[0-9a-fA-F]{24}$');
+		return checkForHexRegExp.test(value);
+	}
+
 	// Check if the selected item is mongo id then it should be hidden
 	checkValue(value: any): string {
-		const checkForHexRegExp = new RegExp('^[0-9a-fA-F]{24}$');
-		const isMongoId = checkForHexRegExp.test(value);
+		const isMongoId = this.isMongoId(value);
 		return isMongoId ? '' : value;
 	}
 
@@ -536,11 +548,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		} else if (tag) {
 			this.select(handleTag(tag));
 		}
-	}
-
-	showClear(item: any) {
-		const isMongoId = this.checkValue(item) === '';
-		return this.clearable && (this.hasValue || this.searchTerm) && !this.disabled && isMongoId;
 	}
 
 	trackByOption = (_: number, item: any) => {
