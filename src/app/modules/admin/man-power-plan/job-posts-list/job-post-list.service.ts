@@ -169,6 +169,10 @@ export class JobPostListService {
 		return this.http.put(`${apiPaths.admin.jobPosting.update.replace('{job_post_id}', id)}`, data);
 	}
 
+	assignRecruiter(id: string, data: any): Observable<any> {
+		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, data);
+	}
+
 	getStatuses(): Observable<any> {
 		return this.http.get(apiPaths.admin.jobPosting.getStatuses).pipe(
 			map((data: any) => {

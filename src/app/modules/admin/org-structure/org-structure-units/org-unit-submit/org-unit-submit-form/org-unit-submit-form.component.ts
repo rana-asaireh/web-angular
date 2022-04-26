@@ -19,6 +19,8 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Language } from '@shared/models/language';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -27,6 +29,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 })
 export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() unit: Unit | null = null;
+	websiteSettings!: WebsiteSettings;
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
@@ -35,6 +38,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Output() formCreated = new EventEmitter<NgForm | null>();
 	@Output() levelChanged = new EventEmitter<any>();
 	@ViewChild('f') formReference: NgForm | null = null;
+	enableAssignRecruiter = false;
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
 	@Input() availableLanguages: Language[] = [];
@@ -93,6 +97,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		private fullNamePipe: FullNamePipe,
 		private fb: FormBuilder,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -121,8 +126,15 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				}),
 			),
 		);
+		this.loadWebsiteSettings();
+		this.enableAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
+		});
+	}
 	nameGroup(index: number): FormGroup {
 		const translationFormArray: FormArray = this.form.get('translations') as FormArray;
 		const translationFormGroup: FormGroup = translationFormArray?.controls[index] as FormGroup;

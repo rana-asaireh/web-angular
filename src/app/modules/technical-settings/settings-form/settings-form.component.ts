@@ -292,6 +292,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	canAssignRecruiter: DynamicInput = {
+		key: 'can_assign_recruiter',
+		label: 'technical_settings.can_assign_recruiter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	defaultLanguage: DynamicInput = {
 		key: 'default_language',
 		label: 'technical_settings.default_language',
@@ -411,6 +419,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || '';
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
+			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.default_language = websiteSettings.default_language;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -555,6 +564,7 @@ export class SettingsFormComponent implements OnInit {
 				dynamic_registration_form: this.formGroup.value.dynamic_registration_form,
 				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
+				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
 				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,

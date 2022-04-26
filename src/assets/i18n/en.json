@@ -1973,6 +1973,7 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "add_recruiters_to_this_job": "Add Recruiters to this Job",
         "generate_report": "Generate Report",
         "latest_status": "Latest status",
         "stages_clone": "JobPost Applications Stages details",
@@ -2072,6 +2073,7 @@
         "select": "Select",
         "export_selected_jobs": "Export Selected",
         "approve_job": "Approve",
+        "approve_job_and_assign_recruiter": "Approve and Assign recruiter",
         "approve_selected_jobs": "Approve Selected",
         "reject_job": "Reject",
         "reject_selected_jobs": "Reject Selected",
@@ -3965,6 +3967,7 @@
         "currency_exchange_url": "Currency Exchange Url",
         "currency_exchange_key": "Currency Exchange Key",
         "filter_by_org": "Filter by Org Structure",
+        "can_assign_recruiter": "The approver can assign recruiter to the Job",
         "default_language": "Default Language"
     },
     "internal_database": {

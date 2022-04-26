@@ -1928,6 +1928,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"add_recruiters_to_this_job": "إضافة مسؤولين تؤظيف لهذه الوظيفة",
 		"generate_report": "اصدار تقرير",
 		"latest_status": "الحالة الاخيرة",
 		"stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
@@ -2034,6 +2035,7 @@
 		"all_pages_selected": "تم تحديد جميع الصفحات",
 		"select": "يختار",
 		"approve_job": "يعتمد",
+		"approve_job_and_assign_recruiter": "الموافقة وتعيين مسؤول التؤظيف",
 		"export_selected_jobs": "تصدير الى اكسل",
 		"approve_selected_jobs": "اعتماد المحدد",
 		"reject_selected_jobs": "رفض المحدد",
@@ -3805,6 +3807,7 @@
 		"currency_exchange_url": "رابط خدمة تبادل العملات",
 		"currency_exchange_key": "مفتاح خدمة تبادل العملات",
 		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
+		"can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
 		"default_language": "اللغة الافتراضية"
 	},
 	"data_translations": {

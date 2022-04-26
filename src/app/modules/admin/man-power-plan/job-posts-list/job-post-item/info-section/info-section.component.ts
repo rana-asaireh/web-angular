@@ -22,6 +22,8 @@ import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { AddRecruiterModalComponent } from '../add-recruiter-modal/add-recruiter-modal.component';
+import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -40,6 +42,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
 	@Output() selectedUpdated = new EventEmitter<any>();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
+	@ViewChild('addRecruiterModal') addRecruiterModal: any;
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status!: Status;
@@ -48,6 +51,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
 	shareToAgencyModalReference: NgbModalRef | null = null;
+	addRecruiterModalRef: NgbModalRef | null = null;
 	agenciesString = '';
 	JOB_STATUS = JOB_STATUS;
 	jobSelected: InputBase<string | boolean> = new Checkbox({
@@ -61,7 +65,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		},
 	});
 	currentUserLanguage = '';
-
+	canAssignRecruiter = true;
+	isAssignRecruiterEnabled = false;
+	approvers: any[] = [];
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -71,6 +77,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private agencyService: AgencyService,
 		private currentUserService: CurrentUserService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -89,6 +96,27 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.init();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
+	}
+
+	currentUserCanAssignRecruiter(action: any): void {
+		if (this.approvers.length) {
+			this.orgStructureUnitsService.getUnit(this.approvers[0].unit_id).subscribe(data => {
+				data?.can_assign_recruiter ? this.openAddRecruiterModal(action) : this.openConfirmation(action);
+			});
+		} else {
+			this.openConfirmation(action);
+		}
+	}
+
+	initApproverArr(): void {
+		this.approvers = [];
+		this.jobPost.basic_details?.approvers?.forEach(approver => {
+			this.approvers.push(approver);
+		});
+		this.jobPost.basic_details?.final_approvers?.forEach(approver => {
+			this.approvers.push(approver);
+		});
 	}
 
 	init(): void {
@@ -182,10 +210,33 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
-			console.log(this.jobPost);
+			if (this.canAssignRecruiter) {
+				this.initApproverArr();
+				this.currentUserCanAssignRecruiter(action);
+			} else {
+				this.openConfirmation(action);
+			}
 		} else {
 			this.openConfirmation(action);
 		}
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	openAddRecruiterModal(action: any): void {
+		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
+		this.addRecruiterModalRef.componentInstance.orgStructureId = this.jobPost.basic_details.org_structure._id;
+		this.addRecruiterModalRef.componentInstance.jobPostId = this.jobPost._id;
+		this.addRecruiterModalRef.result.then(
+			(data: any) => {
+				if (data === 'approved') {
+					this.actOnJob(action.key);
+				}
+			},
+			() => {},
+		);
 	}
 
 	shareToAgency(): void {
