@@ -73,10 +73,31 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		}
 	}
 
+	validateComma(event: any, key: any): void {
+		if (key === 110 || key === 190) {
+			if (event.target.value.indexOf('.') > -1 || event.target.value === '') {
+				event.returnValue = false;
+				if (event.preventDefault) {
+					event.preventDefault();
+				}
+			} else {
+				event.returnValue = true;
+			}
+		}
+	}
+
 	keyDown = (event: any) => {
 		if (this.input?.type === 'number') {
 			const key = event.keyCode || event.which;
-			if ((key >= 48 && key <= 57) || (key >= 96 && key <= 105) || key === 8 || key === 110) {
+			if (
+				(key >= 48 && key <= 57) ||
+				(key >= 96 && key <= 105) ||
+				key === 8 ||
+				key === 110 ||
+				key === 190 ||
+				(event.ctrlKey === true && [17, 65, 67, 86, 88, 90].indexOf(key) > -1)
+			) {
+				this.validateComma(event, key);
 			} else {
 				event.returnValue = false;
 				if (event.preventDefault) {
