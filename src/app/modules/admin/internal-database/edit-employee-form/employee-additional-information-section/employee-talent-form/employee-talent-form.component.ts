@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { SelectedTalent } from '@shared/models/internal-database.model';
@@ -19,13 +19,14 @@ export class EmployeeTalentFormComponent implements OnInit {
 	public tableCollapsed = false;
 	formEmpty = false;
 
-	modalOptions = {
+	modalOptions: NgbModalOptions = {
 		ariaLabelledBy: 'modal-basic-title',
 		centered: true,
 		scrollable: true,
 		size: 'xl',
 		animation: true,
 		windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
+		backdrop: 'static',
 	};
 
 	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
@@ -47,10 +48,10 @@ export class EmployeeTalentFormComponent implements OnInit {
 
 	onEditTalent(index: number): void {
 		this.selectedTalentForEdit = this.selectedTalents[index];
-		this.showTalentFormModal(true);
+		this.showFormModal(true);
 	}
 
-	showTalentFormModal(isEditMode: boolean): void {
+	showFormModal(isEditMode: boolean): void {
 		const modal = this.modalService.open(EmployeeTalentFormModalComponent, this.modalOptions);
 		modal.componentInstance.form = this.form;
 		modal.componentInstance.isEditMode = isEditMode;
