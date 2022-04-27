@@ -37,6 +37,7 @@ export class BenefitsComponent implements OnInit {
 	iconUrl = '';
 	apiPaths = apiPaths;
 	languages: any[] = [];
+	encodeURIComponent = encodeURIComponent;
 	constructor(
 		private benefitsService: BenefitsService,
 		private route: Router,

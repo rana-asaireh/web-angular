@@ -50,7 +50,7 @@
 					<div class="image-container mb-3">
 						<img
 							*ngIf="benefit.icon && !benefit.imageLoadError"
-							[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
+							[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(benefit.icon))"
 							[alt]="benefit.icon"
 							(error)="benefit.imageLoadError = true"
 						/>

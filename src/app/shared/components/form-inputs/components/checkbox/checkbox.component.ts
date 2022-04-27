@@ -17,6 +17,7 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	imageLoadError = false;
 	apiPaths = apiPaths;
 	selectedCheckboxes: string[] = [];
+	encodeURIComponent = encodeURIComponent;
 
 	constructor() {
 		this.input = {

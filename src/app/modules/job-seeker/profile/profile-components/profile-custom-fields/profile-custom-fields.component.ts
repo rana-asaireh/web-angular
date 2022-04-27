@@ -44,7 +44,7 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	}
 
 	getCustomFieldFile(file: string): string {
-		return apiPaths.files.getFile.replace('{file_key}', file);
+		return apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file));
 	}
 
 	isImage(file: string): boolean {
@@ -57,7 +57,7 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	}
 
 	downloadFile(fileKey: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
 	}
 
 	editCustomField(

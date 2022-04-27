@@ -16,6 +16,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	logs!: ProcessLogs;
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	apiPaths = apiPaths;
+	encodeURIComponent = encodeURIComponent;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,

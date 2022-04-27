@@ -39,13 +39,16 @@ export class UserCardComponent implements OnInit {
 						currentUser.roles.length &&
 						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
 					'';
-				this.userLogo = apiPaths.files.getFile.replace('{file_key}', currentUser.profile_picture);
+				this.userLogo = apiPaths.files.getFile.replace(
+					'{file_key}',
+					encodeURIComponent(currentUser.profile_picture),
+				);
 			}
 		});
 
 		this.currentUserService.profilePictureObservable$.subscribe(logo => {
 			if (logo) {
-				this.userLogo = apiPaths.files.getFile.replace('{file_key}', logo);
+				this.userLogo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logo));
 				this.userLogoLoadingError = false;
 			}
 		});
