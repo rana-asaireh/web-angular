@@ -1,8 +1,9 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SelectedTalent } from '@shared/models/internal-database.model';
@@ -12,33 +13,29 @@ import { SelectedTalent } from '@shared/models/internal-database.model';
 	templateUrl: './employee-talent-form-modal.component.html',
 	styleUrls: ['./employee-talent-form-modal.component.scss'],
 })
-export class EmployeeTalentFormModalComponent implements OnInit, OnChanges {
+export class EmployeeTalentFormModalComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() selectedTalents: SelectedTalent[] = [];
 	selectedTalentForEdit1: SelectedTalent | undefined;
-	@Input() lastSelectedKeyTalentName!: string;
-	@Input() lastSelectedPerformanceResultName!: string;
+	lastSelectedKeyTalentName!: string;
+	lastSelectedPerformanceResultName!: string;
 	loaded!: boolean;
-	talentFormGroup1: FormGroup = new FormGroup({});
-	@Input() set talentFormGroup(form: FormGroup) {
-		console.log('talentFormGroup', form.value);
-		this.talentFormGroup1 = form;
-		this.loaded = true;
-	}
-	get talentFormGroup(): FormGroup {
-		return this.talentFormGroup1;
-	}
+	talentFormGroup: FormGroup = new FormGroup({});
+
 	@Input() set selectedTalentForEdit(sel: SelectedTalent | undefined) {
 		this.selectedTalentForEdit1 = sel;
-		this.talentFormGroup1.patchValue({
+		this.keyTalent.answer = [this.selectedTalentForEdit1?.keyTalent?._id + ''];
+		this.performanceResult.answer = [this.selectedTalentForEdit1?.performanceResult?._id + ''];
+		this.talentFormGroup.patchValue({
 			key_talent: this.selectedTalentForEdit1?.keyTalent?._id,
 			key_talent_remark: this.selectedTalentForEdit1?.keyTalentRemark,
 			performance_result: this.selectedTalentForEdit1?.performanceResult?._id,
 			performance_result_remark: this.selectedTalentForEdit1?.performanceResultRemark,
 			year: this.selectedTalentForEdit1?.year,
 		});
-		console.log('selectedTalentForEdit1', this.selectedTalentForEdit1);
+		this.lastSelectedKeyTalentName = this.selectedTalentForEdit1?.keyTalent?.name || '';
+		this.lastSelectedPerformanceResultName = this.selectedTalentForEdit1?.performanceResult?.name || '';
 	}
 	get selectedTalentForEdit(): SelectedTalent | undefined {
 		return this.selectedTalentForEdit1;
@@ -98,15 +95,23 @@ export class EmployeeTalentFormModalComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(public modal: NgbActiveModal) {}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.talentFormGroup) {
-			console.log('tel', changes.talentFormGroup.currentValue);
-		}
+	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {
+		this.initializeForm();
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.loaded = true;
+	}
+
+	initializeForm(): void {
+		this.talentFormGroup.addControl(this.keyTalent.key, new FormControl(''));
+		this.talentFormGroup.addControl(this.keyTalentRemark.key, new FormControl(''));
+		this.talentFormGroup.addControl(this.performanceResult.key, new FormControl(''));
+		this.talentFormGroup.addControl(this.performanceResultRemark.key, new FormControl(''));
+		this.talentFormGroup.addControl(this.year.key, this.inputGeneratorService.generateFormControl(this.year));
+		this.form.addControl('talentFormGroup', this.talentFormGroup);
+		console.log('ngOnInit....', this.talentFormGroup.value);
+	}
 
 	addMore(): void {
 		this.formEmpty = this.isFormEmpty();
@@ -145,5 +150,26 @@ export class EmployeeTalentFormModalComponent implements OnInit, OnChanges {
 		this.lastSelectedPerformanceResultName = '';
 		this.selectedTalentForEdit = undefined;
 		this.talentFormGroup.reset();
+	}
+
+	updateSelectedTalent(): void {
+		this.formEmpty = this.isFormEmpty();
+		if (this.formEmpty || !this.talentFormGroup.valid) {
+			return;
+		}
+		if (this.selectedTalentForEdit) {
+			this.selectedTalentForEdit.keyTalent._id = this.talentFormGroup.value.key_talent;
+			this.selectedTalentForEdit.keyTalent.name = this.lastSelectedKeyTalentName;
+
+			this.selectedTalentForEdit.keyTalentRemark = this.talentFormGroup.value.key_talent_remark;
+
+			this.selectedTalentForEdit.performanceResult._id = this.talentFormGroup.value.performance_result;
+			this.selectedTalentForEdit.performanceResult.name = this.lastSelectedPerformanceResultName;
+
+			this.selectedTalentForEdit.performanceResultRemark = this.talentFormGroup.value.performance_result_remark;
+			this.selectedTalentForEdit.year = this.talentFormGroup.value.year;
+
+			this.resetTalentForm();
+		}
 	}
 }
