@@ -99,7 +99,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
-	canOpenAssignRecruitersModal(action: any): void {
+	canOpenAssignRecruitersModal(action: { key: string }): void {
 		if (this.approvers.length) {
 			this.orgStructureUnitsService.getUnit(this.approvers[0].unit_id).subscribe(data => {
 				data?.can_assign_recruiter ? this.openAddRecruiterModal(action) : this.openConfirmation(action);
