@@ -99,7 +99,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
-	currentUserCanAssignRecruiter(action: any): void {
+	canOpenAssignRecruitersModal(action: any): void {
 		if (this.approvers.length) {
 			this.orgStructureUnitsService.getUnit(this.approvers[0].unit_id).subscribe(data => {
 				data?.can_assign_recruiter ? this.openAddRecruiterModal(action) : this.openConfirmation(action);
@@ -212,7 +212,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
 			if (this.canAssignRecruiter) {
 				this.initApproverArr();
-				this.currentUserCanAssignRecruiter(action);
+				this.canOpenAssignRecruitersModal(action);
 			} else {
 				this.openConfirmation(action);
 			}

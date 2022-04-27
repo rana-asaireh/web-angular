@@ -34,6 +34,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		},
 		options: [],
 	});
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
@@ -41,15 +42,19 @@ export class AddRecruiterModalComponent implements OnInit {
 		private inputGeneratorService: InputsGeneratorService,
 		private jobPostListService: JobPostListService,
 	) {}
+
 	ngOnInit(): void {
 		this.setRecruitersInDropdown();
 		this.form.addControl('recruiters', this.inputGeneratorService.generateFormControl(this.recruiters));
 	}
 
 	onSubmit(): void {
-		this.jobPostListService.assignRecruiter(this.jobPostId, this.form.value.recruiters).subscribe(() => {
-			this.activeModal.close('approved');
-		});
+		this.jobPostListService.assignRecruiter(this.jobPostId, this.form.value.recruiters).subscribe(
+			() => {
+				this.activeModal.close('approved');
+			},
+			() => {},
+		);
 	}
 
 	convertAdminsToOptions(admins: Admin[]): Option[] {
