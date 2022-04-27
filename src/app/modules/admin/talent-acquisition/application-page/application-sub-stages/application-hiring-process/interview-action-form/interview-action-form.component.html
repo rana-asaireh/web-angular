@@ -15,7 +15,6 @@
 					class="text-danger"
 					*ngIf="activeInterview.details.response && !activeInterview.details.response.accepted"
 					[ngbTooltip]="activeInterview.details.response.reason"
-					placement="left"
 				>
 					{{ 'talent_acquisition.rejected' | translate }}
 				</h6>
@@ -135,9 +134,9 @@
 			</p>
 			<div
 				class="d-flex align-items-center w-100 mb-3 px-0"
-				*ngFor="let evaluationFormInput of evaluationFormInputs"
+				*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 			>
-				<label class="w-50 mb-0">{{ evaluationFormInput.label }}</label>
+				<label class="w-50 mb-0">{{ interviewersLabels[i] }}</label>
 				<hyr-dynamic-input-painter
 					[inputData]="evaluationFormInput"
 					[formGroup]="evaluationFormsFormGroup"
