@@ -11,6 +11,7 @@
 			></hyr-button>
 			<hyr-button
 				[icon]="cardsCollapsed ? 'add' : 'remove'"
+				[ngClass]="{ 'ml-auto mr-1': !isEditMode }"
 				classes="fs-18 btn-sm btn-outline-primary"
 				(click)="collapse.toggle()"
 				[attr.aria-expanded]="!cardsCollapsed"
