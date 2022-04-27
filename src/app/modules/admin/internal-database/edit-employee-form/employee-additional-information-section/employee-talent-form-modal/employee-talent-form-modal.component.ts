@@ -110,7 +110,28 @@ export class EmployeeTalentFormModalComponent implements OnInit {
 		this.talentFormGroup.addControl(this.performanceResultRemark.key, new FormControl(''));
 		this.talentFormGroup.addControl(this.year.key, this.inputGeneratorService.generateFormControl(this.year));
 		this.form.addControl('talentFormGroup', this.talentFormGroup);
-		console.log('ngOnInit....', this.talentFormGroup.value);
+	}
+
+	isFormEmpty(): boolean {
+		const formValue = this.talentFormGroup.value;
+		return !!Object.values(formValue).reduce((total, value) => total && !value, true);
+	}
+
+	keyTalentChanged(event: { event: { id: string; input: Dropdown } }): void {
+		this.lastSelectedKeyTalentName =
+			event.event.input.options?.find(option => option.key === event.event.id)?.value || '';
+	}
+
+	performanceResultChanged(event: { event: { id: string; input: Dropdown } }): void {
+		this.lastSelectedPerformanceResultName =
+			event.event.input.options?.find(option => option.key === event.event.id)?.value || '';
+	}
+
+	resetTalentForm(): void {
+		this.lastSelectedKeyTalentName = '';
+		this.lastSelectedPerformanceResultName = '';
+		this.selectedTalentForEdit = undefined;
+		this.talentFormGroup.reset();
 	}
 
 	addMore(): void {
@@ -129,27 +150,7 @@ export class EmployeeTalentFormModalComponent implements OnInit {
 			year: this.talentFormGroup.value.year,
 		});
 		this.resetTalentForm();
-	}
-
-	isFormEmpty(): boolean {
-		const formValue = this.talentFormGroup.value;
-		return !!Object.values(formValue).reduce((total, value) => total && !value, true);
-	}
-
-	keyTalentChanged(event: { id: string; input: Dropdown }): void {
-		this.lastSelectedKeyTalentName = event.input.options?.find(option => option.key === event.id)?.value || '';
-	}
-
-	performanceResultChanged(event: { id: string; input: Dropdown }): void {
-		this.lastSelectedPerformanceResultName =
-			event.input.options?.find(option => option.key === event.id)?.value || '';
-	}
-
-	resetTalentForm(): void {
-		this.lastSelectedKeyTalentName = '';
-		this.lastSelectedPerformanceResultName = '';
-		this.selectedTalentForEdit = undefined;
-		this.talentFormGroup.reset();
+		this.modal.dismiss(false);
 	}
 
 	updateSelectedTalent(): void {
@@ -170,6 +171,7 @@ export class EmployeeTalentFormModalComponent implements OnInit {
 			this.selectedTalentForEdit.year = this.talentFormGroup.value.year;
 
 			this.resetTalentForm();
+			this.modal.dismiss(false);
 		}
 	}
 }
