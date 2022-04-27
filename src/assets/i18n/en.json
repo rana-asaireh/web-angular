@@ -1579,6 +1579,7 @@
         "Document": "Document"
     },
     "job_seeker": {
+        "interview_details": "Interview Details",
         "contact_details": "Contact Details",
         "insert_languages": "Insert Languages",
         "cvs": "Upload CV",

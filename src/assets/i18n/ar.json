@@ -1549,6 +1549,7 @@
 		"Document": "المستند"
 	},
 	"job_seeker": {
+		"interview_details": "تفاصيل المقابلة",
 		"contact_details": "معلومات التواصل",
 		"view_all_jobs": "عرض جميع الوظائف",
 		"registration_form": "نموذج التسجيل",
