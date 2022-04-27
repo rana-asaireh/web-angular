@@ -529,6 +529,21 @@ export class TalentAcquisitionFiltersServiceService {
 						title: this.translate.instant('talent_acquisition.languages'),
 						children: this.getSectionCheckboxesList(filters.languages, 'language'),
 					},
+					{
+						type: 'subSection',
+						key: 'grading_system',
+						title: this.translate.instant('talent_acquisition.grading_system'),
+						children: this.getSectionCheckboxesList(filters.grading_system, 'grading_system'),
+					},
+					new TextBox({
+						key: 'education_grade',
+						label: 'talent_acquisition.grade',
+						value: '',
+						type: 'number',
+						config: {
+							classes: 'w-100',
+						},
+					}),
 				],
 			},
 			{

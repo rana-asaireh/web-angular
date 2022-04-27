@@ -265,6 +265,15 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				name: 'agency',
 				control: formGroupValue?.agency,
 			},
+			{
+				name: 'grading_system',
+				control: formGroupValue?.educationalInformation?.grading_system,
+			},
+			{
+				name: 'education_grade',
+				control: formGroupValue?.educationalInformation?.education_grade,
+				single: true,
+			},
 			...this.talentAcquisitionFilterService.getInternalDatabaseFilterValues(formGroupValue),
 		];
 		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name]) || !isOnLoad) {

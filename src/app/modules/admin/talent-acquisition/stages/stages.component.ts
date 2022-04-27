@@ -582,6 +582,15 @@ export class StagesComponent implements OnInit {
 				control: formGroupValue?.status?.from_internal_database,
 				single: true,
 			},
+			{
+				name: 'grading_system',
+				control: formGroupValue?.educationalInformation?.grading_system,
+			},
+			{
+				name: 'education_grade',
+				control: formGroupValue?.educationalInformation?.education_grade,
+				single: true,
+			},
 		];
 		const params = this.processFilterService.processFilters(this.filterSchema);
 		this.urlParams = this.processFilterService.processFilters([], true);
