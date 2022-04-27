@@ -75,7 +75,7 @@ export class VisaManagementFormComponent implements OnInit {
 		label: 'settings.visa_management.issue_date',
 		validation: {
 			required: true,
-			min: this.minDate,
+			min: this.minDate.day,
 		},
 	});
 	visaStatus = new Radio({
