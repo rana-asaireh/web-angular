@@ -19,12 +19,11 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() jobDetailsItems: JobDetailsItem[] = [];
-	@Input() jobDetailsItemToEdit: any;
+	@Input() jobDetailsItemToEdit!: JobDetailsItem | undefined;
 	jobDetailsForm: FormGroup = new FormGroup({});
-	lastSelectedCategoryName = '';
-	lastSelectedProductName = '';
-	lastSelectedSpecialtyName = '';
-	public tableCollapsed = false;
+	lastSelectedCategoryName: string | undefined = '';
+	lastSelectedProductName: string | undefined = '';
+	lastSelectedSpecialtyName: string | undefined = '';
 	showFormEmptyMsg = false;
 	showStartDateShouldBeLessThanEndDateMsg = false;
 	showFillBothDatesMsg = false;
@@ -144,7 +143,9 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 		validation: { min: 0 },
 	});
 
-	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {}
+	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {
+		this.addControlsToForm();
+	}
 
 	ngAfterViewInit(): void {
 		if (this.isEditMode && this.jobDetailsItemToEdit) {
@@ -152,33 +153,29 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 			const timeFrameTo = this.jobDetailsItemToEdit.job_details_time_frame_to;
 			const projectAssignedDate = this.jobDetailsItemToEdit.project_assigned_date;
 			this.jobDetailsForm.patchValue({
-				category: this.jobDetailsItemToEdit.category._id,
+				category: this.jobDetailsItemToEdit?.category?._id,
 				job_details_time_frame_from: timeFrameFrom ? generateDateObject(timeFrameFrom, true) : null,
 				job_details_time_frame_to: timeFrameTo ? generateDateObject(timeFrameTo, true) : null,
-				product: this.jobDetailsItemToEdit.product._id,
+				product: this.jobDetailsItemToEdit?.product?._id,
 				project_assigned_date: projectAssignedDate ? generateDateObject(projectAssignedDate, true) : null,
 				project_code: this.jobDetailsItemToEdit.project_code,
 				project_location: this.jobDetailsItemToEdit.project_location,
 				project_name: this.jobDetailsItemToEdit.project_name,
 				recommendation: this.jobDetailsItemToEdit.recommendation,
 				remark: this.jobDetailsItemToEdit.remark,
-				specialty: this.jobDetailsItemToEdit.specialty._id,
+				specialty: this.jobDetailsItemToEdit?.specialty?._id,
 				vacation: this.jobDetailsItemToEdit.vacation,
 			});
-			this.lastSelectedCategoryName = this.jobDetailsItemToEdit.category.name;
-			this.lastSelectedProductName = this.jobDetailsItemToEdit.product.name;
-			this.lastSelectedSpecialtyName = this.jobDetailsItemToEdit.specialty.name;
+			this.lastSelectedCategoryName = this.jobDetailsItemToEdit?.category?.name;
+			this.lastSelectedProductName = this.jobDetailsItemToEdit?.product?.name;
+			this.lastSelectedSpecialtyName = this.jobDetailsItemToEdit?.specialty?.name;
 			this.showFormEmptyMsg = false;
 			this.showStartDateShouldBeLessThanEndDateMsg = false;
 			this.showFillBothDatesMsg = false;
 		}
 	}
 
-	ngOnInit(): void {
-		if (this.isEditMode) {
-			this.addControlsToForm();
-		}
-	}
+	ngOnInit(): void {}
 
 	addControlsToForm(): void {
 		this.jobDetailsForm.addControl(
@@ -261,7 +258,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 			event.event.input.options?.find(option => option.key === event.event.id)?.value || '';
 	}
 
-	addMore(): void {
+	onAddItem(): void {
 		this.showFormEmptyMsg = this.isFormEmpty();
 		if (this.showFormEmptyMsg || !this.jobDetailsForm.valid || !this.timeFrameDatesValid()) {
 			return;
@@ -288,7 +285,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 		this.modal.dismiss(false);
 	}
 
-	updateSelectedItem(): void {
+	onUpdateSelectedItem(): void {
 		this.showFormEmptyMsg = this.isFormEmpty();
 		if (this.showFormEmptyMsg || !this.jobDetailsForm.valid || !this.timeFrameDatesValid()) {
 			return;
@@ -299,16 +296,14 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 			const timeFrameTo = formValue.job_details_time_frame_to;
 			const projectAssignedDate = formValue.project_assigned_date;
 
-			this.jobDetailsItemToEdit.category._id = formValue.category;
-			this.jobDetailsItemToEdit.category.name = this.lastSelectedCategoryName;
+			this.jobDetailsItemToEdit.category = { _id: formValue.category, name: this.lastSelectedCategoryName };
 
 			this.jobDetailsItemToEdit.job_details_time_frame_from = timeFrameFrom
 				? fromNgbDateToDate(timeFrameFrom)
 				: null;
 			this.jobDetailsItemToEdit.job_details_time_frame_to = timeFrameTo ? fromNgbDateToDate(timeFrameTo) : null;
 
-			this.jobDetailsItemToEdit.product._id = formValue.product;
-			this.jobDetailsItemToEdit.product.name = this.lastSelectedProductName;
+			this.jobDetailsItemToEdit.product = { _id: formValue.product, name: this.lastSelectedProductName };
 
 			this.jobDetailsItemToEdit.project_assigned_date = projectAssignedDate
 				? fromNgbDateToDate(projectAssignedDate)
@@ -320,8 +315,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 			this.jobDetailsItemToEdit.remark = formValue.remark;
 			this.jobDetailsItemToEdit.vacation = formValue.vacation;
 
-			this.jobDetailsItemToEdit.specialty._id = formValue.specialty;
-			this.jobDetailsItemToEdit.specialty.name = this.lastSelectedSpecialtyName;
+			this.jobDetailsItemToEdit.specialty = { _id: formValue.specialty, name: this.lastSelectedSpecialtyName };
 
 			this.resetJobDetailsForm();
 			this.modal.dismiss(false);

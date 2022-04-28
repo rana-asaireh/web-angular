@@ -94,14 +94,14 @@
 				type="button"
 				classes="btn-primary px-3 my-4"
 				label="others.add"
-				(clicked)="addMore()"
+				(clicked)="onAddItem()"
 			></hyr-button>
 			<hyr-button
 				*ngIf="jobDetailsItemToEdit"
 				type="button"
 				classes="btn-primary px-3 my-4"
 				label="others.edit"
-				(clicked)="updateSelectedItem()"
+				(clicked)="onUpdateSelectedItem()"
 			></hyr-button>
 		</div>
 	</div>

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -13,33 +13,14 @@ import { SelectedTalent } from '@shared/models/internal-database.model';
 	templateUrl: './employee-talent-form-modal.component.html',
 	styleUrls: ['./employee-talent-form-modal.component.scss'],
 })
-export class EmployeeTalentFormModalComponent implements OnInit {
+export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() selectedTalents: SelectedTalent[] = [];
-	selectedTalentForEdit1: SelectedTalent | undefined;
+	@Input() selectedTalentForEdit: SelectedTalent | undefined;
 	lastSelectedKeyTalentName!: string;
 	lastSelectedPerformanceResultName!: string;
-	loaded!: boolean;
 	talentFormGroup: FormGroup = new FormGroup({});
-
-	@Input() set selectedTalentForEdit(sel: SelectedTalent | undefined) {
-		this.selectedTalentForEdit1 = sel;
-		this.keyTalent.answer = [this.selectedTalentForEdit1?.keyTalent?._id + ''];
-		this.performanceResult.answer = [this.selectedTalentForEdit1?.performanceResult?._id + ''];
-		this.talentFormGroup.patchValue({
-			key_talent: this.selectedTalentForEdit1?.keyTalent?._id,
-			key_talent_remark: this.selectedTalentForEdit1?.keyTalentRemark,
-			performance_result: this.selectedTalentForEdit1?.performanceResult?._id,
-			performance_result_remark: this.selectedTalentForEdit1?.performanceResultRemark,
-			year: this.selectedTalentForEdit1?.year,
-		});
-		this.lastSelectedKeyTalentName = this.selectedTalentForEdit1?.keyTalent?.name || '';
-		this.lastSelectedPerformanceResultName = this.selectedTalentForEdit1?.performanceResult?.name || '';
-	}
-	get selectedTalentForEdit(): SelectedTalent | undefined {
-		return this.selectedTalentForEdit1;
-	}
 	public tableCollapsed = false;
 	formEmpty = false;
 
@@ -99,9 +80,23 @@ export class EmployeeTalentFormModalComponent implements OnInit {
 		this.initializeForm();
 	}
 
-	ngOnInit(): void {
-		this.loaded = true;
+	ngAfterViewInit(): void {
+		if (this.isEditMode && this.selectedTalentForEdit) {
+			this.keyTalent.answer = [this.selectedTalentForEdit?.keyTalent?._id + ''];
+			this.performanceResult.answer = [this.selectedTalentForEdit?.performanceResult?._id + ''];
+			this.talentFormGroup.patchValue({
+				key_talent: this.selectedTalentForEdit?.keyTalent?._id,
+				key_talent_remark: this.selectedTalentForEdit?.keyTalentRemark,
+				performance_result: this.selectedTalentForEdit?.performanceResult?._id,
+				performance_result_remark: this.selectedTalentForEdit?.performanceResultRemark,
+				year: this.selectedTalentForEdit?.year,
+			});
+			this.lastSelectedKeyTalentName = this.selectedTalentForEdit?.keyTalent?.name || '';
+			this.lastSelectedPerformanceResultName = this.selectedTalentForEdit?.performanceResult?.name || '';
+		}
 	}
+
+	ngOnInit(): void {}
 
 	initializeForm(): void {
 		this.talentFormGroup.addControl(this.keyTalent.key, new FormControl(''));
@@ -134,7 +129,7 @@ export class EmployeeTalentFormModalComponent implements OnInit {
 		this.talentFormGroup.reset();
 	}
 
-	addMore(): void {
+	onAddItem(): void {
 		this.formEmpty = this.isFormEmpty();
 		if (this.formEmpty || !this.talentFormGroup.valid) {
 			return;
@@ -153,7 +148,7 @@ export class EmployeeTalentFormModalComponent implements OnInit {
 		this.modal.dismiss(false);
 	}
 
-	updateSelectedTalent(): void {
+	onUpdateSelectedItem(): void {
 		this.formEmpty = this.isFormEmpty();
 		if (this.formEmpty || !this.talentFormGroup.valid) {
 			return;

@@ -18,12 +18,12 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
+	@Input() compensationAndBenefitItemToEdit: any;
 	compensationAndBenefitForm: FormGroup = new FormGroup({});
 	public cardsCollapsed = false;
 	showFormEmptyMsg = false;
 	showStartDateShouldBeLessThanEndDateMsg = false;
 	showFillBothDatesMsg = false;
-	@Input() compensationAndBenefitItemToEdit: any;
 
 	benefitCurrency = new Dropdown({
 		key: 'currency',
@@ -187,7 +187,7 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 		return !this.showStartDateShouldBeLessThanEndDateMsg;
 	}
 
-	addMore(): void {
+	onAddItem(): void {
 		this.showFormEmptyMsg = this.isFormEmpty();
 		if (this.showFormEmptyMsg || !this.compensationAndBenefitForm.valid || !this.timeFrameDatesValid()) {
 			return;
@@ -213,7 +213,7 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 		this.modal.dismiss(false);
 	}
 
-	updateItem(): void {
+	onUpdateSelectedItem(): void {
 		this.showFormEmptyMsg = this.isFormEmpty();
 		if (this.showFormEmptyMsg || !this.compensationAndBenefitForm.valid || !this.timeFrameDatesValid()) {
 			return;

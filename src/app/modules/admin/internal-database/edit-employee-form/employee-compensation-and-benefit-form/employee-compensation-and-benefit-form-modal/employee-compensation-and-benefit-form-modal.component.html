@@ -56,14 +56,14 @@
 				type="button"
 				classes="btn-primary px-3"
 				label="others.add"
-				(clicked)="addMore()"
+				(clicked)="onAddItem()"
 			></hyr-button>
 			<hyr-button
 				*ngIf="compensationAndBenefitItemToEdit"
 				type="button"
 				classes="btn-primary px-3"
 				label="others.edit"
-				(clicked)="updateItem()"
+				(clicked)="onUpdateSelectedItem()"
 			></hyr-button>
 		</div>
 	</div>

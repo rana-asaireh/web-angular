@@ -14,7 +14,7 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
-	compensationAndBenefitItemToEdit: any;
+	compensationAndBenefitItemToEdit!: CompensationAndBenefitItem | undefined;
 	public cardsCollapsed = false;
 
 	modalOptions: NgbModalOptions = {

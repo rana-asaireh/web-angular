@@ -14,7 +14,7 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() jobDetailsItems: JobDetailsItem[] = [];
-	jobDetailsItemToEdit: any;
+	jobDetailsItemToEdit!: JobDetailsItem;
 	public tableCollapsed = false;
 
 	modalOptions: NgbModalOptions = {
