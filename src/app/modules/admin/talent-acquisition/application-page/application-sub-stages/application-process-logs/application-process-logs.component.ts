@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ProcessLogs } from '@shared/models/process-logs.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 
 @Component({
@@ -16,14 +17,17 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	logs!: ProcessLogs;
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	apiPaths = apiPaths;
+	lang?: string;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.getProcessLogs(this.application._id);
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getProcessLogs(applicationId: string): void {

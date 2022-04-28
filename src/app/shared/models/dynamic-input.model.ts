@@ -11,7 +11,7 @@ export interface DynamicInput {
 	answer?: string[];
 	comment?: string;
 	multi_select?: boolean;
-	dropdown_values_key?: DROPDOWN_VALUES;
+	dropdown_values_key?: DROPDOWN_VALUES | string;
 	dropdown_values_type?: string;
 	config?: DynamicInputConfigs;
 	value?: any;

@@ -256,6 +256,13 @@ export const apiPaths = {
 				delete: environment.apiPath + '/notice-periods/{id}?type={type}',
 				update: environment.apiPath + '/notice-periods/{id}?type={type}',
 			},
+			rejection_reason: {
+				list: `${environment.apiPath}/drop-downs?q=rejection_reason`,
+				create: `${environment.apiPath}/drop-downs?q=rejection_reason`,
+				update: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
+				delete: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
+				get: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,

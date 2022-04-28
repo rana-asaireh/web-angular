@@ -324,7 +324,8 @@
             "project_subfields": "Project Subfields",
             "certificates": "Certificates",
             "currencies": "Currencies",
-            "notice_periods": "Notice Periods"
+            "notice_periods": "Notice Periods",
+            "rejection_reasons": "Rejection Reasons"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -2719,7 +2720,9 @@
         "meeting_link_source": "Meeting Link Source",
         "manual": "Manual",
         "generated": "Generated",
-        "generated_hint": "Link generation is only supported to work and school accounts"
+        "generated_hint": "Link generation is only supported to work and school accounts",
+        "rejection_reason": "Rejection Reason",
+        "caused_by": "Caused By"
     },
     "candidate_search": {
         "show_job_details": "Show job details",

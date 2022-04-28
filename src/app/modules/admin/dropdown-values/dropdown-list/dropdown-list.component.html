@@ -28,7 +28,7 @@
 							: item.name
 					"
 					[id]="item._id"
-					[canDelete]="canDelete"
+					[canDelete]="canDelete && item._id !== ALL_OPTIONS_ID"
 					[canEdit]="canUpdate && !item.deleted"
 					[deleted]="item.deleted"
 					(delete)="onDelete(item)"

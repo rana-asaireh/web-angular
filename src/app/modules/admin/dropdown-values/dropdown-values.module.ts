@@ -43,6 +43,7 @@ import { ProjectSubfieldsComponent } from './project-subfields/project-subfields
 import { CertificatesComponent } from './certificates/certificates.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { NoticePeriodsComponent } from './notice-periods/notice-periods.component';
+import { RejectionReasonsComponent } from './rejection-reasons/rejection-reasons.component';
 
 @NgModule({
 	declarations: [
@@ -83,6 +84,7 @@ import { NoticePeriodsComponent } from './notice-periods/notice-periods.componen
 		ProjectSubfieldsComponent,
 		CertificatesComponent,
 		NoticePeriodsComponent,
+		RejectionReasonsComponent,
 	],
 	imports: [
 		CommonModule,

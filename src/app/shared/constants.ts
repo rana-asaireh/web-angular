@@ -811,3 +811,11 @@ export const REQUISITION_TYPES = {
 	REPLACEMENT: 'replacement',
 	ADDITIONAL: 'additional',
 };
+
+export const CAUSED_BY = {
+	APPLICANT: 'applicant',
+	RECRUITER: 'recruiter',
+	HIRING_MANAGER: 'hiring_manager',
+};
+
+export const REJECTION_REASON = 'rejection_reason';

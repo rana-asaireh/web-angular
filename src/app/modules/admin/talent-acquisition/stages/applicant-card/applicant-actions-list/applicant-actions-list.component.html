@@ -81,15 +81,6 @@
 		></hyr-invite-candidate-to-job-modal>
 	</ng-template>
 
-	<!--reject a candidate modal-->
-	<ng-template #rejectCandidateModal>
-		<hyr-reason-input-modal
-			[config]="rejectModalConfigInput"
-			(confirm)="rejectCandidate($event)"
-			(closeModal)="closeModal()"
-		></hyr-reason-input-modal>
-	</ng-template>
-
 	<!--rank an application modal-->
 	<ng-template #rankApplicationModal>
 		<hyr-add-rank-modal

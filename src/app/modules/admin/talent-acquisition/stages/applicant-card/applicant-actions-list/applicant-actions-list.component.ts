@@ -23,6 +23,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../services/download-profile.service';
+import { MoveToUnsuccessfulModalComponent } from '../../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -60,7 +61,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	//  TODO:: should be same with apply modal
 	@ViewChild('inviteCandidateToJobModal') inviteCandidateToJobModal: any;
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
-	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 	@ViewChild('moveCandidateToNextStageModal') moveCandidateToNextStageModal: any;
@@ -77,18 +77,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
-	rejectModalConfigInput = {
-		labels: {
-			modalTitle: 'talent_acquisition.reject_candidate',
-			textAreaLabel: 'talent_acquisition.reason',
-			confirmButtonLabel: 'talent_acquisition.reject',
-			cancelButtonLabel: 'talent_acquisition.cancel',
-		},
-		validation: {
-			required: true,
-			max: 255,
-		},
-	};
 
 	ngOnInit(): void {}
 
@@ -148,9 +136,15 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'reject_applicant',
 				icon: 'highlight_off',
-				modal: this.rejectCandidateModal,
+				type: 'custom',
+				action: () => {
+					this.openRejectCandidateModal();
+				},
 				title: 'talent_acquisition.reject_candidate',
-				isAllowed: this.permissionsService.isAllowedAction('reject_applicant'),
+				isAllowed: this.permissionsService.isAllowedAction(
+					'reject_applicant',
+					this.applicantData.current_stage,
+				),
 			},
 			{
 				key: 'show_applicant_cv',
@@ -447,13 +441,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	rejectCandidate(reason: string): void {
+	rejectCandidate(reason: { rejection_reason: string; caused_by: string; reason?: string }): void {
 		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.closeModal();
 		});
 	}
 
@@ -658,5 +651,20 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	addTags($event: any): void {
 		this.tagsAdded.emit($event);
 		this.closeModal();
+	}
+
+	openRejectCandidateModal(): void {
+		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent);
+		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
+			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
+		);
+		if (unsuccessfulStage) {
+			ref.componentInstance.stage = unsuccessfulStage?.name;
+		}
+		ref.result
+			.then(reason => {
+				this.rejectCandidate(reason);
+			})
+			.catch(() => {});
 	}
 }

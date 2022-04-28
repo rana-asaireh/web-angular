@@ -306,7 +306,8 @@
 			"nationalities": "الجامعات",
 			"genders": "الجنس",
 			"currencies": "العملات",
-			"notice_periods": "فترات الإشعار"
+			"notice_periods": "فترات الإشعار",
+            "rejection_reasons": "أسباب الرفض"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -2621,7 +2622,9 @@
 		"meeting_link_source": "مصدر رابط الاجتماع",
 		"manual": "يدوي",
 		"generated": "تلقائي",
-		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط"
+		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
+		"rejection_reason": "سبب الرفض",
+        "caused_by": "تمت بسبب"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",

@@ -334,6 +334,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/notice-periods',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.rejection_reasons',
+										link: '/admin/dropdown-values/job-post/rejection-reasons',
+										hasPermission: true,
+									},
 								],
 							},
 							{
