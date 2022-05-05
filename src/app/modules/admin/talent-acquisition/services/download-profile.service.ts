@@ -219,7 +219,7 @@ export class DownloadProfileService {
 		let logo = '';
 		this.themeService.themeObservable$.subscribe(theme => {
 			if (theme && theme.logo) {
-				logo = apiPaths.files.getFile.replace('{file_key}', theme.logo);
+				logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
 			}
 		});
 		const translate = this.translate;

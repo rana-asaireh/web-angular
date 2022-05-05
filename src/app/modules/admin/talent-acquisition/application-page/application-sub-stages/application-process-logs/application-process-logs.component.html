@@ -42,7 +42,7 @@
 						<a
 							class="font-italic opacity-4 text-primary cursor-pointer"
 							*ngIf="comment.reason"
-							[href]="apiPaths.files.getFile.replace('{file_key}', comment.reason)"
+							[href]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment.reason))"
 						>
 							{{ comment.reason }}
 						</a>

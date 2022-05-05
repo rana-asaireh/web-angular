@@ -191,7 +191,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	getCurrentUserData(): void {
 		this.themeService.themeObservable$.subscribe(theme => {
 			if (theme && theme.logo) {
-				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', theme.logo);
+				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
 			}
 		});
 	}
@@ -588,7 +588,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 				})
 				.subscribe((response: any) => {
-					downloadFile(apiPaths.files.getFile.replace('{file_key}', response.file), response.file);
+					downloadFile(
+						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)),
+						response.file,
+					);
 				});
 		}
 	}

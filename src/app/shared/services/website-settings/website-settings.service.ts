@@ -88,7 +88,10 @@ export class WebsiteSettingsService {
 			{
 				name: META_TAGS_NAMES.IMAGE,
 				content: websiteSettings.default_social_sharing_image
-					? apiPaths.files.getFile.replace('{file_key}', websiteSettings.default_social_sharing_image)
+					? apiPaths.files.getFile.replace(
+							'{file_key}',
+							encodeURIComponent(websiteSettings.default_social_sharing_image),
+					  )
 					: '',
 			},
 		]);
@@ -97,7 +100,7 @@ export class WebsiteSettingsService {
 	setTitleAndIcon(websiteSettings: WebsiteSettings): void {
 		this.titleService.setTitle(websiteSettings.main_site_title || websiteSettings.company_name);
 		(document.querySelector('#appIcon') as HTMLLinkElement).href = websiteSettings.favicon
-			? apiPaths.files.getFile.replace('{file_key}', websiteSettings.favicon)
+			? apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(websiteSettings.favicon))
 			: '';
 	}
 

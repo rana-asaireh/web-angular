@@ -34,11 +34,11 @@ export class ExtendedFieldsItemsComponent implements OnChanges {
 	}
 
 	getCustomFieldFile(file: string): string {
-		return apiPaths.files.getFile.replace('{file_key}', file);
+		return apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file));
 	}
 
 	downloadFile(fileKey: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey), fileKey);
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
 	}
 
 	isImage(file: string): boolean {

@@ -322,7 +322,10 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 	downloadBulkCvTemplate(): void {
 		this.agencyService.getBulkCvTemplate().subscribe((fileData: { file_key: string }) => {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
+				fileData.file_key,
+			);
 		});
 	}
 }

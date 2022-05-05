@@ -602,14 +602,17 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		}
 		const fileExtension = fileKey.split('.');
 		downloadFile(
-			apiPaths.files.getFile.replace('{file_key}', fileKey),
+			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
 			fileName + '.' + fileExtension[fileExtension.length - 1],
 		);
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
 		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((data: any) => {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
+				data.file_key,
+			);
 		});
 	}
 

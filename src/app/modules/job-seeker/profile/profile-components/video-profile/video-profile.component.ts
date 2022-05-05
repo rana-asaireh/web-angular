@@ -33,7 +33,10 @@ export class VideoProfileComponent extends ProfileBaseComponent implements OnIni
 
 	getProfileVideo(): void {
 		if (this.fields?.profile_video) {
-			this.profileVideo = apiPaths.files.getFile.replace('{file_key}', this.fields?.profile_video);
+			this.profileVideo = apiPaths.files.getFile.replace(
+				'{file_key}',
+				encodeURIComponent(this.fields?.profile_video),
+			);
 		}
 	}
 }

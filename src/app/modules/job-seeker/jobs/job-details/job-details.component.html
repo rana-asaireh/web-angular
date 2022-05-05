@@ -120,7 +120,7 @@
 				<div class="bg-white mb-3" *ngIf="benefit.icon">
 					<img
 						draggable="false"
-						[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
+						[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(benefit.icon))"
 						alt=""
 						(error)="benefit.imageLoadError = true"
 					/>

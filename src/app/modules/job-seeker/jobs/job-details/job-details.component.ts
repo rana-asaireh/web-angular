@@ -54,6 +54,7 @@ export class JobDetailsComponent implements OnInit {
 	websiteSettingsData!: WebsiteSettings;
 	canApply = false;
 	canShare = false;
+	encodeURIComponent = encodeURIComponent;
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {

@@ -17,7 +17,7 @@ export class LogoComponent implements OnInit {
 		// get logo on app load or update theme
 		this.themeService.themeObservable$.subscribe(theme => {
 			if (theme && theme.logo) {
-				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', theme.logo);
+				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
 			}
 		});
 	}
