@@ -1,12 +1,12 @@
 <div
-	class="position-relative file-upload-component w-100"
+	class="position-relative file-upload-component"
 	[id]="input.key"
 	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes || '']"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
 	<div
-		class="row flex-row mx-0 position-relative w-100"
+		class="row flex-row mx-0 position-relative"
 		[ngClass]="{ 'as-button': input.config?.asButton, 'read-only': isButtonDisabled }"
 	>
 		<div
@@ -23,7 +23,7 @@
 			[fileExtensions]="input?.config?.extensions"
 			(uploadSuccess)="fileUploaded($event)"
 			(validationError)="validationFailed($event)"
-			class="uploader-wrapper d-flex w-100"
+			class="uploader-wrapper d-flex"
 			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
 			[ngClass]="(input.config?.bottomPreview ? '' : 'flex-column-reverse') + ' ' + input.config?.classes"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"

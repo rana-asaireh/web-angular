@@ -1,4 +1,4 @@
-<div class="form-inputs-container w-100" [ngClass]="input?.config?.inputClasses" *ngIf="input">
+<div class="form-inputs-container" [ngClass]="input?.config?.inputClasses" *ngIf="input">
 	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel">
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{ input?.config?.translationsPrefix + '.' + input['label'] | translate }}
