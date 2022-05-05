@@ -492,7 +492,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileName), fileName);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
 		}
 	}
 

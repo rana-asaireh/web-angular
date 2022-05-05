@@ -60,7 +60,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	previewOffer(fileName: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileName), fileName);
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
 	}
 
 	acceptOffer(

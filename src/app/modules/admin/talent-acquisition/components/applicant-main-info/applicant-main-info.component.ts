@@ -22,7 +22,10 @@ export class ApplicantMainInfoComponent implements OnInit {
 
 	ngOnInit(): void {
 		if (this.jobSeekerData.profile_picture) {
-			this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.jobSeekerData.profile_picture);
+			this.applicantAvatar = apiPaths.files.getFile.replace(
+				'{file_key}',
+				encodeURIComponent(this.jobSeekerData.profile_picture),
+			);
 		}
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			translateDropDownField(this.jobSeekerData.current_city_of_residence);
