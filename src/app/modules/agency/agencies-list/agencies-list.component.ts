@@ -119,6 +119,7 @@ export class AgenciesListComponent implements OnInit {
 						value: '',
 						config: {
 							classes: 'w-100',
+							autoHideDialCode: true,
 						},
 						placeholder: 'agency.enter_mobile_number',
 					}),
