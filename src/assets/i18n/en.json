@@ -2260,6 +2260,7 @@
         "languages": "Languages"
     },
     "talent_acquisition": {
+        "add_new_tag": "Add New Tag",
         "or": "or",
         "with_roles": "With roles",
         "shared_applicants": "Shared applicants",

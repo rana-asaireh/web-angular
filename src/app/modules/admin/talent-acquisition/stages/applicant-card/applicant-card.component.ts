@@ -13,6 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { PermissionsService } from '../../services/permissions.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -26,7 +27,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
+		public permissionsService: PermissionsService,
 	) {}
 
 	@Input() applicantData!: Applicant;
@@ -67,6 +69,13 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
 	}
 
+	canAddtags(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+		);
+	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();

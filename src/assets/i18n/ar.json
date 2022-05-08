@@ -2160,6 +2160,7 @@
 		"registration_forms": "نماذج التسجيل"
 	},
 	"talent_acquisition": {
+		"add_new_tag": "اضف اشارة جديدة",
 		"handled_by": "تمت من خلال {{handledBy}}",
 		"or": "او",
 		"with_roles": "لديه صلاحيات",
