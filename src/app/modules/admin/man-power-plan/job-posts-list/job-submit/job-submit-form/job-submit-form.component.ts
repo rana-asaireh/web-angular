@@ -145,7 +145,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'numberOfVacancies',
 		type: 'number',
 		label: 'man_power_plan.number_of_vacancies',
-		validation: { required: true },
+		validation: {
+			required: true,
+			min: 0,
+		},
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
