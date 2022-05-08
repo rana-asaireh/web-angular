@@ -19,6 +19,8 @@ import { JobDetailsTableComponent } from './edit-employee-form/employee-job-deta
 import { EmployeeTalentFormModalComponent } from './edit-employee-form/employee-additional-information-section/employee-talent-form-modal/employee-talent-form-modal.component';
 import { EmployeeCompensationAndBenefitFormModalComponent } from './edit-employee-form/employee-compensation-and-benefit-form/employee-compensation-and-benefit-form-modal/employee-compensation-and-benefit-form-modal.component';
 import { EmployeeJobDetailsFormModalComponent } from './edit-employee-form/employee-job-details-form/employee-job-details-form-modal/employee-job-details-form-modal.component';
+import { EmployeeSpecialtiesSectionComponent } from './edit-employee-form/employee-specialties-section/employee-specialties-section.component';
+import { EmployeeSpecialtyFormModalComponent } from './edit-employee-form/employee-specialties-section/employee-specialty-form-modal/employee-specialty-form-modal.component';
 @NgModule({
 	declarations: [
 		EditEmployeeFormComponent,
@@ -35,6 +37,8 @@ import { EmployeeJobDetailsFormModalComponent } from './edit-employee-form/emplo
 		EmployeeTalentFormModalComponent,
 		EmployeeCompensationAndBenefitFormModalComponent,
 		EmployeeJobDetailsFormModalComponent,
+		EmployeeSpecialtiesSectionComponent,
+		EmployeeSpecialtyFormModalComponent,
 	],
 	imports: [CommonModule, InternalDatabaseRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
 })

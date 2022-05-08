@@ -9,6 +9,7 @@ import {
 	CompensationAndBenefitItem,
 	InternalDatabaseFields,
 	JobDetailsItem,
+	SelectedSpecialtyItem,
 	SelectedTalent,
 } from '@shared/models/internal-database.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -26,6 +27,7 @@ export class EditEmployeeFormComponent implements OnInit {
 	selectedTalents: SelectedTalent[] = [];
 	compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
 	jobDetailsItems: JobDetailsItem[] = [];
+	specialtyItems: SelectedSpecialtyItem[] = [];
 	jobsSeekerId = '';
 	internalDatabaseFields: InternalDatabaseFields | undefined;
 
@@ -52,6 +54,7 @@ export class EditEmployeeFormComponent implements OnInit {
 			key_talents: this.prepareKeyTalentsPayload(),
 			compensations_benefits: this.prepareCompensationAndBenefitsPayload(),
 			job_details: this.prepareJobDetailsPayload(),
+			specialties: this.prepareSpecialtyItemsPayload(),
 		};
 		this.updateInternalDatabaseFields(this.jobsSeekerId, payload);
 	}
@@ -87,6 +90,16 @@ export class EditEmployeeFormComponent implements OnInit {
 				performance_result: selectedTalent.performanceResult._id,
 				performance_result_remark: selectedTalent.performanceResultRemark,
 				year: selectedTalent.year === '' ? null : selectedTalent.year,
+			};
+		});
+	}
+
+	prepareSpecialtyItemsPayload(): any {
+		return this.specialtyItems.map(specialtyItem => {
+			return {
+				specialty: specialtyItem.specialty._id,
+				specialty_type: specialtyItem.specialty_type._id,
+				specialty_level: specialtyItem.specialty_level._id,
 			};
 		});
 	}
@@ -171,6 +184,7 @@ export class EditEmployeeFormComponent implements OnInit {
 		this.fillKeyTalents(internalDatabaseFields);
 		this.fillCompensationAndBenefits(internalDatabaseFields);
 		this.fillJobDetails(internalDatabaseFields);
+		this.fillSpecialtyItems(internalDatabaseFields);
 	}
 
 	fillAdditionalInformation(internalDatabaseFields: InternalDatabaseFields): void {
@@ -203,6 +217,22 @@ export class EditEmployeeFormComponent implements OnInit {
 				},
 				performanceResultRemark: keyTalent.performance_result_remark,
 				year: keyTalent.year?.toString(),
+			};
+		});
+	}
+
+	fillSpecialtyItems(internalDatabaseFields: InternalDatabaseFields): void {
+		this.specialtyItems = internalDatabaseFields.specialties.map(specialtyItem => {
+			return {
+				specialty: { _id: specialtyItem.specialty?._id, name: this.getItemName(specialtyItem.specialty) },
+				specialty_type: {
+					_id: specialtyItem.specialty_type?._id,
+					name: this.getItemName(specialtyItem.specialty_type),
+				},
+				specialty_level: {
+					_id: specialtyItem.specialty_level?._id,
+					name: this.getItemName(specialtyItem.specialty_level),
+				},
 			};
 		});
 	}

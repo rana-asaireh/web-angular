@@ -4034,7 +4034,11 @@
         "at_least_one_field_should_be_filled": "At least one field should be filled",
         "start_date_should_be_less_than_end_date": "Start date should be less than end date",
         "please_fill_both_dates": "Please fill in both dates",
-        "currency": "Currency"
+        "currency": "Currency",
+        "specialty_type": "Specialty Type",
+        "specialty_level": "Specialty Level",
+        "specialties": "Specialties",
+        "remove_specialty_item_confirmation": "Are you sure you want to remove this specialty?"
     },
     "user_settings": {
         "change_password": "Change Password",

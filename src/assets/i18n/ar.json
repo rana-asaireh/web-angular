@@ -3878,7 +3878,11 @@
 		"at_least_one_field_should_be_filled": "يجب ملء حقل واحد على الأقل",
 		"start_date_should_be_less_than_end_date": "يجب أن يكون تاريخ البدء أقل من تاريخ الانتهاء",
 		"please_fill_both_dates": "يرجى ملء كلا التاريخين",
-		"currency": "العملة"
+		"currency": "العملة",
+		"specialty_type": "نوع التخصص",
+        "specialty_level": "مستوى التخصص",
+		"specialties": "التخصصات",
+		"remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟"
 	},
 	"user_settings": {
 		"change_password": "تعديل كلمة السر",
