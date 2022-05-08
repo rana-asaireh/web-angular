@@ -269,6 +269,7 @@ export class StagesComponent implements OnInit {
 			this.isLoading = true;
 			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
 				() => {
+					this.stagesList[0].applications_count++;
 					this.isLoading = false;
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
