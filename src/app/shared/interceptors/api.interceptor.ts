@@ -1,0 +1,20 @@
+import { Injectable } from '@angular/core';
+import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+
+@Injectable()
+export class ApiInterceptor implements HttpInterceptor {
+	constructor(private currentUserService: CurrentUserService) {}
+
+	intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+		return next.handle(this.addLanguageParam(request));
+	}
+	addLanguageParam(request: HttpRequest<unknown>): HttpRequest<unknown> {
+		return request.clone({
+			setParams: {
+				lang: this.currentUserService.getCurrentLanguage().toUpperCase(),
+			},
+		});
+	}
+}

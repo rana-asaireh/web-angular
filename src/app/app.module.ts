@@ -19,6 +19,7 @@ import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
 import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { ErrorsInterceptor } from '@shared/interceptors/errors.interceptor';
 import { CustomMissingTranslationHandler } from '@shared/services/translations/missing-translation-handler.service';
+import { ApiInterceptor } from '@shared/interceptors/api.interceptor';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -26,6 +27,7 @@ registerLocaleData(en);
 const interceptors = [
 	{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
 	{ provide: HTTP_INTERCEPTORS, useClass: ErrorsInterceptor, multi: true },
+	{ provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true },
 ];
 
 @NgModule({
