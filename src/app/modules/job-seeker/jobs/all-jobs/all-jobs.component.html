@@ -5,7 +5,7 @@
 			class="pr-3"
 			[searchTerm]="searchTerm"
 			[sections]="filterSections"
-			(filterChanged)="filterSelected($event, false)"
+			(filterChanged)="filterSelected($event)"
 			[formGroup]="formGroup"
 			(formSubmitted)="submitSearch($event)"
 			(searchReset)="reset()"
