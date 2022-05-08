@@ -279,6 +279,7 @@ export class TalentAcquisitionFiltersServiceService {
 								value: '',
 								config: {
 									classes: 'w-100',
+									autoHideDialCode: true,
 								},
 								placeholder: 'talent_acquisition.enter_mobile_number',
 							}),
@@ -594,6 +595,7 @@ export class TalentAcquisitionFiltersServiceService {
 						value: '',
 						config: {
 							classes: 'w-100',
+							autoHideDialCode: true,
 						},
 						placeholder: 'talent_acquisition.enter_mobile_number',
 					}),
