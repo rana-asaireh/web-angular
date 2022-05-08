@@ -13,7 +13,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
-import { PermissionsService } from '../../services/permissions.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -27,8 +26,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
-		public currentUserService: CurrentUserService,
-		public permissionsService: PermissionsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() applicantData!: Applicant;
