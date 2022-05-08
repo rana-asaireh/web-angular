@@ -1150,7 +1150,8 @@
             "confirm": "Confirm",
             "can_confirm": "Can Confirm Document",
             "can_approve": "Can Approve Document",
-            "variable_name": "Variable name"
+            "variable_name": "Variable name",
+            "cc_stakeholders_on_reject": "CC Stakeholders on reject"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",

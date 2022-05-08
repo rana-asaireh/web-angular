@@ -85,6 +85,13 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	ccStakeholders: InputBase<boolean> = new Checkbox({
+		key: 'cc_stakeholders_on_reject',
+		label: 'settings.stages_builder.cc_stakeholders_on_reject',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
@@ -150,6 +157,7 @@ export class StageFormComponent implements OnInit {
 			candidate_signature_required: stageDetails.candidate_signature_required,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
+			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
 		});
 		// disable all inputs except name if fixed stage
 		if (this.stageDetails?.fixed) {
@@ -173,6 +181,7 @@ export class StageFormComponent implements OnInit {
 			this.joiningDateRequired,
 			this.finalApproverSignatureRequired,
 			this.candidateSignatureRequired,
+			this.ccStakeholders,
 		]);
 	}
 
@@ -267,6 +276,7 @@ export class StageFormComponent implements OnInit {
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action || undefined,
 					order: 3,
+					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
 				},
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
@@ -303,6 +313,7 @@ export class StageFormComponent implements OnInit {
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action,
 					order: this.stageDetails?.order || 3,
+					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
 				},
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
