@@ -220,7 +220,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 
 	isFormEmpty(): boolean {
 		const formValue = this.jobDetailsForm.value;
-		return !!Object.values(formValue).reduce((total, value) => total && !value, true);
+		return Object.values(formValue).every(value => !value);
 	}
 
 	timeFrameDatesValid(): boolean {

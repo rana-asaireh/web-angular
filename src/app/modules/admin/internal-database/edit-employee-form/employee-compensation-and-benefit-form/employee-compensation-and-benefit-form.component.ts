@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { CompensationAndBenefitItem } from '@shared/models/internal-database.model';
@@ -16,16 +16,6 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
 	compensationAndBenefitItemToEdit!: CompensationAndBenefitItem | undefined;
 	public cardsCollapsed = false;
-
-	modalOptions: NgbModalOptions = {
-		ariaLabelledBy: 'modal-basic-title',
-		centered: true,
-		scrollable: true,
-		size: 'xl',
-		animation: true,
-		windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
-		backdrop: 'static',
-	};
 
 	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
 
@@ -51,7 +41,15 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	}
 
 	showFormModal(isEditMode: boolean): void {
-		const modal = this.modalService.open(EmployeeCompensationAndBenefitFormModalComponent, this.modalOptions);
+		const modal = this.modalService.open(EmployeeCompensationAndBenefitFormModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			animation: true,
+			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
+			backdrop: 'static',
+		});
 		modal.componentInstance.form = this.form;
 		modal.componentInstance.isEditMode = isEditMode;
 		modal.componentInstance.compensationAndBenefitItems = this.compensationAndBenefitItems;

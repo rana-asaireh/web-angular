@@ -1,9 +1,7 @@
 import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SelectedTalent } from '@shared/models/internal-database.model';
@@ -24,66 +22,18 @@ export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 	public tableCollapsed = false;
 	formEmpty = false;
 
-	keyTalent: DynamicInput = {
-		key: 'key_talent',
-		placeholder: '',
-		label: 'internal_database.key_talent',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-		dropdown_values_key: DROPDOWN_VALUES.KEY_TALENT,
-		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
-		validations: {
-			exists: false,
-		},
-		options: [],
-	};
-	keyTalentRemark: DynamicInput = {
-		key: 'key_talent_remark',
-		placeholder: '',
-		label: 'internal_database.remark',
-		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		validations: {
-			exists: false,
-		},
-	};
-	performanceResult: DynamicInput = {
-		key: 'performance_result',
-		placeholder: '',
-		label: 'internal_database.performance_result',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-		dropdown_values_key: DROPDOWN_VALUES.PERFORMANCE_RESULT,
-		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
-		validations: {
-			exists: false,
-		},
-		options: [],
-	};
-	performanceResultRemark: DynamicInput = {
-		key: 'performance_result_remark',
-		placeholder: '',
-		label: 'internal_database.remark',
-		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		validations: {
-			exists: false,
-		},
-	};
-	year = new TextBox({
-		key: 'year',
-		label: 'internal_database.year',
-		type: 'number',
-		validation: {
-			min: 1970,
-			max: new Date().getFullYear(),
-		},
-	});
+	keyTalent: DynamicInput | undefined;
+	keyTalentRemark: DynamicInput | undefined;
+	performanceResult: DynamicInput | undefined;
+	performanceResultRemark: DynamicInput | undefined;
+	year: DynamicInput | undefined;
 
-	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {
-		this.initializeForm();
+	constructor(public modal: NgbActiveModal) {
+		this.initializeInputs();
 	}
 
 	ngAfterViewInit(): void {
 		if (this.isEditMode && this.selectedTalentForEdit) {
-			this.keyTalent.answer = [this.selectedTalentForEdit?.keyTalent?._id + ''];
-			this.performanceResult.answer = [this.selectedTalentForEdit?.performanceResult?._id + ''];
 			this.talentFormGroup.patchValue({
 				key_talent: this.selectedTalentForEdit?.keyTalent?._id,
 				key_talent_remark: this.selectedTalentForEdit?.keyTalentRemark,
@@ -96,20 +46,68 @@ export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 		}
 	}
 
-	ngOnInit(): void {}
-
-	initializeForm(): void {
-		this.talentFormGroup.addControl(this.keyTalent.key, new FormControl(''));
-		this.talentFormGroup.addControl(this.keyTalentRemark.key, new FormControl(''));
-		this.talentFormGroup.addControl(this.performanceResult.key, new FormControl(''));
-		this.talentFormGroup.addControl(this.performanceResultRemark.key, new FormControl(''));
-		this.talentFormGroup.addControl(this.year.key, this.inputGeneratorService.generateFormControl(this.year));
+	ngOnInit(): void {
 		this.form.addControl('talentFormGroup', this.talentFormGroup);
+	}
+
+	initializeInputs(): void {
+		this.keyTalent = {
+			key: 'key_talent',
+			placeholder: '',
+			label: 'internal_database.key_talent',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+			dropdown_values_key: DROPDOWN_VALUES.KEY_TALENT,
+			dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+			validations: {
+				exists: false,
+			},
+			options: [],
+		};
+		this.keyTalentRemark = {
+			key: 'key_talent_remark',
+			placeholder: '',
+			label: 'internal_database.remark',
+			type: INPUT_BUILDER_TYPES.FREE_TEXT,
+			validations: {
+				exists: false,
+			},
+		};
+		this.performanceResult = {
+			key: 'performance_result',
+			placeholder: '',
+			label: 'internal_database.performance_result',
+			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+			dropdown_values_key: DROPDOWN_VALUES.PERFORMANCE_RESULT,
+			dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+			validations: {
+				exists: false,
+			},
+			options: [],
+		};
+		this.performanceResultRemark = {
+			key: 'performance_result_remark',
+			placeholder: '',
+			label: 'internal_database.remark',
+			type: INPUT_BUILDER_TYPES.FREE_TEXT,
+			validations: {
+				exists: false,
+			},
+		};
+		this.year = {
+			key: 'year',
+			label: 'internal_database.year',
+			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+			validations: {
+				isFloat: true,
+				min: 1970,
+				max: new Date().getFullYear(),
+			},
+		};
 	}
 
 	isFormEmpty(): boolean {
 		const formValue = this.talentFormGroup.value;
-		return !!Object.values(formValue).reduce((total, value) => total && !value, true);
+		return Object.values(formValue).every(value => !value);
 	}
 
 	keyTalentChanged(event: { event: { id: string; input: Dropdown } }): void {

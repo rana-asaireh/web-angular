@@ -1,7 +1,7 @@
 <div class="bg-white py-3 px-4 overflow-auto w-100">
 	<div class="d-flex justify-content-between p-3 align-items-center">
 		<h1 class="fs-20 font-weight-bold">{{ 'internal_database.key_talents' | translate }}</h1>
-		<hyr-button type="button" icon="close" classes="modal-close" (clicked)="modal.dismiss(false)"></hyr-button>
+		<hyr-button icon="close" classes="modal-close" (clicked)="modal.dismiss(false)"></hyr-button>
 	</div>
 	<hr />
 	<div class="row mb-2">
@@ -32,7 +32,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<div class="col-md-4">
-			<hyr-form-input [form]="talentFormGroup" [input]="year"></hyr-form-input>
+			<hyr-dynamic-input-painter [formGroup]="talentFormGroup" [inputData]="year"></hyr-dynamic-input-painter>
 		</div>
 	</div>
 	<hr />

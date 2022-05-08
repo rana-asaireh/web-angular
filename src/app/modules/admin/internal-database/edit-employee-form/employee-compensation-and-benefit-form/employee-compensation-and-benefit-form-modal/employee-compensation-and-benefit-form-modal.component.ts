@@ -77,7 +77,6 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 			this.showFormEmptyMsg = false;
 			this.showStartDateShouldBeLessThanEndDateMsg = false;
 			this.showFillBothDatesMsg = false;
-			console.log('va', this.compensationAndBenefitForm.value);
 		}
 	}
 
@@ -164,7 +163,7 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 
 	isFormEmpty(): boolean {
 		const formValue = this.compensationAndBenefitForm.value;
-		return !!Object.values(formValue).reduce((total, value) => total && !value, true);
+		return Object.values(formValue).every(value => !value);
 	}
 
 	timeFrameDatesValid(): boolean {
