@@ -73,20 +73,20 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
-		if (changes.fields.currentValue) {
+		if (changes.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
 			setTimeout(() => {
-				this.profilePictureControl.patchValue(changes.fields.currentValue[0].value);
-				this.profileVideoControl.patchValue(changes.fields.currentValue[1].value);
+				this.profilePictureControl.patchValue(changes.fields.currentValue[0]?.value);
+				this.profileVideoControl.patchValue(changes.fields.currentValue[1]?.value);
 				this.profilePhoto.value = changes.fields.currentValue[0].value;
-				if (changes.fields.currentValue[0].validations?.exists) {
+				if (changes.fields.currentValue[0]?.validations?.exists) {
 					this.profilePhoto.validation = {
 						...this.profilePhoto.validation,
 						required: true,
 					};
 				}
 				this.profileVideo.value = changes.fields.currentValue[1].value;
-				if (changes.fields.currentValue[1].validations?.exists) {
+				if (changes.fields.currentValue[1]?.validations?.exists) {
 					this.profileVideo.validation = {
 						...this.profileVideo.validation,
 						required: true,
