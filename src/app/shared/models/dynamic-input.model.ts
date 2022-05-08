@@ -30,6 +30,7 @@ export interface DynamicInput {
 	flat_field?: boolean;
 	dynamic_document?: string;
 	searchable?: boolean;
+	custom_field_path?: string;
 }
 
 export interface DynamicInputConfigs {
@@ -53,6 +54,8 @@ export interface DynamicInputConfigs {
 	showPreviewContainer?: boolean;
 	currentOption?: {};
 	show_filter_as?: string;
+	min?: number;
+	max?: number;
 }
 
 export interface Validations {

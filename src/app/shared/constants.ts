@@ -510,6 +510,11 @@ export const EXTENDED_INPUT_BUILDER_TYPES = {
 	DATE_RANGE: 'date_range',
 };
 
+export const SLIDER_INITIAL_VALUES = {
+	MIN: 0,
+	MAX: 10000,
+};
+
 export const INPUT_DEPENDENCY_ACTIONS = {
 	DISABLE: 'disable',
 	ENABLE: 'enable',

@@ -200,9 +200,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showWithBar = true;
 		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = true;
-		if (!field.pre_defined) {
-			inputConfigModalReference.componentInstance.showFilterConfig = true;
-		}
+
 		inputConfigModalReference.result.then(
 			(data: DynamicInput) => {
 				// format dependency dates

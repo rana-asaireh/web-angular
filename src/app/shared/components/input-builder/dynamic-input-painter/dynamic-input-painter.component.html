@@ -40,8 +40,8 @@
 <hyr-form-input [input]="comment" [form]="formGroup" *ngIf="isCommentBoxShown && showComment"></hyr-form-input>
 <hyr-slider-range
 	*ngIf="inputData && inputData.type === extendedInputBuilderTypes.SLIDER"
-	[min]="inputData.validations?.min"
-	[max]="inputData.validations?.max"
+	[fromValue]="inputData.config?.min ? inputData.config?.min : 0"
+	[toValue]="inputData.config?.max ? inputData.config?.max : 10000"
 	class="w-100"
 	(changed)="sliderRangeUpdated($event, inputData)"
 ></hyr-slider-range>

@@ -16,6 +16,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { NavigationEnd, Router } from '@angular/router';
+import { ElasticResponse } from '@shared/models/elastic.model';
+
 @Component({
 	selector: 'hyr-left-side-filter',
 	templateUrl: './left-side-filter.component.html',
@@ -33,6 +35,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() originalFilters: Filters | null = null;
 	@Input() selectedCheckboxes: any = {};
 	@Input() disableReset = false;
+	@Input() searchData!: ElasticResponse;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
@@ -222,9 +225,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	emitFilterChanged(section: any, formGroupValue: any, $event: any): void {
-		console.log('section', section);
-		console.log('$event', $event);
-		console.log('formGroupValue', formGroupValue);
 		this.reInitFilterCategoryList = false;
 		if ($event) {
 			this.clickedFilterCategoryName = $event?.childKey ? $event?.childKey : $event.key;

@@ -494,7 +494,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			answer: inputData?.config?.show_filter_as
 				? [inputData?.config?.show_filter_as]
 				: this.formGroup.value.inputTypes
-				? [this.formGroup.value.inputTypes]
+				? [
+						this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+							? INPUT_BUILDER_TYPES.DROPDOWN_LIST
+							: this.formGroup.value.inputTypes,
+				  ]
 				: [],
 			options: [
 				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||

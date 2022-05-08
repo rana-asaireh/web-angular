@@ -11,6 +11,7 @@ import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -25,6 +26,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() loadDefaultValues = false;
 	@Input() reInitFilterCategoryList = false;
+	@Input() searchData!: ElasticResponse;
 	@Output() queryParamsChanged: EventEmitter<any> = new EventEmitter();
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';

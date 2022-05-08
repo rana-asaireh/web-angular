@@ -1,25 +1,30 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { DynamicFilterService } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filter.service';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { HttpParams } from '@angular/common/http';
+import { ElasticResponse } from '@shared/models/elastic.model';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-dynamic-filters',
 	templateUrl: './dynamic-filters.component.html',
 	styleUrls: ['./dynamic-filters.component.scss'],
 })
-export class DynamicFiltersComponent implements OnInit {
+export class DynamicFiltersComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() searchData!: ElasticResponse;
+	@Input() resetFilters = false;
 	dynamicFilterFields: DynamicInput[] = [];
-	params = new HttpParams();
 	queryKeyTypes = {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
-	@Input() resetFilters = false;
+
+	params: any = {};
+	formFieldKeys: string[] = [];
+	currentClickedInput = '';
 
 	constructor(
 		private dynamicFilterService: DynamicFilterService,
@@ -44,6 +49,13 @@ export class DynamicFiltersComponent implements OnInit {
 						// TODO:: handle this for normal types
 						dynamicFilterField.value = [];
 						dynamicFilterField.answer = [];
+						if (dynamicFilterField.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+							dynamicFilterField.config = {
+								...dynamicFilterField.config,
+								min: SLIDER_INITIAL_VALUES.MIN,
+								max: SLIDER_INITIAL_VALUES.MAX,
+							};
+						}
 						dynamicFilterField.keyReference = Math.random();
 					});
 				}
@@ -52,16 +64,17 @@ export class DynamicFiltersComponent implements OnInit {
 				// Object.entries(this.activatedRoute.snapshot.queryParams).forEach(([key, value]: [string, string] ) => {
 				//     console.log(key, value)
 				//     console.log(this.formGroup)
-				//     this.formGroup.patchValue({key: value})
+				//     // this.formGroup.patchValue({key: value})
 				//     const matchedField = this.dynamicFilterFields.find((field: DynamicInput) => {
 				//         return field.key === key;
 				//     })
-				//     if (matchedField) {
-				//         matchedField.value = value;
-				//         matchedField.answer = [value];
+				//     console.log('matchedField', matchedField)
+				//     if (!matchedField) {
+				//         console.log('read new data from api')
 				//     }
 				//
-				//     console.log('matchedField', matchedField)
+				//
+				//
 				// });
 				// Hide progress spinner or progress bar
 				// this.currentRoute = event.url;
@@ -71,15 +84,22 @@ export class DynamicFiltersComponent implements OnInit {
 		});
 	}
 
+	ngOnChanges(): void {
+		this.updateFilterFieldsData();
+	}
+
 	dateUpdated($event: any): void {
+		this.currentClickedInput = $event.input.key;
 		this.updateRoute({ key: $event.input.key, value: yearMonthDay($event.event.date) });
 	}
 
 	dropDownUpdated($event: any): void {
+		this.currentClickedInput = $event.event.input.key;
 		this.updateRoute({ key: $event.event.input.key, value: $event.event.id });
 	}
 
 	checkboxUpdated($event: any): void {
+		this.currentClickedInput = $event.event.input.key;
 		this.updateRoute({
 			key: $event.event.input.key,
 			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
@@ -87,21 +107,24 @@ export class DynamicFiltersComponent implements OnInit {
 	}
 
 	phoneUpdated($event: any): void {
+		this.currentClickedInput = $event.event.input.key;
 		this.updateRoute({ key: $event.event.input.key, value: $event.event.control.value });
 	}
 
 	sliderRangeUpdated($event: any): void {
+		this.currentClickedInput = $event.input.key;
 		this.updateRoute({
 			key: '',
 			value: {
-				[$event.input.key + '_from']: $event.event.from ? $event.event.from : 0,
-				[$event.input.key + '_to']: $event.event.to ? $event.event.to : 10000,
+				[$event.input.key + '-from']: $event.event.from ? $event.event.from : SLIDER_INITIAL_VALUES.MIN,
+				[$event.input.key + '-to']: $event.event.to ? $event.event.to : SLIDER_INITIAL_VALUES.MAX,
 			},
 			type: this.queryKeyTypes.RANGE,
 		});
 	}
 
 	textBoxUpdated($event: any): void {
+		this.currentClickedInput = $event.input.key;
 		this.updateRoute({ key: $event.event.input.key, value: $event.event.date });
 	}
 
@@ -117,8 +140,62 @@ export class DynamicFiltersComponent implements OnInit {
 		});
 	}
 
+	updateFilterFieldsData(): void {
+		this.dynamicFilterFields.forEach((field: DynamicInput) => {
+			if (
+				(field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
+					field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+					field.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES) &&
+				this.currentClickedInput !== field.key
+			) {
+				field.type = field.config?.show_filter_as ? field.config?.show_filter_as : field.key;
+				field.options = this.dynamicFilterService.getElasticFieldOptions({
+					elasticData: this.searchData,
+					field,
+				});
+				field.keyReference = Math.random();
+			}
+		});
+	}
+
 	getFilterFields(): any {
-		this.dynamicFilterService.getFilterFields().subscribe((data: any) => {
+		this.dynamicFilterService.getFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
+			this.formFieldKeys = data.map((field: DynamicInput) => {
+				return field.key;
+			});
+
+			// TODO:: split this into seperated method
+			Object.entries(this.activatedRoute.snapshot.queryParams).forEach(([key, value]: [string, string]) => {
+				const matchedField = data.find((field: DynamicInput) => {
+					if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+						return field.key === key?.replace(/-from/g, '').replace(/-to/g, '');
+					}
+
+					return field.key === key;
+				});
+				if (matchedField) {
+					matchedField.value = value;
+					matchedField.answer =
+						matchedField.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES && !Array.isArray(value)
+							? [value]
+							: (value as any);
+
+					// handle dynamic slider
+					if (matchedField.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
+						if (key?.endsWith('-from')) {
+							matchedField.config = {
+								...matchedField.config,
+								min: value ? +value : 10000,
+							};
+						} else if (key?.endsWith('-to')) {
+							matchedField.config = {
+								...matchedField.config,
+								max: value ? +value : 0,
+							};
+						}
+					}
+				}
+			});
 			this.dynamicFilterFields = data;
 		});
 	}

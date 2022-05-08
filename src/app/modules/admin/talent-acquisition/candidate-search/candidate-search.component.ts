@@ -5,7 +5,6 @@ import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { Subject } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CandidateSearchService } from './services/candidate-search.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -29,6 +28,7 @@ export class CandidateSearchComponent implements OnInit {
 	updateCachedSection = true;
 	reInitFilterCategoryList = true;
 	selectedCheckboxes: any = {};
+	searchData!: ElasticResponse;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -62,21 +62,24 @@ export class CandidateSearchComponent implements OnInit {
 
 		return this.candidateSearchService
 			.get({ ...this.searchQuery, ...this.route.snapshot.queryParams })
-			.pipe(
-				map((data: ElasticResponse) => {
-					const response = this.processFilterService.parseResponse({
-						data,
-						page: this.pagination.page,
-						customFields: this.customParams,
-					});
-					if (listCandidates) {
-						this.candidates = response.responseData;
-					}
-					this.filters = response.filters;
-					this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
-				}),
-			)
-			.subscribe();
+			.subscribe((data: ElasticResponse) => {
+				this.searchData = JSON.parse(JSON.stringify(data));
+				const response = this.processFilterService.parseResponse({
+					data,
+					page: this.pagination.page,
+					customFields: this.customParams,
+				});
+				if (listCandidates) {
+					this.candidates = response.responseData;
+				}
+				this.filters = response.filters;
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+			});
+		// .pipe(
+		// 	map((data: ElasticResponse) => {
+		//
+		// 	}),
+		// )
 	}
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);

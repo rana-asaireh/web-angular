@@ -26,7 +26,7 @@
 							placement="bottom"
 						></hyr-search-bar>
 					</div>
-					<hyr-dynamic-filters></hyr-dynamic-filters>
+					<hyr-dynamic-filters [searchData]="searchData" *ngIf="searchData"></hyr-dynamic-filters>
 					<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
 						<ngb-panel
 							id="panel-{{ i + 1 }}"
