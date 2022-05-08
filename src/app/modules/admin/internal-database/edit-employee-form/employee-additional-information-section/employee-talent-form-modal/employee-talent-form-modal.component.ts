@@ -14,10 +14,10 @@ import { SelectedTalent } from '@shared/models/internal-database.model';
 export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
-	@Input() selectedTalents: SelectedTalent[] = [];
-	@Input() selectedTalentForEdit: SelectedTalent | undefined;
-	lastSelectedKeyTalentName!: string;
-	lastSelectedPerformanceResultName!: string;
+	@Input() selectedItemForEdit: SelectedTalent | undefined;
+	@Input() indexOfItemForEdit!: number;
+	selectedKeyTalentName!: string;
+	selectedPerformanceResultName!: string;
 	talentFormGroup: FormGroup = new FormGroup({});
 	public tableCollapsed = false;
 	formEmpty = false;
@@ -33,16 +33,16 @@ export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 	}
 
 	ngAfterViewInit(): void {
-		if (this.isEditMode && this.selectedTalentForEdit) {
+		if (this.isEditMode && this.selectedItemForEdit) {
 			this.talentFormGroup.patchValue({
-				key_talent: this.selectedTalentForEdit?.keyTalent?._id,
-				key_talent_remark: this.selectedTalentForEdit?.keyTalentRemark,
-				performance_result: this.selectedTalentForEdit?.performanceResult?._id,
-				performance_result_remark: this.selectedTalentForEdit?.performanceResultRemark,
-				year: this.selectedTalentForEdit?.year,
+				key_talent: this.selectedItemForEdit?.keyTalent?._id,
+				key_talent_remark: this.selectedItemForEdit?.keyTalentRemark,
+				performance_result: this.selectedItemForEdit?.performanceResult?._id,
+				performance_result_remark: this.selectedItemForEdit?.performanceResultRemark,
+				year: this.selectedItemForEdit?.year,
 			});
-			this.lastSelectedKeyTalentName = this.selectedTalentForEdit?.keyTalent?.name || '';
-			this.lastSelectedPerformanceResultName = this.selectedTalentForEdit?.performanceResult?.name || '';
+			this.selectedKeyTalentName = this.selectedItemForEdit?.keyTalent?.name || '';
+			this.selectedPerformanceResultName = this.selectedItemForEdit?.performanceResult?.name || '';
 		}
 	}
 
@@ -111,19 +111,19 @@ export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 	}
 
 	keyTalentChanged(event: { event: { id: string; input: Dropdown } }): void {
-		this.lastSelectedKeyTalentName =
+		this.selectedKeyTalentName =
 			event.event.input.options?.find(option => option.key === event.event.id)?.value || '';
 	}
 
 	performanceResultChanged(event: { event: { id: string; input: Dropdown } }): void {
-		this.lastSelectedPerformanceResultName =
+		this.selectedPerformanceResultName =
 			event.event.input.options?.find(option => option.key === event.event.id)?.value || '';
 	}
 
 	resetTalentForm(): void {
-		this.lastSelectedKeyTalentName = '';
-		this.lastSelectedPerformanceResultName = '';
-		this.selectedTalentForEdit = undefined;
+		this.selectedKeyTalentName = '';
+		this.selectedPerformanceResultName = '';
+		this.selectedItemForEdit = undefined;
 		this.talentFormGroup.reset();
 	}
 
@@ -132,18 +132,11 @@ export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 		if (this.formEmpty || !this.talentFormGroup.valid) {
 			return;
 		}
-		this.selectedTalents.push({
-			keyTalent: { _id: this.talentFormGroup.value.key_talent, name: this.lastSelectedKeyTalentName },
-			keyTalentRemark: this.talentFormGroup.value.key_talent_remark,
-			performanceResult: {
-				_id: this.talentFormGroup.value.performance_result,
-				name: this.lastSelectedPerformanceResultName,
-			},
-			performanceResultRemark: this.talentFormGroup.value.performance_result_remark,
-			year: this.talentFormGroup.value.year,
+		this.modal.close({
+			editMode: this.isEditMode,
+			data: this.getItemDetails(),
 		});
 		this.resetTalentForm();
-		this.modal.dismiss(false);
 	}
 
 	onUpdateSelectedItem(): void {
@@ -151,20 +144,24 @@ export class EmployeeTalentFormModalComponent implements OnInit, AfterViewInit {
 		if (this.formEmpty || !this.talentFormGroup.valid) {
 			return;
 		}
-		if (this.selectedTalentForEdit) {
-			this.selectedTalentForEdit.keyTalent._id = this.talentFormGroup.value.key_talent;
-			this.selectedTalentForEdit.keyTalent.name = this.lastSelectedKeyTalentName;
+		this.modal.close({
+			editMode: this.isEditMode,
+			indexOfItemForEdit: this.indexOfItemForEdit,
+			data: this.getItemDetails(),
+		});
+		this.resetTalentForm();
+	}
 
-			this.selectedTalentForEdit.keyTalentRemark = this.talentFormGroup.value.key_talent_remark;
-
-			this.selectedTalentForEdit.performanceResult._id = this.talentFormGroup.value.performance_result;
-			this.selectedTalentForEdit.performanceResult.name = this.lastSelectedPerformanceResultName;
-
-			this.selectedTalentForEdit.performanceResultRemark = this.talentFormGroup.value.performance_result_remark;
-			this.selectedTalentForEdit.year = this.talentFormGroup.value.year;
-
-			this.resetTalentForm();
-			this.modal.dismiss(false);
-		}
+	getItemDetails(): SelectedTalent {
+		return {
+			keyTalent: { _id: this.talentFormGroup.value.key_talent, name: this.selectedKeyTalentName },
+			keyTalentRemark: this.talentFormGroup.value.key_talent_remark,
+			performanceResult: {
+				_id: this.talentFormGroup.value.performance_result,
+				name: this.selectedPerformanceResultName,
+			},
+			performanceResultRemark: this.talentFormGroup.value.performance_result_remark,
+			year: this.talentFormGroup.value.year,
+		};
 	}
 }

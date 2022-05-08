@@ -4,6 +4,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobDetailsItem } from '@shared/models/internal-database.model';
+import { InternalDatabaseService } from '../../service/internal-database.service';
 import { EmployeeJobDetailsFormModalComponent } from './employee-job-details-form-modal/employee-job-details-form-modal.component';
 @Component({
 	selector: 'hyr-employee-job-details-form',
@@ -14,16 +15,18 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() jobDetailsItems: JobDetailsItem[] = [];
-	jobDetailsItemToEdit!: JobDetailsItem;
 	public tableCollapsed = false;
 
-	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
+	constructor(
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+		private internalDatabaseService: InternalDatabaseService,
+	) {}
 
 	ngOnInit(): void {}
 
 	onEdit(index: number): void {
-		this.jobDetailsItemToEdit = this.jobDetailsItems[index];
-		this.showFormModal(true);
+		this.showFormModal(true, index);
 	}
 
 	onDelete(index: number): void {
@@ -31,29 +34,29 @@ export class EmployeeJobDetailsFormComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant('internal_database.remove_item_confirmation');
 		modal.result.then(
 			() => {
-				if (this.jobDetailsItemToEdit === this.jobDetailsItems[index]) {
-				}
 				this.jobDetailsItems.splice(index, 1);
 			},
 			() => {},
 		);
 	}
 
-	showFormModal(isEditMode: boolean): void {
-		const modal = this.modalService.open(EmployeeJobDetailsFormModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-			scrollable: true,
-			size: 'xl',
-			animation: true,
-			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
-			backdrop: 'static',
-		});
+	showFormModal(isEditMode: boolean, indexOfItemForEdit: number = 0): void {
+		const modal = this.modalService.open(
+			EmployeeJobDetailsFormModalComponent,
+			this.internalDatabaseService.getModalConfigOptions(),
+		);
 		modal.componentInstance.form = this.form;
 		modal.componentInstance.isEditMode = isEditMode;
-		modal.componentInstance.jobDetailsItems = this.jobDetailsItems;
 		if (isEditMode) {
-			modal.componentInstance.jobDetailsItemToEdit = this.jobDetailsItemToEdit;
+			modal.componentInstance.indexOfItemForEdit = indexOfItemForEdit;
+			modal.componentInstance.selectedItemForEdit = this.jobDetailsItems[indexOfItemForEdit];
 		}
+		modal.result.then(result => {
+			if (result.editMode) {
+				this.jobDetailsItems[result.indexOfItemForEdit] = result.data;
+			} else {
+				this.jobDetailsItems.push(result.data);
+			}
+		});
 	}
 }

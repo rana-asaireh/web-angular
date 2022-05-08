@@ -90,14 +90,14 @@
 				(clicked)="resetJobDetailsForm()"
 			></hyr-button>
 			<hyr-button
-				*ngIf="!jobDetailsItemToEdit"
+				*ngIf="!selectedItemForEdit"
 				type="button"
 				classes="btn-primary px-3 my-4"
 				label="others.add"
 				(clicked)="onAddItem()"
 			></hyr-button>
 			<hyr-button
-				*ngIf="jobDetailsItemToEdit"
+				*ngIf="selectedItemForEdit"
 				type="button"
 				classes="btn-primary px-3 my-4"
 				label="others.edit"

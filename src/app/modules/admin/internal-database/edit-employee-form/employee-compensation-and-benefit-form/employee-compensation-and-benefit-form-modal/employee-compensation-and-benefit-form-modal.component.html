@@ -52,14 +52,14 @@
 				(clicked)="resetCompensationAndBenefitForm()"
 			></hyr-button>
 			<hyr-button
-				*ngIf="!compensationAndBenefitItemToEdit"
+				*ngIf="!selectedItemForEdit"
 				type="button"
 				classes="btn-primary px-3"
 				label="others.add"
 				(clicked)="onAddItem()"
 			></hyr-button>
 			<hyr-button
-				*ngIf="compensationAndBenefitItemToEdit"
+				*ngIf="selectedItemForEdit"
 				type="button"
 				classes="btn-primary px-3"
 				label="others.edit"

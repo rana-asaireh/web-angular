@@ -44,14 +44,14 @@
 			(clicked)="resetTalentForm()"
 		></hyr-button>
 		<hyr-button
-			*ngIf="!selectedTalentForEdit"
+			*ngIf="!selectedItemForEdit"
 			type="button"
 			classes="btn-primary"
 			label="others.add"
 			(clicked)="onAddItem()"
 		></hyr-button>
 		<hyr-button
-			*ngIf="selectedTalentForEdit"
+			*ngIf="selectedItemForEdit"
 			type="button"
 			classes="btn-primary"
 			label="others.update"

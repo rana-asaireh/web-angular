@@ -17,8 +17,8 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit, AfterViewInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
-	@Input() compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
-	@Input() compensationAndBenefitItemToEdit: any;
+	@Input() selectedItemForEdit: CompensationAndBenefitItem | undefined;
+	@Input() indexOfItemForEdit!: number;
 	compensationAndBenefitForm: FormGroup = new FormGroup({});
 	public cardsCollapsed = false;
 	showFormEmptyMsg = false;
@@ -64,12 +64,12 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 	}
 
 	ngAfterViewInit(): void {
-		if (this.isEditMode && this.compensationAndBenefitItemToEdit) {
-			const timeFrameFrom = this.compensationAndBenefitItemToEdit.benefit_time_frame_from;
-			const timeFrameTo = this.compensationAndBenefitItemToEdit.benefit_time_frame_to;
-			const currencyId = this.compensationAndBenefitItemToEdit.currency?._id;
+		if (this.isEditMode && this.selectedItemForEdit) {
+			const timeFrameFrom = this.selectedItemForEdit.benefit_time_frame_from;
+			const timeFrameTo = this.selectedItemForEdit.benefit_time_frame_to;
+			const currencyId = this.selectedItemForEdit.currency?._id;
 			this.compensationAndBenefitForm.patchValue({
-				...this.compensationAndBenefitItemToEdit,
+				...this.selectedItemForEdit,
 				...(timeFrameFrom && { benefit_time_frame_from: generateDateObject(timeFrameFrom, true) }),
 				...(timeFrameTo && { benefit_time_frame_to: generateDateObject(timeFrameTo, true) }),
 				...(currencyId && { currency: currencyId }),
@@ -191,6 +191,28 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 		if (this.showFormEmptyMsg || !this.compensationAndBenefitForm.valid || !this.timeFrameDatesValid()) {
 			return;
 		}
+		this.modal.close({
+			editMode: this.isEditMode,
+			data: this.getItemDetails(),
+		});
+		this.compensationAndBenefitForm.reset();
+	}
+
+	onUpdateSelectedItem(): void {
+		this.showFormEmptyMsg = this.isFormEmpty();
+		if (this.showFormEmptyMsg || !this.compensationAndBenefitForm.valid || !this.timeFrameDatesValid()) {
+			return;
+		}
+		this.modal.close({
+			editMode: this.isEditMode,
+			indexOfItemForEdit: this.indexOfItemForEdit,
+			data: this.getItemDetails(),
+		});
+		this.selectedItemForEdit = undefined;
+		this.resetCompensationAndBenefitForm();
+	}
+
+	getItemDetails(): CompensationAndBenefitItem {
 		const timeFrameFrom = this.compensationAndBenefitForm.value.benefit_time_frame_from;
 		const timeFrameTo = this.compensationAndBenefitForm.value.benefit_time_frame_to;
 		const currency = this.benefitCurrency.options?.find(
@@ -202,65 +224,11 @@ export class EmployeeCompensationAndBenefitFormModalComponent implements OnInit,
 					_id: this.compensationAndBenefitForm.value.currency,
 			  }
 			: undefined;
-		this.compensationAndBenefitItems.push({
+		return {
 			...this.compensationAndBenefitForm.value,
 			currency: currencyObject,
 			...(timeFrameFrom && { benefit_time_frame_from: fromNgbDateToDate(timeFrameFrom) }),
 			...(timeFrameTo && { benefit_time_frame_to: fromNgbDateToDate(timeFrameTo) }),
-		});
-		this.compensationAndBenefitForm.reset();
-		this.modal.dismiss(false);
-	}
-
-	onUpdateSelectedItem(): void {
-		this.showFormEmptyMsg = this.isFormEmpty();
-		if (this.showFormEmptyMsg || !this.compensationAndBenefitForm.valid || !this.timeFrameDatesValid()) {
-			return;
-		}
-		if (this.compensationAndBenefitItemToEdit) {
-			const formValue = this.compensationAndBenefitForm.value;
-			const timeFrameFrom = formValue.benefit_time_frame_from;
-			const timeFrameTo = formValue.benefit_time_frame_to;
-
-			this.compensationAndBenefitItemToEdit.accommodation_live_out_allowance =
-				formValue.accommodation_live_out_allowance;
-			this.compensationAndBenefitItemToEdit.base_pay = formValue.base_pay;
-			this.compensationAndBenefitItemToEdit.basic_salary = formValue.basic_salary;
-
-			this.compensationAndBenefitItemToEdit.benefit_time_frame_from = timeFrameFrom
-				? fromNgbDateToDate(timeFrameFrom)
-				: null;
-			this.compensationAndBenefitItemToEdit.benefit_time_frame_to = timeFrameTo
-				? fromNgbDateToDate(timeFrameTo)
-				: null;
-
-			this.compensationAndBenefitItemToEdit.certification_allowance = formValue.certification_allowance;
-			this.compensationAndBenefitItemToEdit.fixed_monthly_cash = formValue.fixed_monthly_cash;
-			this.compensationAndBenefitItemToEdit.fixed_ot = formValue.fixed_ot;
-			this.compensationAndBenefitItemToEdit.hardship_allowance = formValue.hardship_allowance;
-
-			this.compensationAndBenefitItemToEdit.incentive = formValue.incentive;
-			this.compensationAndBenefitItemToEdit.monthly_fixed_allowance = formValue.monthly_fixed_allowance;
-			this.compensationAndBenefitItemToEdit.others = formValue.others;
-
-			this.compensationAndBenefitItemToEdit.position_allowance = formValue.position_allowance;
-			this.compensationAndBenefitItemToEdit.signing_bonus = formValue.signing_bonus;
-			this.compensationAndBenefitItemToEdit.site_allowance = formValue.site_allowance;
-
-			this.compensationAndBenefitItemToEdit.total_earnings = formValue.total_earnings;
-			this.compensationAndBenefitItemToEdit.total_remuneration = formValue.total_remuneration;
-
-			const currency = this.benefitCurrency.options?.find(option => option.key === formValue.currency);
-			this.compensationAndBenefitItemToEdit.currency = currency
-				? {
-						abbreviation: currency?.value || '',
-						_id: formValue.currency,
-				  }
-				: null;
-
-			this.compensationAndBenefitItemToEdit = undefined;
-			this.resetCompensationAndBenefitForm();
-			this.modal.dismiss(false);
-		}
+		};
 	}
 }

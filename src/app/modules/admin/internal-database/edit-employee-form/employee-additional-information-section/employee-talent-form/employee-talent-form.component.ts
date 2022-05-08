@@ -4,6 +4,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { SelectedTalent } from '@shared/models/internal-database.model';
+import { InternalDatabaseService } from '../../../service/internal-database.service';
 import { EmployeeTalentFormModalComponent } from '../employee-talent-form-modal/employee-talent-form-modal.component';
 
 @Component({
@@ -15,11 +16,14 @@ export class EmployeeTalentFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() selectedTalents: SelectedTalent[] = [];
-	selectedTalentForEdit: SelectedTalent | undefined;
 	public tableCollapsed = false;
 	formEmpty = false;
 
-	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
+	constructor(
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+		private internalDatabaseService: InternalDatabaseService,
+	) {}
 
 	ngOnInit(): void {}
 
@@ -28,8 +32,6 @@ export class EmployeeTalentFormComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant('internal_database.remove_talent_confirmation');
 		modal.result.then(
 			() => {
-				if (this.selectedTalentForEdit === this.selectedTalents[index]) {
-				}
 				this.selectedTalents.splice(index, 1);
 			},
 			() => {},
@@ -37,25 +39,26 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}
 
 	onEditTalent(index: number): void {
-		this.selectedTalentForEdit = this.selectedTalents[index];
-		this.showFormModal(true);
+		this.showFormModal(true, index);
 	}
 
-	showFormModal(isEditMode: boolean): void {
-		const modal = this.modalService.open(EmployeeTalentFormModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-			scrollable: true,
-			size: 'xl',
-			animation: true,
-			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
-			backdrop: 'static',
-		});
+	showFormModal(isEditMode: boolean, indexOfItemForEdit: number = 0): void {
+		const modal = this.modalService.open(
+			EmployeeTalentFormModalComponent,
+			this.internalDatabaseService.getModalConfigOptions(),
+		);
 		modal.componentInstance.form = this.form;
 		modal.componentInstance.isEditMode = isEditMode;
-		modal.componentInstance.selectedTalents = this.selectedTalents;
 		if (isEditMode) {
-			modal.componentInstance.selectedTalentForEdit = this.selectedTalentForEdit;
+			modal.componentInstance.indexOfItemForEdit = indexOfItemForEdit;
+			modal.componentInstance.selectedItemForEdit = this.selectedTalents[indexOfItemForEdit];
 		}
+		modal.result.then(result => {
+			if (result.editMode) {
+				this.selectedTalents[result.indexOfItemForEdit] = result.data;
+			} else {
+				this.selectedTalents.push(result.data);
+			}
+		});
 	}
 }

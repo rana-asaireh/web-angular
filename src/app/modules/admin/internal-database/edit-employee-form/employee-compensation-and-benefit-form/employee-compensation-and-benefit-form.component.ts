@@ -4,6 +4,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { CompensationAndBenefitItem } from '@shared/models/internal-database.model';
+import { InternalDatabaseService } from '../../service/internal-database.service';
 import { EmployeeCompensationAndBenefitFormModalComponent } from './employee-compensation-and-benefit-form-modal/employee-compensation-and-benefit-form-modal.component';
 @Component({
 	selector: 'hyr-employee-compensation-and-benefit-form',
@@ -14,16 +15,18 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
-	compensationAndBenefitItemToEdit!: CompensationAndBenefitItem | undefined;
 	public cardsCollapsed = false;
 
-	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
+	constructor(
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+		private internalDatabaseService: InternalDatabaseService,
+	) {}
 
 	ngOnInit(): void {}
 
 	onEdit(index: number): void {
-		this.compensationAndBenefitItemToEdit = this.compensationAndBenefitItems[index];
-		this.showFormModal(true);
+		this.showFormModal(true, index);
 	}
 
 	onDelete(index: number): void {
@@ -31,30 +34,30 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant('internal_database.remove_item_confirmation');
 		modal.result.then(
 			() => {
-				if (this.compensationAndBenefitItemToEdit === this.compensationAndBenefitItems[index]) {
-					this.compensationAndBenefitItemToEdit = undefined;
-				}
 				this.compensationAndBenefitItems.splice(index, 1);
 			},
 			() => {},
 		);
 	}
 
-	showFormModal(isEditMode: boolean): void {
-		const modal = this.modalService.open(EmployeeCompensationAndBenefitFormModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-			scrollable: true,
-			size: 'xl',
-			animation: true,
-			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
-			backdrop: 'static',
-		});
+	showFormModal(isEditMode: boolean, indexOfItemForEdit: number = 0): void {
+		const modal = this.modalService.open(
+			EmployeeCompensationAndBenefitFormModalComponent,
+			this.internalDatabaseService.getModalConfigOptions(),
+		);
 		modal.componentInstance.form = this.form;
 		modal.componentInstance.isEditMode = isEditMode;
-		modal.componentInstance.compensationAndBenefitItems = this.compensationAndBenefitItems;
 		if (isEditMode) {
-			modal.componentInstance.compensationAndBenefitItemToEdit = this.compensationAndBenefitItemToEdit;
+			modal.componentInstance.indexOfItemForEdit = indexOfItemForEdit;
+			modal.componentInstance.selectedItemForEdit = this.compensationAndBenefitItems[indexOfItemForEdit];
 		}
+
+		modal.result.then(result => {
+			if (result.editMode) {
+				this.compensationAndBenefitItems[result.indexOfItemForEdit] = result.data;
+			} else {
+				this.compensationAndBenefitItems.push(result.data);
+			}
+		});
 	}
 }
