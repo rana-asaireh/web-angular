@@ -15,7 +15,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@Input() public options: intlTelInput.Options = {
 		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
 		nationalMode: false,
-		autoHideDialCode: true,
 		autoPlaceholder: 'aggressive',
 	};
 	@Input() public E164PhoneNumber!: string | null;
