@@ -29,7 +29,6 @@ export class ProfessionalInformationModalComponent implements OnInit {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
 				// if the jobseeker didn't insert preferred_currency, then its value would be null instead of empty string ( "" )
-
 				const currency = this.formGroup.value.professional_experience.preferred_currency;
 				if (currency === '') {
 					this.formGroup.value.professional_experience.preferred_currency = null;
