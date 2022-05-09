@@ -12,7 +12,7 @@
 			class="card-container d-flex flex-column justify-content-center align-items-center bg-white m-2 p-1"
 			[ngStyle]="{
 				'background-image': form.is_background
-					? 'url(' + apiPaths.files.getFile.replace('{file_key}', form.image) + ')'
+					? 'url(' + apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(form.image)) + ')'
 					: ''
 			}"
 			[ngClass]="{ 'cursor-pointer': !navigatebybutton }"
@@ -20,7 +20,7 @@
 		>
 			<div class="assets-container" *ngIf="form.image || form.icon">
 				<img
-					[src]="apiPaths.files.getFile.replace('{file_key}', form.image)"
+					[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(form.image))"
 					[alt]="form.image"
 					*ngIf="form.image && !form.is_background"
 				/>

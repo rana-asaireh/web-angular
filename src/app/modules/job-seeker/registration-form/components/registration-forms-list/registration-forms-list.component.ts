@@ -19,6 +19,7 @@ export class RegistrationFormsListComponent implements OnInit {
 	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;
 	apiPaths = apiPaths;
+	encodeURIComponent = encodeURIComponent;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,

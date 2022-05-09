@@ -505,6 +505,16 @@ export const INPUT_BUILDER_TYPES = {
 	PHONE: 'phone',
 };
 
+export const EXTENDED_INPUT_BUILDER_TYPES = {
+	SLIDER: 'slider',
+	DATE_RANGE: 'date_range',
+};
+
+export const SLIDER_INITIAL_VALUES = {
+	MIN: 0,
+	MAX: 10000,
+};
+
 export const INPUT_DEPENDENCY_ACTIONS = {
 	DISABLE: 'disable',
 	ENABLE: 'enable',
@@ -601,11 +611,11 @@ export const META_TAGS_NAMES = {
 };
 export const VISA_STATUSES_KEYS = {
 	ANY: 'any',
-	NO_VISA: 'no_visa',
-	TOURIST: 'tourist',
-	RESIDENT_VISA_TRANSFERABLE: 'residant_visa_transferable',
-	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
-	CITIZEN: 'citizen',
+	NO_VISA: 'No Visa',
+	TOURIST: 'Tourist',
+	RESIDENT_VISA_TRANSFERABLE: 'Residant Visa - Transferable',
+	RESIDENT_VISA_NON_TRANSFERABLE: 'Residant Visa - Non Transferable',
+	CITIZEN: 'Citizen',
 };
 export const HIDDEN_FIELDS = {
 	NATIONALITY: 'nationality',

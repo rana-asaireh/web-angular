@@ -61,7 +61,10 @@
 							? (input.config?.translationsPrefix + '.' + option.value
 							  | translate: { Default: option.value })
 							: (option.value | translate)
-					}}</span
+					}}
+					<span class="text-primary" *ngIf="option.secondary_label"
+						>({{ option.secondary_label }})</span
+					></span
 				>
 				<div *ngIf="option.html" [innerHTML]="option.value"></div>
 			</ng-option>

@@ -67,7 +67,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 		}_${this.translateService.instant('man_power_plan.cv')}`;
 		const fileExtension = fileKey.split('.');
 		downloadFile(
-			apiPaths.files.getFile.replace('{file_key}', fileKey),
+			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
 			fileName + '.' + fileExtension[fileExtension.length - 1],
 		);
 	}

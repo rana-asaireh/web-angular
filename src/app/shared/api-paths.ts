@@ -610,6 +610,9 @@ export const apiPaths = {
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
 	},
+	filters: {
+		getDynamicSearchableFields: `${environment.apiPath}/job-seeker-form-fields/searchable`,
+	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,
 		serviceProviders: `${environment.apiPath}/service-providers/{group}`,

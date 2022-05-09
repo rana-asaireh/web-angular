@@ -15,6 +15,9 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { NavigationEnd, Router } from '@angular/router';
+import { ElasticResponse } from '@shared/models/elastic.model';
+
 @Component({
 	selector: 'hyr-left-side-filter',
 	templateUrl: './left-side-filter.component.html',
@@ -32,6 +35,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() originalFilters: Filters | null = null;
 	@Input() selectedCheckboxes: any = {};
 	@Input() disableReset = false;
+	@Input() searchData!: ElasticResponse;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
@@ -41,7 +45,9 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() queryChanged = new EventEmitter<any>();
 	@Output() searchReset = new EventEmitter<any>();
 	@Output() fillFilterSections = new EventEmitter<any>();
+	@Output() queryParamsChanged = new EventEmitter<any>();
 	allFiltersAggregations: Filters | null = null;
+	isStaticFilterChanged = false;
 	dropdowns: any = {};
 	inputRanges: any = [];
 	currentSelectedCategory = '';
@@ -62,12 +68,18 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
+		private router: Router,
 
 		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.searchInput));
+		this.router.events.subscribe((event: any) => {
+			if (event instanceof NavigationEnd) {
+				this.queryParamsChanged.emit();
+			}
+		});
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -78,6 +90,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		if (this.reInitFilterCategoryList) {
 			this.selectedCheckboxes = {};
 			this.cachedSections = {};
+			this.clickedFilterCategoryName = '';
 		}
 
 		if (changes.sections) {
@@ -194,11 +207,21 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	resetFilters(): void {
 		this.formGroup.reset();
 		this.cachedSections = {};
+		this.clickedFilterCategoryName = '';
+		this.isStaticFilterChanged = true;
 		this.searchReset.emit();
 	}
 
 	emitDropDownSearch(event: any): void {
 		this.dropDownSearch.emit(event);
+	}
+
+	dynamicFilterChanged(): void {
+		this.clickedFilterCategoryName = '';
+	}
+
+	resetIsStaticFilterChanged(): void {
+		this.isStaticFilterChanged = false;
 	}
 
 	checkBoxChanged(event: any): void {
@@ -215,6 +238,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 
 	emitFilterChanged(section: any, formGroupValue: any, $event: any): void {
 		this.reInitFilterCategoryList = false;
+		this.isStaticFilterChanged = true;
 		if ($event) {
 			this.clickedFilterCategoryName = $event?.childKey ? $event?.childKey : $event.key;
 

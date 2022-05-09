@@ -15,5 +15,17 @@ export class WorkExperienceItemComponent implements OnInit {
 
 	constructor(public translateService: TranslateService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.rolesAndResponsibilitiesParse();
+	}
+
+	rolesAndResponsibilitiesParse(): void {
+		if (this.field.roles_and_responsibilities.length === 1) {
+			this.field.roles_and_responsibilities[0] = this.field.roles_and_responsibilities[0].replace(
+				/^\s+|\s+$/g,
+				'',
+			);
+			this.field.roles_and_responsibilities = this.field.roles_and_responsibilities[0].split('\n');
+		}
+	}
 }

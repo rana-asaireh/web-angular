@@ -375,7 +375,7 @@ export class AdvancedSearchComponent implements OnInit {
 		this.queryString.set('lang', this.currentUserService?.getCurrentLanguage()?.toUpperCase());
 		this.jobPostListService.exportDashboardJobs(this.queryString.toString()).subscribe((data: any) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
 		});
 	}
 }

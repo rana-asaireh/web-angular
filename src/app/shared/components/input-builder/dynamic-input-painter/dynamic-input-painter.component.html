@@ -6,6 +6,9 @@
 	(checkboxUpdated)="optionSelected($event, inputData)"
 	(radioUpdated)="optionSelected($event, inputData)"
 	(dropdownChanged)="dropDownUpdated($event, inputData)"
+	(dropdownCleared)="dropDownItemCleared($event, inputData)"
+	(textBoxChange)="textBoxUpdated($event, inputData)"
+	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
 	(fileUpdated)="uploadEnded.emit()"
@@ -22,7 +25,10 @@
 	[keyReference]="keyReference"
 ></hyr-dropdown-values-renderer>
 <hyr-dropdown-values-renderer
-	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES"
+	*ngIf="
+		inputData &&
+		(inputData.type === inputBuilderTypes.DROPDOWN_VALUES || inputData.type === inputBuilderTypes.DROPDOWN_VALUES)
+	"
 	[inputSchema]="inputSchema"
 	[form]="formGroup"
 	[dropdownKey]="inputData.dropdown_values_key || null"

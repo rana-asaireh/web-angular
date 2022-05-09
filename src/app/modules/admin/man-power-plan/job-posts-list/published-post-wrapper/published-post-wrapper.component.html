@@ -11,6 +11,7 @@
 			[formGroup]="formGroup"
 			(searchReset)="reInitFilterCategory(); filterFormSubmitted($event, false, true)"
 			(queryChanged)="filterFormSubmitted($event)"
+			(queryParamsChanged)="queryParamsChanged()"
 		>
 		</hyr-left-side-filter>
 	</div>

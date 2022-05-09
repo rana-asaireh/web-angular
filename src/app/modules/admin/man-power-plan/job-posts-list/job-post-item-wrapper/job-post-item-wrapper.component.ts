@@ -10,7 +10,7 @@ import { Observable, Subscription } from 'rxjs';
 import { EditJobPostEvent } from '@shared/models/job-post-item.model';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
@@ -48,14 +48,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	selectAllJobs = false;
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
-		label: '',
+		label: 'man_power_plan.requisition_type',
 		options: [
 			{ id: 0, key: 'sent', value: 'sent' },
 			{ id: 1, key: 'received', value: 'received' },
 		],
-		config: {
-			classes: 'mt-2',
-		},
 	});
 	canCreate = false;
 	canUpdate = false;
@@ -70,6 +67,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private processFilterService: ProcessFiltersService,
 		private filterService: FiltersSchemaService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -143,6 +141,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.resetSections();
 	}
 
+	queryParamsChanged(): void {
+		this.loadPosts();
+	}
+
 	loadPosts(isOnLoad = false): void {
 		if (this.selectedOrgStructId !== '') {
 			this.params = {
@@ -166,6 +168,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				received: true,
 			};
 		}
+		this.params = {
+			...this.params,
+			...this.activatedRoute?.snapshot?.queryParams,
+		};
 		this.jobSeekerJobsService
 			.getPublicJobsList({ ...this.params, page: this.pagination.page, sort: 'created_at:-1' })
 			.subscribe((data: any) => {
@@ -306,11 +312,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	resetFormData(): void {
+		this.processFilterService.resetURLExceptActiveTab();
 		this.params = [];
 		this.filtersForm.reset();
 		this.pagination.page = 1;
 		this.selectAllJobs = false;
-		this.loadPosts();
 	}
 
 	jobRequisitionTypeChange(event: any): void {

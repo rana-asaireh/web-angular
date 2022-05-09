@@ -19,7 +19,7 @@ export class ProfileVideoModalComponent implements OnInit {
 
 	getProfileVideo(): void {
 		if (this.video) {
-			this.video = apiPaths.files.getFile.replace('{file_key}', this.video);
+			this.video = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.video));
 		}
 	}
 }

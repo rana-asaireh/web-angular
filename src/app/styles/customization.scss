@@ -114,3 +114,16 @@ a:not(.btn-primary, .text-white),
 		}
 	}
 }
+
+.form-control::placeholder {
+	color: var(--placeholder-color);
+	opacity: 1; /* Firefox */
+}
+
+.form-control:-ms-input-placeholder {
+	color: var(--placeholder-color);
+}
+
+.form-control::-ms-input-placeholder {
+	color: var(--placeholder-color);
+}

@@ -492,7 +492,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
 			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileName), fileName);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
 		}
 	}
 
@@ -671,9 +671,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	useVisa(visaId: string, applicationId: string): void {
-		this.checklistAction.useVisa(visaId, applicationId).subscribe(() => {
-			this.saveItem();
-		});
+		if (visaId) {
+			this.checklistAction.useVisa(visaId, applicationId).subscribe(() => {
+				this.saveItem();
+			});
+		}
 	}
 
 	openVisaDetailsModal(visa: VisaManagementItemGetModel): void {

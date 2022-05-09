@@ -11,11 +11,15 @@ export class FilesService {
 	constructor(private http: HttpClient) {}
 
 	getFile(fileKey: string): Observable<any> {
-		return this.http.get(`${apiPaths.files.getFile.replace('{file_key}', fileKey)}`, { responseType: 'blob' }).pipe(
-			map((result: any) => {
-				return result;
-			}),
-		);
+		return this.http
+			.get(`${apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey))}`, {
+				responseType: 'blob',
+			})
+			.pipe(
+				map((result: any) => {
+					return result;
+				}),
+			);
 	}
 
 	uploadFile(file: File, persist: boolean = false): Observable<{ file_key: string }> {

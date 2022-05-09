@@ -17,6 +17,7 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	imageLoadError = false;
 	apiPaths = apiPaths;
 	selectedCheckboxes: string[] = [];
+	encodeURIComponent = encodeURIComponent;
 
 	constructor() {
 		this.input = {
@@ -39,7 +40,9 @@ export class CheckboxComponent implements OnInit, OnChanges {
 		if (this.input.config?.checkedValues) {
 			this.selectedCheckboxes = [...this.input.config?.checkedValues];
 			const checkBoxesArray: FormArray = this.form.get(this.input.key) as FormArray;
-			checkBoxesArray.clear();
+			if (Array.isArray(checkBoxesArray.value)) {
+				checkBoxesArray?.clear();
+			}
 			this.selectedCheckboxes.forEach(selectedCheckbox => {
 				checkBoxesArray.push(new FormControl(selectedCheckbox));
 			});

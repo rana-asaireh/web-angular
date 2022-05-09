@@ -14,7 +14,8 @@
 					? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize'
 					: '',
 				input.config?.isSwitch ? 'switch-checkbox switch p-0' : '',
-				input.config?.isCheckboxButton ? 'btn-outline-primary' : 'container-checkbox'
+				input.config?.isCheckboxButton ? 'btn-outline-primary' : 'container-checkbox',
+				input.config?.filterStyle ? 'w-100 justify-content-between px-0 py-1 flex-row' : ''
 			]"
 		>
 			<span
@@ -23,7 +24,10 @@
 			>
 				<img
 					*ngIf="!imageLoadError"
-					[src]="input.config?.imageSrc || apiPaths.files.getFile.replace('{file_key}', input.config?.image)"
+					[src]="
+						input.config?.imageSrc ||
+						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(input.config?.image))
+					"
 					alt=""
 					(error)="imageLoadError = true"
 				/>
@@ -51,7 +55,7 @@
 			/>
 			<span
 				[ngClass]="[
-					input.config?.isSwitch ? 'slider' : 'checkmark',
+					input.config?.isSwitch ? 'slider' : 'checkmark position-absolute ml-n2',
 					input.config?.switchSize ? input.config?.switchSize : ''
 				]"
 			></span>
@@ -68,7 +72,8 @@
 				form.controls[controlName].value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg border primary-radius' : '',
 				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : '',
-				input.config?.isSwitch ? 'switch' : ''
+				input.config?.isSwitch ? 'switch' : '',
+				input.config?.filterStyle ? 'w-100 justify-content-between px-0 flex-row' : ''
 			]"
 		>
 			<div class="w-100">
@@ -92,7 +97,7 @@
 				<span
 					[ngClass]="{
 						slider: input.config?.isSwitch,
-						checkmark: !input.config?.isSwitch,
+						'checkmark position-absolute mt-n1': !input.config?.isSwitch,
 						'd-none': input.config?.isDot
 					}"
 				></span>
@@ -109,7 +114,7 @@
 		[ngClass]="input.config?.checkboxListClasses"
 		[formGroup]="form"
 	>
-		<label *ngFor="let checkBox of input.config?.values" class="mb-0">
+		<label *ngFor="let checkBox of input.config?.values" class="container-checkbox mb-0 filter-style">
 			<input
 				[disabled]="input.config?.isReadOnly || form.disabled"
 				(change)="onCheckboxChange($event)"
@@ -120,8 +125,8 @@
 				[checked]="selectedCheckboxes.includes(checkBox.value)"
 				[ngClass]="input.config?.classes"
 			/>
-			<span class="fs-14 label mt-1 mx-1" [ngClass]="'px-2' + ' ' + input.config?.labelClasses">
-				<span *ngIf="input?.config?.translationsPrefix">
+			<span class="fs-16 label mt-1 mx-1" [ngClass]="'px-1' + ' ' + input.config?.labelClasses">
+				<span *ngIf="input?.config?.translationsPrefix" class="title-header">
 					{{
 						(checkBox.label
 							? input?.config?.translationsPrefix + '.' + checkBox.label
@@ -132,8 +137,17 @@
 				<span *ngIf="!input?.config?.translationsPrefix">
 					{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
 				</span>
+				<span class="text-primary" *ngIf="checkBox?.secondary_label">
+					({{ checkBox.secondary_label | translate }})
+				</span>
 			</span>
-			<span class="checkmark"></span>
+			<span
+				[ngClass]="{
+					slider: input.config?.isSwitch,
+					checkmark: !input.config?.isSwitch,
+					'd-none': input.config?.isDot
+				}"
+			></span>
 		</label>
 	</div>
 </div>

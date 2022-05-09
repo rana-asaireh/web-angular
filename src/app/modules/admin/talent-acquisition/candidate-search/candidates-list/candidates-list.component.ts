@@ -3,7 +3,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Component, Input, OnInit, Output, EventEmitter, OnChanges, AfterViewInit } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
@@ -13,23 +13,26 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Component({
 	selector: 'hyr-candidates-list',
 	templateUrl: './candidates-list.component.html',
 	styleUrls: ['./candidates-list.component.scss'],
 })
-export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit {
+export class CandidatesListComponent implements OnInit, AfterViewInit {
 	@Input() candidates!: JobSeekers | undefined;
 	@Input() title = '';
 	@Input() hideStatus = false;
 	@Input() filters: Filters | null = null;
 	@Input() reInitFilterCategoryList = false;
+	@Input() searchData!: ElasticResponse;
 	@Output() removedFromFolder = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() filterSubmitted = new EventEmitter();
 	@Output() searchReset = new EventEmitter();
+	@Output() queryParamsChanged = new EventEmitter();
 	searchBarForm: FormGroup = new FormGroup({});
 	currency = '';
 	filterSchema!: FilterValueSchema[];
@@ -56,7 +59,9 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
 
-	ngOnChanges(): void {}
+	queryParamsUpdated(): void {
+		this.queryParamsChanged.emit();
+	}
 
 	ngAfterViewInit(): void {
 		const term = this.route.snapshot?.queryParams?.term;
@@ -113,8 +118,8 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 		this.reInitFilterCategoryList = false;
 		this.processFilterService.setupURLFilters(
 			{
-				term: $event.query,
 				...this.route.snapshot.queryParams,
+				term: $event.query,
 			},
 			this.filterSchema,
 		);

@@ -23,6 +23,7 @@
 							[disableReset]="disableReset"
 							[ngbTooltip]="'others.search_bar_hint' | translate"
 							class="w-100"
+							placement="bottom"
 						></hyr-search-bar>
 					</div>
 					<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
@@ -87,6 +88,14 @@
 							</ng-template>
 						</ngb-panel>
 					</ngb-accordion>
+					<hyr-dynamic-filters
+						[searchData]="searchData"
+						[reInitFilterCategoryList]="reInitFilterCategoryList"
+						[isStaticFilterChanged]="isStaticFilterChanged"
+						(dynamicFilterChanged)="dynamicFilterChanged()"
+						(resetIsStaticFilterChanged)="resetIsStaticFilterChanged()"
+						*ngIf="searchData"
+					></hyr-dynamic-filters>
 				</form>
 			</ng-template>
 		</ngb-panel>

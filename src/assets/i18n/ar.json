@@ -380,6 +380,7 @@
 			"job-extra-fields_update": "تحديث الحقول الإضافية للوظيفة",
 			"job-extra-fields_delete": "حذف الحقول الإضافية للوظيفة",
 			"job-exportable-fields": "اذونات الحقول القابلة للتصدير الى اكسل",
+			"job-exportable-fields_list": "قائمة حقول  الوظائف القابلة للتصدير",
 			"job-exportable-fields_create": "إنشاء حقول الوظائف القابلة للتصدير",
 			"job-exportable-fields_update": "تحديث حقول العمل القابلة للتصدير",
 			"evaluationFormThemes": "موضوعات استمارة التقييم",
@@ -730,7 +731,15 @@
 			"registrationForm_delete": "حذف نموذج التسجيل",
 			"registrationForm_reorder": "ترتيب نموذج التسجيل",
 			"registrationForm_action": "احداث نموذج التسجيل",
-			"Onboarding officer": "اخصائي التهيئة"
+			"Onboarding officer": "اخصائي التهيئة",
+			"noticePeriods":"فترات الاخطار",
+            "noticePeriods_create":"انشاء فترات الاخطار",
+            "noticePeriods_update":"تحديث فترات الاخطار",
+            "noticePeriods_delete":"حذف فترات الاخطار",
+			"exportableFields": "حقول قابلة للتصدير",
+            "exportableFields_list": "قائمة الحقول قابلة للتصدير",
+            "exportableFields_create": "انشاء الحقول قابلة للتصدير",
+            "exportableFields_update": "تحديث الحقول قابلة للتصدير"
 		},
 		"evaluation_form": {
 			"select_category": "اختر الفئة",
@@ -835,6 +844,7 @@
 			"create": "إنشاء منظمة جديدة",
 			"update": "منظمة التحديث",
 			"name": "اسم",
+			"level_name":"اسم المستوى",
 			"unit_name_in_AR": "اسم الوحدة بالعربية",
 			"unit_name_in_EN": "اسم الوحدة بالانجليزية",
 			"Actions": "أجراءات",
@@ -1138,6 +1148,8 @@
 			"please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة"
 		},
 		"form_builder": {
+            "use_as_filter": "استعمال ك مُرشح",
+            "show_filter_as": "عرض المُرشح ك",
 			"label": "ملصق",
 			"placeholder": "ملصق المدخل",
 			"input_validation": "التحقق من صحة المدخلات",
@@ -1162,6 +1174,7 @@
 			"with_comment": "مع تعليق",
 			"please_clarify_your_answer": "الرجاء توضيح اجابتك",
 			"text_input": "مدخل نص",
+            "slider": "شريط منزلق",
 			"free_text": "نص حر",
 			"multiple_choices": "خيارات متعددة",
 			"single_choices": "خيار واحد",
@@ -1169,8 +1182,10 @@
 			"dropdown_list": "قائمة منسدلة",
 			"upload": "تحميل",
 			"date": "التاريخ",
+            "date_range": "نطاق التاريخ",
 			"phone": "الهاتف",
 			"composite": " مركب",
+            "configs": "الاعدادات",
 			"dynamic_document": "محتوى مخصص",
 			"reg_form_builder": "صانع نماذج التسجيل",
 			"fields_builder": "صانع الحقول",
@@ -1266,7 +1281,7 @@
 			"is_unique": "فريد",
 			"set_as_background": "وضع كخلفية",
 			"composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
-			"same_field_already_added": "الخقل المركب يحتوي نفس الحقل مضاف مسبقا",
+			"same_field_already_added": "الحقل المركب يحتوي نفس الحقل مضاف مسبقا",
 			"flat_field": "حقل مسطح"
 		},
 		"dictionary": {
@@ -1539,6 +1554,8 @@
 		"Document": "المستند"
 	},
 	"job_seeker": {
+		"view_job_details_button": "تفاصيل المقابلة",
+		"interview_details": "تفاصيل المقابلة",
 		"contact_details": "معلومات التواصل",
 		"view_all_jobs": "عرض جميع الوظائف",
 		"registration_form": "نموذج التسجيل",
@@ -1553,7 +1570,7 @@
 		"date_of_birth": "تاريخ الولادة",
 		"current_country_of_residence": "بلد الإقامة الحالي",
 		"current_city_of_residence": "مدينة الإقامة الحالية",
-		"visa_status": "حالة التأشيرة",
+		"visa_status": "حالة الاقامة",
 		"nationality": "جنسية",
 		"mobile_number": "رقم الهاتف المحمول",
 		"visual_information": "المعلومات البصرية",
@@ -1862,7 +1879,9 @@
 		"clear": "مسح",
 		"download_all": "تحميل الكل",
 		"or": "أو",
-		"advanced_filter": "تصفية متقدم"
+		"advanced_filter": "تصفية متقدم",
+		"create": "إنشاء",
+		"back": "عودة"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1980,7 +1999,7 @@
 		"years_of_experience_to": "ل",
 		"skills": "مهارات",
 		"languages_known": "انا اعرف اللغات",
-		"visa_status": "حالة التأشيرة",
+		"visa_status": "حالة الاقامة",
 		"country": "دولة",
 		"gender": "جنس تذكير أو تأنيث",
 		"driving_license": "رخصة قيادة",
@@ -2178,6 +2197,8 @@
 		"candidates": "المرشحون",
 		"time_slots": "الفترات الزمنية",
 		"bulk_interview": "مقابلة جماعية",
+		"cant_bulk_interview_msg": "جميع التطبيقات المختارة لديها بالفعل مقابلات",
+		"number_of_selected_interviewees": "عدد من تم اختيارهم من المقابلات :",
 		"timezone": "المنطقة الزمنية",
 		"Invitations_details": "تفاصيل الدعوات",
 		"ends_must_greator_start": "وقت الانتهاء يجب ان يكون اكبر من وقت البداية",

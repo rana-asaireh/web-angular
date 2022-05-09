@@ -60,7 +60,7 @@
 		<div class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3">
 			<div class="d-flex flex-column col-md-5 px-0" *ngIf="profile.skills.length && !jobseekerSkills.length">
 				<span class="fs-14 text-headings">{{ 'talent_acquisition.skills' | translate }}</span>
-				<div *ngFor="let field of profile.skills" class="mb-1 fs-12">
+				<div *ngFor="let field of profile.skills.slice(0, 3)" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
 			</div>
