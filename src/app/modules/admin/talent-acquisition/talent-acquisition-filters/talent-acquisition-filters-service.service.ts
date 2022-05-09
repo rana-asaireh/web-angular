@@ -334,6 +334,7 @@ export class TalentAcquisitionFiltersServiceService {
 								config: {
 									classes: 'w-100',
 									hideTopLabel: true,
+									filterStyle: true,
 								},
 							}),
 							new Checkbox({
@@ -342,6 +343,7 @@ export class TalentAcquisitionFiltersServiceService {
 								config: {
 									classes: 'w-100',
 									hideTopLabel: true,
+									filterStyle: true,
 								},
 							}),
 							new Checkbox({
@@ -350,6 +352,7 @@ export class TalentAcquisitionFiltersServiceService {
 								config: {
 									classes: 'w-100',
 									hideTopLabel: true,
+									filterStyle: true,
 								},
 							}),
 						],
@@ -650,6 +653,7 @@ export class TalentAcquisitionFiltersServiceService {
 						config: {
 							classes: 'w-100',
 							hideTopLabel: true,
+							filterStyle: true,
 						},
 					}),
 					new Checkbox({
@@ -658,6 +662,7 @@ export class TalentAcquisitionFiltersServiceService {
 						config: {
 							classes: 'w-100',
 							hideTopLabel: true,
+							filterStyle: true,
 						},
 					}),
 					new Checkbox({
@@ -666,6 +671,7 @@ export class TalentAcquisitionFiltersServiceService {
 						config: {
 							classes: 'w-100',
 							hideTopLabel: true,
+							filterStyle: true,
 						},
 					}),
 				],
@@ -709,6 +715,7 @@ export class TalentAcquisitionFiltersServiceService {
 							config: {
 								classes: 'w-100',
 								hideTopLabel: true,
+								filterStyle: true,
 							},
 						}),
 						new Checkbox({
@@ -717,6 +724,7 @@ export class TalentAcquisitionFiltersServiceService {
 							config: {
 								classes: 'w-100',
 								hideTopLabel: true,
+								filterStyle: true,
 							},
 						}),
 						new Checkbox({
@@ -725,6 +733,7 @@ export class TalentAcquisitionFiltersServiceService {
 							config: {
 								classes: 'w-100',
 								hideTopLabel: true,
+								filterStyle: true,
 							},
 						}),
 					],
@@ -745,6 +754,7 @@ export class TalentAcquisitionFiltersServiceService {
 							config: {
 								classes: 'w-100',
 								hideTopLabel: true,
+								filterStyle: true,
 							},
 						}),
 						new Checkbox({
@@ -753,6 +763,7 @@ export class TalentAcquisitionFiltersServiceService {
 							config: {
 								classes: 'w-100',
 								hideTopLabel: true,
+								filterStyle: true,
 							},
 						}),
 						new Checkbox({
@@ -761,6 +772,7 @@ export class TalentAcquisitionFiltersServiceService {
 							config: {
 								classes: 'w-100',
 								hideTopLabel: true,
+								filterStyle: true,
 							},
 						}),
 						new Checkbox({
@@ -769,6 +781,7 @@ export class TalentAcquisitionFiltersServiceService {
 							config: {
 								classes: 'w-100',
 								hideTopLabel: true,
+								filterStyle: true,
 							},
 						}),
 					],
@@ -788,6 +801,7 @@ export class TalentAcquisitionFiltersServiceService {
 						config: {
 							classes: 'w-100',
 							hideTopLabel: true,
+							filterStyle: true,
 						},
 					}),
 					new Checkbox({
@@ -796,6 +810,7 @@ export class TalentAcquisitionFiltersServiceService {
 						config: {
 							classes: 'w-100',
 							hideTopLabel: true,
+							filterStyle: true,
 						},
 					}),
 					new Checkbox({
@@ -804,6 +819,7 @@ export class TalentAcquisitionFiltersServiceService {
 						config: {
 							classes: 'w-100',
 							hideTopLabel: true,
+							filterStyle: true,
 						},
 					}),
 					new Checkbox({
@@ -812,6 +828,7 @@ export class TalentAcquisitionFiltersServiceService {
 						config: {
 							classes: 'w-100',
 							hideTopLabel: true,
+							filterStyle: true,
 						},
 					}),
 				],

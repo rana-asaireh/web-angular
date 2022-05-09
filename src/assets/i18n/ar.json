@@ -1148,6 +1148,8 @@
 			"please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة"
 		},
 		"form_builder": {
+            "use_as_filter": "استعمال ك مُرشح",
+            "show_filter_as": "عرض المُرشح ك",
 			"label": "ملصق",
 			"placeholder": "ملصق المدخل",
 			"input_validation": "التحقق من صحة المدخلات",
@@ -1172,6 +1174,7 @@
 			"with_comment": "مع تعليق",
 			"please_clarify_your_answer": "الرجاء توضيح اجابتك",
 			"text_input": "مدخل نص",
+            "slider": "شريط منزلق",
 			"free_text": "نص حر",
 			"multiple_choices": "خيارات متعددة",
 			"single_choices": "خيار واحد",
@@ -1179,8 +1182,10 @@
 			"dropdown_list": "قائمة منسدلة",
 			"upload": "تحميل",
 			"date": "التاريخ",
+            "date_range": "نطاق التاريخ",
 			"phone": "الهاتف",
 			"composite": " مركب",
+            "configs": "الاعدادات",
 			"dynamic_document": "محتوى مخصص",
 			"reg_form_builder": "صانع نماذج التسجيل",
 			"fields_builder": "صانع الحقول",
@@ -1276,7 +1281,7 @@
 			"is_unique": "فريد",
 			"set_as_background": "وضع كخلفية",
 			"composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
-			"same_field_already_added": "الخقل المركب يحتوي نفس الحقل مضاف مسبقا",
+			"same_field_already_added": "الحقل المركب يحتوي نفس الحقل مضاف مسبقا",
 			"flat_field": "حقل مسطح"
 		},
 		"dictionary": {

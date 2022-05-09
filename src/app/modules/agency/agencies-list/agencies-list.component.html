@@ -6,10 +6,11 @@
 				class="pr-3"
 				[formGroup]="filtersFormGroup"
 				[sections]="filterSections"
+				[reInitFilterCategoryList]="reInitFilterCategoryList"
 				(formSubmitted)="filterChanged($event, true)"
 				(filterChanged)="filterChanged($event)"
 				(searchReset)="reset()"
-				[reInitFilterCategoryList]="reInitFilterCategoryList"
+				(queryParamsChanged)="queryParamsChanged()"
 			></hyr-left-side-filter>
 		</ng-container>
 	</div>
