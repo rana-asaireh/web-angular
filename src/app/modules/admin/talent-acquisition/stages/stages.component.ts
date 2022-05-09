@@ -585,10 +585,16 @@ export class StagesComponent implements OnInit {
 			{
 				name: 'grading_system',
 				control: formGroupValue?.educationalInformation?.grading_system,
+				single: true,
 			},
 			{
-				name: 'education_grade',
-				control: formGroupValue?.educationalInformation?.education_grade,
+				name: 'education_grade_from',
+				control: formGroupValue?.educationalInformation?.education_grade_from,
+				single: true,
+			},
+			{
+				name: 'education_grade_to',
+				control: formGroupValue?.educationalInformation?.education_grade_to,
 				single: true,
 			},
 		];

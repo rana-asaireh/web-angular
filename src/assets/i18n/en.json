@@ -2720,7 +2720,11 @@
         "manual": "Manual",
         "generated": "Generated",
         "generated_hint": "Link generation is only supported to work and school accounts",
-        "grading_system": "Grading System"
+        "grading_system": "Grading System",
+        "grading_system4": "4",
+        "grading_system5": "5",
+        "grading_system7": "7",
+        "grading_system100": "100"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
