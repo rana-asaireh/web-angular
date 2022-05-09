@@ -281,13 +281,13 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-extra-fields/{id}`,
 			delete: `${environment.apiPath}/job-extra-fields/{id}`,
 		},
-		jobExportableFields: {
-			getAll: `${environment.apiPath}/job-exportable-fields/`,
-			findOne: `${environment.apiPath}/job-exportable-fields/find-one`,
-			getItem: `${environment.apiPath}/job-exportable-fields/{id}`,
-			create: `${environment.apiPath}/job-exportable-fields/`,
-			updateAll: `${environment.apiPath}/job-exportable-fields`,
-			update: `${environment.apiPath}/job-exportable-fields/{id}`,
+		exportableFields: {
+			getAll: `${environment.apiPath}/exportable-fields/`,
+			findOne: `${environment.apiPath}/exportable-fields/find-one`,
+			getItem: `${environment.apiPath}/exportable-fields/{id}`,
+			create: `${environment.apiPath}/exportable-fields/`,
+			updateAll: `${environment.apiPath}/exportable-fields`,
+			update: `${environment.apiPath}/exportable-fields/{id}`,
 		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
@@ -422,6 +422,7 @@ export const apiPaths = {
 			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,
 			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
 			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
+			exportApplications: `${environment.apiPath}/job-applications/export`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -444,6 +445,7 @@ export const apiPaths = {
 			reShareWithJobPostingProviders: `${environment.apiPath}/job-post/share`,
 			shareWithJobSeekerViaEmail: `${environment.apiPath}/job-post/share-via-email`,
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
+			jobReport: `${environment.apiPath}/job-post/{id}/report`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -607,6 +609,9 @@ export const apiPaths = {
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
+	},
+	filters: {
+		getDynamicSearchableFields: `${environment.apiPath}/job-seeker-form-fields/searchable`,
 	},
 	technical_settings: {
 		technicalSettings: `${environment.apiPath}/technical-settings`,

@@ -35,6 +35,7 @@ import {
 	FIXED_ROLES_KEYS,
 	INPUT_BUILDER_TYPES,
 	LOOKUPS,
+	LANGUAGE,
 	UNLIMITED,
 } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
@@ -66,6 +67,7 @@ import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -143,7 +145,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'numberOfVacancies',
 		type: 'number',
 		label: 'man_power_plan.number_of_vacancies',
-		validation: { required: true },
+		validation: {
+			required: true,
+			min: 0,
+		},
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -476,7 +481,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'monthly_salary_range',
-			groupClasses: 'col-md-6 mb-3',
+			groupClasses: 'col-md-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
@@ -495,10 +500,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'salary_currency',
-			groupClasses: 'col-md-6',
+			groupClasses: 'col-md-3',
 			children: [
 				{
-					classes: 'col-md-6',
+					classes: 'col-md',
 					key: 'salaryCurrency',
 					placeHolder: 'salary_currency',
 					options: [],
@@ -510,10 +515,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'joining_date',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6 mb-3',
 			children: [
 				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
-				{ classes: 'col-md-5 p-0', key: 'immediately' },
+				{ classes: 'col-md-5', key: 'immediately' },
 			],
 			disabled: false,
 		},
@@ -838,7 +843,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationForms: RegistrationForm[] = [];
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
-		label: 'man_power_plan.registration_forms',
+		label: 'man_power_plan.targeted_jobseeker_registration_forms',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -848,7 +853,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	certificates: DynamicInput = {
 		key: 'certificates',
 		placeholder: '',
-		label: '',
+		label: 'settings.dropdown_values.certificates',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.CERTIFICATES,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -856,7 +861,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			exists: false,
 		},
 		config: {
-			hideTopLabel: true,
 			multiple: true,
 		},
 		options: [],
@@ -865,15 +869,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	ageGroup: DynamicInput = {
 		key: 'age_group',
 		placeholder: '',
-		label: '',
+		label: 'man_power_plan.age_group',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.AGE_GROUPS,
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		validations: {
 			exists: false,
-		},
-		config: {
-			hideTopLabel: true,
 		},
 		options: [],
 	};
@@ -926,6 +927,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	};
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
+	language = LANGUAGE.EN;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -949,9 +951,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private currenciesService: CurrenciesService,
 		private lookupsService: LookupsService,
+		private translateFieldService: TranslateFieldService,
 	) {}
 
 	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
 		this.form.addControl('job_questions_groups', new FormControl(''));
@@ -1031,31 +1035,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	loadCurrencies(params: { term?: string; loadDefault?: boolean }): void {
 		this.currenciesService.getAllCurrencies({ name: params.term || '' }).subscribe(data => {
 			this.populateDropdownValues(data, 'salaryCurrency');
-			if (
-				params.loadDefault &&
-				!this.form.value.salaryCurrency &&
-				this.websiteSettings?.default_currency_obj?._id
-			) {
-				this.assignDefaultCurrency();
+			if (params.loadDefault && !this.form.value.salaryCurrency) {
+				this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+					if (websiteSettings.default_currency_obj) {
+						this.assignDefaultCurrency(websiteSettings);
+					}
+				});
 			}
 		});
 	}
 
-	assignDefaultCurrency(): void {
+	assignDefaultCurrency(websiteSettings: WebsiteSettings): void {
 		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
 		if (currencyField) {
-			const defaultCurrencyExistsInOptions = currencyField.options?.some(
-				option => option.key === this.websiteSettings.default_currency_obj?._id,
-			);
-			if (!defaultCurrencyExistsInOptions) {
-				currencyField.options?.push({
+			currencyField.configs = {
+				currentOption: {
 					id: -1,
-					key: this.websiteSettings.default_currency_obj?._id,
-					value: this.websiteSettings.default_currency_obj?.name,
-				});
-			}
+					key: websiteSettings.default_currency_obj?._id,
+					value: websiteSettings.default_currency_obj?.name,
+				},
+			};
 			this.form.patchValue({
-				salaryCurrency: this.websiteSettings.default_currency_obj?._id,
+				salaryCurrency: websiteSettings.default_currency_obj?._id,
 			});
 		}
 	}
@@ -1200,12 +1201,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						});
 					}
 				});
-				this.onOrgStructureChange({ id: template.org_structure });
-				const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
-					const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);
-					acc[key] = template.org_structure_units ? template.org_structure_units[index] : undefined;
-					return acc;
-				}, {});
 				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
 					(acc: any, current) => {
 						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
@@ -1219,10 +1214,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 					{},
 				);
-				if (!orgStructureLevels) {
-					this.form.get('orgStructureLevels')?.reset();
-					this.form.get('orgStructureLevels')?.enable();
-				}
 				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
@@ -1233,7 +1224,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					job_code: template.job_code,
 					functionalArea: template.functional_area?._id,
 					orgStructure: template.org_structure,
-					...(orgStructureLevels && { orgStructureLevels }),
 					salaryScaleLevels,
 					minimumEducation: template.minimum_education ? template.minimum_education?._id : null,
 					languagesKnown: template.languages ? template.languages?.map(language => language._id) : null,
@@ -1241,9 +1231,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceFrom: template.years_of_experience_from,
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
-				this.selectedOrgStructure?.levels.forEach(level => {
-					this.onOrgStructureLevelUnitSelected(level, false);
-				});
+				this.assignTemplateOrgStructure(template);
 			});
 		}
 	}
@@ -1364,6 +1352,27 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	assignTemplateOrgStructure(template: JobTemplate): void {
+		this.updateOrgStructureRelatedData({ id: template.org_structure }).subscribe(() => {
+			this.ref.detectChanges();
+			const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
+				const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);
+				acc[key] = template.org_structure_units ? template.org_structure_units[index] : undefined;
+				return acc;
+			}, {});
+			this.form.patchValue({
+				...(orgStructureLevels && { orgStructureLevels }),
+			});
+			if (!orgStructureLevels) {
+				this.form.get('orgStructureLevels')?.reset();
+				this.form.get('orgStructureLevels')?.enable();
+			}
+			this.selectedOrgStructure?.levels.forEach(level => {
+				this.onOrgStructureLevelUnitSelected(level, false);
+			});
+		});
+	}
+
 	salaryScaleUnitChanged(): void {
 		// get selected scale units from salaryScaleLevels control
 		const selectedScaleUnits: string[] = Object.values(this.form.value.salaryScaleLevels).filter(
@@ -1438,12 +1447,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	translateField(item: any, key: string): string {
+		return this.translateFieldService.translateField(item, key);
+	}
+
 	setupFieldCurrentOption(field: JobPostField, valueFromSettings: DropdownListItem): void {
 		if (!field.options?.some(option => option.key === valueFromSettings._id)) {
 			field.options?.push({
 				id: -1,
 				key: valueFromSettings._id,
-				value: valueFromSettings.job_post,
+				value: this.translateField(valueFromSettings, 'job_post'),
 			});
 		}
 	}
@@ -1463,7 +1476,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadBenefits();
 			this.getStages();
 			this.loadCurrencies({ loadDefault: true });
-			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 
@@ -1731,13 +1743,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							item.key === this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel)
 						);
 					});
-					if (!firstCall) {
-						const control = this.orgStructureLevelControlLevels.get(
-							this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel),
-						);
-						control?.reset();
-						this.onOrgStructureLevelUnitRemoved(nextLevel, nextLevelIndex);
-					}
 					if (schema) {
 						schema.options?.splice(0, schema.options?.length);
 						nextLevel.units.forEach((un, index) => {
@@ -1987,7 +1992,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
 					if (userCity && userCity.country === this.selectedCountry) {
-						const userCityExist = response.docs.some((city: { key: string }) => city.key === userCity?._id);
+						const userCityExist = response.docs.some((city: { _id: string }) => city._id === userCity?._id);
 						if (!userCityExist) {
 							response.docs.unshift({
 								...userCity,

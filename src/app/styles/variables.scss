@@ -28,6 +28,7 @@ $gold: #edb249;
 $facebook: #1877f2;
 $linkedin: #0077b5;
 $theme-colors: () !default;
+$placeholder-color: #999;
 
 $theme-colors: map-merge(
 	(
@@ -44,6 +45,7 @@ $theme-colors: map-merge(
 		'black': $black,
 		'body-color': $body-color,
 		'gold': $gold,
+		'placeholder-color': $placeholder-color,
 	),
 	$theme-colors
 );

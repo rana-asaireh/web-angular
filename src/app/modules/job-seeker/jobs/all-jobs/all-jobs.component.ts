@@ -185,6 +185,10 @@ export class AllJobsComponent implements OnInit {
 		});
 	}
 
+	filterSelected(event: any): void {
+		this.filterChanged(event, false);
+	}
+
 	filterChanged(event: any, isOnLoad = true, keepUrl = false): void {
 		const formGroupValue = event?.formGroupValue || event;
 		this.filterSchema = [

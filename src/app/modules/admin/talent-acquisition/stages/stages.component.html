@@ -35,6 +35,9 @@
 			(filter)="filter($event)"
 			(searchReset)="reset()"
 			[filters]="filters || null"
+			[searchData]="searchData"
+			[reInitFilterCategoryList]="true"
+			(queryParamsChanged)="getApplicantsList(jobId, activeStage._id, 1, urlParams)"
 		>
 		</hyr-talent-acquisition-filters>
 	</div>
@@ -53,12 +56,14 @@
 				(cvUploaded)="cvUploaded($event)"
 				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
 				(questionnaireFilterSubmitted)="questionnaireFilterSubmitted($event)"
+				(sortApplicantsClicked)="sortApplicantsClicked($event)"
 				[stagesList]="stagesList"
 				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>
 		</div>
 		<div class="mb-3" *ngIf="selectionActions?.length || (activeStage?._id && !activeStage?.final_stage)">
 			<hyr-selection-bar
+				[activeStage]="activeStage"
 				[showSelectAllPages]="applicantsList.totalPages > 1"
 				[selectedItems]="selectedApplicantsIds"
 				[actions]="selectionActions"
@@ -69,10 +74,6 @@
 			></hyr-selection-bar>
 		</div>
 		<hyr-applicant-card
-			[selectable]="
-				!!(activeStage?._id && !activeStage?.final_stage && !interviewStage) ||
-				(interviewStage && !applicantData?.interview_slot && !applicantData?.interview)
-			"
 			[interviewStage]="interviewStage"
 			[actions]="actions"
 			(applicantToggled)="applicantToggled($event)"
@@ -81,6 +82,8 @@
 			[jobDetails]="jobDetails"
 			[defaultCurrency]="defaultCurrency"
 			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
+			(candidateMovedToNextStage)="candidateMovedToNextStage()"
+			[jobApplicationInterview]="jobApplicationInterview"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
 		></hyr-applicant-card>
 		<hyr-no-results-found

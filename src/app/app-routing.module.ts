@@ -109,9 +109,9 @@ const routes: Routes = [
 					),
 			},
 			{
-				path: 'job-exportable-fields',
+				path: 'exportable-fields',
 				loadChildren: () =>
-					import('./modules/admin/job-exportable-fields/job-exportable-fields.module').then(
+					import('./modules/admin/exportable-fields/exportable-fields.module').then(
 						m => m.JobExportableFieldsModule,
 					),
 			},

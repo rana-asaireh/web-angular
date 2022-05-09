@@ -129,7 +129,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		if (this.type?.value) {
 			if (this.formGroup?.value?.document) {
 				downloadFile(
-					apiPaths.files.getFile.replace('{file_key}', this.formGroup?.value?.document),
+					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.formGroup?.value?.document)),
 					this.formGroup?.value?.document,
 				);
 			}

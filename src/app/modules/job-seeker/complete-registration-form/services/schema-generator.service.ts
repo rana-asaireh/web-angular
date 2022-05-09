@@ -6,6 +6,7 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Injectable({
 	providedIn: 'root',
@@ -16,10 +17,10 @@ export class SchemaGeneratorService {
 	datePickerFields = ['start_date', 'end_date'];
 	checkboxFields = ['currently_studying', 'currently_working'];
 	dropdownFields = ['country', 'city', 'field_of_study', 'educational_qualification', 'grading_system', 'sector'];
-	tagMenuFields = ['roles_and_responsibilities', 'university_or_school'];
+	tagMenuFields = ['university_or_school'];
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
-
+	textAreaFields = ['roles_and_responsibilities'];
 	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = '', config = {}): InputBase {
 		fieldLabel = fieldLabel ? fieldLabel : key;
 		if (this.datePickerFields.includes(key)) {
@@ -100,6 +101,18 @@ export class SchemaGeneratorService {
 					canClearAll: false,
 					customTagHint: 'others.press_enter_to_add',
 					...config,
+				},
+			});
+		} else if (this.textAreaFields.includes(key)) {
+			return new TextArea({
+				key,
+				label: 'job_seeker.' + fieldLabel,
+				validation: {
+					required: true,
+				},
+				config: {
+					customTagHint: 'others.press_enter_to_add',
+					rows: 3,
 				},
 			});
 		} else {

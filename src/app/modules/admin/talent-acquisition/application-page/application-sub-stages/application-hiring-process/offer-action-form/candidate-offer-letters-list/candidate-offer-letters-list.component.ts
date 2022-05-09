@@ -54,7 +54,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	previewOffer(): void {
 		if (this.activeOffer.offer_file) {
 			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', this.activeOffer.offer_file),
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)),
 				this.activeOffer.offer_file,
 			);
 		}

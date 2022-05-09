@@ -12,10 +12,10 @@ export const ADMIN_ROLES = {
 	JOB_EXTRA_FIELDS_CREATE: 'job_extra_fields_create',
 	JOB_EXTRA_FIELDS_UPDATE: 'job_extra_fields_update',
 	JOB_EXTRA_FIELDS_DELETE: 'job_extra_fields_delete',
-	JOB_EXPORTABLE_FIELDS_LIST: 'job_exportable_fields_list',
-	JOB_EXPORTABLE_FIELDS_CREATE: 'job_exportable_fields_create',
-	JOB_EXPORTABLE_FIELDS_UPDATE: 'job_exportable_fields_update',
-	JOB_EXPORTABLE_FIELDS_DELETE: 'job_exportable_fields_delete',
+	EXPORTABLE_FIELDS_LIST: 'exportableFields_list',
+	EXPORTABLE_FIELDS_CREATE: 'exportableFields_create',
+	EXPORTABLE_FIELDS_UPDATE: 'exportableFields_update',
+	EXPORTABLE_FIELDS_DELETE: 'exportableFields_delete',
 	ADMINS_LIST: 'admins_list',
 	ADMINS_UPDATE: 'admins_update',
 	ADMINS_CREATE: 'admins_create',
@@ -161,6 +161,8 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
 	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
 	JOB_APPLICATION_DOWNLOAD_PROFILE: 'download_profile',
+	JOB_APPLICATION_EXPORT: 'jobApplication_export',
+	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
@@ -248,6 +250,7 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_CREATE: 'noticePeriods_create',
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
+	JOB_POST_REPORT: 'jobPost_report',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -440,6 +443,8 @@ export const JOB_POST_ITEM_ACTIONS = {
 	COPY_JOB_POST: 'copy_job_post',
 	SHARE_WITH_JOB_PROVIDER: 'share_with_job_provider',
 	EXPORT_JOB: 'export_job',
+	EXPORT_APPLICATIONS: 'export_applications',
+	GENERATE_REPORT: 'generate_report',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [
@@ -509,6 +514,16 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
+};
+
+export const EXTENDED_INPUT_BUILDER_TYPES = {
+	SLIDER: 'slider',
+	DATE_RANGE: 'date_range',
+};
+
+export const SLIDER_INITIAL_VALUES = {
+	MIN: 0,
+	MAX: 10000,
 };
 
 export const INPUT_DEPENDENCY_ACTIONS = {
@@ -591,11 +606,6 @@ export enum DROPDOWN_VALUES {
 	NOTICE_PERIODS = 'noticePeriods',
 }
 
-export const COPY_JOB_POST_TYPES = {
-	NEW_VACANCY: 'new_vacancy',
-	REPLACEMENT: 'replacement',
-};
-
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',
 	APPROVED: 'approved',
@@ -612,11 +622,11 @@ export const META_TAGS_NAMES = {
 };
 export const VISA_STATUSES_KEYS = {
 	ANY: 'any',
-	NO_VISA: 'no_visa',
-	TOURIST: 'tourist',
-	RESIDENT_VISA_TRANSFERABLE: 'residant_visa_transferable',
-	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
-	CITIZEN: 'citizen',
+	NO_VISA: 'No Visa',
+	TOURIST: 'Tourist',
+	RESIDENT_VISA_TRANSFERABLE: 'Residant Visa - Transferable',
+	RESIDENT_VISA_NON_TRANSFERABLE: 'Residant Visa - Non Transferable',
+	CITIZEN: 'Citizen',
 };
 export const HIDDEN_FIELDS = {
 	NATIONALITY: 'nationality',
@@ -811,4 +821,14 @@ export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const LOOKUPS = {
 	ALL_CITIES_OPTION: 'ALL_CITIES_OPTION',
 	BOTH_GENDER_OPTION: 'BOTH_GENDER_OPTION',
+};
+
+export const EXPORTABLE_FIELD_TYPE = {
+	JOB_POST: 'job-post',
+	JOB_APPLICATION: 'job-application',
+};
+export const REQUISITION_TYPES = {
+	NEW_VACANCY: 'new_vacancy',
+	REPLACEMENT: 'replacement',
+	ADDITIONAL: 'additional',
 };

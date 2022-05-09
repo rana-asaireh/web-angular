@@ -197,6 +197,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 						value: '',
 						config: {
 							classes: 'w-100',
+							autoHideDialCode: true,
 						},
 						placeholder: 'talent_acquisition.enter_mobile_number',
 					}),
@@ -322,7 +323,10 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 	downloadBulkCvTemplate(): void {
 		this.agencyService.getBulkCvTemplate().subscribe((fileData: { file_key: string }) => {
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
+				fileData.file_key,
+			);
 		});
 	}
 }

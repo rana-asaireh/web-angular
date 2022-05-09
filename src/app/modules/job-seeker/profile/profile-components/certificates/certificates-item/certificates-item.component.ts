@@ -16,7 +16,10 @@ export class CertificatesItemComponent implements OnInit {
 	constructor(public translateService: TranslateService) {}
 
 	getCertificate(): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', this.field.document), this.field.document);
+		downloadFile(
+			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.field.document)),
+			this.field.document,
+		);
 	}
 
 	ngOnInit(): void {}

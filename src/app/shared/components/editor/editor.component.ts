@@ -97,7 +97,10 @@ export class EditorComponent implements OnInit, OnChanges {
 			init: (editor: any) => {
 				const insertImageElement = (fileKey: string): void => {
 					const imageElement = editor.document.createElement('img');
-					imageElement.setAttribute('src', apiPaths.files.getFile.replace('{file_key}', fileKey));
+					imageElement.setAttribute(
+						'src',
+						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
+					);
 					editor.insertElement(imageElement);
 				};
 				const fileDialog = document.createElement('input');

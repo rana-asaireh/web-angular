@@ -35,6 +35,7 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -67,6 +68,7 @@ export class StagesComponent implements OnInit {
 	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
+	selectedApplicantsIdsForBulkInterview: string[] = [];
 	filters: Filters | null = null;
 	searchQuery: { page?: number; job_post?: string; stage?: string; questionnaire_filters?: string } = {};
 	websiteSettings!: WebsiteSettings;
@@ -80,6 +82,9 @@ export class StagesComponent implements OnInit {
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	msalAuthSubscription!: Subscription;
+	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
+	searchData!: ElasticResponse;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -110,6 +115,23 @@ export class StagesComponent implements OnInit {
 			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.setupStagesList(data.stages_clone);
 		});
+	}
+
+	candidateMovedToNextStage(): void {
+		this.getJobDetails(this.jobId, true);
+	}
+	loadJobRecruiters(jobRecruiters: Admin[]): void {
+		this.jobRecruiters = jobRecruiters;
+		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
+		   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
+		   access correctly */
+		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+			// this means this is the hiring manager of the job
+			// show only the download cv action
+			this.actions.push('show_applicant_cv');
+		} else {
+			this.actions = [];
+		}
 	}
 
 	getWebsiteSettings(): void {
@@ -173,11 +195,12 @@ export class StagesComponent implements OnInit {
 			return;
 		}
 		this.selectedApplicantsIds = [];
+		this.selectedApplicantsIdsForBulkInterview = [];
+		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
-		this.interviewStage = !!this.activeStage?.actions?.filter(
-			action => action.name === APPLICATION_STAGES.INTERVIEW,
-		)?.length;
+		this.interviewStage =
+			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
 		if (this.interviewStage) {
 			this.selectionActions.push({
 				key: BULK_ACTIONS.INTERVIEW,
@@ -205,6 +228,7 @@ export class StagesComponent implements OnInit {
 				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
 			}),
 			...params,
+			...this.route.snapshot.queryParams,
 		};
 		if (stageId) {
 			this.searchQuery = {
@@ -214,6 +238,7 @@ export class StagesComponent implements OnInit {
 		}
 
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
+			this.searchData = JSON.parse(JSON.stringify(data));
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
@@ -223,6 +248,7 @@ export class StagesComponent implements OnInit {
 			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicantsList.limit);
 			scrollTo();
 		});
+		this.loadApplicationActiveInterview();
 	}
 
 	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
@@ -247,6 +273,7 @@ export class StagesComponent implements OnInit {
 			this.isLoading = true;
 			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(
 				() => {
+					this.stagesList[0].applications_count++;
 					this.isLoading = false;
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
@@ -262,6 +289,14 @@ export class StagesComponent implements OnInit {
 				_ => (this.isLoading = false),
 			);
 		}
+	}
+
+	sortApplicantsClicked($event: any): void {
+		this.urlParams = {
+			...this.urlParams,
+			sort: $event.rank ? $event.rank : null,
+		};
+		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
@@ -587,27 +622,64 @@ export class StagesComponent implements OnInit {
 		this.setAllSelected(event?.checked || false);
 	}
 
+	loadApplicationActiveInterview(): void {
+		this.applicantsList?.docs.forEach((application: Applicant) => {
+			const activeInterview = this.loadActiveInterviewAndEvaluationResults(
+				application._id,
+				application.current_stage.stage._id,
+			);
+			this.jobApplicationInterview.push({ application, activeInterview });
+		});
+	}
+
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
-				// in case of interview stage, we need to check that the application doesn't has interview or interview slot.
-				if (this.interviewStage && !application?.interview && !application?.interview_slot) {
-					this.selectedApplicantsIds.push(application._id);
-				} else if (!this.interviewStage) {
-					this.selectedApplicantsIds.push(application._id);
+				this.selectedApplicantsIds.push(application._id);
+				if (
+					application.current_stage.stage._id !== application.interview_slot_object?.stage ||
+					!application.interview_slot_object
+				) {
+					if (
+						!application.interview ||
+						application.current_stage.stage._id !== application.interview_object?.stage
+					) {
+						this.selectedApplicantsIdsForBulkInterview.push(application._id);
+					}
 				}
 			}
 			application.selected = selected;
 		});
 	}
 
+	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): boolean {
+		let hasActiveInterview = false;
+		this.talentAcquisitionService
+			.getInterviews({ active_interview: 'active' }, applicationId, '', stageId)
+			.subscribe(activeInterview => {
+				const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
+					.responseData;
+				hasActiveInterview = responseData.docs.length;
+			});
+		return hasActiveInterview;
+	}
+
 	selectionActionSubmit(event: { action: string; data: any }): void {
+		const numberOfInterviewees = this.numberOfApplicationWithActiveInterview(this.selectedApplicantsIds);
+		const allowedSelectedIds = this.selectedApplicantsIds.length - numberOfInterviewees;
 		if (event.action === BULK_ACTIONS.INTERVIEW) {
-			this.openBulkInterview();
+			if (!allowedSelectedIds) {
+				this.toastService.show('talent_acquisition.cant_bulk_interview_msg', {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+			this.openBulkInterview(allowedSelectedIds);
 		}
 	}
 
-	openBulkInterview(): void {
+	openBulkInterview(allowedSelectedIds: number): void {
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			size: 'lg',
 			centered: true,
@@ -615,13 +687,31 @@ export class StagesComponent implements OnInit {
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
 		modalReference.componentInstance.fullWidth = true;
+		modalReference.componentInstance.selectedInterviewees = allowedSelectedIds;
 		modalReference.result
 			.then(interviewData => {
-				this.doBulkInterview({ interview_details: interviewData, applications: this.selectedApplicantsIds });
+				this.doBulkInterview({
+					interview_details: interviewData,
+					applications: this.selectedApplicantsIdsForBulkInterview,
+				});
 			})
 			.catch(() => {});
 	}
 
+	numberOfApplicationWithActiveInterview(applications: string[]): number {
+		let numberOfApplicationWithActiveInterview = 0;
+		applications.forEach(application => {
+			const jobApplication = this.applicantsList.docs.find(applicant => applicant._id === application);
+			if (
+				(jobApplication?.interview &&
+					jobApplication.interview_object?.stage === jobApplication?.current_stage.stage._id) ||
+				jobApplication?.interview_slot_object?.stage === jobApplication?.current_stage.stage._id
+			) {
+				numberOfApplicationWithActiveInterview++;
+			}
+		});
+		return numberOfApplicationWithActiveInterview;
+	}
 	doBulkInterview(data: any): void {
 		if (
 			this.websiteSettings?.msteams_settings?.enabled &&
@@ -653,9 +743,9 @@ export class StagesComponent implements OnInit {
 	submitBulkInterview(data: any): void {
 		const endsAt = dateToTimeZoneUTC(
 			Date.UTC(
-				data.interview_details.date.year,
-				data.interview_details.date.month - 1,
-				data.interview_details.date.day,
+				data.interview_details.toDate.year,
+				data.interview_details.toDate.month - 1,
+				data.interview_details.toDate.day,
 				data.interview_details.toTime.hour,
 				data.interview_details.toTime.minute,
 				0,

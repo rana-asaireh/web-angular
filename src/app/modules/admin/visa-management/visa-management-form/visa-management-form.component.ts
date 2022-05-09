@@ -75,7 +75,7 @@ export class VisaManagementFormComponent implements OnInit {
 		label: 'settings.visa_management.issue_date',
 		validation: {
 			required: true,
-			min: this.minDate,
+			max: this.minDate.day,
 		},
 	});
 	visaStatus = new Radio({
@@ -174,7 +174,7 @@ export class VisaManagementFormComponent implements OnInit {
 
 	initializeForm(): void {
 		const today = generateDateObject(new Date(), true);
-		(this.issueDate.validation || {}).max = { ...today, day: today.day + 1 };
+		(this.issueDate.validation || {}).max = { ...today, day: today.day };
 		(this.endDate.validation || {}).min = { ...today, day: today.day + 1 };
 
 		this.issueDate.value = { ...today } as any;

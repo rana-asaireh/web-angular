@@ -30,6 +30,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	) {}
 
 	@Input() applicantData!: Applicant;
+	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -37,11 +38,12 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() openApplicationDetails = true;
 	@Input() hideTags = false;
 	@Input() showJobTitle = false;
-	@Input() selectable = false;
 	@Input() isSelected: boolean | undefined = false;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
+	@Output() candidateMovedToNextStage = new EventEmitter();
 	@Input() interviewStage = false;
+	hasPendingInterview = false;
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
@@ -65,6 +67,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
+		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage._id) {
+			this.hasPendingInterview = true;
+		}
 	}
 
 	canAddtags(): boolean {
@@ -112,6 +117,12 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		);
 	}
 
+	hasActiveInterview(): boolean {
+		if (this.applicantData.interview) {
+			return this.applicantData.interview_object?.stage === this.applicantData.current_stage.stage._id;
+		}
+		return false;
+	}
 	concatenateTags($event: any): void {
 		this.isTagSubmitButtonDisabled = true;
 		const tags = $event?.tags?.map((tag: any) => {

@@ -107,6 +107,11 @@ export class PermissionsService {
 					this.currentUserService.isRecruiter() ||
 					this.currentUserService.hasPermission(action))
 			);
+		} else if (action === 'move_candidate_to_next_stage') {
+			return (
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE)
+			);
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {
 				return (

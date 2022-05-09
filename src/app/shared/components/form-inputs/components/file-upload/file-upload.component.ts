@@ -99,12 +99,14 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 
 	validationFailed(validationError: ValidationError): void {
-		this.toastService.show(
-			this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
-				size: this.input?.config?.fileMaxSize || this.maxFileSize,
-			}),
-			{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
-		);
+		if (this.input.config?.showValidationMsg !== false) {
+			this.toastService.show(
+				this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
+					size: this.input?.config?.fileMaxSize || this.maxFileSize,
+				}),
+				{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
+			);
+		}
 	}
 
 	getFiles(): any {

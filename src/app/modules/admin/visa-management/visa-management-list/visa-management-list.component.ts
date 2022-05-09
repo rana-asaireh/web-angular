@@ -70,7 +70,7 @@ export class VisaManagementListComponent implements OnInit {
 			})
 			.subscribe((data: any) => {
 				const fileName = data.fileKey.split('_').splice(-1).join('_');
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', data.fileKey), fileName);
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.fileKey)), fileName);
 			});
 	}
 }

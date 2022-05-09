@@ -12,6 +12,7 @@
 			(formSubmitted)="submitSearch($event)"
 			[form]="searchBarForm"
 			[ngbTooltip]="'others.search_bar_hint' | translate"
+			placement="bottom"
 		></hyr-search-bar>
 		<div *ngIf="candidates" class="text-headings mt-2">
 			<span>{{ 'candidate_search.results' | translate }}: </span>
@@ -27,8 +28,10 @@
 				[hideSearchBar]="true"
 				[filters]="filters || null"
 				(filter)="filter($event)"
+				(queryParamsChanged)="queryParamsUpdated()"
 				[loadDefaultValues]="true"
 				[reInitFilterCategoryList]="reInitFilterCategoryList"
+				[searchData]="searchData"
 			></hyr-talent-acquisition-filters>
 		</div>
 
