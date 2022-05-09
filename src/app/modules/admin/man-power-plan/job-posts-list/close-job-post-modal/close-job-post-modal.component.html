@@ -6,6 +6,7 @@
 <div class="modal-body">
 	<div class="form-group">
 		<hyr-form-input [input]="sendEmail" [form]="formGroup"></hyr-form-input>
+		<hyr-move-to-unsuccessful-form [formGroup]="formGroup"></hyr-move-to-unsuccessful-form>
 	</div>
 	<div class="mt-2 px-2 fs-13 text-warning">
 		{{ 'man_power_plan.note' | translate }}:<span class="ml-1">{{

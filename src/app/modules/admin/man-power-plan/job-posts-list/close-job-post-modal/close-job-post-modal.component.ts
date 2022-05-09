@@ -27,6 +27,6 @@ export class CloseJobPostModalComponent implements OnInit {
 	}
 
 	closeJobPost(): void {
-		this.modal.close(this.formGroup.value.send_email || false);
+		this.modal.close(this.formGroup.value);
 	}
 }
