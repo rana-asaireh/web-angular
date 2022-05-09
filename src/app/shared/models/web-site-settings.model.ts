@@ -45,6 +45,7 @@ export interface WebsiteSettings {
 		enabled: boolean;
 	};
 	default_language: string;
+	add_job: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

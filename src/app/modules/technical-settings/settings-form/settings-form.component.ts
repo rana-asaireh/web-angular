@@ -261,6 +261,21 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	addJob: DynamicInput = {
+		key: 'add_job',
+		label: 'technical_settings.add_job',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -418,6 +433,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_domain = websiteSettings?.company_domain || '';
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.default_language = websiteSettings.default_language;
+			formValue.add_job = websiteSettings.add_job;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -576,6 +592,7 @@ export class SettingsFormComponent implements OnInit {
 				company_domain: this.formGroup.getRawValue().company_domain,
 				filter_by_org: this.formGroup.value.filter_by_org,
 				default_language: this.formGroup.value.default_language,
+				add_job: this.formGroup.value.add_job,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

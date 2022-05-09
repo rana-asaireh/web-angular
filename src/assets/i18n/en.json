@@ -3962,6 +3962,7 @@
             "client_id": "MSTeams Client Id"
         },
         "show_dynamic_registration_form": "Show dynamic registration form",
+        "add_job": "Show add job buttons",
         "login_providers": {
             "login_providers": "Login Providers",
             "client_id": "Client id",

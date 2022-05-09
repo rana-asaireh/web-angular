@@ -30,7 +30,7 @@
 					(dropdownChanged)="jobRequisitionTypeChange($event)"
 				></hyr-form-input>
 			</div>
-			<div class="w-100 d-lg-flex justify-content-xl-end mt-4">
+			<div class="w-100 d-lg-flex justify-content-xl-end mt-4" *ngIf="websiteSettings.add_job">
 				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
 				<hyr-button
 					*ngIf="type === 'budgeted_vacancies' && canCreate"
