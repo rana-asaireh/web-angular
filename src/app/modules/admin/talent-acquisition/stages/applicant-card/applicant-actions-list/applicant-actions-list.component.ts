@@ -107,7 +107,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				icon: 'arrow_forward',
 				modal: this.moveCandidateToNextStageModal,
 				title: 'talent_acquisition.move_candidate_to_next_stage',
-				isAllowed: this.permissionsService.isAllowedAction('move_candidate_to_next_stage'),
+				isAllowed: this.permissionsService.isAllowedAction(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
+				),
 			},
 			{
 				key: 'rank_application',
@@ -136,14 +138,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					);
 				},
 				title: 'candidate_search.show_profile',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE),
 			},
 			{
 				key: 'profile_video',
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_PROFILE_VIDEO),
 			},
 			{
 				key: 'reject_applicant',
@@ -158,7 +160,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.show_cv',
 				actionName: 'showCV',
 				type: 'link',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_CV),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_CV),
 			},
 			{
 				key: 'add_tag',
@@ -263,7 +265,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
 				title: 'candidate_search.show_job_details',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_POST_DETAILS),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),
 			},
 		];
 

@@ -16,7 +16,6 @@ export class PermissionsService {
 		private router: Router,
 	) {
 		this.actionsListForRecruiter = [
-			ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS,
 			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
 			ADMIN_ROLES.JOB_APPLICATION_ADD_TAG,
 			ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER,
@@ -83,9 +82,7 @@ export class PermissionsService {
 				!additionalData?.applicationData?.jobseeker?.from_internal_database &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT)
 			);
-		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_CV) {
-			return !this.currentUserService.hasOnlyOneFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
-		} else if (action === ADMIN_ROLES.JOB_POST_DETAILS) {
+		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS) {
 			return (
 				this.isApplicationPages() &&
 				(this.currentUserService.isSuperAdmin() ||
@@ -107,11 +104,24 @@ export class PermissionsService {
 					this.currentUserService.isRecruiter() ||
 					this.currentUserService.hasPermission(action))
 			);
-		} else if (action === 'move_candidate_to_next_stage') {
+		} else if (
+			[
+				ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
+				ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS,
+			].indexOf(action) > -1
+		) {
+			return (
+				this.isApplicationPages() &&
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action))
+			);
+		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) {
 			return (
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.isRecruiter() ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE)
+				(this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) &&
+					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST))
 			);
 		} else {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {
