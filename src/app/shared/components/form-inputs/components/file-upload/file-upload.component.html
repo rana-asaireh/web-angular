@@ -32,7 +32,7 @@
 			<div class="dropzoneTemplate" id="dropzoneTemplate">
 				<!--Single file uploader container-->
 				<div
-					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border w-100"
+					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border"
 					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
 					[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
 					[ngStyle]="{ background: input.config?.bg }"

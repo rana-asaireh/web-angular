@@ -118,8 +118,8 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		this.reInitFilterCategoryList = false;
 		this.processFilterService.setupURLFilters(
 			{
-				term: $event.query,
 				...this.route.snapshot.queryParams,
+				term: $event.query,
 			},
 			this.filterSchema,
 		);
