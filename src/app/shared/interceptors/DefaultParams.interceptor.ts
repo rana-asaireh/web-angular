@@ -8,7 +8,10 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-		return next.handle(this.addLanguageParam(request));
+		if (!request.params.get('lang')) {
+			return next.handle(this.addLanguageParam(request));
+		}
+		return next.handle(request);
 	}
 	addLanguageParam(request: HttpRequest<unknown>): HttpRequest<unknown> {
 		return request.clone({
