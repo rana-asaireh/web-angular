@@ -19,7 +19,7 @@ import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
 import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { ErrorsInterceptor } from '@shared/interceptors/errors.interceptor';
 import { CustomMissingTranslationHandler } from '@shared/services/translations/missing-translation-handler.service';
-import { DefaultParamsInterceptor } from '@shared/interceptors/DefaultParams.interceptor';
+import { DefaultParamsInterceptor } from '@shared/interceptors/default-params.interceptor';
 
 registerLocaleData(ar);
 registerLocaleData(en);
