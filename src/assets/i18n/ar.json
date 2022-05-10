@@ -226,7 +226,9 @@
 			"users.create.user_updated_success": "تم تحديث المستخدم بنجاح",
 			"users.profile_picture_updated_successfully": "تم تحديث الصورة الشخصية بنجاح",
 			"users.org_structure": "حدد الهيكل",
-			"users.role": "حدد الدور"
+			"users.role": "حدد الدور",
+			"users.can_receive_applicant": "استقبال طلب",
+            "users.can_request_job": "طلب وظيفة"
 		},
 		"dropdown_values": {
 			"job_seeker": "الباحث عن عمل",

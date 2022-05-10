@@ -34,6 +34,8 @@ export interface User {
 	profile_picture?: string;
 	name?: string;
 	job_seeker_sequential_id?: string;
+	can_request_job?: boolean;
+	can_receive_applicant?: boolean;
 }
 export interface UsersList {
 	docs?: User[];

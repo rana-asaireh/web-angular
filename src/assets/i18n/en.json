@@ -239,7 +239,9 @@
             "users": "Users",
             "users.profile_picture_updated_successfully": "Profile picture was updated successfully!",
             "users.org_structure": "Select Organization",
-            "users.role": "Select Role"
+            "users.role": "Select Role",
+            "users.can_receive_applicant": "Receive Applicant",
+            "users.can_request_job": "Request job"
         },
         "dropdown_values": {
             "sectors": "Sectors",
