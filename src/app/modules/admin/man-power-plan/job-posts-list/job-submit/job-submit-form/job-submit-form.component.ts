@@ -1410,7 +1410,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}),
 				country: websiteSettings.default_values.job_post_country_of_residence?._id,
 				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
-				cityOfTheJob: [websiteSettings.default_values.job_post_city?._id],
+				cityOfTheJob: websiteSettings.default_values.job_post_city
+					? [websiteSettings.default_values.job_post_city?._id]
+					: [],
 				visaStatus: websiteSettings.default_values.job_post_visa_status?._id,
 			});
 			if (websiteSettings.default_values.job_post_country_of_residence) {
