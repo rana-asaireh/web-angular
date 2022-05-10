@@ -324,7 +324,9 @@
             "project_subfields": "Project Subfields",
             "certificates": "Certificates",
             "currencies": "Currencies",
-            "notice_periods": "Notice Periods"
+            "notice_periods": "Notice Periods",
+            "specialties-types": "Specialties Types",
+            "specialties-levels": "Specialties Levels"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",

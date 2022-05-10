@@ -306,7 +306,9 @@
 			"nationalities": "الجامعات",
 			"genders": "الجنس",
 			"currencies": "العملات",
-			"notice_periods": "فترات الإشعار"
+			"notice_periods": "فترات الإشعار",
+			"specialties-types": "انواع التخصصات",
+            "specialties-levels": "مستويات التخصصات"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
