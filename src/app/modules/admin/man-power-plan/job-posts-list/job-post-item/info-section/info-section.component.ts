@@ -216,9 +216,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	openCloseJobPostModal(): void {
 		const modalReference = this.modalService.open(CloseJobPostModalComponent);
 		modalReference.result.then(
-			data => {
+			sendEmail => {
 				// perform action on job
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, data, { send_email: data.send_email || false });
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, { send_email: sendEmail });
 			},
 			() => {},
 		);

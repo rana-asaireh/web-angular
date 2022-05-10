@@ -175,16 +175,12 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, expiryDate?: any, params?: any): void {
-		let body = {};
-		if (action === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
-			body = expiryDate;
-		} else {
-			body = { expiry_date: expiryDate };
-		}
-		this.jobPostListService.performAction(this.jobPost._id, action, body, params).subscribe(() => {
-			this.loadJobPost();
-		});
+	actOnJob(action: string, expiryDate?: string, params?: any): void {
+		this.jobPostListService
+			.performAction(this.jobPost._id, action, { expiry_date: expiryDate }, params)
+			.subscribe(() => {
+				this.loadJobPost();
+			});
 	}
 
 	showDetails(): void {
@@ -301,9 +297,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	openCloseJobPostModal(): void {
 		const modalReference = this.modalService.open(CloseJobPostModalComponent);
 		modalReference.result.then(
-			data => {
+			sendEmail => {
 				// perform action on job
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, data, { send_email: data.send_email || false });
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, { send_email: sendEmail });
 			},
 			() => {},
 		);
