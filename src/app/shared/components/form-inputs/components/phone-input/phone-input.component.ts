@@ -114,9 +114,5 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 			}
 			$event.preventDefault();
 		}
-		// enable the user to only write + sign when the field is empty
-		if (fieldLength === 0) {
-			$event.preventDefault();
-		}
 	}
 }
