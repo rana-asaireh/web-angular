@@ -10,12 +10,13 @@ import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
-import { LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LANGUAGE, TOAST_DEFAULT_DELAY, FIXED_ROLES } from '@shared/constants';
 import { upperCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -28,6 +29,7 @@ export class UserDetailComponent implements OnInit {
 	action: actionType = 'create';
 	loading = false;
 	errors: any = [];
+	hiringManagerId?: string;
 	public form: FormGroup = new FormGroup({});
 	formData = { roles: [], phone_number: '' };
 	firstName: InputBase<string> = new TextBox({
@@ -79,6 +81,26 @@ export class UserDetailComponent implements OnInit {
 		},
 		options: [],
 	});
+	canRequestJob: DynamicInput = {
+		key: 'can_request_job',
+		label: 'settings.admin.users.can_request_job',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+		value: true,
+	};
+	canReceiveApplicant: DynamicInput = {
+		key: 'can_receive_applicant',
+		label: 'settings.admin.users.can_receive_applicant',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+		value: true,
+	};
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
@@ -102,29 +124,37 @@ export class UserDetailComponent implements OnInit {
 	loadData(id?: string): void {
 		const rolesServiceCall = this.userService.getRolesList();
 		const orgStructuresCall = this.orgStructureService.getAll();
+		const hiringManagerCall = this.userService.getRolesList(FIXED_ROLES.hiring_manager.name);
 		if (id) {
-			combineLatest([this.userService.getUserData(id), rolesServiceCall, orgStructuresCall]).subscribe(
-				([userData, roles, orgStructures]) => {
-					const rolesList: Role[] = roles.docs;
-					const cleanUserRoles = userData.roles.filter(
-						(userRole: Role) => rolesList.findIndex((role: Role) => role._id === userRole._id) === -1,
-					);
-					// merge user roles with first page roles
-					this.setRolesOptions(rolesList.concat(cleanUserRoles));
-					this.setOrgStructuresOptions(orgStructures.docs);
-					this.generateInputs();
-					if (this.email.config) {
-						this.email.config.isReadOnly = true;
-					}
-					this.setUserData(userData);
-				},
-			);
-		} else {
-			combineLatest([rolesServiceCall, orgStructuresCall]).subscribe(([roles, orgStructures]) => {
-				this.setRolesOptions(roles.docs);
+			combineLatest([
+				this.userService.getUserData(id),
+				rolesServiceCall,
+				orgStructuresCall,
+				hiringManagerCall,
+			]).subscribe(([userData, roles, orgStructures, hiringManagerRoles]) => {
+				this.hiringManagerId = (hiringManagerRoles.docs as Role[]).find(role => role.fixed)?._id;
+				const rolesList: Role[] = roles.docs;
+				const cleanUserRoles = userData.roles.filter(
+					(userRole: Role) => rolesList.findIndex((role: Role) => role._id === userRole._id) === -1,
+				);
+				// merge user roles with first page roles
+				this.setRolesOptions(rolesList.concat(cleanUserRoles));
 				this.setOrgStructuresOptions(orgStructures.docs);
 				this.generateInputs();
+				if (this.email.config) {
+					this.email.config.isReadOnly = true;
+				}
+				this.setUserData(userData);
 			});
+		} else {
+			combineLatest([rolesServiceCall, orgStructuresCall, hiringManagerCall]).subscribe(
+				([roles, orgStructures, hiringManagerRoles]) => {
+					this.hiringManagerId = (hiringManagerRoles.docs as Role[]).find(role => role.fixed)?._id;
+					this.setRolesOptions(roles.docs);
+					this.setOrgStructuresOptions(orgStructures.docs);
+					this.generateInputs();
+				},
+			);
 		}
 	}
 
@@ -180,6 +210,11 @@ export class UserDetailComponent implements OnInit {
 			...user,
 			roles: user.roles.map((role: Role) => role._id),
 			admin_org_structures: user.admin_org_structures?.map((orgStructure: OrgStructure) => orgStructure._id),
+		});
+		this.ref.detectChanges();
+		this.form.patchValue({
+			[this.canRequestJob.key]: user.can_request_job,
+			[this.canReceiveApplicant.key]: user.can_receive_applicant,
 		});
 		user.admin_org_structures?.forEach(orgStructure => {
 			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
