@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable()
-export class ApiInterceptor implements HttpInterceptor {
+export class DefaultParamsInterceptor implements HttpInterceptor {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
