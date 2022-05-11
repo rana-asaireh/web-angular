@@ -15,7 +15,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@Input() public options: intlTelInput.Options = {
 		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
 		nationalMode: false,
-		autoHideDialCode: false,
 		autoPlaceholder: 'aggressive',
 	};
 	@Input() public E164PhoneNumber!: string | null;
@@ -42,7 +41,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
-		this.options.autoHideDialCode = this.options.autoHideDialCode || this.input.config?.autoHideDialCode;
 		this.privateIntlTelInput = intlTelInput(this.inputElement.nativeElement, this.options);
 		if (this.form.controls) {
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {
