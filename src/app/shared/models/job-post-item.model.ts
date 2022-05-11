@@ -103,7 +103,7 @@ export interface JobPost {
 	last_stage?: Stage;
 	questionnaire: any;
 	current_approvers: string[];
-	scoring_criteria_clone?: SortingCriteriaModel;
+	scoring_criteria_clone: SortingCriteriaModel[];
 }
 
 export interface EditJobPostEvent {

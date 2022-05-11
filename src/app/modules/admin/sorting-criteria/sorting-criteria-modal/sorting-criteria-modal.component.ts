@@ -14,7 +14,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 export class SortingCriteriaModalComponent {
 	@Input() formGroup = new FormGroup({});
 	@Input() jobId = '';
-	@Input() selectedCriteriasList!: SortingCriteriaModel;
+	@Input() selectedCriteriasList!: SortingCriteriaModel[];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	isSubmitDisabled = false;

@@ -43,7 +43,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() jobQuestionnaireId: string | undefined;
-	@Input() scoringCriteriaClone: SortingCriteriaModel | undefined;
+	@Input() scoringCriteriaClone!: SortingCriteriaModel[];
 	@Input() isLoading = false;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
