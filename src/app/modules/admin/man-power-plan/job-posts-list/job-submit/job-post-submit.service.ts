@@ -164,6 +164,8 @@ export class JobPostSubmitService {
 			},
 			extra_details: {
 				job_type: formData.jobType,
+				similar_job_titles: formData.similar_job_titles || [],
+				similar_majors: formData.similar_majors || [],
 				job_country: formData.countryOfTheJob,
 				job_city: formData.cityOfTheJob,
 				sector: formData.sector,
@@ -282,6 +284,8 @@ export class JobPostSubmitService {
 		const extraDetails = jobPost.extra_details
 			? {
 					jobType: jobPost.extra_details.job_type?._id,
+					similar_job_titles: jobPost.extra_details.similar_job_titles || [],
+					similar_majors: jobPost.extra_details.similar_majors || [],
 					jobTypeItem: jobPost.extra_details.job_type,
 					countryOfTheJob: jobPost.extra_details.job_country?._id,
 					countryOfTheJobItem: jobPost.extra_details.job_country,

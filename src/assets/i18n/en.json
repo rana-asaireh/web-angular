@@ -128,6 +128,33 @@
         "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email"
     },
     "settings": {
+        "sorting_criteria": {
+            "sorting_criteria": "Sorting Criteria",
+            "similar_job_titles": "Similar Job Title",
+            "similar_majors": "Similar Major",
+            "select_criteria": "Select Criteria",
+            "percent": "Percent",
+            "selected_criterias": "Selected Criterias",
+            "total_percentage_should_equal_100": "Total Percentage Should Equal 100",
+            "all_scoring_criterias_should_have_percent": "All Scoring Criterias Should Have Percent",
+            "scoring_criterias_successfully_updated": "Scoring Criterias Updated Successfully",
+            "update_criteria_value": "Update Criteria Value",
+            "education_level": "Education Level",
+            "minimum_years_of_experience": "Minimum years of experience",
+            "visa_status": "Visa Status",
+            "languages": "Languages",
+            "nationalities": "Nationalities",
+            "country_of_residence": "Country of Residence",
+            "marital_status": "Marital Status",
+            "gender": "Gender",
+            "average_of_all_the_assessment_result": "Average Of All Assessment Result",
+            "specific_assessment_result": "Specific Assessment Result",
+            "average_interviews_score_result": "Average Interview Score Result",
+            "certificate": "Certificate",
+            "job_title": "Job Title",
+            "study_major": "Study Major",
+            "driving_license": "Driving Licence"
+        },
         "exportable_fields": {
             "extra": "Extra Field",
             "exclude_all": "Exclude all",
@@ -378,6 +405,7 @@
         "change_logo": "Change Logo",
         "templates": "Templates",
         "roles": {
+            "scoringCriteria": "Scoring Criteria",
             "agencies_employees_create": "Agencies employees create",
             "agencies_employees_update": "Agencies employees update",
             "agencies_employees_delete": "Agencies employees delete",
@@ -1811,6 +1839,8 @@
         "agencies": "Agencies"
     },
     "others": {
+        "asc": "Asc",
+        "desc": "Desc",
         "Under 18": "Under 18",
         "Over 50": "Over 50",
         "other": "Other",
@@ -2305,6 +2335,7 @@
         "select": "Select",
         "application_date": "Application Date",
         "matching_percentage": "Matching Percentage",
+        "special_criteria": "Special Criteria",
         "test_score": "Test Score",
         "may_be_relevant": "May be Relevant",
         "pass": "Pass",
@@ -2656,6 +2687,7 @@
         "average_score": "Average Score",
         "reason?": "Reason?",
         "matching_score": "Matching Score",
+        "special_matching_percentage": "Special Matching Percentage",
         "rank_application": "Rank Application",
         "view_documents": "View Documents",
         "move_candidate_to_next_stage": "Move Candidate to Next Stage",

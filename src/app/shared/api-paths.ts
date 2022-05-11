@@ -38,6 +38,12 @@ export const apiPaths = {
 			update: `${environment.apiPath}/sla-reminders/{id}`,
 			delete: `${environment.apiPath}/sla-reminders/{id}`,
 		},
+		scoring_criteria: {
+			updateScoringCriteria: `${environment.apiPath}/scoring-criteria`,
+			updateJobScoringCriteria: `${environment.apiPath}/job-post/{id}/scoring-criteria`,
+			getAllScoringCriterias: `${environment.apiPath}/scoring-criteria`,
+			getSelectedScoringCriterias: `${environment.apiPath}/scoring-criteria/selected`,
+		},
 		fieldsBuilder: {
 			availableInputFieldsList: `${environment.apiPath}/job-seeker-form-fields`,
 			addCustomField: `${environment.apiPath}/job-seeker-form-fields`,

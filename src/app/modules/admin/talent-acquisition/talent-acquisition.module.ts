@@ -78,6 +78,7 @@ import { OfferBenefitsModalComponent } from './application-page/application-sub-
 import { InterviewSlotDetailsComponent } from './components/bulk-interview-details-modal/interview-slot-details/interview-slot-details.component';
 import { ApplicationDocumentsComponent } from './application-page/application-sub-stages/application-documents/application-documents.component';
 import { ChecklistWithUploadModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { SortingCriteriaModule } from '../sorting-criteria/sorting-criteria.module';
 
 const declarations = [
 	StagesComponent,
@@ -169,6 +170,7 @@ const declarations = [
 		NgbDatepickerModule,
 		AgencyModule,
 		AnalyticsModule,
+		SortingCriteriaModule,
 	],
 	exports: [declarations],
 })
