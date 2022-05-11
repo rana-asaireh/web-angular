@@ -172,6 +172,12 @@ export class JobPostListService {
 	assignRecruiter(id: string, data: any): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, data);
 	}
+	bulkAssignRecruiter(data: any): Observable<any> {
+		return this.http.post(apiPaths.admin.jobPosting.bulkAssignRecruiter, data);
+	}
+	getOrgStructuresRecruiters(data: any): Observable<any> {
+		return this.http.post(`${apiPaths.admin.jobPosting.getOrgStructuresRecruiters}`, data);
+	}
 
 	getStatuses(): Observable<any> {
 		return this.http.get(apiPaths.admin.jobPosting.getStatuses).pipe(
@@ -240,6 +246,14 @@ export class JobPostListService {
 
 	performBulkAction(action: string, body: { ids: string[]; lang?: string; reason?: string }): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getAllPendingJobs(body: { ids: string[]; lang?: string; reason?: string; fetch_only: boolean }): Observable<any> {
+		return this.http.put(apiPaths.admin.jobPosting.getAllPendingJobs, body).pipe(
 			map((data: any) => {
 				return data;
 			}),

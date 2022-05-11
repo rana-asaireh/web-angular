@@ -2073,7 +2073,7 @@
         "select": "Select",
         "export_selected_jobs": "Export Selected",
         "approve_job": "Approve",
-        "approve_job_and_assign_recruiter": "Approve and Assign recruiter",
+        "approve_job_and_assign_recruiter": "Approve and assign recruiters",
         "approve_selected_jobs": "Approve Selected",
         "reject_job": "Reject",
         "reject_selected_jobs": "Reject Selected",

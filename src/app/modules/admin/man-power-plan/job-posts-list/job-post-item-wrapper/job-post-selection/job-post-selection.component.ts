@@ -4,15 +4,19 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY, FIXED_ROLES } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY, FIXED_ROLES, JOB_STATUS } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
+import { Unit } from '@shared/models/org-structure';
+import { AddRecruiterModalComponent } from '../../job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 
 @Component({
 	selector: 'hyr-job-post-selection',
@@ -23,15 +27,21 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	@Input() selectedJobs: string[] = [];
 	@Input() totalPages = 0;
 	@Input() jobPostList: JobPost[] = [];
+	selectedJobPostList: JobPost[] = [];
 	@Input() received = false;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
 	@Output() selectAllPages = new EventEmitter();
 	@Output() resetFormData = new EventEmitter();
-
 	form: FormGroup = new FormGroup({});
 	actions: JobAction[] = [];
 	selectedCount = 0;
 	allSelected = false;
+	AssignRecruiterWebSettingEnabled = false;
+	currentUserCanAssignRecruiter = false;
+	addRecruiterModalRef: NgbModalRef | null = null;
+	selectAllJobs = false;
+
 	selectFirstPage = new Checkbox({
 		key: 'selectFirstPage',
 		label: 'man_power_plan.select_first_page',
@@ -56,6 +66,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		private modalService: NgbModal,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
 	) {}
 
 	ngOnInit(): void {
@@ -63,6 +74,18 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.form.addControl('selectAllPage', this.inputsGenerator.generateFormControl(this.selectAllPage));
 		this.setJobActions();
 		this.setInitSelectionCounter();
+		this.AssignRecruiterWebSettingEnabled = this.websiteSettings.can_assign_recruiter;
+		if (this.AssignRecruiterWebSettingEnabled) {
+			this.getCurrentUserOrgStructuresUnit();
+		}
+	}
+
+	getCurrentUserOrgStructuresUnit(): void {
+		this.orgStructureUnitsService
+			.getUnitByApprover(this.currentUserService.getUserData().user._id)
+			.subscribe(res => {
+				this.currentUserCanAssignRecruiter = res.some((unit: Unit) => unit.can_assign_recruiter);
+			});
 	}
 
 	setJobActions(): void {
@@ -104,8 +127,32 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
 			action.key === JOB_POST_ITEM_ACTIONS.EXPORT_JOB
 		) {
+			if (
+				action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB &&
+				this.AssignRecruiterWebSettingEnabled &&
+				this.currentUserCanAssignRecruiter &&
+				(this.selectedJobPostList.length || this.allSelected)
+			) {
+				this.openAddRecruiterModal(action);
+				return;
+			}
 			this.openActionConfirmationModal(action);
 		}
+	}
+
+	openAddRecruiterModal(action: any): void {
+		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
+		this.addRecruiterModalRef.componentInstance.jobPostList = this.selectedJobPostList;
+		this.addRecruiterModalRef.componentInstance.bulkApprove = true;
+		this.addRecruiterModalRef.componentInstance.selectAllJobs = this.allSelected;
+		this.addRecruiterModalRef.result.then(
+			(data: any) => {
+				if (data === 'approved') {
+					this.actionOnJob(action.key);
+				}
+			},
+			() => {},
+		);
 	}
 
 	// preform an action on job post like: approve, reject
@@ -185,8 +232,27 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.form.controls.selectFirstPage.setValue(checked);
 		this.updateSelectionCounter();
 		this.selectCurrentPage.emit(checked);
+		this.onSelectFirstPage(checked);
 		if (checked) {
 			this.form.controls.selectAllPage.setValue(false);
+		}
+	}
+
+	onSelectFirstPage(event: boolean): void {
+		this.selectAllJobs = false;
+		this.selectedJobPostList = [];
+		this.selectedJobs = [];
+		this.jobPostList.forEach((job: JobPost) => {
+			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+				this.selectedJobPostList.push(job);
+				job.jobSelected = event;
+				this.selectedJobs.push(job._id);
+			} else {
+				job.jobSelected = false;
+			}
+		});
+		if (!event) {
+			this.selectedJobs = [];
 		}
 	}
 
@@ -194,6 +260,13 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.checkboxUpdated({ control: { value: false } });
 		this.allSelected = event.control.value;
 		this.selectAllPages.emit();
+	}
+
+	setAllSelected(): void {
+		// set all jobs with status Request pending as selected by default if use click on select all pages
+		this.jobPostList
+			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			.map((job: JobPost) => (job.jobSelected = true));
 	}
 
 	rejectSelected(): void {

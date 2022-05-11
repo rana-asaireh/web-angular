@@ -15,6 +15,7 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -26,7 +27,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() events: Observable<void> | undefined;
 	@Input() statusList!: Status[];
 	@Input() userOrgStructures: OrgStructure[] = [];
-	@Input() websiteSettings: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
 	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
@@ -60,6 +61,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	casAssignRecruiterJobsCount = 0;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -363,9 +365,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	onSelectFirstPage(event: boolean): void {
 		this.selectAllJobs = false;
+		this.casAssignRecruiterJobsCount = 0;
 		this.selectedJobs = [];
 		this.jobPostList.docs.forEach((job: JobPost) => {
 			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+				if (job.basic_details.org_structure_units.some(unit => unit.can_assign_recruiter)) {
+					this.casAssignRecruiterJobsCount++;
+				}
 				job.jobSelected = event;
 				this.selectedJobs.push(job._id);
 			} else {

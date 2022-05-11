@@ -229,9 +229,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
 		this.addRecruiterModalRef.componentInstance.orgStructureId = this.jobPost.basic_details.org_structure._id;
 		this.addRecruiterModalRef.componentInstance.jobPostId = this.jobPost._id;
+		this.addRecruiterModalRef.componentInstance.jobPost = this.jobPost;
 		this.addRecruiterModalRef.result.then(
 			(data: any) => {
-				if (data === 'approved') {
+				if (data === 1) {
 					this.actOnJob(action.key);
 				}
 			},
