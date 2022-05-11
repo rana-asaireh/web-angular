@@ -34,16 +34,14 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
 			label: 'man_power_plan.request_job',
-			roles: [FIXED_ROLES.hiring_manager.key],
-			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
-			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
-			custom: () => {
+			roles: () => {
 				return (
-					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
-						this.currentUserService.getUserData().user.can_request_job) ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB)
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+					this.currentUserService.getUserData().user.can_request_job
 				);
 			},
+			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
+			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
@@ -273,9 +271,6 @@ export class JobPostListService {
 		}
 		const roles = this.currentUserService.getUserRoles();
 		return this.allJobPostActions.filter(action => {
-			if (action.custom) {
-				return action.custom();
-			}
 			let hasPermission = false;
 			let hasRole = false;
 			if (action.permission) {
@@ -287,9 +282,13 @@ export class JobPostListService {
 					hasPermission = this.currentUserService.hasPermission(action.permission);
 				}
 			}
-			hasRole = roles.some(role => {
-				return (action.roles as string[]).indexOf(role) > -1;
-			});
+			if (typeof action.roles === 'function') {
+				hasRole = !!action.roles();
+			} else {
+				hasRole = roles.some(role => {
+					return (action.roles as string[]).indexOf(role) > -1;
+				});
+			}
 			return hasPermission || hasRole;
 		});
 	}
