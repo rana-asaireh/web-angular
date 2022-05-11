@@ -223,6 +223,9 @@ export class GeneralInformationFormComponent implements OnInit {
 			});
 	}
 	getCititesList(countryId: string, searchQuery: any = '', keepSelected = true): void {
+		if (!countryId) {
+			return;
+		}
 		this.countriesService
 			.getCitiesList(countryId, { name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
