@@ -383,6 +383,16 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/internal-database/project-subfields',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.specialties-types',
+										link: '/admin/dropdown-values/internal-database/specialties-types',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.specialties-levels',
+										link: '/admin/dropdown-values/internal-database/specialties-levels',
+										hasPermission: true,
+									},
 								],
 							},
 						],

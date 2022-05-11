@@ -574,6 +574,8 @@ export enum DROPDOWN_VALUES {
 	CATEGORY = 'category',
 	PRODUCT = 'product',
 	SPECIALTY = 'specialty',
+	SPECIALTY_TYPE = 'specialty_type',
+	SPECIALTY_LEVEL = 'specialty_level',
 	AGE_GROUPS = 'ageGroups',
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
