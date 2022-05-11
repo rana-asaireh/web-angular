@@ -90,6 +90,7 @@ export interface JobSeeker {
 	ratings: any[];
 	folder?: string;
 	score?: number;
+	scoring_criteria_percentage?: number;
 	jobseekers_skills?: DropdownListItem[];
 	national_id: string;
 	registration_form: RegistrationForm;

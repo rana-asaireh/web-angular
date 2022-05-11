@@ -8,6 +8,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
+import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -42,54 +43,72 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() jobQuestionnaireId: string | undefined;
+	@Input() scoringCriteriaClone: SortingCriteriaModel | undefined;
 	@Input() isLoading = false;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
+	@Output() getJobDetailsRequested = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
+	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
 	filters: string[] = [];
 	questionnaireName = '';
 	interviewStage = false;
+	sortType = 'desc';
+	sortBy = '';
 	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
 	canAccessSuggestedCandidates = false;
 	canUploadCV = false;
 	canBulkFeedback = false;
 	canAccessApplicantAnalysis = false;
+	canUpdateScoringCriteria = false;
 	sortApplicantsByList: DynamicInput = {
 		key: 'sort_applicants_by',
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		placeholder: 'talent_acquisition.sort_applicants_by',
 		options: [
-			{ _id: 'rank:desc', option: this.translate.instant('talent_acquisition.rank') },
-			{ _id: 'matching_score:desc', option: this.translate.instant('talent_acquisition.matching_score') },
+			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
+			{ _id: 'matching_score', option: this.translate.instant('talent_acquisition.matching_score') },
 			{
-				_id: 'years_of_experience:desc',
+				_id: 'years_of_experience',
 				option: this.translate.instant('talent_acquisition.years_of_experience'),
 			},
 			{
 				_id: 'expected_monthly_salary:desc',
 				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
 			},
-			{ _id: 'application_date:desc', option: this.translate.instant('talent_acquisition.application_date') },
+			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
+			{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') },
 		],
 		config: {
 			hideTopLabel: true,
 			classes: 'w-100',
 		},
 	};
+	sortTypeInput: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		key: 'sort_type',
+		label: '',
+		config: {
+			classes: 'w-100',
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [
+				{ value: 'asc', label: this.translate.instant('others.asc') },
+				{ value: 'desc', label: this.translate.instant('others.desc') },
+			],
+		},
+		validations: { exists: true },
+	};
 
 	ngOnInit(): void {
 		this.initRoles();
-	}
-
-	sortApplicantsBy($event: any): void {
-		this.sortApplicantsClicked.emit({ rank: $event.event.id });
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -98,6 +117,11 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
 		}
+	}
+
+	updateScoringCriteria(): void {
+		this.getJobDetailsRequested.emit();
+		this.showModal(this.sortingCriteriaModal, 'xl');
 	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {
@@ -111,6 +135,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		this.isLoading = false;
 		this.modalService.dismissAll();
 	}
+
 	initRoles(): void {
 		this.canAccessSuggestedCandidates =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
@@ -125,6 +150,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 		this.canAccessApplicantAnalysis =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
 	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
 		this.filters = questionnaireFilter.filters.map(
@@ -175,5 +201,17 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_ANALYTICS)
 		);
+	}
+
+	sortApplicantsBy($event: any): void {
+		this.sortBy = $event.event.id;
+		this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+	}
+
+	sortTypeChanged($event: any): void {
+		this.sortType = $event.event.value;
+		if (this.sortBy) {
+			this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+		}
 	}
 }
