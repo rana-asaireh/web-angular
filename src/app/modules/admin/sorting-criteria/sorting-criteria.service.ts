@@ -12,16 +12,15 @@ import { TranslateService } from '@ngx-translate/core';
 	providedIn: 'root',
 })
 export class SortingCriteriaService {
-	subPercentagesSum = 0;
-
 	constructor(private http: HttpClient, private toastService: ToastService, private translate: TranslateService) {}
 
 	getTotalPercentage(selectedCriterias: SortingCriteriaModel[]): number {
-		this.subPercentagesSum = 0;
-		selectedCriterias?.forEach((item: { percent: string | number }) => {
-			this.subPercentagesSum += item.percent ? +item.percent : 0;
-		});
-		return this.subPercentagesSum;
+		let subPercentagesSum = 0;
+		subPercentagesSum = selectedCriterias?.reduce((previousValue: number, currentValue: SortingCriteriaModel) => {
+			console.log(typeof currentValue.percent, currentValue.percent);
+			return previousValue + +currentValue.percent;
+		}, 0);
+		return subPercentagesSum;
 	}
 
 	validateScoringCriterias(selectedCriterias: SortingCriteriaModel[]): boolean {
@@ -69,15 +68,9 @@ export class SortingCriteriaService {
 		selectedCriterias: SortingCriteriaModel[];
 		jobId: string;
 	}): Observable<SortingCriteriaModel[]> {
-		return this.http
-			.put<SortingCriteriaModel[]>(
-				`${apiPaths.admin.scoring_criteria.updateJobScoringCriteria.replace('{id}', params.jobId)}`,
-				params.selectedCriterias,
-			)
-			.pipe(
-				map((data: SortingCriteriaModel[]) => {
-					return data;
-				}),
-			);
+		return this.http.put<SortingCriteriaModel[]>(
+			`${apiPaths.admin.scoring_criteria.updateJobScoringCriteria.replace('{id}', params.jobId)}`,
+			params.selectedCriterias,
+		);
 	}
 }

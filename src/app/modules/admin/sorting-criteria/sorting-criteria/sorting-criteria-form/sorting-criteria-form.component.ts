@@ -122,7 +122,7 @@ export class SortingCriteriaFormComponent implements OnChanges {
 	}
 
 	subPercentUpdated($event: any): void {
-		if (this.subPercentChanged.observers.length === 0) {
+		if (!this.subPercentChanged.observers.length) {
 			this.subPercentChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(_ => {
 				this.subPercentagesSum = this.sortingCriteriaService.getTotalPercentage(
 					this.formGroup.value.selected_criterias,
