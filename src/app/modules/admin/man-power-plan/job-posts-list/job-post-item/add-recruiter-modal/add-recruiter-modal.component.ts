@@ -162,19 +162,17 @@ export class AddRecruiterModalComponent implements OnInit {
 
 	onSubmit(): void {
 		if (this.bulkApprove) {
-			console.log(this.form.value.recruiters);
-			console.log(this.orgStructureList);
-			// this.jobPostListService
-			// 	.bulkAssignRecruiter({
-			// 		recruiters: this.form.value.recruiters,
-			// 		orgStructureList: this.orgStructureList,
-			// 	})
-			// 	.subscribe(
-			// 		() => {
-			// 			this.activeModal.close(1);
-			// 		},
-			// 		() => {},
-			// 	);
+			this.jobPostListService
+				.bulkAssignRecruiter({
+					recruiters: this.form.value.recruiters,
+					orgStructureList: this.orgStructureList,
+				})
+				.subscribe(
+					() => {
+						this.activeModal.close(1);
+					},
+					() => {},
+				);
 		} else {
 			this.jobPostListService.assignRecruiter(this.jobPostId, this.form.value.recruiters).subscribe(
 				() => {

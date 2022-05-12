@@ -6,7 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, JOB_STATUS, LANGUAGE } from '@shared/constants';
 import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
-
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -173,7 +172,7 @@ export class JobPostListService {
 		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, data);
 	}
 
-	bulkAssignRecruiter(data: { recruiters: []; orgStructureList: [] }): Observable<any> {
+	bulkAssignRecruiter(data: any): Observable<any> {
 		return this.http.post(apiPaths.admin.jobPosting.bulkAssignRecruiter, data);
 	}
 
