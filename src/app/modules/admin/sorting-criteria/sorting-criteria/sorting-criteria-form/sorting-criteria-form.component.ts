@@ -17,7 +17,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 })
 export class SortingCriteriaFormComponent implements OnChanges {
 	@Input() formGroup = new FormGroup({});
-	@Input() selectedCriteriasList!: SortingCriteriaModel[];
+	@Input() selectedCriteriasList: SortingCriteriaModel[] = [];
 	@Input() allCriteriasList!: SortingCriteriaModel[];
 	selectedCriteriasListOptions!: SortingCriteriaModel[];
 	subPercentagesSum = 0;
@@ -78,19 +78,19 @@ export class SortingCriteriaFormComponent implements OnChanges {
 				};
 			});
 
-			if (this.selectedCriteriasList) {
-				this.initForm();
-			}
+			this.initForm();
 		});
 	}
 
 	initForm(): void {
-		this.selectedCriteriasListOptions = this.selectedCriteriasList.map((criteria: SortingCriteriaModel) => {
-			return {
-				name: criteria.name,
-				percent: criteria.percent,
-			};
-		});
+		this.selectedCriteriasListOptions = this.selectedCriteriasList
+			? this.selectedCriteriasList.map((criteria: SortingCriteriaModel) => {
+					return {
+						name: criteria.name,
+						percent: criteria.percent,
+					};
+			  })
+			: [];
 
 		this.formGroup.addControl(
 			'selected_criterias',
