@@ -49,7 +49,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Output() cvUploaded = new EventEmitter<any>();
 	@Output() sortApplicantsClicked = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
-	@Output() getJobDetailsRequested = new EventEmitter<any>();
+	@Output() getJobDetailsUpdated = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
@@ -120,7 +120,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	updateScoringCriteria(): void {
-		this.getJobDetailsRequested.emit();
+		this.getJobDetailsUpdated.emit();
 		this.showModal(this.sortingCriteriaModal, 'xl');
 	}
 
