@@ -147,7 +147,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.addRecruiterModalRef.componentInstance.selectAllJobs = this.allSelected;
 		this.addRecruiterModalRef.result.then(
 			(data: any) => {
-				if (data === 'approved') {
+				if (data === 1) {
 					this.actionOnJob(action.key);
 				}
 			},

@@ -186,7 +186,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	getAllRecruitersBasedOnSelectedOrgStructures(): void {
 		const orgStructuresId: string[] = [];
 		this.orgStructureList.forEach(orgStructure => {
-			orgStructuresId.push(this.selectAllJobs ? '' + orgStructure.orgStructure : orgStructure.orgStructure._id);
+			orgStructuresId.push(orgStructure.orgStructure._id);
 		});
 		this.jobPostListService.getOrgStructuresRecruiters(orgStructuresId).subscribe((allRecruiters: Admin[]) => {
 			this.listOfRecruiters = allRecruiters;
@@ -199,7 +199,7 @@ export class AddRecruiterModalComponent implements OnInit {
 			const recruiterOrgStructure = recruiter.admin_org_structures;
 			recruiterOrgStructure.forEach(orgStructure => {
 				const orgStructureListIndex = this.orgStructureList.findIndex(
-					org => (this.selectAllJobs ? '' + org.orgStructure : org.orgStructure._id) === orgStructure,
+					org => org.orgStructure._id === orgStructure,
 				);
 				const recruiterOption = { id: index, value: recruiter.full_name, key: recruiter._id };
 				this.orgStructureList[orgStructureListIndex]?.recruitersList.push(recruiterOption);
