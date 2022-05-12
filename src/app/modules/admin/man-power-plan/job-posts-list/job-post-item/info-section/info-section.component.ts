@@ -24,6 +24,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { AddRecruiterModalComponent } from '../add-recruiter-modal/add-recruiter-modal.component';
 import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -42,7 +43,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
 	@Output() selectedUpdated = new EventEmitter<any>();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
-	@ViewChild('addRecruiterModal') addRecruiterModal: any;
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status!: Status;
@@ -67,7 +67,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	currentUserLanguage = '';
 	canAssignRecruiter = true;
 	isAssignRecruiterEnabled = false;
-	approvers: any[] = [];
+	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -96,7 +96,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.init();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
 	canOpenAssignRecruitersModal(action: { key: string }): void {
@@ -111,10 +110,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	initApproverArr(): void {
 		this.approvers = [];
-		this.jobPost.basic_details?.approvers?.forEach(approver => {
+		this.jobPost.basic_details?.approvers?.forEach((approver: any) => {
 			this.approvers.push(approver);
 		});
-		this.jobPost.basic_details?.final_approvers?.forEach(approver => {
+		this.jobPost.basic_details?.final_approvers?.forEach((approver: any) => {
 			this.approvers.push(approver);
 		});
 	}
@@ -128,6 +127,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		}
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
+		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
 	formatRecruiterStr(): void {
@@ -225,13 +225,13 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.modalService.dismissAll();
 	}
 
-	openAddRecruiterModal(action: any): void {
+	openAddRecruiterModal(action: { key: string }): void {
 		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
 		this.addRecruiterModalRef.componentInstance.orgStructureId = this.jobPost.basic_details.org_structure._id;
 		this.addRecruiterModalRef.componentInstance.jobPostId = this.jobPost._id;
 		this.addRecruiterModalRef.componentInstance.jobPost = this.jobPost;
 		this.addRecruiterModalRef.result.then(
-			(data: any) => {
+			(data: number) => {
 				if (data === 1) {
 					this.actOnJob(action.key);
 				}
