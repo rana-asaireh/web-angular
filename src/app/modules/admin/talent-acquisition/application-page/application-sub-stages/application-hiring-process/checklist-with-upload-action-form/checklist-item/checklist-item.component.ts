@@ -64,6 +64,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
+	@Output() checkListItemRejected = new EventEmitter();
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	formGroup: FormGroup | undefined;
 	inputField!: InputBase;
@@ -296,6 +297,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			);
 			this.checklistItemUpdated.emit();
+			if (!accepted) {
+				this.checkListItemRejected.emit();
+			}
 		});
 	}
 

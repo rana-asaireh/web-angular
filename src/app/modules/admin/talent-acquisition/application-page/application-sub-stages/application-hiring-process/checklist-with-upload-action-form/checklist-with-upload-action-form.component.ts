@@ -15,6 +15,7 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	@Input() currentStage: Stage | null = null;
 	@Input() jobPost!: JobPostGETModel;
 	@Output() checklistItemUpdated = new EventEmitter();
+	@Output() checkListItemRejected = new EventEmitter();
 	checklistValues!: ChecklistResponse[];
 	loaded = false;
 

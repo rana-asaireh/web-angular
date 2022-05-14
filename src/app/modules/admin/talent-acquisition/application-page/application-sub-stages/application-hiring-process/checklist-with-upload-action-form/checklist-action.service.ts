@@ -28,6 +28,10 @@ export class ChecklistActionService {
 		);
 	}
 
+	rejectedItemEmail(data: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.rejectedItemEmail, data);
+	}
+
 	/**
 	 * update checklist item value
 	 * @param applicationId string | job application id

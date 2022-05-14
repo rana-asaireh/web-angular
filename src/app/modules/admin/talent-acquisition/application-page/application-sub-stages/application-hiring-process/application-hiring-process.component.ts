@@ -14,6 +14,7 @@ import {
 	MEETING_LINK_SOURCE,
 	ADMIN_ROLES,
 	VISA_MANAGEMENT,
+	CHECKLIST_STATUS_CODE,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
@@ -99,7 +100,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private authService: AuthService,
 	) {}
 
-	loadChecklistValues(): void {
+	loadChecklistValues(checkRejected: boolean = false): void {
 		const isChecklistWithUploadAction = this.currentStage.actions?.some(
 			action => action.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
@@ -108,6 +109,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
+					if (checkRejected) {
+						this.checkIfItemRejected();
+					}
 				});
 		}
 	}
@@ -491,6 +495,25 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	checklistItemUpdated(): void {
 		this.loadChecklistValues();
 		this.canShowMoveToNextStageButton(this.application.current_stage);
+	}
+
+	checkListItemRejected(): void {
+		this.loadChecklistValues(true);
+	}
+
+	checkIfItemRejected(): void {
+		const hasRejectedItem = this.checklistValues.some(
+			value => value.actions[0].response?.status === CHECKLIST_STATUS_CODE.REJECTED,
+		);
+		if (hasRejectedItem) {
+			this.checklistActionService
+				.rejectedItemEmail({
+					jopPostId: this.application.job_post._id,
+					stageId: this.application.current_stage.stage._id,
+					candidateId: this.application.jobseeker._id,
+				})
+				.subscribe(() => {});
+		}
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {

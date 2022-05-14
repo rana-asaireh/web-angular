@@ -20,6 +20,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
+	@Output() checkListItemRejected = new EventEmitter();
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {}
