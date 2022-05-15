@@ -100,7 +100,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private authService: AuthService,
 	) {}
 
-	loadChecklistValues(checkRejected: boolean = false): void {
+	loadChecklistValues(data: { checkRejected: boolean } = { checkRejected: false }): void {
 		const isChecklistWithUploadAction = this.currentStage.actions?.some(
 			action => action.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
@@ -109,7 +109,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
-					if (checkRejected) {
+					if (data.checkRejected) {
 						this.checkIfItemRejected();
 					}
 				});
@@ -498,7 +498,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	checkListItemRejected(): void {
-		this.loadChecklistValues(true);
+		// this function will called only when the incharge user reject an item
+		// when incharge user reject an item an email should sent to the applicant
+		this.loadChecklistValues({ checkRejected: true });
 	}
 
 	checkIfItemRejected(): void {
