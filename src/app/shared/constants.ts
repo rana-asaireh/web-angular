@@ -823,3 +823,9 @@ export const REQUISITION_TYPES = {
 	REPLACEMENT: 'replacement',
 	ADDITIONAL: 'additional',
 };
+export const OFFER_STATUS = {
+	REJECTED: 0,
+	ACCEPTED: 1,
+	PENDING: 2,
+	WAITING: 3,
+};

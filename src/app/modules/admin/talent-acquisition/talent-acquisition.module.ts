@@ -78,6 +78,7 @@ import { OfferBenefitsModalComponent } from './application-page/application-sub-
 import { InterviewSlotDetailsComponent } from './components/bulk-interview-details-modal/interview-slot-details/interview-slot-details.component';
 import { ApplicationDocumentsComponent } from './application-page/application-sub-stages/application-documents/application-documents.component';
 import { ChecklistWithUploadModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { OnSiteCandidateSignatureComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/on-site-candidate-signature/on-site-candidate-signature.component';
 
 const declarations = [
 	StagesComponent,
@@ -153,6 +154,7 @@ const declarations = [
 	CalculateBenchmarkFormComponent,
 	DynamicDocumentModalComponent,
 	ApplicationDocumentsComponent,
+	OnSiteCandidateSignatureComponent,
 ];
 @NgModule({
 	declarations: [...declarations],

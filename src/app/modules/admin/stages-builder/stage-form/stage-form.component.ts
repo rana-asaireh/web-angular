@@ -85,6 +85,13 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
+		key: 'on_site_candidate_signature',
+		label: 'settings.stages_builder.on_site_candidate_signature',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
@@ -150,6 +157,7 @@ export class StageFormComponent implements OnInit {
 			candidate_signature_required: stageDetails.candidate_signature_required,
 			final_approver_signature_required: stageDetails.final_approver_signature_required,
 			with_routing_doc: stageDetails.with_routing_doc,
+			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
 		});
 		// disable all inputs except name if fixed stage
 		if (this.stageDetails?.fixed) {
@@ -173,6 +181,7 @@ export class StageFormComponent implements OnInit {
 			this.joiningDateRequired,
 			this.finalApproverSignatureRequired,
 			this.candidateSignatureRequired,
+			this.onSiteCandidateSignature,
 		]);
 	}
 
@@ -266,6 +275,7 @@ export class StageFormComponent implements OnInit {
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action || undefined,
+					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
 					order: 3,
 				},
 				categories: this.categories?.length
@@ -303,6 +313,7 @@ export class StageFormComponent implements OnInit {
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action,
 					order: this.stageDetails?.order || 3,
+					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
 				},
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(

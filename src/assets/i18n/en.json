@@ -1154,7 +1154,8 @@
             "confirm": "Confirm",
             "can_confirm": "Can Confirm Document",
             "can_approve": "Can Approve Document",
-            "variable_name": "Variable name"
+            "variable_name": "Variable name",
+            "on_site_candidate_signature": "on-site candidate signature"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",
@@ -2729,7 +2730,11 @@
         "meeting_link_source": "Meeting Link Source",
         "manual": "Manual",
         "generated": "Generated",
-        "generated_hint": "Link generation is only supported to work and school accounts"
+        "generated_hint": "Link generation is only supported to work and school accounts",
+        "on_site_candidate_signature": "on-site candidate signature",
+        "disclamer": "Disclamer",
+        "on_site_candidate_disclamer": "You will sign the offer on behalf of the candidate",
+        "offer_signed_successfully": "Job offer was signed successfully!"
     },
     "candidate_search": {
         "show_job_details": "Show job details",

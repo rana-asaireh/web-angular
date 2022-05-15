@@ -67,6 +67,16 @@
 						class="col-auto mt-md-4"
 						*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 					></hyr-form-input>
+					<hyr-form-input
+						[input]="onSiteCandidateSignature"
+						class="col-auto mt-md-4"
+						*ngIf="
+							selectedAction &&
+							selectedAction.name === ACTIONS.OFFER_CYCLE &&
+							form.value.candidate_signature_required
+						"
+						[form]="form"
+					></hyr-form-input>
 				</div>
 				<div class="col-md-6 col-lg-4 d-flex align-items-end">
 					<hyr-button
