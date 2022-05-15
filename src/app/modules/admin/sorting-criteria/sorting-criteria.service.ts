@@ -17,7 +17,6 @@ export class SortingCriteriaService {
 	getTotalPercentage(selectedCriterias: SortingCriteriaModel[]): number {
 		let subPercentagesSum = 0;
 		subPercentagesSum = selectedCriterias?.reduce((previousValue: number, currentValue: SortingCriteriaModel) => {
-			console.log(typeof currentValue.percent, currentValue.percent);
 			return previousValue + +currentValue.percent;
 		}, 0);
 		return subPercentagesSum;

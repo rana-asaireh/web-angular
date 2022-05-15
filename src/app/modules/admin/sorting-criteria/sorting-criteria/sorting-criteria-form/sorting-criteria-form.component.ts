@@ -61,6 +61,7 @@ export class SortingCriteriaFormComponent implements OnChanges {
 	constructor(private translate: TranslateService, private sortingCriteriaService: SortingCriteriaService) {}
 
 	ngOnChanges(): void {
+		this.formGroup.addControl('selected_criterias', new FormArray([]));
 		this.getAllSortingCriterias();
 	}
 
@@ -92,26 +93,24 @@ export class SortingCriteriaFormComponent implements OnChanges {
 			  })
 			: [];
 
-		this.formGroup.addControl(
-			'selected_criterias',
-			new FormArray(
-				this.selectedCriteriasListOptions.map((selectedCriteria: any) => {
-					const criteriaOption = this.getOption(selectedCriteria.name);
+		this.selectedCriteriasListOptions.map((selectedCriteria: any) => {
+			const criteriaOption = this.getOption(selectedCriteria.name);
 
-					if (this.selectCriteria.options && typeof criteriaOption !== 'undefined') {
-						criteriaOption.disabled = true;
-						this.keyReference = Math.random();
-					}
-					return new FormGroup({
-						name: new FormControl(selectedCriteria.name),
-						label: new FormControl(
-							this.translate.instant(`settings.sorting_criteria.${selectedCriteria.name}`),
-						),
-						percent: new FormControl(selectedCriteria.percent ? String(selectedCriteria.percent) : ''),
-					});
+			if (this.selectCriteria.options && typeof criteriaOption !== 'undefined') {
+				criteriaOption.disabled = true;
+				this.keyReference = Math.random();
+			}
+			this.selectedCriterias.push(
+				new FormGroup({
+					name: new FormControl(selectedCriteria.name),
+					label: new FormControl(
+						this.translate.instant(`settings.sorting_criteria.${selectedCriteria.name}`),
+					),
+					percent: new FormControl(selectedCriteria.percent ? String(selectedCriteria.percent) : ''),
 				}),
-			),
-		);
+			);
+		});
+
 		this.subPercentagesSum = this.sortingCriteriaService.getTotalPercentage(
 			this.formGroup.value.selected_criterias,
 		);
@@ -170,6 +169,8 @@ export class SortingCriteriaFormComponent implements OnChanges {
 		}
 
 		this.selectedCriterias.removeAt(index);
-		this.sortingCriteriaService.getTotalPercentage(this.formGroup.value.selected_criterias);
+		this.subPercentagesSum = this.sortingCriteriaService.getTotalPercentage(
+			this.formGroup.value.selected_criterias,
+		);
 	}
 }

@@ -59,7 +59,7 @@
 			</div>
 			<div class="px-md-3 fs-12 text-center">
 				<hyr-circle-progress-bar
-					[value]="applicantData?.scoring_criteria_percentage || 0"
+					[value]="+applicantData?.scoring_criteria_percentage.toFixed(2) || 0"
 				></hyr-circle-progress-bar>
 				<span class="text-headings font-weight-bold fs-12">{{
 					'talent_acquisition.special_matching_percentage' | translate

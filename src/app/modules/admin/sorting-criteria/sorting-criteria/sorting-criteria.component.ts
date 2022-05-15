@@ -51,16 +51,21 @@ export class SortingCriteriaComponent implements OnInit {
 				},
 			);
 
-			this.sortingCriteriaService.submitCriteriaList(selectedCriterias).subscribe(() => {
-				this.isSubmitDisabled = false;
-				this.toastService.show(
-					this.translate.instant('settings.sorting_criteria.scoring_criterias_successfully_updated'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-			});
+			this.sortingCriteriaService.submitCriteriaList(selectedCriterias).subscribe(
+				() => {
+					this.isSubmitDisabled = false;
+					this.toastService.show(
+						this.translate.instant('settings.sorting_criteria.scoring_criterias_successfully_updated'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				},
+				() => {
+					this.isSubmitDisabled = false;
+				},
+			);
 		}
 	}
 }
