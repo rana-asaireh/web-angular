@@ -1,9 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TextArea } from '../form-inputs/components/textarea/textarea';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
+import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
+import { EmailTemplate } from '@shared/models/templates';
 
 @Component({
 	selector: 'hyr-reason-input-modal',
@@ -24,8 +28,31 @@ export class ReasonInputModalComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});
 	comment!: InputBase<string>;
+	emailTemplate: EmailTemplate = {
+		_id: '',
+		content: '',
+		name: '',
+		subject: '',
+		email_variables: [],
+		email_enabled: true,
+	};
 
-	constructor(private inputsGenerator: InputsGeneratorService, public modal: NgbActiveModal) {}
+	notifyCandidate: DynamicInput = {
+		key: 'notify_candidate',
+		label: 'Notify Candidate',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		public modal: NgbActiveModal,
+		private emailTemplatesService: EmailTemplatesService,
+	) {}
 
 	ngOnInit(): void {
 		this.comment = new TextArea({
@@ -37,13 +64,21 @@ export class ReasonInputModalComponent implements OnInit {
 			validation: this.config.validation,
 		});
 		this.formGroup.addControl(this.comment.key, this.inputsGenerator.generateFormControl(this.comment));
+		this.getEmailTemplate();
+	}
+	getEmailTemplate(): void {
+		this.emailTemplatesService
+			.getItemByName('your job application has been moved to unsuccessful stage')
+			.subscribe((data: EmailTemplate[]) => {
+				this.emailTemplate = data[0];
+			});
 	}
 
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.modal.close(this.formGroup.value.comment);
-			this.confirm.emit(this.formGroup.value.comment);
+			this.modal.close(this.formGroup.value);
+			this.confirm.emit(this.formGroup.value);
 		}
 	}
 
