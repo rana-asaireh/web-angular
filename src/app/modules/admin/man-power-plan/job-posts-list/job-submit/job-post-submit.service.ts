@@ -164,8 +164,8 @@ export class JobPostSubmitService {
 			},
 			extra_details: {
 				job_type: formData.jobType,
-				similar_job_titles: formData.similar_job_titles,
-				similar_majors: formData.similar_majors,
+				similar_job_titles: formData.similar_job_titles || [],
+				similar_majors: formData.similar_majors || [],
 				job_country: formData.countryOfTheJob,
 				job_city: formData.cityOfTheJob,
 				sector: formData.sector,
