@@ -172,7 +172,7 @@ export interface Applicant {
 	job_post: JobPostGETModel;
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
-	scoring_criteria_percentage?: number;
+	scoring_criteria_percentage: number;
 	process_logs: Stage2[];
 	stages?: Stage2[];
 	shared: any[];
