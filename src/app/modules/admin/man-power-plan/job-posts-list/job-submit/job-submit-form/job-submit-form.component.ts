@@ -499,19 +499,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 		{
-			groupLabel: 'salary_currency',
-			groupClasses: 'col-md-3',
-			children: [
-				{
-					classes: 'col-md',
-					key: 'salaryCurrency',
-					placeHolder: 'salary_currency',
-					options: [],
-					dropDownSearch: (event: any) => {
-						this.loadCurrencies({ term: event.data.term });
-					},
-				},
-			],
+			key: 'salaryCurrency',
+			label: 'salary_currency',
+			placeHolder: 'salary_currency',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadCurrencies({ term: event.data.term });
+			},
+			classes: 'col-md-3',
 		},
 		{
 			groupLabel: 'joining_date',
@@ -1048,13 +1043,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	assignDefaultCurrency(websiteSettings: WebsiteSettings): void {
 		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
 		if (currencyField) {
-			currencyField.configs = {
-				currentOption: {
-					id: -1,
-					key: websiteSettings.default_currency_obj?._id,
-					value: websiteSettings.default_currency_obj?.name,
-				},
+			const currentOption = {
+				id: -1,
+				key: websiteSettings.default_currency_obj?._id,
+				value: websiteSettings.default_currency_obj?.name,
 			};
+			currencyField.configs = {
+				currentOption,
+			};
+			const exists = currencyField.options?.some(
+				option => option.key === websiteSettings.default_currency_obj?._id,
+			);
+			if (!exists) {
+				currencyField.options?.unshift(currentOption);
+			}
 			this.form.patchValue({
 				salaryCurrency: websiteSettings.default_currency_obj?._id,
 			});
@@ -2247,7 +2249,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post,
+									value: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
@@ -2261,7 +2263,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post,
+									value: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
