@@ -276,7 +276,7 @@ export class AgenciesListComponent implements OnInit {
 			},
 		];
 		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
-		this.getAgenciesList(1, this.params, undefined, isOnLoad);
+		this.getAgenciesList(1, this.params, this.selectedFilter, isOnLoad);
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
