@@ -79,7 +79,9 @@ export class SortingCriteriaFormComponent implements OnChanges {
 				};
 			});
 
-			this.initForm();
+			if (!this.selectedCriterias.length) {
+				this.initForm();
+			}
 		});
 	}
 
