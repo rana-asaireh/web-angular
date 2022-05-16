@@ -210,7 +210,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			});
 	}
 
-	moveToUnsuccessful(reason: object): void {
+	moveToUnsuccessful(reason: { comment: string; notify_candidate: boolean }): void {
 		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(_ => {
 			this.toastService.show(
 				this.translateService
@@ -230,48 +230,48 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const modalReference = this.modalService.open(MoveCandidateToNextStageModalComponent, {
 			size: 'lg',
 		});
-		(modalReference.componentInstance.next_stage = this.nextStage),
-			(modalReference.componentInstance.jobDetails = this.jobPost),
-			(modalReference.componentInstance.applicantData = this.application),
-			modalReference.result.then(
-				() => {
-					// Check if this stage has any dynamic document
-					const hasSomeDynamicDocument = this.currentStage.categories?.some(category =>
-						category.check_list?.some(checkList => checkList?.input_definition?.type === DYNAMIC_DOCUMENT),
-					);
-					if (hasSomeDynamicDocument) {
-						this.checklistActionService
-							.getChecklistValues(this.application._id, this.currentStage?._id || '')
-							.subscribe((responseList: ChecklistResponse[]) => {
-								const observables: Observable<any>[] = [];
-								// Check if the dynamic document has file upload (if there is file uploaded then its submitted no need for this)
-								responseList.forEach((response: ChecklistResponse) => {
-									if (
-										response.actions?.length &&
-										!response.actions[0]?.file &&
-										response.actions[0].input_definition.type === DYNAMIC_DOCUMENT
-									) {
-										observables.push(this.updateCheckListItem(response));
-									}
-								});
-
-								if (observables.length) {
-									combineLatest(observables).subscribe(() => {
-										// After submiting all unsubmitted docs move to the next stage
-										this.submitMoveToStage();
-									});
-								} else {
-									this.submitMoveToStage();
+		modalReference.componentInstance.next_stage = this.nextStage;
+		modalReference.componentInstance.jobDetails = this.jobPost;
+		modalReference.componentInstance.applicantData = this.application;
+		modalReference.result.then(
+			() => {
+				// Check if this stage has any dynamic document
+				const hasSomeDynamicDocument = this.currentStage.categories?.some(category =>
+					category.check_list?.some(checkList => checkList?.input_definition?.type === DYNAMIC_DOCUMENT),
+				);
+				if (hasSomeDynamicDocument) {
+					this.checklistActionService
+						.getChecklistValues(this.application._id, this.currentStage?._id || '')
+						.subscribe((responseList: ChecklistResponse[]) => {
+							const observables: Observable<any>[] = [];
+							// Check if the dynamic document has file upload (if there is file uploaded then its submitted no need for this)
+							responseList.forEach((response: ChecklistResponse) => {
+								if (
+									response.actions?.length &&
+									!response.actions[0]?.file &&
+									response.actions[0].input_definition.type === DYNAMIC_DOCUMENT
+								) {
+									observables.push(this.updateCheckListItem(response));
 								}
 							});
-					} else {
-						this.submitMoveToStage();
-					}
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+
+							if (observables.length) {
+								combineLatest(observables).subscribe(() => {
+									// After submiting all unsubmitted docs move to the next stage
+									this.submitMoveToStage();
+								});
+							} else {
+								this.submitMoveToStage();
+							}
+						});
+				} else {
+					this.submitMoveToStage();
+				}
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	submitMoveToStage(): void {

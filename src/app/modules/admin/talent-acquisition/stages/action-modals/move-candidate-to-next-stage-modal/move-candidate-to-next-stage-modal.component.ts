@@ -6,7 +6,7 @@ import { Applicant } from '@shared/models/applicant';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Stage } from '@shared/models/stages.model';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { EMAIL, INPUT_BUILDER_TYPES, STAGE_ACTIONS, STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -38,7 +38,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	notifyCandidate: DynamicInput = {
 		key: 'notify_candidate',
-		label: 'Notify Candidate',
+		label: 'talent_acquisition.notify_candidate',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: true,
 
@@ -72,25 +72,28 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			this.emailTemplate = data[0];
 		});
 	}
+
+	// This functions is used to get email template name as stored in Database so backend can return the email template settings
 	getStageName(): string {
-		if (this.nextStage.actions && this.nextStage.actions.length !== 0) {
+		if (this.nextStage.actions?.length) {
 			switch (this.nextStage.actions[0].name) {
-				case 'offer_cycle':
-					return 'your job application has been moved to offer stage';
-				case 'checklist_with_upload':
-					return 'your job application has been moved to onboarding stage';
+				case STAGE_ACTIONS.OFFER_CYCLE:
+					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE;
+				case STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD:
+					return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE;
 			}
 		}
 		switch (this.nextStage.order) {
 			// Successful stage
-			case 999:
-				return 'your job application has been moved to successful stage';
+			case STAGE_ORDER.SUCCESSFUL:
+				return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE;
 			// UnSuccessful stage
-			case 1000:
-				return 'your job application has been moved to unsuccessful stage';
+			case STAGE_ORDER.UNSUCCESSFUL:
+				return EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE;
 		}
 		return '';
 	}
+
 	getModalData(): void {
 		this.modalHeader = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_header', {
 			next_stage: this.nextStage.name,
@@ -99,16 +102,19 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 			next_stage: this.nextStage.name,
 		});
 	}
+
 	closeModalFunction(): void {
 		this.closeModal.emit();
+
 		this.modal.dismiss(false);
 	}
+
 	hideNotifyCandidate(): boolean {
-		if (this.nextStage.actions && this.nextStage.actions.length !== 0) {
-			if (this.nextStage.actions[0].name === 'Interview') {
+		if (this.nextStage.actions?.length) {
+			if (this.nextStage.actions[0].name === STAGE_ACTIONS.INTERVIEW) {
 				return false;
 			}
-			if (this.nextStage.name === 'Junk') {
+			if (this.nextStage.name === STAGE_ACTIONS.JUNK) {
 				return false;
 			}
 		}

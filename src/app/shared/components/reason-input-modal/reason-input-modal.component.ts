@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { EMAIL, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TextArea } from '../form-inputs/components/textarea/textarea';
 import { InputBase } from '../form-inputs/input-base';
@@ -39,7 +39,7 @@ export class ReasonInputModalComponent implements OnInit {
 
 	notifyCandidate: DynamicInput = {
 		key: 'notify_candidate',
-		label: 'Notify Candidate',
+		label: 'talent_acquisition.notify_candidate',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: true,
 
@@ -66,9 +66,10 @@ export class ReasonInputModalComponent implements OnInit {
 		this.formGroup.addControl(this.comment.key, this.inputsGenerator.generateFormControl(this.comment));
 		this.getEmailTemplate();
 	}
+
 	getEmailTemplate(): void {
 		this.emailTemplatesService
-			.getItemByName('your job application has been moved to unsuccessful stage')
+			.getItemByName(EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE)
 			.subscribe((data: EmailTemplate[]) => {
 				this.emailTemplate = data[0];
 			});

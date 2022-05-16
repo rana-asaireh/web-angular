@@ -447,7 +447,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	rejectCandidate(reason: object): void {
+	rejectCandidate(reason: { comment: string; notify_candidate: boolean }): void {
 		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',

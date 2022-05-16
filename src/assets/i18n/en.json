@@ -2725,7 +2725,8 @@
         "meeting_link_source": "Meeting Link Source",
         "manual": "Manual",
         "generated": "Generated",
-        "generated_hint": "Link generation is only supported to work and school accounts"
+        "generated_hint": "Link generation is only supported to work and school accounts",
+        "notify_candidate":"Notify candidate"
     },
     "candidate_search": {
         "show_job_details": "Show job details",

@@ -97,7 +97,13 @@ export class TalentAcquisitionService {
 	 * reject candidate
 	 * @return Observable
 	 */
-	rejectCandidate(applicationId: string, reason: object): Observable<Applicants> {
+	rejectCandidate(
+		applicationId: string,
+		reason: {
+			comment: string;
+			notify_candidate: boolean;
+		},
+	): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
 			.pipe(
