@@ -225,11 +225,7 @@ export class AddRecruiterModalComponent implements OnInit {
 
 	setRecruitersInDropdown(): void {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
-		if (
-			!options.length &&
-			(this.currentUserService.isSuperAdmin() ||
-				!this.currentUserService.getUserData().user.admin_org_structures?.length)
-		) {
+		if (!options.length) {
 			this.usersService
 				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
 					{ name: 'limit', value: '1000' },
