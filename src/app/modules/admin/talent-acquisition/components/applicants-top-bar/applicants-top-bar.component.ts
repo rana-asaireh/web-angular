@@ -120,7 +120,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	updateScoringCriteria(): void {
-		this.sortingCriteriaUpdated.emit();
 		this.showModal(this.sortingCriteriaModal, 'xl');
 	}
 
@@ -133,6 +132,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	closeModal(): void {
 		this.isLoading = false;
+		this.sortingCriteriaUpdated.emit();
 		this.modalService.dismissAll();
 	}
 
