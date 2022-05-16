@@ -2635,8 +2635,8 @@
 		"generated": "تلقائي",
 		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
 		"on_site_candidate_signature": "توقيع المرشح على الفور",
-        "disclamer": "Disclamer",
-        "on_site_candidate_disclamer": "ستفوم بتوقيع العرض بالنيابة عن المرشح",
+        "disclaimer": "إخلاء مسؤولية",
+        "on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
         "offer_signed_successfully": "تم توقع العرض بنجاح!"
 	},
 	"candidate_search": {

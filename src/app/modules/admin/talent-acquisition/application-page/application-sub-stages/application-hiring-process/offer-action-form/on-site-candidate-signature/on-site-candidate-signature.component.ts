@@ -47,9 +47,9 @@ export class OnSiteCandidateSignatureComponent {
 			return;
 		}
 		const confirmRef = this.modalService.open(ModalComponent);
-		confirmRef.componentInstance.header = this.translateService.instant('talent_acquisition.disclamer');
+		confirmRef.componentInstance.header = this.translateService.instant('talent_acquisition.disclaimer');
 		confirmRef.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.on_site_candidate_disclamer',
+			'talent_acquisition.on_site_candidate_disclaimer',
 		);
 		confirmRef.result
 			.then(() => {

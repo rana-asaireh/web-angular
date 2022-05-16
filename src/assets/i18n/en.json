@@ -2732,8 +2732,8 @@
         "generated": "Generated",
         "generated_hint": "Link generation is only supported to work and school accounts",
         "on_site_candidate_signature": "on-site candidate signature",
-        "disclamer": "Disclamer",
-        "on_site_candidate_disclamer": "You will sign the offer on behalf of the candidate",
+        "disclaimer": "Disclaimer",
+        "on_site_candidate_disclaimer": "You are about to submit a signature on behalf of the candidate, your name will be logged in the process logs. Are you sure you want to continue?",
         "offer_signed_successfully": "Job offer was signed successfully!"
     },
     "candidate_search": {
