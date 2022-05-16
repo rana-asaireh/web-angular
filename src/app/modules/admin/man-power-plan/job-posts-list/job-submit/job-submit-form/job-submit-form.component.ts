@@ -1339,6 +1339,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.formInitialValue?.currentValue?.recruitersItem) {
 			this.jobRecruiters = changes.formInitialValue?.currentValue.recruitersItem;
 		}
+		if (changes?.formInitialValue?.currentValue?.countryOfTheJobItem) {
+			this.selectedCountry = changes?.formInitialValue?.currentValue?.countryOfTheJobItem?._id;
+			this.loadCountryCities(1, true);
+		}
 	}
 
 	assignOrgStructure(): void {
