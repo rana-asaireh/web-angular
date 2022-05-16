@@ -6,6 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { IMAGE_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-theme-form',
@@ -23,6 +24,7 @@ export class ThemeFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 		},
 		validation: { required: true },
@@ -33,6 +35,7 @@ export class ThemeFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 		},
 		validation: { required: true },

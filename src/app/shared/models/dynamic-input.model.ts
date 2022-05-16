@@ -56,9 +56,9 @@ export interface DynamicInputConfigs {
 	show_filter_as?: string;
 	min?: number;
 	max?: number;
-	extensions?: string[];
 	checkboxListClasses?: string;
 	acceptMultiplePhoneControl?: boolean;
+	extensions?: string[];
 }
 
 export interface Validations {

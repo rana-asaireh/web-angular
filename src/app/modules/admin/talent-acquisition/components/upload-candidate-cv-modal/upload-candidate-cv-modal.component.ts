@@ -6,7 +6,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DOC_EXTENSIONS, DROPDOWN_VALUES_SECTION_TYPES, IMAGE_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants';
 import { Gender } from '@shared/models/genders.model';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
@@ -119,6 +119,7 @@ export class UploadCandidateCvModalComponent implements OnInit {
 			hideTopLabel: true,
 			showPreviewContainer: true,
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			icon: 'portrait',
 			classes: 'text-primary fs-40',
 			mainHint: 'job_seeker.profile_picture',
@@ -132,7 +133,8 @@ export class UploadCandidateCvModalComponent implements OnInit {
 		value: '',
 		config: {
 			hideTopLabel: true,
-			accept: 'pdf/*',
+			accept: '.pdf,.doc,.docx',
+			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			mainHint: 'job_seeker.cv',

@@ -6,7 +6,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { IMAGE_EXTENSIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 
@@ -81,6 +81,7 @@ export class CreatePopupComponent implements OnInit {
 		validation: { required: true },
 		config: {
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 		},
 	});

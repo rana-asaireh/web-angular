@@ -8,6 +8,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { PDF_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-certificates-form',
@@ -61,7 +62,8 @@ export class CertificatesFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			showPreviewContainer: true,
-			accept: 'pdf/*',
+			accept: '.pdf',
+			extensions: PDF_EXTENSIONS,
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			bg: '#ffffff',
