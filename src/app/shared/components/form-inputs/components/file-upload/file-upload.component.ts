@@ -63,7 +63,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
-		if (changes.input && changes.input.currentValue && changes.input.currentValue.value) {
+		if (changes.input.currentValue.value && this.input.config?.showPreviewContainer) {
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
 					this.uploader.files = [
@@ -88,7 +88,6 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	fileAdded(): void {
 		if (this.uploader) {
-			this.form?.controls[this.input?.key]?.setValue(this.uploader.files.map(file => file.fileName).join(','));
 			this.uploadStarted.emit({});
 		}
 	}
