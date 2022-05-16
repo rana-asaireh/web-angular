@@ -25,7 +25,6 @@ import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
@@ -94,7 +93,6 @@ export class StagesComponent implements OnInit {
 		public modalService: NgbModal,
 		private processFilterService: ProcessFiltersService,
 		private permissionsService: PermissionsService,
-		private location: Location,
 		private currentUserService: CurrentUserService,
 		private authService: AuthService,
 	) {}
@@ -602,10 +600,6 @@ export class StagesComponent implements OnInit {
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {
