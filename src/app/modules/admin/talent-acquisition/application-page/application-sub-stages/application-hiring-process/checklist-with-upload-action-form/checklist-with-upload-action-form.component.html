@@ -9,7 +9,7 @@
 			[application]="application"
 			[checklistValues]="getChecklistValueByCategory(category._id)"
 			(checklistItemUpdated)="loadChecklistValues()"
-			(checkListItemRejected)="checkListItemRejected.emit()"
+			(checkListItemRejected)="checkListItemRejected.emit($event)"
 			[jobPost]="jobPost"
 		></hyr-checklist-category>
 	</div>

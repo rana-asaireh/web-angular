@@ -86,6 +86,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
+	inCharge: string[] = [];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -497,7 +498,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.canShowMoveToNextStageButton(this.application.current_stage);
 	}
 
-	checkListItemRejected(): void {
+	checkListItemRejected(event: string[]): void {
+		this.inCharge = event;
 		// this function will called only when the incharge user reject an item
 		// when incharge user reject an item an email should sent to the applicant
 		this.loadChecklistValues({ checkRejected: true });
@@ -507,12 +509,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const hasRejectedItem = this.checklistValues.some(
 			value => value.actions[0].response?.status === CHECKLIST_STATUS_CODE.REJECTED,
 		);
+
 		if (hasRejectedItem) {
 			this.checklistActionService
 				.rejectedItemEmail({
+					jopApplicationId: this.application._id,
 					jopPostId: this.application.job_post._id,
 					stageId: this.application.current_stage.stage._id,
-					candidateId: this.application.jobseeker._id,
+					inCharge: this.inCharge,
 				})
 				.subscribe(() => {});
 		}

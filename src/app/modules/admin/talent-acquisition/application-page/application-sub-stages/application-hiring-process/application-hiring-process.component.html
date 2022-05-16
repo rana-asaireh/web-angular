@@ -22,7 +22,7 @@
 		[jobPost]="jobPost"
 		*ngIf="isChecklistWithUploadActionVisible"
 		(checklistItemUpdated)="checklistItemUpdated()"
-		(checkListItemRejected)="checkListItemRejected()"
+		(checkListItemRejected)="checkListItemRejected($event)"
 	>
 	</hyr-checklist-with-upload-action-form>
 

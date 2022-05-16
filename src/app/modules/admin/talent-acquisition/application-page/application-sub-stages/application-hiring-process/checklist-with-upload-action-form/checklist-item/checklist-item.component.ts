@@ -298,7 +298,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			);
 			this.checklistItemUpdated.emit();
 			if (!accepted) {
-				this.checkListItemRejected.emit();
+				this.checkListItemRejected.emit(this.item.incharge);
 			}
 		});
 	}
