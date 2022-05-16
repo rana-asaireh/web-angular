@@ -28,7 +28,7 @@ export class FoldersDetailsComponent extends CandidateSearchComponent implements
 	}
 
 	ngOnInit(): void {
-		super.ngOnInit();
+		this.loadCandidates(true);
 		this.folderId = this.route.snapshot.paramMap.get('id') || '';
 		this.talentAcquisitionService.getFolderData(this.folderId).subscribe((data: Folder) => {
 			this.folderName = data.name || '';
