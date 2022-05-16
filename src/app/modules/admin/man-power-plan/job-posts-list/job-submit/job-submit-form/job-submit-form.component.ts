@@ -1412,7 +1412,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}),
 				country: websiteSettings.default_values.job_post_country_of_residence?._id,
 				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
-				cityOfTheJob: websiteSettings.default_values.job_post_city?._id,
+				cityOfTheJob: websiteSettings.default_values.job_post_city
+					? [websiteSettings.default_values.job_post_city?._id]
+					: [],
 				visaStatus: websiteSettings.default_values.job_post_visa_status?._id,
 			});
 			if (websiteSettings.default_values.job_post_country_of_residence) {
@@ -1988,7 +1990,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadCountryCities(page: number, keepOldValues: boolean, term?: string): void {
 		const userCity: City | undefined = this.websiteSettings?.default_values?.job_post_city;
-
 		if (this.selectedCountry) {
 			this.countriesAndCitiesService
 				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
