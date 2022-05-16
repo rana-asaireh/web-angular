@@ -16,6 +16,11 @@ import { TotalRemunerationFormComponent } from './edit-employee-form/employee-co
 import { EmployeeJobDetailsFormComponent } from './edit-employee-form/employee-job-details-form/employee-job-details-form.component';
 import { CompensationAndBenefitCardComponent } from './edit-employee-form/employee-compensation-and-benefit-form/compensation-and-benefit-card/compensation-and-benefit-card.component';
 import { JobDetailsTableComponent } from './edit-employee-form/employee-job-details-form/job-details-table/job-details-table.component';
+import { EmployeeTalentFormModalComponent } from './edit-employee-form/employee-additional-information-section/employee-talent-form-modal/employee-talent-form-modal.component';
+import { EmployeeCompensationAndBenefitFormModalComponent } from './edit-employee-form/employee-compensation-and-benefit-form/employee-compensation-and-benefit-form-modal/employee-compensation-and-benefit-form-modal.component';
+import { EmployeeJobDetailsFormModalComponent } from './edit-employee-form/employee-job-details-form/employee-job-details-form-modal/employee-job-details-form-modal.component';
+import { EmployeeSpecialtiesSectionComponent } from './edit-employee-form/employee-specialties-section/employee-specialties-section.component';
+import { EmployeeSpecialtyFormModalComponent } from './edit-employee-form/employee-specialties-section/employee-specialty-form-modal/employee-specialty-form-modal.component';
 @NgModule({
 	declarations: [
 		EditEmployeeFormComponent,
@@ -29,6 +34,11 @@ import { JobDetailsTableComponent } from './edit-employee-form/employee-job-deta
 		EmployeeJobDetailsFormComponent,
 		CompensationAndBenefitCardComponent,
 		JobDetailsTableComponent,
+		EmployeeTalentFormModalComponent,
+		EmployeeCompensationAndBenefitFormModalComponent,
+		EmployeeJobDetailsFormModalComponent,
+		EmployeeSpecialtiesSectionComponent,
+		EmployeeSpecialtyFormModalComponent,
 	],
 	imports: [CommonModule, InternalDatabaseRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
 })

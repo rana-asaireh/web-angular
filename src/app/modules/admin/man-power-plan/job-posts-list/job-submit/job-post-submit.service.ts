@@ -307,6 +307,7 @@ export class JobPostSubmitService {
 					expectedMonthlySalaryTo: jobPost.extra_details.expected_monthly_salary_to,
 					salaryCurrency:
 						jobPost.extra_details.salary_currency?._id || websiteSettings.default_currency_obj?._id,
+					salaryCurrencyItem: jobPost.extra_details.salary_currency,
 					internalHiring: jobPost.extra_details.internal_hiring,
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,

@@ -20,7 +20,7 @@
 			(fileAdded)="fileAdded()"
 			[fileMaxSize]="input.config?.fileMaxSize ? input.config?.fileMaxSize : maxFileSize"
 			[accept]="input.config?.accept ? input.config?.accept : ''"
-			[fileExtensions]="input?.config?.extensions"
+			[fileExtensions]="input?.config?.extensions || ALL_EXTENSIONS"
 			(uploadSuccess)="fileUploaded($event)"
 			(validationError)="validationFailed($event)"
 			class="uploader-wrapper d-flex"
@@ -80,7 +80,7 @@
 
 	<!--uploader button -->
 	<hyr-button
-		[label]="input['label']"
+		[label]="input.label"
 		type="button"
 		class="my-2"
 		id="submit-btn"

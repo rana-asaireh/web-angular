@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
-import { ADMIN_ROLES, FIXED_ROLES_KEYS, STAGE_ACTIONS, USER_TYPES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS, STAGE_ACTIONS, STAGE_ORDER, USER_TYPES } from '@shared/constants';
 import { Admin } from '@shared/models/admin.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
 import { Router } from '@angular/router';
+import { CurrentStage } from '@shared/models/process-logs.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -61,13 +62,17 @@ export class PermissionsService {
 			);
 		} else if (
 			action === 'rank_application' ||
-			action === 'reject_applicant' ||
 			action === 'add_tag' ||
 			action === 'rate_applicant' ||
 			action === 'show_applicant_history' ||
 			action === 'add_to_folder'
 		) {
 			return !this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
+		} else if (action === 'reject_applicant') {
+			return (
+				(additionalData as CurrentStage).stage.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				!this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
+			);
 		} else if (action === 'view_documents') {
 			return (
 				this.currentUserService.isSuperAdmin() ||

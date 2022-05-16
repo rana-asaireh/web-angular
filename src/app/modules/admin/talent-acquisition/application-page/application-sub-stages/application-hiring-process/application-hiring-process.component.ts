@@ -27,7 +27,6 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
-import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
@@ -39,6 +38,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ActionCategory } from '@shared/models/stages.model';
+import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -208,7 +208,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			});
 	}
 
-	moveToUnsuccessful(reason: string): void {
+	moveToUnsuccessful(reason: { reason?: string; caused_by: string; rejection_reason: string }): void {
 		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(_ => {
 			this.toastService.show(
 				this.translateService
@@ -529,11 +529,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	openMoveToUnsuccessfulModal(): void {
-		const modalReference = this.modalService.open(ReasonInputModalComponent);
-		modalReference.componentInstance.config = this.unsuccessfulModalConfigInput;
+		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
 		modalReference.result.then(
-			reason => {
-				this.moveToUnsuccessful(reason);
+			(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
+				this.moveToUnsuccessful(rejectionReason);
 			},
 			() => {},
 		);

@@ -11,6 +11,7 @@ import {
 	INPUT_BUILDER_TYPES,
 	HIDDEN_FIELDS,
 	DEBOUNCE_TIME,
+	GRADES,
 } from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
@@ -26,6 +27,7 @@ import { Router } from '@angular/router';
 import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs/operators';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 
 @Injectable({
 	providedIn: 'root',
@@ -533,6 +535,33 @@ export class TalentAcquisitionFiltersServiceService {
 						title: this.translate.instant('talent_acquisition.languages'),
 						children: this.getSectionCheckboxesList(filters.languages, 'language'),
 					},
+					new Radio({
+						key: 'grading_system',
+						label: 'talent_acquisition.grading_system',
+						config: {
+							values: GRADES.map(grade => {
+								return {
+									label: grade + '',
+									value: grade + '',
+								};
+							}),
+						},
+					}),
+					new TextBox({
+						key: 'education_grade_from',
+						label: 'talent_acquisition.grade',
+						placeholder: 'others.from',
+						type: 'number',
+					}),
+					new TextBox({
+						key: 'education_grade_to',
+						label: '',
+						placeholder: 'others.to',
+						type: 'number',
+						config: {
+							hideTopLabel: true,
+						},
+					}),
 				],
 			},
 			{

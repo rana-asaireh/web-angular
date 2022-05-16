@@ -335,6 +335,9 @@ export class StagesComponent implements OnInit {
 		selectedStage: string;
 		selectionCriteria: string;
 		range: { from: number; to: number };
+		rejection_reason?: string;
+		reason?: string;
+		caused_by?: string;
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -365,6 +368,9 @@ export class StagesComponent implements OnInit {
 			selected_applications: this.selectedApplicantsIds,
 			all_applications: !!this.selectedAll,
 			search_query: this.searchQuery,
+			rejection_reason: $event.rejection_reason,
+			reason: $event.reason,
+			caused_by: $event.caused_by,
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
@@ -586,6 +592,21 @@ export class StagesComponent implements OnInit {
 			{
 				name: 'from_internal_database',
 				control: formGroupValue?.status?.from_internal_database,
+				single: true,
+			},
+			{
+				name: 'grading_system',
+				control: formGroupValue?.educationalInformation?.grading_system,
+				single: true,
+			},
+			{
+				name: 'education_grade_from',
+				control: formGroupValue?.educationalInformation?.education_grade_from,
+				single: true,
+			},
+			{
+				name: 'education_grade_to',
+				control: formGroupValue?.educationalInformation?.education_grade_to,
 				single: true,
 			},
 		];

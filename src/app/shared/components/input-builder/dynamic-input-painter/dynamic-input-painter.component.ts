@@ -5,7 +5,9 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
+	EXTENSIONS_MAP,
 } from '@shared/constants';
+
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormGroup } from '@angular/forms';
@@ -314,6 +316,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',
+						extensions: this.generateFileExtensions(this.inputData?.validations?.isIn),
 						showPreviewContainer: true,
 						...this.inputData?.config,
 					},
@@ -492,5 +495,19 @@ export class DynamicInputPainterComponent implements OnChanges {
 			}
 		}
 		return dateValue;
+	}
+
+	generateFileExtensions(acceptTypes: string[]): string[] {
+		const extensions: string[] = [];
+		if (acceptTypes?.length) {
+			acceptTypes.forEach((type: string) => {
+				extensions.push(...EXTENSIONS_MAP[type]);
+			});
+		} else {
+			Object.values(EXTENSIONS_MAP).forEach((extension: string[]) => {
+				extensions.push(...extension);
+			});
+		}
+		return extensions;
 	}
 }

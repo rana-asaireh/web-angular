@@ -499,19 +499,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 		{
-			groupLabel: 'salary_currency',
-			groupClasses: 'col-md-3',
-			children: [
-				{
-					classes: 'col-md',
-					key: 'salaryCurrency',
-					placeHolder: 'salary_currency',
-					options: [],
-					dropDownSearch: (event: any) => {
-						this.loadCurrencies({ term: event.data.term });
-					},
-				},
-			],
+			key: 'salaryCurrency',
+			label: 'salary_currency',
+			placeHolder: 'salary_currency',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadCurrencies({ term: event.data.term });
+			},
+			classes: 'col-md-3',
 		},
 		{
 			groupLabel: 'joining_date',
@@ -1048,13 +1043,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	assignDefaultCurrency(websiteSettings: WebsiteSettings): void {
 		const currencyField = this.getExtraDetailsFieldSchema('salaryCurrency');
 		if (currencyField) {
-			currencyField.configs = {
-				currentOption: {
-					id: -1,
-					key: websiteSettings.default_currency_obj?._id,
-					value: websiteSettings.default_currency_obj?.name,
-				},
+			const currentOption = {
+				id: -1,
+				key: websiteSettings.default_currency_obj?._id,
+				value: websiteSettings.default_currency_obj?.name,
 			};
+			currencyField.configs = {
+				currentOption,
+			};
+			const exists = currencyField.options?.some(
+				option => option.key === websiteSettings.default_currency_obj?._id,
+			);
+			if (!exists) {
+				currencyField.options?.unshift(currentOption);
+			}
 			this.form.patchValue({
 				salaryCurrency: websiteSettings.default_currency_obj?._id,
 			});
@@ -1337,6 +1339,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.formInitialValue?.currentValue?.recruitersItem) {
 			this.jobRecruiters = changes.formInitialValue?.currentValue.recruitersItem;
 		}
+		if (changes?.formInitialValue?.currentValue?.countryOfTheJobItem) {
+			this.selectedCountry = changes?.formInitialValue?.currentValue?.countryOfTheJobItem?._id;
+			this.loadCountryCities(1, true);
+		}
 	}
 
 	assignOrgStructure(): void {
@@ -1410,7 +1416,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				}),
 				country: websiteSettings.default_values.job_post_country_of_residence?._id,
 				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
-				cityOfTheJob: websiteSettings.default_values.job_post_city?._id,
+				cityOfTheJob: websiteSettings.default_values.job_post_city
+					? [websiteSettings.default_values.job_post_city?._id]
+					: [],
 				visaStatus: websiteSettings.default_values.job_post_visa_status?._id,
 			});
 			if (websiteSettings.default_values.job_post_country_of_residence) {
@@ -1986,7 +1994,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadCountryCities(page: number, keepOldValues: boolean, term?: string): void {
 		const userCity: City | undefined = this.websiteSettings?.default_values?.job_post_city;
-
 		if (this.selectedCountry) {
 			this.countriesAndCitiesService
 				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
@@ -2247,7 +2254,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post,
+									value: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);
@@ -2261,7 +2268,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 								return {
 									id: index,
 									key: fieldObject._id,
-									value: fieldObject.job_post,
+									value: fieldObject.job_post || fieldObject.name,
 								};
 							}),
 					);

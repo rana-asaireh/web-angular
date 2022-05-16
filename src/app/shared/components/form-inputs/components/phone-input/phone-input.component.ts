@@ -15,7 +15,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@Input() public options: intlTelInput.Options = {
 		utilsScript: 'node_modules/intl-tel-input/build/js/utils.js',
 		nationalMode: false,
-		autoHideDialCode: false,
 		autoPlaceholder: 'aggressive',
 	};
 	@Input() public E164PhoneNumber!: string | null;
@@ -24,6 +23,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@ViewChild('intlTelInput') private inputElement!: ElementRef;
 	@ViewChild('containerDiv') private containerDiv!: ElementRef;
 	private privateIntlTelInput!: intlTelInput.Plugin;
+	MAX_FIELD_LENGTH = 16;
 
 	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
@@ -42,7 +42,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
-		this.options.autoHideDialCode = this.options.autoHideDialCode || this.input.config?.autoHideDialCode;
 		this.privateIntlTelInput = intlTelInput(this.inputElement.nativeElement, this.options);
 		if (this.form.controls) {
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {
@@ -91,5 +90,28 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 
 	onChange(): void {
 		this.inputChange.emit({ input: this.input, control: this.form.controls[this.input.key] });
+	}
+	// This function insures that input field for phone number accepts one plus sign for international numbers followed by numbers only ex: +972 5992323233
+	numberInputValidator($event: any): void {
+		// regex that only accepts numbers
+		const regex = new RegExp('[0-9]');
+		// get number field length
+		const fieldLength = $event.target.value.length;
+		/* check if the field length exceeds the limit or includes formatted phone number by having spaces
+			or hyphen (-) between numbers ( which indicates it's valid by the intlPhone library) or the key entered is not a number
+			if so then don't accept the input
+			*/
+		if (
+			fieldLength === this.MAX_FIELD_LENGTH ||
+			$event.target.value.includes('-') ||
+			$event.target.value.split(' ').length > 2 ||
+			!regex.test($event.key)
+		) {
+			// enable user to write + sign only once and when the field is empty
+			if ($event.key === '+' && fieldLength === 0) {
+				return;
+			}
+			$event.preventDefault();
+		}
 	}
 }

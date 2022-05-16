@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { ADMIN_ROLES, CSV_EXTENSIONS, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -27,6 +27,7 @@ export class InternalBenchmarkingComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			accept: '.csv',
+			extensions: CSV_EXTENSIONS,
 			icon: 'upload_file',
 			classes: 'text-primary fs-18',
 		},

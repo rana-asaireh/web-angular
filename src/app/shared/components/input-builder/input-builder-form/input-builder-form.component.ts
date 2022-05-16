@@ -37,7 +37,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() fullWidth = false;
 	@Output() inputTypeChanged = new EventEmitter();
-	selectedDropDownValue: DROPDOWN_VALUES | undefined;
+	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;

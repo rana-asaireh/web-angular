@@ -11,7 +11,7 @@ import {
 import { FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, REJECTION_REASON } from '@shared/constants';
 import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropdown-list/dropdown-list.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
@@ -25,7 +25,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 })
 export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup | null = null;
-	@Input() dropdownKey: DROPDOWN_VALUES | null = null;
+	@Input() dropdownKey: DROPDOWN_VALUES | string | null = null;
 	// DROPDOWN_VALUES_SECTION_TYPES
 	@Input() dropdownType = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	// this is used for loading cities and universities when a country is selected
@@ -156,6 +156,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 						selectedCountry: this.selectedCountry,
 					}),
 					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
+					...(this.dropdownKey === REJECTION_REASON && { sort: 'order:asc' }),
 				};
 				this.listService
 					.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)

@@ -113,7 +113,7 @@
 							"e2e/tsconfig.json",
 							"tsconfig.server.json"
 						],
-						"exclude": ["**/node_modules/**"]
+						"exclude": ["**/node_modules/**", "**/src/app/shared/scripts/**"]
 					}
 				},
 				"e2e": {

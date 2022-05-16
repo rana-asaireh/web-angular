@@ -16,7 +16,7 @@ import { FilePickerComponent, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
-import { FILE_MAX_SIZE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ALL_EXTENSIONS, FILE_MAX_SIZE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Observable, of } from 'rxjs';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -36,6 +36,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	@Output() uploadStarted = new EventEmitter<any>();
 	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
 	maxFileSize = FILE_MAX_SIZE;
+	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
 
 	constructor(
@@ -63,7 +64,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
-		if (changes.input && changes.input.currentValue && changes.input.currentValue.value) {
+		if (changes.input.currentValue.value && this.input.config?.showPreviewContainer) {
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
 					this.uploader.files = [
@@ -88,7 +89,6 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 
 	fileAdded(): void {
 		if (this.uploader) {
-			this.form?.controls[this.input?.key]?.setValue(this.uploader.files.map(file => file.fileName).join(','));
 			this.uploadStarted.emit({});
 		}
 	}

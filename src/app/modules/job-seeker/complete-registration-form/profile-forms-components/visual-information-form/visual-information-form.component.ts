@@ -3,6 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { IMAGE_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-visual-information-form',
@@ -22,6 +23,7 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			icon: 'portrait',
 			classes: 'text-primary fs-40',
 			bg: '#ffffff',
@@ -38,6 +40,7 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			accept: 'video/*',
+			extensions: VIDEO_EXTENSIONS,
 			icon: 'ondemand_video',
 			classes: 'text-primary fs-40 lg-thumb',
 			bg: '#ffffff',

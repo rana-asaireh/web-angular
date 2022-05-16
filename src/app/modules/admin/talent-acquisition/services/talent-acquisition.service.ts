@@ -7,7 +7,7 @@ import { map } from 'rxjs/operators';
 import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
-import { APPLICATION_STAGES, LANGUAGE } from '@shared/constants';
+import { ALL_OPTIONS_ID, APPLICATION_STAGES, LANGUAGE } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
@@ -21,6 +21,8 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
+import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
+import { Comment } from '@shared/models/team-feeds.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -97,9 +99,12 @@ export class TalentAcquisitionService {
 	 * reject candidate
 	 * @return Observable
 	 */
-	rejectCandidate(applicationId: string, reason: string): Observable<Applicants> {
+	rejectCandidate(
+		applicationId: string,
+		reason: { reason?: string; caused_by: string; rejection_reason: string },
+	): Observable<Applicants> {
 		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, { reason })
+			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -477,8 +482,17 @@ export class TalentAcquisitionService {
 	}
 
 	getProcessLogs(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
-			map((data: any) => {
+		const lang = (this.currentUserService.getCurrentLanguage() || 'EN').toUpperCase();
+		return this.http.get<ProcessLogs>(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
+			map((data: ProcessLogs) => {
+				// Format Reason
+				data.stages.forEach((stage: StageObj) => {
+					stage.comments.forEach((comment: Comment) => {
+						if (comment.rejection_reason && comment.rejection_reason?._id !== ALL_OPTIONS_ID) {
+							comment.reason = comment.rejection_reason.translations[lang].name;
+						}
+					});
+				});
 				return data;
 			}),
 		);
