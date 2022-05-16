@@ -494,6 +494,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
+		// if current stage is Unsuccessful, then no need to show the button
+		if (currentStage.stage.order === STAGE_ORDER.UNSUCCESSFUL) {
+			return false;
+		}
+
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
 		if (
