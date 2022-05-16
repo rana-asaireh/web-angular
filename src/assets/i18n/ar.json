@@ -228,7 +228,7 @@
 			"users.org_structure": "حدد الهيكل",
 			"users.role": "حدد الدور",
 			"users.can_receive_applicant": "استقبال طلب",
-            "users.can_request_job": "طلب وظيفة"
+			"users.can_request_job": "طلب وظيفة"
 		},
 		"dropdown_values": {
 			"job_seeker": "الباحث عن عمل",
@@ -310,7 +310,8 @@
 			"currencies": "العملات",
 			"notice_periods": "فترات الإشعار",
 			"specialties-types": "انواع التخصصات",
-            "specialties-levels": "مستويات التخصصات"
+			"specialties-levels": "مستويات التخصصات",
+			"rejection_reasons": "أسباب الرفض"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -736,14 +737,14 @@
 			"registrationForm_reorder": "ترتيب نموذج التسجيل",
 			"registrationForm_action": "احداث نموذج التسجيل",
 			"Onboarding officer": "اخصائي التهيئة",
-			"noticePeriods":"فترات الاخطار",
-            "noticePeriods_create":"انشاء فترات الاخطار",
-            "noticePeriods_update":"تحديث فترات الاخطار",
-            "noticePeriods_delete":"حذف فترات الاخطار",
+			"noticePeriods": "فترات الاخطار",
+			"noticePeriods_create": "انشاء فترات الاخطار",
+			"noticePeriods_update": "تحديث فترات الاخطار",
+			"noticePeriods_delete": "حذف فترات الاخطار",
 			"exportableFields": "حقول قابلة للتصدير",
-            "exportableFields_list": "قائمة الحقول قابلة للتصدير",
-            "exportableFields_create": "انشاء الحقول قابلة للتصدير",
-            "exportableFields_update": "تحديث الحقول قابلة للتصدير"
+			"exportableFields_list": "قائمة الحقول قابلة للتصدير",
+			"exportableFields_create": "انشاء الحقول قابلة للتصدير",
+			"exportableFields_update": "تحديث الحقول قابلة للتصدير"
 		},
 		"evaluation_form": {
 			"select_category": "اختر الفئة",
@@ -848,7 +849,7 @@
 			"create": "إنشاء منظمة جديدة",
 			"update": "منظمة التحديث",
 			"name": "اسم",
-			"level_name":"اسم المستوى",
+			"level_name": "اسم المستوى",
 			"unit_name_in_AR": "اسم الوحدة بالعربية",
 			"unit_name_in_EN": "اسم الوحدة بالانجليزية",
 			"Actions": "أجراءات",
@@ -1153,8 +1154,8 @@
 			"please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة"
 		},
 		"form_builder": {
-            "use_as_filter": "استعمال ك مُرشح",
-            "show_filter_as": "عرض المُرشح ك",
+			"use_as_filter": "استعمال ك مُرشح",
+			"show_filter_as": "عرض المُرشح ك",
 			"label": "ملصق",
 			"placeholder": "ملصق المدخل",
 			"input_validation": "التحقق من صحة المدخلات",
@@ -1179,7 +1180,7 @@
 			"with_comment": "مع تعليق",
 			"please_clarify_your_answer": "الرجاء توضيح اجابتك",
 			"text_input": "مدخل نص",
-            "slider": "شريط منزلق",
+			"slider": "شريط منزلق",
 			"free_text": "نص حر",
 			"multiple_choices": "خيارات متعددة",
 			"single_choices": "خيار واحد",
@@ -1187,10 +1188,10 @@
 			"dropdown_list": "قائمة منسدلة",
 			"upload": "تحميل",
 			"date": "التاريخ",
-            "date_range": "نطاق التاريخ",
+			"date_range": "نطاق التاريخ",
 			"phone": "الهاتف",
 			"composite": " مركب",
-            "configs": "الاعدادات",
+			"configs": "الاعدادات",
 			"dynamic_document": "محتوى مخصص",
 			"reg_form_builder": "صانع نماذج التسجيل",
 			"fields_builder": "صانع الحقول",
@@ -2636,9 +2637,11 @@
 		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
 		"grading_system": "نظام الدرجات",
 		"grading_system4": "4",
-        "grading_system5": "5",
-        "grading_system7": "7",
-        "grading_system100": "100"
+		"grading_system5": "5",
+		"grading_system7": "7",
+		"grading_system100": "100",
+		"rejection_reason": "سبب الرفض",
+		"caused_by": "تمت بسبب"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
@@ -3911,7 +3914,7 @@
 		"please_fill_both_dates": "يرجى ملء كلا التاريخين",
 		"currency": "العملة",
 		"specialty_type": "نوع التخصص",
-        "specialty_level": "مستوى التخصص",
+		"specialty_level": "مستوى التخصص",
 		"specialties": "التخصصات",
 		"remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟"
 	},

@@ -328,7 +328,8 @@
             "currencies": "Currencies",
             "notice_periods": "Notice Periods",
             "specialties-types": "Specialties Types",
-            "specialties-levels": "Specialties Levels"
+            "specialties-levels": "Specialties Levels",
+            "rejection_reasons": "Rejection Reasons"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -755,10 +756,10 @@
             "registrationForm_reorder": "Registration Form Reorder",
             "registrationForm_action": "Registration Form Action",
             "Onboarding officer": "Onboarding officer",
-            "noticePeriods":"Notice Periods",
-            "noticePeriods_create":"Notice Periods Create",
-            "noticePeriods_update":"Notice Periods Update ",
-            "noticePeriods_delete":"Notice Periods Delete ",
+            "noticePeriods": "Notice Periods",
+            "noticePeriods_create": "Notice Periods Create",
+            "noticePeriods_update": "Notice Periods Update ",
+            "noticePeriods_delete": "Notice Periods Delete ",
             "exportableFields": "Exportable Fields",
             "exportableFields_list": "Exportable Fields List",
             "exportableFields_create": "Exportable Fields Create",
@@ -866,7 +867,7 @@
             "create": "Create New Organization",
             "update": "Update Organization",
             "name": "Name",
-            "level_name":"Level Name",
+            "level_name": "Level Name",
             "unit_name_in_AR": "Unit Name in Arabic",
             "unit_name_in_EN": "Unit Name in English",
             "Actions": "Actions",
@@ -2735,7 +2736,9 @@
         "grading_system4": "4",
         "grading_system5": "5",
         "grading_system7": "7",
-        "grading_system100": "100"
+        "grading_system100": "100",
+        "rejection_reason": "Rejection Reason",
+        "caused_by": "Caused By"
     },
     "candidate_search": {
         "show_job_details": "Show job details",

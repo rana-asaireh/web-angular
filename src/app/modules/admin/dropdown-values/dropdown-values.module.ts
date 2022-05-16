@@ -45,6 +45,7 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { NoticePeriodsComponent } from './notice-periods/notice-periods.component';
 import { SpecialtiesTypesComponent } from './specialties-types/specialties-types.component';
 import { SpecialtiesLevelsComponent } from './specialties-levels/specialties-levels.component';
+import { RejectionReasonsComponent } from './rejection-reasons/rejection-reasons.component';
 
 @NgModule({
 	declarations: [
@@ -87,6 +88,7 @@ import { SpecialtiesLevelsComponent } from './specialties-levels/specialties-lev
 		NoticePeriodsComponent,
 		SpecialtiesTypesComponent,
 		SpecialtiesLevelsComponent,
+		RejectionReasonsComponent,
 	],
 	imports: [
 		CommonModule,

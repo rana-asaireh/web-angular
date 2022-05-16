@@ -1,3 +1,5 @@
+import { DropdownItem } from './dropdown-list-item.model';
+
 export interface By {
 	type: string;
 	_id: string;
@@ -12,6 +14,8 @@ export interface Comment {
 	comment: string;
 	at: Date;
 	reason?: string;
+	caused_by?: string;
+	rejection_reason?: DropdownItem;
 }
 
 export interface TeamFeed {

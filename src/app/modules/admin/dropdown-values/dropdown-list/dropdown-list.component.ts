@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, ALL_OPTIONS_ID, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DropdownItem, DropdownItems } from '@shared/models/dropdown-list-item.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -28,6 +28,7 @@ export class DropdownListComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	languages: any[] = [];
+	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 
 	constructor(
 		private dropdownListService: DropdownListService,

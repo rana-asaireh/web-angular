@@ -13,7 +13,7 @@ import { INPUT_DEPENDENCY_ACTIONS } from '@shared/constants';
 export class InputDependencyFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputValues: FormArray = new FormArray([]);
-	@Input() selectedDropDownValue: DROPDOWN_VALUES | undefined;
+	@Input() selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	@Input() formFields: DynamicInput[] | undefined;
 	@Input() dependencyArray: FormArray = new FormArray([]);
 	@Input() dependencyIndex!: number;
