@@ -41,6 +41,12 @@
 						*ngIf="!stageDetails?.fixed"
 					></hyr-form-input>
 					<hyr-form-input
+						[input]="informCandidateToResign"
+						[form]="form"
+						class="col-auto mt-md-4"
+						*ngIf="!stageDetails?.fixed"
+					></hyr-form-input>
+					<hyr-form-input
 						[input]="withRoutingDoc"
 						[form]="form"
 						class="col-auto mt-md-4"

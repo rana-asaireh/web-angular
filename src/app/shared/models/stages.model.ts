@@ -11,6 +11,7 @@ export interface Stage {
 	fixed: boolean;
 	categories?: ActionCategory[];
 	skippable: boolean;
+	inform_candidate_to_resign?: boolean;
 	deletable: boolean;
 	applications_count: number;
 	deleted: boolean;

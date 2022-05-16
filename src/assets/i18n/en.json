@@ -1108,6 +1108,7 @@
             "stage_name": "Stage name",
             "enter_stage_name": "Enter stage name",
             "can_be_skipped": "Can be skipped",
+            "inform_candidate_to_resign": "Inform candidate to resign",
             "associated_action": "Associated action",
             "normal_stage": "Normal stage",
             "final_stage": "Final stage",

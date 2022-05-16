@@ -44,6 +44,14 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	informCandidateToResign: InputBase<boolean> = new Checkbox({
+		key: 'inform_candidate_to_resign',
+		label: 'settings.stages_builder.inform_candidate_to_resign',
+		placeholder: 'settings.stages_builder.inform_candidate_to_resign',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	associatedAction: InputBase<string> = new Dropdown({
 		key: 'action',
 		label: 'settings.stages_builder.associated_action',
@@ -92,6 +100,7 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
@@ -152,6 +161,7 @@ export class StageFormComponent implements OnInit {
 			name: stageDetails.name,
 			action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
 			skippable: stageDetails.skippable,
+			inform_candidate_to_resign: stageDetails.inform_candidate_to_resign,
 			final_stage: stageDetails.final_stage,
 			joining_date_required: stageDetails.joining_date_required,
 			candidate_signature_required: stageDetails.candidate_signature_required,
@@ -164,6 +174,7 @@ export class StageFormComponent implements OnInit {
 			this.form?.get('action')?.disable();
 			this.form?.get('skippable')?.disable();
 			this.form?.get('final_stage')?.disable();
+			this.form?.get('inform_candidate_to_resign')?.disable();
 		}
 		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 	}
@@ -175,6 +186,7 @@ export class StageFormComponent implements OnInit {
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.name,
 			this.canBeSkipped,
+			this.informCandidateToResign,
 			this.associatedAction,
 			this.finalStage,
 			this.withRoutingDoc,
@@ -269,6 +281,7 @@ export class StageFormComponent implements OnInit {
 				stage: {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
+					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: !!this.form.value.final_stage,
 					joining_date_required: !!this.form.value.joining_date_required,
 					with_routing_doc: !!this.form.value.with_routing_doc,
@@ -306,6 +319,7 @@ export class StageFormComponent implements OnInit {
 				stage: {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
+					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: !!this.form.value.final_stage,
 					with_routing_doc: !!this.form.value.with_routing_doc,
 					joining_date_required: !!this.form.value.joining_date_required,
