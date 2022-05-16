@@ -494,8 +494,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
-		// if current stage is Unsuccessful, then no need to show the button
-		if (currentStage.stage.order === STAGE_ORDER.UNSUCCESSFUL) {
+		// if current stage is Unsuccessful OR Successful, then no need to show the button
+		if (
+			currentStage.stage.order === STAGE_ORDER.UNSUCCESSFUL ||
+			currentStage.stage.order === STAGE_ORDER.SUCCESSFUL
+		) {
 			return false;
 		}
 
