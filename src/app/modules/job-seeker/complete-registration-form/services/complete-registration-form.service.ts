@@ -87,10 +87,12 @@ export class CompleteRegistrationFormService {
 									}
 									if (education.start_date) {
 										education.start_date = yearMonthDay(education.start_date);
+									} else {
+										education.start_date = null;
 									}
 									if (education.end_date) {
 										education.end_date = education.currently_studying
-											? null
+											? new Date()
 											: yearMonthDay(education.end_date);
 									}
 									return education;
