@@ -41,6 +41,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
+		this.options.autoHideDialCode = this.options.autoHideDialCode || this.input.config?.autoHideDialCode;
 		this.privateIntlTelInput = intlTelInput(this.inputElement.nativeElement, this.options);
 		if (this.form.controls) {
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {

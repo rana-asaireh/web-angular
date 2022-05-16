@@ -2632,7 +2632,12 @@
 		"meeting_link_source": "مصدر رابط الاجتماع",
 		"manual": "يدوي",
 		"generated": "تلقائي",
-		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط"
+		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
+		"grading_system": "نظام الدرجات",
+		"grading_system4": "4",
+        "grading_system5": "5",
+        "grading_system7": "7",
+        "grading_system100": "100"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
