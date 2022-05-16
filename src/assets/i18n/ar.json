@@ -3824,6 +3824,7 @@
 			"client_id": "رقم العميل"
 		},
 		"show_dynamic_registration_form": "عرض نموذج التسجيل الداينميكي",
+		"add_job": "عرض ازرار اضافة وظيفة",
 		"login_providers": {
 			"login_providers": "مزودات تسجيل الدخول",
 			"client_id": "رقم العميل",
