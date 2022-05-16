@@ -1127,7 +1127,8 @@
 			"confirm": "تأكيد",
 			"can_confirm": "يستطيع التأكيد على الوثيقة",
 			"can_approve": "يستطيع الموافقة على الوثائق",
-			"variable_name": "إسم المتغير"
+			"variable_name": "إسم المتغير",
+			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",

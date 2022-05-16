@@ -22,6 +22,7 @@ export interface Stage {
 	final_approver_signature_required?: boolean;
 	order: number;
 	count: number;
+	cc_stakeholders_on_reject?: boolean;
 	translations?: Translation;
 }
 
