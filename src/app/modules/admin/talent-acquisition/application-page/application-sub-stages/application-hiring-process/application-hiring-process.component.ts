@@ -86,7 +86,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
-	inCharge: string[] = [];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -101,7 +100,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private authService: AuthService,
 	) {}
 
-	loadChecklistValues(data: { checkRejected: boolean } = { checkRejected: false }): void {
+	loadChecklistValues(
+		data: { checkRejected: boolean; inCharge: string[] } = { checkRejected: false, inCharge: [] },
+	): void {
 		const isChecklistWithUploadAction = this.currentStage.actions?.some(
 			action => action.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
@@ -111,7 +112,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
 					if (data.checkRejected) {
-						this.checkIfItemRejected();
+						this.checkIfItemRejected(data.inCharge);
 					}
 				});
 		}
@@ -499,13 +500,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	checkListItemRejected(event: string[]): void {
-		this.inCharge = event;
 		// this function will called only when the incharge user reject an item
 		// when incharge user reject an item an email should sent to the applicant
-		this.loadChecklistValues({ checkRejected: true });
+		this.loadChecklistValues({ checkRejected: true, inCharge: event });
 	}
 
-	checkIfItemRejected(): void {
+	checkIfItemRejected(inChargeList: string[]): void {
 		const hasRejectedItem = this.checklistValues.some(
 			value => value.actions[0].response?.status === CHECKLIST_STATUS_CODE.REJECTED,
 		);
@@ -516,7 +516,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					jopApplicationId: this.application._id,
 					jopPostId: this.application.job_post._id,
 					stageId: this.application.current_stage.stage._id,
-					inCharge: this.inCharge,
+					inCharge: inChargeList,
 				})
 				.subscribe(() => {});
 		}
