@@ -30,6 +30,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
+	currentStageClone?: Stage;
 	selectedOfferId = '';
 	websiteSettings!: WebsiteSettings;
 	withRoutingDoc = false;
@@ -43,6 +44,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
+		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
 	}
 
 	getWebsiteSettings(): void {

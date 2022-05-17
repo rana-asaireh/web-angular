@@ -47,7 +47,7 @@
 					></hyr-button>
 				</div>
 				<hyr-button
-					*ngIf="canShareOfferToCandidate()"
+					*ngIf="canShareOfferToCandidate() && this.currentStageClone?.on_site_candidate_signature"
 					label="talent_acquisition.on_site_candidate_signature"
 					classes="btn-sm mt-2 btn-primary mx-1"
 					(clicked)="showSignatureModal()"
