@@ -97,7 +97,7 @@ export class AddRecruiterModalComponent implements OnInit {
 
 	addRecruiters(index: number): void {
 		const recruitersCopy = { ...this.recruiters };
-		recruitersCopy.options = this.orgStructureList[index].recruitersList;
+		recruitersCopy.options = this.orgStructureList[index]?.recruitersList;
 		this.controls.push(recruitersCopy);
 		this.orgStructureRecruiters.push(
 			new FormGroup({
@@ -109,14 +109,16 @@ export class AddRecruiterModalComponent implements OnInit {
 	setupOrgStructuresRecruiters(): void {
 		const orgStrMap = {};
 		this.jobPostList?.forEach(job => {
-			if (!orgStrMap[job.basic_details.org_structure._id]) {
-				orgStrMap[job.basic_details.org_structure._id] = {
-					orgStructure: job.basic_details.org_structure,
-					jobs: [job],
-					recruitersList: [],
-				};
-			} else {
-				orgStrMap[job.basic_details.org_structure._id].jobs.push(job);
+			if (job?.basic_details?.org_structure?._id) {
+				if (!orgStrMap[job?.basic_details?.org_structure?._id]) {
+					orgStrMap[job.basic_details.org_structure._id] = {
+						orgStructure: job.basic_details.org_structure,
+						jobs: [job],
+						recruitersList: [],
+					};
+				} else {
+					orgStrMap[job.basic_details.org_structure._id].jobs.push(job);
+				}
 			}
 		});
 		this.orgStructureList = Object.values(orgStrMap);

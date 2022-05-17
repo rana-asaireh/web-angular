@@ -106,6 +106,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.selectedJobs?.currentValue) {
 			this.updateSelectionCounter();
+			this.prepareJobList();
 		}
 	}
 
@@ -131,7 +132,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 				action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB &&
 				this.AssignRecruiterWebSettingEnabled &&
 				(this.currentUserCanAssignRecruiter || this.currentUserService.isSuperAdmin()) &&
-				(this.selectedJobPostList.length || this.allSelected)
+				(this.selectedCount || this.selectedJobPostList.length || this.allSelected)
 			) {
 				this.openAddRecruiterModal(action);
 				return;
@@ -140,7 +141,19 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		}
 	}
 
+	prepareJobList(): void {
+		this.selectedJobs.forEach(jobId => {
+			const job = this.jobPostList.find(jobPost => jobPost._id === jobId);
+			if (job) {
+				this.selectedJobPostList.push(job);
+			}
+		});
+	}
+
 	openAddRecruiterModal(action: JobAction): void {
+		if (this.selectedCount && !this.selectedJobPostList.length && !this.allSelected) {
+			this.prepareJobList();
+		}
 		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
 		this.addRecruiterModalRef.componentInstance.jobPostList = this.selectedJobPostList;
 		this.addRecruiterModalRef.componentInstance.bulkApprove = true;
