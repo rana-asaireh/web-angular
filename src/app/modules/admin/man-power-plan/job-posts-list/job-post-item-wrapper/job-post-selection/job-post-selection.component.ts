@@ -84,9 +84,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.orgStructureUnitsService
 			.getUnitByApprover(this.currentUserService.getUserData().user._id)
 			.subscribe(res => {
-				this.currentUserCanAssignRecruiter = res.some((unit: Unit) => {
-					return unit.can_assign_recruiter;
-				});
+				this.currentUserCanAssignRecruiter = res.some((unit: Unit) => unit.can_assign_recruiter);
 			});
 	}
 
