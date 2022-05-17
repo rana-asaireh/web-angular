@@ -95,10 +95,6 @@ export class AddRecruiterModalComponent implements OnInit {
 		return this.orgStructureRecruiters.controls[index] as FormGroup;
 	}
 
-	// getControls(index: number): InputBase<string> {
-	// 	return this.controls[index];
-	// }
-
 	addRecruiters(index: number): void {
 		const recruitersCopy = { ...this.recruiters };
 		recruitersCopy.options = this.orgStructureList[index].recruitersList;
@@ -124,9 +120,6 @@ export class AddRecruiterModalComponent implements OnInit {
 			}
 		});
 		this.orgStructureList = Object.values(orgStrMap);
-		// this.orgStructureList.forEach(orgStructure => {
-		// 	this.selectedOrgStructures.push(orgStructure.orgStructure._id);
-		// });
 		this.getAllRecruitersBasedOnSelectedOrgStructures();
 	}
 
