@@ -142,6 +142,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	}
 
 	prepareJobList(): void {
+		this.selectedJobPostList = [];
 		this.selectedJobs.forEach(jobId => {
 			const job = this.jobPostList.find(jobPost => jobPost._id === jobId);
 			if (job) {

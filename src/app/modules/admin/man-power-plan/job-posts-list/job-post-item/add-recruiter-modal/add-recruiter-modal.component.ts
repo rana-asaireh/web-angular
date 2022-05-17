@@ -181,11 +181,11 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	initRecruitersList(): void {
-		// TODO:
-		// {orgStrId: string , recruiters: Admin[],}
+		/* TODO: remove this process to the backend side, the front end should receive 
+			an object like this: : {orgStrId: string , recruiters: Admin[]}
+		*/
 		this.controls = [];
 		this.listOfRecruiters?.forEach((recruiter, index) => {
-			// const recruiterOrgStructure = recruiter.admin_org_structures;
 			recruiter.admin_org_structures.forEach(orgStructure => {
 				const orgStructureListIndex = this.orgStructureList.findIndex(
 					org => org.orgStructure._id === orgStructure,
@@ -193,9 +193,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				const recruiterOption = { id: index, value: recruiter.full_name, key: recruiter._id };
 				this.orgStructureList[orgStructureListIndex]?.recruitersList.push(recruiterOption);
 			});
-			setTimeout(() => {
-				this.addRecruiters(index);
-			}, 0);
+			this.addRecruiters(index);
 		});
 	}
 
