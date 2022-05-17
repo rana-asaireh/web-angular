@@ -84,7 +84,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.orgStructureUnitsService
 			.getUnitByApprover(this.currentUserService.getUserData().user._id)
 			.subscribe(res => {
-				this.currentUserCanAssignRecruiter = res.some((unit: Unit) => unit.can_assign_recruiter);
+				this.currentUserCanAssignRecruiter = res.some((unit: Unit) => {
+					return unit.can_assign_recruiter;
+				});
 			});
 	}
 
@@ -130,7 +132,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			if (
 				action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB &&
 				this.AssignRecruiterWebSettingEnabled &&
-				this.currentUserCanAssignRecruiter &&
+				(this.currentUserCanAssignRecruiter || this.currentUserService.isSuperAdmin()) &&
 				(this.selectedJobPostList.length || this.allSelected)
 			) {
 				this.openAddRecruiterModal(action);
