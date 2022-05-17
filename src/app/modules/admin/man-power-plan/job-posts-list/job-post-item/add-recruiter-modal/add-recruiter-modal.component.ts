@@ -35,7 +35,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	selectedOrgStructures: string[] = [];
 	orgStructureRecruitersSchemas: any[] = [];
 	recruitersListFormArray: FormArray = new FormArray([]);
-	filters: any;
+	controls: InputBase<string>[] = [];
 
 	recruiters: InputBase<string> = new Dropdown({
 		key: 'recruiters',
@@ -49,19 +49,6 @@ export class AddRecruiterModalComponent implements OnInit {
 			isSearchable: true,
 			currentOption: [],
 		},
-	});
-
-	recruitersSchema = new Dropdown({
-		key: 'recruiters',
-		label: '',
-		config: {
-			hideTopLabel: true,
-			multiple: true,
-			inputClasses: 'mb-3',
-			labelSize: 'fs-15',
-			isSearchable: true,
-		},
-		options: [],
 	});
 
 	constructor(
@@ -82,15 +69,8 @@ export class AddRecruiterModalComponent implements OnInit {
 			} else {
 				this.setupOrgStructuresRecruiters();
 			}
+			this.form.addControl('orgStructureRecruiters', new FormArray([]));
 		}
-		this.form.addControl(
-			'orgStructureRecruiters',
-			new FormArray([
-				new FormGroup({
-					approvers: this.inputGeneratorService.generateFormControl(this.recruiters),
-				}),
-			]),
-		);
 	}
 
 	loadAllJobs(reason?: string): void {
@@ -115,17 +95,19 @@ export class AddRecruiterModalComponent implements OnInit {
 		return this.orgStructureRecruiters.controls[index] as FormGroup;
 	}
 
-	addRecruiters(): void {
+	// getControls(index: number): InputBase<string> {
+	// 	return this.controls[index];
+	// }
+
+	addRecruiters(index: number): void {
+		const recruitersCopy = { ...this.recruiters };
+		recruitersCopy.options = this.orgStructureList[index].recruitersList;
+		this.controls.push(recruitersCopy);
 		this.orgStructureRecruiters.push(
 			new FormGroup({
-				recruiters: this.inputGeneratorService.generateFormControl(this.recruiters),
+				recruiters: this.inputGeneratorService.generateFormControl(recruitersCopy),
 			}),
 		);
-	}
-
-	setRecruiters(index: number): InputBase<string> {
-		this.recruiters.options = this.orgStructureList[index].recruitersList;
-		return this.recruiters;
 	}
 
 	setupOrgStructuresRecruiters(): void {
@@ -142,9 +124,9 @@ export class AddRecruiterModalComponent implements OnInit {
 			}
 		});
 		this.orgStructureList = Object.values(orgStrMap);
-		this.orgStructureList.forEach(orgStructure => {
-			this.selectedOrgStructures.push(orgStructure.orgStructure._id);
-		});
+		// this.orgStructureList.forEach(orgStructure => {
+		// 	this.selectedOrgStructures.push(orgStructure.orgStructure._id);
+		// });
 		this.getAllRecruitersBasedOnSelectedOrgStructures();
 	}
 
@@ -160,11 +142,20 @@ export class AddRecruiterModalComponent implements OnInit {
 			});
 	}
 
+	prepareApiDataForBulkApprove(): void {
+		this.orgStructureList.forEach((orgStructure, index: number) => {
+			if (this.form.value.orgStructureRecruiters[index].recruiters) {
+				orgStructure.recruitersList = this.form.value.orgStructureRecruiters[index].recruiters;
+			} else {
+				orgStructure.recruitersList = [];
+			}
+		});
+	}
 	onSubmit(): void {
 		if (this.bulkApprove) {
+			this.prepareApiDataForBulkApprove();
 			this.jobPostListService
 				.bulkAssignRecruiter({
-					recruiters: this.form.value.recruiters,
 					orgStructureList: this.orgStructureList,
 				})
 				.subscribe(
@@ -195,23 +186,28 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	initRecruitersList(): void {
+		// TODO:
+		// {orgStrId: string , recruiters: Admin[],}
+		this.controls = [];
 		this.listOfRecruiters?.forEach((recruiter, index) => {
-			const recruiterOrgStructure = recruiter.admin_org_structures;
-			recruiterOrgStructure.forEach(orgStructure => {
+			// const recruiterOrgStructure = recruiter.admin_org_structures;
+			recruiter.admin_org_structures.forEach(orgStructure => {
 				const orgStructureListIndex = this.orgStructureList.findIndex(
 					org => org.orgStructure._id === orgStructure,
 				);
 				const recruiterOption = { id: index, value: recruiter.full_name, key: recruiter._id };
 				this.orgStructureList[orgStructureListIndex]?.recruitersList.push(recruiterOption);
 			});
+			setTimeout(() => {
+				this.addRecruiters(index);
+			}, 0);
 		});
-		this.addRecruiters();
 	}
 
 	setupRecruitersFormArray(): void {
 		const orgStructureListLength = this.orgStructureList.length;
 		for (let i = 0; i < orgStructureListLength; i++) {
-			const control = this.inputGeneratorService.generateFormControl(this.recruitersSchema);
+			const control = this.inputGeneratorService.generateFormControl(this.recruiters);
 			this.recruitersListFormArray.push(control);
 		}
 	}

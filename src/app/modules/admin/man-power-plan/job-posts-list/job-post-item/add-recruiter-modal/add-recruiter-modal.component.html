@@ -18,7 +18,8 @@
 			<div class="mt-1">
 				<div>
 					<hyr-form-input
-						[input]="setRecruiters(index)"
+						*ngIf="controls[index]"
+						[input]="controls[index]"
 						[form]="orgStructureRecruitersGroup(index)"
 					></hyr-form-input>
 				</div>
