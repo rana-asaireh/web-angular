@@ -100,6 +100,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 			return this.selectedUsers.indexOf(option.key) === -1;
 		});
 	}
+
 	get levels(): FormArray {
 		return this.formGroup.get('levels') as FormArray;
 	}

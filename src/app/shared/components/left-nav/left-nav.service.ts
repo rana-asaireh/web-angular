@@ -575,6 +575,11 @@ export class LeftNavService {
 						],
 					},
 					{
+						title: 'settings.sorting_criteria.sorting_criteria',
+						link: '/admin/sorting-criteria',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA),
+					},
+					{
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),

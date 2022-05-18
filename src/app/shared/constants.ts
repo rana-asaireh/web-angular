@@ -255,6 +255,7 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 	JOB_POST_REPORT: 'jobPost_report',
+	SCORING_CRITERIA: 'scoringCriteria',
 };
 
 export function getPaginationInitials(): Pagination {

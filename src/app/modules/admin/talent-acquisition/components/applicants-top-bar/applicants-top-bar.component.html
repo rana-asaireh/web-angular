@@ -42,12 +42,27 @@
 			label="talent_acquisition.questionnaire_filtering"
 			(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
 		></hyr-button>
-		<div class="mr-4">
+		<hyr-button
+			*ngIf="canUpdateScoringCriteria"
+			classes="bg-white mx-1 fs-12"
+			label="settings.sorting_criteria.update_criteria_value"
+			(clicked)="updateScoringCriteria()"
+		></hyr-button>
+
+		<div class="d-flex">
 			<hyr-dynamic-input-painter
+				class="mr-1"
 				[formGroup]="formGroup"
 				[inputData]="sortApplicantsByList"
-				(dropDownChanged)="sortApplicantsClicked.emit({ rank: $event.event.id })"
+				(dropDownChanged)="sortApplicantsBy($event)"
 			></hyr-dynamic-input-painter>
+			<div class="order-btn-container">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="sortTypeInput"
+					(checkboxUpdated)="sortTypeChanged($event)"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 	</div>
 </div>
@@ -97,4 +112,13 @@
 		[activeStage]="activeStage._id"
 		(closeModal)="closeModal()"
 	></hyr-bulk-interview-details-modal>
+</ng-template>
+
+<!--Sorting Criteria modal-->
+<ng-template #sortingCriteriaModal>
+	<hyr-sorting-criteria-modal
+		[jobId]="jobId"
+		[selectedCriteriasList]="scoringCriteriaClone"
+		(closeModal)="closeModal()"
+	></hyr-sorting-criteria-modal>
 </ng-template>
