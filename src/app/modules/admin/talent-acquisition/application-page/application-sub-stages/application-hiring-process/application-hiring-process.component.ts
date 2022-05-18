@@ -100,9 +100,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private authService: AuthService,
 	) {}
 
-	loadChecklistValues(
-		data: { checkRejected: boolean; inCharge: string[] } = { checkRejected: false, inCharge: [] },
-	): void {
+	loadChecklistValues(): void {
 		const isChecklistWithUploadAction = this.currentStage.actions?.some(
 			action => action.name === this.ACTIONS.CHECKLIST_WITH_UPLOAD,
 		);
@@ -111,9 +109,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
-					if (data.checkRejected) {
-						this.checkIfItemRejected(data.inCharge);
-					}
 				});
 		}
 	}
@@ -497,29 +492,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	checklistItemUpdated(): void {
 		this.loadChecklistValues();
 		this.canShowMoveToNextStageButton(this.application.current_stage);
-	}
-
-	checkListItemRejected(event: string[]): void {
-		// this function will called only when the incharge user reject an item
-		// when incharge user reject an item an email should sent to the applicant
-		this.loadChecklistValues({ checkRejected: true, inCharge: event });
-	}
-
-	checkIfItemRejected(inChargeList: string[]): void {
-		const hasRejectedItem = this.checklistValues.some(
-			value => value.actions[0].response?.status === CHECKLIST_STATUS_CODE.REJECTED,
-		);
-
-		if (hasRejectedItem) {
-			this.checklistActionService
-				.rejectedItemEmail({
-					jopApplicationId: this.application._id,
-					jopPostId: this.application.job_post._id,
-					stageId: this.application.current_stage.stage._id,
-					inCharge: inChargeList,
-				})
-				.subscribe(() => {});
-		}
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
