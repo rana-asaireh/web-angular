@@ -890,3 +890,9 @@ export const CAUSED_BY = {
 };
 
 export const REJECTION_REASON = 'rejection_reason';
+export const OFFER_STATUS = {
+	REJECTED: 0,
+	ACCEPTED: 1,
+	PENDING: 2,
+	WAITING: 3,
+};

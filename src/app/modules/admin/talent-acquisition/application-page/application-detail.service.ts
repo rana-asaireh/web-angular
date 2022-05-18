@@ -6,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { Approver, ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
+import { JobOffer } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -239,5 +240,9 @@ export class ApplicationDetailService {
 				params.query
 			}`,
 		);
+	}
+
+	onSiteCandidateSign(id: string, body: { signature_image: string; pad_signature: string }): Observable<JobOffer> {
+		return this.http.put<JobOffer>(apiPaths.admin.talentAcquisition.onSiteCandidateSign.replace('{id}', id), body);
 	}
 }

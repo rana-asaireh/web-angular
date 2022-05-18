@@ -1118,7 +1118,8 @@
 			"can_confirm": "يستطيع التأكيد على الوثيقة",
 			"can_approve": "يستطيع الموافقة على الوثائق",
 			"variable_name": "إسم المتغير",
-			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض"
+			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
+			"on_site_candidate_signature": "توقيع المرشح على الفور"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
@@ -2630,7 +2631,11 @@
 		"grading_system7": "7",
 		"grading_system100": "100",
 		"rejection_reason": "سبب الرفض",
-		"caused_by": "تمت بسبب"
+		"caused_by": "تمت بسبب",
+		"on_site_candidate_signature": "توقيع المرشح على الفور",
+		"disclaimer": "إخلاء مسؤولية",
+		"on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
+		"offer_signed_successfully": "تم توقع العرض بنجاح!"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",

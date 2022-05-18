@@ -20,6 +20,7 @@
 		<hyr-candidate-offer-letters-list
 			(offerShared)="offerShared($event)"
 			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
+			(offerUpdated)="getApplicationOffers()"
 			[activeOffer]="activeOffer"
 			[applicationId]="applicationId"
 			[application]="application"
