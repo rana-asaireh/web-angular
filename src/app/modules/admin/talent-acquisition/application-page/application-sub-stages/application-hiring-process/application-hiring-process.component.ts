@@ -14,7 +14,6 @@ import {
 	MEETING_LINK_SOURCE,
 	ADMIN_ROLES,
 	VISA_MANAGEMENT,
-	CHECKLIST_STATUS_CODE,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
