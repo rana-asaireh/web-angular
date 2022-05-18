@@ -37,9 +37,8 @@ export class SortingCriteriaModalComponent {
 				},
 			);
 
-			this.sortingCriteriaService
-				.submitJobCriteriaList({ selectedCriterias, jobId: this.jobId })
-				.subscribe(() => {
+			this.sortingCriteriaService.submitJobCriteriaList({ selectedCriterias, jobId: this.jobId }).subscribe(
+				() => {
 					this.isSubmitDisabled = false;
 					this.toastService.show(
 						this.translate.instant('settings.sorting_criteria.scoring_criterias_successfully_updated'),
@@ -49,7 +48,11 @@ export class SortingCriteriaModalComponent {
 						},
 					);
 					this.closeModal.emit();
-				});
+				},
+				() => {
+					this.isSubmitDisabled = false;
+				},
+			);
 		}
 	}
 }

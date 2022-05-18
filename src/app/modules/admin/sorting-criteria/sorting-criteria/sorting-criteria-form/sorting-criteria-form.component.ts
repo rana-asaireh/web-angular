@@ -140,6 +140,11 @@ export class SortingCriteriaFormComponent implements OnChanges {
 	}
 
 	addNewSortCriteria(): void {
+		const mainPercentControl = this.formGroup.get('main_percent')?.value;
+		if (mainPercentControl && mainPercentControl < 1) {
+			return;
+		}
+
 		const criteriaName = this.formGroup.get('select_criteria')?.value;
 		const criteriaOption = this.getOption(criteriaName);
 
@@ -152,7 +157,7 @@ export class SortingCriteriaFormComponent implements OnChanges {
 			new FormGroup({
 				name: new FormControl(criteriaOption?.label ? criteriaOption.label : ''),
 				label: new FormControl(this.translate.instant(`settings.sorting_criteria.${criteriaName}`)),
-				percent: new FormControl(this.formGroup.get('main_percent')?.value),
+				percent: new FormControl(mainPercentControl),
 			}),
 		);
 
