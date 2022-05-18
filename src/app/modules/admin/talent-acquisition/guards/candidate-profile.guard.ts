@@ -12,6 +12,7 @@ export class CandidateProfileGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return (
 			this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)

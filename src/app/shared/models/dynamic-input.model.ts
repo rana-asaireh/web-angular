@@ -59,6 +59,8 @@ export interface DynamicInputConfigs {
 	checkboxListClasses?: string;
 	acceptMultiplePhoneControl?: boolean;
 	extensions?: string[];
+	isNgbRadio?: {};
+	values?: any;
 }
 
 export interface Validations {
@@ -76,6 +78,7 @@ export interface Option {
 	_id: string;
 	option: string;
 	label?: string;
+	disabled?: boolean;
 	with_comment?: boolean;
 }
 

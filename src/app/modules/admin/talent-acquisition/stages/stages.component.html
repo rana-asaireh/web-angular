@@ -52,11 +52,13 @@
 				[isLoading]="isLoading"
 				[jobId]="jobId"
 				[jobQuestionnaireId]="jobDetails.questionnaire?._id"
+				[scoringCriteriaClone]="jobDetails.scoring_criteria_clone"
 				[activeStage]="activeStage"
 				(cvUploaded)="cvUploaded($event)"
 				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
 				(questionnaireFilterSubmitted)="questionnaireFilterSubmitted($event)"
 				(sortApplicantsClicked)="sortApplicantsClicked($event)"
+				(sortingCriteriaUpdated)="getJobDetails(jobId)"
 				[stagesList]="stagesList"
 				[websiteSettings]="websiteSettings"
 			></hyr-applicants-top-bar>

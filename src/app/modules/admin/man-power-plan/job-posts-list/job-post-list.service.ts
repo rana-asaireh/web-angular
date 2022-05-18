@@ -6,7 +6,6 @@ import { apiPaths } from '@shared/api-paths';
 import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, JOB_STATUS, LANGUAGE } from '@shared/constants';
 import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
-
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -174,6 +173,18 @@ export class JobPostListService {
 		return this.http.put(`${apiPaths.admin.jobPosting.update.replace('{job_post_id}', id)}`, data);
 	}
 
+	assignRecruiter(id: string, data: []): Observable<any> {
+		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, data);
+	}
+
+	bulkAssignRecruiter(data: any): Observable<any> {
+		return this.http.post(apiPaths.admin.jobPosting.bulkAssignRecruiter, data);
+	}
+
+	getOrgStructuresRecruiters(data: string[]): Observable<any> {
+		return this.http.post(`${apiPaths.admin.jobPosting.getOrgStructuresRecruiters}`, data);
+	}
+
 	getStatuses(): Observable<any> {
 		return this.http.get(apiPaths.admin.jobPosting.getStatuses).pipe(
 			map((data: any) => {
@@ -241,6 +252,14 @@ export class JobPostListService {
 
 	performBulkAction(action: string, body: { ids: string[]; lang?: string; reason?: string }): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.bulkAction.replace('{action}', action)}`, body).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getAllPendingJobs(body: { ids: string[]; lang?: string; reason?: string; fetch_only: boolean }): Observable<any> {
+		return this.http.put(apiPaths.admin.jobPosting.getAllPendingJobs, body).pipe(
 			map((data: any) => {
 				return data;
 			}),

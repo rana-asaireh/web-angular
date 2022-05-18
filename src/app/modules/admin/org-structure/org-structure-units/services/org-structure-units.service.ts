@@ -75,6 +75,10 @@ export class OrgStructureUnitsService {
 	getUnit(unitId: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.orgStructure.getUnit.replace('{unit_id}', unitId)}`);
 	}
+
+	getUnitByApprover(approverId: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.getUnitByApprovers.replace('{approver_id}', approverId)}`);
+	}
 	createUnit(unit: Unit): Observable<any> {
 		return this.http.post(`${apiPaths.admin.orgStructure.createUnits}`, unit);
 	}
