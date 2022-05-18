@@ -1984,6 +1984,8 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"no_job_selected": "لا يوجد وظائف محددة",
+		"add_recruiters_to_this_job": "إضافة مسؤولين تؤظيف لهذه الوظيفة",
 		"generate_report": "اصدار تقرير",
 		"latest_status": "الحالة الاخيرة",
 		"stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
@@ -2090,6 +2092,7 @@
 		"all_pages_selected": "تم تحديد جميع الصفحات",
 		"select": "يختار",
 		"approve_job": "يعتمد",
+		"approve_job_and_assign_recruiter": "الموافقة وتعيين مسؤول التؤظيف",
 		"export_selected_jobs": "تصدير الى اكسل",
 		"approve_selected_jobs": "اعتماد المحدد",
 		"reject_selected_jobs": "رفض المحدد",
@@ -2197,6 +2200,7 @@
 		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
 		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
 		"is_job_request_limited": "طلب الوظيفة محدود",
+		"assign_recruiter": "يمكن للموافق تعيين مسؤولين توظيف",
 		"job_request_limitation_title": "فترة السماح بطلب التوظيف",
 		"application_stages": "مراحل التقديم للوظيفة",
 		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
@@ -3877,6 +3881,7 @@
 		"currency_exchange_url": "رابط خدمة تبادل العملات",
 		"currency_exchange_key": "مفتاح خدمة تبادل العملات",
 		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
+		"can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
 		"default_language": "اللغة الافتراضية"
 	},
 	"data_translations": {

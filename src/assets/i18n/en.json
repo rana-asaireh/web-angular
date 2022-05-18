@@ -1160,6 +1160,7 @@
             "create": "Create",
             "created_successfully": "Created successfully",
             "edit_category": "Edit category",
+            "no_job_selected": "There's no job selected",
             "delete_category": "Delete category",
             "edit_check_list_item": "Edit check list item",
             "delete_check_list_item": "Delete check list item",
@@ -2034,6 +2035,8 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "no_job_selected": "There's no job selected",
+        "add_recruiters_to_this_job": "Add recruiters to this job",
         "generate_report": "Generate Report",
         "latest_status": "Latest status",
         "stages_clone": "JobPost Applications Stages details",
@@ -2133,6 +2136,7 @@
         "select": "Select",
         "export_selected_jobs": "Export Selected",
         "approve_job": "Approve",
+        "approve_job_and_assign_recruiter": "Approve and assign recruiters",
         "approve_selected_jobs": "Approve Selected",
         "reject_job": "Reject",
         "reject_selected_jobs": "Reject Selected",
@@ -2243,6 +2247,7 @@
         "copy_job_success": "job post copied and requested successfully",
         "is_visible_on_job_seeker_side": "Is visible on job seeker side",
         "is_job_request_limited": "Is job request limited within a date range",
+        "assign_recruiter": "The approver can Assign Recruiter/s",
         "job_request_limitation_title": "Job Request Limitations",
         "application_stages": "Application Stages",
         "select_the_stages_you_want_to_use": "Select the stages you want to use:",
@@ -4042,6 +4047,7 @@
         "currency_exchange_url": "Currency Exchange Url",
         "currency_exchange_key": "Currency Exchange Key",
         "filter_by_org": "Filter by Org Structure",
+        "can_assign_recruiter": "The approver can assign recruiter to the Job",
         "default_language": "Default Language"
     },
     "internal_database": {
