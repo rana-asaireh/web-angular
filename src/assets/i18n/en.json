@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "export_dashboard_to_excel": "Dashboard is exported check your email please",
         "export_to_excel_tooltip": "Filtered jobs details will be exported, you can specify the fields from exportable fields tab from settings",
         "total_count": "Total Count",
         "add_new_role": "Add new Role",
