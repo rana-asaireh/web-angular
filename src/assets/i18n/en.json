@@ -1109,6 +1109,7 @@
             "create": "Create",
             "created_successfully": "Created successfully",
             "edit_category": "Edit category",
+            "no_job_selected": "There's no job selected",
             "delete_category": "Delete category",
             "edit_check_list_item": "Edit check list item",
             "delete_check_list_item": "Delete check list item",
@@ -1973,6 +1974,7 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "no_job_selected": "There's no job selected",
         "add_recruiters_to_this_job": "Add recruiters to this job",
         "generate_report": "Generate Report",
         "latest_status": "Latest status",

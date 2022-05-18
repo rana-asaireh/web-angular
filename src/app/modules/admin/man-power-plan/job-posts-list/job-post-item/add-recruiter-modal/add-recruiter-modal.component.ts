@@ -22,8 +22,10 @@ export class AddRecruiterModalComponent implements OnInit {
 	@Input() jobPostId!: string;
 	@Input() jobPost!: JobPost;
 	@Input() jobPostList: JobPost[] = [];
+	@Input() allSelectedJobPostList: JobPost[] = [];
 	@Input() bulkApprove = false;
 	@Input() selectAllJobs = false;
+	@Input() selectedJobs!: string[];
 	form: FormGroup = new FormGroup({});
 	orgStructureList: {
 		orgStructure: OrgStructure;
@@ -36,7 +38,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	orgStructureRecruitersSchemas: any[] = [];
 	recruitersListFormArray: FormArray = new FormArray([]);
 	controls: InputBase<string>[] = [];
-
+	jobsListExists = true;
 	recruiters: InputBase<string> = new Dropdown({
 		key: 'recruiters',
 		label: '',
@@ -73,6 +75,23 @@ export class AddRecruiterModalComponent implements OnInit {
 		}
 	}
 
+	checkIfJobsExcluded(): void {
+		const excludedIds: string[] = [];
+		this.selectedJobs.forEach(jobId => {
+			const jobIdWithoutEx = jobId.replace('EX-', '');
+			excludedIds.push(jobIdWithoutEx);
+		});
+		this.jobPostList.forEach(job => {
+			if (excludedIds.includes(job._id)) {
+				this.jobPostList.splice(this.jobPostList.indexOf(job), 1);
+			}
+		});
+		if (this.jobPostList.length === 0) {
+			this.jobsListExists = false;
+		}
+		this.setupOrgStructuresRecruiters();
+	}
+
 	loadAllJobs(reason?: string): void {
 		this.jobPostListService
 			.getAllPendingJobs({
@@ -83,7 +102,7 @@ export class AddRecruiterModalComponent implements OnInit {
 			})
 			.subscribe(responses => {
 				this.jobPostList = responses;
-				this.setupOrgStructuresRecruiters();
+				this.checkIfJobsExcluded();
 			});
 	}
 

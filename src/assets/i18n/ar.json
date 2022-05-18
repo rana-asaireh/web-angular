@@ -1928,6 +1928,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"no_job_selected": "لا يوجد وظائف محددة",
 		"add_recruiters_to_this_job": "إضافة مسؤولين تؤظيف لهذه الوظيفة",
 		"generate_report": "اصدار تقرير",
 		"latest_status": "الحالة الاخيرة",
