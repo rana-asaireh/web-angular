@@ -25,6 +25,8 @@ export interface Admin {
 	org_structures: any[];
 	job_seeker_sequential_id?: number;
 	__v: number;
+	can_request_job?: boolean;
+	can_receive_applicant?: boolean;
 }
 
 export interface AdminsList {
