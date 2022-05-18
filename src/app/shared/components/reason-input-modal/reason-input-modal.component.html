@@ -7,7 +7,7 @@
 	<div class="form-group">
 		<hyr-form-input [input]="comment" [form]="formGroup"></hyr-form-input>
 	</div>
-	<div class="d-flex w-100" *ngIf="emailTemplate.email_enabled">
+	<div class="d-flex w-100" *ngIf="hideNotifyCandidate()">
 		<hyr-dynamic-input-painter [inputData]="notifyCandidate" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 	</div>
 </div>

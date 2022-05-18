@@ -1,13 +1,14 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { EMAIL, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { EMAIL, INPUT_BUILDER_TYPES, USER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TextArea } from '../form-inputs/components/textarea/textarea';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
 import { EmailTemplate } from '@shared/models/templates';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-reason-input-modal',
@@ -52,6 +53,7 @@ export class ReasonInputModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		public modal: NgbActiveModal,
 		private emailTemplatesService: EmailTemplatesService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -64,7 +66,9 @@ export class ReasonInputModalComponent implements OnInit {
 			validation: this.config.validation,
 		});
 		this.formGroup.addControl(this.comment.key, this.inputsGenerator.generateFormControl(this.comment));
-		this.getEmailTemplate();
+		if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
+			this.getEmailTemplate();
+		}
 	}
 
 	getEmailTemplate(): void {
@@ -74,12 +78,22 @@ export class ReasonInputModalComponent implements OnInit {
 				this.emailTemplate = data[0];
 			});
 	}
+	hideNotifyCandidate(): boolean {
+		if (!this.emailTemplate.email_enabled || this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+			return false;
+		}
+		return true;
+	}
 
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.modal.close(this.formGroup.value);
-			this.confirm.emit(this.formGroup.value);
+			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+				this.confirm.emit(this.formGroup.value.comment);
+			} else {
+				this.modal.close(this.formGroup.value);
+				this.confirm.emit(this.formGroup.value);
+			}
 		}
 	}
 
