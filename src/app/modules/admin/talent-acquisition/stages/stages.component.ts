@@ -114,7 +114,6 @@ export class StagesComponent implements OnInit {
 			this.jobDetails = data;
 			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.setupStagesList(data.stages_clone);
-			this.loadJobRecruiters(data.basic_details.recruiters);
 		});
 	}
 

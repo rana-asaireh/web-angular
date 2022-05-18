@@ -10,14 +10,23 @@ import { CurrentStage } from '@shared/models/process-logs.model';
 	providedIn: 'root',
 })
 export class PermissionsService {
+	actionsListForRecruiter: string[] = [];
 	constructor(
 		private userService: CurrentUserService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
-	) {}
+	) {
+		this.actionsListForRecruiter = [
+			ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
+			ADMIN_ROLES.JOB_APPLICATION_ADD_TAG,
+			ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER,
+			ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT,
+			ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_HISTORY,
+		];
+	}
 
 	isAllowedAction(action: string = '', additionalData: any = {}): boolean {
-		if (action === 'share_to_agency') {
+		if (action === ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY) {
 			// get matched object from stages_clone with current stage
 			const matchedCurrentStageCopy = additionalData.jobDetails?.stages_clone?.find((stage: Stage) => {
 				return additionalData.applicationData.current_stage.stage._id === stage._id;
@@ -31,60 +40,101 @@ export class PermissionsService {
 			const inChargeAgency = !!matchedCurrentStageCopy?.categories.some((category: ActionCategory) => {
 				if (category.check_list) {
 					return category.check_list.some((checkListItem: CheckListItem) => {
-						return checkListItem.incharge.some((incharge: string) => {
-							return incharge === USER_TYPES.AGENCY;
+						return checkListItem.incharge.some((inCharge: string) => {
+							return inCharge === USER_TYPES.AGENCY;
 						});
 					});
 				}
 				return;
 			});
 			// show share to agency in case the object has action checlist with upload and categories - inCharge array has agency type
-			return !!(checklistWithUploadAction && inChargeAgency);
-		} else if (action === 'remove_from_folder') {
+			return (
+				this.isApplicationPages() &&
+				(this.currentUserService.isSuperAdmin() || !!(checklistWithUploadAction && inChargeAgency))
+			);
+		} else if (action === ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER) {
 			// show this action only if in folders page
 			return (
 				this.router.url.includes('folders') &&
-				!this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
+				!this.currentUserService.hasOnlyOneFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
 			);
-		} else if (action === 'apply_applicant' && this.router.url.includes('candidate-search')) {
+		} else if (
+			action === ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT &&
+			this.router.url.includes('candidate-search')
+		) {
 			// if we're in candidate search, show this action only for users with apply permission
-			return this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY);
+			return (
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isRecruiter() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY)
+			);
 		} else if (action === 'view_internal_database_fields' || action === 'edit_internal_database_fields') {
 			return (
+				this.router.url.includes('candidate-search') &&
+				!this.router.url.includes('profile') &&
 				additionalData?.websiteSettings?.internal_database &&
 				additionalData?.applicationData?.jobseeker?.from_internal_database
 			);
 		} else if (action === 'move_to_internal_database') {
 			return (
+				this.router.url.includes('candidate-search') &&
+				!this.router.url.includes('profile') &&
 				additionalData?.websiteSettings?.internal_database &&
 				!additionalData?.applicationData?.jobseeker?.from_internal_database &&
 				this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_CONVERT)
 			);
+		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS) {
+			return (
+				this.isApplicationPages() &&
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action) ||
+					this.currentUserService.isHiringManager() ||
+					this.currentUserService.isOnBoarding())
+			);
 		} else if (
-			action === 'rank_application' ||
-			action === 'add_tag' ||
-			action === 'rate_applicant' ||
-			action === 'show_applicant_history' ||
-			action === 'add_to_folder'
+			[
+				ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE,
+				ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
+				ADMIN_ROLES.JOB_APPLICATION_RANK,
+			].indexOf(action) > -1
 		) {
-			return !this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
-		} else if (action === 'reject_applicant') {
 			return (
+				this.isApplicationPages() &&
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action))
+			);
+		} else if (
+			[
+				ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
+				ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS,
+			].indexOf(action) > -1
+		) {
+			return (
+				this.isApplicationPages() &&
 				(additionalData as CurrentStage).stage.order !== STAGE_ORDER.UNSUCCESSFUL &&
-				!this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER)
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action))
 			);
-		} else if (action === 'view_documents') {
+		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) {
 			return (
 				this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS)
+				this.currentUserService.isRecruiter() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST)
 			);
-		} else if (action === 'move_candidate_to_next_stage') {
-			return (
-				this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE)
-			);
+		} else {
+			if (this.actionsListForRecruiter.indexOf(action) > -1) {
+				return (
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action)
+				);
+			}
+			return this.currentUserService.isSuperAdmin() || this.currentUserService.hasPermission(action);
 		}
-		return true;
 	}
 
 	hasAccessToAllStages(recruiters: Admin[]): boolean {
@@ -104,5 +154,9 @@ export class PermissionsService {
 			}
 		}
 		return false;
+	}
+
+	isApplicationPages(): boolean {
+		return this.router.url.includes('application-details') || this.router.url.includes('application');
 	}
 }

@@ -29,6 +29,7 @@ export class ApplicationPageComponent implements OnInit {
 	recruitersStr = '';
 	isAdmin = false;
 	isAgency = false;
+	actions: string[] = [];
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
