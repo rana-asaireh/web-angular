@@ -15,6 +15,7 @@ import { Observable } from 'rxjs';
 import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -88,11 +89,15 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	}
 
 	getHiringManagerString(jobPost: JobPostGETModel): string {
-		const arr: string[] = [];
-		jobPost.basic_details.hiring_managers.forEach(hiringManager =>
-			hiringManager.admins.forEach(admin => arr.push(this.fullNamePipe.transform(admin as any))),
-		);
-		return arr.join(', ');
+		const hiringManagersMap: { [key: string]: string } = {};
+		jobPost.basic_details.hiring_managers.forEach(hiringManagers => {
+			hiringManagers.admins.forEach((admin: Admin) => {
+				if (admin.can_receive_applicant) {
+					hiringManagersMap[admin._id] = this.fullNamePipe.transform(admin);
+				}
+			});
+		});
+		return Object.values(hiringManagersMap).join(', ');
 	}
 
 	isCurrentUserAHiringManagerAtThisJobPost(): boolean {

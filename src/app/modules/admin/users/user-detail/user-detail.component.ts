@@ -216,6 +216,8 @@ export class UserDetailComponent implements OnInit {
 			[this.canRequestJob.key]: user.can_request_job,
 			[this.canReceiveApplicant.key]: user.can_receive_applicant,
 		});
+		this.canRequestJobUpdated();
+		this.canReceiveApplicantUpdated();
 		user.admin_org_structures?.forEach(orgStructure => {
 			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
 			if (!orgStructureFoundedInOptions) {
@@ -231,7 +233,11 @@ export class UserDetailComponent implements OnInit {
 	onSubmit = () => {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
-			this.formData = this.form.value;
+			this.formData = {
+				...this.form.value,
+				[this.canReceiveApplicant.key]: this.form.getRawValue()[this.canReceiveApplicant.key],
+				[this.canRequestJob.key]: this.form.getRawValue()[this.canRequestJob.key],
+			};
 			if (this.action === 'create') {
 				this.loading = true;
 				this.userService.createUser(this.formData).subscribe(
@@ -298,5 +304,21 @@ export class UserDetailComponent implements OnInit {
 		this.orgStructureService.getAll({ name: event?.data?.term }).subscribe((result: OrgStructureDocs) => {
 			this.setOrgStructuresOptions(result.docs);
 		});
+	}
+
+	canRequestJobUpdated(): void {
+		if (this.form.getRawValue()[this.canRequestJob.key]) {
+			this.form.get(this.canReceiveApplicant.key)?.enable();
+		} else {
+			this.form.get(this.canReceiveApplicant.key)?.disable();
+		}
+	}
+
+	canReceiveApplicantUpdated(): void {
+		if (this.form.getRawValue()[this.canReceiveApplicant.key]) {
+			this.form.get(this.canRequestJob.key)?.enable();
+		} else {
+			this.form.get(this.canRequestJob.key)?.disable();
+		}
 	}
 }
