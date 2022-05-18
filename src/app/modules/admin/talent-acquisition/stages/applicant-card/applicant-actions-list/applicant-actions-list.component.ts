@@ -441,7 +441,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	rejectCandidate(reason: { rejection_reason: string; caused_by: string; reason?: string }): void {
+	rejectCandidate(reason: {
+		rejection_reason: string;
+		caused_by: string;
+		reason?: string;
+		notify_candidate: boolean;
+	}): void {
 		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',

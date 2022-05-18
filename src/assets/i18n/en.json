@@ -2738,7 +2738,8 @@
         "grading_system7": "7",
         "grading_system100": "100",
         "rejection_reason": "Rejection Reason",
-        "caused_by": "Caused By"
+        "caused_by": "Caused By",
+        "notify_candidate": "Notify candidate"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
