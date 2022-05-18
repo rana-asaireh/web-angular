@@ -86,7 +86,7 @@ export class AddRecruiterModalComponent implements OnInit {
 				this.jobPostList.splice(this.jobPostList.indexOf(job), 1);
 			}
 		});
-		if (this.jobPostList.length === 0) {
+		if (!this.jobPostList.length) {
 			this.jobsListExists = false;
 		}
 		this.setupOrgStructuresRecruiters();
