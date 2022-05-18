@@ -11,7 +11,7 @@ import {
 	NgbNavModule,
 	NgbCollapseModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { NgSelectModule } from '@ng-select/ng-select';
+import { NgSelectModule } from './scripts/ng-select/ng-select.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { FilePickerModule } from 'ngx-awesome-uploader';
 import { DndModule } from 'ngx-drag-drop';
@@ -90,6 +90,7 @@ import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
 import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
 import { JoinArrayPipe } from './pipes/join-array.pipe';
+import { DynamicFiltersComponent } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filters.component';
 
 const components = [
 	TextBoxComponent,
@@ -166,6 +167,7 @@ const components = [
 	SignaturePadComponent,
 	OrgStructeSelectionModalComponent,
 	JoinArrayPipe,
+	DynamicFiltersComponent,
 ];
 
 @NgModule({

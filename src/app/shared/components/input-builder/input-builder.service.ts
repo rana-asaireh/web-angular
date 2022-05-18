@@ -40,6 +40,7 @@ export class InputBuilderService {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
 				...(isNotNullable(formValues.withBar) && { with_bar: formValues.withBar }),
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
+				show_filter_as: formValues.show_filter_as,
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {
@@ -48,6 +49,7 @@ export class InputBuilderService {
 					with_comment: option.withComment || false,
 				};
 			}),
+			searchable: !!formValues.searchable,
 			dropdown_values_key: formValues.dropdownValues,
 			dependency: formValues.dependency,
 			dynamic_document: formValues.dynamic_document,

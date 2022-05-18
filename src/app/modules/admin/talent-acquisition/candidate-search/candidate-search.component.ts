@@ -1,16 +1,14 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { DEBOUNCE_TIME, getPaginationInitials, LANGUAGE } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
-import { Observable, Subject } from 'rxjs';
-import { debounceTime, map, switchMap } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CandidateSearchService } from './services/candidate-search.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -30,6 +28,7 @@ export class CandidateSearchComponent implements OnInit {
 	updateCachedSection = true;
 	reInitFilterCategoryList = true;
 	selectedCheckboxes: any = {};
+	searchData!: ElasticResponse;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -41,28 +40,30 @@ export class CandidateSearchComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeCandidateSearch();
-		this.loadCandidateSubject
-			.pipe(
-				debounceTime(DEBOUNCE_TIME),
-				switchMap(() => this.loadCandidates()),
-			)
-			.subscribe(() => {});
 	}
 
 	initializeCandidateSearch(): void {
-		this.loadCandidates(false).subscribe();
+		this.loadCandidates(false);
 	}
 
-	loadCandidates(listCandidates: boolean = true): Observable<any> {
+	loadCandidates(listCandidates: boolean = true): any {
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
 		this.searchQuery.page = this.pagination?.page;
+		Object.keys(this.searchQuery).forEach((prop: string) => {
+			if (!activeCheckboxes[prop] && prop !== 'lang' && prop !== 'page') {
+				delete this.searchQuery[prop];
+			}
+		});
+
 		this.searchQuery = {
 			...this.searchQuery,
 			...activeCheckboxes,
 		};
 
-		return this.candidateSearchService.get({ ...this.searchQuery, ...this.route.snapshot.queryParams }).pipe(
-			map((data: ElasticResponse) => {
+		return this.candidateSearchService
+			.get({ ...this.searchQuery, ...this.route.snapshot.queryParams })
+			.subscribe((data: ElasticResponse) => {
+				this.searchData = JSON.parse(JSON.stringify(data));
 				const response = this.processFilterService.parseResponse({
 					data,
 					page: this.pagination.page,
@@ -72,10 +73,9 @@ export class CandidateSearchComponent implements OnInit {
 					this.candidates = response.responseData;
 				}
 				this.filters = response.filters;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				scrollTo();
-			}),
-		);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+			});
 	}
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
@@ -103,6 +103,7 @@ export class CandidateSearchComponent implements OnInit {
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
 		};
+
 		if (this.filterFormGroupValue) {
 			this.searchQuery = {
 				...this.searchQuery,

@@ -12,7 +12,7 @@ export class InputDependencyComponent implements OnInit, OnChanges {
 	// TODO:: update values list when insert new option
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputValues: FormArray = new FormArray([]);
-	@Input() selectedDropDownValue: DROPDOWN_VALUES | undefined;
+	@Input() selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	@Input() formFields: DynamicInput[] | undefined;
 	@Input() inputDependencies: Dependency[] = [];
 	@Input() selectedInputTypeValue: string | undefined;

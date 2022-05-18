@@ -7,6 +7,8 @@ import { ADMIN_ROLES, BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, STA
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -103,6 +105,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -148,13 +151,30 @@ export class BulkFeedbackModalComponent implements OnInit {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.formSubmitted.emit({
-				selectedStage: this.formGroup.value.stage,
-				filter: this.formGroup.value.filter,
-				range: this.sliderRange,
-				selectionCriteria: this.formGroup.value.selectionCriteria,
-			});
+			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
+			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
+				const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+				modalReference.componentInstance.stage = unsuccessfulStage?.name;
+				modalReference.result.then(
+					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
+						this.submitForm(rejectionReason);
+					},
+					() => {},
+				);
+			} else {
+				this.submitForm();
+			}
 		}
+	}
+
+	submitForm(rejectionReason: { reason?: string; caused_by?: string; rejection_reason?: string } = {}): void {
+		this.formSubmitted.emit({
+			selectedStage: this.formGroup.value.stage,
+			filter: this.formGroup.value.filter,
+			range: this.sliderRange,
+			selectionCriteria: this.formGroup.value.selectionCriteria,
+			...rejectionReason,
+		});
 	}
 
 	selectionCriteriaChanged(): void {

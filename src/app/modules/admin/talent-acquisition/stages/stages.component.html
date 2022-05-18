@@ -35,6 +35,9 @@
 			(filter)="filter($event)"
 			(searchReset)="reset()"
 			[filters]="filters || null"
+			[searchData]="searchData"
+			[reInitFilterCategoryList]="true"
+			(queryParamsChanged)="getApplicantsList(jobId, activeStage._id, 1, urlParams)"
 		>
 		</hyr-talent-acquisition-filters>
 	</div>

@@ -4,6 +4,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Detail, ListItem } from '@shared/models/applicant';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { DOC_EXTENSIONS, IMAGE_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-document-details',
@@ -33,6 +34,7 @@ export class DocumentDetailsComponent implements OnInit {
 				config: {
 					hideTopLabel: true,
 					accept: '.pdf, image/*, .doc, .docx',
+					extensions: [...PDF_EXTENSIONS, ...IMAGE_EXTENSIONS, ...DOC_EXTENSIONS],
 					icon: 'upload_file',
 					classes: 'text-primary fs-25',
 					bg: '#ffffff',

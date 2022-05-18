@@ -168,6 +168,7 @@ export interface Filters {
 	current_job_type?: CurrentJobType[];
 	notice_period?: NoticePeriod[];
 	agency?: Agency[];
+	grading_system?: number[];
 }
 
 export interface FilterValueSchema {

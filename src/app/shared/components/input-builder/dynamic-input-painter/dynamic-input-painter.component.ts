@@ -1,6 +1,13 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	EXTENDED_INPUT_BUILDER_TYPES,
+	INPUT_BUILDER_TYPES,
+	EXTENSIONS_MAP,
+} from '@shared/constants';
+
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormGroup } from '@angular/forms';
@@ -30,13 +37,17 @@ export class DynamicInputPainterComponent implements OnChanges {
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
-	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
-	@Input() acceptMultiplePhoneControl = true;
+	@Output() dropDownCleared: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	@Output() checkboxUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() dateChanged: EventEmitter<any> = new EventEmitter();
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
+	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
+	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
+	@Output() textBoxChanged: EventEmitter<any> = new EventEmitter();
+	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
+	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
@@ -53,6 +64,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	};
 	countrySchema: InputBase<any> | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
+	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	comment!: InputBase<string>;
 	DROPDOWN_VALUES_SECTION_TYPES = DROPDOWN_VALUES_SECTION_TYPES;
 	isCommentBoxShown = false;
@@ -177,6 +189,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 								key: option._id,
 								value: option.option,
 								label: option.label,
+								secondary_label: option.count,
 							};
 						}),
 						...this.inputData?.config,
@@ -255,7 +268,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					placeholder: this.inputData.placeholder,
+					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					value:
 						this.inputData?.answer &&
 						Array.isArray(this.inputData?.answer) &&
@@ -275,13 +288,16 @@ export class DynamicInputPainterComponent implements OnChanges {
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
-					options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
-						return {
-							id: index,
-							key: this.inputData?.config?.enum ? option1.option : option1._id,
-							value: option1.option,
-						};
-					}),
+					options: this.inputData?.options?.map(
+						(option1: { _id: string; option: string; count?: number }, index) => {
+							return {
+								id: index,
+								key: this.inputData?.config?.enum ? option1.option : option1._id,
+								value: option1.option,
+								secondary_label: option1.count,
+							};
+						},
+					),
 				});
 				this.addSchemaControl();
 				break;
@@ -300,6 +316,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						accept: this.inputData?.validations?.isIn?.length
 							? this.inputData?.validations?.isIn.join(', ')
 							: 'video/*, image/*, .pdf, .doc, .docx',
+						extensions: this.generateFileExtensions(this.inputData?.validations?.isIn),
 						showPreviewContainer: true,
 						...this.inputData?.config,
 					},
@@ -416,8 +433,24 @@ export class DynamicInputPainterComponent implements OnChanges {
 		this.dateChanged.emit({ event: $event, input: inputData });
 	}
 
+	textBoxUpdated($event: any, inputData: DynamicInput): void {
+		this.textBoxChanged.emit({ event: $event, input: inputData });
+	}
+
+	phoneUpdated($event: any, inputData: DynamicInput): void {
+		this.phoneChanged.emit({ event: $event, input: inputData });
+	}
+
+	sliderRangeUpdated($event: any, inputData: DynamicInput): void {
+		this.sliderRangeChanged.emit({ event: $event, input: inputData });
+	}
+
 	dropDownUpdated($event: any, inputData: DynamicInput): void {
 		this.dropDownChanged.emit({ event: $event, input: inputData });
+	}
+
+	dropDownItemCleared($event: any, inputData: DynamicInput): void {
+		this.dropDownCleared.emit({ event: $event, input: inputData });
 	}
 
 	addCommentControl(): void {
@@ -462,5 +495,19 @@ export class DynamicInputPainterComponent implements OnChanges {
 			}
 		}
 		return dateValue;
+	}
+
+	generateFileExtensions(acceptTypes: string[]): string[] {
+		const extensions: string[] = [];
+		if (acceptTypes?.length) {
+			acceptTypes.forEach((type: string) => {
+				extensions.push(...EXTENSIONS_MAP[type]);
+			});
+		} else {
+			Object.values(EXTENSIONS_MAP).forEach((extension: string[]) => {
+				extensions.push(...extension);
+			});
+		}
+		return extensions;
 	}
 }

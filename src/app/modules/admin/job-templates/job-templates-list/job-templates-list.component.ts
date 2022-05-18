@@ -1,4 +1,4 @@
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, EXCEL_EXTENSIONS } from '@shared/constants';
 import { JobTemplateResponse } from '@shared/models/job-template.model';
 import { Router } from '@angular/router';
 import { JobTemplateService } from './../services/job-template.service';
@@ -60,6 +60,7 @@ export class JobTemplatesListComponent implements OnInit {
 			label: 'settings.job_templates.import_job_templates',
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				asButton: true,
 				buttonClasses: 'btn-primary w-100',

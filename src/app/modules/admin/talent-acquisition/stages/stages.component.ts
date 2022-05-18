@@ -35,6 +35,7 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -82,6 +83,8 @@ export class StagesComponent implements OnInit {
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
 	msalAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
+	searchData!: ElasticResponse;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
@@ -226,6 +229,7 @@ export class StagesComponent implements OnInit {
 				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
 			}),
 			...params,
+			...this.route.snapshot.queryParams,
 		};
 		if (stageId) {
 			this.searchQuery = {
@@ -235,6 +239,7 @@ export class StagesComponent implements OnInit {
 		}
 
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
+			this.searchData = JSON.parse(JSON.stringify(data));
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
@@ -330,6 +335,9 @@ export class StagesComponent implements OnInit {
 		selectedStage: string;
 		selectionCriteria: string;
 		range: { from: number; to: number };
+		rejection_reason?: string;
+		reason?: string;
+		caused_by?: string;
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -360,6 +368,9 @@ export class StagesComponent implements OnInit {
 			selected_applications: this.selectedApplicantsIds,
 			all_applications: !!this.selectedAll,
 			search_query: this.searchQuery,
+			rejection_reason: $event.rejection_reason,
+			reason: $event.reason,
+			caused_by: $event.caused_by,
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {
@@ -581,6 +592,21 @@ export class StagesComponent implements OnInit {
 			{
 				name: 'from_internal_database',
 				control: formGroupValue?.status?.from_internal_database,
+				single: true,
+			},
+			{
+				name: 'grading_system',
+				control: formGroupValue?.educationalInformation?.grading_system,
+				single: true,
+			},
+			{
+				name: 'education_grade_from',
+				control: formGroupValue?.educationalInformation?.education_grade_from,
+				single: true,
+			},
+			{
+				name: 'education_grade_to',
+				control: formGroupValue?.educationalInformation?.education_grade_to,
 				single: true,
 			},
 		];

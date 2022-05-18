@@ -100,7 +100,8 @@ export class JobPostsListComponent implements OnInit {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
 
 		this.isSharedTabVisible =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+				this.currentUserService.getUserData().user.can_receive_applicant) ||
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW);
 

@@ -10,6 +10,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { EditorService } from '@shared/components/editor/editor.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { DOC_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -69,7 +70,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 			persist: true,
 			hideInnerLabel: true,
 			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-			extensions: ['docx'],
+			extensions: DOC_EXTENSIONS,
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			subHint: 'job_seeker.maximum_upload_3_mb',

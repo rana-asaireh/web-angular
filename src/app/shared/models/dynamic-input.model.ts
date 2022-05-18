@@ -11,7 +11,7 @@ export interface DynamicInput {
 	answer?: string[];
 	comment?: string;
 	multi_select?: boolean;
-	dropdown_values_key?: DROPDOWN_VALUES;
+	dropdown_values_key?: DROPDOWN_VALUES | string;
 	dropdown_values_type?: string;
 	config?: DynamicInputConfigs;
 	value?: any;
@@ -29,6 +29,8 @@ export interface DynamicInput {
 	isHiddenByCompoField?: boolean;
 	flat_field?: boolean;
 	dynamic_document?: string;
+	searchable?: boolean;
+	custom_field_path?: string;
 }
 
 export interface DynamicInputConfigs {
@@ -51,6 +53,12 @@ export interface DynamicInputConfigs {
 	accept?: string;
 	showPreviewContainer?: boolean;
 	currentOption?: {};
+	show_filter_as?: string;
+	min?: number;
+	max?: number;
+	checkboxListClasses?: string;
+	acceptMultiplePhoneControl?: boolean;
+	extensions?: string[];
 }
 
 export interface Validations {

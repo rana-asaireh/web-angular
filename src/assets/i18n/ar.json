@@ -226,7 +226,9 @@
 			"users.create.user_updated_success": "تم تحديث المستخدم بنجاح",
 			"users.profile_picture_updated_successfully": "تم تحديث الصورة الشخصية بنجاح",
 			"users.org_structure": "حدد الهيكل",
-			"users.role": "حدد الدور"
+			"users.role": "حدد الدور",
+			"users.can_receive_applicant": "استقبال طلب",
+			"users.can_request_job": "طلب وظيفة"
 		},
 		"dropdown_values": {
 			"job_seeker": "الباحث عن عمل",
@@ -306,7 +308,10 @@
 			"nationalities": "الجامعات",
 			"genders": "الجنس",
 			"currencies": "العملات",
-			"notice_periods": "فترات الإشعار"
+			"notice_periods": "فترات الإشعار",
+			"specialties-types": "انواع التخصصات",
+			"specialties-levels": "مستويات التخصصات",
+			"rejection_reasons": "أسباب الرفض"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -733,14 +738,14 @@
 			"registrationForm_reorder": "ترتيب نموذج التسجيل",
 			"registrationForm_action": "احداث نموذج التسجيل",
 			"Onboarding officer": "اخصائي التهيئة",
-			"noticePeriods":"فترات الاخطار",
-            "noticePeriods_create":"انشاء فترات الاخطار",
-            "noticePeriods_update":"تحديث فترات الاخطار",
-            "noticePeriods_delete":"حذف فترات الاخطار",
+			"noticePeriods": "فترات الاخطار",
+			"noticePeriods_create": "انشاء فترات الاخطار",
+			"noticePeriods_update": "تحديث فترات الاخطار",
+			"noticePeriods_delete": "حذف فترات الاخطار",
 			"exportableFields": "حقول قابلة للتصدير",
-            "exportableFields_list": "قائمة الحقول قابلة للتصدير",
-            "exportableFields_create": "انشاء الحقول قابلة للتصدير",
-            "exportableFields_update": "تحديث الحقول قابلة للتصدير"
+			"exportableFields_list": "قائمة الحقول قابلة للتصدير",
+			"exportableFields_create": "انشاء الحقول قابلة للتصدير",
+			"exportableFields_update": "تحديث الحقول قابلة للتصدير"
 		},
 		"evaluation_form": {
 			"select_category": "اختر الفئة",
@@ -845,7 +850,7 @@
 			"create": "إنشاء منظمة جديدة",
 			"update": "منظمة التحديث",
 			"name": "اسم",
-			"level_name":"اسم المستوى",
+			"level_name": "اسم المستوى",
 			"unit_name_in_AR": "اسم الوحدة بالعربية",
 			"unit_name_in_EN": "اسم الوحدة بالانجليزية",
 			"Actions": "أجراءات",
@@ -1124,7 +1129,8 @@
 			"confirm": "تأكيد",
 			"can_confirm": "يستطيع التأكيد على الوثيقة",
 			"can_approve": "يستطيع الموافقة على الوثائق",
-			"variable_name": "إسم المتغير"
+			"variable_name": "إسم المتغير",
+			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
@@ -1149,6 +1155,8 @@
 			"please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة"
 		},
 		"form_builder": {
+			"use_as_filter": "استعمال ك مُرشح",
+			"show_filter_as": "عرض المُرشح ك",
 			"label": "ملصق",
 			"placeholder": "ملصق المدخل",
 			"input_validation": "التحقق من صحة المدخلات",
@@ -1173,6 +1181,7 @@
 			"with_comment": "مع تعليق",
 			"please_clarify_your_answer": "الرجاء توضيح اجابتك",
 			"text_input": "مدخل نص",
+			"slider": "شريط منزلق",
 			"free_text": "نص حر",
 			"multiple_choices": "خيارات متعددة",
 			"single_choices": "خيار واحد",
@@ -1180,8 +1189,10 @@
 			"dropdown_list": "قائمة منسدلة",
 			"upload": "تحميل",
 			"date": "التاريخ",
+			"date_range": "نطاق التاريخ",
 			"phone": "الهاتف",
 			"composite": " مركب",
+			"configs": "الاعدادات",
 			"dynamic_document": "محتوى مخصص",
 			"reg_form_builder": "صانع نماذج التسجيل",
 			"fields_builder": "صانع الحقول",
@@ -1277,7 +1288,7 @@
 			"is_unique": "فريد",
 			"set_as_background": "وضع كخلفية",
 			"composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
-			"same_field_already_added": "الخقل المركب يحتوي نفس الحقل مضاف مسبقا",
+			"same_field_already_added": "الحقل المركب يحتوي نفس الحقل مضاف مسبقا",
 			"flat_field": "حقل مسطح"
 		},
 		"dictionary": {
@@ -2626,7 +2637,15 @@
 		"manual": "يدوي",
 		"generated": "تلقائي",
 		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
-        "update_and_share": "تحديث و مشاركة"
+        "update_and_share": "تحديث و مشاركة",
+		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
+		"grading_system": "نظام الدرجات",
+		"grading_system4": "4",
+		"grading_system5": "5",
+		"grading_system7": "7",
+		"grading_system100": "100",
+		"rejection_reason": "سبب الرفض",
+		"caused_by": "تمت بسبب"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
@@ -3809,6 +3828,7 @@
 			"client_id": "رقم العميل"
 		},
 		"show_dynamic_registration_form": "عرض نموذج التسجيل الداينميكي",
+		"add_job": "عرض ازرار اضافة وظيفة",
 		"login_providers": {
 			"login_providers": "مزودات تسجيل الدخول",
 			"client_id": "رقم العميل",
@@ -3897,7 +3917,11 @@
 		"at_least_one_field_should_be_filled": "يجب ملء حقل واحد على الأقل",
 		"start_date_should_be_less_than_end_date": "يجب أن يكون تاريخ البدء أقل من تاريخ الانتهاء",
 		"please_fill_both_dates": "يرجى ملء كلا التاريخين",
-		"currency": "العملة"
+		"currency": "العملة",
+		"specialty_type": "نوع التخصص",
+		"specialty_level": "مستوى التخصص",
+		"specialties": "التخصصات",
+		"remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟"
 	},
 	"user_settings": {
 		"change_password": "تعديل كلمة السر",

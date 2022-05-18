@@ -71,6 +71,7 @@ export interface InternalDatabaseFields {
 	key_talents: KeyTalent[];
 	compensations_benefits: CompensationsBenefit[];
 	job_details: JobDetail[];
+	specialties: SpecialtyItem[];
 }
 
 export interface SelectedTalent {
@@ -121,4 +122,17 @@ export interface JobDetailsItem {
 export interface InternalBenchmarkItem {
 	percentage: number;
 	value?: number;
+}
+
+export interface SpecialtyItem {
+	_id?: string;
+	specialty?: DropdownItem;
+	specialty_type?: DropdownItem;
+	specialty_level?: DropdownItem;
+}
+
+export interface SelectedSpecialtyItem {
+	specialty: { _id?: string; name?: string };
+	specialty_type: { _id?: string; name?: string };
+	specialty_level: { _id?: string; name?: string };
 }

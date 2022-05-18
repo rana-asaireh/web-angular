@@ -239,7 +239,9 @@
             "users": "Users",
             "users.profile_picture_updated_successfully": "Profile picture was updated successfully!",
             "users.org_structure": "Select Organization",
-            "users.role": "Select Role"
+            "users.role": "Select Role",
+            "users.can_receive_applicant": "Receive Applicant",
+            "users.can_request_job": "Request job"
         },
         "dropdown_values": {
             "sectors": "Sectors",
@@ -324,7 +326,10 @@
             "project_subfields": "Project Subfields",
             "certificates": "Certificates",
             "currencies": "Currencies",
-            "notice_periods": "Notice Periods"
+            "notice_periods": "Notice Periods",
+            "specialties-types": "Specialties Types",
+            "specialties-levels": "Specialties Levels",
+            "rejection_reasons": "Rejection Reasons"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -752,10 +757,10 @@
             "registrationForm_reorder": "Registration Form Reorder",
             "registrationForm_action": "Registration Form Action",
             "Onboarding officer": "Onboarding officer",
-            "noticePeriods":"Notice Periods",
-            "noticePeriods_create":"Notice Periods Create",
-            "noticePeriods_update":"Notice Periods Update ",
-            "noticePeriods_delete":"Notice Periods Delete ",
+            "noticePeriods": "Notice Periods",
+            "noticePeriods_create": "Notice Periods Create",
+            "noticePeriods_update": "Notice Periods Update ",
+            "noticePeriods_delete": "Notice Periods Delete ",
             "exportableFields": "Exportable Fields",
             "exportableFields_list": "Exportable Fields List",
             "exportableFields_create": "Exportable Fields Create",
@@ -863,7 +868,7 @@
             "create": "Create New Organization",
             "update": "Update Organization",
             "name": "Name",
-            "level_name":"Level Name",
+            "level_name": "Level Name",
             "unit_name_in_AR": "Unit Name in Arabic",
             "unit_name_in_EN": "Unit Name in English",
             "Actions": "Actions",
@@ -1151,7 +1156,8 @@
             "confirm": "Confirm",
             "can_confirm": "Can Confirm Document",
             "can_approve": "Can Approve Document",
-            "variable_name": "Variable name"
+            "variable_name": "Variable name",
+            "cc_stakeholders_on_reject": "CC Stakeholders on reject"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",
@@ -1176,6 +1182,8 @@
             "please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job"
         },
         "form_builder": {
+            "use_as_filter": "Use as a filter",
+            "show_filter_as": "Show  Filter As",
             "label": "Label",
             "placeholder": "Placeholder",
             "input_validation": "Input Validation",
@@ -1218,10 +1226,13 @@
             "dropdown_list": "Dropdown List",
             "upload": "Upload",
             "date": "Date",
+            "date_range": "Date Range",
             "phone": "Phone",
+            "slider": "Slider",
             "composite": "Composite",
             "visa_management": "Visa Dropdown",
             "bayanati_grade": "Bayanati Grade",
+            "configs": "Configurations",
             "are_you_sure_want_to_delete_this_custom_field": "Are you sure you want to delete this custom field?",
             "are_you_sure_want_to_restore_this_custom_field": "Are you sure you want to restore this custom field?",
             "field_deleted_successfully": "Field Deleted Successfully",
@@ -2723,7 +2734,15 @@
         "manual": "Manual",
         "generated": "Generated",
         "generated_hint": "Link generation is only supported to work and school accounts",
-        "update_and_share": "Update And Share"
+        "update_and_share": "Update And Share",
+        "generated_hint": "Link generation is only supported to work and school accounts",
+        "grading_system": "Grading System",
+        "grading_system4": "4",
+        "grading_system5": "5",
+        "grading_system7": "7",
+        "grading_system100": "100",
+        "rejection_reason": "Rejection Reason",
+        "caused_by": "Caused By"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
@@ -3965,6 +3984,7 @@
             "client_id": "MSTeams Client Id"
         },
         "show_dynamic_registration_form": "Show dynamic registration form",
+        "add_job": "Show add job buttons",
         "login_providers": {
             "login_providers": "Login Providers",
             "client_id": "Client id",
@@ -4049,7 +4069,11 @@
         "at_least_one_field_should_be_filled": "At least one field should be filled",
         "start_date_should_be_less_than_end_date": "Start date should be less than end date",
         "please_fill_both_dates": "Please fill in both dates",
-        "currency": "Currency"
+        "currency": "Currency",
+        "specialty_type": "Specialty Type",
+        "specialty_level": "Specialty Level",
+        "specialties": "Specialties",
+        "remove_specialty_item_confirmation": "Are you sure you want to remove this specialty?"
     },
     "user_settings": {
         "change_password": "Change Password",

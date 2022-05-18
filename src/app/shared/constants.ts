@@ -506,6 +506,16 @@ export const INPUT_BUILDER_TYPES = {
 	PHONE: 'phone',
 };
 
+export const EXTENDED_INPUT_BUILDER_TYPES = {
+	SLIDER: 'slider',
+	DATE_RANGE: 'date_range',
+};
+
+export const SLIDER_INITIAL_VALUES = {
+	MIN: 0,
+	MAX: 10000,
+};
+
 export const INPUT_DEPENDENCY_ACTIONS = {
 	DISABLE: 'disable',
 	ENABLE: 'enable',
@@ -565,6 +575,8 @@ export enum DROPDOWN_VALUES {
 	CATEGORY = 'category',
 	PRODUCT = 'product',
 	SPECIALTY = 'specialty',
+	SPECIALTY_TYPE = 'specialty_type',
+	SPECIALTY_LEVEL = 'specialty_level',
 	AGE_GROUPS = 'ageGroups',
 	PROJECT_FIELD = 'project_field',
 	PROJECT_SUBFIELD = 'project_sub_field',
@@ -812,3 +824,70 @@ export const REQUISITION_TYPES = {
 	REPLACEMENT: 'replacement',
 	ADDITIONAL: 'additional',
 };
+export const IMAGE_EXTENSIONS = [
+	'apng',
+	'png',
+	'avif',
+	'jpg',
+	'jpeg',
+	'gif',
+	'jfif',
+	'pjpeg',
+	'pjp',
+	'png',
+	'svg',
+	'svg',
+	'ico',
+	'bmp',
+	'cur',
+	'tif',
+	'tiff',
+];
+export const PDF_EXTENSIONS = ['pdf'];
+export const EXCEL_EXTENSIONS = ['xls', 'xlsx'];
+export const DOC_EXTENSIONS = ['doc', 'docx'];
+export const CSV_EXTENSIONS = ['csv'];
+export const VIDEO_EXTENSIONS = [
+	'webm',
+	'mpg',
+	'mp2',
+	'mpeg',
+	'mpe',
+	'mpv',
+	'ogg',
+	'mp4',
+	'm4p',
+	'm4v',
+	'avi',
+	'wmv',
+	'mov',
+	'qt',
+	'flv',
+	'swf',
+	'avchd',
+];
+
+export const ALL_EXTENSIONS = [
+	...IMAGE_EXTENSIONS,
+	...PDF_EXTENSIONS,
+	...EXCEL_EXTENSIONS,
+	...DOC_EXTENSIONS,
+	...CSV_EXTENSIONS,
+	...VIDEO_EXTENSIONS,
+];
+
+export const EXTENSIONS_MAP = {
+	'video/*': VIDEO_EXTENSIONS,
+	'image/*': IMAGE_EXTENSIONS,
+	'.pdf': PDF_EXTENSIONS,
+	'.doc': ['doc'],
+	'.docx': ['docx'],
+};
+
+export const CAUSED_BY = {
+	APPLICANT: 'applicant',
+	RECRUITER: 'recruiter',
+	HIRING_MANAGER: 'hiring_manager',
+};
+
+export const REJECTION_REASON = 'rejection_reason';

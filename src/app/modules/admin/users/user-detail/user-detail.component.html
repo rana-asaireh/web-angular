@@ -21,13 +21,25 @@
 
 				<div class="my-1 row">
 					<hyr-form-input class="col-md-4 px-2" [input]="mobileNumber" [form]="form"></hyr-form-input>
-					<hyr-form-input
-						class="col-md-4 text-capitalize w-100 px-2"
-						[class]="'w-100'"
-						[input]="roles"
-						[form]="form"
-						(dropDownSearch)="rolesSearch($event)"
-					></hyr-form-input>
+					<div class="col-md-4 d-flex flex-column px-2">
+						<hyr-form-input
+							class="text-capitalize w-100"
+							[class]="'w-100'"
+							[input]="roles"
+							[form]="form"
+							(dropDownSearch)="rolesSearch($event)"
+						></hyr-form-input>
+						<div class="d-flex mt-2" *ngIf="this.form.value.roles?.includes(hiringManagerId)">
+							<hyr-dynamic-input-painter
+								[inputData]="canRequestJob"
+								[formGroup]="form"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								[inputData]="canReceiveApplicant"
+								[formGroup]="form"
+							></hyr-dynamic-input-painter>
+						</div>
+					</div>
 					<hyr-form-input
 						class="col-md-4 text-capitalize w-100 px-2"
 						[class]="'w-100'"
