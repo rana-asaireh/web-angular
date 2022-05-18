@@ -361,6 +361,7 @@
 		"change_logo": "تغيير الشعار",
 		"templates": "القوالب",
 		"roles": {
+            "jobApplication_update_approvers": "تحديث موافقو العرض",
 			"agencies_employees_create": "انشاء موظفو وكالات",
 			"agencies_employees_update": "تعديل موظفو الوكالات",
 			"agencies_employees_delete": "حذف موظفو الوكالات",
@@ -2498,6 +2499,7 @@
 		"please_add_your_signature": "الرجاء اضافة توقيعك",
 		"please_add_joining_date": "الرجاء ادخال تاريخ انضمامك",
 		"offer_shared_with_approver": "عرض مشترك مع الموافق",
+        "offer_approvers_updated_successfully": "تم تحديث موافقو العرض بنجاح",
 		"at_stage": "في المرحلة",
 		"funnel_analytics": "تحليلات القمع",
 		"rate": "معدل",
@@ -2623,7 +2625,8 @@
 		"meeting_link_source": "مصدر رابط الاجتماع",
 		"manual": "يدوي",
 		"generated": "تلقائي",
-		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط"
+		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
+        "update_and_share": "تحديث و مشاركة"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",

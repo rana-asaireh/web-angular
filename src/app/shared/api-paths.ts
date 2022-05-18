@@ -417,6 +417,7 @@ export const apiPaths = {
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
+			updateOfferApprovers: environment.apiPath + '/job-applications/{id}/update-approvers',
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,

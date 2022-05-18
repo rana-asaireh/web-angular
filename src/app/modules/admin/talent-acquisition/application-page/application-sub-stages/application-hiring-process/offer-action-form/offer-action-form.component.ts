@@ -1,11 +1,13 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -17,11 +19,13 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
 		private translationService: TranslateService,
+		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 	@Input() applicationId = '';
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
-	@Input() activeOffer: HiringOfferModel | undefined;
+	@Input() activeOffer: any;
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
@@ -64,7 +68,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	// 0 rejected 1 accepted 2 pending 3 waiting
-	getApplicationOffers(active: boolean = true): void {
+	getApplicationOffers(active: boolean = true, isApproversUpdate: boolean = false): void {
 		if (this.applicationId) {
 			this.isOfferApprovedByJobseeker = false;
 			this.isOfferApprovedByApprovers = false;
@@ -101,18 +105,77 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							}
 						}
 					}
+
+					// to get new updated offer list
+					if (typeof this.application.approvers !== 'undefined' || isApproversUpdate) {
+						this.loadApplication();
+					}
 				});
 		}
 	}
 
+	loadApplication(): void {
+		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
+			this.updateActiveOfferApproversList(data.approvers);
+		});
+	}
+
+	updateActiveOfferApproversList(approvers: ApproversData[]): void {
+		this.activeOffer.Approvers = approvers.map((approver: ApproversData) => {
+			return {
+				_id: approver.approver._id,
+				first_name: approver.approver.first_name,
+				middle_name: approver.approver.middle_name,
+				last_name: approver.approver.last_name,
+				approved: approver.approved,
+				reason: approver.reason,
+				shared_at: approver.shared_at,
+				order: approver.order,
+			};
+		});
+	}
+
 	offerShared($event: any): void {
 		this.applicationDetailService.shareOfferLetter($event).subscribe(() => {
-			this.getApplicationOffers();
-			this.toastService.show(this.translationService.instant('talent_acquisition.offer_shared_with_approver'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+			this.getApplicationOffers(true, $event.isApproversUpdate);
+			if (!$event.canUpdateApprovers) {
+				this.toastService.show(
+					this.translationService.instant('talent_acquisition.offer_shared_with_approver'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			}
 		});
+	}
+
+	offerApproversUpdated($event: any): void {
+		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
+		if (canUpdateApprovers) {
+			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
+				this.toastService.show(
+					this.translationService.instant('talent_acquisition.offer_approvers_updated_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+
+				this.offerShared({
+					selectedOfferId: $event.selectedOfferId,
+					isApproversFirst: $event.isApproversFirst,
+					canUpdateApprovers,
+					isApproversUpdate: true,
+				});
+			});
+		} else {
+			this.offerShared({
+				selectedOfferId: $event.selectedOfferId,
+				isApproversFirst: $event.isApproversFirst,
+				isApproversUpdate: false,
+			});
+		}
 	}
 
 	regenerateNewOfferClicked(): void {

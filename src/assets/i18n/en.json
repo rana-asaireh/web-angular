@@ -378,6 +378,7 @@
         "change_logo": "Change Logo",
         "templates": "Templates",
         "roles": {
+            "jobApplication_update_approvers": "Update Offer Approvers",
             "agencies_employees_create": "Agencies employees create",
             "agencies_employees_update": "Agencies employees update",
             "agencies_employees_delete": "Agencies employees delete",
@@ -2585,6 +2586,7 @@
         "please_add_joining_date": "Please Add Your Joining Date",
         "approve_offer": "Approve Offer",
         "offer_shared_with_approver": "Offer Shared with approver",
+        "offer_approvers_updated_successfully": "Offer Approvers Updated Successfully",
         "at_stage": "At stage",
         "funnel_analytics": "Funnel Analytics",
         "rate": "Rate",
@@ -2720,7 +2722,8 @@
         "meeting_link_source": "Meeting Link Source",
         "manual": "Manual",
         "generated": "Generated",
-        "generated_hint": "Link generation is only supported to work and school accounts"
+        "generated_hint": "Link generation is only supported to work and school accounts",
+        "update_and_share": "Update And Share"
     },
     "candidate_search": {
         "show_job_details": "Show job details",

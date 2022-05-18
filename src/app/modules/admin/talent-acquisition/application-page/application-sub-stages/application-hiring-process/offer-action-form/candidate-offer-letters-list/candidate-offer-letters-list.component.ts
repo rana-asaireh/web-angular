@@ -1,17 +1,17 @@
 import { Component, Input, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { downloadFile } from '@shared/utilities/download-file';
+import { Stage } from '@shared/models/stages.model';
 import { apiPaths } from '@shared/api-paths';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
+import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -20,6 +20,7 @@ import { Applicant } from '@shared/models/applicant';
 })
 export class CandidateOfferLettersListComponent implements OnInit {
 	@Output() offerShared = new EventEmitter<any>();
+	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
 	@Input() activeOffer!: HiringOfferModel;
 	@Input() applicationId!: string;
@@ -81,27 +82,22 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
 		this.selectedOfferId = offerId;
-
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			isApproversFirst
-				? `talent_acquisition.are_you_sure_want_to_share_this_offer_with_approvers`
-				: 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_candidate',
-		);
-
+		const modal = this.modalService.open(ShareOfferModalComponent, { centered: true });
+		modal.componentInstance.approversList = this.activeOffer.Approvers.filter((approver: ApproversData) => {
+			return approver;
+		});
+		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.result
-			.then(() => {
-				this.shareOfferLetter(isApproversFirst);
+			.then((data: any) => {
+				this.offerApproversUpdated.emit({
+					approvers: data,
+					applicationId: this.applicationId,
+					selectedOfferId: this.selectedOfferId,
+					isApproversFirst,
+				});
 			})
 			.catch(() => {})
 			.finally();
-	}
-
-	shareOfferLetter(isApproversFirst: boolean): void {
-		this.offerShared.emit({
-			selectedOfferId: this.selectedOfferId,
-			isApproversFirst,
-		});
 	}
 
 	regenerateNewOffer(): void {

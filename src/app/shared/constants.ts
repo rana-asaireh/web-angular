@@ -240,6 +240,7 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 	JOB_POST_REPORT: 'jobPost_report',
+	JOB_APPLICATION_UPDATE_APPROVERS: 'jobApplication_update_approvers',
 };
 
 export function getPaginationInitials(): Pagination {

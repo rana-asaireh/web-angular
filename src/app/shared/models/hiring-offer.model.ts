@@ -30,6 +30,7 @@ export interface ApproversData extends WithFullName {
 	reason?: string;
 	shared_at: Date;
 	order: number;
+	approver: ApproversData;
 }
 export interface OfferLetter {
 	_id: string;
