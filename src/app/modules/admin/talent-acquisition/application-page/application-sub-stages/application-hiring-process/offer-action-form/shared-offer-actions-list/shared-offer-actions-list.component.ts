@@ -86,7 +86,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 		offerId: string,
 		approveData: { pad_signature?: string; signature_image: string; reason?: string },
 	): void {
-		if (!this.isApproveReasonRequired && approveData.reason === '') {
+		if (!this.isApproveReasonRequired && !approveData.reason) {
 			// if the reason is not required & empty, we should not send the reason to the server so the server does not apply validation to it
 			delete approveData.reason;
 		}
