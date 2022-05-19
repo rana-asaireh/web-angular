@@ -77,9 +77,12 @@ export class ShareOfferModalComponent implements OnInit {
 			.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }) })
 			.subscribe((users: any) => {
 				this.users = users.docs;
-
 				this.initDropDownsOptions(index);
 			});
+	}
+
+	setApprover($event: any, index: number): void {
+		this.approversSchemas[index].answer = [$event.id];
 	}
 
 	initDropDownsOptions(index: number): void {
@@ -111,6 +114,7 @@ export class ShareOfferModalComponent implements OnInit {
 					};
 				}),
 			};
+
 			this.approversList.map((app: ApproversData) => {
 				this.approversSchemas.push({
 					...this.approvers,

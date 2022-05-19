@@ -31,6 +31,7 @@
 						[formGroup]="levelGroup(index)"
 						[inputData]="approversSchemas[index]"
 						(dropDownSearch)="loadUsers($event, index)"
+						(dropDownChanged)="setApprover($event, index)"
 						[keyReference]="keyReference"
 					></hyr-dynamic-input-painter>
 				</div>
