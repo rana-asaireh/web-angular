@@ -97,6 +97,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.move_candidate_to_next_stage',
 				isAllowed: this.permissionsService.isAllowedAction(
 					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
+					this.applicantData.current_stage,
 				),
 			},
 			{
