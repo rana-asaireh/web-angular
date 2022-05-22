@@ -105,12 +105,14 @@ export class PermissionsService {
 					this.currentUserService.isRecruiter() ||
 					this.currentUserService.hasPermission(action))
 			);
-		} else if (
-			[
-				ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
-				ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS,
-			].indexOf(action) > -1
-		) {
+		} else if (ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS === action) {
+			return (
+				this.isApplicationPages() &&
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action))
+			);
+		} else if (ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE === action) {
 			return (
 				this.isApplicationPages() &&
 				(additionalData as CurrentStage).stage.order !== STAGE_ORDER.UNSUCCESSFUL &&
