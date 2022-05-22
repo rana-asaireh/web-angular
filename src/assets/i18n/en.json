@@ -1167,6 +1167,7 @@
             "delete_check_list_item": "Delete check list item",
             "add_new_check_list_item": "Add check list item",
             "document_upload": "Document upload",
+            "required_field": "Required field",
             "two_way_upload": "Two way upload",
             "recruiter": "Recruiter",
             "agency": "Agency",

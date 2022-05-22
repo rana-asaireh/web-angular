@@ -85,6 +85,7 @@ export interface CheckListItem {
 	exclude_countries_of_residence: boolean;
 	document: boolean;
 	two_way_upload: boolean;
+	required_field: boolean;
 	available_for_job_seeker: boolean;
 	details: any[];
 	deleted?: boolean;

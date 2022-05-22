@@ -269,6 +269,7 @@ export class StageFormComponent implements OnInit {
 							available_for_job_seeker: item.available_for_job_seeker,
 							can_confirm: item.can_confirm,
 							incharge: item.incharge,
+							required_field: item.required_field,
 							input_definition: item.input_definition,
 							incharge_officers: item.incharge_officers,
 							officer_approvers: item.officer_approvers,
