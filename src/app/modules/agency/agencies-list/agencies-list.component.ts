@@ -308,6 +308,7 @@ export class AgenciesListComponent implements OnInit {
 		this.formGroup.patchValue({
 			filter: 'active',
 		});
+		this.selectedFilter = FilterStatusOptions.ACTIVE;
 		setTimeout(() => {
 			this.reInitFilterCategoryList = true;
 		});
