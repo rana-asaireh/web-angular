@@ -3995,6 +3995,7 @@
         "currency_exchange_url": "Currency Exchange Url",
         "currency_exchange_key": "Currency Exchange Key",
         "filter_by_org": "Filter by Org Structure",
+        "offer_acceptance_reason_required": "Offer acceptance reason required",
         "default_language": "Default Language"
     },
     "internal_database": {
