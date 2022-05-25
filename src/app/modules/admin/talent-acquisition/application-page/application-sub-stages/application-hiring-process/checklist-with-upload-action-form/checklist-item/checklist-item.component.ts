@@ -90,6 +90,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isBayanatiGrade = false;
 	bayanatiGradeAvailable = false;
 	jobTemplateGrads: JobDegree[] = [];
+	isLoading = false;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -620,6 +621,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	saveItem(extraPayload: any = {}): void {
+		this.isLoading = true;
 		const updateChecklistItemPayload = {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
@@ -651,6 +653,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
+				this.isLoading = false;
 			});
 	}
 
