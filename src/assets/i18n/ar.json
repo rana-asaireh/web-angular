@@ -340,7 +340,9 @@
 			"notice_periods": "فترات الإشعار",
 			"specialties-types": "انواع التخصصات",
 			"specialties-levels": "مستويات التخصصات",
-			"rejection_reasons": "أسباب الرفض"
+			"rejection_reasons": "أسباب الرفض",
+			"hospitals": "المستشفيات",
+            "email": "الإيميل"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -1159,7 +1161,8 @@
 			"can_approve": "يستطيع الموافقة على الوثائق",
 			"variable_name": "إسم المتغير",
 			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
-			"on_site_candidate_signature": "توقيع المرشح على الفور"
+			"on_site_candidate_signature": "توقيع المرشح على الفور",
+			"is_hospital": "مستشفى"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
@@ -2684,7 +2687,8 @@
 		"on_site_candidate_signature": "توقيع المرشح على الفور",
 		"disclaimer": "إخلاء مسؤولية",
 		"on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
-		"offer_signed_successfully": "تم توقع العرض بنجاح!"
+		"offer_signed_successfully": "تم توقع العرض بنجاح!",
+		"select_hospital": "اختر المستشفى"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",

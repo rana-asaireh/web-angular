@@ -31,6 +31,7 @@ export interface DynamicInput {
 	dynamic_document?: string;
 	searchable?: boolean;
 	custom_field_path?: string;
+	is_hospital?: boolean;
 }
 
 export interface DynamicInputConfigs {

@@ -356,7 +356,9 @@
             "notice_periods": "Notice Periods",
             "specialties-types": "Specialties Types",
             "specialties-levels": "Specialties Levels",
-            "rejection_reasons": "Rejection Reasons"
+            "rejection_reasons": "Rejection Reasons",
+            "hospitals": "Hospitals",
+            "email": "Email"
         },
         "upload_not_done": "File upload is not done yet",
         "roles.list.header_text": "Roles list",
@@ -1196,7 +1198,8 @@
             "can_approve": "Can Approve Document",
             "variable_name": "Variable name",
             "cc_stakeholders_on_reject": "CC Stakeholders on reject",
-            "on_site_candidate_signature": "on-site candidate signature"
+            "on_site_candidate_signature": "on-site candidate signature",
+            "is_hospital": "Is Hospital"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",
@@ -2791,7 +2794,8 @@
         "on_site_candidate_signature": "on-site candidate signature",
         "disclaimer": "Disclaimer",
         "on_site_candidate_disclaimer": "You are about to submit a signature on behalf of the candidate, your name will be logged in the process logs. Are you sure you want to continue?",
-        "offer_signed_successfully": "Job offer was signed successfully!"
+        "offer_signed_successfully": "Job offer was signed successfully!",
+        "select_hospital": "Select Hospital"
     },
     "candidate_search": {
         "show_job_details": "Show job details",

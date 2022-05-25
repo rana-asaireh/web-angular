@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CreatePopupComponent } from './popup.component';
 
 @Injectable({
@@ -16,10 +17,12 @@ export class DropdownValuesPopupService {
 			inputValue: string;
 			fields?: any;
 		}[],
+		extraFields?: DynamicInput[],
 	): NgbModalRef {
 		const modalReference = this.modalService.open(CreatePopupComponent);
 		modalReference.componentInstance.inputs = inputs;
 		modalReference.componentInstance.header = header;
+		modalReference.componentInstance.extraFields = extraFields;
 		return modalReference;
 	}
 

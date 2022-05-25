@@ -46,6 +46,7 @@ import { NoticePeriodsComponent } from './notice-periods/notice-periods.componen
 import { SpecialtiesTypesComponent } from './specialties-types/specialties-types.component';
 import { SpecialtiesLevelsComponent } from './specialties-levels/specialties-levels.component';
 import { RejectionReasonsComponent } from './rejection-reasons/rejection-reasons.component';
+import { HospitalsComponent } from './hospitals/hospitals.component';
 
 @NgModule({
 	declarations: [
@@ -89,6 +90,7 @@ import { RejectionReasonsComponent } from './rejection-reasons/rejection-reasons
 		SpecialtiesTypesComponent,
 		SpecialtiesLevelsComponent,
 		RejectionReasonsComponent,
+		HospitalsComponent,
 	],
 	imports: [
 		CommonModule,

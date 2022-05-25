@@ -256,6 +256,10 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 	JOB_POST_REPORT: 'jobPost_report',
 	SCORING_CRITERIA: 'scoringCriteria',
+	HOSPITAL_LIST: 'hospital_list',
+	HOSPITAL_CREATE: 'hospital_create',
+	HOSPITAL_UPDATE: 'hospital_update',
+	HOSPITAL_DELETE: 'hospital_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -611,6 +615,7 @@ export enum DROPDOWN_VALUES {
 	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
 	CURRENCIES = 'currencies',
 	NOTICE_PERIODS = 'noticePeriods',
+	HOSPITAL = 'hospital',
 }
 
 export const BULK_JOB_POST_IMPORT_TYPE = {

@@ -226,6 +226,15 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	isHospital: DynamicInput = {
+		key: 'is_hospital',
+		label: 'settings.stages_builder.is_hospital',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
 	dynamicDocumentPage = 1;
 	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
@@ -378,6 +387,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			officerCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.OFFICER)),
 			incharge_officers: inchargeOfficers,
 			officer_approvers: officerApprovers,
+			is_hospital: !!itemObject.input_definition?.is_hospital,
 		});
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
 		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];

@@ -19,6 +19,7 @@ import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-list',
@@ -37,6 +38,7 @@ export class ListComponent implements OnInit {
 	@Input() rolePrefix = '';
 	@Input() isDragAndDrop = false;
 	@Input() showLettersFilter = false;
+	@Input() extraFields?: DynamicInput[];
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
 	searchQuery: any = {
@@ -154,8 +156,15 @@ export class ListComponent implements OnInit {
 			];
 		}
 
+		this.extraFields?.forEach(field => {
+			field.value = '';
+		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [...extraInputFields, nameFields])
+			.openCreatePopup(
+				this.translate.instant('settings.dropdown_values.add'),
+				[...extraInputFields, nameFields],
+				this.extraFields,
+			)
 			.result.then(
 				(result: any) => {
 					let objectToSave = {};
@@ -166,6 +175,12 @@ export class ListComponent implements OnInit {
 							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
 						};
 					});
+					const extraValues = {};
+					if (this.extraFields?.length) {
+						this.extraFields.forEach((field: DynamicInput) => {
+							extraValues[field.key] = result[field.key];
+						});
+					}
 					objectToSave = {
 						name: result.translations?.EN || result.name,
 						experience_from: result.experienceFrom || undefined,
@@ -173,6 +188,7 @@ export class ListComponent implements OnInit {
 						translations,
 						min: result.min ? Number(result.min) : undefined,
 						max: result.max ? Number(result.max) : undefined,
+						...extraValues,
 					};
 					this.listService.createItem(this.apiPathsObject, objectToSave, this.type, 0).subscribe(
 						() => {
@@ -233,11 +249,15 @@ export class ListComponent implements OnInit {
 				},
 			];
 		}
+		this.extraFields?.forEach((field: DynamicInput) => {
+			field.value = item[field.key];
+		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
-				...extraInputFields,
-				nameFields,
-			])
+			.openCreatePopup(
+				this.translate.instant('settings.dropdown_values.update'),
+				[...extraInputFields, nameFields],
+				this.extraFields,
+			)
 			.result.then(
 				(result: any) => {
 					let objectToSave = { ...item };

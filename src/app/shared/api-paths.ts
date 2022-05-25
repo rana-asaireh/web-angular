@@ -269,6 +269,14 @@ export const apiPaths = {
 				delete: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
 				get: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
 			},
+			hospital: {
+				get: environment.apiPath + '/hospitals/{id}',
+				list: environment.apiPath + '/hospitals',
+				find: environment.apiPath + '/hospitals',
+				create: environment.apiPath + '/hospitals',
+				delete: environment.apiPath + '/hospitals/{id}',
+				update: environment.apiPath + '/hospitals/{id}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
