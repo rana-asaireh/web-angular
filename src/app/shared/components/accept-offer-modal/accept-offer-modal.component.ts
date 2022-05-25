@@ -15,6 +15,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class AcceptOfferModalComponent implements OnInit {
 	@Input() isJoiningDateRequired = false;
 	@Input() isSignatureRequired = false;
+	@Input() isApproveReasonRequired = false;
 	formGroup: FormGroup = new FormGroup({});
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -29,7 +30,6 @@ export class AcceptOfferModalComponent implements OnInit {
 		options: [],
 		validations: {
 			min: 10,
-			exists: true,
 		},
 	};
 	joiningDate: DynamicInput = {
@@ -53,7 +53,15 @@ export class AcceptOfferModalComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 	};
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.checkIfReasonRequired();
+	}
+
+	checkIfReasonRequired(): void {
+		if (this.reason?.validations) {
+			this.reason.validations.exists = this.isApproveReasonRequired;
+		}
+	}
 
 	submit(): void {
 		if (this.isJoiningDateRequired) {

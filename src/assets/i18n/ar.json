@@ -3885,6 +3885,7 @@
 		"currency_exchange_key": "مفتاح خدمة تبادل العملات",
 		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
 		"can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
+		"offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
 		"default_language": "اللغة الافتراضية"
 	},
 	"data_translations": {
