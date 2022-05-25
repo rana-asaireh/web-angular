@@ -43,6 +43,7 @@
 				[jobPost]="jobPost"
 				*ngIf="isProfileApprovalActionVisible"
 				(refreshApplicant)="refreshApplicant.emit({})"
+				[websiteSettings]="websiteSettings"
 			></hyr-shared-action>
 
 			<div class="pt-3">

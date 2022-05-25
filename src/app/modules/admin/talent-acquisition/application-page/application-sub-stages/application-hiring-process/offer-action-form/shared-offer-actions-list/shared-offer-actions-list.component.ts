@@ -60,7 +60,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	checkIfReasonRequired(): void {
 		if (this.websiteSettings) {
-			this.isApproveReasonRequired = this.websiteSettings.offer_acceptance_reason_required;
+			this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
 		}
 	}
 
