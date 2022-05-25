@@ -2685,8 +2685,7 @@
 		"on_site_candidate_signature": "توقيع المرشح على الفور",
 		"disclaimer": "إخلاء مسؤولية",
 		"on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
-		"offer_signed_successfully": "تم توقع العرض بنجاح!"
-		"caused_by": "تمت بسبب",
+		"offer_signed_successfully": "تم توقع العرض بنجاح!",
 		"notify_candidate": "اشعار المرشح"
 	},
 	"candidate_search": {
