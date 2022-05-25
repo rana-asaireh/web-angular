@@ -392,8 +392,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		} else if (this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key)) {
 			return this.isOfficerAndCanApprove;
 		} else {
-			// check if recruiter
-			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER);
+			// check if recruiter or super admin
+			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER) || this.currentUserService.isSuperAdmin();
 		}
 	}
 
@@ -439,6 +439,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			officer => officer._id === this.currentUserObject?._id,
 		);
 		const userRoles: string[] = this?.currentUserObject?.roles?.map(role => role?.key || role.name) || [];
+		if (this?.currentUserObject?.type === USER_TYPES.AGENCY) {
+			userRoles.push(USER_TYPES.AGENCY.toLowerCase());
+		}
 		const userRoleInCanApprove = this.item?.can_confirm?.some((incharegRole: string) =>
 			userRoles.includes(incharegRole.toLowerCase()),
 		);
@@ -450,7 +453,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				officerApproversTurn) &&
 			// NOTES: I added this officerApproversTurn in below, since if we have case that Officer need to approve Recruiter doc.
 			(officerApproversTurn ||
-				this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN) &&
+				this.getLastItem(this.itemValue?.actions || [])?.created_by?.type === USER_TYPES.ADMIN) &&
 			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
 		) {
 			return true;
