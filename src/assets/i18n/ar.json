@@ -2686,6 +2686,8 @@
 		"disclaimer": "إخلاء مسؤولية",
 		"on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
 		"offer_signed_successfully": "تم توقع العرض بنجاح!"
+		"caused_by": "تمت بسبب",
+		"notify_candidate": "اشعار المرشح"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",

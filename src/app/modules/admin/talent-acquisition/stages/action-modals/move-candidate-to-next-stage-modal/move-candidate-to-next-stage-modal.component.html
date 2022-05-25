@@ -5,13 +5,16 @@
 </div>
 <div class="modal-body fs-14">
 	{{ modalBody }}
+	<div class="d-flex w-100" *ngIf="hideNotifyCandidate() && emailTemplate?.email_enabled">
+		<hyr-dynamic-input-painter [inputData]="notifyCandidate" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+	</div>
 </div>
 <div class="modal-footer justify-content-center">
 	<hyr-button
 		type="button"
 		classes="btn-outline-primary"
 		label="others.no"
-		(clicked)="closeModal.emit()"
+		(clicked)="closeModalFunction()"
 	></hyr-button>
 	<hyr-button
 		type="button"
