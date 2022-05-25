@@ -91,14 +91,23 @@
 			[noResultsFound]="!applicantsList?.totalDocs"
 			wraperClasses="min-vh-100"
 		></hyr-no-results-found>
-		<hyr-pagination
-			*ngIf="applicantsList && applicantsList.totalPages > 1"
-			class="d-flex align-items-end justify-content-end flex-fill"
-			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
-			[maxSize]="5"
-		></hyr-pagination>
+		<div class="row">
+			<hyr-dynamic-input-painter
+				*ngIf="applicantsList && applicantsList.totalPages > 1"
+				class="d-flex align-items-end justify-content-start flex-fill number-of-application-style"
+				[formGroup]="formGroup"
+				[inputData]="numberOfApplications"
+				(dropDownChanged)="numberOfApplicationsToShow($event)"
+			></hyr-dynamic-input-painter>
+			<hyr-pagination
+				*ngIf="applicantsList && applicantsList.totalPages > 1"
+				class="d-flex align-items-end justify-content-end flex-fill"
+				(valueChange)="changePage($event)"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				[maxSize]="5"
+			></hyr-pagination>
+		</div>
 	</div>
 </div>

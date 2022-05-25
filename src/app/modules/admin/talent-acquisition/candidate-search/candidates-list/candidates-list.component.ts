@@ -5,7 +5,7 @@ import { TalentAcquisitionService } from '../../services/talent-acquisition.serv
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -14,6 +14,7 @@ import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSectio
 import { ActivatedRoute, Router } from '@angular/router';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -33,6 +34,22 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 	@Output() filterSubmitted = new EventEmitter();
 	@Output() searchReset = new EventEmitter();
 	@Output() queryParamsChanged = new EventEmitter();
+	@Output() cardsLimits = new EventEmitter();
+	numberOfApplications: DynamicInput = {
+		key: 'sort_applicants_by',
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		placeholder: 'talent_acquisition.number_of_applications',
+		options: [
+			{ _id: '10', option: '10' },
+			{ _id: '50', option: '50' },
+			{ _id: '100', option: '100' },
+		],
+		config: {
+			hideTopLabel: true,
+			classes: 'w-100',
+		},
+	};
 	searchBarForm: FormGroup = new FormGroup({});
 	currency = '';
 	filterSchema!: FilterValueSchema[];
@@ -90,6 +107,10 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	numberOfApplicationsToShow($event: any): void {
+		this.cardsLimits.emit($event);
 	}
 
 	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean; selectedCheckboxes: any }): void {

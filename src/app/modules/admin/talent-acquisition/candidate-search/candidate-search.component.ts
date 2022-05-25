@@ -18,7 +18,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class CandidateSearchComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN };
+	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN, limit: 10 };
 	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;
 	loadCandidateSubject = new Subject<any>();
@@ -29,6 +29,7 @@ export class CandidateSearchComponent implements OnInit {
 	reInitFilterCategoryList = true;
 	selectedCheckboxes: any = {};
 	searchData!: ElasticResponse;
+	numberOfCardsToShow = 10;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -58,6 +59,7 @@ export class CandidateSearchComponent implements OnInit {
 		this.searchQuery = {
 			...this.searchQuery,
 			...activeCheckboxes,
+			limit: this.numberOfCardsToShow,
 		};
 
 		return this.candidateSearchService
@@ -74,9 +76,10 @@ export class CandidateSearchComponent implements OnInit {
 				}
 				this.filters = response.filters;
 				scrollTo();
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.numberOfCardsToShow);
 			});
 	}
+
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadCandidates().subscribe();
@@ -88,6 +91,11 @@ export class CandidateSearchComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		}
+	}
+
+	setCardsLimits(limit: any): void {
+		this.numberOfCardsToShow = parseInt(limit.event.id, 10);
+		this.loadCandidates().subscribe();
 	}
 
 	searchForCandidate($event?: any, page = 1): void {
@@ -102,6 +110,7 @@ export class CandidateSearchComponent implements OnInit {
 			term: this.term,
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
+			limit: this.numberOfCardsToShow,
 		};
 
 		if (this.filterFormGroupValue) {
@@ -131,6 +140,7 @@ export class CandidateSearchComponent implements OnInit {
 			term: '',
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
+			limit: this.numberOfCardsToShow,
 		};
 		this.term = '';
 		this.filterFormGroupValue = '';

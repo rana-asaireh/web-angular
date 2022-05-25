@@ -2232,6 +2232,7 @@
 	"talent_acquisition": {
 		"add_new_tag": "اضف اشارة جديدة",
 		"sort_applicants_by": "ترتيب المتقدمين حسب",
+		"number_of_applications": "عدد التطبيقات",
 		"handled_by": "تمت من خلال {{handledBy}}",
 		"or": "او",
 		"with_roles": "لديه صلاحيات",

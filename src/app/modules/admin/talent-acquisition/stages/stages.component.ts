@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES } from '@shared/constants';
 import {
 	BULK_ACTIONS,
 	FIXED_ROLES,
@@ -35,6 +35,7 @@ import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -65,11 +66,32 @@ export class StagesComponent implements OnInit {
 		final_stage: false,
 		count: 0,
 	};
+	numberOfApplications: DynamicInput = {
+		key: 'sort_applicants_by',
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		placeholder: 'talent_acquisition.number_of_applications',
+		options: [
+			{ _id: '10', option: '10' },
+			{ _id: '50', option: '50' },
+			{ _id: '100', option: '100' },
+		],
+		config: {
+			hideTopLabel: true,
+			classes: 'w-100',
+		},
+	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 	selectedApplicantsIdsForBulkInterview: string[] = [];
 	filters: Filters | null = null;
-	searchQuery: { page?: number; job_post?: string; stage?: string; questionnaire_filters?: string } = {};
+	searchQuery: {
+		page?: number;
+		job_post?: string;
+		stage?: string;
+		questionnaire_filters?: string;
+		limit?: number;
+	} = {};
 	websiteSettings!: WebsiteSettings;
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
 	leftSideFilterFormValue: any = {};
@@ -83,6 +105,7 @@ export class StagesComponent implements OnInit {
 	msalAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
+	applicationsLimits = 10;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -221,6 +244,7 @@ export class StagesComponent implements OnInit {
 
 		this.searchQuery = {
 			page: page || 1,
+			limit: this.applicationsLimits,
 			job_post: jobId || '',
 			...(this.questionnaireFilters?.filters.length && {
 				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
@@ -243,10 +267,15 @@ export class StagesComponent implements OnInit {
 			if (this.selectedAll) {
 				this.setAllSelected(true);
 			}
-			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicantsList.limit);
+			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicationsLimits);
 			scrollTo();
 		});
 		this.loadApplicationActiveInterview();
+	}
+
+	numberOfApplicationsToShow($event: any): void {
+		this.applicationsLimits = parseInt($event.event.id, 10);
+		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
 	}
 
 	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
