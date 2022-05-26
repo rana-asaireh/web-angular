@@ -25,7 +25,7 @@ export class AppComponent implements OnInit {
 			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 			if (settings.head_scripts) {
 				const fragment = document.createRange().createContextualFragment(settings.head_scripts);
-				document.getElementsByTagName('head')[0].appendChild(fragment);
+				document.getElementsByTagName('head')[0].prepend(fragment);
 			}
 			if (settings.body_scripts) {
 				const fragment = document.createRange().createContextualFragment(settings.body_scripts);
