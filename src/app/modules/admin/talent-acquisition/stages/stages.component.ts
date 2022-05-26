@@ -335,6 +335,7 @@ export class StagesComponent implements OnInit {
 		rejection_reason?: string;
 		reason?: string;
 		caused_by?: string;
+		notify_candidate?: boolean;
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -368,6 +369,7 @@ export class StagesComponent implements OnInit {
 			rejection_reason: $event.rejection_reason,
 			reason: $event.reason,
 			caused_by: $event.caused_by,
+			notify_candidate: $event.notify_candidate,
 		};
 		this.closeModal();
 		this.talentAcquisitionService.submitBulkFeedback(params, bulkFeedbackData).subscribe(() => {

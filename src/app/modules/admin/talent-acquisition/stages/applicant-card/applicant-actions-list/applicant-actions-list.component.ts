@@ -656,6 +656,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	openRejectCandidateModal(): void {
 		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent);
+		ref.componentInstance.enableNotifyCandidate = true;
 		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);

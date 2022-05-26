@@ -527,6 +527,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	openMoveToUnsuccessfulModal(): void {
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
 		modalReference.result.then(
 			(rejectionReason: {
