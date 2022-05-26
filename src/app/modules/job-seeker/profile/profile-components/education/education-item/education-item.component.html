@@ -32,12 +32,7 @@
 			<span *ngIf="field?.start_date">
 				{{ field?.start_date | localizedDate: 'mediumDate' }}
 			</span>
-			<span *ngIf="field?.currently_studying">
-				{{ field?.currently_studying || !field?.end_date ? '' : ' - ' }}
-			</span>
-			<span *ngIf="!field?.currently_studying">
-				{{ field?.end_date | localizedDate: 'mediumDate' }}
-			</span>
+			<span *ngIf="!field?.currently_studying"> - {{ field?.end_date | localizedDate: 'mediumDate' }} </span>
 			<span *ngFor="let sec of field | period: (field?.currently_studying ? true : false)">
 				<span *ngIf="sec">( {{ sec | translate }} )</span>
 			</span>
