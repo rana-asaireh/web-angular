@@ -23,9 +23,13 @@ export class AppComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.currentUserService.defaultLanguage = settings.default_language;
 			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
-			if (settings.script) {
-				const fragment = document.createRange().createContextualFragment(settings.script);
+			if (settings.head_scripts) {
+				const fragment = document.createRange().createContextualFragment(settings.head_scripts);
 				document.getElementsByTagName('head')[0].appendChild(fragment);
+			}
+			if (settings.body_scripts) {
+				const fragment = document.createRange().createContextualFragment(settings.body_scripts);
+				document.getElementsByTagName('body')[0].prepend(fragment);
 			}
 		});
 	}
