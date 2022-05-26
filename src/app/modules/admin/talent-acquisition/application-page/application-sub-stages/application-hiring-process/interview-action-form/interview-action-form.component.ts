@@ -751,11 +751,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			const evaluationFormInputIndex = this.evaluationFormInputs.findIndex(input => input.key === inputKey);
 			if (evaluationFormInputIndex !== -1) {
 				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
+				this.interviewersLabels.splice(evaluationFormInputIndex, 1);
 				this.evaluationFormsFormGroup.removeControl(inputKey);
 			}
 		});
-		this.interviewersLabels = [];
-		currentInterviewers.forEach(interviewerId => {
+		addedInterviewers.forEach(interviewerId => {
 			const interviewerObject = this.interviewersDropdown.options?.find(option => option.key === interviewerId);
 			if (interviewerObject && interviewerObject.value) {
 				this.interviewersLabels.push(interviewerObject.value);

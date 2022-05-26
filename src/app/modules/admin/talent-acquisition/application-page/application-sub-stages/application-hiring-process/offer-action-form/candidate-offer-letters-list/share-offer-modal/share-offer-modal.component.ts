@@ -19,6 +19,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class ShareOfferModalComponent implements OnInit {
 	@Input() approversList: ApproversData[] = [];
 	@Input() isApproversFirst = false;
+	@Input() approversUpdated = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	users = [];
@@ -87,6 +88,7 @@ export class ShareOfferModalComponent implements OnInit {
 
 	initDropDownsOptions(index: number): void {
 		this.approvers.options = this.users.map((user: User) => {
+			console.log('user', user);
 			return {
 				_id: user._id,
 				key: user._id,
@@ -107,10 +109,11 @@ export class ShareOfferModalComponent implements OnInit {
 			this.approvers.config = {
 				...this.approvers.config,
 				currentOption: this.approversList.map((approver: ApproversData) => {
+					console.log('approver', approver);
 					return {
 						id: index,
-						key: approver._id,
-						value: approver.first_name,
+						key: approver.approver._id,
+						value: `${approver.approver.first_name} ${approver.approver.last_name}`,
 					};
 				}),
 			};
@@ -118,7 +121,7 @@ export class ShareOfferModalComponent implements OnInit {
 			this.approversList.map((app: ApproversData) => {
 				this.approversSchemas.push({
 					...this.approvers,
-					answer: [app._id],
+					answer: [app.approver._id],
 				});
 			});
 			this.formGroup.addControl('levels', new FormArray(this.approversList.map(() => new FormGroup({}))));

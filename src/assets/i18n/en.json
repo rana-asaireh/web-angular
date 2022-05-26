@@ -128,6 +128,33 @@
         "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email"
     },
     "settings": {
+        "sorting_criteria": {
+            "sorting_criteria": "Sorting Criteria",
+            "similar_job_titles": "Similar Job Title",
+            "similar_majors": "Similar Major",
+            "select_criteria": "Select Criteria",
+            "percent": "Percent",
+            "selected_criterias": "Selected Criterias",
+            "total_percentage_should_equal_100": "Total Percentage Should Equal 100",
+            "all_scoring_criterias_should_have_percent": "All Scoring Criterias Should Have Percent",
+            "scoring_criterias_successfully_updated": "Scoring Criterias Updated Successfully",
+            "update_criteria_value": "Update Criteria Value",
+            "education_level": "Education Level",
+            "minimum_years_of_experience": "Minimum years of experience",
+            "visa_status": "Visa Status",
+            "languages": "Languages",
+            "nationalities": "Nationalities",
+            "country_of_residence": "Country of Residence",
+            "marital_status": "Marital Status",
+            "gender": "Gender",
+            "average_of_all_the_assessment_result": "Average Of All Assessment Result",
+            "specific_assessment_result": "Specific Assessment Result",
+            "average_interviews_score_result": "Average Interview Score Result",
+            "certificate": "Certificate",
+            "job_title": "Job Title",
+            "study_major": "Study Major",
+            "driving_license": "Driving Licence"
+        },
         "exportable_fields": {
             "extra": "Extra Field",
             "exclude_all": "Exclude all",
@@ -384,6 +411,7 @@
         "templates": "Templates",
         "roles": {
             "jobApplication_update_approvers": "Update Offer Approvers",
+            "scoringCriteria": "Scoring Criteria",
             "agencies_employees_create": "Agencies employees create",
             "agencies_employees_update": "Agencies employees update",
             "agencies_employees_delete": "Agencies employees delete",
@@ -568,6 +596,14 @@
             "jobBenefits_delete": "Job Benefits/Deductions - Delete",
             "jobPost_update": "Job Post - Update",
             "jobApplication_list": "Job Application - List",
+            "jobApplication_add_tag" : "Job Application - Add Tag",
+            "jobApplication_show_profile": "Job Application - Show Profile",
+            "jobApplication_profile_video": "Job Application - Profile Video",
+            "jobApplication_show_job_Details": "Job Application - Show Job Details",
+            "jobApplication_show_cv": "Job Application - Show CV",
+            "jobApplication_rate_applicant" : "Job Application - Rate Applicant",
+            "jobApplication_show_applicant_history" : "Job Application - Show Application History",
+            "jobApplication_reject_applicant": "Job Application - Reject Application",
             "jobOffer_generate": "Job Offer - Generate",
             "jobOffer_approver_action": "Job Offer - Approver Action",
             "stageBuilder_create": "Stage Builder - Create",
@@ -623,6 +659,7 @@
             "salaryRange_update": "Salary Range - Update",
             "folders_list": "Folders - List",
             "folders_delete": "Folders - Delete",
+            "folders_add_to_folder": "Folders - Add to Folder",
             "candidateSearch_list": "Candidate Search - List",
             "candidateSearch_apply": "Candidate Search - Apply",
             "candidateSearch_internal_benchmark": "Candidate Search - Internal Benchmark",
@@ -1109,6 +1146,7 @@
             "stage_name": "Stage name",
             "enter_stage_name": "Enter stage name",
             "can_be_skipped": "Can be skipped",
+            "inform_candidate_to_resign": "Inform candidate to resign",
             "associated_action": "Associated action",
             "normal_stage": "Normal stage",
             "final_stage": "Final stage",
@@ -1124,6 +1162,7 @@
             "create": "Create",
             "created_successfully": "Created successfully",
             "edit_category": "Edit category",
+            "no_job_selected": "There's no job selected",
             "delete_category": "Delete category",
             "edit_check_list_item": "Edit check list item",
             "delete_check_list_item": "Delete check list item",
@@ -1157,7 +1196,8 @@
             "can_confirm": "Can Confirm Document",
             "can_approve": "Can Approve Document",
             "variable_name": "Variable name",
-            "cc_stakeholders_on_reject": "CC Stakeholders on reject"
+            "cc_stakeholders_on_reject": "CC Stakeholders on reject",
+            "on_site_candidate_signature": "on-site candidate signature"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",
@@ -1833,6 +1873,8 @@
         "agencies": "Agencies"
     },
     "others": {
+        "asc": "Asc",
+        "desc": "Desc",
         "Under 18": "Under 18",
         "Over 50": "Over 50",
         "other": "Other",
@@ -1995,6 +2037,8 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "no_job_selected": "There's no job selected",
+        "add_recruiters_to_this_job": "Add recruiters to this job",
         "generate_report": "Generate Report",
         "latest_status": "Latest status",
         "stages_clone": "JobPost Applications Stages details",
@@ -2094,6 +2138,7 @@
         "select": "Select",
         "export_selected_jobs": "Export Selected",
         "approve_job": "Approve",
+        "approve_job_and_assign_recruiter": "Approve and assign recruiters",
         "approve_selected_jobs": "Approve Selected",
         "reject_job": "Reject",
         "reject_selected_jobs": "Reject Selected",
@@ -2204,6 +2249,7 @@
         "copy_job_success": "job post copied and requested successfully",
         "is_visible_on_job_seeker_side": "Is visible on job seeker side",
         "is_job_request_limited": "Is job request limited within a date range",
+        "assign_recruiter": "The approver can Assign Recruiter/s",
         "job_request_limitation_title": "Job Request Limitations",
         "application_stages": "Application Stages",
         "select_the_stages_you_want_to_use": "Select the stages you want to use:",
@@ -2290,6 +2336,7 @@
         "additional_information": "Additional Information"
     },
     "talent_acquisition": {
+        "add_new_tag": "Add New Tag",
         "sort_applicants_by": "Sort Applicants By",
         "or": "or",
         "with_roles": "With roles",
@@ -2329,6 +2376,7 @@
         "select": "Select",
         "application_date": "Application Date",
         "matching_percentage": "Matching Percentage",
+        "special_criteria": "Special Criteria",
         "test_score": "Test Score",
         "may_be_relevant": "May be Relevant",
         "pass": "Pass",
@@ -2681,6 +2729,7 @@
         "average_score": "Average Score",
         "reason?": "Reason?",
         "matching_score": "Matching Score",
+        "special_matching_percentage": "Special Matching Percentage",
         "rank_application": "Rank Application",
         "view_documents": "View Documents",
         "move_candidate_to_next_stage": "Move Candidate to Next Stage",
@@ -2742,7 +2791,11 @@
         "grading_system7": "7",
         "grading_system100": "100",
         "rejection_reason": "Rejection Reason",
-        "caused_by": "Caused By"
+        "caused_by": "Caused By",
+        "on_site_candidate_signature": "on-site candidate signature",
+        "disclaimer": "Disclaimer",
+        "on_site_candidate_disclaimer": "You are about to submit a signature on behalf of the candidate, your name will be logged in the process logs. Are you sure you want to continue?",
+        "offer_signed_successfully": "Job offer was signed successfully!"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
@@ -3999,6 +4052,7 @@
         "currency_exchange_url": "Currency Exchange Url",
         "currency_exchange_key": "Currency Exchange Key",
         "filter_by_org": "Filter by Org Structure",
+        "can_assign_recruiter": "The approver can assign recruiter to the Job",
         "default_language": "Default Language"
     },
     "internal_database": {

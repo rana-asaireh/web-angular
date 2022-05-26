@@ -33,10 +33,12 @@
 							<hyr-dynamic-input-painter
 								[inputData]="canRequestJob"
 								[formGroup]="form"
+								(checkboxUpdated)="canRequestJobUpdated()"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
 								[inputData]="canReceiveApplicant"
 								[formGroup]="form"
+								(checkboxUpdated)="canReceiveApplicantUpdated()"
 							></hyr-dynamic-input-painter>
 						</div>
 					</div>

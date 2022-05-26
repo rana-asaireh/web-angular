@@ -72,6 +72,13 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		}
 	}
 
+	canAddtags(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+		);
+	}
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();

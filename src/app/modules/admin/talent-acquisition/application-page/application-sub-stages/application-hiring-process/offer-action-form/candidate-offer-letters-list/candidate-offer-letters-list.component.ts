@@ -1,7 +1,7 @@
 import { Component, Input, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { Stage } from '@shared/models/stages.model';
 import { apiPaths } from '@shared/api-paths';
@@ -11,6 +11,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
+import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
+import { OFFER_STATUS } from '@shared/constants';
 import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
 
 @Component({
@@ -22,12 +24,14 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
+	@Output() offerUpdated = new EventEmitter<void>();
 	@Input() activeOffer!: HiringOfferModel;
 	@Input() applicationId!: string;
 	@Input() application!: Applicant;
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
+	currentStageClone?: Stage;
 	selectedOfferId = '';
 	websiteSettings!: WebsiteSettings;
 	withRoutingDoc = false;
@@ -41,6 +45,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
+		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
 	}
 
 	getWebsiteSettings(): void {
@@ -83,9 +90,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
 		this.selectedOfferId = offerId;
 		const modal = this.modalService.open(ShareOfferModalComponent, { centered: true });
-		modal.componentInstance.approversList = this.activeOffer.Approvers.filter((approver: ApproversData) => {
-			return approver;
+		modal.componentInstance.approversList = this.activeOffer.approvers.filter((approver: Approver) => {
+			return approver.approver;
 		});
+		modal.componentInstance.approversUpdated = this.activeOffer.approvers_updated;
 		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.result
 			.then((data: any) => {
@@ -93,6 +101,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 					approvers: data,
 					applicationId: this.applicationId,
 					selectedOfferId: this.selectedOfferId,
+					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
 				});
 			})
@@ -126,18 +135,29 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	canShareOfferToCandidate(): boolean {
 		return (
 			(!this.activeOffer.approvers_first &&
-				this.activeOffer.approved_by_jobseeker.approved === 3 &&
+				this.activeOffer.approved_by_jobseeker.approved === OFFER_STATUS.WAITING &&
 				this.activeOffer.approved_by_approvers !== 0) ||
 			(this.activeOffer.approvers_first &&
 				this.activeOffer.shared_with_approvers === true &&
 				this.activeOffer.approved_by_approvers === 1 &&
-				this.activeOffer.approvers.length === 0)
+				this.activeOffer.approved_by_jobseeker.approved === OFFER_STATUS.WAITING)
 		);
 	}
 
 	showOffersHistoryModal(): void {
 		this.modalService.open(this.offersHistoryListModal, { centered: true }).result.then(
 			() => {},
+			() => {},
+		);
+	}
+
+	showSignatureModal(): void {
+		const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
+		modal.componentInstance.jobOffer = this.activeOffer;
+		modal.result.then(
+			() => {
+				this.offerUpdated.emit();
+			},
 			() => {},
 		);
 	}

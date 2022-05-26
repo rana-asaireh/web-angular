@@ -269,6 +269,8 @@ export interface ExtraDetailsPopulated {
 	age_group?: DropdownItem;
 	jobseeker_registration_form: string[];
 	certifications?: DropdownItem[];
+	similar_job_titles?: string[];
+	similar_majors?: string[];
 }
 
 export interface PreferablePopulated {

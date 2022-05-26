@@ -5,6 +5,7 @@ import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { Agency } from './agency.model';
+import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -102,6 +103,7 @@ export interface JobPost {
 	last_stage?: Stage;
 	questionnaire: any;
 	current_approvers: string[];
+	scoring_criteria_clone: SortingCriteriaModel[];
 }
 
 export interface EditJobPostEvent {

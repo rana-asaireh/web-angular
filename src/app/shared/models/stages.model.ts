@@ -11,6 +11,7 @@ export interface Stage {
 	fixed: boolean;
 	categories?: ActionCategory[];
 	skippable: boolean;
+	inform_candidate_to_resign?: boolean;
 	deletable: boolean;
 	applications_count: number;
 	deleted: boolean;
@@ -20,6 +21,7 @@ export interface Stage {
 	with_routing_doc?: boolean;
 	candidate_signature_required?: boolean;
 	final_approver_signature_required?: boolean;
+	on_site_candidate_signature?: boolean;
 	order: number;
 	count: number;
 	cc_stakeholders_on_reject?: boolean;

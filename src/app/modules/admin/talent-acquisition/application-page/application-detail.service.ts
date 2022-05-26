@@ -3,9 +3,10 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { Approver, ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
+import { JobOffer } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -111,40 +112,12 @@ export class ApplicationDetailService {
 			stage: currentStageId,
 			active,
 		};
-		return this.http
-			.get<HiringOfferModel[]>(
-				apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
-				{
-					params,
-				},
-			)
-			.pipe(
-				map((data: HiringOfferModel[]) => {
-					/*
-					 * approved = 3 => waiting [approver , jobseeker] still not required from them to approve
-					 * approved = 2 => pending should do action [accept, reject]
-					 * approved = 1 => accepted
-					 * approved = 0 => rejected
-					 * */
-
-					data.forEach((offer: HiringOfferModel) => {
-						offer.Approvers.map((approverToFormat: ApproversData) => {
-							const matchedApprover = offer.approvers.find((approver: Approver) => {
-								return approver.approver === approverToFormat._id;
-							});
-
-							if (matchedApprover) {
-								approverToFormat.approved = matchedApprover.approved;
-								approverToFormat.reason = matchedApprover.reason;
-								approverToFormat.shared_at = matchedApprover.shared_at;
-								approverToFormat.order = matchedApprover.order;
-							}
-						});
-					});
-
-					return data as HiringOfferModel[];
-				}),
-			);
+		return this.http.get<HiringOfferModel[]>(
+			apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
+			{
+				params,
+			},
+		);
 	}
 
 	/**
@@ -257,5 +230,9 @@ export class ApplicationDetailService {
 				params.query
 			}`,
 		);
+	}
+
+	onSiteCandidateSign(id: string, body: { signature_image: string; pad_signature: string }): Observable<JobOffer> {
+		return this.http.put<JobOffer>(apiPaths.admin.talentAcquisition.onSiteCandidateSign.replace('{id}', id), body);
 	}
 }

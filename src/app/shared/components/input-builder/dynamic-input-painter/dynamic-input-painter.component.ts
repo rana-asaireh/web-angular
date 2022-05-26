@@ -289,12 +289,13 @@ export class DynamicInputPainterComponent implements OnChanges {
 						required: this.inputData?.validations?.exists,
 					},
 					options: this.inputData?.options?.map(
-						(option1: { _id: string; option: string; count?: number }, index) => {
+						(option1: { _id: string; option: string; count?: number; disabled?: boolean }, index) => {
 							return {
 								id: index,
 								key: this.inputData?.config?.enum ? option1.option : option1._id,
 								value: option1.option,
 								secondary_label: option1.count,
+								disabled: option1.disabled,
 							};
 						},
 					),

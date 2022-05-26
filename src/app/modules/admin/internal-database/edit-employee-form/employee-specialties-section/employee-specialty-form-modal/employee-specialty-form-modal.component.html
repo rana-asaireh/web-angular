@@ -30,7 +30,6 @@
 	<hr />
 	<div class="d-flex justify-content-end">
 		<hyr-button
-			type="button"
 			classes="btn-outline-primary mr-2 px-4"
 			label="others.reset"
 			(clicked)="resetTalentForm()"
@@ -42,14 +41,12 @@
 		></hyr-button>
 		<hyr-button
 			*ngIf="!selectedItemForEdit"
-			type="button"
 			classes="btn-primary"
 			label="others.add"
 			(clicked)="onAddItem()"
 		></hyr-button>
 		<hyr-button
 			*ngIf="selectedItemForEdit"
-			type="button"
 			classes="btn-primary"
 			label="others.update"
 			(clicked)="onUpdateSelectedItem()"

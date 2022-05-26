@@ -3,7 +3,7 @@ import { ApplicationDetailService } from '../../../application-detail.service';
 import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -85,11 +85,9 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							this.isOffersListShown = false;
 						} else {
 							this.isOffersListShown = true;
-							this.activeOffer?.Approvers.sort(
-								(firstApprover: ApproversData, secondApprover: ApproversData) => {
-									return firstApprover.order - secondApprover.order;
-								},
-							);
+							this.activeOffer?.approvers.sort((firstApprover: Approver, secondApprover: Approver) => {
+								return firstApprover.order - secondApprover.order;
+							});
 							if (this.activeOffer.approved_by_approvers === 1) {
 								this.isOfferApprovedByApprovers = true;
 							}
@@ -124,7 +122,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	offerApproversUpdated($event: any): void {
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		if (canUpdateApprovers) {
+		if (canUpdateApprovers && !$event.approversUpdated) {
 			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
 				this.toastService.show(
 					this.translationService.instant('talent_acquisition.offer_approvers_updated_successfully'),
@@ -137,15 +135,14 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				this.offerShared({
 					selectedOfferId: $event.selectedOfferId,
 					isApproversFirst: $event.isApproversFirst,
+					approversUpdated: $event.approversUpdated,
 					canUpdateApprovers,
-					isApproversUpdate: true,
 				});
 			});
 		} else {
 			this.offerShared({
 				selectedOfferId: $event.selectedOfferId,
 				isApproversFirst: $event.isApproversFirst,
-				isApproversUpdate: false,
 			});
 		}
 	}

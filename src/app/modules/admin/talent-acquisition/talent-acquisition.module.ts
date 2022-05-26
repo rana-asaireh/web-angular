@@ -80,6 +80,8 @@ import { ApplicationDocumentsComponent } from './application-page/application-su
 import { ChecklistWithUploadModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { MoveToUnsuccessfulModalComponent } from './application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ShareOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/share-offer-modal/share-offer-modal.component';
+import { OnSiteCandidateSignatureComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/on-site-candidate-signature/on-site-candidate-signature.component';
+import { SortingCriteriaModule } from '../sorting-criteria/sorting-criteria.module';
 
 const declarations = [
 	StagesComponent,
@@ -156,6 +158,7 @@ const declarations = [
 	CalculateBenchmarkFormComponent,
 	DynamicDocumentModalComponent,
 	ApplicationDocumentsComponent,
+	OnSiteCandidateSignatureComponent,
 	MoveToUnsuccessfulModalComponent,
 ];
 @NgModule({
@@ -173,6 +176,7 @@ const declarations = [
 		NgbDatepickerModule,
 		AgencyModule,
 		AnalyticsModule,
+		SortingCriteriaModule,
 	],
 	exports: [declarations],
 })
