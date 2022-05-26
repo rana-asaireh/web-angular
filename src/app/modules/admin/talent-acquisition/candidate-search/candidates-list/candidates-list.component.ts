@@ -34,7 +34,7 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 	@Output() filterSubmitted = new EventEmitter();
 	@Output() searchReset = new EventEmitter();
 	@Output() queryParamsChanged = new EventEmitter();
-	@Output() cardsLimits = new EventEmitter();
+	@Output() cardLimitUpdated = new EventEmitter();
 	numberOfApplications: DynamicInput = {
 		key: 'sort_applicants_by',
 		label: '',
@@ -107,10 +107,6 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
-	}
-
-	numberOfApplicationsToShow($event: any): void {
-		this.cardsLimits.emit($event);
 	}
 
 	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean; selectedCheckboxes: any }): void {

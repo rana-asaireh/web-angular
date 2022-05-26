@@ -93,8 +93,8 @@ export class CandidateSearchComponent implements OnInit {
 		}
 	}
 
-	setCardsLimits(limit: any): void {
-		this.numberOfCardsToShow = parseInt(limit.event.id, 10);
+	setCardsLimits(limit: number): void {
+		this.numberOfCardsToShow = limit;
 		this.loadCandidates().subscribe();
 	}
 
