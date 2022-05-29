@@ -35,7 +35,7 @@ export class ReasonInputModalComponent implements OnInit {
 		name: '',
 		subject: '',
 		email_variables: [],
-		email_enabled: true,
+		email_enabled: false,
 	};
 
 	notifyCandidate: DynamicInput = {
