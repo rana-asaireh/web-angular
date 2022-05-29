@@ -892,6 +892,12 @@
                 "evaluation_form": "Evaluation form"
             }
         },
+        "survey": {
+            "survey_builder": "Survey Builder",
+            "surveys_list": "Surveys List",
+            "surveys_layouts": "Surveys Layouts",
+            "surveys_themes": "Surveys Themes"
+        },
         "org_structure": {
             "select_type_of_org": "Select Type Of Organization",
             "project_based_structure": "Org Structure List",

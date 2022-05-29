@@ -774,6 +774,12 @@
 			"exportableFields_create": "انشاء الحقول قابلة للتصدير",
 			"exportableFields_update": "تحديث الحقول قابلة للتصدير"
 		},
+        "survey": {
+            "survey_builder": "منشئ الاستبيانات",
+            "surveys_list": "قائمة الاستبيانات",
+            "surveys_layouts": "مخططات الاستبيانات",
+            "surveys_themes": "مظاهر الاستبيانات"
+        },
 		"evaluation_form": {
 			"select_category": "اختر الفئة",
 			"add_new": "اضف جديد",
