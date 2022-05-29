@@ -20,6 +20,11 @@ export const apiPaths = {
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',
 		ssoLogin: environment.apiPath + '/auth/sso-login',
+		checkMultiFactorAuthentication: environment.apiPath + '/auth/mfa/',
+		disableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/disable',
+		enableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/enable',
+		resetMultiFactorAuthentication:
+			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
 	},
 	admin: {
 		users: {

@@ -15,12 +15,18 @@ export class ForgetPasswordComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	submitForgetPassword = (email: string) => {
+	submitForgetPassword = ({
+		email,
+		resetMultiFactorAuthentication,
+	}: {
+		email: string;
+		resetMultiFactorAuthentication: boolean;
+	}) => {
 		this.isLoading = true;
 		this.formSubmittedSuccessfully = false;
 		this.errorMsg = '';
 
-		this.authService.forgetPassword(email).subscribe(
+		this.authService.forgetPassword({ email, resetMultiFactorAuthentication }).subscribe(
 			() => {
 				this.isLoading = false;
 				this.formSubmittedSuccessfully = true;

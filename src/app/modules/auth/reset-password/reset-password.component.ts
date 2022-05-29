@@ -13,6 +13,8 @@ export class ResetPasswordComponent implements OnInit {
 	errorMsg = '';
 	userId: string | null = '';
 	token: string | null = '';
+	type: string | null = '';
+	isMultiFactorAuthenticationUpdated = false;
 
 	constructor(private authService: AuthService, private activatedRoute: ActivatedRoute) {}
 
@@ -20,6 +22,15 @@ export class ResetPasswordComponent implements OnInit {
 		// Get user id, token from the link
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
+		this.type = this.activatedRoute.snapshot.queryParamMap.get('type');
+		if (this.type === 'resetMultiFactorAuthentication') {
+			this.authService
+				.resetMultiFactorAuthentication({
+					userId: this.userId,
+					token: this.token,
+				})
+				.subscribe(() => (this.isMultiFactorAuthenticationUpdated = true));
+		}
 	}
 
 	submitResetPassword = (passwordData: any) => {

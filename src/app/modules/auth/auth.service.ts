@@ -47,12 +47,16 @@ export class AuthService {
 	 * Submit email request to rest the account
 	 * @return Observable
 	 */
-	forgetPassword(email: string): Observable<any> {
+	forgetPassword(forgetPasswordFormData: {
+		resetMultiFactorAuthentication: boolean;
+		email: string;
+	}): Observable<any> {
 		return this.http
 			.post(
 				apiPaths.auth.forgetPassword,
 				{
-					email,
+					email: forgetPasswordFormData.email,
+					resetMultiFactorAuthentication: forgetPasswordFormData.resetMultiFactorAuthentication,
 				},
 				this.httpOptions,
 			)
@@ -290,5 +294,83 @@ export class AuthService {
 	 */
 	loginToSSO(): void {
 		this.oAuthService.initImplicitFlow();
+	}
+
+	/**
+	 * checks mfa if enabled
+	 * @return Observable
+	 */
+	checkMultiFactorAuthentication(loginData: any): Observable<any> {
+		return this.http.post(
+			apiPaths.auth.checkMultiFactorAuthentication,
+			{
+				email: loginData.email,
+				password: loginData.password,
+				token: loginData.token,
+				mfa: loginData.mfa,
+			},
+			this.httpOptions,
+		);
+	}
+
+	/**
+	 * verifies mfa
+	 * @return Observable
+	 */
+	verifyCode(loginData: any): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.checkMultiFactorAuthentication,
+			{
+				id: loginData.user_id,
+				code: loginData.formGroup.multi_factor_authentication_code,
+			},
+			this.httpOptions,
+		);
+	}
+	/**
+	 * disable multiFactor authentication
+	 * @return Observable
+	 */
+	disableMultiFactorAuthentication(userData: any): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.disableMultiFactorAuthentication,
+			{
+				id: userData.user_id,
+				code: userData.formGroup.multi_factor_authentication_code,
+			},
+			this.httpOptions,
+		);
+	}
+	/**
+	 * enable multiFactor authentication
+	 * @return Observable
+	 */
+	enableMultiFactorAuthentication(userData: any): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.enableMultiFactorAuthentication,
+			{
+				user: userData.user,
+			},
+			this.httpOptions,
+		);
+	}
+
+	/**
+	 * Submit a request to reset multi factor authentication
+	 * @return Observable
+	 */
+	resetMultiFactorAuthentication(restPasswordData: any): Observable<any> {
+		return this.http
+			.put(
+				apiPaths.auth.resetMultiFactorAuthentication
+					.replace('{id}', restPasswordData.userId)
+					.replace('{token}', restPasswordData.token),
+				this.httpOptions,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }
