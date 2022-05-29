@@ -291,4 +291,37 @@ export class AuthService {
 	loginToSSO(): void {
 		this.oAuthService.initImplicitFlow();
 	}
+
+	/**
+	 * checks mfa if enabled
+	 * @return Observable
+	 */
+	checkMfa(loginData: any): Observable<any> {
+		return this.http.post(
+			apiPaths.auth.checkMfa,
+			{
+				email: loginData.email,
+				password: loginData.password,
+				token: loginData.token,
+				mfa: loginData.mfa,
+			},
+			this.httpOptions,
+		);
+	}
+
+	/**
+	 * verifies mfa
+	 * @return Observable
+	 */
+	verifyCode(loginData: any): Observable<any> {
+		console.log(loginData);
+		return this.http.put(
+			apiPaths.auth.checkMfa,
+			{
+				id: loginData.user_id,
+				pin: loginData.formGroup.mfa,
+			},
+			this.httpOptions,
+		);
+	}
 }

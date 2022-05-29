@@ -20,6 +20,7 @@ export const apiPaths = {
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',
 		ssoLogin: environment.apiPath + '/auth/sso-login',
+		checkMfa: environment.apiPath + '/auth/mfa/',
 	},
 	admin: {
 		users: {

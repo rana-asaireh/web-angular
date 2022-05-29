@@ -6,8 +6,11 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EventEmitter } from '@angular/core';
 import { ServiceProvider } from '@shared/models/service-provider.model';
-import { LOGIN_PROVIDERS } from '@shared/constants';
+import { LOGIN_PROVIDERS, USER_TYPES } from '@shared/constants';
 import { AuthService } from '../../auth.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MfaFormComponent } from './mfa-form/mfa-form.component';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-login-form',
@@ -39,24 +42,55 @@ export class LoginFormComponent implements OnInit {
 		label: 'login.remember_me',
 		config: { hideTopLabel: true },
 	});
-	formData = {};
+	formData: { mfa: boolean } = { mfa: false };
+	websiteSettings: any = {};
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
-
-	constructor(private inputsGenerator: InputsGeneratorService, private authService: AuthService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private authService: AuthService,
+		private modalService: NgbModal,
+		private websiteSettingService: WebsiteSettingsService,
+	) {}
 
 	ngOnInit(): void {
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
+		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 
 	// on submit login form will send the data to login page
 	onSubmit = () => {
 		if (this.form.valid) {
 			this.formData = this.form.value;
-			this.formSubmitted.emit(this.formData);
-			this.isLoading = true;
+			this.formData.mfa = this.websiteSettings.mfa;
+			this.authService.checkMfa(this.formData).subscribe(data => {
+				if (
+					this.formData.mfa &&
+					[USER_TYPES.ADMIN, USER_TYPES.AGENCY, USER_TYPES.OFFICER].includes(data?.user?.type)
+				) {
+					this.openMfaModal(data);
+				} else {
+					this.formSubmitted.emit(this.formData);
+					this.isLoading = true;
+				}
+			});
 		}
 	};
+
+	openMfaModal(data: any): void {
+		const model = this.modalService.open(MfaFormComponent);
+		model.componentInstance.qrCode = data?.qrcode;
+		model.componentInstance.user = data?.user;
+		this.isLoading = false;
+		model.result.then(result => {
+			if (result) {
+				this.formSubmitted.emit(this.formData);
+				this.isLoading = true;
+			}
+		});
+	}
 
 	loginByProvider(loginProvider: ServiceProvider): void {
 		if (this.isLoading) {

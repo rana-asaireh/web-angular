@@ -190,6 +190,12 @@
 				[inputData]="newDynamicRegistrationForm"
 			></hyr-dynamic-input-painter>
 		</div>
+		<h6 class="fs-16">
+			{{ 'technical_settings.security_settings' | translate }}
+		</h6>
+		<div class="d-flex w-100 my-3">
+			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="mfa"></hyr-dynamic-input-painter>
+		</div>
 		<div class="d-flex w-100 my-3">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"

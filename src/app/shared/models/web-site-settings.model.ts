@@ -47,6 +47,7 @@ export interface WebsiteSettings {
 	};
 	default_language: string;
 	add_job: boolean;
+	mfa: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

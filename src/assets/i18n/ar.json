@@ -123,7 +123,11 @@
 		"continue_with_facebook": "الإستمرار عن طريق فيسبوك",
 		"continue_with_linkedin": "الإستمرار عن طريق لنكد ان",
 		"continue_with_sso": "الإستمرار عن طريق الSSO",
-		"no_email_found_please_enter_your_email": "لم يتم العثور على ايميل في حساب الفيسبوك، يرجى ادخال ايميل"
+		"no_email_found_please_enter_your_email": "لم يتم العثور على ايميل في حساب الفيسبوك، يرجى ادخال ايميل",
+		"mfa_header":"مصادقة متعددة العوامل",
+		"scan_qr_Code":"امسح الرمز باستخدام جوجل اوثانتيكاتور و ادخل الرمز",
+		"enter_code":"ادخل رمز الاوثانتيكيشين الموجود في جوجل اوثانتيكاتور",
+		"mfa_label":"رمز الاثنتيكيشن"
 	},
 	"settings": {
         "sorting_criteria": {
@@ -3883,7 +3887,10 @@
 		"currency_exchange_key": "مفتاح خدمة تبادل العملات",
 		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
 		"can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
-		"default_language": "اللغة الافتراضية"
+		"default_language": "اللغة الافتراضية",
+		"mfa_enable":"تفعيل المصادقة متعددة العوامل",
+		"security_settings":"اعدادات الامن"
+		
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
