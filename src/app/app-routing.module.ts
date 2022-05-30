@@ -148,6 +148,13 @@ const routes: Routes = [
 						m => m.DynamicDocumentsModule,
 					),
 			},
+			{
+				path: 'sorting-criteria',
+				loadChildren: () =>
+					import('./modules/admin/sorting-criteria/sorting-criteria.module').then(
+						m => m.SortingCriteriaModule,
+					),
+			},
 		],
 	},
 	{

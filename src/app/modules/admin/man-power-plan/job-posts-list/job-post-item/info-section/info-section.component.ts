@@ -22,6 +22,9 @@ import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { AddRecruiterModalComponent } from '../add-recruiter-modal/add-recruiter-modal.component';
+import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -48,6 +51,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
 	shareToAgencyModalReference: NgbModalRef | null = null;
+	addRecruiterModalRef: NgbModalRef | null = null;
 	agenciesString = '';
 	JOB_STATUS = JOB_STATUS;
 	jobSelected: InputBase<string | boolean> = new Checkbox({
@@ -61,7 +65,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		},
 	});
 	currentUserLanguage = '';
-
+	canAssignRecruiter = true;
+	isAssignRecruiterEnabled = false;
+	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -71,6 +77,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private agencyService: AgencyService,
 		private currentUserService: CurrentUserService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -91,6 +98,26 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
+	canOpenAssignRecruitersModal(action: { key: string }): void {
+		if (this.approvers.length) {
+			this.orgStructureUnitsService.getUnit(this.approvers[0].unit_id).subscribe(data => {
+				data?.can_assign_recruiter ? this.openAddRecruiterModal(action) : this.openConfirmation(action);
+			});
+		} else {
+			this.openConfirmation(action);
+		}
+	}
+
+	initApproverArr(): void {
+		this.approvers = [];
+		this.jobPost.basic_details?.approvers?.forEach((approver: any) => {
+			this.approvers.push(approver);
+		});
+		this.jobPost.basic_details?.final_approvers?.forEach((approver: any) => {
+			this.approvers.push(approver);
+		});
+	}
+
 	init(): void {
 		this.getStatus();
 		if (this.type === 'job_requisitions' && this.received) {
@@ -100,6 +127,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		}
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
+		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
 	formatRecruiterStr(): void {
@@ -181,9 +209,35 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.shareWithJobProvider();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
+			if (this.canAssignRecruiter) {
+				this.initApproverArr();
+				this.canOpenAssignRecruitersModal(action);
+			} else {
+				this.openConfirmation(action);
+			}
 		} else {
 			this.openConfirmation(action);
 		}
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	openAddRecruiterModal(action: { key: string }): void {
+		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
+		this.addRecruiterModalRef.componentInstance.orgStructureId = this.jobPost.basic_details.org_structure._id;
+		this.addRecruiterModalRef.componentInstance.jobPostId = this.jobPost._id;
+		this.addRecruiterModalRef.componentInstance.jobPost = this.jobPost;
+		this.addRecruiterModalRef.result.then(
+			(data: number) => {
+				if (data === 1) {
+					this.actOnJob(action.key);
+				}
+			},
+			() => {},
+		);
 	}
 
 	shareToAgency(): void {

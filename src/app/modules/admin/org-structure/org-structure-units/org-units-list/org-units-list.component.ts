@@ -80,7 +80,11 @@ export class OrgUnitsListComponent implements OnInit {
 		);
 	}
 	openCreateOrgUnitPopup(): void {
-		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(OrgUnitSubmitComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+			size: 'lg',
+		});
 		modalReference.componentInstance.organization = this.orgStructure;
 		modalReference.componentInstance.availableLanguages = this.availableLanguages;
 		modalReference.result.then(

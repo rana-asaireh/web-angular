@@ -22,7 +22,6 @@ export class EmployeeSpecialtyFormModalComponent implements OnInit, AfterViewIni
 	specialtyFormGroup: FormGroup = new FormGroup({});
 	public tableCollapsed = false;
 	formEmpty = false;
-
 	specialty: DynamicInput | undefined;
 	specialtyType: DynamicInput | undefined;
 	specialtyLevel: DynamicInput | undefined;

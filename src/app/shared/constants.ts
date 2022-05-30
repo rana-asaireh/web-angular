@@ -63,6 +63,17 @@ export const ADMIN_ROLES = {
 	EMAIL_TEMPLATES_LIST: 'emailTemplates_list',
 	EMAIL_TEMPLATES_UPDATE: 'emailTemplates_update',
 	JOB_APPLICATION_LIST: 'jobApplication_list',
+	JOB_APPLICATION_ADD_TAG: 'jobApplication_add_tag',
+	JOB_APPLICATION_SHOW_PROFILE: 'jobApplication_show_profile',
+	JOB_APPLICATION_PROFILE_VIDEO: 'jobApplication_profile_video',
+	JOB_APPLICATION_SHOW_JOB_DETAILS: 'jobApplication_show_job_Details',
+	JOB_APPLICATION_SHOW_CV: 'jobApplication_show_cv',
+	JOB_APPLICATION_RATE_APPLICANT: 'jobApplication_rate_applicant',
+	JOB_APPLICATION_SHOW_APPLICANT_HISTORY: 'jobApplication_show_applicant_history',
+	JOB_APPLICATION_REJECT_APPLICANT: 'jobApplication_reject_applicant',
+	JOB_APPLICATION_SHOW_APPLICANT_CV: 'show_applicant_cv',
+	JOB_APPLICATION_SHARE_WITH_AGENCY: 'share_to_agency',
+	JOB_APPLICATION_APPLY_APPLICANT: 'apply_applicant',
 	SECTORS_DELETE: 'sectors_delete',
 	SECTORS_UPDATE: 'sectors_update',
 	SECTORS_CREATE: 'sectors_create',
@@ -117,6 +128,8 @@ export const ADMIN_ROLES = {
 	FOLDERS_CREATE: 'folders_create',
 	FOLDERS_UPDATE: 'folders_update',
 	FOLDERS_DELETE: 'folders_delete',
+	FOLDERS_ADD_TO_FOLDER: 'folders_add_to_folder',
+	FOLDERS_REMOVE_FROM_FOLDER: 'remove_from_folder',
 	SALARY_RANGE_LIST: 'salaryRange_list',
 	SALARY_RANGE_CREATE: 'salaryRange_create',
 	SALARY_RANGE_UPDATE: 'salaryRange_update',
@@ -148,8 +161,10 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_HIRING_PROCESS: 'jobApplication_hiring_process',
 	JOB_APPLICATION_UPLOAD_CV: 'jobApplication_upload_cv',
 	JOB_APPLICATION_VIEW_DOCUMENTS: 'jobApplication_view_documents',
+	JOB_APPLICATION_RANK: 'jobApplication_rank',
 	JOB_APPLICATION_SKIP_STAGES: 'jobApplication_skip_stage',
 	JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE: 'jobApplication_skip_bulk_feedback_stage',
+	JOB_APPLICATION_DOWNLOAD_PROFILE: 'download_profile',
 	JOB_APPLICATION_EXPORT: 'jobApplication_export',
 	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
@@ -240,6 +255,7 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 	JOB_POST_REPORT: 'jobPost_report',
+	SCORING_CRITERIA: 'scoringCriteria',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -890,3 +906,16 @@ export const CAUSED_BY = {
 };
 
 export const REJECTION_REASON = 'rejection_reason';
+export const OFFER_STATUS = {
+	REJECTED: 0,
+	ACCEPTED: 1,
+	PENDING: 2,
+	WAITING: 3,
+};
+export const EMAIL = {
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE: 'your job application has been moved to onboarding stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE: 'your job application has been moved to successful stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:
+		'your job application has been moved to unsuccessful stage',
+};

@@ -1,5 +1,6 @@
 {
 	"dashboard": {
+		"export_dashboard_to_excel": " جار إنشاء تقرير تفاصيل الوظائف, سيتم إرساله إلى بريدك الإلكرتوني",
 		"export_to_excel_tooltip": "سيتم تصدير تفاصيل الوظائف التي ظهرت من نتائج البحث ، ويمكنك تحديد الحقول من خلال الحقول القابلة للتصدير من الإعدادات",
 		"total_count": "المجموع الكلي",
 		"add_new_role": "أضف دورًا جديدًا",
@@ -126,6 +127,33 @@
 		"no_email_found_please_enter_your_email": "لم يتم العثور على ايميل في حساب الفيسبوك، يرجى ادخال ايميل"
 	},
 	"settings": {
+		"sorting_criteria": {
+			"sorting_criteria": "معيار الترتيب",
+			"select_criteria": "اختر معيار",
+			"similar_job_titles": "عناوين الوظائف المتشابهة",
+			"similar_majors": "التخصصات المتشابهة",
+			"percent": "النسبة المئويه",
+			"selected_criterias": "المعاير المختارة",
+			"total_percentage_should_equal_100": "المجموع الكلي يجب ان يساوي 100",
+			"all_scoring_criterias_should_have_percent": "جميع المعاير يجب انت تحتوي على نسبة",
+			"scoring_criterias_successfully_updated": "تم تحديث المعاير بنجاح",
+			"update_criteria_value": "تحديث قيمة المعيار",
+			"education_level": "المستوى التعليمي",
+			"minimum_years_of_experience": "اقل عدد من سنوات الخبرة",
+			"visa_status": "حالة الفيزا",
+			"languages": "اللغات",
+			"nationalities": "الجنسيات",
+			"country_of_residence": "بلد الاستقرار",
+			"marital_status": "الحالة الزوجية",
+			"gender": "الجنس",
+			"average_of_all_the_assessment_result": "معدل نتيجة التقيم",
+			"specific_assessment_result": "معدل تقيم محدد",
+			"average_interviews_score_result": "معدل نتيجة المقابلات",
+			"certificate": "الشهادة",
+			"job_title": "عنوان الزظيفة",
+			"study_major": "التخصصات الدراسية",
+			"driving_license": "رخصة القيادة"
+		},
 		"exportable_fields": {
 			"extra": "حقل اضافي",
 			"exportable_fields_menu_item": "الحقول المصدرة الى الإكسل",
@@ -366,6 +394,7 @@
 		"change_logo": "تغيير الشعار",
 		"templates": "القوالب",
 		"roles": {
+			"scoringCriteria": "معيار الترتيب",
 			"agencies_employees_create": "انشاء موظفو وكالات",
 			"agencies_employees_update": "تعديل موظفو الوكالات",
 			"agencies_employees_delete": "حذف موظفو الوكالات",
@@ -582,6 +611,14 @@
 			"jobPost_update": "وظيفة - تحديث",
 			"jobApplication": "طلبات التوظيف",
 			"jobApplication_list": "طلبات التوظيف - قائمة",
+			"jobApplication_add_tag": "طلبات التوظيف - إضافة علامة",
+			"jobApplication_show_profile": "طلبات التوظيف - عرض الملف الشخصي",
+			"jobApplication_profile_video": "طلبات التوظيف - عرض الفيديو الشخصي",
+			"jobApplication_show_job_Details": "طلبات التوظيف - عرض تفاصيل الوظيفة",
+			"jobApplication_show_cv": "طلبات التوظيف - عرض السيرة الذاتية",
+			"jobApplication_rate_applicant": "طلبات التوظيف - تقييم المتقدم",
+			"jobApplication_show_applicant_history": "طلبات التوظيف - عرض تاريخ المتقدم",
+			"jobApplication_reject_applicant": "طلبات التوظيف - رفض المتقدم",
 			"jobOffer": "عرض العمل",
 			"jobOffer_generate": "عرض العمل - إنشاء",
 			"jobOffer_approver_action": "عرض العمل - إجراء الموافق",
@@ -644,6 +681,7 @@
 			"salaryRange_update": "نطاق المرتبات - تحديث",
 			"folders_list": "المجلدات - قائمة",
 			"folders_delete": "المجلدات - حذف",
+			"folders_add_to_folder": "المجلدات - إضافة إلى المجلد",
 			"candidateSearch": "بحث المرشح",
 			"candidateSearch_list": "بحث المرشح - قائمة",
 			"candidateSearch_apply": "بحث المرشح - التقديم لوظيفة",
@@ -725,17 +763,6 @@
 			"jobApplication_upload_cv": "طلبات التوظيف - رفع سيرة ذاتية",
 			"jobPost_change_recruiters": "وظيفة - تعديل الموظفين",
 			"jobPost_tab_view": "وظيفة - صفحة الوظائف",
-			"formField_list": "قائمة الحقول",
-			"formField_create": "انشاء حقل",
-			"formField_delete": "حذف حقل",
-			"formField": "الحقول",
-			"registrationForm": "نموذج التسجيل",
-			"Registration Form": "نموذج التسجيل",
-			"registrationForm_update": "تعديل نموذج التسجيل",
-			"registrationForm_create": "انشاء نموذج التسجيل",
-			"registrationForm_delete": "حذف نموذج التسجيل",
-			"registrationForm_reorder": "ترتيب نموذج التسجيل",
-			"registrationForm_action": "احداث نموذج التسجيل",
 			"Onboarding officer": "اخصائي التهيئة",
 			"noticePeriods": "فترات الاخطار",
 			"noticePeriods_create": "انشاء فترات الاخطار",
@@ -1081,6 +1108,7 @@
 			"stage_name": "اسم المرحلة",
 			"enter_stage_name": "أدخل اسم المرحلة",
 			"can_be_skipped": "يمكن تخطيها",
+			"inform_candidate_to_resign": "إبلاغ المرشح بالاستقالة",
 			"associated_action": "العمل المرتبط",
 			"normal_stage": "المرحلة العادية",
 			"final_stage": "المرحلة الأخيرة",
@@ -1129,7 +1157,8 @@
 			"can_confirm": "يستطيع التأكيد على الوثيقة",
 			"can_approve": "يستطيع الموافقة على الوثائق",
 			"variable_name": "إسم المتغير",
-			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض"
+			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
+			"on_site_candidate_signature": "توقيع المرشح على الفور"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
@@ -1797,6 +1826,8 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
+		"asc": "تصاعدي",
+		"desc": "تنازلي",
 		"Under 18": "تحت 18",
 		"Over 50": "فوق 50",
 		"other": "أخرى",
@@ -1953,6 +1984,8 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"no_job_selected": "لا يوجد وظائف محددة",
+		"add_recruiters_to_this_job": "إضافة مسؤولين تؤظيف لهذه الوظيفة",
 		"generate_report": "اصدار تقرير",
 		"latest_status": "الحالة الاخيرة",
 		"stages_clone": "عرض تفاصيل مراحل طلب الالتحاق",
@@ -2059,6 +2092,7 @@
 		"all_pages_selected": "تم تحديد جميع الصفحات",
 		"select": "يختار",
 		"approve_job": "يعتمد",
+		"approve_job_and_assign_recruiter": "الموافقة وتعيين مسؤول التؤظيف",
 		"export_selected_jobs": "تصدير الى اكسل",
 		"approve_selected_jobs": "اعتماد المحدد",
 		"reject_selected_jobs": "رفض المحدد",
@@ -2166,6 +2200,7 @@
 		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
 		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
 		"is_job_request_limited": "طلب الوظيفة محدود",
+		"assign_recruiter": "يمكن للموافق تعيين مسؤولين توظيف",
 		"job_request_limitation_title": "فترة السماح بطلب التوظيف",
 		"application_stages": "مراحل التقديم للوظيفة",
 		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
@@ -2193,6 +2228,7 @@
 		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
+		"add_new_tag": "اضف اشارة جديدة",
 		"sort_applicants_by": "ترتيب المتقدمين حسب",
 		"handled_by": "تمت من خلال {{handledBy}}",
 		"or": "او",
@@ -2232,6 +2268,7 @@
 		"junk": "نفاية",
 		"select": "يختار",
 		"application_date": "تاريخ التقديم",
+		"special_criteria": "معيار خاص",
 		"matching_percentage": "نسبة المطابقة",
 		"test_score": "نتيجة اختبار",
 		"may_be_relevant": "قد تكون ذات صلة",
@@ -2592,6 +2629,7 @@
 		"average_score": "متوسط ​​درجة",
 		"reason_with_question_mark": "سبب؟",
 		"matching_score": "نتيجة المطابقة",
+		"special_matching_percentage": "نسبة نتيجة المطايقة الخاصه",
 		"applied": "مطبق",
 		"rank": "التقييم",
 		"rank_application": "تقييم الطلب",
@@ -2641,7 +2679,12 @@
 		"grading_system7": "7",
 		"grading_system100": "100",
 		"rejection_reason": "سبب الرفض",
-		"caused_by": "تمت بسبب"
+		"caused_by": "تمت بسبب",
+		"on_site_candidate_signature": "توقيع المرشح على الفور",
+		"disclaimer": "إخلاء مسؤولية",
+		"on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
+		"offer_signed_successfully": "تم توقع العرض بنجاح!",
+		"notify_candidate": "اشعار المرشح"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
@@ -3778,6 +3821,8 @@
 		}
 	},
 	"technical_settings": {
+		"scripts_to_be_added_to_head": "Scripts to be added to head",
+		"scripts_to_be_added_to_body": "Scripts to be added to body",
 		"company_domain": "دومين الشركة",
 		"interviews": "المقابلات",
 		"interview_time_zone": "المنطقة الزمنية للمقابلة",
@@ -3839,6 +3884,8 @@
 		"currency_exchange_url": "رابط خدمة تبادل العملات",
 		"currency_exchange_key": "مفتاح خدمة تبادل العملات",
 		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
+		"can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
+		"offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
 		"default_language": "اللغة الافتراضية"
 	},
 	"data_translations": {

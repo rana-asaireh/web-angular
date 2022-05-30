@@ -527,6 +527,11 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
 					},
 					{
+						title: 'settings.extra_fields.extra_fields_menu_item',
+						link: '/admin/job-extra-fields',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST),
+					},
+					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
 						link: '',
@@ -573,6 +578,11 @@ export class LeftNavService {
 									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE),
 							},
 						],
+					},
+					{
+						title: 'settings.sorting_criteria.sorting_criteria',
+						link: '/admin/sorting-criteria',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA),
 					},
 					{
 						title: 'settings.dictionary.dictionary',

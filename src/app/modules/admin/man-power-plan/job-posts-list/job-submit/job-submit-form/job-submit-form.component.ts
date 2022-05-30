@@ -874,6 +874,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		options: [],
 	};
 
+	similarJobTitles = new Dropdown({
+		key: 'similar_job_titles',
+		label: 'settings.sorting_criteria.similar_job_titles',
+		options: [],
+		config: {
+			isTagMenu: true,
+			canClearAll: false,
+			isSearchable: true,
+			multiple: true,
+		},
+	});
+	similarMajors = new Dropdown({
+		key: 'similar_majors',
+		label: 'settings.sorting_criteria.similar_majors',
+		options: [],
+		config: {
+			isTagMenu: true,
+			canClearAll: false,
+			isSearchable: true,
+			multiple: true,
+		},
+	});
 	dropDownValues = {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
@@ -973,6 +995,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			'isMaritalStatusVisible',
 			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isMaritalStatusVisible),
 		);
+		this.form.addControl('similar_job_titles', this.inputsGenerator.generateFormControl(this.similarJobTitles));
+		this.form.addControl('similar_majors', this.inputsGenerator.generateFormControl(this.similarMajors));
 		// in full details mode
 		this.form.addControl('jobDescription', new FormControl(''));
 		this.form.addControl('jobRequirements', new FormControl(''));

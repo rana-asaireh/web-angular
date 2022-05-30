@@ -20,7 +20,8 @@ export interface WebsiteSettings {
 	default_currency_obj: Currency;
 	default_values?: WebsiteSettingsDefaultValues;
 	show_national_id?: boolean;
-	script?: string;
+	head_scripts?: string;
+	body_scripts?: string;
 	default_social_sharing_image?: string;
 	main_site_title?: string;
 	site_description?: string;
@@ -36,11 +37,13 @@ export interface WebsiteSettings {
 	msteams_settings: ActiveService;
 	sso_settings: ActiveService;
 	job_seeker_can_see_stages: boolean;
+	can_assign_recruiter: boolean;
 	can_apply_candidate_to_job: boolean;
 	prevent_candidate_from_apply_more_than_job: boolean;
 	hidden_fields: string[];
 	show_routing_docs?: boolean;
 	filter_by_org: boolean;
+	offer_acceptance_reason_required: boolean;
 	bayanati_settings?: {
 		enabled: boolean;
 	};

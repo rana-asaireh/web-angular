@@ -40,6 +40,8 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
 	websiteSettings: any = {};
+	selectedCountryId = '';
+	language = LANGUAGE.EN;
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -166,8 +168,16 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-	scriptsTextArea = new TextArea({
-		key: 'script',
+	headScriptsTextArea = new TextArea({
+		key: 'head_scripts',
+		label: '',
+		config: {
+			hideTopLabel: true,
+			rows: 7,
+		},
+	});
+	bodyScriptsTextArea = new TextArea({
+		key: 'body_scripts',
 		label: '',
 		config: {
 			hideTopLabel: true,
@@ -183,7 +193,6 @@ export class SettingsFormComponent implements OnInit {
 			isSearchable: true,
 			addTag: true,
 			canClearAll: false,
-			translationsPrefix: 'technical_settings',
 		},
 		options: [
 			{ id: 1, key: 'nationalities', value: 'nationalities' },
@@ -294,9 +303,6 @@ export class SettingsFormComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
-	selectedCountryId = '';
-	language = LANGUAGE.EN;
-
 	companyDomain: DynamicInput = {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
@@ -305,6 +311,22 @@ export class SettingsFormComponent implements OnInit {
 	filterByOrg: DynamicInput = {
 		key: 'filter_by_org',
 		label: 'technical_settings.filter_by_org',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	canAssignRecruiter: DynamicInput = {
+		key: 'can_assign_recruiter',
+		label: 'technical_settings.can_assign_recruiter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	offerAcceptanceReasonRequired: DynamicInput = {
+		key: 'offer_acceptance_reason_required',
+		label: 'technical_settings.offer_acceptance_reason_required',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -354,7 +376,8 @@ export class SettingsFormComponent implements OnInit {
 			this.canSeeStages,
 			this.canApplyCandidate,
 			this.preventApplyForMoreThanOneJob,
-			this.scriptsTextArea,
+			this.headScriptsTextArea,
+			this.bodyScriptsTextArea,
 			this.hiddenFields,
 			this.interviewTimeZone,
 			this.defaultCurrency,
@@ -420,7 +443,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.dynamic_registration_form = websiteSettings.dynamic_registration_form;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
-			formValue.script = websiteSettings.script;
+			formValue.head_scripts = websiteSettings.head_scripts;
+			formValue.body_scripts = websiteSettings.body_scripts;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
 			formValue.can_apply_candidate_to_job = websiteSettings.can_apply_candidate_to_job;
 			formValue.prevent_candidate_from_apply_more_than_job =
@@ -432,6 +456,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || '';
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
+			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
+			formValue.offer_acceptance_reason_required = !!websiteSettings.offer_acceptance_reason_required;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.add_job = websiteSettings.add_job;
 			this.ref.detectChanges();
@@ -577,6 +603,7 @@ export class SettingsFormComponent implements OnInit {
 				dynamic_registration_form: this.formGroup.value.dynamic_registration_form,
 				show_routing_docs: this.formGroup.value.show_routing_docs || false,
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
+				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
 				prevent_candidate_from_apply_more_than_job:
 					this.formGroup.value.prevent_candidate_from_apply_more_than_job || false,
 				can_apply_candidate_to_job: this.formGroup.value.can_apply_candidate_to_job,
@@ -584,13 +611,17 @@ export class SettingsFormComponent implements OnInit {
 				msteams_api_link: this.formGroup.getRawValue().msteams_api_link,
 				msteams_client_id: this.formGroup.getRawValue().msteams_client_id,
 				default_currency: this.formGroup.value.default_currency,
-				...(this.formGroup.value.script && {
-					script: this.formGroup.value.script,
+				...(this.formGroup.value.head_scripts && {
+					head_scripts: this.formGroup.value.head_scripts,
+				}),
+				...(this.formGroup.value.body_scripts && {
+					body_scripts: this.formGroup.value.body_scripts,
 				}),
 				currency_exchange_url: this.formGroup.value.currency_exchange_url,
 				currency_exchange_key: this.formGroup.value.currency_exchange_key,
 				company_domain: this.formGroup.getRawValue().company_domain,
 				filter_by_org: this.formGroup.value.filter_by_org,
+				offer_acceptance_reason_required: this.formGroup.value.offer_acceptance_reason_required,
 				default_language: this.formGroup.value.default_language,
 				add_job: this.formGroup.value.add_job,
 			};
