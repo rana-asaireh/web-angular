@@ -1,3 +1,4 @@
+import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { DROPDOWN_VALUES } from '@shared/constants';
 import { EffectAllowed } from 'ngx-drag-drop';
 
@@ -61,6 +62,8 @@ export interface DynamicInputConfigs {
 	extensions?: string[];
 	isNgbRadio?: {};
 	values?: any;
+	markDisabled?: (date: NgbDate) => boolean;
+	days?: boolean; // Used for day picker
 }
 
 export interface Validations {

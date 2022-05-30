@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { DYNAMIC_DOCUMENT, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -19,6 +19,7 @@ import { StageActionCategoryFormComponent } from './stage-action-category-form/s
 import { StageChecklistItemFormComponent } from './stage-checklist-item-form/stage-checklist-item-form.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -107,6 +108,14 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	allowedJoiningDates: DynamicInput = {
+		key: 'allowed_joining_days',
+		label: 'settings.stages_builder.allowed_joining_days',
+		type: INPUT_BUILDER_TYPES.DATE,
+		config: {
+			days: true,
+		},
+	};
 
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
@@ -133,6 +142,7 @@ export class StageFormComponent implements OnInit {
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -176,6 +186,10 @@ export class StageFormComponent implements OnInit {
 			with_routing_doc: stageDetails.with_routing_doc,
 			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
 			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
+		});
+		this.ref.detectChanges();
+		this.form?.patchValue({
+			allowed_joining_days: stageDetails.allowed_joining_days,
 		});
 		// disable all inputs except name if fixed stage
 		if (this.stageDetails?.fixed) {
@@ -300,6 +314,7 @@ export class StageFormComponent implements OnInit {
 					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
 					order: 3,
 					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
+					allowed_joining_days: this.form.value.allowed_joining_days || [],
 				},
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
@@ -339,6 +354,7 @@ export class StageFormComponent implements OnInit {
 					order: this.stageDetails?.order || 3,
 					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
 					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
+					allowed_joining_days: this.form.value.allowed_joining_days || [],
 				},
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(

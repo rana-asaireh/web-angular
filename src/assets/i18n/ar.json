@@ -1158,7 +1158,8 @@
 			"can_approve": "يستطيع الموافقة على الوثائق",
 			"variable_name": "إسم المتغير",
 			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
-			"on_site_candidate_signature": "توقيع المرشح على الفور"
+			"on_site_candidate_signature": "توقيع المرشح على الفور",
+			"allowed_joining_days": "تواريخ الانضمام المسموحة"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",

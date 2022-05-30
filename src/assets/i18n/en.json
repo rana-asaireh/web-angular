@@ -1197,7 +1197,8 @@
             "can_approve": "Can Approve Document",
             "variable_name": "Variable name",
             "cc_stakeholders_on_reject": "CC Stakeholders on reject",
-            "on_site_candidate_signature": "on-site candidate signature"
+            "on_site_candidate_signature": "on-site candidate signature",
+            "allowed_joining_days": "Allowed Joining Dates"
         },
         "job_questions": {
             "questionnaire": "Questionnaire",
