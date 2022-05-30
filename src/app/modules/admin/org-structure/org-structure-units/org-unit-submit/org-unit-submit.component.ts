@@ -112,6 +112,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 				formData.hiring_managers = formData.hiringManagers || [];
 				formData.approvers = formData.approvers || [];
 				formData.translations = orgUnitTranslation;
+				formData.can_assign_recruiter = !!formData.canAssignRecruiter;
 				this.loading = true;
 				if (this.unitId) {
 					formData._id = this.unitId;
