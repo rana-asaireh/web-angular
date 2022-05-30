@@ -54,8 +54,8 @@ input[readonly] {
 
 		&.range,
 		&:hover {
-			background-color: #dcdee3;
-			color: #212529;
+			background-color: $light-blue;
+			color: $headings-color;
 		}
 
 		&.selected {
