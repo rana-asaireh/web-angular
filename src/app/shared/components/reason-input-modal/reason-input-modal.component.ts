@@ -25,6 +25,7 @@ export class ReasonInputModalComponent implements OnInit {
 		},
 		validation: {},
 	};
+	@Input() enableNotifyCandidate = false;
 	@Output() confirm = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});
@@ -78,17 +79,10 @@ export class ReasonInputModalComponent implements OnInit {
 				this.emailTemplate = data[0];
 			});
 	}
-	hideNotifyCandidate(): boolean {
-		if (!this.emailTemplate.email_enabled || this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return false;
-		}
-		return true;
-	}
-
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+			if (!this.enableNotifyCandidate) {
 				this.confirm.emit(this.formGroup.value.comment);
 			} else {
 				this.modal.close(this.formGroup.value);
