@@ -28,12 +28,12 @@ export class FoldersDetailsComponent extends CandidateSearchComponent implements
 	}
 
 	ngOnInit(): void {
-		this.loadCandidates(true);
 		this.folderId = this.route.snapshot.paramMap.get('id') || '';
 		this.talentAcquisitionService.getFolderData(this.folderId).subscribe((data: Folder) => {
 			this.folderName = data.name || '';
 		});
 		this.customParams.folder = this.folderId;
+		this.loadCandidates(true);
 		// send the request with empty filters initially
 		this.searchForCandidate();
 	}

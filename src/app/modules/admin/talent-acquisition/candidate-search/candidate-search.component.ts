@@ -58,6 +58,7 @@ export class CandidateSearchComponent implements OnInit {
 		this.searchQuery = {
 			...this.searchQuery,
 			...activeCheckboxes,
+			...this.customParams,
 		};
 
 		return this.candidateSearchService
