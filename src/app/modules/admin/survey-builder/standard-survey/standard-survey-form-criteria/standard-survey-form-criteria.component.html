@@ -1,0 +1,30 @@
+<div [ngClass]="'w-100 mb-3 criterion ' + criterion.type">
+	<div class="mt-2">
+		<div class="d-flex align-items-center criterion-display" *ngIf="criterion.display_name">
+			<h5 class="question-text">
+				<span class="d-none question-number mr-1">{{ (criterion?.question_number || 0) + 1 }}-</span>
+				{{ criterion.display_name }}
+			</h5>
+			<h6 class="opacity-3 mx-2 question-weight" *ngIf="criterion.weight">
+				({{ criterion.weight | number: NUMBER_ROUND_2_DIGITS }}%)
+			</h6>
+		</div>
+		<div class="mb-3 w-100 d-flex align-items-center" *ngIf="!criterion.display_name">
+			<div class="mr-2 text-headings free-question-title">
+				<span>{{ 'settings.survey.question' | translate }}</span>
+				{{ (criterion?.question_number || index) + 1 }}-
+			</div>
+			<hyr-form-input
+				[input]="criterionName"
+				[form]="form"
+				class="flex-grow-1"
+				(textBoxUpdated)="criterionNameChanged($event)"
+			></hyr-form-input>
+			<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">({{ criterion.weight }}%)</h6>
+		</div>
+	</div>
+	<div class="criteria-input">
+		<hyr-form-input [input]="criterionValue" [form]="form" (radioUpdated)="criterionValueUpdated($event)">
+		</hyr-form-input>
+	</div>
+</div>

@@ -38,6 +38,18 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_THEME_CREATE: 'evaluationFormThemes_create',
 	EVALUATION_FORM_THEME_UPDATE: 'evaluationFormThemes_update',
 	EVALUATION_FORM_THEME_DELETE: 'evaluationFormThemes_delete',
+	SURVEY_LIST: 'survey_list',
+	SURVEY_CREATE: 'survey_create',
+	SURVEY_UPDATE: 'survey_update',
+	SURVEY_DELETE: 'survey_delete',
+	SURVEY_THEME_LIST: 'surveyThemes_list',
+	SURVEY_THEME_CREATE: 'surveyThemes_create',
+	SURVEY_THEME_UPDATE: 'surveyThemes_update',
+	SURVEY_THEME_DELETE: 'surveyThemes_delete',
+	SURVEY_LAYOUTS_LIST: 'survey_layouts_list',
+	SURVEY_LAYOUTS_CREATE: 'survey_layouts_create',
+	SURVEY_LAYOUTS_UPDATE: 'survey_layouts_update',
+	SURVEY_LAYOUTS_DELETE: 'survey_layouts_delete',
 	OFFER_LETTER_LIST: 'offerLetter_list',
 	ROUTING_DOC_LIST: 'routingDoc_list',
 	ROUTING_DOC_CREATE: 'routingDoc_create',
@@ -651,6 +663,13 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
+
+export const SURVEY_QUESTION_TYPES = {
+	WEIGHTED_QUESTION: 'weighted_question',
+	YES_NO_QUESTION: 'yes_or_no_question',
+	FREE_QUESTION: 'free_question',
+};
+
 export const DEBOUNCE_TIME = 400;
 
 export const REMINDERS_LIST = [

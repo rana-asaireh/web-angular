@@ -1,0 +1,15 @@
+<div class="h-100 light-shadow">
+	<header class="page-head">
+		<span class="text-headings fs-20 font-weight-bold" *ngIf="action === 'create'">{{
+			'settings.survey.create_new_survey' | translate
+		}}</span>
+		<span class="text-headings fs-20 font-weight-bold" *ngIf="action === 'update'">{{
+			'settings.survey.update' | translate
+		}}</span>
+	</header>
+	<hyr-submit-survey-form
+		(formSubmitted)="submitSurvey($event)"
+		[surveyDetails]="surveyDetails"
+		[action]="action"
+	></hyr-submit-survey-form>
+</div>

@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-form-top-section',
@@ -13,6 +14,8 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	// will be available on update
 	@Input() evaluationNameVal = '';
+	@Input() fromSurvey = false;
+	inputLabel = '';
 	evaluationName: InputBase<string> = new TextBox({
 		key: 'evaluationName',
 		label: '',
@@ -25,13 +28,20 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private translateService: TranslateService) {}
 
 	get weightsGroup(): any {
 		return this.formGroup.get('weights') as FormGroup;
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		console.log(this.translateService.instant('settings.survey.surveys'));
+		if (this.fromSurvey) {
+			this.inputLabel = this.translateService.instant('settings.survey.survey_name');
+		} else {
+			this.inputLabel = this.translateService.instant('settings.evaluation_form.name_interview_evaluation_form');
+		}
+	}
 
 	ngOnChanges(): void {
 		this.formGroup.addControl('evaluationName', this.inputsGenerator.generateFormControl(this.evaluationName));

@@ -1,0 +1,303 @@
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ADMIN_ROLES, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
+import { SurveyLayoutService } from '../../service/survey-layout.service';
+import { SurveyGetModel, SurveyMarkingCriterion, RecommendationOption } from '@shared/models/survey.model';
+import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
+
+@Component({
+	selector: 'hyr-submit-survey-form',
+	templateUrl: './submit-survey-form.component.html',
+	styleUrls: ['./submit-survey-form.component.scss'],
+})
+export class SubmitSurveyFormComponent implements OnInit, OnChanges {
+	formGroup: FormGroup = new FormGroup({});
+	@Output() formSubmitted = new EventEmitter<any>();
+	criteriaFormsList = { name: '', categories: [] as any };
+	@Input() action = 'create';
+	@Input() surveyDetails: SurveyGetModel | undefined;
+	categoriesList = [];
+	criteriaNamesList: string[];
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
+	atLeastOneCriteriaFormError = false;
+	surveyLayoutContent = '';
+	markingCriteriaNamesDuplicated = false;
+	markingCriteriaValuesDuplicated = false;
+	recommendationOptionsNamesDuplicated = false;
+
+	constructor(
+		private categoriesService: CategoriesService,
+		public modalService: NgbModal,
+		private toastService: ToastService,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+		private surveyLayoutService: SurveyLayoutService,
+	) {
+		this.criteriaNamesList = [];
+	}
+
+	ngOnInit(): void {
+		this.getCategories();
+		this.initRoles();
+		this.getActiveLayout();
+	}
+
+	ngOnChanges(): void {
+		// for update case
+		if (this.surveyDetails) {
+			this.criteriaFormsList.categories = this.surveyDetails.categories.map((criteriaForm: any) => {
+				return {
+					_id: this.removeSpaces(criteriaForm.name),
+					name: criteriaForm.name,
+				};
+			});
+		}
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_DELETE);
+	}
+
+	getActiveLayout(): void {
+		this.surveyLayoutService.getActiveLayout().subscribe(layout => {
+			this.surveyLayoutContent = layout ? layout.content : '';
+		});
+	}
+
+	removeSpaces(name: string): string {
+		if (name) {
+			return name.replace(/ /g, '');
+		}
+		return '';
+	}
+
+	// add new category locally
+	addNewCategory(categoryName: string): void {
+		this.categoriesService.addNewCategory(this.categoriesList, categoryName).subscribe(
+			(data: any) => {
+				this.categoriesList = data;
+				// activate the new custom checkbox
+				document?.getElementById(this.removeSpaces(categoryName))?.click();
+			},
+			() => {},
+		);
+	}
+
+	// get categories list
+	getCategories(): void {
+		this.categoriesService.getCategories().subscribe(
+			data => {
+				this.categoriesList = data;
+			},
+			() => {},
+		);
+	}
+
+	get criteriaForms(): any {
+		return this.formGroup.get('criteriaForms') as FormGroup;
+	}
+
+	categoryClicked(event: any): void {
+		if (event.control.value) {
+			// add new criteria form to the list
+			this.criteriaFormsList.categories.push({
+				_id: this.removeSpaces(event.input.key),
+				name: event.input.label,
+			});
+		} else {
+			// todo:: show alert on remove category
+			// remove criteria form from the list
+			const index = this.criteriaFormsList.categories.findIndex((element: any) => {
+				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
+			});
+
+			this.criteriaFormsList.categories.splice(index, 1);
+			this.surveyDetails?.categories.splice(index, 1);
+			this.criteriaForms.removeControl(event.input.key);
+		}
+	}
+
+	generateSurveyPayload(): any {
+		const criteriaListArray: any = [];
+		const criteriaItems = Object.entries(this.formGroup.value.criteriaForms);
+
+		for (const [key] of criteriaItems) {
+			criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
+		}
+
+		let totalCount = 0;
+		criteriaListArray.map((criteriaForm: any) => {
+			totalCount = totalCount + Number(criteriaForm.totalCriteriaWeight);
+		});
+
+		if (totalCount === 100) {
+			return {
+				name: this.formGroup.value.surveyName,
+				categories: criteriaListArray.map((criteriaForm: any) => {
+					return {
+						name: criteriaForm.name,
+						weight: Number(criteriaForm.totalCriteriaWeight),
+						criteria: criteriaForm.criterias.map((item: any) => {
+							return {
+								display_name: item.name,
+								weight: Number(item.weight),
+								type: item.type,
+							};
+						}),
+						number_of_free_questions: criteriaForm.criterias.filter(
+							(item: any) => item.type === SURVEY_QUESTION_TYPES.FREE_QUESTION,
+						).length,
+					};
+				}),
+				survey_marking_criteria: this.formGroup.value.survey_marking_criteria,
+				recommendation_options: this.formGroup.value.recommendation_options,
+			};
+		}
+		return { msg: 'totalShouldBeEqual100' };
+	}
+
+	checkInnerWeightsCount(): boolean {
+		for (const [key] of Object.entries(this.formGroup.value.criteriaForms)) {
+			let totalInnerWeight = 0;
+			for (const criteria of this.formGroup.value.criteriaForms[key].criterias) {
+				if (criteria.type === SURVEY_QUESTION_TYPES.WEIGHTED_QUESTION) {
+					totalInnerWeight += Number(criteria.weight);
+				}
+			}
+			const allQuestionsAreYesNo =
+				(this.formGroup.value.criteriaForms[key].criterias as any[]).length ===
+				(this.formGroup.value.criteriaForms[key].criterias as any[]).filter(
+					criterion => criterion.type === SURVEY_QUESTION_TYPES.YES_NO_QUESTION,
+				).length;
+
+			if (allQuestionsAreYesNo && Number(this.formGroup.value.criteriaForms[key].totalCriteriaWeight) !== 0) {
+				// category weight should be zero
+				this.toastService.show(
+					this.translate.instant('settings.survey.category_with_yes_no_questions_only_weight_error'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return false;
+			}
+
+			const numberOfFreeQuestions = (this.formGroup.value.criteriaForms[key].criterias as any[]).filter(
+				criterion => criterion.type === SURVEY_QUESTION_TYPES.FREE_QUESTION,
+			).length;
+
+			if (numberOfFreeQuestions && totalInnerWeight >= 100 && !allQuestionsAreYesNo) {
+				// total weight of weighted questions should be < 100
+				this.toastService.show(
+					this.translate.instant('settings.survey.inner_weights_should_be_less_than_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return false;
+			} else if (!numberOfFreeQuestions && totalInnerWeight !== 100 && !allQuestionsAreYesNo) {
+				// total weight of weighted questions should be exactly 100
+				this.toastService.show(this.translate.instant('settings.survey.inner_weights_should_equal_100'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return false;
+			}
+		}
+		return true;
+	}
+
+	isMarkingCriteriaInvalid(markingCriteria: SurveyMarkingCriterion[]): boolean {
+		const namesArr = markingCriteria.map(markingCriterion => markingCriterion.name);
+		const valuesArr = markingCriteria.map(markingCriterion => markingCriterion.value.toString());
+		this.markingCriteriaNamesDuplicated = new Set(namesArr).size !== namesArr.length;
+		this.markingCriteriaValuesDuplicated = new Set(valuesArr).size !== valuesArr.length;
+		this.recommendationOptionsNamesDuplicated = this.validateRecommendationOptions(
+			this.formGroup.value.recommendation_options,
+		);
+
+		return (
+			this.markingCriteriaNamesDuplicated ||
+			this.markingCriteriaValuesDuplicated ||
+			this.recommendationOptionsNamesDuplicated
+		);
+	}
+
+	validateRecommendationOptions(recommendationOptions: RecommendationOption[]): boolean {
+		const namesArr = recommendationOptions.map(recommendationOption => recommendationOption.name);
+		return new Set(namesArr).size !== namesArr.length;
+	}
+
+	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		this.atLeastOneCriteriaFormError = !this.formGroup.controls.criteriaForms;
+
+		if (
+			this.formGroup.controls.criteriaForms &&
+			Object.keys(this.formGroup.controls.criteriaForms.value).length === 0
+		) {
+			this.atLeastOneCriteriaFormError = true;
+		}
+
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.survey_marking_criteria)) {
+			return;
+		}
+
+		if (this.formGroup.valid) {
+			if (!this.checkInnerWeightsCount()) {
+				return;
+			}
+			if (this.generateSurveyPayload().msg === 'totalShouldBeEqual100') {
+				this.toastService.show(
+					this.translate.instant('settings.survey.total_category_weight_should_equal_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return;
+			}
+			this.formSubmitted.emit(this.generateSurveyPayload());
+		}
+	}
+
+	previewSurvey(): void {
+		if (!this.checkInnerWeightsCount()) {
+			return;
+		}
+		if (this.generateSurveyPayload().msg === 'totalShouldBeEqual100') {
+			this.toastService.show(this.translate.instant('settings.survey.total_category_weight_should_equal_100'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.survey_marking_criteria)) {
+			return;
+		}
+		const categories = this.generateSurveyPayload().categories;
+		const modal = this.modalService.open(SurveyLayoutPreviewComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			windowClass: 'modal-dialog-scrollable',
+		});
+
+		modal.componentInstance.categories = categories;
+		modal.componentInstance.content = this.surveyLayoutContent;
+		modal.componentInstance.markingCriteria = this.formGroup.value.survey_marking_criteria;
+		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
+	}
+}

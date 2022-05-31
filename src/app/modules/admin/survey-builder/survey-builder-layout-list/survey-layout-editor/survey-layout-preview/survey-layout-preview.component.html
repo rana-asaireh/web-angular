@@ -1,0 +1,34 @@
+<div class="p-4 overflow-auto">
+	<div class="d-flex justify-content-end">
+		<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
+	</div>
+	<div id="survey">
+		<hyr-content-viewer [content]="contentToBeViewed" *ngIf="contentToBeViewed && content"></hyr-content-viewer>
+		<!-- show the survey if there is no active layout -->
+		<hyr-standard-survey-form
+			*ngIf="!content"
+			[categories]="categories"
+			[form]="form"
+			[isPreview]="isPreview"
+			[formValue]="formValue"
+			[disableForm]="disableForm"
+			[totalScore]="totalScore"
+			[showTitle]="true"
+			[markingCriteria]="markingCriteria"
+			[recommendationOptions]="recommendationOptions"
+			[surveyName]="surveyName"
+			[interviewId]="interviewId"
+			[themeContent]="themeContent"
+		>
+		</hyr-standard-survey-form>
+	</div>
+	<div class="d-flex justify-content-end mt-3">
+		<hyr-button
+			type="button"
+			classes="btn-primary"
+			icon="print"
+			(clicked)="print()"
+			label="others.print"
+		></hyr-button>
+	</div>
+</div>
