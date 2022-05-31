@@ -39,7 +39,7 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		key: 'sort_applicants_by',
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		placeholder: 'talent_acquisition.number_of_applications',
+		placeholder: 'talent_acquisition.number_of_candidates',
 		options: [
 			{ _id: '10', option: '10' },
 			{ _id: '50', option: '50' },
@@ -55,7 +55,7 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 	filterSchema!: FilterValueSchema[];
 	websiteSettings!: WebsiteSettings;
 	isCandidateSearch = false;
-
+	numberOfSelectedCards = 10;
 	constructor(
 		private candidateSearchService: CandidateSearchService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -80,6 +80,10 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		this.queryParamsChanged.emit();
 	}
 
+	numberOfCardsUpdated(selectedNumber: number): void {
+		this.numberOfSelectedCards = selectedNumber;
+		this.cardLimitUpdated.emit(selectedNumber);
+	}
 	ngAfterViewInit(): void {
 		const term = this.route.snapshot?.queryParams?.term;
 		if (term) {
@@ -129,6 +133,7 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		this.reInitFilterCategoryList = true;
 		this.processFilterService.resetURLExceptActiveTab();
 		this.searchReset.emit();
+		this.searchBarForm.reset();
 	}
 
 	submitSearch($event: any): void {
