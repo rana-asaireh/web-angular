@@ -55,10 +55,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 				this.syncValueWithNationalNumberValue();
 			});
 		});
-		// set z-index for the lists
-		this.containerDiv.nativeElement.querySelectorAll('ul').forEach((list: any) => {
-			list.style.zIndex = 3;
-		});
 		this.lookupCountry();
 	}
 
