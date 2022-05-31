@@ -68,13 +68,14 @@ export class AgencyApplicationsListComponent implements OnInit {
 				asButton: true,
 				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
+				showValidationMsg: false,
 				customValidator: (file: File): Observable<boolean> => {
 					return this.agencyService.validateCvsFile(file, this.jobInfo?.jobId || '').pipe(
 						map((result: any) => {
 							if (!result) {
 								this.loadApplicationList();
 							}
-							return result;
+							return false;
 						}),
 					);
 				},
@@ -329,4 +330,6 @@ export class AgencyApplicationsListComponent implements OnInit {
 			);
 		});
 	}
+
+	bulkCvsUpdated(): void {}
 }
