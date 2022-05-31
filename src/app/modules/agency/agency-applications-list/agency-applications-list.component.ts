@@ -330,6 +330,4 @@ export class AgencyApplicationsListComponent implements OnInit {
 			);
 		});
 	}
-
-	bulkCvsUpdated(): void {}
 }
