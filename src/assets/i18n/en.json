@@ -1994,6 +1994,9 @@
         "go_to_login": "Go To Log In",
         "cancel": "Cancel"
     },
+    "reset_multi_factor_authentication":{
+        "reset_multi_factor_updated_successfully": "Your Multi-factor authentication has been reset successfully"
+    },
     "validation": {
         "is_required": "Required Field",
         "should_less_than": "should be less than",

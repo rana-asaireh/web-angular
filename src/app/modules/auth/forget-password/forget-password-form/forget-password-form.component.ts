@@ -46,7 +46,6 @@ export class ForgetPasswordFormComponent implements OnInit {
 	onSubmit = () => {
 		this.formData = this.form.value;
 		this.formData.resetMultiFactorAuthentication = !!this.formData.resetMultiFactorAuthentication;
-		console.log(this.formData);
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};

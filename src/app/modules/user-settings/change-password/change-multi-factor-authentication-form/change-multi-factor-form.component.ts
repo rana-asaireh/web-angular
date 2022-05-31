@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { actions, MfaFormComponent } from '@shared/components/mfa-form/mfa-form.component';
+import {
+	actions,
+	MultiFactorAuthenticationModalComponent,
+} from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { USER_TYPES } from '@shared/constants';
 import { UserData } from '@shared/models/user.model';
@@ -16,6 +19,7 @@ export class ChangeMultiFactorFormComponent implements OnInit {
 	webSiteSettingsMultiFactorIsEnabled = false;
 	userData!: UserData;
 	userType = USER_TYPES;
+	isLoading = false;
 	constructor(
 		public currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
@@ -25,22 +29,23 @@ export class ChangeMultiFactorFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.webSiteSettingsMultiFactorIsEnabled = settings.mfa;
+			this.webSiteSettingsMultiFactorIsEnabled = settings.multi_factor_authentication;
 		});
 		this.userData = this.currentUserService.getUserData();
 	}
 	enableMultiFactorAuthentication(): void {
+		this.isLoading = true;
 		this.authService.enableMultiFactorAuthentication({ user: this.userData.user }).subscribe(data => {
-			this.openMfaModal(data, actions.verifyMultiFactorAuthentication);
+			this.openMultiFactorAuthenticationModal(data, actions.verifyMultiFactorAuthentication);
 		});
 	}
 
 	disableMultiFactorAuthentication(): void {
-		this.openMfaModal(this.userData, actions.disableMultiFactorAuthentication);
+		this.openMultiFactorAuthenticationModal(this.userData, actions.disableMultiFactorAuthentication);
 	}
 
-	openMfaModal(data: any, action: actions): void {
-		const model = this.modalService.open(MfaFormComponent);
+	openMultiFactorAuthenticationModal(data: any, action: actions): void {
+		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
 		model.componentInstance.qrCode = data?.qrcode;
 		model.componentInstance.user = data?.user;
 		model.componentInstance.action = action;
@@ -53,5 +58,6 @@ export class ChangeMultiFactorFormComponent implements OnInit {
 				}
 			}
 		});
+		this.isLoading = false;
 	}
 }

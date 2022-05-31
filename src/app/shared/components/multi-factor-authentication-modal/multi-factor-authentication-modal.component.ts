@@ -12,11 +12,11 @@ export enum actions {
 }
 
 @Component({
-	selector: 'hyr-mfa-form',
-	templateUrl: './mfa-form.component.html',
-	styleUrls: ['./mfa-form.component.scss'],
+	selector: 'hyr-multi-factor-authentication-modal',
+	templateUrl: './multi-factor-authentication-modal.component.html',
+	styleUrls: ['./multi-factor-authentication-modal.component.scss'],
 })
-export class MfaFormComponent implements OnInit {
+export class MultiFactorAuthenticationModalComponent implements OnInit {
 	header: string = this.translateService.instant('login.mfa_header');
 	qrCode = '';
 	user: any = '';
@@ -28,8 +28,8 @@ export class MfaFormComponent implements OnInit {
 		private authService: AuthService,
 		private translateService: TranslateService,
 	) {}
-	mfaPin: DynamicInput = {
-		key: 'mfa',
+	multiFactorAuthenticationCode: DynamicInput = {
+		key: 'multi_factor_authentication_code',
 		label: 'login.mfa_label',
 		validations: {
 			exists: true,

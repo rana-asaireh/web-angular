@@ -23,7 +23,8 @@ export const apiPaths = {
 		checkMultiFactorAuthentication: environment.apiPath + '/auth/mfa/',
 		disableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/disable',
 		enableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/enable',
-		resetMultiFactorAuthentication: environment.apiPath + '/auth/mfa/reset-multi-factor-authentication',
+		resetMultiFactorAuthentication:
+			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
 	},
 	admin: {
 		users: {

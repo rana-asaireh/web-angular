@@ -1943,6 +1943,9 @@
 		"go_to_login": "انتقل إلى تسجيل الدخول",
 		"cancel": "إلغاء"
 	},
+	"reset_multi_factor_authentication":{
+        "reset_multi_factor_updated_successfully": "تم اعادة ضبط المصادقة متعددة العوامل"
+    },
 	"validation": {
 		"is_required": "حقل اجباري",
 		"should_less_than": "يجب أن يكون أقل من",

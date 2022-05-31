@@ -5,7 +5,11 @@
 	<p>{{ bodyParagraph }}</p>
 	<form [formGroup]="formGroup" class="text-left d-flex justify-content-center align-items-md-center flex-column">
 		<img [src]="qrCode" alt="" *ngIf="qrCode" />
-		<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="mfaPin" class="mt-3 w-100">
+		<hyr-dynamic-input-painter
+			[formGroup]="formGroup"
+			[inputData]="multiFactorAuthenticationCode"
+			class="mt-3 w-100"
+		>
 		</hyr-dynamic-input-painter>
 	</form>
 </div>

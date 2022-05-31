@@ -276,8 +276,8 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-	mfa: DynamicInput = {
-		key: 'mfa',
+	multiFactorAuthentication: DynamicInput = {
+		key: 'multi_factor_authentication',
 		label: 'technical_settings.mfa_enable',
 		validations: {
 			exists: true,
@@ -458,7 +458,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.add_job = websiteSettings.add_job;
-			formValue.mfa = websiteSettings.mfa;
+			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -619,7 +619,7 @@ export class SettingsFormComponent implements OnInit {
 				filter_by_org: this.formGroup.value.filter_by_org,
 				default_language: this.formGroup.value.default_language,
 				add_job: this.formGroup.value.add_job,
-				mfa: this.formGroup.value.mfa,
+				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

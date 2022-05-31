@@ -322,7 +322,7 @@ export class AuthService {
 			apiPaths.auth.checkMultiFactorAuthentication,
 			{
 				id: loginData.user_id,
-				pin: loginData.formGroup.mfa,
+				code: loginData.formGroup.multi_factor_authentication_code,
 			},
 			this.httpOptions,
 		);
@@ -336,7 +336,7 @@ export class AuthService {
 			apiPaths.auth.disableMultiFactorAuthentication,
 			{
 				id: userData.user_id,
-				pin: userData.formGroup.mfa,
+				code: userData.formGroup.multi_factor_authentication_code,
 			},
 			this.httpOptions,
 		);
@@ -365,7 +365,6 @@ export class AuthService {
 				apiPaths.auth.resetMultiFactorAuthentication
 					.replace('{id}', restPasswordData.userId)
 					.replace('{token}', restPasswordData.token),
-				restPasswordData,
 				this.httpOptions,
 			)
 			.pipe(

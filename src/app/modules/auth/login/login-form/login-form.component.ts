@@ -9,7 +9,10 @@ import { ServiceProvider } from '@shared/models/service-provider.model';
 import { LOGIN_PROVIDERS, USER_TYPES } from '@shared/constants';
 import { AuthService } from '../../auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { actions, MfaFormComponent } from '../../../../shared/components/mfa-form/mfa-form.component';
+import {
+	actions,
+	MultiFactorAuthenticationModalComponent,
+} from '../../../../shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -64,12 +67,12 @@ export class LoginFormComponent implements OnInit {
 	onSubmit = () => {
 		if (this.form.valid) {
 			this.formData = this.form.value;
-			this.formData.mfa = this.websiteSettings.mfa;
+			this.formData.mfa = this.websiteSettings.multi_factor_authentication;
 			this.authService.checkMultiFactorAuthentication(this.formData).subscribe(data => {
 				if (
 					(this.formData.mfa &&
 						[USER_TYPES.ADMIN, USER_TYPES.AGENCY, USER_TYPES.OFFICER].includes(data?.user?.type)) ||
-					data.user.mfa_enabled
+					data?.user?.multi_factor_authentication_enabled
 				) {
 					this.openMfaModal(data);
 				} else {
@@ -81,7 +84,7 @@ export class LoginFormComponent implements OnInit {
 	};
 
 	openMfaModal(data: any): void {
-		const model = this.modalService.open(MfaFormComponent);
+		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
 		model.componentInstance.qrCode = data?.qrcode;
 		model.componentInstance.user = data?.user;
 		model.componentInstance.action = actions.verifyMultiFactorAuthentication;
