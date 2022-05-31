@@ -13,6 +13,7 @@ export class ResetPasswordComponent implements OnInit {
 	errorMsg = '';
 	userId: string | null = '';
 	token: string | null = '';
+	type: string | null = '';
 
 	constructor(private authService: AuthService, private activatedRoute: ActivatedRoute) {}
 
@@ -20,29 +21,36 @@ export class ResetPasswordComponent implements OnInit {
 		// Get user id, token from the link
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
+		this.type = this.activatedRoute.snapshot.queryParamMap.get('type');
 	}
 
 	submitResetPassword = (passwordData: any) => {
 		this.isLoading = true;
 		this.isPasswordUpdated = false;
 		this.errorMsg = '';
-
-		this.authService
-			.resetPassword({
-				password: passwordData.password,
-				password_confirmation: passwordData.confirmPassword,
+		if (this.type === 'resetMultiFactorAuthentication') {
+			this.authService.resetMultiFactorAuthentication({
 				userId: this.userId,
 				token: this.token,
-			})
-			.subscribe(
-				() => {
-					this.isPasswordUpdated = true;
-					this.isLoading = false;
-				},
-				error => {
-					this.isLoading = false;
-					this.errorMsg = error?.error?.message;
-				},
-			);
+			});
+		} else {
+			this.authService
+				.resetPassword({
+					password: passwordData.password,
+					password_confirmation: passwordData.confirmPassword,
+					userId: this.userId,
+					token: this.token,
+				})
+				.subscribe(
+					() => {
+						this.isPasswordUpdated = true;
+						this.isLoading = false;
+					},
+					error => {
+						this.isLoading = false;
+						this.errorMsg = error?.error?.message;
+					},
+				);
+		}
 	};
 }

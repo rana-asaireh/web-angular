@@ -127,7 +127,8 @@
 		"mfa_header":"مصادقة متعددة العوامل",
 		"scan_qr_Code":"امسح الرمز باستخدام جوجل اوثانتيكاتور و ادخل الرمز",
 		"enter_code":"ادخل رمز الاوثانتيكيشين الموجود في جوجل اوثانتيكاتور",
-		"mfa_label":"رمز الاثنتيكيشن"
+		"mfa_label":"رمز الاثنتيكيشن",
+		"reset_multi_factor_code": "اعادة ضبط كود المصادقة المتعددة؟"
 	},
 	"settings": {
         "sorting_criteria": {
@@ -3973,7 +3974,10 @@
 	"user_settings": {
 		"change_password": "تعديل كلمة السر",
 		"change_profile_picture": "تغيير الصورة الشخصية",
-		"please_fill_both_dates": "يرجى ملء كلا التاريخين"
+		"multi_factor_settings": "اعدادت المصادقة متعددة العوامل",
+		"please_fill_both_dates": "يرجى ملء كلا التاريخين",
+		"multi_factor_authentication_enable_button_label": "تفعيل المصادقة متعددة العوامل",
+        "multi_factor_authentication_disable_button_label": "تعطيل المصادقة متعددة العوامل"
 	},
 	"landing_page": {
 		"key_words_search": "كلمات مفتاحية(عنوان الوظيفة المهارة او الشركة)",

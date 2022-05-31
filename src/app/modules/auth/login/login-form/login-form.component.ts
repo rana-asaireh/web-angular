@@ -9,7 +9,7 @@ import { ServiceProvider } from '@shared/models/service-provider.model';
 import { LOGIN_PROVIDERS, USER_TYPES } from '@shared/constants';
 import { AuthService } from '../../auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { MfaFormComponent } from './mfa-form/mfa-form.component';
+import { actions, MfaFormComponent } from '../../../../shared/components/mfa-form/mfa-form.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -65,10 +65,11 @@ export class LoginFormComponent implements OnInit {
 		if (this.form.valid) {
 			this.formData = this.form.value;
 			this.formData.mfa = this.websiteSettings.mfa;
-			this.authService.checkMfa(this.formData).subscribe(data => {
+			this.authService.checkMultiFactorAuthentication(this.formData).subscribe(data => {
 				if (
-					this.formData.mfa &&
-					[USER_TYPES.ADMIN, USER_TYPES.AGENCY, USER_TYPES.OFFICER].includes(data?.user?.type)
+					(this.formData.mfa &&
+						[USER_TYPES.ADMIN, USER_TYPES.AGENCY, USER_TYPES.OFFICER].includes(data?.user?.type)) ||
+					data.user.mfa_enabled
 				) {
 					this.openMfaModal(data);
 				} else {
@@ -83,6 +84,7 @@ export class LoginFormComponent implements OnInit {
 		const model = this.modalService.open(MfaFormComponent);
 		model.componentInstance.qrCode = data?.qrcode;
 		model.componentInstance.user = data?.user;
+		model.componentInstance.action = actions.verifyMultiFactorAuthentication;
 		this.isLoading = false;
 		model.result.then(result => {
 			if (result) {

@@ -126,10 +126,11 @@
         "continue_with_linkedin": "Continue with Linkedin",
         "continue_with_sso": "Continue with SSO",
         "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email",
-        "mfa_header":"Multi-factor Authentication",
-        "scan_qr_Code":"Scan Qr code and enter the code using google authenticators app",
-        "enter_code":"Enter Authentication code from google authenticator",
-        "mfa_label":"Authentication code"
+        "mfa_header": "Multi-factor Authentication",
+        "scan_qr_Code": "Scan Qr code and enter the code using google authenticators app",
+        "enter_code": "Enter Authentication code from google authenticator",
+        "mfa_label": "Authentication code",
+        "reset_multi_factor_code": "Reset Multi-Factor code?"
     },
     "settings": {
         "sorting_criteria": {
@@ -4133,7 +4134,10 @@
     },
     "user_settings": {
         "change_password": "Change Password",
-        "change_profile_picture": "Change profile picture"
+        "change_profile_picture": "Change profile picture",
+        "multi_factor_settings": "Multi-Factor Authentication Settings",
+        "multi_factor_authentication_enable_button_label":"Enable Multi-Factor authentication",
+        "multi_factor_authentication_disable_button_label":"disable Multi-Factor authentication"
     },
     "landing_page": {
         "key_words_search": "Keywords (Job Title, Skill or Company)",

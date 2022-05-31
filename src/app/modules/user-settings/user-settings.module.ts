@@ -8,6 +8,8 @@ import { ChangePasswordComponent } from './change-password/change-password.compo
 import { ChangePasswordFormComponent } from './change-password/change-password-form/change-password-form.component';
 import { ChangeProfilePictureComponent } from './change-profile-picture/change-profile-picture.component';
 import { NgbModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { ChangeMultiFactorFormComponent } from './change-password/change-multi-factor-authentication-form/change-multi-factor-form.component';
+import { ChangeSecuritySettingsComponent } from './change-security-settings/change-security-settings.component';
 
 @NgModule({
 	declarations: [
@@ -15,6 +17,8 @@ import { NgbModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 		ChangePasswordComponent,
 		ChangePasswordFormComponent,
 		ChangeProfilePictureComponent,
+		ChangeMultiFactorFormComponent,
+		ChangeSecuritySettingsComponent,
 	],
 	imports: [CommonModule, SettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 })

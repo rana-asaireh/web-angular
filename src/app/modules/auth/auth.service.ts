@@ -47,12 +47,16 @@ export class AuthService {
 	 * Submit email request to rest the account
 	 * @return Observable
 	 */
-	forgetPassword(email: string): Observable<any> {
+	forgetPassword(forgetPasswordFormData: {
+		resetMultiFactorAuthentication: boolean;
+		email: string;
+	}): Observable<any> {
 		return this.http
 			.post(
 				apiPaths.auth.forgetPassword,
 				{
-					email,
+					email: forgetPasswordFormData.email,
+					resetMultiFactorAuthentication: forgetPasswordFormData.resetMultiFactorAuthentication,
 				},
 				this.httpOptions,
 			)
@@ -296,9 +300,9 @@ export class AuthService {
 	 * checks mfa if enabled
 	 * @return Observable
 	 */
-	checkMfa(loginData: any): Observable<any> {
+	checkMultiFactorAuthentication(loginData: any): Observable<any> {
 		return this.http.post(
-			apiPaths.auth.checkMfa,
+			apiPaths.auth.checkMultiFactorAuthentication,
 			{
 				email: loginData.email,
 				password: loginData.password,
@@ -314,14 +318,60 @@ export class AuthService {
 	 * @return Observable
 	 */
 	verifyCode(loginData: any): Observable<any> {
-		console.log(loginData);
 		return this.http.put(
-			apiPaths.auth.checkMfa,
+			apiPaths.auth.checkMultiFactorAuthentication,
 			{
 				id: loginData.user_id,
 				pin: loginData.formGroup.mfa,
 			},
 			this.httpOptions,
 		);
+	}
+	/**
+	 * disable multiFactor authentication
+	 * @return Observable
+	 */
+	disableMultiFactorAuthentication(userData: any): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.disableMultiFactorAuthentication,
+			{
+				id: userData.user_id,
+				pin: userData.formGroup.mfa,
+			},
+			this.httpOptions,
+		);
+	}
+	/**
+	 * enable multiFactor authentication
+	 * @return Observable
+	 */
+	enableMultiFactorAuthentication(userData: any): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.enableMultiFactorAuthentication,
+			{
+				user: userData.user,
+			},
+			this.httpOptions,
+		);
+	}
+
+	/**
+	 * Submit a request to reset multi factor authentication
+	 * @return Observable
+	 */
+	resetMultiFactorAuthentication(restPasswordData: any): Observable<any> {
+		return this.http
+			.put(
+				apiPaths.auth.resetMultiFactorAuthentication
+					.replace('{id}', restPasswordData.userId)
+					.replace('{token}', restPasswordData.token),
+				restPasswordData,
+				this.httpOptions,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }

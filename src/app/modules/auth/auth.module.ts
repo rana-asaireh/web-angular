@@ -14,7 +14,7 @@ import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.co
 import { SignupFormComponent } from './jobseeker-signup/signup-form/signup-form.component';
 import { JobsModule } from '../job-seeker/jobs/jobs.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
-import { MfaFormComponent } from './login/login-form/mfa-form/mfa-form.component';
+import { MfaFormComponent } from '../../shared/components/mfa-form/mfa-form.component';
 
 @NgModule({
 	declarations: [
