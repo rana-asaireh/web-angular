@@ -226,12 +226,12 @@ export class StageFormComponent implements OnInit {
 
 	translateField(item: StageAction): string {
 		return (
-			item?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || item?.name || ''
+			item?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name || item?.name || ''
 		);
 	}
 
 	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
-		const currentLang = this.translate.currentLang.toUpperCase();
+		const currentLang = this.translate.currentLang?.toUpperCase();
 		return (
 			stageDetails.categories?.map(category => {
 				return {

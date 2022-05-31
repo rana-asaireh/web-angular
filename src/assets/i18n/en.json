@@ -2616,6 +2616,7 @@
         "rerequest": "Re-request",
         "offer": "Offer",
         "action_done_successfully": "Action done successfully",
+        "please_fill_the_item_first": "Please fill the item first",
         "move_to_under offer": "Move under  offer",
         "share_with_approvers": "Share with Approvers",
         "share_with_candidate": "Share with Candidate",

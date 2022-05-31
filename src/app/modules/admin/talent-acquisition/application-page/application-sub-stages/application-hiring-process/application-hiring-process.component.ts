@@ -85,6 +85,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
+	requiredItemNumber = 0;
+	requiredItemsName: string[] = [];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -111,6 +113,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				});
 		}
 	}
+
 	ngOnInit(): void {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
@@ -129,6 +132,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.interviewSlot = data.docs[0] as InterviewSlotGET;
 				});
 			}
+			this.setRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
@@ -137,6 +141,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
+	}
+
+	setRequiredItemNumber(): void {
+		this.currentStage?.categories?.forEach(category => {
+			category?.check_list?.forEach(checklist => {
+				if (checklist.required_field && checklist?.input_definition?.label) {
+					this.requiredItemsName.push(checklist.input_definition.label);
+					this.requiredItemNumber++;
+				}
+			});
+		});
 	}
 
 	loadWebsiteSettings(): void {
@@ -490,7 +505,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	checklistItemUpdated(): void {
 		this.loadChecklistValues();
+		this.prepareItemToCheckIfReady();
 		this.canShowMoveToNextStageButton(this.application.current_stage);
+	}
+
+	prepareItemToCheckIfReady(): void {
+		console.log(this.requiredItemsName);
+		console.log(this.checklistValues);
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
