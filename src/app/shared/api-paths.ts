@@ -270,12 +270,12 @@ export const apiPaths = {
 				get: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
 			},
 			hospital: {
-				get: environment.apiPath + '/hospitals/{id}',
-				list: environment.apiPath + '/hospitals',
-				find: environment.apiPath + '/hospitals',
-				create: environment.apiPath + '/hospitals',
-				delete: environment.apiPath + '/hospitals/{id}',
-				update: environment.apiPath + '/hospitals/{id}',
+				get: environment.apiPath + '/hospitals/{id}?type={type}',
+				list: environment.apiPath + '/hospitals?type={type}',
+				find: environment.apiPath + '/hospitals?type={type}',
+				create: environment.apiPath + '/hospitals?type={type}',
+				delete: environment.apiPath + '/hospitals/{id}?type={type}',
+				update: environment.apiPath + '/hospitals/{id}?type={type}',
 			},
 		},
 		jobTemplates: {
