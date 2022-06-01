@@ -524,7 +524,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
 		// the item can be required or optional.
 		// if the item is required then the item should have an answer and approval by the approvers
-		// if the item is required then the check if the item is ready works only if the item has an answer
+		// if the item is optional then the check if the item is ready works only if the item has an answer
 		let numberOfItems = this.getCheckListItems();
 		if (this.checklistValues && !(numberOfItems === this.checklistValues.length)) {
 			numberOfItems = numberOfItems - this.prepareItemToCheckIfReady();
