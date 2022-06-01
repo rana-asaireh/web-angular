@@ -42,8 +42,8 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		placeholder: 'talent_acquisition.number_of_candidates',
 		options: [
 			{ _id: '10', option: '10' },
+			{ _id: '25', option: '25' },
 			{ _id: '50', option: '50' },
-			{ _id: '100', option: '100' },
 		],
 		config: {
 			hideTopLabel: true,
@@ -81,6 +81,9 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 	}
 
 	numberOfCardsUpdated(selectedNumber: number): void {
+		if (Number.isNaN(selectedNumber) || selectedNumber === undefined) {
+			selectedNumber = 10;
+		}
 		this.numberOfSelectedCards = selectedNumber;
 		this.cardLimitUpdated.emit(selectedNumber);
 	}
@@ -134,6 +137,7 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		this.processFilterService.resetURLExceptActiveTab();
 		this.searchReset.emit();
 		this.searchBarForm.reset();
+		this.numberOfSelectedCards = 10;
 	}
 
 	submitSearch($event: any): void {

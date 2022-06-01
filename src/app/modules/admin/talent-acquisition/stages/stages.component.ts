@@ -73,8 +73,8 @@ export class StagesComponent implements OnInit {
 		placeholder: 'talent_acquisition.number_of_applications',
 		options: [
 			{ _id: '10', option: '10' },
+			{ _id: '25', option: '25' },
 			{ _id: '50', option: '50' },
-			{ _id: '100', option: '100' },
 		],
 		config: {
 			hideTopLabel: true,
@@ -275,6 +275,12 @@ export class StagesComponent implements OnInit {
 
 	numberOfApplicationsToShow($event: any): void {
 		this.applicationsLimits = parseInt($event.event.id, 10);
+		if (Number.isNaN(this.applicationsLimits)) {
+			this.applicationsLimits = 10;
+		}
+		if (this.applicationsLimits > 10) {
+			this.pagination.page = 1;
+		}
 		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
 	}
 
@@ -649,6 +655,8 @@ export class StagesComponent implements OnInit {
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
+		this.formGroup.reset();
+		this.applicationsLimits = 10;
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {

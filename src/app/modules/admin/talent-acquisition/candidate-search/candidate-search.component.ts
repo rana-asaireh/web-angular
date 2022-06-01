@@ -94,6 +94,9 @@ export class CandidateSearchComponent implements OnInit {
 	}
 
 	setCardsLimits(limit: number): void {
+		if (limit > 10) {
+			this.pagination.page = 1;
+		}
 		this.numberOfCardsToShow = limit;
 		this.loadCandidates().subscribe();
 	}
@@ -140,12 +143,13 @@ export class CandidateSearchComponent implements OnInit {
 			term: '',
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
-			limit: this.numberOfCardsToShow,
+			limit: 10,
 		};
 		this.term = '';
 		this.filterFormGroupValue = '';
 		this.selectedCheckboxes = {};
 		this.route.snapshot.queryParams = {};
 		this.initializeCandidateSearch();
+		this.numberOfCardsToShow = 10;
 	}
 }
