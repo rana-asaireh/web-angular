@@ -38,6 +38,7 @@
 
 <ng-template #reasonModal>
 	<hyr-reason-input-modal
+		[enableNotifyCandidate]="false"
 		[config]="modalConfigInput"
 		(confirm)="modalConfirmed($event)"
 		(closeModal)="closeModal()"

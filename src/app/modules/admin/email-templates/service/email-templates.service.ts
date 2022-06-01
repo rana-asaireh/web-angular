@@ -34,6 +34,17 @@ export class EmailTemplatesService {
 			}),
 		);
 	}
+	/**
+	 * get email template item by name
+	 * @return Observable
+	 */
+	getItemByName(name: string | null): Observable<any> {
+		return this.http.get(apiPaths.admin.emailTemplates.getItemByName.replace('{name}', name as string)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 
 	/**
 	 * update email template

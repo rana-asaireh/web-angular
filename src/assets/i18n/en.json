@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "export_dashboard_to_excel": "Generating dashboard report, it will be sent to your email.",
         "export_to_excel_tooltip": "Filtered jobs details will be exported, you can specify the fields from exportable fields tab from settings",
         "total_count": "Total Count",
         "add_new_role": "Add new Role",
@@ -600,13 +601,13 @@
             "jobBenefits_delete": "Job Benefits/Deductions - Delete",
             "jobPost_update": "Job Post - Update",
             "jobApplication_list": "Job Application - List",
-            "jobApplication_add_tag" : "Job Application - Add Tag",
+            "jobApplication_add_tag": "Job Application - Add Tag",
             "jobApplication_show_profile": "Job Application - Show Profile",
             "jobApplication_profile_video": "Job Application - Profile Video",
             "jobApplication_show_job_Details": "Job Application - Show Job Details",
             "jobApplication_show_cv": "Job Application - Show CV",
-            "jobApplication_rate_applicant" : "Job Application - Rate Applicant",
-            "jobApplication_show_applicant_history" : "Job Application - Show Application History",
+            "jobApplication_rate_applicant": "Job Application - Rate Applicant",
+            "jobApplication_show_applicant_history": "Job Application - Show Application History",
             "jobApplication_reject_applicant": "Job Application - Reject Application",
             "jobOffer_generate": "Job Offer - Generate",
             "jobOffer_approver_action": "Job Offer - Approver Action",
@@ -2795,11 +2796,12 @@
         "grading_system7": "7",
         "grading_system100": "100",
         "rejection_reason": "Rejection Reason",
-        "caused_by": "Caused By",
         "on_site_candidate_signature": "on-site candidate signature",
         "disclaimer": "Disclaimer",
         "on_site_candidate_disclaimer": "You are about to submit a signature on behalf of the candidate, your name will be logged in the process logs. Are you sure you want to continue?",
-        "offer_signed_successfully": "Job offer was signed successfully!"
+        "offer_signed_successfully": "Job offer was signed successfully!",
+        "caused_by": "Caused By",
+        "notify_candidate": "Notify candidate"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
@@ -3993,6 +3995,8 @@
         }
     },
     "technical_settings": {
+        "scripts_to_be_added_to_head": "Scripts to be added to head",
+        "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "Company domain",
         "interviews": "Interviews",
         "interview_time_zone": "Interview Time Zone",
@@ -4056,6 +4060,7 @@
         "currency_exchange_url": "Currency Exchange Url",
         "currency_exchange_key": "Currency Exchange Key",
         "filter_by_org": "Filter by Org Structure",
+        "offer_acceptance_reason_required": "Offer acceptance reason required",
         "can_assign_recruiter": "The approver can assign recruiter to the Job",
         "default_language": "Default Language",
         "mfa_enable":"Enable Multi-factor authentication",

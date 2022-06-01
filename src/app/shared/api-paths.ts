@@ -367,6 +367,7 @@ export const apiPaths = {
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
+			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
 		},

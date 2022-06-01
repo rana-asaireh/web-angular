@@ -1,8 +1,14 @@
-@import '../../../styles/variables';
+@import 'src/app/styles/variables';
 .login-container {
-	margin-top: 5px;
+	height: calc(100% - #{$header-height});
 	> div {
 		min-width: 300px;
 		max-width: 400px;
+	}
+}
+@media (max-height: 790px) {
+	.login-container {
+		height: 100%;
+		margin-top: 5px;
 	}
 }
