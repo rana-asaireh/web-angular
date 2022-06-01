@@ -69,7 +69,7 @@
 					classes="btn-outline-primary btn-sm"
 					(clicked)="onSaveClicked()"
 					label="talent_acquisition.save"
-					[disabled]="isVisaDropdown && isCandidate"
+					[disabled]="(isVisaDropdown && isCandidate) || isLoading"
 				></hyr-button>
 				<hyr-button
 					*ngIf="enabledChecklistItem && item.input_definition?.type === DYNAMIC_DOCUMENT"
