@@ -85,8 +85,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
-	requiredItemNumber = 0;
-	requiredItemsName: string[] = [];
+	notRequiredItemNumber = 0;
+	notRequiredItemsName: string[] = [];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -110,6 +110,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
+					// this.prepareItemToCheckIfReady();
 				});
 		}
 	}
@@ -132,7 +133,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.interviewSlot = data.docs[0] as InterviewSlotGET;
 				});
 			}
-			this.setRequiredItemNumber();
+			this.setNotRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
@@ -143,12 +144,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
-	setRequiredItemNumber(): void {
+	setNotRequiredItemNumber(): void {
 		this.currentStage?.categories?.forEach(category => {
 			category?.check_list?.forEach(checklist => {
-				if (checklist.required_field && checklist?.input_definition?.label) {
-					this.requiredItemsName.push(checklist.input_definition.label);
-					this.requiredItemNumber++;
+				if (!checklist.required_field && checklist?.input_definition?.label) {
+					this.notRequiredItemsName.push(checklist.input_definition.label);
+					this.notRequiredItemNumber++;
 				}
 			});
 		});
@@ -505,21 +506,32 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	checklistItemUpdated(): void {
 		this.loadChecklistValues();
-		this.prepareItemToCheckIfReady();
 		this.canShowMoveToNextStageButton(this.application.current_stage);
 	}
 
-	prepareItemToCheckIfReady(): void {
-		console.log(this.requiredItemsName);
-		console.log(this.checklistValues);
+	prepareItemToCheckIfReady(): number {
+		let numberOfNotRequiredNumber = this.notRequiredItemNumber;
+		this.notRequiredItemsName.forEach(item => {
+			const notRequiredItem = this.checklistValues.find(
+				checklistValue => checklistValue.actions[0].input_definition.label === item,
+			);
+			if (notRequiredItem?.actions[0].input_definition.answer) {
+				numberOfNotRequiredNumber--;
+			}
+		});
+		return numberOfNotRequiredNumber;
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
+		let numberOfItems = this.getCheckListItems();
+		if (this.checklistValues && !(numberOfItems === this.checklistValues.length)) {
+			numberOfItems = numberOfItems - this.prepareItemToCheckIfReady();
+		}
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
 		if (
 			(this.checklistValues &&
-				this.getCheckListItems() === this.checklistValues.length &&
+				numberOfItems === this.checklistValues.length &&
 				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
