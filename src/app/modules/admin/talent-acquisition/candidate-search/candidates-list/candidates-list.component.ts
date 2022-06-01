@@ -5,7 +5,7 @@ import { TalentAcquisitionService } from '../../services/talent-acquisition.serv
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LIMIT_10, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -55,7 +55,7 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 	filterSchema!: FilterValueSchema[];
 	websiteSettings!: WebsiteSettings;
 	isCandidateSearch = false;
-	numberOfSelectedCards = 10;
+	numberOfSelectedCards = LIMIT_10;
 	constructor(
 		private candidateSearchService: CandidateSearchService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -82,7 +82,7 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 
 	numberOfCardsUpdated(selectedNumber: number): void {
 		if (Number.isNaN(selectedNumber) || selectedNumber === undefined) {
-			selectedNumber = 10;
+			selectedNumber = LIMIT_10;
 		}
 		this.numberOfSelectedCards = selectedNumber;
 		this.cardLimitUpdated.emit(selectedNumber);
@@ -137,7 +137,7 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		this.processFilterService.resetURLExceptActiveTab();
 		this.searchReset.emit();
 		this.searchBarForm.reset();
-		this.numberOfSelectedCards = 10;
+		this.numberOfSelectedCards = LIMIT_10;
 	}
 
 	submitSearch($event: any): void {

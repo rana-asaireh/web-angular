@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants';
 import {
 	BULK_ACTIONS,
 	FIXED_ROLES,
@@ -105,7 +105,7 @@ export class StagesComponent implements OnInit {
 	msalAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
-	applicationsLimits = 10;
+	applicationsLimits = LIMIT_10;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -276,9 +276,9 @@ export class StagesComponent implements OnInit {
 	numberOfApplicationsToShow($event: any): void {
 		this.applicationsLimits = parseInt($event.event.id, 10);
 		if (Number.isNaN(this.applicationsLimits)) {
-			this.applicationsLimits = 10;
+			this.applicationsLimits = LIMIT_10;
 		}
-		if (this.applicationsLimits > 10) {
+		if (this.applicationsLimits > LIMIT_10) {
 			this.pagination.page = 1;
 		}
 		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
@@ -648,6 +648,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	reset(): void {
+		this.applicationsLimits = 10;
 		this.selectedApplicantsIds = [];
 		this.selectedAll = false;
 		this.setAllSelected(false);
@@ -656,7 +657,6 @@ export class StagesComponent implements OnInit {
 		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 		this.formGroup.reset();
-		this.applicationsLimits = 10;
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {
