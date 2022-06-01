@@ -110,7 +110,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
-					// this.prepareItemToCheckIfReady();
 				});
 		}
 	}
@@ -513,9 +512,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		let numberOfNotRequiredNumber = this.notRequiredItemNumber;
 		this.notRequiredItemsName.forEach(item => {
 			const notRequiredItem = this.checklistValues.find(
-				checklistValue => checklistValue.actions[0].input_definition.label === item,
+				checklistValue => checklistValue?.actions[0]?.input_definition?.label === item,
 			);
-			if (notRequiredItem?.actions[0].input_definition.answer) {
+			if (notRequiredItem?.actions[0]?.input_definition?.answer) {
 				numberOfNotRequiredNumber--;
 			}
 		});
@@ -523,6 +522,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
+		// the item can be required or optional.
+		// if the item is required then the item should have an answer and approval by the approvers
+		// if the item is required then the check if the item is ready works only if the item has an answer
 		let numberOfItems = this.getCheckListItems();
 		if (this.checklistValues && !(numberOfItems === this.checklistValues.length)) {
 			numberOfItems = numberOfItems - this.prepareItemToCheckIfReady();
