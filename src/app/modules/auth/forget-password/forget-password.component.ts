@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
-
+import { environment } from 'src/environments/environment';
 @Component({
 	selector: 'hyr-forget-password',
 	templateUrl: './forget-password.component.html',
@@ -15,12 +15,23 @@ export class ForgetPasswordComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	submitForgetPassword = (email: string) => {
+	forgetPasswordSubmitted(email: any): void {
+		const data = { email, token: '' };
+		grecaptcha.enterprise.ready(() => {
+			grecaptcha.enterprise
+				.execute(environment.recaptchaSiteKey, { action: 'FORGET_PASSWORD' })
+				.then((token: any) => {
+					data.token = token;
+					this.submitForgetPassword(data);
+				});
+		});
+	}
+	submitForgetPassword = (data: { email: string; token: any }) => {
 		this.isLoading = true;
 		this.formSubmittedSuccessfully = false;
 		this.errorMsg = '';
 
-		this.authService.forgetPassword(email).subscribe(
+		this.authService.forgetPassword({ email: data.email, token: data.token }).subscribe(
 			() => {
 				this.isLoading = false;
 				this.formSubmittedSuccessfully = true;
