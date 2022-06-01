@@ -166,6 +166,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareVisaConditions(): void {
 		this.needsVisa = this.checklistAction.isVisaNeeded(this.application, this.item);
+		if (this.needsVisa) {
+			if (this.isCandidate) {
+				this.prepareInputPainterDataForVisaItem(true);
+			} else {
+				this.getSuitableVisas(this.application.jobseeker._id, this.application.job_post._id);
+			}
+		}
 	}
 
 	prepareInputPainterDataForVisaItem(disableForm: boolean): void {
