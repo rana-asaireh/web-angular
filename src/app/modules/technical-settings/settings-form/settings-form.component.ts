@@ -40,8 +40,6 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
 	websiteSettings: any = {};
-	selectedCountryId = '';
-	language = LANGUAGE.EN;
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -303,6 +301,9 @@ export class SettingsFormComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+	selectedCountryId = '';
+	language = LANGUAGE.EN;
+
 	companyDomain: DynamicInput = {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
