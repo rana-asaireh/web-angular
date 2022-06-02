@@ -234,18 +234,20 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 						key: data._id,
 						value: data.translations[this.translateService.currentLang.toUpperCase()]?.name,
 					});
+					this.ref.detectChanges();
 					// allow after the first check
 					this.checkValueExistsOnChange = true;
 				});
 			} else {
 				this.listService
-					.getItem(apiPaths.admin.dropdownValues[this.dropdownKey], valueToLookFor, this.dropdownType)
+					.getItem(apiPaths.admin.dropdownValues[this.dropdownKey], valueToLookFor, this.dropdownType, true)
 					.subscribe(data => {
 						this.fieldSchema.options?.unshift({
 							id: this.fieldSchema.options.length,
 							key: data._id,
 							value: data[this.dropdownType],
 						});
+						this.ref.detectChanges();
 						// allow after the first check
 						this.checkValueExistsOnChange = true;
 					});

@@ -283,6 +283,9 @@ export class ListComponent implements OnInit {
 					(objectToSave as any).experience_to = result.experienceTo || undefined;
 					(objectToSave as any).min = result.min ? Number(result.min) : undefined;
 					(objectToSave as any).max = result.max ? Number(result.max) : undefined;
+					this.extraFields?.forEach((field: DynamicInput) => {
+						(objectToSave as any)[field.key] = result[field.key];
+					});
 
 					this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(
 						() => {
