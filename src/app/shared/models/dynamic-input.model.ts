@@ -62,6 +62,7 @@ export interface DynamicInputConfigs {
 	extensions?: string[];
 	isNgbRadio?: {};
 	values?: any;
+	withDeleted?: boolean;
 }
 
 export interface Validations {

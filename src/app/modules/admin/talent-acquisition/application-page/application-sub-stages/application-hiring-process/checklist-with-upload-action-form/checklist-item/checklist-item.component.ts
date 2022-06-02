@@ -101,6 +101,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		validations: {
 			exists: true,
 		},
+		config: {
+			withDeleted: true,
+		},
 	};
 
 	constructor(

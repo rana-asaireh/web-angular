@@ -240,7 +240,12 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				});
 			} else {
 				this.listService
-					.getItem(apiPaths.admin.dropdownValues[this.dropdownKey], valueToLookFor, this.dropdownType, true)
+					.getItem(
+						apiPaths.admin.dropdownValues[this.dropdownKey],
+						valueToLookFor,
+						this.dropdownType,
+						!!this.inputSchema.config?.withDeleted,
+					)
 					.subscribe(data => {
 						this.fieldSchema.options?.unshift({
 							id: this.fieldSchema.options.length,
