@@ -2231,6 +2231,7 @@
 		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
+        "notify_candidate": "اشعار المرشح",
 		"add_new_tag": "اضف اشارة جديدة",
 		"sort_applicants_by": "ترتيب المتقدمين حسب",
 		"handled_by": "تمت من خلال {{handledBy}}",

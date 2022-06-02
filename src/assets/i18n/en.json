@@ -2337,6 +2337,7 @@
         "additional_information": "Additional Information"
     },
     "talent_acquisition": {
+        "notify_candidate": "Notify Candidate",
         "add_new_tag": "Add New Tag",
         "sort_applicants_by": "Sort Applicants By",
         "or": "or",
