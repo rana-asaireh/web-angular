@@ -516,7 +516,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return this.application.shared[1] && this.application.shared[1].accepted;
 		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
-			return !!(this.activeInterview && this.activeInterview.evaluation.length);
+			return !!(this.activeInterview && this.evaluationResults);
 		}
 		return false;
 	}
