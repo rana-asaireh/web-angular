@@ -362,6 +362,7 @@ export const apiPaths = {
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
+			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
 		},
@@ -433,6 +434,7 @@ export const apiPaths = {
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
+			updateOfferApprovers: environment.apiPath + '/job-applications/{id}/update-approvers',
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,

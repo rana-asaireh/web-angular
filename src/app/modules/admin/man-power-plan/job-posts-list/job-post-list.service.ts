@@ -562,12 +562,8 @@ export class JobPostListService {
 		);
 	}
 
-	exportDashboardJobs(params: string): Observable<{ file_key: string }> {
-		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	exportDashboardJobs(params: string): Observable<object> {
+		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`);
 	}
 
 	generateJobReport(id: string): Observable<{ file_key: string }> {

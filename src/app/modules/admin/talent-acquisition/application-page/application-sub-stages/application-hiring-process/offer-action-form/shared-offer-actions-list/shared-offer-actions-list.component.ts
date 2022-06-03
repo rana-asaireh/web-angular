@@ -10,6 +10,8 @@ import { Pagination } from '@shared/models/pagination.model';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -18,6 +20,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 })
 export class SharedOfferActionsListComponent implements OnInit {
 	@ViewChild('reasonModal') reasonModal: any;
+	websiteSettings: WebsiteSettings | undefined;
 	sharedOffersList!: SharedOffersModels;
 	currentUserId = '';
 	acceptOfferModalReference: NgbModalRef | null = null;
@@ -37,6 +40,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	offerIdToBeAcceptedOrRejected = '';
 	pagination: Pagination = getPaginationInitials();
 	isSuperAdmin = false;
+	isApproveReasonRequired = false;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -44,12 +48,27 @@ export class SharedOfferActionsListComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private userService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.getWebsiteSettings();
 		this.getSharedOffersList();
 		this.currentUserId = this.userService.getUserData().user._id;
 		this.isSuperAdmin = this.userService.isSuperAdmin();
+	}
+
+	checkIfReasonRequired(): void {
+		if (this.websiteSettings) {
+			this.isApproveReasonRequired = this.websiteSettings.offer_acceptance_reason_required;
+		}
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+			this.checkIfReasonRequired();
+		});
 	}
 
 	getSharedOffersList(page: number = 1): void {
@@ -65,22 +84,19 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	acceptOffer(
 		offerId: string,
-		approveData: { pad_signature?: string; signature_image: string; reason: string },
+		approveData: { pad_signature?: string; signature_image: string; reason?: string },
 	): void {
-		if (approveData.reason) {
-			this.applicationDetailService
-				.offerActionForApprovers({ status: 1, offerId, ...(approveData.reason && { ...approveData }) }) // send the reason if it exists
-				.subscribe(() => {
-					this.getSharedOffersList();
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-				});
+		if (!this.isApproveReasonRequired && !approveData.reason) {
+			// if the reason is not required & empty, we should not send the reason to the server so the server does not apply validation to it
+			delete approveData.reason;
 		}
+		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, ...approveData }).subscribe(() => {
+			this.getSharedOffersList();
+			this.toastService.show(this.translateService.instant('talent_acquisition.offer_approved_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
 	}
 
 	openRejectModal(offerId: string): void {
@@ -101,7 +117,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 			.subscribe(data => {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
-
+				modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 				modal.result.then(
 					result => {
 						if (result) {

@@ -40,8 +40,6 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
 	websiteSettings: any = {};
-	selectedCountryId = '';
-	language = LANGUAGE.EN;
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -303,6 +301,9 @@ export class SettingsFormComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+	selectedCountryId = '';
+	language = LANGUAGE.EN;
+
 	companyDomain: DynamicInput = {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
@@ -319,6 +320,14 @@ export class SettingsFormComponent implements OnInit {
 	canAssignRecruiter: DynamicInput = {
 		key: 'can_assign_recruiter',
 		label: 'technical_settings.can_assign_recruiter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	offerAcceptanceReasonRequired: DynamicInput = {
+		key: 'offer_acceptance_reason_required',
+		label: 'technical_settings.offer_acceptance_reason_required',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -449,6 +458,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_domain = websiteSettings?.company_domain || '';
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
+			formValue.offer_acceptance_reason_required = !!websiteSettings.offer_acceptance_reason_required;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.add_job = websiteSettings.add_job;
 			this.ref.detectChanges();
@@ -612,6 +622,7 @@ export class SettingsFormComponent implements OnInit {
 				currency_exchange_key: this.formGroup.value.currency_exchange_key,
 				company_domain: this.formGroup.getRawValue().company_domain,
 				filter_by_org: this.formGroup.value.filter_by_org,
+				offer_acceptance_reason_required: this.formGroup.value.offer_acceptance_reason_required,
 				default_language: this.formGroup.value.default_language,
 				add_job: this.formGroup.value.add_job,
 			};

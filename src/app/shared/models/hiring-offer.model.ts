@@ -31,6 +31,7 @@ export interface ApproversData extends WithFullName {
 	reason?: string;
 	shared_at: Date;
 	order: number;
+	approver: Admin;
 }
 export interface OfferLetter {
 	_id: string;
@@ -61,4 +62,5 @@ export interface HiringOfferModel {
 	job_seeker: JobSeeker;
 	offer_file?: string;
 	routing_doc_file?: string;
+	approvers_updated?: boolean;
 }

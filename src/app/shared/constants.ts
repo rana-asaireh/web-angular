@@ -255,6 +255,7 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 	JOB_POST_REPORT: 'jobPost_report',
+	JOB_APPLICATION_UPDATE_APPROVERS: 'jobApplication_update_approvers',
 	SCORING_CRITERIA: 'scoringCriteria',
 };
 
@@ -911,4 +912,12 @@ export const OFFER_STATUS = {
 	ACCEPTED: 1,
 	PENDING: 2,
 	WAITING: 3,
+};
+
+export const EMAIL = {
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE: 'your job application has been moved to onboarding stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE: 'your job application has been moved to successful stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:
+		'your job application has been moved to unsuccessful stage',
 };
