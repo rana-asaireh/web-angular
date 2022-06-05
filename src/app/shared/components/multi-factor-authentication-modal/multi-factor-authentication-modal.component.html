@@ -1,10 +1,11 @@
-<div *ngIf="header" class="modal-header border-0">
-	<h5 class="modal-title m-auto text-nowrap" id="modal-title">{{ header }}</h5>
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto text-nowrap" id="modal-title">{{ 'login.mfa_header ' | translate }}</h5>
 </div>
 <div class="modal-body text-center font-weight-bold">
-	<p>{{ bodyParagraph }}</p>
+	<p *ngIf="qrCode">{{ 'login.scan_qr_Code' | translate }}</p>
+	<p *ngIf="!qrCode">{{ 'login.enter_code' | translate }}</p>
 	<form [formGroup]="formGroup" class="text-left d-flex justify-content-center align-items-md-center flex-column">
-		<img [src]="qrCode" alt="" *ngIf="qrCode" />
+		<img [src]="qrCode" alt="QR code that needs to be scanned through google authenticator" *ngIf="qrCode" />
 		<hyr-dynamic-input-painter
 			[formGroup]="formGroup"
 			[inputData]="multiFactorAuthenticationCode"

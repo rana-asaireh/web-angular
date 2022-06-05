@@ -1,11 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
-import { TranslateService } from '@ngx-translate/core';
-
+import { User } from '@shared/models/user.model';
 export enum actions {
 	disableMultiFactorAuthentication,
 	verifyMultiFactorAuthentication,
@@ -16,18 +15,12 @@ export enum actions {
 	templateUrl: './multi-factor-authentication-modal.component.html',
 	styleUrls: ['./multi-factor-authentication-modal.component.scss'],
 })
-export class MultiFactorAuthenticationModalComponent implements OnInit {
-	header: string = this.translateService.instant('login.mfa_header');
+export class MultiFactorAuthenticationModalComponent {
 	qrCode = '';
-	user: any = '';
-	bodyParagraph: any = this.translateService.instant(this.qrCode ? 'login.scan_qr_Code' : 'login.enter_code');
+	user!: User;
 	formGroup = new FormGroup({});
 	action: actions = actions.verifyMultiFactorAuthentication;
-	constructor(
-		public modal: NgbActiveModal,
-		private authService: AuthService,
-		private translateService: TranslateService,
-	) {}
+	constructor(public modal: NgbActiveModal, private authService: AuthService) {}
 	multiFactorAuthenticationCode: DynamicInput = {
 		key: 'multi_factor_authentication_code',
 		label: 'login.mfa_label',
@@ -41,7 +34,6 @@ export class MultiFactorAuthenticationModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	ngOnInit(): void {}
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {

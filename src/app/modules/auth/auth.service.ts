@@ -56,7 +56,7 @@ export class AuthService {
 				apiPaths.auth.forgetPassword,
 				{
 					email: forgetPasswordFormData.email,
-					resetMultiFactorAuthentication: forgetPasswordFormData.resetMultiFactorAuthentication,
+					reset_multi_factor_authentication: forgetPasswordFormData.resetMultiFactorAuthentication,
 				},
 				this.httpOptions,
 			)
@@ -300,7 +300,12 @@ export class AuthService {
 	 * checks mfa if enabled
 	 * @return Observable
 	 */
-	checkMultiFactorAuthentication(loginData: any): Observable<any> {
+	checkMultiFactorAuthentication(loginData: {
+		email: string;
+		password: string;
+		token: string;
+		mfa: boolean;
+	}): Observable<any> {
 		return this.http.post(
 			apiPaths.auth.checkMultiFactorAuthentication,
 			{

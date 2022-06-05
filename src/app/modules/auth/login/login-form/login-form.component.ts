@@ -45,7 +45,12 @@ export class LoginFormComponent implements OnInit {
 		label: 'login.remember_me',
 		config: { hideTopLabel: true },
 	});
-	formData: { mfa: boolean } = { mfa: false };
+	formData: { email: string; password: string; token: string; mfa: boolean } = {
+		mfa: false,
+		email: '',
+		password: '',
+		token: '',
+	};
 	websiteSettings: any = {};
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 	constructor(

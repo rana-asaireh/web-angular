@@ -326,9 +326,9 @@ export class CurrentUserService {
 	 * set user's multi-factor authentication true or false
 	 * @returns void
 	 */
-	setMultiFactorAuthentication(mfaEnabled: boolean): void {
+	setMultiFactorAuthentication(isMfaEnabled: boolean): void {
 		const currentUserData = this.getUserData();
-		currentUserData.user.multi_factor_authentication_enabled = mfaEnabled;
+		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
 		const rememberMe = !!currentUserData;
 		this.setUserData(currentUserData, rememberMe);
 	}
