@@ -308,7 +308,6 @@ export class AuthService {
 			{
 				email: loginData.email,
 				password: loginData.password,
-				token: loginData.token,
 				mfa: loginData.mfa,
 			},
 			this.httpOptions,
