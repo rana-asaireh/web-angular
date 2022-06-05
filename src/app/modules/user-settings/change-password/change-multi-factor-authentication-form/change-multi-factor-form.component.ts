@@ -33,6 +33,7 @@ export class ChangeMultiFactorFormComponent implements OnInit {
 		});
 		this.userData = this.currentUserService.getUserData();
 	}
+
 	enableMultiFactorAuthentication(): void {
 		this.isLoading = true;
 		this.authService.enableMultiFactorAuthentication({ user: this.userData.user }).subscribe(data => {

@@ -7,6 +7,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { UserData, User } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
+import { LoginData } from '@shared/models/login-data';
+import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 
 @Injectable({
 	providedIn: 'root',
@@ -300,12 +302,7 @@ export class AuthService {
 	 * checks mfa if enabled
 	 * @return Observable
 	 */
-	checkMultiFactorAuthentication(loginData: {
-		email: string;
-		password: string;
-		token: string;
-		mfa: boolean;
-	}): Observable<any> {
+	checkMultiFactorAuthentication(loginData: LoginData): Observable<any> {
 		return this.http.post(
 			apiPaths.auth.checkMultiFactorAuthentication,
 			{
@@ -322,12 +319,12 @@ export class AuthService {
 	 * verifies mfa
 	 * @return Observable
 	 */
-	verifyCode(loginData: any): Observable<any> {
+	verifyCode(verifyData: VerifyMfaData): Observable<any> {
 		return this.http.put(
 			apiPaths.auth.checkMultiFactorAuthentication,
 			{
-				id: loginData.user_id,
-				code: loginData.formGroup.multi_factor_authentication_code,
+				id: verifyData.user_id,
+				code: verifyData.formGroup.multi_factor_authentication_code,
 			},
 			this.httpOptions,
 		);
@@ -336,12 +333,12 @@ export class AuthService {
 	 * disable multiFactor authentication
 	 * @return Observable
 	 */
-	disableMultiFactorAuthentication(userData: any): Observable<any> {
+	disableMultiFactorAuthentication(verifyData: VerifyMfaData): Observable<any> {
 		return this.http.put(
 			apiPaths.auth.disableMultiFactorAuthentication,
 			{
-				id: userData.user_id,
-				code: userData.formGroup.multi_factor_authentication_code,
+				id: verifyData.user_id,
+				code: verifyData.formGroup.multi_factor_authentication_code,
 			},
 			this.httpOptions,
 		);
@@ -350,7 +347,7 @@ export class AuthService {
 	 * enable multiFactor authentication
 	 * @return Observable
 	 */
-	enableMultiFactorAuthentication(userData: any): Observable<any> {
+	enableMultiFactorAuthentication(userData: { user: User }): Observable<any> {
 		return this.http.put(
 			apiPaths.auth.enableMultiFactorAuthentication,
 			{
@@ -364,12 +361,12 @@ export class AuthService {
 	 * Submit a request to reset multi factor authentication
 	 * @return Observable
 	 */
-	resetMultiFactorAuthentication(restPasswordData: any): Observable<any> {
+	resetMultiFactorAuthentication(restPasswordData: { userId?: string; token?: string }): Observable<any> {
 		return this.http
 			.put(
 				apiPaths.auth.resetMultiFactorAuthentication
-					.replace('{id}', restPasswordData.userId)
-					.replace('{token}', restPasswordData.token),
+					.replace('{id}', restPasswordData.userId ?? '')
+					.replace('{token}', restPasswordData.token ?? ''),
 				this.httpOptions,
 			)
 			.pipe(

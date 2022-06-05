@@ -12,7 +12,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
 	actions,
 	MultiFactorAuthenticationModalComponent,
-} from '../../../../shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
+} from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
