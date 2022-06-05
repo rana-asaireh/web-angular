@@ -361,18 +361,22 @@ export class AuthService {
 	 * Submit a request to reset multi factor authentication
 	 * @return Observable
 	 */
-	resetMultiFactorAuthentication(restPasswordData: { userId?: string; token?: string }): Observable<any> {
-		return this.http
-			.put(
-				apiPaths.auth.resetMultiFactorAuthentication
-					.replace('{id}', restPasswordData.userId ?? '')
-					.replace('{token}', restPasswordData.token ?? ''),
-				this.httpOptions,
-			)
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	resetMultiFactorAuthentication(restPasswordData: { userId: string | null; token: string | null }): Observable<any> {
+		if (restPasswordData.userId && restPasswordData.token) {
+			return this.http
+				.put(
+					apiPaths.auth.resetMultiFactorAuthentication
+						.replace('{id}', restPasswordData.userId)
+						.replace('{token}', restPasswordData.token),
+					this.httpOptions,
+				)
+				.pipe(
+					map((data: any) => {
+						return data;
+					}),
+				);
+		} else {
+			return Observable.throw(new Error('userId and token is not valid'));
+		}
 	}
 }
