@@ -1931,7 +1931,7 @@
 		"email_sent_to_you": "تم إرسال بريد إلكتروني إليك لإعادة تعيين كلمة المرور الخاصة بك.",
 		"enter_email_to_send_reset_link": "أدخل عنوان بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور.",
 		"email_sent_msg": "تحقق من بريدك الإلكتروني بحثًا عن رابط لإعادة تعيين كلمة المرور الخاصة بك.",
-		"go_to_login": "انتقل إلى تسجيل الدخولn"
+		"go_to_login": "انتقل إلى تسجيل الدخول"
 	},
 	"reset_password": {
 		"reset_password": "إعادة تعيين كلمة المرور",
@@ -1940,7 +1940,9 @@
 		"change_password": "تغيير كلمة السر",
 		"password_updated_successfully": "لقد تم تحديث كلمة السر الخاصة بك بنجاح",
 		"go_to_login": "انتقل إلى تسجيل الدخول",
-		"cancel": "إلغاء"
+		"cancel": "إلغاء",
+		"reset_multi_factor_code": "اعادة ضبط كود المصادقة المتعددة"
+
 	},
 	"reset_multi_factor_authentication":{
         "reset_multi_factor_updated_successfully": "تم اعادة ضبط المصادقة متعددة العوامل"

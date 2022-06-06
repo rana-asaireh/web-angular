@@ -24,15 +24,26 @@ export class ForgetPasswordFormComponent implements OnInit {
 		validation: { required: true },
 		config: { hideTopLabel: true },
 	});
-	formData: { resetMultiFactorAuthentication: boolean; email: string } = {
-		resetMultiFactorAuthentication: false,
+	formData: { emailType: string; email: string } = {
+		emailType: '',
 		email: '',
 	};
-	resetMultiFactorAuthentication: DynamicInput = {
-		key: 'resetMultiFactorAuthentication',
-		label: 'login.reset_multi_factor_code',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: { hideTopLabel: true, classes: 'text-dark ' },
+	emailType: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		key: 'emailType',
+		label: '',
+		config: {
+			classes: 'mt-2',
+			hideTopLabel: true,
+			isNgbRadio: false,
+			vertical: true,
+			values: [
+				{ value: 'resetMFA', label: 'reset_password.reset_multi_factor_code' },
+				{ value: 'resetPassword', label: 'reset_password.reset_password' },
+			],
+		},
+
+		validations: { exists: true },
 	};
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
@@ -45,7 +56,7 @@ export class ForgetPasswordFormComponent implements OnInit {
 	// on submit forget password form will send the data to forget password page
 	onSubmit = () => {
 		this.formData = this.form.value;
-		this.formData.resetMultiFactorAuthentication = !!this.formData.resetMultiFactorAuthentication;
+		this.formData.emailType = this.formData.emailType;
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};

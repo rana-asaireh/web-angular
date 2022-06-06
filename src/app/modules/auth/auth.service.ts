@@ -49,16 +49,13 @@ export class AuthService {
 	 * Submit email request to rest the account
 	 * @return Observable
 	 */
-	forgetPassword(forgetPasswordFormData: {
-		resetMultiFactorAuthentication: boolean;
-		email: string;
-	}): Observable<any> {
+	forgetPassword(forgetPasswordFormData: { emailType: string; email: string }): Observable<any> {
 		return this.http
 			.post(
 				apiPaths.auth.forgetPassword,
 				{
 					email: forgetPasswordFormData.email,
-					reset_multi_factor_authentication: forgetPasswordFormData.resetMultiFactorAuthentication,
+					emailType: forgetPasswordFormData.emailType,
 				},
 				this.httpOptions,
 			)
