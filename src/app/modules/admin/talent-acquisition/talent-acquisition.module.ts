@@ -83,6 +83,8 @@ import { MoveToUnsuccessfulModalComponent } from './application-page/application
 import { OnSiteCandidateSignatureComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/on-site-candidate-signature/on-site-candidate-signature.component';
 import { SortingCriteriaModule } from '../sorting-criteria/sorting-criteria.module';
 import { SurveyTableComponent } from '../survey-builder/survey-table/survey-table.component';
+import { ShareOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/share-offer-modal/share-offer-modal.component';
+
 const declarations = [
 	StagesComponent,
 	StagesListComponent,
@@ -138,6 +140,7 @@ const declarations = [
 	FoldersDetailsComponent,
 	SharedOfferActionsListComponent,
 	OffersListHistoryComponent,
+	ShareOfferModalComponent,
 	EvaluationResultsComponent,
 	CandidatesListComponent,
 	CandidateProfileComponent,
@@ -160,9 +163,10 @@ const declarations = [
 	DynamicDocumentModalComponent,
 	ApplicationDocumentsComponent,
 	OnSiteCandidateSignatureComponent,
+	MoveToUnsuccessfulModalComponent,
 ];
 @NgModule({
-	declarations: [...declarations, MoveToUnsuccessfulModalComponent],
+	declarations: [...declarations],
 	imports: [
 		CommonModule,
 		TalentAcquisitionRoutingModule,

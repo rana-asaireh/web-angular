@@ -1,5 +1,6 @@
 {
     "dashboard": {
+        "export_dashboard_to_excel": "Generating dashboard report, it will be sent to your email.",
         "export_to_excel_tooltip": "Filtered jobs details will be exported, you can specify the fields from exportable fields tab from settings",
         "total_count": "Total Count",
         "add_new_role": "Add new Role",
@@ -410,6 +411,7 @@
         "change_logo": "Change Logo",
         "templates": "Templates",
         "roles": {
+            "jobApplication_update_approvers": "Update Offer Approvers",
             "scoringCriteria": "Scoring Criteria",
             "agencies_employees_create": "Agencies employees create",
             "agencies_employees_update": "Agencies employees update",
@@ -2393,6 +2395,7 @@
         "additional_information": "Additional Information"
     },
     "talent_acquisition": {
+        "notify_candidate": "Notify Candidate",
         "add_new_tag": "Add New Tag",
         "sort_applicants_by": "Sort Applicants By",
         "or": "or",
@@ -2703,6 +2706,7 @@
         "please_add_joining_date": "Please Add Your Joining Date",
         "approve_offer": "Approve Offer",
         "offer_shared_with_approver": "Offer Shared with approver",
+        "offer_approvers_updated_successfully": "Offer Approvers Updated Successfully",
         "at_stage": "At stage",
         "funnel_analytics": "Funnel Analytics",
         "rate": "Rate",
@@ -2845,17 +2849,13 @@
         "manual": "Manual",
         "generated": "Generated",
         "generated_hint": "Link generation is only supported to work and school accounts",
+        "update_and_share": "Update And Share",
         "grading_system": "Grading System",
         "grading_system4": "4",
         "grading_system5": "5",
         "grading_system7": "7",
         "grading_system100": "100",
-        "rejection_reason": "Rejection Reason",
-        "caused_by": "Caused By",
-        "on_site_candidate_signature": "on-site candidate signature",
-        "disclaimer": "Disclaimer",
-        "on_site_candidate_disclaimer": "You are about to submit a signature on behalf of the candidate, your name will be logged in the process logs. Are you sure you want to continue?",
-        "offer_signed_successfully": "Job offer was signed successfully!"
+        "rejection_reason": "Rejection Reason"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
@@ -4049,6 +4049,8 @@
         }
     },
     "technical_settings": {
+        "scripts_to_be_added_to_head": "Scripts to be added to head",
+        "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "Company domain",
         "interviews": "Interviews",
         "interview_time_zone": "Interview Time Zone",
@@ -4112,6 +4114,7 @@
         "currency_exchange_url": "Currency Exchange Url",
         "currency_exchange_key": "Currency Exchange Key",
         "filter_by_org": "Filter by Org Structure",
+        "offer_acceptance_reason_required": "Offer acceptance reason required",
         "can_assign_recruiter": "The approver can assign recruiter to the Job",
         "default_language": "Default Language"
     },

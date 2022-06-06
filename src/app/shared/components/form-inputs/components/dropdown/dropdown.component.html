@@ -77,16 +77,15 @@
 
 	<div class="input-group" *ngIf="input?.config?.isTagMenu && !input?.config?.withCheckboxes">
 		<ng-select
+			#select
 			class="select-menu w-100"
+			bindLabel="name"
 			[items]="input.options || tagsList"
 			[formControlName]="input.key"
-			(change)="dropdownChanged.emit($event)"
-			(add)="addTag.emit($event)"
 			[addTag]="addNewTag"
 			[hideSelected]="true"
 			[multiple]="true"
 			[clearable]="input?.config?.canClearAll"
-			bindLabel="name"
 			[placeholder]="
 				input['placeholder']
 					? input?.config?.translationsPrefix
@@ -96,6 +95,9 @@
 					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 					: (input['label'] | translate)
 			"
+			(change)="dropdownChanged.emit($event)"
+			(add)="addTag.emit($event)"
+			(search)="searched($event)"
 			(scrollToEnd)="scrolledToEnd()"
 			[maxSelectedItems]="input.config?.maxSelectedItems"
 			(remove)="removed($event)"

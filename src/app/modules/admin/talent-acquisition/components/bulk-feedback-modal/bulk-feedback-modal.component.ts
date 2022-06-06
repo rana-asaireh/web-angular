@@ -9,7 +9,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
-
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -101,6 +100,17 @@ export class BulkFeedbackModalComponent implements OnInit {
 		],
 	};
 
+	notifyCandidate: DynamicInput = {
+		key: 'notify_candidate',
+		label: 'talent_acquisition.notify_candidate',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
@@ -167,12 +177,20 @@ export class BulkFeedbackModalComponent implements OnInit {
 		}
 	}
 
-	submitForm(rejectionReason: { reason?: string; caused_by?: string; rejection_reason?: string } = {}): void {
+	submitForm(
+		rejectionReason: {
+			reason?: string;
+			caused_by?: string;
+			rejection_reason?: string;
+			notify_candidate?: boolean;
+		} = {},
+	): void {
 		this.formSubmitted.emit({
 			selectedStage: this.formGroup.value.stage,
 			filter: this.formGroup.value.filter,
 			range: this.sliderRange,
 			selectionCriteria: this.formGroup.value.selectionCriteria,
+			notify_candidate: this.formGroup.value.notify_candidate,
 			...rejectionReason,
 		});
 	}

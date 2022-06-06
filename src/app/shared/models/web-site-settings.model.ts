@@ -20,7 +20,8 @@ export interface WebsiteSettings {
 	default_currency_obj: Currency;
 	default_values?: WebsiteSettingsDefaultValues;
 	show_national_id?: boolean;
-	script?: string;
+	head_scripts?: string;
+	body_scripts?: string;
 	default_social_sharing_image?: string;
 	main_site_title?: string;
 	site_description?: string;
@@ -42,6 +43,7 @@ export interface WebsiteSettings {
 	hidden_fields: string[];
 	show_routing_docs?: boolean;
 	filter_by_org: boolean;
+	offer_acceptance_reason_required: boolean;
 	bayanati_settings?: {
 		enabled: boolean;
 	};

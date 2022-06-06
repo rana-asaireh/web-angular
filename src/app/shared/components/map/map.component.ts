@@ -13,8 +13,9 @@ export class MapComponent implements OnInit, OnChanges {
 	@Input() height = '';
 	apiKey = environment.googleMapsApiKey;
 	srcUrl: any;
-	loading = true;
+	loading = false;
 	errorOcurred = false;
+	iframeElement: HTMLElement | null = null;
 
 	constructor(private sanitizer: DomSanitizer) {}
 
@@ -30,7 +31,6 @@ export class MapComponent implements OnInit, OnChanges {
 			this.srcUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
 				`${environment.googleMapsApiPath}?key=${this.apiKey}&q=${this.placeToSearchFor}`,
 			);
-			this.loading = true;
 		}
 	}
 

@@ -101,7 +101,7 @@ export class TalentAcquisitionService {
 	 */
 	rejectCandidate(
 		applicationId: string,
-		reason: { reason?: string; caused_by: string; rejection_reason: string },
+		reason: { reason?: string; caused_by: string; rejection_reason: string; notify_candidate: boolean },
 	): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
@@ -464,9 +464,10 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	moveToStage(applicationId: string, stageId: string): Observable<any> {
+	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean): Observable<any> {
 		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, {
 			stage: stageId,
+			notifyCandidate,
 		});
 	}
 
