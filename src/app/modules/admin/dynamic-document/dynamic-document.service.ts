@@ -80,6 +80,7 @@ export class DynamicDocumentService {
 						apiPaths.admin.dropdownValues.hospital,
 						hospitalId,
 						DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+						true,
 					),
 				);
 			}
