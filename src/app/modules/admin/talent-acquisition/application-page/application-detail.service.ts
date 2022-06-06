@@ -137,6 +137,24 @@ export class ApplicationDetailService {
 	}
 
 	/**
+	 * update offer approvers
+	 * @return Observable
+	 */
+	updateOfferApprovers($event: any): Observable<any> {
+		return this.http.put(
+			apiPaths.admin.talentAcquisition.updateOfferApprovers.replace('{id}', $event.applicationId),
+			{
+				approvers: $event.approvers.map((approver: { approver: string }, index: number) => {
+					return {
+						approver: approver.approver,
+						order: index,
+					};
+				}),
+			},
+		);
+	}
+
+	/**
 	 * generate salary scale
 	 * @return Observable
 	 */

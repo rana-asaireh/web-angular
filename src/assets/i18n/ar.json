@@ -1,6 +1,6 @@
 {
 	"dashboard": {
-		"export_dashboard_to_excel": " جار إنشاء تقرير تفاصيل الوظائف, سيتم إرساله إلى بريدك الإلكرتوني",
+		"export_dashboard_to_excel": " جار إنشاء تقرير تفاصيل الوظائف, سيتم إرساله إلى بريدك الالكتروني",
 		"export_to_excel_tooltip": "سيتم تصدير تفاصيل الوظائف التي ظهرت من نتائج البحث ، ويمكنك تحديد الحقول من خلال الحقول القابلة للتصدير من الإعدادات",
 		"total_count": "المجموع الكلي",
 		"add_new_role": "أضف دورًا جديدًا",
@@ -396,7 +396,8 @@
 		"change_logo": "تغيير الشعار",
 		"templates": "القوالب",
 		"roles": {
-            "scoringCriteria": "معيار الترتيب",
+			"scoringCriteria": "معيار الترتيب",
+            "jobApplication_update_approvers": "تحديث موافقو العرض",
 			"agencies_employees_create": "انشاء موظفو وكالات",
 			"agencies_employees_update": "تعديل موظفو الوكالات",
 			"agencies_employees_delete": "حذف موظفو الوكالات",
@@ -1591,7 +1592,7 @@
 		"Document": "المستند"
 	},
 	"job_seeker": {
-		"view_job_details_button": "تفاصيل المقابلة",
+		"view_job_details_button": "تفاصيل الوظيفة",
 		"interview_details": "تفاصيل المقابلة",
 		"contact_details": "معلومات التواصل",
 		"view_all_jobs": "عرض جميع الوظائف",
@@ -2230,6 +2231,7 @@
 		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
+        "notify_candidate": "اشعار المرشح",
 		"add_new_tag": "اضف اشارة جديدة",
 		"sort_applicants_by": "ترتيب المتقدمين حسب",
 		"handled_by": "تمت من خلال {{handledBy}}",
@@ -2548,6 +2550,7 @@
 		"please_add_your_signature": "الرجاء اضافة توقيعك",
 		"please_add_joining_date": "الرجاء ادخال تاريخ انضمامك",
 		"offer_shared_with_approver": "عرض مشترك مع الموافق",
+        "offer_approvers_updated_successfully": "تم تحديث موافقو العرض بنجاح",
 		"at_stage": "في المرحلة",
 		"funnel_analytics": "تحليلات القمع",
 		"rate": "معدل",
@@ -2675,18 +2678,13 @@
 		"manual": "يدوي",
 		"generated": "تلقائي",
 		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
+        "update_and_share": "تحديث و مشاركة",
 		"grading_system": "نظام الدرجات",
 		"grading_system4": "4",
 		"grading_system5": "5",
 		"grading_system7": "7",
 		"grading_system100": "100",
-		"rejection_reason": "سبب الرفض",
-		"caused_by": "تمت بسبب",
-		"on_site_candidate_signature": "توقيع المرشح على الفور",
-		"disclaimer": "إخلاء مسؤولية",
-		"on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
-		"offer_signed_successfully": "تم توقع العرض بنجاح!",
-		"notify_candidate": "اشعار المرشح"
+		"rejection_reason": "سبب الرفض"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
@@ -3823,6 +3821,8 @@
 		}
 	},
 	"technical_settings": {
+		"scripts_to_be_added_to_head": "Scripts to be added to head",
+		"scripts_to_be_added_to_body": "Scripts to be added to body",
 		"company_domain": "دومين الشركة",
 		"interviews": "المقابلات",
 		"interview_time_zone": "المنطقة الزمنية للمقابلة",
@@ -3886,6 +3886,7 @@
 		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
 		"can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
 		"offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
+		"can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
 		"default_language": "اللغة الافتراضية"
 	},
 	"data_translations": {

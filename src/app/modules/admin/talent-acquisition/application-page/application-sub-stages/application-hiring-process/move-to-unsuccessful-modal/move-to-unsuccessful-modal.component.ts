@@ -2,8 +2,10 @@ import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ALL_OPTIONS_ID, CAUSED_BY, INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants';
+import { ALL_OPTIONS_ID, CAUSED_BY, EMAIL, INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { EmailTemplate } from '@shared/models/templates';
+import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
 
 @Component({
 	selector: 'hyr-move-to-unsuccessful-modal',
@@ -13,6 +15,15 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() stage?: string;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
+	emailTemplate: EmailTemplate = {
+		_id: '',
+		content: '',
+		name: '',
+		subject: '',
+		email_variables: [],
+		email_enabled: false,
+	};
+	enableNotifyCandidate = false;
 	reason: DynamicInput = {
 		key: 'reason',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
@@ -48,12 +59,24 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 			exists: true,
 		},
 	};
+
+	notifyCandidate: DynamicInput = {
+		key: 'notify_candidate',
+		label: 'talent_acquisition.notify_candidate',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	formGroup: FormGroup = new FormGroup({});
 
 	constructor(
 		public modal: NgbActiveModal,
 		private translateService: TranslateService,
 		private ref: ChangeDetectorRef,
+		private emailTemplatesService: EmailTemplatesService,
 	) {}
 
 	ngOnInit(): void {
@@ -61,6 +84,15 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		this.formGroup.patchValue({
 			[this.causedBy.key]: CAUSED_BY.APPLICANT,
 		});
+		this.getEmailTemplate();
+	}
+
+	getEmailTemplate(): void {
+		this.emailTemplatesService
+			.getItemByName(EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE)
+			.subscribe((data: EmailTemplate[]) => {
+				this.emailTemplate = data[0];
+			});
 	}
 
 	rejectionReasonChanged(): void {
