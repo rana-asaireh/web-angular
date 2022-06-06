@@ -18,6 +18,11 @@
 		></hyr-form-input>
 		<hyr-form-input [input]="hiringManagers" [form]="form" class="mb-3"></hyr-form-input>
 		<hyr-form-input [input]="approvers" [form]="form" class="mb-3"></hyr-form-input>
-		<hyr-form-input [input]="canAssignRecruiter" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input
+			*ngIf="enableAssignRecruiter"
+			[input]="canAssignRecruiter"
+			[form]="form"
+			class="mb-3"
+		></hyr-form-input>
 	</div>
 </form>

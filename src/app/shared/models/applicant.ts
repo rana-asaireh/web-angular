@@ -19,6 +19,7 @@ import { Item } from './dropdown-values.model';
 import { User } from './user.model';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Translation } from '@shared/models/translations.model';
+import { ApproversData } from '@shared/models/hiring-offer.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -189,6 +190,7 @@ export interface Applicant {
 	interview?: string;
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
+	approvers: ApproversData[];
 }
 
 export interface UploadedBy {
