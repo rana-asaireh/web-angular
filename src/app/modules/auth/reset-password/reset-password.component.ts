@@ -22,7 +22,7 @@ export class ResetPasswordComponent implements OnInit {
 		// Get user id, token from the link
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
-		this.actionType = this.activatedRoute.snapshot.queryParamMap.get('actionType');
+		this.actionType = this.activatedRoute.snapshot.queryParamMap.get('type');
 		if (this.actionType === 'resetMultiFactorAuthentication') {
 			this.authService
 				.resetMultiFactorAuthentication({
