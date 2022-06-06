@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SURVEY_STATUS } from '@shared/constants';
 import { SurveyGetModel, Surveys } from '@shared/models/survey.model';
@@ -13,8 +13,9 @@ import { SurveyLayoutPreviewComponent } from '../survey-builder-layout-list/surv
 	templateUrl: './survey-table.component.html',
 	styleUrls: ['./survey-table.component.scss'],
 })
-export class SurveyTableComponent implements OnInit {
+export class SurveyTableComponent implements OnInit, OnChanges {
 	@Input() applicationId!: string;
+	@Input() surveysSubmitted = false;
 	columns: TableColumn[] = [];
 	rows: TableRow[] = [];
 	surveysList: Surveys | null = null;
@@ -44,6 +45,13 @@ export class SurveyTableComponent implements OnInit {
 			this.getTableData();
 		});
 	}
+
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (simpleChanges.surveysSubmitted?.currentValue) {
+			this.getTableData();
+		}
+	}
+
 	getTableData(): void {
 		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe((res: any) => {
 			this.surveysList = res;

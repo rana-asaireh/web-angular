@@ -118,12 +118,14 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 			{ _id: SURVEY_USER_ROLES_OPTIONS.CANDIDATE, option: SURVEY_USER_ROLES_OPTIONS.CANDIDATE },
 			{ _id: SURVEY_USER_ROLES_OPTIONS.RECRUITER, option: SURVEY_USER_ROLES_OPTIONS.RECRUITER },
 		];
+		// if the job application has onboarding officer then add officer as option to user roles dropdown list
 		if (this.isApplicationHasOnboardingOfficer) {
 			this.userRolesOptions.push({
 				_id: SURVEY_USER_ROLES_OPTIONS.OFFICER,
 				option: SURVEY_USER_ROLES_OPTIONS.OFFICER,
 			});
 		}
+		// if the job application shared with agency then add agency as option to user roles dropdown list
 		if (this.isApplicationSharedWithAgency) {
 			this.userRolesOptions.push({
 				_id: SURVEY_USER_ROLES_OPTIONS.AGENCY,

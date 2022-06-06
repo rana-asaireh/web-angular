@@ -46,7 +46,10 @@
 		></hyr-button>
 		<div class="col-12">
 			<div *ngIf="showAddSurveysButton()" class="mb-3">
-				<hyr-survey-table [applicationId]="application._id"></hyr-survey-table>
+				<hyr-survey-table
+					[applicationId]="application._id"
+					[surveysSubmitted]="surveysSubmitted"
+				></hyr-survey-table>
 			</div>
 			<hyr-shared-action
 				[application]="application"
