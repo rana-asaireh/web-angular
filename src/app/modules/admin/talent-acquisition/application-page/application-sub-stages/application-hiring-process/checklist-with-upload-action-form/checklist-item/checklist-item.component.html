@@ -40,6 +40,7 @@
 			[inputData]="hospitalsInput"
 			[formGroup]="formGroup"
 			(dropDownChanged)="saveItem()"
+			[disabled]="!enabledChecklistItem"
 		></hyr-dynamic-input-painter>
 		<hyr-form-input
 			*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type"
@@ -89,7 +90,7 @@
 				></hyr-button>
 				<hyr-button
 					*ngIf="canViewDynamicDocument()"
-					classes="btn-outline-primary"
+					classes="btn-outline-primary mx-1"
 					(clicked)="viewFile()"
 					label="talent_acquisition.view"
 				></hyr-button>
