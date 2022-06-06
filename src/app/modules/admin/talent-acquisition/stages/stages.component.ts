@@ -89,7 +89,7 @@ export class StagesComponent implements OnInit {
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
-		private route: ActivatedRoute,
+		public route: ActivatedRoute,
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
@@ -108,25 +108,7 @@ export class StagesComponent implements OnInit {
 				this.getJobDetails(this.jobId, true);
 			}
 		});
-		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			console.log('location.search', location.search);
-			this.activeStage =
-				this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
-			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
-			const newSelectedPageInUrl = +(params.get('selected-page') || '1');
-			if (!this.firstLoad) {
-				if (newSelectedStageInUrl !== this.selectedStageInUrl) {
-					this.pagination.page = 1;
-				} else {
-					this.pagination.page = newSelectedPageInUrl;
-				}
-				this.getApplicantsList(this.jobId, this.activeStage?._id, this.pagination.page, this.urlParams);
-			} else {
-				this.pagination.page = newSelectedPageInUrl;
-				this.selectedStageInUrl = newSelectedStageInUrl;
-				this.firstLoad = false;
-			}
-		});
+
 		this.getWebsiteSettings();
 	}
 
@@ -135,6 +117,28 @@ export class StagesComponent implements OnInit {
 			this.jobDetails = data;
 			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.setupStagesList(data.stages_clone);
+			this.onPageLoadConfig();
+		});
+	}
+
+	onPageLoadConfig(): void {
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
+			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
+			const newSelectedPageInUrl = +(params.get('selected-page') || '1');
+			this.firstLoad = false;
+			if (!this.firstLoad) {
+				if (newSelectedStageInUrl !== this.selectedStageInUrl) {
+					this.pagination.page = 1;
+				} else {
+					this.pagination.page = newSelectedPageInUrl;
+				}
+			} else {
+				this.pagination.page = newSelectedPageInUrl;
+				this.selectedStageInUrl = newSelectedStageInUrl;
+				this.firstLoad = false;
+			}
+			this.getApplicantsList(this.jobId, this.activeStage?._id, this.pagination.page, this.urlParams);
 		});
 	}
 
@@ -182,7 +186,6 @@ export class StagesComponent implements OnInit {
 
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
-		this.getApplicantsList(this.jobId, this.activeStage?._id, this.pagination.page, this.urlParams);
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -255,7 +258,7 @@ export class StagesComponent implements OnInit {
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			this.searchData = JSON.parse(JSON.stringify(data));
 			const response = this.processFilterService.parseResponse({ data, page });
-			// this.filters = response.filters;
+			this.filters = response.filters;
 			this.applicantsList = response.responseData;
 			if (this.selectedAll) {
 				this.setAllSelected(true);
@@ -637,7 +640,6 @@ export class StagesComponent implements OnInit {
 		this.selectedApplicantsIds = [];
 		this.selectedAll = false;
 		this.setAllSelected(false);
-
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
