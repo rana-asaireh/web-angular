@@ -6,7 +6,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-
+import { SurveyGetModel } from '@shared/models/survey.model';
 @Component({
 	selector: 'hyr-evaluation-recommendation',
 	templateUrl: './evaluation-recommendation.component.html',
@@ -16,6 +16,7 @@ export class EvaluationRecommendationComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() namesDuplicated = false;
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
+	@Input() surveyDetails: SurveyGetModel | undefined;
 	recommendationOptions: FormArray = new FormArray([]);
 	optionName = new TextBox({
 		key: 'name',
@@ -39,6 +40,12 @@ export class EvaluationRecommendationComponent implements OnInit, OnChanges {
 		if (changes.evaluationFormDetails?.currentValue) {
 			this.recommendationOptions.clear();
 			this.evaluationFormDetails?.recommendation_options.forEach(recommendationOption => {
+				this.addNewRecommendationOption(recommendationOption);
+			});
+		}
+		if (changes.surveyDetails?.currentValue) {
+			this.recommendationOptions.clear();
+			this.surveyDetails?.recommendation_options.forEach(recommendationOption => {
 				this.addNewRecommendationOption(recommendationOption);
 			});
 		}

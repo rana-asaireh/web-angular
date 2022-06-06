@@ -7,20 +7,14 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import {
-	Category,
-	EvaluationMarkingCriterion,
-	EvaluationSubmitModel,
-	InterviewerInformation,
-	RecommendationOption,
-} from '@shared/models/evaluation-forms.model';
+import { Category, SurveyMarkingCriterion, RecommendationOption } from '@shared/models/survey.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
-import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
+import { SurveyService } from '../../service/survey.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-standard-survey-form',
@@ -28,6 +22,7 @@ import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 	styleUrls: ['./standard-survey-form.component.scss'],
 })
 export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDestroy {
+	@Input() surveyId = '';
 	@Input() categories: Category[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
@@ -35,10 +30,9 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
 	@Input() showTitle = false;
-	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
+	@Input() markingCriteria: SurveyMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
 	@Input() surveyName = '';
-	@Input() interviewId = '';
 	@Input() themeContent = '';
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
@@ -74,9 +68,10 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		private ref: ChangeDetectorRef,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
-		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private surveyThemeService: SurveyThemeService,
+		private surveyService: SurveyService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -178,14 +173,6 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		}
 	}
 
-	setInterviewerDate(formValue: any): void {
-		if (formValue.interviewer_information) {
-			this.form.patchValue({
-				interviewer_information: { date: generateDateObject(formValue.interviewer_information.date) },
-			});
-		}
-	}
-
 	initializeFormGroup(): void {
 		this.form.addControl(
 			this.generalComments.key,
@@ -223,10 +210,10 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 			);
 			modalReference.result.then(
 				() => {
-					if (this.interviewId && this.surveyName) {
+					if (this.surveyName) {
 						// submit survey form
 						const surveyData = this.formatSubmitSurveyData(this.form.value);
-						this.submitSurvey(this.interviewId, surveyData);
+						this.submitSurvey(surveyData);
 					}
 				},
 				() => {},
@@ -234,7 +221,7 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		}
 	}
 
-	formatSubmitSurveyData(formValue: any): EvaluationSubmitModel {
+	formatSubmitSurveyData(formValue: any): any {
 		let recommendationValues: RecommendationOption[] = [];
 		if (this.recommendationOptions?.length) {
 			recommendationValues = this.recommendationOptions.map(option => {
@@ -250,14 +237,10 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 				selectedOption.selected = true;
 			}
 		}
-		const interviewerInformation: InterviewerInformation = {
-			name: `${formValue.interviewer_information.first_name} ${formValue.interviewer_information.last_name}`,
-			date: yearMonthDay(formValue.interviewer_information.date),
-			role: formValue.interviewer_information.role,
-		};
 
 		return {
-			evaluation_form: {
+			token: this.surveyId,
+			submitted_survey: {
 				name: this.surveyName || '',
 				comment: formValue.general_comments || '',
 				categories:
@@ -283,20 +266,19 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 							number_of_free_questions: category.number_of_free_questions,
 						};
 					}) || [],
-				evaluation_marking_criteria: this.markingCriteria || [],
+				survey_marking_criteria: this.markingCriteria || [],
 				recommendation_options: recommendationValues,
-				interviewer_information: interviewerInformation,
 			},
 		};
 	}
 
-	submitSurvey(interviewId: string, surveyData: any): void {
-		this.talentAcquisitionService.submitSurvey(interviewId, surveyData).subscribe(() => {
+	submitSurvey(surveyData: any): void {
+		this.surveyService.fillSurvey(surveyData).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.survey_submitted_successfully'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.modal.close();
+			this.router.navigate(['/']);
 		});
 	}
 

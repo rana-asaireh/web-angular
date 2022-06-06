@@ -517,6 +517,10 @@ export const apiPaths = {
 			update: `${environment.apiPath}/survey/{id}`,
 			getAll: `${environment.apiPath}/survey`,
 			getItem: `${environment.apiPath}/survey/{id}`,
+			fill: `${environment.apiPath}/survey/fill`,
+			send: `${environment.apiPath}/survey/send`,
+			getSubmitted: `${environment.apiPath}/survey/submitted`,
+			getSent: `${environment.apiPath}/survey/{id}/sent`,
 		},
 		surveyTheme: {
 			create: `${environment.apiPath}/survey-theme`,

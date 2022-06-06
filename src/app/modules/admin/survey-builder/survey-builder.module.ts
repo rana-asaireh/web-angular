@@ -48,6 +48,6 @@ import { ContentViewerComponent } from './dynamic-content-viewer';
 		NgbButtonsModule,
 		NgbNavModule,
 	],
-	exports: [SurveyBuilderWrapperComponent],
+	exports: [SurveyBuilderWrapperComponent, SurveyLayoutPreviewComponent],
 })
 export class SurveyBuilderModule {}

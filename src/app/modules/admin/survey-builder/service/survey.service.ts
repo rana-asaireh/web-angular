@@ -30,12 +30,16 @@ export class SurveyService {
 		);
 	}
 
+	getSubmitted(filter: {}): Observable<any> {
+		return this.http.get(`${apiPaths.admin.survey.getSubmitted}`, { params: filter });
+	}
+
 	/**
 	 * create new evaluation form
 	 * @return Observable
 	 */
-	create(evaluationFormData: any): Observable<any> {
-		return this.http.post(apiPaths.admin.survey.create, evaluationFormData).pipe(
+	create(surveyData: any): Observable<any> {
+		return this.http.post(apiPaths.admin.survey.create, surveyData).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -56,5 +60,25 @@ export class SurveyService {
 
 	delete(id: string, isDeleted: boolean): Observable<any> {
 		return this.http.delete(`${apiPaths.admin.survey.delete.replace('{id}', id as string)}?_restore=${isDeleted}`);
+	}
+
+	getSentSurveyDetails(id: string): Observable<any> {
+		return this.http.get(apiPaths.admin.survey.getSent.replace('{id}', id));
+	}
+
+	fillSurvey(surveyData: any): Observable<any> {
+		return this.http.post(apiPaths.admin.survey.fill, surveyData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	sendSurvey(surveyData: any): Observable<any> {
+		return this.http.post(apiPaths.admin.survey.send, surveyData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }

@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { EVALUATION_FORM_QUESTION_TYPES } from '@shared/constants';
-import { EvaluationFormTheme, EvaluationFormThemeList } from '@shared/models/evaluation-form-theme.model';
-import { EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
+import { SurveyTheme, SurveyThemeList } from '@shared/models/survey-theme.model';
+import { SurveyMarkingCriterion } from '@shared/models/survey.model';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -12,35 +12,32 @@ import { Observable } from 'rxjs';
 export class SurveyThemeService {
 	constructor(private http: HttpClient) {}
 
-	create(theme: EvaluationFormTheme): Observable<EvaluationFormTheme> {
-		return this.http.post(apiPaths.admin.surveyTheme.create, theme) as Observable<EvaluationFormTheme>;
+	create(theme: SurveyTheme): Observable<SurveyTheme> {
+		return this.http.post(apiPaths.admin.surveyTheme.create, theme) as Observable<SurveyTheme>;
 	}
 
-	update(id: string, theme: EvaluationFormTheme): Observable<EvaluationFormTheme> {
-		return this.http.put(
-			apiPaths.admin.surveyTheme.update.replace('{id}', id),
-			theme,
-		) as Observable<EvaluationFormTheme>;
+	update(id: string, theme: SurveyTheme): Observable<SurveyTheme> {
+		return this.http.put(apiPaths.admin.surveyTheme.update.replace('{id}', id), theme) as Observable<SurveyTheme>;
 	}
 
-	getAll(params: any): Observable<EvaluationFormThemeList> {
+	getAll(params: any): Observable<SurveyThemeList> {
 		return this.http.get(apiPaths.admin.surveyTheme.getAll, {
 			params,
-		}) as Observable<EvaluationFormThemeList>;
+		}) as Observable<SurveyThemeList>;
 	}
 
-	getById(id: string): Observable<EvaluationFormTheme> {
-		return this.http.get(apiPaths.admin.surveyTheme.getItem.replace('{id}', id)) as Observable<EvaluationFormTheme>;
+	getById(id: string): Observable<SurveyTheme> {
+		return this.http.get(apiPaths.admin.surveyTheme.getItem.replace('{id}', id)) as Observable<SurveyTheme>;
 	}
 
-	delete(id: string, restore = false): Observable<EvaluationFormTheme> {
+	delete(id: string, restore = false): Observable<SurveyTheme> {
 		return this.http.delete(
 			`${apiPaths.admin.surveyTheme.delete.replace('{id}', id)}?_restore=${restore}`,
-		) as Observable<EvaluationFormTheme>;
+		) as Observable<SurveyTheme>;
 	}
 
-	getActive(): Observable<EvaluationFormTheme> {
-		return this.http.get(apiPaths.admin.surveyTheme.active) as Observable<EvaluationFormTheme>;
+	getActive(): Observable<SurveyTheme> {
+		return this.http.get(apiPaths.admin.surveyTheme.active) as Observable<SurveyTheme>;
 	}
 
 	generatePreviewLayoutCategories(): any[] {
@@ -117,7 +114,7 @@ export class SurveyThemeService {
 		];
 	}
 
-	generatePreviewLayoutMarkingCriteria(): EvaluationMarkingCriterion[] {
+	generatePreviewLayoutMarkingCriteria(): SurveyMarkingCriterion[] {
 		return [
 			{
 				name: 'Low',

@@ -39,6 +39,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
+import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -61,7 +62,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	selectedDates: SelectedDates = {};
 	evaluationResults: EvaluationResult[] = [];
 	unsuccessfulStage: Stage | undefined;
+	successfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
+
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -115,6 +118,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			const currentStage = this.getCurrentStage(this.application);
+			this.showAddSurveysButton();
 			if (currentStage) {
 				this.currentStage = currentStage;
 			}
@@ -155,6 +159,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
+				this.successfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
 				this.nextStage = this.getNextStage(this.application, this.stages);
 				this.unsuccessfulModalConfigInput.labels.modalTitle = this.translateService.instant(
 					'talent_acquisition.move_to_stage',
@@ -539,6 +544,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
+	openAddSurveyModal(): void {
+		const modalReference = this.modalService.open(AddSurveyModalComponent);
+		modalReference.componentInstance.application = this.application;
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	showAddSurveysButton(): boolean {
+		return (
+			this.currentStage._id === this.successfulStage?._id || this.currentStage._id === this.unsuccessfulStage?._id
+		);
+	}
 	closeModal(): void {
 		this.modalService.dismissAll();
 	}

@@ -176,6 +176,7 @@ export interface Applicant {
 	process_logs: Stage2[];
 	stages?: Stage2[];
 	shared: any[];
+	shared_with?: { agency: string; name: string; shared_stage: string; at: Date };
 	createdAt: Date;
 	updatedAt: Date;
 	job_offers?: JobOffer[];

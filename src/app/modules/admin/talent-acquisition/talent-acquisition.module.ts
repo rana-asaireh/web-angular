@@ -68,6 +68,7 @@ import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AddRankModalComponent } from './stages/action-modals/add-rank-modal/add-rank-modal.component';
 import { MoveCandidateToNextStageModalComponent } from './stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 import { ConfirmRankModalComponent } from './stages/action-modals/add-rank-modal/confirm-rank-modal/confirm-rank-modal.component';
+import { AddSurveyModalComponent } from '../survey-builder/add-survey-modal/add-survey-modal.component';
 import { InternalDatabaseSectionComponent } from './suggested-candidates/internal-database-section/internal-database-section.component';
 import { InternalDatabaseItemComponent } from './suggested-candidates/internal-database-section/internal-database-item/internal-database-item.component';
 import { InviteCandidateToJobModalComponent } from './stages/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
@@ -81,7 +82,7 @@ import { ChecklistWithUploadModalComponent } from './application-page/applicatio
 import { MoveToUnsuccessfulModalComponent } from './application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { OnSiteCandidateSignatureComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/on-site-candidate-signature/on-site-candidate-signature.component';
 import { SortingCriteriaModule } from '../sorting-criteria/sorting-criteria.module';
-
+import { SurveyTableComponent } from '../survey-builder/survey-table/survey-table.component';
 const declarations = [
 	StagesComponent,
 	StagesListComponent,
@@ -146,6 +147,8 @@ const declarations = [
 	ChecklistModalComponent,
 	AddRankModalComponent,
 	MoveCandidateToNextStageModalComponent,
+	AddSurveyModalComponent,
+	SurveyTableComponent,
 	ConfirmRankModalComponent,
 	InternalDatabaseSectionComponent,
 	InternalDatabaseItemComponent,

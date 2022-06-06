@@ -824,7 +824,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				});
 			});
 			formValue.interviewers = interviewers;
-			console.log('formValue = ', formValue);
 			this.modal.close(formValue);
 		}
 	}

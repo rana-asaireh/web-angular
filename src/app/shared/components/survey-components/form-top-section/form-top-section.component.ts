@@ -35,9 +35,9 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		console.log(this.translateService.instant('settings.survey.surveys'));
 		if (this.fromSurvey) {
 			this.inputLabel = this.translateService.instant('settings.survey.survey_name');
+			this.evaluationName.placeholder = this.translateService.instant('settings.survey.survey_name');
 		} else {
 			this.inputLabel = this.translateService.instant('settings.evaluation_form.name_interview_evaluation_form');
 		}

@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -45,7 +44,6 @@ export class SurveyLayoutEditorComponent implements OnInit {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
-		private location: Location,
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
 		private surveyLayoutService: SurveyLayoutService,
@@ -84,10 +82,6 @@ export class SurveyLayoutEditorComponent implements OnInit {
 
 	editorInputChanged(editorContent: string): void {
 		this.editorContent = editorContent;
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 
 	preview(): void {

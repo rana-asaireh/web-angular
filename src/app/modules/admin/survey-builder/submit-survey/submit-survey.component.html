@@ -6,6 +6,7 @@
 		<span class="text-headings fs-20 font-weight-bold" *ngIf="action === 'update'">{{
 			'settings.survey.update' | translate
 		}}</span>
+		<hyr-back></hyr-back>
 	</header>
 	<hyr-submit-survey-form
 		(formSubmitted)="submitSurvey($event)"

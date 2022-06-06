@@ -1,0 +1,17 @@
+{{ jobTitle }}
+{{ candidateName }}
+<div *ngIf="ready">
+	<hyr-survey-layout-preview
+		[surveyId]="sentSurveyId"
+		[categories]="surveyCategories"
+		[markingCriteria]="surveyMarkingCriteria"
+		[recommendationOptions]="surveyRecommendationOptions"
+		[isPreview]="false"
+		[surveyName]="surveyName"
+		[content]="surveyLayoutContent"
+		[themeContent]="surveyThemeContent"
+		[form]="form"
+	></hyr-survey-layout-preview>
+</div>
+
+<!-- Survey submitted successfully -->

@@ -1,3 +1,6 @@
+import { Applicant } from './applicant';
+import { User } from './user.model';
+
 export interface Surveys {
 	docs: Survey[];
 	totalDocs: number;
@@ -54,7 +57,7 @@ export interface SurveyGetModel {
 	createdAt: Date;
 	updatedAt: Date;
 	comment?: string;
-	evaluation_marking_criteria: SurveyMarkingCriterion[];
+	survey_marking_criteria: SurveyMarkingCriterion[];
 	recommendation_options: RecommendationOption[];
 	interviewer_information: InterviewerInformation;
 }
@@ -63,9 +66,20 @@ export interface SurveySubmitModel {
 	name: string;
 	comment: string;
 	categories: Category[];
-	evaluation_marking_criteria: SurveyMarkingCriterion[];
+	survey_marking_criteria: SurveyMarkingCriterion[];
 	recommendation_options: RecommendationOption[];
 	interviewer_information: InterviewerInformation;
+}
+
+export interface SentSurveyGetModel {
+	job_application: Applicant;
+	survey_id: SurveyGetModel;
+	status: string;
+	sent_by: User;
+	sent_to: User;
+	submitted_survey: Survey;
+	user_role: string;
+	score: number;
 }
 
 export interface Survey {

@@ -7,6 +7,14 @@ export const USER_STATUS = {
 	DISABLED: 'DISABLED',
 };
 
+export const SURVEY_USER_ROLES_OPTIONS = {
+	AGENCY: 'Agency',
+	HIRING_MANAGER: 'Hiring Manager',
+	OFFICER: 'Officer',
+	CANDIDATE: 'Candidate',
+	RECRUITER: 'Recruiter',
+};
+
 export const ADMIN_ROLES = {
 	JOB_EXTRA_FIELDS_LIST: 'job_extra_fields_list',
 	JOB_EXTRA_FIELDS_CREATE: 'job_extra_fields_create',
@@ -278,6 +286,11 @@ export function getPaginationInitials(): Pagination {
 		maxSize: 100,
 	};
 }
+
+export const SURVEY_STATUS = {
+	PENDING: 'pending',
+	DONE: 'done',
+};
 
 export const PHONE_INPUT_INITIALS = {
 	separateDialCode: false,
@@ -828,6 +841,7 @@ export const JOBS_TABS = {
 	SHARED_OFFERS: 'shared_offers',
 	BUDGETED_VACANCIES: 'budgeted_vacancies',
 	SHARED_APPLICANTS: 'shared_applicants',
+	SHARED_SURVEYS: 'shared_surveys',
 };
 
 export const JOB_DETAILS_FIELDS = {

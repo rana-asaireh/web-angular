@@ -1,0 +1,109 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SURVEY_STATUS } from '@shared/constants';
+import { SurveyGetModel, Surveys } from '@shared/models/survey.model';
+import { TableColumn, TableRow } from '@shared/models/table.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { SurveyLayoutService } from '../service/survey-layout.service';
+import { SurveyThemeService } from '../service/survey-theme.service';
+import { SurveyService } from '../service/survey.service';
+import { SurveyLayoutPreviewComponent } from '../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
+@Component({
+	selector: 'hyr-survey-table',
+	templateUrl: './survey-table.component.html',
+	styleUrls: ['./survey-table.component.scss'],
+})
+export class SurveyTableComponent implements OnInit {
+	@Input() applicationId!: string;
+	columns: TableColumn[] = [];
+	rows: TableRow[] = [];
+	surveysList: Surveys | null = null;
+	columnLabels = [
+		{ label: 'User Name' },
+		{ label: 'User Role' },
+		{ label: 'Survey Name' },
+		{ label: 'Status' },
+		{ label: 'View Survey' },
+	];
+	defaultCurrency = '';
+	tableReady = false;
+	SURVEY_STATUS = SURVEY_STATUS;
+	sentSurvey!: SurveyGetModel;
+	surveyThemeContent = '';
+	constructor(
+		private websiteSettingsService: WebsiteSettingsService,
+		private surveyService: SurveyService,
+		private modalService: NgbModal,
+		private surveyLayoutService: SurveyLayoutService,
+		private surveyThemeService: SurveyThemeService,
+	) {}
+
+	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+			this.getTableData();
+		});
+	}
+	getTableData(): void {
+		this.surveyService.getSubmitted({ application: this.applicationId }).subscribe((res: any) => {
+			this.surveysList = res;
+			this.rows = res.map((survey: any) => {
+				return [
+					{
+						value: survey.sent_to.full_name,
+					},
+					{
+						value: survey.user_role,
+					},
+					{
+						value: survey.survey_id.name,
+					},
+					{
+						value: survey.status,
+					},
+					survey.status === SURVEY_STATUS.DONE
+						? {
+								isLink: true,
+								value: survey._id,
+						  }
+						: {},
+				];
+			});
+		});
+	}
+
+	getSentSurveyData(surveyId: string): void {
+		this.surveyService.getSentSurveyDetails(surveyId).subscribe((res: any) => {
+			this.sentSurvey = res.submitted_survey;
+			this.previewSurvey();
+		});
+	}
+
+	getThemeContent(surveyId: string | undefined): void {
+		if (surveyId) {
+			this.surveyThemeService.getActive().subscribe((res: any) => {
+				this.surveyThemeContent = res.content;
+				this.getSentSurveyData(surveyId);
+			});
+		}
+	}
+
+	previewSurvey(): void {
+		if (this.sentSurvey) {
+			this.surveyLayoutService.getActiveLayout().subscribe(layout => {
+				const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl' });
+				modal.componentInstance.content = layout?.content;
+				modal.componentInstance.categories = this.sentSurvey?.categories;
+				modal.componentInstance.markingCriteria = this.sentSurvey?.survey_marking_criteria;
+				modal.componentInstance.themeContent = this.surveyThemeContent;
+				modal.result
+					.then(
+						() => {},
+						() => {},
+					)
+					.catch(() => {})
+					.finally();
+			});
+		}
+	}
+}
