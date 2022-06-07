@@ -56,7 +56,7 @@ export class ExportableFieldsComponent implements OnInit {
 				type,
 				page: this.pagination?.page,
 				sort: 'order:asc',
-				limit: 1000,
+				limit: 4000,
 			})
 			.subscribe(
 				(res: ExportableFieldsList) => {

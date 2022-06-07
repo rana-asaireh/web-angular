@@ -136,7 +136,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	getDirectLevelUnits(): void {
-		this.orgUnitsList.getDirectLevelUnits(this.selectedLevelId, { limit: 1000 }).subscribe(results => {
+		this.orgUnitsList.getDirectLevelUnits(this.selectedLevelId, { limit: 4000 }).subscribe(results => {
 			this.units = results;
 			this.units.docs.forEach(unit => {
 				if (this.openedUnits[unit?._id || '']) {
@@ -147,7 +147,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	getDirectUnitChildren(unit: any): void {
-		this.orgUnitsList.getDirectUnitChildren(unit._id, { limit: 1000 }).subscribe(results => {
+		this.orgUnitsList.getDirectUnitChildren(unit._id, { limit: 4000 }).subscribe(results => {
 			unit.children = results.docs;
 			unit.children.forEach((child: any) => {
 				if (this.openedUnits[child?._id || '']) {

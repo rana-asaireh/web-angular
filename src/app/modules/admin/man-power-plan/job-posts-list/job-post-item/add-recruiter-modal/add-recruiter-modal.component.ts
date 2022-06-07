@@ -147,7 +147,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	fillRecruiterListBasedOnOrgStructure(orgStructureId: string): void {
 		this.usersService
 			.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-				{ name: 'limit', value: '1000' },
+				{ name: 'limit', value: '4000' },
 				{ name: 'status', value: 'active' },
 				{ name: 'org_structures', value: orgStructureId },
 			])
@@ -200,7 +200,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	initRecruitersList(): void {
-		/* TODO: remove this process to the backend side, the front end should receive 
+		/* TODO: remove this process to the backend side, the front end should receive
 			an object like this: : {orgStrId: string , recruiters: Admin[]}
 		*/
 		this.controls = [];
@@ -236,7 +236,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		if (!options.length) {
 			this.usersService
 				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-					{ name: 'limit', value: '1000' },
+					{ name: 'limit', value: '4000' },
 					{ name: 'status', value: 'active' },
 					{ name: 'org_structures', value: this.orgStructureId },
 				])
