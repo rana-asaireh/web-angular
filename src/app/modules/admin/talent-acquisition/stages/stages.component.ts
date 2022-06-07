@@ -211,13 +211,14 @@ export class StagesComponent implements OnInit {
 		// loading applications will happen in queryParamMap watcher
 	}
 
-	updateURL(isNewStage: boolean = false): void {
+	updateURL(isNewStage: boolean = false, params?: any): void {
 		// add stage to the url
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams: {
 				'selected-stage': this.activeStage._id,
 				'selected-page': isNewStage ? 1 : this.pagination.page,
+				...params,
 			},
 			queryParamsHandling: 'merge',
 		});
@@ -297,7 +298,7 @@ export class StagesComponent implements OnInit {
 					);
 
 					this.closeModal();
-					this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
+					this.updateURL(true, this.urlParams);
 				},
 				_ => (this.isLoading = false),
 			);
@@ -309,7 +310,7 @@ export class StagesComponent implements OnInit {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,
 		};
-		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
+		this.updateURL(true, this.urlParams);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
@@ -626,7 +627,7 @@ export class StagesComponent implements OnInit {
 		];
 		const params = this.processFilterService.processFilters(this.filterSchema);
 		this.urlParams = this.processFilterService.processFilters([], true);
-		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
+		this.updateURL(true, params);
 	}
 
 	reset(): void {
