@@ -85,7 +85,6 @@ export class StagesComponent implements OnInit {
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
-	firstLoad = true;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -126,18 +125,10 @@ export class StagesComponent implements OnInit {
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			const newSelectedPageInUrl = +(params.get('selected-page') || '1');
-			this.firstLoad = false;
-			if (!this.firstLoad) {
-				if (newSelectedStageInUrl !== this.selectedStageInUrl) {
-					this.pagination.page = 1;
-				} else {
-					this.pagination.page = newSelectedPageInUrl;
-				}
-			} else {
-				this.pagination.page = newSelectedPageInUrl;
-				this.selectedStageInUrl = newSelectedStageInUrl;
-				this.firstLoad = false;
-			}
+
+			this.pagination.page = newSelectedPageInUrl;
+
+			this.selectedStageInUrl = newSelectedStageInUrl;
 			this.getApplicantsList(this.jobId, this.activeStage?._id, this.pagination.page, this.urlParams);
 		});
 	}
@@ -202,6 +193,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	stageSelected(stage: Stage): void {
+		const oldStage = this.activeStage;
 		this.urlParams = this.processFilterService.processFilters([], true);
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
@@ -217,15 +209,18 @@ export class StagesComponent implements OnInit {
 				roles: [FIXED_ROLES.recruiter.key],
 			});
 		}
-		this.updateURL();
+		this.updateURL(oldStage !== stage);
 		// loading applications will happen in queryParamMap watcher
 	}
 
-	updateURL(): void {
+	updateURL(isNewStage: boolean = false): void {
 		// add stage to the url
 		this.router.navigate([], {
 			relativeTo: this.route,
-			queryParams: { 'selected-stage': this.activeStage._id, 'selected-page': this.pagination.page },
+			queryParams: {
+				'selected-stage': this.activeStage._id,
+				'selected-page': isNewStage ? 1 : this.pagination.page,
+			},
 			queryParamsHandling: 'merge',
 		});
 	}
