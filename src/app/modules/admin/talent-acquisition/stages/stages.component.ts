@@ -125,9 +125,7 @@ export class StagesComponent implements OnInit {
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			const newSelectedPageInUrl = +(params.get('selected-page') || '1');
-
 			this.pagination.page = newSelectedPageInUrl;
-
 			this.selectedStageInUrl = newSelectedStageInUrl;
 			this.getApplicantsList(this.jobId, this.activeStage?._id, this.pagination.page, this.urlParams);
 		});
