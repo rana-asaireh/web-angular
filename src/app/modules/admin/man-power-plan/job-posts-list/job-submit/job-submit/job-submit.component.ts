@@ -93,15 +93,15 @@ export class JobSubmitComponent implements OnInit {
 	loadData(): void {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
-			this.orgStructureUnitsService.getAdmins({ status: 'active', limit: '1000' }),
+			this.orgStructureUnitsService.getAdmins({ status: 'active', limit: '4000' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
-				{ name: 'limit', value: '1000' },
+				{ name: 'limit', value: '4000' },
 				{ name: 'status', value: 'active' },
 			]),
 			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-				{ name: 'limit', value: '1000' },
+				{ name: 'limit', value: '4000' },
 				{ name: 'status', value: 'active' },
 			]),
 			this.jobExtraFieldsService.findOne(),

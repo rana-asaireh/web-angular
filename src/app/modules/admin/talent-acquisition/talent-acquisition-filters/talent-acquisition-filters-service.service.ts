@@ -88,7 +88,7 @@ export class TalentAcquisitionFiltersServiceService {
 						type: 'custom',
 						key: 'location',
 						title: this.translate.instant('talent_acquisition.location'),
-						itemLimit: 1000,
+						itemLimit: 4000,
 						children: [
 							{
 								type: 'subSection',
