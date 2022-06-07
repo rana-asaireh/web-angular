@@ -6,7 +6,8 @@
 	(queryParamsChanged)="loadCandidates()"
 	[filters]="filters"
 	[reInitFilterCategoryList]="reInitFilterCategoryList"
-	[title]="'candidate_search.all_candidates'"
+	title="candidate_search.all_candidates"
 	[candidates]="candidates"
 	[searchData]="searchData"
+	(cardLimitUpdated)="setCardsLimits($event)"
 ></hyr-candidates-list>

@@ -64,7 +64,7 @@ export class StagesBuilderListComponent implements OnInit {
 				name: this.searchQuery.name,
 				status: this.searchQuery.status,
 				sort: 'order:asc',
-				limit: 1000,
+				limit: 4000,
 			})
 			.subscribe(
 				(res: StagesList) => {

@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { getPaginationInitials, LANGUAGE } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE, LIMIT_10 } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -18,7 +18,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class CandidateSearchComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN };
+	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN, limit: 10 };
 	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;
 	loadCandidateSubject = new Subject<any>();
@@ -29,6 +29,7 @@ export class CandidateSearchComponent implements OnInit {
 	reInitFilterCategoryList = true;
 	selectedCheckboxes: any = {};
 	searchData!: ElasticResponse;
+	numberOfCardsToShow = LIMIT_10;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -58,6 +59,7 @@ export class CandidateSearchComponent implements OnInit {
 		this.searchQuery = {
 			...this.searchQuery,
 			...activeCheckboxes,
+			limit: this.numberOfCardsToShow,
 		};
 
 		return this.candidateSearchService
@@ -74,9 +76,10 @@ export class CandidateSearchComponent implements OnInit {
 				}
 				this.filters = response.filters;
 				scrollTo();
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.numberOfCardsToShow);
 			});
 	}
+
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadCandidates().subscribe();
@@ -88,6 +91,14 @@ export class CandidateSearchComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		}
+	}
+
+	setCardsLimits(limit: number): void {
+		if (limit > LIMIT_10) {
+			this.pagination.page = 1;
+		}
+		this.numberOfCardsToShow = limit;
+		this.loadCandidates();
 	}
 
 	searchForCandidate($event?: any, page = 1): void {
@@ -102,6 +113,7 @@ export class CandidateSearchComponent implements OnInit {
 			term: this.term,
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
+			limit: this.numberOfCardsToShow,
 		};
 
 		if (this.filterFormGroupValue) {
@@ -111,6 +123,7 @@ export class CandidateSearchComponent implements OnInit {
 			};
 		}
 		this.loadCandidateSubject.next();
+		this.loadCandidates();
 	}
 
 	filter($event: any): void {
@@ -131,11 +144,13 @@ export class CandidateSearchComponent implements OnInit {
 			term: '',
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
+			limit: 10,
 		};
 		this.term = '';
 		this.filterFormGroupValue = '';
 		this.selectedCheckboxes = {};
 		this.route.snapshot.queryParams = {};
 		this.initializeCandidateSearch();
+		this.numberOfCardsToShow = LIMIT_10;
 	}
 }
