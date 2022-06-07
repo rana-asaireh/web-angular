@@ -30,7 +30,6 @@ export class ResetPasswordComponent implements OnInit {
 
 	ngOnInit(): void {
 		// Get user id, token from the link
-		console.log(this.activatedRoute.snapshot.paramMap.get('id'));
 		this.userId = this.activatedRoute.snapshot.paramMap.get('id');
 		this.token = this.activatedRoute.snapshot.paramMap.get('token');
 		this.actionType = this.activatedRoute.snapshot.queryParamMap.get('type');
@@ -46,7 +45,7 @@ export class ResetPasswordComponent implements OnInit {
 		}
 	}
 
-	openMultiFactorAuthenticationModal(data: any, action: actions): void {
+	openMultiFactorAuthenticationModal(data: { qrcode: string; user: User }, action: actions): void {
 		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
 		model.componentInstance.qrCode = data?.qrcode;
 		model.componentInstance.user = data?.user;
