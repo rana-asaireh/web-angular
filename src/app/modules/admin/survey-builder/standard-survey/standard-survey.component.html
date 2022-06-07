@@ -1,22 +1,12 @@
 <div class="w-100 bg-body d-flex flex-column primary-border">
 	<header class="page-head">
 		{{ 'settings.survey.standard_survey_preview' | translate }}
-
-		<button
-			(click)="goBack()"
-			type="button"
-			class="btn fs-14 ml-0 p-1 font-weight-bold text-decoration-none d-flex align-items-center"
-		>
-			<span class="material-icons align-items-center justify-content-center cursor-pointer"> arrow_back </span>
-			{{ 'settings.survey.back' | translate }}
-		</button>
+		<hyr-back></hyr-back>
 	</header>
 
 	<hyr-standard-survey-form [categories]="categories"></hyr-standard-survey-form>
 
 	<div class="align-self-start">
-		<button (click)="goBack()" class="btn btn-primary m-4 pl-4 pr-4">
-			{{ 'settings.survey.exit_preview' | translate }}
-		</button>
+		<hyr-back></hyr-back>
 	</div>
 </div>

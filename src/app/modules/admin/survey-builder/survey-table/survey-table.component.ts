@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { SURVEY_STATUS } from '@shared/constants';
+import { REQUEST_STATUS } from '@shared/constants';
 import { SurveyGetModel, Surveys } from '@shared/models/survey.model';
 import { TableColumn, TableRow } from '@shared/models/table.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -28,7 +28,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	];
 	defaultCurrency = '';
 	tableReady = false;
-	SURVEY_STATUS = SURVEY_STATUS;
+	SURVEY_STATUS = REQUEST_STATUS;
 	sentSurvey!: SurveyGetModel;
 	surveyThemeContent = '';
 	constructor(
@@ -69,7 +69,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 					{
 						value: survey.status,
 					},
-					survey.status === SURVEY_STATUS.DONE
+					survey.status === REQUEST_STATUS.DONE
 						? {
 								isLink: true,
 								value: survey._id,

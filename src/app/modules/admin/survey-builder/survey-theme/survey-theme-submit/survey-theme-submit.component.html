@@ -4,45 +4,42 @@
 			{{ 'settings.survey.' + action | translate }}
 		</h2>
 	</div>
-
-	<div class="p-4">
-		<form
-			(ngSubmit)="onSubmit()"
-			class="d-flex flex-column flex-md-row align-content-center text-capitalize text-headings"
-			[formGroup]="formGroup"
-		>
-			<div class="w-100">
-				<div class="mb-2 row">
-					<div class="col-md-4">
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="nameInput"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div class="col-md-4">
-						<div class="d-flex flex-column h-100">
-							<label>{{ 'settings.survey.active' | translate }}</label>
-							<div class="d-flex align-items-center h-100">
-								<hyr-form-input [input]="activeInput" [form]="formGroup"></hyr-form-input>
-							</div>
+	<form
+		(ngSubmit)="onSubmit()"
+		class="d-flex flex-column flex-md-row align-content-center text-capitalize text-headings p-4"
+		[formGroup]="formGroup"
+	>
+		<div class="w-100">
+			<div class="mb-2 row">
+				<div class="col-md-4">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="nameInput"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-md-4">
+					<div class="d-flex flex-column h-100">
+						<label>{{ 'settings.survey.active' | translate }}</label>
+						<div class="d-flex align-items-center h-100">
+							<hyr-form-input [input]="activeInput" [form]="formGroup"></hyr-form-input>
 						</div>
 					</div>
 				</div>
-				<div class="mb-2 row">
-					<div class="col-md-8">
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[inputData]="contentInput"
-						></hyr-dynamic-input-painter>
-					</div>
-				</div>
-				<hyr-button
-					type="submit"
-					[classes]="'btn btn-primary text-capitalize'"
-					label="{{ 'others.' + action | translate }}"
-				>
-				</hyr-button>
 			</div>
-		</form>
-	</div>
+			<div class="mb-2 row">
+				<div class="col-md-8">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="contentInput"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+			<hyr-button
+				type="submit"
+				[classes]="'btn btn-primary text-capitalize'"
+				label="{{ 'others.' + action | translate }}"
+			>
+			</hyr-button>
+		</div>
+	</form>
 </div>

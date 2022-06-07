@@ -28,7 +28,6 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	userRolesOptions: Option[] = [];
 	surveysList!: Surveys;
 	surveyDropdown!: Dropdown<{}>;
-	orgStructureRecruitersSchemas: any[] = [];
 	formReady = false;
 	isApplicationSharedWithAgency = false;
 	isApplicationHasOnboardingOfficer = false;

@@ -15,7 +15,6 @@ import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
-import { FillSurveyComponent } from './modules/public-pages/fill-survey/fill-survey.component';
 
 const routes: Routes = [
 	{
@@ -185,16 +184,6 @@ const routes: Routes = [
 	{
 		path: 'jobs',
 		component: PublicPagesLayoutComponent,
-		children: [
-			{
-				path: '',
-				loadChildren: () => import('./modules/public-pages/public-pages.module').then(m => m.PublicPagesModule),
-			},
-		],
-	},
-	{
-		path: 'survey/:id',
-		component: FillSurveyComponent,
 		children: [
 			{
 				path: '',

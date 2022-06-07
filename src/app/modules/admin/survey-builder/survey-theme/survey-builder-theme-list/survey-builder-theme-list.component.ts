@@ -109,7 +109,7 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		if (theme) {
 			this.surveyLayoutService.getActiveLayout().subscribe(layout => {
 				const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl' });
-				modal.componentInstance.content = layout.content;
+				modal.componentInstance.content = layout?.content;
 				modal.componentInstance.categories = this.surveyThemeService.generatePreviewLayoutCategories();
 				modal.componentInstance.markingCriteria = this.surveyThemeService.generatePreviewLayoutMarkingCriteria();
 				modal.componentInstance.themeContent = theme.content;

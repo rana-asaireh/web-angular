@@ -7,6 +7,19 @@ export interface SurveyLayout {
 	variables: string[];
 }
 
+export interface SurveyLayoutResponse extends PaginatedResponse {
+	docs: SurveyLayout[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage?: any;
+	nextPage?: any;
+}
+
 export interface SurveyLayoutGetModel extends SurveyLayout {
 	_id: string;
 	deleted: boolean;

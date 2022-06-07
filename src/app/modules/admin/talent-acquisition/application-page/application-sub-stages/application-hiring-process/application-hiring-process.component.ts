@@ -131,7 +131,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			const currentStage = this.getCurrentStage(this.application);
-			this.showAddSurveysButton();
+			this.canShowAddSurveysButton();
 			if (currentStage) {
 				this.currentStage = currentStage;
 			}
@@ -571,7 +571,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	showAddSurveysButton(): boolean {
+	canShowAddSurveysButton(): boolean {
 		return (
 			this.currentStage._id === this.successfulStage?._id || this.currentStage._id === this.unsuccessfulStage?._id
 		);

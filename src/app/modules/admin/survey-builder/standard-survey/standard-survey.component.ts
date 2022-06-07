@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { Location } from '@angular/common';
-import { EvaluationFormService } from '../../evaluation-form/service/evaluation-form.service';
+import { SurveyService } from '../../survey-builder/service/survey.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-standard-survey',
@@ -15,30 +15,26 @@ export class StandardSurveyComponent implements OnInit {
 	categories: any;
 
 	constructor(
-		private location: Location,
-		private evaluationFormService: EvaluationFormService,
+		private surveyService: SurveyService,
 		private route: ActivatedRoute,
 		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') + '';
 		});
-		this.evaluationFormService.getItem(this.id).subscribe(
+		this.surveyService.getItem(this.id).subscribe(
 			(data: any) => {
 				this.categories = data.categories;
 			},
 			() => {
-				this.toastService.show('Failed to load form', {
+				this.toastService.show(this.translateService.instant('settings.survey.failed_to_load_form'), {
 					classname: 'bg-dark text-danger',
 					delay: TOAST_DEFAULT_DELAY,
 				});
 			},
 		);
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 }

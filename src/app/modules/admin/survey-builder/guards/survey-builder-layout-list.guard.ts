@@ -10,6 +10,6 @@ import { Observable } from 'rxjs';
 export class SurveyBuilderLayoutListGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_LIST);
 	}
 }

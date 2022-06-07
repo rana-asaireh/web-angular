@@ -9,23 +9,21 @@
 				[markingCriteria]="markingCriteria"
 			></hyr-standard-survey-form-head>
 		</div>
-		<div class="w-100 mt-1">
-			<form [formGroup]="form">
-				<div *ngFor="let category of categories; index as i" [ngClass]="'category-' + i">
-					<hyr-standard-survey-form-category
-						*ngIf="category._id"
-						[category]="category"
-						[form]="categoryFormGroups[i]"
-						[isPreview]="isPreview"
-						[markingCriteria]="markingCriteria"
-						[formValue]="formValue && formValue[category._id]"
-						(categoryScoreChanged)="categoryScoreChanged($event)"
-						[themeVariables]="themeVariables"
-					>
-					</hyr-standard-survey-form-category>
-				</div>
-			</form>
-		</div>
+		<form [formGroup]="form" class="w-100 mt-1">
+			<div *ngFor="let category of categories; index as i" [ngClass]="'category-' + i">
+				<hyr-standard-survey-form-category
+					*ngIf="category._id"
+					[category]="category"
+					[form]="categoryFormGroups[i]"
+					[isPreview]="isPreview"
+					[markingCriteria]="markingCriteria"
+					[formValue]="formValue && formValue[category._id]"
+					(categoryScoreChanged)="categoryScoreChanged($event)"
+					[themeVariables]="themeVariables"
+				>
+				</hyr-standard-survey-form-category>
+			</div>
+		</form>
 	</div>
 	<div class="w-100 px-5">
 		<h5 class="d-flex justify-content-start section-head">

@@ -22,7 +22,6 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	private embeddedComponentFactories: Map<string, ComponentFactory<any>> = new Map();
 	private embeddedComponents: ComponentRef<any>[] = [];
 	componentsList = [StandardSurveyFormComponent, LogoComponent];
-	xmlDoc: Document | null = null;
 
 	constructor(
 		componentFactoryResolver: ComponentFactoryResolver,

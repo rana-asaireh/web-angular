@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Params } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import {
-	EvaluationFormLayout,
-	EvaluationFormLayoutGetModel,
-	EvaluationFormLayoutList,
-} from '@shared/models/evaluation-form-layout.model';
+	SurveyLayout,
+	SurveyLayoutGetModel,
+	SurveyLayoutList,
+	SurveyLayoutResponse,
+} from '@shared/models/survey-layout.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -15,49 +17,53 @@ import { map } from 'rxjs/operators';
 export class SurveyLayoutService {
 	constructor(private http: HttpClient) {}
 
-	createLayout(layout: EvaluationFormLayout): Observable<any> {
-		return this.http.post(apiPaths.admin.surveyLayout.create, layout).pipe(
-			map((data: any) => {
+	createLayout(layout: SurveyLayout): Observable<SurveyLayout> {
+		return this.http.post<SurveyLayout>(apiPaths.admin.surveyLayout.create, layout).pipe(
+			map((data: SurveyLayout) => {
 				return data;
 			}),
 		);
 	}
 
-	updateLayout(id: string, layoutData: EvaluationFormLayout): Observable<any> {
-		return this.http.put(apiPaths.admin.surveyLayout.update.replace('{id}', id), layoutData).pipe(
-			map((data: any) => {
+	updateLayout(id: string, layoutData: SurveyLayout): Observable<SurveyLayout> {
+		return this.http.put<SurveyLayout>(apiPaths.admin.surveyLayout.update.replace('{id}', id), layoutData).pipe(
+			map((data: SurveyLayout) => {
 				return data;
 			}),
 		);
 	}
 
-	getAllLayouts(params: any): Observable<EvaluationFormLayoutList> {
-		return this.http.get(apiPaths.admin.surveyLayout.getAll, { params }).pipe(
-			map((data: any) => {
-				return data as EvaluationFormLayoutList;
-			}),
-		);
+	getAllLayouts(params: Params): Observable<SurveyLayoutList> {
+		return this.http
+			.get<SurveyLayoutResponse>(apiPaths.admin.surveyLayout.getAll, { params })
+			.pipe(
+				map((data: SurveyLayoutResponse) => {
+					return data as SurveyLayoutList;
+				}),
+			);
 	}
 
-	getLayout(id: string): Observable<EvaluationFormLayoutGetModel> {
-		return this.http.get(apiPaths.admin.surveyLayout.getItem.replace('{id}', id)).pipe(
-			map((data: any) => {
+	getLayout(id: string): Observable<SurveyLayoutGetModel> {
+		return this.http.get<SurveyLayoutGetModel>(apiPaths.admin.surveyLayout.getItem.replace('{id}', id)).pipe(
+			map((data: SurveyLayoutGetModel) => {
 				return data;
 			}),
 		);
 	}
 
-	deleteLayout(id: string, restore = false): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.surveyLayout.delete.replace('{id}', id)}?_restore=${restore}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	deleteLayout(id: string, restore = false): Observable<SurveyLayout> {
+		return this.http
+			.delete<SurveyLayout>(`${apiPaths.admin.surveyLayout.delete.replace('{id}', id)}?_restore=${restore}`)
+			.pipe(
+				map((data: SurveyLayout) => {
+					return data;
+				}),
+			);
 	}
 
-	getActiveLayout(): Observable<EvaluationFormLayoutGetModel> {
-		return this.http.get(apiPaths.admin.surveyLayout.getActiveLayout).pipe(
-			map((data: any) => {
+	getActiveLayout(): Observable<SurveyLayoutGetModel> {
+		return this.http.get<SurveyLayoutGetModel>(apiPaths.admin.surveyLayout.getActiveLayout).pipe(
+			map((data: SurveyLayoutGetModel) => {
 				return data;
 			}),
 		);

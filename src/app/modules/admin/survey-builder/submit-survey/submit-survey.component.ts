@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SurveyGetModel } from '@shared/models/survey.model';
+import { CreateSurveySubmitModel, SurveyGetModel } from '@shared/models/survey.model';
 import { SurveyService } from '../service/survey.service';
 @Component({
 	selector: 'hyr-submit-survey',
@@ -13,7 +13,7 @@ import { SurveyService } from '../service/survey.service';
 export class SubmitSurveyComponent implements OnInit {
 	isLoading = false;
 	surveyId: string | null = '';
-	action = 'create';
+	action = INPUT_ACTION.CREATE;
 	surveyDetails: SurveyGetModel | undefined;
 
 	constructor(
@@ -29,7 +29,7 @@ export class SubmitSurveyComponent implements OnInit {
 
 	ngOnInit(): void {
 		if (this.surveyId) {
-			this.action = 'update';
+			this.action = INPUT_ACTION.UPDATE;
 			this.checkIfUpdateAction();
 		}
 	}
@@ -50,10 +50,10 @@ export class SubmitSurveyComponent implements OnInit {
 		);
 	}
 
-	submitSurvey = (surveyData: any) => {
+	submitSurvey = (surveyData: CreateSurveySubmitModel) => {
 		if (!this.isLoading) {
 			this.isLoading = true;
-			if (this.action === 'create') {
+			if (this.action === INPUT_ACTION.CREATE) {
 				this.isLoading = true;
 				this.surveyService.create(surveyData).subscribe(
 					() => {

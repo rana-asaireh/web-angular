@@ -6,6 +6,15 @@ export interface Surveys {
 	totalDocs: number;
 	limit: number;
 }
+
+export interface SurveyPayload {
+	name?: string;
+	comment?: string;
+	categories?: Category[];
+	survey_marking_criteria?: SurveyMarkingCriterion[];
+	recommendation_options?: RecommendationOption[];
+	msg?: string;
+}
 export interface Survey {
 	_id: string;
 	name: string;
@@ -68,9 +77,14 @@ export interface SurveySubmitModel {
 	categories: Category[];
 	survey_marking_criteria: SurveyMarkingCriterion[];
 	recommendation_options: RecommendationOption[];
-	interviewer_information: InterviewerInformation;
 }
 
+export interface CreateSurveySubmitModel {
+	name: string;
+	categories: Category[];
+	survey_marking_criteria: SurveyMarkingCriterion[];
+	recommendation_options: RecommendationOption[];
+}
 export interface SentSurveyGetModel {
 	job_application: Applicant;
 	survey_id: SurveyGetModel;

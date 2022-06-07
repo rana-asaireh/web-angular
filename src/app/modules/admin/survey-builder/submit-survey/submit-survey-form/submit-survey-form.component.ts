@@ -3,13 +3,19 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, INPUT_ACTION, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
-import { SurveyGetModel, SurveyMarkingCriterion, RecommendationOption } from '@shared/models/survey.model';
+import {
+	SurveyGetModel,
+	SurveyMarkingCriterion,
+	RecommendationOption,
+	SurveyPayload,
+} from '@shared/models/survey.model';
 import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
+import { removeSpaces } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-submit-survey-form',
@@ -17,11 +23,11 @@ import { CategoriesService } from '@shared/components/survey-components/select-c
 	styleUrls: ['./submit-survey-form.component.scss'],
 })
 export class SubmitSurveyFormComponent implements OnInit, OnChanges {
-	formGroup: FormGroup = new FormGroup({});
-	@Output() formSubmitted = new EventEmitter<any>();
-	criteriaFormsList = { name: '', categories: [] as any };
-	@Input() action = 'create';
+	@Input() action = INPUT_ACTION.CREATE;
 	@Input() surveyDetails: SurveyGetModel | undefined;
+	@Output() formSubmitted = new EventEmitter<any>();
+	formGroup: FormGroup = new FormGroup({});
+	criteriaFormsList = { name: '', categories: [] as any };
 	categoriesList = [];
 	criteriaNamesList: string[];
 	canCreate = false;
@@ -76,7 +82,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 
 	removeSpaces(name: string): string {
 		if (name) {
-			return name.replace(/ /g, '');
+			return removeSpaces(name);
 		}
 		return '';
 	}
@@ -127,7 +133,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	generateSurveyPayload(): any {
+	generateSurveyPayload(): SurveyPayload {
 		const criteriaListArray: any = [];
 		const criteriaItems = Object.entries(this.formGroup.value.criteriaForms);
 
@@ -139,7 +145,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		criteriaListArray.map((criteriaForm: any) => {
 			totalCount = totalCount + Number(criteriaForm.totalCriteriaWeight);
 		});
-
+		console.log();
 		if (totalCount === 100) {
 			return {
 				name: this.formGroup.value.evaluationName,

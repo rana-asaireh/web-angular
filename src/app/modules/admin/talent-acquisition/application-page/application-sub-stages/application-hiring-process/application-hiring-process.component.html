@@ -38,14 +38,14 @@
 
 	<div class="row no-gutters p-3">
 		<hyr-button
-			*ngIf="showAddSurveysButton()"
+			*ngIf="canShowAddSurveysButton()"
 			classes="btn-primary mr-md-2 btn-sm"
 			type="button"
 			[label]="'talent_acquisition.add_surveys' | translate"
 			(clicked)="openAddSurveyModal()"
 		></hyr-button>
 		<div class="col-12">
-			<div *ngIf="showAddSurveysButton()" class="mb-3">
+			<div *ngIf="canShowAddSurveysButton()" class="mb-3">
 				<hyr-survey-table
 					[applicationId]="application._id"
 					[surveysSubmitted]="surveysSubmitted"

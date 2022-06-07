@@ -26,7 +26,6 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 	@Input() themeContent = '';
 	@Input() surveyId = '';
 	@Input() layoutVariables: { [key: string]: string } = {};
-	logoFullPath: any;
 	contentToBeViewed: any = null;
 
 	constructor(

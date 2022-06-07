@@ -288,7 +288,7 @@ export function getPaginationInitials(): Pagination {
 	};
 }
 
-export const SURVEY_STATUS = {
+export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
 };

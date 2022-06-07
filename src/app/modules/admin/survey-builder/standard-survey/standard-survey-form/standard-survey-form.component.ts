@@ -78,6 +78,10 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		this.loadTheme();
 		this.initializeFormGroup();
 		this.prepareSurveyInformation();
+		this.prepareRecommendationOptionsInput();
+	}
+
+	prepareRecommendationOptionsInput(): void {
 		if (this.recommendationOptions && this.recommendationOptionsInput.config) {
 			this.recommendationOptionsInput.config.values = this.recommendationOptions.map(recommendationOption => {
 				return {
@@ -259,7 +263,7 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 											criterion.display_name ||
 											formValue[category._id]['display_name_' + criterion._id],
 										weight: criterion.weight,
-										value: formValue[category._id][criterion._id],
+										value: formValue[category._id][criterion?._id],
 										type: criterion.type,
 									};
 								}),

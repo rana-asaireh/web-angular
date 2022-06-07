@@ -951,8 +951,8 @@
             "date": "Date",
             "role": "Role",
             "candidate_name":  "Candidate Name",
-			"job_title": "Job Title"
-            
+			"job_title": "Job Title",
+            "failed_to_load_form": "Failed to load form"
         },
         "org_structure": {
             "select_type_of_org": "Select Type Of Organization",

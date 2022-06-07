@@ -52,6 +52,7 @@ export class SurveyThemeSubmitComponent implements OnInit {
 	};
 	action: string = INPUT_ACTION.CREATE;
 	themeId?: string;
+
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
 		private surveyThemeService: SurveyThemeService,

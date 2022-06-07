@@ -833,7 +833,8 @@
             "date": "التاريخ",
             "role": "الدور",
 			"candidate_name":  "اسم المرشح",
-			"job_title": "عنوان الوظيفة"
+			"job_title": "عنوان الوظيفة",
+			"failed_to_load_form": "تعذر تحميل الملف"
         },
 		"evaluation_form": {
 			"select_category": "اختر الفئة",

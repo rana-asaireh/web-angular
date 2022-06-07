@@ -10,6 +10,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class SurveyListGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LIST);
 	}
 }

@@ -4,9 +4,7 @@
 		<span *ngIf="layoutId">{{ 'settings.theme.update_layout' | translate }}</span>
 		<hyr-back></hyr-back>
 	</header>
-
 	<section class="bg-white p-4 border-top h-100">
-		<div class="d-flex justify-content-end"></div>
 		<form [formGroup]="formGroup" class="h-100">
 			<div class="row justify-content-between h-100">
 				<div class="col-12 col-md-4 border-right">
@@ -27,7 +25,6 @@
 				</div>
 				<div class="col-12 col-md-8 pt-3">
 					<h4 class="text-center my-5">{{ 'settings.survey.survey_layout_theme' | translate }}</h4>
-
 					<div class="my-5">
 						<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
 					</div>

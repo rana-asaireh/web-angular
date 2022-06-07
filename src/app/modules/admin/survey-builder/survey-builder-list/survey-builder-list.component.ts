@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Survey, Surveys } from '@shared/models/survey.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -10,6 +10,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SurveyService } from '../service/survey.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 @Component({
 	selector: 'hyr-survey-builder-list-list',
 	templateUrl: './survey-builder-list.component.html',
@@ -22,7 +23,6 @@ export class SurveyBuilderListComponent implements OnInit {
 	searchQuery: any = {
 		name: '',
 	};
-	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loaded = false;
 	noResultsFound = false;
@@ -36,6 +36,7 @@ export class SurveyBuilderListComponent implements OnInit {
 		public translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -63,7 +64,10 @@ export class SurveyBuilderListComponent implements OnInit {
 				this.loaded = true;
 				this.loading = false;
 				this.alertType = ALERT_TYPES.ERROR;
-				this.alertMessage = this.translateService.instant('settings.survey.loading_failed_message');
+				this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 			},
 		);
 	}
@@ -78,7 +82,6 @@ export class SurveyBuilderListComponent implements OnInit {
 	onEdit(id: string): void {
 		this.router.navigate([`admin/survey-builder/update/${id}`]);
 	}
-	// submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 	submitSearch($event: any): void {
 		this.loading = true;
 		this.searchQuery.query = $event.query;
@@ -115,22 +118,23 @@ export class SurveyBuilderListComponent implements OnInit {
 					this.loading = true;
 					this.surveyService.delete(form._id, form.deleted || false).subscribe(
 						() => {
-							this.alertMessage = this.translateService.instant('settings.survey.delete_form_success', {
-								form: name,
-							});
+							this.toastService.show(
+								this.translateService.instant('settings.survey.delete_form_success', {
+									form: name,
+								}),
+								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+							);
 						},
 						(error: HttpErrorResponse) => {
 							this.loading = false;
 							this.alertType = ALERT_TYPES.ERROR;
-							this.alertMessage = error.error?.errors[0]?.msg;
+							this.toastService.show(error.error?.errors[0]?.msg, {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
 						},
 						() => {
-							// TODO :: this is duplicated should be in method @abumusa
-							this.surveyService.getAll({ page: 1 }).subscribe((res: Surveys) => {
-								this.setPagination(1, res.totalDocs, res.limit);
-								this.forms = res;
-							});
-							this.loading = false;
+							this.getSurveysList();
 						},
 					);
 				}

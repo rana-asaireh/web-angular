@@ -3,9 +3,9 @@ import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
-import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
-import { Category, Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
+import { NUMBER_ROUND_2_DIGITS, SURVEY_QUESTION_TYPES } from '@shared/constants';
+import { ThemeVariables } from '@shared/models/survey-theme.model';
+import { Category, Criterion, SurveyMarkingCriterion } from '@shared/models/survey.model';
 
 @Component({
 	selector: 'hyr-standard-survey-form-category',
@@ -16,7 +16,7 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 	@Input() category!: Category;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
-	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
+	@Input() markingCriteria: SurveyMarkingCriterion[] = [];
 	@Input() formValue: any;
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
 	@Output() categoryScoreChanged = new EventEmitter<any>();
@@ -33,7 +33,6 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 		comments: '',
 	};
 	categoryScore = 0;
-	isFreeQuestion = EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION;
 	categoryFreeQuestions: Criterion[] = [];
 	// yes_or_no_questions and weighted_questions
 	categoryNonFreeQuestions: Criterion[] = [];
@@ -75,7 +74,7 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 		this.categoryInformation.categoryId = this.category._id;
 		this.categoryInformation.categoryWeight = this.category.weight;
 		this.categoryInformation.criteria = (this.category.criteria as any[])
-			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
+			.filter(criterion => criterion.type === SURVEY_QUESTION_TYPES.WEIGHTED_QUESTION)
 			.map(criterion => {
 				return {
 					id: criterion._id,
@@ -90,7 +89,7 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 	}
 
 	criterionValueChanged(event: { criterion: Criterion; value: number }): void {
-		if (event.criterion.type === EVALUATION_FORM_QUESTION_TYPES.YES_NO_QUESTION) {
+		if (event.criterion.type === SURVEY_QUESTION_TYPES.YES_NO_QUESTION) {
 			// Yes/No questions' values are not part of the score calculation
 			return;
 		}
@@ -114,7 +113,7 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 			type: event.criterion.type,
 		};
 		const freeQuestions = this.categoryInformation.criteria.filter(
-			criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
+			criterion => criterion.type === SURVEY_QUESTION_TYPES.FREE_QUESTION,
 		);
 		if (!freeQuestions.length) {
 			// if there are no other free questions the this new question will take 100 - weightedQuestionsWeightSum
@@ -137,7 +136,7 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 
 	restoreWeightedQuestionsWeights(criteria: Criterion[]): void {
 		this.categoryInformation.criteria
-			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
+			.filter(criterion => criterion.type === SURVEY_QUESTION_TYPES.WEIGHTED_QUESTION)
 			.forEach(criterion => {
 				criterion.weight = criteria.find(item => item._id === criterion.id)?.weight || 0;
 			});
@@ -156,7 +155,7 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 	getQuestions(criteria: Criterion[]): void {
 		criteria.forEach((criterion, index) => {
 			criterion.question_number = index;
-			if (criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION) {
+			if (criterion.type === SURVEY_QUESTION_TYPES.FREE_QUESTION) {
 				this.categoryFreeQuestions.push(criterion);
 			} else {
 				this.categoryNonFreeQuestions.push(criterion);
@@ -166,7 +165,7 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 
 	getSumOfWeightedQuestionsWeights(criteria: Criterion[]): number {
 		return criteria
-			.filter(criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION)
+			.filter(criterion => criterion.type === SURVEY_QUESTION_TYPES.WEIGHTED_QUESTION)
 			.reduce((total, criterion) => total + criterion.weight, 0);
 	}
 
@@ -179,8 +178,8 @@ export class StandardSurveyFormCategoryComponent implements OnInit, AfterViewIni
 	}
 
 	ngAfterViewInit(): void {
-		// to fill the evaluation answers rate
-		// TODO: to be removed from here and fill inside hyr-standard-evaluation-form-criteria
+		// to fill the survey answers rate
+		// TODO: to be removed from here and fill inside hyr-standard-survey-criteria
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 		}
