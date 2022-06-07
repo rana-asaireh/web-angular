@@ -949,7 +949,9 @@
             "first_name": "First Name",
             "last_name": "Last Name",
             "date": "Date",
-            "role": "Role"
+            "role": "Role",
+            "candidate_name":  "Candidate Name",
+			"job_title": "Job Title"
             
         },
         "org_structure": {

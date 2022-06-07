@@ -1,5 +1,13 @@
-{{ jobTitle }}
-{{ candidateName }}
+<div class="mt-5">
+	<div *ngIf="candidateName" class="fs-20 d-flex justify-content-center">
+		<span>{{ 'settings.survey.candidate_name' | translate }}</span>
+		<span>{{ ': ' + candidateName }}</span>
+	</div>
+	<div *ngIf="jobTitle" class="fs-20 d-flex justify-content-center">
+		<span>{{ 'settings.survey.job_title' | translate }}</span>
+		<span>{{ ': ' + jobTitle }}</span>
+	</div>
+</div>
 <div *ngIf="ready">
 	<hyr-survey-layout-preview
 		[surveyId]="sentSurveyId"
