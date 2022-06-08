@@ -32,9 +32,6 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			min: 0,
 			max: 100,
 		},
-		config: {
-			hideTopLabel: true,
-		},
 	});
 	criteriaCount = new Counter({
 		key: 'criteriaCount',
@@ -59,25 +56,19 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			min: 1,
 			max: 100,
 		},
-		config: {
-			hideTopLabel: true,
-		},
 	});
 	criteriaName: InputBase<string> = new TextBox({
 		key: 'name',
-		label: '',
+		label: 'settings.evaluation_form.criteria_name',
 		placeholder: 'settings.evaluation_form.criteria_name',
 		validation: {
 			required: true,
-		},
-		config: {
-			hideTopLabel: true,
 		},
 	});
 	criterionType = new Dropdown({
 		key: 'type',
 		value: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
-		label: '',
+		label: 'settings.evaluation_form.type',
 		placeholder: 'settings.evaluation_form.type',
 		options: [
 			{
@@ -98,10 +89,6 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		],
 		validation: {
 			required: true,
-		},
-		config: {
-			hideTopLabel: true,
-			translationsPrefix: 'settings.evaluation_form',
 		},
 	});
 

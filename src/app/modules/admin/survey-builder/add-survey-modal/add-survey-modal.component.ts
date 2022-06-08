@@ -186,14 +186,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
-		let validForms = true;
-		this.formArrays.controls.forEach(form => {
-			form.markAllAsTouched();
-			if (!form.valid) {
-				validForms = false;
-				return;
-			}
-		});
+		this.formArrays.markAllAsTouched();
 		const SurveyData = { application_id: this.application._id, data: {} };
 		this.formArrays.value.forEach((formData: any) => {
 			SurveyData.data[formData.userRoles] = formData.survey;
@@ -205,7 +198,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 			});
 			return;
 		}
-		if (validForms) {
+		if (this.formArrays.valid) {
 			this.surveyService.sendSurvey(SurveyData).subscribe(data => {
 				this.toastService.show(this.translateService.instant('settings.survey.surveys_sent_successfully'), {
 					classname: 'bg-success text-light',

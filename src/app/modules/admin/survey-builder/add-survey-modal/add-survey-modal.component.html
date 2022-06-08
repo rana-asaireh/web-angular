@@ -26,7 +26,10 @@
 				class="w-40 mb-2"
 				(dropDownSearch)="searchSurveys($event)"
 			></hyr-dynamic-input-painter>
-			<button class="w-20 btn btn-delete p-0 bg-white primary-border mr-1 h-40" (click)="removeSurvey(i)">
+			<button
+				class="w-20 btn btn-delete p-0 bg-white primary-border mr-1 align-self-start"
+				(click)="removeSurvey(i)"
+			>
 				<span class="p-2 material-icons fs-16 text-danger">delete</span>
 			</button>
 		</div>
