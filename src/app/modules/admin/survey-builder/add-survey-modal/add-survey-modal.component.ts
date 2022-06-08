@@ -186,12 +186,33 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
+		let validForms = true;
+		this.formArrays.controls.forEach(form => {
+			form.markAllAsTouched();
+			if (!form.valid) {
+				validForms = false;
+				return;
+			}
+		});
 		const SurveyData = { application_id: this.application._id, data: {} };
 		this.formArrays.value.forEach((formData: any) => {
 			SurveyData.data[formData.userRoles] = formData.survey;
 		});
-		this.surveyService.sendSurvey(SurveyData).subscribe(data => {
-			this.modalService.dismissAll(data);
-		});
+		if (!this.formArrays.value.length) {
+			this.toastService.show(this.translateService.instant('settings.survey.submit_survey_error'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+		if (validForms) {
+			this.surveyService.sendSurvey(SurveyData).subscribe(data => {
+				this.toastService.show(this.translateService.instant('settings.survey.surveys_sent_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.modalService.dismissAll(data);
+			});
+		}
 	}
 }

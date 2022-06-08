@@ -777,6 +777,8 @@
 			"exportableFields_update": "تحديث الحقول قابلة للتصدير"
 		},
         "survey": {
+			"submit_survey_error": "يرجى اضافة استبيان واحد على الاقل",
+			"surveys_sent_successfully": "تم ارسال الاستبيانات بنجاح",
 			"surveys": "الاستبيانات",
             "survey_builder": "منشئ الاستبيانات",
             "surveys_list": "قائمة الاستبيانات",
