@@ -49,6 +49,7 @@ export interface WebsiteSettings {
 	};
 	default_language: string;
 	add_job: boolean;
+	multi_factor_authentication: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

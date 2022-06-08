@@ -314,4 +314,22 @@ export class CurrentUserService {
 	isOnBoarding(): boolean {
 		return this.hasFixedRole(FIXED_ROLES_KEYS.OFFICER);
 	}
+
+	/**
+	 * check if the current user enabled Multi-factor authentication
+	 * @returns boolean
+	 */
+	isMultiFactorAuthenticated(): boolean {
+		return this.getUserData()?.user?.multi_factor_authentication_enabled;
+	}
+	/**
+	 * set user's multi-factor authentication true or false
+	 * @returns void
+	 */
+	setMultiFactorAuthentication(isMfaEnabled: boolean): void {
+		const currentUserData = this.getUserData();
+		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
+		const rememberMe = !!currentUserData;
+		this.setUserData(currentUserData, rememberMe);
+	}
 }

@@ -5,9 +5,12 @@
 	<div class="my-3">
 		<hyr-form-input [input]="password" [form]="form" class="my-5" id="password"></hyr-form-input>
 	</div>
-	<div class="d-flex flex-row justify-content-between align-items-center mb-4 fs-13">
+	<div class="d-flex flex-row justify-content-between align-items-center mb-4 fs-11">
 		<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
-		<a routerLink="/auth/forget-password" id="forget-password">{{ 'login.forget_password' | translate }}</a>
+		<a routerLink="/auth/forget-password" id="forget-password" class="d-flex flex-column">
+			<span>{{ 'login.forget_password' | translate }}</span>
+			<span>{{ 'login.reset_multi_factor_code' | translate }}</span>
+		</a>
 	</div>
 	<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
 	<hyr-button
