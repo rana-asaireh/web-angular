@@ -49,6 +49,11 @@
 				[form]="form"
 				class="mb-3"
 			></hyr-form-input>
+			<hyr-dynamic-input-painter
+				*ngFor="let input of extraFields"
+				[inputData]="input"
+				[formGroup]="form"
+			></hyr-dynamic-input-painter>
 		</div>
 	</form>
 	<div class="text-danger fs-12 my-1" *ngIf="showFromToErrorMsg">

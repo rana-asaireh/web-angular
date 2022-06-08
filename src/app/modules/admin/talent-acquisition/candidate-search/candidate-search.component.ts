@@ -60,6 +60,7 @@ export class CandidateSearchComponent implements OnInit {
 			...this.searchQuery,
 			...activeCheckboxes,
 			limit: this.numberOfCardsToShow,
+			...this.customParams,
 		};
 
 		return this.candidateSearchService
@@ -112,8 +113,8 @@ export class CandidateSearchComponent implements OnInit {
 			page: this.pagination.page,
 			term: this.term,
 			lang: this.currentUserService.getCurrentLanguage(),
-			...this.customParams,
 			limit: this.numberOfCardsToShow,
+			...this.customParams,
 		};
 
 		if (this.filterFormGroupValue) {

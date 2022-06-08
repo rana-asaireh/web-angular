@@ -15,6 +15,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() readOnly = false;
 	@Input() currentStage!: Stage;
+	@Input() hospital?: string;
 	dynamicDocument?: DynamicDocument;
 
 	constructor(public activeModal: NgbActiveModal, private dynamicDocumentService: DynamicDocumentService) {}
@@ -31,6 +32,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 					this.application,
 					this.checkListItem?.input_definition?.answer,
 					this.currentStage,
+					this.hospital,
 				)
 				.subscribe((data: DynamicDocument) => {
 					this.dynamicDocument = data;

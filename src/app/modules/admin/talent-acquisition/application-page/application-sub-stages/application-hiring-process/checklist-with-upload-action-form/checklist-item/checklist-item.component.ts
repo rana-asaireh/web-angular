@@ -10,6 +10,7 @@ import {
 	ADMIN_ROLES,
 	BAYANATI_GRADE,
 	LANGUAGE,
+	DROPDOWN_VALUES_SECTION_TYPES,
 } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -48,6 +49,7 @@ import { JobTemplateService } from 'src/app/modules/admin/job-templates/services
 import { JobDegree, JobTemplate } from '@shared/models/job-template.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { IntegrationsService } from '@shared/services/integrations/integrations.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -90,6 +92,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isBayanatiGrade = false;
 	bayanatiGradeAvailable = false;
 	jobTemplateGrads: JobDegree[] = [];
+	hospitalsInput: DynamicInput = {
+		key: 'hospital',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		label: 'talent_acquisition.select_hospital',
+		dropdown_values_key: DROPDOWN_VALUES.HOSPITAL,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		validations: {
+			exists: true,
+		},
+		config: {
+			withDeleted: true,
+		},
+	};
 	isLoading = false;
 
 	constructor(
@@ -118,6 +133,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 		if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 			this.checklistItemInputDefinition = this.item.input_definition;
+			this.checkIfChecklistRequired();
 		} else if (this.isVisaDropdown) {
 			this.prepareVisaConditions();
 		} else if (this.isBayanatiGrade) {
@@ -126,6 +142,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.waitingMessage = this.item.two_way_upload
 			? this.getTwoWayUploadCurrentIncharge()
 			: this.getInchargePendingMessage();
+	}
+
+	checkIfChecklistRequired(): void {
+		if (this.checklistItemInputDefinition?.validations) {
+			this.checklistItemInputDefinition.validations.exists = this.item.required_field;
+		}
 	}
 
 	getInchargePendingMessage(): string {
@@ -183,6 +205,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 			// do not show any selected values on the dropdown
 			this.checklistItemInputDefinition.answer = undefined;
+			this.checkIfChecklistRequired();
 			this.ref.detectChanges();
 			if (disableForm) {
 				this.formGroup?.disable();
@@ -217,6 +240,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
 		const inputsArray: InputBase[] = [];
 		if (this.item) {
+			if (
+				this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+				this.item.input_definition.is_hospital &&
+				this.itemValue?.hospital
+			) {
+				this.hospitalsInput = {
+					...this.hospitalsInput,
+					answer: [this.itemValue.hospital],
+				};
+			}
+
 			if (this.item.document && this.item.input_definition) {
 				// this is necessary because old document items were stored with input_definition
 				this.item.input_definition = undefined;
@@ -604,6 +638,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	onSaveClicked(): void {
 		this.formGroup?.markAllAsTouched();
+		if (
+			!this.item.required_field &&
+			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
+				this.item.input_definition?.type === INPUT_BUILDER_TYPES.FREE_TEXT)
+		) {
+			const label = this.item.input_definition.label;
+			if (label && this.formGroup?.value[`${label}`] === '') {
+				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
 				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
@@ -643,6 +691,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			}),
 			...extraPayload,
+			hospital: this.formGroup?.value.hospital,
 		};
 		// multiple or single choice and comment exists send comment
 		if (
@@ -712,6 +761,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;
+		modal.componentInstance.hospital = this.itemValue?.hospital;
 		modal.result
 			.then(
 				(result: { answer: any; document_content?: string }) => {
@@ -761,6 +811,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.checklistItemInputDefinition = { ...this.item.input_definition };
 			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 		}
+		this.checkIfChecklistRequired();
 		this.ref.detectChanges();
 	}
 

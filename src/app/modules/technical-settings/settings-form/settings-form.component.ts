@@ -283,6 +283,21 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	multiFactorAuthentication: DynamicInput = {
+		key: 'multi_factor_authentication',
+		label: 'technical_settings.mfa_enable',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -461,6 +476,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.offer_acceptance_reason_required = !!websiteSettings.offer_acceptance_reason_required;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.add_job = websiteSettings.add_job;
+			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -625,6 +641,7 @@ export class SettingsFormComponent implements OnInit {
 				offer_acceptance_reason_required: this.formGroup.value.offer_acceptance_reason_required,
 				default_language: this.formGroup.value.default_language,
 				add_job: this.formGroup.value.add_job,
+				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

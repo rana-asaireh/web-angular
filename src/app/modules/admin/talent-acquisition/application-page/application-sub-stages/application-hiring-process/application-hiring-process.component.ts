@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-// import { ModalComponent } from '@shared/components/modal/modal.component';
 import {
 	STAGE_ACTIONS,
 	FIXED_ROLES,
@@ -86,6 +85,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
+	notRequiredItemNumber = 0;
+	notRequiredItemsName: string[] = [];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -113,6 +114,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				});
 		}
 	}
+
 	ngOnInit(): void {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
@@ -131,6 +133,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.interviewSlot = data.docs[0] as InterviewSlotGET;
 				});
 			}
+			this.setNotRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
@@ -139,6 +142,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
+	}
+
+	setNotRequiredItemNumber(): void {
+		this.currentStage?.categories?.forEach(category => {
+			category?.check_list?.forEach(checklist => {
+				if (!checklist.required_field && checklist?.input_definition?.label) {
+					this.notRequiredItemsName.push(checklist.input_definition.label);
+					this.notRequiredItemNumber++;
+				}
+			});
+		});
 	}
 
 	loadWebsiteSettings(): void {
@@ -482,6 +496,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.canShowMoveToNextStageButton(this.application.current_stage);
 	}
 
+	prepareItemToCheckIfReady(): number {
+		let numberOfNotRequiredNumber = this.notRequiredItemNumber;
+		this.notRequiredItemsName.forEach(item => {
+			const notRequiredItem = this.checklistValues.find(
+				checklistValue => checklistValue?.actions[0]?.input_definition?.label === item,
+			);
+			if (notRequiredItem?.actions[0]?.input_definition?.answer) {
+				numberOfNotRequiredNumber--;
+			}
+		});
+		return numberOfNotRequiredNumber;
+	}
+
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
 		// if current stage is Unsuccessful OR Successful, then no need to show the button
 		if (
@@ -491,11 +518,18 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return false;
 		}
 
+		// the item can be required or optional.
+		// if the item is required then the item should have an answer and approval by the approvers
+		// if the item is optional then the check if the item is ready works only if the item has an answer
+		let numberOfItems = this.getCheckListItems();
+		if (this.checklistValues && !(numberOfItems === this.checklistValues.length)) {
+			numberOfItems = numberOfItems - this.prepareItemToCheckIfReady();
+		}
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
 		if (
 			(this.checklistValues &&
-				this.getCheckListItems() === this.checklistValues.length &&
+				numberOfItems === this.checklistValues.length &&
 				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
@@ -527,7 +561,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	openMoveToUnsuccessfulModal(): void {
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
-		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
 		modalReference.result.then(

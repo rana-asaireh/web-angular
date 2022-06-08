@@ -15,8 +15,12 @@ export class ForgetPasswordComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	forgetPasswordSubmitted(email: any): void {
-		const data = { email, token: '' };
+	forgetPasswordSubmitted(forgetPasswordData: { email: string; emailType: string }): void {
+		const data = {
+			email: forgetPasswordData.email,
+			token: '',
+			emailType: forgetPasswordData.emailType,
+		};
 		grecaptcha.enterprise.ready(() => {
 			grecaptcha.enterprise
 				.execute(environment.recaptchaSiteKey, { action: 'FORGET_PASSWORD' })
@@ -26,12 +30,13 @@ export class ForgetPasswordComponent implements OnInit {
 				});
 		});
 	}
-	submitForgetPassword = (data: { email: string; token: any }) => {
+
+	submitForgetPassword = ({ email, token, emailType }: { email: string; token: string; emailType: string }) => {
 		this.isLoading = true;
 		this.formSubmittedSuccessfully = false;
 		this.errorMsg = '';
 
-		this.authService.forgetPassword({ email: data.email, token: data.token }).subscribe(
+		this.authService.forgetPassword({ email, token, emailType }).subscribe(
 			() => {
 				this.isLoading = false;
 				this.formSubmittedSuccessfully = true;

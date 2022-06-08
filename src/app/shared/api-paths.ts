@@ -20,6 +20,11 @@ export const apiPaths = {
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',
 		ssoLogin: environment.apiPath + '/auth/sso-login',
+		checkMultiFactorAuthentication: environment.apiPath + '/auth/mfa/',
+		disableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/disable',
+		enableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/enable',
+		resetMultiFactorAuthentication:
+			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
 	},
 	admin: {
 		users: {
@@ -268,6 +273,14 @@ export const apiPaths = {
 				update: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
 				delete: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
 				get: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
+			},
+			hospital: {
+				get: environment.apiPath + '/hospitals/{id}?type={type}',
+				list: environment.apiPath + '/hospitals?type={type}',
+				find: environment.apiPath + '/hospitals?type={type}',
+				create: environment.apiPath + '/hospitals?type={type}',
+				delete: environment.apiPath + '/hospitals/{id}?type={type}',
+				update: environment.apiPath + '/hospitals/{id}?type={type}',
 			},
 		},
 		jobTemplates: {
