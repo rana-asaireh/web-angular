@@ -1,0 +1,76 @@
+<div class="page-head py-2 mb-2 d-flex justify-content-between">
+	<h2 class="fs-18 mb-0">
+		{{ 'assessment_builder.assessment.' + (id ? 'edit' : 'add_new') | translate }}
+	</h2>
+	<hyr-back></hyr-back>
+</div>
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+	<div class="d-flex flex-column justify-content-between p-3 w-100 bg-white">
+		<h2 class="fs-18 mb-0">
+			{{ 'assessment_builder.assessment.' + (id ? 'edit' : 'add_new') | translate }}
+		</h2>
+		<div class="row my-1">
+			<hyr-dynamic-input-painter
+				class="col-4 col-md-4"
+				[formGroup]="formGroup"
+				[inputData]="nameInput"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-4 col-md-4"
+				[formGroup]="formGroup"
+				[inputData]="timeInput"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-4 col-md-4"
+				[formGroup]="formGroup"
+				[inputData]="scoreInput"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-4 col-md-4"
+				[formGroup]="formGroup"
+				[inputData]="passScoreInput"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="row">
+			<hyr-dynamic-input-painter
+				class="col-12 col-md-12"
+				[formGroup]="formGroup"
+				[inputData]="descriptionInput"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="mt-2 p-1" formArrayName="questions">
+			<div class="d-flex align-items-center">
+				<div class="mr-2">{{ 'assessment_builder.assessment.number_of_questions' | translate }}</div>
+				<hyr-counter
+					[form]="formGroup"
+					[input]="numberOfQuestions"
+					(inputDecremented)="removeQuestion()"
+					(inputIncremented)="addQuestion()"
+				></hyr-counter>
+			</div>
+			<ng-container *ngFor="let question of questions.controls; let i = index">
+				<hr />
+				<hyr-assessment-question
+					*ngIf="assessment"
+					[formGroupName]="i"
+					[form]="formGroup"
+					[index]="i"
+					[isEditMode]="isEditMode"
+					[questionData]="assessment.questions[i]"
+				></hyr-assessment-question>
+			</ng-container>
+		</div>
+
+		<div class="row my-3 mt-2">
+			<hyr-button
+				type="submit"
+				class="w-100 col-12"
+				classes="btn btn-primary text-capitalize w-100"
+				label="others.submit"
+				[disabled]="!questions.length || !formGroup.valid"
+				[loading]="isLoading"
+			>
+			</hyr-button>
+		</div>
+	</div>
+</form>

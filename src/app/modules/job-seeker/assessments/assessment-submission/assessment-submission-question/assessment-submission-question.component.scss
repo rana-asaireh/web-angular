@@ -1,0 +1,17 @@
+.question {
+	.number {
+		background-color: #f8f9fb;
+	}
+
+	.title {
+		background-color: #edf0f5;
+	}
+}
+
+::ng-deep {
+	.question-options {
+		> div {
+			margin-bottom: 2rem !important;
+		}
+	}
+}

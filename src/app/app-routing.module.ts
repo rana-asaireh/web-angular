@@ -149,6 +149,13 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'assessment-builder',
+				loadChildren: () =>
+					import('./modules/admin/assessment-builder/assessment-builder.module').then(
+						m => m.AssessmentBuilderModule,
+					),
+			},
+			{
 				path: 'sorting-criteria',
 				loadChildren: () =>
 					import('./modules/admin/sorting-criteria/sorting-criteria.module').then(

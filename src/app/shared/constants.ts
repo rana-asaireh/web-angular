@@ -261,6 +261,10 @@ export const ADMIN_ROLES = {
 	HOSPITAL_CREATE: 'hospital_create',
 	HOSPITAL_UPDATE: 'hospital_update',
 	HOSPITAL_DELETE: 'hospital_delete',
+	ASSESSMENTS_LIST: 'assessments_list',
+	ASSESSMENTS_CREATE: 'assessments_create',
+	ASSESSMENTS_UPDATE: 'assessments_update',
+	ASSESSMENTS_DELETE: 'assessments_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -413,6 +417,7 @@ export const STAGE_ACTIONS = {
 	JUNK: 'junk',
 	PROFILE_APPROVAL: 'profile_approval',
 	BOARDING_LIST: 'boarding_list',
+	ASSESSMENT: 'assessment',
 };
 
 export const STAGE_FIXED_NAMES = {
@@ -925,4 +930,20 @@ export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE: 'your job application has been moved to successful stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:
 		'your job application has been moved to unsuccessful stage',
+};
+
+export const ASSESSMENT_ACTIONS = {
+	ACCEPT: 'accept',
+	REJECT: 'reject',
+	COMPLETE: 'complete',
+	START: 'start',
+	NEXT_QUESTION: 'next_question',
+};
+
+export const ASSESSMENT_SUBMISSION_STATUS = {
+	PENDING: 'pending',
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
+	STARTED: 'started',
+	COMPLETED: 'completed',
 };

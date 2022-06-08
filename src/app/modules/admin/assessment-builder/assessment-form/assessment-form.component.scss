@@ -1,0 +1,15 @@
+@import 'src/app/styles/variables.scss';
+.style_icon_plus_minus {
+	width: 44px;
+	height: 44px;
+	border: 1px solid $border-color;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+
+	&.text {
+		color: var(--primary-color) !important;
+	}
+}

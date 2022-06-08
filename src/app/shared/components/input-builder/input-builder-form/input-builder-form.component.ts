@@ -36,6 +36,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() formFields: DynamicInput[] | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() fullWidth = false;
+	@Input() showLabel = true;
+	@Input() showVertical = true;
+	@Input() showWithCheckbox = false;
+	@Input() defaultCheckboxLabel!: string;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -228,6 +232,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			hideTopLabel: true,
 		},
 	};
+	withCheckbox = new Checkbox({
+		key: 'withCheckbox',
+		label: this.defaultCheckboxLabel || '',
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			switchSize: 'sm',
+		},
+	});
 	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
@@ -263,6 +277,23 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 						key: additionalOption.key,
 						value: additionalOption.value,
 					});
+				}
+			});
+		}
+		if (simpleChanges?.inputData?.currentValue) {
+			this.inputData?.options?.forEach((option: any) => {
+				if (this.choice) {
+					this.choice.value = option.option;
+					this.withComment.value = option.with_comment;
+					this.withCheckbox.value = option.with_checkbox;
+					this.inputValues.push(
+						new FormGroup({
+							_id: new FormControl(option._id),
+							choice: this.inputsGenerator.generateFormControl(this.choice),
+							withComment: this.inputsGenerator.generateFormControl(this.withComment),
+							withCheckbox: this.inputsGenerator.generateFormControl(this.withCheckbox),
+						}),
+					);
 				}
 			});
 		}
@@ -327,7 +358,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		}
 
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
-		this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
+		if (this.showLabel) {
+			this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
+		}
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
 		this.formGroup.addControl('isFloat', this.inputsGenerator.generateFormControl(this.isFloat));
@@ -337,6 +370,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
+		this.formGroup.addControl('withCheckbox', this.inputsGenerator.generateFormControl(this.withCheckbox));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		this.formGroup.addControl(
 			'accepted_upload_types',
@@ -348,11 +382,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			if (this.choice) {
 				this.choice.value = option.option;
 				this.withComment.value = option.with_comment;
+				this.withCheckbox.value = option.with_checkbox;
 				this.inputValues.push(
 					new FormGroup({
 						_id: new FormControl(option._id),
 						choice: this.inputsGenerator.generateFormControl(this.choice),
 						withComment: this.inputsGenerator.generateFormControl(this.withComment),
+						withCheckbox: this.inputsGenerator.generateFormControl(this.withCheckbox),
 					}),
 				);
 			}
@@ -364,6 +400,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 		if (this.isSearchable.value) {
 			this.initShowFilterAsInput(this.inputData);
+		}
+		if (this.showWithCheckbox && this.defaultCheckboxLabel) {
+			this.withCheckbox.label = this.defaultCheckboxLabel;
 		}
 	}
 
@@ -422,10 +461,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	insertAnswer(): void {
 		if (this.choice) {
 			this.choice.value = '';
+			this.withCheckbox.value = false;
 			this.inputValues.push(
 				new FormGroup({
 					choice: this.inputsGenerator.generateFormControl(this.choice),
 					withComment: this.inputsGenerator.generateFormControl(this.withComment),
+					withCheckbox: this.inputsGenerator.generateFormControl(this.withCheckbox),
 				}),
 			);
 		}
@@ -593,6 +634,18 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 					: []),
 			],
 		};
+	}
+
+	withCheckboxUpdated($event: { control: FormControl }, index: number): void {
+		if (this.inputTypes.value === INPUT_BUILDER_TYPES.SINGLE_CHOICES) {
+			if ($event.control.value) {
+				this.inputValues.controls.forEach((control, controlIndex: number) => {
+					if (control.value && controlIndex !== index) {
+						(control as FormGroup).controls.withCheckbox.patchValue(false);
+					}
+				});
+			}
+		}
 	}
 
 	ngOnDestroy(): void {

@@ -1,0 +1,31 @@
+<div class="row">
+	<hyr-dynamic-input-painter
+		class="col-4 col-md-4"
+		[formGroup]="formGroup"
+		[inputData]="nameInput"
+	></hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter
+		class="col-4 col-md-4"
+		[formGroup]="formGroup"
+		[inputData]="timeInput"
+	></hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter
+		class="col-4 col-md-4"
+		[formGroup]="formGroup"
+		[inputData]="weightInput"
+	></hyr-dynamic-input-painter>
+</div>
+<div class="row mt-2">
+	<hyr-input-builder-form
+		class="col-12 col-md-12"
+		[formGroup]="formGroup"
+		[inputData]="questionData?.input_definition"
+		[availableInputTypes]="availableInputTypes"
+		[fullWidth]="true"
+		[showWithComment]="false"
+		[showLabel]="false"
+		[showVertical]="false"
+		[showWithCheckbox]="true"
+		defaultCheckboxLabel="assessment_builder.assessment.default_checkbox_label"
+	></hyr-input-builder-form>
+</div>
