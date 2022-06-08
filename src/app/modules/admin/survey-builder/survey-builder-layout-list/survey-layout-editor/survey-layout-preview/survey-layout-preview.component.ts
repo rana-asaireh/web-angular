@@ -43,7 +43,7 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
 			this.content = this.content
 				?.replace(/\$\{company_name\}/g, settings.company_name)
-				.replace(/\$\{content\}/g, '<hyr-standard-survey></hyr-standard-survey>')
+				.replace(/\$\{content\}/g, '<hyr-standard-survey-form></hyr-standard-survey-form>')
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template

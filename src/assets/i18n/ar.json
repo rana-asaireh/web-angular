@@ -777,6 +777,8 @@
 			"exportableFields_update": "تحديث الحقول قابلة للتصدير"
 		},
         "survey": {
+			"loading_failed_message": "فشل تحميل المحتوى",
+			"value": "القيمة",
 			"submit_survey_error": "يرجى اضافة استبيان واحد على الاقل",
 			"surveys_sent_successfully": "تم ارسال الاستبيانات بنجاح",
 			"user_name": "اسم المستخدم",

@@ -23,9 +23,10 @@
 			<div class="col-lg-8">
 				<hyr-marking-criteria-form
 					[formGroup]="formGroup"
-					[evaluationFormDetails]="$any(surveyDetails)"
+					[surveyFormDetails]="$any(surveyDetails)"
 					[namesDuplicated]="markingCriteriaNamesDuplicated"
 					[valuesDuplicated]="markingCriteriaValuesDuplicated"
+					[fromSurvey]="true"
 				></hyr-marking-criteria-form>
 				<hyr-criteria-form
 					[evaluationFormDetails]="surveyDetails"

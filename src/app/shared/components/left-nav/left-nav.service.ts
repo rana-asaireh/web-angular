@@ -520,7 +520,19 @@ export class LeftNavService {
 						title: 'settings.survey.survey_builder',
 						link: '/admin/survey-builder',
 						// TODO:: add permession
-						hasPermission: true,
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_CREATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_DELETE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_CREATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_DELETE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_CREATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_DELETE),
 					},
 					{
 						title: 'settings.visa_management.visa_management',

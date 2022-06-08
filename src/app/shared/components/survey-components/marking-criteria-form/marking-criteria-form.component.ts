@@ -6,6 +6,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
+import { SurveyGetModel } from '@shared/models/survey.model';
 
 @Component({
 	selector: 'hyr-marking-criteria-form',
@@ -15,19 +16,21 @@ import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() evaluationFormDetails: EvaluationFormGetModel | undefined;
+	@Input() surveyFormDetails: SurveyGetModel | undefined;
 	@Input() namesDuplicated = false;
 	@Input() valuesDuplicated = false;
+	@Input() fromSurvey = false;
 	markingCriteria: FormArray = new FormArray([]);
 	markingCriterionName = new TextBox({
 		key: 'name',
-		label: 'settings.evaluation_form.name',
+		label: 'settings.survey.name',
 		validation: {
 			required: true,
 		},
 	});
 	markingCriterionValue = new TextBox({
 		key: 'value',
-		label: 'settings.evaluation_form.value',
+		label: 'settings.survey.value',
 		type: 'number',
 		validation: {
 			required: true,
@@ -43,7 +46,9 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup.addControl('evaluation_marking_criteria', this.markingCriteria);
+		this.fromSurvey
+			? this.formGroup.addControl('survey_marking_criteria', this.markingCriteria)
+			: this.formGroup.addControl('evaluation_marking_criteria', this.markingCriteria);
 		this.addNewMarkingCriterionForm();
 	}
 
@@ -51,6 +56,12 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 		if (changes.evaluationFormDetails?.currentValue) {
 			this.markingCriteria.clear();
 			this.evaluationFormDetails?.evaluation_marking_criteria.forEach(markingCriterionFormValue => {
+				this.addNewMarkingCriterionForm(markingCriterionFormValue);
+			});
+		}
+		if (changes.surveyFormDetails?.currentValue) {
+			this.markingCriteria.clear();
+			this.surveyFormDetails?.survey_marking_criteria.forEach(markingCriterionFormValue => {
 				this.addNewMarkingCriterionForm(markingCriterionFormValue);
 			});
 		}

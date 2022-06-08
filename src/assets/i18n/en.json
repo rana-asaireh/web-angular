@@ -895,6 +895,8 @@
             }
         },
         "survey": {
+            "loading_failed_message":"failed to load content",
+            "value": "Value",
             "submit_survey_error": "Please add at least one survey",
             "surveys_sent_successfully": "Surveys sent successfully",
             "user_name": "User Name",

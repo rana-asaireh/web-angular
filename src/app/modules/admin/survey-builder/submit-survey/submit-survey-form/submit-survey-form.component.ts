@@ -145,7 +145,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		criteriaListArray.map((criteriaForm: any) => {
 			totalCount = totalCount + Number(criteriaForm.totalCriteriaWeight);
 		});
-		console.log();
 		if (totalCount === 100) {
 			return {
 				name: this.formGroup.value.evaluationName,
@@ -165,7 +164,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 						).length,
 					};
 				}),
-				survey_marking_criteria: this.formGroup.value.evaluation_marking_criteria,
+				survey_marking_criteria: this.formGroup.value.survey_marking_criteria,
 				recommendation_options: this.formGroup.value.recommendation_options,
 			};
 		}
@@ -257,7 +256,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			this.atLeastOneCriteriaFormError = true;
 		}
 
-		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.survey_marking_criteria)) {
 			return;
 		}
 
@@ -290,7 +289,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			});
 			return;
 		}
-		if (this.isMarkingCriteriaInvalid(this.formGroup.value.evaluation_marking_criteria)) {
+		if (this.isMarkingCriteriaInvalid(this.formGroup.value.survey_marking_criteria)) {
 			return;
 		}
 		const categories = this.generateSurveyPayload().categories;
@@ -300,9 +299,10 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			size: 'xl',
 			windowClass: 'modal-dialog-scrollable',
 		});
+		modal.componentInstance.form = this.formGroup;
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.surveyLayoutContent;
-		modal.componentInstance.markingCriteria = this.formGroup.value.evaluation_marking_criteria;
+		modal.componentInstance.markingCriteria = this.formGroup.value.survey_marking_criteria;
 		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
 	}
 }
