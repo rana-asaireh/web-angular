@@ -53,6 +53,7 @@ export class InputBuilderService {
 			dropdown_values_key: formValues.dropdownValues,
 			dependency: formValues.dependency,
 			dynamic_document: formValues.dynamic_document,
+			is_hospital: !!formValues.is_hospital,
 		};
 	}
 

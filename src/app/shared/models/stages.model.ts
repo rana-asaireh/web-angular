@@ -96,6 +96,7 @@ export interface CheckListItem {
 	can_confirm: string[];
 	incharge_officers?: User[];
 	officer_approvers?: User[];
+	hospital?: string;
 }
 
 export interface ActionCategory {

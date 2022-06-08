@@ -10,6 +10,7 @@ import {
 	ADMIN_ROLES,
 	BAYANATI_GRADE,
 	LANGUAGE,
+	DROPDOWN_VALUES_SECTION_TYPES,
 } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -48,6 +49,7 @@ import { JobTemplateService } from 'src/app/modules/admin/job-templates/services
 import { JobDegree, JobTemplate } from '@shared/models/job-template.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { IntegrationsService } from '@shared/services/integrations/integrations.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -90,6 +92,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isBayanatiGrade = false;
 	bayanatiGradeAvailable = false;
 	jobTemplateGrads: JobDegree[] = [];
+	hospitalsInput: DynamicInput = {
+		key: 'hospital',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		label: 'talent_acquisition.select_hospital',
+		dropdown_values_key: DROPDOWN_VALUES.HOSPITAL,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		validations: {
+			exists: true,
+		},
+		config: {
+			withDeleted: true,
+		},
+	};
 	isLoading = false;
 
 	constructor(
@@ -217,6 +232,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
 		const inputsArray: InputBase[] = [];
 		if (this.item) {
+			if (
+				this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+				this.item.input_definition.is_hospital &&
+				this.itemValue?.hospital
+			) {
+				this.hospitalsInput = {
+					...this.hospitalsInput,
+					answer: [this.itemValue.hospital],
+				};
+			}
+
 			if (this.item.document && this.item.input_definition) {
 				// this is necessary because old document items were stored with input_definition
 				this.item.input_definition = undefined;
@@ -643,6 +669,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				},
 			}),
 			...extraPayload,
+			hospital: this.formGroup?.value.hospital,
 		};
 		// multiple or single choice and comment exists send comment
 		if (
@@ -712,6 +739,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.checkListItem = this.item;
 		modal.componentInstance.currentStage = this.currentStage;
+		modal.componentInstance.hospital = this.itemValue?.hospital;
 		modal.result
 			.then(
 				(result: { answer: any; document_content?: string }) => {

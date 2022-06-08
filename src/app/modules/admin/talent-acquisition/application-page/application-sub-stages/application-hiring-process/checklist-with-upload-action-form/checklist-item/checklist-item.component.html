@@ -35,6 +35,13 @@
 				></hyr-button>
 			</ng-container>
 		</div>
+		<hyr-dynamic-input-painter
+			*ngIf="item.input_definition?.type === DYNAMIC_DOCUMENT && item.input_definition?.is_hospital"
+			[inputData]="hospitalsInput"
+			[formGroup]="formGroup"
+			(dropDownChanged)="saveItem()"
+			[disabled]="!enabledChecklistItem"
+		></hyr-dynamic-input-painter>
 		<hyr-form-input
 			*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type"
 			[form]="formGroup"
@@ -72,14 +79,18 @@
 					[disabled]="(isVisaDropdown && isCandidate) || isLoading"
 				></hyr-button>
 				<hyr-button
-					*ngIf="enabledChecklistItem && item.input_definition?.type === DYNAMIC_DOCUMENT"
-					classes="btn-primary btn-sm mx-1"
+					*ngIf="
+						enabledChecklistItem &&
+						item.input_definition?.type === DYNAMIC_DOCUMENT &&
+						(!item.input_definition?.is_hospital || itemValue?.hospital)
+					"
+					classes="btn-primary mx-1"
 					(clicked)="openDynamicDocumentModal()"
 					label="talent_acquisition.fill"
 				></hyr-button>
 				<hyr-button
 					*ngIf="canViewDynamicDocument()"
-					classes="btn-outline-primary btn-sm"
+					classes="btn-outline-primary mx-1"
 					(clicked)="viewFile()"
 					label="talent_acquisition.view"
 				></hyr-button>
