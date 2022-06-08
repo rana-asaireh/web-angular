@@ -3911,9 +3911,8 @@
 		"default_language": "اللغة الافتراضية",
 		"mfa_enable":"تفعيل المصادقة متعددة العوامل",
 		"security_settings":"اعدادات الامن",
-		"offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري"
-		"acceptance_reason_required": "سبب القبول هو حقل اجباري",
-		"default_language": "اللغة الافتراضية"
+		"offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
+		"acceptance_reason_required": "سبب القبول هو حقل اجباري"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
