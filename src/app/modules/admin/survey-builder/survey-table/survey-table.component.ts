@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { REQUEST_STATUS } from '@shared/constants';
 import { SurveyGetModel, Surveys } from '@shared/models/survey.model';
 import { TableColumn, TableRow } from '@shared/models/table.model';
@@ -19,13 +20,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	columns: TableColumn[] = [];
 	rows: TableRow[] = [];
 	surveysList: Surveys | null = null;
-	columnLabels = [
-		{ label: 'User Name' },
-		{ label: 'User Role' },
-		{ label: 'Survey Name' },
-		{ label: 'Status' },
-		{ label: 'View Survey' },
-	];
+	columnLabels: { label: string }[] = [];
 	defaultCurrency = '';
 	tableReady = false;
 	SURVEY_STATUS = REQUEST_STATUS;
@@ -37,13 +32,25 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 		private modalService: NgbModal,
 		private surveyLayoutService: SurveyLayoutService,
 		private surveyThemeService: SurveyThemeService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
+		this.prepareColumnsLabels();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.defaultCurrency = settings.default_currency;
 			this.getTableData();
 		});
+	}
+
+	prepareColumnsLabels(): void {
+		this.columnLabels = [
+			{ label: this.translateService.instant('settings.survey.user_name') },
+			{ label: this.translateService.instant('settings.survey.user_role') },
+			{ label: this.translateService.instant('settings.survey.survey_name') },
+			{ label: this.translateService.instant('settings.survey.survey_status') },
+			{ label: this.translateService.instant('settings.survey.view_survey') },
+		];
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -67,7 +74,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 						value: survey.survey_id.name,
 					},
 					{
-						value: survey.status,
+						value: this.translateService.instant(`settings.survey.${survey.status}`),
 					},
 					survey.status === REQUEST_STATUS.DONE
 						? {

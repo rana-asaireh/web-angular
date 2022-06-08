@@ -37,6 +37,7 @@
 					>
 						<label class="col-12 px-0">
 							{{ 'settings.evaluation_form.criteria' | translate }} {{ index + 1 }}
+							<span *ngIf="criteriaName?.validation?.required" class="text-danger fs-13">*</span>
 						</label>
 						<hyr-form-input
 							[controlName]="'name'"
@@ -47,6 +48,7 @@
 					<div class="col-lg-3 mt-2 mt-lg-0" *ngIf="criteria.get(criteriaWeight.key)">
 						<label class="col-12 px-0 mt-2 mt-md-0">
 							{{ 'settings.evaluation_form.weight' | translate }}
+							<span *ngIf="criteriaWeight?.validation?.required" class="text-danger fs-13">*</span>
 						</label>
 						<hyr-form-input
 							[controlName]="'weight'"
@@ -67,6 +69,7 @@
 							*ngIf="criteria.value.type !== questionTypes.FREE_QUESTION"
 						>
 							{{ 'settings.evaluation_form.type' | translate }}
+							<span *ngIf="criterionType?.validation?.required" class="text-danger fs-13">*</span>
 						</label>
 						<label class="col-12 px-0" *ngIf="criteria.value.type === questionTypes.FREE_QUESTION">
 							{{ 'settings.evaluation_form.criteria' | translate }} {{ index + 1 }}

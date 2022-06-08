@@ -834,6 +834,13 @@ export const LOGIN_PROVIDERS = {
 	LINKEDIN: 'linkedin',
 	SSO: 'sso',
 };
+
+export const SURVEY_TABS = {
+	SURVEY_BUILDER: 'survey_builder',
+	SURVEY_LAYOUT: 'surveys_layouts',
+	SURVEY_THEME: 'surveys_themes',
+};
+
 export const JOBS_TABS = {
 	JOB_REQUISITIONS: 'job_requisitions',
 	PUBLISHED_JOBS: 'published_jobs',

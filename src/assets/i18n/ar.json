@@ -779,6 +779,12 @@
         "survey": {
 			"submit_survey_error": "يرجى اضافة استبيان واحد على الاقل",
 			"surveys_sent_successfully": "تم ارسال الاستبيانات بنجاح",
+			"user_name": "اسم المستخدم",
+			"user_role": "دور المستخدم",
+			"survey_status": "حالة الاستبيان",
+			"view_survey": "عرض الاستبيان",
+			"done": "تم",
+			"pending": "قيد الانتظار",
 			"surveys": "الاستبيانات",
             "survey_builder": "منشئ الاستبيانات",
             "surveys_list": "قائمة الاستبيانات",

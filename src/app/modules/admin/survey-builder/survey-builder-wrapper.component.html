@@ -1,15 +1,15 @@
 <ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="router.url">
-	<li ngbNavItem domId="/admin/survey_builder">
+	<li ngbNavItem domId="/admin/survey_builder" routerLinkActive="active">
 		<a ngbNavLink routerLink="." class="text-capitalize">
 			{{ 'settings.survey.survey_builder' | translate }}
 		</a>
 	</li>
-	<li ngbNavItem domId="/admin/survey_builder/layout">
+	<li ngbNavItem domId="/admin/survey_builder/layout" routerLinkActive="active">
 		<a ngbNavLink routerLink="layout">
 			{{ 'settings.survey.surveys_layouts' | translate }}
 		</a>
 	</li>
-	<li ngbNavItem domId="/admin/survey_builder/theme">
+	<li ngbNavItem domId="/admin/survey_builder/theme" routerLinkActive="active">
 		<a ngbNavLink routerLink="theme">
 			{{ 'settings.survey.surveys_themes' | translate }}
 		</a>
