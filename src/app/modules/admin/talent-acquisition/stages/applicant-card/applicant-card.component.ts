@@ -43,6 +43,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Output() reloadApplication = new EventEmitter();
 	@Output() candidateMovedToNextStage = new EventEmitter();
 	@Input() interviewStage = false;
+	@Input() query: any;
 	hasPendingInterview = false;
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
@@ -179,7 +180,9 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	openApplication(): void {
 		if (this.openApplicationDetails) {
 			if (this.canViewApplicantDetails) {
-				this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`]);
+				this.router.navigate([`/admin/talent-acquisition/application-details/${this.applicantData._id}`], {
+					queryParams: this.query,
+				});
 			}
 		} else {
 			const modal = this.modalService.open(ChecklistWithUploadModalComponent, {

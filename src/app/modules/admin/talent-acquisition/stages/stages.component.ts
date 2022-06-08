@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants';
 import {
 	BULK_ACTIONS,
@@ -51,7 +51,7 @@ export class StagesComponent implements OnInit {
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	pagination: Pagination = getPaginationInitials();
-	activeStage: Stage = {
+	defaultStage = {
 		_id: '',
 		name: APPLICATION_STAGES.APPLICATION,
 		total_job_applications: 0,
@@ -81,6 +81,7 @@ export class StagesComponent implements OnInit {
 			classes: 'w-100',
 		},
 	};
+	activeStage: Stage = this.defaultStage;
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 	selectedApplicantsIdsForBulkInterview: string[] = [];
@@ -105,11 +106,13 @@ export class StagesComponent implements OnInit {
 	msalAuthSubscription!: Subscription;
 	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
+	selectedStageInUrl = '';
 	applicationsLimits = LIMIT_10;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
-		private route: ActivatedRoute,
+		public route: ActivatedRoute,
+		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
@@ -127,6 +130,7 @@ export class StagesComponent implements OnInit {
 				this.getJobDetails(this.jobId, true);
 			}
 		});
+
 		this.getWebsiteSettings();
 	}
 
@@ -135,12 +139,25 @@ export class StagesComponent implements OnInit {
 			this.jobDetails = data;
 			this.urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.setupStagesList(data.stages_clone);
+			this.onPageLoadConfig();
+		});
+	}
+
+	onPageLoadConfig(): void {
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
+			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
+			const newSelectedPageInUrl = +(params.get('selected-page') || '1');
+			this.pagination.page = newSelectedPageInUrl;
+			this.selectedStageInUrl = newSelectedStageInUrl;
+			this.getApplicantsList(this.jobId, this.activeStage?._id, this.pagination.page, this.urlParams);
 		});
 	}
 
 	candidateMovedToNextStage(): void {
 		this.getJobDetails(this.jobId, true);
 	}
+
 	loadJobRecruiters(jobRecruiters: Admin[]): void {
 		this.jobRecruiters = jobRecruiters;
 		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
@@ -176,7 +193,11 @@ export class StagesComponent implements OnInit {
 		});
 
 		this.stagesList = stages;
-		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
+
+		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
+
+		this.interviewStage =
+			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -192,29 +213,9 @@ export class StagesComponent implements OnInit {
 		return null;
 	}
 
-	isSharedStage(stage: Stage): boolean {
-		// TODO: remove test code
-		console.log('stage', stage);
-		return true;
-		/* 	if (stage.actions) {
-			return !!stage.actions.find(action => action.name === 'shared');
-		}
-		return false; */
-	}
-
 	stageSelected(stage: Stage): void {
+		const oldStage = this.activeStage;
 		this.urlParams = this.processFilterService.processFilters([], true);
-		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters) && !this.isSharedStage(stage)) {
-			// this means this is the hiring manager of the job so show only the shared stage
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.not_allowed_to_access_this_stage'),
-				{
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			return;
-		}
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
 		this.selectionActions = [];
@@ -229,7 +230,21 @@ export class StagesComponent implements OnInit {
 				roles: [FIXED_ROLES.recruiter.key],
 			});
 		}
-		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
+		this.updateURL(oldStage !== stage);
+		// loading applications will happen in queryParamMap watcher
+	}
+
+	updateURL(isNewStage: boolean = false, params?: any): void {
+		// add stage to the url
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams: {
+				'selected-stage': this.activeStage._id,
+				'selected-page': isNewStage ? 1 : this.pagination.page,
+				...params,
+			},
+			queryParamsHandling: 'merge',
+		});
 	}
 
 	getApplicantsList(
@@ -241,7 +256,6 @@ export class StagesComponent implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			params.lang = this.currentUserService.getCurrentLanguage();
 		}
-
 		this.searchQuery = {
 			page: page || 1,
 			limit: this.applicationsLimits,
@@ -270,7 +284,9 @@ export class StagesComponent implements OnInit {
 			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicationsLimits);
 			scrollTo();
 		});
-		this.loadApplicationActiveInterview();
+		if (this.interviewStage) {
+			this.loadApplicationActiveInterview();
+		}
 	}
 
 	numberOfApplicationsToShow($event: any): void {
@@ -294,7 +310,7 @@ export class StagesComponent implements OnInit {
 
 	changePage(page: any): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getApplicantsList(this.jobId, this.activeStage._id, page, this.urlParams);
+		this.updateURL();
 	}
 
 	cvUploaded(formData: any): void {
@@ -317,7 +333,7 @@ export class StagesComponent implements OnInit {
 					);
 
 					this.closeModal();
-					this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
+					this.updateURL(true, this.urlParams);
 				},
 				_ => (this.isLoading = false),
 			);
@@ -329,7 +345,7 @@ export class StagesComponent implements OnInit {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,
 		};
-		this.getApplicantsList(this.jobId, this.activeStage._id, 1, this.urlParams);
+		this.updateURL(true, this.urlParams);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
@@ -646,7 +662,7 @@ export class StagesComponent implements OnInit {
 		];
 		const params = this.processFilterService.processFilters(this.filterSchema);
 		this.urlParams = this.processFilterService.processFilters([], true);
-		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
+		this.updateURL(true, params);
 	}
 
 	reset(): void {
@@ -654,7 +670,6 @@ export class StagesComponent implements OnInit {
 		this.selectedApplicantsIds = [];
 		this.selectedAll = false;
 		this.setAllSelected(false);
-
 		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.processFilterService.resetURLExceptActiveTab();
 		this.getApplicantsList(this.jobId, this.activeStage._id);
@@ -766,6 +781,7 @@ export class StagesComponent implements OnInit {
 		});
 		return numberOfApplicationWithActiveInterview;
 	}
+
 	doBulkInterview(data: any): void {
 		if (
 			this.websiteSettings?.msteams_settings?.enabled &&
