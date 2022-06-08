@@ -49,19 +49,20 @@ export class AuthService {
 	 * Submit email request to rest the account
 	 * @return Observable
 	 */
-	forgetPassword(forgetPasswordFormData: { emailType: string; email: string }): Observable<any> {
+	forgetPassword(forgetPasswordFormData: { emailType: string; email: string; token: string }): Observable<any> {
 		return this.http
 			.post(
 				apiPaths.auth.forgetPassword,
 				{
 					email: forgetPasswordFormData.email,
 					emailType: forgetPasswordFormData.emailType,
+					token: forgetPasswordFormData.token,
 				},
 				this.httpOptions,
 			)
 			.pipe(
-				map((data: any) => {
-					return data;
+				map((result: any) => {
+					return result;
 				}),
 			);
 	}
