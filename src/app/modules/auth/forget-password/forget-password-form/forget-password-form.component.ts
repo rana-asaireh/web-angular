@@ -4,6 +4,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { EventEmitter } from '@angular/core';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-forget-password-form',
@@ -22,7 +24,27 @@ export class ForgetPasswordFormComponent implements OnInit {
 		validation: { required: true },
 		config: { hideTopLabel: true },
 	});
-	formData = {};
+	formData: { emailType: string; email: string } = {
+		emailType: '',
+		email: '',
+	};
+	emailType: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		key: 'emailType',
+		label: '',
+		config: {
+			classes: 'mt-2',
+			hideTopLabel: true,
+			isNgbRadio: false,
+			vertical: true,
+			values: [
+				{ value: 'resetMFA', label: 'reset_password.reset_multi_factor_code' },
+				{ value: 'resetPassword', label: 'reset_password.reset_password' },
+			],
+		},
+
+		validations: { exists: true },
+	};
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
@@ -33,7 +55,8 @@ export class ForgetPasswordFormComponent implements OnInit {
 
 	// on submit forget password form will send the data to forget password page
 	onSubmit = () => {
-		this.formData = this.form.value.email;
+		this.formData = this.form.value;
+		this.formData.emailType = this.formData.emailType;
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};

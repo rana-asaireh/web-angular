@@ -126,7 +126,12 @@
         "continue_with_facebook": "Continue with Facebook",
         "continue_with_linkedin": "Continue with Linkedin",
         "continue_with_sso": "Continue with SSO",
-        "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email"
+        "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email",
+        "mfa_header": "Multi-factor Authentication",
+        "scan_qr_Code": "Scan Qr code and enter the code using google authenticators app",
+        "enter_code": "Enter Authentication code from google authenticator",
+        "mfa_label": "Authentication code",
+        "reset_multi_factor_code": "Reset Multi-Factor code?"
     },
     "settings": {
         "sorting_criteria": {
@@ -1980,7 +1985,12 @@
         "change_password": "Change Password",
         "password_updated_successfully": "Your password has been updated successfully",
         "go_to_login": "Go To Log In",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "reset_multi_factor_code": "Reset Multi-Factor code"
+
+    },
+    "reset_multi_factor_authentication":{
+        "reset_multi_factor_updated_successfully": "Your Multi-factor authentication has been reset successfully"
     },
     "validation": {
         "is_required": "Required Field",
@@ -4051,7 +4061,9 @@
         "filter_by_org": "Filter by Org Structure",
         "offer_acceptance_reason_required": "Offer acceptance reason required",
         "can_assign_recruiter": "The approver can assign recruiter to the Job",
-        "default_language": "Default Language"
+        "default_language": "Default Language",
+        "mfa_enable":"Enable Multi-factor authentication",
+        "security_settings":"Security Settings"
     },
     "internal_database": {
         "current_status": "Current Status",
@@ -4129,7 +4141,10 @@
     },
     "user_settings": {
         "change_password": "Change Password",
-        "change_profile_picture": "Change profile picture"
+        "change_profile_picture": "Change profile picture",
+        "multi_factor_settings": "Multi-Factor Authentication Settings",
+        "multi_factor_authentication_enable_button_label":"Enable Multi-Factor authentication",
+        "multi_factor_authentication_disable_button_label":"disable Multi-Factor authentication"
     },
     "landing_page": {
         "key_words_search": "Keywords (Job Title, Skill or Company)",
