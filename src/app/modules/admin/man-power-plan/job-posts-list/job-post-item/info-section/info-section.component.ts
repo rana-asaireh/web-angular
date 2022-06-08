@@ -120,8 +120,18 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	init(): void {
 		this.getStatus();
-		if (this.type === 'job_requisitions' && this.received) {
-			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any);
+		if (
+			this.type === 'job_requisitions' &&
+			this.received &&
+			this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE
+		) {
+			/* In this case the method  [getReceivedJobActions] returns [approve] action
+					for buplished jobs. So we need to eleminate the approve action. 
+						Just display Details action (button).
+				*/
+			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any).filter(action => {
+				return action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS;
+			});
 		} else {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		}
