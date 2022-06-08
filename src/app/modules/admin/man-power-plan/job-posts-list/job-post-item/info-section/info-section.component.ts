@@ -25,6 +25,8 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { AddRecruiterModalComponent } from '../add-recruiter-modal/add-recruiter-modal.component';
 import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
 import { Admin } from '@shared/models/admin.model';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -216,6 +218,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			} else {
 				this.openConfirmation(action);
 			}
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
+			this.generateReport();
 		} else {
 			this.openConfirmation(action);
 		}
@@ -265,6 +269,15 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			},
 			() => {},
 		);
+	}
+
+	generateReport(): void {
+		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe((data: { file_key: string }) => {
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
+				data.file_key,
+			);
+		});
 	}
 
 	openCloseJobPostModal(): void {
