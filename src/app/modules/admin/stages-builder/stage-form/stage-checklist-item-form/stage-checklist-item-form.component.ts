@@ -139,6 +139,14 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	requiredField: InputBase<boolean> = new Checkbox({
+		key: 'required_field',
+		label: 'settings.stages_builder.required_field',
+		placeholder: 'settings.stages_builder.required_field',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	twoWayUpload: InputBase<boolean> = new Checkbox({
 		key: 'two_way_upload',
 		label: 'settings.stages_builder.two_way_upload',
@@ -376,6 +384,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			document: itemObject.document,
 			two_way_upload: itemObject.two_way_upload,
 			available_for_job_seeker: itemObject.available_for_job_seeker,
+			required_field: itemObject.required_field,
 			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.RECRUITER)),
 			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.AGENCY)),
 			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.CANDIDATE)),
@@ -415,6 +424,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this.inchargeOfficers,
 
 			this.documentUpload,
+			this.requiredField,
 			this.availableForJobSeeker,
 			this.twoWayUpload,
 
@@ -725,6 +735,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				document: isDocument,
 				two_way_upload: !!formValue.two_way_upload,
 				available_for_job_seeker: !!formValue.available_for_job_seeker,
+				required_field: !!formValue.required_field,
 				incharge,
 				incharge_officers: inchargeOfficers,
 				officer_approvers: officerApprovers,

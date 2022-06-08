@@ -133,6 +133,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 		if (!this.isVisaDropdown && !this.isBayanatiGrade) {
 			this.checklistItemInputDefinition = this.item.input_definition;
+			this.checkIfChecklistRequired();
 		} else if (this.isVisaDropdown) {
 			this.prepareVisaConditions();
 		} else if (this.isBayanatiGrade) {
@@ -141,6 +142,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.waitingMessage = this.item.two_way_upload
 			? this.getTwoWayUploadCurrentIncharge()
 			: this.getInchargePendingMessage();
+	}
+
+	checkIfChecklistRequired(): void {
+		if (this.checklistItemInputDefinition?.validations) {
+			this.checklistItemInputDefinition.validations.exists = this.item.required_field;
+		}
 	}
 
 	getInchargePendingMessage(): string {
@@ -198,6 +205,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 			// do not show any selected values on the dropdown
 			this.checklistItemInputDefinition.answer = undefined;
+			this.checkIfChecklistRequired();
 			this.ref.detectChanges();
 			if (disableForm) {
 				this.formGroup?.disable();
@@ -630,6 +638,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	onSaveClicked(): void {
 		this.formGroup?.markAllAsTouched();
+		if (
+			!this.item.required_field &&
+			(this.item.input_definition?.type === INPUT_BUILDER_TYPES.TEXT_INPUT ||
+				this.item.input_definition?.type === INPUT_BUILDER_TYPES.FREE_TEXT)
+		) {
+			const label = this.item.input_definition.label;
+			if (label && this.formGroup?.value[`${label}`] === '') {
+				this.toastService.show(this.translateService.instant('talent_acquisition.please_fill_the_item_first'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+		}
 		if (this.formGroup?.valid) {
 			if (this.isVisaDropdown) {
 				this.useVisa(this.formGroup.value[this.item.input_definition?.label || ''], this.application._id);
@@ -789,6 +811,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.checklistItemInputDefinition = { ...this.item.input_definition };
 			this.checklistItemInputDefinition.type = INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 		}
+		this.checkIfChecklistRequired();
 		this.ref.detectChanges();
 	}
 
