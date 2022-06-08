@@ -1,4 +1,5 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { REQUEST_STATUS } from '@shared/constants';
@@ -26,6 +27,8 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	SURVEY_STATUS = REQUEST_STATUS;
 	sentSurvey!: SurveyGetModel;
 	surveyThemeContent = '';
+	pendingStatusTranslations = REQUEST_STATUS.PENDING;
+	doneStatusTranslations = REQUEST_STATUS.DONE;
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private surveyService: SurveyService,
@@ -37,6 +40,8 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.prepareColumnsLabels();
+		this.pendingStatusTranslations = this.translateService.instant(`settings.survey.${this.SURVEY_STATUS.PENDING}`);
+		this.doneStatusTranslations = this.translateService.instant(`settings.survey.${this.SURVEY_STATUS.DONE}`);
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.defaultCurrency = settings.default_currency;
 			this.getTableData();
@@ -111,6 +116,9 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 				modal.componentInstance.categories = this.sentSurvey?.categories;
 				modal.componentInstance.markingCriteria = this.sentSurvey?.survey_marking_criteria;
 				modal.componentInstance.themeContent = this.surveyThemeContent;
+				modal.componentInstance.isPreview = true;
+				modal.componentInstance.recommendationOptions = this.sentSurvey?.recommendation_options;
+				modal.componentInstance.form = new FormGroup({});
 				modal.result
 					.then(
 						() => {},

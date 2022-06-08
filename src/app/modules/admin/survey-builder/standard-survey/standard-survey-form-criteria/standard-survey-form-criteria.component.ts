@@ -100,7 +100,7 @@ export class StandardSurveyFormCriteriaComponent implements OnInit {
 			values = this.markingCriteria.map(markingCriterion => {
 				return {
 					value: markingCriterion.value,
-					label: `${markingCriterion.value}% ` + markingCriterion.name,
+					label: markingCriterion.name,
 				};
 			});
 		}

@@ -2,7 +2,6 @@
 	<div class="d-flex evaluation-category-header">
 		<div class="d-flex justify-content-center align-items-center category-header">
 			<h4 class="my-2 category-name">{{ category.name }}</h4>
-			<h5 class="m-2 opacity-3 category-weight">({{ category.weight | number: NUMBER_ROUND_2_DIGITS }}%)</h5>
 		</div>
 		<div class="d-none criteria-header">
 			<p *ngFor="let criteria of markingCriteria">

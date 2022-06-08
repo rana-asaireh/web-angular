@@ -5,9 +5,6 @@
 				<span class="d-none question-number mr-1">{{ (criterion?.question_number || 0) + 1 }}-</span>
 				{{ criterion.display_name }}
 			</h5>
-			<h6 class="opacity-3 mx-2 question-weight" *ngIf="criterion.weight">
-				({{ criterion.weight | number: NUMBER_ROUND_2_DIGITS }}%)
-			</h6>
 		</div>
 		<div class="mb-3 w-100 d-flex align-items-center" *ngIf="!criterion.display_name">
 			<div class="mr-2 text-headings free-question-title">
@@ -20,7 +17,6 @@
 				class="flex-grow-1"
 				(textBoxUpdated)="criterionNameChanged($event)"
 			></hyr-form-input>
-			<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">({{ criterion.weight }}%)</h6>
 		</div>
 	</div>
 	<div class="criteria-input">

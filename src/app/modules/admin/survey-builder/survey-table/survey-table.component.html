@@ -15,13 +15,13 @@
 				<span
 					*ngIf="!cell?.isLink"
 					[ngClass]="{
-						'text-warning': cell.value === SURVEY_STATUS.PENDING,
-						'text-success': cell.value === SURVEY_STATUS.DONE
+						'text-warning': cell.value === pendingStatusTranslations,
+						'text-success': cell.value === doneStatusTranslations
 					}"
 				>
 					{{ cell.value }}
 				</span>
-				<a class="fs-14" *ngIf="cell?.isLink" (click)="getThemeContent(cell.value)">{{
+				<a class="fs-14 cursor-pointer" *ngIf="cell?.isLink" (click)="getThemeContent(cell.value)">{{
 					'talent_acquisition.click_here' | translate
 				}}</a>
 			</td>

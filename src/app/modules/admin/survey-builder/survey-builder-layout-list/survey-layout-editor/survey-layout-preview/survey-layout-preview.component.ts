@@ -64,6 +64,7 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 					totalScore: this.totalScore,
 					markingCriteria: this.markingCriteria,
 					recommendationOptions: this.recommendationOptions,
+					surveyId: this.surveyId,
 					surveyName: this.surveyName,
 					interviewId: this.interviewId,
 					themeContent: this.themeContent,
