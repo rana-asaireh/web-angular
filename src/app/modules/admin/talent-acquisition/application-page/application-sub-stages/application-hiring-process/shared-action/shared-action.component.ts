@@ -16,6 +16,7 @@ import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/m
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Admin } from '@shared/models/admin.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -23,6 +24,7 @@ import { Admin } from '@shared/models/admin.model';
 	styleUrls: ['./shared-action.component.scss'],
 })
 export class SharedActionComponent implements OnInit, OnChanges {
+	@Input() websiteSettings!: WebsiteSettings;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
@@ -46,6 +48,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	currentLang = '';
 	evaluationFormLayoutContent = '';
 	document = document;
+	isApproveReasonRequired = false;
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
@@ -72,6 +75,13 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		}
 		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 		this.getActiveLayout();
+		this.checkIfReasonRequired();
+	}
+
+	checkIfReasonRequired(): void {
+		if (this.websiteSettings) {
+			this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -115,7 +125,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
-			this.modalConfigInput.validation.required = true;
+			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
