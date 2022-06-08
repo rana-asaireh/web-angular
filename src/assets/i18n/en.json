@@ -895,6 +895,8 @@
             }
         },
         "survey": {
+            "submit_survey_error": "Please add at least one survey",
+            "surveys_sent_successfully": "Surveys sent successfully",
             "surveys": "Surveys",
             "survey_builder": "Survey Builder",
             "surveys_list": "Surveys List",
