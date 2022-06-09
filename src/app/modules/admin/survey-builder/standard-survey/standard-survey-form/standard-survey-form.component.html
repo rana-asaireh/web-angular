@@ -12,7 +12,7 @@
 		<form [formGroup]="form" class="w-100 mt-1">
 			<div *ngFor="let category of categories; index as i" [ngClass]="'category-' + i">
 				<hyr-standard-survey-form-category
-					*ngIf="category._id"
+					*ngIf="category"
 					[category]="category"
 					[form]="categoryFormGroups[i]"
 					[isPreview]="isPreview"

@@ -18,9 +18,9 @@
 			<div class="col-lg-4 mt-2 mt-lg-0">
 				<hyr-form-input [input]="markingCriterionValue" [form]="$any(markingCriterionForm)"></hyr-form-input>
 			</div>
-			<div class="col-lg-2 mt-2 mt-lg-0" *ngIf="markingCriteria.controls.length > 1">
+			<div class="col-lg-2 mt-2 mt-lg-0 mt-5" *ngIf="markingCriteria.controls.length > 1">
 				<hyr-button
-					classes="text-danger mt-4 border"
+					classes="text-danger border"
 					type="button"
 					icon="delete"
 					(clicked)="removeMarkingCriterionForm(i)"
