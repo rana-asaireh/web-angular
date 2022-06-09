@@ -12,7 +12,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
-
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',

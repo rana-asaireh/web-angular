@@ -36,3 +36,31 @@ input[readonly] {
 		width: fit-content;
 	}
 }
+
+.daypicker-container {
+	::ng-deep {
+		.ngb-dp-month-name,
+		.ngb-dp-header {
+			display: none;
+		}
+	}
+
+	.day {
+		text-align: center;
+		padding: 0.185rem 0.25rem;
+		display: inline-block;
+		height: 2rem;
+		width: 2rem;
+
+		&.range,
+		&:hover {
+			background-color: $light-blue;
+			color: $headings-color;
+		}
+
+		&.selected {
+			background-color: var(--primary);
+			color: $white;
+		}
+	}
+}

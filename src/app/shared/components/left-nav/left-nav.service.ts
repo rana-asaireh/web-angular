@@ -339,6 +339,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/rejection-reasons',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.hospitals',
+										link: '/admin/dropdown-values/job-post/hospitals',
+										hasPermission: true,
+									},
 								],
 							},
 							{

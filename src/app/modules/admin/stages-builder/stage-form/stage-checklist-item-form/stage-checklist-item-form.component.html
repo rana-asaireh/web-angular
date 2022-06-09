@@ -116,6 +116,7 @@
 				(checkboxUpdated)="documentUploadUpdated($event)"
 				class="col-auto"
 			></hyr-form-input>
+			<hyr-form-input [input]="requiredField" [form]="form"></hyr-form-input>
 			<hyr-form-input
 				[input]="twoWayUpload"
 				[form]="form"
@@ -155,6 +156,13 @@
 			[input]="dynamicDocument"
 			(dropdownScrolledToEnd)="dynamicDocumentsDropdownScrollEnd()"
 		></hyr-form-input>
+		<div class="d-flex my-3" *ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT">
+			<hyr-dynamic-input-painter
+				class="col-auto px-0"
+				[inputData]="isHospital"
+				[formGroup]="form"
+			></hyr-dynamic-input-painter>
+		</div>
 	</div>
 
 	<div class="d-flex flex-column border-bottom" *ngIf="form && showCanApprove">

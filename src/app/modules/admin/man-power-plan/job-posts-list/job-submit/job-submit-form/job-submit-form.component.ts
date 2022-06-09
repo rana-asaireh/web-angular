@@ -1529,7 +1529,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 			if (this.selectedOrgStructure) {
 				const params = [
-					{ name: 'limit', value: '1000' },
+					{ name: 'limit', value: '4000' },
 					{ name: 'status', value: 'active' },
 				];
 				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
@@ -1740,7 +1740,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 									.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
 										{
 											name: 'limit',
-											value: '1000',
+											value: '4000',
 										},
 										{ name: 'status', value: 'active' },
 									])
@@ -1948,7 +1948,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		) {
 			this.usersService
 				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-					{ name: 'limit', value: '1000' },
+					{ name: 'limit', value: '4000' },
 					{ name: 'status', value: 'active' },
 				])
 				.subscribe((allRecruitres: AdminsList) => {

@@ -7,6 +7,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { UserData, User } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
+import { LoginData } from '@shared/models/login-data';
+import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 
 @Injectable({
 	providedIn: 'root',
@@ -47,18 +49,20 @@ export class AuthService {
 	 * Submit email request to rest the account
 	 * @return Observable
 	 */
-	forgetPassword(email: string): Observable<any> {
+	forgetPassword(forgetPasswordFormData: { emailType: string; email: string; token: string }): Observable<any> {
 		return this.http
 			.post(
 				apiPaths.auth.forgetPassword,
 				{
-					email,
+					email: forgetPasswordFormData.email,
+					emailType: forgetPasswordFormData.emailType,
+					token: forgetPasswordFormData.token,
 				},
 				this.httpOptions,
 			)
 			.pipe(
-				map((data: any) => {
-					return data;
+				map((result: any) => {
+					return result;
 				}),
 			);
 	}
@@ -290,5 +294,86 @@ export class AuthService {
 	 */
 	loginToSSO(): void {
 		this.oAuthService.initImplicitFlow();
+	}
+
+	/**
+	 * checks mfa if enabled
+	 * @return Observable
+	 */
+	checkMultiFactorAuthentication(loginData: LoginData): Observable<any> {
+		return this.http.post(
+			apiPaths.auth.checkMultiFactorAuthentication,
+			{
+				email: loginData.email,
+				password: loginData.password,
+				mfa: loginData.mfa,
+			},
+			this.httpOptions,
+		);
+	}
+
+	/**
+	 * verifies mfa
+	 * @return Observable
+	 */
+	verifyCode(verifyData: VerifyMfaData): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.checkMultiFactorAuthentication,
+			{
+				id: verifyData.user_id,
+				code: verifyData.formGroup.multi_factor_authentication_code,
+			},
+			this.httpOptions,
+		);
+	}
+	/**
+	 * disable multiFactor authentication
+	 * @return Observable
+	 */
+	disableMultiFactorAuthentication(verifyData: VerifyMfaData): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.disableMultiFactorAuthentication,
+			{
+				id: verifyData.user_id,
+				code: verifyData.formGroup.multi_factor_authentication_code,
+			},
+			this.httpOptions,
+		);
+	}
+	/**
+	 * enable multiFactor authentication
+	 * @return Observable
+	 */
+	enableMultiFactorAuthentication(userData: { user: User }): Observable<any> {
+		return this.http.put(
+			apiPaths.auth.enableMultiFactorAuthentication,
+			{
+				user: userData.user,
+			},
+			this.httpOptions,
+		);
+	}
+
+	/**
+	 * Submit a request to reset multi factor authentication
+	 * @return Observable
+	 */
+	resetMultiFactorAuthentication(restPasswordData: { userId: string | null; token: string | null }): Observable<any> {
+		if (restPasswordData.userId && restPasswordData.token) {
+			return this.http
+				.put(
+					apiPaths.auth.resetMultiFactorAuthentication
+						.replace('{id}', restPasswordData.userId)
+						.replace('{token}', restPasswordData.token),
+					this.httpOptions,
+				)
+				.pipe(
+					map((data: any) => {
+						return data;
+					}),
+				);
+		} else {
+			return Observable.throw(new Error('userId and token is not valid'));
+		}
 	}
 }

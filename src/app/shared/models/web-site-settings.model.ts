@@ -43,12 +43,13 @@ export interface WebsiteSettings {
 	hidden_fields: string[];
 	show_routing_docs?: boolean;
 	filter_by_org: boolean;
-	offer_acceptance_reason_required: boolean;
+	acceptance_reason_required: boolean;
 	bayanati_settings?: {
 		enabled: boolean;
 	};
 	default_language: string;
 	add_job: boolean;
+	multi_factor_authentication: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

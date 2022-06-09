@@ -13,6 +13,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -24,6 +26,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	@Input() evaluationFormLayoutContent = '';
 	@Output() applicationUpdated = new EventEmitter<any>();
 	@ViewChild('reasonModal') reasonModal: any;
+	websiteSettings: WebsiteSettings | undefined;
 	isActionButtonsShown: boolean | undefined;
 	modalConfigInput = {
 		labels: {
@@ -43,6 +46,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	evaluationResults: EvaluationResult[] = [];
 	shared: any[] = [];
 	actionSubmitted = false;
+	isApproveReasonRequired = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -50,9 +54,11 @@ export class SharedApplicationItemComponent implements OnInit {
 		private toastService: ToastService,
 		public translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.getWebsiteSettings();
 		// check if current stage contain profile approval action to show action buttons
 		this.isActionButtonsShown = this.application?.current_stage?.actions?.some(
 			(currentStageAction: StageAction) => {
@@ -70,6 +76,19 @@ export class SharedApplicationItemComponent implements OnInit {
 			}
 		});
 		this.getSharedWithHiringManagerArray();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+			this.checkIfReasonRequired();
+		});
+	}
+
+	checkIfReasonRequired(): void {
+		if (this.websiteSettings) {
+			this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
+		}
 	}
 
 	getSharedWithHiringManagerArray(): void {
@@ -120,7 +139,7 @@ export class SharedApplicationItemComponent implements OnInit {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
-			this.modalConfigInput.validation.required = true;
+			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
