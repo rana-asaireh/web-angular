@@ -645,6 +645,7 @@
             "dashboard_advanced_filter": "Dashboard Advanced Filter",
             "salaryRange_delete": "Salary Range - Delete",
             "emailTemplates_list": "Email Templates - List",
+            "emailTemplates_reset": "Email Templates - Reset",
             "folders_create": "Folders - Create",
             "jobTemplates_list": "Job Templates - List",
             "jobTemplates_create_update_delete": "Job Templates - Create - Update - Delete",
@@ -1079,6 +1080,14 @@
             "content_is_required": "Content Is Required"
         },
         "email_templates": {
+            "email_reset_success": "Email template  reset successfully",
+            "emails_reset_success": "Email templates reset successfully",
+            "reset": "Reset",
+            "reset_all_emails": "Reset All Email Templates",
+            "reset_email_confirmation_header": "Reset Email Template",
+            "reset_email_confirmation_body": "Are you sure you want to reset email template?",
+            "reset_all_emails_confirmation_header": "Reset All Email Templates",
+            "reset_all_emails_confirmation_body": "Are you sure you want to reset all email templates?",
             "email_templates": "Email Templates",
             "template_editor": "Template Editor",
             "template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",

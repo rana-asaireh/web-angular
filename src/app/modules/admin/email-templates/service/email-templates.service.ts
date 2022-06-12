@@ -50,6 +50,23 @@ export class EmailTemplatesService {
 	 * update email template
 	 * @return Observable
 	 */
+
+	resetAll(): Observable<any> {
+		return this.http.put(apiPaths.admin.emailTemplates.resetAll, {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	resetEmail(email: string): Observable<any> {
+		return this.http.put(apiPaths.admin.emailTemplates.resetEmail.replace('{id}', email), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	update(emailTemplateData: EmailTemplate): Observable<any> {
 		return this.http
 			.put(
