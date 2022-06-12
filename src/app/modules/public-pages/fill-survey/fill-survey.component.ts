@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { SurveyLayout } from '@shared/models/survey-layout.model';
 import { SurveyTheme } from '@shared/models/survey-theme.model';
 import {
@@ -14,6 +16,8 @@ import { combineLatest, Observable } from 'rxjs';
 import { SurveyLayoutService } from '../../admin/survey-builder/service/survey-layout.service';
 import { SurveyThemeService } from '../../admin/survey-builder/service/survey-theme.service';
 import { SurveyService } from '../../admin/survey-builder/service/survey.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+
 @Component({
 	selector: 'hyr-fill-survey-form',
 	templateUrl: './fill-survey.component.html',
@@ -34,11 +38,14 @@ export class FillSurveyComponent implements OnInit {
 	candidateName!: string;
 	jobTitle!: string;
 	ready = false;
+	submittedSurvey = false;
 	constructor(
 		private router: Router,
 		private surveyService: SurveyService,
 		private surveyThemeService: SurveyThemeService,
 		private surveyLayoutService: SurveyLayoutService,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,6 +56,23 @@ export class FillSurveyComponent implements OnInit {
 	surveySetup(): void {
 		combineLatest([this.getSurvey(), this.getActiveSurveyTheme(), this.getActiveSurveyLayout()]).subscribe(
 			([survey, surveyTheme, surveyLayout]) => {
+				if (!!survey?.submitted_survey) {
+					this.ready = false;
+					const modal = this.modalService.open(ModalComponent);
+					modal.componentInstance.body = this.translateService.instant(
+						'settings.survey.filled_survey_error_msg',
+					);
+					modal.result.then(
+						() => {
+							this.router.navigate(['/']);
+						},
+						() => {
+							this.router.navigate(['/']);
+						},
+					);
+					return;
+				}
+				this.submittedSurvey = !!survey?.submitted_survey;
 				this.survey = survey?.survey_id;
 				this.surveyActiveTheme = surveyTheme;
 				this.surveyActiveLayout = surveyLayout;

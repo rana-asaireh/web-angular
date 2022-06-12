@@ -1,5 +1,4 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { REQUEST_STATUS } from '@shared/constants';
@@ -109,6 +108,17 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	}
 
 	previewSurvey(): void {
+		const formValue: any = {
+			general_comments: this.sentSurvey.comment || '',
+			recommendation_options: this.sentSurvey.recommendation_options || [],
+		};
+		this.sentSurvey.categories.forEach(category => {
+			formValue[category._id] = {};
+			formValue[category._id][category._id + 'Comments'] = category.comment || '';
+			category.criteria.forEach(criterion => {
+				formValue[category._id][criterion.display_name] = criterion.value;
+			});
+		});
 		if (this.sentSurvey) {
 			this.surveyLayoutService.getActiveLayout().subscribe(layout => {
 				const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl' });
@@ -118,7 +128,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 				modal.componentInstance.themeContent = this.surveyThemeContent;
 				modal.componentInstance.isPreview = true;
 				modal.componentInstance.recommendationOptions = this.sentSurvey?.recommendation_options;
-				modal.componentInstance.form = new FormGroup({});
+				modal.componentInstance.formValue = formValue;
 				modal.result
 					.then(
 						() => {},

@@ -890,6 +890,7 @@
             }
         },
         "survey": {
+            "filled_survey_error_msg": "Your survey already filled",
             "loading_failed_message":"failed to load content",
             "value": "Value",
             "submit_survey_error": "Please add at least one survey",

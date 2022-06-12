@@ -40,6 +40,7 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		label: '',
 		config: {
 			rows: 7,
+			isReadOnly: false,
 		},
 	});
 	recommendationOptionsInput = new Radio({
@@ -79,6 +80,18 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 		this.initializeFormGroup();
 		this.prepareSurveyInformation();
 		this.prepareRecommendationOptionsInput();
+		if (this.isPreview) {
+			this.preparePreviewForm();
+		}
+	}
+
+	preparePreviewForm(): void {
+		if (this.recommendationOptionsInput?.config) {
+			this.recommendationOptionsInput.config.isReadOnly = this.isPreview;
+		}
+		if (this.generalComments?.config) {
+			this.generalComments.config.isReadOnly = this.isPreview;
+		}
 	}
 
 	prepareRecommendationOptionsInput(): void {
