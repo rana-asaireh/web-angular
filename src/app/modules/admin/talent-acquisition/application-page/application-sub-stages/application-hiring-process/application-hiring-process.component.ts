@@ -1,8 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import {
 	STAGE_ACTIONS,
 	FIXED_ROLES,
@@ -39,6 +38,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
+import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -85,6 +85,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
+	notRequiredItemNumber = 0;
+	notRequiredItemsName: string[] = [];
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -97,6 +99,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private dynamicDocumentService: DynamicDocumentService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private modal: NgbActiveModal,
 	) {}
 
 	loadChecklistValues(): void {
@@ -111,6 +114,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				});
 		}
 	}
+
 	ngOnInit(): void {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
@@ -129,6 +133,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.interviewSlot = data.docs[0] as InterviewSlotGET;
 				});
 			}
+			this.setNotRequiredItemNumber();
 		}
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
@@ -137,6 +142,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
+	}
+
+	setNotRequiredItemNumber(): void {
+		this.currentStage?.categories?.forEach(category => {
+			category?.check_list?.forEach(checklist => {
+				if (!checklist.required_field && checklist?.input_definition?.label) {
+					this.notRequiredItemsName.push(checklist.input_definition.label);
+					this.notRequiredItemNumber++;
+				}
+			});
+		});
 	}
 
 	loadWebsiteSettings(): void {
@@ -208,7 +224,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			});
 	}
 
-	moveToUnsuccessful(reason: { reason?: string; caused_by: string; rejection_reason: string }): void {
+	moveToUnsuccessful(reason: {
+		reason?: string;
+		caused_by: string;
+		rejection_reason: string;
+		notify_candidate: boolean;
+	}): void {
 		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(_ => {
 			this.toastService.show(
 				this.translateService
@@ -225,17 +246,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	moveToTheNextStage(): void {
-		const modalReference = this.modalService.open(ModalComponent, {
+		const modalReference = this.modalService.open(MoveCandidateToNextStageModalComponent, {
 			size: 'lg',
 		});
-		modalReference.componentInstance.header = this.translateService.instant(
-			'talent_acquisition.move_to_stage_confirmation_popup_header',
-			{ next_stage: this.nextStage?.name },
-		);
-		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.move_to_stage_confirmation_popup_body',
-			{ next_stage: this.nextStage?.name },
-		);
+		modalReference.componentInstance.next_stage = this.nextStage;
+		modalReference.componentInstance.jobDetails = this.jobPost;
+		modalReference.componentInstance.applicantData = this.application;
 		modalReference.result.then(
 			() => {
 				// Check if this stage has any dynamic document
@@ -278,20 +294,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	submitMoveToStage(): void {
-		this.isLoading = true;
-		this.talentAcquisitionService.moveToStage(this.application._id, this.nextStage?._id || '').subscribe(() => {
-			this.toastService.show(
-				this.translateService
-					.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
-					.replace('{next_stage}', this.nextStage?.name),
-				{
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			this.refreshApplicant.emit({});
-			this.isLoading = false;
-		});
+		this.refreshApplicant.emit({});
 	}
 
 	updateCheckListItem(response: ChecklistResponse): Observable<any> {
@@ -493,12 +496,40 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.canShowMoveToNextStageButton(this.application.current_stage);
 	}
 
+	prepareItemToCheckIfReady(): number {
+		let numberOfNotRequiredNumber = this.notRequiredItemNumber;
+		this.notRequiredItemsName.forEach(item => {
+			const notRequiredItem = this.checklistValues.find(
+				checklistValue => checklistValue?.actions[0]?.input_definition?.label === item,
+			);
+			if (notRequiredItem?.actions[0]?.input_definition?.answer) {
+				numberOfNotRequiredNumber--;
+			}
+		});
+		return numberOfNotRequiredNumber;
+	}
+
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
+		// if current stage is Unsuccessful OR Successful, then no need to show the button
+		if (
+			currentStage.stage.order === STAGE_ORDER.UNSUCCESSFUL ||
+			currentStage.stage.order === STAGE_ORDER.SUCCESSFUL
+		) {
+			return false;
+		}
+
+		// the item can be required or optional.
+		// if the item is required then the item should have an answer and approval by the approvers
+		// if the item is optional then the check if the item is ready works only if the item has an answer
+		let numberOfItems = this.getCheckListItems();
+		if (this.checklistValues && !(numberOfItems === this.checklistValues.length)) {
+			numberOfItems = numberOfItems - this.prepareItemToCheckIfReady();
+		}
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
 		if (
 			(this.checklistValues &&
-				this.getCheckListItems() === this.checklistValues.length &&
+				numberOfItems === this.checklistValues.length &&
 				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
@@ -530,9 +561,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	openMoveToUnsuccessfulModal(): void {
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+		modalReference.componentInstance.enableNotifyCandidate = true;
 		modalReference.componentInstance.stage = this.unsuccessfulStage?.name;
 		modalReference.result.then(
-			(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
+			(rejectionReason: {
+				reason?: string;
+				caused_by: string;
+				rejection_reason: string;
+				notify_candidate: boolean;
+			}) => {
 				this.moveToUnsuccessful(rejectionReason);
 			},
 			() => {},
@@ -540,6 +577,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	closeModal(): void {
+		this.modal.dismiss();
 		this.modalService.dismissAll();
 	}
 }

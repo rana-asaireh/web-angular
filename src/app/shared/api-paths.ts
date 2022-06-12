@@ -20,6 +20,11 @@ export const apiPaths = {
 		facebook: environment.apiPath + '/auth/facebook',
 		facebookStatus: environment.apiPath + '/auth/facebook-status',
 		ssoLogin: environment.apiPath + '/auth/sso-login',
+		checkMultiFactorAuthentication: environment.apiPath + '/auth/mfa/',
+		disableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/disable',
+		enableMultiFactorAuthentication: environment.apiPath + '/auth/mfa/enable',
+		resetMultiFactorAuthentication:
+			environment.apiPath + '/users/{id}/reset-multi-factor-authentication?token={token}',
 	},
 	admin: {
 		users: {
@@ -269,6 +274,14 @@ export const apiPaths = {
 				delete: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
 				get: `${environment.apiPath}/drop-downs/{id}?q=rejection_reason`,
 			},
+			hospital: {
+				get: environment.apiPath + '/hospitals/{id}?type={type}',
+				list: environment.apiPath + '/hospitals?type={type}',
+				find: environment.apiPath + '/hospitals?type={type}',
+				create: environment.apiPath + '/hospitals?type={type}',
+				delete: environment.apiPath + '/hospitals/{id}?type={type}',
+				update: environment.apiPath + '/hospitals/{id}?type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -362,6 +375,7 @@ export const apiPaths = {
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
+			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
 		},
@@ -433,6 +447,7 @@ export const apiPaths = {
 			rejectedItemEmail: `${environment.apiPath}/job-applications/rejected-item-email`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
+			updateOfferApprovers: environment.apiPath + '/job-applications/{id}/update-approvers',
 			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 			suitableVisa: `${environment.apiPath}/visa-management/{jobSeekerId}/{jobPostId}/suitable-visa`,

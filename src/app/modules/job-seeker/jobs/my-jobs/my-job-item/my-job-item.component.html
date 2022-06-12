@@ -62,6 +62,7 @@
 			<div class="py-3" *ngIf="isStage(stageActions.OFFER_CYCLE)">
 				<hyr-my-job-offer-stage
 					[jobItem]="jobItem"
+					[currentStage]="currentStage"
 					(offerUpdated)="offerUpdated.emit()"
 				></hyr-my-job-offer-stage>
 			</div>

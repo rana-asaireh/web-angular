@@ -14,6 +14,7 @@ import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.co
 import { SignupFormComponent } from './jobseeker-signup/signup-form/signup-form.component';
 import { JobsModule } from '../job-seeker/jobs/jobs.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
+import { MultiFactorAuthenticationModalComponent } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 
 @NgModule({
 	declarations: [
@@ -25,6 +26,7 @@ import { OAuthModule } from 'angular-oauth2-oidc';
 		ResetPasswordFormComponent,
 		JobseekerSignupComponent,
 		SignupFormComponent,
+		MultiFactorAuthenticationModalComponent,
 	],
 	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule, OAuthModule.forRoot()],
 	providers: [AuthService],

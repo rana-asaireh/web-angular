@@ -26,6 +26,7 @@ export interface Stage {
 	count: number;
 	cc_stakeholders_on_reject?: boolean;
 	translations?: Translation;
+	allowed_joining_days?: number[];
 }
 
 export interface StagesList {
@@ -85,6 +86,7 @@ export interface CheckListItem {
 	exclude_countries_of_residence: boolean;
 	document: boolean;
 	two_way_upload: boolean;
+	required_field: boolean;
 	available_for_job_seeker: boolean;
 	details: any[];
 	deleted?: boolean;
@@ -96,6 +98,7 @@ export interface CheckListItem {
 	can_confirm: string[];
 	incharge_officers?: User[];
 	officer_approvers?: User[];
+	hospital?: string;
 }
 
 export interface ActionCategory {

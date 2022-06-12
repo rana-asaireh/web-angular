@@ -1,5 +1,6 @@
 {
 	"dashboard": {
+		"export_dashboard_to_excel": " جار إنشاء تقرير تفاصيل الوظائف, سيتم إرساله إلى بريدك الالكتروني",
 		"export_to_excel_tooltip": "سيتم تصدير تفاصيل الوظائف التي ظهرت من نتائج البحث ، ويمكنك تحديد الحقول من خلال الحقول القابلة للتصدير من الإعدادات",
 		"total_count": "المجموع الكلي",
 		"add_new_role": "أضف دورًا جديدًا",
@@ -123,36 +124,43 @@
 		"continue_with_facebook": "الإستمرار عن طريق فيسبوك",
 		"continue_with_linkedin": "الإستمرار عن طريق لنكد ان",
 		"continue_with_sso": "الإستمرار عن طريق الSSO",
-		"no_email_found_please_enter_your_email": "لم يتم العثور على ايميل في حساب الفيسبوك، يرجى ادخال ايميل"
+		"no_email_found_please_enter_your_email": "لم يتم العثور على ايميل في حساب الفيسبوك، يرجى ادخال ايميل",
+		"mfa_header":"مصادقة متعددة العوامل",
+		"scan_qr_Code":"امسح الرمز باستخدام جوجل اوثانتيكاتور و ادخل الرمز",
+		"enter_code":"ادخل رمز الاوثانتيكيشين الموجود في جوجل اوثانتيكاتور",
+		"mfa_label":"رمز الاثنتيكيشن",
+		"reset_multi_factor_code": "اعادة ضبط كود المصادقة المتعددة؟"
 	},
 	"settings": {
-		"sorting_criteria": {
-			"sorting_criteria": "معيار الترتيب",
-			"select_criteria": "اختر معيار",
-			"similar_job_titles": "عناوين الوظائف المتشابهة",
-			"similar_majors": "التخصصات المتشابهة",
-			"percent": "النسبة المئويه",
-			"selected_criterias": "المعاير المختارة",
-			"total_percentage_should_equal_100": "المجموع الكلي يجب ان يساوي 100",
-			"all_scoring_criterias_should_have_percent": "جميع المعاير يجب انت تحتوي على نسبة",
-			"scoring_criterias_successfully_updated": "تم تحديث المعاير بنجاح",
-			"update_criteria_value": "تحديث قيمة المعيار",
-			"education_level": "المستوى التعليمي",
-			"minimum_years_of_experience": "اقل عدد من سنوات الخبرة",
-			"visa_status": "حالة الفيزا",
-			"languages": "اللغات",
-			"nationalities": "الجنسيات",
-			"country_of_residence": "بلد الاستقرار",
-			"marital_status": "الحالة الزوجية",
-			"gender": "الجنس",
-			"average_of_all_the_assessment_result": "معدل نتيجة التقيم",
-			"specific_assessment_result": "معدل تقيم محدد",
-			"average_interviews_score_result": "معدل نتيجة المقابلات",
-			"certificate": "الشهادة",
-			"job_title": "عنوان الزظيفة",
-			"study_major": "التخصصات الدراسية",
-			"driving_license": "رخصة القيادة"
-		},
+        "sorting_criteria": {
+            "sorting_criteria": "معيار الترتيب",
+            "select_criteria": "اختر معيار",
+            "similar_job_titles": "عناوين الوظائف المتشابهة",
+            "similar_majors": "التخصصات المتشابهة",
+            "percent": "النسبة المئويه",
+            "selected_criterias": "المعاير المختارة",
+            "total_percentage_should_equal_100": "المجموع الكلي يجب ان يساوي 100",
+            "all_scoring_criterias_should_have_percent": "جميع المعاير يجب انت تحتوي على نسبة",
+            "scoring_criterias_successfully_updated": "تم تحديث المعاير بنجاح",
+            "update_criteria_value": "تحديث قيمة المعيار",
+            "education_level": "المستوى التعليمي",
+            "minimum_years_of_experience": "اقل عدد من سنوات الخبرة",
+            "visa_status": "حالة الفيزا",
+            "languages": "اللغات",
+            "nationalities": "الجنسيات",
+            "country_of_residence": "بلد الاستقرار",
+            "marital_status": "الحالة الزوجية",
+            "gender": "الجنس",
+            "average_of_all_the_assessment_result": "معدل نتيجة التقيم",
+            "specific_assessment_result": "معدل تقيم محدد",
+            "average_interviews_score_result": "معدل نتيجة المقابلات",
+            "certificate": "الشهادة",
+            "job_title": "عنوان الزظيفة",
+            "study_major": "التخصصات الدراسية",
+            "driving_license": "رخصة القيادة"
+
+
+        },
 		"exportable_fields": {
 			"extra": "حقل اضافي",
 			"exportable_fields_menu_item": "الحقول المصدرة الى الإكسل",
@@ -338,7 +346,9 @@
 			"notice_periods": "فترات الإشعار",
 			"specialties-types": "انواع التخصصات",
 			"specialties-levels": "مستويات التخصصات",
-			"rejection_reasons": "أسباب الرفض"
+			"rejection_reasons": "أسباب الرفض",
+			"hospitals": "المستشفيات",
+            "email": "الإيميل"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -394,6 +404,7 @@
 		"templates": "القوالب",
 		"roles": {
 			"scoringCriteria": "معيار الترتيب",
+            "jobApplication_update_approvers": "تحديث موافقو العرض",
 			"agencies_employees_create": "انشاء موظفو وكالات",
 			"agencies_employees_update": "تعديل موظفو الوكالات",
 			"agencies_employees_delete": "حذف موظفو الوكالات",
@@ -1128,6 +1139,7 @@
 			"delete_check_list_item": "حذف عنصر قائمة الاختيار",
 			"add_new_check_list_item": "إضافة عنصر قائمة الاختيار",
 			"document_upload": "تحميل المستند",
+			"required_field": "حقل مطلوب",
 			"two_way_upload": "اتجاهين للتحميل",
 			"recruiter": "مسؤول التوظيف",
 			"agency": "وكالة",
@@ -1157,7 +1169,9 @@
 			"can_approve": "يستطيع الموافقة على الوثائق",
 			"variable_name": "إسم المتغير",
 			"cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
-			"on_site_candidate_signature": "توقيع المرشح على الفور"
+			"on_site_candidate_signature": "توقيع المرشح على الفور",
+			"allowed_joining_days": "تواريخ الانضمام المسموحة",
+			"is_hospital": "مستشفى"
 		},
 		"job_questions": {
 			"questionnaire": "إستبيان",
@@ -1588,7 +1602,7 @@
 		"Document": "المستند"
 	},
 	"job_seeker": {
-		"view_job_details_button": "تفاصيل المقابلة",
+		"view_job_details_button": "تفاصيل الوظيفة",
 		"interview_details": "تفاصيل المقابلة",
 		"contact_details": "معلومات التواصل",
 		"view_all_jobs": "عرض جميع الوظائف",
@@ -1825,8 +1839,8 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
-		"asc": "تصاعدي",
-		"desc": "تنازلي",
+        "asc": "تصاعدي",
+        "desc": "تنازلي",
 		"Under 18": "تحت 18",
 		"Over 50": "فوق 50",
 		"other": "أخرى",
@@ -1925,7 +1939,7 @@
 		"email_sent_to_you": "تم إرسال بريد إلكتروني إليك لإعادة تعيين كلمة المرور الخاصة بك.",
 		"enter_email_to_send_reset_link": "أدخل عنوان بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور.",
 		"email_sent_msg": "تحقق من بريدك الإلكتروني بحثًا عن رابط لإعادة تعيين كلمة المرور الخاصة بك.",
-		"go_to_login": "انتقل إلى تسجيل الدخولn"
+		"go_to_login": "انتقل إلى تسجيل الدخول"
 	},
 	"reset_password": {
 		"reset_password": "إعادة تعيين كلمة المرور",
@@ -1934,8 +1948,13 @@
 		"change_password": "تغيير كلمة السر",
 		"password_updated_successfully": "لقد تم تحديث كلمة السر الخاصة بك بنجاح",
 		"go_to_login": "انتقل إلى تسجيل الدخول",
-		"cancel": "إلغاء"
+		"cancel": "إلغاء",
+		"reset_multi_factor_code": "اعادة ضبط كود المصادقة المتعددة"
+
 	},
+	"reset_multi_factor_authentication":{
+        "reset_multi_factor_updated_successfully": "تم اعادة ضبط المصادقة متعددة العوامل"
+    },
 	"validation": {
 		"is_required": "حقل اجباري",
 		"should_less_than": "يجب أن يكون أقل من",
@@ -2227,8 +2246,11 @@
 		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
+        "notify_candidate": "اشعار المرشح",
 		"add_new_tag": "اضف اشارة جديدة",
 		"sort_applicants_by": "ترتيب المتقدمين حسب",
+		"number_of_applications": "عدد التطبيقات",
+		"number_of_candidates": "عدد المرشحين",
 		"handled_by": "تمت من خلال {{handledBy}}",
 		"or": "او",
 		"with_roles": "لديه صلاحيات",
@@ -2267,7 +2289,7 @@
 		"junk": "نفاية",
 		"select": "يختار",
 		"application_date": "تاريخ التقديم",
-		"special_criteria": "معيار خاص",
+        "special_criteria": "معيار خاص",
 		"matching_percentage": "نسبة المطابقة",
 		"test_score": "نتيجة اختبار",
 		"may_be_relevant": "قد تكون ذات صلة",
@@ -2545,6 +2567,7 @@
 		"please_add_your_signature": "الرجاء اضافة توقيعك",
 		"please_add_joining_date": "الرجاء ادخال تاريخ انضمامك",
 		"offer_shared_with_approver": "عرض مشترك مع الموافق",
+        "offer_approvers_updated_successfully": "تم تحديث موافقو العرض بنجاح",
 		"at_stage": "في المرحلة",
 		"funnel_analytics": "تحليلات القمع",
 		"rate": "معدل",
@@ -2672,6 +2695,7 @@
 		"manual": "يدوي",
 		"generated": "تلقائي",
 		"generated_hint": "اللنك التلقائي مدعوم لحسابات العمل والدراسة فقط",
+        "update_and_share": "تحديث و مشاركة",
 		"grading_system": "نظام الدرجات",
 		"grading_system4": "4",
 		"grading_system5": "5",
@@ -2682,7 +2706,8 @@
 		"on_site_candidate_signature": "توقيع المرشح على الفور",
 		"disclaimer": "إخلاء مسؤولية",
 		"on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
-		"offer_signed_successfully": "تم توقع العرض بنجاح!"
+		"offer_signed_successfully": "تم توقع العرض بنجاح!",
+		"select_hospital": "اختر المستشفى"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
@@ -3883,7 +3908,11 @@
 		"currency_exchange_key": "مفتاح خدمة تبادل العملات",
 		"filter_by_org": "الفلترة حسب الهيكل التنظيمي",
 		"can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
-		"default_language": "اللغة الافتراضية"
+		"default_language": "اللغة الافتراضية",
+		"mfa_enable":"تفعيل المصادقة متعددة العوامل",
+		"security_settings":"اعدادات الامن",
+		"offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
+		"acceptance_reason_required": "سبب القبول هو حقل اجباري"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
@@ -3966,7 +3995,10 @@
 	"user_settings": {
 		"change_password": "تعديل كلمة السر",
 		"change_profile_picture": "تغيير الصورة الشخصية",
-		"please_fill_both_dates": "يرجى ملء كلا التاريخين"
+		"multi_factor_settings": "اعدادت المصادقة متعددة العوامل",
+		"please_fill_both_dates": "يرجى ملء كلا التاريخين",
+		"multi_factor_authentication_enable_button_label": "تفعيل المصادقة متعددة العوامل",
+        "multi_factor_authentication_disable_button_label": "تعطيل المصادقة متعددة العوامل"
 	},
 	"landing_page": {
 		"key_words_search": "كلمات مفتاحية(عنوان الوظيفة المهارة او الشركة)",

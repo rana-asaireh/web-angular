@@ -255,7 +255,12 @@ export const ADMIN_ROLES = {
 	NOTICE_PERIODS_UPDATE: 'noticePeriods_update',
 	NOTICE_PERIODS_DELETE: 'noticePeriods_delete',
 	JOB_POST_REPORT: 'jobPost_report',
+	JOB_APPLICATION_UPDATE_APPROVERS: 'jobApplication_update_approvers',
 	SCORING_CRITERIA: 'scoringCriteria',
+	HOSPITAL_LIST: 'hospital_list',
+	HOSPITAL_CREATE: 'hospital_create',
+	HOSPITAL_UPDATE: 'hospital_update',
+	HOSPITAL_DELETE: 'hospital_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -611,6 +616,7 @@ export enum DROPDOWN_VALUES {
 	JOB_QUESTIONS_GROUPS = 'jobQuestionsGroups',
 	CURRENCIES = 'currencies',
 	NOTICE_PERIODS = 'noticePeriods',
+	HOSPITAL = 'hospital',
 }
 
 export const BULK_JOB_POST_IMPORT_TYPE = {
@@ -911,4 +917,12 @@ export const OFFER_STATUS = {
 	ACCEPTED: 1,
 	PENDING: 2,
 	WAITING: 3,
+};
+
+export const EMAIL = {
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_ONBOARDING_STAGE: 'your job application has been moved to onboarding stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_SUCCESSFUL_STAGE: 'your job application has been moved to successful stage',
+	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:
+		'your job application has been moved to unsuccessful stage',
 };

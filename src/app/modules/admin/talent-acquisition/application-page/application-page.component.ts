@@ -8,7 +8,6 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants';
-import { Location } from '@angular/common';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -30,17 +29,18 @@ export class ApplicationPageComponent implements OnInit {
 	isAdmin = false;
 	isAgency = false;
 	actions: string[] = [];
+	query = this.route.snapshot.queryParams;
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private currentUserService: CurrentUserService,
-		private location: Location,
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		private tagsService: TagsService,
 	) {}
 
 	ngOnInit(): void {
+		console.log('application page');
 		// this page is accessible from agency and admin, we need to make sure agency do not see unauthorized info
 		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
 		this.isAgency = this.currentUserService.getUserType() === USER_TYPES.AGENCY;
@@ -101,10 +101,6 @@ export class ApplicationPageComponent implements OnInit {
 			}
 			this.recruitersStr = arr.join(', ');
 		}
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 
 	addTags(event: any): void {

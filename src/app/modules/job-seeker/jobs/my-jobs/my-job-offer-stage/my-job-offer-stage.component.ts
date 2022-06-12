@@ -9,6 +9,7 @@ import { SharedOffersModel } from '@shared/models/shared-offers.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -24,6 +25,7 @@ export class MyJobOfferStageComponent implements OnInit {
 	) {}
 
 	@Input() jobItem!: Applicant;
+	@Input() currentStage: Stage | null = null;
 	@ViewChild('reasonModal') reasonModal: any;
 	@Output() offerUpdated = new EventEmitter();
 	sharedOffersList!: SharedOffersModel[];
@@ -123,6 +125,9 @@ export class MyJobOfferStageComponent implements OnInit {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+				if (data.joining_date) {
+					modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
+				}
 
 				modal.result.then(
 					result => {

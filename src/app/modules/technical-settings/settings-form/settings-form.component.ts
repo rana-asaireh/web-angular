@@ -40,8 +40,6 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
 	websiteSettings: any = {};
-	selectedCountryId = '';
-	language = LANGUAGE.EN;
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -285,6 +283,21 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	multiFactorAuthentication: DynamicInput = {
+		key: 'multi_factor_authentication',
+		label: 'technical_settings.mfa_enable',
+		validations: {
+			exists: true,
+		},
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	currencyExchangeServiceKey: DynamicInput = {
 		key: 'currency_exchange_key',
 		label: 'technical_settings.currency_exchange_key',
@@ -303,6 +316,9 @@ export class SettingsFormComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+	selectedCountryId = '';
+	language = LANGUAGE.EN;
+
 	companyDomain: DynamicInput = {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
@@ -319,6 +335,14 @@ export class SettingsFormComponent implements OnInit {
 	canAssignRecruiter: DynamicInput = {
 		key: 'can_assign_recruiter',
 		label: 'technical_settings.can_assign_recruiter',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	acceptanceReasonRequired: DynamicInput = {
+		key: 'acceptance_reason_required',
+		label: 'technical_settings.acceptance_reason_required',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
@@ -449,8 +473,10 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_domain = websiteSettings?.company_domain || '';
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
+			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.add_job = websiteSettings.add_job;
+			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -612,8 +638,10 @@ export class SettingsFormComponent implements OnInit {
 				currency_exchange_key: this.formGroup.value.currency_exchange_key,
 				company_domain: this.formGroup.getRawValue().company_domain,
 				filter_by_org: this.formGroup.value.filter_by_org,
+				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				default_language: this.formGroup.value.default_language,
 				add_job: this.formGroup.value.add_job,
+				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

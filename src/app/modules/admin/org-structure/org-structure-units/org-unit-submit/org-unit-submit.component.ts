@@ -48,7 +48,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 	ngOnInit(): void {
 		const params: { [param: string]: string | string[] } = {
 			status: 'active',
-			limit: '1000',
+			limit: '4000',
 		};
 		if (this.websiteSettings?.filter_by_org) {
 			params.org_structures = this.organization?._id ? [this.organization._id] : [];
@@ -112,6 +112,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 				formData.hiring_managers = formData.hiringManagers || [];
 				formData.approvers = formData.approvers || [];
 				formData.translations = orgUnitTranslation;
+				formData.can_assign_recruiter = !!formData.canAssignRecruiter;
 				this.loading = true;
 				if (this.unitId) {
 					formData._id = this.unitId;

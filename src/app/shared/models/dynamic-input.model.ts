@@ -1,3 +1,4 @@
+import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { DROPDOWN_VALUES } from '@shared/constants';
 import { EffectAllowed } from 'ngx-drag-drop';
 
@@ -31,6 +32,7 @@ export interface DynamicInput {
 	dynamic_document?: string;
 	searchable?: boolean;
 	custom_field_path?: string;
+	is_hospital?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -61,6 +63,9 @@ export interface DynamicInputConfigs {
 	extensions?: string[];
 	isNgbRadio?: {};
 	values?: any;
+	withDeleted?: boolean;
+	markDisabled?: (date: NgbDate) => boolean;
+	days?: boolean; // Used for day picker
 }
 
 export interface Validations {

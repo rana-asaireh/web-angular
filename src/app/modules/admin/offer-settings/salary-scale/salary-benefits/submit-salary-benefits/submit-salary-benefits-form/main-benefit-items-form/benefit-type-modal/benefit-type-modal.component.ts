@@ -20,17 +20,17 @@ export class BenefitTypeModalComponent implements OnInit {
 			{
 				id: 1,
 				key: 'percentage',
-				value: 'Percentage',
+				value: 'settings.offer_settings.percentage',
 			},
 			{
 				id: 3,
 				key: 'free_text',
-				value: 'Free Text',
+				value: 'settings.offer_settings.free_text',
 			},
 			{
 				id: 2,
 				key: 'amount',
-				value: 'Amount',
+				value: 'settings.offer_settings.amount',
 			},
 		],
 		validation: {

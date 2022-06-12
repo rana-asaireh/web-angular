@@ -1,4 +1,4 @@
-<div class="input-group datepicker-container" [formGroup]="form">
+<div class="input-group datepicker-container" *ngIf="!input.config?.days" [formGroup]="form">
 	<input
 		class="form-control"
 		[formControlName]="input['key']"
@@ -17,6 +17,7 @@
 		[ngClass]="input.config?.classes"
 		ngbDatepicker
 		readonly
+		[markDisabled]="input.config?.markDisabled || defaultMarkDisabled"
 		(dateSelect)="onDateSelected($event)"
 		#date="ngbDatepicker"
 		aria-label="datepicker"
@@ -32,9 +33,24 @@
 		</button>
 	</div>
 </div>
+<div class="daypicker-container" *ngIf="input.config?.days">
+	<ngb-datepicker
+		[dayTemplate]="dayTemplate"
+		[showWeekdays]="false"
+		[startDate]="{ day: 1, month: 8, year: 2022 }"
+		outsideDays="collapsed"
+		navigation="none"
+	></ngb-datepicker>
+</div>
 <div *ngIf="minErrorMsg" class="text-danger fs-11 my-1">
 	{{ 'validation.minimum_value_should_be' | translate }} {{ minDateFormatted }}
 </div>
 <div *ngIf="maxErrorMsg" class="text-danger fs-11 my-1">
 	{{ 'validation.maximum_value_should_be' | translate }} {{ maxDateFormatted }}
 </div>
+
+<ng-template #dayTemplate let-date="date" let-focused="focused">
+	<span class="day" [class.focused]="focused" [class.selected]="isSelected(date)" (click)="onDayClicked(date)">
+		{{ date.day }}
+	</span>
+</ng-template>

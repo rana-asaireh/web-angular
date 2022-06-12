@@ -59,6 +59,8 @@ export class EducationModalComponent implements OnInit {
 						item.university_or_school[0]?.id ||
 						item.university_or_school[0]?.name ||
 						item.university_or_school[0];
+				} else {
+					item.university_or_school = null;
 				}
 				Object.keys(item).forEach((key: string) => {
 					if (item?.[key]?.year) {
