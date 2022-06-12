@@ -42,7 +42,7 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
 			this.content = this.content
-				.replace(/\$\{company_name\}/g, settings.company_name)
+				?.replace(/\$\{company_name\}/g, settings.company_name)
 				.replace(/\$\{content\}/g, '<hyr-standard-survey-form></hyr-standard-survey-form>')
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
