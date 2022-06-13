@@ -17,6 +17,7 @@ import { SurveyLayoutService } from '../../admin/survey-builder/service/survey-l
 import { SurveyThemeService } from '../../admin/survey-builder/service/survey-theme.service';
 import { SurveyService } from '../../admin/survey-builder/service/survey.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-fill-survey-form',
@@ -46,11 +47,14 @@ export class FillSurveyComponent implements OnInit {
 		private surveyLayoutService: SurveyLayoutService,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.sentSurveyId = '' + this.router.url.split('/').pop();
-		this.surveySetup();
+		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.surveySetup();
+		});
 	}
 
 	surveySetup(): void {
