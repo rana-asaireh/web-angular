@@ -190,18 +190,18 @@ export class EditEmployeeFormComponent implements OnInit {
 	fillAdditionalInformation(internalDatabaseFields: InternalDatabaseFields): void {
 		this.form.patchValue({
 			...internalDatabaseFields.additional_info,
-			current_status: internalDatabaseFields.additional_info.current_status?._id,
-			ecl_joining_date: internalDatabaseFields.additional_info.ecl_joining_date
-				? generateDateObject(internalDatabaseFields.additional_info.ecl_joining_date, true)
+			current_status: internalDatabaseFields.additional_info?.current_status?._id,
+			ecl_joining_date: internalDatabaseFields.additional_info?.ecl_joining_date
+				? generateDateObject(internalDatabaseFields.additional_info?.ecl_joining_date, true)
 				: null,
-			demobilization_date_planned: internalDatabaseFields.additional_info.demobilization_date_planned
-				? generateDateObject(internalDatabaseFields.additional_info.demobilization_date_planned, true)
+			demobilization_date_planned: internalDatabaseFields.additional_info?.demobilization_date_planned
+				? generateDateObject(internalDatabaseFields.additional_info?.demobilization_date_planned, true)
 				: null,
-			demobilization_date_confirmed: internalDatabaseFields.additional_info.demobilization_date_confirmed
-				? generateDateObject(internalDatabaseFields.additional_info.demobilization_date_confirmed, true)
+			demobilization_date_confirmed: internalDatabaseFields.additional_info?.demobilization_date_confirmed
+				? generateDateObject(internalDatabaseFields.additional_info?.demobilization_date_confirmed, true)
 				: null,
-			planned_joining_date: internalDatabaseFields.additional_info.planned_joining_date
-				? generateDateObject(internalDatabaseFields.additional_info.planned_joining_date, true)
+			planned_joining_date: internalDatabaseFields.additional_info?.planned_joining_date
+				? generateDateObject(internalDatabaseFields.additional_info?.planned_joining_date, true)
 				: null,
 		});
 	}
