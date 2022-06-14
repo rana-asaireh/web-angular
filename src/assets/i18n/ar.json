@@ -1931,7 +1931,8 @@
 		"or": "أو",
 		"advanced_filter": "تصفية متقدم",
 		"create": "إنشاء",
-		"back": "عودة"
+		"back": "عودة",
+		"present": "الحالي"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
