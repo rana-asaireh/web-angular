@@ -54,6 +54,7 @@ export class JobDetailsComponent implements OnInit {
 	websiteSettingsData!: WebsiteSettings;
 	canApply = false;
 	canShare = false;
+	allTrue = false;
 	encodeURIComponent = encodeURIComponent;
 
 	ngOnInit(): void {
@@ -64,6 +65,12 @@ export class JobDetailsComponent implements OnInit {
 				this.getJobDetails(this.jobId);
 			});
 		});
+		const toBeExcluded = ['show_email_icon', 'show_gulf_icon'];
+		const social = this.websiteSettingsData.social_media;
+		Object.keys(social)
+			.filter(key => toBeExcluded.includes(key))
+			.forEach(key => delete social[key]);
+		this.allTrue = Object.values(social).every(val => val === false);
 	}
 
 	formatExtraFields(): void {
@@ -162,7 +169,7 @@ export class JobDetailsComponent implements OnInit {
 		) {
 			this.canApply = true;
 		}
-		this.canShare = this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE;
+		this.canShare = this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE && !this.allTrue;
 	}
 
 	updateMeta(data: JobPostGETModel): void {

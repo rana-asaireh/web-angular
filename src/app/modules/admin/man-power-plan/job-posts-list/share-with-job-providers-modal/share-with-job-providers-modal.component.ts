@@ -9,6 +9,9 @@ import { JobPostListService } from '../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { SocialMediaSettings } from '@shared/models/social-media-settings';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -31,16 +34,35 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	jobPostingServices: JobPostingServiceGetModel[] = [];
 	isLoading = false;
+	socialMediaSettings: SocialMediaSettings = {
+		show_facebook_icon: false,
+		show_twitter_icon: false,
+		show_whatsapp_icon: false,
+		show_linkedIn_icon: false,
+		show_email_icon: false,
+		show_gulf_icon: false,
+	};
+	allTrue = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
 		public translateService: TranslateService,
 		private modalService: NgbModal,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.getJobPostingProviders();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.socialMediaSettings = data.social_media;
+			const toBeExcluded = ['show_email_icon', 'show_gulf_icon'];
+			const social = { ...data.social_media };
+			Object.keys(social)
+				.filter(key => toBeExcluded.includes(key))
+				.forEach(key => delete social[key]);
+			this.allTrue = Object.values(social).every(val => val === false);
+		});
 	}
 
 	getJobPostingProviders(): void {

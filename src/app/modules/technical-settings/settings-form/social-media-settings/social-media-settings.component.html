@@ -1,0 +1,45 @@
+<h6 class="fs-16">
+	{{ 'technical_settings.sharing_settings' | translate }}
+</h6>
+<div class="d-flex w-100 my-3">
+	<hyr-dynamic-input-painter
+		[formGroup]="socialMediaFormGroup"
+		[inputData]="showFacebook"
+		(checkboxUpdated)="updateValue.emit(this.socialMediaFormGroup.value)"
+	></hyr-dynamic-input-painter>
+</div>
+<div class="d-flex w-100 my-3">
+	<hyr-dynamic-input-painter
+		[formGroup]="socialMediaFormGroup"
+		[inputData]="showTwitter"
+		(checkboxUpdated)="updateValue.emit(this.socialMediaFormGroup.value)"
+	></hyr-dynamic-input-painter>
+</div>
+<div class="d-flex w-100 my-3">
+	<hyr-dynamic-input-painter
+		[formGroup]="socialMediaFormGroup"
+		[inputData]="showWhatsapp"
+		(checkboxUpdated)="updateValue.emit(this.socialMediaFormGroup.value)"
+	></hyr-dynamic-input-painter>
+</div>
+<div class="d-flex w-100 my-3">
+	<hyr-dynamic-input-painter
+		[formGroup]="socialMediaFormGroup"
+		[inputData]="showLinkedin"
+		(checkboxUpdated)="updateValue.emit(this.socialMediaFormGroup.value)"
+	></hyr-dynamic-input-painter>
+</div>
+<div class="d-flex w-100 my-3">
+	<hyr-dynamic-input-painter
+		[formGroup]="socialMediaFormGroup"
+		[inputData]="showEmail"
+		(checkboxUpdated)="updateValue.emit(this.socialMediaFormGroup.value)"
+	></hyr-dynamic-input-painter>
+</div>
+<div class="d-flex w-100 my-3">
+	<hyr-dynamic-input-painter
+		[formGroup]="socialMediaFormGroup"
+		[inputData]="showGulf"
+		(checkboxUpdated)="updateValue.emit(this.socialMediaFormGroup.value)"
+	></hyr-dynamic-input-painter>
+</div>

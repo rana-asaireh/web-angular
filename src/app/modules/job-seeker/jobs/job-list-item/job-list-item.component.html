@@ -30,6 +30,11 @@
 			classes="btn-primary"
 			[routerLink]="isPublic ? 'details/' + jobPost._id : '/job-seeker/jobs/details/' + jobPost._id"
 		></hyr-button>
-		<hyr-button classes="btn-primary ml-2" icon="share" (clicked)="openSocialSharePopup()"></hyr-button>
+		<hyr-button
+			classes="btn-primary ml-2"
+			icon="share"
+			(clicked)="openSocialSharePopup()"
+			*ngIf="!allTrue"
+		></hyr-button>
 	</div>
 </div>
