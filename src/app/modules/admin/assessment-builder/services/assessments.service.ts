@@ -64,7 +64,7 @@ export class AssessmentsService {
 		);
 	}
 
-	fromAPIModelToForm(assessment: Assessment): any {
+	generateAssessmentPayload(assessment: Assessment): any {
 		return {
 			...assessment,
 			numberOfQuestions: assessment.questions?.length,

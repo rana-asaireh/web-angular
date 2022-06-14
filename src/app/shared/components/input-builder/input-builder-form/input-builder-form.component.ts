@@ -280,23 +280,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 				}
 			});
 		}
-		if (simpleChanges?.inputData?.currentValue) {
-			this.inputData?.options?.forEach((option: any) => {
-				if (this.choice) {
-					this.choice.value = option.option;
-					this.withComment.value = option.with_comment;
-					this.withCheckbox.value = option.with_checkbox;
-					this.inputValues.push(
-						new FormGroup({
-							_id: new FormControl(option._id),
-							choice: this.inputsGenerator.generateFormControl(this.choice),
-							withComment: this.inputsGenerator.generateFormControl(this.withComment),
-							withCheckbox: this.inputsGenerator.generateFormControl(this.withCheckbox),
-						}),
-					);
-				}
-			});
-		}
 	}
 
 	initializeForm(): void {

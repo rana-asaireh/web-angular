@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { ASSESSMENT_ACTIONS, ASSESSMENT_SUBMISSION_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AssessmentSubmission, AssessmentSubmissionAnswer } from '@shared/models/assessment.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
@@ -15,7 +15,7 @@ import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/ser
 export class AssessmentSubmissionComponent implements OnInit {
 	submission?: AssessmentSubmission;
 	question?: AssessmentSubmissionAnswer;
-	ASSESSMENT_SUBMISSION_STATUS = ASSESSMENT_SUBMISSION_STATUS;
+	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	questionFormGroup: FormGroup = new FormGroup({});
 
 	constructor(
@@ -37,14 +37,16 @@ export class AssessmentSubmissionComponent implements OnInit {
 	loadData(id: string): void {
 		this.assessmentsService.getSubmissionById(id).subscribe((submissionRes: AssessmentSubmission) => {
 			this.submission = submissionRes;
-			if (this.submission.status === ASSESSMENT_SUBMISSION_STATUS.STARTED) {
-				this.assessmentsService.getQuestion(id).subscribe(questionRes => {
-					this.question = questionRes.question;
-					if (this.submission) {
-						this.submission.current_question = questionRes.index;
-					}
-					this.questionFormGroup.reset();
-				});
+			if (this.submission.status === SUBMISSION_STATUS.STARTED) {
+				this.assessmentsService
+					.getQuestion(id)
+					.subscribe((questionRes: { question: AssessmentSubmissionAnswer; index: number }) => {
+						this.question = questionRes.question;
+						if (this.submission) {
+							this.submission.current_question = questionRes.index;
+						}
+						this.questionFormGroup.reset();
+					});
 			} else {
 				this.question = undefined;
 			}
@@ -80,18 +82,6 @@ export class AssessmentSubmissionComponent implements OnInit {
 				});
 				this.loadData(this.submission?._id || '');
 			});
-	}
-
-	canStartAssessment(): boolean {
-		if (!this.submission?.status || this.submission?.status !== ASSESSMENT_SUBMISSION_STATUS.PENDING) {
-			return false;
-		}
-
-		const currentDate = new Date();
-		const startDate = new Date(this.submission.start_time);
-		const endDate = new Date(this.submission.end_time);
-
-		return currentDate.getTime() >= startDate.getTime() && currentDate.getTime() <= endDate.getTime();
 	}
 
 	completeAssessment(): void {

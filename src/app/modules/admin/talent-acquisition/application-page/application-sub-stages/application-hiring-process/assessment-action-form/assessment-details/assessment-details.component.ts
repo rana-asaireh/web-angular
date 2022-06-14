@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { ASSESSMENT_SUBMISSION_STATUS, TIME_ZONES } from '@shared/constants';
+import { SUBMISSION_STATUS, TIME_ZONES } from '@shared/constants';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 
 @Component({
@@ -9,16 +9,15 @@ import { AssessmentSubmission } from '@shared/models/assessment.model';
 })
 export class AssessmentDetailsComponent {
 	@Input() assessment?: AssessmentSubmission;
-
 	isResultCollapsed = true;
 	TIME_ZONES = TIME_ZONES;
-	ASSESSMENT_SUBMISSION_STATUS = ASSESSMENT_SUBMISSION_STATUS;
+	SUBMISSION_STATUS = SUBMISSION_STATUS;
 
 	getActionClass(): string {
 		switch (this.assessment?.status) {
-			case ASSESSMENT_SUBMISSION_STATUS.PENDING:
+			case SUBMISSION_STATUS.PENDING:
 				return 'text-warning';
-			case ASSESSMENT_SUBMISSION_STATUS.REJECTED:
+			case SUBMISSION_STATUS.REJECTED:
 				return 'text-error';
 			default:
 				return 'text-success';

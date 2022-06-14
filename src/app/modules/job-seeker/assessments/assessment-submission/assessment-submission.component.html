@@ -1,11 +1,11 @@
 <div
-	*ngIf="!submission || submission?.status !== ASSESSMENT_SUBMISSION_STATUS.STARTED"
+	*ngIf="!submission || submission?.status !== SUBMISSION_STATUS.STARTED"
 	class="w-100 bg-white d-flex justify-content-between align-items-center p-3"
 >
 	<h4 class="text-warning text-center w-100" *ngIf="!submission">
 		{{ 'assessment_builder.no_assessments_found' | translate }}
 	</h4>
-	<div *ngIf="submission && submission.status !== ASSESSMENT_SUBMISSION_STATUS.STARTED">
+	<div *ngIf="submission && submission.status !== SUBMISSION_STATUS.STARTED">
 		<h3>
 			{{ submission.assessment?.name }}
 		</h3>
@@ -25,16 +25,16 @@
 		</div>
 	</div>
 	<hyr-button
-		*ngIf="submission?.status === ASSESSMENT_SUBMISSION_STATUS.ACCEPTED"
+		*ngIf="submission?.status === SUBMISSION_STATUS.ACCEPTED"
 		label="job_seeker.start_assessment"
 		classes="btn-primary"
 		(clicked)="startAssessment()"
 	></hyr-button>
-	<h4 *ngIf="submission?.status === ASSESSMENT_SUBMISSION_STATUS.COMPLETED" class="text-success">
+	<h4 *ngIf="submission?.status === SUBMISSION_STATUS.COMPLETED" class="text-success">
 		{{ 'talent_acquisition.assessments.assessment_status.completed' | translate }}
 	</h4>
 </div>
-<div *ngIf="submission && submission.status === ASSESSMENT_SUBMISSION_STATUS.STARTED">
+<div *ngIf="submission && submission.status === SUBMISSION_STATUS.STARTED">
 	<div class="bg-white d-flex justify-content-between align-items-center p-3 mb-2">
 		<h5>
 			{{ submission?.assessment?.name }}

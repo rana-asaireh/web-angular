@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ASSESSMENT_ACTIONS, ASSESSMENT_SUBMISSION_STATUS, TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ASSESSMENT_ACTIONS, SUBMISSION_STATUS, TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { Stage } from '@shared/models/stages.model';
@@ -111,8 +111,8 @@ export class MyJobAssessmentStageComponent implements OnInit {
 
 	canStartAssessment(): boolean {
 		if (
-			this.submission.status !== ASSESSMENT_SUBMISSION_STATUS.ACCEPTED &&
-			this.submission.status !== ASSESSMENT_SUBMISSION_STATUS.STARTED
+			this.submission.status !== SUBMISSION_STATUS.ACCEPTED &&
+			this.submission.status !== SUBMISSION_STATUS.STARTED
 		) {
 			return false;
 		}

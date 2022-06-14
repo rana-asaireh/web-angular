@@ -154,27 +154,27 @@
 				(checkboxUpdated)="multipleToggleUpdated()"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="col-md-12 pt-3 pl-0 flex-auto" *ngIf="inputValues.controls.length">
+		<div class="col-md-12 pt-3 pl-0 flex-grow-auto" *ngIf="inputValues.controls.length">
 			<h4 class="fs-16 font-weight-bold">{{ 'settings.form_builder.choices_list' | translate }}</h4>
 			<div
 				class="d-flex px-0 form-group w-100"
 				*ngFor="let inputControl of inputValues.controls; let index = index"
 			>
 				<hyr-form-input
-					class="flex-3"
+					class="flex-grow-3"
 					controlName="choice"
 					[input]="choice"
 					[form]="inputValuesGroup(index)"
 					*ngIf="choice"
 				></hyr-form-input>
-				<div class="flex-1 mb-3" *ngIf="showWithComment">
+				<div class="flex-grow-1 mb-3" *ngIf="showWithComment">
 					<hyr-form-input
 						controlName="withComment"
 						[input]="withComment"
 						[form]="inputValuesGroup(index)"
 					></hyr-form-input>
 				</div>
-				<div class="flex-1 mb-3 ml-2" *ngIf="showWithCheckbox && defaultCheckboxLabel">
+				<div class="flex-grow-1 mb-3 ml-2" *ngIf="showWithCheckbox && defaultCheckboxLabel">
 					<hyr-form-input
 						controlName="withCheckbox"
 						[input]="withCheckbox"
@@ -182,7 +182,7 @@
 						(checkboxUpdated)="withCheckboxUpdated($event, index)"
 					></hyr-form-input>
 				</div>
-				<div class="flex-initial remove-btn z-index-1" *ngIf="this.inputValues.length > 1">
+				<div class="flex-grow-initial remove-btn z-index-1" *ngIf="this.inputValues.length > 1">
 					<hyr-button
 						icon="delete"
 						font="12"

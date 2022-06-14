@@ -5,7 +5,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Assessment, AssessmentQuestion } from '@shared/models/assessment.model';
 import { AssessmentsService } from '../services/assessments.service';
 import { Subscription } from 'rxjs';
@@ -34,11 +34,8 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		},
 		value: 1,
 	});
-	id!: string;
-	isScoreValid = false;
-	isTimeValid = false;
+	assessmentId!: string;
 	isFormSubmitted = false;
-	isEditMode = false;
 	assessment: Assessment = {
 		questions: [],
 	};
@@ -50,7 +47,6 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		private fb: FormBuilder,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-		private router: Router,
 		private route: ActivatedRoute,
 		private assessmentService: AssessmentsService,
 		private inputBuilderService: InputBuilderService,
@@ -61,27 +57,24 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.initialInputs();
-		this.isEditMode = this.router.url.includes('edit');
 		const subscription = this.route.paramMap.subscribe((params: ParamMap) => {
-			this.id = params.get('id') as string;
-			if (this.id) {
-				this.loadAssessmentDetails(this.id);
+			this.assessmentId = params.get('id') as string;
+			if (this.assessmentId) {
+				this.loadAssessmentDetails(this.assessmentId);
+			} else {
+				this.addQuestion();
 			}
 		});
 		this.subscriptions.push(subscription);
-		if (!this.isEditMode) {
-			this.addQuestion();
-		}
 	}
 
-	ngOnDestroy(): void {
-		this.subscriptions.forEach((sub: Subscription) => sub.unsubscribe());
+	get questions(): FormArray {
+		return this.formGroup.controls.questions as FormArray;
 	}
 
 	initialInputs(): void {
 		this.nameInput = {
 			key: 'name',
-			placeholder: 'assessment_builder.assessment.name',
 			label: 'assessment_builder.assessment.name',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
@@ -90,7 +83,6 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		};
 		this.timeInput = {
 			key: 'time',
-			placeholder: 'assessment_builder.assessment.time',
 			label: 'assessment_builder.assessment.time',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
@@ -100,7 +92,6 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		};
 		this.scoreInput = {
 			key: 'score',
-			placeholder: 'assessment_builder.assessment.score',
 			label: 'assessment_builder.assessment.score',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
@@ -110,7 +101,6 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		};
 		this.passScoreInput = {
 			key: 'pass_score',
-			placeholder: 'assessment_builder.assessment.pass_score',
 			label: 'assessment_builder.assessment.pass_score',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
@@ -120,7 +110,6 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		};
 		this.descriptionInput = {
 			key: 'description',
-			placeholder: 'assessment_builder.assessment.description',
 			label: 'assessment_builder.assessment.description',
 			type: INPUT_BUILDER_TYPES.FREE_TEXT,
 			validations: {},
@@ -135,12 +124,8 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		this.assessmentService.getAssessmentById(id).subscribe((data: Assessment) => {
 			this.assessment = data;
 			this.assessment.questions.forEach(() => this.addQuestion());
-			this.formGroup.patchValue(this.assessmentService.fromAPIModelToForm(data));
+			this.formGroup.patchValue(this.assessmentService.generateAssessmentPayload(data));
 		});
-	}
-
-	get questions(): FormArray {
-		return this.formGroup.controls.questions as FormArray;
 	}
 
 	goBack(): void {
@@ -149,103 +134,102 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 
 	onSubmit(): void {
 		this.isFormSubmitted = true;
-		if (this.formGroup.valid) {
-			const errors = [];
-			if (parseFloat(this.formGroup.value.pass_score) > parseFloat(this.formGroup.value.score)) {
-				errors.push(
-					this.translateService.instant('assessment_builder.assessment.pass_score_must_be_less_score'),
-				);
-			}
-			if (!this.validateScores()) {
-				errors.push(
-					this.translateService.instant('assessment_builder.assessment.score_not_match_questions_score'),
-				);
-			}
-			if (!this.validateTimes()) {
-				errors.push(
-					this.translateService.instant('assessment_builder.assessment.time_not_match_questions_time'),
-				);
-			}
-			const questionWithNoAnswers = this.formGroup.value.questions.find(
-				(q: any) => !q.inputValues || q.inputValues.length === 0,
-			);
-			if (questionWithNoAnswers) {
-				errors.push(
-					this.translateService.instant('assessment_builder.assessment.some_questions_have_no_answers'),
-				);
-			} else {
-				const answersWithoutCorrect = this.formGroup.value.questions.find((q: any) =>
-					q.inputValues.every((a: any) => !a.withCheckbox),
-				);
-				if (answersWithoutCorrect) {
-					errors.push(
-						this.translateService.instant(
-							'assessment_builder.assessment.some_questions_have_no_correct_answers',
+		if (this.formGroup.valid && this.validateForm()) {
+			const payload = {
+				...this.formGroup.value,
+				questions: this.formGroup.value.questions.map((question: any, index: number) => {
+					return {
+						...question,
+						input_definition: this.inputBuilderService.formatPayLoad(
+							this.questions.controls[index] as FormGroup,
+							{
+								key: 'answer',
+								label: '',
+								type: '',
+							},
 						),
-					);
-				}
+					};
+				}),
+			};
+			this.isLoading = true;
+			if (this.assessmentId) {
+				const subscription = this.assessmentService.update(this.assessmentId, payload).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('assessment_builder.assessment.updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.goBack();
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
+				this.subscriptions.push(subscription);
+			} else {
+				this.assessmentService.create(payload).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('assessment_builder.assessment.added_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.goBack();
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			}
-			if (errors.length) {
-				errors.forEach(er => {
-					this.toastService.show(er, {
+		}
+	}
+
+	validateForm(): boolean {
+		const errors = [];
+		if (parseFloat(this.formGroup.value.pass_score) > parseFloat(this.formGroup.value.score)) {
+			errors.push(this.translateService.instant('assessment_builder.assessment.pass_score_must_be_less_score'));
+		}
+		if (!this.validateScores()) {
+			errors.push(this.translateService.instant('assessment_builder.assessment.score_not_match_questions_score'));
+		}
+		if (!this.validateTimes()) {
+			errors.push(this.translateService.instant('assessment_builder.assessment.time_not_match_questions_time'));
+		}
+		const questionWithNoAnswers = this.formGroup.value.questions.find(
+			(question: any) => !question.inputValues || question.inputValues.length === 0,
+		);
+		if (questionWithNoAnswers) {
+			errors.push(this.translateService.instant('assessment_builder.assessment.some_questions_have_no_answers'));
+		} else {
+			const answersWithoutCorrect = this.formGroup.value.questions.find((question: any) =>
+				question.inputValues.every((answer: any) => !answer.withCheckbox),
+			);
+			if (answersWithoutCorrect) {
+				errors.push(
+					this.translateService.instant(
+						'assessment_builder.assessment.some_questions_have_no_correct_answers',
+					),
+				);
+			}
+		}
+
+		if (errors.length) {
+			errors.forEach((error: string, index: number) => {
+				if (index < 3) {
+					this.toastService.show(error, {
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-				});
-			} else {
-				const payload = {
-					...this.formGroup.value,
-					questions: this.formGroup.value.questions.map((question: any, index: number) => {
-						return {
-							...question,
-							input_definition: this.inputBuilderService.formatPayLoad(
-								this.questions.controls[index] as FormGroup,
-								{
-									key: 'answer',
-									label: '',
-									type: '',
-								},
-							),
-						};
-					}),
-				};
-				this.isLoading = true;
-				if (this.isEditMode) {
-					const subscription = this.assessmentService.update(this.id, payload).subscribe(
-						() => {
-							this.toastService.show(
-								this.translateService.instant('assessment_builder.assessment.updated_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.goBack();
-						},
-						() => {
-							this.isLoading = false;
-						},
-					);
-					this.subscriptions.push(subscription);
-				} else {
-					this.assessmentService.create(payload).subscribe(
-						() => {
-							this.toastService.show(
-								this.translateService.instant('assessment_builder.assessment.added_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.goBack();
-						},
-						() => {
-							this.isLoading = false;
-						},
-					);
 				}
-			}
+			});
 		}
+
+		return !errors.length;
 	}
 
 	addQuestion(): void {
@@ -253,9 +237,16 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		this.questions.push(questionForm);
 	}
 
-	removeQuestion(): void {
+	removeQuestion(index?: number): void {
 		if (this.questions.length > 1) {
-			this.questions.removeAt(this.questions.length - 1);
+			if (index === undefined) {
+				index = this.questions.length - 1;
+			}
+			this.questions.removeAt(index);
+			this.assessment.questions?.splice(index, 1);
+			this.formGroup.patchValue({
+				[this.numberOfQuestions.key]: this.questions.length,
+			});
 		}
 	}
 
@@ -272,36 +263,17 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 
 	validateTimes(): boolean {
 		const mainTime = Number.parseFloat(this.formGroup.value.time);
-		const questionsTime: number[] = this.formGroup.value.questions.map((q: any) => Number.parseFloat(q.time));
-		const sum = questionsTime.reduce((a: number, b: number) => a + b, 0);
+		const questionsTime: number[] = this.formGroup.value.questions.map((question: any) =>
+			Number.parseFloat(question.time),
+		);
+		const sum = questionsTime.reduce((previousTime: number, currentTime: number) => previousTime + currentTime, 0);
 		if (sum === mainTime) {
 			return true;
 		}
 		return false;
 	}
 
-	fillAssessment(): void {
-		const formValue = this.formGroup.value;
-		this.assessment = {
-			_id: this.id,
-			name: formValue.name,
-			time: formValue.time,
-			score: formValue.score,
-			pass_score: formValue.pass_score,
-			questions: formValue.questions.map((q: any) => {
-				return {
-					title: q.title,
-					time: q.time,
-					weight: q.weight,
-					type: q.inputTypes,
-					options: q.inputValues.map((a: any) => {
-						return {
-							value: a.choice,
-							is_correct_answer: a.withCheckbox ? true : false,
-						};
-					}),
-				};
-			}),
-		};
+	ngOnDestroy(): void {
+		this.subscriptions.forEach((sub: Subscription) => sub.unsubscribe());
 	}
 }

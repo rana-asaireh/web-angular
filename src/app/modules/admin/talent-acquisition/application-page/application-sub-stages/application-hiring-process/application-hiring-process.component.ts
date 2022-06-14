@@ -13,7 +13,7 @@ import {
 	MEETING_LINK_SOURCE,
 	ADMIN_ROLES,
 	VISA_MANAGEMENT,
-	ASSESSMENT_SUBMISSION_STATUS,
+	SUBMISSION_STATUS,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
@@ -96,7 +96,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	hasActiveAssessment = false;
 	assessmentForm: FormGroup = new FormGroup({});
 	activeAssessment?: AssessmentSubmission;
-	ASSESSMENT_SUBMISSION_STATUS = ASSESSMENT_SUBMISSION_STATUS;
+	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -682,11 +682,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isAssessmentActionVisible &&
 			((this.isAssessmentActionVisible && this.assessmentEditMode) ||
 				(this.hasActiveAssessment &&
-					[
-						ASSESSMENT_SUBMISSION_STATUS.PENDING,
-						ASSESSMENT_SUBMISSION_STATUS.REJECTED,
-						ASSESSMENT_SUBMISSION_STATUS.COMPLETED,
-					].includes(this.activeAssessment?.status || '')))
+					[SUBMISSION_STATUS.PENDING, SUBMISSION_STATUS.REJECTED, SUBMISSION_STATUS.COMPLETED].includes(
+						this.activeAssessment?.status || '',
+					)))
 		);
 	}
 }

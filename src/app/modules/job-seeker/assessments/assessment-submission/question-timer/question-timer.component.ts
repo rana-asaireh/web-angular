@@ -45,14 +45,14 @@ export class QuestionTimerComponent implements OnChanges, OnInit, OnDestroy {
 
 	startTimer(): void {
 		this.intervalId = setInterval(() => {
-			if (this.minutes === 0 && this.seconds === 0) {
+			if (!this.minutes && !this.seconds) {
 				if (this.intervalId) {
 					clearInterval(this.intervalId);
 				}
 				this.timerEnd.emit();
 				return;
 			}
-			if (this.seconds === 0) {
+			if (!this.seconds) {
 				this.minutes--;
 				this.seconds = 59;
 			} else {

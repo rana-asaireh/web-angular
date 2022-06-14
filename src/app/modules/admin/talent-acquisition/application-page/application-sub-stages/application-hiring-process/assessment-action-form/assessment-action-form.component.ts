@@ -2,7 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ASSESSMENT_SUBMISSION_STATUS, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { Assessment, AssessmentList, AssessmentSubmission } from '@shared/models/assessment.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
@@ -27,7 +27,6 @@ export class AssessmentActionFormComponent implements OnChanges {
 	@Input() editMode = false;
 	currentStage?: Stage;
 	assessmentList!: AssessmentList;
-
 	assessmentInput: DynamicInput | undefined;
 	startDate: DynamicInput = {
 		key: 'start_date',
@@ -49,8 +48,6 @@ export class AssessmentActionFormComponent implements OnChanges {
 	timeZone: DynamicInput | undefined;
 	timezones: Timezone[] = [];
 
-	ASSESSMENT_SUBMISSION_STATUS = ASSESSMENT_SUBMISSION_STATUS;
-
 	constructor(
 		private assessmentService: AssessmentsService,
 		private timezonesService: TimezonesService,
@@ -66,16 +63,15 @@ export class AssessmentActionFormComponent implements OnChanges {
 	initialAssessmentDropDown(): void {
 		this.assessmentInput = {
 			key: 'assessment',
-			placeholder: 'assessment_builder.assessments',
 			label: 'assessment_builder.assessments',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			validations: {
 				exists: true,
 			},
-			options: this.assessmentList?.docs.map((a: Assessment) => {
+			options: this.assessmentList?.docs.map((assessment: Assessment) => {
 				return {
-					_id: a._id || '',
-					option: a.name || '',
+					_id: assessment._id || '',
+					option: assessment.name || '',
 				};
 			}),
 		};

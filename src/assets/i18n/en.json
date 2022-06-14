@@ -2835,6 +2835,7 @@
             "wrong": "Wrong",
             "correct": "Correct",
             "view_results": "View Results",
+            "question_prefix": "Q",
             "assessment_status": {
                 "pending": "Pending",
                 "completed": "Completed",
@@ -4208,7 +4209,7 @@
             "score": "Score",
             "pass_score": "Pass Score",
             "description": "Description",
-            "edit": "Edit Assessment",
+            "update": "Update Assessment",
             "add_new": "Add New Assessment",
             "default_checkbox_label": "Correct Answer",
             "number_of_questions": "Number Of Questions",

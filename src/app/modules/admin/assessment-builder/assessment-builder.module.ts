@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { AssessmentBuilderRoutingModule } from './assessment-builder-routing.module';
 import { AssessmentsListComponent } from './assessments-list/assessments-list.component';
 import { AssessmentFormComponent } from './assessment-form/assessment-form.component';
@@ -28,6 +27,6 @@ import { AssessmentQuestionComponent } from './assessment-form/assessment-questi
 		NgbButtonsModule,
 		NgbDatepickerModule,
 	],
-	exports: [SharedModule],
+	exports: [],
 })
 export class AssessmentBuilderModule {}

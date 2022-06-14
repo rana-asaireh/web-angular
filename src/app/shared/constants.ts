@@ -940,7 +940,7 @@ export const ASSESSMENT_ACTIONS = {
 	NEXT_QUESTION: 'next_question',
 };
 
-export const ASSESSMENT_SUBMISSION_STATUS = {
+export const SUBMISSION_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',
 	REJECTED: 'rejected',

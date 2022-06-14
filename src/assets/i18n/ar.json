@@ -2739,6 +2739,7 @@
             "wrong": "خطأ",
             "correct": "صحيح",
 			"view_results": "عرض النتيجة",
+			"question_prefix": "سؤال ",
             "assessment_status": {
                 "pending": "في الانتظار",
                 "completed": "تم الاكمال",
@@ -4058,7 +4059,7 @@
             "score": "العلامة",
             "pass_score": "علامة النجاح",
             "description": "الوصف",
-            "edit": "تعديل الاختبار",
+            "update": "تعديل الاختبار",
             "add_new": "إضافة اختبار جديد",
             "default_checkbox_label": "جواب صائب",
             "number_of_questions": "عدد الاسئلة",
