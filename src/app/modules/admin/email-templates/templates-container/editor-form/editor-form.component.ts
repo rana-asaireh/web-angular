@@ -111,7 +111,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	resetEmail(): void {
+	resetEmailTemplate(): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.header = this.translateService.instant(
 			'settings.email_templates.reset_email_confirmation_header',
@@ -121,7 +121,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		);
 		modalReference.result
 			.then(() => {
-				this.emailTemplatesService.resetEmail(this.emailData._id).subscribe((res: EmailTemplate) => {
+				this.emailTemplatesService.resetEmailTemplate(this.emailData._id).subscribe((res: EmailTemplate) => {
 					this.toastService.show('settings.email_templates.email_reset_success', {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,

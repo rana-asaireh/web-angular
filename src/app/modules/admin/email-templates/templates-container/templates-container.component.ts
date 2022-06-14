@@ -1,7 +1,7 @@
-import { CurrentUserService } from './../../../../shared/services/current-user/current-user.service';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { EmailTemplatesService } from '../service/email-templates.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EmailTemplate, SmsTemplate } from '@shared/models/templates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -121,7 +121,7 @@ export class TemplatesContainerComponent implements OnInit {
 		);
 		modalReference.result
 			.then(() => {
-				this.emailTemplatesService.resetAll().subscribe((res: EmailTemplate[]) => {
+				this.emailTemplatesService.resetAllEmailTemplates().subscribe((res: EmailTemplate[]) => {
 					this.toastService.show('settings.email_templates.emails_reset_success', {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
