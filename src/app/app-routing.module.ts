@@ -59,6 +59,11 @@ const routes: Routes = [
 					import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule),
 			},
 			{
+				path: 'survey-builder',
+				loadChildren: () =>
+					import('./modules/admin/survey-builder/survey-builder.module').then(m => m.SurveyBuilderModule),
+			},
+			{
 				path: 'offer-settings',
 				loadChildren: () =>
 					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),

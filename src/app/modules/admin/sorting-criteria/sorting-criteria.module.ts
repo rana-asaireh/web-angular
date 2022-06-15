@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { SortingCriteriaRoutingModule } from './sorting-criteria-routing.module';
 import { SortingCriteriaComponent } from './sorting-criteria/sorting-criteria.component';
 import { SortingCriteriaFormComponent } from './sorting-criteria/sorting-criteria-form/sorting-criteria-form.component';

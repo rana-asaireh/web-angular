@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MoveCandidateToNextStageModalComponent } from './move-candidate-to-next-stage-modal.component';
 
-describe('AddRankModalComponent', () => {
+describe('MoveCandidateToNextStageModalComponent', () => {
 	let component: MoveCandidateToNextStageModalComponent;
 	let fixture: ComponentFixture<MoveCandidateToNextStageModalComponent>;
 

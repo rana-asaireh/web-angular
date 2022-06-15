@@ -628,7 +628,7 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	submitEvaluation(interviewId: string, evaluationData: any): Observable<any> {
+	submitSurvey(interviewId: string, evaluationData: any): Observable<any> {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.submitEvaluation.replace('{id}', interviewId)}`,
 			evaluationData,

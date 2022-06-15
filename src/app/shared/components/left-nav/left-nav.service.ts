@@ -522,6 +522,14 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
 					{
+						title: 'settings.survey.survey_builder',
+						link: '/admin/survey-builder',
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_LIST),
+					},
+					{
 						title: 'settings.visa_management.visa_management',
 						link: '/admin/visa-management',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.VISA_MANAGEMENT_LIST),

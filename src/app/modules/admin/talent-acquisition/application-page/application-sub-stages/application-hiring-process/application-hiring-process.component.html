@@ -37,7 +37,20 @@
 	<hyr-boarding-action-form *ngIf="isBoardingListActionVisible"> </hyr-boarding-action-form>
 
 	<div class="row no-gutters p-3">
+		<hyr-button
+			*ngIf="canShowAddSurveysButton()"
+			classes="btn-primary mr-md-2 btn-sm"
+			type="button"
+			[label]="'talent_acquisition.add_surveys' | translate"
+			(clicked)="openAddSurveyModal()"
+		></hyr-button>
 		<div class="col-12">
+			<div *ngIf="canShowAddSurveysButton()" class="mb-3">
+				<hyr-survey-table
+					[applicationId]="application._id"
+					[surveysSubmitted]="surveysSubmitted"
+				></hyr-survey-table>
+			</div>
 			<hyr-shared-action
 				[application]="application"
 				[jobPost]="jobPost"

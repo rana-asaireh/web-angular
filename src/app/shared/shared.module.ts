@@ -91,6 +91,12 @@ import { SignaturePadComponent } from '@shared/components/signature-pad/signatur
 import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
 import { JoinArrayPipe } from './pipes/join-array.pipe';
 import { DynamicFiltersComponent } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filters.component';
+import { MarkingCriteriaFormComponent } from '@shared/components/survey-components/marking-criteria-form/marking-criteria-form.component';
+import { CriteriaFormComponent } from '@shared/components/survey-components/criteria-form/criteria-form.component';
+import { EvaluationRecommendationComponent } from '@shared/components/survey-components/evaluation-recommendation/evaluation-recommendation.component';
+import { SelectCategoryComponent } from '@shared/components/survey-components/select-category/select-category.component';
+import { FormTopSectionComponent } from '@shared/components/survey-components/form-top-section/form-top-section.component';
+import { AddCategoryFormComponent } from '@shared/components/survey-components/select-category/add-category-form/add-category-form.component';
 
 const components = [
 	TextBoxComponent,
@@ -168,10 +174,15 @@ const components = [
 	OrgStructeSelectionModalComponent,
 	JoinArrayPipe,
 	DynamicFiltersComponent,
+	MarkingCriteriaFormComponent,
+	CriteriaFormComponent,
+	EvaluationRecommendationComponent,
+	SelectCategoryComponent,
+	FormTopSectionComponent,
 ];
 
 @NgModule({
-	declarations: components,
+	declarations: [components, AddCategoryFormComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

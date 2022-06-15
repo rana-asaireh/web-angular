@@ -1,0 +1,48 @@
+<div class="mb-4 border-bottom pb-4 evaluation-category">
+	<div class="d-flex evaluation-category-header">
+		<div class="d-flex justify-content-center align-items-center category-header">
+			<h4 class="my-2 category-name">{{ category.name }}</h4>
+		</div>
+		<div class="d-none criteria-header">
+			<p *ngFor="let criteria of markingCriteria">
+				{{ criteria.name }}
+			</p>
+		</div>
+	</div>
+	<div *ngFor="let criterion of categoryNonFreeQuestions; index as i">
+		<hyr-standard-survey-form-criteria
+			[criterion]="criterion"
+			[form]="form"
+			[isPreview]="isPreview"
+			[markingCriteria]="markingCriteria"
+			(criterionValueChanged)="criterionValueChanged($event)"
+			[themeVariables]="themeVariables"
+		>
+		</hyr-standard-survey-form-criteria>
+	</div>
+
+	<div *ngFor="let freeQuestion of categoryFreeQuestions; index as i">
+		<hyr-standard-survey-form-criteria
+			[criterion]="freeQuestion"
+			[form]="form"
+			[isPreview]="isPreview"
+			[markingCriteria]="markingCriteria"
+			[index]="i"
+			(criterionValueChanged)="criterionValueChanged($event)"
+			(freeQuestionNameChanged)="freeQuestionNameChanged()"
+			[themeVariables]="themeVariables"
+		>
+		</hyr-standard-survey-form-criteria>
+	</div>
+
+	<div class="text-danger fs-12 my-1" *ngIf="showFreeQuestionNamesErrorMsg">
+		{{ 'settings.survey.free_questions_names_error_msg' | translate }}
+	</div>
+
+	<div class="category-comments">
+		<h5 class="text-headings fs-18 d-flex justify-content-start">
+			{{ 'settings.survey.comments' | translate }}
+		</h5>
+		<hyr-form-input [input]="comments" [form]="form"></hyr-form-input>
+	</div>
+</div>

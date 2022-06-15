@@ -1,0 +1,65 @@
+<section class="bg-white p-4">
+	<form [formGroup]="formGroup">
+		<div class="row">
+			<div class="col-lg-4 fs-10">
+				<div class="mb-xl-4">
+					<hyr-form-top-section
+						[evaluationNameVal]="surveyDetails?.name || ''"
+						[formGroup]="formGroup"
+						[fromSurvey]="true"
+					>
+					</hyr-form-top-section>
+				</div>
+				<hyr-select-category
+					[categoriesList]="categoriesList"
+					[preselectedCategories]="[criteriaFormsList.categories]"
+					[atLeastOneCriteriaFormError]="atLeastOneCriteriaFormError"
+					(addCategoryClicked)="addNewCategory($event)"
+					(categoryClicked)="categoryClicked($event)"
+					*ngIf="canCreate || canUpdate"
+				>
+				</hyr-select-category>
+			</div>
+			<div class="col-lg-8">
+				<hyr-marking-criteria-form
+					[formGroup]="formGroup"
+					[surveyFormDetails]="$any(surveyDetails)"
+					[namesDuplicated]="markingCriteriaNamesDuplicated"
+					[valuesDuplicated]="markingCriteriaValuesDuplicated"
+					[fromSurvey]="true"
+				></hyr-marking-criteria-form>
+				<hyr-criteria-form
+					[evaluationFormDetails]="surveyDetails"
+					[formGroup]="formGroup"
+					[action]="action"
+					*ngFor="let criteriaForm of criteriaFormsList.categories"
+					[criteriaFormItem]="criteriaForm"
+				></hyr-criteria-form>
+				<hyr-evaluation-recommendation
+					[formGroup]="formGroup"
+					[surveyDetails]="surveyDetails"
+					[namesDuplicated]="recommendationOptionsNamesDuplicated"
+				></hyr-evaluation-recommendation>
+			</div>
+			<div class="d-md-flex col-12 justify-content-md-end">
+				<hyr-button
+					[label]="action === 'create' ? 'settings.survey.create' : 'settings.survey.update'"
+					classes="btn-primary mt-2 px-3"
+					type="button"
+					(clicked)="onSubmit()"
+					*ngIf="canCreate || canUpdate"
+				>
+				</hyr-button>
+
+				<hyr-button
+					label="settings.survey.survey_preview"
+					classes="btn-primary mt-2 px-3 ml-md-2"
+					type="button"
+					(clicked)="previewSurvey()"
+					*ngIf="criteriaFormsList.categories.length"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</form>
+</section>

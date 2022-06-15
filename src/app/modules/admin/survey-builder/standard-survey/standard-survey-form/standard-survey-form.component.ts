@@ -1,0 +1,359 @@
+import { Component, OnInit, Input, AfterViewInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { Category, SurveyMarkingCriterion, RecommendationOption } from '@shared/models/survey.model';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { SurveyThemeService } from '../../service/survey-theme.service';
+import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
+import { SurveyService } from '../../service/survey.service';
+import { Router } from '@angular/router';
+
+@Component({
+	selector: 'hyr-standard-survey-form',
+	templateUrl: './standard-survey-form.component.html',
+	styleUrls: ['./standard-survey-form.component.scss'],
+})
+export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDestroy {
+	@Input() surveyId = '';
+	@Input() categories: Category[] = [];
+	@Input() form: FormGroup = new FormGroup({});
+	@Input() isPreview = true;
+	@Input() formValue: any;
+	@Input() disableForm = false;
+	@Input() totalScore = 0;
+	@Input() showTitle = false;
+	@Input() markingCriteria: SurveyMarkingCriterion[] = [];
+	@Input() recommendationOptions: RecommendationOption[] | undefined = [];
+	@Input() surveyName = '';
+	@Input() themeContent = '';
+	categoryFormGroups: FormGroup[] = [];
+	generalComments: InputBase<string> = new TextArea({
+		key: 'general_comments',
+		label: '',
+		config: {
+			rows: 7,
+			isReadOnly: false,
+		},
+	});
+	recommendationOptionsInput = new Radio({
+		key: 'recommendation_options',
+		label: '',
+		config: {
+			classes: 'w-100',
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [],
+			isReadOnly: false,
+		},
+		validation: { required: true },
+	});
+	surveyInformation: { categoryId: string; score: number; allFreeQuestions: boolean; weight: number }[] = [];
+	scoreFullMark = 5;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	themeVariables: ThemeVariables = {
+		isRadio: true,
+	};
+	isLoading = true;
+
+	constructor(
+		public modal: NgbActiveModal,
+		private inputsGeneratorService: InputsGeneratorService,
+		private ref: ChangeDetectorRef,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+		private toastService: ToastService,
+		private surveyThemeService: SurveyThemeService,
+		private surveyService: SurveyService,
+		private router: Router,
+	) {}
+
+	ngOnInit(): void {
+		this.loadTheme();
+		this.initializeFormGroup();
+		this.prepareSurveyInformation();
+		this.prepareRecommendationOptionsInput();
+		if (this.isPreview) {
+			this.preparePreviewForm();
+		}
+	}
+
+	preparePreviewForm(): void {
+		if (this.recommendationOptionsInput?.config) {
+			this.recommendationOptionsInput.config.isReadOnly = this.isPreview;
+		}
+		if (this.generalComments?.config) {
+			this.generalComments.config.isReadOnly = this.isPreview;
+		}
+	}
+
+	prepareRecommendationOptionsInput(): void {
+		if (this.recommendationOptions && this.recommendationOptionsInput.config) {
+			this.recommendationOptionsInput.config.values = this.recommendationOptions.map(recommendationOption => {
+				return {
+					value: recommendationOption.name,
+					label: recommendationOption.name,
+				};
+			});
+		}
+	}
+
+	loadTheme(): void {
+		if (this.themeContent) {
+			this.applyTheme(this.themeContent);
+			this.isLoading = false;
+		} else {
+			this.surveyThemeService.getActive().subscribe(theme => {
+				if (theme) {
+					this.applyTheme(theme.content);
+				}
+				this.isLoading = false;
+			});
+		}
+	}
+
+	applyTheme(content: string): void {
+		const style = document.createElement('style');
+		style.id = 'surveyThemeDesign';
+		document.head.appendChild(style);
+		// Check if isRadio variable in theme or not
+		const isRadioMatch = content.match('isRadio [a-z]+');
+		if (isRadioMatch?.length) {
+			// This variable will define the type of radio inside the form
+			// if false it will be normal radio button
+			// if true it will be as buttons
+			this.themeVariables.isRadio = isRadioMatch[0].split(' ')[1] === 'true';
+			if (this.recommendationOptionsInput.config) {
+				this.recommendationOptionsInput.config.isNgbRadio = this.themeVariables.isRadio;
+			}
+
+			if (!this.themeVariables.isRadio) {
+				// Assign the width based on the number of criterias to maintain the general shape of design
+				const radioWidth = (1 / this.markingCriteria.length) * 100 + '%';
+				content += `.form-content .survey-category .survey-category-header .criteria-header > p { width: ${radioWidth} !important; }`;
+				this.categories.forEach((category, index) => {
+					const onlyYesOrNo = category.criteria.every(
+						criteria => criteria.type === SURVEY_QUESTION_TYPES.YES_NO_QUESTION,
+					);
+					if (onlyYesOrNo) {
+						// If this category only contains yes or no questions (hide criteria header)
+						content += `.standard-survey .category-${index} .survey-category .survey-category-header .criteria-header { display: none !important; }`;
+					} else {
+						// Modify the yes_or_no width to match the headers, to fix the alignment of questions
+						const modifyRadioSize =
+							category.criteria.some(
+								criteria => criteria.type === SURVEY_QUESTION_TYPES.YES_NO_QUESTION,
+							) &&
+							category.criteria.some(
+								criteria =>
+									criteria.type === SURVEY_QUESTION_TYPES.FREE_QUESTION ||
+									criteria.type === SURVEY_QUESTION_TYPES.WEIGHTED_QUESTION,
+							);
+						if (modifyRadioSize) {
+							content += `.category-${index} .custom-radio-container .custom-radio { width: ${radioWidth} !important; }`;
+						}
+					}
+				});
+			}
+		}
+
+		style.appendChild(document.createTextNode(content));
+	}
+
+	ngAfterViewInit(): void {
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
+			this.setRecommendationOptionsValue(this.formValue);
+			this.ref.detectChanges();
+		}
+		if (this.disableForm) {
+			this.form.disable();
+			this.ref.detectChanges();
+		}
+	}
+
+	setRecommendationOptionsValue(formValue: any): void {
+		if (formValue.recommendation_options && formValue.recommendation_options.length) {
+			const selectedOption = (formValue.recommendation_options as RecommendationOption[]).find(
+				option => option.selected,
+			);
+			this.form.patchValue({
+				recommendation_options: selectedOption?.name,
+			});
+		}
+	}
+
+	initializeFormGroup(): void {
+		this.form.addControl(
+			this.generalComments.key,
+			this.inputsGeneratorService.generateFormControl(this.generalComments),
+		);
+		if (this.recommendationOptions && this.recommendationOptions.length) {
+			this.form.addControl(
+				this.recommendationOptionsInput.key,
+				this.inputsGeneratorService.generateFormControl(this.recommendationOptionsInput),
+			);
+		}
+		if (this.categories) {
+			for (const category of this.categories) {
+				const catFormGroup = new FormGroup({});
+				this.categoryFormGroups.push(catFormGroup);
+				if (this.isPreview) {
+					this.form.addControl(category.name, catFormGroup);
+				} else {
+					this.form.addControl(category._id, catFormGroup);
+				}
+			}
+		}
+	}
+
+	submitSurveyForm(): void {
+		this.form.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
+			const modalReference = this.modalService.open(ModalComponent);
+			modalReference.componentInstance.header = this.translateService.instant(
+				'talent_acquisition.submit_survey_confirmation_header',
+			);
+			modalReference.componentInstance.body = this.translateService.instant(
+				'talent_acquisition.submit_survey_confirmation_body',
+			);
+			modalReference.result.then(
+				() => {
+					if (this.surveyName) {
+						// submit survey form
+						const surveyData = this.formatSubmitSurveyData(this.form.value);
+						this.submitSurvey(surveyData);
+					}
+				},
+				() => {},
+			);
+		}
+	}
+
+	formatSubmitSurveyData(formValue: any): any {
+		let recommendationValues: RecommendationOption[] = [];
+		if (this.recommendationOptions?.length) {
+			recommendationValues = this.recommendationOptions.map(option => {
+				return {
+					name: option.name,
+					selected: false,
+				};
+			});
+			const selectedOption = recommendationValues.find(
+				option => option.name === formValue.recommendation_options,
+			);
+			if (selectedOption) {
+				selectedOption.selected = true;
+			}
+		}
+
+		return {
+			token: this.surveyId,
+			submitted_survey: {
+				name: this.surveyName || '',
+				comment: formValue.general_comments || '',
+				categories:
+					this.categories.map(category => {
+						return {
+							_id: category._id,
+							name: category.name,
+							weight: category.weight,
+							comment: formValue[category._id][category._id + 'Comments'] || '',
+							criteria: category.criteria
+								.filter(criterion => formValue[category._id][criterion._id])
+								.map(criterion => {
+									return {
+										_id: criterion._id,
+										display_name:
+											criterion.display_name ||
+											formValue[category._id]['display_name_' + criterion._id],
+										weight: criterion.weight,
+										value: formValue[category._id][criterion?._id],
+										type: criterion.type,
+									};
+								}),
+							number_of_free_questions: category.number_of_free_questions,
+						};
+					}) || [],
+				survey_marking_criteria: this.markingCriteria || [],
+				recommendation_options: recommendationValues,
+			},
+		};
+	}
+
+	submitSurvey(surveyData: any): void {
+		this.surveyService.fillSurvey(surveyData).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.survey_submitted_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.router.navigate(['/']);
+		});
+	}
+
+	freeQuestionsNamesValid(categories: Category[]): boolean {
+		let valid = true;
+		const categoryValues = Object.entries(this.form.value)
+			.filter(([key]) => categories.find(category => category._id === key))
+			.map(([, value]) => value);
+		categoryValues.forEach(categoryValue => {
+			const displayNamesValues = Object.entries(categoryValue as any)
+				.filter(([key, value]) => key.includes('display_name_') && value)
+				.map(([, value]) => value);
+			valid = valid && new Set(displayNamesValues).size === displayNamesValues.length;
+		});
+		return valid;
+	}
+
+	prepareSurveyInformation(): void {
+		this.surveyInformation = (this.categories as Category[]).map(category => {
+			const numberOfFreeQuestions = category.criteria.filter(
+				criterion => criterion.type === SURVEY_QUESTION_TYPES.FREE_QUESTION,
+			).length;
+			return {
+				categoryId: category._id,
+				score: 0,
+				allFreeQuestions: numberOfFreeQuestions === category.criteria.length,
+				weight: category.weight,
+			};
+		});
+	}
+
+	categoryScoreChanged(event: { id: string; score: number }): void {
+		const sum = this.surveyInformation
+			.filter(info => info.score || !info.allFreeQuestions)
+			.reduce((total, info) => total + info.weight, 0);
+		const categoryToUpdate = this.surveyInformation.find(category => category.categoryId === event.id);
+		if (categoryToUpdate) {
+			categoryToUpdate.score = event.score;
+			const reWeight = !!this.surveyInformation.filter(info => !info.score && info.allFreeQuestions).length;
+			this.calculateTotalScore(reWeight, sum);
+		}
+	}
+
+	calculateTotalScore(reWeight: boolean, weightSum: number): void {
+		this.totalScore = 0;
+		this.surveyInformation.forEach(surveyInformationItem => {
+			this.totalScore += reWeight
+				? (surveyInformationItem.score * 100.0) / weightSum
+				: surveyInformationItem.score;
+		});
+		// the calculated score is out of 100, convert it to out of 5
+		this.totalScore = this.totalScore / 20.0;
+	}
+
+	ngOnDestroy(): void {
+		const oldStyle = document.getElementById('surveyThemeDesign');
+		if (oldStyle) {
+			oldStyle.remove();
+		}
+	}
+}

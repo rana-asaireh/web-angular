@@ -481,6 +481,7 @@ export const apiPaths = {
 			shareWithJobSeekerViaEmail: `${environment.apiPath}/job-post/share-via-email`,
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 			jobReport: `${environment.apiPath}/job-post/{id}/report`,
+			exportApplications: `${environment.apiPath}/job-post/export`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -525,6 +526,36 @@ export const apiPaths = {
 			update: `${environment.apiPath}/evaluation-form-themes/{id}`,
 			getItem: `${environment.apiPath}/evaluation-form-themes/{id}`,
 			active: `${environment.apiPath}/evaluation-form-themes/active`,
+		},
+		survey: {
+			create: `${environment.apiPath}/survey`,
+			delete: `${environment.apiPath}/survey/{id}`,
+			update: `${environment.apiPath}/survey/{id}`,
+			getAll: `${environment.apiPath}/survey`,
+			getItem: `${environment.apiPath}/survey/{id}`,
+			fill: `${environment.apiPath}/survey/fill`,
+			send: `${environment.apiPath}/survey/send`,
+			getSubmitted: `${environment.apiPath}/survey/submitted`,
+			getSent: `${environment.apiPath}/survey/{id}/sent`,
+		},
+		surveyTheme: {
+			create: `${environment.apiPath}/survey-theme`,
+			update: `${environment.apiPath}/survey-theme/{id}`,
+			delete: `${environment.apiPath}/survey-theme/{id}`,
+			active: `${environment.apiPath}/survey-theme/active`,
+			getItem: `${environment.apiPath}/survey-theme/{id}`,
+			getAll: `${environment.apiPath}/survey-theme`,
+		},
+		surveyLayout: {
+			create: `${environment.apiPath}/survey-layout`,
+			update: `${environment.apiPath}/survey-layout/{id}`,
+			delete: `${environment.apiPath}/survey-layout/{id}`,
+			getActiveLayout: `${environment.apiPath}/survey-layout/active-layout`,
+			getItem: `${environment.apiPath}/survey-layout/{id}`,
+			getAll: `${environment.apiPath}/survey-layout`,
+		},
+		surveyCategory: {
+			getAll: `${environment.apiPath}/survey-category`,
 		},
 		visaManagement: {
 			create: `${environment.apiPath}/visa-management`,
