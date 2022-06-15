@@ -8,5 +8,6 @@ export interface TableCell {
 	DELETE?: boolean;
 	value?: string;
 	HIDDEN?: boolean;
+	isLink?: boolean;
 }
 export interface TableRow extends Array<TableCell> {}

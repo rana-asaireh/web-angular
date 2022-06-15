@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { CategoriesService } from '../select-category/categories.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,6 +13,7 @@ import {
 	EvaluationMarkingCriterion,
 	RecommendationOption,
 } from '@shared/models/evaluation-forms.model';
+import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -88,7 +88,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	// add new category locally
 	addNewCategory(categoryName: string): void {
 		this.categoriesService.addNewCategory(this.categoriesList, categoryName).subscribe(
-			data => {
+			(data: any) => {
 				this.categoriesList = data;
 				// activate the new custom checkbox
 				document?.getElementById(this.removeSpaces(categoryName))?.click();

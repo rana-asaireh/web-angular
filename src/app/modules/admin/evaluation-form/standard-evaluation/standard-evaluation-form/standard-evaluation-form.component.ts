@@ -291,7 +291,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	submitEvaluation(interviewId: string, evaluationData: any): void {
-		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(() => {
+		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('talent_acquisition.evaluation_submitted_successfully'),
 				{

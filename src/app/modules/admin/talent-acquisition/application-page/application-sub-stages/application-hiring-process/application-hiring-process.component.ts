@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -38,6 +48,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
+import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -61,7 +72,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	selectedDates: SelectedDates = {};
 	evaluationResults: EvaluationResult[] = [];
 	unsuccessfulStage: Stage | undefined;
+	successfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
+	surveysSubmitted = false;
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -100,6 +113,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
 		private modal: NgbActiveModal,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	loadChecklistValues(): void {
@@ -119,6 +133,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			const currentStage = this.getCurrentStage(this.application);
+			this.canShowAddSurveysButton();
 			if (currentStage) {
 				this.currentStage = currentStage;
 			}
@@ -171,6 +186,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
+				this.successfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
 				this.nextStage = this.getNextStage(this.application, this.stages);
 				this.unsuccessfulModalConfigInput.labels.modalTitle = this.translateService.instant(
 					'talent_acquisition.move_to_stage',
@@ -576,6 +592,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
+	openAddSurveyModal(): void {
+		const modalReference = this.modalService.open(AddSurveyModalComponent);
+		modalReference.componentInstance.application = this.application;
+		modalReference.result.then(
+			() => {},
+			() => {
+				this.surveysSubmitted = true;
+				this.ref.detectChanges();
+			},
+		);
+	}
+
+	canShowAddSurveysButton(): boolean {
+		return (
+			this.currentStage._id === this.successfulStage?._id || this.currentStage._id === this.unsuccessfulStage?._id
+		);
+	}
 	closeModal(): void {
 		this.modal.dismiss();
 		this.modalService.dismissAll();
