@@ -218,6 +218,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			} else {
 				this.openConfirmation(action);
 			}
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
+			this.exportApplications();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
+			this.generateReport();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
 			this.generateReport();
 		} else {
@@ -373,6 +377,16 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				this.actOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
 			})
 			.catch(() => {});
+	}
+
+	exportApplications(): void {
+		const params = {
+			job_post: this.jobPost._id,
+		};
+		this.jobPostListService.exportApplications(params).subscribe((data: { file_key: string }) => {
+			const fileName = data.file_key.split('_').splice(-1).join('_');
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
+		});
 	}
 
 	openConfirmation(action: any): void {
