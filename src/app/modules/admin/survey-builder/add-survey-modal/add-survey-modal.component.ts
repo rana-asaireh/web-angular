@@ -181,7 +181,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 					};
 				},
 			);
-			event.input.options?.splice(0, this.surveyDropdown.options?.length, ...options);
+			event.input.options = options;
 		});
 	}
 
