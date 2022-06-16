@@ -100,7 +100,16 @@ export class ListComponent implements OnInit {
 			)
 			.subscribe(
 				(res: List) => {
-					this.list = res;
+					this.list = {
+						...res,
+						docs: res.docs.sort((item1: any, item2: any) => {
+							if (typeof item1.order !== 'undefined' && typeof item2.order !== 'undefined') {
+								return item1.order - item2.order;
+							}
+							return 0;
+						}),
+					};
+					console.log('this.list', this.list);
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
