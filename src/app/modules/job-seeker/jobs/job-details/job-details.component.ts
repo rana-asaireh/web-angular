@@ -59,9 +59,9 @@ export class JobDetailsComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;
+			this.getJobDetails(this.jobId);
 			this.websiteSettings.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 				this.websiteSettingsData = settings;
-				this.getJobDetails(this.jobId);
 			});
 		});
 	}
