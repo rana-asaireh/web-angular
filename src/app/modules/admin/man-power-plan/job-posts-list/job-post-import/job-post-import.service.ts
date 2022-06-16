@@ -32,6 +32,12 @@ export class JobPostImportService {
 		const orgUnits = values
 			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
 			.filter(item => item);
+		const benefitColIndex = headers.findIndex(col => col === 'Benefits');
+		// salary scale Structure
+		const startDateColIndex = headers.findIndex(col => col === 'Start date');
+		const salaryScaleColCount = startDateColIndex - benefitColIndex - 1;
+		headers.splice(benefitColIndex + 1, salaryScaleColCount > 0 ? salaryScaleColCount : 0);
+		const salaryScale = values.splice(benefitColIndex, salaryScaleColCount > 0 ? salaryScaleColCount : 0);
 		const [
 			title,
 			jobCode,
@@ -51,7 +57,7 @@ export class JobPostImportService {
 			minimumEducation,
 			applicantExperienceLevel,
 			benefits,
-			salaryScaleUnits,
+			// salary scale structure,
 			startDate,
 			expiryDate,
 			joiningDate,
@@ -133,10 +139,7 @@ export class JobPostImportService {
 					?.split(',')
 					?.map(item => item.trim())
 					?.filter(item => item),
-				salary_scale_units: salaryScaleUnits
-					?.split(',')
-					?.map(item => item.trim())
-					?.filter(item => item),
+				salary_scale_levels: salaryScale,
 				start_date: new Date(startDate).toISOString(),
 				expiry_date: new Date(expiryDate).toISOString(),
 				years_of_experience_from: yearsOfExperienceFrom,

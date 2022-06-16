@@ -481,6 +481,7 @@ export const apiPaths = {
 			shareWithJobSeekerViaEmail: `${environment.apiPath}/job-post/share-via-email`,
 			exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
 			jobReport: `${environment.apiPath}/job-post/{id}/report`,
+			exportApplications: `${environment.apiPath}/job-post/export`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
