@@ -42,7 +42,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		show_email_icon: false,
 		show_gulf_icon: false,
 	};
-	allTrue = false;
+	isAllShareOptionsOff = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -54,15 +54,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getJobPostingProviders();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.socialMediaSettings = data.social_media;
-			const toBeExcluded = ['show_email_icon', 'show_gulf_icon'];
-			const social = { ...data.social_media };
-			Object.keys(social)
-				.filter(key => toBeExcluded.includes(key))
-				.forEach(key => delete social[key]);
-			this.allTrue = Object.values(social).every(val => val === false);
-		});
+		this.checkSharingOptions();
 	}
 
 	getJobPostingProviders(): void {
@@ -155,5 +147,13 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 				this.isLoading = false;
 			},
 		);
+	}
+	checkSharingOptions(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			const { show_facebook_icon, show_twitter_icon, show_whatsapp_icon, show_linkedIn_icon } = data.social_media;
+			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
+				this.isAllShareOptionsOff = true;
+			}
+		});
 	}
 }

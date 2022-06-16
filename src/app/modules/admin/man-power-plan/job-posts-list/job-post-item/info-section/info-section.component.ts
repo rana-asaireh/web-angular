@@ -125,13 +125,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		}
-		const allFalse = Object.values(this.websiteSettings.social_media).every(val => val === false);
-		if (allFalse) {
-			const actionsWithoutSocialMediaShare = this.actions.filter(
-				action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER,
-			);
-			this.actions = actionsWithoutSocialMediaShare;
-		}
+		this.canShareJob();
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
 		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
@@ -390,5 +384,14 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	checkboxUpdated(): void {
 		this.selectedUpdated.emit(this.jobPost._id);
+	}
+
+	canShareJob(): void {
+		const allShareOptionsOff = Object.values(this.websiteSettings.social_media).every(
+			shareOption => shareOption === false,
+		);
+		if (allShareOptionsOff) {
+			this.actions = this.jobPostListService.canShareJob(this.actions);
+		}
 	}
 }

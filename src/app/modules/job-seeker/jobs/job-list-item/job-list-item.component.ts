@@ -12,27 +12,30 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class JobListItemComponent implements OnInit {
 	@Input() jobPost: any;
 	@Input() isPublic = false;
-	allTrue = false;
+	isAllShareOptionsOff = false;
 
 	constructor(
 		private modalService: NgbModal,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
+
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			const toBeExcluded = ['show_email_icon', 'show_gulf_icon'];
-			const social = data.social_media;
-			Object.keys(social)
-				.filter(key => toBeExcluded.includes(key))
-				.forEach(key => delete social[key]);
-			this.allTrue = Object.values(social).every(val => val === false);
-		});
+		this.checkSharingOptions();
 	}
 
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobPost._id}`;
 		modal.result.then(() => {}).catch(() => {});
+	}
+
+	checkSharingOptions(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			const { show_facebook_icon, show_twitter_icon, show_whatsapp_icon, show_linkedIn_icon } = data.social_media;
+			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
+				this.isAllShareOptionsOff = true;
+			}
+		});
 	}
 }

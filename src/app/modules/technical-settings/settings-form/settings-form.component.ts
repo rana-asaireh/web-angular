@@ -764,7 +764,8 @@ export class SettingsFormComponent implements OnInit {
 			});
 		}
 	}
-	updateSocialMediaFormValue($socialMediaFormGroupValue: SocialMediaSettings): void {
-		this.socialMediaFormGroupValue = $socialMediaFormGroupValue;
+
+	updateSocialMediaFormValue($socialMediaFormGroupValue: { socialMediaFormValue: SocialMediaSettings }): void {
+		this.socialMediaFormGroupValue = $socialMediaFormGroupValue.socialMediaFormValue;
 	}
 }
