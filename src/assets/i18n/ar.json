@@ -1916,7 +1916,20 @@
 		"remark": "ملاحظة",
 		"agency": "الوكالة",
 		"agencies": "الوكالات",
-		"preferred_currency": "العملة المفضلة"
+		"preferred_currency": "العملة المفضلة",
+		"accept_assessment": "قبول الاختبار",
+        "reject_assessment": "رفض الاختبار",
+        "accept_assessment_confirmation_title": "قبول الاختبار",
+        "accept_assessment_confirmation_body": "هل أنت متأكد انك تريد قبول الاختبار؟",
+        "assessment_accepted_successfully": "تم قبول الاختبار بنجاح!",
+        "assessment_rejected_successfully": "تم رفض الاختبار بنجاح!",
+        "you_have_accepted_this_assessment": "لقد قمت بقبول الاختبار",
+        "you_have_rejected_this_assessment": "لفد قمت برفض الاختبار",
+        "start_assessment": "بدء الاختبار",
+        "assessment_started_successfully": "تم البدء بالاختبار بنجاح",
+        "question_submitted_successfully": "تم تقديم السؤال بنجاح",
+        "assessment_completed_successfully": "تم إنهاء الاختبار",
+        "you_have_no_scheduled_assessments_yet": "ليس لديك اي اختبارات"
 	},
 	"others": {
         "asc": "تصاعدي",
@@ -2790,7 +2803,35 @@
 		"disclaimer": "إخلاء مسؤولية",
 		"on_site_candidate_disclaimer": "أنت ستقوم بالتوقيع بالنيابة عن المرشح، سيتم تسجيل اسمك في سجل العمليات، هل أنت متأكد انك تريد الاستمرار؟",
 		"offer_signed_successfully": "تم توقع العرض بنجاح!",
-		"select_hospital": "اختر المستشفى"
+		"select_hospital": "اختر المستشفى",
+        "invite_to_assessment": "دعوة الى الاختبار",
+        "re_invite_to_assessment": "إعادة الدعوة للاختبار",
+        "invitation_to_assessment_sent": "تم ارسال الدعوة",
+        "you_must_select_a_future_date_and_time" :"يجب عليك اختيار تاريخ ووقت مستقبل",
+        "assessments": {
+            "time": "الوقت",
+            "score": "النتيجة",
+            "correct_answer_was": "الاجابة الصحيحة كانت",
+            "result": "النتيجة",
+            "failed": "راسب",
+            "passed": "ناجح",
+            "weight": "الوزن",
+            "answer": "الاجابة",
+            "correct_answer": "الاجابة الصحيحة",
+            "assessment_details": "تفاصيل الاختبار",
+            "no_available_answer": "لا يوجد جواب متوفر",
+            "wrong": "خطأ",
+            "correct": "صحيح",
+			"view_results": "عرض النتيجة",
+			"question_prefix": "سؤال ",
+            "assessment_status": {
+                "pending": "في الانتظار",
+                "completed": "تم الاكمال",
+                "accepted": "تم القبول",
+                "rejected": "تم الرفض",
+                "started": "تم البدء"
+            }
+        }
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
@@ -4089,5 +4130,38 @@
 		"key_words_search": "كلمات مفتاحية(عنوان الوظيفة المهارة او الشركة)",
 		"find_jobs": "ايجاد وظائف",
 		"functional_area": "المجال الوظيفي"
-	}
+	},
+	"assessment_builder": {
+		"assessment_builder": "الاختبارات",
+        "delete_assessment_confirmation_title": "حذف الإختبار",
+        "delete_assessment_confirmation_body": "هل أنت متأكد انك تريد حذف هذا الاخبتار",
+        "assessment_deleted_successfully": "تم حذف الاختبار بنجاح",
+        "assessments": "الاختبارات",
+        "not_started": "لم يتم البدء بعد",
+        "assessment_details": "تفاصيل الاختبار",
+        "no_assessments_found": "لا يوجد اختبارات",
+        "assessment": {
+            "name": "الإسم",
+            "time": "الوقت (دقائق)",
+            "score": "العلامة",
+            "pass_score": "علامة النجاح",
+            "description": "الوصف",
+            "update": "تعديل الاختبار",
+            "add_new": "إضافة اختبار جديد",
+            "default_checkbox_label": "جواب صائب",
+            "number_of_questions": "عدد الاسئلة",
+            "pass_score_must_be_less_score": "علامة النجاح يجب ان تكون اقل او تساوي العلامة",
+            "score_not_match_questions_score": "مجموع علامات الاسئلة يجب ان يكون مساوي لعلامة الاختبار",
+            "time_not_match_questions_time": "مجموع اوقات الاسئلة يجب انو يكون مساوي لوقت الاختبار",
+            "added_successfully": "تم إضافة الاختبار بنجاح",
+            "updated_successfully": "تم تعديل الاختبار بنجح",
+            "some_questions_have_no_answers": "يوجد اسئلة لا تحتوي على اجابات",
+            "some_questions_have_no_correct_answers": "يوجد اسئلة لا تحتوي على اجابة صحيحة",
+            "question": {
+                "title": "العنوان",
+                "time": "الوقت (دقائق)",
+                "weight": "الوزن"
+            }
+        }
+    }
 }

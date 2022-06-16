@@ -47,6 +47,7 @@ export class InputBuilderService {
 					_id: option._id,
 					option: option.choice,
 					with_comment: option.withComment || false,
+					with_checkbox: option.withCheckbox || false,
 				};
 			}),
 			searchable: !!formValues.searchable,

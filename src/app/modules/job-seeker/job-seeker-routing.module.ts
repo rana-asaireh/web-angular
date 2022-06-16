@@ -22,6 +22,12 @@ const routes: Routes = [
 		children: [{ path: '', loadChildren: () => import('./jobs/jobs.module').then(m => m.JobsModule) }],
 	},
 	{ path: 'profile', component: ProfileComponent, canActivate: [IsProfileCompletedGuard] },
+	{
+		path: 'assessments',
+		children: [
+			{ path: '', loadChildren: () => import('./assessments/assessments.module').then(m => m.AssessmentsModule) },
+		],
+	},
 ];
 
 @NgModule({
