@@ -1,4 +1,4 @@
-export interface Action {
+export interface JobAction {
 	conformationLabel: string;
 	icon: string;
 	key: string;

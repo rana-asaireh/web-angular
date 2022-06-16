@@ -15,7 +15,7 @@ import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { Approver } from '@shared/models/approver.model';
 import { Admin } from '@shared/models/admin.model';
-import { Action } from '@shared/models/action';
+import { JobAction } from '@shared/models/job-post-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -575,7 +575,7 @@ export class JobPostListService {
 		);
 	}
 
-	canShareJob(actions: Action[]): Action[] {
+	canShareJob(actions: JobAction[]): JobAction[] {
 		return actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER);
 	}
 }
