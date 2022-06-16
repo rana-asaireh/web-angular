@@ -4038,7 +4038,15 @@
 		"mfa_enable":"تفعيل المصادقة متعددة العوامل",
 		"security_settings":"اعدادات الامن",
 		"offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
-		"acceptance_reason_required": "سبب القبول هو حقل اجباري"
+		"acceptance_reason_required": "سبب القبول هو حقل اجباري",
+		"sharing_settings": "اعدادت المشاركة",
+		"show_facebook_icon": "مشاركة عبر فيسبوك",
+        "show_twitter_icon": "مشاركة عبر تويتر ",
+        "show_whatsapp_icon": "مشاركة عبر واتس اب  ",
+        "show_linkedIn_icon": "مشاركة عبر لينكد ان ",
+        "show_email_icon": "مشاركة عبر البريد الالكتروني ",
+        "show_gulf_icon": "مشاركة عبر نوكري غلف "
+
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

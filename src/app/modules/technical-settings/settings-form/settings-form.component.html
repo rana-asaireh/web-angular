@@ -205,6 +205,11 @@
 				[inputData]="multiFactorAuthentication"
 			></hyr-dynamic-input-painter>
 		</div>
+		<hyr-social-media-settings
+			[websiteSettings]="websiteSettings"
+			(updateValue)="updateSocialMediaFormValue($event)"
+		></hyr-social-media-settings>
+
 		<div class="d-flex w-100 my-3">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
