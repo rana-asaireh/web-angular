@@ -70,7 +70,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	updateTeamFeedsCounter(): void {
 		this.application.team_feed_count += 1;
 	}
-	updateDocumentCounter($count?: number): void {
-		this.application.documents_count += $count ?? 1;
+	updateDocumentCounter($event: { count: number }): void {
+		this.application.documents_count += $event.count;
 	}
 }

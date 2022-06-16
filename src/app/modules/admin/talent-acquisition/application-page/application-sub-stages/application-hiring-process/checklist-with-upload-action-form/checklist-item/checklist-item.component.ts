@@ -306,8 +306,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
-				console.log('updated');
-				this.documentUpdated.emit(1);
+				this.documentUpdated.emit({ count: 1 });
 			});
 	}
 
