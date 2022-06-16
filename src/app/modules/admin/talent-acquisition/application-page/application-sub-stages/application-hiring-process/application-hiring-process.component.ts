@@ -60,6 +60,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
+	@Output() documentUpdated: EventEmitter<number> = new EventEmitter();
+	@Output() offerUpdated: EventEmitter<number> = new EventEmitter();
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
 	nextStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;

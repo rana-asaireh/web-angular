@@ -66,6 +66,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
+	@Output() documentUpdated = new EventEmitter();
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	formGroup: FormGroup | undefined;
 	inputField!: InputBase;
@@ -305,6 +306,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
+				console.log('updated');
+				this.documentUpdated.emit(1);
 			});
 	}
 
