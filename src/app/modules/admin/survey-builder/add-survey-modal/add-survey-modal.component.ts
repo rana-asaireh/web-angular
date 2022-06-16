@@ -14,7 +14,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Stage, ActionCategory, CheckListItem } from '@shared/models/stages.model';
 
 @Component({
-	selector: 'hyr-move-candidate-to-next-stage-modal',
+	selector: 'hyr-add-survey-modal',
 	templateUrl: './add-survey-modal.component.html',
 	styleUrls: ['./add-survey-modal.component.scss'],
 })
