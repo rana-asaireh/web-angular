@@ -126,6 +126,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
+					this.emailData.content = '';
 					this.formSubmitted.emit({
 						_id: res._id,
 						name: res.name,
