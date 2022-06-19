@@ -134,7 +134,6 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			this.showCategoryWeightShouldBeZero = Number(this.totalCriteriaWeightControl.value) !== 0;
 		} else if (numberOfFreeQuestions && innerCriteriaWeights >= 100) {
 			this.showWeightShouldBe100 = false;
-			this.showWeightShouldBeLessThan100 = true;
 			this.showCategoryWeightShouldBeZero = false;
 		} else if (!numberOfFreeQuestions && innerCriteriaWeights !== 100) {
 			this.showWeightShouldBe100 = true;
