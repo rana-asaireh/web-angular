@@ -1,14 +1,4 @@
-import {
-	ChangeDetectorRef,
-	Component,
-	EventEmitter,
-	Input,
-	OnChanges,
-	OnInit,
-	Output,
-	SimpleChanges,
-	ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -78,7 +68,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	unsuccessfulStage: Stage | undefined;
 	successfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
-	surveysSubmitted = false;
+	addSurveyClicked = 0;
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -124,7 +114,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private authService: AuthService,
 		private assessmentService: AssessmentsService,
 		private modal: NgbActiveModal,
-		private ref: ChangeDetectorRef,
 	) {}
 
 	loadChecklistValues(): void {
@@ -613,8 +602,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		modalReference.result.then(
 			() => {},
 			() => {
-				this.surveysSubmitted = true;
-				this.ref.detectChanges();
+				this.addSurveyClicked = ++this.addSurveyClicked;
 			},
 		);
 	}

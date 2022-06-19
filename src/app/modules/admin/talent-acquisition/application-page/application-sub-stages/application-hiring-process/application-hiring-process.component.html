@@ -58,7 +58,7 @@
 			<div *ngIf="canShowAddSurveysButton()" class="mb-3">
 				<hyr-survey-table
 					[applicationId]="application._id"
-					[surveysSubmitted]="surveysSubmitted"
+					[addSurveyClicked]="addSurveyClicked"
 				></hyr-survey-table>
 			</div>
 			<hyr-shared-action
