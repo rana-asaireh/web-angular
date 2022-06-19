@@ -64,7 +64,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	unsuccessfulStage: Stage | undefined;
 	successfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
-	surveysSubmittedtoggle = 0;
+	addSurveyClicked = 0;
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -587,7 +587,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		modalReference.result.then(
 			() => {},
 			() => {
-				this.surveysSubmittedtoggle = ++this.surveysSubmittedtoggle;
+				this.addSurveyClicked = ++this.addSurveyClicked;
 			},
 		);
 	}

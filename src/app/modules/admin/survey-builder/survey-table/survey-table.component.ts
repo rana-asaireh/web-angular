@@ -16,7 +16,7 @@ import { SurveyLayoutPreviewComponent } from '../survey-builder-layout-list/surv
 })
 export class SurveyTableComponent implements OnInit, OnChanges {
 	@Input() applicationId!: string;
-	@Input() surveysSubmittedToggle = 0;
+	@Input() addSurveyClicked = 0;
 	columns: TableColumn[] = [];
 	rows: TableRow[] = [];
 	surveysList: Surveys | null = null;
@@ -58,7 +58,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.surveysSubmittedToggle?.currentValue) {
+		if (simpleChanges.addSurveyClicked?.currentValue) {
 			this.getTableData();
 		}
 	}
