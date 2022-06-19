@@ -9,6 +9,7 @@
 			[application]="application"
 			[checklistValues]="getChecklistValueByCategory(category._id)"
 			(checklistItemUpdated)="loadChecklistValues()"
+			(documentUpdated)="documentUpdated.emit($event)"
 			[jobPost]="jobPost"
 		></hyr-checklist-category>
 	</div>

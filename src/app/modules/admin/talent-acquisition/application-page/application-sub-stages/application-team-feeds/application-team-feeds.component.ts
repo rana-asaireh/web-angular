@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
@@ -23,6 +23,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 
 	@Input() applicationId = '';
 	feeds: TeamFeed[] = [];
+	@Output() TeamFeedUpdated = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	notesTextArea: TextArea = new TextArea({
 		key: 'notesTextArea',
@@ -52,6 +53,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 				});
 			});
 		this.formGroup.reset();
+		this.TeamFeedUpdated.emit();
 	}
 
 	getTeamFeeds(): void {
