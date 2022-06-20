@@ -51,9 +51,9 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
+				this.TeamFeedUpdated.emit();
 			});
 		this.formGroup.reset();
-		this.TeamFeedUpdated.emit();
 	}
 
 	getTeamFeeds(): void {
