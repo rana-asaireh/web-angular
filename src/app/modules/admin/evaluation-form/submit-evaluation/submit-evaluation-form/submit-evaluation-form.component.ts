@@ -200,17 +200,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 			).length;
 
-			if (numberOfFreeQuestions && totalInnerWeight >= 100 && !allQuestionsAreYesNo) {
-				// total weight of weighted questions should be < 100
-				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.inner_weights_should_be_less_than_100'),
-					{
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				return false;
-			} else if (!numberOfFreeQuestions && totalInnerWeight !== 100 && !allQuestionsAreYesNo) {
+			if (!numberOfFreeQuestions && totalInnerWeight !== 100 && !allQuestionsAreYesNo) {
 				// total weight of weighted questions should be exactly 100
 				this.toastService.show(
 					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
