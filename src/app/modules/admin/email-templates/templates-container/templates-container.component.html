@@ -2,6 +2,15 @@
 	<header class="page-head text-headings font-weight-bold">
 		{{ 'settings.templates' | translate }}
 	</header>
+	<div class="d-flex justify-content-start mt-3" *ngIf="canResetAllEmailsTemplate">
+		<hyr-button
+			classes="btn-sm btn-primary mt-3 ml-3"
+			(click)="resetAllTemplates()"
+			label="settings.email_templates.reset_all_emails"
+		>
+		</hyr-button>
+	</div>
+
 	<div class="row no-gutters justify-content-between h-100" *ngIf="mode === 'edit'">
 		<div class="col-12 col-md-4 border-right">
 			<hyr-email-templates-side-menu
@@ -22,6 +31,7 @@
 							[formGroup]="formGroup"
 							[emailData]="selectedEmailData"
 							[isLoading]="isLoading"
+							[canResetEmail]="canResetAllEmailsTemplate"
 							(previewEmailClicked)="preview($event)"
 							(formSubmitted)="submitEmailTemplate($event)"
 						>

@@ -17,6 +17,7 @@ import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.ser
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-dropdown-values-renderer',
@@ -189,9 +190,16 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 					id: index,
 					key: option._id,
 					value: option?.[this.dropdownType] || option.name,
+					...(isNotNullable(option?.order) && { order: option?.order }),
 				};
 			}),
 		);
+		this.fieldSchema.options = this.fieldSchema.options.sort((item1: any, item2: any) => {
+			if (typeof item1.order !== 'undefined' && typeof item2.order !== 'undefined') {
+				return item1.order - item2.order;
+			}
+			return 0;
+		});
 		// check for the option if it in the first 10 items, else load its details from backend and add it to the list
 		this.checkIfCurrentValueExist();
 		this.ref.detectChanges();
