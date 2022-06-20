@@ -679,6 +679,7 @@
 			"salaryRange_delete": "نطاق المرتبات - حذف",
 			"emailTemplates": "قوالب البريد الإلكتروني",
 			"emailTemplates_list": "قوالب البريد الإلكتروني - قائمة",
+			"emailTemplates_reset": "قوالب البريد الإلكتروني - اعادة تعيين",
 			"folders": "المجلدات",
 			"folders_create": "المجلدات - إنشاء",
 			"jobTemplates": "نماذج الوظائف",
@@ -1130,6 +1131,14 @@
 			"content_is_required": "المحتوى مطلوب"
 		},
 		"email_templates": {
+			"email_reset_success": "تم اعادة تعيين قالب البريد الإلكتروني بنجاح",
+			"emails_reset_success": "تم اعادة تعيين قوالب البريد الإلكتروني بنجاح",
+			"reset": "إعادة تعيين",
+			"reset_all_emails": "إعادة تعيين جميع قوالب البريد الإلكتروني",
+			"reset_email_confirmation_header": "تأكيد إعادة تعيين قالب البريد الإلكتروني",
+			"reset_email_confirmation_body": "هل انت متأكد انك تريد اعادة تعيين قالب البريد الالكتروني؟",
+			"reset_all_emails_confirmation_header": "تأكيد اعادة تعيين جميع قوالب البريد الالكتروني",
+			"reset_all_emails_confirmation_body": "هل انت متأكد انك تريد اعادة تعيين جميع قوالب البريد الالكتروني؟",
 			"email_templates": "قوالب البريد الإلكتروني",
 			"template_editor": "محرر القوالب",
 			"template_editor_hint": "متغيرات النموذج التي يمكن استخدامها في البريد الإلكتروني: مثال: $ {متغير}",
