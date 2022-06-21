@@ -496,9 +496,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 				userRoleInCanApprove ||
 				officerApproversTurn) &&
-			// NOTES: I added this officerApproversTurn in below, since if we have case that Officer need to approve Recruiter doc.
-			(officerApproversTurn ||
-				this.getLastItem(this.itemValue?.actions || [])?.created_by?.type === USER_TYPES.ADMIN) &&
 			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
 		) {
 			return true;
