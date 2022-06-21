@@ -393,13 +393,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			);
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
-				return (
-					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
-						!this.item.can_confirm?.length) &&
-						this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-						this.lastAction.created_by._id === this.currentUserObject?._id) ||
-					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
-				);
+				if (this.item.can_confirm?.length) {
+					return (
+						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+							this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+							this.lastAction.created_by._id === this.currentUserObject?._id) ||
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
+					);
+				} else {
+					return (
+						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+							this.lastAction.created_by._id === this.currentUserObject?._id) ||
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
+					);
+				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
 				return (
