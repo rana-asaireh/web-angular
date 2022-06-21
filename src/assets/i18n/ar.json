@@ -4048,6 +4048,8 @@
 		"assessment_builder": "الاختبارات",
         "delete_assessment_confirmation_title": "حذف الإختبار",
         "delete_assessment_confirmation_body": "هل أنت متأكد انك تريد حذف هذا الاخبتار",
+		"delete_question_confirmation_title": "حذف السؤال",
+        "delete_question_confirmation_body": "هل أنت متأكد أنك تريد حذف السؤال؟",
         "assessment_deleted_successfully": "تم حذف الاختبار بنجاح",
         "assessments": "الاختبارات",
         "not_started": "لم يتم البدء بعد",
