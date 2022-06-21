@@ -381,6 +381,25 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
+			if (this.lastAction) {
+				// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
+				if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
+					if (this.item.can_confirm?.length) {
+						return (
+							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+								this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+								this.lastAction.created_by._id === this.currentUserObject?._id) ||
+							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
+						);
+					} else {
+						return (
+							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+								this.lastAction.created_by._id === this.currentUserObject?._id) ||
+							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
+						);
+					}
+				}
+			}
 			return true;
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
