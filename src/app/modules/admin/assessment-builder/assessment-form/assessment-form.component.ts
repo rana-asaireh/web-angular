@@ -12,6 +12,8 @@ import { Subscription } from 'rxjs';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-assessment-form',
@@ -51,6 +53,7 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		private assessmentService: AssessmentsService,
 		private inputBuilderService: InputBuilderService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private modalService: NgbModal,
 	) {
 		this.formGroup = this.fb.group({ questions: this.fb.array([]) });
 	}
@@ -239,14 +242,31 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 
 	removeQuestion(index?: number): void {
 		if (this.questions.length > 1) {
-			if (index === undefined) {
-				index = this.questions.length - 1;
-			}
-			this.questions.removeAt(index);
-			this.assessment.questions?.splice(index, 1);
 			this.formGroup.patchValue({
 				[this.numberOfQuestions.key]: this.questions.length,
 			});
+			const modalReference = this.modalService.open(ModalComponent, {
+				ariaLabelledBy: 'modal-basic-title',
+				centered: true,
+			});
+			modalReference.componentInstance.header = this.translateService.instant(
+				'assessment_builder.delete_question_confirmation_title',
+			);
+			modalReference.componentInstance.body = this.translateService.instant(
+				'assessment_builder.delete_question_confirmation_body',
+			);
+			modalReference.result
+				.then(() => {
+					if (index === undefined) {
+						index = this.questions.length - 1;
+					}
+					this.questions.removeAt(index);
+					this.assessment.questions?.splice(index, 1);
+					this.formGroup.patchValue({
+						[this.numberOfQuestions.key]: this.questions.length,
+					});
+				})
+				.catch(() => {});
 		}
 	}
 

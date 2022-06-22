@@ -34,6 +34,7 @@ export class AssessmentActionFormComponent implements OnChanges {
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
 			min: generateDateObject(new Date()),
+			exists: true,
 		},
 	};
 	startTime: TimePicker = new TimePicker({
