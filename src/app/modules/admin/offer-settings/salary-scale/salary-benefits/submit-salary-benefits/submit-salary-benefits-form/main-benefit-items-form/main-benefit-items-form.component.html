@@ -22,30 +22,85 @@
 			<a ngbNavLink>{{ 'settings.offer_settings.' + SALARY_BENEFITS_TYPES[benefitTypeTab] | translate }}</a>
 
 			<ng-template ngbNavContent>
-				<div *ngIf="activeTab === benefitTypeTab.toLowerCase()">
-					<hyr-no-results-found
-						labelClasses="fs-18"
-						label="settings.offer_settings.no_benefits_found"
-						[icon]="noBenefitsIcon"
-						[noResultsFound]="!benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length"
-					></hyr-no-results-found>
-				</div>
-				<div *ngFor="let benefit of benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]]; let index = index">
-					<h5 class="text-warning fs-16 my-3" *ngIf="showPercentageTotalWarningMessage && index === 0">
-						{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
-					</h5>
-					<hyr-main-benefit-item-form
-						*ngIf="availableLanguages.length"
-						[mainBenefits]="mainBenefits"
-						[availableLanguages]="availableLanguages"
-						[mainBenefitFormGroup]="benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])"
-						(percentageUpdated)="percentageUpdated()"
-						(removeMainBenefit)="removeMainBenefit(benefit.value.index, benefitTypeTab)"
-						(showSelectBenefitType)="showSelectBenefitType()"
-						[amount]="amount"
-						[percentage]="percentage"
-						class="row w-100 mb-3 pb-3 border-bottom"
-					></hyr-main-benefit-item-form>
+				<div class="d-flex row">
+					<div
+						*ngIf="
+							activeTab === benefitTypeTab.toLowerCase() &&
+							!benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length
+						"
+						[ngClass]="{
+							'col-12': benefitTypeTab.toLowerCase() !== SALARY_BENEFITS_TYPES.COMBINED,
+							'col-md-6': benefitTypeTab.toLowerCase() === SALARY_BENEFITS_TYPES.COMBINED
+						}"
+					>
+						<hyr-no-results-found
+							labelClasses="fs-18"
+							label="settings.offer_settings.no_benefits_found"
+							[icon]="noBenefitsIcon"
+							[noResultsFound]="!benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length"
+						></hyr-no-results-found>
+					</div>
+					<div
+						*ngIf="benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length"
+						[ngClass]="{
+							'col-12': benefitTypeTab.toLowerCase() !== SALARY_BENEFITS_TYPES.COMBINED,
+							'col-md-6': benefitTypeTab.toLowerCase() === SALARY_BENEFITS_TYPES.COMBINED
+						}"
+					>
+						<div
+							*ngFor="
+								let benefit of benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]];
+								let index = index
+							"
+						>
+							<h5
+								class="text-warning fs-16 my-3"
+								*ngIf="showPercentageTotalWarningMessage && index === 0"
+							>
+								{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
+							</h5>
+							<hyr-main-benefit-item-form
+								*ngIf="availableLanguages.length"
+								[mainBenefits]="mainBenefits"
+								[availableLanguages]="availableLanguages"
+								[mainBenefitFormGroup]="
+									benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])
+								"
+								(percentageUpdated)="percentageUpdated()"
+								(removeMainBenefit)="removeMainBenefit(benefit.value.index, benefitTypeTab)"
+								(showSelectBenefitType)="showSelectBenefitType()"
+								[amount]="amount"
+								[percentage]="percentage"
+								[formula]="formula"
+								class="row w-100 mb-3 pb-3 border-bottom"
+							></hyr-main-benefit-item-form>
+						</div>
+					</div>
+					<div
+						class="col-md-6 border-left"
+						*ngIf="benefitTypeTab.toLowerCase() === SALARY_BENEFITS_TYPES.COMBINED"
+					>
+						<div class="d-flex row">
+							<div class="col-6 py-2 font-weight-bold border">
+								{{ 'settings.offer_settings.benefit_name' | translate }}
+							</div>
+							<div class="col-6 py-2 font-weight-bold border">
+								{{ 'settings.offer_settings.variable_name' | translate }}
+							</div>
+						</div>
+						<div class="d-flex row">
+							<div class="col-6 py-2 border">
+								{{ 'settings.offer_settings.' + SALARY_TO_BE_OFFERED | translate }}
+							</div>
+							<div class="col-6 py-2 border">
+								{{ '${' + SALARY_TO_BE_OFFERED + '}' }}
+							</div>
+						</div>
+						<div class="d-flex row" *ngFor="let benefit of benefitVariables">
+							<div class="col-6 py-2 border">{{ benefit.name }}</div>
+							<div class="col-6 py-2 border">{{ benefit.variable }}</div>
+						</div>
+					</div>
 				</div>
 			</ng-template>
 		</li>

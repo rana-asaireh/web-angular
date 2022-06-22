@@ -56,11 +56,18 @@ export class ApplicationDetailService {
 								benefit.translations?.[
 									this.currentUserService.getCurrentLanguage().toUpperCase()
 								]?.name;
+							if (!benefit.name) {
+								benefit.name = benefit.translations.EN.name || benefit.translations.AR.name;
+							}
 							benefit.sub_benefits?.forEach((subBenefit: CalculatedBenefit) => {
 								subBenefit.name =
 									subBenefit.translations?.[
 										this.currentUserService.getCurrentLanguage().toUpperCase()
 									]?.name;
+								if (!subBenefit.name) {
+									subBenefit.name =
+										subBenefit.translations.EN.name || subBenefit.translations.AR.name;
+								}
 							});
 						});
 					});

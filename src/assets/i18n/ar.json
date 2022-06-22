@@ -1128,7 +1128,15 @@
 			"above_range_offer_requisition": "طلب العرض فوق النطاق",
 			"generate_in_candidate_currency": "إنشاء بعملة المرشح",
 			"select_benefit": "اختر الفائدة",
-			"content_is_required": "المحتوى مطلوب"
+			"content_is_required": "المحتوى مطلوب",
+			"combined": "مدمجة",
+            "formula": "المعادلة",
+            "benefit_name": "اسم الفائدة",
+            "variable_name": "اسم المتغير",
+            "salary_to_be_offered": "الراتب الذي سيتم عرضه",
+            "duplicate_benefits": "أسماء الفوائد يجب ان تكون مختلفة",
+            "you_cant_use_your_own_variable": "لا يمكنك استخدام متغير الفائدة داخل الفائدة نفسها",
+			"variable_cant_be_found": "المتغير ({{variableName}}) غير موجود"
 		},
 		"email_templates": {
 			"email_reset_success": "تم اعادة تعيين قالب البريد الإلكتروني بنجاح",

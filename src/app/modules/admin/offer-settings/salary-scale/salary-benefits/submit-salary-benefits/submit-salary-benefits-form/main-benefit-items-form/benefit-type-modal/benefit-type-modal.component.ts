@@ -4,6 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { SALARY_BENEFITS_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-benefit-type-modal',
@@ -16,23 +17,13 @@ export class BenefitTypeModalComponent implements OnInit {
 		key: 'benefitTypes',
 		label: 'settings.offer_settings.select_benefit_type',
 		value: 'percentage',
-		options: [
-			{
-				id: 1,
-				key: 'percentage',
-				value: 'settings.offer_settings.percentage',
-			},
-			{
-				id: 3,
-				key: 'free_text',
-				value: 'settings.offer_settings.free_text',
-			},
-			{
-				id: 2,
-				key: 'amount',
-				value: 'settings.offer_settings.amount',
-			},
-		],
+		options: Object.values(SALARY_BENEFITS_TYPES).map((type: string, index: number) => {
+			return {
+				id: index,
+				key: type,
+				value: `settings.offer_settings.${type}`,
+			};
+		}),
 		validation: {
 			required: true,
 		},
