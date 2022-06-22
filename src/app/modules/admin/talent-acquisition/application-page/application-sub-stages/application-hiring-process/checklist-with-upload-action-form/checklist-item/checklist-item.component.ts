@@ -488,6 +488,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const userRoleInCanApprove = this.item?.can_confirm?.some((incharegRole: string) =>
 			userRoles.includes(incharegRole.toLowerCase()),
 		);
+		if (this.item.document && this.item.two_way_upload) {
+			if ((this.itemValue?.actions || []).length < 2) {
+				return false;
+			}
+			const lastAction = this.itemValue?.actions[this.itemValue?.actions.length - 1];
+			const beforeLastAction = this.itemValue?.actions[this.itemValue?.actions.length - 2];
+			return !!(
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+					userRoleInCanApprove ||
+					officerApproversTurn) &&
+				lastAction?.file &&
+				beforeLastAction?.file &&
+				lastAction.created_by.type !== beforeLastAction.created_by.type
+			);
+		}
 		if (
 			this.item.document &&
 			(this.currentUserService.isSuperAdmin() ||
