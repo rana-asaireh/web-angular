@@ -57,7 +57,7 @@ export class JobDetailsComponent implements OnInit {
 	encodeURIComponent = encodeURIComponent;
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettingsData = settings;
 			this.checkSharingOptions();
 		});
