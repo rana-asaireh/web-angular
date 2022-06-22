@@ -1155,7 +1155,8 @@
             "variable_name": "Variable name",
             "salary_to_be_offered": "Salary to be Offered",
             "duplicate_benefits": "Benefits must have unique names",
-            "you_cant_use_your_own_variable": "You can't use the same benefit variable"
+            "you_cant_use_your_own_variable": "You can't use the same benefit variable",
+            "variable_cant_be_found": "Variable ({{variableName}}) can't be found"
         },
         "email_templates": {
             "email_reset_success": "Email template  reset successfully",

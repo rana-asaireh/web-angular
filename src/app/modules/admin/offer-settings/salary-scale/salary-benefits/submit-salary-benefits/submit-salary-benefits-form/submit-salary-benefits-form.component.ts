@@ -312,7 +312,11 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 				} else {
 					for (const variable of benefit.formula[matchAll]('\\${[a-zأ-ي0-9_]+}')) {
 						if (allowedVariables.indexOf(variable[0]) === -1) {
-							errors.push(variable[0] + ' Cant be found');
+							errors.push(
+								this.translateService.instant('settings.offer_settings.variable_cant_be_found', {
+									variableName: variable[0],
+								}),
+							);
 						}
 					}
 				}

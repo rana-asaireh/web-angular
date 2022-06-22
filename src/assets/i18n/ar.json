@@ -1135,7 +1135,8 @@
             "variable_name": "اسم المتغير",
             "salary_to_be_offered": "الراتب الذي سيتم عرضه",
             "duplicate_benefits": "أسماء الفوائد يجب ان تكون مختلفة",
-            "you_cant_use_your_own_variable": "لا يمكنك استخدام متغير الفائدة داخل الفائدة نفسها"
+            "you_cant_use_your_own_variable": "لا يمكنك استخدام متغير الفائدة داخل الفائدة نفسها",
+			"variable_cant_be_found": "المتغير ({{variableName}}) غير موجود"
 		},
 		"email_templates": {
 			"email_reset_success": "تم اعادة تعيين قالب البريد الإلكتروني بنجاح",

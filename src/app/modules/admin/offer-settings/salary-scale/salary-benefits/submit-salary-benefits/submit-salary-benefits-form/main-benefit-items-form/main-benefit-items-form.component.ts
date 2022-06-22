@@ -51,7 +51,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		size: 'fs-40',
 		name: 'request_quote',
 	};
-	lang = LANGUAGE.EN;
+	lang!: string;
 	benefitVariables: { name: string; variable: string }[] = [];
 	nameChanged: Subject<void> = new Subject<void>();
 
@@ -269,7 +269,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	}
 
 	nameUpdated(): void {
-		if (this.nameChanged.observers.length === 0) {
+		if (!this.nameChanged.observers.length) {
 			this.nameChanged.pipe(debounceTime(DEBOUNCE_TIME)).subscribe(() => {
 				this.getBenefitVariables();
 			});
