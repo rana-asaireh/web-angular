@@ -34,6 +34,7 @@
 				<hyr-button
 					classes="btn-primary ml-2 fs-18"
 					icon="share"
+					*ngIf="!isAllShareOptionsOff"
 					(clicked)="openSocialSharePopup()"
 				></hyr-button>
 			</div>

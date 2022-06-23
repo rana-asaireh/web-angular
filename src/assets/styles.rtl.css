@@ -9631,6 +9631,12 @@ button.bg-gold:focus {
 }
 
 @media print {
+	.d-block:not(#evaluation-form){
+		display: none !important;
+	}
+	.d-block:not(#survey){
+		display: none !important;
+	}
 	.d-print-none {
 		display: none !important;
 	}
@@ -14943,4 +14949,16 @@ hyr-toasts-container {
 }
 .sub-nav.slider{
 	width: 300px;
+}
+.icomoon-facebook{
+	margin: 0px 0px 0px 1rem !important;
+}
+.icomoon-whatsapp{
+	margin: 0px !important;
+}
+.icomoon-linkedin{
+	margin: 0px 0px 0px 1rem !important;
+}
+.icomoon-twitter{
+	margin: 0px 0px 0px 1rem !important;
 }

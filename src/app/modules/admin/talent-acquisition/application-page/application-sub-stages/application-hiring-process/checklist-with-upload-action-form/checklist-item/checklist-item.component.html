@@ -142,7 +142,12 @@
 	<label
 		class="font-weight-bold text-warning mb-0 align-self-end"
 		*ngIf="
-			((item.document && !isFileUploaded()) || !lastAction) && (!isVisaDropdown || (needsVisa && !isCandidate))
+			((item.document && !isFileUploaded()) ||
+				(item.document &&
+					item.two_way_upload &&
+					(!itemValue?.actions?.length || (itemValue?.actions || []).length < 2)) ||
+				!lastAction) &&
+			(!isVisaDropdown || (needsVisa && !isCandidate))
 		"
 	>
 		{{ 'talent_acquisition.pending' | translate }}
@@ -166,7 +171,7 @@
 		*ngIf="
 			lastAction &&
 			item.document &&
-			item.two_way_upload &&
+			(!item.two_way_upload || (item.two_way_upload && (itemValue?.actions || []).length >= 2)) &&
 			item.can_confirm?.length &&
 			getFieldStatus() === CHECKLIST_STATUS.PENDING &&
 			!canApproveReject()

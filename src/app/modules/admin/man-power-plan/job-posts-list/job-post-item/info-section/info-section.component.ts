@@ -124,9 +124,23 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.getStatus();
 		if (this.type === 'job_requisitions' && this.received) {
 			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any);
+
+			/* We need to check if the current jobPost is/were published to eleminate the 'approve action'. 
+				We just need Details action (button).
+			*/
+			if (
+				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE ||
+				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_CANCELLED ||
+				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_EXPIRED
+			) {
+				this.actions = this.actions.filter(action => {
+					return action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS;
+				});
+			}
 		} else {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		}
+		this.canShareJob();
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
 		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
@@ -410,5 +424,14 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	checkboxUpdated(): void {
 		this.selectedUpdated.emit(this.jobPost._id);
+	}
+
+	canShareJob(): void {
+		const allShareOptionsOff = Object.values(this.websiteSettings.social_media).every(
+			shareOption => shareOption === false,
+		);
+		if (allShareOptionsOff) {
+			this.actions = this.jobPostListService.canShareJob(this.actions);
+		}
 	}
 }

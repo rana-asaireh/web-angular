@@ -66,6 +66,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() fullWidth = false;
 	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
+	@Output() documentUpdated = new EventEmitter();
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	formGroup: FormGroup | undefined;
 	inputField!: InputBase;
@@ -139,6 +140,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		} else if (this.isBayanatiGrade) {
 			this.loadBayanatiGradOptions();
 		}
+		this.loadWaitingMessage();
+	}
+
+	loadWaitingMessage(): void {
 		this.waitingMessage = this.item.two_way_upload
 			? this.getTwoWayUploadCurrentIncharge()
 			: this.getInchargePendingMessage();
@@ -184,6 +189,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					}
 				}
 			}
+			this.loadWaitingMessage();
 		}
 	}
 
@@ -305,6 +311,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
+				this.documentUpdated.emit({ count: 1 });
 			});
 	}
 
@@ -381,6 +388,25 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
+			if (this.lastAction) {
+				// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
+				if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
+					if (this.item.can_confirm?.length) {
+						return (
+							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+								this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+								this.lastAction.created_by._id === this.currentUserObject?._id) ||
+							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
+						);
+					} else {
+						return (
+							(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+								this.lastAction.created_by._id === this.currentUserObject?._id) ||
+							this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
+						);
+					}
+				}
+			}
 			return true;
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
@@ -391,13 +417,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			);
 			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 			if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
-				return (
-					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
-						!this.item.can_confirm?.length) &&
-						this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
-						this.lastAction.created_by._id === this.currentUserObject?._id) ||
-					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
-				);
+				if (this.item.can_confirm?.length) {
+					return (
+						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+							this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+							this.lastAction.created_by._id === this.currentUserObject?._id) ||
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
+					);
+				} else {
+					return (
+						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
+							this.lastAction.created_by._id === this.currentUserObject?._id) ||
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
+					);
+				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
 				return (
@@ -488,15 +521,28 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		const userRoleInCanApprove = this.item?.can_confirm?.some((incharegRole: string) =>
 			userRoles.includes(incharegRole.toLowerCase()),
 		);
+		if (this.item.document && this.item.two_way_upload) {
+			if ((this.itemValue?.actions || []).length < 2) {
+				return false;
+			}
+			const lastAction = this.itemValue?.actions[this.itemValue?.actions.length - 1];
+			const beforeLastAction = this.itemValue?.actions[this.itemValue?.actions.length - 2];
+			return !!(
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+					userRoleInCanApprove ||
+					officerApproversTurn) &&
+				lastAction?.file &&
+				beforeLastAction?.file &&
+				lastAction.created_by.type !== beforeLastAction.created_by.type
+			);
+		}
 		if (
 			this.item.document &&
 			(this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 				userRoleInCanApprove ||
 				officerApproversTurn) &&
-			// NOTES: I added this officerApproversTurn in below, since if we have case that Officer need to approve Recruiter doc.
-			(officerApproversTurn ||
-				this.getLastItem(this.itemValue?.actions || [])?.created_by?.type === USER_TYPES.ADMIN) &&
 			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
 		) {
 			return true;

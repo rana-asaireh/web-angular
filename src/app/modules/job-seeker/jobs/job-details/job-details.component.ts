@@ -32,7 +32,6 @@ export class JobDetailsComponent implements OnInit {
 		private route: ActivatedRoute,
 		public router: Router,
 		private modalService: NgbModal,
-		private websiteSettings: WebsiteSettingsService,
 		public currentUserService: CurrentUserService,
 		private metaService: MetaService,
 		private titleService: Title,
@@ -54,15 +53,18 @@ export class JobDetailsComponent implements OnInit {
 	websiteSettingsData!: WebsiteSettings;
 	canApply = false;
 	canShare = false;
+	isAllShareOptionsOff = false;
 	encodeURIComponent = encodeURIComponent;
 
 	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettingsData = settings;
+			this.checkSharingOptions();
+		});
+
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;
-			this.websiteSettings.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-				this.websiteSettingsData = settings;
-				this.getJobDetails(this.jobId);
-			});
+			this.getJobDetails(this.jobId);
 		});
 	}
 
@@ -162,7 +164,8 @@ export class JobDetailsComponent implements OnInit {
 		) {
 			this.canApply = true;
 		}
-		this.canShare = this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE;
+		this.canShare =
+			this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE && !this.isAllShareOptionsOff;
 	}
 
 	updateMeta(data: JobPostGETModel): void {
@@ -183,14 +186,14 @@ export class JobDetailsComponent implements OnInit {
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
-				content: this.websiteSettingsData.site_keywords?.toString(),
+				content: this.websiteSettingsData?.site_keywords?.toString(),
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.IMAGE,
-				content: this.websiteSettingsData.default_social_sharing_image
+				content: this.websiteSettingsData?.default_social_sharing_image
 					? apiPaths.files.getFile.replace(
 							'{file_key}',
-							this.websiteSettingsData.default_social_sharing_image,
+							this.websiteSettingsData?.default_social_sharing_image,
 					  )
 					: '',
 			},
@@ -311,5 +314,19 @@ export class JobDetailsComponent implements OnInit {
 			return value?.job_seeker || value?.job_post;
 		}
 		return value;
+	}
+
+	checkSharingOptions(): void {
+		if (this.websiteSettingsData?.social_media) {
+			const {
+				show_facebook_icon,
+				show_twitter_icon,
+				show_whatsapp_icon,
+				show_linkedIn_icon,
+			} = this.websiteSettingsData.social_media;
+			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
+				this.isAllShareOptionsOff = true;
+			}
+		}
 	}
 }

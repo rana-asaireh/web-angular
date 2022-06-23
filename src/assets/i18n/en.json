@@ -1777,7 +1777,7 @@
         "expected_monthly_salary": "Expected Monthly Salary",
         "expected_monthly_salary_from": "From",
         "expected_monthly_salary_to": "To",
-        "job_by_title": "Job By Title",
+        "job_by_title": "Job Title",
         "enter_job_title": "Enter Job Title",
         "driving_license": "Driving License",
         "country_of_issue": "Country Of Issue",
@@ -2050,7 +2050,8 @@
         "download_all": "Download All",
         "get_file": "Get File",
         "or": "Or",
-        "advanced_filter": "Advanced Filter"
+        "advanced_filter": "Advanced Filter",
+        "present": "Present"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -4260,7 +4261,14 @@
         "can_assign_recruiter": "The approver can assign recruiter to the Job",
         "default_language": "Default Language",
         "mfa_enable":"Enable Multi-factor authentication",
-        "security_settings":"Security Settings"
+        "security_settings":"Security Settings",
+        "sharing_settings": "Sharing Settings",
+        "show_facebook_icon": "Share through Facebook ",
+        "show_twitter_icon": "Share through Twitter ",
+        "show_whatsapp_icon": "Share through Whatsapp ",
+        "show_linkedIn_icon": "Share through Linkedin ",
+        "show_email_icon": "Share through Email ",
+        "show_gulf_icon": "Share through Naukrigulf "
     },
     "internal_database": {
         "current_status": "Current Status",

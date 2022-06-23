@@ -1,6 +1,7 @@
 import { DropdownListItem } from './dropdown-list-item.model';
 import { ActiveService } from './service-provider.model';
 import { Currency } from './currency.model';
+import { SocialMediaSettings } from './social-media-settings';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -50,6 +51,7 @@ export interface WebsiteSettings {
 	default_language: string;
 	add_job: boolean;
 	multi_factor_authentication: boolean;
+	social_media: SocialMediaSettings;
 }
 
 export interface WebsiteSettingsDefaultValues {

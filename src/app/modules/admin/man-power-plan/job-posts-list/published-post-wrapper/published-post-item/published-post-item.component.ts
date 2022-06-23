@@ -88,6 +88,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+		this.canShareJob();
 		this.agenciesString = this.getAgenciesString(this.jobPost);
 		this.canSeeApplications =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -310,5 +311,14 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	get closedVacancies(): number {
 		return this.jobPost?.closed_vacancies || 0;
+	}
+
+	canShareJob(): void {
+		const allShareOptionsOff = Object.values(this.websiteSettings.social_media).every(
+			shareOption => shareOption === false,
+		);
+		if (allShareOptionsOff) {
+			this.actions = this.jobPostListService.canShareJob(this.actions);
+		}
 	}
 }
