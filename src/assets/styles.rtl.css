@@ -9631,6 +9631,12 @@ button.bg-gold:focus {
 }
 
 @media print {
+	.d-block:not(#evaluation-form){
+		display: none !important;
+	}
+	.d-block:not(#survey){
+		display: none !important;
+	}
 	.d-print-none {
 		display: none !important;
 	}

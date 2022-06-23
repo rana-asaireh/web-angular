@@ -22,6 +22,7 @@
 		[jobPost]="jobPost"
 		*ngIf="isChecklistWithUploadActionVisible"
 		(checklistItemUpdated)="checklistItemUpdated()"
+		(documentUpdated)="documentUpdated.emit($event)"
 	>
 	</hyr-checklist-with-upload-action-form>
 
@@ -31,6 +32,7 @@
 		[application]="application"
 		[jobPost]="jobPost"
 		(offerApproved)="offerApproved($event)"
+		(offerUpdated)="offerUpdated.emit($event)"
 	>
 	</hyr-offer-action-form>
 
