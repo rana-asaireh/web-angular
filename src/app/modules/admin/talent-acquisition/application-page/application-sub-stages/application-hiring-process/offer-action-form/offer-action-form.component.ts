@@ -24,6 +24,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() activeOffer: any;
+	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
@@ -57,6 +58,11 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
+					if ($event.routing_doc) {
+						this.offerUpdated.emit({ count: 2 });
+					} else {
+						this.offerUpdated.emit({ count: 1 });
+					}
 				},
 				() => {
 					this.isGenerateNewOfferDisabled = false;

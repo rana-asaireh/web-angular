@@ -67,4 +67,10 @@ export class ApplicationSubStagesComponent implements OnInit {
 			(this.currentUserService.getUserType() === USER_TYPES.AGENCY && tab === this.HIRING_PROCESS)
 		);
 	}
+	updateTeamFeedsCounter(): void {
+		this.application.team_feed_count += 1;
+	}
+	updateDocumentCounter($event: { count: number }): void {
+		this.application.documents_count += $event.count;
+	}
 }
