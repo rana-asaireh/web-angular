@@ -140,6 +140,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		} else if (this.isBayanatiGrade) {
 			this.loadBayanatiGradOptions();
 		}
+		this.loadWaitingMessage();
+	}
+
+	loadWaitingMessage(): void {
 		this.waitingMessage = this.item.two_way_upload
 			? this.getTwoWayUploadCurrentIncharge()
 			: this.getInchargePendingMessage();
@@ -185,6 +189,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					}
 				}
 			}
+			this.loadWaitingMessage();
 		}
 	}
 
