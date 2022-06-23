@@ -32,6 +32,7 @@ import { ServiceProviderService } from '@shared/services/service-provider/servic
 import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
+import { SocialMediaSettings } from '@shared/models/social-media-settings';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -39,6 +40,14 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
+	socialMediaFormGroupValue: SocialMediaSettings = {
+		show_facebook_icon: false,
+		show_twitter_icon: false,
+		show_whatsapp_icon: false,
+		show_linkedIn_icon: false,
+		show_email_icon: false,
+		show_gulf_icon: false,
+	};
 	websiteSettings: any = {};
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
@@ -642,6 +651,7 @@ export class SettingsFormComponent implements OnInit {
 				default_language: this.formGroup.value.default_language,
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
+				social_media: this.socialMediaFormGroupValue,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
@@ -753,5 +763,9 @@ export class SettingsFormComponent implements OnInit {
 				[this.currencyExchangeServiceKey.key]: currencyExchangeService.required_fields.api_key,
 			});
 		}
+	}
+
+	updateSocialMediaFormValue($socialMediaFormGroupValue: { socialMediaFormValue: SocialMediaSettings }): void {
+		this.socialMediaFormGroupValue = $socialMediaFormGroupValue.socialMediaFormValue;
 	}
 }
