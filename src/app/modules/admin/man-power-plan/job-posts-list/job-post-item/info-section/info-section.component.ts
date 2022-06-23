@@ -124,7 +124,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.getStatus();
 		if (this.type === 'job_requisitions' && this.received) {
 			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any);
-			/* We need to check if the current jobPost is/were published to eleminate the 'approve action'. 
+			/* We need to check if the current jobPost is/were published to eleminate the 'approve action'.
 				We just need Details action (button).
 			*/
 			if (

@@ -574,7 +574,6 @@ export class JobPostListService {
 			}),
 		);
 	}
-
 	canShareJob(actions: JobAction[]): JobAction[] {
 		return actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER);
 	}
