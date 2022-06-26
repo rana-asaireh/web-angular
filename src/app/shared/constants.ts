@@ -195,6 +195,7 @@ export const ADMIN_ROLES = {
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
 	SALARY_BENEFITS_DELETE: 'jobBenefits_delete',
+	SALARY_BENEFITS_COMBINED: 'jobBenefits_combined',
 	STAGE_BUILDER_CREATE: 'stageBuilder_create',
 	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',

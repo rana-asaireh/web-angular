@@ -4,7 +4,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { DEBOUNCE_TIME, LANGUAGE, SALARY_BENEFITS_TYPES, SALARY_TO_BE_OFFERED } from '@shared/constants';
+import { ADMIN_ROLES, DEBOUNCE_TIME, LANGUAGE, SALARY_BENEFITS_TYPES, SALARY_TO_BE_OFFERED } from '@shared/constants';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { BenefitTypeModalComponent } from './benefit-type-modal/benefit-type-modal.component';
@@ -39,7 +39,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	showPercentageTotalWarningMessage = false;
 	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
 	SALARY_TO_BE_OFFERED = SALARY_TO_BE_OFFERED;
-	benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES);
+	benefitTypesArray: string[] = [];
 	activeTab = '';
 	benefitsToShow: any = {
 		free_text: [],
@@ -57,6 +57,12 @@ export class MainBenefitItemsFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.activeTab = SALARY_BENEFITS_TYPES.FREE_TEXT;
+		this.benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES).filter((type: string) => {
+			return (
+				type.toLowerCase() !== SALARY_BENEFITS_TYPES.COMBINED ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_COMBINED)
+			);
+		});
 		this.getBenefitsList(this.activeTab);
 		this.lang = this.currentUserService.getCurrentLanguage();
 	}
