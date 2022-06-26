@@ -319,6 +319,12 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 							);
 						}
 					}
+
+					// Validate that there is no numbers before and after the variable
+					// like 1${var_1} or ${var_2}0
+					if (benefit.formula?.match('[0-9]+\\$') || benefit.formula?.match('}[0-9]+')) {
+						errors.push(this.translateService.instant('settings.offer_settings.invalid_variables'));
+					}
 				}
 			}
 		});

@@ -590,6 +590,7 @@
             "jobOffer_general_information": "Job Offer - General Information",
             "stageBuilder_delete": "Stage Builder - Delete",
             "jobBenefits_delete": "Job Benefits/Deductions - Delete",
+            "jobBenefits_combined": "Job Benefits - Combined",
             "jobPost_update": "Job Post - Update",
             "jobApplication_list": "Job Application - List",
             "jobApplication_add_tag" : "Job Application - Add Tag",
@@ -1156,7 +1157,8 @@
             "salary_to_be_offered": "Salary to be Offered",
             "duplicate_benefits": "Benefits must have unique names",
             "you_cant_use_your_own_variable": "You can't use the same benefit variable",
-            "variable_cant_be_found": "Variable ({{variableName}}) can't be found"
+            "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
+            "invalid_variables": "Formula contains invalid variable"
         },
         "email_templates": {
             "email_reset_success": "Email template  reset successfully",

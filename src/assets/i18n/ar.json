@@ -618,6 +618,7 @@
 			"stageBuilder_delete": "منشئ المراحل - حذف",
 			"stageBuilder_forJobPost": "منشئ المراحل - القائمة للوظيفة",
 			"jobBenefits_delete": "مزايا/خصومات الوظيفة - حذف",
+			"jobBenefits_combined": "مزايا/خصومات الوظيفة - المدمجة",
 			"jobPost_update": "وظيفة - تحديث",
 			"jobApplication": "طلبات التوظيف",
 			"jobApplication_list": "طلبات التوظيف - قائمة",
@@ -1136,7 +1137,8 @@
             "salary_to_be_offered": "الراتب الذي سيتم عرضه",
             "duplicate_benefits": "أسماء الفوائد يجب ان تكون مختلفة",
             "you_cant_use_your_own_variable": "لا يمكنك استخدام متغير الفائدة داخل الفائدة نفسها",
-			"variable_cant_be_found": "المتغير ({{variableName}}) غير موجود"
+			"variable_cant_be_found": "المتغير ({{variableName}}) غير موجود",
+			"invalid_variables": "المعادلة تحتوي على متغيرات خاطئة"
 		},
 		"email_templates": {
 			"email_reset_success": "تم اعادة تعيين قالب البريد الإلكتروني بنجاح",
