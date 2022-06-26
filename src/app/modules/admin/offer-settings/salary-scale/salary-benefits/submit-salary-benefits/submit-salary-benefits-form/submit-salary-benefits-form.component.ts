@@ -264,7 +264,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.validateVariables()) {
+		if (this.formGroup.valid && this.validateVariables()) {
 			this.formSubmitted.emit(this.formGroup.value);
 		}
 	}
