@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
-import { CONTROLLER_TYPES } from '@shared/constants';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-form-input',

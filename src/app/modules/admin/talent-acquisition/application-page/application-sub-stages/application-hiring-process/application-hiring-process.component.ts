@@ -14,14 +14,12 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import {
 	STAGE_ACTIONS,
-	FIXED_ROLES,
 	INTERVIEW_TIME_TYPE,
 	TOAST_DEFAULT_DELAY,
 	STAGE_ORDER,
 	DYNAMIC_DOCUMENT,
 	MEETING_LINK_TYPES,
 	MEETING_LINK_SOURCE,
-	ADMIN_ROLES,
 	VISA_MANAGEMENT,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
@@ -50,6 +48,7 @@ import { ActionCategory } from '@shared/models/stages.model';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',

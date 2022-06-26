@@ -13,7 +13,6 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
 import {
-	FIXED_ROLES_KEYS,
 	INPUT_BUILDER_TYPES,
 	JOB_POST_ITEM_ACTIONS,
 	REDIRECT_AFTER_TIME,
@@ -30,6 +29,7 @@ import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/se
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-submit',

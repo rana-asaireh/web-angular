@@ -1,11 +1,12 @@
-import { IN_CHARGE, USER_TYPES } from '@shared/constants';
+import { IN_CHARGE } from '@shared/constants';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { FIXED_ROLES } from '@shared/constants';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
+import { USER_TYPES } from '@shared/constants/users';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-checklist-category',

@@ -1,8 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { FIXED_ROLES_KEYS, LANGUAGE } from '@shared/constants';
-import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
+import { LANGUAGE } from '@shared/constants';
 import { UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -11,6 +10,8 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { WebsiteSettingsService } from '../website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',

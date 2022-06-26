@@ -12,7 +12,6 @@ import {
 	BAYANATI_GRADE,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
-	FIXED_ROLES,
 	HIDDEN_FIELDS,
 	INPUT_BUILDER_TYPES,
 	IN_CHARGE,
@@ -30,6 +29,7 @@ import { map } from 'rxjs/operators';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { DynamicDocumentService } from '../../../dynamic-document/dynamic-document.service';
 import { UsersService } from '../../../users/services/users.service';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',

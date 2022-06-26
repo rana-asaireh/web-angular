@@ -10,13 +10,14 @@ import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
-import { INPUT_BUILDER_TYPES, LANGUAGE, TOAST_DEFAULT_DELAY, FIXED_ROLES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { upperCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { FIXED_ROLES } from '@shared/constants/roles';
 type actionType = 'edit' | 'create';
 
 @Component({
