@@ -456,6 +456,7 @@ export const apiPaths = {
 			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
 			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
 			exportApplications: `${environment.apiPath}/job-applications/export`,
+			getApplicantData: `${environment.apiPath}/job-applications/{id}/get-applicant-data`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

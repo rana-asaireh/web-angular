@@ -5,13 +5,14 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { Applicant } from '@shared/models/applicant';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Stage } from '@shared/models/stages.model';
+import { Stage, StageAction } from '@shared/models/stages.model';
 import { EMAIL, INPUT_BUILDER_TYPES, STAGE_ACTIONS, STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
 import { EmailTemplate } from '@shared/models/templates';
+import { DownloadProfileService } from '../../../services/download-profile.service';
 @Component({
 	selector: 'hyr-move-candidate-to-next-stage-modal',
 	templateUrl: './move-candidate-to-next-stage-modal.component.html',
@@ -53,6 +54,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private modal: NgbActiveModal,
 		private emailTemplatesService: EmailTemplatesService,
+		private downloadProfileService: DownloadProfileService,
 	) {}
 
 	ngOnInit(): void {
@@ -122,9 +124,22 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		let htmlProfile = '';
+		if (this.nextStage?.actions) {
+			if (this.nextStage.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
+				this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe((data: any) => {
+					htmlProfile = data;
+				});
+			}
+		}
 		this.isLoading = true;
 		this.talentAcquisitionService
-			.moveToStage(this.applicantData._id, this.nextStage._id, !!this.formGroup.value.notify_candidate)
+			.moveToStage(
+				this.applicantData._id,
+				this.nextStage._id,
+				!!this.formGroup.value.notify_candidate,
+				htmlProfile !== '' ? htmlProfile : '',
+			)
 			.subscribe(
 				() => {
 					this.toastService.show(
