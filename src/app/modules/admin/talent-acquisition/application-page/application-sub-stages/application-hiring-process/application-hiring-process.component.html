@@ -38,6 +38,16 @@
 
 	<hyr-boarding-action-form *ngIf="isBoardingListActionVisible"> </hyr-boarding-action-form>
 
+	<hyr-assessment-action-form
+		*ngIf="isAssessmentActionVisible"
+		[assessmentForm]="assessmentForm"
+		[application]="application"
+		[jobPost]="jobPost"
+		[activeAssessment]="activeAssessment"
+		[editMode]="assessmentEditMode"
+	>
+	</hyr-assessment-action-form>
+
 	<div class="row no-gutters p-3">
 		<hyr-button
 			*ngIf="canShowAddSurveysButton()"
@@ -90,6 +100,22 @@
 								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
+							"
+						>
+						</hyr-button>
+						<hyr-button
+							classes="btn-primary mr-md-2"
+							*ngIf="canViewInviteAssessmentButton()"
+							(clicked)="
+								hasActiveAssessment && !assessmentEditMode
+									? enableAssessmentEditMode()
+									: inviteToAssessment()
+							"
+							[disabled]="inviteBtnDisabled"
+							[label]="
+								hasActiveAssessment && !assessmentEditMode
+									? 'talent_acquisition.re_invite_to_assessment'
+									: 'talent_acquisition.invite_to_assessment'
 							"
 						>
 						</hyr-button>

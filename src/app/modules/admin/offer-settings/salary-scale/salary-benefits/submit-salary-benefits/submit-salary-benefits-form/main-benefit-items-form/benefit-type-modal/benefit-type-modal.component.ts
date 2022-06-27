@@ -4,6 +4,8 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ADMIN_ROLES, SALARY_BENEFITS_TYPES } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-benefit-type-modal',
@@ -12,38 +14,43 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class BenefitTypeModalComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
-	benefitTypes: InputBase<string> = new Dropdown({
-		key: 'benefitTypes',
-		label: 'settings.offer_settings.select_benefit_type',
-		value: 'percentage',
-		options: [
-			{
-				id: 1,
-				key: 'percentage',
-				value: 'settings.offer_settings.percentage',
-			},
-			{
-				id: 3,
-				key: 'free_text',
-				value: 'settings.offer_settings.free_text',
-			},
-			{
-				id: 2,
-				key: 'amount',
-				value: 'settings.offer_settings.amount',
-			},
-		],
-		validation: {
-			required: true,
-		},
-		config: {
-			isSearchable: true,
-		},
-	});
+	benefitTypes?: InputBase<string>;
 
-	constructor(private inputsGenerator: InputsGeneratorService, public activeModal: NgbActiveModal) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		public activeModal: NgbActiveModal,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
+		this.initBenefitTypesInput();
+	}
+
+	initBenefitTypesInput(): void {
+		this.benefitTypes = new Dropdown({
+			key: 'benefitTypes',
+			label: 'settings.offer_settings.select_benefit_type',
+			value: 'percentage',
+			options: Object.values(SALARY_BENEFITS_TYPES)
+				.filter(
+					(type: string) =>
+						type !== SALARY_BENEFITS_TYPES.COMBINED ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_COMBINED),
+				)
+				.map((type: string, index: number) => {
+					return {
+						id: index,
+						key: type,
+						value: `settings.offer_settings.${type}`,
+					};
+				}),
+			validation: {
+				required: true,
+			},
+			config: {
+				isSearchable: true,
+			},
+		});
 		this.formGroup.addControl('benefitTypes', this.inputsGenerator.generateFormControl(this.benefitTypes));
 	}
 
