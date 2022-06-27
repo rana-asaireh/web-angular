@@ -610,6 +610,11 @@ export class LeftNavService {
 							};
 						}),
 					},
+					{
+						title: 'assessment_builder.assessment_builder',
+						link: '/admin/assessment-builder',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_LIST),
+					},
 				],
 			},
 			{
