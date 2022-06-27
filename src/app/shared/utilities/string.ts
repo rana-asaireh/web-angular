@@ -130,3 +130,16 @@ export function replaceAllTemplateVariablesOccurrences(
 
 	return '';
 }
+
+/**
+ * Converts the name to variable format
+ * for example Basic Salary => ${basic_salary}
+ * @param name Name
+ * @returns formatted name to variable
+ */
+export function convertNameToVariable(name: string): string {
+	if (!name) {
+		return '';
+	}
+	return '${' + snakeCase(name.toLowerCase()).replace(/[^أ-يa-zA-Z0-9_]/g, '') + '}';
+}

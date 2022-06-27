@@ -195,6 +195,7 @@ export const ADMIN_ROLES = {
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
 	SALARY_BENEFITS_DELETE: 'jobBenefits_delete',
+	SALARY_BENEFITS_COMBINED: 'jobBenefits_combined',
 	STAGE_BUILDER_CREATE: 'stageBuilder_create',
 	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
@@ -514,13 +515,16 @@ export const SALARY_BENEFITS_TYPES = {
 	FREE_TEXT: 'free_text',
 	PERCENTAGE: 'percentage',
 	AMOUNT: 'amount',
+	COMBINED: 'combined',
 };
 
 export const SALARY_BENEFITS_VALUES = {
 	PERCENTAGE: 1,
 	AMOUNT: 2,
 	FREE_TEXT: 3,
+	COMBINED: 4,
 };
+export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
 
 export const IN_CHARGE = {
 	RECRUITER: 'Recruiter',

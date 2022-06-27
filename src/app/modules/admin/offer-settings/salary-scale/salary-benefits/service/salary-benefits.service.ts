@@ -85,6 +85,8 @@ export class SalaryBenefitsService {
 						? SALARY_BENEFITS_VALUES.PERCENTAGE
 						: benefit.amount
 						? SALARY_BENEFITS_VALUES.AMOUNT
+						: benefit.formula
+						? SALARY_BENEFITS_VALUES.COMBINED
 						: SALARY_BENEFITS_VALUES.FREE_TEXT,
 					sub_benefits: benefit?.subBenefits?.map((subBenefit: any) => {
 						const subBenefitTranslation = {};
@@ -102,6 +104,7 @@ export class SalaryBenefitsService {
 					details: {
 						percentage: benefit.percentage ? benefit.percentage : null,
 						amount: benefit.amount ? benefit.amount : null,
+						formula: benefit.formula ? benefit.formula : null,
 					},
 				};
 			}),

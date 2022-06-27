@@ -32,6 +32,7 @@ export interface OrganizationStructure {
 export interface Details {
 	percentage: string;
 	amount: string;
+	formula: string;
 }
 
 export interface SubBenefit {
