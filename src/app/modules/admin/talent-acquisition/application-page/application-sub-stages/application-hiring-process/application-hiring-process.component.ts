@@ -4,15 +4,14 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import {
 	STAGE_ACTIONS,
-	FIXED_ROLES,
 	INTERVIEW_TIME_TYPE,
 	TOAST_DEFAULT_DELAY,
 	STAGE_ORDER,
 	DYNAMIC_DOCUMENT,
 	MEETING_LINK_TYPES,
 	MEETING_LINK_SOURCE,
-	ADMIN_ROLES,
 	VISA_MANAGEMENT,
+	SUBMISSION_STATUS,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
@@ -37,9 +36,13 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { ActionCategory } from '@shared/models/stages.model';
+import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
+import { AssessmentSubmission } from '@shared/models/assessment.model';
+import { dateToTimeZoneUTC } from '@shared/utilities/dates';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -92,6 +95,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isLoading = false;
 	notRequiredItemNumber = 0;
 	notRequiredItemsName: string[] = [];
+	isAssessmentActionVisible = false;
+	assessmentEditMode = false;
+	hasActiveAssessment = false;
+	assessmentForm: FormGroup = new FormGroup({});
+	activeAssessment?: AssessmentSubmission;
+	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -104,6 +113,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private dynamicDocumentService: DynamicDocumentService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private assessmentService: AssessmentsService,
 		private modal: NgbActiveModal,
 	) {}
 
@@ -174,6 +184,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isChecklistWithUploadActionVisible = false;
 			this.isBoardingListActionVisible = false;
 			this.isProfileApprovalActionVisible = false;
+			this.isAssessmentActionVisible = false;
 
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
@@ -204,6 +215,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.isBoardingListActionVisible = true;
 				} else if (this.checkActionVisible(STAGE_ACTIONS.PROFILE_APPROVAL, this.application.current_stage)) {
 					this.isProfileApprovalActionVisible = true;
+				} else if (this.checkActionVisible(STAGE_ACTIONS.ASSESSMENT, this.application.current_stage)) {
+					this.loadActiveAssessment(this.application._id, this.application.current_stage.stage._id);
 				}
 			}
 		}
@@ -351,7 +364,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		// TODO: do not depend on fixed_name
 		if (
 			!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action) ||
-			currentStage.stage.fixed_name?.toLowerCase() === action.toLowerCase()
+			currentStage.stage.fixed_name?.toLowerCase() === action.toLowerCase() ||
+			currentStage.stage.name?.toLowerCase() === action.toLowerCase()
 		) {
 			return (
 				this.isCurrentUseAJobPostRecruiter() ||
@@ -602,5 +616,97 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	closeModal(): void {
 		this.modal.dismiss();
 		this.modalService.dismissAll();
+	}
+
+	loadActiveAssessment(applicationId: string, stageId: string): void {
+		this.isAssessmentActionVisible = true;
+		this.assessmentService
+			.getSubmissions({ job_application: applicationId, stage: stageId, active: 'true' })
+			.subscribe((submissions: AssessmentSubmission[]) => {
+				if (submissions?.length) {
+					this.assessmentEditMode = false;
+					this.hasActiveAssessment = true;
+					this.activeAssessment = submissions[0];
+				} else {
+					this.assessmentEditMode = true;
+					this.hasActiveAssessment = false;
+				}
+			});
+	}
+
+	inviteToAssessment(): void {
+		this.assessmentForm.markAllAsTouched();
+		if (this.assessmentForm.valid) {
+			const formValue = this.assessmentForm.value;
+			const startTime = dateToTimeZoneUTC(
+				Date.UTC(
+					formValue.start_date.year,
+					formValue.start_date.month - 1,
+					formValue.start_date.day,
+					formValue.start_time.hour,
+					formValue.start_time.minute,
+					0,
+				),
+				formValue.timezone,
+			);
+			const currentDate = new Date();
+			if (
+				formValue.start_date.year === currentDate.getFullYear() &&
+				formValue.start_date.month - 1 === currentDate.getMonth() &&
+				formValue.start_date.day === currentDate.getDate() &&
+				(formValue.start_time.hour < currentDate.getHours() ||
+					(formValue.start_time.hour === currentDate.getHours() &&
+						formValue.start_time.minute < currentDate.getMinutes()))
+			) {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.you_must_select_a_future_date_and_time'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return;
+			}
+			const payload = {
+				...formValue,
+				job_application: this.application._id,
+				start_time: startTime,
+				stage: this.currentStage._id,
+			};
+			this.inviteBtnDisabled = true;
+			this.assessmentService.inviteToAssessment(payload).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.invitation_to_assessment_sent'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.loadActiveAssessment(this.application._id, this.currentStage._id);
+					this.inviteBtnDisabled = false;
+				},
+				() => {
+					this.inviteBtnDisabled = false;
+				},
+			);
+		}
+	}
+
+	enableAssessmentEditMode(): void {
+		this.assessmentForm.reset();
+		this.activeAssessment = undefined;
+		this.assessmentEditMode = true;
+	}
+
+	canViewInviteAssessmentButton(): boolean {
+		return (
+			this.isAssessmentActionVisible &&
+			((this.isAssessmentActionVisible && this.assessmentEditMode) ||
+				(this.hasActiveAssessment &&
+					[SUBMISSION_STATUS.PENDING, SUBMISSION_STATUS.REJECTED, SUBMISSION_STATUS.COMPLETED].includes(
+						this.activeAssessment?.status || '',
+					)))
+		);
 	}
 }

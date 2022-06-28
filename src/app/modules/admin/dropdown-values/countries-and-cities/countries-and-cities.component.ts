@@ -8,7 +8,6 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
-	ADMIN_ROLES,
 } from '@shared/constants';
 import { CitiesList, CountriesList, Country } from '@shared/models/countries-and-cities.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
@@ -17,6 +16,7 @@ import { UniversitiesService } from '../universities/universities.service';
 import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-countries-and-cities',

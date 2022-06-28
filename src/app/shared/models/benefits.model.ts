@@ -50,3 +50,11 @@ export interface CalculatedBenefit {
 	sub_benefits?: CalculatedBenefit[];
 	translations: Translation;
 }
+
+export interface BenefitFormValue {
+	translations: Translation[];
+	formula?: string;
+	amount?: number;
+	percentage?: number;
+	subBenefits: BenefitFormValue[];
+}

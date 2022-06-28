@@ -7,7 +7,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import {
-	FIXED_ROLES,
 	INPUT_BUILDER_TYPES,
 	INTERVIEW_CHANNEL,
 	INTERVIEW_DURATIONS_CUSTOM,
@@ -45,6 +44,7 @@ import { listToHtmlTable } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {

@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Level, OrgStructure, OrgStructureUnitModel, Unit } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
@@ -12,6 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
 import { OrgUnitExtraApproversComponent } from '../org-struct-approvers/org-struct-approvers.component';
 import { Language } from '@shared/models/language';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-org-units-list',

@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_STATUS } from '@shared/constants';
 import { Approver } from '@shared/models/approver.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-post-approvers',

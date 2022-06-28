@@ -1,5 +1,4 @@
 import {
-	USER_TYPES,
 	CHECKLIST_STATUS,
 	CHECKLIST_STATUS_CODE,
 	IN_CHARGE,
@@ -7,7 +6,6 @@ import {
 	DROPDOWN_VALUES,
 	VISA_MANAGEMENT,
 	DYNAMIC_DOCUMENT,
-	ADMIN_ROLES,
 	BAYANATI_GRADE,
 	LANGUAGE,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -32,7 +30,7 @@ import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -50,6 +48,8 @@ import { JobDegree, JobTemplate } from '@shared/models/job-template.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { IntegrationsService } from '@shared/services/integrations/integrations.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-checklist-item',

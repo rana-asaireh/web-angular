@@ -5,7 +5,7 @@ import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES } from '@shared/constants/roles.ts';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -14,6 +14,12 @@ import { SalaryScaleService } from '../../../service/salary-scale.service';
 import { Language } from '@shared/models/language';
 import { combineLatest } from 'rxjs';
 import { BenefitItem } from '@shared/models/job-benefit.model';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { convertNameToVariable } from '@shared/utilities/string';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { BenefitFormValue } from '@shared/models/benefits.model';
+import { TranslateService } from '@ngx-translate/core';
+import { SALARY_TO_BE_OFFERED, TOAST_DEFAULT_DELAY } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -28,6 +34,8 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private salaryScaleService: SalaryScaleService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	formGroup: FormGroup = new FormGroup({});
@@ -55,6 +63,14 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		key: 'amount',
 		label: 'settings.offer_settings.amount',
 		type: 'number',
+		validation: {
+			required: true,
+		},
+	});
+	formula: InputBase<string> = new TextArea({
+		key: 'formula',
+		label: 'settings.offer_settings.formula',
+		type: 'text',
 		validation: {
 			required: true,
 		},
@@ -169,6 +185,26 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								}),
 							),
 						});
+					} else if (benefit.details.formula) {
+						return new FormGroup({
+							translations: this.fb.array(
+								this.availableLanguages.map((language: Language) => {
+									return new FormGroup({
+										[language.abbreviation]: new FormGroup({
+											name: new FormControl(),
+										}),
+									});
+								}),
+							),
+							formula: this.inputsGenerator.generateFormControl(this.formula),
+							index: this.inputsGenerator.generateFormControl(
+								new TextBox({
+									key: 'index',
+									label: '',
+									value: index + 1,
+								}),
+							),
+						});
 					} else {
 						return new FormGroup({
 							translations: this.fb.array(
@@ -203,6 +239,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 					}),
 					percentage: benefit.details.percentage,
 					amount: +benefit.details.amount,
+					formula: benefit.details.formula,
 					subBenefits: benefit?.sub_benefits?.map((subBenefit: any) => {
 						return {
 							name: subBenefit.name,
@@ -228,7 +265,78 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		this.formSubmitted.emit(this.formGroup.value);
+		if (this.formGroup.valid && this.validateVariables()) {
+			this.formSubmitted.emit(this.formGroup.value);
+		}
+	}
+
+	validateVariables(): boolean {
+		const errors: string[] = [];
+		const mainBenefits = this.formGroup.value.mainBenefits;
+		const allowedVariables: string[] = [];
+		mainBenefits
+			.filter((benefit: BenefitFormValue) => benefit.amount || benefit.percentage || benefit.formula)
+			.forEach((benefit: BenefitFormValue) => {
+				allowedVariables.push(
+					convertNameToVariable(benefit.translations[1].EN.name || benefit.translations[0].AR.name),
+				);
+				if (benefit.subBenefits?.length) {
+					benefit.subBenefits.forEach((subBenefit: BenefitFormValue) => {
+						allowedVariables.push(
+							convertNameToVariable(
+								subBenefit.translations[1].EN.name || subBenefit.translations[0].AR.name,
+							),
+						);
+					});
+				}
+			});
+		allowedVariables.push('${' + SALARY_TO_BE_OFFERED + '}');
+		if (new Set(allowedVariables).size !== allowedVariables.length) {
+			this.toastService.show(this.translateService.instant('settings.offer_settings.duplicate_benefits'), {
+				delay: TOAST_DEFAULT_DELAY,
+				classname: 'bg-danger text-light',
+			});
+			return false;
+		}
+
+		// This variable was added because TS throws an error when using method .matchAll
+		const matchAll = 'matchAll';
+		mainBenefits.forEach((benefit: BenefitFormValue) => {
+			if (benefit.formula) {
+				const currentBenefitVariable = convertNameToVariable(
+					benefit.translations[1].EN.name || benefit.translations[0].AR.name,
+				);
+				if (benefit.formula.includes(currentBenefitVariable)) {
+					errors.push(
+						this.translateService.instant('settings.offer_settings.you_cant_use_your_own_variable'),
+					);
+				} else {
+					for (const variable of benefit.formula[matchAll]('\\${[a-zأ-ي0-9_]+}')) {
+						if (allowedVariables.indexOf(variable[0]) === -1) {
+							errors.push(
+								this.translateService.instant('settings.offer_settings.variable_cant_be_found', {
+									variableName: variable[0],
+								}),
+							);
+						}
+					}
+
+					// Validate that there is no numbers before and after the variable
+					// like 1${var_1} or ${var_2}0
+					if (benefit.formula?.match('[0-9]+\\$') || benefit.formula?.match('}[0-9]+')) {
+						errors.push(this.translateService.instant('settings.offer_settings.invalid_variables'));
+					}
+				}
+			}
+		});
+
+		if (errors.length) {
+			this.toastService.show(errors.join(', '), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		}
+		return !errors.length;
 	}
 
 	getWebsiteSettings(): void {

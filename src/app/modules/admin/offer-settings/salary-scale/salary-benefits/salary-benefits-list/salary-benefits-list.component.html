@@ -67,7 +67,9 @@
 								*ngFor="let jobBenefit of benefit.benefits"
 							>
 								<label class="py-2 font-weight-bold text-headings">{{
-									(+jobBenefit.details!.amount > 0 || +jobBenefit.details!.percentage > 0
+									(+jobBenefit.details!.amount > 0 ||
+									+jobBenefit.details!.percentage > 0 ||
+									jobBenefit.details.formula
 										? 'settings.offer_settings.benefit'
 										: 'settings.offer_settings.deduction'
 									) | translate

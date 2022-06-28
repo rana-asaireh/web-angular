@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, APPLICATION_STAGES, FIXED_ROLES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { APPLICATION_STAGES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -9,6 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',

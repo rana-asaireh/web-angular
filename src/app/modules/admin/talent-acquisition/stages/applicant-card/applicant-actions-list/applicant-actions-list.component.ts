@@ -5,7 +5,7 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ADMIN_ROLES, TOAST_DEFAULT_DELAY, STAGE_ORDER } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY, STAGE_ORDER } from '@shared/constants';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
@@ -24,6 +24,7 @@ import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { DownloadProfileService } from '../../../services/download-profile.service';
 import { MoveToUnsuccessfulModalComponent } from '../../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',

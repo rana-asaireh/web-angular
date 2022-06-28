@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RegistrationFormBuilderService } from '../../services/registration-form-builder.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -11,6 +11,7 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { upperCase } from '@shared/utilities/string';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Location } from '@angular/common';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-registration-form-builder-list',

@@ -6,12 +6,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { FIXED_ROLES_KEYS } from '@shared/constants';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostListService } from '../../job-post-list.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/job-post.model';
+import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-add-recruiter-modal',
 	templateUrl: './add-recruiter-modal.component.html',

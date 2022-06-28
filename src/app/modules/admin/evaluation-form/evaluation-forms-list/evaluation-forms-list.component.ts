@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',

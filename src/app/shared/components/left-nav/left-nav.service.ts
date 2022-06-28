@@ -1,10 +1,12 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
 import { LeftNavItem } from '@shared/models/left-nav.model';
-import { ADMIN_ROLES, EXPORTABLE_FIELD_TYPE, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
+import { EXPORTABLE_FIELD_TYPE } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',
@@ -126,7 +128,7 @@ export class LeftNavService {
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
-				hasPermission: this.currentUserService.isSuperAdmin(),
+				hasPermission: true,
 				children: [
 					{
 						title: 'settings.admin.users.user_roles_title',
@@ -415,7 +417,8 @@ export class LeftNavService {
 							this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_REQUISITION_CREATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST),
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 						children: [
 							{
 								title: 'settings.offer_settings.offer_letter',
@@ -442,7 +445,8 @@ export class LeftNavService {
 								hasPermission:
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST),
+									this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 								children: [
 									{
 										title: 'settings.offer_settings.salary_scale_structure',
@@ -469,9 +473,8 @@ export class LeftNavService {
 									{
 										title: 'settings.offer_settings.benefits_and_deductions',
 										link: '/admin/offer-settings/salary-scale/benefits',
-										// TODO:: should implement correct permession
 										hasPermission: this.currentUserService.hasPermission(
-											ADMIN_ROLES.SALARY_RANGE_LIST,
+											ADMIN_ROLES.SALARY_BENEFITS_LIST,
 										),
 									},
 								],
@@ -609,6 +612,11 @@ export class LeftNavService {
 								isDictionaryCategory: true,
 							};
 						}),
+					},
+					{
+						title: 'assessment_builder.assessment_builder',
+						link: '/admin/assessment-builder',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_LIST),
 					},
 				],
 			},

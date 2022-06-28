@@ -5,13 +5,14 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { IN_CHARGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, SURVEY_USER_ROLES_OPTIONS } from '@shared/constants';
+import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Survey, Surveys } from '@shared/models/survey.model';
 import { Observable } from 'rxjs';
 import { SurveyService } from 'src/app/modules/admin/survey-builder/service/survey.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Applicant } from '@shared/models/applicant';
 import { Stage, ActionCategory, CheckListItem } from '@shared/models/stages.model';
+import { SURVEY_USER_ROLES_OPTIONS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-add-survey-modal',
