@@ -40,9 +40,9 @@ import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/ser
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
