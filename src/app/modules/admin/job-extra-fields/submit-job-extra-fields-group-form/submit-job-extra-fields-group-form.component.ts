@@ -4,7 +4,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobExtraFieldsService } from '../service/job-extra-fields.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { INPUT_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NavigationStart, Router } from '@angular/router';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -12,6 +12,7 @@ import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extr
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobExtraInputFieldModalComponent } from './job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { compareObject } from '@shared/utilities/object';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-submit-job-extra-fields-group-form',
 	templateUrl: './submit-job-extra-fields-group-form.component.html',
@@ -32,7 +33,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 	dismissChanges = false;
 	deleteAllExtraFields = false;
 	submitChangesClicked = false;
-	/* showWarningMsg Set when the first version of the extra fields array is not equal to the current 
+	/* showWarningMsg Set when the first version of the extra fields array is not equal to the current
 	extra fields array (there are some modifications to the array)*/
 	showWarningMsg = false;
 	constructor(
@@ -57,10 +58,10 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 			2. extraFieldChanges set if the first clone of extra fields does not equal the current extra fields
 			3. deleteAllExtraFields set if the user delete all extra fields
 			4. submitChangesClicked set if the user click on submit changes button
-			5. dismissChanges set if the user click on the ok button on the modal that appears when the 
-			user tries to navigate to another page and have unsaved changes 
+			5. dismissChanges set if the user click on the ok button on the modal that appears when the
+			user tries to navigate to another page and have unsaved changes
 
-		The user is prevented from existing this page if they have any changes that have not been saved yet, 
+		The user is prevented from existing this page if they have any changes that have not been saved yet,
 		or if t hey chooses to exit without saving these changes
 		*/
 		this.router.events.subscribe(event => {

@@ -32,7 +32,6 @@ import {
 	ALL_OPTIONS_ID,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
-	FIXED_ROLES_KEYS,
 	INPUT_BUILDER_TYPES,
 	LOOKUPS,
 	LANGUAGE,
@@ -68,6 +67,7 @@ import { CurrenciesService } from '@shared/services/currencies/currencies.servic
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { LookupsService } from '@shared/services/lookups/lookups.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
+import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-submit-form',

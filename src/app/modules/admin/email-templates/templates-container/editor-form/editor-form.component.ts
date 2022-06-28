@@ -4,7 +4,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { EmailTemplate } from '@shared/models/templates';
-import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES } from '@shared/constants/roles.ts';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -12,6 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { EmailTemplatesService } from '../../service/email-templates.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-email-templates-editor-form',

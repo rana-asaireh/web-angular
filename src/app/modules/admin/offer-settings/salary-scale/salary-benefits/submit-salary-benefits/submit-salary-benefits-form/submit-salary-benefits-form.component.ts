@@ -5,7 +5,7 @@ import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { ADMIN_ROLES, SALARY_TO_BE_OFFERED, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES } from '@shared/constants/roles.ts';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -19,6 +19,7 @@ import { convertNameToVariable } from '@shared/utilities/string';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { BenefitFormValue } from '@shared/models/benefits.model';
 import { TranslateService } from '@ngx-translate/core';
+import { SALARY_TO_BE_OFFERED, TOAST_DEFAULT_DELAY } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',

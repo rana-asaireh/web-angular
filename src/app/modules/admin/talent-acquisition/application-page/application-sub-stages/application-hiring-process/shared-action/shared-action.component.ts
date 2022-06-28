@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
@@ -17,6 +17,7 @@ import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-fo
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Admin } from '@shared/models/admin.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-shared-action',

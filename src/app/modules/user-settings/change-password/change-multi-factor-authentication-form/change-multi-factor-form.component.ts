@@ -6,7 +6,7 @@ import {
 	MultiFactorAuthenticationModalComponent,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { USER_TYPES } from '@shared/constants';
+import { USER_TYPES } from '@shared/constants/users';
 import { UserData } from '@shared/models/user.model';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 

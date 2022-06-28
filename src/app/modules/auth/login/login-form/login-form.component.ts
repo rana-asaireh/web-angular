@@ -6,7 +6,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EventEmitter } from '@angular/core';
 import { ServiceProvider } from '@shared/models/service-provider.model';
-import { LOGIN_PROVIDERS, USER_TYPES } from '@shared/constants';
+import { LOGIN_PROVIDERS } from '@shared/constants';
 import { AuthService } from '../../auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
@@ -14,6 +14,7 @@ import {
 	MultiFactorAuthenticationModalComponent,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-login-form',

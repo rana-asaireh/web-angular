@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { USER_TYPES } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-application-sub-stages',

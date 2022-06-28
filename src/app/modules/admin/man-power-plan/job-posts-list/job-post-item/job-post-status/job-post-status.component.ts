@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
-import { JOB_STATUS } from '@shared/constants';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-post-status',

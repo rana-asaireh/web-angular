@@ -4,14 +4,12 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import {
 	STAGE_ACTIONS,
-	FIXED_ROLES,
 	INTERVIEW_TIME_TYPE,
 	TOAST_DEFAULT_DELAY,
 	STAGE_ORDER,
 	DYNAMIC_DOCUMENT,
 	MEETING_LINK_TYPES,
 	MEETING_LINK_SOURCE,
-	ADMIN_ROLES,
 	VISA_MANAGEMENT,
 	SUBMISSION_STATUS,
 } from '@shared/constants';
@@ -44,6 +42,7 @@ import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-m
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',

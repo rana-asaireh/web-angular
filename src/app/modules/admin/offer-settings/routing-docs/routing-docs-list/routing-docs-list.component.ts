@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
@@ -10,6 +10,7 @@ import { FormGroup } from '@angular/forms';
 import { RoutingDoc, RoutingDocs } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../service/routing-doc.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-routing-docs-list',
