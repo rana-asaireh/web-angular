@@ -7,9 +7,15 @@ import { PublicJobsListComponent } from './public-jobs-list/public-jobs-list.com
 import { FillSurveyComponent } from './fill-survey/fill-survey.component';
 import { SurveyBuilderModule } from '../admin/survey-builder/survey-builder.module';
 import { QuickSharedApproveComponent } from './quick-shared-approve/quick-shared-approve.component';
+import { SharedApproveUserInfoComponent } from './quick-shared-approve/components/shared-approve-user-info/shared-approve-user-info.component';
 
 @NgModule({
-	declarations: [PublicJobsListComponent, FillSurveyComponent, QuickSharedApproveComponent],
+	declarations: [
+		PublicJobsListComponent,
+		FillSurveyComponent,
+		QuickSharedApproveComponent,
+		SharedApproveUserInfoComponent,
+	],
 	imports: [CommonModule, PublicPagesRoutingModule, SharedModule, JobsModule, SurveyBuilderModule],
 })
 export class PublicPagesModule {}

@@ -1,51 +1,23 @@
-<div class="bg-color">
-	<div *ngIf="isProfileAction && profileNeedAction" class="ml-5 pt-5">
-		<div *ngIf="candidateData && application.jobseeker.full_name" class="fs-20 d-flex">
-			<span class="title-color">{{ 'talent_acquisition.candidate_name' | translate }}</span>
-			<span>{{ ': ' + application.jobseeker.full_name }}</span>
-		</div>
-		<div *ngIf="candidateData && application.jobseeker.email" class="fs-20 d-flex">
-			<span class="title-color">{{ 'talent_acquisition.candidate_email' | translate }}</span>
-			<span>{{ ': ' + application.jobseeker.email }}</span>
-		</div>
-		<div *ngIf="candidateData && application.jobseeker.mobile_number" class="fs-20 d-flex">
-			<span class="title-color">{{ 'talent_acquisition.candidate_phone_number' | translate }}</span>
-			<span>{{ ': ' + application.jobseeker.mobile_number }}</span>
-		</div>
-		<div *ngIf="candidateData && application.job_post.basic_details.title" class="fs-20 d-flex">
-			<span class="title-color">{{ 'talent_acquisition.job_name' | translate }}</span>
-			<span>{{ ': ' + application.job_post.basic_details.title }}</span>
-		</div>
-		<div *ngIf="candidateData && application.job_post.job_code" class="fs-20 d-flex">
-			<span class="title-color">{{ 'talent_acquisition.job_code' | translate }}</span>
-			<span>{{ ': ' + application.job_post.job_code }}</span>
-		</div>
+<div class="bg-white p-5">
+	<hyr-shared-approve-user-info *ngIf="userDetailsReady && actionRequired" [userDetails]="userDetails">
+	</hyr-shared-approve-user-info>
+	<div *ngIf="!actionRequired">
+		<span>{{ 'talent_acquisition.your_feedback_already_submitted' | translate }}</span>
 	</div>
-	<div class="d-md-flex flex-md-column w-md-25 ml-5 mt-5">
-		<div class="d-flex justify-content-md-start mb-5">
-			<hyr-button
-				type="button"
-				classes="btn-outline-success btn-sm px-3 mr-2"
-				label="talent_acquisition.accept_candidate_profile"
-				(clicked)="openModal(actionName, true)"
-			>
-			</hyr-button>
-			<hyr-button
-				type="button"
-				classes="btn-outline-danger btn-sm px-3 mr-5"
-				label="talent_acquisition.reject_candidate_profile"
-				(clicked)="openModal(actionName, false)"
-			>
-			</hyr-button>
-		</div>
+	<div class="d-md-flex w-md-25 d-flex justify-content-md-start mt-5" *ngIf="actionRequired">
+		<hyr-button
+			type="button"
+			classes="btn-outline-success btn-sm px-3 mr-2"
+			label="others.accept"
+			(clicked)="openActionModal(actionType, true)"
+		>
+		</hyr-button>
+		<hyr-button
+			type="button"
+			classes="btn-outline-danger btn-sm px-3 mr-5"
+			label="others.reject"
+			(clicked)="openActionModal(actionType, false)"
+		>
+		</hyr-button>
 	</div>
 </div>
-
-<ng-template #reasonModal>
-	<hyr-reason-input-modal
-		[config]="modalConfigInput"
-		[enableNotifyCandidate]="false"
-		(confirm)="modalConfirmed(actionName, $event)"
-		(closeModal)="closeModal()"
-	></hyr-reason-input-modal>
-</ng-template>

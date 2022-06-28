@@ -1952,6 +1952,8 @@
         "agencies": "Agencies"
     },
     "others": {
+        "accept": "Accept",
+        "reject": "Reject",
         "asc": "Asc",
         "desc": "Desc",
         "Under 18": "Under 18",

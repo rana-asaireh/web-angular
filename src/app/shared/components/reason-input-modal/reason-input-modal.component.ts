@@ -84,6 +84,7 @@ export class ReasonInputModalComponent implements OnInit {
 		if (this.formGroup.valid) {
 			if (!this.enableNotifyCandidate) {
 				this.confirm.emit(this.formGroup.value.comment);
+				this.modal.close(this.formGroup.value);
 			} else {
 				this.modal.close(this.formGroup.value);
 				this.confirm.emit(this.formGroup.value);

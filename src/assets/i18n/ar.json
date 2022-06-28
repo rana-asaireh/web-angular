@@ -1919,6 +1919,8 @@
 		"preferred_currency": "العملة المفضلة"
 	},
 	"others": {
+		"accept": "قبول",
+		"reject": "رفض",
         "asc": "تصاعدي",
         "desc": "تنازلي",
 		"Under 18": "تحت 18",

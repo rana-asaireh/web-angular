@@ -465,11 +465,13 @@ export class TalentAcquisitionService {
 	}
 
 	getApplicantData(id: string): Observable<Applicant> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantData.replace('{id}', id)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+		return this.http
+			.get<Applicant>(`${apiPaths.admin.talentAcquisition.getApplicantData.replace('{id}', id)}`)
+			.pipe(
+				map((data: Applicant) => {
+					return data;
+				}),
+			);
 	}
 
 	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean, htmlProfile = ''): Observable<any> {
@@ -609,6 +611,7 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
 	rejectApplicant(applicant: string, reason: string, approverId: string = ''): Observable<any> {
 		const data: { reason: string; approver_id?: string } = { reason };
 		if (approverId !== '') {

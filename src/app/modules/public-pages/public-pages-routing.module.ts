@@ -8,7 +8,7 @@ const routes: Routes = [
 	{ path: '', component: PublicJobsListComponent },
 	{ path: 'details/:id', component: JobDetailsComponent },
 	{ path: 'survey/:id', component: FillSurveyComponent },
-	{ path: 'shared-profile-action/:id', component: QuickSharedApproveComponent },
+	{ path: 'shared-profile-action', component: QuickSharedApproveComponent },
 ];
 
 @NgModule({
