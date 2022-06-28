@@ -2347,7 +2347,8 @@
 		"export_applications": "تصدير الطلبات",
 		"additional": "إضافي",
 		"requisition_type": "نوع الطلب",
-		"additional_information": "معلومة اضافية"
+		"additional_information": "معلومة اضافية",
+		"targeted_org_structure": "الهيكليات المستهدفة"
 	},
 	"talent_acquisition": {
         "notify_candidate": "اشعار المرشح",
@@ -4109,8 +4110,8 @@
         "show_whatsapp_icon": "مشاركة عبر واتس اب  ",
         "show_linkedIn_icon": "مشاركة عبر لينكد ان ",
         "show_email_icon": "مشاركة عبر البريد الالكتروني ",
-        "show_gulf_icon": "مشاركة عبر نوكري غلف "
-
+        "show_gulf_icon": "مشاركة عبر نوكري غلف ",
+		"targeted_org_structure_enabled": "تفعيل استهداف الهيكلة"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
@@ -4188,7 +4189,8 @@
 		"specialty_type": "نوع التخصص",
 		"specialty_level": "مستوى التخصص",
 		"specialties": "التخصصات",
-		"remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟"
+		"remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟",
+		"org_structure": "الهيكل التنظيمي"
 	},
 	"user_settings": {
 		"change_password": "تعديل كلمة السر",

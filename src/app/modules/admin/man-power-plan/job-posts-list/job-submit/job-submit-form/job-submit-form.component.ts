@@ -706,7 +706,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	];
 	internalHiringFields: JobPostField[] = [
 		{
-			classes: 'col-12 mb-3',
 			key: 'internalHiring',
 			label: '',
 			values: [
@@ -723,7 +722,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	];
 	// visibleToJobseeker radio button
 	visibleToJobseekerField: JobPostField = {
-		classes: 'col-12 mb-3',
+		classes: 'col-12',
 		key: 'visibleToJobseeker',
 		label: '',
 		values: [
@@ -896,6 +895,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	});
+	targetedOrgStructures: DynamicInput = {
+		key: 'targetedOrgStructures',
+		label: '',
+		placeholder: 'man_power_plan.targeted_org_structures',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+		},
+	};
 	dropDownValues = {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
@@ -945,6 +955,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
 	language = LANGUAGE.EN;
+	targetedOrgStructureEnabled = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1020,6 +1031,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.filterByOrg = websiteSettings.filter_by_org;
+			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 		});
 	}
 
@@ -1036,6 +1048,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				id: index,
 			};
 		});
+		this.targetedOrgStructures = {
+			...this.targetedOrgStructures,
+			options: this.orgStructureList.map(orgStructure => {
+				return {
+					_id: orgStructure._id,
+					option: orgStructure.name,
+				};
+			}),
+		};
 	}
 
 	getRegistrationForms(): void {

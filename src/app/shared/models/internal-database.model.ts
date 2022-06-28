@@ -1,5 +1,6 @@
 import { Currency } from './currency.model';
 import { DropdownItem } from './dropdown-list-item.model';
+import { OrgStructure } from './org-structure';
 
 export interface AdditionalInfo {
 	current_status?: DropdownItem;
@@ -13,6 +14,7 @@ export interface AdditionalInfo {
 	national_security_id?: string;
 	employee_email?: string;
 	latest_position?: string;
+	org_structure?: OrgStructure;
 }
 
 export interface KeyTalent {
