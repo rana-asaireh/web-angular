@@ -16,11 +16,12 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { ADMIN_ROLES, FIXED_ROLES, REQUISITION_TYPES } from '@shared/constants';
+import { REQUISITION_TYPES } from '@shared/constants';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',

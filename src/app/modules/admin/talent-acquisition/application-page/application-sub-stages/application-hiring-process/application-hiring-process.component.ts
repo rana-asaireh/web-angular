@@ -4,14 +4,12 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import {
 	STAGE_ACTIONS,
-	FIXED_ROLES,
 	INTERVIEW_TIME_TYPE,
 	TOAST_DEFAULT_DELAY,
 	STAGE_ORDER,
 	DYNAMIC_DOCUMENT,
 	MEETING_LINK_TYPES,
 	MEETING_LINK_SOURCE,
-	ADMIN_ROLES,
 	VISA_MANAGEMENT,
 	SUBMISSION_STATUS,
 } from '@shared/constants';
@@ -42,6 +40,7 @@ import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/ser
 import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 @Component({

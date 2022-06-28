@@ -7,7 +7,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
 import {
 	DAYS_OF_WEEK,
-	FIXED_ROLES,
 	INPUT_BUILDER_TYPES,
 	INTERVIEW_CHANNEL,
 	NUMBER_ROUND_2_DIGITS,
@@ -25,6 +24,7 @@ import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/ser
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { Option } from '@shared/models/dynamic-input.model';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',

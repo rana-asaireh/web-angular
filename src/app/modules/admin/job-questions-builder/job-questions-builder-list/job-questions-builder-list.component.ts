@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from '@shared/models/pagination.model';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
@@ -9,6 +9,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobQuestionsService } from '../service/job-questions.service';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',

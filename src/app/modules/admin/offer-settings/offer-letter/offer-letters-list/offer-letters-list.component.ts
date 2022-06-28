@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 
 import { TranslateService } from '@ngx-translate/core';
@@ -14,6 +14,7 @@ import { OfferLetters } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-offer-letters-list',

@@ -8,7 +8,6 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
-	ADMIN_ROLES,
 	LIMIT_1000,
 	LIMIT_10,
 } from '@shared/constants';
@@ -20,6 +19,7 @@ import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-list',

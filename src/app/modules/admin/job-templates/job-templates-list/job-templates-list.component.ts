@@ -1,4 +1,4 @@
-import { ADMIN_ROLES, EXCEL_EXTENSIONS } from '@shared/constants';
+import { EXCEL_EXTENSIONS } from '@shared/constants';
 import { JobTemplateResponse } from '@shared/models/job-template.model';
 import { Router } from '@angular/router';
 import { JobTemplateService } from './../services/job-template.service';
@@ -18,6 +18,7 @@ import { Observable } from 'rxjs';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { apiPaths } from '@shared/api-paths';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-templates-list',

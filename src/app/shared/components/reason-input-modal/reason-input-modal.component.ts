@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { EMAIL, INPUT_BUILDER_TYPES, USER_TYPES } from '@shared/constants';
+import { EMAIL, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TextArea } from '../form-inputs/components/textarea/textarea';
 import { InputBase } from '../form-inputs/input-base';
@@ -9,6 +9,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
 import { EmailTemplate } from '@shared/models/templates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-reason-input-modal',

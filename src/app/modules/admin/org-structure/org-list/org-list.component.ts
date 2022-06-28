@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -10,6 +10,7 @@ import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-organizations-list',

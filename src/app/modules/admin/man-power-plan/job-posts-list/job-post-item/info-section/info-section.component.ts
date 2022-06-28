@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobPostListService } from '../../job-post-list.service';
-import { JOB_POST_ITEM_ACTIONS, JOB_STATUS, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EditJobPostEvent, JobPost, Status } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
@@ -27,6 +27,8 @@ import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/or
 import { Admin } from '@shared/models/admin.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { USER_TYPES } from '@shared/constants/users';
+import { JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-info-section',

@@ -13,7 +13,8 @@ import {
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
-import { CONTROLLER_TYPES, WILD_REGREX } from '@shared/constants';
+import { WILD_REGREX } from '@shared/constants';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
