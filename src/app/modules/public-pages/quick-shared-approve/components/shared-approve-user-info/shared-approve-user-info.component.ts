@@ -1,11 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
 	selector: 'hyr-shared-approve-user-info',
 	templateUrl: './shared-approve-user-info.component.html',
 	styleUrls: ['./shared-approve-user-info.component.scss'],
 })
-export class SharedApproveUserInfoComponent implements OnInit {
+export class SharedApproveUserInfoComponent {
 	@Input() userDetails!: {
 		candidateName: string;
 		candidateEmail: string;
@@ -13,7 +13,4 @@ export class SharedApproveUserInfoComponent implements OnInit {
 		jobTitle: string;
 		jobCode: string;
 	};
-	constructor() {}
-
-	ngOnInit(): void {}
 }

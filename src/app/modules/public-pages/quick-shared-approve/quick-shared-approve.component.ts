@@ -5,8 +5,6 @@ import { PUBLIC_PAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
-import { TranslateService } from '@ngx-translate/core';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 
 @Component({
@@ -44,8 +42,6 @@ export class QuickSharedApproveComponent implements OnInit {
 	userDetailsReady = false;
 
 	constructor(
-		private currentUserService: CurrentUserService,
-		private translateService: TranslateService,
 		private route: ActivatedRoute,
 		private modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -53,9 +49,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
-			this.setVariablesFromRouter();
-		});
+		this.setVariablesFromRouter();
 	}
 
 	setVariablesFromRouter(): void {
@@ -124,19 +118,19 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	initActionModal(actionType: PUBLIC_PAGE_ACTIONS, action: boolean): void {
+		const actionModalInit = {
+			profileAction: {
+				title: action ? 'talent_acquisition.accept_profile' : 'talent_acquisition.reject_profile',
+				textAreaLabel: action ? 'talent_acquisition.comment' : 'talent_acquisition.reason_for_rejection',
+				commentRequired: action ? false : true,
+			},
+		};
 		switch (actionType) {
 			case PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
-				if (action) {
-					this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
-					this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
-					this.modalConfigInput.validation.required = this.isApproveReasonRequired;
-					this.openProfileActionModal(action);
-				} else {
-					this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
-					this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
-					this.modalConfigInput.validation.required = true;
-					this.openProfileActionModal(action);
-				}
+				this.modalConfigInput.labels.modalTitle = actionModalInit.profileAction.title;
+				this.modalConfigInput.labels.textAreaLabel = actionModalInit.profileAction.textAreaLabel;
+				this.modalConfigInput.validation.required = actionModalInit.profileAction.commentRequired;
+				this.openProfileActionModal(action);
 				break;
 		}
 	}

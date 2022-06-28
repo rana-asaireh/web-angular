@@ -2,7 +2,9 @@
 	<hyr-shared-approve-user-info *ngIf="userDetailsReady && actionRequired" [userDetails]="userDetails">
 	</hyr-shared-approve-user-info>
 	<div *ngIf="!actionRequired">
-		<span>{{ 'talent_acquisition.your_feedback_already_submitted' | translate }}</span>
+		<span class="d-flex justify-content-center align-items-center fs-20">{{
+			'talent_acquisition.your_feedback_already_submitted' | translate
+		}}</span>
 	</div>
 	<div class="d-md-flex w-md-25 d-flex justify-content-md-start mt-5" *ngIf="actionRequired">
 		<hyr-button
