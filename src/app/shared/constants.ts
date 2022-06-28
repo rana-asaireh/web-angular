@@ -183,6 +183,7 @@ export const MEETING_LINK_TYPES = {
 	ZOOM: 'Zoom',
 	MICROSOFT_TEAMS: 'Microsoft Teams',
 	GOOGLE_MEET: 'Google Meet',
+	WEBEX: 'Webex',
 	OTHER: 'Other',
 };
 
