@@ -357,6 +357,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	profileActionAutomated: DynamicInput = {
+		key: 'profile_action_automated',
+		label: 'technical_settings.profile_action_automated',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	defaultLanguage: DynamicInput = {
 		key: 'default_language',
 		label: 'technical_settings.default_language',
@@ -483,6 +491,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
+			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
@@ -648,6 +657,7 @@ export class SettingsFormComponent implements OnInit {
 				company_domain: this.formGroup.getRawValue().company_domain,
 				filter_by_org: this.formGroup.value.filter_by_org,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
+				profile_action_automated: this.formGroup.value.profile_action_automated,
 				default_language: this.formGroup.value.default_language,
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,

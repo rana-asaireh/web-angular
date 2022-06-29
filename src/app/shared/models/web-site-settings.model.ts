@@ -45,6 +45,7 @@ export interface WebsiteSettings {
 	show_routing_docs?: boolean;
 	filter_by_org: boolean;
 	acceptance_reason_required: boolean;
+	profile_action_automated: boolean;
 	bayanati_settings?: {
 		enabled: boolean;
 	};
