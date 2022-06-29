@@ -4,7 +4,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { EmailTemplate } from '@shared/models/templates';
-import { ADMIN_ROLES } from '@shared/constants/roles.ts';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
