@@ -464,11 +464,25 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean): Observable<any> {
-		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, {
+	getApplicantData(id: string): Observable<Applicant> {
+		return this.http
+			.get<Applicant>(`${apiPaths.admin.talentAcquisition.getApplicantData.replace('{id}', id)}`)
+			.pipe(
+				map((data: Applicant) => {
+					return data;
+				}),
+			);
+	}
+
+	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean, htmlProfile = ''): Observable<any> {
+		const data: { stage: string; notifyCandidate: boolean; html_profile?: string } = {
 			stage: stageId,
 			notifyCandidate,
-		});
+		};
+		if (htmlProfile !== '') {
+			data.html_profile = htmlProfile;
+		}
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, data);
 	}
 
 	// post a comment in team feeds
@@ -583,23 +597,31 @@ export class TalentAcquisitionService {
 	 * accept profile by hiring manager
 	 * @return Observable
 	 */
-	acceptApplicant(applicant: string, reason: string): Observable<any> {
-		return this.http
-			.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), reason && { reason })
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	acceptApplicant(applicant: string, reason: string, approverId: string = ''): Observable<any> {
+		const data: { reason?: string; approver_id?: string } = {};
+		if (reason) {
+			data.reason = reason;
+		}
+		if (approverId !== '') {
+			data.approver_id = approverId;
+		}
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), data).pipe(
+			map((res: any) => {
+				return res;
+			}),
+		);
 	}
-	rejectApplicant(applicant: string, reason: string): Observable<any> {
-		return this.http
-			.put(apiPaths.admin.talentAcquisition.rejectApplicant.replace('{id}', applicant), { reason })
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+
+	rejectApplicant(applicant: string, reason: string, approverId: string = ''): Observable<any> {
+		const data: { reason: string; approver_id?: string } = { reason };
+		if (approverId !== '') {
+			data.approver_id = approverId;
+		}
+		return this.http.put(apiPaths.admin.talentAcquisition.rejectApplicant.replace('{id}', applicant), data).pipe(
+			map((res: any) => {
+				return res;
+			}),
+		);
 	}
 
 	getSharedApplications(options: any): Observable<SharedApplicationsList> {

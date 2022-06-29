@@ -1975,6 +1975,8 @@
         "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet"
     },
     "others": {
+        "accept": "Accept",
+        "reject": "Reject",
         "asc": "Asc",
         "desc": "Desc",
         "Under 18": "Under 18",
@@ -2444,6 +2446,14 @@
         "additional_information": "Additional Information"
     },
     "talent_acquisition": {
+        "your_feedback_already_submitted": "Your feedback already submitted",
+        "accept_candidate_profile": "Accept candidate profile",
+        "reject_candidate_profile": "Reject candidate profile",
+        "candidate_name": "Candidate Name",
+        "candidate_email": "Candidate Email",
+        "candidate_phone_number": "Candidate Phone number",
+        "job_name": "Job Name",
+        "job_code": "Job Code",
         "notify_candidate": "Notify Candidate",
         "add_new_tag": "Add New Tag",
         "sort_applicants_by": "Sort Applicants By",

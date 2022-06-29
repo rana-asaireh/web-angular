@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { JobSeeker } from '@shared/models/applicant';
 import { TranslateService } from '@ngx-translate/core';
@@ -170,9 +170,9 @@ export class DownloadProfileService {
 			?.map((skill: any) => {
 				return (
 					'<p>' +
-					skill.skill.translations?.[currentLang].job_seeker +
+					skill?.skill?.translations?.[currentLang].job_seeker +
 					' - ' +
-					translate.instant('fields_list.' + skill.level) +
+					translate.instant('fields_list.' + skill?.level) +
 					'</p>'
 				);
 			})
@@ -490,6 +490,10 @@ display: block;
 </body>
 </html>
 `;
-		return this.http.post(`${apiPaths.jobSeeker.downloadProfilePdf}`, { html_profile: pdfTemplate });
+		return of(pdfTemplate);
+	}
+
+	downloadProfile(profileTemplete: string): Observable<any> {
+		return this.http.post(`${apiPaths.jobSeeker.downloadProfilePdf}`, { html_profile: profileTemplete });
 	}
 }

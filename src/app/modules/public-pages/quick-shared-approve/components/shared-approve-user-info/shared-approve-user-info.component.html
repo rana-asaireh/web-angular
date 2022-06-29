@@ -1,0 +1,22 @@
+<div>
+	<div *ngIf="userDetails?.candidateName" class="fs-20 d-flex">
+		<span class="text-headings">{{ 'talent_acquisition.candidate_name' | translate }}</span>
+		<span>{{ ': ' + userDetails.candidateName }}</span>
+	</div>
+	<div *ngIf="userDetails?.candidateEmail" class="fs-20 d-flex">
+		<span class="text-headings">{{ 'talent_acquisition.candidate_email' | translate }}</span>
+		<span>{{ ': ' + userDetails.candidateEmail }}</span>
+	</div>
+	<div *ngIf="userDetails?.candidatePhoneNumber" class="fs-20 d-flex">
+		<span class="text-headings">{{ 'talent_acquisition.candidate_phone_number' | translate }}</span>
+		<span>{{ ': ' + userDetails.candidatePhoneNumber }}</span>
+	</div>
+	<div *ngIf="userDetails?.jobTitle" class="fs-20 d-flex">
+		<span class="text-headings">{{ 'talent_acquisition.job_name' | translate }}</span>
+		<span>{{ ': ' + userDetails.jobTitle }}</span>
+	</div>
+	<div *ngIf="userDetails?.jobCode" class="fs-20 d-flex">
+		<span class="text-headings">{{ 'talent_acquisition.job_code' | translate }}</span>
+		<span>{{ ': ' + userDetails.jobCode }}</span>
+	</div>
+</div>

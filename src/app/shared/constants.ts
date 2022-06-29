@@ -76,6 +76,10 @@ export const INTERVIEW_TIME_TYPE = {
 
 export const INTERVIEW_CHANNEL = { ONLINE: 'Online', FACE_TO_FACE: 'Face to Face' };
 
+export enum PUBLIC_PAGE_ACTIONS {
+	PROFILE_ACTION = 'profile-action',
+}
+
 export const STAGE_ACTIONS = {
 	APPLIED: 'applied',
 	REVIEWED: 'reviewed',
