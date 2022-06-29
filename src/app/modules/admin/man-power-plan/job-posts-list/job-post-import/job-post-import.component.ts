@@ -4,7 +4,7 @@ import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { downloadFile } from '@shared/utilities/download-file';
 import { JobPostListService } from '../job-post-list.service';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
 import { apiPaths } from '@shared/api-paths';
 

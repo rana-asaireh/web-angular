@@ -2,11 +2,11 @@ import { formatDate } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { USER_TYPES } from '@shared/constants';
 import { ApplicantDocument } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile as downloadFileUsingUrl } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-application-documents',

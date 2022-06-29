@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, UrlTree } from '@angular/router';
-import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',

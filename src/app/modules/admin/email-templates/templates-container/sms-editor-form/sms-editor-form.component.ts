@@ -3,7 +3,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { SmsTemplate } from '@shared/models/templates';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';

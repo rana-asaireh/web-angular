@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from '@shared/models/pagination.model';
 import {
-	ADMIN_ROLES,
 	getPaginationInitials,
 	INPUT_BUILDER_INPUTS_ICONS,
 	INPUT_BUILDER_TYPES,
@@ -21,6 +20,7 @@ import { InputBuilderModalComponent } from '@shared/components/input-builder/inp
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Location } from '@angular/common';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-seeker-fields-list',

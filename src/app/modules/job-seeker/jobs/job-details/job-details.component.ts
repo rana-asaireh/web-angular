@@ -13,13 +13,15 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { Language } from '@shared/models/languages.model';
-import { INPUT_BUILDER_TYPES, JOB_DETAILS_FIELDS, JOB_STATUS, LANGUAGE, USER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LANGUAGE } from '@shared/constants';
 import { MetaService } from '@shared/services/meta.service';
 import { META_TAGS_NAMES } from '@shared/constants';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
+import { USER_TYPES } from '@shared/constants/users';
+import { JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -40,12 +42,10 @@ export class JobDetailsComponent implements OnInit {
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
-	jobStatus = 'pending';
 	isLoading = false;
 	jobDetails!: JobPostGETModel;
 	apiPaths = apiPaths;
 	type = '';
-	iconUrl = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	extraFields: JobExtraFieldInput[] | undefined = [];

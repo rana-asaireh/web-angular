@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
-import { ADMIN_ROLES, FIXED_ROLES_KEYS, STAGE_ACTIONS, STAGE_ORDER, USER_TYPES } from '@shared/constants';
+import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants';
 import { Admin } from '@shared/models/admin.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
 import { Router } from '@angular/router';
 import { CurrentStage } from '@shared/models/process-logs.model';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',
