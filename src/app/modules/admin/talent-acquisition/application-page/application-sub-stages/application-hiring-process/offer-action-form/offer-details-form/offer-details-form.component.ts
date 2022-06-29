@@ -153,14 +153,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
-		if (this.websiteSettings?.show_routing_docs) {
+		if (this.websiteSettings?.show_routing_docs && this.application?.current_stage?.stage?.with_routing_doc) {
 			this.getRoutingDocs();
 			this.isOfferWithRoutingDoc();
 		}
 	}
 
 	ngOnChanges(): void {
-		if (this.websiteSettings?.show_routing_docs) {
+		if (this.websiteSettings?.show_routing_docs && this.application?.current_stage?.stage?.with_routing_doc) {
 			this.getRoutingDocs();
 			this.isOfferWithRoutingDoc();
 		} else {
