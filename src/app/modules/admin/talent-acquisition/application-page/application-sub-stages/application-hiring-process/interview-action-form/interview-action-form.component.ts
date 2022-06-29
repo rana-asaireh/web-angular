@@ -417,6 +417,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 						imageSrc: 'assets/svg/google-meet.svg',
 					},
 					{
+						value: MEETING_LINK_TYPES.WEBEX,
+						label: '',
+						classes: 'mr-2 d-flex align-items-center',
+						imageClasses: 'img-sm',
+						imageSrc: 'assets/images/meeting-links-logo/webex-logo.png',
+					},
+					{
 						value: MEETING_LINK_TYPES.OTHER,
 						label: 'talent_acquisition.other',
 						classes: 'd-flex align-items-center',
