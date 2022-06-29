@@ -3,12 +3,13 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ADMIN_ROLES, BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',

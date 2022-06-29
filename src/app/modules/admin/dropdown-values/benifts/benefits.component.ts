@@ -9,7 +9,6 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
-	ADMIN_ROLES,
 } from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { BenefitsService } from './benefits.service';
@@ -17,6 +16,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ListService } from '../list/list.service';
 import { List } from '@shared/models/dropdown-values.model';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-benefits',

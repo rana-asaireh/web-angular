@@ -1,3 +1,4 @@
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { DROPDOWN_VALUES } from '@shared/constants';
 import { EffectAllowed } from 'ngx-drag-drop';
@@ -85,6 +86,7 @@ export interface Option {
 	label?: string;
 	disabled?: boolean;
 	with_comment?: boolean;
+	with_checkbox?: boolean;
 }
 
 export interface Dependency {
@@ -94,4 +96,11 @@ export interface Dependency {
 	affecting_field_value: any;
 	condition: any;
 	other_field_to_be_equaled: any;
+}
+
+export interface SearchEvent {
+	data: {
+		term: string;
+	};
+	input: InputBase;
 }

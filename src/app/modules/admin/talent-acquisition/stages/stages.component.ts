@@ -5,7 +5,6 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants';
 import {
 	BULK_ACTIONS,
-	FIXED_ROLES,
 	getPaginationInitials,
 	LANGUAGE,
 	MEETING_LINK_SOURCE,
@@ -36,6 +35,7 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-stages',

@@ -79,6 +79,10 @@ ngb-pagination {
 	background-color: $light;
 }
 
+.bg-light-grey {
+	background-color: $light-grey;
+}
+
 .bg-light-danger {
 	background-color: $light-danger;
 }
@@ -192,6 +196,18 @@ ngb-pagination {
 
 .flex-auto-basis {
 	flex-basis: auto;
+}
+
+.flex-grow-3 {
+	flex: 3;
+}
+
+.flex-grow-auto {
+	flex: auto;
+}
+
+.flex-grow-initial {
+	flex: initial;
 }
 
 .outline-none {

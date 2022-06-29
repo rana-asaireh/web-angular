@@ -4,7 +4,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { USER_TYPES } from '@shared/constants';
+import { USER_TYPES } from '@shared/constants/users';
+
 @Component({
 	selector: 'hyr-tags-content',
 	templateUrl: './tags-content.component.html',
