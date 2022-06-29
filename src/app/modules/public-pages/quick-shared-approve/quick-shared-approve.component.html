@@ -1,8 +1,8 @@
 <div class="bg-white p-5">
 	<hyr-shared-approve-user-info *ngIf="userDetailsReady && actionRequired" [userDetails]="userDetails">
 	</hyr-shared-approve-user-info>
-	<div *ngIf="!actionRequired">
-		<span class="d-flex justify-content-center align-items-center fs-20">{{
+	<div *ngIf="actionRequired">
+		<span class="w-100 text-center fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
 	</div>

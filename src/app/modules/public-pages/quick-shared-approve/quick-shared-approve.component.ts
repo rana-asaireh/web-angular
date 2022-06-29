@@ -73,7 +73,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		}
 	}
 
-	setUpUserDetails(): void {
+	setUpPageData(): void {
 		this.userDetails.candidateName = this.application.jobseeker.full_name;
 		this.userDetails.candidateEmail = this.application.jobseeker.email;
 		this.userDetails.candidatePhoneNumber = this.application.jobseeker.mobile_number;
@@ -86,7 +86,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	loadApplicationData(id: string): void {
 		this.talentAcquisitionService.getApplicantData(id).subscribe((data: Applicant) => {
 			this.application = data;
-			this.setUpUserDetails();
+			this.setUpPageData();
 		});
 	}
 
@@ -95,10 +95,10 @@ export class QuickSharedApproveComponent implements OnInit {
 		modalReference.componentInstance.config = this.modalConfigInput;
 		modalReference.componentInstance.enableNotifyCandidate = false;
 		modalReference.result.then(
-			data => {
+			(data: { comment: string }) => {
 				if (action) {
 					this.talentAcquisitionService
-						.acceptApplicant(this.applicationId, data.omment, this.approverId)
+						.acceptApplicant(this.applicationId, data.comment, this.approverId)
 						.subscribe(() => {
 							this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 								classname: 'bg-success text-light',
@@ -107,7 +107,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						});
 				} else {
 					this.talentAcquisitionService
-						.rejectApplicant(this.applicationId, data.omment, this.approverId)
+						.rejectApplicant(this.applicationId, data.comment, this.approverId)
 						.subscribe(() => {
 							this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 								classname: 'bg-success text-light',
@@ -122,27 +122,23 @@ export class QuickSharedApproveComponent implements OnInit {
 
 	initActionModal(actionType: string, action: boolean): void {
 		const actionModalInit = {
-			profileAction: {
+			[this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION]: {
 				title: action ? 'talent_acquisition.accept_profile' : 'talent_acquisition.reject_profile',
 				textAreaLabel: action ? 'talent_acquisition.comment' : 'talent_acquisition.reason_for_rejection',
-				commentRequired: action ? false : true,
+				commentRequired: !action,
 			},
 		};
-		switch (actionType) {
-			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
-				this.modalConfigInput.labels.modalTitle = actionModalInit.profileAction.title;
-				this.modalConfigInput.labels.textAreaLabel = actionModalInit.profileAction.textAreaLabel;
-				this.modalConfigInput.validation.required = actionModalInit.profileAction.commentRequired;
-				this.openProfileActionModal(action);
-				break;
-		}
+
+		this.modalConfigInput.labels.modalTitle = actionModalInit[actionType].title;
+		this.modalConfigInput.labels.textAreaLabel = actionModalInit[actionType].textAreaLabel;
+		this.modalConfigInput.validation.required = actionModalInit[actionType].commentRequired;
 	}
 
-	openActionModal(actionType: '', action: boolean): void {
+	openActionModal(actionType: string, action: boolean): void {
 		switch (actionType) {
 			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
 				this.initActionModal(actionType, action);
-
+				this.openProfileActionModal(action);
 				break;
 		}
 	}
