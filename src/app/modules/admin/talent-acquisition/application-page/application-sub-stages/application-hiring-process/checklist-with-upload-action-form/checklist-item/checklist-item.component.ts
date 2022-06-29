@@ -816,6 +816,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						this.saveItem({
 							document_content: result.document_content,
 						});
+						// check if submit pdf is clicked
+						if (result.document_content) {
+							this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+						}
 					}
 				},
 				() => {},
