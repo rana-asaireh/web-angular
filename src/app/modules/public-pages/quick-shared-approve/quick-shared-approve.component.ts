@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PUBLIC_PAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
@@ -13,11 +13,14 @@ import { ReasonInputModalComponent } from '@shared/components/reason-input-modal
 	styleUrls: ['./quick-shared-approve.component.scss'],
 })
 export class QuickSharedApproveComponent implements OnInit {
+	PUBLIC_PAGE_ACTIONS = {
+		PROFILE_ACTION: 'profile-action',
+	};
 	applicationId = '';
 	approverId = '';
 	isApproveReasonRequired = false;
 	application!: Applicant;
-	actionType!: PUBLIC_PAGE_ACTIONS;
+	actionType!: '';
 	actionRequired = false;
 	modalConfigInput = {
 		labels: {
@@ -63,7 +66,7 @@ export class QuickSharedApproveComponent implements OnInit {
 
 	setPageAction(action: string): void {
 		switch (action) {
-			case PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
+			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
 				this.actionRequired = true;
 				this.loadApplicationData(this.applicationId);
 				break;
@@ -117,7 +120,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		);
 	}
 
-	initActionModal(actionType: PUBLIC_PAGE_ACTIONS, action: boolean): void {
+	initActionModal(actionType: string, action: boolean): void {
 		const actionModalInit = {
 			profileAction: {
 				title: action ? 'talent_acquisition.accept_profile' : 'talent_acquisition.reject_profile',
@@ -126,7 +129,7 @@ export class QuickSharedApproveComponent implements OnInit {
 			},
 		};
 		switch (actionType) {
-			case PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
+			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
 				this.modalConfigInput.labels.modalTitle = actionModalInit.profileAction.title;
 				this.modalConfigInput.labels.textAreaLabel = actionModalInit.profileAction.textAreaLabel;
 				this.modalConfigInput.validation.required = actionModalInit.profileAction.commentRequired;
@@ -135,9 +138,9 @@ export class QuickSharedApproveComponent implements OnInit {
 		}
 	}
 
-	openActionModal(actionType: PUBLIC_PAGE_ACTIONS, action: boolean): void {
+	openActionModal(actionType: '', action: boolean): void {
 		switch (actionType) {
-			case PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
+			case this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION:
 				this.initActionModal(actionType, action);
 
 				break;
