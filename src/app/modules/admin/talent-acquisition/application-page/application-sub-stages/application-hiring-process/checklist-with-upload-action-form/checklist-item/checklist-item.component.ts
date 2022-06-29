@@ -311,7 +311,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.checklistItemUpdated.emit();
-				this.documentUpdated.emit({ count: 1 });
+				this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
 			});
 	}
 
@@ -816,6 +816,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						this.saveItem({
 							document_content: result.document_content,
 						});
+						// check if submit pdf is clicked
+						if (result.document_content) {
+							this.documentUpdated.emit({ count: 1, type: 'updateCounter' });
+						}
 					}
 				},
 				() => {},
