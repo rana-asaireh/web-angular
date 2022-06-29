@@ -51,7 +51,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				this.TeamFeedUpdated.emit();
+				this.TeamFeedUpdated.emit({ count: 1, type: 'updateCounter' });
 			});
 		this.formGroup.reset();
 	}
@@ -59,6 +59,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 	getTeamFeeds(): void {
 		this.talentAcquisitionService.getTeamFeeds(this.applicationId).subscribe(data => {
 			this.feeds = (data as Array<TeamFeed>).reverse();
+			this.TeamFeedUpdated.emit({ count: this.feeds.length, type: 'updateCounterFromDataBase' });
 		});
 	}
 }

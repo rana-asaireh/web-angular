@@ -60,9 +60,9 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 						},
 					);
 					if ($event.routing_doc) {
-						this.offerUpdated.emit({ count: 2 });
+						this.offerUpdated.emit({ count: 2, type: 'updateCounter' });
 					} else {
-						this.offerUpdated.emit({ count: 1 });
+						this.offerUpdated.emit({ count: 1, type: 'updateCounter' });
 					}
 				},
 				() => {

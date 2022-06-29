@@ -44,7 +44,7 @@
 			<ng-template ngbNavContent>
 				<hyr-application-team-feeds
 					[applicationId]="application._id"
-					(TeamFeedUpdated)="updateTeamFeedsCounter()"
+					(TeamFeedUpdated)="updateTeamFeedsCounter($event)"
 				></hyr-application-team-feeds>
 			</ng-template>
 		</li>
@@ -92,7 +92,10 @@
 			</a>
 			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-documents [applicationId]="application._id"></hyr-application-documents>
+				<hyr-application-documents
+					[applicationId]="application._id"
+					(documentUpdated)="updateDocumentCounter($event)"
+				></hyr-application-documents>
 			</ng-template>
 		</li>
 	</ul>
