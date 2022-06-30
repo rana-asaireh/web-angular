@@ -15,7 +15,7 @@
 		</div>
 	</div>
 	<div class="row mb-3">
-		<div class="col-md-3">
+		<div class="col-md-3 mb-2">
 			<hyr-form-input [form]="form" [input]="newProjectName"></hyr-form-input>
 		</div>
 		<div class="col-md-3">
@@ -23,6 +23,12 @@
 		</div>
 		<div class="col-md-3">
 			<hyr-form-input [form]="form" [input]="lastGrade"></hyr-form-input>
+		</div>
+		<div class="col-md-3" *ngIf="websiteSettings?.performance_measurement_enabled">
+			<hyr-dynamic-input-painter
+				[inputData]="performanceMeasurement"
+				[formGroup]="form"
+			></hyr-dynamic-input-painter>
 		</div>
 		<div class="col-md-3" *ngIf="websiteSettings?.targeted_org_structure_enabled">
 			<hyr-dynamic-input-painter

@@ -36,6 +36,7 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { TalentAcquisitionFiltersServiceService } from '../talent-acquisition-filters/talent-acquisition-filters-service.service';
 
 @Component({
 	selector: 'hyr-stages',
@@ -121,6 +122,7 @@ export class StagesComponent implements OnInit {
 		private permissionsService: PermissionsService,
 		private currentUserService: CurrentUserService,
 		private authService: AuthService,
+		private talentAcquisitionFiltersServiceService: TalentAcquisitionFiltersServiceService,
 	) {}
 
 	ngOnInit(): void {
@@ -659,6 +661,7 @@ export class StagesComponent implements OnInit {
 				control: formGroupValue?.educationalInformation?.education_grade_to,
 				single: true,
 			},
+			...this.talentAcquisitionFiltersServiceService.getInternalDatabaseFilterValues(formGroupValue),
 		];
 		const params = this.processFilterService.processFilters(this.filterSchema);
 		this.urlParams = this.processFilterService.processFilters([], true);

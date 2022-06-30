@@ -75,6 +75,16 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 		key: 'last_grade',
 		label: 'internal_database.last_grade',
 	});
+	performanceMeasurement: DynamicInput = {
+		key: 'performance_measurement',
+		label: 'internal_database.performance_measurement',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			min: 0,
+			max: 100,
+		},
+	};
 	remark: DynamicInput = {
 		key: 'remark',
 		placeholder: '',
