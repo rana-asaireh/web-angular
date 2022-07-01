@@ -4,12 +4,11 @@ import { Admin } from './job-post.model';
 
 export interface PublicAction {
 	job_application: Applicant;
-    approver: Admin
+	approver: Admin;
 	action: string;
 	offer: HiringOfferModel;
 }
 export interface Approvers {
-    apprverName: string;
-    status: string;
+	apprverName: string;
+	status: string;
 }
-

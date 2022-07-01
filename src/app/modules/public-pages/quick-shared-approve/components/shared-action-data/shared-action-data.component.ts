@@ -11,10 +11,10 @@ import { Profile } from '@shared/models/profile.model';
 export class SharedActionDataComponent {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
-		OFFER_ACTION: 'offer-action'
+		OFFER_ACTION: 'offer-action',
 	};
-	@Input() jobseeker!: Profile
-	@Input() jobpost!: JobPostGETModel
-	@Input() offer!: HiringOfferModel
-	@Input() actionType!: string
+	@Input() jobseeker!: Profile;
+	@Input() jobpost!: JobPostGETModel;
+	@Input() offer!: HiringOfferModel;
+	@Input() actionType!: string;
 }

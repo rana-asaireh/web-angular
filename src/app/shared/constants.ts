@@ -556,4 +556,4 @@ export const OFFER_SUBMISSION_STATUS = {
 	REJECTED: 'rejected',
 	WAITING: 'waiting',
 	UNKNOWN: 'Unknown',
-}
+};

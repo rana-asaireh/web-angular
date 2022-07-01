@@ -7,9 +7,9 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 	styleUrls: ['./shared-approve-offer-info.component.scss'],
 })
 export class SharedApproveOfferInfoComponent {
-	@Input() offer!: HiringOfferModel
+	@Input() offer!: HiringOfferModel;
 	editorConfig = {
-		readOnly : true,
+		readOnly: true,
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript',
 		autoGrow_minHeight: 250,

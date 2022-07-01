@@ -1,6 +1,12 @@
 <div class="bg-white p-5">
 	<div *ngIf="pageInforamtionReady">
-		<hyr-shared-action-data *ngIf=" pageInforamtionReady" [actionType]= "actionType" [jobseeker]="jobseeker" [offer]="offer" [jobpost]="jobpost"></hyr-shared-action-data>
+		<hyr-shared-action-data
+			*ngIf="pageInforamtionReady"
+			[actionType]="actionType"
+			[jobseeker]="jobseeker"
+			[offer]="offer"
+			[jobpost]="jobpost"
+		></hyr-shared-action-data>
 	</div>
 	<div *ngIf="!pageInforamtionReady">
 		<span class="w-100 text-center fs-20">{{

@@ -8,11 +8,11 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	styleUrls: ['./shared-approve-job-info.component.scss'],
 })
 export class SharedApproveJobInfoComponent {
-	@Input() jobPost!: JobPostGETModel
+	@Input() jobPost!: JobPostGETModel;
 
-	constructor(private router: Router){}
-	
+	constructor(private router: Router) {}
+
 	navigateToJobDetailsPage(): void {
-		this.router.navigate([`/jobs/details/${this.jobPost._id}`])
+		this.router.navigate([`/jobs/details/${this.jobPost._id}`]);
 	}
 }
