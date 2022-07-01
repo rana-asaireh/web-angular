@@ -1720,7 +1720,11 @@
         "Document": "Document"
     },
     "job_seeker": {
+        "major": "Major",
+        "candidate_name": "Candidate Name",
+        "gpa": "GPA",
         "interview_details": "Interview Details",
+        "current_employer_name" : "Current Employer Name",
         "contact_details": "Contact Details",
         "insert_languages": "Insert Languages",
         "cvs": "Upload CV",
@@ -2147,6 +2151,8 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "job_name":"Job Name",
+        "job_org_str_name": "Job Org structure name",
         "no_job_selected": "There's no job selected",
         "add_recruiters_to_this_job": "Add recruiters to this job",
         "generate_report": "Generate Report",
@@ -2446,7 +2452,12 @@
         "additional_information": "Additional Information"
     },
     "talent_acquisition": {
-        "your_feedback_already_submitted": "Your feedback already submitted",
+        "view_user_details": "View user details",
+        "offer_approval":"Offer Approval",
+        "candidate_information": "Candidate Information",
+        "job_information":"Job Information",
+        "approval_status": "Approval Status",
+        "your_feedback_already_submitted": "Thank you for submitting your feedback",
         "accept_candidate_profile": "Accept candidate profile",
         "reject_candidate_profile": "Reject candidate profile",
         "candidate_name": "Candidate Name",

@@ -1,0 +1,25 @@
+<div class="container-fluid">
+	<div class="d-flex align-items-center border-bottom pb-3">
+		<div class="w-100">
+			<h2 class="fs-18 heading-color">{{ 'talent_acquisition.offer_approval' | translate }}</h2>
+		</div>
+	</div>
+	<div class="bg-white row mt-4">
+		<div class="col-lg-8">
+            <hyr-shared-approve-user-info [jobseeker]="jobseeker"></hyr-shared-approve-user-info>
+		</div>
+		<div class="col-lg-4" *ngIf="actionType === PUBLIC_PAGE_ACTIONS.OFFER_ACTION">
+			<hyr-shared-apprver-approver-info [offer]="offer"></hyr-shared-apprver-approver-info>
+		</div>
+	</div>
+	<br><br><br><hr>
+	<div class="bg-white row mt-8">
+		<div class="col-lg-8">
+			<hyr-shared-approve-job-info [jobPost]="jobpost"></hyr-shared-approve-job-info>
+		</div>
+	</div>
+	<br><br><br><hr>
+    <div class="w-65" *ngIf="actionType === PUBLIC_PAGE_ACTIONS.OFFER_ACTION">
+		<hyr-shared-approve-offer-info [offer]="offer"></hyr-shared-approve-offer-info>
+    </div>
+</div>

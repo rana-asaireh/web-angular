@@ -1,22 +1,51 @@
-<div>
-	<div *ngIf="userDetails?.candidateName" class="fs-20 d-flex">
-		<span class="text-headings">{{ 'talent_acquisition.candidate_name' | translate }}</span>
-		<span>{{ ': ' + userDetails.candidateName }}</span>
+	<div class="row">
+		<div class="col-md-12 mb-4">
+			<div class="row">
+				<div class="col-md-9"><h3 class="fs-18">{{ 'talent_acquisition.candidate_information' | translate }}</h3></div>
+				<div class="col-md-3">    
+					<hyr-button classes="btn-primary" type="button" (clicked)="navigateToUserDetailsPage()" label="talent_acquisition.view_user_details" ></hyr-button>
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker.full_name">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.candidate_name' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="jobseeker.full_name" />
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker?.nationality">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.nationality' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="jobseeker.nationality.job_post" />
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseekerAge">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.age' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1"[value]="jobseekerAge" />
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker?.gender">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.gender' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1" placeholder="Enter" [value]="jobseeker.gender.job_post" />
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker?.highest_education">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.education' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="jobseeker.highest_education.job_post" />
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker.education_information[0]?.field_of_study">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.major' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="jobseeker.education_information[0]?.field_of_study?.job_seeker" />
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker.education_information[0]?.grade">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.gpa' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="jobseeker.education_information[0]?.grade" />
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="lastEmployerName">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.current_employer_name' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="lastEmployerName" />
+		</div>
+		<div class="col-lg-4 col-md-6 mb-3" *ngIf="yearOfExperience">
+			<label for="exampleFormControlInput1" class="form-label text-headings">{{ 'job_seeker.years_of_experience' | translate }}</label>
+			<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="yearOfExperience" />
+		</div>
+		<!-- <div class="col-md-12 mb-4">
+			<div class="mt-5 border-top pt-3">
+				<button class="btn btn-primary">Create</button>
+			</div>
+		</div> -->
 	</div>
-	<div *ngIf="userDetails?.candidateEmail" class="fs-20 d-flex">
-		<span class="text-headings">{{ 'talent_acquisition.candidate_email' | translate }}</span>
-		<span>{{ ': ' + userDetails.candidateEmail }}</span>
-	</div>
-	<div *ngIf="userDetails?.candidatePhoneNumber" class="fs-20 d-flex">
-		<span class="text-headings">{{ 'talent_acquisition.candidate_phone_number' | translate }}</span>
-		<span>{{ ': ' + userDetails.candidatePhoneNumber }}</span>
-	</div>
-	<div *ngIf="userDetails?.jobTitle" class="fs-20 d-flex">
-		<span class="text-headings">{{ 'talent_acquisition.job_name' | translate }}</span>
-		<span>{{ ': ' + userDetails.jobTitle }}</span>
-	</div>
-	<div *ngIf="userDetails?.jobCode" class="fs-20 d-flex">
-		<span class="text-headings">{{ 'talent_acquisition.job_code' | translate }}</span>
-		<span>{{ ': ' + userDetails.jobCode }}</span>
-	</div>
-</div>

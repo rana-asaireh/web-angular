@@ -8,6 +8,10 @@ import { FillSurveyComponent } from './fill-survey/fill-survey.component';
 import { SurveyBuilderModule } from '../admin/survey-builder/survey-builder.module';
 import { QuickSharedApproveComponent } from './quick-shared-approve/quick-shared-approve.component';
 import { SharedApproveUserInfoComponent } from './quick-shared-approve/components/shared-approve-user-info/shared-approve-user-info.component';
+import { SharedApproveJobInfoComponent } from './quick-shared-approve/components/shared-approve-job-info/shared-approve-job-info.component'
+import { SharedApproveOfferInfoComponent } from './quick-shared-approve/components/shared-approve-offer-info/shared-approve-offer-info.component'
+import { SharedActionDataComponent } from './quick-shared-approve/components/shared-action-data/shared-action-data.component'
+import { SharedApprverApproverInfoComponent } from './quick-shared-approve/components/shared-apprver-approver-info/shared-apprver-approver-info.component'
 
 @NgModule({
 	declarations: [
@@ -15,6 +19,10 @@ import { SharedApproveUserInfoComponent } from './quick-shared-approve/component
 		FillSurveyComponent,
 		QuickSharedApproveComponent,
 		SharedApproveUserInfoComponent,
+		SharedApproveJobInfoComponent,
+		SharedApproveOfferInfoComponent,
+		SharedActionDataComponent,
+		SharedApprverApproverInfoComponent
 	],
 	imports: [CommonModule, PublicPagesRoutingModule, SharedModule, JobsModule, SurveyBuilderModule],
 })
