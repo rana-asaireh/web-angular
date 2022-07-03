@@ -365,6 +365,14 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+	canSeeAllUploadedDocuments = new Checkbox({
+		key: 'show_candidate_document',
+		label: 'technical_settings.can_see_all_uploaded_documents',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -406,6 +414,7 @@ export class SettingsFormComponent implements OnInit {
 			this.hiddenFields,
 			this.interviewTimeZone,
 			this.defaultCurrency,
+			this.canSeeAllUploadedDocuments,
 		]);
 
 		combineLatest([
@@ -486,6 +495,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_language = websiteSettings.default_language;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -652,6 +662,7 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				social_media: this.socialMediaFormGroupValue,
+				show_candidate_document: this.formGroup.value.show_candidate_document,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

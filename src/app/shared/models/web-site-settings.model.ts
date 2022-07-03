@@ -52,6 +52,7 @@ export interface WebsiteSettings {
 	add_job: boolean;
 	multi_factor_authentication: boolean;
 	social_media: SocialMediaSettings;
+	show_candidate_document: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

@@ -1972,7 +1972,8 @@
         "assessment_started_successfully": "Assessment started successfully!",
         "question_submitted_successfully": "Question submitted successfully!",
         "assessment_completed_successfully": "Assessment completed successfully!",
-        "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet"
+        "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
+        "view_documents":"View Documents"
     },
     "others": {
         "asc": "Asc",
@@ -2074,7 +2075,8 @@
         "get_file": "Get File",
         "or": "Or",
         "advanced_filter": "Advanced Filter",
-        "present": "Present"
+        "present": "Present",
+        "all_documents":"All documents"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -4308,7 +4310,8 @@
         "show_whatsapp_icon": "Share through Whatsapp ",
         "show_linkedIn_icon": "Share through Linkedin ",
         "show_email_icon": "Share through Email ",
-        "show_gulf_icon": "Share through Naukrigulf "
+        "show_gulf_icon": "Share through Naukrigulf ",
+        "can_see_all_uploaded_documents":"Can see all uploaded documents"
     },
     "internal_database": {
         "current_status": "Current Status",
