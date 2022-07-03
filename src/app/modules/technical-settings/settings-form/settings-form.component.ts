@@ -409,7 +409,14 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-
+	canSeeAllUploadedDocuments = new Checkbox({
+		key: 'show_candidate_document',
+		label: 'technical_settings.can_see_all_uploaded_documents',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -451,6 +458,7 @@ export class SettingsFormComponent implements OnInit {
 			this.hiddenFields,
 			this.interviewTimeZone,
 			this.defaultCurrency,
+			this.canSeeAllUploadedDocuments,
 		]);
 
 		combineLatest([
@@ -533,6 +541,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.internal_database = !!websiteSettings.internal_database;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
@@ -708,6 +717,7 @@ export class SettingsFormComponent implements OnInit {
 				social_media: this.socialMediaFormGroupValue,
 				internal_database: this.formGroup.value.internal_database,
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
+				show_candidate_document: this.formGroup.value.show_candidate_document,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

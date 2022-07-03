@@ -1939,7 +1939,8 @@
         "assessment_started_successfully": "تم البدء بالاختبار بنجاح",
         "question_submitted_successfully": "تم تقديم السؤال بنجاح",
         "assessment_completed_successfully": "تم إنهاء الاختبار",
-        "you_have_no_scheduled_assessments_yet": "ليس لديك اي اختبارات"
+        "you_have_no_scheduled_assessments_yet": "ليس لديك اي اختبارات",
+		"view_documents":"عرض الوثائق"
 	},
 	"others": {
 		"accept": "قبول",
@@ -2037,7 +2038,8 @@
 		"advanced_filter": "تصفية متقدم",
 		"create": "إنشاء",
 		"back": "عودة",
-		"present": "الحالي"
+		"present": "الحالي",
+		"all_documents":"جميع المستندات"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -4124,7 +4126,9 @@
         "show_gulf_icon": "مشاركة عبر نوكري غلف ",
 		"targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
 		"performance_measurement_enabled": "تفعيل قياس الأداء",
-        "internal_database": "قاعدة البيانات الداخلية"
+        "internal_database": "قاعدة البيانات الداخلية",
+		"can_see_all_uploaded_documents":"يستطيع رؤية جميع المستندات المرفوعة"
+
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
