@@ -33,6 +33,7 @@ import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
+import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -40,6 +41,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
+	meetingSetting: any;
 	socialMediaFormGroupValue: SocialMediaSettings = {
 		show_facebook_icon: false,
 		show_twitter_icon: false,
@@ -652,6 +654,7 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				social_media: this.socialMediaFormGroupValue,
+				online_meeting: this.meetingSetting,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
@@ -767,5 +770,8 @@ export class SettingsFormComponent implements OnInit {
 
 	updateSocialMediaFormValue($socialMediaFormGroupValue: { socialMediaFormValue: SocialMediaSettings }): void {
 		this.socialMediaFormGroupValue = $socialMediaFormGroupValue.socialMediaFormValue;
+	}
+	updateMeetingInterviewForm($event: { value: OnlineMeetingOption }): void {
+		this.meetingSetting = $event?.value;
 	}
 }

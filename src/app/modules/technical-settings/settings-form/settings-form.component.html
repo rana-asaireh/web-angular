@@ -92,6 +92,11 @@
 						(dropDownSearch)="dropdownSearched($event, interviewTimeZone)"
 					></hyr-form-input>
 				</div>
+				<hyr-meeting-interview-default-values-form
+					[websiteSettings]="websiteSettings"
+					(FormUpdated)="updateMeetingInterviewForm($event)"
+				>
+				</hyr-meeting-interview-default-values-form>
 			</div>
 		</div>
 		<div class="my-3">

@@ -2,6 +2,7 @@ import { DropdownListItem } from './dropdown-list-item.model';
 import { ActiveService } from './service-provider.model';
 import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
+import { OnlineMeetingOption } from './online-meeting-option';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -52,6 +53,7 @@ export interface WebsiteSettings {
 	add_job: boolean;
 	multi_factor_authentication: boolean;
 	social_media: SocialMediaSettings;
+	online_meeting: OnlineMeetingOption;
 }
 
 export interface WebsiteSettingsDefaultValues {
