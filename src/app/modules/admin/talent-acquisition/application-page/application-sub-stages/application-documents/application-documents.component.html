@@ -4,23 +4,21 @@
 		<hyr-button
 			*ngIf="documents.length > 0"
 			label="others.download_all"
-			classes="btn-primary  btn-sm"
+			classes="btn-primary btn-sm"
 			(clicked)="downloadAllFiles()"
 		></hyr-button>
 	</div>
-	<div class="p-3 scroll custom-scroll-bar">
+	<div class="p-3 scroll overflow-y-auto custom-scroll-bar">
 		<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
 		<div class="row" *ngIf="documents?.length">
-			<div *ngFor="let document of documents" class="document-card col-md-12">
-				<div class="w-100 border p-2 mb-3">
-					<hyr-list-card
-						[label]="renderLabel(document)"
-						[canDelete]="false"
-						[canEdit]="false"
-						[canDownload]="true"
-						(download)="downloadFile(document)"
-					></hyr-list-card>
-				</div>
+			<div *ngFor="let document of documents" class="document-card col-md-12 w-100 border p-2 mb-3">
+				<hyr-list-card
+					[label]="renderLabel(document)"
+					[canDelete]="false"
+					[canEdit]="false"
+					[canDownload]="true"
+					(download)="downloadFile(document)"
+				></hyr-list-card>
 			</div>
 		</div>
 	</div>
