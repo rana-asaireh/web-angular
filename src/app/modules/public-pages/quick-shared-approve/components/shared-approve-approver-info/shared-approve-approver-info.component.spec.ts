@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SharedApprverApproverInfoComponent } from './shared-apprver-approver-info.component';
+import { SharedApprverApproverInfoComponent } from './shared-approve-approver-info.component';
 
 describe('SharedApprverApproverInfoComponent', () => {
 	let component: SharedApprverApproverInfoComponent;

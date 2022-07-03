@@ -11,7 +11,7 @@ import { SharedApproveUserInfoComponent } from './quick-shared-approve/component
 import { SharedApproveJobInfoComponent } from './quick-shared-approve/components/shared-approve-job-info/shared-approve-job-info.component';
 import { SharedApproveOfferInfoComponent } from './quick-shared-approve/components/shared-approve-offer-info/shared-approve-offer-info.component';
 import { SharedActionDataComponent } from './quick-shared-approve/components/shared-action-data/shared-action-data.component';
-import { SharedApprverApproverInfoComponent } from './quick-shared-approve/components/shared-apprver-approver-info/shared-apprver-approver-info.component';
+import { SharedApprverApproverInfoComponent } from './quick-shared-approve/components/shared-approve-approver-info/shared-approve-approver-info.component';
 
 @NgModule({
 	declarations: [

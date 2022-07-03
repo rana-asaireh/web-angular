@@ -4,9 +4,9 @@ import { HiringOfferModel, Approver } from '@shared/models/hiring-offer.model';
 import { Approvers } from '@shared/models/public-action-modal';
 
 @Component({
-	selector: 'hyr-shared-apprver-approver-info',
-	templateUrl: './shared-apprver-approver-info.component.html',
-	styleUrls: ['./shared-apprver-approver-info.component.scss'],
+	selector: 'hyr-shared-approve-approver-info',
+	templateUrl: './shared-approve-approver-info.component.html',
+	styleUrls: ['./shared-approve-approver-info.component.scss'],
 })
 export class SharedApprverApproverInfoComponent implements OnInit {
 	@Input() offer!: HiringOfferModel;

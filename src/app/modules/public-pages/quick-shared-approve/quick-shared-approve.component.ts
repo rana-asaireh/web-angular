@@ -9,7 +9,7 @@ import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal
 import { ApplicationDetailService } from '../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PublicAction } from '@shared/models/public-action-modal';
-import { Applicant, JobSeeker } from '../../../shared/models/applicant';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 @Component({
@@ -22,7 +22,6 @@ export class QuickSharedApproveComponent implements OnInit {
 		PROFILE_ACTION: 'profile-action',
 		OFFER_ACTION: 'offer-action',
 	};
-	publicAction!: PublicAction;
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
 	offer!: HiringOfferModel;
@@ -78,37 +77,6 @@ export class QuickSharedApproveComponent implements OnInit {
 		});
 	}
 
-	openOfferActionModal(offerActionData: { offerId: string; action: boolean }): void {
-		const query = `signature=true&approverId=${this.approver._id}`;
-		if (offerActionData.action) {
-			this.applicationDetailService
-				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
-				.subscribe(data => {
-					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-					modal.componentInstance.isSignatureRequired = data.signature;
-					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-					modal.result.then(
-						result => {
-							if (result) {
-								this.acceptOffer(offerActionData.offerId, result);
-							}
-						},
-						() => {},
-					);
-				});
-		} else {
-			const modalReference = this.modalService.open(ReasonInputModalComponent);
-			modalReference.componentInstance.config = this.modalConfigInput;
-			modalReference.componentInstance.enableNotifyCandidate = false;
-			modalReference.result.then(
-				data => {
-					this.rejectOffer(offerActionData.offerId, data.comment);
-				},
-				() => {},
-			);
-		}
-	}
-
 	acceptOffer(
 		offerId: string,
 		approveData: { pad_signature?: string; signature_image: string; reason?: string },
@@ -150,6 +118,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				this.pageInformationReady = false;
 			});
 	}
+
 	openProfileActionModal(action: boolean): void {
 		const modalReference = this.modalService.open(ReasonInputModalComponent);
 		modalReference.componentInstance.config = this.modalConfigInput;
@@ -186,6 +155,37 @@ export class QuickSharedApproveComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	openOfferActionModal(offerActionData: { offerId: string; action: boolean }): void {
+		const query = `signature=true&approverId=${this.approver._id}`;
+		if (offerActionData.action) {
+			this.applicationDetailService
+				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
+				.subscribe(data => {
+					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+					modal.componentInstance.isSignatureRequired = data.signature;
+					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+					modal.result.then(
+						result => {
+							if (result) {
+								this.acceptOffer(offerActionData.offerId, result);
+							}
+						},
+						() => {},
+					);
+				});
+		} else {
+			const modalReference = this.modalService.open(ReasonInputModalComponent);
+			modalReference.componentInstance.config = this.modalConfigInput;
+			modalReference.componentInstance.enableNotifyCandidate = false;
+			modalReference.result.then(
+				data => {
+					this.rejectOffer(offerActionData.offerId, data.comment);
+				},
+				() => {},
+			);
+		}
 	}
 
 	initActionModal(actionType: string, action: boolean): void {
