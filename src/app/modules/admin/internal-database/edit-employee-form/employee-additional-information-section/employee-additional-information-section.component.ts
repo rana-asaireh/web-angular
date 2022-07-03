@@ -115,19 +115,20 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.internalDatabaseFields?.currentValue) {
-			if (this.internalDatabaseFields?.additional_info?.org_structure) {
-				this.orgStructure = {
-					...this.orgStructure,
-					config: {
-						currentOption: {
-							id: -1,
-							key: this.internalDatabaseFields.additional_info.org_structure._id,
-							value: this.internalDatabaseFields.additional_info.org_structure.name,
-						},
+		if (
+			changes.internalDatabaseFields?.currentValue &&
+			this.internalDatabaseFields?.additional_info?.org_structure
+		) {
+			this.orgStructure = {
+				...this.orgStructure,
+				config: {
+					currentOption: {
+						id: -1,
+						key: this.internalDatabaseFields.additional_info.org_structure._id,
+						value: this.internalDatabaseFields.additional_info.org_structure.name,
 					},
-				};
-			}
+				},
+			};
 		}
 	}
 
