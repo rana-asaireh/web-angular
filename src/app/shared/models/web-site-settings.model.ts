@@ -53,6 +53,7 @@ export interface WebsiteSettings {
 	add_job: boolean;
 	multi_factor_authentication: boolean;
 	social_media: SocialMediaSettings;
+	targeted_org_structure_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

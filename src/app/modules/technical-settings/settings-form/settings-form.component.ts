@@ -373,6 +373,21 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+	targetedOrgStructureEnabled: DynamicInput = {
+		key: 'targeted_org_structure_enabled',
+		label: 'technical_settings.targeted_org_structure_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		validations: {
+			exists: true,
+		},
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			isSwitch: true,
+			hideTopLabel: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -493,6 +508,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
 			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.default_language = websiteSettings.default_language;
+			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			this.ref.detectChanges();
@@ -659,6 +675,7 @@ export class SettingsFormComponent implements OnInit {
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,
 				default_language: this.formGroup.value.default_language,
+				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				social_media: this.socialMediaFormGroupValue,
