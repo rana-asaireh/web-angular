@@ -1,5 +1,5 @@
 import { formatDate } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ApplicantDocument } from '@shared/models/applicant';
@@ -15,6 +15,7 @@ import { USER_TYPES } from '@shared/constants/users';
 })
 export class ApplicationDocumentsComponent implements OnInit {
 	@Input() applicationId?: string;
+	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
 	documents: ApplicantDocument[] = [];
 
 	constructor(
@@ -34,6 +35,7 @@ export class ApplicationDocumentsComponent implements OnInit {
 				.subscribe((data: ApplicantDocument[]) => {
 					this.translateRoles(data);
 					this.documents = data;
+					this.documentUpdated.emit({ count: data.length, type: 'updateCounterFromDataBase' });
 				});
 		}
 	}
