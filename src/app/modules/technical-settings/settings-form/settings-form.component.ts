@@ -157,8 +157,21 @@ export class SettingsFormComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
 		},
 	});
+	performanceMeasurementEnabled: DynamicInput = {
+		key: 'performance_measurement_enabled',
+		label: 'technical_settings.performance_measurement_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	canApplyCandidate = new Checkbox({
 		key: 'can_apply_candidate_to_job',
 		label: 'technical_settings.can_apply_candidate_to_job',
@@ -332,6 +345,15 @@ export class SettingsFormComponent implements OnInit {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
+	internalDatabase: DynamicInput = {
+		key: 'internal_database',
+		label: 'technical_settings.internal_database',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
 	};
 	filterByOrg: DynamicInput = {
 		key: 'filter_by_org',
@@ -511,6 +533,11 @@ export class SettingsFormComponent implements OnInit {
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.internal_database = !!websiteSettings.internal_database;
+			this.performanceMeasurementEnabled = {
+				...this.performanceMeasurementEnabled,
+				value: !!websiteSettings.performance_measurement_enabled,
+			};
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -679,6 +706,8 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				social_media: this.socialMediaFormGroupValue,
+				internal_database: this.formGroup.value.internal_database,
+				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

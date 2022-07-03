@@ -75,6 +75,16 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 		key: 'last_grade',
 		label: 'internal_database.last_grade',
 	});
+	performanceMeasurement: DynamicInput = {
+		key: 'performance_measurement',
+		label: 'internal_database.performance_measurement',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+			min: 0,
+			max: 100,
+		},
+	};
 	remark: DynamicInput = {
 		key: 'remark',
 		placeholder: '',
@@ -105,19 +115,20 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.internalDatabaseFields?.currentValue) {
-			if (this.internalDatabaseFields?.additional_info?.org_structure) {
-				this.orgStructure = {
-					...this.orgStructure,
-					config: {
-						currentOption: {
-							id: -1,
-							key: this.internalDatabaseFields.additional_info.org_structure._id,
-							value: this.internalDatabaseFields.additional_info.org_structure.name,
-						},
+		if (
+			changes.internalDatabaseFields?.currentValue &&
+			this.internalDatabaseFields?.additional_info?.org_structure
+		) {
+			this.orgStructure = {
+				...this.orgStructure,
+				config: {
+					currentOption: {
+						id: -1,
+						key: this.internalDatabaseFields.additional_info.org_structure._id,
+						value: this.internalDatabaseFields.additional_info.org_structure.name,
 					},
-				};
-			}
+				},
+			};
 		}
 	}
 

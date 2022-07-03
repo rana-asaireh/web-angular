@@ -54,6 +54,7 @@ export interface WebsiteSettings {
 	multi_factor_authentication: boolean;
 	social_media: SocialMediaSettings;
 	targeted_org_structure_enabled: boolean;
+	performance_measurement_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

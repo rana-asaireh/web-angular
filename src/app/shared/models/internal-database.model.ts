@@ -15,6 +15,7 @@ export interface AdditionalInfo {
 	employee_email?: string;
 	latest_position?: string;
 	org_structure?: OrgStructure;
+	performance_measurement?: number;
 }
 
 export interface KeyTalent {
