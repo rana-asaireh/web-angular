@@ -3,9 +3,10 @@
 		<hyr-shared-action-data
 			*ngIf="pageInformationReady"
 			[actionType]="actionType"
-			[jobseeker]="jobseeker"
+			[jobSeeker]="jobSeeker"
 			[offer]="offer"
 			[jobPost]="jobPost"
+			[pageActions]="PUBLIC_PAGE_ACTIONS"
 		></hyr-shared-action-data>
 	</div>
 	<div *ngIf="!pageInformationReady">

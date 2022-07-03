@@ -15,26 +15,18 @@
 		</div>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobPost.basic_details.title">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
-			'man_power_plan.job_name' | translate
-		}}</label>
-		<input
-			disabled
-			type="email"
-			class="form-control"
-			id="exampleFormControlInput1"
-			[value]="jobPost.basic_details.title"
-		/>
+		<label for="jobName" class="form-label text-headings">{{ 'man_power_plan.job_name' | translate }}</label>
+		<input disabled type="text" class="form-control" id="jobName" [value]="jobPost.basic_details.title" />
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobPost.basic_details.org_structure.name">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
+		<label for="jobOrgStructureName" class="form-label text-headings">{{
 			'man_power_plan.job_org_str_name' | translate
 		}}</label>
 		<input
 			disabled
-			type="email"
+			type="text"
 			class="form-control"
-			id="exampleFormControlInput1"
+			id="jobOrgStructureName"
 			[value]="jobPost.basic_details.org_structure.name"
 		/>
 	</div>

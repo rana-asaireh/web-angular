@@ -9,12 +9,12 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	styleUrls: ['./shared-action-data.component.scss'],
 })
 export class SharedActionDataComponent {
-	PUBLIC_PAGE_ACTIONS = {
-		PROFILE_ACTION: 'profile-action',
-		OFFER_ACTION: 'offer-action',
-	};
-	@Input() jobseeker!: JobSeeker;
+	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() offer!: HiringOfferModel;
 	@Input() actionType!: string;
+	@Input() pageActions!: {
+		PROFILE_ACTION: string;
+		OFFER_ACTION: string;
+	};
 }

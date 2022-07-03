@@ -4,16 +4,16 @@
 	</div>
 	<div class="bg-white row mt-4">
 		<div class="col-lg-8 border-bottom pb-3 mb-5">
-			<hyr-shared-approve-user-info [jobseeker]="jobseeker"></hyr-shared-approve-user-info>
+			<hyr-shared-approve-user-info [jobSeeker]="jobSeeker"></hyr-shared-approve-user-info>
 		</div>
-		<div class="col-lg-4" *ngIf="actionType === PUBLIC_PAGE_ACTIONS.OFFER_ACTION">
+		<div class="col-lg-4" *ngIf="actionType === pageActions.OFFER_ACTION">
 			<hyr-shared-apprver-approver-info [offer]="offer"></hyr-shared-apprver-approver-info>
 		</div>
 	</div>
 	<div class="bg-white mt-8 col-lg-8 bottom pb-3 mb-5">
 		<hyr-shared-approve-job-info [jobPost]="jobPost"></hyr-shared-approve-job-info>
 	</div>
-	<div class="col-lg-8" *ngIf="actionType === PUBLIC_PAGE_ACTIONS.OFFER_ACTION">
+	<div class="col-lg-8" *ngIf="actionType === pageActions.OFFER_ACTION">
 		<hyr-shared-approve-offer-info [offer]="offer"></hyr-shared-approve-offer-info>
 	</div>
 </div>

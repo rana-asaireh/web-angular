@@ -24,7 +24,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	};
 	publicAction!: PublicAction;
 	application!: Applicant;
-	jobseeker!: JobSeeker;
+	jobSeeker!: JobSeeker;
 	offer!: HiringOfferModel;
 	jobPost!: JobPostGETModel;
 	approver!: Admin;
@@ -70,7 +70,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		this.applicationDetailService.getSharedOfferDetails(id).subscribe((data: PublicAction) => {
 			this.application = data.job_application;
 			this.offer = data.offer;
-			this.jobseeker = data.job_application.jobseeker;
+			this.jobSeeker = data.job_application.jobseeker;
 			this.jobPost = data.job_application.job_post;
 			this.approver = data.approver;
 			this.actionType = data.action;

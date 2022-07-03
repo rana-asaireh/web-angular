@@ -14,13 +14,13 @@
 			</div>
 		</div>
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker.full_name">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.full_name">
 		<label for="candidateName" class="form-label text-headings">{{
 			'job_seeker.candidate_name' | translate
 		}}</label>
-		<input disabled type="email" class="form-control" id="candidateName" [value]="jobseeker.full_name" />
+		<input disabled type="email" class="form-control" id="candidateName" [value]="jobSeeker.full_name" />
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker?.nationality">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker?.nationality">
 		<label for="candidateNationality" class="form-label text-headings">{{
 			'job_seeker.nationality' | translate
 		}}</label>
@@ -29,14 +29,14 @@
 			type="email"
 			class="form-control"
 			id="candidateNationality"
-			[value]="jobseeker.nationality.job_post"
+			[value]="jobSeeker.nationality.job_post"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseekerAge">
 		<label for="candidateAge" class="form-label text-headings">{{ 'job_seeker.age' | translate }}</label>
 		<input disabled type="email" class="form-control" id="candidateAge" [value]="jobseekerAge" />
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker?.gender">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker?.gender">
 		<label for="candidateGender" class="form-label text-headings">{{ 'job_seeker.gender' | translate }}</label>
 		<input
 			disabled
@@ -44,37 +44,37 @@
 			class="form-control"
 			id="candidateGender"
 			placeholder="Enter"
-			[value]="jobseeker.gender.job_post"
+			[value]="jobSeeker.gender.job_post"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker?.highest_education">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker?.highest_education">
 		<label for="candidateEmail" class="form-label text-headings">{{ 'job_seeker.education' | translate }}</label>
 		<input
 			disabled
 			type="email"
 			class="form-control"
 			id="candidateEmail"
-			[value]="jobseeker.highest_education.job_post"
+			[value]="jobSeeker.highest_education.job_post"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker.education_information[0]?.field_of_study">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.education_information[0]?.field_of_study">
 		<label for="candidateEducation" class="form-label text-headings">{{ 'job_seeker.major' | translate }}</label>
 		<input
 			disabled
 			type="email"
 			class="form-control"
 			id="candidateEducation"
-			[value]="jobseeker.education_information[0]?.field_of_study?.job_seeker"
+			[value]="jobSeeker.education_information[0]?.field_of_study?.job_seeker"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker.education_information[0]?.grade">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker.education_information[0]?.grade">
 		<label for="candidateEducationGrade" class="form-label text-headings">{{ 'job_seeker.gpa' | translate }}</label>
 		<input
 			disabled
 			type="email"
 			class="form-control"
 			id="candidateEducationGrade"
-			[value]="jobseeker.education_information[0]?.grade"
+			[value]="jobSeeker.education_information[0]?.grade"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="lastEmployerName">

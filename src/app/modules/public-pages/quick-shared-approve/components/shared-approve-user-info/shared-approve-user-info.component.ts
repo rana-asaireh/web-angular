@@ -2,36 +2,33 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobSeeker } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-shared-approve-user-info',
 	templateUrl: './shared-approve-user-info.component.html',
 	styleUrls: ['./shared-approve-user-info.component.scss'],
 })
 export class SharedApproveUserInfoComponent implements OnInit {
-	@Input() jobseeker!: JobSeeker;
+	@Input() jobSeeker!: JobSeeker;
 	jobseekerAge = 0;
 	yearOfExperience = 0;
 	lastEmployerName = '';
-	lang = 'EN';
 
-	constructor(private router: Router, private currentUserService: CurrentUserService) {}
+	constructor(private router: Router) {}
 
 	ngOnInit(): void {
-		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.jobseekerAge = this.calculateAge(new Date(this.jobseeker.date_of_birth));
+		this.jobseekerAge = this.calculateAge(new Date(this.jobSeeker.date_of_birth));
 		this.yearOfExperience = this.calculateYearOfExperience();
 	}
 
 	navigateToUserDetailsPage(): void {
-		this.router.navigate([`/admin/talent-acquisition/candidate-search/profile/${this.jobseeker._id}`]);
+		this.router.navigate([`/admin/talent-acquisition/candidate-search/profile/${this.jobSeeker._id}`]);
 	}
 
 	calculateYearOfExperience(): number {
 		let totalDays = 0;
 		let tempDaysLength = Number.MAX_VALUE;
-		if (this.jobseeker.work_experiences.length) {
-			this.jobseeker.work_experiences.forEach((workExperience: WorkExperience) => {
+		if (this.jobSeeker.work_experiences.length) {
+			this.jobSeeker.work_experiences.forEach((workExperience: WorkExperience) => {
 				if (workExperience.currently_working) {
 					this.lastEmployerName = workExperience.company;
 					totalDays += Math.abs(
