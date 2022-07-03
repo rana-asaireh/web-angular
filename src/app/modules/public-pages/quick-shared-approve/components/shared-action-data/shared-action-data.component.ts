@@ -14,7 +14,7 @@ export class SharedActionDataComponent {
 		OFFER_ACTION: 'offer-action',
 	};
 	@Input() jobseeker!: JobSeeker;
-	@Input() jobpost!: JobPostGETModel;
+	@Input() jobPost!: JobPostGETModel;
 	@Input() offer!: HiringOfferModel;
 	@Input() actionType!: string;
 }

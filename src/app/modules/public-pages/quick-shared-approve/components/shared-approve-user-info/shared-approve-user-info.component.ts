@@ -54,7 +54,6 @@ export class SharedApproveUserInfoComponent implements OnInit {
 				}
 			});
 		}
-		console.log(Math.ceil(totalDays / 365));
 		return Math.ceil(totalDays / 365);
 	}
 

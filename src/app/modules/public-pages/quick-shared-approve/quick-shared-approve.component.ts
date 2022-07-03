@@ -26,9 +26,9 @@ export class QuickSharedApproveComponent implements OnInit {
 	application!: Applicant;
 	jobseeker!: JobSeeker;
 	offer!: HiringOfferModel;
-	jobpost!: JobPostGETModel;
+	jobPost!: JobPostGETModel;
 	approver!: Admin;
-	pageInforamtionReady = false;
+	pageInformationReady = false;
 	actionType = '';
 	actionToken = '';
 	isApproveReasonRequired = false;
@@ -71,36 +71,38 @@ export class QuickSharedApproveComponent implements OnInit {
 			this.application = data.job_application;
 			this.offer = data.offer;
 			this.jobseeker = data.job_application.jobseeker;
-			this.jobpost = data.job_application.job_post;
+			this.jobPost = data.job_application.job_post;
 			this.approver = data.approver;
 			this.actionType = data.action;
-			this.pageInforamtionReady = true;
+			this.pageInformationReady = true;
 		});
 	}
 
-	openOfferActionModal(offerId: string, action: boolean): void {
+	openOfferActionModal(offerActionData: { offerId: string; action: boolean }): void {
 		const query = `signature=true&approverId=${this.approver._id}`;
-		if (action) {
-			this.applicationDetailService.requiredApproveOfferFields({ offerId, query }).subscribe(data => {
-				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-				modal.componentInstance.isSignatureRequired = data.signature;
-				modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-				modal.result.then(
-					result => {
-						if (result) {
-							this.acceptOffer(offerId, result);
-						}
-					},
-					() => {},
-				);
-			});
+		if (offerActionData.action) {
+			this.applicationDetailService
+				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
+				.subscribe(data => {
+					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+					modal.componentInstance.isSignatureRequired = data.signature;
+					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+					modal.result.then(
+						result => {
+							if (result) {
+								this.acceptOffer(offerActionData.offerId, result);
+							}
+						},
+						() => {},
+					);
+				});
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent);
 			modalReference.componentInstance.config = this.modalConfigInput;
 			modalReference.componentInstance.enableNotifyCandidate = false;
 			modalReference.result.then(
 				data => {
-					this.rejectOffer(offerId, data.comment);
+					this.rejectOffer(offerActionData.offerId, data.comment);
 				},
 				() => {},
 			);
@@ -125,7 +127,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.pageInforamtionReady = false;
+				this.pageInformationReady = false;
 			});
 	}
 
@@ -145,7 +147,7 @@ export class QuickSharedApproveComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.pageInforamtionReady = false;
+				this.pageInformationReady = false;
 			});
 	}
 	openProfileActionModal(action: boolean): void {
@@ -165,7 +167,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.pageInforamtionReady = false;
+							this.pageInformationReady = false;
 						});
 				} else {
 					this.talentAcquisitionService
@@ -178,7 +180,7 @@ export class QuickSharedApproveComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.pageInforamtionReady = false;
+							this.pageInformationReady = false;
 						});
 				}
 			},
@@ -187,23 +189,21 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	initActionModal(actionType: string, action: boolean): void {
+		const textAreaLabel = action ? 'talent_acquisition.comment' : 'talent_acquisition.reject_reason';
 		const actionModalInit = {
 			[this.PUBLIC_PAGE_ACTIONS.PROFILE_ACTION]: {
 				title: action ? 'talent_acquisition.accept_profile' : 'talent_acquisition.reject_profile',
-				textAreaLabel: action ? 'talent_acquisition.comment' : 'talent_acquisition.reason_for_rejection',
 				commentRequired: !action,
 				confirmButtonLabel: 'talent_acquisition.save',
 			},
 			[this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION]: {
-				title: action ? 'talent_acquisition.accept_profile' : 'talent_acquisition.reject_offer',
-				textAreaLabel: action ? 'talent_acquisition.comment' : 'talent_acquisition.reject_reason',
+				title: action ? 'talent_acquisition.accept_offer' : 'talent_acquisition.reject_offer',
 				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
 				commentRequired: !action,
 			},
 		};
-
 		this.modalConfigInput.labels.modalTitle = actionModalInit[actionType].title;
-		this.modalConfigInput.labels.textAreaLabel = actionModalInit[actionType].textAreaLabel;
+		this.modalConfigInput.labels.textAreaLabel = textAreaLabel;
 		this.modalConfigInput.validation.required = actionModalInit[actionType].commentRequired;
 		this.modalConfigInput.labels.confirmButtonLabel = actionModalInit[actionType].confirmButtonLabel;
 	}
@@ -216,7 +216,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				this.openProfileActionModal(action);
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION:
-				this.openOfferActionModal(this.offer._id, action);
+				this.openOfferActionModal({ offerId: this.offer._id, action });
 				break;
 		}
 	}

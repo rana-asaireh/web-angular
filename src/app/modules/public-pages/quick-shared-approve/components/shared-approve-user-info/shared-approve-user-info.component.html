@@ -14,94 +14,79 @@
 			</div>
 		</div>
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker.full_name">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker.full_name">
+		<label for="candidateName" class="form-label text-headings">{{
 			'job_seeker.candidate_name' | translate
 		}}</label>
-		<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="jobseeker.full_name" />
+		<input disabled type="email" class="form-control" id="candidateName" [value]="jobseeker.full_name" />
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker?.nationality">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker?.nationality">
+		<label for="candidateNationality" class="form-label text-headings">{{
 			'job_seeker.nationality' | translate
 		}}</label>
 		<input
 			disabled
 			type="email"
 			class="form-control"
-			id="exampleFormControlInput1"
+			id="candidateNationality"
 			[value]="jobseeker.nationality.job_post"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseekerAge">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
-			'job_seeker.age' | translate
-		}}</label>
-		<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="jobseekerAge" />
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseekerAge">
+		<label for="candidateAge" class="form-label text-headings">{{ 'job_seeker.age' | translate }}</label>
+		<input disabled type="email" class="form-control" id="candidateAge" [value]="jobseekerAge" />
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker?.gender">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
-			'job_seeker.gender' | translate
-		}}</label>
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker?.gender">
+		<label for="candidateGender" class="form-label text-headings">{{ 'job_seeker.gender' | translate }}</label>
 		<input
 			disabled
 			type="email"
 			class="form-control"
-			id="exampleFormControlInput1"
+			id="candidateGender"
 			placeholder="Enter"
 			[value]="jobseeker.gender.job_post"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker?.highest_education">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
-			'job_seeker.education' | translate
-		}}</label>
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker?.highest_education">
+		<label for="candidateEmail" class="form-label text-headings">{{ 'job_seeker.education' | translate }}</label>
 		<input
 			disabled
 			type="email"
 			class="form-control"
-			id="exampleFormControlInput1"
+			id="candidateEmail"
 			[value]="jobseeker.highest_education.job_post"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker.education_information[0]?.field_of_study">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
-			'job_seeker.major' | translate
-		}}</label>
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker.education_information[0]?.field_of_study">
+		<label for="candidateEducation" class="form-label text-headings">{{ 'job_seeker.major' | translate }}</label>
 		<input
 			disabled
 			type="email"
 			class="form-control"
-			id="exampleFormControlInput1"
+			id="candidateEducation"
 			[value]="jobseeker.education_information[0]?.field_of_study?.job_seeker"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="jobseeker.education_information[0]?.grade">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
-			'job_seeker.gpa' | translate
-		}}</label>
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseeker.education_information[0]?.grade">
+		<label for="candidateEducationGrade" class="form-label text-headings">{{ 'job_seeker.gpa' | translate }}</label>
 		<input
 			disabled
 			type="email"
 			class="form-control"
-			id="exampleFormControlInput1"
+			id="candidateEducationGrade"
 			[value]="jobseeker.education_information[0]?.grade"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="lastEmployerName">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="lastEmployerName">
+		<label for="candidateWorkCompany" class="form-label text-headings">{{
 			'job_seeker.current_employer_name' | translate
 		}}</label>
-		<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="lastEmployerName" />
+		<input disabled type="email" class="form-control" id="candidateWorkCompany" [value]="lastEmployerName" />
 	</div>
-	<div class="col-lg-4 col-md-6 mb-3" *ngIf="yearOfExperience">
-		<label for="exampleFormControlInput1" class="form-label text-headings">{{
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="yearOfExperience">
+		<label for="Candidateyearsofexperience" class="form-label text-headings">{{
 			'job_seeker.years_of_experience' | translate
 		}}</label>
-		<input disabled type="email" class="form-control" id="exampleFormControlInput1" [value]="yearOfExperience" />
+		<input disabled type="email" class="form-control" id="Candidateyearsofexperience" [value]="yearOfExperience" />
 	</div>
-	<!-- <div class="col-md-12 mb-4">
-			<div class="mt-5 border-top pt-3">
-				<button class="btn btn-primary">Create</button>
-			</div>
-		</div> -->
 </div>

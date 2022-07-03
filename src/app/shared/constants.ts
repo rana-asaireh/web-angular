@@ -550,7 +550,7 @@ export const SUBMISSION_STATUS = {
 	COMPLETED: 'completed',
 };
 
-export const OFFER_SUBMISSION_STATUS = {
+export const ACTION_STATUS = {
 	PENDING: 'pending',
 	ACCEPTED: 'accepted',
 	REJECTED: 'rejected',

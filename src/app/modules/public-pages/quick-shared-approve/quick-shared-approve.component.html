@@ -1,19 +1,19 @@
 <div class="bg-white p-5">
-	<div *ngIf="pageInforamtionReady">
+	<div *ngIf="pageInformationReady">
 		<hyr-shared-action-data
-			*ngIf="pageInforamtionReady"
+			*ngIf="pageInformationReady"
 			[actionType]="actionType"
 			[jobseeker]="jobseeker"
 			[offer]="offer"
-			[jobpost]="jobpost"
+			[jobPost]="jobPost"
 		></hyr-shared-action-data>
 	</div>
-	<div *ngIf="!pageInforamtionReady">
+	<div *ngIf="!pageInformationReady">
 		<span class="w-100 text-center fs-20">{{
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
 	</div>
-	<div class="d-md-flex w-md-25 d-flex justify-content-md-start mt-5" *ngIf="pageInforamtionReady">
+	<div class="d-md-flex w-md-25 d-flex justify-content-md-start mt-5" *ngIf="pageInformationReady">
 		<hyr-button
 			type="button"
 			classes="btn-outline-success btn-sm px-3 mr-2"
