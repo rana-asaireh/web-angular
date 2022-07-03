@@ -1692,6 +1692,10 @@
 		"Document": "المستند"
 	},
 	"job_seeker": {
+		"major": "التخصص",
+		"candidate_name": "اسم المرشح",
+		"gpa": "المعدل التراكمي",
+		"current_employer_name" : "اسم صاحب العمل الحالي",
 		"view_job_details_button": "تفاصيل الوظيفة",
 		"interview_details": "تفاصيل المقابلة",
 		"contact_details": "معلومات التواصل",
@@ -2110,6 +2114,8 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"job_name":"اسم الؤظيفة",
+        "job_org_str_name": "اسم الهيكل التنظيمي الوظيفي",
 		"no_job_selected": "لا يوجد وظائف محددة",
 		"add_recruiters_to_this_job": "إضافة مسؤولين تؤظيف لهذه الوظيفة",
 		"generate_report": "اصدار تقرير",
@@ -2355,7 +2361,12 @@
 		"targeted_org_structure": "الهيكليات المستهدفة"
 	},
 	"talent_acquisition": {
-		"your_feedback_already_submitted": "تم إرسال ملاحظاتك بالفعل",
+		"view_user_details": "عرض تفاصيل المستخدم",
+		"offer_approval":"الموافقة على العرض",
+		"candidate_information": "معلومات المرشح",
+        "job_information":"معلومات الؤظيفة",
+		"approval_status": "حالة القبول",
+		"your_feedback_already_submitted": "شكرا لك على تقديم تعليقاتك",
 		"accept_candidate_profile": "قبول ملف المرشح",
 		"reject_candidate_profile": "رفض ملف المرشح",
 		"candidate_name": "اسم المرشح",

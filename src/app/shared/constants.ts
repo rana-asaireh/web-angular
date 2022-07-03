@@ -76,10 +76,6 @@ export const INTERVIEW_TIME_TYPE = {
 
 export const INTERVIEW_CHANNEL = { ONLINE: 'Online', FACE_TO_FACE: 'Face to Face' };
 
-export enum PUBLIC_PAGE_ACTIONS {
-	PROFILE_ACTION = 'profile-action',
-}
-
 export const STAGE_ACTIONS = {
 	APPLIED: 'applied',
 	REVIEWED: 'reviewed',
@@ -549,4 +545,12 @@ export const SUBMISSION_STATUS = {
 	REJECTED: 'rejected',
 	STARTED: 'started',
 	COMPLETED: 'completed',
+};
+
+export const ACTION_STATUS = {
+	PENDING: 'pending',
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
+	WAITING: 'waiting',
+	UNKNOWN: 'Unknown',
 };

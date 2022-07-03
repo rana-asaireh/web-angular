@@ -1,0 +1,33 @@
+<div class="row">
+	<div class="col-md-12 mb-4">
+		<div class="row">
+			<div class="col-md-9">
+				<h3 class="fs-18">{{ 'talent_acquisition.job_information' | translate }}</h3>
+			</div>
+			<div class="col-md-3">
+				<hyr-button
+					classes="btn-primary"
+					type="button"
+					(clicked)="navigateToJobDetailsPage()"
+					label="talent_acquisition.view_job_details"
+				></hyr-button>
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobPost.basic_details.title">
+		<label for="jobName" class="form-label text-headings">{{ 'man_power_plan.job_name' | translate }}</label>
+		<input disabled type="text" class="form-control" id="jobName" [value]="jobPost.basic_details.title" />
+	</div>
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobPost.basic_details.org_structure.name">
+		<label for="jobOrgStructureName" class="form-label text-headings">{{
+			'man_power_plan.job_org_str_name' | translate
+		}}</label>
+		<input
+			disabled
+			type="text"
+			class="form-control"
+			id="jobOrgStructureName"
+			[value]="jobPost.basic_details.org_structure.name"
+		/>
+	</div>
+</div>
