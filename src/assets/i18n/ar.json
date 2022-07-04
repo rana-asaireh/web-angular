@@ -1940,7 +1940,8 @@
         "question_submitted_successfully": "تم تقديم السؤال بنجاح",
         "assessment_completed_successfully": "تم إنهاء الاختبار",
         "you_have_no_scheduled_assessments_yet": "ليس لديك اي اختبارات",
-		"view_documents":"عرض الوثائق"
+		"view_documents":"عرض الوثائق",
+		"withdraw_button_title": "سحب الطلب الوظيفي"
 	},
 	"others": {
         "asc": "تصاعدي",
