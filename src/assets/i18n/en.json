@@ -1446,7 +1446,8 @@
             "set_as_background": "Set As Background",
             "same_field_already_added": "Composite Contains Same Field Already Added",
             "flat_field": "Flat Field",
-            "dynamic_document": "Dynamic Document"
+            "dynamic_document": "Dynamic Document",
+            "accept_custom_values":"Accept custom values"
         },
         "dictionary": {
             "create_new": "Create New",

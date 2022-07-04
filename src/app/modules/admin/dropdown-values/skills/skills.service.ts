@@ -13,6 +13,8 @@ export class SkillsService {
 			name,
 			type,
 			order,
+			job_seeker: name,
+			job_post: name,
 		});
 	}
 	updateStatus(id: string, name: string, type: string, order: number): Observable<any> {
