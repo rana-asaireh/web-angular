@@ -23,6 +23,10 @@ export class SharedActionDataComponent implements OnInit {
 	constructor(private translateService: TranslateService) {}
 
 	ngOnInit(): void {
+		this.setPageTitle();
+	}
+
+	setPageTitle(): void {
 		switch (this.actionType) {
 			case this.pageActions.OFFER_ACTION:
 				this.pageTitle = this.translateService.instant('talent_acquisition.offer_approval');
