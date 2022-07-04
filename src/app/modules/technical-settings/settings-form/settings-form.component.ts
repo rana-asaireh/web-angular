@@ -41,7 +41,7 @@ import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
-	meetingSetting!: OnlineMeetingOption;
+	meetingSetting: OnlineMeetingOption | object = {};
 	socialMediaFormGroupValue: SocialMediaSettings = {
 		show_facebook_icon: false,
 		show_twitter_icon: false,
@@ -837,7 +837,9 @@ export class SettingsFormComponent implements OnInit {
 	updateSocialMediaFormValue($socialMediaFormGroupValue: { socialMediaFormValue: SocialMediaSettings }): void {
 		this.socialMediaFormGroupValue = $socialMediaFormGroupValue.socialMediaFormValue;
 	}
-	updateMeetingInterviewForm($event: { value: OnlineMeetingOption }): void {
-		this.meetingSetting = $event?.value;
+	updateMeetingInterviewForm($event: { key: string; values: OnlineMeetingOption }): void {
+		if ($event.values) {
+			this.meetingSetting[$event.key] = $event?.values;
+		}
 	}
 }
