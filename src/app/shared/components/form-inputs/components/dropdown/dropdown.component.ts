@@ -4,6 +4,8 @@ import { InputBase } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { DEBOUNCE_TIME } from '@shared/constants';
+import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-dropdown',
@@ -29,7 +31,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
 
-	constructor() {
+	constructor(private skillService: SkillsService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -95,7 +97,46 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	// for tags menu
 	addNewTag(name: string): any {
-		return name;
+		//  TODO:: generic request for all dropdown values, the code of skill service should be removed when backend is reimplemented and should be replaced with the code below
+		// this.dropdownListService
+		// 			.createItem(this.dropdownKey, {
+		// 				name: valueToLookFor,
+		// 				type: USER_TYPES.JOB_SEEKER,
+		// 				order: 0,
+		// 				job_seeker: valueToLookFor,
+		// 			})
+		// 			.subscribe(data => {
+		// 							this.input.options?.unshift({
+		// 			id: this.input.options.length,
+		// 			key: data._id,
+		// 			value: data.job_post,
+		// 		});
+
+		// 		resolve({
+		// 			id: this.input?.options?.length,
+		// 			key: data._id,
+		// 			value: data.job_post,
+		// 		});
+		// 	});
+		if (this.input?.config?.can_accept_custom_values) {
+			return new Promise(resolve => {
+				this.skillService.createStatus(name, USER_TYPES.JOB_SEEKER, 0).subscribe(data => {
+					this.input.options?.unshift({
+						id: this.input.options.length,
+						key: data._id,
+						value: data.job_post,
+					});
+
+					resolve({
+						id: this.input?.options?.length,
+						key: data._id,
+						value: data.job_post,
+					});
+				});
+			});
+		} else {
+			return name;
+		}
 	}
 
 	scrolledToEnd(): void {

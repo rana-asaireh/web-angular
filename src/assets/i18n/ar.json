@@ -1420,7 +1420,8 @@
 			"set_as_background": "وضع كخلفية",
 			"composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
 			"same_field_already_added": "الحقل المركب يحتوي نفس الحقل مضاف مسبقا",
-			"flat_field": "حقل مسطح"
+			"flat_field": "حقل مسطح",
+			"accept_custom_values":"السماح بإدخال قيم مضافة من قبل المستخدم"
 		},
 		"dictionary": {
 			"dictionary": "القاموس",
