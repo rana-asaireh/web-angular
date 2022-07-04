@@ -1050,12 +1050,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		});
 		this.targetedOrgStructures = {
 			...this.targetedOrgStructures,
-			options: this.orgStructureList.map(orgStructure => {
-				return {
-					_id: orgStructure._id,
-					option: orgStructure.name,
-				};
-			}),
+			options: this.orgStructureList
+				.filter((org: OrgStructure) => !org.deleted)
+				.map(orgStructure => {
+					return {
+						_id: orgStructure._id,
+						option: orgStructure.name,
+					};
+				}),
 		};
 	}
 
