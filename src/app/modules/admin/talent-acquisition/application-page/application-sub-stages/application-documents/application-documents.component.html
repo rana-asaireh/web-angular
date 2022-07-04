@@ -1,25 +1,23 @@
 <div class="h-100 d-flex flex-column">
-	<div class="border-bottom p-3 d-flex justify-content-between">
-		<h2 class="heading-text fs-20 m-0">{{ 'others.all_documents' | translate }}</h2>
+	<div class="border-bottom justify-content-between align-items-center mb-1 p-3 d-flex">
+		<div>{{ 'others.all_documents' | translate }}</div>
 		<hyr-button
 			*ngIf="documents.length > 0"
 			label="others.download_all"
-			classes="btn-primary btn-sm"
+			classes="btn-primary"
 			(clicked)="downloadAllFiles()"
 		></hyr-button>
 	</div>
-	<div class="p-3 scroll overflow-y-auto custom-scroll-bar">
-		<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
-		<div class="row" *ngIf="documents?.length">
-			<div *ngFor="let document of documents" class="document-card col-md-12 w-100 border p-2 mb-3">
-				<hyr-list-card
-					[label]="renderLabel(document)"
-					[canDelete]="false"
-					[canEdit]="false"
-					[canDownload]="true"
-					(download)="downloadFile(document)"
-				></hyr-list-card>
-			</div>
+	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
+	<div class="mx-n1" *ngIf="documents?.length">
+		<div *ngFor="let document of documents" class="p-1 document-card">
+			<hyr-list-card
+				[label]="renderLabel(document)"
+				[canDelete]="false"
+				[canEdit]="false"
+				[canDownload]="true"
+				(download)="downloadFile(document)"
+			></hyr-list-card>
 		</div>
 	</div>
 </div>
