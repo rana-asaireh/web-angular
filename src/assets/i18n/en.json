@@ -4337,8 +4337,11 @@
         "targeted_org_structure_enabled": "Targeted organization structure enabled",
         "performance_measurement_enabled": "Performance Measurement Enabled",
         "internal_database": "Internal Database",
-        "show_gulf_icon": "Share through Naukrigulf ",
-        "can_see_all_uploaded_documents":"Can see all uploaded documents"
+        "can_see_all_uploaded_documents":"Can see all uploaded documents",
+        "google_meet":"Google Meet",
+        "zoom":"Zoom",
+        "webex":"Cisco Webex",
+        "other":"Other"
     },
     "internal_database": {
         "current_status": "Current Status",

@@ -4101,7 +4101,7 @@
 		"date_of_birth": "تاريخ_الميلاد",
 		"marital_status": "الحالة_الزوجبة",
 		"microsoft_teams": {
-			"title": "Microsoft Teams",
+			"title": "مايكروسوفت تيمز",
 			"enabled": "فعال",
 			"api_link": "لنك الAPI",
 			"client_id": "رقم العميل"
@@ -4135,6 +4135,10 @@
         "show_linkedIn_icon": "مشاركة عبر لينكد ان ",
         "show_email_icon": "مشاركة عبر البريد الالكتروني ",
         "show_gulf_icon": "مشاركة عبر نوكري غلف ",
+		"google_meet":"جوجل ميت",
+        "zoom":"زووم",
+        "webex":"سيسكو ويب اكس",
+        "other":"اخرى",
 		"targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
 		"performance_measurement_enabled": "تفعيل قياس الأداء",
         "internal_database": "قاعدة البيانات الداخلية",
