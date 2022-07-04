@@ -13,7 +13,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnChanges {
 	zoomFormGroup = new FormGroup({});
 	meetFormGroup = new FormGroup({});
-	MicrosoftFormGroup = new FormGroup({});
+	microsoftFormGroup = new FormGroup({});
 	webexFormGroup = new FormGroup({});
 	otherFormGroup = new FormGroup({});
 	@Output() FormUpdated: EventEmitter<any> = new EventEmitter();
@@ -105,7 +105,7 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 	ngOnChanges(): void {
 		if (this.websiteSettings?.online_meeting) {
 			this.zoomFormGroup.patchValue(this.websiteSettings.online_meeting[MEETING_LINK_TYPES.ZOOM] ?? {});
-			this.MicrosoftFormGroup.patchValue(
+			this.microsoftFormGroup.patchValue(
 				this.websiteSettings.online_meeting[MEETING_LINK_TYPES.MICROSOFT_TEAMS] ?? {},
 			);
 			this.webexFormGroup.patchValue(this.websiteSettings.online_meeting[MEETING_LINK_TYPES.WEBEX] ?? {});
@@ -124,7 +124,7 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 		this.webexFormGroup.valueChanges.subscribe(() => {
 			this.FormUpdated.emit({ values: this.FormValuesParsed() });
 		});
-		this.MicrosoftFormGroup.valueChanges.subscribe(() => {
+		this.microsoftFormGroup.valueChanges.subscribe(() => {
 			this.FormUpdated.emit({ values: this.FormValuesParsed() });
 		});
 		this.otherFormGroup.valueChanges.subscribe(() => {
@@ -140,7 +140,7 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 			},
 			[MEETING_LINK_TYPES.MICROSOFT_TEAMS]: {
 				type: MEETING_LINK_TYPES.MICROSOFT_TEAMS,
-				...this.MicrosoftFormGroup.getRawValue(),
+				...this.microsoftFormGroup.getRawValue(),
 			},
 			[MEETING_LINK_TYPES.WEBEX]: { type: MEETING_LINK_TYPES.WEBEX, ...this.webexFormGroup.getRawValue() },
 			[MEETING_LINK_TYPES.OTHER]: { type: MEETING_LINK_TYPES.OTHER, ...this.otherFormGroup.getRawValue() },
