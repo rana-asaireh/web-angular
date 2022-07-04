@@ -14,7 +14,7 @@
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
 	</div>
-	<div class="d-md-flex w-md-25 d-flex justify-content-md-start mt-5" *ngIf="pageInformationReady">
+	<div class="d-md-flex w-md-25 d-flex justify-content-md-center mt-5" *ngIf="pageInformationReady">
 		<hyr-button
 			type="button"
 			classes="btn-outline-success btn-sm px-3 mr-2"
@@ -24,7 +24,7 @@
 		</hyr-button>
 		<hyr-button
 			type="button"
-			classes="btn-outline-danger btn-sm px-3 mr-5"
+			classes="btn-outline-danger btn-sm px-3"
 			label="others.reject"
 			(clicked)="openActionModal(actionType, false)"
 		>

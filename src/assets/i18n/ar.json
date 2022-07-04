@@ -2117,6 +2117,7 @@
 	},
 	"man_power_plan": {
 		"job_name":"اسم الؤظيفة",
+		"org_structure_unit": "وحدة الهيكل التنظيمي",
         "job_org_str_name": "اسم الهيكل التنظيمي الوظيفي",
 		"no_job_selected": "لا يوجد وظائف محددة",
 		"add_recruiters_to_this_job": "إضافة مسؤولين تؤظيف لهذه الوظيفة",
@@ -2363,8 +2364,9 @@
 		"targeted_org_structure": "الهيكليات المستهدفة"
 	},
 	"talent_acquisition": {
-		"view_user_details": "عرض تفاصيل المستخدم",
+		"view_candidate_details": "عرض تفاصيل المرشح",
 		"offer_approval":"الموافقة على العرض",
+		"profile_approval" : "الموافقة على الملف الشخصي",
 		"candidate_information": "معلومات المرشح",
         "job_information":"معلومات الؤظيفة",
 		"approval_status": "حالة القبول",

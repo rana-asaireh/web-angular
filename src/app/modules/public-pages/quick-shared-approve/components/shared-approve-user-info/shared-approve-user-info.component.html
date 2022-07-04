@@ -9,7 +9,7 @@
 					classes="btn-primary"
 					type="button"
 					(clicked)="navigateToUserDetailsPage()"
-					label="talent_acquisition.view_user_details"
+					label="talent_acquisition.view_candidate_details"
 				></hyr-button>
 			</div>
 		</div>
@@ -18,7 +18,7 @@
 		<label for="candidateName" class="form-label text-headings">{{
 			'job_seeker.candidate_name' | translate
 		}}</label>
-		<input disabled type="email" class="form-control" id="candidateName" [value]="jobSeeker.full_name" />
+		<input disabled type="text" class="form-control" id="candidateName" [value]="jobSeeker.full_name" />
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker?.nationality">
 		<label for="candidateNationality" class="form-label text-headings">{{
@@ -26,7 +26,7 @@
 		}}</label>
 		<input
 			disabled
-			type="email"
+			type="text"
 			class="form-control"
 			id="candidateNationality"
 			[value]="jobSeeker.nationality.job_post"
@@ -34,13 +34,13 @@
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobseekerAge">
 		<label for="candidateAge" class="form-label text-headings">{{ 'job_seeker.age' | translate }}</label>
-		<input disabled type="email" class="form-control" id="candidateAge" [value]="jobseekerAge" />
+		<input disabled type="text" class="form-control" id="candidateAge" [value]="jobseekerAge" />
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobSeeker?.gender">
 		<label for="candidateGender" class="form-label text-headings">{{ 'job_seeker.gender' | translate }}</label>
 		<input
 			disabled
-			type="email"
+			type="text"
 			class="form-control"
 			id="candidateGender"
 			placeholder="Enter"
@@ -51,7 +51,7 @@
 		<label for="candidateEmail" class="form-label text-headings">{{ 'job_seeker.education' | translate }}</label>
 		<input
 			disabled
-			type="email"
+			type="text"
 			class="form-control"
 			id="candidateEmail"
 			[value]="jobSeeker.highest_education.job_post"
@@ -61,7 +61,7 @@
 		<label for="candidateEducation" class="form-label text-headings">{{ 'job_seeker.major' | translate }}</label>
 		<input
 			disabled
-			type="email"
+			type="text"
 			class="form-control"
 			id="candidateEducation"
 			[value]="jobSeeker.education_information[0]?.field_of_study?.job_seeker"
@@ -71,7 +71,7 @@
 		<label for="candidateEducationGrade" class="form-label text-headings">{{ 'job_seeker.gpa' | translate }}</label>
 		<input
 			disabled
-			type="email"
+			type="text"
 			class="form-control"
 			id="candidateEducationGrade"
 			[value]="jobSeeker.education_information[0]?.grade"
@@ -81,12 +81,12 @@
 		<label for="candidateWorkCompany" class="form-label text-headings">{{
 			'job_seeker.current_employer_name' | translate
 		}}</label>
-		<input disabled type="email" class="form-control" id="candidateWorkCompany" [value]="lastEmployerName" />
+		<input disabled type="text" class="form-control" id="candidateWorkCompany" [value]="lastEmployerName" />
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="yearOfExperience">
 		<label for="CandidateYearsofexperience" class="form-label text-headings">{{
 			'job_seeker.years_of_experience' | translate
 		}}</label>
-		<input disabled type="email" class="form-control" id="CandidateYearsofexperience" [value]="yearOfExperience" />
+		<input disabled type="text" class="form-control" id="CandidateYearsofexperience" [value]="yearOfExperience" />
 	</div>
 </div>
