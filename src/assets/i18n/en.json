@@ -2152,7 +2152,7 @@
     },
     "man_power_plan": {
         "job_name":"Job Name",
-        "Org_structure_unit": "Org structure unit",
+        "org_structure_unit": "Org structure unit",
         "job_org_str_name": "Job Org structure name",
         "no_job_selected": "There's no job selected",
         "add_recruiters_to_this_job": "Add recruiters to this job",

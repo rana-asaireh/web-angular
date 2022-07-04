@@ -2113,7 +2113,7 @@
 	},
 	"man_power_plan": {
 		"job_name":"اسم الؤظيفة",
-		"Org_structure_unit": "وحدة الهيكل التنظيمي",
+		"org_structure_unit": "وحدة الهيكل التنظيمي",
         "job_org_str_name": "اسم الهيكل التنظيمي الوظيفي",
 		"no_job_selected": "لا يوجد وظائف محددة",
 		"add_recruiters_to_this_job": "إضافة مسؤولين تؤظيف لهذه الوظيفة",
