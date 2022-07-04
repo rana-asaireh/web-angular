@@ -16,6 +16,7 @@ import { USER_TYPES } from '@shared/constants/users';
 export class ApplicationDocumentsComponent implements OnInit {
 	@Input() applicationId?: string;
 	@Output() documentUpdated: EventEmitter<any> = new EventEmitter();
+	@Input() isModal = false;
 	documents: ApplicantDocument[] = [];
 
 	constructor(

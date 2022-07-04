@@ -1,4 +1,4 @@
-<div class="bg-white primary-radius light-shadow p-3" *ngIf="jobItem && jobItem.job_post">
+<div class="bg-white primary-radius light-shadow pl-3 pr-3 pb-2 pt-3 mb-2" *ngIf="jobItem && jobItem.job_post">
 	<div class="d-lg-flex justify-content-lg-between mb-2">
 		<div class="d-flex flex-column">
 			<a href="/jobs/details/{{ jobItem.job_post._id }}"
@@ -65,7 +65,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="w-100">
+	<div class="w-100 border-top mt-2">
 		<hyr-arrow-stepper
 			*ngIf="canSeeStages"
 			[steps]="jobItem.job_post.stages_clone"
@@ -109,8 +109,8 @@
 </div>
 
 <ng-template #viewDocumentsModal>
-	<hyr-application-documents [applicationId]="jobItem._id"></hyr-application-documents>
-	<div class="modal-footer justify-content-right">
+	<hyr-application-documents [applicationId]="jobItem._id" [isModal]="true"></hyr-application-documents>
+	<div class="modal-footer justify-content-right mt-3">
 		<hyr-button
 			type="button"
 			classes="btn-outline-primary mr-2"
