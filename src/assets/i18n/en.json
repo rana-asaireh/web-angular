@@ -2152,6 +2152,7 @@
     },
     "man_power_plan": {
         "job_name":"Job Name",
+        "Org_structure_unit": "Org structure unit",
         "job_org_str_name": "Job Org structure name",
         "no_job_selected": "There's no job selected",
         "add_recruiters_to_this_job": "Add recruiters to this job",
@@ -2452,8 +2453,9 @@
         "additional_information": "Additional Information"
     },
     "talent_acquisition": {
-        "view_user_details": "View user details",
+        "view_candidate_details": "View Candidate details",
         "offer_approval":"Offer Approval",
+        "profile_approval" : "Profile Approval",
         "candidate_information": "Candidate Information",
         "job_information":"Job Information",
         "approval_status": "Approval Status",

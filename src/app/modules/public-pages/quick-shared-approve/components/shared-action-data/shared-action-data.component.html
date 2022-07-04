@@ -1,6 +1,12 @@
 <div class="container-fluid">
 	<div class="d-flex align-items-center border-bottom pb-3">
-		<h2 class="fs-18 heading-color">{{ 'talent_acquisition.offer_approval' | translate }}</h2>
+		<h2 class="fs-18 heading-color">
+			{{
+				actionType === pageActions.OFFER_ACTION
+					? ('talent_acquisition.offer_approval' | translate)
+					: ('talent_acquisition.profile_approval' | translate)
+			}}
+		</h2>
 	</div>
 	<div class="bg-white row mt-4">
 		<div class="col-lg-8 border-bottom pb-3 mb-5">

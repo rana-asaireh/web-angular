@@ -30,4 +30,10 @@
 			[value]="jobPost.basic_details.org_structure.name"
 		/>
 	</div>
+	<div class="col-lg-4 col-md-12 mb-3" *ngFor="let unit of jobPost.basic_details.org_structure_units; let i = index">
+		<label for="OrgStructureUnit" class="form-label text-headings"
+			>{{ 'man_power_plan.Org_structure_unit' | translate }} {{ +(i + 1) }}</label
+		>
+		<input disabled type="text" class="form-control" id="OrgStructureUnit" [value]="jobPost.basic_details.title" />
+	</div>
 </div>
