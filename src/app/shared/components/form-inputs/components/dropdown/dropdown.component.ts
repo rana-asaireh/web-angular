@@ -134,9 +134,8 @@ export class DropdownComponent implements OnInit, OnChanges {
 					});
 				});
 			});
-		} else {
-			return name;
 		}
+		return name;
 	}
 
 	scrolledToEnd(): void {

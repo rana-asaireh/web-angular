@@ -237,7 +237,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 						});
 					}
 				}
-				console.log(this.inputData.config);
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
