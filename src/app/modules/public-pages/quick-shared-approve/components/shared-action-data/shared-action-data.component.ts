@@ -19,21 +19,22 @@ export class SharedActionDataComponent implements OnInit {
 		OFFER_ACTION: string;
 	};
 	pageTitle = '';
+	actionModalInit!: any;
 
 	constructor(private translateService: TranslateService) {}
 
 	ngOnInit(): void {
-		this.setPageTitle();
+		this.setPageDetails();
 	}
 
-	setPageTitle(): void {
-		switch (this.actionType) {
-			case this.pageActions.OFFER_ACTION:
-				this.pageTitle = this.translateService.instant('talent_acquisition.offer_approval');
-				break;
-			case this.pageActions.PROFILE_ACTION:
-				this.pageTitle = this.translateService.instant('talent_acquisition.profile_approval');
-				break;
-		}
+	setPageDetails(): void {
+		this.actionModalInit = {
+			[this.pageActions.PROFILE_ACTION]: {
+				title: this.translateService.instant('talent_acquisition.profile_approval'),
+			},
+			[this.pageActions.OFFER_ACTION]: {
+				title: this.translateService.instant('talent_acquisition.offer_approval'),
+			},
+		};
 	}
 }
