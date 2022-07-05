@@ -720,10 +720,10 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				social_media: this.socialMediaFormGroupValue,
+				online_meeting: this.meetingSetting,
 				show_candidate_document: this.formGroup.value.show_candidate_document,
 				internal_database: this.formGroup.value.internal_database,
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
-				online_meeting: this.meetingSetting,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

@@ -4139,14 +4139,14 @@
         "show_linkedIn_icon": "مشاركة عبر لينكد ان ",
         "show_email_icon": "مشاركة عبر البريد الالكتروني ",
         "show_gulf_icon": "مشاركة عبر نوكري غلف ",
+		"targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
+		"performance_measurement_enabled": "تفعيل قياس الأداء",
+        "internal_database": "قاعدة البيانات الداخلية",
+		"can_see_all_uploaded_documents":"يستطيع رؤية جميع المستندات المرفوعة",
 		"google_meet":"جوجل ميت",
         "zoom":"زووم",
         "webex":"سيسكو ويب اكس",
-        "other":"اخرى",
-		"targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
-		"performance_measurement_enabled": "تفعيل قياس الأداء",
-		"can_see_all_uploaded_documents":"يستطيع رؤية جميع المستندات المرفوعة"
-
+        "other":"اخرى"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

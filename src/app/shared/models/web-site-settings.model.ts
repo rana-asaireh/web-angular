@@ -54,9 +54,9 @@ export interface WebsiteSettings {
 	add_job: boolean;
 	multi_factor_authentication: boolean;
 	social_media: SocialMediaSettings;
-	show_candidate_document: boolean;
 	targeted_org_structure_enabled: boolean;
 	performance_measurement_enabled: boolean;
+	show_candidate_document: boolean;
 	online_meeting: OnlineMeetingOption;
 }
 
