@@ -1177,6 +1177,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.loadExtraFields();
 			}
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
+				this.jobApprovers = template.approvers;
+				this.jobRecruiters = template.recruiters || [];
+				this.jobHiringManagers = template.hiring_managers;
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
 				if (template.sector && !sector?.options?.some(option => option.key === template.sector?._id)) {
@@ -1258,6 +1261,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
 				this.assignTemplateOrgStructure(template);
+				this.ref.detectChanges();
+				this.form.patchValue({
+					recruiters: this.jobRecruiters?.map((admin: Admin) => admin._id),
+				});
 			});
 		}
 	}
@@ -1397,8 +1404,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.get('orgStructureLevels')?.reset();
 				this.form.get('orgStructureLevels')?.enable();
 			}
-			this.selectedOrgStructure?.levels.forEach(level => {
-				this.onOrgStructureLevelUnitSelected(level, false);
+			this.selectedOrgStructure?.levels.forEach((level, index) => {
+				this.onOrgStructureLevelUnitSelected(level, true);
+				this.orgStructureLevelControlLevelApprover
+					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
+					?.setValue((template?.approvers || [])[index]?.admins?.map((approver: any) => approver._id));
+				this.orgStructureLevelHiringManagers
+					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
+					?.setValue((template?.hiring_managers || [])[index]?.admins?.map((approver: any) => approver._id));
+			});
+			this.ref.detectChanges();
+			this.form.patchValue({
+				recruiters: this.jobRecruiters.map((admin: Admin) => admin._id),
 			});
 		});
 	}

@@ -81,24 +81,57 @@
 								(dropdownChanged)="onOrgStructureChange($event)"
 							></hyr-form-input>
 						</div>
-						<hr *ngIf="orgStructureLevelSchemas?.length" />
-
-						<div class="row" *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
-							<div class="col-md-4 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
-								<hyr-form-input
-									[input]="schema"
-									[form]="orgStructureLevelControlLevels"
-									(dropdownChanged)="
-										selectedOrgStructure &&
-											selectedOrgStructure.levels &&
-											onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
-									"
-									(dropdownCleared)="
-										selectedOrgStructure &&
-											selectedOrgStructure.levels &&
-											onOrgStructureLevelUnitRemoved(i)
-									"
-								></hyr-form-input>
+						<div *ngIf="orgStructureLevelSchemas?.length">
+							<hr *ngIf="orgStructureLevelSchemas?.length" />
+							<div class="row" *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
+								<div class="col-md-4 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+									<hyr-form-input
+										[input]="schema"
+										[form]="orgStructureLevelControlLevels"
+										(dropdownChanged)="
+											selectedOrgStructure &&
+												selectedOrgStructure.levels &&
+												onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+										"
+										(dropdownCleared)="
+											selectedOrgStructure &&
+												selectedOrgStructure.levels &&
+												onOrgStructureLevelUnitRemoved(i)
+										"
+									></hyr-form-input>
+								</div>
+							</div>
+							<hr />
+							<label class="text-headings my-2">
+								{{ 'man_power_plan.hiring_managers' | translate }}
+							</label>
+							<div class="row">
+								<hyr-dynamic-input-painter
+									*ngFor="let input of hiringManagerInputs"
+									class="col-12 col-md-4"
+									[inputData]="input"
+									[formGroup]="hiringManagersFormGroup"
+								></hyr-dynamic-input-painter>
+							</div>
+							<hr />
+							<label class="text-headings my-2">
+								{{ 'man_power_plan.approvers' | translate }}
+							</label>
+							<div class="row">
+								<hyr-dynamic-input-painter
+									*ngFor="let input of approverInputs"
+									class="col-12 col-md-4"
+									[inputData]="input"
+									[formGroup]="approversFormGroup"
+								></hyr-dynamic-input-painter>
+							</div>
+							<hr />
+							<div *ngIf="orgStructureLevelSchemas?.length" class="row">
+								<hyr-dynamic-input-painter
+									class="col-md-4 col-12"
+									[inputData]="recruiters"
+									[formGroup]="formGroup"
+								></hyr-dynamic-input-painter>
 							</div>
 						</div>
 					</div>
