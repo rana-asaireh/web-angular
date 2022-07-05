@@ -82,24 +82,27 @@
 							></hyr-form-input>
 						</div>
 						<div *ngIf="orgStructureLevelSchemas?.length">
-							<hr *ngIf="orgStructureLevelSchemas?.length" />
-							<div class="row" *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
-								<div class="col-md-4 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
-									<hyr-form-input
-										[input]="schema"
-										[form]="orgStructureLevelControlLevels"
-										(dropdownChanged)="
-											selectedOrgStructure &&
-												selectedOrgStructure.levels &&
-												onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
-										"
-										(dropdownCleared)="
-											selectedOrgStructure &&
-												selectedOrgStructure.levels &&
-												onOrgStructureLevelUnitRemoved(i)
-										"
-									></hyr-form-input>
-								</div>
+							<hr />
+							<div
+								class="row border-top"
+								*ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length"
+							>
+								<hyr-form-input
+									class="col-md-4 mb-3"
+									*ngFor="let schema of orgStructureLevelSchemas; index as i"
+									[input]="schema"
+									[form]="orgStructureLevelControlLevels"
+									(dropdownChanged)="
+										selectedOrgStructure &&
+											selectedOrgStructure.levels &&
+											onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+									"
+									(dropdownCleared)="
+										selectedOrgStructure &&
+											selectedOrgStructure.levels &&
+											onOrgStructureLevelUnitRemoved(i)
+									"
+								></hyr-form-input>
 							</div>
 							<hr />
 							<label class="text-headings my-2">
