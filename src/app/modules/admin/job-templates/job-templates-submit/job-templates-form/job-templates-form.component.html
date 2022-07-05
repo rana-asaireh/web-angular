@@ -81,11 +81,15 @@
 								(dropdownChanged)="onOrgStructureChange($event)"
 							></hyr-form-input>
 						</div>
-						<hr *ngIf="orgStructureLevelSchemas?.length" />
-
-						<div class="row" *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
-							<div class="col-md-4 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+						<div *ngIf="orgStructureLevelSchemas?.length">
+							<hr />
+							<div
+								class="row border-top"
+								*ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length"
+							>
 								<hyr-form-input
+									class="col-md-4 mb-3"
+									*ngFor="let schema of orgStructureLevelSchemas; index as i"
 									[input]="schema"
 									[form]="orgStructureLevelControlLevels"
 									(dropdownChanged)="
@@ -99,6 +103,40 @@
 											onOrgStructureLevelUnitRemoved(i)
 									"
 								></hyr-form-input>
+							</div>
+							<hr />
+							<label class="text-headings my-2">
+								{{ 'man_power_plan.hiring_managers' | translate }}
+							</label>
+							<div class="row">
+								<hyr-dynamic-input-painter
+									*ngFor="let input of hiringManagerInputs"
+									[disabled]="!formGroup.value.org_structure_units[input.key]"
+									class="col-12 col-md-4"
+									[inputData]="input"
+									[formGroup]="hiringManagersFormGroup"
+								></hyr-dynamic-input-painter>
+							</div>
+							<hr />
+							<label class="text-headings my-2">
+								{{ 'man_power_plan.approvers' | translate }}
+							</label>
+							<div class="row">
+								<hyr-dynamic-input-painter
+									*ngFor="let input of approverInputs"
+									[disabled]="!formGroup.value.org_structure_units[input.key]"
+									class="col-12 col-md-4"
+									[inputData]="input"
+									[formGroup]="approversFormGroup"
+								></hyr-dynamic-input-painter>
+							</div>
+							<hr />
+							<div *ngIf="orgStructureLevelSchemas?.length" class="row">
+								<hyr-dynamic-input-painter
+									class="col-md-4 col-12"
+									[inputData]="recruiters"
+									[formGroup]="formGroup"
+								></hyr-dynamic-input-painter>
 							</div>
 						</div>
 					</div>
