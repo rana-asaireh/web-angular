@@ -55,6 +55,7 @@ export interface WebsiteSettings {
 	social_media: SocialMediaSettings;
 	targeted_org_structure_enabled: boolean;
 	performance_measurement_enabled: boolean;
+	show_candidate_document: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

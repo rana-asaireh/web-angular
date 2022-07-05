@@ -149,13 +149,16 @@
 
 		<div class="my-3">
 			<h6 class="fs-16">{{ 'technical_settings.job_seeker_settings' | translate }}:</h6>
-			<hyr-form-input class="d-flex w-100 mb-2" [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 			<hyr-dynamic-input-painter
 				*ngIf="formGroup.value.internal_database"
 				class="d-flex w-100"
 				[inputData]="performanceMeasurementEnabled"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
+			<div class="d-flex flex-column">
+				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input [input]="canSeeAllUploadedDocuments" [form]="formGroup"></hyr-form-input>
+			</div>
 		</div>
 		<hr />
 		<div class="my-3">

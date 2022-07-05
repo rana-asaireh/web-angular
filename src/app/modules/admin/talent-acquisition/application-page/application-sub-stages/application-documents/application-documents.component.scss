@@ -1,3 +1,4 @@
+@import 'src/app/styles/variables.scss';
 .document-card {
 	::ng-deep {
 		.content-max-width {
@@ -15,4 +16,11 @@
 			}
 		}
 	}
+}
+.custom-scroll-bar::-webkit-scrollbar-track {
+	background: $white;
+}
+
+.scroll {
+	max-height: 448px;
 }
