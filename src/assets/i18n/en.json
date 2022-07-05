@@ -4256,6 +4256,7 @@
         "copyright": "Copyright ©2022- Tadawul Group"
     },
     "technical_settings": {
+        "profile_action_automated": "Accept/Reject profile action automated",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "Company domain",

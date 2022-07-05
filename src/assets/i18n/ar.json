@@ -2374,6 +2374,7 @@
         "candidate_phone_number": "رقم هاتف المرشح",
         "job_name": "اسم الؤظؤيفة",
         "job_code": "رمز الؤظيفة",
+		"profile_action_automated": "قبول/رفض الملف الشخصي بشكل الي",
         "notify_candidate": "اشعار المرشح",
 		"add_new_tag": "اضف اشارة جديدة",
 		"sort_applicants_by": "ترتيب المتقدمين حسب",
