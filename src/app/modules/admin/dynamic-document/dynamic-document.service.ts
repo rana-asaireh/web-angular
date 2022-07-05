@@ -201,6 +201,19 @@ export class DynamicDocumentService {
 								name: '${Hospital_Name}',
 								value: hospital ? (hospital as any)?.translations[lang]?.job_post : '',
 							},
+							{
+								name: '${Age}',
+								value: () => {
+									if (application.jobseeker?.date_of_birth) {
+										return (
+											new Date().getFullYear() -
+											new Date(application.jobseeker?.date_of_birth).getFullYear() +
+											''
+										);
+									}
+									return '';
+								},
+							},
 						];
 
 						if (currentStage) {
