@@ -1692,6 +1692,10 @@
 		"Document": "المستند"
 	},
 	"job_seeker": {
+		"major": "التخصص",
+		"candidate_name": "اسم المرشح",
+		"gpa": "المعدل التراكمي",
+		"current_employer_name" : "اسم صاحب العمل الحالي",
 		"view_job_details_button": "تفاصيل الوظيفة",
 		"interview_details": "تفاصيل المقابلة",
 		"contact_details": "معلومات التواصل",
@@ -1942,6 +1946,8 @@
         "you_have_no_scheduled_assessments_yet": "ليس لديك اي اختبارات"
 	},
 	"others": {
+		"accept": "قبول",
+		"reject": "رفض",
         "asc": "تصاعدي",
         "desc": "تنازلي",
 		"Under 18": "تحت 18",
@@ -2106,6 +2112,9 @@
 		"body": "الصفحة التي تبحث عنها غير موجودةة"
 	},
 	"man_power_plan": {
+		"job_name":"اسم الؤظيفة",
+		"org_structure_unit": "وحدة الهيكل التنظيمي",
+        "job_org_str_name": "اسم الهيكل التنظيمي الوظيفي",
 		"no_job_selected": "لا يوجد وظائف محددة",
 		"add_recruiters_to_this_job": "إضافة مسؤولين تؤظيف لهذه الوظيفة",
 		"generate_report": "اصدار تقرير",
@@ -2350,6 +2359,20 @@
 		"additional_information": "معلومة اضافية"
 	},
 	"talent_acquisition": {
+		"view_candidate_details": "عرض تفاصيل المرشح",
+		"offer_approval":"الموافقة على العرض",
+		"profile_approval" : "الموافقة على الملف الشخصي",
+		"candidate_information": "معلومات المرشح",
+        "job_information":"معلومات الؤظيفة",
+		"approval_status": "حالة القبول",
+		"your_feedback_already_submitted": "شكرا لك على تقديم تعليقاتك",
+		"accept_candidate_profile": "قبول ملف المرشح",
+		"reject_candidate_profile": "رفض ملف المرشح",
+		"candidate_name": "اسم المرشح",
+        "candidate_email": "البريد الالكتروني الخاص بالمرشح",
+        "candidate_phone_number": "رقم هاتف المرشح",
+        "job_name": "اسم الؤظؤيفة",
+        "job_code": "رمز الؤظيفة",
         "notify_candidate": "اشعار المرشح",
 		"add_new_tag": "اضف اشارة جديدة",
 		"sort_applicants_by": "ترتيب المتقدمين حسب",

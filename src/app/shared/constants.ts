@@ -545,3 +545,11 @@ export const SUBMISSION_STATUS = {
 	STARTED: 'started',
 	COMPLETED: 'completed',
 };
+
+export const ACTION_STATUS = {
+	PENDING: 'pending',
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
+	WAITING: 'waiting',
+	UNKNOWN: 'Unknown',
+};
