@@ -104,18 +104,21 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 			this.FormUpdated.emit({
 				key: MEETING_LINK_TYPES.ZOOM,
 				values: this.FormValuesParsed(MEETING_LINK_TYPES.ZOOM, this.zoomFormGroup.getRawValue()),
+				valid: this.checkFormsAreValid(),
 			});
 		});
 		this.meetFormGroup.valueChanges.subscribe(() => {
 			this.FormUpdated.emit({
 				key: MEETING_LINK_TYPES.GOOGLE_MEET,
 				values: this.FormValuesParsed(MEETING_LINK_TYPES.GOOGLE_MEET, this.meetFormGroup.getRawValue()),
+				valid: this.checkFormsAreValid(),
 			});
 		});
 		this.webexFormGroup.valueChanges.subscribe(() => {
 			this.FormUpdated.emit({
 				key: MEETING_LINK_TYPES.WEBEX,
 				values: this.FormValuesParsed(MEETING_LINK_TYPES.WEBEX, this.webexFormGroup.getRawValue()),
+				valid: this.checkFormsAreValid(),
 			});
 		});
 		this.microsoftFormGroup.valueChanges.subscribe(() => {
@@ -125,12 +128,14 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 					MEETING_LINK_TYPES.MICROSOFT_TEAMS,
 					this.microsoftFormGroup.getRawValue(),
 				),
+				valid: this.checkFormsAreValid(),
 			});
 		});
 		this.otherFormGroup.valueChanges.subscribe(() => {
 			this.FormUpdated.emit({
 				key: MEETING_LINK_TYPES.OTHER,
 				values: this.FormValuesParsed(MEETING_LINK_TYPES.OTHER, this.otherFormGroup.getRawValue()),
+				valid: this.checkFormsAreValid(),
 			});
 		});
 	}
@@ -147,5 +152,14 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 	}
 	checkFieldsAreEmpty(obj: object): boolean {
 		return Object.entries(obj).every(([_, v]) => v === '');
+	}
+	checkFormsAreValid(): boolean {
+		return (
+			this.zoomFormGroup.valid &&
+			this.meetFormGroup.valid &&
+			this.microsoftFormGroup.valid &&
+			this.webexFormGroup.valid &&
+			this.otherFormGroup.valid
+		);
 	}
 }
