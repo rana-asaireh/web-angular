@@ -4145,7 +4145,6 @@
         "other":"اخرى",
 		"targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
 		"performance_measurement_enabled": "تفعيل قياس الأداء",
-        "internal_database": "قاعدة البيانات الداخلية",
 		"can_see_all_uploaded_documents":"يستطيع رؤية جميع المستندات المرفوعة"
 
 	},
