@@ -4333,7 +4333,9 @@
         "show_linkedIn_icon": "Share through Linkedin ",
         "show_email_icon": "Share through Email ",
         "show_gulf_icon": "Share through Naukrigulf ",
-        "targeted_org_structure_enabled": "Targeted organization structure enabled"
+        "targeted_org_structure_enabled": "Targeted organization structure enabled",
+        "performance_measurement_enabled": "Performance Measurement Enabled",
+        "internal_database": "Internal Database"
     },
     "internal_database": {
         "current_status": "Current Status",
@@ -4408,7 +4410,8 @@
         "specialty_level": "Specialty Level",
         "specialties": "Specialties",
         "remove_specialty_item_confirmation": "Are you sure you want to remove this specialty?",
-        "org_structure": "Org Structure"
+        "org_structure": "Org Structure",
+        "performance_measurement": "Performance Measurement"
     },
     "user_settings": {
         "change_password": "Change Password",

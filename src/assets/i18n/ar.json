@@ -4134,7 +4134,9 @@
         "show_linkedIn_icon": "مشاركة عبر لينكد ان ",
         "show_email_icon": "مشاركة عبر البريد الالكتروني ",
         "show_gulf_icon": "مشاركة عبر نوكري غلف ",
-		"targeted_org_structure_enabled": "تفعيل استهداف الهيكلة"
+		"targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
+		"performance_measurement_enabled": "تفعيل قياس الأداء",
+        "internal_database": "قاعدة البيانات الداخلية"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",
@@ -4213,7 +4215,8 @@
 		"specialty_level": "مستوى التخصص",
 		"specialties": "التخصصات",
 		"remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟",
-		"org_structure": "الهيكل التنظيمي"
+		"org_structure": "الهيكل التنظيمي",
+		"performance_measurement": "قياس الأداء"
 	},
 	"user_settings": {
 		"change_password": "تعديل كلمة السر",
