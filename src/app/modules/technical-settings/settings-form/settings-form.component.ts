@@ -51,6 +51,7 @@ export class SettingsFormComponent implements OnInit {
 		show_gulf_icon: false,
 	};
 	websiteSettings: any = {};
+	isMeetingFormValid = true;
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -654,7 +655,7 @@ export class SettingsFormComponent implements OnInit {
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.formGroup.valid) {
+		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {
 				default_values: {
 					...(this.formGroup.value.job_post_country_of_residence && {
@@ -837,9 +838,12 @@ export class SettingsFormComponent implements OnInit {
 	updateSocialMediaFormValue($socialMediaFormGroupValue: { socialMediaFormValue: SocialMediaSettings }): void {
 		this.socialMediaFormGroupValue = $socialMediaFormGroupValue.socialMediaFormValue;
 	}
-	updateMeetingInterviewForm($event: { key: string; values: OnlineMeetingOption }): void {
+	updateMeetingInterviewForm($event: { key: string; values: OnlineMeetingOption; valid: boolean }): void {
 		if ($event.values) {
 			this.meetingSetting[$event.key] = $event?.values;
+		} else if ($event.values === null && this.meetingSetting[$event.key]) {
+			delete this.meetingSetting[$event.key];
 		}
+		this.isMeetingFormValid = $event.valid;
 	}
 }
