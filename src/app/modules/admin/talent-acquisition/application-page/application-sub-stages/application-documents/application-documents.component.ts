@@ -61,7 +61,7 @@ export class ApplicationDocumentsComponent implements OnInit {
 	}
 
 	downloadAllFiles(): void {
-		const files = this.documents.map(document => 'files=' + document.file).join('&');
+		const files = this.documents.map(document => 'files=' + encodeURIComponent(document.file)).join('&');
 		downloadFileUsingUrl(apiPaths.files.getFiles + '?' + files, 'Documents.zip');
 	}
 
