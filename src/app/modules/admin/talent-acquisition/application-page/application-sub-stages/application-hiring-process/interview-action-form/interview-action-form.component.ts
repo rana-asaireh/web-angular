@@ -856,5 +856,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.interviewForm.get(this.interviewId.key)?.enable();
 			this.interviewForm.get(this.interviewPassCode.key)?.enable();
 		}
+		this.interviewForm.controls?.interviewPassCode?.patchValue(
+			this.websiteSettings?.online_meeting?.[this.interviewForm?.value?.meetingLinkType]?.passcode,
+		);
+		this.interviewForm.controls?.interviewId?.patchValue(
+			this.websiteSettings?.online_meeting?.[this.interviewForm?.value?.meetingLinkType]?.link,
+		);
 	}
 }

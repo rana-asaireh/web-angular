@@ -53,7 +53,6 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 					this.dynamicFilterFields.forEach((dynamicFilterField: DynamicInput) => {
 						dynamicFilterField.value = [];
 						dynamicFilterField.answer = [];
-						console.log(dynamicFilterField);
 						if (dynamicFilterField.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
 							dynamicFilterField.config = {
 								...dynamicFilterField.config,
@@ -159,36 +158,24 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 					elasticData: this.searchData,
 					field,
 				});
-				console.log(field);
-				console.log(field.options);
 				field.keyReference = Math.random();
 			}
 		});
 	}
 
 	getFilterFields(): any {
-		console.log(this.dynamicFilterFields);
-		console.log('this.searchData', this.searchData);
 		this.dynamicFilterService.getFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
-			console.log('data', data);
 			this.formFieldKeys = data.map((field: DynamicInput) => {
 				return field.key;
 			});
-
-			console.log(this.formFieldKeys);
 			Object.entries(this.activatedRoute.snapshot.queryParams).forEach(([key, value]: [string, string]) => {
 				const matchedField = data.find((field: DynamicInput) => {
 					if (field.config?.show_filter_as === EXTENDED_INPUT_BUILDER_TYPES.SLIDER) {
 						return field.key === key?.replace(/-from/g, '').replace(/-to/g, '');
 					}
-
-					console.log(field.key, key);
 					return field.key === key;
 				});
-
-				console.log('matchedField ==>', matchedField);
 				if (matchedField) {
-					console.log('matchedField', matchedField);
 					matchedField.value = value;
 					matchedField.answer =
 						matchedField.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES && !Array.isArray(value)
@@ -215,7 +202,6 @@ export class DynamicFiltersComponent implements OnInit, OnChanges {
 			if (!this.dynamicFilterFields.length) {
 				this.dynamicFilterFields = data;
 			}
-			console.log('this.dynamicFilterFields', this.dynamicFilterFields);
 		});
 	}
 }

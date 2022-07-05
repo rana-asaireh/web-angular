@@ -9,6 +9,7 @@ import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
 import { SocialMediaSettingsComponent } from './settings-form/social-media-settings/social-media-settings.component';
+import { MeetingInterviewDefaultValuesFormComponent } from './settings-form/meeting-interview-default-values-form/meeting-interview-default-values-form/meeting-interview-default-values-form.component';
 
 @NgModule({
 	declarations: [
@@ -17,6 +18,7 @@ import { SocialMediaSettingsComponent } from './settings-form/social-media-setti
 		SmsSettingsComponent,
 		LoginProvidersComponent,
 		SocialMediaSettingsComponent,
+		MeetingInterviewDefaultValuesFormComponent,
 	],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })

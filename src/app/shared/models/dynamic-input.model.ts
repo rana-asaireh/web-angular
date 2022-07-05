@@ -78,6 +78,7 @@ export interface Validations {
 	min?: number;
 	isIn?: any;
 	isBoolean?: boolean;
+	pattern?: RegExp;
 }
 
 export interface Option {

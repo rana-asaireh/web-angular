@@ -33,6 +33,7 @@ import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
+import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -40,6 +41,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
+	meetingSetting: OnlineMeetingOption | object = {};
 	socialMediaFormGroupValue: SocialMediaSettings = {
 		show_facebook_icon: false,
 		show_twitter_icon: false,
@@ -49,6 +51,7 @@ export class SettingsFormComponent implements OnInit {
 		show_gulf_icon: false,
 	};
 	websiteSettings: any = {};
+	isMeetingFormValid = true;
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -653,7 +656,7 @@ export class SettingsFormComponent implements OnInit {
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.formGroup.valid) {
+		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {
 				default_values: {
 					...(this.formGroup.value.job_post_country_of_residence && {
@@ -716,6 +719,7 @@ export class SettingsFormComponent implements OnInit {
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				social_media: this.socialMediaFormGroupValue,
+				online_meeting: this.meetingSetting,
 				show_candidate_document: this.formGroup.value.show_candidate_document,
 				internal_database: this.formGroup.value.internal_database,
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
@@ -834,5 +838,13 @@ export class SettingsFormComponent implements OnInit {
 
 	updateSocialMediaFormValue($socialMediaFormGroupValue: { socialMediaFormValue: SocialMediaSettings }): void {
 		this.socialMediaFormGroupValue = $socialMediaFormGroupValue.socialMediaFormValue;
+	}
+	updateMeetingInterviewForm($event: { key: string; values: OnlineMeetingOption; valid: boolean }): void {
+		if ($event.values) {
+			this.meetingSetting[$event.key] = $event?.values;
+		} else if ($event.values === null && this.meetingSetting[$event.key]) {
+			delete this.meetingSetting[$event.key];
+		}
+		this.isMeetingFormValid = $event.valid;
 	}
 }
