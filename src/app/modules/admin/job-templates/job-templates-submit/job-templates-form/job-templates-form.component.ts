@@ -303,12 +303,16 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						const approvers = {};
 						this.selectedOrgStructure?.levels.forEach((level, index) => {
 							this.onOrgStructureLevelUnitSelected(level, true);
-							hiringManagers[level._id] = this.formValue.hiring_managers[index].admins.map(
-								(admin: Admin) => admin._id,
-							);
-							approvers[level._id] = this.formValue.approvers[index].admins.map(
-								(admin: Admin) => admin._id,
-							);
+							if (this.formValue?.hiring_managers?.length) {
+								hiringManagers[level._id] = this.formValue.hiring_managers[index].admins?.map(
+									(admin: Admin) => admin._id,
+								);
+							}
+							if (this.formValue?.approvers?.length) {
+								approvers[level._id] = this.formValue.approvers[index].admins?.map(
+									(admin: Admin) => admin._id,
+								);
+							}
 						});
 						this.ref.detectChanges();
 						this.formGroup.patchValue({
@@ -505,7 +509,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					formGroup[level._id] = this.inputsService.generateFormControl(schema);
 				});
 				const params = [
-					{ name: 'limit', value: '4000' },
+					{ name: 'limit', value: '6000' },
 					{ name: 'status', value: 'active' },
 				];
 				if (this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin()) {
@@ -515,7 +519,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					});
 				}
 				combineLatest([
-					this.usersService.getUsersList({ limit: 4000, status: 'active' }),
+					this.usersService.getUsersList({ limit: 6000, status: 'active' }),
 					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, params),
 					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params),
 				]).subscribe(([adminsList, hiringManagersList, recruitersList]) => {
@@ -660,7 +664,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 											.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
 												{
 													name: 'limit',
-													value: '4000',
+													value: '6000',
 												},
 												{ name: 'status', value: 'active' },
 											])
