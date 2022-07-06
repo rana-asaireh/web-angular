@@ -1720,7 +1720,11 @@
         "Document": "Document"
     },
     "job_seeker": {
+        "major": "Major",
+        "candidate_name": "Candidate Name",
+        "gpa": "GPA",
         "interview_details": "Interview Details",
+        "current_employer_name" : "Current Employer Name",
         "contact_details": "Contact Details",
         "insert_languages": "Insert Languages",
         "cvs": "Upload CV",
@@ -1852,7 +1856,7 @@
         "summary": "Summary",
         "tags": "#Tags",
         "video_profile": "Profile Video",
-        "age": "age",
+        "age": "Age",
         "view_certificate": "View certificate",
         "view_cv": "View CV",
         "error_in_form_please_check_your_data": "Error in form, please check your data.",
@@ -1972,9 +1976,12 @@
         "assessment_started_successfully": "Assessment started successfully!",
         "question_submitted_successfully": "Question submitted successfully!",
         "assessment_completed_successfully": "Assessment completed successfully!",
-        "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet"
+        "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
+        "view_documents":"View Documents"
     },
     "others": {
+        "accept": "Accept",
+        "reject": "Reject",
         "asc": "Asc",
         "desc": "Desc",
         "Under 18": "Under 18",
@@ -2074,7 +2081,8 @@
         "get_file": "Get File",
         "or": "Or",
         "advanced_filter": "Advanced Filter",
-        "present": "Present"
+        "present": "Present",
+        "all_documents":"All documents"
     },
     "forget_password": {
         "forget_password": "Forget Password",
@@ -2145,6 +2153,9 @@
         "body": "الصفحة التي تبحث عنها غير موجودة"
     },
     "man_power_plan": {
+        "job_name":"Job Name",
+        "org_structure_unit": "Org structure unit",
+        "job_org_str_name": "Job Org structure name",
         "no_job_selected": "There's no job selected",
         "add_recruiters_to_this_job": "Add recruiters to this job",
         "generate_report": "Generate Report",
@@ -2441,9 +2452,24 @@
         "export_applications": "Export Applications",
         "additional": "Additional",
         "requisition_type": "Requisition Type",
-        "additional_information": "Additional Information"
+        "additional_information": "Additional Information",
+        "targeted_org_structures": "Targeted organization structure"
     },
     "talent_acquisition": {
+        "view_candidate_details": "View Candidate details",
+        "offer_approval":"Offer Approval",
+        "profile_approval" : "Profile Approval",
+        "candidate_information": "Candidate Information",
+        "job_information":"Job Information",
+        "approval_status": "Approval Status",
+        "your_feedback_already_submitted": "Thank you for submitting your feedback",
+        "accept_candidate_profile": "Accept candidate profile",
+        "reject_candidate_profile": "Reject candidate profile",
+        "candidate_name": "Candidate Name",
+        "candidate_email": "Candidate Email",
+        "candidate_phone_number": "Candidate Phone number",
+        "job_name": "Job Name",
+        "job_code": "Job Code",
         "notify_candidate": "Notify Candidate",
         "add_new_tag": "Add New Tag",
         "sort_applicants_by": "Sort Applicants By",
@@ -3981,13 +4007,13 @@
             "the_original": "The Original Curators",
             "find_out_why": "Find Out Why Everyone’s Talking About Cool Inc.",
             "explore_our_roles": "EXPLORE OUR ROLES",
-            "who_we_are": "WHO ARE WE?",
-            "shaping_the_futere": "Cool Inc. -  Shaping The Future Of What’s Cool In KSA",
+            "who_we_are": "WHO WE ARE?",
+            "shaping_the_futere": "Cool Inc. -  Shaping The Future Of What’s Cool In KSA.",
             "we_curate": "At Cool Inc., we curate unique lifestyle experiences across the leisure spectrum including restaurants and cafes, hotels and resorts, health and wellbeing experiences, members’ clubs, travel and more. We seek and deliver the coolest international brands to the Kingdom.  We place local talent in the spotlight, as the ultimate game-changing leader of the hospitality industry. ",
             "announce_the_arrival": "Cool Inc. announce the arrival of 24 of the finest international F&B brands to the Kingdom as part of our launch phase. From Michelin-starred restaurants to celebrity hotspots, Cool Inc. is transforming the hospitality landscape across the heart of The Kingdom and we want you to join us. ",
             "our_culture": "our culture",
-            "is_the_first": "Cool inc. is the first hospitality lifestyle brand in the Kingdom created by Saudis for Saudis. Our community of talented individuals shape our brand. ",
-            "while_you_each": "While you each bring something unique to the table, together we create a family. You will benefit from our time, expertise, and experience. You will create bonds, connect, and share knowledge. You will be appreciated, cared for, empowered, excited, and fulfilled. You will deliver excellent quality work and make our guests feel pampered, valued, and impressed. ",
+            "is_the_first": "Cool inc. is the first hospitality lifestyle brand in the Kingdom created by Saudis for Saudis.",
+            "while_you_each": "Our community of talented individuals shape our brand. While you each bring something unique to the table, together we create a family. You will benefit from our time, expertise, and experience. You will create bonds, connect, and share knowledge. You will be appreciated, cared for, empowered, excited, and fulfilled. You will deliver excellent quality work and make our guests feel pampered, valued, and impressed. ",
             "is_an_environment": "Cool Inc. is an environment where you can excel and flourish at every level, and you will receive: ",
             "trainin_gprograms_focused": "Training programs focused on personal development and growth.",
             "access_to_our_growing_portfolio": "Access to our growing portfolio of international brands and their know-how.",
@@ -4020,8 +4046,8 @@
             "redha_a": "Redha A",
             "head_of_leg": "Head of Leg",
             "job_openings": "job openings",
-            "head_office_job": "HEAD OFFICE JOB",
-            "restaurent_job": "RESTAURANT JOB",
+            "head_office_job": "HEAD OFFICE JOBS",
+            "restaurent_job": "RESTAURANT JOBS",
             "search": "SEARCH",
             "working_here": "Working here at Cool Inc. has been great because I love the people working here. Everybody here is very friendly, open-minded, and driven to make a difference.",
             "jacopo_rigolia": "Jacopo Rigolio",
@@ -4055,11 +4081,11 @@
             "training_programs": "Training programs focused on personal development and growth.",
             "mentorship_under_expert": "Mentorship under expert leadership with years of global experience in the hospitality industry.",
             "access_to_our_growing": "Access to our growing portfolio of international brands and their know-how.",
-            "we_lead_with_humility": "We Lead with Humility – Modest, humble, and respectful in everything we do.",
-            "we_serve_as_one": "We Serve as One – A unified team working towards a common goal.",
-            "we_pamper_our_guests": "We Pamper Our Guests – Creating beautiful and inspiring moments at every touchpoint.",
-            "we_are_accountable": "We Are Accountable – Integrity is never compromised.",
-            "we_excel_and_thrive": "We Excel and Thrive – Always striving to be the best versions of ourselves."
+            "we_lead_with_humility": "We Lead With Humiliity – Modern, humble, and respectful in everything we do.",
+            "we_serve_as_one": "We Serve As One – A unified team working towards a common goal.",
+            "we_pamper_our_guests": "We Pamper Our Guests – Greeting beautiful and inspiring moments at every touchpoint.",
+            "we_are_accountable": "We Are Accountable – Integrity is never compromised. ",
+            "we_excel_and_thrive": "We Excel & Thrive – Always striving to be the best versions of ourselves. "
         },
         "mewa": {
             "let_build": "Let’s Build Something Big Together.",
@@ -4243,6 +4269,7 @@
         "copyright": "Copyright ©2022- Tadawul Group"
     },
     "technical_settings": {
+        "profile_action_automated": "Accept/Reject profile action automated",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "Company domain",
@@ -4319,7 +4346,17 @@
         "show_whatsapp_icon": "Share through Whatsapp ",
         "show_linkedIn_icon": "Share through Linkedin ",
         "show_email_icon": "Share through Email ",
-        "show_gulf_icon": "Share through Naukrigulf "
+        "show_gulf_icon": "Share through Naukrigulf ",
+        "targeted_org_structure_enabled": "Targeted organization structure enabled",
+        "performance_measurement_enabled": "Performance Measurement Enabled",
+        "internal_database": "Internal Database",
+        "can_see_all_uploaded_documents":"Can see all uploaded documents",
+        "show_gulf_icon": "Share through Naukrigulf ",
+        "google_meet":"Google Meet",
+        "zoom":"Zoom",
+        "webex":"Cisco Webex",
+        "other":"Other"
+
     },
     "internal_database": {
         "current_status": "Current Status",
@@ -4393,7 +4430,9 @@
         "specialty_type": "Specialty Type",
         "specialty_level": "Specialty Level",
         "specialties": "Specialties",
-        "remove_specialty_item_confirmation": "Are you sure you want to remove this specialty?"
+        "remove_specialty_item_confirmation": "Are you sure you want to remove this specialty?",
+        "org_structure": "Org Structure",
+        "performance_measurement": "Performance Measurement"
     },
     "user_settings": {
         "change_password": "Change Password",

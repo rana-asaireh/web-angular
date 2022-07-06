@@ -79,6 +79,8 @@ export class EditEmployeeFormComponent implements OnInit {
 			planned_joining_date: yearMonthDay(formValue.planned_joining_date),
 			last_grade: formValue.last_grade,
 			remark: formValue.remark,
+			org_structure: formValue.org_structure,
+			performance_measurement: formValue.performance_measurement,
 		};
 	}
 
@@ -203,6 +205,8 @@ export class EditEmployeeFormComponent implements OnInit {
 			planned_joining_date: internalDatabaseFields.additional_info?.planned_joining_date
 				? generateDateObject(internalDatabaseFields.additional_info?.planned_joining_date, true)
 				: null,
+			org_structure: internalDatabaseFields.additional_info?.org_structure?._id,
+			performance_measurement: internalDatabaseFields.additional_info?.performance_measurement,
 		});
 	}
 

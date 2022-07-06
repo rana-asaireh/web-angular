@@ -1,0 +1,33 @@
+<div class="bg-white p-5">
+	<div *ngIf="pageInformationReady">
+		<hyr-shared-action-data
+			*ngIf="pageInformationReady"
+			[actionType]="actionType"
+			[jobSeeker]="jobSeeker"
+			[offer]="offer"
+			[jobPost]="jobPost"
+			[pageActions]="PUBLIC_PAGE_ACTIONS"
+		></hyr-shared-action-data>
+	</div>
+	<div *ngIf="!pageInformationReady">
+		<span class="w-100 text-center fs-20">{{
+			'talent_acquisition.your_feedback_already_submitted' | translate
+		}}</span>
+	</div>
+	<div class="d-md-flex w-md-25 d-flex justify-content-md-center mt-5" *ngIf="pageInformationReady">
+		<hyr-button
+			type="button"
+			classes="btn-outline-success btn-sm px-3 mr-2"
+			label="others.accept"
+			(clicked)="openActionModal(actionType, true)"
+		>
+		</hyr-button>
+		<hyr-button
+			type="button"
+			classes="btn-outline-danger btn-sm px-3"
+			label="others.reject"
+			(clicked)="openActionModal(actionType, false)"
+		>
+		</hyr-button>
+	</div>
+</div>

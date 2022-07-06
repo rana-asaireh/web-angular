@@ -429,6 +429,7 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			findApplicationDocuments: `${environment.apiPath}/job-applications/{id}/documents`,
+			getPublicSharedOffer: environment.apiPath + '/job-offer/{id}',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			previewJobOfferDocument: environment.apiPath + '/job-offer/{id}/preview',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
@@ -456,6 +457,7 @@ export const apiPaths = {
 			useVisa: `${environment.apiPath}/visa-management/{id}/status`,
 			requiredApproveOfferFields: `${environment.apiPath}/job-offer/{id}/required-fields`,
 			exportApplications: `${environment.apiPath}/job-applications/export`,
+			getApplicantData: `${environment.apiPath}/job-applications/{id}/applicant-data`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

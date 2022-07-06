@@ -33,6 +33,7 @@ import { ActiveService } from '@shared/models/service-provider.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
+import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -40,6 +41,7 @@ import { SocialMediaSettings } from '@shared/models/social-media-settings';
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
+	meetingSetting: OnlineMeetingOption | object = {};
 	socialMediaFormGroupValue: SocialMediaSettings = {
 		show_facebook_icon: false,
 		show_twitter_icon: false,
@@ -49,6 +51,7 @@ export class SettingsFormComponent implements OnInit {
 		show_gulf_icon: false,
 	};
 	websiteSettings: any = {};
+	isMeetingFormValid = true;
 	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
@@ -157,8 +160,21 @@ export class SettingsFormComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
 		},
 	});
+	performanceMeasurementEnabled: DynamicInput = {
+		key: 'performance_measurement_enabled',
+		label: 'technical_settings.performance_measurement_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	canApplyCandidate = new Checkbox({
 		key: 'can_apply_candidate_to_job',
 		label: 'technical_settings.can_apply_candidate_to_job',
@@ -333,6 +349,15 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.company_domain',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
+	internalDatabase: DynamicInput = {
+		key: 'internal_database',
+		label: 'technical_settings.internal_database',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+		},
+	};
 	filterByOrg: DynamicInput = {
 		key: 'filter_by_org',
 		label: 'technical_settings.filter_by_org',
@@ -357,6 +382,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	profileActionAutomated: DynamicInput = {
+		key: 'profile_action_automated',
+		label: 'technical_settings.profile_action_automated',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	defaultLanguage: DynamicInput = {
 		key: 'default_language',
 		label: 'technical_settings.default_language',
@@ -365,6 +398,29 @@ export class SettingsFormComponent implements OnInit {
 			exists: true,
 		},
 	};
+	targetedOrgStructureEnabled: DynamicInput = {
+		key: 'targeted_org_structure_enabled',
+		label: 'technical_settings.targeted_org_structure_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		validations: {
+			exists: true,
+		},
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			isSwitch: true,
+			hideTopLabel: true,
+			switchSize: 'sm',
+		},
+	};
+
+	canSeeAllUploadedDocuments = new Checkbox({
+		key: 'show_candidate_document',
+		label: 'technical_settings.can_see_all_uploaded_documents',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -406,6 +462,7 @@ export class SettingsFormComponent implements OnInit {
 			this.hiddenFields,
 			this.interviewTimeZone,
 			this.defaultCurrency,
+			this.canSeeAllUploadedDocuments,
 		]);
 
 		combineLatest([
@@ -483,9 +540,17 @@ export class SettingsFormComponent implements OnInit {
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
+			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.default_language = websiteSettings.default_language;
+			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.internal_database = !!websiteSettings.internal_database;
+			this.performanceMeasurementEnabled = {
+				...this.performanceMeasurementEnabled,
+				value: !!websiteSettings.performance_measurement_enabled,
+			};
+			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -591,7 +656,7 @@ export class SettingsFormComponent implements OnInit {
 	formSubmitted(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.formGroup.valid) {
+		if (this.formGroup.valid && this.isMeetingFormValid) {
 			const body = {
 				default_values: {
 					...(this.formGroup.value.job_post_country_of_residence && {
@@ -648,10 +713,16 @@ export class SettingsFormComponent implements OnInit {
 				company_domain: this.formGroup.getRawValue().company_domain,
 				filter_by_org: this.formGroup.value.filter_by_org,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
+				profile_action_automated: this.formGroup.value.profile_action_automated,
 				default_language: this.formGroup.value.default_language,
+				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				social_media: this.socialMediaFormGroupValue,
+				online_meeting: this.meetingSetting,
+				show_candidate_document: this.formGroup.value.show_candidate_document,
+				internal_database: this.formGroup.value.internal_database,
+				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
@@ -767,5 +838,13 @@ export class SettingsFormComponent implements OnInit {
 
 	updateSocialMediaFormValue($socialMediaFormGroupValue: { socialMediaFormValue: SocialMediaSettings }): void {
 		this.socialMediaFormGroupValue = $socialMediaFormGroupValue.socialMediaFormValue;
+	}
+	updateMeetingInterviewForm($event: { key: string; values: OnlineMeetingOption; valid: boolean }): void {
+		if ($event.values) {
+			this.meetingSetting[$event.key] = $event?.values;
+		} else if ($event.values === null && this.meetingSetting[$event.key]) {
+			delete this.meetingSetting[$event.key];
+		}
+		this.isMeetingFormValid = $event.valid;
 	}
 }

@@ -600,11 +600,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
-		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((data: any) => {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
-				data.file_key,
-			);
+		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((profileTemplate: any) => {
+			this.downloadProfileService.downloadProfile(profileTemplate).subscribe((data: any) => {
+				console.log('download => ', data);
+				downloadFile(
+					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
+					data.file_key,
+				);
+			});
 		});
 	}
 

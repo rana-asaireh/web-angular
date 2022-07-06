@@ -183,6 +183,7 @@ export const MEETING_LINK_TYPES = {
 	ZOOM: 'Zoom',
 	MICROSOFT_TEAMS: 'Microsoft Teams',
 	GOOGLE_MEET: 'Google Meet',
+	WEBEX: 'Webex',
 	OTHER: 'Other',
 };
 
@@ -544,4 +545,12 @@ export const SUBMISSION_STATUS = {
 	REJECTED: 'rejected',
 	STARTED: 'started',
 	COMPLETED: 'completed',
+};
+
+export const ACTION_STATUS = {
+	PENDING: 'pending',
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
+	WAITING: 'waiting',
+	UNKNOWN: 'Unknown',
 };

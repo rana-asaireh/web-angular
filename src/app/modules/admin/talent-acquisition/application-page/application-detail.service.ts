@@ -76,6 +76,10 @@ export class ApplicationDetailService {
 			);
 	}
 
+	getSharedOfferDetails(id: string): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.getPublicSharedOffer.replace('{id}', id));
+	}
+
 	/**
 	 * preview document-based offer letter
 	 * @return Observable

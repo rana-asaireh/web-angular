@@ -706,7 +706,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	];
 	internalHiringFields: JobPostField[] = [
 		{
-			classes: 'col-12 mb-3',
 			key: 'internalHiring',
 			label: '',
 			values: [
@@ -723,7 +722,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	];
 	// visibleToJobseeker radio button
 	visibleToJobseekerField: JobPostField = {
-		classes: 'col-12 mb-3',
+		classes: 'col-12',
 		key: 'visibleToJobseeker',
 		label: '',
 		values: [
@@ -896,6 +895,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	});
+	targetedOrgStructures: DynamicInput = {
+		key: 'targetedOrgStructures',
+		label: '',
+		placeholder: 'man_power_plan.targeted_org_structures',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+		},
+	};
 	dropDownValues = {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
@@ -945,6 +955,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
 	language = LANGUAGE.EN;
+	targetedOrgStructureEnabled = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1020,6 +1031,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.filterByOrg = websiteSettings.filter_by_org;
+			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
 		});
 	}
 
@@ -1036,6 +1048,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				id: index,
 			};
 		});
+		this.targetedOrgStructures = {
+			...this.targetedOrgStructures,
+			options: this.orgStructureList
+				.filter((org: OrgStructure) => !org.deleted)
+				.map(orgStructure => {
+					return {
+						_id: orgStructure._id,
+						option: orgStructure.name,
+					};
+				}),
+		};
 	}
 
 	getRegistrationForms(): void {
@@ -1177,6 +1200,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.loadExtraFields();
 			}
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
+				this.jobApprovers = template.approvers;
+				this.jobRecruiters = template.recruiters || [];
+				this.jobHiringManagers = template.hiring_managers;
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
 				if (template.sector && !sector?.options?.some(option => option.key === template.sector?._id)) {
@@ -1258,6 +1284,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
 				this.assignTemplateOrgStructure(template);
+				this.ref.detectChanges();
+				this.form.patchValue({
+					recruiters: this.jobRecruiters?.map((admin: Admin) => admin._id),
+				});
 			});
 		}
 	}
@@ -1397,8 +1427,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.form.get('orgStructureLevels')?.reset();
 				this.form.get('orgStructureLevels')?.enable();
 			}
-			this.selectedOrgStructure?.levels.forEach(level => {
-				this.onOrgStructureLevelUnitSelected(level, false);
+			this.selectedOrgStructure?.levels.forEach((level, index) => {
+				this.onOrgStructureLevelUnitSelected(level, true);
+				this.orgStructureLevelControlLevelApprover
+					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
+					?.setValue((template?.approvers || [])[index]?.admins?.map((approver: Admin) => approver._id));
+				this.orgStructureLevelHiringManagers
+					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
+					?.setValue(
+						(template?.hiring_managers || [])[index]?.admins?.map((approver: Admin) => approver._id),
+					);
+			});
+			this.ref.detectChanges();
+			this.form.patchValue({
+				recruiters: this.jobRecruiters.map((admin: Admin) => admin._id),
 			});
 		});
 	}

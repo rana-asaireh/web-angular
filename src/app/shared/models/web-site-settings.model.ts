@@ -2,6 +2,7 @@ import { DropdownListItem } from './dropdown-list-item.model';
 import { ActiveService } from './service-provider.model';
 import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
+import { OnlineMeetingOption } from './online-meeting-option';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -45,6 +46,7 @@ export interface WebsiteSettings {
 	show_routing_docs?: boolean;
 	filter_by_org: boolean;
 	acceptance_reason_required: boolean;
+	profile_action_automated: boolean;
 	bayanati_settings?: {
 		enabled: boolean;
 	};
@@ -52,6 +54,10 @@ export interface WebsiteSettings {
 	add_job: boolean;
 	multi_factor_authentication: boolean;
 	social_media: SocialMediaSettings;
+	targeted_org_structure_enabled: boolean;
+	performance_measurement_enabled: boolean;
+	show_candidate_document: boolean;
+	online_meeting: OnlineMeetingOption;
 }
 
 export interface WebsiteSettingsDefaultValues {
