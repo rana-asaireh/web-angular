@@ -13,6 +13,6 @@ export class SharedApproveJobInfoComponent {
 	constructor(private router: Router) {}
 
 	navigateToJobDetailsPage(): void {
-		this.router.navigate([`/jobs/details/${this.jobPost._id}`]);
+		this.router.navigate([`/admin/man-power-plan/job-details/${this.jobPost._id}`]);
 	}
 }
