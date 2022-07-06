@@ -14,19 +14,19 @@
 			'talent_acquisition.your_feedback_already_submitted' | translate
 		}}</span>
 	</div>
-	<div class="d-md-flex w-md-25 d-flex justify-content-md-center mt-5" *ngIf="pageInformationReady">
+	<div class="col-lg-8 d-flex justify-content-end mt-5" *ngIf="pageInformationReady">
 		<hyr-button
 			type="button"
-			classes="btn-outline-success btn-sm px-3 mr-2"
-			label="others.accept"
-			(clicked)="openActionModal(actionType, true)"
+			classes="btn-outline-danger px-3 mr-2"
+			label="others.reject"
+			(clicked)="openActionModal(actionType, false)"
 		>
 		</hyr-button>
 		<hyr-button
 			type="button"
-			classes="btn-outline-danger btn-sm px-3"
-			label="others.reject"
-			(clicked)="openActionModal(actionType, false)"
+			classes="btn-outline-success px-3"
+			label="others.accept"
+			(clicked)="openActionModal(actionType, true)"
 		>
 		</hyr-button>
 	</div>
