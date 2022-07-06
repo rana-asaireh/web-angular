@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { JobSeeker } from '@shared/models/applicant';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-shared-action-data',
@@ -21,10 +22,12 @@ export class SharedActionDataComponent implements OnInit {
 	pageTitle = '';
 	actionModalInit!: any;
 
-	constructor(private translateService: TranslateService) {}
+	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.setPageDetails();
+		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+			this.setPageDetails();
+		});
 	}
 
 	setPageDetails(): void {
