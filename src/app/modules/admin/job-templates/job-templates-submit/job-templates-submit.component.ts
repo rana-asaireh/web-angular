@@ -66,19 +66,6 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 			years_of_experience_to: event.years_of_experience_to || undefined,
 			salary_scale_units: Object.values(event.salary_scale_units || {}).filter(Boolean),
 			org_structure_units: Object.values(event.org_structure_units || {}).filter(Boolean),
-			hiring_managers: Object.keys(event.hiring_managers).map(levelId => {
-				return {
-					unit_id: event.org_structure_units[levelId],
-					admins: event.hiring_managers[levelId],
-				};
-			}),
-			approvers: Object.keys(event.approvers).map(levelId => {
-				return {
-					unit_id: event.org_structure_units[levelId],
-					admins: event.approvers[levelId],
-				};
-			}),
-			recruiters: event.recruiters,
 		};
 		if (!event.years_of_experience_from) {
 			// if event.years_of_experience_from is empty set it to null so that BE can detect it as null
