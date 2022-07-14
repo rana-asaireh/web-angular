@@ -115,6 +115,7 @@
 									class="col-12 col-md-4"
 									[inputData]="input"
 									[formGroup]="hiringManagersFormGroup"
+									(dropDownSearch)="hiringManagersDropdownSearch($event)"
 								></hyr-dynamic-input-painter>
 							</div>
 							<hr />
@@ -128,6 +129,7 @@
 									class="col-12 col-md-4"
 									[inputData]="input"
 									[formGroup]="approversFormGroup"
+									(dropDownSearch)="approversDropdownSearch($event)"
 								></hyr-dynamic-input-painter>
 							</div>
 							<hr />
@@ -136,6 +138,7 @@
 									class="col-md-4 col-12"
 									[inputData]="recruiters"
 									[formGroup]="formGroup"
+									(dropDownSearch)="recruitersDropdownSearch($event)"
 								></hyr-dynamic-input-painter>
 							</div>
 						</div>

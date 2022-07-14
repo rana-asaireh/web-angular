@@ -54,7 +54,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { combineLatest, Observable } from 'rxjs';
@@ -945,6 +945,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	// i need this flag, because some time the html get loaded before adding controls to the form from javascript side, and that cause errors
 	finishAddingBasicDetailsControls = false;
 	language = LANGUAGE.EN;
+	filteredHiringManagers: { [param: string]: string } = {};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1261,10 +1262,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
 				this.assignTemplateOrgStructure(template);
-				this.ref.detectChanges();
-				this.form.patchValue({
-					recruiters: this.jobRecruiters?.map((admin: Admin) => admin._id),
-				});
 			});
 		}
 	}
@@ -1383,8 +1380,34 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				...this.formInitialValue,
 				job_template: this.formInitialValue?.job_template?._id,
 			});
-			this.selectedOrgStructure?.levels.forEach(level => {
+			this.selectedOrgStructure?.levels.forEach((level: Level, index: number) => {
 				this.onOrgStructureLevelUnitSelected(level, true);
+				this.orgStructureLevelApproverSchemas[index] = {
+					...this.orgStructureLevelApproverSchemas[index],
+					config: {
+						...this.orgStructureLevelApproverSchemas[index].config,
+						currentOption: (this.jobApprovers || [])[index]?.admins?.map((admin: Admin) => {
+							return {
+								id: 0,
+								key: admin._id,
+								value: admin.full_name,
+							};
+						}),
+					},
+				};
+				this.orgStructureLevelHiringManagersSchemas[index] = {
+					...this.orgStructureLevelHiringManagersSchemas[index],
+					config: {
+						...this.orgStructureLevelHiringManagersSchemas[index].config,
+						currentOption: (this.jobHiringManagers || [])[index]?.admins?.map((admin: Admin) => {
+							return {
+								id: 0,
+								key: admin._id,
+								value: admin.full_name,
+							};
+						}),
+					},
+				};
 			});
 		});
 	}
@@ -1414,11 +1437,52 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					?.setValue(
 						(template?.hiring_managers || [])[index]?.admins?.map((approver: Admin) => approver._id),
 					);
+				this.orgStructureLevelApproverSchemas[index] = {
+					...this.orgStructureLevelApproverSchemas[index],
+					config: {
+						...this.orgStructureLevelApproverSchemas[index].config,
+						currentOption: (this.jobApprovers || [])[index]?.admins?.map((admin: Admin) => {
+							return {
+								id: 0,
+								key: admin._id,
+								value: admin.full_name,
+							};
+						}),
+					},
+				};
+				this.orgStructureLevelHiringManagersSchemas[index] = {
+					...this.orgStructureLevelHiringManagersSchemas[index],
+					config: {
+						...this.orgStructureLevelHiringManagersSchemas[index].config,
+						currentOption: (this.jobHiringManagers || [])[index]?.admins?.map((admin: Admin) => {
+							return {
+								id: 0,
+								key: admin._id,
+								value: admin.full_name,
+							};
+						}),
+					},
+				};
 			});
 			this.ref.detectChanges();
 			this.form.patchValue({
 				recruiters: this.jobRecruiters.map((admin: Admin) => admin._id),
 			});
+			if (this.recruiters) {
+				this.recruiters = {
+					...this.recruiters,
+					config: {
+						...this.recruiters.config,
+						currentOption: this.jobRecruiters?.map((admin: Admin) => {
+							return {
+								id: 0,
+								key: admin._id,
+								value: admin.full_name,
+							};
+						}),
+					},
+				};
+			}
 		});
 	}
 
@@ -1547,10 +1611,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.orgStructureLevelsObj[level._id].approver = '';
 			});
 			if (this.selectedOrgStructure) {
-				const params = [
-					{ name: 'limit', value: '4000' },
-					{ name: 'status', value: 'active' },
-				];
+				const params = [{ name: 'status', value: 'active' }];
 				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
 					params.push({
 						name: 'org_structures',
@@ -1734,7 +1795,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				?.enable();
 
 			if (hiringManagerSchema) {
+				this.filteredHiringManagers[level._id] = '';
 				if (!this.filterByOrg && this.currentUserService.isSuperAdmin()) {
+					this.filteredHiringManagers[level._id] = 'ORG';
 					hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList?.docs || []);
 				} else {
 					hiringManagerSchema.options = this.convertAdminsToOptions(selectedUnit.hiring_managers || []);
@@ -1753,14 +1816,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 							hiringManagerSchema.options = this.convertAdminsToOptions(parentUnit.hiring_managers || []);
 						} else {
 							if (this.hiringManagersList?.docs?.length) {
+								this.filteredHiringManagers[level._id] = 'ORG';
 								hiringManagerSchema.options = this.convertAdminsToOptions(this.hiringManagersList.docs);
 							} else {
+								this.filteredHiringManagers[level._id] = 'ALL';
 								this.usersService
 									.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
-										{
-											name: 'limit',
-											value: '4000',
-										},
 										{ name: 'status', value: 'active' },
 									])
 									.subscribe((allHiringManagers: AdminsList) => {
@@ -1966,10 +2027,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				!this.currentUserService.getUserData().user.admin_org_structures?.length)
 		) {
 			this.usersService
-				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-					{ name: 'limit', value: '4000' },
-					{ name: 'status', value: 'active' },
-				])
+				.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'status', value: 'active' }])
 				.subscribe((allRecruitres: AdminsList) => {
 					this.prepareRecruitersInput(this.convertAdminsToOptions(allRecruitres.docs));
 				});
@@ -2519,5 +2577,58 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.jobExtraFieldsService.findOne().subscribe(response => {
 			this.jobExtraFields = response?.job_extra_fields;
 		});
+	}
+
+	approversDropdownSearch(event: SearchEvent): void {
+		this.usersService
+			.getUsersList({ status: 'active', name: event.data?.term || '' })
+			.subscribe((adminsList: AdminsList) => {
+				event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
+			});
+	}
+
+	recruitersDropdownSearch(event: SearchEvent): void {
+		const params = [
+			{
+				name: 'status',
+				value: 'active',
+			},
+			{ name: 'name', value: event.data?.term || '' },
+		];
+		if (this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin()) {
+			params.push({
+				name: 'org_structures',
+				value: this.selectedOrgStructure?._id || '',
+			});
+		}
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params).subscribe((adminsList: AdminsList) => {
+			event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
+		});
+	}
+
+	hiringManagersDropdownSearch(event: SearchEvent, level: Level): void {
+		if (this.filteredHiringManagers[level._id]) {
+			const params = [
+				{
+					name: 'status',
+					value: 'active',
+				},
+				{ name: 'name', value: event.data?.term || '' },
+			];
+			if (
+				this.filteredHiringManagers[level._id] !== 'ALL' &&
+				(this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin())
+			) {
+				params.push({
+					name: 'org_structures',
+					value: this.selectedOrgStructure?._id || '',
+				});
+			}
+			this.usersService
+				.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, params)
+				.subscribe((adminsList: AdminsList) => {
+					event.input.options = this.convertAdminsToOptions(adminsList?.docs || []);
+				});
+		}
 	}
 }

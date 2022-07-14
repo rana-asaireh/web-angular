@@ -14,7 +14,7 @@ import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/fo
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase, Option as BaseOption } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
@@ -25,7 +25,7 @@ import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
 import { UsersService } from '../../../users/services/users.service';
 import { Admin, AdminsList } from '@shared/models/admin.model';
 import { combineLatest, Observable } from 'rxjs';
@@ -186,6 +186,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	approverInputs: DynamicInput[] = [];
 	approversFormGroup = new FormGroup({});
 	hiringManagersFormGroup = new FormGroup({});
+	filteredHiringManagers: { [key: string]: string } = {};
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -299,6 +300,19 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 							}),
 							recruiters: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => admin._id),
 						});
+						this.recruiters = {
+							...this.recruiters,
+							config: {
+								...this.recruiters.config,
+								currentOption: changes.formValue.currentValue?.recruiters?.map((admin: Admin) => {
+									return {
+										id: 0,
+										key: admin._id,
+										value: admin.full_name,
+									};
+								}),
+							},
+						};
 						const hiringManagers = {};
 						const approvers = {};
 						this.selectedOrgStructure?.levels.forEach((level, index) => {
@@ -309,6 +323,32 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 							approvers[level._id] = this.formValue.approvers[index].admins.map(
 								(admin: Admin) => admin._id,
 							);
+							this.approverInputs[index] = {
+								...this.approverInputs[index],
+								config: {
+									...this.approverInputs[index].config,
+									currentOption: this.formValue.approvers[index].admins.map((admin: Admin) => {
+										return {
+											id: 0,
+											key: admin._id,
+											value: admin.full_name || '',
+										};
+									}),
+								},
+							};
+							this.hiringManagerInputs[index] = {
+								...this.hiringManagerInputs[index],
+								config: {
+									...this.hiringManagerInputs[index].config,
+									currentOption: this.formValue.hiring_managers[index].admins.map((admin: Admin) => {
+										return {
+											id: 0,
+											key: admin._id,
+											value: admin.full_name || '',
+										};
+									}),
+								},
+							};
 						});
 						this.ref.detectChanges();
 						this.formGroup.patchValue({
@@ -504,10 +544,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					this.orgStructureLevelSchemas.push(schema);
 					formGroup[level._id] = this.inputsService.generateFormControl(schema);
 				});
-				const params = [
-					{ name: 'limit', value: '4000' },
-					{ name: 'status', value: 'active' },
-				];
+				const params = [{ name: 'status', value: 'active' }];
 				if (this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin()) {
 					params.push({
 						name: 'org_structures',
@@ -515,7 +552,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					});
 				}
 				combineLatest([
-					this.usersService.getUsersList({ limit: 4000, status: 'active' }),
+					this.usersService.getUsersList({ status: 'active' }),
 					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, params),
 					this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params),
 				]).subscribe(([adminsList, hiringManagersList, recruitersList]) => {
@@ -541,6 +578,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 							options: approvers,
 							config: {
 								multiple: true,
+								currentOption: {},
 							},
 						});
 						this.onOrgStructureLevelUnitSelected(level, true);
@@ -620,11 +658,13 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 						input => input.key === level._id,
 					);
 					if (hiringManagerInputIndex !== -1) {
+						this.filteredHiringManagers[level._id] = '';
 						if (!this.websiteSettings?.filter_by_org && this.currentUserService.isSuperAdmin()) {
 							this.hiringManagerInputs[hiringManagerInputIndex] = {
 								...this.hiringManagerInputs[hiringManagerInputIndex],
 								options: this.hiringManagers,
 							};
+							this.filteredHiringManagers[level._id] = 'ORG';
 							subscribe.next();
 						} else {
 							this.hiringManagerInputs[hiringManagerInputIndex] = {
@@ -650,18 +690,16 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 									subscribe.next();
 								} else {
 									if (this.hiringManagers?.length) {
+										this.filteredHiringManagers[level._id] = 'ORG';
 										this.hiringManagerInputs[hiringManagerInputIndex] = {
 											...this.hiringManagerInputs[hiringManagerInputIndex],
 											options: this.hiringManagers,
 										};
 										subscribe.next();
 									} else {
+										this.filteredHiringManagers[level._id] = 'ALL';
 										this.usersService
 											.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
-												{
-													name: 'limit',
-													value: '4000',
-												},
 												{ name: 'status', value: 'active' },
 											])
 											.subscribe((allHiringManagers: AdminsList) => {
@@ -758,6 +796,59 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	approversDropdownSearch(event: SearchEvent): void {
+		this.usersService
+			.getUsersList({ status: 'active', name: event.data?.term || '' })
+			.subscribe((adminsList: AdminsList) => {
+				event.input.options = this.convertAdminsListToBaseOptions(adminsList?.docs || []);
+			});
+	}
+
+	recruitersDropdownSearch(event: SearchEvent): void {
+		const params = [
+			{
+				name: 'status',
+				value: 'active',
+			},
+			{ name: 'name', value: event.data?.term || '' },
+		];
+		if (this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin()) {
+			params.push({
+				name: 'org_structures',
+				value: this.selectedOrgStructure?._id || '',
+			});
+		}
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, params).subscribe((adminsList: AdminsList) => {
+			event.input.options = this.convertAdminsListToBaseOptions(adminsList?.docs || []);
+		});
+	}
+
+	hiringManagersDropdownSearch(event: SearchEvent): void {
+		if (this.filteredHiringManagers[event.input?.key]) {
+			const params = [
+				{
+					name: 'status',
+					value: 'active',
+				},
+				{ name: 'name', value: event.data?.term || '' },
+			];
+			if (
+				this.filteredHiringManagers[event.input?.key] !== 'ALL' &&
+				(this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin())
+			) {
+				params.push({
+					name: 'org_structures',
+					value: this.selectedOrgStructure?._id || '',
+				});
+			}
+			this.usersService
+				.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, params)
+				.subscribe((adminsList: AdminsList) => {
+					event.input.options = this.convertAdminsListToBaseOptions(adminsList?.docs || []);
+				});
+		}
+	}
+
 	convertAdminsListToOptions(adminsList: Admin[]): Option[] {
 		if (!adminsList?.length) {
 			return [];
@@ -767,6 +858,16 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			return {
 				_id: admin._id,
 				option: admin.full_name,
+			};
+		});
+	}
+
+	convertAdminsListToBaseOptions(adminsList: Admin[]): BaseOption[] {
+		return adminsList.map((admin: Admin, index: number) => {
+			return {
+				id: index,
+				key: admin._id,
+				value: admin.full_name,
 			};
 		});
 	}
