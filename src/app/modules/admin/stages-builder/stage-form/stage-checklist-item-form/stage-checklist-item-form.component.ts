@@ -578,11 +578,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			this.enableDisableControl(this.candidateCanConfirm.key, false);
 			this.enableDisableControl(this.officerApprovers.key, !formValue[this.recruiterCanConfirm.key]);
 		} else if (document || dynamicDocument) {
-			// // 1- anyone can be incharge together
+			// 1- anyone can be incharge together
 			this.enableDisableControl(this.uploadFromRecruiter.key, !formValue[this.recruiterCanConfirm.key]);
 			this.enableDisableControl(this.uploadFromAgency.key, !formValue[this.agencyCanConfirm.key]);
 			this.enableDisableControl(this.uploadFromCandidate.key, !formValue[this.candidateCanConfirm.key]);
 			this.enableDisableControl(this.uploadFromOfficer.key, true);
+			this.form?.get(this.officerCanConfirm.key)?.enable();
 
 			this.enableDisableControl(
 				this.recruiterCanConfirm.key,
@@ -604,6 +605,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				formValue[this.uploadFromOfficer.key]
 			) {
 				// reEnable uploadFromRec since it disabled above
+				this.form?.get(this.officerCanConfirm.key)?.disable();
 				this?.form?.get(this.uploadFromRecruiter.key)?.enable();
 				this?.form?.get(this.uploadFromRecruiter.key)?.setValue(true);
 
