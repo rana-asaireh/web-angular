@@ -9,6 +9,7 @@ import {
 	BAYANATI_GRADE,
 	LANGUAGE,
 	DROPDOWN_VALUES_SECTION_TYPES,
+	FIXED_ROLES_KEYS,
 } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -469,7 +470,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return this.isOfficerAndCanApprove;
 		} else {
 			// check if recruiter or super admin
-			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER) || this.currentUserService.isSuperAdmin();
+			return (
+				this.currentUserService.isSuperAdmin() ||
+				this.item.can_confirm?.includes(IN_CHARGE.RECRUITER) ||
+				(this.lastAction?.response?.status === 2 &&
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER))
+			);
 		}
 	}
 
@@ -665,8 +671,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				);
 			}
 		}
-
 		const whoDidTheLastAction = this.lastAction?.created_by;
+		if (
+			whoDidTheLastAction?.type === USER_TYPES.ADMIN &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+		) {
+			return !this.item.incharge.includes(IN_CHARGE.RECRUITER);
+		}
 		return (
 			whoDidTheLastAction?.type !== USER_TYPES.ADMIN &&
 			(this.currentUserObject?._id === whoDidTheLastAction?._id ||
