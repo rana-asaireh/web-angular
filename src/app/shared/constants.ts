@@ -554,3 +554,25 @@ export const ACTION_STATUS = {
 	WAITING: 'waiting',
 	UNKNOWN: 'Unknown',
 };
+
+export const APPLICANT_ACTIONS_KEYS = {
+	VIEW_DOCUMENTS: 'view_documents',
+	MOVE_CANDIDATE_TO_NEXT_STAGE: 'move_candidate_to_next_stage',
+	RANK_APPLICATION: 'rank_application',
+	PICTURE_AS_PDF: 'picture_as_pdf',
+	SHOW_PROFILE: 'show_profile',
+	PROFILE_VIDEO: 'profile_video',
+	REJECT_APPLICANT: 'reject_applicant',
+	SHOW_APPLICANT_CV: 'show_applicant_cv',
+	ADD_TAG: 'add_tag',
+	RATE_APPLICANT: 'rate_applicant',
+	SHOW_APPLICANT_HISTORY: 'show_applicant_history',
+	ADD_TO_FOLDER: 'add_to_folder',
+	REMOVE_FROM_FOLDER: 'remove_from_folder',
+	SHARE_WITH_AGENCY: 'share_with_agency',
+	VIEW_INTERNAL_DATABASE_FIELDS: 'view_internal_database_fields',
+	EDIT_INTERNAL_DATABASE_FIELDS: 'edit_internal_database_fields',
+	MOVE_TO_INTERNAL_DATABASE: 'move_to_internal_database',
+	SHOW_JOB_DETAILS: 'show_job_details',
+	APPLY_APPLICANT: 'apply_applicant',
+};

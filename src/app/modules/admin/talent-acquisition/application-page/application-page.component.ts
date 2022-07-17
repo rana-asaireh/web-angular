@@ -9,7 +9,7 @@ import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { APPLICANT_ACTIONS_KEYS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { USER_TYPES } from '@shared/constants/users';
 
@@ -29,24 +29,24 @@ export class ApplicationPageComponent implements OnInit {
 	isAdmin = false;
 	isAgency = false;
 	actions: string[] = [
-		'view_documents',
-		'rank_application',
-		'picture_as_pdf',
-		'show_profile',
-		'profile_video',
-		'reject_applicant',
-		'show_applicant_cv',
-		'add_tag',
-		'rate_applicant',
-		'show_applicant_history',
-		'add_to_folder',
-		'remove_from_folder',
-		'share_with_agency',
-		'view_internal_database_fields',
-		'edit_internal_database_fields',
-		'move_to_internal_database',
-		'show_job_details',
-		'apply_applicant',
+		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+		APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
+		APPLICANT_ACTIONS_KEYS.PICTURE_AS_PDF,
+		APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
+		APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO,
+		APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
+		APPLICANT_ACTIONS_KEYS.ADD_TAG,
+		APPLICANT_ACTIONS_KEYS.RATE_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
+		APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
+		APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER,
+		APPLICANT_ACTIONS_KEYS.SHARE_WITH_AGENCY,
+		APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
+		APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS,
+		APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
+		APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
+		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 	];
 	query = this.route.snapshot.queryParams;
 	constructor(
