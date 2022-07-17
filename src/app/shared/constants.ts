@@ -174,6 +174,8 @@ export const IN_CHARGE = {
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 
 export const STAGE_ORDER = {
+	APPLIED: 1,
+	REVIEWED: 2,
 	UNSUCCESSFUL: 1000,
 	JUNK: 2000,
 	SUCCESSFUL: 999,

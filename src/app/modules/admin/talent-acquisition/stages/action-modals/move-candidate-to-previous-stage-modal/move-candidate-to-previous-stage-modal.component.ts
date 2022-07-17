@@ -1,0 +1,87 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { Applicant } from '@shared/models/applicant';
+import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Stage } from '@shared/models/stages.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
+
+@Component({
+	selector: 'hyr-move-candidate-to-previous-stage-modal',
+	templateUrl: './move-candidate-to-previous-stage-modal.component.html',
+	styleUrls: ['./move-candidate-to-previous-stage-modal.component.scss'],
+})
+export class MoveCandidateToPreviousStageModalComponent implements OnInit {
+	modalHeader = '';
+	modalBody = '';
+	warningMessage = '';
+	previousStage!: Stage;
+	@Output() closeModal = new EventEmitter<any>();
+	@Input() jobDetails!: JobPost | JobPostGETModel;
+	@Input() applicantData!: Applicant;
+	isLoading = false;
+
+	constructor(
+		private translateService: TranslateService,
+		private toastService: ToastService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private modal: NgbActiveModal,
+	) {}
+
+	ngOnInit(): void {
+		let cuurentStageIndex = -1;
+		if (this.applicantData) {
+			cuurentStageIndex = this.jobDetails.stages_clone.findIndex(
+				stage => stage._id === this.applicantData.current_stage.stage._id,
+			);
+			this.previousStage = this.jobDetails.stages_clone[cuurentStageIndex - 1];
+		}
+		this.getModalData();
+	}
+
+	canMoveCandidate(): boolean {
+		return (
+			this.applicantData.current_stage.stage.order !== STAGE_ORDER.APPLIED &&
+			this.applicantData.current_stage.stage.order !== STAGE_ORDER.REVIEWED
+		);
+	}
+
+	getModalData(): void {
+		this.modalHeader = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_header', {
+			previous_stage: this.previousStage.name,
+		});
+		this.modalBody = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_body', {
+			previous_stage: this.previousStage.name,
+		});
+		this.warningMessage = this.translateService.instant('talent_acquisition.back_to_stage_warning_msg');
+	}
+
+	closeModalFunction(): void {
+		this.closeModal.emit();
+
+		this.modal.dismiss(false);
+	}
+
+	onSubmit(): void {
+		this.isLoading = true;
+		this.talentAcquisitionService.backToStage(this.applicantData._id, this.previousStage._id).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.candidate_moved_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				this.closeModal.emit();
+				this.modal.close(true);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+}

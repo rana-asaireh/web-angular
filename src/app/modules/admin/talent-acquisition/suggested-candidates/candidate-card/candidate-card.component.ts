@@ -20,7 +20,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class CandidateCardComponent implements OnInit {
 	@Input() profile!: JobSeeker;
-	applicantObject!: any;
 	@Input() currency!: string;
 	@Input() hideStatus = false;
 	@Input() score: number | undefined;
@@ -30,6 +29,7 @@ export class CandidateCardComponent implements OnInit {
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
+	applicantObject!: any;
 	currentExperience: WorkExperience | undefined;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	selectApplicant = new Checkbox({
