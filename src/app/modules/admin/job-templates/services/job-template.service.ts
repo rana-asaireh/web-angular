@@ -112,8 +112,15 @@ export class JobTemplateService {
 			values.push(cell?.value?.toString() || '');
 		});
 		const headers: string[] = (header?.values as string[]) || [];
-		const orgStructureColIndex = headers.findIndex(col => col?.includes('Org Structure'));
-		const salaryScaleColIndex = headers.findIndex(col => col?.includes('Salary Scale Units'));
+		const orgStructureColIndex = headers.findIndex(col =>
+			['Org Structure  / optional', 'الهياكل التنظيمية / اختياري']?.includes(col),
+		);
+		const salaryScaleColIndex = headers.findIndex(col =>
+			[
+				'Salary Scale Units (comma separated) / optional',
+				'تفاصيل وحدات جداول الرواتب (تجزئة بالفاصلة)/ اختياري',
+			]?.includes(col),
+		);
 		const orgStructColsCount = salaryScaleColIndex - orgStructureColIndex - 1;
 		// remove units hearders
 		headers.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0);
