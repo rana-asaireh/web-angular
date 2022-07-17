@@ -86,6 +86,7 @@
 									<hyr-form-input
 										[input]="orgStructureLevelHiringManagersSchemas[i]"
 										[form]="orgStructureLevelHiringManagers"
+										(dropDownSearch)="hiringManagersDropdownSearch($event, level)"
 									></hyr-form-input>
 								</div>
 							</div>
@@ -120,6 +121,7 @@
 								<hyr-form-input
 									[input]="orgStructureLevelApproverSchemas[i]"
 									[form]="orgStructureLevelControlLevelApprover"
+									(dropDownSearch)="approversDropdownSearch($event)"
 								></hyr-form-input>
 							</div>
 						</div>
@@ -140,7 +142,11 @@
 							</div>
 						</div>
 						<div class="col-md-3" *ngIf="jobPostSubmitService.canEditRecruiters && recruiters">
-							<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
+							<hyr-form-input
+								[input]="recruiters"
+								[form]="form"
+								(dropDownSearch)="recruitersDropdownSearch($event)"
+							></hyr-form-input>
 						</div>
 					</div>
 				</div>

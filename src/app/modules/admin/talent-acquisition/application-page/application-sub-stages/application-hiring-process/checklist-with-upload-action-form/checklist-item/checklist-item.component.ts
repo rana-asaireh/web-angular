@@ -9,7 +9,6 @@ import {
 	BAYANATI_GRADE,
 	LANGUAGE,
 	DROPDOWN_VALUES_SECTION_TYPES,
-	FIXED_ROLES_KEYS,
 } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -49,7 +48,7 @@ import { JobDegree, JobTemplate } from '@shared/models/job-template.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { IntegrationsService } from '@shared/services/integrations/integrations.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
