@@ -783,7 +783,8 @@
 			"exportableFields": "حقول قابلة للتصدير",
 			"exportableFields_list": "قائمة الحقول قابلة للتصدير",
 			"exportableFields_create": "انشاء الحقول قابلة للتصدير",
-			"exportableFields_update": "تحديث الحقول قابلة للتصدير"
+			"exportableFields_update": "تحديث الحقول قابلة للتصدير",
+			"jobApplication_share_with_agency":"طلبات التوظيف - المشاركة مع الوكالة"
 		},
         "survey": {
 			"filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

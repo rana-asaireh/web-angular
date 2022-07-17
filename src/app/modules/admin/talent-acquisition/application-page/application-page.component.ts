@@ -28,7 +28,26 @@ export class ApplicationPageComponent implements OnInit {
 	recruitersStr = '';
 	isAdmin = false;
 	isAgency = false;
-	actions: string[] = [];
+	actions: string[] = [
+		'view_documents',
+		'rank_application',
+		'picture_as_pdf',
+		'show_profile',
+		'profile_video',
+		'reject_applicant',
+		'show_applicant_cv',
+		'add_tag',
+		'rate_applicant',
+		'show_applicant_history',
+		'add_to_folder',
+		'remove_from_folder',
+		'share_with_agency',
+		'view_internal_database_fields',
+		'edit_internal_database_fields',
+		'move_to_internal_database',
+		'show_job_details',
+		'apply_applicant',
+	];
 	query = this.route.snapshot.queryParams;
 	constructor(
 		private route: ActivatedRoute,

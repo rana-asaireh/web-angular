@@ -72,7 +72,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_SHOW_APPLICANT_HISTORY: 'jobApplication_show_applicant_history',
 	JOB_APPLICATION_REJECT_APPLICANT: 'jobApplication_reject_applicant',
 	JOB_APPLICATION_SHOW_APPLICANT_CV: 'show_applicant_cv',
-	JOB_APPLICATION_SHARE_WITH_AGENCY: 'share_to_agency',
+	JOB_APPLICATION_SHARE_WITH_AGENCY: 'jobApplication_share_with_agency',
 	JOB_APPLICATION_APPLY_APPLICANT: 'apply_applicant',
 	SECTORS_DELETE: 'sectors_delete',
 	SECTORS_UPDATE: 'sectors_update',
