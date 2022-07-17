@@ -260,22 +260,22 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	resetSections(): void {
 		this.filterSections = [];
 		this.statuses = [];
+		const statusSection = {
+			type: 'accordion',
+			key: 'status',
+			hideSearchBar: true,
+			title: this.translate.instant('man_power_plan.status'),
+			isStatus: true,
+			children: [],
+		};
 		// TODO:: to check later if needed
-		// const statusSection = {
-		// 	type: 'accordion',
-		// 	key: 'status',
-		// 	hideSearchBar: true,
-		// 	title: this.translate.instant('man_power_plan.status'),
-		// 	isStatus: true,
-		// 	children: [],
-		// };
 		// for (const status of this.statusList) {
 		// 	if (status.name.includes('Requested')) {
 		// 		(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
 		// 		this.statuses.push({ name: status.name, id: this.type + status._id });
 		// 	}
 		// }
-		// this.filterSections.push(statusSection);
+		this.filterSections.push(statusSection);
 		this.filterSections = this.filterSections.slice();
 	}
 
