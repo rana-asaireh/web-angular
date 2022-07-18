@@ -67,6 +67,7 @@ import { AgencyModule } from 'src/app/modules/agency/agency.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AddRankModalComponent } from './stages/action-modals/add-rank-modal/add-rank-modal.component';
 import { MoveCandidateToNextStageModalComponent } from './stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
+import { MoveCandidateToPreviousStageModalComponent } from './stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
 import { ConfirmRankModalComponent } from './stages/action-modals/add-rank-modal/confirm-rank-modal/confirm-rank-modal.component';
 import { AddSurveyModalComponent } from '../survey-builder/add-survey-modal/add-survey-modal.component';
 import { InternalDatabaseSectionComponent } from './suggested-candidates/internal-database-section/internal-database-section.component';
@@ -153,6 +154,7 @@ const declarations = [
 	ChecklistModalComponent,
 	AddRankModalComponent,
 	MoveCandidateToNextStageModalComponent,
+	MoveCandidateToPreviousStageModalComponent,
 	AddSurveyModalComponent,
 	SurveyTableComponent,
 	ConfirmRankModalComponent,
