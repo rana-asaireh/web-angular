@@ -79,7 +79,6 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				// this.closeModal.emit();
 				this.modal.close(true);
 			},
 			() => {
