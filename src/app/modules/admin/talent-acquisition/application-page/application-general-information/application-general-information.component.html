@@ -67,6 +67,10 @@
 						>{{ 'job_seeker.last_seen' | translate }}:
 						{{ fields?.last_login_date | localizedDate: 'd MMM, y' }}</span
 					>
+					<span class="text-primary " *ngIf="fields?.uploaded_by">
+						{{ 'talent_acquisition.uploaded_by' | translate }}:
+						{{fields?.uploaded_by?.name}}
+					</span>
 					<div class="d-flex social-links mt-2">
 						<div *ngFor="let social of socialLinks()">
 							<a
