@@ -15,13 +15,13 @@ import { STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
 	styleUrls: ['./move-candidate-to-previous-stage-modal.component.scss'],
 })
 export class MoveCandidateToPreviousStageModalComponent implements OnInit {
+	@Input() jobDetails!: JobPost | JobPostGETModel;
+	@Input() applicantData!: Applicant;
+	@Output() closeModal = new EventEmitter<any>();
 	modalHeader = '';
 	modalBody = '';
 	warningMessage = '';
 	previousStage!: Stage;
-	@Output() closeModal = new EventEmitter<any>();
-	@Input() jobDetails!: JobPost | JobPostGETModel;
-	@Input() applicantData!: Applicant;
 	isLoading = false;
 
 	constructor(
@@ -32,14 +32,18 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		let cuurentStageIndex = -1;
+		this.getPreviousStage();
+		this.getModalData();
+	}
+
+	getPreviousStage(): void {
+		let currentStageIndex = -1;
 		if (this.applicantData) {
-			cuurentStageIndex = this.jobDetails.stages_clone.findIndex(
+			currentStageIndex = this.jobDetails.stages_clone.findIndex(
 				stage => stage._id === this.applicantData.current_stage.stage._id,
 			);
-			this.previousStage = this.jobDetails.stages_clone[cuurentStageIndex - 1];
+			this.previousStage = this.jobDetails.stages_clone[currentStageIndex - 1];
 		}
-		this.getModalData();
 	}
 
 	canMoveCandidate(): boolean {
@@ -61,7 +65,6 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 
 	closeModalFunction(): void {
 		this.closeModal.emit();
-
 		this.modal.dismiss(false);
 	}
 
@@ -76,7 +79,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.closeModal.emit();
+				// this.closeModal.emit();
 				this.modal.close(true);
 			},
 			() => {

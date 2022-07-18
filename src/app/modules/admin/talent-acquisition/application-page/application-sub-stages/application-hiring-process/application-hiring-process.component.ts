@@ -374,27 +374,27 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return stage._id === application.current_stage.stage._id;
 		});
 		if (
-			application.current_stage.stage.order === STAGE_ORDER.JUNK ||
-			application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL
+			application.stages &&
+			(application.current_stage.stage.order === STAGE_ORDER.JUNK ||
+				application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL)
 		) {
-			if (application.stages) {
-				const applicationCurrentStage = application.stages.findIndex((stage: Stage2) => {
-					return stage.stage._id === application.current_stage.stage._id;
-				});
-				const previousStageId = application.stages[applicationCurrentStage - 1].stage._id;
-				const previousStageIndex = stages.findIndex((stage: Stage) => {
-					return stage._id === previousStageId;
-				});
-				console.log(previousStageIndex);
-				if (application.current_stage.stage.order === STAGE_ORDER.JUNK && previousStageIndex !== -1) {
-					console.log('test => ', stages[previousStageIndex + 1]);
-					return stages[previousStageIndex + 1];
-				} else if (
-					application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL &&
-					previousStageIndex !== -1
-				) {
-					return stages[previousStageIndex];
-				}
+			const applicationCurrentStage = application.stages.findIndex((stage: Stage2) => {
+				return stage.stage._id === application.current_stage.stage._id;
+			});
+			const previousStageId = application.stages[applicationCurrentStage - 1].stage._id;
+			const previousStageIndex = stages.findIndex((stage: Stage) => {
+				return stage._id === previousStageId;
+			});
+			// If the current stage = scrap stage, then the previous stage is the revision stage
+			if (application.current_stage.stage.order === STAGE_ORDER.JUNK && previousStageIndex !== -1) {
+				return stages[previousStageIndex + 1];
+			} else if (
+				application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL &&
+				previousStageIndex !== -1
+			) {
+				// If the current stage = unsuccessful stage, the previous stage is the stage from which the
+				// application moved to the unsuccessful stage
+				return stages[previousStageIndex];
 			}
 		}
 		if (currentStageIndex > 0 && stages[currentStageIndex - 1]) {
