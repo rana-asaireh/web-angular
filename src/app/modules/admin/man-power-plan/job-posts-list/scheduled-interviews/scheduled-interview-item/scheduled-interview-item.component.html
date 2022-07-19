@@ -10,7 +10,7 @@
 			<label class="fs-14 font-weight-bold text-success" *ngIf="evaluationFilled">{{
 				'talent_acquisition.completed' | translate
 			}}</label>
-			<label class="fs-14 font-weight-bold text-warning" *ngIf="!evaluationFilled"
+			<label class="fs-14 font-weight-bold text-warning" *ngIf="!evaluationFilled && hasPermission"
 				>{{ 'talent_acquisition.pending' | translate }}
 			</label>
 			<span class="fs-14" *ngIf="daysUntilInterview"
@@ -23,7 +23,7 @@
 				}})</span
 			>
 			<hyr-button
-				*ngIf="evaluationFilled && hasPermission"
+				*ngIf="(evaluationFilled && hasPermission) || currentApprover"
 				label="talent_acquisition.view_evaluation_form"
 				classes="btn-sm btn-outline-primary"
 				(clicked)="viewEvaluation()"
@@ -39,6 +39,53 @@
 				classes="btn-sm btn-primary mt-3"
 				(clicked)="redirectToJobDetails()"
 			></hyr-button>
+			<div
+				class="d-flex mt-3"
+				*ngIf="currentApprover && interview.interviewers?.length === interview.evaluation?.length"
+			>
+				<hyr-button
+					label="talent_acquisition.accept"
+					classes="btn-sm btn-success mr-2"
+					(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED)"
+					*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
+				></hyr-button>
+				<hyr-button
+					label="talent_acquisition.reject"
+					classes="btn-sm btn-danger"
+					(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED)"
+					*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
+				></hyr-button>
+				<label
+					class="d-flex align-items-center mx-1 text-success"
+					*ngIf="currentApprover.status === EVALUATION_APPROVAL_STATUS.ACCEPTED"
+				>
+					<span class="material-icons fs-18"> check_circle </span>
+					<span class="font-weight-bold">
+						{{ 'talent_acquisition.approved' | translate }}
+					</span>
+					<span
+						*ngIf="currentApprover.reason"
+						class="fs-12 text-primary px-3"
+						[ngbTooltip]="currentApprover.reason"
+						>{{ 'talent_acquisition.reason' | translate }}</span
+					>
+				</label>
+				<label
+					class="d-flex align-items-center mx-1 text-danger"
+					*ngIf="currentApprover.status === EVALUATION_APPROVAL_STATUS.REJECTED"
+				>
+					<span class="material-icons fs-18"> cancel </span>
+					<span class="font-weight-bold">
+						{{ 'talent_acquisition.rejected' | translate }}
+					</span>
+					<span
+						*ngIf="currentApprover.reason"
+						class="fs-12 text-primary px-3"
+						[ngbTooltip]="currentApprover.reason"
+						>{{ 'talent_acquisition.reason' | translate }}</span
+					>
+				</label>
+			</div>
 		</div>
 	</div>
 

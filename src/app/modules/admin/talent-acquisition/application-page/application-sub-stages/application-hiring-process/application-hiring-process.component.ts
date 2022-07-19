@@ -12,6 +12,7 @@ import {
 	MEETING_LINK_SOURCE,
 	VISA_MANAGEMENT,
 	SUBMISSION_STATUS,
+	EVALUATION_APPROVAL_STATUS,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
@@ -451,6 +452,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				job_application: this.application._id,
 				type: formValue.interviewTimeType,
 				interviewers,
+				approvers: formValue.approvers,
 				slots: getInterviewPayloadSlots(formValue, this.selectedDates),
 			})
 			.subscribe(
@@ -568,7 +570,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return this.application.shared[1] && this.application.shared[1].accepted;
 		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
-			return !!(this.activeInterview && this.evaluationResults);
+			if (this.websiteSettings.interview_evaluation_approval_enabled && this.activeInterview?.approvers?.length) {
+				return !!(
+					this.activeInterview &&
+					this.evaluationResults &&
+					!this.activeInterview.approvers.find(
+						approver => approver.status !== EVALUATION_APPROVAL_STATUS.ACCEPTED,
+					)
+				);
+			} else {
+				return !!(this.activeInterview && this.evaluationResults);
+			}
 		}
 		return false;
 	}

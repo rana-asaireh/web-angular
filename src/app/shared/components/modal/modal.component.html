@@ -34,7 +34,7 @@
 		type="button"
 		classes="btn-primary px-4"
 		(clicked)="submitForm()"
-		[label]="'others.submit' | translate"
+		[label]="submitLabel || 'others.submit' | translate"
 	>
 	</hyr-button>
 </div>

@@ -2967,7 +2967,14 @@
                 "rejected": "Rejected",
                 "started": "Started"
             }
-        }
+        },
+        "approvers": "Approvers",
+        "accept_evaluation_result": "Accept evaluation result",
+        "reject_evaluation_result": "Reject evaluation result",
+        "accept_evaluation_result_msg": "Are you sure you want to accept this evaluation?",
+        "reject_evaluation_result_msg": "Are you sure you want to reject this evaluation?",
+        "evaluation_accepted_successfully": "Evluation Accepted successfully!",
+        "evaluation_rejected_successfully": "Evaluation rejected successfully!"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
@@ -4340,11 +4347,11 @@
         "performance_measurement_enabled": "Performance Measurement Enabled",
         "internal_database": "Internal Database",
         "can_see_all_uploaded_documents":"Can see all uploaded documents",
-        "show_gulf_icon": "Share through Naukrigulf ",
         "google_meet":"Google Meet",
         "zoom":"Zoom",
         "webex":"Cisco Webex",
-        "other":"Other"
+        "other":"Other",
+        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled"
 
     },
     "internal_database": {

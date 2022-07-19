@@ -7,13 +7,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { MapComponent } from '@shared/components/map/map.component';
 import {
 	DAYS_OF_WEEK,
+	EVALUATION_APPROVAL_STATUS,
 	INPUT_BUILDER_TYPES,
 	INTERVIEW_CHANNEL,
 	NUMBER_ROUND_2_DIGITS,
 	TIME_ZONES,
 } from '@shared/constants';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { Approver, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -25,6 +26,9 @@ import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/eval
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { Option } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -51,6 +55,9 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	scoreFullMark = 5;
 	interviewLocation: LocationGetModel | undefined;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	currentApprover?: Approver;
+	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
+	canApprove = false;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -61,6 +68,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		private locationsService: LocationsService,
 		private router: Router,
 		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private interviewService: InterviewService,
 	) {}
 
 	ngOnInit(): void {
@@ -75,6 +84,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			// if this is an id, then load location else it's old data
 			this.loadLocation(this.interview.details.address);
 		}
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			if (websiteSettings.interview_evaluation_approval_enabled) {
+				this.checkApproval();
+			}
+		});
 	}
 
 	formatInterviewerStr(): void {
@@ -236,26 +250,75 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	viewEvaluation(): void {
-		if (this.evaluationForm) {
+		if (this.currentApprover) {
+			// If user approver
+			const modalReference = this.modalService.open(ModalComponent);
+			modalReference.componentInstance.type = MODAL_TYPES.FORM;
+			modalReference.componentInstance.header = this.translateService.instant(
+				'talent_acquisition.evaluation_form',
+			);
+			modalReference.componentInstance.inputs = [
+				{
+					key: 'evaluation_form',
+					label: 'talent_acquisition.evaluation_form',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					options: this.interview.evaluation.map((evaluation: Evaluation) => {
+						return {
+							_id: evaluation._id,
+							option: evaluation.evaluation_form.name,
+						};
+					}),
+					validations: {
+						exists: true,
+					},
+				},
+			];
+			modalReference.result
+				.then((formValue: { evaluation_form: string }) => {
+					const form = this.interview.evaluation.find(
+						(evaluation: Evaluation) => evaluation._id === formValue.evaluation_form,
+					)?.evaluation_form;
+					this.viewEvaluationForm(form);
+				})
+				.catch(() => {});
+		} else {
+			this.viewEvaluationForm(this.evaluationForm);
+		}
+	}
+
+	viewEvaluationForm(evaluationForm: EvaluationFormGetModel | undefined): void {
+		if (evaluationForm) {
 			const formValue: any = {
-				general_comments: this.evaluationForm.comment || '',
-				recommendation_options: this.evaluationForm.recommendation_options || [],
-				interviewer_information: this.evaluationForm.interviewer_information,
+				general_comments: evaluationForm.comment || '',
+				recommendation_options: evaluationForm.recommendation_options || [],
+				interviewer_information: evaluationForm.interviewer_information,
 			};
-			this.evaluationForm.categories.forEach(category => {
+			evaluationForm.categories.forEach(category => {
 				formValue[category._id] = {};
 				formValue[category._id][category._id + 'Comments'] = category.comment || '';
 				category.criteria.forEach(criterion => {
 					formValue[category._id][criterion._id] = criterion.value;
 				});
 			});
-			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score, this.evaluationForm);
+			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score, evaluationForm);
 		}
 	}
 
 	checkPermissions(): void {
 		this.hasPermission =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) &&
+				!!this.interview.interviewers.find(
+					interviewer => interviewer.interviewer._id === this.currentUserService.getUserData().user._id,
+				)) ||
+			this.currentUserService.isSuperAdmin();
+	}
+
+	checkApproval(): void {
+		const loggedInUser = this.currentUserService.getUserData().user;
+		this.currentApprover = this.interview.approvers.find(approver => approver.approver._id === loggedInUser._id);
+		this.canApprove = !this.interview.approvers.some(
+			(approver: Approver) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
+		);
 	}
 
 	loadLocation(id: string): void {
@@ -277,5 +340,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	redirectToJobDetails(): void {
 		this.router.navigate(['/jobs/details/' + this.interview.job_application.job_post._id]);
+	}
+
+	acceptReject(status: number): void {
+		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
+			this.evaluationFormSubmitted.emit();
+		});
 	}
 }
