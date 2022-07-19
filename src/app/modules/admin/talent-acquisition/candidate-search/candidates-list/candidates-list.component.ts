@@ -152,6 +152,5 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		setTimeout(() => {
 			this.reInitFilterCategoryList = true;
 		});
-		this.searchSubmitted.emit($event);
 	}
 }
