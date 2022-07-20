@@ -31,6 +31,7 @@ import { Admin, AdminsList } from '@shared/models/admin.model';
 import { combineLatest, Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -187,6 +188,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	approversFormGroup = new FormGroup({});
 	hiringManagersFormGroup = new FormGroup({});
 	filteredHiringManagers: { [key: string]: string } = {};
+	filterByOrg = false;
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -199,6 +201,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private jobTemplteService: JobTemplateService,
 		private usersService: UsersService,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -395,6 +398,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getEducationList();
 		this.getLanguageList();
 		this.getSkillList();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.filterByOrg = websiteSettings?.filter_by_org;
+		});
 	}
 
 	get salaryScaleLevelsFormGroup(): FormGroup {
@@ -545,7 +551,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					formGroup[level._id] = this.inputsService.generateFormControl(schema);
 				});
 				const params = [{ name: 'status', value: 'active' }];
-				if (this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin()) {
+				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
 					params.push({
 						name: 'org_structures',
 						value: this.selectedOrgStructure?._id || '',
@@ -659,7 +665,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					);
 					if (hiringManagerInputIndex !== -1) {
 						this.filteredHiringManagers[level._id] = '';
-						if (!this.websiteSettings?.filter_by_org && this.currentUserService.isSuperAdmin()) {
+						if (!this.filterByOrg && this.currentUserService.isSuperAdmin()) {
 							this.hiringManagerInputs[hiringManagerInputIndex] = {
 								...this.hiringManagerInputs[hiringManagerInputIndex],
 								options: this.hiringManagers,
@@ -812,7 +818,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			},
 			{ name: 'name', value: event.data?.term || '' },
 		];
-		if (this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin()) {
+		if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
 			params.push({
 				name: 'org_structures',
 				value: this.selectedOrgStructure?._id || '',
@@ -834,7 +840,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			];
 			if (
 				this.filteredHiringManagers[event.input?.key] !== 'ALL' &&
-				(this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin())
+				(this.filterByOrg || !this.currentUserService.isSuperAdmin())
 			) {
 				params.push({
 					name: 'org_structures',
