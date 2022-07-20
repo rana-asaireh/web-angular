@@ -15,6 +15,7 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { AcceptProfileModalComponent } from './accept-profile-modal/accept-profile-modal.component';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -136,18 +137,28 @@ export class SharedApplicationItemComponent implements OnInit {
 	}
 
 	openAcceptRejectModal(accept: boolean): void {
+		let modalReference;
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
+			modalReference = this.modalService.open(AcceptProfileModalComponent);
 			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
+			modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
 			this.modalConfigInput.validation.required = true;
+			modalReference = this.modalService.open(this.reasonModal);
 		}
-		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(
-			() => {},
+			(result: any) => {
+				// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
+				if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.accept_profile') {
+					this.modalConfirmed(result);
+					// while reject returns a string
+				} else {
+					this.modalConfirmed({ comment: result });
+				}
+			},
 			() => {},
 		);
 	}
@@ -156,20 +167,22 @@ export class SharedApplicationItemComponent implements OnInit {
 		this.modalService.dismissAll();
 	}
 
-	modalConfirmed(event: any): void {
+	modalConfirmed(event: { comment: string; dates?: Date[]; timezone?: string }): void {
 		this.closeModal();
 		if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.accept_profile' && this.application) {
 			// accept
-			this.talentAcquisitionService.acceptApplicant(this.application._id, event).subscribe(() => {
-				this.toastService.show('talent_acquisition.profile_accepted_successfully', {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
+			this.talentAcquisitionService
+				.acceptApplicant(this.application._id, event.comment, { dates: event.dates, timezone: event.timezone })
+				.subscribe(() => {
+					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.applicationUpdated.emit();
 				});
-				this.applicationUpdated.emit();
-			});
 		} else if (this.application) {
 			// reject
-			this.talentAcquisitionService.rejectApplicant(this.application._id, event).subscribe(() => {
+			this.talentAcquisitionService.rejectApplicant(this.application._id, event.comment).subscribe(() => {
 				this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,

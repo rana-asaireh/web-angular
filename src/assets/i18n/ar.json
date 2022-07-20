@@ -2870,7 +2870,8 @@
                 "rejected": "تم الرفض",
                 "started": "تم البدء"
             }
-        }
+        },
+		"suggest_interview_date":"اقتراح موعد المقابلة"
 	},
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
@@ -4145,7 +4146,8 @@
 		"google_meet":"جوجل ميت",
         "zoom":"زووم",
         "webex":"سيسكو ويب اكس",
-        "other":"اخرى"
+        "other":"اخرى",
+		"suggest_interview_date":"اقتراح موعد المقابلة"
 
 	},
 	"data_translations": {

@@ -199,6 +199,7 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
+	TIME_PICKER: 'timePicker',
 };
 
 export const EXTENDED_INPUT_BUILDER_TYPES = {

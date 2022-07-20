@@ -195,6 +195,7 @@ export interface Applicant {
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;
+	interview_suggested_dates?: any;
 }
 
 export interface UploadedBy {

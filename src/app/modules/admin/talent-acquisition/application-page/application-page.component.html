@@ -56,7 +56,7 @@
 		<div *ngIf="!application" class="col-12">
 			<hyr-spinner></hyr-spinner>
 		</div>
-		<div class="col-9 px-1" *ngIf="application">
+		<div class="col-12 col-md-9 px-1" *ngIf="application">
 			<hyr-application-stages [application]="application" [stages]="stages"></hyr-application-stages>
 			<hyr-application-sub-stages
 				[stages]="stages"

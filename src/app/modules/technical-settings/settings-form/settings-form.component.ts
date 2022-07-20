@@ -421,6 +421,18 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+
+	suggestInterviewDate: DynamicInput = {
+		key: 'suggest_interview_date',
+		label: 'technical_settings.suggest_interview_date',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -551,6 +563,7 @@ export class SettingsFormComponent implements OnInit {
 				value: !!websiteSettings.performance_measurement_enabled,
 			};
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
+			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -723,6 +736,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document: this.formGroup.value.show_candidate_document,
 				internal_database: this.formGroup.value.internal_database,
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
+				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
