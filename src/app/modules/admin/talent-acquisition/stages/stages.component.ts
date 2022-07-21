@@ -26,7 +26,6 @@ import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSectio
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
@@ -284,7 +283,6 @@ export class StagesComponent implements OnInit {
 				this.setAllSelected(true);
 			}
 			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicationsLimits);
-			scrollTo();
 		});
 		if (this.interviewStage) {
 			this.loadApplicationActiveInterview();
