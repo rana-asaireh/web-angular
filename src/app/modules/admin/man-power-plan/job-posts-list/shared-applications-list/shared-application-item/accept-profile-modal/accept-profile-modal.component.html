@@ -9,7 +9,7 @@
 		<ng-container *ngIf="websiteSettings.suggest_interview_date">
 			<div
 				*ngFor="let suggestDate of suggested_dates?.controls; let index = index"
-				class="d-flex flex-column mt-2"
+				class="d-flex flex-column mt-2 border-bottom"
 			>
 				<div class="position-absolute remove-btn z-index-1">
 					<hyr-button
@@ -28,7 +28,7 @@
 						(dropDownChanged)="removeFormGroup(index)"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div class="mt-3">
+				<div class="mt-3 mb-3">
 					<hyr-dynamic-input-painter
 						controlName="time"
 						[inputData]="time"
@@ -44,7 +44,7 @@
 					type="button"
 					icon="add"
 					label="talent_acquisition.suggest_interview_date"
-					classes="btn-primary "
+					classes="btn-primary btn-sm"
 					(clicked)="addNewDate()"
 				></hyr-button>
 			</div>
