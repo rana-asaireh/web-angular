@@ -40,7 +40,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 						};
 					}) || [],
 				validation: {
-					require: true,
+					required: true,
 				},
 				config: {
 					isSearchable: true,
@@ -60,7 +60,9 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
-		this.modal.close(this.selectedOrgStructId);
-		this.formSubmit.emit(this.selectedOrgStructId);
+		if (this.formGroup.valid) {
+			this.modal.close(this.selectedOrgStructId);
+			this.formSubmit.emit(this.selectedOrgStructId);
+		}
 	}
 }
