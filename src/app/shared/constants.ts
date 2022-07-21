@@ -555,3 +555,7 @@ export const ACTION_STATUS = {
 	WAITING: 'waiting',
 	UNKNOWN: 'Unknown',
 };
+export const PROFILE_SHARE_STATUS = {
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
+};

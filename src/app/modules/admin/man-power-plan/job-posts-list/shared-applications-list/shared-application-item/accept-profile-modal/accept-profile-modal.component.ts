@@ -15,7 +15,7 @@ import { Observable } from 'rxjs';
 	styleUrls: ['./accept-profile-modal.component.scss'],
 })
 export class AcceptProfileModalComponent implements OnInit {
-	formGroup = new FormGroup({ suggested_dates: this.fb.array([]) });
+	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -28,33 +28,9 @@ export class AcceptProfileModalComponent implements OnInit {
 		},
 	};
 
-	comment: DynamicInput = {
-		key: 'comment',
-		label: 'talent_acquisition.comment',
-		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		config: {
-			rows: 5,
-		},
-		validations: {
-			exists: this.isApproveReasonRequired,
-		},
-	};
+	comment: DynamicInput | undefined;
 
-	timeZone: DynamicInput = {
-		key: 'timezone',
-		label: 'talent_acquisition.time_zone',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		options: this.timezones.map((timezone, index) => {
-			return {
-				_id: timezone.name || '',
-				option: timezone.name,
-				id: index,
-			};
-		}),
-		validations: {
-			exists: true,
-		},
-	};
+	timeZone: DynamicInput | undefined;
 
 	time: DynamicInput = {
 		key: 'time',
@@ -77,20 +53,23 @@ export class AcceptProfileModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebstieSettings();
-		// this.addNewDate();
-		this.loadTimeZones().subscribe(data => {
-			this.timezones = data;
-			this.initialTimezoneDropDown();
-		});
+		this.getWebsiteSettings();
+		this.initializeTimeZone();
 		this.initialComment();
 	}
 
-	getWebstieSettings(): void {
+	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
 	}
+	initializeTimeZone(): void {
+		this.loadTimeZones().subscribe(data => {
+			this.timezones = data;
+			this.initialTimezoneDropDown();
+		});
+	}
+
 	initialTimezoneDropDown(): void {
 		this.timeZone = {
 			key: 'timezone',
@@ -127,7 +106,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			if (this.suggested_dates?.controls?.length) {
+			if (this.suggestedDates?.controls?.length) {
 				this.modal.close(this.formatResponse());
 			} else {
 				this.modal.close({ comment: this.formGroup.value.comment });
@@ -135,7 +114,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		}
 	}
 	formatResponse(): void {
-		const formattedDate = this.formGroup.value.suggested_dates.map(
+		const formattedDate = this.formGroup.value.suggestedDates.map(
 			(suggestedDate: {
 				date: { year: number; month: number; day: number };
 				time: { hour: number; minute: number; second: number };
@@ -154,7 +133,7 @@ export class AcceptProfileModalComponent implements OnInit {
 			dates: formattedDate,
 			...this.formGroup.value,
 		};
-		delete response.suggested_dates;
+		delete response.suggestedDates;
 		return response;
 	}
 
@@ -165,20 +144,20 @@ export class AcceptProfileModalComponent implements OnInit {
 		this.modal.dismiss();
 	}
 
-	get suggested_dates(): FormArray {
-		return this.formGroup.controls.suggested_dates as FormArray;
+	get suggestedDates(): FormArray {
+		return this.formGroup.controls.suggestedDates as FormArray;
 	}
 	addNewDate(): void {
 		const suggestedDatesForm = this.fb.group({
 			date: ['', Validators.required],
 			time: ['', Validators.required],
 		});
-		this.suggested_dates.push(suggestedDatesForm);
+		this.suggestedDates.push(suggestedDatesForm);
 	}
 	removeFormGroup(index: number): void {
-		this.suggested_dates.removeAt(index);
+		this.suggestedDates.removeAt(index);
 		if (index === 0) {
-			this.suggested_dates.clear();
+			this.suggestedDates.clear();
 			this.formGroup.removeControl('timezone');
 		}
 	}
