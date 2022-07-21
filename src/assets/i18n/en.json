@@ -2992,7 +2992,8 @@
                 "rejected": "Rejected",
                 "started": "Started"
             }
-        }
+        },
+        "suggest_interview_date":"Suggest Interview Date"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
@@ -4364,7 +4365,8 @@
         "google_meet":"Google Meet",
         "zoom":"Zoom",
         "webex":"Cisco Webex",
-        "other":"Other"
+        "other":"Other",
+        "suggest_interview_date":"Suggest Interview Date"
     },
     "internal_database": {
         "current_status": "Current Status",

@@ -201,6 +201,7 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
+	TIME_PICKER: 'timePicker',
 };
 
 export const EXTENDED_INPUT_BUILDER_TYPES = {
@@ -555,4 +556,8 @@ export const ACTION_STATUS = {
 	REJECTED: 'rejected',
 	WAITING: 'waiting',
 	UNKNOWN: 'Unknown',
+};
+export const PROFILE_SHARE_STATUS = {
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
 };

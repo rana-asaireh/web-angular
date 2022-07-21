@@ -195,6 +195,7 @@ export interface Applicant {
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;
+	interview_suggested_dates?: { dates: Date[]; by: string; timezone: string };
 }
 
 export interface UploadedBy {

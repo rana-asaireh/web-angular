@@ -59,6 +59,7 @@ export interface WebsiteSettings {
 	performance_measurement_enabled: boolean;
 	show_candidate_document: boolean;
 	online_meeting: OnlineMeetingOption;
+	suggest_interview_date: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
