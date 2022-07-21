@@ -16,6 +16,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	orgStructDropdown!: Dropdown;
 	selectedOrgStructId = '';
+	isLoading = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -24,6 +25,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isLoading = true;
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: OrgStructure[]) => {
 			this.orgStructDropdown = new Dropdown({
 				key: 'orgStructDropdown',
@@ -49,6 +51,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 				'orgStructDropdown',
 				this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 			);
+			this.isLoading = false;
 		});
 	}
 
@@ -57,7 +60,9 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
-		this.modal.close(this.selectedOrgStructId);
-		this.formSubmit.emit(this.selectedOrgStructId);
+		if (!this.isLoading) {
+			this.modal.close(this.selectedOrgStructId);
+			this.formSubmit.emit(this.selectedOrgStructId);
+		}
 	}
 }
