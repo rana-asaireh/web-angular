@@ -97,14 +97,12 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 		const regex = new RegExp('[0-9]');
 		// get number field length
 		const fieldLength = $event.target.value.length;
-		/* check if the field length exceeds the limit or includes formatted phone number by having spaces
-			or hyphen (-) between numbers ( which indicates it's valid by the intlPhone library) or the key entered is not a number
+		/* check if the field length exceeds the limit or is the number valid or the key entered is not a number
 			if so then don't accept the input
 			*/
 		if (
 			fieldLength === this.MAX_FIELD_LENGTH ||
-			$event.target.value.includes('-') ||
-			$event.target.value.split(' ').length > 2 ||
+			this.privateIntlTelInput.isValidNumber() ||
 			!regex.test($event.key)
 		) {
 			// enable user to write + sign only once and when the field is empty
