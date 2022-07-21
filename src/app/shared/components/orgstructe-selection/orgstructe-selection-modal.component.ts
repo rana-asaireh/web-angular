@@ -60,9 +60,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
-		if (!this.isLoading) {
-			this.modal.close(this.selectedOrgStructId);
-			this.formSubmit.emit(this.selectedOrgStructId);
-		}
+		this.modal.close(this.selectedOrgStructId);
+		this.formSubmit.emit(this.selectedOrgStructId);
 	}
 }
