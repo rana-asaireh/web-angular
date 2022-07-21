@@ -41,7 +41,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	};
 
 	timeZone: DynamicInput = {
-		key: 'timeZone',
+		key: 'timezone',
 		label: 'talent_acquisition.time_zone',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: this.timezones.map((timezone, index) => {
@@ -93,7 +93,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 	initialTimezoneDropDown(): void {
 		this.timeZone = {
-			key: 'timeZone',
+			key: 'timezone',
 			label: 'talent_acquisition.time_zone',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.timezones.map((timezone, index) => {
@@ -179,7 +179,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		this.suggested_dates.removeAt(index);
 		if (index === 0) {
 			this.suggested_dates.clear();
-			this.formGroup.removeControl('timeZone');
+			this.formGroup.removeControl('timezone');
 		}
 	}
 }
