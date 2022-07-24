@@ -14,7 +14,7 @@ import {
 	TIME_ZONES,
 } from '@shared/constants';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { Approver, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewApprover, Evaluation, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -55,7 +55,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	scoreFullMark = 5;
 	interviewLocation: LocationGetModel | undefined;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
-	currentApprover?: Approver;
+	currentApprover?: InterviewApprover;
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
 	canApprove = false;
 
@@ -84,6 +84,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			// if this is an id, then load location else it's old data
 			this.loadLocation(this.interview.details.address);
 		}
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			if (websiteSettings.interview_evaluation_approval_enabled) {
 				this.checkApproval();
@@ -317,7 +321,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		const loggedInUser = this.currentUserService.getUserData().user;
 		this.currentApprover = this.interview.approvers.find(approver => approver.approver._id === loggedInUser._id);
 		this.canApprove = !this.interview.approvers.some(
-			(approver: Approver) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
+			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 		);
 	}
 

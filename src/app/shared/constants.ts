@@ -555,8 +555,8 @@ export const ACTION_STATUS = {
 	UNKNOWN: 'Unknown',
 };
 
-export const EVALUATION_APPROVAL_STATUS = {
-	PENDING: 2,
-	ACCEPTED: 1,
-	REJECTED: 0,
-};
+export enum EVALUATION_APPROVAL_STATUS {
+	PENDING = 2,
+	ACCEPTED = 1,
+	REJECTED = 0,
+}

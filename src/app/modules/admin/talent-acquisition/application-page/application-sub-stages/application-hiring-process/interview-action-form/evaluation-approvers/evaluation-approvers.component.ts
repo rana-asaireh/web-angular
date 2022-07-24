@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants';
-import { Approver, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewApprover, InterviewGETModel } from '@shared/models/interview.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 
@@ -23,13 +23,13 @@ export class EvaluationApproversComponent implements OnChanges {
 			this.canApprove = !!(
 				this.activeInterview?.approvers?.length &&
 				!this.activeInterview?.approvers.some(
-					(approver: Approver) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
+					(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 				)
 			);
 		}
 	}
 
-	acceptReject(approver: Approver, status: number): void {
+	acceptReject(approver: InterviewApprover, status: number): void {
 		this.interviewService
 			.acceptRejectEvaluation(this.activeInterview?._id || '', status, approver.approver?._id)
 			.subscribe(() => {

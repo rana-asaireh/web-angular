@@ -77,7 +77,7 @@ export interface Evaluator {
 	middle_name: string;
 }
 
-export interface Approver {
+export interface InterviewApprover {
 	approver: Admin;
 	by?: Admin;
 	status: number;
@@ -102,7 +102,7 @@ export interface InterviewGETModel {
 	evaluation: Evaluation[];
 	active: boolean;
 	stage: string;
-	approvers: Approver[];
+	approvers: InterviewApprover[];
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {
