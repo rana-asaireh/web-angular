@@ -179,6 +179,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (simpleChanges.application?.currentValue) {
+			this.interviewForm.reset();
+			this.loadInterviewers().subscribe(data => {
+				this.interviewersDropdown.options = populateDropDownItems(data.docs);
+			});
+			this.setInterviewFormDefaultValues();
+		}
 		if (simpleChanges.editMode?.currentValue) {
 			if (this.editMode && !this.formPrepared) {
 				this.showInterviewSetup();
