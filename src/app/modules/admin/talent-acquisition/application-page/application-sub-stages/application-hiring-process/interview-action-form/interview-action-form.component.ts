@@ -180,22 +180,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.application?.currentValue) {
-			this.interviewForm.reset();
-			this.loadInterviewers().subscribe(data => {
-				this.interviewersDropdown.options = populateDropDownItems(data.docs);
-			});
-			this.setInterviewFormDefaultValues();
+			this.resetInterviewForm();
 		}
 		if (simpleChanges.editMode?.currentValue) {
 			if (this.editMode && !this.formPrepared) {
 				this.showInterviewSetup();
 			} else if (this.editMode && this.formPrepared) {
-				this.interviewForm.reset();
-				// if the interview form is visible & the form is already created reload all interviewers
-				this.loadInterviewers().subscribe(data => {
-					this.interviewersDropdown.options = populateDropDownItems(data.docs);
-				});
-				this.setInterviewFormDefaultValues();
+				this.resetInterviewForm();
 			}
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
@@ -208,6 +199,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadLocation(this.activeInterview.details.address);
 			}
 		}
+	}
+
+	resetInterviewForm(): void {
+		this.interviewForm.reset();
+		// if the interview form is visible & the form is already created reload all interviewers
+		this.loadInterviewers().subscribe(data => {
+			this.interviewersDropdown.options = populateDropDownItems(data.docs);
+		});
+		this.setInterviewFormDefaultValues();
 	}
 
 	loadTimeZones(): Observable<Timezone[]> {
