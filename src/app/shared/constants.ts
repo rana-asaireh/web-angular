@@ -561,3 +561,9 @@ export const PROFILE_SHARE_STATUS = {
 	ACCEPTED: 'accepted',
 	REJECTED: 'rejected',
 };
+
+export enum EVALUATION_APPROVAL_STATUS {
+	PENDING = 2,
+	ACCEPTED = 1,
+	REJECTED = 0,
+}

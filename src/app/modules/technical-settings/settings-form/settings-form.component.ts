@@ -445,6 +445,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	interviewEvaluationApprovalEnabled: DynamicInput = {
+		key: 'interview_evaluation_approval_enabled',
+		label: 'technical_settings.interview_evaluation_approval_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -578,6 +589,7 @@ export class SettingsFormComponent implements OnInit {
 			};
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
+			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -752,6 +764,7 @@ export class SettingsFormComponent implements OnInit {
 				internal_database: this.formGroup.value.internal_database,
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
+				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

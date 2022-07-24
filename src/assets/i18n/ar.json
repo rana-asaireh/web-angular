@@ -2905,6 +2905,13 @@
                 "started": "تم البدء"
             }
         },
+		"approvers": "الموافقون",
+        "accept_evaluation_result": "قبول نتيحة التقييم",
+        "reject_evaluation_result": "رفض نتيجة التقييم",
+        "accept_evaluation_result_msg": "هل أنت متأكد انك تريد قبول التقييم؟",
+        "reject_evaluation_result_msg": "هل أنت متأكد انك تريد رفض التقييم؟",
+        "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
+        "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!",
 		"suggest_interview_date":"اقتراح موعد المقابلة"
 	},
 	"candidate_search": {
@@ -4181,6 +4188,7 @@
         "zoom":"زووم",
         "webex":"سيسكو ويب اكس",
         "other":"اخرى",
+		"interview_evaluation_approval_enabled": "تفعيل الموافقة على التقييم",
 		"suggest_interview_date":"اقتراح موعد المقابلة"
 	},
 	"data_translations": {

@@ -23,6 +23,7 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 import { TranslateService } from '@ngx-translate/core';
 import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -740,5 +741,15 @@ export class TalentAcquisitionService {
 
 	exportApplications(params: { [key: string]: string | string[] } = {}): Observable<{ file_key: string }> {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportApplications, { params });
+	}
+
+	acceptRejectInterview(
+		id: string,
+		data: { status: number; reason: string; approver?: string },
+	): Observable<InterviewGETModel> {
+		return this.http.put<InterviewGETModel>(
+			apiPaths.admin.talentAcquisition.acceptRejectInterview.replace('{id}', id),
+			data,
+		);
 	}
 }
