@@ -671,10 +671,9 @@ export class StagesComponent implements OnInit {
 		this.selectedApplicantsIds = [];
 		this.selectedAll = false;
 		this.setAllSelected(false);
-		this.processFilterService.resetUrlFilters(this.filterSchema);
-		this.processFilterService.resetURLExceptActiveTab();
-		this.getApplicantsList(this.jobId, this.activeStage._id);
 		this.formGroup.reset();
+		this.urlParams = {};
+		this.processFilterService.resetURLExceptActiveTab();
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {
