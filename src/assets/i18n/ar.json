@@ -263,7 +263,8 @@
 			"users.org_structure": "حدد الهيكل",
 			"users.role": "حدد الدور",
 			"users.can_receive_applicant": "استقبال طلب",
-			"users.can_request_job": "طلب وظيفة"
+			"users.can_request_job": "طلب وظيفة",
+			"users.job_title": "مسمى وظيفي"
 		},
 		"dropdown_values": {
 			"job_seeker": "الباحث عن عمل",

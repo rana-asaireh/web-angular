@@ -274,7 +274,8 @@
             "users.org_structure": "Select Organization",
             "users.role": "Select Role",
             "users.can_receive_applicant": "Receive Applicant",
-            "users.can_request_job": "Request job"
+            "users.can_request_job": "Request job",
+            "users.job_title": "Job Title"
         },
         "dropdown_values": {
             "sectors": "Sectors",
