@@ -268,12 +268,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			isStatus: true,
 			children: [],
 		};
-		for (const status of this.statusList) {
-			if (status.name.includes('Requested')) {
-				(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
-				this.statuses.push({ name: status.name, id: this.type + status._id });
-			}
-		}
+		// TODO:: to check later if needed
+		// for (const status of this.statusList) {
+		// 	if (status.name.includes('Requested')) {
+		// 		(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
+		// 		this.statuses.push({ name: status.name, id: this.type + status._id });
+		// 	}
+		// }
 		this.filterSections.push(statusSection);
 		this.filterSections = this.filterSections.slice();
 	}
