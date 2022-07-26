@@ -63,6 +63,7 @@ export interface Evaluation {
 	evaluation_form: EvaluationFormGetModel;
 	score: number;
 	by: Evaluator;
+	submitted: boolean;
 }
 
 export interface Interviewer {

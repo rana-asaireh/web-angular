@@ -907,7 +907,8 @@
                 "recruitment_use_only": "(Recruitment Team use only)",
                 "candidate_interview": "Candidate Interview",
                 "evaluation_form": "Evaluation form"
-            }
+            },
+            "save_as_draft": "Save as Draft"
         },
         "survey": {
             "filled_survey_error_msg": "Your survey already filled",
