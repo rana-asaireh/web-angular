@@ -7,6 +7,7 @@ import { Timezone } from '@shared/models/timezones.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { generateDateObject } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 
 @Component({
@@ -25,6 +26,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
 			exists: true,
+			min: generateDateObject(new Date()),
 		},
 	};
 
