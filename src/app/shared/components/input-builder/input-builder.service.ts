@@ -40,6 +40,11 @@ export class InputBuilderService {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
 				...(isNotNullable(formValues.withBar) && { with_bar: formValues.withBar }),
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
+				...(isNotNullable(formValues.can_accept_custom_values) && {
+					isTagMenu: true,
+					customTagHint: 'others.press_enter_to_add',
+					can_accept_custom_values: formValues.can_accept_custom_values,
+				}),
 				show_filter_as: formValues.show_filter_as,
 			},
 			options: formValues.inputValues?.map((option: any) => {
