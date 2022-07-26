@@ -42,6 +42,7 @@
 				[jobDetails]="jobPost"
 				(applicationRated)="loadApplication()"
 				*ngIf="isAdmin && jobPost"
+				[actions]="actions"
 				(tagsAdded)="addTags($event)"
 			></hyr-applicant-actions-list>
 		</div>
