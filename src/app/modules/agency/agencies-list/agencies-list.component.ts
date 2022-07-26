@@ -162,7 +162,6 @@ export class AgenciesListComponent implements OnInit {
 				this.filters = response.filters;
 				this.fillFilterSections(isOnLoad);
 				this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
-				scrollTo();
 			});
 	}
 

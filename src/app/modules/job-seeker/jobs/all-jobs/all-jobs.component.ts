@@ -11,7 +11,6 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -149,7 +148,6 @@ export class AllJobsComponent implements OnInit {
 				this.fillFilterSections(true);
 			}
 			this.disableReset = false;
-			scrollTo();
 		});
 	}
 
