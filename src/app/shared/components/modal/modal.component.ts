@@ -19,6 +19,7 @@ export class ModalComponent implements OnInit {
 	@Input() body = '';
 	@Input() type: MODAL_TYPES = MODAL_TYPES.CONFIRMATION;
 	@Input() inputs: DynamicInput[] = [];
+	@Input() submitLabel?: string;
 	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;
 
