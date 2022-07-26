@@ -1,0 +1,39 @@
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { EVALUATION_APPROVAL_STATUS } from '@shared/constants';
+import { InterviewApprover, InterviewGETModel } from '@shared/models/interview.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+
+@Component({
+	selector: 'hyr-evaluation-approvers',
+	templateUrl: './evaluation-approvers.component.html',
+	styleUrls: ['./evaluation-approvers.component.scss'],
+})
+export class EvaluationApproversComponent implements OnChanges {
+	@Input() activeInterview?: InterviewGETModel;
+	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
+	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
+	document = document;
+	canApprove = false;
+
+	constructor(public currentUserService: CurrentUserService, private interviewService: InterviewService) {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.activeInterview?.currentValue) {
+			this.canApprove = !!(
+				this.activeInterview?.approvers?.length &&
+				!this.activeInterview?.approvers.some(
+					(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
+				)
+			);
+		}
+	}
+
+	acceptReject(approver: InterviewApprover, status: number): void {
+		this.interviewService
+			.acceptRejectEvaluation(this.activeInterview?._id || '', status, approver.approver?._id)
+			.subscribe(() => {
+				this.refreshApplicant.emit();
+			});
+	}
+}

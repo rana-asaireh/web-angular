@@ -12,6 +12,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -34,6 +35,7 @@ export class LoginComponent implements OnInit {
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
+		private localStorageService: LocalStorageService,
 	) {}
 
 	ngOnInit(): void {
@@ -131,6 +133,7 @@ export class LoginComponent implements OnInit {
 	};
 
 	onLoginPassed = (): void => {
+		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		if (this.returnUrl) {
 			this.router.navigate([this.returnUrl]).then(
 				success => {
@@ -144,6 +147,10 @@ export class LoginComponent implements OnInit {
 			);
 		} else {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+		}
+		if (routeToRedirect) {
+			this.localStorageService.removeSessionStorageItem('routeToRedirect');
+			this.router.navigate([routeToRedirect]);
 		}
 	};
 

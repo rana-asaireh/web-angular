@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
-import { JobSeeker } from '@shared/models/applicant';
+import { JobSeeker, UploadedBy } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
@@ -16,6 +16,7 @@ export class ApplicantMainInfoComponent implements OnInit {
 
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() applicationDate = new Date();
+	@Input() uploadedBy: UploadedBy | undefined;
 	applicantAvatar = '';
 	currentCompany!: WorkExperience;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
