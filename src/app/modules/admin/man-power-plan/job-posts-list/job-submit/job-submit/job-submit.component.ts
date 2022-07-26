@@ -28,8 +28,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -72,7 +70,6 @@ export class JobSubmitComponent implements OnInit {
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
-		private usersService: UsersService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -93,64 +90,45 @@ export class JobSubmitComponent implements OnInit {
 	loadData(): void {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
-			this.orgStructureUnitsService.getAdmins({ status: 'active', limit: '4000' }),
+			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
-				{ name: 'limit', value: '4000' },
-				{ name: 'status', value: 'active' },
-			]),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-				{ name: 'limit', value: '4000' },
-				{ name: 'status', value: 'active' },
-			]),
 			this.jobExtraFieldsService.findOne(),
-		]).subscribe(
-			([
-				currentUserOrgStructures,
-				admins,
-				salaryScaleStructure,
-				hiringManagers,
-				recruiters,
-				jobExtraFieldsGroup,
-			]) => {
-				this.orgStructureList = currentUserOrgStructures;
-				this.admins = admins;
-				this.recruitersList = recruiters;
-				this.hiringManagersList = hiringManagers;
-				// if id passed, then we are editing job post
-				this.salaryScaleLevels = salaryScaleStructure;
-				if (this.id) {
-					this.isFullDetails = true;
-					// here we need to load job post data
-					this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
-						if (this.isCopy) {
-							response = this.setupUnitsApproversAndHiringManagers(response);
-						}
-						this.websiteSettingsService.websiteSettingsObservable$.subscribe(
-							(websiteSettings: WebsiteSettings) => {
-								this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-									response,
-									websiteSettings,
-									this.activatedRoute?.snapshot?.queryParams,
+		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsGroup]) => {
+			this.orgStructureList = currentUserOrgStructures;
+			this.admins = admins;
+			// if id passed, then we are editing job post
+			this.salaryScaleLevels = salaryScaleStructure;
+			if (this.id) {
+				this.isFullDetails = true;
+				// here we need to load job post data
+				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
+					if (this.isCopy) {
+						response = this.setupUnitsApproversAndHiringManagers(response);
+					}
+					this.websiteSettingsService.websiteSettingsObservable$.subscribe(
+						(websiteSettings: WebsiteSettings) => {
+							this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+								response,
+								websiteSettings,
+								this.activatedRoute?.snapshot?.queryParams,
+							);
+							this.jobHiringManagers = response.basic_details.hiring_managers;
+							this.jobApprovers = response.basic_details.approvers;
+							this.numberOfApplications = response.applicants_count;
+							if (response?.job_extra_fields?.length) {
+								this.fillExtraFieldsValuesFromResponse(
+									jobExtraFieldsGroup?.job_extra_fields,
+									response?.job_extra_fields,
 								);
-								this.jobHiringManagers = response.basic_details.hiring_managers;
-								this.jobApprovers = response.basic_details.approvers;
-								this.numberOfApplications = response.applicants_count;
-								if (response?.job_extra_fields?.length) {
-									this.fillExtraFieldsValuesFromResponse(
-										jobExtraFieldsGroup?.job_extra_fields,
-										response?.job_extra_fields,
-									);
-								} else {
-									this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
-								}
-							},
-						);
-					});
-				}
-			},
-		);
+							} else {
+								this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+							}
+						},
+					);
+				});
+			}
+		});
 	}
 
 	// setup default unit approvers and hiring managers in case of copying a job post by manipulating job post details response
