@@ -160,7 +160,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					company: item.company,
 					country: item.country?._id,
 					start_date: generateDateObject(item.start_date),
-					end_date: generateDateObject(item.end_date),
+					end_date: item.currently_working
+						? generateDateObject(new Date())
+						: generateDateObject(item.end_date),
 					currently_working: item.currently_working,
 					job: item.job,
 					roles_and_responsibilities: rolesAndResponsibilities,

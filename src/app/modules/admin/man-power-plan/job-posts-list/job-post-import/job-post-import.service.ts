@@ -22,8 +22,8 @@ export class JobPostImportService {
 			}
 		});
 		const headers: string[] = (header?.values as string[]) || [];
-		const orgStructureColIndex = headers.findIndex(col => col === 'Org Structure');
-		const recruiterColIndex = headers.findIndex(col => col === 'Recruiters');
+		const orgStructureColIndex = headers.findIndex(col => ['Org Structure', 'الهيكل التنظيمي'].includes(col));
+		const recruiterColIndex = headers.findIndex(col => ['Recruiters', 'مسؤول التوظيف'].includes(col));
 		const orgStructColsCount = recruiterColIndex - orgStructureColIndex - 1;
 
 		// remove units hearders, + 1 for first heard for counts
@@ -32,9 +32,9 @@ export class JobPostImportService {
 		const orgUnits = values
 			.splice(orgStructureColIndex, orgStructColsCount > 0 ? orgStructColsCount : 0)
 			.filter(item => item);
-		const benefitColIndex = headers.findIndex(col => col === 'Benefits');
+		const benefitColIndex = headers.findIndex(col => ['Benefits', 'الفوائد'].includes(col));
 		// salary scale Structure
-		const startDateColIndex = headers.findIndex(col => col === 'Start date');
+		const startDateColIndex = headers.findIndex(col => ['Start date', 'تاريخ بدء الوظيفة '].includes(col));
 		const salaryScaleColCount = startDateColIndex - benefitColIndex - 1;
 		headers.splice(benefitColIndex + 1, salaryScaleColCount > 0 ? salaryScaleColCount : 0);
 		const salaryScale = values.splice(benefitColIndex, salaryScaleColCount > 0 ? salaryScaleColCount : 0);
