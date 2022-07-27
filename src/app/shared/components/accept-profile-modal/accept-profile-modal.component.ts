@@ -123,7 +123,7 @@ export class AcceptProfileModalComponent implements OnInit {
 			}) => {
 				return new Date(
 					suggestedDate.date.year,
-					suggestedDate.date.month,
+					suggestedDate.date.month - 1,
 					suggestedDate.date.day,
 					suggestedDate.time.hour,
 					suggestedDate.time.minute,
