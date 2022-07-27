@@ -2746,6 +2746,7 @@
 		"in_number_of_days": "في {{days}} يوم",
 		"status": "حالة",
 		"evaluation_submitted_successfully": "تم إرسال التقييم بنجاح",
+        "evaluation_draft_saved_successfully": "تم حفظ المسودة بنجاح!",
 		"submit_evaluation_confirmation_header": "هل أنت متأكد أنك تريد تقديم تقييمك؟",
 		"submit_evaluation_confirmation_body": "لن تتمكن من إعادة إرسال هذا التقييم",
 		"interview_durations": "مدة المقابلة مطلوبة",
