@@ -908,7 +908,8 @@
                 "recruitment_use_only": "(Recruitment Team use only)",
                 "candidate_interview": "Candidate Interview",
                 "evaluation_form": "Evaluation form"
-            }
+            },
+            "save_as_draft": "Save as Draft"
         },
         "survey": {
             "filled_survey_error_msg": "Your survey already filled",
@@ -2849,6 +2850,7 @@
         "in_number_of_days": "In {{days}} days",
         "status": "Status",
         "evaluation_submitted_successfully": "Evaluation submitted successfully",
+        "evaluation_draft_saved_successfully": "Evaluation draft saved successfully",
         "survey_submitted_successfully": "Survey submitted successfully",
         "submit_evaluation_confirmation_header": "Are you sure you want to submit your evaluation?",
         "submit_survey_confirmation_header": "Are you sure you want to submit your survey?",

@@ -944,7 +944,8 @@
                 "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)",
                 "candidate_interview": "مقابلة المرشح",
                 "evaluation_form": "استمارة تقييم"
-            }
+            },
+            "save_as_draft": "حفظ كمسودة"
         },
         "org_structure": {
             "organization_settings": "إعدادات المؤسسة",
@@ -2681,6 +2682,7 @@
         "custom": "مخصص",
         "in_number_of_days": "في {{days}} يوم",
         "status": "حالة",
+        "evaluation_draft_saved_successfully": "تم حفظ المسودة بنجاح!",
         "evaluation_submitted_successfully": "تم إرسال التقييم بنجاح",
         "submit_evaluation_confirmation_header": "هل أنت متأكد أنك تريد تقديم تقييمك؟",
         "submit_evaluation_confirmation_body": "لن تتمكن من إعادة إرسال هذا التقييم",
