@@ -152,8 +152,9 @@
 				<label class="w-50 mb-0">{{ interviewersLabels[i] }}</label>
 				<hyr-dynamic-input-painter
 					[inputData]="evaluationFormInput"
-					[formGroup]="evaluationFormsFormGroup"
+					[formGroup]="evaluationFromGroup"
 					class="w-50"
+					(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 					(dropDownSearch)="searchEvaluationForms($event)"
 				></hyr-dynamic-input-painter>
 			</div>
@@ -214,7 +215,11 @@
 				name="interviewTimeType"
 				formControlName="interviewTimeType"
 			>
-				<label ngbButtonLabel class="btn-outline-primary" *ngFor="let type of interviewTimeType">
+				<label
+					ngbButtonLabel
+					class="btn-outline-primary text-capitalize"
+					*ngFor="let type of interviewTimeType"
+				>
 					<input ngbButton type="radio" [value]="type" (click)="interviewTimeTypeClicked($event)" />
 					{{ type | translate }}
 				</label>
