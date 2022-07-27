@@ -482,6 +482,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.setInterviewTimeZoneDefaultValue();
 	}
 
+	get evaluationFromGroup(): FormGroup {
+		return this.interviewForm.get('evaluationForms') as FormGroup;
+	}
+
 	setInterviewTimeZoneDefaultValue(): void {
 		if (this.websiteSettings.default_values?.interview_time_zone) {
 			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
@@ -731,6 +735,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.loadInterviewers(event.data.term).subscribe(data => {
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
 		});
+	}
+
+	evaluationFormDropdownChanged(event: any, index: number): void {
+		const currentInterviewers = (this.interviewForm.value.interviewers as string[]) || [];
+		this.evaluationFromGroup.addControl(
+			`evaluationForm${currentInterviewers[index]}`,
+			new FormControl(event.event.id),
+		);
 	}
 
 	interviewersDropdownChanged(): void {
