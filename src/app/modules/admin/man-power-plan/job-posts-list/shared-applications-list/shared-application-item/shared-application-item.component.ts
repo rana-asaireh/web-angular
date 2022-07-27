@@ -15,7 +15,7 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { AcceptProfileModalComponent } from './accept-profile-modal/accept-profile-modal.component';
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -155,12 +155,7 @@ export class SharedApplicationItemComponent implements OnInit {
 		modalReference.result.then(
 			(result: any) => {
 				// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
-				if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED) {
-					this.modalConfirmed(result);
-					// while reject returns a string
-				} else {
-					this.modalConfirmed({ comment: result });
-				}
+				this.modalConfirmed(result);
 			},
 			() => {},
 		);

@@ -39,7 +39,7 @@ import { JobPostSelectionComponent } from './job-posts-list/job-post-item-wrappe
 import { AdvancedSharedApplicantsComponent } from './job-posts-list/shared-applications-advanced-list/advanced-shared-applications-list.component';
 import { JobRequisitionFormComponent } from './job-posts-list/job-actions/job-requisition-form/job-requisition-form.component';
 import { AddRecruiterModalComponent } from './job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
-import { AcceptProfileModalComponent } from './job-posts-list/shared-applications-list/shared-application-item/accept-profile-modal/accept-profile-modal.component';
+import { AcceptProfileModalComponent } from '../../../shared/components/accept-profile-modal/accept-profile-modal.component';
 @NgModule({
 	declarations: [
 		JobPostsListComponent,
