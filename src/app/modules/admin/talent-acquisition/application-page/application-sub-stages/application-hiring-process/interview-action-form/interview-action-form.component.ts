@@ -45,6 +45,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -183,6 +184,24 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.loadWebsiteSettings();
 	}
 
+	doAction(): void {
+		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.modalHeader = this.translateService.instant(
+			'job_seeker.accept_interview_confirmation_title',
+		);
+		modalReference.componentInstance.modalBody = this.translateService.instant(
+			'job_seeker.accept_interview_confirmation_body',
+		);
+		modalReference.componentInstance.jobApplication = this.application;
+		modalReference.result.then(
+			() => {},
+			() => {
+				this.refreshApplicant.emit();
+			},
+		);
+	}
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;

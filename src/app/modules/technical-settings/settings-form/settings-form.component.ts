@@ -390,6 +390,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	recruiterCanAcceptInterview: DynamicInput = {
+		key: 'can_recruiter_accept_interview',
+		label: 'technical_settings.can_recruiter_accept_interview',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	defaultLanguage: DynamicInput = {
 		key: 'default_language',
 		label: 'technical_settings.default_language',
@@ -536,6 +544,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.dynamic_registration_form = websiteSettings.dynamic_registration_form;
 			formValue.show_national_id = websiteSettings.show_national_id;
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
+			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
 			formValue.job_seeker_can_see_stages = websiteSettings.job_seeker_can_see_stages;
@@ -726,6 +735,7 @@ export class SettingsFormComponent implements OnInit {
 				filter_by_org: this.formGroup.value.filter_by_org,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,
+				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,

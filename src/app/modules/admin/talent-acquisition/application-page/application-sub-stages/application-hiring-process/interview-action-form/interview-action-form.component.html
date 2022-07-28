@@ -92,6 +92,47 @@
 					</div>
 				</div>
 			</div>
+			<div class="border-top mt-2 pt-2" *ngIf="websiteSettings.can_recruiter_accept_interview">
+				<div
+					*ngIf="activeInterview.details.response && !activeInterview.details.response?.accepted"
+					class="text-danger opacity-3"
+				>
+					<span>{{ activeInterview.details.response.by.name }} </span>
+					<span> {{ 'job_seeker.you_have_rejected_this_interview' | translate }}, </span>
+					<span>
+						{{
+							('others.at' | translate) +
+								':  ' +
+								(activeInterview.details.response.by.at | localizedDate: 'd/MM/y  h:mm a':'GMT+')
+						}}
+					</span>
+				</div>
+				<div *ngIf="activeInterview.details.response?.accepted" class="text-success opacity-3">
+					<span>{{ activeInterview.details.response?.by?.name }} </span>
+					<span>{{ 'job_seeker.you_have_accepted_this_interview' | translate }}, </span>
+					<span>{{
+						('others.at' | translate) +
+							':  ' +
+							(activeInterview.details.response?.by?.at | localizedDate: 'd/MM/y  h:mm a':'GMT+')
+					}}</span>
+				</div>
+				<div *ngIf="!activeInterview.details.response">
+					<div>
+						{{
+							('talent_acquisition.accept_reject_the_interview_on_behalf_of_the_candidate' | translate) +
+								': '
+						}}
+					</div>
+					<div class="w-100 d-flex mt-2">
+						<hyr-button
+							type="button"
+							classes="btn-primary"
+							label="others.take_action"
+							(clicked)="doAction()"
+						></hyr-button>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
 	<div *ngIf="evaluationResults.length && interviewersForActiveInterview.length" class="bg-body">

@@ -89,6 +89,7 @@ import { AssessmentResultComponent } from './application-page/application-sub-st
 import { AssessmentDetailsComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-details/assessment-details.component';
 import { EvaluationApproversComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers.component';
 
+import { AcceptRejectInterviewModalComponent } from './stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 const declarations = [
 	StagesComponent,
 	StagesListComponent,
@@ -154,6 +155,7 @@ const declarations = [
 	ChecklistModalComponent,
 	AddRankModalComponent,
 	MoveCandidateToNextStageModalComponent,
+	AcceptRejectInterviewModalComponent,
 	AddSurveyModalComponent,
 	SurveyTableComponent,
 	ConfirmRankModalComponent,

@@ -18,6 +18,19 @@ export interface Response {
 	updated_at: Date;
 }
 
+export interface InterviewResponse {
+	_id: string;
+	accepted: boolean;
+	reason: string;
+	created_at: Date;
+	updated_at: Date;
+	by: InterviewByResponse;
+}
+export interface InterviewByResponse {
+	at: Date;
+	name: string;
+	user: string;
+}
 export interface SlotResponse {
 	_id: string;
 	accepted: boolean;
@@ -35,7 +48,7 @@ export interface InterviewDetails {
 	created_at: Date;
 	updated_at: Date;
 	address?: string;
-	response?: Response;
+	response?: InterviewResponse;
 }
 
 export interface Slot {
