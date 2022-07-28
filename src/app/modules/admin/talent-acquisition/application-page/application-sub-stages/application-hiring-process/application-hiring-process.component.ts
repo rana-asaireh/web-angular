@@ -182,6 +182,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.application?.currentValue) {
+			this.isLoading = false;
 			this.isInterviewActionVisible = false;
 			this.isOfferCycleActionVisible = false;
 			this.isChecklistWithUploadActionVisible = false;
@@ -270,6 +271,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	moveToThePreviousStage(): void {
+		this.isLoading = true;
 		const modalReference = this.modalService.open(MoveCandidateToPreviousStageModalComponent, {
 			size: 'lg',
 		});
