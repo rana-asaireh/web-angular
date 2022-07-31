@@ -237,17 +237,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			/* This function itratres in reverse to look for nearest profile share stage without any interview between them,
 			 in order to use the profile share suggested dates */
 			let foundCurrentStage = false;
-			if (this.application.stages) {
-				for (let i = this.application.stages.length - 1; i >= 0; i--) {
-					const item = this.application?.stages[i];
-					if (!foundCurrentStage && this.application?.current_stage.stage?._id === item?.stage?._id) {
+			if (this.application.job_post) {
+				for (let i = this.jobPost.stages_clone.length - 1; i >= 0; i--) {
+					const item = this.jobPost?.stages_clone[i];
+					if (!foundCurrentStage && this.application?.current_stage.stage?._id === item?._id) {
 						foundCurrentStage = true;
 					} else if (foundCurrentStage && item?.actions?.[0]?.name === 'Interview') {
 						break;
 					} else if (foundCurrentStage && item?.actions?.[0]?.name === 'profile_approval') {
-						this.suggestedDates = this.application.interview_suggested_dates?.find(
-							date => date.stage === item.stage._id,
-						);
+						this.suggestedDates = this.application.interview_suggested_dates
+							?.reverse()
+							.find(date => date.stage === item._id);
 						break;
 					}
 				}
