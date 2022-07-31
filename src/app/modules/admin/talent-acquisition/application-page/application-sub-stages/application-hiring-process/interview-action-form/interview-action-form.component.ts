@@ -216,9 +216,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.application?.currentValue) {
-			this.resetInterviewForm();
-		}
 		if (simpleChanges.editMode?.currentValue) {
 			if (this.editMode && !this.formPrepared) {
 				this.showInterviewSetup();
