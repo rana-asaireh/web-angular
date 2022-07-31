@@ -190,6 +190,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isProfileApprovalActionVisible = false;
 			this.isAssessmentActionVisible = false;
 
+			// Reset interview form
+			this.interviewForm = new FormGroup({});
+
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 				this.successfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
