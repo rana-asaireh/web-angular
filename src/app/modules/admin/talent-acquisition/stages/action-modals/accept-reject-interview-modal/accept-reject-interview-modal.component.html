@@ -1,99 +1,14 @@
-<div class="row no-gutters modal-body" *ngIf="interview">
-	<div class="col-md-5">
-		<h6>{{ 'job_seeker.interview_details' | translate }}</h6>
-		<ul class="list-unstyled fs-14">
-			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_date' | translate }}:
-				{{ interview.details.time | localizedDate: 'd MMM, y' }}
-			</li>
-			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_time' | translate }}:
-				{{ interview.details.time | localizedDate: 'h:mm a':'GMT+' + TIME_ZONES[interview.details.timezone] }}
-				- {{ interviewEndTime | localizedDate: 'h:mm a':'GMT+' + TIME_ZONES[interview.details.timezone] }} ({{
-					interview.details.timezone
-				}})
-			</li>
-			<li class="mb-1">
-				<div class="mb-1">
-					{{ 'talent_acquisition.type' | translate }}:
-					<span *ngIf="interview.details.type === interviewChannel.ONLINE">
-						{{ 'job_seeker.online_video_interview' | translate }}
-					</span>
-					<span *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
-						{{ 'talent_acquisition.interview_channel.face_to_face_interview' | translate }}
-					</span>
-				</div>
-				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
-					<div class="mb-1">
-						{{ 'talent_acquisition.interview_link' | translate }}:
-						<a [href]="interview.details.online_meetings[0].link" target="_blank">
-							{{ 'talent_acquisition.click_here' | translate }}
-						</a>
-					</div>
-					<div class="mb-1" *ngIf="interview.details.online_meetings[0].passcode">
-						{{ 'talent_acquisition.interview_passcode' | translate }}:
-						{{ interview.details.online_meetings[0].passcode }}
-					</div>
-				</div>
-				<div class="mb-1 d-flex" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
-					{{ 'talent_acquisition.interview_venue' | translate }}:
-					<span *ngIf="!interviewLocation" class="ml-1">{{ interview.details.address }}</span>
-					<span *ngIf="interviewLocation && !interviewLocation.show_on_map" class="ml-1">{{
-						interviewLocation.address
-					}}</span>
-					<a
-						*ngIf="interviewLocation && interviewLocation.show_on_map"
-						class="text-primary text-decoration-underline-hover cursor-pointer mx-1"
-						(click)="openLocationOnMap(interviewLocation)"
-					>
-						{{ interviewLocation.address }}
-					</a>
-				</div>
-			</li>
-		</ul>
-		<div
-			class="fs-14"
-			*ngIf="
-				interview.type === interviewTimeType.CALENDER &&
-				interview.details.response &&
-				interview.details.response.accepted
-			"
-		>
-			<span class="mr-1">{{ 'job_seeker.selected_time_slot' | translate }}:</span>
-			{{ selectedSlot }}
-		</div>
-		<div *ngIf="interview.type === 'calender' && !interview.details.response" class="fs-14">
-			<div class="text-headings">{{ 'job_seeker.select_time_slot' | translate }}:</div>
-			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
-		</div>
-	</div>
-	<div *ngIf="!interview.details.response" class="w-100 d-flex border-top mt-4 pt-4">
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary"
-			label="job_seeker.reject_interview"
-			(clicked)="rejectInterview()"
-		></hyr-button>
-		<hyr-button
-			type="button"
-			classes="mx-3 btn-primary"
-			label="job_seeker.accept_interview"
-			(clicked)="acceptInterview()"
-		></hyr-button>
-	</div>
-	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
-		<div *ngIf="interview.details.response.accepted" class="text-success opacity-3">
-			{{ 'job_seeker.you_have_accepted_this_interview' | translate }}
-		</div>
-		<div *ngIf="!interview.details.response.accepted" class="text-danger opacity-3">
-			<span>{{ interview.details.response.by.name }}</span>
-			<span> {{ 'job_seeker.you_have_rejected_this_interview' | translate }}, </span>
-			<span>
-				{{ 'job_seeker.pending_recruiter_action' | translate }}
-			</span>
-		</div>
-	</div>
+<div class="modal-header">
+	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ modalHeader }}
+	</h6>
+	<button type="button" class="close btn btn-outline-primary" aria-label="Close" (click)="modal.dismiss()">
+		<span class="material-icons" aria-hidden="true"> close </span>
+	</button>
 </div>
-<div *ngIf="!interview && !interviewSlot" class="text-headings fs-16">
-	{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
+<div class="modal-body fs-14">
+	{{ modalBody }}
+	<div class="d-flex w-100">
+		<hyr-my-job-interview-stage [jobItem]="jobApplication"></hyr-my-job-interview-stage>
+	</div>
 </div>

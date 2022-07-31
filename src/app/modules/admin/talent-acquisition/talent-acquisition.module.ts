@@ -76,7 +76,6 @@ import { CalculateBenchmarkFormComponent } from './application-page/application-
 import { JobQuestionnaireFilterModalComponent } from './components/job-questionnaire-filter-modal/job-questionnaire-filter-modal.component';
 import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-document-modal/dynamic-document-modal.component';
 import { OfferBenefitsModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-benefits-modal/offer-benefits-modal.component';
-import { InterviewSlotDetailsComponent } from './components/bulk-interview-details-modal/interview-slot-details/interview-slot-details.component';
 import { ApplicationDocumentsComponent } from './application-page/application-sub-stages/application-documents/application-documents.component';
 import { ChecklistWithUploadModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { MoveToUnsuccessfulModalComponent } from './application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
@@ -88,7 +87,6 @@ import { AssessmentActionFormComponent } from './application-page/application-su
 import { AssessmentResultComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-result/assessment-result.component';
 import { AssessmentDetailsComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-details/assessment-details.component';
 import { EvaluationApproversComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers.component';
-
 import { AcceptRejectInterviewModalComponent } from './stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 const declarations = [
 	StagesComponent,
@@ -128,7 +126,6 @@ const declarations = [
 	ApplicantAnalysisComponent,
 	BulkFeedbackModalComponent,
 	BulkInterviewDetailsModalComponent,
-	InterviewSlotDetailsComponent,
 	JobQuestionnaireFilterModalComponent,
 	ChecklistWithUploadFormComponent,
 	ChecklistWithUploadModalComponent,

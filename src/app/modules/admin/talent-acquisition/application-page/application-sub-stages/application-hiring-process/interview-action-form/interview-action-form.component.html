@@ -92,7 +92,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="border-top mt-2 pt-2" *ngIf="websiteSettings.can_recruiter_accept_interview">
+			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
 				<div
 					*ngIf="activeInterview.details.response && !activeInterview.details.response?.accepted"
 					class="text-danger opacity-3"
@@ -126,7 +126,7 @@
 					<div class="w-100 d-flex mt-2">
 						<hyr-button
 							type="button"
-							classes="btn-primary"
+							classes="btn-primary btn-sm"
 							label="others.take_action"
 							(clicked)="doAction()"
 						></hyr-button>

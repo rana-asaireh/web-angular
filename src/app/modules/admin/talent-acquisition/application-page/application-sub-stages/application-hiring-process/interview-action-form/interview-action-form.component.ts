@@ -46,6 +46,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -171,6 +172,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private timezonesService: TimezonesService,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -182,6 +184,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
+	}
+
+	canRecruiterAcceptInterview(): boolean {
+		return (
+			this.websiteSettings.can_recruiter_accept_interview &&
+			(this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter())
+		);
 	}
 
 	doAction(): void {
