@@ -1,0 +1,24 @@
+<div
+	*ngIf="interview.details.response"
+	[ngClass]="interview.details.response?.accepted ? 'text-success' : 'text-danger'"
+	class="opacity-3"
+>
+	<span>{{ interview.details.response?.by?.name }} </span>
+	<span>
+		{{
+			interview.details.response?.accepted
+				? ('job_seeker.you_have_accepted_this_interview' | translate)
+				: ('job_seeker.you_have_rejected_this_interview' | translate)
+		}},
+	</span>
+	<span>
+		{{
+			('others.at' | translate) +
+				':  ' +
+				(interview.details.response?.by?.at | localizedDate: 'd/MM/y  h:mm a':'GMT+')
+		}}
+	</span>
+	<span *ngIf="!interview.details.response?.accepted">
+		{{ ' , ' + ('job_seeker.pending_recruiter_action' | translate) }}
+	</span>
+</div>

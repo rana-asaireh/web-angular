@@ -1902,6 +1902,7 @@
         "you_have_rejected_this_interview": "لقد رفضت هذه المقابلة",
         "pending_recruiter_action": "في انتظار إجراء مسؤول التوظيف",
         "accept_interview_confirmation_title": "قبول المقابلة",
+        "accept_reject_interview_title": "قبول/رفض المقابلة",
         "accept_interview_confirmation_body": "هل أنت متأكد أنك تريد قبول هذه المقابلة؟",
         "select_time_slot": "اختر وقت مناسب",
         "selected_time_slot": "الوقت الذي تم اختياره",
@@ -1936,6 +1937,8 @@
         "preferred_currency": "العملة المفضلة"
     },
     "others": {
+        "at": "في",
+		"take_action_on_interview": "قبول / رفض المقابلة",
         "asc": "تصاعدي",
         "desc": "تنازلي",
         "Under 18": "تحت 18",
@@ -2344,6 +2347,7 @@
         "additional_information": "معلومة اضافية"
     },
     "talent_acquisition": {
+        "accept_reject_the_interview_on_behalf_of_the_candidate": "قبول/رفض المقابلة نيابة عن المرشح",
         "notify_candidate": "اشعار المرشح",
         "add_new_tag": "اضف اشارة جديدة",
         "sort_applicants_by": "ترتيب المتقدمين حسب",
@@ -3954,6 +3958,7 @@
         }
     },
     "technical_settings": {
+        "can_recruiter_accept_interview": "يمكن المجند قبول المقابلة",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "دومين الشركة",
