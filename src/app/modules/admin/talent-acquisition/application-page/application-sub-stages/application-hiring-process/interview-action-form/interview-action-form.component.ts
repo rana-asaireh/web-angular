@@ -146,13 +146,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewersLabels: string[] = [];
-	suggestedDates?: { dates: Date[]; by: string; timezone: string; stage: string; _id: string } = {
-		dates: [],
-		by: '',
-		timezone: '',
-		stage: '',
-		_id: '',
-	};
+	suggestedDates?: { dates: Date[]; by: string; timezone: string; stage: string; _id: string };
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -176,6 +170,16 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
+	}
+
+	initializeSuggestedDate(): void {
+		this.suggestedDates = {
+			dates: [],
+			by: '',
+			timezone: '',
+			stage: '',
+			_id: '',
+		};
 	}
 
 	loadWebsiteSettings(): void {
@@ -203,7 +207,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			}
 		}
 		if (simpleChanges.application && this.application) {
-			/* This function itratres in reverse to look for nearest profile share stage without any interview between them,
+			// fixes the case where 2 interview stages are after each other
+			this.initializeSuggestedDate();
+			/* This function itrates in reverse to look for nearest profile share stage without any interview between them,
 			 in order to use the profile share suggested dates */
 			let foundCurrentStage = false;
 			if (this.application.job_post) {
@@ -214,9 +220,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					} else if (foundCurrentStage && item?.actions?.[0]?.name === 'Interview') {
 						break;
 					} else if (foundCurrentStage && item?.actions?.[0]?.name === 'profile_approval') {
-						this.suggestedDates = this.application.interview_suggested_dates
-							?.reverse()
-							.find(date => date.stage === item._id);
+						this.suggestedDates = this.application.interview_suggested_dates.find(
+							date => date.stage === item._id,
+						);
 						break;
 					}
 				}
@@ -292,8 +298,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
 			);
 		}
-		this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
-		this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
+		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
+		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 	}
 
 	prepareInterViewForm(): void {
