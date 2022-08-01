@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant, InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
 import { JobsService } from '../../services/jobs.service';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
@@ -38,6 +38,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 })
 export class MyJobInterviewStageComponent implements OnInit {
 	@Input() jobItem!: Applicant;
+	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	interview!: InterviewGETModel;
 	interviewEndTime!: Date;
 	reasonForm: FormGroup = new FormGroup({});
@@ -235,6 +236,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 					} else {
 						this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '');
 					}
+					this.actionClicked.emit();
 				})
 				.catch(() => {});
 		}
@@ -249,6 +251,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 		modal.result
 			.then(() => {
 				this.acceptOrRejectInterview('reject', '', this.reasonForm.value.reason);
+				this.actionClicked.emit();
 			})
 			.catch(() => {});
 	}

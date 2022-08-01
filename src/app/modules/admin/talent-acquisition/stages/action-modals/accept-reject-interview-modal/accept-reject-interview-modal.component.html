@@ -9,6 +9,9 @@
 <div class="modal-body fs-14">
 	{{ modalBody }}
 	<div class="d-flex w-100">
-		<hyr-my-job-interview-stage [jobItem]="jobApplication"></hyr-my-job-interview-stage>
+		<hyr-my-job-interview-stage
+			[jobItem]="jobApplication"
+			(actionClicked)="modal.dismiss()"
+		></hyr-my-job-interview-stage>
 	</div>
 </div>
