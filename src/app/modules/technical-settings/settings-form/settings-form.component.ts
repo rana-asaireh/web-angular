@@ -249,6 +249,7 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.show_routing_docs',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
+			labelClasses: 'font-weight-bold mx-1',
 			isSwitch: true,
 			switchSize: 'sm',
 			hideTopLabel: true,
@@ -395,6 +396,17 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.can_recruiter_accept_interview',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
+			hideTopLabel: true,
+		},
+	};
+	allowMoveToPreviousStage: DynamicInput = {
+		key: 'allow_move_to_previous_stage',
+		label: 'technical_settings.allow_move_to_previous_stage',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			isSwitch: true,
+			switchSize: 'sm',
 			hideTopLabel: true,
 		},
 	};
@@ -561,6 +573,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
 			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
+			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
@@ -736,6 +749,7 @@ export class SettingsFormComponent implements OnInit {
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,
 				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
+				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,

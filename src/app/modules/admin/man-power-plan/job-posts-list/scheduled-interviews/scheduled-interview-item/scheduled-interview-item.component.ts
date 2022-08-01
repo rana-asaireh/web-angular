@@ -58,6 +58,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	currentApprover?: InterviewApprover;
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
 	canApprove = false;
+	allSubmitted = false;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -138,67 +139,73 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	checkIfCurrentUserFilledEvaluation(): boolean {
 		const currentUserId = this.currentUserService.getUserData().user._id;
-		this.currentEvaluation = this.interview.evaluation.find(evaluation => {
-			return evaluation.by._id === currentUserId;
+		this.currentEvaluation = this.interview?.evaluation?.find((evaluation: Evaluation) => {
+			return evaluation?.by?._id === currentUserId;
 		});
 		if (this.currentEvaluation) {
 			this.evaluator = this.fullNamePipe.transform(
 				this.interview.evaluation.find(evaluator => evaluator.by._id === currentUserId)?.by as any,
 			);
 			this.evaluationForm = this.currentEvaluation.evaluation_form;
-			return true;
+			return this.currentEvaluation.submitted;
 		}
 		return false;
 	}
 
 	openEvaluationFormModal(formValue?: any, score?: number, evaluationForm?: EvaluationFormGetModel): void {
 		if (!evaluationForm) {
-			if (!this.currentUserService.isSuperAdmin()) {
-				// If not super admin find the corresponded form
-				const interviewer = this.interview.interviewers.find(
-					interviewerObject =>
-						interviewerObject.interviewer._id === this.currentUserService.getUserData().user._id,
-				);
-				if (interviewer) {
-					this.loadEvaluationFormDetails(interviewer.evaluation_form._id);
-				}
+			if (this.currentEvaluation && !this.currentEvaluation.submitted) {
+				this.viewEvaluationForm(this.evaluationForm);
 			} else {
-				const availableEvaluationForms: { [key: string]: Option } = {};
-				this.interview.interviewers.forEach((interviewer: Interviewer) => {
-					availableEvaluationForms[interviewer.evaluation_form._id] = {
-						_id: interviewer.evaluation_form._id,
-						option: interviewer.evaluation_form.name,
-					};
-				});
-				// If super admin show list of available forms
-				if (Object.keys(availableEvaluationForms).length === 1) {
-					this.loadEvaluationFormDetails(this.interview.interviewers[0].evaluation_form._id);
+				if (!this.currentUserService.isSuperAdmin()) {
+					// If not super admin find the corresponded form
+					const interviewer = this.interview.interviewers.find(
+						interviewerObject =>
+							interviewerObject.interviewer._id === this.currentUserService.getUserData().user._id,
+					);
+					if (interviewer) {
+						this.loadEvaluationFormDetails(interviewer.evaluation_form._id);
+					}
 				} else {
-					const modal = this.modalService.open(ModalComponent);
-					modal.componentInstance.header = this.translateService.instant('interview.select_evaluation_form');
-					modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
-						'interview.multipe_forms_found_please_select',
-					)}</h5>`;
-					modal.componentInstance.type = MODAL_TYPES.FORM;
-					modal.componentInstance.inputs = [
-						{
-							key: 'evaluationFormId',
-							label: 'talent_acquisition.evaluation_form',
-							config: {
-								classes: 'text-align',
+					const availableEvaluationForms: { [key: string]: Option } = {};
+					this.interview.interviewers.forEach((interviewer: Interviewer) => {
+						availableEvaluationForms[interviewer.evaluation_form._id] = {
+							_id: interviewer.evaluation_form._id,
+							option: interviewer.evaluation_form.name,
+						};
+					});
+					// If super admin show list of available forms
+					if (Object.keys(availableEvaluationForms).length === 1) {
+						this.loadEvaluationFormDetails(this.interview.interviewers[0].evaluation_form._id);
+					} else {
+						const modal = this.modalService.open(ModalComponent);
+						modal.componentInstance.header = this.translateService.instant(
+							'interview.select_evaluation_form',
+						);
+						modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
+							'interview.multipe_forms_found_please_select',
+						)}</h5>`;
+						modal.componentInstance.type = MODAL_TYPES.FORM;
+						modal.componentInstance.inputs = [
+							{
+								key: 'evaluationFormId',
+								label: 'talent_acquisition.evaluation_form',
+								config: {
+									classes: 'text-align',
+								},
+								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								options: Object.values(availableEvaluationForms),
+								validations: {
+									exists: true,
+								},
 							},
-							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-							options: Object.values(availableEvaluationForms),
-							validations: {
-								exists: true,
-							},
-						},
-					];
-					modal.result
-						.then((result: { evaluationFormId: string }) => {
-							this.loadEvaluationFormDetails(result.evaluationFormId);
-						})
-						.catch(() => {});
+						];
+						modal.result
+							.then((result: { evaluationFormId: string }) => {
+								this.loadEvaluationFormDetails(result.evaluationFormId);
+							})
+							.catch(() => {});
+					}
 				}
 			}
 		} else {
@@ -231,7 +238,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				this.interview.job_application.jobseeker.last_name,
 			position: this.interview.job_application.job_post.basic_details.title,
 		};
-		modal.componentInstance.isPreview = false;
+		modal.componentInstance.isPreview = !!this.currentEvaluation?.submitted;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		modal.componentInstance.evaluationFormName = evaluationForm?.name;
 		modal.componentInstance.interviewId = this.interview._id;
@@ -239,7 +246,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			modal.componentInstance.formValue = formValue;
 		}
 		if (score) {
-			modal.componentInstance.disableForm = true;
+			modal.componentInstance.disableForm = !!this.currentEvaluation?.submitted;
 			modal.componentInstance.totalScore = score / 20.0; // convert the score to out of 5
 		}
 		modal.result
@@ -269,7 +276,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					options: this.interview.evaluation.map((evaluation: Evaluation) => {
 						return {
 							_id: evaluation._id,
-							option: evaluation.evaluation_form.name,
+							option:
+								evaluation.evaluation_form.name +
+								' - ' +
+								evaluation?.by?.first_name +
+								' ' +
+								evaluation?.by?.last_name,
 						};
 					}),
 					validations: {
@@ -323,6 +335,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.canApprove = !this.interview.approvers.some(
 			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 		);
+		if (this.interview?.evaluation?.length) {
+			this.allSubmitted =
+				this.interview.evaluation.filter(evaluation => evaluation.submitted).length >=
+				this.interview?.approvers?.length;
+		}
 	}
 
 	loadLocation(id: string): void {

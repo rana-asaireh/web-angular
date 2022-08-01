@@ -20,15 +20,6 @@ import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 	styleUrls: ['./applicant-card.component.scss'],
 })
 export class ApplicantCardComponent implements OnInit, OnChanges {
-	currentStageName: Stage | undefined;
-	constructor(
-		private router: Router,
-		private inputsGenerator: InputsGeneratorService,
-		private talentAcquisitionService: TalentAcquisitionService,
-		public modalService: NgbModal,
-		private currentUserService: CurrentUserService,
-	) {}
-
 	@Input() applicantData!: Applicant;
 	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
@@ -39,13 +30,14 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() hideTags = false;
 	@Input() showJobTitle = false;
 	@Input() isSelected: boolean | undefined = false;
+	@Input() interviewStage = false;
+	@Input() query: any;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
 	@Output() candidateMovedToNextStage = new EventEmitter();
-	@Input() interviewStage = false;
-	@Input() query: any;
-	hasPendingInterview = false;
 	@ViewChild('addTagModal') addTagModal: any;
+	currentStageName: Stage | undefined;
+	hasPendingInterview = false;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
 		label: '',
@@ -58,6 +50,14 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+
+	constructor(
+		private router: Router,
+		private inputsGenerator: InputsGeneratorService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		public modalService: NgbModal,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -80,6 +80,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		);
 	}
+
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();
