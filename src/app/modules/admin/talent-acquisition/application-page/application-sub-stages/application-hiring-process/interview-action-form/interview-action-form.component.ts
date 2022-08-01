@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -17,7 +17,7 @@ import {
 	URL_REGEX,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
-import { AdminsList } from '@shared/models/admin.model';
+import { Admin, AdminsList } from '@shared/models/admin.model';
 import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { combineLatest, Observable } from 'rxjs';
@@ -43,8 +43,8 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { listToHtmlTable } from '@shared/utilities/interview-utils';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES } from '@shared/constants/roles';
+import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
+import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -67,6 +67,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
+	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
 
@@ -147,6 +148,16 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewersLabels: string[] = [];
 
+	approvers: DynamicInput = {
+		key: 'approvers',
+		label: 'talent_acquisition.approvers',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		options: [],
+		config: {
+			multiple: true,
+		},
+	};
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -175,7 +186,26 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;
+			if (this.websiteSettings.interview_evaluation_approval_enabled) {
+				this.loadApprovers();
+			}
 		});
+	}
+
+	loadApprovers(): void {
+		this.usersService
+			.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
+			.subscribe((adminsList: AdminsList) => {
+				this.approvers = {
+					...this.approvers,
+					options: adminsList.docs.map((admin: Admin) => {
+						return {
+							_id: admin._id,
+							option: admin.full_name,
+						};
+					}),
+				};
+			});
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -533,6 +563,20 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			);
 			event.input.options?.splice(0, this.evaluationFormsDropdown.options?.length, ...options);
 		});
+	}
+
+	searchApprovers(event: SearchEvent): void {
+		this.usersService
+			.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
+			.subscribe((adminsList: AdminsList) => {
+				event.input.options = adminsList.docs.map((admin: Admin) => {
+					return {
+						id: 0,
+						key: admin._id,
+						value: admin.full_name,
+					};
+				});
+			});
 	}
 
 	interviewTimeTypeClicked($event: any): void {

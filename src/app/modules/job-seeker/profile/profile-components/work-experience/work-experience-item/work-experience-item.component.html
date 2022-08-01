@@ -16,8 +16,10 @@
 		<div class="col-12 col-lg-6 d-flex flex-column">
 			<span class="text-body fs-14">
 				<span *ngIf="field.start_date">{{ field.start_date | localizedDate: 'mediumDate' }}</span>
-				{{ field.currently_working || !field.end_date ? '' : ' - ' }}
-				{{ field.currently_working || !field.end_date ? '' : (field.end_date | localizedDate: 'mediumDate') }}
+				<span *ngIf="field?.start_date"> - </span>
+				<span *ngIf="!field?.currently_working">{{ field?.end_date | localizedDate: 'mediumDate' }}</span>
+				<span *ngIf="field?.currently_working">{{ 'others.present' | translate }}</span>
+
 				<span *ngFor="let sec of field | period: (field.currently_working ? true : false)">
 					<span *ngIf="sec">( {{ sec | translate }} )</span></span
 				>

@@ -59,9 +59,11 @@ export interface By {
 }
 
 export interface Evaluation {
+	_id: string;
 	evaluation_form: EvaluationFormGetModel;
 	score: number;
 	by: Evaluator;
+	submitted: boolean;
 }
 
 export interface Interviewer {
@@ -74,6 +76,14 @@ export interface Evaluator {
 	first_name: string;
 	last_name: string;
 	middle_name: string;
+}
+
+export interface InterviewApprover {
+	approver: Admin;
+	by?: Admin;
+	status: number;
+	reason?: string;
+	at?: Date;
 }
 
 export interface InterviewGETModel {
@@ -93,6 +103,7 @@ export interface InterviewGETModel {
 	evaluation: Evaluation[];
 	active: boolean;
 	stage: string;
+	approvers: InterviewApprover[];
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {

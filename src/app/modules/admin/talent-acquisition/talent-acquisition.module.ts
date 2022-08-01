@@ -88,6 +88,7 @@ import { ShareOfferModalComponent } from './application-page/application-sub-sta
 import { AssessmentActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-action-form.component';
 import { AssessmentResultComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-result/assessment-result.component';
 import { AssessmentDetailsComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-details/assessment-details.component';
+import { EvaluationApproversComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers.component';
 
 const declarations = [
 	StagesComponent,
@@ -176,6 +177,7 @@ const declarations = [
 		AssessmentActionFormComponent,
 		AssessmentResultComponent,
 		AssessmentDetailsComponent,
+		EvaluationApproversComponent,
 	],
 	imports: [
 		CommonModule,

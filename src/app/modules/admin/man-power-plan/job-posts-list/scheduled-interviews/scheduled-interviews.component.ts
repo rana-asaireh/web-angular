@@ -14,7 +14,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-scheduled-interviews',
@@ -124,7 +123,6 @@ export class ScheduledInterviewsComponent implements OnInit {
 				this.interviewList = response.responseData;
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				this.noResultsFound = !data?.hits?.hits?.length;
-				scrollTo();
 			});
 	}
 

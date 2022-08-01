@@ -50,6 +50,10 @@
 						(dropDownSearch)="orgStructuresSearch($event)"
 					></hyr-form-input>
 				</div>
+				<div class="my-1 row">
+					<hyr-dynamic-input-painter [inputData]="jobTitle" [formGroup]="form" class="col-md-4 px-2">
+					</hyr-dynamic-input-painter>
+				</div>
 				<div class="mt-2 row">
 					<hyr-button
 						type="submit"

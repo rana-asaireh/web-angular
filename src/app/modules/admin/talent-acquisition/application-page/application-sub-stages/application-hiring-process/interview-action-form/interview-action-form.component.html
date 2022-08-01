@@ -103,6 +103,19 @@
 		></hyr-evaluation-results>
 	</div>
 	<div
+		*ngIf="
+			websiteSettings.interview_evaluation_approval_enabled &&
+			evaluationResults.length &&
+			activeInterview?.approvers?.length
+		"
+		class="bg-body py-3"
+	>
+		<hyr-evaluation-approvers
+			[activeInterview]="activeInterview"
+			(refreshApplicant)="refreshApplicant.emit()"
+		></hyr-evaluation-approvers>
+	</div>
+	<div
 		[formGroup]="interviewForm"
 		*ngIf="interviewTabInitialized && editMode"
 		class="d-flex flex-column align-items-start bg-white"
@@ -145,6 +158,13 @@
 					(dropDownSearch)="searchEvaluationForms($event)"
 				></hyr-dynamic-input-painter>
 			</div>
+			<hyr-dynamic-input-painter
+				*ngIf="websiteSettings.interview_evaluation_approval_enabled"
+				class="mt-2 w-100"
+				[inputData]="approvers"
+				[formGroup]="interviewForm"
+				(dropDownSearch)="searchApprovers($event)"
+			></hyr-dynamic-input-painter>
 			<hr class="w-100" />
 		</div>
 		<div class="px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
