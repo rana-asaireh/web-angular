@@ -486,6 +486,13 @@ export class TalentAcquisitionService {
 		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, data);
 	}
 
+	backToStage(applicationId: string, stage: string): Observable<Applicant> {
+		return this.http.put<Applicant>(
+			`${apiPaths.admin.talentAcquisition.backToStage.replace('{id}', applicationId)}`,
+			{ stage },
+		);
+	}
+
 	// post a comment in team feeds
 	postComment(applicationId: string, comment: string): Observable<any> {
 		return this.http
