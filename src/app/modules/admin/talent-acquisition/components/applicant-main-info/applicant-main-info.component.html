@@ -40,12 +40,12 @@
 		</span>
 		<span *ngIf="jobSeekerData.last_login_date" class="text-body">
 			{{ 'job_seeker.last_seen' | translate }}:
-			{{ jobSeekerData.last_login_date | localizedDate: 'd MMM, y' }}	
+			{{ jobSeekerData.last_login_date | localizedDate: 'd MMM, y' }}
 		</span>
-		<span class="text-primary fs-14 " *ngIf="uploadedBy">
+		<span class="text-primary fs-14" *ngIf="uploadedBy">
 			{{ 'talent_acquisition.uploaded_by' | translate }}:
 			<!--TODO:: agency will be here when ready-->
-			{{uploadedBy?.name}}
+			{{ uploadedBy?.name }}
 		</span>
 		<span class="fs-14 text-body">
 			<span class="text-danger" *ngIf="!jobSeekerData?.completed">
