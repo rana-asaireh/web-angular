@@ -30,6 +30,7 @@ export class ApplicationPageComponent implements OnInit {
 	isAgency = false;
 	actions: string[] = [];
 	query = this.route.snapshot.queryParams;
+
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,

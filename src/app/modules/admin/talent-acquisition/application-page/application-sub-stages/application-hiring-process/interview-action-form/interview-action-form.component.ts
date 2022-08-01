@@ -189,12 +189,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			if (this.editMode && !this.formPrepared) {
 				this.showInterviewSetup();
 			} else if (this.editMode && this.formPrepared) {
-				this.interviewForm.reset();
-				// if the interview form is visible & the form is already created reload all interviewers
-				this.loadInterviewers().subscribe(data => {
-					this.interviewersDropdown.options = populateDropDownItems(data.docs);
-				});
-				this.setInterviewFormDefaultValues();
+				this.resetInterviewForm();
 			}
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
@@ -227,6 +222,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				}
 			}
 		}
+	}
+
+	resetInterviewForm(): void {
+		this.interviewForm.reset();
+		// if the interview form is visible & the form is already created reload all interviewers
+		this.loadInterviewers().subscribe(data => {
+			this.interviewersDropdown.options = populateDropDownItems(data.docs);
+		});
+		this.setInterviewFormDefaultValues();
 	}
 
 	loadTimeZones(): Observable<Timezone[]> {
@@ -501,6 +505,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.setInterviewTimeZoneDefaultValue();
 	}
 
+	get evaluationFromGroup(): FormGroup {
+		return this.interviewForm.get('evaluationForms') as FormGroup;
+	}
+
 	setInterviewTimeZoneDefaultValue(): void {
 		if (this.websiteSettings.default_values?.interview_time_zone) {
 			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
@@ -750,6 +758,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.loadInterviewers(event.data.term).subscribe(data => {
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
 		});
+	}
+
+	evaluationFormDropdownChanged(event: any, index: number): void {
+		const currentInterviewers = (this.interviewForm.value.interviewers as string[]) || [];
+		this.evaluationFromGroup.addControl(
+			`evaluationForm${currentInterviewers[index]}`,
+			new FormControl(event.event.id),
+		);
 	}
 
 	interviewersDropdownChanged(): void {

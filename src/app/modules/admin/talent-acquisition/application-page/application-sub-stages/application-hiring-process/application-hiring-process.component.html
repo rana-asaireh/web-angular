@@ -77,6 +77,19 @@
 						<hyr-button
 							*ngIf="
 								isCurrentUseAJobPostRecruiter() &&
+								previousStage &&
+								canShowMoveToPreviousStageButton(application.current_stage)
+							"
+							type="button"
+							classes="btn-primary mr-md-2"
+							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage.name }"
+							(clicked)="moveToThePreviousStage()"
+							[disabled]="isLoading"
+						>
+						</hyr-button>
+						<hyr-button
+							*ngIf="
+								isCurrentUseAJobPostRecruiter() &&
 								nextStage &&
 								canShowMoveToNextStageButton(application.current_stage)
 							"
