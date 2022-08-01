@@ -264,6 +264,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.setInterviewFormDefaultValues();
 	}
 
+	resetInterviewForm(): void {
+		this.interviewForm.reset();
+		// if the interview form is visible & the form is already created reload all interviewers
+		this.loadInterviewers().subscribe(data => {
+			this.interviewersDropdown.options = populateDropDownItems(data.docs);
+		});
+		this.setInterviewFormDefaultValues();
+	}
+
 	loadTimeZones(): Observable<Timezone[]> {
 		return this.timezonesService.loadTimeZones();
 	}
