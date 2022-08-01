@@ -93,27 +93,8 @@
 				</div>
 			</div>
 			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
-				<div
-					*ngIf="activeInterview.details.response"
-					[ngClass]="activeInterview.details.response?.accepted ? 'text-success' : 'text-danger'"
-					class="opacity-3"
-				>
-					<span>{{ activeInterview.details.response?.by?.name }} </span>
-					<span>
-						{{
-							activeInterview.details.response?.accepted
-								? ('job_seeker.you_have_accepted_this_interview' | translate)
-								: ('job_seeker.you_have_rejected_this_interview' | translate)
-						}},
-					</span>
-					<span>
-						{{
-							('others.at' | translate) +
-								':  ' +
-								(activeInterview.details.response?.by?.at | localizedDate: 'd/MM/y  h:mm a':'GMT+')
-						}}
-					</span>
-				</div>
+				<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
+
 				<div *ngIf="!activeInterview.details.response">
 					<div>
 						{{
@@ -126,7 +107,7 @@
 							type="button"
 							classes="btn-primary btn-sm"
 							label="others.take_action"
-							(clicked)="doAction()"
+							(clicked)="doActionOnInterview()"
 						></hyr-button>
 					</div>
 				</div>

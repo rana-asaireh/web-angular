@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant, InterviewSlotGET, InterviewSlots } from '@shared/models/applicant';
-import { JobsService } from '../../services/jobs.service';
+import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -31,12 +31,12 @@ import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 @Component({
-	selector: 'hyr-my-job-interview-stage',
-	templateUrl: './my-job-interview-stage.component.html',
-	styleUrls: ['./my-job-interview-stage.component.scss'],
+	selector: 'hyr-job-interview-stage',
+	templateUrl: './job-interview-stage.component.html',
+	styleUrls: ['./job-interview-stage.component.scss'],
 	providers: [DatePipe],
 })
-export class MyJobInterviewStageComponent implements OnInit {
+export class JobInterviewStageComponent implements OnInit {
 	@Input() jobItem!: Applicant;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	interview!: InterviewGETModel;

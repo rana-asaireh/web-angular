@@ -17,4 +17,8 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit(): void {}
+
+	closeModal(): void {
+		this.modal.close();
+	}
 }
