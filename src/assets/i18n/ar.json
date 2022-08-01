@@ -1900,6 +1900,7 @@
         "you_have_rejected_this_interview": "لقد رفضت هذه المقابلة",
         "pending_recruiter_action": "في انتظار إجراء مسؤول التوظيف",
         "accept_interview_confirmation_title": "قبول المقابلة",
+        "accept_reject_interview_title": "قبول/رفض المقابلة",
         "accept_interview_confirmation_body": "هل أنت متأكد أنك تريد قبول هذه المقابلة؟",
         "select_time_slot": "اختر وقت مناسب",
         "selected_time_slot": "الوقت الذي تم اختياره",
@@ -1935,7 +1936,7 @@
     },
     "others": {
         "at": "في",
-		"take_action": "اتخذ اجراء",
+		"take_action_on_interview": "قبول / رفض المقابلة",
         "asc": "تصاعدي",
         "desc": "تنازلي",
         "Under 18": "تحت 18",

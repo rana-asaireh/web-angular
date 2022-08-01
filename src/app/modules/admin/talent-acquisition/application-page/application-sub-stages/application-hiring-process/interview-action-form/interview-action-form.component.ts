@@ -198,12 +198,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			size: 'lg',
 		});
 		modalReference.componentInstance.modalHeader = this.translateService.instant(
-			'job_seeker.accept_interview_confirmation_title',
+			'job_seeker.accept_reject_interview_title',
 		);
 		modalReference.componentInstance.jobApplication = this.application;
 		modalReference.result.then(
-			() => {
-				this.refreshApplicant.emit();
+			(data: boolean) => {
+				if (data) {
+					this.refreshApplicant.emit();
+				}
 			},
 			() => {},
 		);

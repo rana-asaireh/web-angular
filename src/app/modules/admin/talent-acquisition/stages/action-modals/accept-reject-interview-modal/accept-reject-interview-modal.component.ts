@@ -18,7 +18,7 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	closeModal(): void {
-		this.modal.close();
+	closeModal(refreshApplication: boolean): void {
+		this.modal.close(refreshApplication);
 	}
 }

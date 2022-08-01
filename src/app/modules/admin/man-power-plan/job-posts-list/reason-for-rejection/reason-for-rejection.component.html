@@ -3,9 +3,7 @@
 		<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
 			{{ 'man_power_plan.reason_for_rejection_title' | translate }}
 		</h6>
-		<button type="button" class="close btn btn-outline-primary btn-sm" aria-label="Close" (click)="modal.dismiss()">
-			<span class="material-icons" aria-hidden="true"> close </span>
-		</button>
+		<hyr-button type="button" classes="btn-sm text-primary" icon="close" (click)="modal.dismiss()"></hyr-button>
 	</div>
 	<form [formGroup]="form">
 		<div class="modal-body">

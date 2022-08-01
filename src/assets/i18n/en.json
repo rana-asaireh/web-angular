@@ -1943,6 +1943,7 @@
         "you_have_rejected_this_interview": "rejected this interview",
         "pending_recruiter_action": "pending recruiter's action",
         "accept_interview_confirmation_title": "Accept Interview",
+        "accept_reject_interview_title": "Accept/Reject interview",
         "accept_interview_confirmation_body": "Are you sure you want to accept this interview?",
         "select_time_slot": "Select your preferred time slot",
         "selected_time_slot": "Selected time slot",
@@ -2000,7 +2001,7 @@
     },
     "others": {
         "at": "at",
-        "take_action": "Take action",
+        "take_action_on_interview": "Accept / Reject interview",
         "accept": "Accept",
         "reject": "Reject",
         "asc": "Asc",
