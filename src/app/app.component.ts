@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { environment } from 'src/environments/environment';
+import { ActivatedRoute } from '@angular/router';
+import { LANGUAGE } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-root',
@@ -12,11 +14,21 @@ export class AppComponent implements OnInit {
 	constructor(
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.readLanguageFromUrl();
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
+	}
+
+	readLanguageFromUrl(): void {
+		this.route.queryParams.subscribe(params => {
+			if (params?.lang) {
+				this.currentUserService.switchLanguage(params?.lang === LANGUAGE.EN ? LANGUAGE.EN : LANGUAGE.AR);
+			}
+		});
 	}
 
 	getWebsiteSettings(): void {
