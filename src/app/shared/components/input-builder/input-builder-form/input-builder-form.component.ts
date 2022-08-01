@@ -242,6 +242,18 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			switchSize: 'sm',
 		},
 	});
+	canAcceptCustomValues: DynamicInput = {
+		key: 'can_accept_custom_values',
+		label: 'settings.form_builder.accept_custom_values',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
@@ -335,6 +347,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.multiple.value = this.inputData.multiple;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
+			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];

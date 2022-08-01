@@ -52,7 +52,10 @@ export class PermissionsService {
 			// show share to agency in case the object has action checlist with upload and categories - inCharge array has agency type
 			return (
 				this.isApplicationPages() &&
-				(this.currentUserService.isSuperAdmin() || !!(checklistWithUploadAction && inChargeAgency))
+				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isRecruiter() ||
+					this.currentUserService.hasPermission(action)) &&
+				!!(checklistWithUploadAction && inChargeAgency)
 			);
 		} else if (action === ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER) {
 			// show this action only if in folders page

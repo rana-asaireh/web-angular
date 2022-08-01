@@ -210,27 +210,36 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		}
 	}
 
-	submitEvaluationForm(): void {
-		this.form.markAllAsTouched();
-		scrollToFirstInvalidControl();
-		if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
-			const modalReference = this.modalService.open(ModalComponent);
-			modalReference.componentInstance.header = this.translateService.instant(
-				'talent_acquisition.submit_evaluation_confirmation_header',
-			);
-			modalReference.componentInstance.body = this.translateService.instant(
-				'talent_acquisition.submit_evaluation_confirmation_body',
-			);
-			modalReference.result.then(
-				() => {
-					if (this.interviewId && this.evaluationFormName) {
-						// submit evaluation form
-						const evaluationData = this.formatSubmitEvaluationData(this.form.value);
-						this.submitEvaluation(this.interviewId, evaluationData);
-					}
-				},
-				() => {},
-			);
+	submitEvaluationForm(submit: boolean): void {
+		if (submit) {
+			this.form.markAllAsTouched();
+			scrollToFirstInvalidControl();
+			if (this.form.valid && this.freeQuestionsNamesValid(this.categories)) {
+				const modalReference = this.modalService.open(ModalComponent);
+				modalReference.componentInstance.header = this.translateService.instant(
+					'talent_acquisition.submit_evaluation_confirmation_header',
+				);
+				modalReference.componentInstance.body = this.translateService.instant(
+					'talent_acquisition.submit_evaluation_confirmation_body',
+				);
+				modalReference.result.then(
+					() => {
+						this.submitEvaluationRequest(submit);
+					},
+					() => {},
+				);
+			}
+		} else {
+			this.submitEvaluationRequest(submit);
+		}
+	}
+
+	submitEvaluationRequest(submit: boolean): void {
+		if (this.interviewId && this.evaluationFormName) {
+			// submit evaluation form
+			const evaluationData = this.formatSubmitEvaluationData(this.form.value);
+			evaluationData.submitted = submit;
+			this.submitEvaluation(this.interviewId, evaluationData);
 		}
 	}
 
@@ -251,7 +260,9 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			}
 		}
 		const interviewerInformation: InterviewerInformation = {
-			name: `${formValue.interviewer_information.first_name} ${formValue.interviewer_information.last_name}`,
+			name:
+				formValue.interviewer_information.name ||
+				`${formValue.interviewer_information.first_name} ${formValue.interviewer_information.last_name}`,
 			date: yearMonthDay(formValue.interviewer_information.date),
 			role: formValue.interviewer_information.role,
 		};
@@ -267,19 +278,17 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 							name: category.name,
 							weight: category.weight,
 							comment: formValue[category._id][category._id + 'Comments'] || '',
-							criteria: category.criteria
-								.filter(criterion => formValue[category._id][criterion._id])
-								.map(criterion => {
-									return {
-										_id: criterion._id,
-										display_name:
-											criterion.display_name ||
-											formValue[category._id]['display_name_' + criterion._id],
-										weight: criterion.weight,
-										value: formValue[category._id][criterion._id],
-										type: criterion.type,
-									};
-								}),
+							criteria: category.criteria.map(criterion => {
+								return {
+									_id: criterion._id,
+									display_name:
+										criterion.display_name ||
+										formValue[category._id]['display_name_' + criterion._id],
+									weight: criterion.weight,
+									value: formValue[category._id][criterion._id],
+									type: criterion.type,
+								};
+							}),
 							number_of_free_questions: category.number_of_free_questions,
 						};
 					}) || [],
@@ -290,10 +299,14 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		};
 	}
 
-	submitEvaluation(interviewId: string, evaluationData: any): void {
+	submitEvaluation(interviewId: string, evaluationData: EvaluationSubmitModel): void {
 		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(() => {
 			this.toastService.show(
-				this.translateService.instant('talent_acquisition.evaluation_submitted_successfully'),
+				this.translateService.instant(
+					evaluationData.submitted
+						? 'talent_acquisition.evaluation_submitted_successfully'
+						: 'talent_acquisition.evaluation_draft_saved_successfully',
+				),
 				{
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,

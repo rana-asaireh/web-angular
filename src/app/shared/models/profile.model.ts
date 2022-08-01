@@ -5,6 +5,7 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
 import { Currency } from './currency.model';
+import { UploadedBy } from './applicant';
 
 export interface ProfileSkill {
 	_id: string;
@@ -164,4 +165,5 @@ export interface Profile {
 	created_at?: Date;
 	last_login_date?: Date;
 	preferred_currency?: Currency;
+	uploaded_by: UploadedBy;
 }
