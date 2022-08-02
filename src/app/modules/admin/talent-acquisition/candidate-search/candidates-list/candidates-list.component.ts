@@ -140,7 +140,11 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 	}
 
 	submitSearch($event: any): void {
-		this.reInitFilterCategoryList = false;
+		const currentTerm = this.route.snapshot?.queryParams?.term || '';
+		const newTerm = $event.query || '';
+		if (currentTerm !== newTerm) {
+			this.reInitFilterCategoryList = false;
+		}
 		this.processFilterService.setupURLFilters(
 			{
 				...this.route.snapshot.queryParams,
@@ -148,8 +152,10 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 			},
 			this.filterSchema,
 		);
-		setTimeout(() => {
-			this.reInitFilterCategoryList = true;
-		});
+		if (currentTerm !== newTerm) {
+			setTimeout(() => {
+				this.reInitFilterCategoryList = true;
+			});
+		}
 	}
 }

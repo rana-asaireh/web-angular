@@ -129,7 +129,6 @@ export class CandidateSearchComponent implements OnInit {
 
 	filter($event: any): void {
 		this.filterFormGroupValue = $event;
-		this.searchForCandidate();
 	}
 
 	reset(): void {
