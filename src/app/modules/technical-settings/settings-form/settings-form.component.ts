@@ -410,14 +410,6 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-	recruiterCanAcceptInterview: DynamicInput = {
-		key: 'can_recruiter_accept_interview',
-		label: 'technical_settings.can_recruiter_accept_interview',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			hideTopLabel: true,
-		},
-	};
 	defaultLanguage: DynamicInput = {
 		key: 'default_language',
 		label: 'technical_settings.default_language',
