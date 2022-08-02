@@ -192,14 +192,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isAssessmentActionVisible = false;
 
 			// Reset interview form
-			this.interviewForm.reset();
-			this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
-			this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
-			this.interviewForm?.get('date')?.setValue(generateDateObject(new Date()));
-			this.interviewForm?.get('time')?.setValue({
-				hour: new Date().getHours(),
-				minute: new Date().getMinutes(),
-			});
+			this.resetInterviewToDefault();
 
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
@@ -782,5 +775,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.activeAssessment?.status || '',
 					)))
 		);
+	}
+	resetInterviewToDefault(): void {
+		this.interviewForm.reset();
+		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
+		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
+		this.interviewForm?.get('date')?.setValue(generateDateObject(new Date()));
+		this.interviewForm?.get('time')?.setValue({
+			hour: new Date().getHours(),
+			minute: new Date().getMinutes(),
+		});
 	}
 }
