@@ -168,14 +168,7 @@
 	<label
 		class="mb-0 px-2 fs-12 font-italic text-warning align-self-end"
 		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="
-			lastAction &&
-			item.document &&
-			(!item.two_way_upload || (item.two_way_upload && (itemValue?.actions || []).length >= 2)) &&
-			item.can_confirm?.length &&
-			getFieldStatus() === CHECKLIST_STATUS.PENDING &&
-			!canApproveReject()
-		"
+		*ngIf="lastAction && getFieldStatus() === CHECKLIST_STATUS.PENDING"
 	>
 		{{ 'talent_acquisition.waiting_confirmation' | translate }}
 	</label>

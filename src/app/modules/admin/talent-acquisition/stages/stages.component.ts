@@ -26,7 +26,6 @@ import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSectio
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
@@ -35,8 +34,8 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES } from '@shared/constants/roles';
 import { TalentAcquisitionFiltersServiceService } from '../talent-acquisition-filters/talent-acquisition-filters-service.service';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-stages',
@@ -284,7 +283,6 @@ export class StagesComponent implements OnInit {
 				this.setAllSelected(true);
 			}
 			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicationsLimits);
-			scrollTo();
 		});
 		if (this.interviewStage) {
 			this.loadApplicationActiveInterview();
@@ -673,10 +671,9 @@ export class StagesComponent implements OnInit {
 		this.selectedApplicantsIds = [];
 		this.selectedAll = false;
 		this.setAllSelected(false);
-		this.processFilterService.resetUrlFilters(this.filterSchema);
-		this.processFilterService.resetURLExceptActiveTab();
-		this.getApplicantsList(this.jobId, this.activeStage._id);
 		this.formGroup.reset();
+		this.urlParams = {};
+		this.processFilterService.resetURLExceptActiveTab();
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {

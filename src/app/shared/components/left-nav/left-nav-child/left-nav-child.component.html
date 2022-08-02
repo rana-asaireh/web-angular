@@ -15,7 +15,7 @@
 					{{ child.title | translate }}
 				</span>
 				<span class="title fs-14" *ngIf="child.isDictionaryCategory">
-					{{ 'settings.dictionary.' + child.title | translate: { Default: child.title } }}
+					{{ child.title | translate: { Default: child.title } }}
 				</span>
 				<span class="material-icons minimal" *ngIf="isWithChildren(child) && !child.expanded"> add </span>
 				<span class="material-icons minimal" *ngIf="isWithChildren(child) && child.expanded"> remove </span>

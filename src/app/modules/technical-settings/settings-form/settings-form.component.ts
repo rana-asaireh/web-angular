@@ -410,6 +410,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	recruiterCanAcceptInterview: DynamicInput = {
+		key: 'can_recruiter_accept_interview',
+		label: 'technical_settings.can_recruiter_accept_interview',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	defaultLanguage: DynamicInput = {
 		key: 'default_language',
 		label: 'technical_settings.default_language',
@@ -441,6 +449,18 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+
+	suggestInterviewDate: DynamicInput = {
+		key: 'suggest_interview_date',
+		label: 'technical_settings.suggest_interview_date',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	interviewEvaluationApprovalEnabled: DynamicInput = {
 		key: 'interview_evaluation_approval_enabled',
 		label: 'technical_settings.interview_evaluation_approval_enabled',
@@ -578,12 +598,14 @@ export class SettingsFormComponent implements OnInit {
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
+			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.internal_database = !!websiteSettings.internal_database;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
 				value: !!websiteSettings.performance_measurement_enabled,
 			};
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
+			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
@@ -759,6 +781,7 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document: this.formGroup.value.show_candidate_document,
 				internal_database: this.formGroup.value.internal_database,
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
+				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
