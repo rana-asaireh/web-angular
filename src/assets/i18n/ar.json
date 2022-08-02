@@ -3949,6 +3949,9 @@
             "retrieve_login_data": "استرجاع بيانات تسجيل الدخول",
             "create_new_account": "انشاء حساب جديد",
             "copy": "جميع الحقوق محفوظة - وزارة الرياضة"
+        },
+        "tadawul": {
+            "home": "الصفحة الرئيسية"
         }
     },
     "technical_settings": {
