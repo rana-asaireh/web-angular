@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, FIXED_ROLES, NUMBER_ROUND_2_DIGITS } from '@shared/constants';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
@@ -9,6 +9,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationResultsService } from './evaluation-results.service';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-evaluation-results',
@@ -39,10 +40,7 @@ export class EvaluationResultsComponent implements OnInit {
 		this.canViewEvaluation =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-				!!this.jobPost.basic_details.recruiters.find(
-					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
-				));
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 		this.prepareAllEvaluationResultsArray();
 		this.getActiveLayout();
 	}
@@ -58,13 +56,17 @@ export class EvaluationResultsComponent implements OnInit {
 			this.averageScore = this.averageScore / 20.0;
 		}
 		this.interviewers.forEach(interviewer => {
-			if (!this.evaluationResults.find(evaluationResult => evaluationResult.by._id === interviewer._id)) {
+			if (
+				!this.evaluationResults.find(
+					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
+				)
+			) {
 				// add the interviewers that didn't submit any evaluation yet
 				this.allEvaluationResults.push({
 					by: {
-						first_name: interviewer.first_name,
-						middle_name: interviewer.middle_name,
-						last_name: interviewer.last_name,
+						first_name: interviewer.interviewer.first_name,
+						middle_name: interviewer.interviewer.middle_name,
+						last_name: interviewer.interviewer.last_name,
 					},
 				} as any);
 			}

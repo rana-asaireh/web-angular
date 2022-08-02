@@ -5,7 +5,7 @@
 </div>
 <div class="modal-body">
 	<form [formGroup]="formGroup">
-		<hyr-form-input [input]="benefitTypes" [form]="formGroup"></hyr-form-input>
+		<hyr-form-input *ngIf="benefitTypes" [input]="benefitTypes" [form]="formGroup"></hyr-form-input>
 	</form>
 </div>
 <div class="modal-footer d-flex justify-content-center">

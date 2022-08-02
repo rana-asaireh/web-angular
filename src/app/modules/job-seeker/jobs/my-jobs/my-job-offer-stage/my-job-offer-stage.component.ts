@@ -4,11 +4,12 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { FilesService } from '@shared/services/files.service';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
+import { apiPaths } from '@shared/api-paths';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -21,10 +22,10 @@ export class MyJobOfferStageComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private filesService: FilesService,
 	) {}
 
 	@Input() jobItem!: Applicant;
+	@Input() currentStage: Stage | null = null;
 	@ViewChild('reasonModal') reasonModal: any;
 	@Output() offerUpdated = new EventEmitter();
 	sharedOffersList!: SharedOffersModel[];
@@ -55,11 +56,10 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	previewOffer(): void {
 		if (this.activeOffer && this.activeOffer.offer_file) {
-			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
-				if (this.activeOffer) {
-					downloadFileUsingBlob(this.activeOffer.offer_file, res);
-				}
-			});
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)),
+				this.activeOffer.offer_file,
+			);
 		}
 	}
 
@@ -125,6 +125,9 @@ export class MyJobOfferStageComponent implements OnInit {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
+				if (data.joining_date) {
+					modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;
+				}
 
 				modal.result.then(
 					result => {

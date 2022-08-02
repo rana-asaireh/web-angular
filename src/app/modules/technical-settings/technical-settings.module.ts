@@ -7,9 +7,19 @@ import { SettingsFormComponent } from './settings-form/settings-form.component';
 import { LandingSettingsComponent } from './landing-settings/landing-settings.component';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
+import { LoginProvidersComponent } from './login-providers/login-providers.component';
+import { SocialMediaSettingsComponent } from './settings-form/social-media-settings/social-media-settings.component';
+import { MeetingInterviewDefaultValuesFormComponent } from './settings-form/meeting-interview-default-values-form/meeting-interview-default-values-form/meeting-interview-default-values-form.component';
 
 @NgModule({
-	declarations: [SettingsFormComponent, LandingSettingsComponent, SmsSettingsComponent],
+	declarations: [
+		SettingsFormComponent,
+		LandingSettingsComponent,
+		SmsSettingsComponent,
+		LoginProvidersComponent,
+		SocialMediaSettingsComponent,
+		MeetingInterviewDefaultValuesFormComponent,
+	],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })
 export class TechnicalSettingsModule {}

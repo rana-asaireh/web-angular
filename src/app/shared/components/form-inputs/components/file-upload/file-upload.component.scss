@@ -9,7 +9,6 @@
 .file-placeholder {
 	height: 120px;
 	width: 120px;
-	cursor: pointer;
 	text-align: center;
 	text-transform: capitalize;
 }
@@ -118,7 +117,9 @@
 		padding: 2px !important;
 	}
 }
-
+.file-upload-component {
+	min-width: 130px;
+}
 :host-context([dir='rtl']) {
 	.file-upload-component {
 		.remove-btn {

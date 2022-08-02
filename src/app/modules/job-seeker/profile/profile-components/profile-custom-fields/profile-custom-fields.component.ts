@@ -1,0 +1,94 @@
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Component, Input, OnInit } from '@angular/core';
+import { RegistrationFormSection } from '@shared/models/registration-form.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { EditCustomProfileSectionModalComponent } from './edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
+import { Profile } from '@shared/models/profile.model';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { COMPOSITE, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
+@Component({
+	selector: 'hyr-profile-custom-fields',
+	templateUrl: './profile-custom-fields.component.html',
+	styleUrls: ['./profile-custom-fields.component.scss'],
+})
+export class ProfileCustomFieldsComponent implements OnInit {
+	@Input() customSections: RegistrationFormSection[] = [];
+	@Input() profileData!: Profile;
+	@Input() editable = true;
+	registrationStepFormGroup = new FormGroup({
+		id: new FormControl(''),
+		sections: new FormArray([]),
+	});
+	@Input() sectionsFormArray: FormArray = new FormArray([]);
+	registrationFormStep: any;
+	composite = COMPOSITE;
+	lang = '';
+	inputBuilderTypes = INPUT_BUILDER_TYPES;
+	constructor(
+		public modalService: NgbModal,
+		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
+		private translate: TranslateService,
+	) {}
+
+	ngOnInit(): void {
+		this.registrationFormStep = {
+			sections: this.customSections,
+		};
+		this.lang = this.currentUserService.getCurrentLanguage();
+	}
+
+	getCustomFieldFile(file: string): string {
+		return apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file));
+	}
+
+	isImage(file: string): boolean {
+		return (
+			file?.slice(-4) === 'jpeg' ||
+			file?.slice(-3) === 'jpg' ||
+			file?.slice(-3) === 'png' ||
+			file?.slice(-3) === 'gif'
+		);
+	}
+
+	downloadFile(fileKey: string): void {
+		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), fileKey);
+	}
+
+	editCustomField(
+		section: RegistrationFormSection,
+		sectionIndex: number,
+		fieldIndex: number,
+		field: DynamicInput,
+	): void {
+		const inputConfigModalReference = this.modalService.open(EditCustomProfileSectionModalComponent, {
+			size: field.type === COMPOSITE ? 'xl' : 'lg',
+			centered: true,
+			backdrop: 'static',
+		});
+
+		inputConfigModalReference.componentInstance.customSections = this.customSections;
+		inputConfigModalReference.componentInstance.sectionsFormArray = this.sectionsFormArray;
+		inputConfigModalReference.componentInstance.section = section;
+		inputConfigModalReference.componentInstance.sectionIndex = sectionIndex;
+		inputConfigModalReference.componentInstance.profileData = this.profileData;
+		inputConfigModalReference.componentInstance.fieldToEdit = field;
+		inputConfigModalReference.componentInstance.activeFieldIndex = fieldIndex;
+		inputConfigModalReference.result.then(
+			(updatedField: any) => {
+				this.profileData[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
+				this.profileData.custom_fields[updatedField.key] = JSON.parse(JSON.stringify(updatedField.data));
+				this.toastService.show(this.translate.instant('settings.form_builder.field_updated_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+			() => {},
+		);
+	}
+}

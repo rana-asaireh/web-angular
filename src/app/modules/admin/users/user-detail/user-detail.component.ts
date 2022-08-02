@@ -10,11 +10,14 @@ import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
-import { HttpErrorResponse } from '@angular/common/http';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
-import { LANGUAGE } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { upperCase } from '@shared/utilities/string';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { OrgStructureService } from '../../org-structure/service/org-structure.service';
+import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { FIXED_ROLES } from '@shared/constants/roles';
 type actionType = 'edit' | 'create';
 
 @Component({
@@ -26,9 +29,8 @@ export class UserDetailComponent implements OnInit {
 	userId = '';
 	action: actionType = 'create';
 	loading = false;
-	alertMessage = '';
-	alertType = ALERT_TYPES.ERROR;
 	errors: any = [];
+	hiringManagerId?: string;
 	public form: FormGroup = new FormGroup({});
 	formData = { roles: [], phone_number: '' };
 	firstName: InputBase<string> = new TextBox({
@@ -69,6 +71,37 @@ export class UserDetailComponent implements OnInit {
 		},
 		validation: { required: true },
 	});
+	orgStructures: InputBase<string> = new Dropdown({
+		key: 'admin_org_structures',
+		type: 'text',
+		label: 'settings.admin.users.org_structure',
+		placeholder: 'settings.admin.users.org_structure',
+		config: {
+			multiple: true,
+			isSearchable: true,
+		},
+		options: [],
+	});
+	canRequestJob: DynamicInput = {
+		key: 'can_request_job',
+		label: 'settings.admin.users.can_request_job',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+		value: true,
+	};
+	canReceiveApplicant: DynamicInput = {
+		key: 'can_receive_applicant',
+		label: 'settings.admin.users.can_receive_applicant',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+		value: true,
+	};
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
@@ -77,6 +110,8 @@ export class UserDetailComponent implements OnInit {
 		private router: Router,
 		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
+		private orgStructureService: OrgStructureService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -89,14 +124,23 @@ export class UserDetailComponent implements OnInit {
 
 	loadData(id?: string): void {
 		const rolesServiceCall = this.userService.getRolesList();
+		const orgStructuresCall = this.orgStructureService.getAll();
+		const hiringManagerCall = this.userService.getRolesList(FIXED_ROLES.hiring_manager.name);
 		if (id) {
-			combineLatest([this.userService.getUserData(id), rolesServiceCall]).subscribe(([userData, roles]) => {
+			combineLatest([
+				this.userService.getUserData(id),
+				rolesServiceCall,
+				orgStructuresCall,
+				hiringManagerCall,
+			]).subscribe(([userData, roles, orgStructures, hiringManagerRoles]) => {
+				this.hiringManagerId = (hiringManagerRoles.docs as Role[]).find(role => role.fixed)?._id;
 				const rolesList: Role[] = roles.docs;
 				const cleanUserRoles = userData.roles.filter(
 					(userRole: Role) => rolesList.findIndex((role: Role) => role._id === userRole._id) === -1,
 				);
 				// merge user roles with first page roles
 				this.setRolesOptions(rolesList.concat(cleanUserRoles));
+				this.setOrgStructuresOptions(orgStructures.docs);
 				this.generateInputs();
 				if (this.email.config) {
 					this.email.config.isReadOnly = true;
@@ -104,10 +148,14 @@ export class UserDetailComponent implements OnInit {
 				this.setUserData(userData);
 			});
 		} else {
-			rolesServiceCall.subscribe((result: any) => {
-				this.setRolesOptions(result.docs);
-				this.generateInputs();
-			});
+			combineLatest([rolesServiceCall, orgStructuresCall, hiringManagerCall]).subscribe(
+				([roles, orgStructures, hiringManagerRoles]) => {
+					this.hiringManagerId = (hiringManagerRoles.docs as Role[]).find(role => role.fixed)?._id;
+					this.setRolesOptions(roles.docs);
+					this.setOrgStructuresOptions(orgStructures.docs);
+					this.generateInputs();
+				},
+			);
 		}
 	}
 
@@ -118,6 +166,7 @@ export class UserDetailComponent implements OnInit {
 			this.email,
 			this.mobileNumber,
 			this.roles,
+			this.orgStructures,
 		]);
 		this.ref.detectChanges();
 	}
@@ -147,51 +196,84 @@ export class UserDetailComponent implements OnInit {
 		});
 	}
 
+	setOrgStructuresOptions(orgStructures: OrgStructure[]): void {
+		this.orgStructures.options = orgStructures.map((orgStructure: OrgStructure, index: number) => {
+			return {
+				id: index,
+				key: orgStructure._id,
+				value: orgStructure.name,
+			};
+		});
+	}
+
 	setUserData(user: User): void {
 		this.form.patchValue({
 			...user,
 			roles: user.roles.map((role: Role) => role._id),
+			admin_org_structures: user.admin_org_structures?.map((orgStructure: OrgStructure) => orgStructure._id),
+		});
+		this.ref.detectChanges();
+		this.form.patchValue({
+			[this.canRequestJob.key]: user.can_request_job,
+			[this.canReceiveApplicant.key]: user.can_receive_applicant,
+		});
+		this.canRequestJobUpdated();
+		this.canReceiveApplicantUpdated();
+		user.admin_org_structures?.forEach(orgStructure => {
+			const orgStructureFoundedInOptions = this.orgStructures.options?.some(el => el.key === orgStructure._id);
+			if (!orgStructureFoundedInOptions) {
+				this.orgStructures.options?.push({
+					id: this.orgStructures.options.length + 1,
+					key: orgStructure._id,
+					value: orgStructure.name,
+				});
+			}
 		});
 	}
 
 	onSubmit = () => {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
-			this.alertMessage = '';
-			this.formData = this.form.value;
+			this.formData = {
+				...this.form.value,
+				[this.canReceiveApplicant.key]: this.form.getRawValue()[this.canReceiveApplicant.key],
+				[this.canRequestJob.key]: this.form.getRawValue()[this.canRequestJob.key],
+			};
 			if (this.action === 'create') {
 				this.loading = true;
 				this.userService.createUser(this.formData).subscribe(
 					() => {
-						this.router.navigate(['/admin/users'], {
-							queryParams: { status: 'success', action: 'user_created_success' },
-						});
+						this.toastService.show(
+							this.translateService.instant('settings.admin.users.create.user_created_success'),
+							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+						);
+						this.router.navigate(['/admin/users']);
 					},
-					(error: HttpErrorResponse) => {
+					() => {
 						this.loading = false;
-						this.errors = error.error?.errors;
 					},
 				);
 			} else if (this.action === 'edit') {
 				this.loading = true;
 				this.userService.updateUser(this.userId, this.formData).subscribe(
 					(result: User) => {
-						this.alertType = ALERT_TYPES.SUCCESS;
-						this.alertMessage = 'settings.admin.users.create.user_updated_success';
+						this.toastService.show(
+							this.translateService.instant('settings.admin.users.create.user_updated_success'),
+							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+						);
+						this.router.navigate(['/admin/users']);
 						this.loading = false;
 						this.setUserData(result);
 					},
-					(error: HttpErrorResponse) => {
+					() => {
 						this.loading = false;
-						this.alertType = ALERT_TYPES.ERROR;
-						this.alertMessage = error.error?.errors[0]?.msg;
 					},
 				);
 			}
 		}
 	};
 
-	dropDownSearch(event: any): void {
+	rolesSearch(event: any): void {
 		this.userService.getRolesList(event?.data?.term).subscribe((result: any) => {
 			if (result.docs.length) {
 				// generate dropdown options object of the search result
@@ -217,5 +299,27 @@ export class UserDetailComponent implements OnInit {
 				);
 			}
 		});
+	}
+
+	orgStructuresSearch(event: any): void {
+		this.orgStructureService.getAll({ name: event?.data?.term }).subscribe((result: OrgStructureDocs) => {
+			this.setOrgStructuresOptions(result.docs);
+		});
+	}
+
+	canRequestJobUpdated(): void {
+		if (this.form.getRawValue()[this.canRequestJob.key]) {
+			this.form.get(this.canReceiveApplicant.key)?.enable();
+		} else {
+			this.form.get(this.canReceiveApplicant.key)?.disable();
+		}
+	}
+
+	canReceiveApplicantUpdated(): void {
+		if (this.form.getRawValue()[this.canReceiveApplicant.key]) {
+			this.form.get(this.canRequestJob.key)?.enable();
+		} else {
+			this.form.get(this.canRequestJob.key)?.disable();
+		}
 	}
 }

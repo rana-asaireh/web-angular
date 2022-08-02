@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobPostListService } from '../../job-post-list.service';
-import { JOB_POST_ITEM_ACTIONS, JOB_STATUS, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EditJobPostEvent, JobPost, Status } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
@@ -22,6 +22,13 @@ import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { AddRecruiterModalComponent } from '../add-recruiter-modal/add-recruiter-modal.component';
+import { OrgStructureUnitsService } from 'src/app/modules/admin/org-structure/org-structure-units/services/org-structure-units.service';
+import { Admin } from '@shared/models/admin.model';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
+import { USER_TYPES } from '@shared/constants/users';
+import { JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -48,6 +55,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
 	shareToAgencyModalReference: NgbModalRef | null = null;
+	addRecruiterModalRef: NgbModalRef | null = null;
 	agenciesString = '';
 	JOB_STATUS = JOB_STATUS;
 	jobSelected: InputBase<string | boolean> = new Checkbox({
@@ -61,7 +69,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		},
 	});
 	currentUserLanguage = '';
-
+	canAssignRecruiter = true;
+	isAssignRecruiterEnabled = false;
+	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -71,6 +81,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private agencyService: AgencyService,
 		private currentUserService: CurrentUserService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -91,15 +102,50 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
+	canOpenAssignRecruitersModal(action: { key: string }): void {
+		if (this.approvers.length) {
+			this.orgStructureUnitsService.getUnit(this.approvers[0].unit_id).subscribe(data => {
+				data?.can_assign_recruiter ? this.openAddRecruiterModal(action) : this.openConfirmation(action);
+			});
+		} else {
+			this.openConfirmation(action);
+		}
+	}
+
+	initApproverArr(): void {
+		this.approvers = [];
+		this.jobPost.basic_details?.approvers?.forEach((approver: any) => {
+			this.approvers.push(approver);
+		});
+		this.jobPost.basic_details?.final_approvers?.forEach((approver: any) => {
+			this.approvers.push(approver);
+		});
+	}
+
 	init(): void {
 		this.getStatus();
 		if (this.type === 'job_requisitions' && this.received) {
 			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any);
+
+			/* We need to check if the current jobPost is/were published to eleminate the 'approve action'. 
+				We just need Details action (button).
+			*/
+			if (
+				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE ||
+				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_CANCELLED ||
+				this.jobPost.latest_status.status.name === JOB_STATUS.PUBLISHED_EXPIRED
+			) {
+				this.actions = this.actions.filter(action => {
+					return action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS;
+				});
+			}
 		} else {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		}
+		this.canShareJob();
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
+		this.canAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
 	formatRecruiterStr(): void {
@@ -152,13 +198,18 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	showDetails(): void {
+	jobRequisitionsSentShowDetails(): void {
 		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
 	}
 
+	jobRequisitionsReceivedShowDetails(): void {
+		this.router.navigate([`jobs/details/${this.jobPost._id}`]);
+	}
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.showDetails();
+			this.jobRequisitionsSentShowDetails();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
+			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
@@ -176,9 +227,41 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.shareWithJobProvider();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
+			if (this.canAssignRecruiter) {
+				this.initApproverArr();
+				this.canOpenAssignRecruitersModal(action);
+			} else {
+				this.openConfirmation(action);
+			}
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
+			this.exportApplications();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
+			this.generateReport();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
+			this.generateReport();
 		} else {
 			this.openConfirmation(action);
 		}
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	openAddRecruiterModal(action: { key: string }): void {
+		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
+		this.addRecruiterModalRef.componentInstance.orgStructureId = this.jobPost.basic_details.org_structure._id;
+		this.addRecruiterModalRef.componentInstance.jobPostId = this.jobPost._id;
+		this.addRecruiterModalRef.componentInstance.jobPost = this.jobPost;
+		this.addRecruiterModalRef.result.then(
+			(data: number) => {
+				if (data === 1) {
+					this.actOnJob(action.key);
+				}
+			},
+			() => {},
+		);
 	}
 
 	shareToAgency(): void {
@@ -206,6 +289,15 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			},
 			() => {},
 		);
+	}
+
+	generateReport(): void {
+		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe((data: { file_key: string }) => {
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
+				data.file_key,
+			);
+		});
 	}
 
 	openCloseJobPostModal(): void {
@@ -303,6 +395,16 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			.catch(() => {});
 	}
 
+	exportApplications(): void {
+		const params = {
+			job_post: this.jobPost._id,
+		};
+		this.jobPostListService.exportApplications(params).subscribe((data: { file_key: string }) => {
+			const fileName = data.file_key.split('_').splice(-1).join('_');
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
+		});
+	}
+
 	openConfirmation(action: any): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
@@ -324,5 +426,14 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	checkboxUpdated(): void {
 		this.selectedUpdated.emit(this.jobPost._id);
+	}
+
+	canShareJob(): void {
+		const allShareOptionsOff = Object.values(this.websiteSettings.social_media).every(
+			shareOption => shareOption === false,
+		);
+		if (allShareOptionsOff) {
+			this.actions = this.jobPostListService.canShareJob(this.actions);
+		}
 	}
 }

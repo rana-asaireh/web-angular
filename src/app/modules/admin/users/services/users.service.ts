@@ -3,18 +3,30 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { FilterStatusOptions } from '@shared/models/user.model';
+
 @Injectable({
 	providedIn: 'root',
 })
 export class UsersService {
 	constructor(private http: HttpClient) {}
 
-	getUsersList(params?: { [param: string]: number | string | string[] }): Observable<any> {
+	getUsersList(params?: { [param: string]: number | string | string[] | undefined }): Observable<any> {
+		if (params) {
+			Object.keys(params).forEach(param => {
+				if (params[param] === undefined || params[param] === null) {
+					delete params[param];
+				}
+			});
+		}
 		return this.http.get(`${apiPaths.admin.users.list}`, {
 			params: {
 				...params,
 				status: params?.status?.toString() || FilterStatusOptions.ACTIVE,
 				page: params?.page?.toString() || '1',
+				name: params?.name?.toString() || '',
+				email: params?.email?.toString() || '',
+				org_structures: params?.org_structures?.toString() || '',
+				roles: params?.roles?.toString() || '',
 			},
 		});
 	}

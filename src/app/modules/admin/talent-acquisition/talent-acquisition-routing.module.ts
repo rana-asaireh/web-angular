@@ -12,16 +12,23 @@ import { FoldersListGuard } from './guards/folders-list.guard';
 import { CandidateSearchGuard } from './candidate-search/guards/candidate-search.guard';
 import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
 import { CandidateProfileGuard } from './guards/candidate-profile.guard';
+import { SuggestedCandidatesGuard } from './guards/suggested-candidates.guard';
+import { ApplicantAnalysisGuard } from './guards/applicant-analysis.guard';
+import { ApplicantDetailsGuard } from './guards/applicant-details.guard';
 
 const routes: Routes = [
-	{ path: 'suggested-candidates/:jobId', component: SuggestedCandidatesComponent },
+	{
+		path: 'suggested-candidates/:jobId',
+		component: SuggestedCandidatesComponent,
+		canActivate: [SuggestedCandidatesGuard],
+	},
 	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
 	{ path: 'folders/:id', component: FoldersDetailsComponent, canActivate: [FoldersListGuard] },
-	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent },
+	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent, canActivate: [ApplicantAnalysisGuard] },
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesComponent },
 	{
 		path: 'application-details/:applicationId',
-		canActivate: [AccessGuard],
+		canActivate: [ApplicantDetailsGuard],
 		component: ApplicationPageComponent,
 	},
 	{

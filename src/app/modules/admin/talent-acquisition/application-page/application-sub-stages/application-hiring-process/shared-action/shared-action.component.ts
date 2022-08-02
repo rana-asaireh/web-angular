@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
@@ -15,6 +15,9 @@ import { Observable } from 'rxjs';
 import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
+import { Admin } from '@shared/models/admin.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -22,6 +25,7 @@ import { TalentAcquisitionService } from '../../../../services/talent-acquisitio
 	styleUrls: ['./shared-action.component.scss'],
 })
 export class SharedActionComponent implements OnInit, OnChanges {
+	@Input() websiteSettings!: WebsiteSettings;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
@@ -45,6 +49,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	currentLang = '';
 	evaluationFormLayoutContent = '';
 	document = document;
+	isApproveReasonRequired = false;
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
@@ -71,6 +76,13 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		}
 		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 		this.getActiveLayout();
+		this.checkIfReasonRequired();
+	}
+
+	checkIfReasonRequired(): void {
+		if (this.websiteSettings) {
+			this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -88,16 +100,21 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	}
 
 	getHiringManagerString(jobPost: JobPostGETModel): string {
-		const arr: string[] = [];
-		jobPost.basic_details.hiring_managers.forEach(hiringManager =>
-			hiringManager.admins.forEach(admin => arr.push(this.fullNamePipe.transform(admin as any))),
-		);
-		return arr.join(', ');
+		const hiringManagersMap: { [key: string]: string } = {};
+		jobPost.basic_details.hiring_managers.forEach(hiringManagers => {
+			hiringManagers.admins.forEach((admin: Admin) => {
+				if (admin.can_receive_applicant) {
+					hiringManagersMap[admin._id] = this.fullNamePipe.transform(admin);
+				}
+			});
+		});
+		return Object.values(hiringManagersMap).join(', ');
 	}
 
 	isCurrentUserAHiringManagerAtThisJobPost(): boolean {
 		return (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 				!!this.jobPost.basic_details.hiring_managers.find(hiringManager =>
 					hiringManager.admins.find(admin => admin._id === this.currentUserService.getUserData().user._id),
@@ -109,7 +126,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
-			this.modalConfigInput.validation.required = false;
+			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';

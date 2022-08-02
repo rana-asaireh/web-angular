@@ -33,21 +33,27 @@
 									>: {{ benefit.organization_structure.name }}</span
 								>
 							</div> -->
-							<div class="border-bottom py-2 mb-2">
-								<label class="font-weight-bold text-headings">{{
+							<div class="row border-bottom py-2 mb-2">
+								<label class="col-md-6 font-weight-bold text-headings">{{
 									'settings.offer_settings.project_location' | translate
 								}}</label>
-								<span class="text-body px-3"
+								<span class="col-md-6 text-body px-3"
 									>: {{ benefit.city?.job_post
 									}}<span *ngIf="benefit.city && benefit.country">,</span>
 									{{ benefit.country?.job_post }}</span
 								>
 							</div>
-							<div class="border-bottom py-2 mb-2">
-								<label class="font-weight-bold text-headings">
+							<div class="row border-bottom py-2 mb-2">
+								<label class="col-md-6 font-weight-bold text-headings">
 									{{ 'settings.offer_settings.candidate_nationality' | translate }}
 								</label>
-								<span class="text-body px-3"> {{ getBenefitNationalities(benefit) }}</span>
+								<span class="col-md-6 text-body px-3"> {{ getBenefitNationalities(benefit) }}</span>
+							</div>
+							<div class="row border-bottom py-2 mb-2" *ngFor="let unit of benefit.salary_scale_units">
+								<label class="col-md-6 font-weight-bold text-headings">
+									{{ unit.level.name }}
+								</label>
+								<span class="col-md-6 text-body px-3"> {{ unit.name }}</span>
 							</div>
 						</div>
 					</div>
@@ -61,7 +67,9 @@
 								*ngFor="let jobBenefit of benefit.benefits"
 							>
 								<label class="py-2 font-weight-bold text-headings">{{
-									(+jobBenefit.details!.amount > 0 || +jobBenefit.details!.percentage > 0
+									(+jobBenefit.details!.amount > 0 ||
+									+jobBenefit.details!.percentage > 0 ||
+									jobBenefit.details.formula
 										? 'settings.offer_settings.benefit'
 										: 'settings.offer_settings.deduction'
 									) | translate

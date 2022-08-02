@@ -5,24 +5,38 @@
 </div>
 <div class="modal-body">
 	<div
-		class="d-flex justify-content-between w-100 border-bottom mb-2 pb-2"
+		class="d-flex justify-content-between w-100 border-bottom mb-3 pb-2"
 		[ngClass]="{ 'border-bottom': !last }"
 		*ngFor="let offer of offersList; let last = last"
 	>
-		<div class="d-flex justify-content-between w-100 align-items-center">
-			<div class="col-6">
-				<h6 class="mb-0">{{ offer.offer_letter?.name }}</h6>
-				<span class="fs-13">
-					{{ offer.createdAt | localizedDate: 'd MMM, y h:mm' }}
-				</span>
-				<hyr-button
-					type="button"
-					classes="btn-sm btn-outline-primary primary-radius px-3 mt-2"
-					label="job_seeker.preview"
-					(clicked)="previewOffer(offer)"
-				></hyr-button>
+		<div class="d-flex justify-content-between w-100 align-items-start">
+			<div class="col-md-8">
+				<div class="w-100 mb-2">
+					<h6 class="mb-0">{{ offer.offer_letter?.name }}</h6>
+					<span class="fs-13">
+						{{ offer.createdAt | localizedDate: 'd MMM, y h:mm' }}
+					</span>
+					<hyr-button
+						type="button"
+						classes="btn-sm btn-outline-primary primary-radius px-3 mt-2 preview-btn"
+						label="job_seeker.preview_offer"
+						(clicked)="previewOffer(offer)"
+					></hyr-button>
+				</div>
+				<div class="w-100" *ngIf="withRoutingDoc && offer.routing_doc_file">
+					<h6 class="mb-0">{{ offer.routing_doc?.name }}</h6>
+					<span class="fs-13">
+						{{ offer.createdAt | localizedDate: 'd MMM, y h:mm' }}
+					</span>
+					<hyr-button
+						type="button"
+						classes="btn-sm btn-outline-primary primary-radius px-3 mt-2 preview-btn"
+						label="job_seeker.preview_routing_doc"
+						(clicked)="previewRoutingDoc(offer)"
+					></hyr-button>
+				</div>
 			</div>
-			<div class="d-flex justify-content-end flex-column col-5">
+			<div class="d-flex justify-content-end flex-column col-4">
 				<div class="ml-2 text-right">
 					<span *ngIf="offer.active_offer" class="text-success fs-13">{{
 						'talent_acquisition.active' | translate

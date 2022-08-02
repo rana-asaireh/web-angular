@@ -6036,14 +6036,14 @@ input[type=button].btn-block {
 	margin-left: 1rem;
 }
 
-.custom-control-input {
-	position: absolute;
-	right: 0;
-	z-index: -1;
-	width: 1rem;
-	height: 1.25rem;
-	opacity: 0;
-}
+/*.custom-control-input {*/
+/*	position: absolute;*/
+/*	right: 0;*/
+/*	z-index: -1;*/
+/*	width: 1rem;*/
+/*	height: 1.25rem;*/
+/*	opacity: 0;*/
+/*}*/
 
 .custom-control-input:checked~.custom-control-label::before {
 	color: #ffffff;
@@ -9631,6 +9631,12 @@ button.bg-gold:focus {
 }
 
 @media print {
+	.d-block:not(#evaluation-form){
+		display: none !important;
+	}
+	.d-block:not(#survey){
+		display: none !important;
+	}
 	.d-print-none {
 		display: none !important;
 	}
@@ -13340,7 +13346,7 @@ ngb-pagination .page-item.active .page-link {
 
 .form-control-md input,
 .form-control-md button {
-	height: 42px;
+	height: 40px;
 }
 
 .form-control-sm input,
@@ -14940,4 +14946,19 @@ hyr-toasts-container {
 
 .iti__flag.iti__np {
 	background-color: transparent;
+}
+.sub-nav.slider{
+	width: 300px;
+}
+.icomoon-facebook{
+	margin: 0px 0px 0px 1rem !important;
+}
+.icomoon-whatsapp{
+	margin: 0px !important;
+}
+.icomoon-linkedin{
+	margin: 0px 0px 0px 1rem !important;
+}
+.icomoon-twitter{
+	margin: 0px 0px 0px 1rem !important;
 }

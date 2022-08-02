@@ -4,7 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPostListService } from '../../../man-power-plan/job-posts-list/job-post-list.service';
 import { UsersList } from '@shared/models/user.model';
 import { UsersService } from '../../../users/services/users.service';
@@ -17,8 +17,10 @@ import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
-import { downloadFile } from '@shared/utilities/download-file';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-advanced-search',
@@ -41,6 +43,7 @@ export class AdvancedSearchComponent implements OnInit {
 		label: 'dashboard.by_user',
 		config: {
 			isSearchable: true,
+			isReadOnly: false,
 		},
 	});
 	country: InputBase<string> = new Dropdown({
@@ -98,15 +101,25 @@ export class AdvancedSearchComponent implements OnInit {
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private orgStructureService: OrgStructureService,
 		private fb: FormBuilder,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
 		this.loadJobTypes();
 		this.loadJobStatuses();
-		this.loadAdmins();
 		this.getCountriesList();
-		this.getOrgStructureList();
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+		) {
+			this.loadAdmins();
+			this.getOrgStructureList();
+		} else {
+			this.formGroup.controls[this.byUser.key].disable();
+			this.formGroup.controls[this.orgStructure.key].disable();
+		}
 	}
 
 	initializeForm(): void {
@@ -120,6 +133,12 @@ export class AdvancedSearchComponent implements OnInit {
 			this.city,
 			this.orgStructure,
 		]);
+		if (this.byUser.config) {
+			this.byUser.config.isReadOnly =
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
+				!this.currentUserService.isSuperAdmin() &&
+				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL);
+		}
 	}
 
 	loadJobTypes(term?: string): void {
@@ -140,7 +159,14 @@ export class AdvancedSearchComponent implements OnInit {
 		this.usersService
 			.getUsersList({ page: 1, ...($event?.data?.term && { name: $event?.data?.term }) })
 			.subscribe((data: UsersList) => {
-				this.byUser.options = populateDropDownItems(data.docs);
+				if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)) {
+					const currentUser = this.currentUserService.getUserData().user;
+					this.formGroup.get('by_user')?.setValue(currentUser._id);
+					this.byUser.options = populateDropDownItems([currentUser]);
+					this.onSubmit();
+				} else {
+					this.byUser.options = populateDropDownItems(data.docs);
+				}
 			});
 	}
 
@@ -169,10 +195,12 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	getOrgStructureList(): void {
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: OrgStructure[]) => {
-			this.orgStructureList = data;
-			this.orgStructure.options = populateDropDownItems(data);
-		});
+		this.orgStructureService
+			.getCurrentUserOrgStructures({ showAllOrgs: true })
+			.subscribe((data: OrgStructure[]) => {
+				this.orgStructureList = data;
+				this.orgStructure.options = populateDropDownItems(data);
+			});
 	}
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
@@ -349,9 +377,11 @@ export class AdvancedSearchComponent implements OnInit {
 	exportToExcel(): void {
 		this.generateQueryString();
 		this.queryString.set('lang', this.currentUserService?.getCurrentLanguage()?.toUpperCase());
-		this.jobPostListService.exportDashboardJobs(this.queryString.toString()).subscribe((data: any) => {
-			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
+		this.jobPostListService.exportDashboardJobs(this.queryString.toString()).subscribe(() => {
+			this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
 		});
 	}
 }

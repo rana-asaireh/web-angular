@@ -28,7 +28,10 @@ export class CKCustomUploadAdapter {
 						(res: any): any => {
 							if (res?.type === HttpEventType.Response) {
 								resolve({
-									default: apiPaths.files.getFile.replace('{file_key}', res.body.file_key),
+									default: apiPaths.files.getFile.replace(
+										'{file_key}',
+										encodeURIComponent(res.body.file_key),
+									),
 								});
 							} else if (res.type === HttpEventType.UploadProgress) {
 								this.loader.uploadTotal = res.total;

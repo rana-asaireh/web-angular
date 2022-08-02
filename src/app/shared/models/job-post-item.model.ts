@@ -5,6 +5,7 @@ import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { Agency } from './agency.model';
+import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -47,6 +48,7 @@ export interface JobPostBasicDetails {
 	org_structure: any;
 	budgeted: boolean;
 	number_of_vacancies: number;
+	requisition_type?: string;
 	applicants_names?: string[];
 	final_approvers?: Approver[];
 }
@@ -101,6 +103,7 @@ export interface JobPost {
 	last_stage?: Stage;
 	questionnaire: any;
 	current_approvers: string[];
+	scoring_criteria_clone: SortingCriteriaModel[];
 }
 
 export interface EditJobPostEvent {

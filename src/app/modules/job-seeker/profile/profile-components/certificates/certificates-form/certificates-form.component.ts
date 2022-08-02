@@ -7,6 +7,8 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { PDF_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-certificates-form',
@@ -16,6 +18,7 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 export class CertificatesFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() sectionData: { value: ProfileCertificate[] } | undefined;
+	@Input() extendedFields: DynamicInput[] = [];
 	documentLink = {
 		name: '',
 		link: '',
@@ -59,7 +62,8 @@ export class CertificatesFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			showPreviewContainer: true,
-			accept: 'pdf/*',
+			accept: '.pdf',
+			extensions: PDF_EXTENSIONS,
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			bg: '#ffffff',
@@ -136,5 +140,19 @@ export class CertificatesFormComponent implements OnInit {
 			date.setDate(date.getDate());
 			this.startDate.validation = { max: generateDateObject(date) };
 		}
+	}
+
+	// for populate dynamic fields
+	getInputData(field: DynamicInput, formGroupIndex: number): DynamicInput {
+		if (this.sectionData?.value?.[formGroupIndex]?.[field.key]?._id) {
+			field.value = this.sectionData?.value?.[formGroupIndex]?.[field.key]?._id;
+			field.answer = [this.sectionData?.value?.[formGroupIndex]?.[field.key]?._id];
+			this.formGroup.patchValue({ [field.key]: this.sectionData?.value?.[formGroupIndex]?.[field.key]?._id });
+		} else {
+			field.value = this.sectionData?.value?.[formGroupIndex]?.[field.key];
+			field.answer = this.sectionData?.value?.[formGroupIndex]?.[field.key];
+		}
+
+		return field;
 	}
 }

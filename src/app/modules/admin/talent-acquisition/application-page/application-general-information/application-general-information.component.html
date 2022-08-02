@@ -47,7 +47,14 @@
 					<span
 						class="text-body"
 						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
-						>{{ fields?.current_city_of_residence?.job_seeker }},
+						>{{ fields?.current_city_of_residence?.job_seeker
+						}}<span
+							*ngIf="
+								fields?.current_city_of_residence?.job_seeker &&
+								fields?.current_country_of_residence?.job_seeker
+							"
+							>,</span
+						>
 						{{ fields?.current_country_of_residence?.job_seeker }}</span
 					>
 					<span class="text-body" *ngIf="schema.email">{{ fields.email }}</span>
@@ -60,6 +67,10 @@
 						>{{ 'job_seeker.last_seen' | translate }}:
 						{{ fields?.last_login_date | localizedDate: 'd MMM, y' }}</span
 					>
+					<span class="text-primary" *ngIf="fields?.uploaded_by">
+						{{ 'talent_acquisition.uploaded_by' | translate }}:
+						{{ fields?.uploaded_by?.name }}
+					</span>
 					<div class="d-flex social-links mt-2">
 						<div *ngFor="let social of socialLinks()">
 							<a

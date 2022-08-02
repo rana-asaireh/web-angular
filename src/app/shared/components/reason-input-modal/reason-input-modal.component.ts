@@ -1,9 +1,15 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { EMAIL, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TextArea } from '../form-inputs/components/textarea/textarea';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
+import { EmailTemplatesService } from 'src/app/modules/admin/email-templates/service/email-templates.service';
+import { EmailTemplate } from '@shared/models/templates';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-reason-input-modal',
@@ -20,12 +26,37 @@ export class ReasonInputModalComponent implements OnInit {
 		},
 		validation: {},
 	};
+	@Input() enableNotifyCandidate = false;
 	@Output() confirm = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup = new FormGroup({});
 	comment!: InputBase<string>;
+	emailTemplate: EmailTemplate = {
+		_id: '',
+		content: '',
+		name: '',
+		subject: '',
+		email_variables: [],
+		email_enabled: false,
+	};
 
-	constructor(private inputsGenerator: InputsGeneratorService, public modal: NgbActiveModal) {}
+	notifyCandidate: DynamicInput = {
+		key: 'notify_candidate',
+		label: 'talent_acquisition.notify_candidate',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		public modal: NgbActiveModal,
+		private emailTemplatesService: EmailTemplatesService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.comment = new TextArea({
@@ -37,13 +68,28 @@ export class ReasonInputModalComponent implements OnInit {
 			validation: this.config.validation,
 		});
 		this.formGroup.addControl(this.comment.key, this.inputsGenerator.generateFormControl(this.comment));
+		if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
+			this.getEmailTemplate();
+		}
 	}
 
+	getEmailTemplate(): void {
+		this.emailTemplatesService
+			.getItemByName(EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE)
+			.subscribe((data: EmailTemplate[]) => {
+				this.emailTemplate = data[0];
+			});
+	}
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.modal.close(this.formGroup.value.comment);
-			this.confirm.emit(this.formGroup.value.comment);
+			if (!this.enableNotifyCandidate) {
+				this.confirm.emit(this.formGroup.value.comment);
+				this.modal.close(this.formGroup.value);
+			} else {
+				this.modal.close(this.formGroup.value);
+				this.confirm.emit(this.formGroup.value);
+			}
 		}
 	}
 

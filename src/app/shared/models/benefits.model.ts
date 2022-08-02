@@ -32,6 +32,11 @@ export interface FilterOptions {
 	status?: FilterStatusOptions;
 }
 
+export interface CalculatedBenefitsResponse {
+	is_converted: boolean;
+	all_benefits: CalculatedBenefits[];
+}
+
 export interface CalculatedBenefits {
 	_id: string | null;
 	benefits: CalculatedBenefit[];
@@ -44,4 +49,12 @@ export interface CalculatedBenefit {
 	percentage?: string;
 	sub_benefits?: CalculatedBenefit[];
 	translations: Translation;
+}
+
+export interface BenefitFormValue {
+	translations: Translation[];
+	formula?: string;
+	amount?: number;
+	percentage?: number;
+	subBenefits: BenefitFormValue[];
 }

@@ -32,14 +32,12 @@
 			<span *ngIf="field?.start_date">
 				{{ field?.start_date | localizedDate: 'mediumDate' }}
 			</span>
-			<span *ngIf="field?.currently_studying">
-				{{ field?.currently_studying ? '' : ' - ' }}
-			</span>
-			<span *ngIf="field?.currently_studying">
-				{{ field?.end_date | localizedDate: 'mediumDate' }}
-			</span>
+			<span *ngIf="field?.start_date"> - </span>
+			<span *ngIf="!field?.currently_studying">{{ field?.end_date | localizedDate: 'mediumDate' }}</span>
+			<span *ngIf="field?.currently_studying">{{ 'others.present' | translate }}</span>
+
 			<span *ngFor="let sec of field | period: (field?.currently_studying ? true : false)">
-				{{ sec | translate }}
+				<span *ngIf="sec">( {{ sec | translate }} )</span>
 			</span>
 		</span>
 
@@ -47,4 +45,9 @@
 			'job_seeker.profile_grade' | translate: field
 		}}</span>
 	</div>
+	<hyr-extended-fields-items
+		class="w-100"
+		[extendedFields]="extendedFields"
+		[field]="field"
+	></hyr-extended-fields-items>
 </div>

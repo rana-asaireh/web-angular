@@ -1,9 +1,11 @@
 import { Rating } from './ratings.model';
 import { Skill } from '@shared/models/skills.model';
 import { Tag } from '@shared/models/tag.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
 import { DropdownItem, DropdownListItem } from './dropdown-list-item.model';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
 import { InternalDatabaseFields } from './internal-database.model';
+import { Currency } from './currency.model';
+import { UploadedBy } from './applicant';
 
 export interface ProfileSkill {
 	_id: string;
@@ -35,7 +37,7 @@ export interface WorkExperience {
 	city: City;
 	start_date: Date;
 	end_date: Date;
-	roles_and_responsibilities: string;
+	roles_and_responsibilities: string[];
 	project_field?: DropdownItem;
 	project_sub_field?: DropdownItem;
 	project_product?: DropdownItem;
@@ -111,6 +113,7 @@ export interface Profile {
 	_id: string;
 	first_name: string;
 	last_name: string;
+	full_name: string;
 	email: string;
 	cvs: any[];
 	skills: ProfileSkill[];
@@ -126,6 +129,7 @@ export interface Profile {
 	current_country_of_residence: DropdownListItem;
 	date_of_birth: Date;
 	driving_license: boolean;
+	country_of_issue?: string;
 	employee_id: string;
 	ex_employee: boolean;
 	gender: DropdownListItem;
@@ -150,13 +154,16 @@ export interface Profile {
 	total_rating?: number;
 	createdAt: Date;
 	updatedAt: Date;
-	registration_form: RegistrationFormItemModel;
 	internal_database_fields?: InternalDatabaseFields;
 	middle_name?: string;
 	address1?: string;
 	second_nationality?: DropdownListItem;
 	home_number?: string;
 	joining_date?: Date;
+	registration_form: RegistrationForm;
+	custom_fields: any;
 	created_at?: Date;
 	last_login_date?: Date;
+	preferred_currency?: Currency;
+	uploaded_by: UploadedBy;
 }

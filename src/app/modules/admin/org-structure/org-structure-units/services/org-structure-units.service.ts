@@ -60,16 +60,24 @@ export class OrgStructureUnitsService {
 				}),
 			);
 	}
-	getAdmins(status: string, limit?: number): Observable<AdminsList> {
-		return this.http.get(`${apiPaths.admin.orgStructure.admins}?limit=${limit}&status=${status}`).pipe(
-			map((response: any) => {
-				return response;
-			}),
-		);
+	getAdmins(params: { [param: string]: string | string[] }): Observable<AdminsList> {
+		return this.http
+			.get(`${apiPaths.admin.orgStructure.admins}`, {
+				params,
+			})
+			.pipe(
+				map((response: any) => {
+					return response;
+				}),
+			);
 	}
 
 	getUnit(unitId: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.orgStructure.getUnit.replace('{unit_id}', unitId)}`);
+	}
+
+	getUnitByApprover(approverId: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.getUnitByApprovers.replace('{approver_id}', approverId)}`);
 	}
 	createUnit(unit: Unit): Observable<any> {
 		return this.http.post(`${apiPaths.admin.orgStructure.createUnits}`, unit);

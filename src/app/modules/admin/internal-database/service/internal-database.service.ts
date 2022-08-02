@@ -26,4 +26,16 @@ export class InternalDatabaseService {
 	moveToInternalDatabase(id: string): Observable<any> {
 		return this.http.put(apiPaths.admin.internalDatabase.moveToInternalDatabase.replace('{id}', id), {});
 	}
+
+	getModalConfigOptions(): any {
+		return {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			animation: true,
+			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
+			backdrop: 'static',
+		};
+	}
 }

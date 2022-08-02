@@ -6,7 +6,10 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { BULK_FEEDBACK_SELECTION_CRITERIA, INPUT_BUILDER_TYPES, STAGE_ORDER } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -98,7 +101,23 @@ export class BulkFeedbackModalComponent implements OnInit {
 		],
 	};
 
-	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
+	notifyCandidate: DynamicInput = {
+		key: 'notify_candidate',
+		label: 'talent_acquisition.notify_candidate',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private ref: ChangeDetectorRef,
+		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
+	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
@@ -110,7 +129,10 @@ export class BulkFeedbackModalComponent implements OnInit {
 	// get destination stages to move to
 	getDestinationStages(): void {
 		const options = [];
-		if (!this.activeStage.actions?.length) {
+		if (
+			!this.activeStage.actions?.length ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE)
+		) {
 			// add next stage as an option
 			const currentStageIndex = this.stagesList.findIndex(stage => stage._id === this.activeStage._id);
 			const nextStage = this.stagesList[currentStageIndex + 1];
@@ -140,13 +162,38 @@ export class BulkFeedbackModalComponent implements OnInit {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.formSubmitted.emit({
-				selectedStage: this.formGroup.value.stage,
-				filter: this.formGroup.value.filter,
-				range: this.sliderRange,
-				selectionCriteria: this.formGroup.value.selectionCriteria,
-			});
+			const unsuccessfulStage = this.stagesList.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
+			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
+				const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
+				modalReference.componentInstance.stage = unsuccessfulStage?.name;
+				modalReference.result.then(
+					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
+						this.submitForm(rejectionReason);
+					},
+					() => {},
+				);
+			} else {
+				this.submitForm();
+			}
 		}
+	}
+
+	submitForm(
+		rejectionReason: {
+			reason?: string;
+			caused_by?: string;
+			rejection_reason?: string;
+			notify_candidate?: boolean;
+		} = {},
+	): void {
+		this.formSubmitted.emit({
+			selectedStage: this.formGroup.value.stage,
+			filter: this.formGroup.value.filter,
+			range: this.sliderRange,
+			selectionCriteria: this.formGroup.value.selectionCriteria,
+			notify_candidate: this.formGroup.value.notify_candidate,
+			...rejectionReason,
+		});
 	}
 
 	selectionCriteriaChanged(): void {

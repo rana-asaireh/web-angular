@@ -2,9 +2,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobPostImportModalComponent } from './job-post-import-modal/job-post-import-modal.component';
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { JobPostListService } from '../job-post-list.service';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-post-import',
@@ -26,12 +28,19 @@ export class JobPostImportComponent implements OnInit {
 	}
 
 	downloadBulkJobPostTemplate(): void {
-		this.jobPostListService.getBulkJobPostTemplate().subscribe(fileData => {
-			const blob = new Blob([fileData], {
-				type: 'application/octet-stream',
-			});
-			downloadFileUsingBlob('template.xls', blob);
-		});
+		this.modalService.open(OrgStructeSelectionModalComponent).result.then(
+			selectedOrgStructId => {
+				this.jobPostListService
+					.getBulkJobPostTemplate({ org_structure: selectedOrgStructId })
+					.subscribe((fileData: { file_key: string }) => {
+						downloadFile(
+							apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
+							fileData.file_key,
+						);
+					});
+			},
+			() => {},
+		);
 	}
 
 	openJobPostImportModal(): void {

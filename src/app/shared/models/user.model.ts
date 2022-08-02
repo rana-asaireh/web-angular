@@ -1,5 +1,6 @@
 import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
+import { OrgStructure } from './org-structure';
 
 export interface User {
 	roles: Role[];
@@ -26,12 +27,16 @@ export interface User {
 	last_sign_in_ip: string;
 	preferred_lang: string;
 	nationality?: string;
-	registration_form?: string;
+	registration_form?: any;
 	__v: number;
 	parent?: Agency;
+	admin_org_structures?: OrgStructure[];
 	profile_picture?: string;
 	name?: string;
 	job_seeker_sequential_id?: string;
+	can_request_job?: boolean;
+	can_receive_applicant?: boolean;
+	multi_factor_authentication_enabled: boolean;
 }
 export interface UsersList {
 	docs?: User[];
@@ -62,6 +67,12 @@ export interface FilterOptions {
 	id?: string;
 	status?: FilterStatusOptions;
 }
+
+export interface UserFilterOptions extends FilterOptions {
+	roles?: string[];
+	org_structures?: string[];
+}
+
 export enum FilterStatusOptions {
 	DELETED = 'deleted',
 	ALL = 'all',

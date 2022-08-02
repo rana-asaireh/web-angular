@@ -30,6 +30,7 @@ export interface Item {
 	imageLoadError?: boolean;
 	translations: any;
 	key?: string;
+	fixed?: boolean;
 }
 
 export interface List {

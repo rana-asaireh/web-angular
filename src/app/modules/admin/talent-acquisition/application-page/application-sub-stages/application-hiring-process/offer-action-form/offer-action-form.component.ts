@@ -1,11 +1,13 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -17,16 +19,19 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
 		private translationService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
-
 	@Input() applicationId = '';
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
-	activeOffer: HiringOfferModel | undefined;
+	@Input() activeOffer: any;
+	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
-
+	isOfferApprovedByApprovers = false;
+	isOfferApprovedByJobseeker = false;
+	@Output() offerApproved = new EventEmitter<boolean>();
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -54,6 +59,11 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
+					if ($event.routing_doc) {
+						this.offerUpdated.emit({ count: 2, type: 'updateCounter' });
+					} else {
+						this.offerUpdated.emit({ count: 1, type: 'updateCounter' });
+					}
 				},
 				() => {
 					this.isGenerateNewOfferDisabled = false;
@@ -65,6 +75,8 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	// 0 rejected 1 accepted 2 pending 3 waiting
 	getApplicationOffers(active: boolean = true): void {
 		if (this.applicationId) {
+			this.isOfferApprovedByJobseeker = false;
+			this.isOfferApprovedByApprovers = false;
 			this.applicationDetailService
 				.getApplicationOffersHistory(this.applicationId, this.application.current_stage.stage._id, active)
 				.subscribe((data: HiringOfferModel[]) => {
@@ -80,11 +92,20 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							this.isOffersListShown = false;
 						} else {
 							this.isOffersListShown = true;
-							this.activeOffer?.Approvers.sort(
-								(firstApprover: ApproversData, secondApprover: ApproversData) => {
-									return firstApprover.order - secondApprover.order;
-								},
-							);
+							this.activeOffer?.approvers.sort((firstApprover: Approver, secondApprover: Approver) => {
+								return firstApprover.order - secondApprover.order;
+							});
+							if (this.activeOffer.approved_by_approvers === 1) {
+								this.isOfferApprovedByApprovers = true;
+							}
+							if (this.activeOffer.approved_by_jobseeker.approved === 1) {
+								this.isOfferApprovedByJobseeker = true;
+							}
+							if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {
+								this.offerApproved.emit(true);
+							} else {
+								this.offerApproved.emit(false);
+							}
 						}
 					}
 				});
@@ -93,12 +114,44 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	offerShared($event: any): void {
 		this.applicationDetailService.shareOfferLetter($event).subscribe(() => {
-			this.getApplicationOffers();
-			this.toastService.show(this.translationService.instant('talent_acquisition.offer_shared_with_approver'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+			this.getApplicationOffers(true);
+			if (!$event.canUpdateApprovers) {
+				this.toastService.show(
+					this.translationService.instant('talent_acquisition.offer_shared_with_approver'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			}
 		});
+	}
+
+	offerApproversUpdated($event: any): void {
+		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
+		if (canUpdateApprovers && !$event.approversUpdated) {
+			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
+				this.toastService.show(
+					this.translationService.instant('talent_acquisition.offer_approvers_updated_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+
+				this.offerShared({
+					selectedOfferId: $event.selectedOfferId,
+					isApproversFirst: $event.isApproversFirst,
+					approversUpdated: $event.approversUpdated,
+					canUpdateApprovers,
+				});
+			});
+		} else {
+			this.offerShared({
+				selectedOfferId: $event.selectedOfferId,
+				isApproversFirst: $event.isApproversFirst,
+			});
+		}
 	}
 
 	regenerateNewOfferClicked(): void {

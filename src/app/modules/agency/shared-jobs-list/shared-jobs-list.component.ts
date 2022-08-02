@@ -2,7 +2,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { getPaginationInitials, USER_TYPES } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -10,7 +10,9 @@ import { AgencyService } from '../services/agency.service';
 import { FormGroup } from '@angular/forms';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-shared-jobs-list',
@@ -46,11 +48,11 @@ export class SharedJobsListComponent implements OnInit {
 	}
 
 	downloadBulkCvTemplate(): void {
-		this.agencyService.getBulkCvTemplate().subscribe(fileData => {
-			const blob = new Blob([fileData], {
-				type: 'application/octet-stream',
-			});
-			downloadFileUsingBlob('template.xls', blob);
+		this.agencyService.getBulkCvTemplate().subscribe((fileData: { file_key: string }) => {
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileData.file_key)),
+				fileData.file_key,
+			);
 		});
 	}
 

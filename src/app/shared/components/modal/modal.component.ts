@@ -1,10 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 export enum MODAL_TYPES {
 	CONFIRMATION,
 	SUCCESS,
 	ERROR,
+	FORM,
 }
 @Component({
 	selector: 'hyr-confirmation-modal',
@@ -15,9 +18,19 @@ export class ModalComponent implements OnInit {
 	@Input() header = '';
 	@Input() body = '';
 	@Input() type: MODAL_TYPES = MODAL_TYPES.CONFIRMATION;
+	@Input() inputs: DynamicInput[] = [];
+	@Input() submitLabel?: string;
+	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;
 
 	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit(): void {}
+
+	submitForm(): void {
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.valid) {
+			this.modal.close(this.formGroup.value);
+		}
+	}
 }

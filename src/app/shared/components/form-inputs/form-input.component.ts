@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
-import { CONTROLLER_TYPES } from '@shared/constants';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-form-input',
@@ -42,7 +42,7 @@ export class FormInputComponent implements OnInit {
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
-
+	validator: any;
 	constructor() {
 		this.input = {
 			value: '',
@@ -75,10 +75,6 @@ export class FormInputComponent implements OnInit {
 	textBoxInputBlur(event: any): void {
 		this.textBoxBlur.emit(event);
 	}
-
-	// dropdownOpened(event: any): void {
-	// 	console.log(event);
-	// }
 
 	checkboxInputUpdated(event: any): void {
 		this.checkboxUpdated.emit(event);

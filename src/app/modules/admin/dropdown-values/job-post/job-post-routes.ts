@@ -8,9 +8,12 @@ import { EducationLevelsComponent } from '../education-levels/education-levels.c
 import { ExperienceLevelsComponent } from '../experience-levels/experience-levels.component';
 import { FunctionalAreasComponent } from '../functional-area/functional-areas.component';
 import { GendersComponent } from '../genders/genders.component';
+import { HospitalsComponent } from '../hospitals/hospitals.component';
 import { JobTypesComponent } from '../job-types/job-types.component';
 import { LanguagesComponent } from '../languages/languages.component';
 import { MaritalStatusesComponent } from '../marital-status/marital-statuses.component';
+import { NoticePeriodsComponent } from '../notice-periods/notice-periods.component';
+import { RejectionReasonsComponent } from '../rejection-reasons/rejection-reasons.component';
 import { SectorsComponent } from '../sectors/sectors.component';
 import { SkillsComponent } from '../skills/skills.component';
 import { StudyMajorsComponent } from '../study-majors/study-majors.component';
@@ -35,6 +38,9 @@ const routes: Routes = [
 	{ path: 'benefits', component: BenefitsComponent },
 	{ path: 'age-groups', component: AgeGroupsComponent },
 	{ path: 'certificates', component: CertificatesComponent },
+	{ path: 'notice-periods', component: NoticePeriodsComponent },
+	{ path: 'rejection-reasons', component: RejectionReasonsComponent },
+	{ path: 'hospitals', component: HospitalsComponent },
 ];
 
 export default routes;

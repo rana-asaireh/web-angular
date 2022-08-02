@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -15,6 +15,8 @@ import { TranslateService } from '@ngx-translate/core';
 export class AcceptOfferModalComponent implements OnInit {
 	@Input() isJoiningDateRequired = false;
 	@Input() isSignatureRequired = false;
+	@Input() isApproveReasonRequired = false;
+	@Input() allowedJoiningDates?: number[];
 	formGroup: FormGroup = new FormGroup({});
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -28,8 +30,7 @@ export class AcceptOfferModalComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		options: [],
 		validations: {
-			minLength: 10,
-			exists: true,
+			min: 10,
 		},
 	};
 	joiningDate: DynamicInput = {
@@ -39,6 +40,14 @@ export class AcceptOfferModalComponent implements OnInit {
 		validations: {
 			min: generateDateObject(new Date()),
 		},
+		config: {
+			markDisabled: (date: NgbDate): boolean => {
+				if (!this.allowedJoiningDates?.length) {
+					return false;
+				}
+				return !this.allowedJoiningDates.includes(date.day);
+			},
+		},
 	};
 	signatureImage: DynamicInput = {
 		key: 'signature_image',
@@ -47,26 +56,36 @@ export class AcceptOfferModalComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 		},
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 	};
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.checkIfReasonRequired();
+	}
+
+	checkIfReasonRequired(): void {
+		if (this.reason?.validations) {
+			this.reason.validations.exists = this.isApproveReasonRequired;
+		}
+	}
 
 	submit(): void {
 		if (this.isJoiningDateRequired) {
 			this.formGroup.value.joining_date = yearMonthDay(this.formGroup.value.joining_date);
 		}
-
 		if (this.formGroup.value.signature_image) {
 			this.formGroup.value.pad_signature = '';
 		}
 		if (
-			!this.isSignatureRequired ||
-			(this.isSignatureRequired &&
-				(this.formGroup.value.pad_signature || this.formGroup.value.signature_image) &&
-				((this.isJoiningDateRequired && this.formGroup.value.joining_date) || !this.isJoiningDateRequired))
+			(!this.isSignatureRequired ||
+				(this.isSignatureRequired &&
+					(this.formGroup.value.pad_signature || this.formGroup.value.signature_image) &&
+					((this.isJoiningDateRequired && this.formGroup.value.joining_date) ||
+						!this.isJoiningDateRequired))) &&
+			this.formGroup.valid
 		) {
 			this.activeModal.close(this.formGroup.value);
 		} else if (this.isJoiningDateRequired && !this.formGroup.value.joining_date) {
@@ -74,7 +93,10 @@ export class AcceptOfferModalComponent implements OnInit {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-		} else {
+		} else if (
+			this.isSignatureRequired &&
+			!(this.formGroup.value.pad_signature || this.formGroup.value.signature_image)
+		) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.please_add_your_signature'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,

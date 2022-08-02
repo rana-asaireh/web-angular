@@ -15,6 +15,7 @@ export class ReasonForRejectionComponent implements OnInit {
 	@Input() text = '';
 	@Input() editable = true;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() min?: number;
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	reason: InputBase<string> = new TextArea({
@@ -27,6 +28,9 @@ export class ReasonForRejectionComponent implements OnInit {
 	});
 
 	ngOnInit(): void {
+		if (this.min && this.reason.validation) {
+			this.reason.validation.min = this.min;
+		}
 		this.form.addControl('reason', this.inputsGeneratorService.generateFormControl(this.reason));
 		if (!this.editable) {
 			this.form.controls.reason.setValue(this.text);

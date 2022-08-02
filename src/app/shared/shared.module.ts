@@ -11,7 +11,7 @@ import {
 	NgbNavModule,
 	NgbCollapseModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { NgSelectModule } from '@ng-select/ng-select';
+import { NgSelectModule } from './scripts/ng-select/ng-select.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { FilePickerModule } from 'ngx-awesome-uploader';
 import { DndModule } from 'ngx-drag-drop';
@@ -74,16 +74,29 @@ import { MapComponent } from './components/map/map.component';
 import { LocalizedDatePipe } from './pipes/localized-date.pipe';
 import { StickySideBareDirective } from './components/sticky-side-bar/sticky-side-bar.directive';
 import { SkeletonLoaderComponent } from '@shared/components/skeleton-loader/skeleton-loader.component';
+import { BackComponent } from '@shared/components/back/back.component';
+import { InputDependencyComponent } from '@shared/components/input-builder/input-builder-form/input-dependency/input-dependency.component';
+import { InputDependencyFormComponent } from './components/input-builder/input-builder-form/input-dependency/input-dependency-form/input-dependency-form.component';
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
+import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
 import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/submit-job-extra-fields-group-form/job-extra-input-field-modal/job-extra-input-field-modal.component';
-import { ExportableFieldCardComponent } from '../modules/admin/job-exportable-fields/exportable-field-card/exportable-field-card.component';
+import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
 import { SelectionBarComponent } from './components/selection-bar/selection-bar.component';
 import { SignaturePadModule } from 'angular2-signaturepad';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { SignaturePadComponent } from '@shared/components/signature-pad/signature-pad.component';
+import { OrgStructeSelectionModalComponent } from './components/orgstructe-selection/orgstructe-selection-modal.component';
+import { JoinArrayPipe } from './pipes/join-array.pipe';
+import { DynamicFiltersComponent } from '@shared/components/left-side-filter/dynamic-filters/dynamic-filters.component';
+import { MarkingCriteriaFormComponent } from '@shared/components/survey-components/marking-criteria-form/marking-criteria-form.component';
+import { CriteriaFormComponent } from '@shared/components/survey-components/criteria-form/criteria-form.component';
+import { EvaluationRecommendationComponent } from '@shared/components/survey-components/evaluation-recommendation/evaluation-recommendation.component';
+import { SelectCategoryComponent } from '@shared/components/survey-components/select-category/select-category.component';
+import { FormTopSectionComponent } from '@shared/components/survey-components/form-top-section/form-top-section.component';
+import { AddCategoryFormComponent } from '@shared/components/survey-components/select-category/add-category-form/add-category-form.component';
 
 const components = [
 	TextBoxComponent,
@@ -151,13 +164,25 @@ const components = [
 	SocialButtonsContentComponent,
 	DateRangeComponent,
 	JobPostPrettyStatusComponent,
+	BackComponent,
+	InputDependencyComponent,
+	InputDependencyFormComponent,
+	MaterialIconsListComponent,
 	SelectionBarComponent,
 	AcceptOfferModalComponent,
 	SignaturePadComponent,
+	OrgStructeSelectionModalComponent,
+	JoinArrayPipe,
+	DynamicFiltersComponent,
+	MarkingCriteriaFormComponent,
+	CriteriaFormComponent,
+	EvaluationRecommendationComponent,
+	SelectCategoryComponent,
+	FormTopSectionComponent,
 ];
 
 @NgModule({
-	declarations: components,
+	declarations: [components, AddCategoryFormComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -175,7 +200,7 @@ const components = [
 		NgbCollapseModule,
 		SignaturePadModule,
 	],
-	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
+	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}

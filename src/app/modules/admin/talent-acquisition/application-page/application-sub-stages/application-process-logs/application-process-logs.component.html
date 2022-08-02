@@ -42,13 +42,17 @@
 						<a
 							class="font-italic opacity-4 text-primary cursor-pointer"
 							*ngIf="comment.reason"
-							[href]="apiPaths.files.getFile.replace('{file_key}', comment.reason)"
+							[href]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment.reason))"
 						>
 							{{ comment.reason }}
 						</a>
 					</span>
 					<ng-template #elseBlock>
 						<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
+						<span class="font-italic opacity-4" *ngIf="comment.caused_by">
+							{{ 'talent_acquisition.caused_by' | translate }}:
+							{{ 'talent_acquisition.' + comment.caused_by | translate }}
+						</span>
 						<span class="font-italic opacity-4" *ngIf="comment.reason">
 							{{ 'talent_acquisition.reason' | translate }}: "{{ comment.reason }}"
 						</span>

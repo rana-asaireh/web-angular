@@ -5,28 +5,7 @@
 </div>
 <div class="modal-body">
 	<form [formGroup]="formGroup" *ngIf="formGroup">
-		<div class="d-flex justify-content-center">
-			<hyr-form-input
-				[input]="copyType"
-				[form]="formGroup"
-				(radioUpdated)="copyJobTypeChanged($event)"
-			></hyr-form-input>
-		</div>
-		<div *ngIf="formGroup.value?.copy_type === 'replacement'">
-			<div class="mt-2">
-				<hyr-form-input
-					[input]="numberOfVacancies"
-					[form]="formGroup"
-					(increment)="addApplicant()"
-					(decrement)="removeLastApplicant()"
-				></hyr-form-input>
-				<div formArrayName="applicants_names">
-					<div *ngFor="let input of applicantsNamesInputs" class="mt-2">
-						<hyr-form-input [input]="input" [form]="applicantNamesFormGroup"></hyr-form-input>
-					</div>
-				</div>
-			</div>
-		</div>
+		<hyr-job-requisition-form [formGroup]="formGroup"></hyr-job-requisition-form>
 	</form>
 </div>
 <div class="modal-footer d-flex justify-content-center">

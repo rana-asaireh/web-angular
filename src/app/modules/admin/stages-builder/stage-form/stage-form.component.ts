@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { DYNAMIC_DOCUMENT, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -17,6 +17,9 @@ import { combineLatest, Observable } from 'rxjs';
 import { StagesBuilderService } from '../stages-builder.service';
 import { StageActionCategoryFormComponent } from './stage-action-category-form/stage-action-category-form.component';
 import { StageChecklistItemFormComponent } from './stage-checklist-item-form/stage-checklist-item-form.component';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -42,6 +45,14 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	informCandidateToResign: InputBase<boolean> = new Checkbox({
+		key: 'inform_candidate_to_resign',
+		label: 'settings.stages_builder.inform_candidate_to_resign',
+		placeholder: 'settings.stages_builder.inform_candidate_to_resign',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	associatedAction: InputBase<string> = new Dropdown({
 		key: 'action',
 		label: 'settings.stages_builder.associated_action',
@@ -51,6 +62,13 @@ export class StageFormComponent implements OnInit {
 		key: 'final_stage',
 		label: 'settings.stages_builder.final_stage',
 		placeholder: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	withRoutingDoc: InputBase<boolean> = new Checkbox({
+		key: 'with_routing_doc',
+		label: 'settings.stages_builder.with_routing_doc',
 		config: {
 			hideTopLabel: true,
 		},
@@ -76,6 +94,29 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	ccStakeholders: InputBase<boolean> = new Checkbox({
+		key: 'cc_stakeholders_on_reject',
+		label: 'settings.stages_builder.cc_stakeholders_on_reject',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	onSiteCandidateSignature: InputBase<boolean> = new Checkbox({
+		key: 'on_site_candidate_signature',
+		label: 'settings.stages_builder.on_site_candidate_signature',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	allowedJoiningDates: DynamicInput = {
+		key: 'allowed_joining_days',
+		label: 'settings.stages_builder.allowed_joining_days',
+		type: INPUT_BUILDER_TYPES.DATE,
+		config: {
+			days: true,
+		},
+	};
+
 	selectedAction: StageAction | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
@@ -89,6 +130,7 @@ export class StageFormComponent implements OnInit {
 	creatingNewStage = false;
 	stageDetails: Stage | null = null;
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -99,6 +141,8 @@ export class StageFormComponent implements OnInit {
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -106,35 +150,56 @@ export class StageFormComponent implements OnInit {
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			// load stage data
-			combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
-				this.stageDetails = stageDetails;
-				this.associatedActionsList = actions;
-				if (stageDetails.actions && stageDetails.actions[0]) {
-					this.selectedAction =
-						actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) ||
-						null;
-				}
-				this.setActionsDropdownOptions(actions);
-				this.form?.patchValue({
-					name: stageDetails.name,
-					action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
-					skippable: stageDetails.skippable,
-					final_stage: stageDetails.final_stage,
-					joining_date_required: stageDetails.joining_date_required,
-					candidate_signature_required: stageDetails.candidate_signature_required,
-					final_approver_signature_required: stageDetails.final_approver_signature_required,
-				});
-				// disable all inputs except name if fixed stage
-				if (this.stageDetails?.fixed) {
-					this.form?.get('action')?.disable();
-					this.form?.get('skippable')?.disable();
-					this.form?.get('final_stage')?.disable();
-				}
-				this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
-			});
+			this.loadStageData();
+		});
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
+			this.websiteSettings = webSiteSettings;
 		});
 	}
 
+	loadStageData(): void {
+		combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
+			this.stageDetails = stageDetails;
+			this.associatedActionsList = actions;
+			this.fillStageData(stageDetails, actions);
+		});
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
+			this.websiteSettings = webSiteSettings;
+		});
+	}
+
+	fillStageData(stageDetails: Stage, actions: StageAction[]): void {
+		if (stageDetails.actions && stageDetails.actions[0]) {
+			this.selectedAction =
+				actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) || null;
+		}
+		this.setActionsDropdownOptions(actions);
+		this.form?.patchValue({
+			name: stageDetails.name,
+			action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
+			skippable: stageDetails.skippable,
+			inform_candidate_to_resign: stageDetails.inform_candidate_to_resign,
+			final_stage: stageDetails.final_stage,
+			joining_date_required: stageDetails.joining_date_required,
+			candidate_signature_required: stageDetails.candidate_signature_required,
+			final_approver_signature_required: stageDetails.final_approver_signature_required,
+			with_routing_doc: stageDetails.with_routing_doc,
+			cc_stakeholders_on_reject: stageDetails.cc_stakeholders_on_reject,
+			on_site_candidate_signature: stageDetails.on_site_candidate_signature,
+		});
+		this.ref.detectChanges();
+		this.form?.patchValue({
+			allowed_joining_days: stageDetails.allowed_joining_days,
+		});
+		// disable all inputs except name if fixed stage
+		if (this.stageDetails?.fixed) {
+			this.form?.get('action')?.disable();
+			this.form?.get('skippable')?.disable();
+			this.form?.get('final_stage')?.disable();
+			this.form?.get('inform_candidate_to_resign')?.disable();
+		}
+		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
+	}
 	loadStageInfo(id: string): Observable<Stage> {
 		return this.stagesBuilderService.getStageDetails(id);
 	}
@@ -143,11 +208,15 @@ export class StageFormComponent implements OnInit {
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.name,
 			this.canBeSkipped,
+			this.informCandidateToResign,
 			this.associatedAction,
 			this.finalStage,
+			this.withRoutingDoc,
 			this.joiningDateRequired,
 			this.finalApproverSignatureRequired,
 			this.candidateSignatureRequired,
+			this.ccStakeholders,
+			this.onSiteCandidateSignature,
 		]);
 	}
 
@@ -171,12 +240,12 @@ export class StageFormComponent implements OnInit {
 
 	translateField(item: StageAction): string {
 		return (
-			item?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name || item?.name || ''
+			item?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name || item?.name || ''
 		);
 	}
 
 	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
-		const currentLang = this.translate.currentLang.toUpperCase();
+		const currentLang = this.translate.currentLang?.toUpperCase();
 		return (
 			stageDetails.categories?.map(category => {
 				return {
@@ -214,7 +283,10 @@ export class StageFormComponent implements OnInit {
 							available_for_job_seeker: item.available_for_job_seeker,
 							can_confirm: item.can_confirm,
 							incharge: item.incharge,
+							required_field: item.required_field,
 							input_definition: item.input_definition,
+							incharge_officers: item.incharge_officers,
+							officer_approvers: item.officer_approvers,
 						};
 					}),
 				};
@@ -233,12 +305,17 @@ export class StageFormComponent implements OnInit {
 				stage: {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
+					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: !!this.form.value.final_stage,
 					joining_date_required: !!this.form.value.joining_date_required,
+					with_routing_doc: !!this.form.value.with_routing_doc,
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action || undefined,
+					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
 					order: 3,
+					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
+					allowed_joining_days: this.form.value.allowed_joining_days || [],
 				},
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
@@ -268,12 +345,17 @@ export class StageFormComponent implements OnInit {
 				stage: {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
+					inform_candidate_to_resign: !!this.form.value.inform_candidate_to_resign,
 					final_stage: !!this.form.value.final_stage,
+					with_routing_doc: !!this.form.value.with_routing_doc,
 					joining_date_required: !!this.form.value.joining_date_required,
 					candidate_signature_required: !!this.form.value.candidate_signature_required,
 					final_approver_signature_required: !!this.form.value.final_approver_signature_required,
 					action: this.form.value.action,
 					order: this.stageDetails?.order || 3,
+					cc_stakeholders_on_reject: !!this.form.value.cc_stakeholders_on_reject,
+					on_site_candidate_signature: !!this.form.value.on_site_candidate_signature,
+					allowed_joining_days: this.form.value.allowed_joining_days || [],
 				},
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
@@ -464,7 +546,7 @@ export class StageFormComponent implements OnInit {
 							this.getCheckListItemPayload(item),
 						)
 						.subscribe(() => {
-							category.check_list?.splice(index, 1, item);
+							this.loadStageData();
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.updated_successfully'),
 								{

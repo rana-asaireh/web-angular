@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
@@ -23,6 +23,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 
 	@Input() applicationId = '';
 	feeds: TeamFeed[] = [];
+	@Output() TeamFeedUpdated = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	notesTextArea: TextArea = new TextArea({
 		key: 'notesTextArea',
@@ -50,6 +51,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
+				this.TeamFeedUpdated.emit({ count: 1, type: 'updateCounter' });
 			});
 		this.formGroup.reset();
 	}
@@ -57,6 +59,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 	getTeamFeeds(): void {
 		this.talentAcquisitionService.getTeamFeeds(this.applicationId).subscribe(data => {
 			this.feeds = (data as Array<TeamFeed>).reverse();
+			this.TeamFeedUpdated.emit({ count: this.feeds.length, type: 'updateCounterFromDataBase' });
 		});
 	}
 }

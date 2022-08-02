@@ -3,13 +3,14 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
 import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { STAGE_ORDER, USER_TYPES } from '@shared/constants';
+import { STAGE_ORDER } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { USER_TYPES } from '@shared/constants/users';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -22,6 +23,9 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 	canSeeStages = true;
+	canSeeAllUploadedDocuments = true;
+	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
+
 	constructor(
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
@@ -63,6 +67,7 @@ export class MyJobItemComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.canSeeStages = settings.job_seeker_can_see_stages;
+			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
 		});
 	}
 
@@ -94,5 +99,12 @@ export class MyJobItemComponent implements OnInit {
 				});
 			});
 		}
+	}
+
+	openDocsModal(): void {
+		this.modalService.open(this.viewDocumentsModal);
+	}
+	closeViewDocumentsModal(): void {
+		this.modalService.dismissAll();
 	}
 }

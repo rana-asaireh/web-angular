@@ -10,7 +10,7 @@ export class UploadService {
 	constructor(private http: HttpClient) {}
 
 	loadFile(fileKey: string): Observable<any> {
-		return this.http.get(apiPaths.files.getFile.replace('{file_key}', fileKey), {
+		return this.http.get(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)), {
 			responseType: 'blob',
 		});
 	}

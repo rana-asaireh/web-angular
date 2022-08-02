@@ -3,6 +3,9 @@ import { Sector } from './sectors.model';
 import { FunctionalArea } from './functional-areas.model';
 import { Language } from './languages.model';
 import { DropdownListItem } from './dropdown-list-item.model';
+import { HiringManager } from './job-post.model';
+import { Approver } from './approver.model';
+import { Admin } from './admin.model';
 
 export interface JobTemplates extends PaginatedResponse {
 	docs: JobTemplate[];
@@ -25,6 +28,17 @@ export interface JobTemplate {
 	org_structure_units?: any[];
 	salary_scale_units?: any[];
 	org_structure?: any;
+	job_degrees?: JobDegree[];
+	recruiters?: Admin[];
+	approvers?: Approver[];
+	hiring_managers?: HiringManager[];
+}
+
+export interface JobDegree {
+	_id: string;
+	name: string;
+	ar_name: string;
+	fahr_grade_id: string;
 }
 
 export interface JobTemplateResponse extends PaginatedResponse {
@@ -36,8 +50,8 @@ export interface BulkJobTemplateObject {
 	functional_area?: string;
 	sector?: string;
 	minimum_education?: string;
-	language?: string[];
-	skill?: string[];
+	languages?: string[];
+	skills?: string[];
 	years_of_experience_from?: string;
 	years_of_experience_to?: string;
 	org_structure?: string;

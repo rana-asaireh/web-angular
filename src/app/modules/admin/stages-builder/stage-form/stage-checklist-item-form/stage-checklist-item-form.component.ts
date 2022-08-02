@@ -1,25 +1,35 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DYNAMIC_DOCUMENT, HIDDEN_FIELDS, INPUT_BUILDER_TYPES } from '@shared/constants';
-import { IN_CHARGE, VISA_MANAGEMENT } from '@shared/constants';
+import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import {
+	BAYANATI_GRADE,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	DYNAMIC_DOCUMENT,
+	HIDDEN_FIELDS,
+	INPUT_BUILDER_TYPES,
+	IN_CHARGE,
+	VISA_MANAGEMENT,
+} from '@shared/constants';
+import { List } from '@shared/models/dropdown-values.model';
+import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DropDownValue } from '@shared/models/marital.model';
 import { CheckListItem } from '@shared/models/stages.model';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { User, UsersList } from '@shared/models/user.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ListService } from '../../../dropdown-values/list/list.service';
-import { apiPaths } from '@shared/api-paths';
-import { List } from '@shared/models/dropdown-values.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicDocumentService } from '../../../dynamic-document/dynamic-document.service';
-import { DynamicDocumentsList } from '@shared/models/dynamic-document.model';
+import { UsersService } from '../../../users/services/users.service';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -53,6 +63,28 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		label: 'settings.stages_builder.project_locations',
 		options: [],
 		config: {
+			isSearchable: true,
+			multiple: true,
+		},
+	});
+	inchargeOfficers: InputBase<string> = new Dropdown({
+		key: 'incharge_officers',
+		label: 'settings.stages_builder.officers',
+		options: [],
+		config: {
+			isReadOnly: true,
+			hideTopLabel: true,
+			isSearchable: true,
+			multiple: true,
+		},
+	});
+	officerApprovers: InputBase<string> = new Dropdown({
+		key: 'officer_approvers',
+		label: 'settings.stages_builder.officers',
+		options: [],
+		config: {
+			isReadOnly: true,
+			hideTopLabel: true,
 			isSearchable: true,
 			multiple: true,
 		},
@@ -107,6 +139,14 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	requiredField: InputBase<boolean> = new Checkbox({
+		key: 'required_field',
+		label: 'settings.stages_builder.required_field',
+		placeholder: 'settings.stages_builder.required_field',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	twoWayUpload: InputBase<boolean> = new Checkbox({
 		key: 'two_way_upload',
 		label: 'settings.stages_builder.two_way_upload',
@@ -146,12 +186,20 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	uploadFromOfficer: InputBase<boolean> = new Checkbox({
+		key: 'uploadFromOfficer',
+		label: 'settings.stages_builder.onboarding_officer',
+		placeholder: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	dynamicDocument: InputBase<string> = new Dropdown({
 		key: 'dynamic_document',
 		label: 'settings.form_builder.dynamic_document',
 		options: [],
 		validation: {
-			required: true,
+			required: false,
 		},
 	});
 	recruiterCanConfirm: InputBase<boolean> = new Checkbox({
@@ -170,6 +218,14 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	officerCanConfirm: InputBase<boolean> = new Checkbox({
+		key: 'officerCanConfirm',
+		label: 'settings.stages_builder.onboarding_officer',
+		placeholder: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	candidateCanConfirm: InputBase<boolean> = new Checkbox({
 		key: 'candidateCanConfirm',
 		label: 'settings.stages_builder.candidate',
@@ -178,9 +234,19 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	isHospital: DynamicInput = {
+		key: 'is_hospital',
+		label: 'settings.stages_builder.is_hospital',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			isSwitch: true,
+			hideTopLabel: true,
+		},
+	};
 	dynamicDocumentPage = 1;
 	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
+	canApproveError = false;
 	selectedProjectLocations: any[] = [];
 	selectedCandidateNationalities: any[] = [];
 	selectedCountryOfResidence: any[] = [];
@@ -194,6 +260,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			value: DYNAMIC_DOCUMENT,
 		},
 	];
+	selectedUsers: string[] = [];
+	officers: User[] = [];
+	showCanApprove = false;
+	dropDownOptions: DropDownValue[] = [];
+	selectedInputType = '';
+	BAYANATI_GRADE = BAYANATI_GRADE;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -202,9 +274,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		private listService: ListService,
 		public websiteSettingsService: WebsiteSettingsService,
 		private dynamicDocumentService: DynamicDocumentService,
+		private usersService: UsersService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
+		this.showCanApprove =
+			!!this?.itemObject?.document || this?.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT;
 		// here we need to load countries for all dropdowns: nationality and project location and countryOfResidence and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them
 		this.loadCountries({ term: '', field: 'all' }).subscribe(() => {
 			this.itemObject?.selectedProjectLocations?.forEach((projectLocation: any) => {
@@ -245,10 +321,30 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			});
 		});
 		this.buildForm();
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+			if (websiteSettings.bayanati_settings?.enabled) {
+				this.additionalInputOptions.push({
+					key: BAYANATI_GRADE,
+					value: BAYANATI_GRADE,
+				});
+				this.additionalInputOptions = [...this.additionalInputOptions];
+			}
+		});
+		this.loadOfficers();
 		Promise.resolve().then(() => {
 			if (this.itemObject) {
 				this.fillFormWithCheckListItem(this.itemObject);
 			}
+		});
+	}
+
+	loadOfficers(name: string = ''): void {
+		this.usersService.getUsersList({ role_key: FIXED_ROLES.officer.key, name }).subscribe((res: UsersList) => {
+			this.officers = res?.docs || [];
+			this.fillOfficersDropDownOptions().then(() => {
+				this.ref.detectChanges();
+				this.officersListUpdated();
+			});
 		});
 	}
 
@@ -258,7 +354,19 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	getAdminsFromList(list: User[]): string[] {
+		return list?.map((officer: User) => officer?._id) || [];
+	}
+
 	fillFormWithCheckListItem(itemObject: CheckListItem): void {
+		const inchargeOfficers: string[] =
+			this?.itemObject?.incharge_officers
+				?.map((officer: User) => officer?._id || officer.toString())
+				?.filter(item => item) || [];
+		const officerApprovers: string[] =
+			this?.itemObject?.officer_approvers
+				?.map((officer: User) => officer?._id || officer.toString())
+				?.filter(item => item) || [];
 		this.form?.patchValue({
 			name: itemObject.name,
 			projectLocations: this.itemObject?.selectedProjectLocations?.map(
@@ -276,69 +384,59 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			document: itemObject.document,
 			two_way_upload: itemObject.two_way_upload,
 			available_for_job_seeker: itemObject.available_for_job_seeker,
-			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes('Recruiter')),
-			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
-			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
-			dynamic_document: itemObject.input_definition?.dynamic_document,
-			recruiterCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes('Recruiter')),
-			agencyCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes('Agency')),
-			candidateCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes('Candidate')),
+			required_field: itemObject.required_field,
+			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.RECRUITER)),
+			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.AGENCY)),
+			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.CANDIDATE)),
+			uploadFromOfficer: !!itemObject.incharge.find(inCharge => inCharge.includes(IN_CHARGE.OFFICER)),
+			dynamic_document: itemObject.input_definition?.dynamic_document || [],
+			recruiterCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.RECRUITER)),
+			agencyCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.AGENCY)),
+			candidateCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.CANDIDATE)),
+			officerCanConfirm: !!itemObject.can_confirm?.find(canConfirm => canConfirm.includes(IN_CHARGE.OFFICER)),
+			incharge_officers: inchargeOfficers,
+			officer_approvers: officerApprovers,
+			is_hospital: !!itemObject.input_definition?.is_hospital,
 		});
-		this.twoWayUploadChanged();
-		this.canConfirmCheckboxUpdated();
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
 		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];
 		this.selectedCandidateNationalities = this.itemObject?.selectedCandidateNationalities?.slice() || [];
 		this.selectedCountryOfResidence = this.itemObject?.selectedCountryOfResidence?.slice() || [];
+		this.documentUploadUpdated({ control: { value: !!itemObject.document } });
+		this.canConfirmCheckboxUpdated();
+		this.selectedInputType = this.itemObject?.input_definition?.type || '';
 	}
 
 	buildForm(): void {
-		if (this.itemObject?.document) {
-			this.candidateCanConfirm.label = 'settings.stages_builder.can_confirm';
-			this.form = this.inputsGeneratorService.generateFormGroup([
-				this.name,
-				this.documentUpload,
-				this.twoWayUpload,
-				this.availableForJobSeeker,
-				this.uploadFromRecruiter,
-				this.uploadFromAgency,
-				this.uploadFromCandidate,
-				this.projectLocations,
-				this.excludeProjectLocations,
-				this.candidateNationalities,
-				this.excludeCandidateNationalities,
-				this.countryOfResidence,
-				this.excludeCountriesOfResidence,
-				this.candidateCanConfirm,
-			]);
-		} else {
-			this.candidateCanConfirm.label = 'settings.stages_builder.candidate';
-			this.form = this.inputsGeneratorService.generateFormGroup([
-				this.name,
-				this.documentUpload,
-				this.uploadFromRecruiter,
-				this.uploadFromAgency,
-				this.uploadFromCandidate,
-				this.projectLocations,
-				this.excludeProjectLocations,
-				this.candidateNationalities,
-				this.excludeCandidateNationalities,
-				this.countryOfResidence,
-				this.excludeCountriesOfResidence,
-				this.availableForJobSeeker,
-				this.recruiterCanConfirm,
-				this.agencyCanConfirm,
-				this.candidateCanConfirm,
-			]);
+		this.form = this.inputsGeneratorService.generateFormGroup([
+			this.name,
+			this.projectLocations,
+			this.excludeProjectLocations,
+			this.candidateNationalities,
+			this.excludeCandidateNationalities,
+			this.countryOfResidence,
+			this.excludeCountriesOfResidence,
 
-			if (this.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT) {
-				this.form.addControl(
-					this.dynamicDocument.key,
-					this.inputsGeneratorService.generateFormControl(this.dynamicDocument),
-				);
-				this.loadDynamicDocuments();
-			}
-		}
+			this.uploadFromRecruiter,
+			this.uploadFromAgency,
+			this.uploadFromCandidate,
+			this.uploadFromOfficer,
+			this.inchargeOfficers,
+
+			this.documentUpload,
+			this.requiredField,
+			this.availableForJobSeeker,
+			this.twoWayUpload,
+
+			this.recruiterCanConfirm,
+			this.agencyCanConfirm,
+			this.candidateCanConfirm,
+			this.officerCanConfirm,
+			this.officerApprovers,
+
+			this.dynamicDocument,
+		]);
+		this.loadDynamicDocuments();
 	}
 
 	loadCountries(option: { term: string; field: string }): Observable<List> {
@@ -396,150 +494,253 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	documentUploadUpdated($event: any): void {
 		if ($event.control?.value) {
-			this.form?.addControl(
-				this.twoWayUpload.key,
-				this.inputsGeneratorService.generateFormControl(this.twoWayUpload),
-			);
-			this.form?.addControl(
-				this.availableForJobSeeker.key,
-				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
-			);
-			this.form?.removeControl(this.recruiterCanConfirm.key);
-			this.form?.removeControl(this.agencyCanConfirm.key);
-			this.candidateCanConfirm.label = 'settings.stages_builder.can_confirm';
+			// by default its disabled, it will be enabled if its available for jobseeker.
+			this.enableDisableControl(this.candidateCanConfirm.key, false);
+			// incase of editMode, we need to handle previous selected data if DYNAMIC
+			this.inputTypeChanged({ id: this.itemObject?.input_definition?.type });
+			this.showCanApprove = true;
 		} else {
-			this.form?.removeControl(this.twoWayUpload.key);
-			this.form?.removeControl(this.availableForJobSeeker.key);
-			this.form?.addControl(
-				this.recruiterCanConfirm.key,
-				this.inputsGeneratorService.generateFormControl(this.recruiterCanConfirm),
-			);
-			this.form?.addControl(
-				this.agencyCanConfirm.key,
-				this.inputsGeneratorService.generateFormControl(this.agencyCanConfirm),
-			);
-			this.candidateCanConfirm.label = 'settings.stages_builder.candidate';
+			this.showCanApprove = false;
 		}
-		this.inChargeCheckBoxUpdated();
-		this.availableForJobSeekerUpdated();
-		this.canConfirmCheckboxUpdated();
+		if (this.itemObject) {
+			this.itemObject.document = $event.control?.value;
+		}
+		this.validateForm();
 	}
 
+	resetCheckboxes(): void {
+		this.form?.get(this.uploadFromAgency.key)?.setValue(false);
+		this.form?.get(this.uploadFromCandidate.key)?.setValue(false);
+		this.form?.get(this.uploadFromRecruiter.key)?.setValue(false);
+		this.form?.get(this.uploadFromOfficer.key)?.setValue(false);
+		this.form?.get(this.candidateCanConfirm.key)?.setValue(false);
+		this.form?.get(this.agencyCanConfirm.key)?.setValue(false);
+		this.form?.get(this.officerCanConfirm.key)?.setValue(false);
+		this.form?.get(this.recruiterCanConfirm.key)?.setValue(false);
+	}
+	validateTwoWayUpload(formValue: any): void {
+		if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
+			// Recruiter And Agency
+			this.enableDisableControl(this.uploadFromRecruiter.key, true, true);
+			this.enableDisableControl(this.uploadFromAgency.key, true, true);
+		} else if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]) {
+			// Recruiter And Candidate
+			this.enableDisableControl(this.uploadFromRecruiter.key, true, true);
+			this.enableDisableControl(this.uploadFromCandidate.key, true, true);
+		} else if (formValue[this.uploadFromOfficer.key] && formValue[this.uploadFromAgency.key]) {
+			// Officer And Agency
+			this.enableDisableControl(this.uploadFromOfficer.key, true, true);
+			this.enableDisableControl(this.uploadFromAgency.key, true, true);
+		} else if (formValue[this.uploadFromOfficer.key] && formValue[this.uploadFromCandidate.key]) {
+			// Officer And Candidate
+			this.enableDisableControl(this.uploadFromOfficer.key, true, true);
+			this.enableDisableControl(this.uploadFromCandidate.key, true, true);
+		}
+	}
 	twoWayUploadChanged(): void {
 		const formValue = this.form?.getRawValue();
-		if (formValue[this.twoWayUpload.key]) {
-			// we need to check recruiter by default, and uncheck others, and disable recruiter
-			this.form?.get(this.uploadFromRecruiter.key)?.disable();
-			this.form?.patchValue({
-				[this.uploadFromRecruiter.key]: true,
-			});
-			// uncheck candidate if all checked
-			if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
-				this.form?.patchValue({
-					[this.uploadFromCandidate.key]: false,
-				});
-			}
-			this.form?.removeControl(this.availableForJobSeeker.key);
-		} else {
-			this.form?.addControl(
-				this.availableForJobSeeker.key,
-				this.inputsGeneratorService.generateFormControl(this.availableForJobSeeker),
-			);
-		}
-		this.inChargeCheckBoxUpdated();
+		this.resetCheckboxes();
+		this.validateTwoWayUpload(formValue);
+		this.validateForm();
 	}
 
 	inChargeCheckBoxUpdated(): void {
+		this.validateForm();
+	}
+
+	validateForm(): void {
 		const formValue = this.form?.getRawValue();
-		// enable if not two way uploads
-		if (!formValue[this.twoWayUpload.key]) {
-			this.form?.get(this.uploadFromRecruiter.key)?.enable();
-		}
-		this.form?.get(this.uploadFromAgency.key)?.enable();
-		this.form?.get(this.uploadFromCandidate.key)?.enable();
-		if (formValue[this.twoWayUpload.key]) {
-			if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
-				this.form?.get(this.uploadFromCandidate.key)?.disable();
-			} else if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]) {
-				this.form?.get(this.uploadFromAgency.key)?.disable();
-			} else if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
-				this.form?.get(this.uploadFromRecruiter.key)?.disable();
+		const document = formValue?.document;
+		const dynamicDocument = formValue?.inputTypes === DYNAMIC_DOCUMENT;
+		const twoWayUpload = formValue[this.twoWayUpload.key];
+
+		if (twoWayUpload) {
+			// INCHARGE -> 1- (Officer Or Rec) AND (Agency OR Candidate)
+			const recAndOfficerCondition =
+				!formValue[this.uploadFromOfficer.key] || !formValue[this.uploadFromRecruiter.key];
+			this.enableDisableControl(this.uploadFromRecruiter.key, !formValue[this.uploadFromOfficer.key]);
+			this.enableDisableControl(this.uploadFromOfficer.key, !formValue[this.uploadFromRecruiter.key]);
+			this.enableDisableControl(
+				this.uploadFromAgency.key,
+				!formValue[this.agencyCanConfirm.key] &&
+					!formValue[this.uploadFromCandidate.key] &&
+					recAndOfficerCondition,
+			);
+			this.enableDisableControl(
+				this.uploadFromCandidate.key,
+				!formValue[this.candidateCanConfirm.key] &&
+					!formValue[this.uploadFromAgency.key] &&
+					recAndOfficerCondition,
+			);
+
+			this.enableDisableControl(this.recruiterCanConfirm.key, !formValue[this.officerCanConfirm.key]);
+			this.enableDisableControl(this.agencyCanConfirm.key, false);
+			this.enableDisableControl(this.candidateCanConfirm.key, false);
+			this.enableDisableControl(this.officerApprovers.key, !formValue[this.recruiterCanConfirm.key]);
+		} else if (document || dynamicDocument) {
+			// 1- anyone can be incharge together
+			this.enableDisableControl(this.uploadFromRecruiter.key, !formValue[this.recruiterCanConfirm.key]);
+			this.enableDisableControl(this.uploadFromAgency.key, !formValue[this.agencyCanConfirm.key]);
+			this.enableDisableControl(this.uploadFromCandidate.key, !formValue[this.candidateCanConfirm.key]);
+			this.enableDisableControl(this.uploadFromOfficer.key, true);
+			this.form?.get(this.officerCanConfirm.key)?.enable();
+
+			this.enableDisableControl(
+				this.recruiterCanConfirm.key,
+				!formValue[this.uploadFromRecruiter.key] && !formValue[this.officerCanConfirm.key],
+			);
+
+			this.enableDisableControl(this.agencyCanConfirm.key, !formValue[this.uploadFromAgency.key]);
+			this.enableDisableControl(
+				this.candidateCanConfirm.key,
+				!formValue[this.uploadFromCandidate.key] && formValue[this.availableForJobSeeker.key],
+			);
+			this.enableDisableControl(this.officerCanConfirm.key, !formValue[this.recruiterCanConfirm.key]);
+
+			// enable upload from recruiter if all is selected.
+			if (
+				formValue[this.uploadFromRecruiter.key] &&
+				formValue[this.uploadFromAgency.key] &&
+				formValue[this.uploadFromCandidate.key] &&
+				formValue[this.uploadFromOfficer.key]
+			) {
+				// reEnable uploadFromRec since it disabled above
+				this.form?.get(this.officerCanConfirm.key)?.disable();
+				this?.form?.get(this.uploadFromRecruiter.key)?.enable();
+				this?.form?.get(this.uploadFromRecruiter.key)?.setValue(true);
+
+				this?.form?.get(this.recruiterCanConfirm.key)?.setValue(true);
 			}
+			// if only recruiter. disable the rest
+			if (
+				formValue[this.uploadFromRecruiter.key] &&
+				!formValue[this.uploadFromAgency.key] &&
+				!formValue[this.uploadFromCandidate.key] &&
+				!formValue[this.uploadFromOfficer.key] &&
+				formValue[this.availableForJobSeeker.key]
+			) {
+				this.enableDisableControl(this.recruiterCanConfirm.key, false);
+				this.enableDisableControl(this.agencyCanConfirm.key, false);
+				this.enableDisableControl(this.officerCanConfirm.key, false);
+				this.enableDisableControl(this.candidateCanConfirm.key, true);
+			}
+		} else {
+			// 1- anyone can be incharge together if not document
+			this.enableDisableControl(this.uploadFromRecruiter.key, true);
+			this.enableDisableControl(this.uploadFromAgency.key, true);
+			this.enableDisableControl(this.uploadFromCandidate.key, true);
+			this.enableDisableControl(this.uploadFromOfficer.key, true);
 		}
 
-		if (formValue[this.uploadFromRecruiter.key]) {
-			this.form?.get(this.recruiterCanConfirm.key)?.disable();
-		} else {
-			this.form?.get(this.recruiterCanConfirm.key)?.enable();
-		}
+		this.enableDisableUploadFromOfficer(formValue[this.uploadFromOfficer.key]);
+		this.enableDisableOfficerApprovers(formValue[this.officerCanConfirm.key]);
 
-		if (formValue[this.uploadFromAgency.key]) {
-			this.form?.get(this.agencyCanConfirm.key)?.disable();
-		} else {
-			this.form?.get(this.agencyCanConfirm.key)?.enable();
-		}
+		// Handle Document upload
+		this.showCanApprove = formValue[this.documentUpload.key] || dynamicDocument;
 
-		if (formValue[this.uploadFromCandidate.key]) {
-			this.form?.get(this.candidateCanConfirm.key)?.disable();
+		if (dynamicDocument) {
+			this.dynamicDocument.validation = { required: true };
+			this.form?.get(this.dynamicDocument.key)?.setValidators(Validators.required);
 		} else {
-			this.form?.get(this.candidateCanConfirm.key)?.enable();
+			this.dynamicDocument.validation = { required: false };
+			this.form?.get(this.dynamicDocument.key)?.clearValidators();
+		}
+	}
+
+	enableDisableControl(controlKey: any, enabled: boolean, setEnabled = false): void {
+		if (!!enabled) {
+			this.form?.get(controlKey)?.enable();
+			if (setEnabled) {
+				this.form?.get(controlKey)?.setValue(true);
+			}
+		} else {
+			this.form?.get(controlKey)?.setValue(false);
+			this.form?.get(controlKey)?.disable();
 		}
 	}
 
 	availableForJobSeekerUpdated(): void {
-		const formValue = this.form?.getRawValue();
-		if (formValue.document && !formValue.available_for_job_seeker) {
-			this.form?.removeControl(this.candidateCanConfirm.key);
-		} else {
-			this.form?.addControl(
-				this.candidateCanConfirm.key,
-				this.inputsGeneratorService.generateFormControl(this.candidateCanConfirm),
-			);
-		}
+		// inChargeCheckBoxUpdated will handle the changes...
 		this.inChargeCheckBoxUpdated();
 	}
 
-	canConfirmCheckboxUpdated(): void {
-		const formValue = this.form?.getRawValue();
-		if (formValue[this.recruiterCanConfirm.key]) {
-			this.form?.get(this.uploadFromRecruiter.key)?.disable();
+	enableDisableUploadFromOfficer(enabled: boolean): void {
+		if (!!enabled) {
+			this.form?.controls?.incharge_officers?.enable();
+			if (this.inchargeOfficers.config) {
+				this.inchargeOfficers.config.isReadOnly = false;
+				this.inchargeOfficers.config.required = true;
+				this.form?.controls?.incharge_officers?.setValidators(Validators.required);
+			}
 		} else {
-			this.form?.get(this.uploadFromRecruiter.key)?.enable();
-		}
-
-		if (formValue[this.agencyCanConfirm.key]) {
-			this.form?.get(this.uploadFromAgency.key)?.disable();
-		} else {
-			this.form?.get(this.uploadFromAgency.key)?.enable();
-		}
-
-		if (formValue[this.candidateCanConfirm.key]) {
-			this.form?.get(this.uploadFromCandidate.key)?.disable();
-		} else {
-			this.form?.get(this.uploadFromCandidate.key)?.enable();
+			this.form?.controls?.incharge_officers?.reset();
+			this.form?.controls?.incharge_officers?.clearValidators();
+			this.form?.controls?.incharge_officers?.disable();
+			if (this.inchargeOfficers.config) {
+				this.inchargeOfficers.config.isReadOnly = true;
+				this.inchargeOfficers.config.required = false;
+			}
+			// refill lists if disabled
+			this.officersListUpdated();
 		}
 	}
+
+	enableDisableOfficerApprovers(enabled: boolean): void {
+		if (!!enabled) {
+			this.form?.controls?.officer_approvers?.enable();
+			if (this.officerApprovers.config) {
+				this.officerApprovers.config.isReadOnly = false;
+				this.officerApprovers.config.required = true;
+				this.form?.controls?.officer_approvers?.setValidators(Validators.required);
+			}
+		} else {
+			this.form?.controls?.officer_approvers?.reset();
+			this.form?.controls?.officer_approvers?.clearValidators();
+			this.form?.controls?.officer_approvers?.disable();
+			if (this.officerApprovers.config) {
+				this.officerApprovers.config.isReadOnly = true;
+				this.officerApprovers.config.required = false;
+			}
+			// refill lists if disabled
+			this.officersListUpdated();
+		}
+	}
+
+	canConfirmCheckboxUpdated(): void {
+		this.validateForm();
+	}
+
 	closePopup(): void {
 		this.form?.markAllAsTouched();
-		if (
-			this.form?.value.uploadFromCandidate &&
-			!this.form?.value.uploadFromAgency &&
-			!this.form?.value.uploadFromRecruiter
-		) {
-			this.form?.removeControl(this.candidateCanConfirm.key);
-			this.form?.removeControl(this.availableForJobSeeker.key);
-		}
 		this.inChargeRequiredError = !this.isInChargeValid();
-		if (this.form?.valid && !this.inChargeRequiredError) {
+		const inCharge = this.getInCharge(this.form?.getRawValue());
+		const isApprover = this.getCanConfirm(this.form?.getRawValue());
+		this.canApproveError =
+			this.showCanApprove &&
+			(inCharge.length > 1 || (inCharge.length === 1 && inCharge[0] !== IN_CHARGE.RECRUITER)) &&
+			isApprover.length === 0;
+		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
+			this.form?.removeControl(this.dynamicDocument.key);
+		}
+		if (this.form?.valid && !this.inChargeRequiredError && !this.canApproveError) {
 			const formValue = this.form.getRawValue();
 			const isDocument = !!formValue.document;
+			const inchargeOfficers = this?.form?.value?.incharge_officers;
+			const officerApprovers = this?.form?.value?.officer_approvers;
+			const incharge = this.getInCharge(formValue);
+			if ((incharge.length && incharge.every(role => role === IN_CHARGE.CANDIDATE)) || formValue.two_way_upload) {
+				formValue.available_for_job_seeker = false;
+			}
 			this.modal.close({
 				_id: this.itemObject?._id,
 				name: formValue.name,
 				document: isDocument,
 				two_way_upload: !!formValue.two_way_upload,
 				available_for_job_seeker: !!formValue.available_for_job_seeker,
-				incharge: this.getInCharge(formValue),
+				required_field: !!formValue.required_field,
+				incharge,
+				incharge_officers: inchargeOfficers,
+				officer_approvers: officerApprovers,
 				can_confirm: this.getCanConfirm(formValue),
 				...(!isDocument && { input_definition: this.getInputDefinition() }),
 				selectedProjectLocations: this.selectedProjectLocations,
@@ -573,6 +774,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		if (checkListItem.uploadFromCandidate) {
 			inCharge.push(IN_CHARGE.CANDIDATE);
 		}
+		if (checkListItem.uploadFromOfficer) {
+			inCharge.push(IN_CHARGE.OFFICER);
+		}
 		return inCharge;
 	}
 
@@ -586,6 +790,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		}
 		if (checkListItem.candidateCanConfirm) {
 			canConfirm.push(IN_CHARGE.CANDIDATE);
+		}
+		if (checkListItem.officerCanConfirm) {
+			canConfirm.push(IN_CHARGE.OFFICER);
 		}
 		return canConfirm;
 	}
@@ -636,14 +843,17 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	inputTypeChanged($event: any): void {
 		if ($event.id === DYNAMIC_DOCUMENT) {
-			this.form?.addControl(
-				this.dynamicDocument.key,
-				this.inputsGeneratorService.generateFormControl(this.dynamicDocument),
-			);
 			this.loadDynamicDocuments();
+			this.showCanApprove = true;
 		} else {
-			this.form?.removeControl(this.dynamicDocument.key);
+			this.showCanApprove = false;
 		}
+		if (this.selectedInputType === BAYANATI_GRADE) {
+			// reset incharge to be only recruiter
+			this.resetCheckboxes();
+			this.form?.get(this.uploadFromRecruiter.key)?.setValue(true);
+		}
+		this.selectedInputType = $event.id;
 	}
 
 	dynamicDocumentsDropdownScrollEnd(): void {
@@ -682,5 +892,33 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	getInputDefinition(): DynamicInput {
 		return this.inputBuilderService.formatPayLoad(this.form as FormGroup);
+	}
+
+	officersListUpdated(): void {
+		this.selectedUsers = [];
+		const twoWayUpload = this.form?.getRawValue()[this.twoWayUpload.key];
+		const inchargeOfficers = this?.form?.value?.incharge_officers || [];
+		const officerApprovers = this?.form?.value?.officer_approvers || [];
+		this.selectedUsers = [...inchargeOfficers, ...officerApprovers];
+		const availableOptions: DropDownValue[] = this.dropDownOptions.filter(
+			(option: DropDownValue) => !this.selectedUsers.includes(option.key),
+		);
+		this.inchargeOfficers.options = twoWayUpload ? this.dropDownOptions : availableOptions;
+		this.officerApprovers.options = twoWayUpload ? this.dropDownOptions : availableOptions;
+	}
+
+	fillOfficersDropDownOptions(): Promise<void> {
+		return new Promise(resolve => {
+			this.officers.forEach((officer, index) => {
+				this.dropDownOptions?.push({
+					id: index,
+					key: officer._id,
+					value: officer?.full_name || officer.first_name,
+				});
+			});
+			this.inchargeOfficers.options = this.dropDownOptions;
+			this.officerApprovers.options = this.dropDownOptions;
+			resolve();
+		});
 	}
 }

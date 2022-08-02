@@ -9,6 +9,7 @@ export interface FormInputConfig<T> {
 	type?: string;
 	options?: { id: number; key: string; value: string; [key: string]: any }[];
 	config?: Record<string, any>;
+	withDelete?: boolean;
 }
 
 export class InputBase<T = {}> {
@@ -35,4 +36,11 @@ export class InputBase<T = {}> {
 		this.options = options.options || [];
 		this.config = options.config;
 	}
+}
+
+export interface Option {
+	id: number;
+	key: string;
+	value: string;
+	[key: string]: any;
 }

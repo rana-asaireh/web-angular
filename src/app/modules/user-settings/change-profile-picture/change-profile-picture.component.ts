@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { IMAGE_EXTENSIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -27,6 +27,7 @@ export class ChangeProfilePictureComponent implements OnInit {
 		label: '',
 		config: {
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			hideTopLabel: true,
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',

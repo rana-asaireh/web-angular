@@ -7,6 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
@@ -40,6 +41,9 @@ export class ListService {
 			.get<List>(path, { params: params as any })
 			.pipe(
 				map((data: any) => {
+					if (apiPathsObject === apiPaths.admin.dropdownValues.currencies) {
+						return data;
+					}
 					const response = this.processFilterService.parseResponse({
 						data,
 						page: params?.page || 1,
@@ -57,16 +61,20 @@ export class ListService {
 			);
 	}
 
-	getItem(apiPathsObject: ApiPaths, id: string, type: string): Observable<any> {
-		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`).pipe(
-			map((data: any) => {
-				if (data) {
-					return this.translateDropDown([data])[0];
-				}
+	getItem(apiPathsObject: ApiPaths, id: string, type: string, withDeleted: boolean = false): Observable<any> {
+		return this.http
+			.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`, {
+				params: { with_deleted: withDeleted + '' },
+			})
+			.pipe(
+				map((data: any) => {
+					if (data) {
+						return this.translateDropDown([data])[0];
+					}
 
-				return data;
-			}),
-		);
+					return data;
+				}),
+			);
 	}
 
 	createItem(apiPathsObject: ApiPaths, body: any, type: string, order: number): Observable<any> {

@@ -42,6 +42,11 @@ import { ProjectFieldsComponent } from './project-fields/project-fields.componen
 import { ProjectSubfieldsComponent } from './project-subfields/project-subfields.component';
 import { CertificatesComponent } from './certificates/certificates.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { NoticePeriodsComponent } from './notice-periods/notice-periods.component';
+import { SpecialtiesTypesComponent } from './specialties-types/specialties-types.component';
+import { SpecialtiesLevelsComponent } from './specialties-levels/specialties-levels.component';
+import { RejectionReasonsComponent } from './rejection-reasons/rejection-reasons.component';
+import { HospitalsComponent } from './hospitals/hospitals.component';
 
 @NgModule({
 	declarations: [
@@ -81,6 +86,11 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 		ProjectFieldsComponent,
 		ProjectSubfieldsComponent,
 		CertificatesComponent,
+		NoticePeriodsComponent,
+		SpecialtiesTypesComponent,
+		SpecialtiesLevelsComponent,
+		RejectionReasonsComponent,
+		HospitalsComponent,
 	],
 	imports: [
 		CommonModule,

@@ -6,6 +6,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { PROFILE_FIELD_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-professional-information',
@@ -13,16 +14,19 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./professional-information.component.scss'],
 })
 export class ProfessionalInformationComponent extends ProfileBaseComponent implements OnInit {
+	PROFILE_FIELD_TYPES = PROFILE_FIELD_TYPES;
 	schema = {
-		sector_experience: { existed: false, type: 'dropdown' },
-		functional_area: { existed: false, type: 'dropdown' },
-		years_of_experience: { existed: false, type: 'number' },
-		experience_level: { existed: false, type: 'dropdown' },
-		highest_education: { existed: false, type: 'dropdown' },
-		current_job_type: { existed: false, type: 'dropdown' },
-		last_month_salary: { existed: false, type: 'money' },
-		expected_monthly_salary: { existed: false, type: 'money' },
-		notice_period: { existed: false, type: 'text' },
+		sector_experience: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+		functional_area: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+		years_of_experience: { existed: false, type: PROFILE_FIELD_TYPES.NUMBER },
+		experience_level: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+		highest_education: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+		current_job_type: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+		preferred_currency: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+		last_month_salary: { existed: false, type: PROFILE_FIELD_TYPES.MONEY },
+		expected_monthly_salary: { existed: false, type: PROFILE_FIELD_TYPES.MONEY },
+		notice_period: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+		job_by_title: { existed: false, type: PROFILE_FIELD_TYPES.TEXT },
 	};
 
 	currency = '';

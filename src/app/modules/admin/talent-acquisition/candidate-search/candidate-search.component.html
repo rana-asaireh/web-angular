@@ -3,7 +3,11 @@
 	(searchReset)="reset()"
 	(filterSubmitted)="filter($event)"
 	(pageChanged)="changePage($event)"
+	(queryParamsChanged)="loadCandidates()"
 	[filters]="filters"
-	[title]="'candidate_search.all_candidates'"
+	[reInitFilterCategoryList]="reInitFilterCategoryList"
+	title="candidate_search.all_candidates"
 	[candidates]="candidates"
+	[searchData]="searchData"
+	(cardLimitUpdated)="setCardsLimits($event)"
 ></hyr-candidates-list>

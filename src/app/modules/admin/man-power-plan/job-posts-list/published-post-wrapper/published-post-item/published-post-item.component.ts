@@ -9,19 +9,22 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
 import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { CloseJobPostModalComponent } from '../../close-job-post-modal/close-job-post-modal.component';
 import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -46,6 +49,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	agenciesString = '';
 	document = document;
 	lastStage = '';
+	canSeeApplications = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -57,6 +61,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		private agencyService: AgencyService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -66,9 +71,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 				new Date(this.jobPost.extra_details.expiry_date),
 				new Date(this.jobPost.extra_details.start_date),
 			);
-		}
-		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-			this.translateCardFields();
 		}
 		this.init();
 		this.lastStage =
@@ -87,14 +89,12 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+		this.canShareJob();
 		this.agenciesString = this.getAgenciesString(this.jobPost);
-	}
-
-	translateCardFields(): void {
-		translateDropDownField(this.jobPost.extra_details?.experience_level);
-		translateDropDownField(this.jobPost.extra_details?.job_country);
-		translateDropDownField(this.jobPost.extra_details?.job_city);
-		translateDropDownField(this.jobPost.extra_details?.sector);
+		this.canSeeApplications =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST);
 	}
 
 	getStatus(): void {
@@ -204,9 +204,32 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 			this.shareWithJobProvider();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS) {
+			this.exportApplications();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT) {
+			this.generateReport();
 		} else {
 			this.openConfirmation(action);
 		}
+	}
+
+	exportApplications(): void {
+		const params = {
+			job_post: this.jobPost._id,
+		};
+		this.talentAcquisitionService.exportApplications(params).subscribe((data: { file_key: string }) => {
+			const fileName = data.file_key.split('_').splice(-1).join('_');
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
+		});
+	}
+
+	generateReport(): void {
+		this.jobPostListService.generateJobReport(this.id).subscribe((data: { file_key: string }) => {
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
+				data.file_key,
+			);
+		});
 	}
 
 	openConfirmation(action: any): void {
@@ -289,5 +312,14 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	get closedVacancies(): number {
 		return this.jobPost?.closed_vacancies || 0;
+	}
+
+	canShareJob(): void {
+		const allShareOptionsOff = Object.values(this.websiteSettings.social_media).every(
+			shareOption => shareOption === false,
+		);
+		if (allShareOptionsOff) {
+			this.actions = this.jobPostListService.canShareJob(this.actions);
+		}
 	}
 }

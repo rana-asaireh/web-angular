@@ -3,6 +3,7 @@ import { FormGroup, FormBuilder } from '@angular/forms';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-upload-cv-form',
@@ -21,6 +22,7 @@ export class UploadCvFormComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			accept: '.pdf, .doc, .docx',
+			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			bg: '#ffffff',

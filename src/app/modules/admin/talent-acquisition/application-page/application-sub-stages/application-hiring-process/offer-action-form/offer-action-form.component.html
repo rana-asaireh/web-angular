@@ -19,9 +19,13 @@
 	<div *ngIf="activeOffer && isOffersListShown">
 		<hyr-candidate-offer-letters-list
 			(offerShared)="offerShared($event)"
+			(offerApproversUpdated)="offerApproversUpdated($event)"
 			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
+			(offerUpdated)="getApplicationOffers()"
 			[activeOffer]="activeOffer"
 			[applicationId]="applicationId"
+			[application]="application"
+			[jobPost]="jobPost"
 			[currentStageId]="application.current_stage.stage._id"
 		></hyr-candidate-offer-letters-list>
 	</div>

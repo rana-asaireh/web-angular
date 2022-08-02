@@ -1,4 +1,6 @@
+import { Currency } from './currency.model';
 import { DropdownItem } from './dropdown-list-item.model';
+import { OrgStructure } from './org-structure';
 
 export interface AdditionalInfo {
 	current_status?: DropdownItem;
@@ -12,6 +14,8 @@ export interface AdditionalInfo {
 	national_security_id?: string;
 	employee_email?: string;
 	latest_position?: string;
+	org_structure?: OrgStructure;
+	performance_measurement?: number;
 }
 
 export interface KeyTalent {
@@ -70,6 +74,7 @@ export interface InternalDatabaseFields {
 	key_talents: KeyTalent[];
 	compensations_benefits: CompensationsBenefit[];
 	job_details: JobDetail[];
+	specialties: SpecialtyItem[];
 }
 
 export interface SelectedTalent {
@@ -101,20 +106,6 @@ export interface CompensationAndBenefitItem {
 	accommodation_live_out_allowance?: number;
 	currency?: Currency;
 }
-export interface Translations {
-	[key: string]: { [key: string]: string };
-}
-export interface Currency {
-	deleted: boolean;
-	_id: string;
-	name: string;
-	abbreviation: string;
-	symbol: string;
-	createdAt: Date;
-	updatedAt: Date;
-	__v: number;
-	translations: Translations;
-}
 
 export interface JobDetailsItem {
 	category?: { _id?: string; name?: string };
@@ -134,4 +125,17 @@ export interface JobDetailsItem {
 export interface InternalBenchmarkItem {
 	percentage: number;
 	value?: number;
+}
+
+export interface SpecialtyItem {
+	_id?: string;
+	specialty?: DropdownItem;
+	specialty_type?: DropdownItem;
+	specialty_level?: DropdownItem;
+}
+
+export interface SelectedSpecialtyItem {
+	specialty: { _id?: string; name?: string };
+	specialty_type: { _id?: string; name?: string };
+	specialty_level: { _id?: string; name?: string };
 }

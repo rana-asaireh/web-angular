@@ -1,14 +1,20 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { SALARY_BENEFITS_TYPES } from '@shared/constants';
+import { DEBOUNCE_TIME, LANGUAGE, SALARY_BENEFITS_TYPES, SALARY_TO_BE_OFFERED } from '@shared/constants';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { BenefitTypeModalComponent } from './benefit-type-modal/benefit-type-modal.component';
 import { Language } from '@shared/models/language';
+import { convertNameToVariable } from '@shared/utilities/string';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { BenefitFormValue } from '@shared/models/benefits.model';
+import { Subject } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-main-benefit-items-form',
@@ -21,31 +27,45 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		private fb: FormBuilder,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() amount!: InputBase;
 	@Input() percentage!: InputBase;
+	@Input() formula!: InputBase;
 	@Input() availableLanguages: Language[] = [];
 	benefitTypeModalReference: NgbModalRef | null = null;
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
 	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
-	benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES);
+	SALARY_TO_BE_OFFERED = SALARY_TO_BE_OFFERED;
+	benefitTypesArray: string[] = [];
 	activeTab = '';
 	benefitsToShow: any = {
 		free_text: [],
 		amount: [],
 		percentage: [],
+		combined: [],
 	};
 	noBenefitsIcon = {
 		size: 'fs-40',
 		name: 'request_quote',
 	};
+	lang!: string;
+	benefitVariables: { name: string; variable: string }[] = [];
+	nameChanged: Subject<void> = new Subject<void>();
 
 	ngOnInit(): void {
 		this.activeTab = SALARY_BENEFITS_TYPES.FREE_TEXT;
+		this.benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES).filter((type: string) => {
+			return (
+				type.toLowerCase() !== SALARY_BENEFITS_TYPES.COMBINED ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_COMBINED)
+			);
+		});
 		this.getBenefitsList(this.activeTab);
+		this.lang = this.currentUserService.getCurrentLanguage();
 	}
 
 	get mainBenefits(): FormArray {
@@ -67,12 +87,15 @@ export class MainBenefitItemsFormComponent implements OnInit {
 			case this.SALARY_BENEFITS_TYPES.PERCENTAGE:
 				this.getPercentageBenefits();
 				break;
+			case this.SALARY_BENEFITS_TYPES.COMBINED:
+				this.getCombinedBenefits();
+				break;
 		}
 	}
 
 	getFreeTextBenefits(): any {
 		this.benefitsToShow.free_text = this.mainBenefits?.controls.filter((benefit: any) => {
-			return !benefit.controls.amount && !benefit.controls.percentage;
+			return !benefit.controls.amount && !benefit.controls.percentage && !benefit.controls.formula;
 		});
 	}
 
@@ -86,6 +109,13 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		this.benefitsToShow.percentage = this.mainBenefits.controls.filter((benefit: any) => {
 			return benefit.controls.percentage;
 		});
+	}
+
+	getCombinedBenefits(): void {
+		this.benefitsToShow.combined = this.mainBenefits.controls.filter((benefit: AbstractControl) => {
+			return (benefit as FormGroup).controls.formula;
+		});
+		this.getBenefitVariables();
 	}
 
 	addNewBenefitForm(benefitType: string): void {
@@ -165,6 +195,31 @@ export class MainBenefitItemsFormComponent implements OnInit {
 				);
 				this.getPercentageBenefits();
 				break;
+			case this.SALARY_BENEFITS_TYPES.COMBINED:
+				this.activeTab = this.SALARY_BENEFITS_TYPES.COMBINED;
+				this.mainBenefits.push(
+					new FormGroup({
+						translations: this.fb.array(
+							this.availableLanguages.map((language: Language) => {
+								return new FormGroup({
+									[language.abbreviation]: new FormGroup({
+										name: new FormControl(),
+									}),
+								});
+							}),
+						),
+						formula: this.inputsGenerator.generateFormControl(this.formula),
+						index: this.inputsGenerator.generateFormControl(
+							new TextBox({
+								key: 'index',
+								label: '',
+								value: this.mainBenefits.length + 1,
+							}),
+						),
+					}),
+				);
+				this.getCombinedBenefits();
+				break;
 		}
 	}
 
@@ -218,5 +273,42 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	percentageUpdated(): void {
 		this.getPercentageTotal();
 		this.validatePercentageTotal();
+	}
+
+	nameUpdated(): void {
+		if (!this.nameChanged.observers.length) {
+			this.nameChanged.pipe(debounceTime(DEBOUNCE_TIME)).subscribe(() => {
+				this.getBenefitVariables();
+			});
+		}
+		this.nameChanged.next();
+	}
+
+	getBenefitVariables(): void {
+		this.benefitVariables = [];
+		this.mainBenefits.value
+			.filter((benefit: BenefitFormValue) => benefit.amount || benefit.percentage || benefit.formula)
+			.forEach((benefit: BenefitFormValue) => {
+				this.benefitVariables.push({
+					name:
+						this.lang === LANGUAGE.EN
+							? benefit.translations[1].EN.name || benefit.translations[0].AR.name
+							: benefit.translations[0].AR.name || benefit.translations[0].EN.name,
+					variable: convertNameToVariable(benefit.translations[1].EN.name || benefit.translations[0].AR.name),
+				});
+				if (benefit.subBenefits?.length) {
+					benefit.subBenefits.forEach((subBenefit: BenefitFormValue) => {
+						this.benefitVariables.push({
+							name:
+								this.lang === LANGUAGE.EN
+									? subBenefit.translations[1].EN.name || subBenefit.translations[0].AR.name
+									: subBenefit.translations[0].AR.name || subBenefit.translations[1].EN.name,
+							variable: convertNameToVariable(
+								subBenefit.translations[1].EN.name || subBenefit.translations[0].AR.name,
+							),
+						});
+					});
+				}
+			});
 	}
 }

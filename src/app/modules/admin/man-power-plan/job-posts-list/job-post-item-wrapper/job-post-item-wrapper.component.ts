@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ADMIN_ROLES, FIXED_ROLES, getPaginationInitials, JOB_STATUS } from 'src/app/shared/constants';
+import { getPaginationInitials } from 'src/app/shared/constants';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,11 +10,14 @@ import { Observable, Subscription } from 'rxjs';
 import { EditJobPostEvent } from '@shared/models/job-post-item.model';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -26,7 +29,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() events: Observable<void> | undefined;
 	@Input() statusList!: Status[];
 	@Input() userOrgStructures: OrgStructure[] = [];
-	@Input() websiteSettings: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
 	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
@@ -48,19 +51,16 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	selectAllJobs = false;
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
-		label: '',
+		label: 'man_power_plan.requisition_type',
 		options: [
 			{ id: 0, key: 'sent', value: 'sent' },
 			{ id: 1, key: 'received', value: 'received' },
 		],
-		config: {
-			classes: 'mt-2',
-			translationsPrefix: 'man_power_plan',
-		},
 	});
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	casAssignRecruiterJobsCount = 0;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -71,6 +71,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private processFilterService: ProcessFiltersService,
 		private filterService: FiltersSchemaService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -94,7 +95,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-			!this.currentUserService.isSuperAdmin()
+			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
 				this.form.controls.jobRequisitionType.setValue('received');
@@ -112,19 +114,16 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	initRoles(): void {
 		this.canCreate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin();
 
 		this.canUpdate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin();
 
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin();
 	}
@@ -144,6 +143,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.form.addControl('orgStructDropdown', this.inputsGenerator.generateFormControl(this.orgStructDropdown));
 		this.ref.detectChanges();
 		this.resetSections();
+	}
+
+	queryParamsChanged(): void {
+		this.loadPosts();
 	}
 
 	loadPosts(isOnLoad = false): void {
@@ -169,6 +172,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				received: true,
 			};
 		}
+		this.params = {
+			...this.params,
+			...this.activatedRoute?.snapshot?.queryParams,
+		};
 		this.jobSeekerJobsService
 			.getPublicJobsList({ ...this.params, page: this.pagination.page, sort: 'created_at:-1' })
 			.subscribe((data: any) => {
@@ -261,12 +268,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			isStatus: true,
 			children: [],
 		};
-		for (const status of this.statusList) {
-			if (status.name.includes('Requested')) {
-				(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
-				this.statuses.push({ name: status.name, id: this.type + status._id });
-			}
-		}
+		// TODO:: to check later if needed
+		// for (const status of this.statusList) {
+		// 	if (status.name.includes('Requested')) {
+		// 		(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
+		// 		this.statuses.push({ name: status.name, id: this.type + status._id });
+		// 	}
+		// }
 		this.filterSections.push(statusSection);
 		this.filterSections = this.filterSections.slice();
 	}
@@ -309,11 +317,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	resetFormData(): void {
+		this.processFilterService.resetURLExceptActiveTab();
 		this.params = [];
 		this.filtersForm.reset();
 		this.pagination.page = 1;
 		this.selectAllJobs = false;
-		this.loadPosts();
 	}
 
 	jobRequisitionTypeChange(event: any): void {
@@ -366,9 +374,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	onSelectFirstPage(event: boolean): void {
 		this.selectAllJobs = false;
+		this.casAssignRecruiterJobsCount = 0;
 		this.selectedJobs = [];
 		this.jobPostList.docs.forEach((job: JobPost) => {
 			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+				if (job.basic_details.org_structure_units.some(unit => unit.can_assign_recruiter)) {
+					this.casAssignRecruiterJobsCount++;
+				}
 				job.jobSelected = event;
 				this.selectedJobs.push(job._id);
 			} else {

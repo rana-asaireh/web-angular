@@ -1,9 +1,15 @@
 <div class="h-100 d-flex flex-column">
-	<div class="page-head justify-content-end mb-1 py-2">
-		<hyr-button label="others.download_all" classes="btn-primary" (clicked)="downloadAllFiles()"></hyr-button>
+	<div class="border-bottom justify-content-between align-items-center mb-1 p-3 d-flex">
+		<div>{{ 'others.all_documents' | translate }}</div>
+		<hyr-button
+			*ngIf="documents.length > 0"
+			label="others.download_all"
+			classes="btn-primary"
+			(clicked)="downloadAllFiles()"
+		></hyr-button>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
-	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-2 mx-n1" *ngIf="documents?.length">
+	<div class="mx-n1" *ngIf="documents?.length">
 		<div *ngFor="let document of documents" class="p-1 document-card">
 			<hyr-list-card
 				[label]="renderLabel(document)"

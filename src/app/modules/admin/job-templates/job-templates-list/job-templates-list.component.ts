@@ -1,4 +1,4 @@
-import { ADMIN_ROLES } from '@shared/constants';
+import { EXCEL_EXTENSIONS } from '@shared/constants';
 import { JobTemplateResponse } from '@shared/models/job-template.model';
 import { Router } from '@angular/router';
 import { JobTemplateService } from './../services/job-template.service';
@@ -11,11 +11,14 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { apiPaths } from '@shared/api-paths';
+import { OrgStructeSelectionModalComponent } from '@shared/components/orgstructe-selection/orgstructe-selection-modal.component';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -58,6 +61,7 @@ export class JobTemplatesListComponent implements OnInit {
 			label: 'settings.job_templates.import_job_templates',
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				asButton: true,
 				buttonClasses: 'btn-primary w-100',
@@ -76,12 +80,20 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	downloadBulkJobTemplate(): void {
-		this.jobTemplateService.getBulkJobTemplate().subscribe(fileData => {
-			const blob = new Blob([fileData], {
-				type: 'application/octet-stream',
-			});
-			downloadFileUsingBlob('template.xls', blob);
-		});
+		this.modalService.open(OrgStructeSelectionModalComponent).result.then(
+			selectedOrgStructId => {
+				this.jobTemplateService
+					.getBulkJobTemplate({ org_structure: selectedOrgStructId })
+					.subscribe((response: { file_key: string }) => {
+						response.file_key?.split('_').splice(0, 1).join('_');
+						downloadFile(
+							apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file_key)),
+							response.file_key,
+						);
+					});
+			},
+			() => {},
+		);
 	}
 
 	initRoles(): void {

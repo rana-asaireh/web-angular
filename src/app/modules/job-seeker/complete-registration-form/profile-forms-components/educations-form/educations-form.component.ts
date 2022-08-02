@@ -10,6 +10,7 @@ import { CompleteRegistrationFormService } from '../../services/complete-registr
 import { camelCase } from '@shared/utilities/string';
 import { HighestEducation } from '@shared/models/profile.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-educations-form',
@@ -19,6 +20,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class EducationsFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
+	@Input() extendedFields: DynamicInput[] = [];
 	@Input() fields: any;
 	@Input() sectionFormData: any;
 	@Input() selectedHighestEducation: HighestEducation = {
@@ -51,8 +53,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	);
 	fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study', true);
 	educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
-	gradingSystem = this.schemaGeneratorService.generateSchema('grading_system', false);
-	grade = this.schemaGeneratorService.generateSchema('grade', false);
+	gradingSystem = this.schemaGeneratorService.generateSchema('grading_system', true);
+	grade = this.schemaGeneratorService.generateSchema('grade', true);
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
@@ -156,14 +158,16 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				grade: item.grade,
 				grading_system: item.grading_system,
 				start_date: generateDateObject(item.start_date),
-				end_date: generateDateObject(item.end_date),
+				end_date: item.currently_studying ? generateDateObject(new Date()) : generateDateObject(item.end_date),
 				currently_studying: item.currently_studying,
 				university_or_school: [
 					{
 						name: item.university_or_school?.job_seeker,
 						id: item.university_or_school?._id,
 					},
-				],
+				].filter(() => {
+					return item.university_or_school?.job_seeker && item.university_or_school?._id;
+				}),
 			});
 		});
 
@@ -197,7 +201,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				formGroups[field.name] = this.inputsGenerator.generateFormControl(this[camelCase(field.name)]);
 			}
 		});
-
 		return new FormGroup(formGroups);
 	}
 

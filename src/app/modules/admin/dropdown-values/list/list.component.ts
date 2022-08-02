@@ -8,7 +8,6 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
-	ADMIN_ROLES,
 	LIMIT_1000,
 	LIMIT_10,
 } from '@shared/constants';
@@ -19,6 +18,8 @@ import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-list',
@@ -37,6 +38,7 @@ export class ListComponent implements OnInit {
 	@Input() rolePrefix = '';
 	@Input() isDragAndDrop = false;
 	@Input() showLettersFilter = false;
+	@Input() extraFields?: DynamicInput[];
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
 	searchQuery: any = {
@@ -98,7 +100,16 @@ export class ListComponent implements OnInit {
 			)
 			.subscribe(
 				(res: List) => {
-					this.list = res;
+					this.list = {
+						...res,
+						docs: res.docs.sort((item1: any, item2: any) => {
+							if (typeof item1.order !== 'undefined' && typeof item2.order !== 'undefined') {
+								return item1.order - item2.order;
+							}
+							return 0;
+						}),
+					};
+					console.log('this.list', this.list);
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
@@ -154,8 +165,15 @@ export class ListComponent implements OnInit {
 			];
 		}
 
+		this.extraFields?.forEach(field => {
+			field.value = '';
+		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [...extraInputFields, nameFields])
+			.openCreatePopup(
+				this.translate.instant('settings.dropdown_values.add'),
+				[...extraInputFields, nameFields],
+				this.extraFields,
+			)
 			.result.then(
 				(result: any) => {
 					let objectToSave = {};
@@ -166,6 +184,12 @@ export class ListComponent implements OnInit {
 							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
 						};
 					});
+					const extraValues = {};
+					if (this.extraFields?.length) {
+						this.extraFields.forEach((field: DynamicInput) => {
+							extraValues[field.key] = result[field.key];
+						});
+					}
 					objectToSave = {
 						name: result.translations?.EN || result.name,
 						experience_from: result.experienceFrom || undefined,
@@ -173,6 +197,7 @@ export class ListComponent implements OnInit {
 						translations,
 						min: result.min ? Number(result.min) : undefined,
 						max: result.max ? Number(result.max) : undefined,
+						...extraValues,
 					};
 					this.listService.createItem(this.apiPathsObject, objectToSave, this.type, 0).subscribe(
 						() => {
@@ -233,11 +258,15 @@ export class ListComponent implements OnInit {
 				},
 			];
 		}
+		this.extraFields?.forEach((field: DynamicInput) => {
+			field.value = item[field.key];
+		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
-				...extraInputFields,
-				nameFields,
-			])
+			.openCreatePopup(
+				this.translate.instant('settings.dropdown_values.update'),
+				[...extraInputFields, nameFields],
+				this.extraFields,
+			)
 			.result.then(
 				(result: any) => {
 					let objectToSave = { ...item };
@@ -263,6 +292,9 @@ export class ListComponent implements OnInit {
 					(objectToSave as any).experience_to = result.experienceTo || undefined;
 					(objectToSave as any).min = result.min ? Number(result.min) : undefined;
 					(objectToSave as any).max = result.max ? Number(result.max) : undefined;
+					this.extraFields?.forEach((field: DynamicInput) => {
+						(objectToSave as any)[field.key] = result[field.key];
+					});
 
 					this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(
 						() => {

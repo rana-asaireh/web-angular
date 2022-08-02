@@ -4,9 +4,26 @@ import { PublicPagesRoutingModule } from './public-pages-routing.module';
 import { SharedModule } from '@shared/shared.module';
 import { JobsModule } from '../job-seeker/jobs/jobs.module';
 import { PublicJobsListComponent } from './public-jobs-list/public-jobs-list.component';
+import { FillSurveyComponent } from './fill-survey/fill-survey.component';
+import { SurveyBuilderModule } from '../admin/survey-builder/survey-builder.module';
+import { QuickSharedApproveComponent } from './quick-shared-approve/quick-shared-approve.component';
+import { SharedApproveUserInfoComponent } from './quick-shared-approve/components/shared-approve-user-info/shared-approve-user-info.component';
+import { SharedApproveJobInfoComponent } from './quick-shared-approve/components/shared-approve-job-info/shared-approve-job-info.component';
+import { SharedApproveOfferInfoComponent } from './quick-shared-approve/components/shared-approve-offer-info/shared-approve-offer-info.component';
+import { SharedActionDataComponent } from './quick-shared-approve/components/shared-action-data/shared-action-data.component';
+import { SharedApprverApproverInfoComponent } from './quick-shared-approve/components/shared-approve-approver-info/shared-approve-approver-info.component';
 
 @NgModule({
-	declarations: [PublicJobsListComponent],
-	imports: [CommonModule, PublicPagesRoutingModule, SharedModule, JobsModule],
+	declarations: [
+		PublicJobsListComponent,
+		FillSurveyComponent,
+		QuickSharedApproveComponent,
+		SharedApproveUserInfoComponent,
+		SharedApproveJobInfoComponent,
+		SharedApproveOfferInfoComponent,
+		SharedActionDataComponent,
+		SharedApprverApproverInfoComponent,
+	],
+	imports: [CommonModule, PublicPagesRoutingModule, SharedModule, JobsModule, SurveyBuilderModule],
 })
 export class PublicPagesModule {}

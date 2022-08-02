@@ -5,6 +5,16 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EventEmitter } from '@angular/core';
+import { ServiceProvider } from '@shared/models/service-provider.model';
+import { LOGIN_PROVIDERS } from '@shared/constants';
+import { AuthService } from '../../auth.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import {
+	actions,
+	MultiFactorAuthenticationModalComponent,
+} from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-login-form',
@@ -14,7 +24,9 @@ import { EventEmitter } from '@angular/core';
 export class LoginFormComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() errorMsg = '';
+	@Input() loginProviders: ServiceProvider[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() facebookLoginSubmitted = new EventEmitter<void>();
 	form: FormGroup = new FormGroup({});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
@@ -34,21 +46,73 @@ export class LoginFormComponent implements OnInit {
 		label: 'login.remember_me',
 		config: { hideTopLabel: true },
 	});
-	formData = {};
-
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	formData: { email: string; password: string; token: string; mfa: boolean } = {
+		mfa: false,
+		email: '',
+		password: '',
+		token: '',
+	};
+	websiteSettings: any = {};
+	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private authService: AuthService,
+		private modalService: NgbModal,
+		private websiteSettingService: WebsiteSettingsService,
+	) {}
 
 	ngOnInit(): void {
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
+		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 
 	// on submit login form will send the data to login page
 	onSubmit = () => {
 		if (this.form.valid) {
 			this.formData = this.form.value;
-			this.formSubmitted.emit(this.formData);
-			this.isLoading = true;
+			this.formData.mfa = this.websiteSettings.multi_factor_authentication;
+			this.authService.checkMultiFactorAuthentication(this.formData).subscribe(data => {
+				if (
+					(this.formData.mfa &&
+						[USER_TYPES.ADMIN, USER_TYPES.AGENCY, USER_TYPES.OFFICER].includes(data?.user?.type)) ||
+					data?.user?.multi_factor_authentication_enabled
+				) {
+					this.openMfaModal(data);
+				} else {
+					this.formSubmitted.emit(this.formData);
+					this.isLoading = true;
+				}
+			});
 		}
 	};
+
+	openMfaModal(data: any): void {
+		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
+		model.componentInstance.qrCode = data?.qrcode;
+		model.componentInstance.user = data?.user;
+		model.componentInstance.action = actions.verifyMultiFactorAuthentication;
+		this.isLoading = false;
+		model.result.then(result => {
+			if (result) {
+				this.formSubmitted.emit(this.formData);
+				this.isLoading = true;
+			}
+		});
+	}
+
+	loginByProvider(loginProvider: ServiceProvider): void {
+		if (this.isLoading) {
+			return;
+		}
+		if (loginProvider.name === LOGIN_PROVIDERS.FACEBOOK) {
+			this.facebookLoginSubmitted.emit();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.LINKEDIN) {
+			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
+		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
+			this.authService.loginToSSO();
+		}
+	}
 }

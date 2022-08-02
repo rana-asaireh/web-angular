@@ -1,4 +1,6 @@
 import { WithFullName } from './with-full-name.model';
+import { RoutingDoc } from '@shared/models/routing-doc';
+import { Admin } from './admin.model';
 
 export interface ApprovedByJobseeker {
 	approved: number;
@@ -9,12 +11,13 @@ export interface CreatedBy {
 	first_name: string;
 	middle_name: string;
 	last_name: string;
+	full_name?: string;
 }
 
 export interface Approver {
 	approved: number;
 	_id: string;
-	approver: string;
+	approver: Admin;
 	reason?: string;
 	shared_at: Date;
 	order: number;
@@ -29,6 +32,7 @@ export interface ApproversData extends WithFullName {
 	reason?: string;
 	shared_at: Date;
 	order: number;
+	approver: Admin;
 }
 export interface OfferLetter {
 	_id: string;
@@ -48,6 +52,7 @@ export interface HiringOfferModel {
 	approvers_first: boolean;
 	active_offer: boolean;
 	offer_letter: OfferLetter;
+	routing_doc: RoutingDoc;
 	offer_letter_content: string;
 	created_by: CreatedBy;
 	approvers: Approver[];
@@ -56,6 +61,7 @@ export interface HiringOfferModel {
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
 	job_seeker: JobSeeker;
-	Approvers: ApproversData[];
 	offer_file?: string;
+	routing_doc_file?: string;
+	approvers_updated?: boolean;
 }

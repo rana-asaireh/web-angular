@@ -4,7 +4,10 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
 import { map } from 'rxjs/operators';
-
+import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { CHECKLIST_STATUS_CODE, VISA_MANAGEMENT, VISA_STATUSES_KEYS } from '@shared/constants';
+import { Applicant } from '@shared/models/applicant';
+import { CheckListItem } from '@shared/models/stages.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -23,6 +26,10 @@ export class ChecklistActionService {
 				.replace('{application_id}', applicationId)
 				.replace('{stage_id}', stageId),
 		);
+	}
+
+	rejectedItemEmail(data: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.rejectedItemEmail, data);
 	}
 
 	/**
@@ -80,4 +87,39 @@ export class ChecklistActionService {
 				}),
 			);
 	}
+
+	isVisaNeeded(application: Applicant, item: CheckListItem): boolean {
+		const isVisaDropdown = item.input_definition?.type === VISA_MANAGEMENT;
+		const needsVisa =
+			isVisaDropdown &&
+			// if jobseeker current country of residence is not same as job location
+			(application.jobseeker.current_country_of_residence?._id !==
+				application.job_post.extra_details.job_country._id ||
+				// if jobseeker current country of residence is same as job location and visa is not transferable
+				(application.jobseeker.current_country_of_residence?._id ===
+					application.job_post.extra_details.job_country._id &&
+					(application.jobseeker.visa_status as any)?.key !==
+						VISA_STATUSES_KEYS.RESIDENT_VISA_TRANSFERABLE)) &&
+			// if jobseeker nationality is not same as job location
+			application.jobseeker.nationality?._id !== application.job_post.extra_details.job_country._id;
+
+		return isVisaDropdown && needsVisa;
+	}
+
+	checkIfCheckListWithUploadStageReady(checklistValues: ChecklistResponse[] | undefined): boolean | undefined {
+		const result = checklistValues?.every(this.checkAllCheckListWithUploadReady);
+		return result;
+	}
+	checkAllCheckListWithUploadReady = (checklist: ChecklistResponse) => {
+		return (
+			!checklist.actions ||
+			((checklist.actions[0]?.input_definition?.answer !== undefined ||
+				checklist.actions[0]?.file ||
+				checklist.actions[0]?.input_definition.dynamic_document) &&
+				(checklist.checklist.can_confirm.length
+					? checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.ACCEPTED ||
+					  checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.CONFIRMED
+					: true))
+		);
+	};
 }

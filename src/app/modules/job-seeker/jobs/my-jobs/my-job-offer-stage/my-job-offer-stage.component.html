@@ -5,7 +5,7 @@
 			*ngIf="!activeOffer.shared_with_candidate"
 		>
 			<span class="material-icons fs-60"> description </span>
-			<span class="font-weight-bold">
+			<span class="font-weight-bold text-center w-100">
 				{{ 'job_seeker.no_shared_offers' | translate }}
 			</span>
 		</div>
@@ -78,6 +78,7 @@
 
 	<ng-template #reasonModal>
 		<hyr-reason-input-modal
+			[enableNotifyCandidate]="false"
 			[config]="modalConfigInput"
 			(closeModal)="closeModal()"
 			(confirm)="modalConfirmed($event)"

@@ -1,11 +1,18 @@
 import { ActivatedRoute } from '@angular/router';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { Profile } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { COMPOSITE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
+import {
+	RegistrationForm,
+	RegistrationFormSection,
+	RegistrationFormStep,
+} from '@shared/models/registration-form.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ProfileService } from '../../../../job-seeker/profile/services/profile.service';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 
 @Component({
@@ -15,6 +22,8 @@ import { TagsService } from 'src/app/modules/job-seeker/profile/profile-componen
 })
 export class CandidateProfileComponent implements OnInit {
 	profile!: Profile;
+	customSections: RegistrationFormSection[] = [];
+	@Input() extendedFields: any = {};
 	applicantObject!: any;
 	actions = [
 		'rate_applicant',
@@ -33,6 +42,7 @@ export class CandidateProfileComponent implements OnInit {
 		public talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private tagsService: TagsService,
+		private profileService: ProfileService,
 	) {}
 
 	ngOnInit(): void {
@@ -52,12 +62,17 @@ export class CandidateProfileComponent implements OnInit {
 	loadCandidateData(id: string): void {
 		this.candidateSearchService.profile(id).subscribe(result => {
 			this.profile = result;
+			// call dynamic registration form fields schema just for new dynamic reg forms
+			if (result.registration_form?.dynamic_registration_form) {
+				this.getRegistrationFormDetails(result.registration_form._id);
+			}
 			this.applicantObject = this.generateApplicantObject(this.profile);
 		});
 	}
 
 	addTags(event: any): void {
 		const tags = this.tagsService.concatenateTags(event, this.profile);
+		this.profile.tags = [...tags];
 		this.submitTags(tags, this.profile._id);
 	}
 
@@ -73,5 +88,57 @@ export class CandidateProfileComponent implements OnInit {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	getRegistrationFormDetails(id: string): void {
+		this.profileService.getProfileSchema(id).subscribe((data: RegistrationForm) => {
+			const customSteps = data.steps
+				.map((step: RegistrationFormStep) => {
+					// generate array of custom field with custom composites and their children fields
+					return step.sections
+						.map((section: RegistrationFormSection) => {
+							const customFields: DynamicInput[] = [];
+							section.fields.forEach((field: DynamicInput) => {
+								// get the composite if at least on of its children is custom
+								if (field.type === COMPOSITE) {
+									const customCompositeFields: DynamicInput[] = [];
+									if (field.pre_defined) {
+										this.extendedFields[field.key] = field?.children?.filter(
+											(compositeField: DynamicInput) => {
+												return !compositeField.pre_defined;
+											},
+										);
+									}
+
+									// this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
+									if (!field.pre_defined) {
+										field.children?.forEach((compositeField: DynamicInput) => {
+											if (!compositeField.pre_defined) {
+												customCompositeFields.push(compositeField);
+											}
+										});
+										field.children = customCompositeFields;
+										if (field.children.length) {
+											customFields.push(field);
+										}
+									}
+								} else if (!field.pre_defined) {
+									customFields.push(field);
+								}
+							});
+							section.fields = customFields;
+
+							return section;
+						})
+						.filter((customSection: RegistrationFormSection) => {
+							return customSection.fields?.length;
+						});
+				})
+				.filter((customSection: RegistrationFormSection[]) => {
+					return customSection.length;
+				});
+			// flatten all steps sections into one array
+			this.customSections = [].concat.apply([], customSteps as any);
+		});
 	}
 }

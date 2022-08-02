@@ -21,7 +21,7 @@ import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/uti
 })
 export class DatepickerComponent implements OnInit, DoCheck {
 	dateModel: NgbDateStruct | null;
-	@Input() input: InputBase<string>;
+	@Input() input: InputBase<string | number[]>;
 	@Input() disabled = false;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dateSelected = new EventEmitter<any>();
@@ -63,6 +63,11 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			if (this.input.validation.max) {
 				this.maxDateFormatted = yearMonthDay(this.input.validation.max);
 			}
+		}
+		if (this.input.config?.days) {
+			this.form.controls[this.input.key].valueChanges.subscribe(value => {
+				this.input.value = value;
+			});
 		}
 	}
 
@@ -121,5 +126,31 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.maxErrorMsg = false;
 			this.validateMax();
 		}
+	}
+
+	onDayClicked(date: NgbDateStruct): void {
+		const value = [...(this.input.value || [])];
+		const index = value.indexOf(date.day);
+		if (index === -1) {
+			value.push(date.day);
+		} else {
+			value.splice(index, 1);
+		}
+		this.form.patchValue({
+			[this.input.key]: value,
+		});
+	}
+
+	isSelected(date: NgbDateStruct): boolean {
+		const currentValue = this.form.value[this.input.key];
+		if (currentValue) {
+			return currentValue.findIndex((day: number) => day === date.day) >= 0;
+		}
+
+		return false;
+	}
+
+	defaultMarkDisabled(): boolean {
+		return false;
 	}
 }

@@ -1,15 +1,16 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AgencyDocument } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { AgencyService } from '../services/agency.service';
 import { AgencyDocumentModalComponent } from './agency-document-modal/agency-document-modal.component';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-agency-shared-documents',
@@ -29,7 +30,6 @@ export class AgencySharedDocumentsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-		private filesService: FilesService,
 	) {}
 
 	ngOnInit(): void {
@@ -86,8 +86,9 @@ export class AgencySharedDocumentsComponent implements OnInit {
 	}
 
 	downloadFile(document: AgencyDocument): void {
-		this.filesService.getFile(document.file_key).subscribe(res => {
-			downloadFileUsingBlob(document.file_key, res);
-		});
+		downloadFile(
+			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file_key)),
+			document.file_key,
+		);
 	}
 }

@@ -10,10 +10,11 @@
 </div>
 
 <div class="modal-footer justify-content-center border-0 py-3">
-	<button type="button" class="btn btn-outline-primary px-2" (click)="modal.dismiss()">
-		{{ 'others.cancel' | translate }}
-	</button>
-	<button type="button" [disabled]="formGroup.invalid" ngbAutofocus class="btn btn-primary px-4" (click)="submit()">
-		{{ 'others.ok' | translate }}
-	</button>
+	<hyr-button
+		classes="btn-outline-primary"
+		type="button"
+		(click)="modal.dismiss()"
+		label="others.cancel"
+	></hyr-button>
+	<hyr-button classes="btn-primary" type="button" ngbAutofocus (click)="submit()" label="others.ok"></hyr-button>
 </div>

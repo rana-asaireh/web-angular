@@ -5,10 +5,13 @@ import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { A4_SIZE, PX_TO_CM } from '@shared/constants';
 import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
+import { FilesService } from '@shared/services/files.service.js';
+import { apiPaths } from '@shared/api-paths.js';
 
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
 }
+declare var CKEDITOR: CKEditor4.Editor;
 @Component({
 	selector: 'hyr-editor',
 	templateUrl: './editor.component.html',
@@ -22,14 +25,18 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Input() editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript',
-		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'autogrow'],
 		autoGrow_minHeight: 250,
 		autoGrow_maxHeight: 800,
+		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
 	};
 	data = '';
 	editor: ClassicEditor;
 
-	constructor(private translateService: TranslateService, public editorService: EditorService) {}
+	constructor(
+		private translateService: TranslateService,
+		public editorService: EditorService,
+		private filesService: FilesService,
+	) {}
 
 	ngOnInit(): void {
 		const context = window as Window;
@@ -54,12 +61,10 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	// emit change input event with the new content
 	inputChanged({ editor }: CKEditor4.EventInfo): void {
-		if (editor?.getData()) {
-			setTimeout(() => {
-				this.changed.emit(editor?.getData());
-				this.generatePageBreaks();
-			});
-		}
+		setTimeout(() => {
+			this.changed.emit(editor?.getData());
+			this.generatePageBreaks();
+		});
 	}
 
 	generatePageBreaks(): void {
@@ -85,5 +90,46 @@ export class EditorComponent implements OnInit, OnChanges {
 				document.querySelector('.separator-container')?.appendChild(sep);
 			}
 		}
+	}
+
+	ckeditorLoaded(): void {
+		CKEDITOR.plugins.add('simpleImageUpload', {
+			init: (editor: any) => {
+				const insertImageElement = (fileKey: string): void => {
+					const imageElement = editor.document.createElement('img');
+					imageElement.setAttribute(
+						'src',
+						apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
+					);
+					editor.insertElement(imageElement);
+				};
+				const fileDialog = document.createElement('input');
+				fileDialog.type = 'file';
+				fileDialog.accept = 'image/*';
+				fileDialog.multiple = true;
+				fileDialog.onchange = () => {
+					if (fileDialog.files?.length) {
+						Array.from(fileDialog.files).forEach(file => {
+							this.filesService
+								.uploadFile(file, true)
+								.subscribe((uploadResponse: { file_key: string }) => {
+									insertImageElement(uploadResponse.file_key);
+								});
+						});
+					}
+				};
+				editor.ui.addButton('SimpleImageUpload', {
+					label: 'Upload Image',
+					command: 'openDialog',
+					toolbar: 'insert,0',
+					icon: '/assets/svg/upload-cloud-line.svg',
+				});
+				editor.addCommand('openDialog', {
+					exec: (): void => {
+						fileDialog.click();
+					},
+				});
+			},
+		});
 	}
 }

@@ -73,6 +73,7 @@ export interface Unit {
 	__v?: number;
 	number_of_children?: number;
 	translations: Translation;
+	can_assign_recruiter?: boolean;
 }
 
 export interface OrgStructureUnitModel extends PaginatedResponse {

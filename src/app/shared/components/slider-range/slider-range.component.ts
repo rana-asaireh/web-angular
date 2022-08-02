@@ -9,13 +9,13 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 	constructor() {}
 	@Output() changed = new EventEmitter();
 	@Input() step = 1;
-	@Input() min = 0;
-	@Input() max = 10000;
+	@Input() min: undefined | number = 0;
+	@Input() max: undefined | number = 10000;
 	@Input() showPlusOnMax = false;
 	@Input() fromValue: number | undefined;
 	@Input() toValue: number | undefined;
-	from = 0;
-	to = 10000;
+	@Input() from: undefined | number = 0;
+	@Input() to: undefined | number = 10000;
 
 	ngOnInit(): void {
 		this.from = this.fromValue ? this.fromValue : this.min;
@@ -23,14 +23,14 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.fromValue && this.fromValue !== null && this.fromValue !== undefined) {
+		if (changes.fromValue && this.fromValue !== null && this.fromValue !== undefined && this.min) {
 			if (this.fromValue < this.min) {
 				this.from = this.min;
 			} else {
 				this.from = this.fromValue;
 			}
 		}
-		if (changes.toValue && this.toValue !== null && this.toValue !== undefined) {
+		if (changes.toValue && this.toValue !== null && this.toValue !== undefined && this.max) {
 			if (this.toValue > this.max) {
 				this.to = this.max;
 			} else {
@@ -44,7 +44,7 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 	}
 
 	sliderChanged(): void {
-		if (this.from > this.to) {
+		if (this.from && this.to && this.from > this.to) {
 			[this.from, this.to] = [this.to, this.from];
 		}
 		let toEqualsMax = false;

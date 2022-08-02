@@ -8,6 +8,7 @@ export interface Admin {
 	first_name: string;
 	middle_name: string;
 	last_name: string;
+	full_name: string;
 	email: string;
 	created_at: Date;
 	updated_at?: Date;
@@ -23,7 +24,10 @@ export interface Admin {
 	preferred_lang?: string;
 	org_structures: any[];
 	job_seeker_sequential_id?: number;
+	admin_org_structures: any[];
 	__v: number;
+	can_request_job?: boolean;
+	can_receive_applicant?: boolean;
 }
 
 export interface AdminsList {

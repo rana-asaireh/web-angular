@@ -7,12 +7,27 @@
 					<div>
 						<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
 						<span class="font-weight-bold mr-1"> {{ sharedOffer.created_by | fullName }} </span>
-						<span class="mr-1">{{ 'talent_acquisition.has_shared_offer' | translate }}</span>
-						<div class="d-inline-block" *ngIf="sharedOffer.offer_letter">
+						<span class="mr-1" *ngIf="!sharedOffer.routing_doc_file">{{
+							'talent_acquisition.has_shared_offer' | translate
+						}}</span>
+						<span class="mr-1" *ngIf="sharedOffer.routing_doc_file">{{
+							'talent_acquisition.has_shared_routing_doc' | translate
+						}}</span>
+						<div class="d-inline-block" *ngIf="sharedOffer.offer_letter || sharedOffer.routing_doc">
 							<hyr-button
 								classes="btn-sm px-0 font-weight-bold"
-								[label]="sharedOffer.offer_letter.name"
-								(clicked)="previewOffer(sharedOffer.offer_file)"
+								[label]="
+									sharedOffer.routing_doc_file
+										? sharedOffer.routing_doc.name
+										: sharedOffer.offer_letter.name
+								"
+								(clicked)="
+									previewOffer(
+										sharedOffer.routing_doc_file
+											? sharedOffer.routing_doc_file
+											: sharedOffer.offer_file
+									)
+								"
 							></hyr-button>
 						</div>
 						<span class="mr-1">{{ 'talent_acquisition.with_you' | translate }}</span>
@@ -107,6 +122,7 @@
 	</div>
 	<ng-template #reasonModal>
 		<hyr-reason-input-modal
+			[enableNotifyCandidate]="false"
 			[config]="modalConfigInput"
 			(closeModal)="closeModal()"
 			(confirm)="modalConfirmed($event)"

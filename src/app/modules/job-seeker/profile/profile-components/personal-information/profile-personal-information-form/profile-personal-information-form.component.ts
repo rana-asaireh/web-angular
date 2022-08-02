@@ -7,7 +7,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { Language, Profile } from '@shared/models/profile.model';
-import { DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS } from '@shared/constants';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, HIDDEN_FIELDS, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
@@ -15,6 +15,7 @@ import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { List } from '@shared/models/dropdown-values.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -113,6 +114,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			],
 		},
 	});
+	countryOfIssue: DynamicInput | undefined = undefined;
 	homeAddress = new TextBox({
 		key: 'home_address',
 		label: 'job_seeker.home_address',
@@ -178,8 +180,19 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		if (this.sectionFormData) {
 			const data: any = {};
 			this.sectionFormData.forEach((item: any) => {
-				if (this.personalInformationForm.controls[item.name]) {
-					if (item.value instanceof Object) {
+				// TODO :: to be removed after create dynamic profile
+				if (item.name === 'country_of_issue') {
+					this.countryOfIssue = {
+						key: 'country_of_issue',
+						placeholder: '',
+						label: 'job_seeker.country_of_issue',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+						dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						answer: item.value._id,
+					};
+				} else if (this.personalInformationForm.controls[item.name]) {
+					if (item.value._id) {
 						data[item.name] = item.value._id;
 						if (item.name === 'languages') {
 							data[item.name] = item.value.map((language: Language) => {

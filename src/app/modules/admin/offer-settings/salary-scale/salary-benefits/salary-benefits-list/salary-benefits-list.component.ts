@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryBenefitsService } from '../service/salary-benefits.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',

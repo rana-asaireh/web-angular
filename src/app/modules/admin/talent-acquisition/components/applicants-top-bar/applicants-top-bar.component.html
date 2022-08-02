@@ -1,22 +1,24 @@
 <div class="d-md-flex flex-wrap justify-content-md-between">
 	<div class="d-md-flex mx-n1">
 		<hyr-button
+			*ngIf="canViewSuggestedCandidates()"
 			icon="perm_identity"
-			classes="btn-sm fs-12 bg-white mx-1"
+			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.suggested_Candidates"
 			[routerLink]="['/admin/talent-acquisition/suggested-candidates/' + jobId]"
 		></hyr-button>
 		<!--TODO:: this should be refactored to depend on actions-->
 		<hyr-button
-			*ngIf="activeStage?._id && !activeStage?.final_stage"
+			*ngIf="activeStage?._id && !activeStage?.final_stage && canBulkFeedback"
 			icon="app_registration"
-			classes="btn-sm fs-12 bg-white mx-1"
+			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.bulk_feedback"
 			(clicked)="showModal(bulkFeedbackModal, 'md')"
 		></hyr-button>
 		<hyr-button
+			*ngIf="canUploadCv()"
 			icon="upload_file"
-			classes="btn-sm fs-12 bg-white mx-1"
+			classes="fs-12 bg-white mx-1"
 			label="talent_acquisition.upload_cv"
 			(clicked)="showModal(uploadCvModal, 'xl')"
 		></hyr-button>
@@ -24,21 +26,44 @@
 	<div class="d-flex">
 		<hyr-button
 			*ngIf="interviewStage"
-			classes="btn-sm btn-primary fs-12 mx-1"
+			classes="btn-primary fs-12 mx-1"
 			label="talent_acquisition.Invitations_details"
 			(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
 		></hyr-button>
 		<hyr-button
-			classes="btn-sm btn-primary fs-12 mx-1"
+			*ngIf="canViewAnalytics()"
+			classes="btn-primary fs-12 mx-1"
 			label="talent_acquisition.applicant_analysis"
 			routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
 		></hyr-button>
 		<hyr-button
 			*ngIf="jobQuestionnaireId"
-			classes="btn-sm btn-primary fs-12"
+			classes="btn-primary fs-12"
 			label="talent_acquisition.questionnaire_filtering"
 			(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
 		></hyr-button>
+		<hyr-button
+			*ngIf="canUpdateScoringCriteria"
+			classes="bg-white mx-1 fs-12"
+			label="settings.sorting_criteria.update_criteria_value"
+			(clicked)="updateScoringCriteria()"
+		></hyr-button>
+
+		<div class="d-flex">
+			<hyr-dynamic-input-painter
+				class="mr-1"
+				[formGroup]="formGroup"
+				[inputData]="sortApplicantsByList"
+				(dropDownChanged)="sortApplicantsBy($event)"
+			></hyr-dynamic-input-painter>
+			<div class="order-btn-container">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="sortTypeInput"
+					(checkboxUpdated)="sortTypeChanged($event)"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
 	</div>
 </div>
 <div *ngIf="filters.length" class="fs-14 px-2">
@@ -87,4 +112,13 @@
 		[activeStage]="activeStage._id"
 		(closeModal)="closeModal()"
 	></hyr-bulk-interview-details-modal>
+</ng-template>
+
+<!--Sorting Criteria modal-->
+<ng-template #sortingCriteriaModal>
+	<hyr-sorting-criteria-modal
+		[jobId]="jobId"
+		[selectedCriteriasList]="scoringCriteriaClone"
+		(closeModal)="closeModal()"
+	></hyr-sorting-criteria-modal>
 </ng-template>

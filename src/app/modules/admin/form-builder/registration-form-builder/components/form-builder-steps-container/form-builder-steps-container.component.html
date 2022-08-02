@@ -1,0 +1,27 @@
+<ng-container *ngFor="let step of formSteps; let index = index">
+	<div *ngIf="index === activeStepNumber" class="animated animatedFadeInUp fadeInUp">
+		<div class="d-flex justify-content-end w-100 mt-2 px-3" *ngIf="formSteps.length > 1">
+			<hyr-button
+				(clicked)="removeStepClicked.emit(index)"
+				type="button"
+				classes="btn-outline-danger btn-sm"
+				label="settings.form_builder.remove_step"
+			></hyr-button>
+		</div>
+		<hyr-form-builder-step-template
+			[formStepSections]="formSteps[activeStepNumber].sections"
+			[formSectionArray]="formSectionArray"
+			[activeStepNumber]="activeStepNumber"
+			[mainRegistrationFormGroup]="mainRegistrationFormGroup"
+			(itemMoved)="itemMoved.emit($event)"
+			(itemDroppedInMainFormTemplate)="itemDroppedInMainFormTemplate.emit($event)"
+			(itemDroppedInFormTemplateSection)="itemDroppedInFormTemplateSection.emit($event)"
+			(addNewSectionButtonClicked)="addNewSectionButtonClicked.emit()"
+			(removeSectionClicked)="removeSectionClicked.emit($event)"
+			(moveUpSectionClicked)="moveUpSectionClicked.emit($event)"
+			(moveDownSectionClicked)="moveDownSectionClicked.emit($event)"
+			(sectionUpdated)="sectionUpdated.emit($event)"
+			(dragStarted)="dragStarted.emit($event)"
+		></hyr-form-builder-step-template>
+	</div>
+</ng-container>

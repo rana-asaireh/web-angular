@@ -4,6 +4,8 @@ import { InputBase } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { DEBOUNCE_TIME } from '@shared/constants';
+import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-dropdown',
@@ -11,7 +13,7 @@ import { DEBOUNCE_TIME } from '@shared/constants';
 	styleUrls: ['./dropdown.component.scss'],
 })
 export class DropdownComponent implements OnInit, OnChanges {
-	menuModel: null | string = null;
+	menuModel: undefined | string | string[];
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
@@ -29,7 +31,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
 
-	constructor() {
+	constructor(private skillService: SkillsService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -65,8 +67,20 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	changed(id: string): void {
-		// TODO :: should update dependent components
-		this.dropdownChanged.emit({ id, input: this.input });
+		if (
+			this.input.config?.allOption &&
+			this.input.config?.multiple &&
+			id.includes(this.input.config?.allOption?._id)
+		) {
+			this.form.patchValue({
+				[this.input.key]: [this.input.config?.allOption?._id],
+			});
+			// TODO :: should update dependent components
+			this.dropdownChanged.emit({ id: [this.input.config?.allOption?._id], input: this.input });
+		} else {
+			// TODO :: should update dependent components
+			this.dropdownChanged.emit({ id, input: this.input });
+		}
 	}
 
 	removed(id: string): void {
@@ -83,6 +97,44 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	// for tags menu
 	addNewTag(name: string): any {
+		//  TODO:: generic request for all dropdown values, the code of skill service should be removed when backend is reimplemented and should be replaced with the code below
+		// this.dropdownListService
+		// 			.createItem(this.dropdownKey, {
+		// 				name: valueToLookFor,
+		// 				type: USER_TYPES.JOB_SEEKER,
+		// 				order: 0,
+		// 				job_seeker: valueToLookFor,
+		// 			})
+		// 			.subscribe(data => {
+		// 							this.input.options?.unshift({
+		// 			id: this.input.options.length,
+		// 			key: data._id,
+		// 			value: data.job_post,
+		// 		});
+
+		// 		resolve({
+		// 			id: this.input?.options?.length,
+		// 			key: data._id,
+		// 			value: data.job_post,
+		// 		});
+		// 	});
+		if (this.input?.config?.can_accept_custom_values) {
+			return new Promise(resolve => {
+				this.skillService.createStatus(name, USER_TYPES.JOB_SEEKER, 0).subscribe(data => {
+					this.input.options?.unshift({
+						id: this.input.options.length,
+						key: data._id,
+						value: data.job_post,
+					});
+
+					resolve({
+						id: this.input?.options?.length,
+						key: data._id,
+						value: data.job_post,
+					});
+				});
+			});
+		}
 		return name;
 	}
 
@@ -96,11 +148,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		// init the value
-		if (this.input.value) {
-			this.menuModel = this.input.value;
-		}
-
 		// max time to hide loader if no options available
 		setTimeout(() => {
 			this.isLoaderHidden = true;
@@ -108,6 +155,10 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		// init the value
+		if (this.input.value) {
+			this.menuModel = this.input.value;
+		}
 		// if currentOption property available in config and the current value not available in options list , then will push it
 		if (changes.input && changes.input.currentValue.config && changes.input.currentValue.config.currentOption) {
 			let currentOptions: any = [];

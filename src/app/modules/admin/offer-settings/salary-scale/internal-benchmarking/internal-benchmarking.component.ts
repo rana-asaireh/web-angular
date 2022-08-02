@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { CSV_EXTENSIONS, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -9,6 +9,7 @@ import { InternalBenchmarkService } from './service/internal-benchmark.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-internal-benchmarking',
@@ -27,6 +28,7 @@ export class InternalBenchmarkingComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			accept: '.csv',
+			extensions: CSV_EXTENSIONS,
 			icon: 'upload_file',
 			classes: 'text-primary fs-18',
 		},

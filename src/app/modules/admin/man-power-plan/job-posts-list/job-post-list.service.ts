@@ -1,12 +1,11 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { ADMIN_ROLES, FIXED_ROLES, JOB_POST_ITEM_ACTIONS, JOB_STATUS, LANGUAGE } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
 import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
-
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -16,17 +15,33 @@ import { upperCase } from '@shared/utilities/string';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { Approver } from '@shared/models/approver.model';
 import { Admin } from '@shared/models/admin.model';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { JOB_STATUS } from '@shared/constants/jobs';
+import { JobAction } from '@shared/models/job-post-item.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostListService {
 	allJobPostActions = [
+		{
+			key: JOB_POST_ITEM_ACTIONS.GENERATE_REPORT,
+			label: 'man_power_plan.generate_report',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			permission: [ADMIN_ROLES.JOB_POST_REPORT],
+			confirmationLabel: 'man_power_plan.generate_report',
+			icon: 'assignment',
+		},
 		{ key: JOB_POST_ITEM_ACTIONS.CREATE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
 			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
 			label: 'man_power_plan.request_job',
-			roles: [FIXED_ROLES.hiring_manager.key],
+			roles: () => {
+				return (
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+					this.currentUserService.getUserData().user.can_request_job
+				);
+			},
 			permission: [ADMIN_ROLES.JOB_POST_REQUEST_JOB],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 		},
@@ -58,6 +73,14 @@ export class JobPostListService {
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key],
 			icon: 'visibility',
+			permission: ADMIN_ROLES.JOB_POST_DETAILS,
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS,
+			label: 'man_power_plan.export_applications',
+			roles: [FIXED_ROLES.recruiter.key],
+			icon: 'file_download',
+			permission: ADMIN_ROLES.JOB_APPLICATION_EXPORT,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
@@ -65,6 +88,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
 			icon: 'block',
+			permission: ADMIN_ROLES.JOB_POST_ON_HOLD,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
@@ -72,6 +96,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
 			icon: 'remove',
+			permission: ADMIN_ROLES.JOB_POST_CANCEL,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
@@ -79,6 +104,7 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
 			icon: 'close',
+			permission: ADMIN_ROLES.JOB_POST_CLOSE,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB,
@@ -123,6 +149,12 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS,
+			label: 'man_power_plan.details',
+			roles: [FIXED_ROLES.hiring_manager.key || FIXED_ROLES.recruiter.key],
+			icon: 'visibility',
+		},
 	];
 
 	constructor(
@@ -142,6 +174,18 @@ export class JobPostListService {
 
 	update(id: string, data: JobPost): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.update.replace('{job_post_id}', id)}`, data);
+	}
+
+	assignRecruiter(id: string, data: []): Observable<any> {
+		return this.http.put(`${apiPaths.admin.jobPosting.assignRecruiter.replace('{job_post_id}', id)}`, data);
+	}
+
+	bulkAssignRecruiter(data: any): Observable<any> {
+		return this.http.post(apiPaths.admin.jobPosting.bulkAssignRecruiter, data);
+	}
+
+	getOrgStructuresRecruiters(data: string[]): Observable<any> {
+		return this.http.post(`${apiPaths.admin.jobPosting.getOrgStructuresRecruiters}`, data);
 	}
 
 	getStatuses(): Observable<any> {
@@ -217,6 +261,14 @@ export class JobPostListService {
 		);
 	}
 
+	getAllPendingJobs(body: { ids: string[]; lang?: string; reason?: string; fetch_only: boolean }): Observable<any> {
+		return this.http.put(apiPaths.admin.jobPosting.getAllPendingJobs, body).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	getAdminById(id: string): Observable<any> {
 		const url = `${apiPaths.admin.jobPosting.getAdminById.replace('{id}', id)}`;
 		return this.http.get(url).pipe(
@@ -252,9 +304,13 @@ export class JobPostListService {
 					hasPermission = this.currentUserService.hasPermission(action.permission);
 				}
 			}
-			hasRole = roles.some(role => {
-				return (action.roles as string[]).indexOf(role) > -1;
-			});
+			if (typeof action.roles === 'function') {
+				hasRole = !!action.roles();
+			} else {
+				hasRole = roles.some(role => {
+					return (action.roles as string[]).indexOf(role) > -1;
+				});
+			}
 			return hasPermission || hasRole;
 		});
 	}
@@ -296,7 +352,8 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.REQUESTED_CANCELLED) {
@@ -314,7 +371,9 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY ||
 					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
-					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER
+					action.key === JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED) {
@@ -324,7 +383,9 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
-					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ON_HOLD) {
@@ -334,14 +395,19 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
-					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_CANCELLED) {
 			// details
 			return actionsBasedOnRole.filter(action => {
 				return (
-					action.key === JOB_POST_ITEM_ACTIONS.DETAILS || action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST ||
+					action.key === JOB_POST_ITEM_ACTIONS.EXPORT_APPLICATIONS ||
+					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
 		} else {
@@ -357,7 +423,10 @@ export class JobPostListService {
 		const jobPostApproved = this.isJobPostApproved(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
-		const currentUserActionTurn = superAdmin || this.isCurrentUserActionTurn(jobPost);
+		const currentUserActionTurn =
+			superAdmin ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
+			this.isCurrentUserActionTurn(jobPost);
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
 			!superAdminTookAction &&
@@ -365,13 +434,15 @@ export class JobPostListService {
 			!jobPostApproved &&
 			currentUserActionTurn &&
 			(superAdmin ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
 				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
 				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return (
 					action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB) ||
-					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB)
+					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB) ||
+					action.key.includes(JOB_POST_ITEM_ACTIONS.DETAILS)
 				);
 			});
 		}
@@ -383,7 +454,8 @@ export class JobPostListService {
 					return recruiter._id === this.currentUserService.getUserData().user._id;
 				}) ||
 				(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-					!jobPost.basic_details.recruiters.length))
+					!jobPost.basic_details.recruiters.length) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH))
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
@@ -432,9 +504,8 @@ export class JobPostListService {
 			);
 	}
 
-	getBulkJobPostTemplate(): Observable<any> {
-		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
-		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate, { headers, responseType: 'blob' }).pipe(
+	getBulkJobPostTemplate(params: {}): Observable<any> {
+		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -479,6 +550,13 @@ export class JobPostListService {
 		);
 	}
 
+	shareJobViaEmail(data: { email: string; jobId: string }): Observable<any> {
+		return this.http.post(apiPaths.admin.jobPosting.shareWithJobSeekerViaEmail, {
+			email: data.email,
+			jobId: data.jobId,
+		});
+	}
+
 	reShareWithJobPostingProviders(payload: ShareJobRequestModel[]): Observable<ShareJobRequestModel[]> {
 		return this.http.put(apiPaths.admin.jobPosting.reShareWithJobPostingProviders, payload).pipe(
 			map((data: any) => {
@@ -487,11 +565,23 @@ export class JobPostListService {
 		);
 	}
 
-	exportDashboardJobs(params: string): Observable<{ file_key: string }> {
-		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`).pipe(
+	exportDashboardJobs(params: string): Observable<object> {
+		return this.http.get(`${apiPaths.admin.jobPosting.exportDashboardJobs}?${params}`);
+	}
+
+	generateJobReport(id: string): Observable<{ file_key: string }> {
+		return this.http.get(`${apiPaths.admin.jobPosting.jobReport.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
 		);
+	}
+
+	exportApplications(params: any): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.jobPosting.exportApplications, { params });
+	}
+
+	canShareJob(actions: JobAction[]): JobAction[] {
+		return actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_WITH_JOB_PROVIDER);
 	}
 }

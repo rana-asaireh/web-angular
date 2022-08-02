@@ -8,6 +8,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { IMAGE_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-website-social-media-form',
@@ -25,6 +26,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 		},
 		validation: { required: true },

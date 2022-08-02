@@ -1,7 +1,7 @@
 import { FormGroup } from '@angular/forms';
 import { EducationModalComponent } from './education-modal/education-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
 	selector: 'hyr-education',
@@ -9,8 +9,8 @@ import { Component } from '@angular/core';
 	styleUrls: ['./education.component.scss'],
 })
 export class EducationComponent extends ProfileBaseComponent {
+	@Input() extendedFields: any;
 	formGroup = new FormGroup({});
-
 	schema = {
 		education_information: {
 			existed: false,
@@ -35,6 +35,6 @@ export class EducationComponent extends ProfileBaseComponent {
 	}
 
 	openModal(): void {
-		super.openModal(EducationModalComponent, 'education_information', this.currentFields);
+		super.openModal(EducationModalComponent, 'education_information', this.currentFields, this.extendedFields);
 	}
 }

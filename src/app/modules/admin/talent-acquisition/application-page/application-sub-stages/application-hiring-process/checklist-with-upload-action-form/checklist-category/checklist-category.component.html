@@ -8,12 +8,14 @@
 			<!-- Checklist item -->
 			<hyr-checklist-item
 				*ngIf="currentStage"
+				[jobPost]="jobPost"
 				[item]="item"
 				[currentStage]="currentStage"
 				[currentCategory]="category"
 				[application]="application"
 				[itemValue]="getChecklistItemValueById(item._id)"
 				(checklistItemUpdated)="checklistItemUpdated.emit()"
+				(documentUpdated)="documentUpdated.emit($event)"
 			></hyr-checklist-item>
 		</div>
 	</ng-container>

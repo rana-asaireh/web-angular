@@ -12,7 +12,7 @@
 				{{ jobDetails?.basic_details?.org_structure?.name }}
 			</span>
 			<span class=""
-				>{{ jobDetails?.extra_details?.job_city?.job_post }}
+				>{{ jobDetails?.extra_details?.job_city | joinArray }}
 				<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
 				{{ jobDetails?.extra_details?.job_country?.job_post }}</span
 			>
@@ -32,14 +32,20 @@
 					classes="btn-primary"
 					(clicked)="applyJob()"
 					*ngIf="
-						!currentUserService.isCurrentUserLoggedIn() ||
-						(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
+						canApply &&
+						(!currentUserService.isCurrentUserLoggedIn() ||
+							(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))
 					"
 				></hyr-button>
 				<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails.applied">{{
 					'job_seeker.applied' | translate
 				}}</label>
-				<hyr-button classes="btn-primary ml-2" icon="share" (clicked)="openSocialSharePopup()"></hyr-button>
+				<hyr-button
+					*ngIf="canShare"
+					classes="btn-primary ml-2"
+					icon="share"
+					(clicked)="openSocialSharePopup()"
+				></hyr-button>
 			</div>
 		</div>
 	</div>
@@ -50,11 +56,6 @@
 				<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
 					<h6 class="text-capitalize">
 						{{ 'job_seeker.' + item.label | translate }}
-						{{
-							item.label === 'monthly_salary_range'
-								? '(' + websiteSettingsData.default_currency + ')'
-								: ''
-						}}
 					</h6>
 					<span
 						class="fs-14 text-capitalize"
@@ -68,6 +69,10 @@
 					}}</span>
 					<span class="fs-14" *ngIf="item.label === 'driving_license'">
 						{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
+					</span>
+					<span *ngIf="item.extraValue"> - </span>
+					<span class="fs-12 font-italic" *ngIf="item.extraValue">
+						{{ item.extraValue }}
 					</span>
 				</div>
 			</div>
@@ -112,29 +117,25 @@
 				class="col-md-2 m-2 py-4 d-flex flex-column primary-radius primary-border justify-content-center align-items-center"
 				*ngFor="let benefit of jobDetails?.extra_details?.benefits"
 			>
-				<div class="bg-white mb-3">
+				<div class="bg-white mb-3" *ngIf="benefit.icon">
 					<img
-						*ngIf="benefit.icon"
 						draggable="false"
-						[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
+						[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(benefit.icon))"
 						alt=""
 						(error)="benefit.imageLoadError = true"
 					/>
 				</div>
-				<div
-					class="d-inline-block mw-75 text-truncate font-weight-bold text-black"
-					[ngbTooltip]="benefit.job_post"
-				>
+				<div class="font-weight-bold text-black">
 					{{ benefit.job_post }}
 				</div>
 			</div>
 		</div>
 	</div>
-	<div class="row no-gutters mt-4" *ngIf="jobDetails?.job_extra_fields?.length">
+	<div class="row no-gutters mt-4" *ngIf="extraFields?.length">
 		<div class="page-head mb-3">
 			{{ 'man_power_plan.extra_fields' | translate }}
 		</div>
-		<div class="col-md-6 col-lg-3 mb-2" *ngFor="let field of ExtraFields">
+		<div class="col-md-6 col-lg-3 mb-2" *ngFor="let field of extraFields">
 			<div class="h-100 my-1 mx-1 p-3 bg-white primary-border primary-radius main-info-card">
 				<h6 class="text-capitalize">
 					{{ field.label | translate }}

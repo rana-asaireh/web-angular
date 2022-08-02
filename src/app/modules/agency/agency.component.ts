@@ -3,13 +3,15 @@ import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AgencyService } from './services/agency.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { ADMIN_ROLES, LANGUAGE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
+import { LANGUAGE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { SubmitAgencyModalComponent } from './submit-agency-modal/submit-agency-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-agency',
@@ -117,7 +119,13 @@ export class AgencyComponent implements OnInit {
 		this.addAgencyModalReference.componentInstance.agency = this.agency;
 
 		this.addAgencyModalReference.result.then(
-			() => {
+			(value: any) => {
+				this.agencyService.updateAgency(value.value, this.agencyId).subscribe(() => {
+					this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
 				this.getAgencyDetails(this.agencyId);
 			},
 			() => {},

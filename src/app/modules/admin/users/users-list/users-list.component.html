@@ -1,13 +1,17 @@
 <div class="user-list-container h-100 d-flex flex-column" *ngIf="loaded">
-	<div *ngIf="usersList && usersList.page" class="page-head mb-2">
-		<h2 class="fs-20 text-capitalize">{{ 'settings.admin.users.all_users' | translate }}</h2>
-		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+	<div *ngIf="usersList && usersList.page" class="page-head mb-2 align-items-start">
+		<h2 class="fs-20 text-capitalize text-nowrap mr-md-2">{{ 'settings.admin.users.all_users' | translate }}</h2>
+		<div
+			class="d-flex flex-wrap form-control-md flex-column flex-md-row align-content-start justify-content-end align-items-md-center"
+		>
 			<hyr-search-bar
 				class="mr-0 mr-sm-1"
 				(formSubmitted)="submitSearch($event)"
 				[isLoading]="searchLoading"
 				[form]="form"
 				filter="active"
+				[extraFilters]="extraFilters"
+				(extraFilterSearch)="orgStructureSearch($event)"
 			></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
@@ -107,6 +111,20 @@
 									(clicked)="showFixedRoleDescription(role)"
 								></hyr-button>
 								<span class="mx-1" *ngIf="i < user.roles.length - 1">|</span>
+							</span>
+						</div>
+					</div>
+					<div class="row user-roles" *ngIf="user.admin_org_structures && user.admin_org_structures.length">
+						<div class="col-12 user-roles-title">
+							{{ 'settings.admin.users.org_structures_title' | translate }}
+						</div>
+						<div class="col-12 d-flex flex-wrap align-items-center">
+							<span
+								*ngFor="let orgStructure of user.admin_org_structures; let i = index"
+								class="user-roles-text text-capitalize text-primary d-flex align-items-center"
+							>
+								<span>{{ orgStructure.name }}</span>
+								<span class="mx-1" *ngIf="i + 1 != user.admin_org_structures?.length">|</span>
 							</span>
 						</div>
 					</div>

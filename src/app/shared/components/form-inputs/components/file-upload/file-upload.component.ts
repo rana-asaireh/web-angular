@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -6,7 +16,7 @@ import { FilePickerComponent, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
-import { FILE_MAX_SIZE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ALL_EXTENSIONS, FILE_MAX_SIZE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Observable, of } from 'rxjs';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -16,7 +26,7 @@ import { TranslateService } from '@ngx-translate/core';
 	templateUrl: './file-upload.component.html',
 	styleUrls: ['./file-upload.component.scss'],
 })
-export class FileUploadComponent implements OnInit, OnChanges {
+export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	showDeleteIcon = false;
 	adapter = new FileUploadAdapter(this.httpClient);
 	@Input() input: InputBase<any>;
@@ -26,6 +36,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	@Output() uploadStarted = new EventEmitter<any>();
 	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
 	maxFileSize = FILE_MAX_SIZE;
+	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
 
 	constructor(
@@ -53,7 +64,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
-		if (changes.input && changes.input.currentValue && changes.input.currentValue.value) {
+		if (changes.input.currentValue.value && this.input.config?.showPreviewContainer) {
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
 					this.uploader.files = [
@@ -68,9 +79,16 @@ export class FileUploadComponent implements OnInit, OnChanges {
 		}
 	}
 
+	ngAfterViewInit(): void {
+		if (this.input.config?.isReadOnly) {
+			const uploaderId = document.querySelector('#' + this.input.key) as any;
+			const uploadInput = uploaderId.querySelector('#fileInput') as any;
+			uploadInput.disabled = true;
+		}
+	}
+
 	fileAdded(): void {
 		if (this.uploader) {
-			this.form?.controls[this.input?.key]?.setValue(this.uploader.files.map(file => file.fileName).join(','));
 			this.uploadStarted.emit({});
 		}
 	}
@@ -81,12 +99,14 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	}
 
 	validationFailed(validationError: ValidationError): void {
-		this.toastService.show(
-			this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
-				size: this.input?.config?.fileMaxSize || this.maxFileSize,
-			}),
-			{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
-		);
+		if (this.input.config?.showValidationMsg !== false) {
+			this.toastService.show(
+				this.translateService.instant(`validation.${validationError.error.toLowerCase()}`, {
+					size: this.input?.config?.fileMaxSize || this.maxFileSize,
+				}),
+				{ classname: 'bg-danger text-light', delay: TOAST_DEFAULT_DELAY },
+			);
+		}
 	}
 
 	getFiles(): any {

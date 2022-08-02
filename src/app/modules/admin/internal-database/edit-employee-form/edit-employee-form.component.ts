@@ -9,6 +9,7 @@ import {
 	CompensationAndBenefitItem,
 	InternalDatabaseFields,
 	JobDetailsItem,
+	SelectedSpecialtyItem,
 	SelectedTalent,
 } from '@shared/models/internal-database.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -26,6 +27,7 @@ export class EditEmployeeFormComponent implements OnInit {
 	selectedTalents: SelectedTalent[] = [];
 	compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
 	jobDetailsItems: JobDetailsItem[] = [];
+	specialtyItems: SelectedSpecialtyItem[] = [];
 	jobsSeekerId = '';
 	internalDatabaseFields: InternalDatabaseFields | undefined;
 
@@ -52,6 +54,7 @@ export class EditEmployeeFormComponent implements OnInit {
 			key_talents: this.prepareKeyTalentsPayload(),
 			compensations_benefits: this.prepareCompensationAndBenefitsPayload(),
 			job_details: this.prepareJobDetailsPayload(),
+			specialties: this.prepareSpecialtyItemsPayload(),
 		};
 		this.updateInternalDatabaseFields(this.jobsSeekerId, payload);
 	}
@@ -76,6 +79,8 @@ export class EditEmployeeFormComponent implements OnInit {
 			planned_joining_date: yearMonthDay(formValue.planned_joining_date),
 			last_grade: formValue.last_grade,
 			remark: formValue.remark,
+			org_structure: formValue.org_structure,
+			performance_measurement: formValue.performance_measurement,
 		};
 	}
 
@@ -87,6 +92,16 @@ export class EditEmployeeFormComponent implements OnInit {
 				performance_result: selectedTalent.performanceResult._id,
 				performance_result_remark: selectedTalent.performanceResultRemark,
 				year: selectedTalent.year === '' ? null : selectedTalent.year,
+			};
+		});
+	}
+
+	prepareSpecialtyItemsPayload(): any {
+		return this.specialtyItems.map(specialtyItem => {
+			return {
+				specialty: specialtyItem.specialty._id,
+				specialty_type: specialtyItem.specialty_type._id,
+				specialty_level: specialtyItem.specialty_level._id,
 			};
 		});
 	}
@@ -171,24 +186,27 @@ export class EditEmployeeFormComponent implements OnInit {
 		this.fillKeyTalents(internalDatabaseFields);
 		this.fillCompensationAndBenefits(internalDatabaseFields);
 		this.fillJobDetails(internalDatabaseFields);
+		this.fillSpecialtyItems(internalDatabaseFields);
 	}
 
 	fillAdditionalInformation(internalDatabaseFields: InternalDatabaseFields): void {
 		this.form.patchValue({
 			...internalDatabaseFields.additional_info,
-			current_status: internalDatabaseFields.additional_info.current_status?._id,
-			ecl_joining_date: internalDatabaseFields.additional_info.ecl_joining_date
-				? generateDateObject(internalDatabaseFields.additional_info.ecl_joining_date, true)
+			current_status: internalDatabaseFields.additional_info?.current_status?._id,
+			ecl_joining_date: internalDatabaseFields.additional_info?.ecl_joining_date
+				? generateDateObject(internalDatabaseFields.additional_info?.ecl_joining_date, true)
 				: null,
-			demobilization_date_planned: internalDatabaseFields.additional_info.demobilization_date_planned
-				? generateDateObject(internalDatabaseFields.additional_info.demobilization_date_planned, true)
+			demobilization_date_planned: internalDatabaseFields.additional_info?.demobilization_date_planned
+				? generateDateObject(internalDatabaseFields.additional_info?.demobilization_date_planned, true)
 				: null,
-			demobilization_date_confirmed: internalDatabaseFields.additional_info.demobilization_date_confirmed
-				? generateDateObject(internalDatabaseFields.additional_info.demobilization_date_confirmed, true)
+			demobilization_date_confirmed: internalDatabaseFields.additional_info?.demobilization_date_confirmed
+				? generateDateObject(internalDatabaseFields.additional_info?.demobilization_date_confirmed, true)
 				: null,
-			planned_joining_date: internalDatabaseFields.additional_info.planned_joining_date
-				? generateDateObject(internalDatabaseFields.additional_info.planned_joining_date, true)
+			planned_joining_date: internalDatabaseFields.additional_info?.planned_joining_date
+				? generateDateObject(internalDatabaseFields.additional_info?.planned_joining_date, true)
 				: null,
+			org_structure: internalDatabaseFields.additional_info?.org_structure?._id,
+			performance_measurement: internalDatabaseFields.additional_info?.performance_measurement,
 		});
 	}
 
@@ -203,6 +221,22 @@ export class EditEmployeeFormComponent implements OnInit {
 				},
 				performanceResultRemark: keyTalent.performance_result_remark,
 				year: keyTalent.year?.toString(),
+			};
+		});
+	}
+
+	fillSpecialtyItems(internalDatabaseFields: InternalDatabaseFields): void {
+		this.specialtyItems = internalDatabaseFields.specialties.map(specialtyItem => {
+			return {
+				specialty: { _id: specialtyItem.specialty?._id, name: this.getItemName(specialtyItem.specialty) },
+				specialty_type: {
+					_id: specialtyItem.specialty_type?._id,
+					name: this.getItemName(specialtyItem.specialty_type),
+				},
+				specialty_level: {
+					_id: specialtyItem.specialty_level?._id,
+					name: this.getItemName(specialtyItem.specialty_level),
+				},
 			};
 		});
 	}

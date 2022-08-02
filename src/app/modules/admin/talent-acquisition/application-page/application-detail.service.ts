@@ -3,9 +3,10 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { Approver, ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { CalculatedBenefit, CalculatedBenefits } from '@shared/models/benefits.model';
+import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
+import { JobOffer } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -41,31 +42,42 @@ export class ApplicationDetailService {
 	 * calculate benefits
 	 * @return Observable
 	 */
-	calculateBenefits(applicationId: string, params?: any): Observable<any> {
+	calculateBenefits(applicationId: string, params?: any): Observable<CalculatedBenefitsResponse> {
 		return this.http
-			.get(
+			.get<CalculatedBenefitsResponse>(
 				`${apiPaths.admin.offerSettings.calculateBenefits.replace('{id}', applicationId)}`,
 				params ? { params } : {},
 			)
 			.pipe(
-				map((data: any) => {
-					data.forEach((row: CalculatedBenefits) => {
+				map((data: CalculatedBenefitsResponse) => {
+					data.all_benefits.forEach((row: CalculatedBenefits) => {
 						row.benefits.forEach((benefit: CalculatedBenefit) => {
 							benefit.name =
 								benefit.translations?.[
 									this.currentUserService.getCurrentLanguage().toUpperCase()
 								]?.name;
+							if (!benefit.name) {
+								benefit.name = benefit.translations.EN.name || benefit.translations.AR.name;
+							}
 							benefit.sub_benefits?.forEach((subBenefit: CalculatedBenefit) => {
 								subBenefit.name =
 									subBenefit.translations?.[
 										this.currentUserService.getCurrentLanguage().toUpperCase()
 									]?.name;
+								if (!subBenefit.name) {
+									subBenefit.name =
+										subBenefit.translations.EN.name || subBenefit.translations.AR.name;
+								}
 							});
 						});
 					});
 					return data;
 				}),
 			);
+	}
+
+	getSharedOfferDetails(id: string): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.getPublicSharedOffer.replace('{id}', id));
 	}
 
 	/**
@@ -111,40 +123,12 @@ export class ApplicationDetailService {
 			stage: currentStageId,
 			active,
 		};
-		return this.http
-			.get<HiringOfferModel[]>(
-				apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
-				{
-					params,
-				},
-			)
-			.pipe(
-				map((data: HiringOfferModel[]) => {
-					/*
-					 * approved = 3 => waiting [approver , jobseeker] still not required from them to approve
-					 * approved = 2 => pending should do action [accept, reject]
-					 * approved = 1 => accepted
-					 * approved = 0 => rejected
-					 * */
-
-					data.forEach((offer: HiringOfferModel) => {
-						offer.Approvers.map((approverToFormat: ApproversData) => {
-							const matchedApprover = offer.approvers.find((approver: Approver) => {
-								return approver.approver === approverToFormat._id;
-							});
-
-							if (matchedApprover) {
-								approverToFormat.approved = matchedApprover.approved;
-								approverToFormat.reason = matchedApprover.reason;
-								approverToFormat.shared_at = matchedApprover.shared_at;
-								approverToFormat.order = matchedApprover.order;
-							}
-						});
-					});
-
-					return data as HiringOfferModel[];
-				}),
-			);
+		return this.http.get<HiringOfferModel[]>(
+			apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
+			{
+				params,
+			},
+		);
 	}
 
 	/**
@@ -160,6 +144,24 @@ export class ApplicationDetailService {
 			map((data: any) => {
 				return data;
 			}),
+		);
+	}
+
+	/**
+	 * update offer approvers
+	 * @return Observable
+	 */
+	updateOfferApprovers($event: any): Observable<any> {
+		return this.http.put(
+			apiPaths.admin.talentAcquisition.updateOfferApprovers.replace('{id}', $event.applicationId),
+			{
+				approvers: $event.approvers.map((approver: { approver: string }, index: number) => {
+					return {
+						approver: approver.approver,
+						order: index,
+					};
+				}),
+			},
 		);
 	}
 
@@ -239,5 +241,9 @@ export class ApplicationDetailService {
 				params.query
 			}`,
 		);
+	}
+
+	onSiteCandidateSign(id: string, body: { signature_image: string; pad_signature: string }): Observable<JobOffer> {
+		return this.http.put<JobOffer>(apiPaths.admin.talentAcquisition.onSiteCandidateSign.replace('{id}', id), body);
 	}
 }

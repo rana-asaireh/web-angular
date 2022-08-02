@@ -1,5 +1,6 @@
 import { DynamicInput } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
+import { User } from './user.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -10,17 +11,22 @@ export interface Stage {
 	fixed: boolean;
 	categories?: ActionCategory[];
 	skippable: boolean;
+	inform_candidate_to_resign?: boolean;
 	deletable: boolean;
 	applications_count: number;
 	deleted: boolean;
 	name: string;
 	final_stage: boolean;
 	joining_date_required?: boolean;
+	with_routing_doc?: boolean;
 	candidate_signature_required?: boolean;
 	final_approver_signature_required?: boolean;
+	on_site_candidate_signature?: boolean;
 	order: number;
 	count: number;
+	cc_stakeholders_on_reject?: boolean;
 	translations?: Translation;
+	allowed_joining_days?: number[];
 }
 
 export interface StagesList {
@@ -80,6 +86,7 @@ export interface CheckListItem {
 	exclude_countries_of_residence: boolean;
 	document: boolean;
 	two_way_upload: boolean;
+	required_field: boolean;
 	available_for_job_seeker: boolean;
 	details: any[];
 	deleted?: boolean;
@@ -89,6 +96,9 @@ export interface CheckListItem {
 	selectedCandidateNationalities?: any[];
 	selectedCountryOfResidence?: any[];
 	can_confirm: string[];
+	incharge_officers?: User[];
+	officer_approvers?: User[];
+	hospital?: string;
 }
 
 export interface ActionCategory {

@@ -1,3 +1,5 @@
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { DROPDOWN_VALUES } from '@shared/constants';
 import { EffectAllowed } from 'ngx-drag-drop';
 
@@ -11,7 +13,7 @@ export interface DynamicInput {
 	answer?: string[];
 	comment?: string;
 	multi_select?: boolean;
-	dropdown_values_key?: DROPDOWN_VALUES;
+	dropdown_values_key?: DROPDOWN_VALUES | string;
 	dropdown_values_type?: string;
 	config?: DynamicInputConfigs;
 	value?: any;
@@ -23,7 +25,15 @@ export interface DynamicInput {
 	pre_defined?: boolean;
 	multiple?: boolean;
 	deleted?: boolean;
+	dependency?: Dependency[];
+	keyReference?: number;
+	isHidden?: boolean;
+	isHiddenByCompoField?: boolean;
+	flat_field?: boolean;
 	dynamic_document?: string;
+	searchable?: boolean;
+	custom_field_path?: string;
+	is_hospital?: boolean;
 }
 
 export interface DynamicInputConfigs {
@@ -33,25 +43,66 @@ export interface DynamicInputConfigs {
 	isSwitch?: boolean;
 	switchSize?: string;
 	focus?: boolean;
-	radioListClasses?: string;
 	multiple?: boolean;
+	isReadOnly?: boolean;
+	orderMaxLimit?: number;
+	radioListClasses?: string;
+	translationsPrefix?: string;
+	defaultEmpty?: boolean;
+	accepted_upload_types?: any;
+	with_bar?: boolean;
+	vertical?: boolean;
+	enum?: true;
 	accept?: string;
 	showPreviewContainer?: boolean;
+	currentOption?: {};
+	show_filter_as?: string;
+	min?: number;
+	max?: number;
+	checkboxListClasses?: string;
+	acceptMultiplePhoneControl?: boolean;
+	extensions?: string[];
+	isNgbRadio?: {};
+	values?: any;
+	withDeleted?: boolean;
+	markDisabled?: (date: NgbDate) => boolean;
+	days?: boolean; // Used for day picker
+	can_accept_custom_values?: boolean;
 }
 
 export interface Validations {
 	exists?: boolean;
-	minLength?: number;
-	maxLength?: number;
-	email?: boolean;
-	max_date?: string;
-	is_number?: boolean;
-	min?: string;
+	isEmail?: boolean;
+	isUnique?: boolean;
+	isFloat?: boolean;
+	max?: number;
+	min?: number;
+	isIn?: any;
+	isBoolean?: boolean;
+	pattern?: RegExp;
 }
 
 export interface Option {
 	_id: string;
 	option: string;
 	label?: string;
+	disabled?: boolean;
 	with_comment?: boolean;
+	with_checkbox?: boolean;
+}
+
+export interface Dependency {
+	action: any;
+	affected_field: any;
+	affected_field_value: any;
+	affecting_field_value: any;
+	condition: any;
+	other_field_to_be_equaled: any;
+}
+
+export interface SearchEvent {
+	data: {
+		term: string;
+	};
+	input: InputBase;
 }

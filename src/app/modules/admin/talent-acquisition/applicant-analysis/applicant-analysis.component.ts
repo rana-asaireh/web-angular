@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
+import { print } from '@shared/utilities/print';
 
 @Component({
 	selector: 'hyr-applicant-analysis',
@@ -32,5 +33,9 @@ export class ApplicantAnalysisComponent implements OnInit {
 		this.talentAcquisitionService.getApplicantAnalysis(jobId).subscribe((data: any) => {
 			this.analysisData = data;
 		});
+	}
+
+	print(): void {
+		print({ areaIdName: 'analytics-area' });
 	}
 }

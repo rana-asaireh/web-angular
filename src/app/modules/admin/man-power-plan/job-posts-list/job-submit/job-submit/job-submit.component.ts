@@ -13,7 +13,6 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
 import {
-	FIXED_ROLES_KEYS,
 	INPUT_BUILDER_TYPES,
 	JOB_POST_ITEM_ACTIONS,
 	REDIRECT_AFTER_TIME,
@@ -24,7 +23,6 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
-import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
@@ -58,7 +56,6 @@ export class JobSubmitComponent implements OnInit {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
-
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -71,7 +68,6 @@ export class JobSubmitComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private location: Location,
 		private router: Router,
-		private usersService: UsersService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private jobExtraFieldsService: JobExtraFieldsService,
 	) {
@@ -79,7 +75,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
+		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
@@ -94,56 +90,45 @@ export class JobSubmitComponent implements OnInit {
 	loadData(): void {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
-			this.orgStructureUnitsService.getAdmins('active', 1000),
+			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [
-				{ name: 'limit', value: '1000' },
-				{ name: 'status', value: 'active' },
-			]),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [
-				{ name: 'limit', value: '1000' },
-				{ name: 'status', value: 'active' },
-			]),
 			this.jobExtraFieldsService.findOne(),
-		]).subscribe(
-			([
-				currentUserOrgStructures,
-				admins,
-				salaryScaleStructure,
-				hiringManagers,
-				recruiters,
-				jobExtraFieldsGroup,
-			]) => {
-				this.orgStructureList = currentUserOrgStructures;
-				this.admins = admins;
-				this.recruitersList = recruiters;
-				this.hiringManagersList = hiringManagers;
-				// if id passed, then we are editing job post
-				this.salaryScaleLevels = salaryScaleStructure;
-				if (this.id) {
-					this.isFullDetails = true;
-					// here we need to load job post data
-					this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
-						if (this.isCopy) {
-							response = this.setupUnitsApproversAndHiringManagers(response);
-						}
-						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
-						this.jobHiringManagers = response.basic_details.hiring_managers;
-						this.jobApprovers = response.basic_details.approvers;
-						this.numberOfApplications = response.applicants_count;
-						if (response?.job_extra_fields?.length) {
-							this.fillExtraFieldsValuesFromResponse(
-								jobExtraFieldsGroup?.job_extra_fields,
-								response?.job_extra_fields,
+		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsGroup]) => {
+			this.orgStructureList = currentUserOrgStructures;
+			this.admins = admins;
+			// if id passed, then we are editing job post
+			this.salaryScaleLevels = salaryScaleStructure;
+			if (this.id) {
+				this.isFullDetails = true;
+				// here we need to load job post data
+				this.jobPostSubmitService.getJobPost(this.id).subscribe((response: JobPostGETModel) => {
+					if (this.isCopy) {
+						response = this.setupUnitsApproversAndHiringManagers(response);
+					}
+					this.websiteSettingsService.websiteSettingsObservable$.subscribe(
+						(websiteSettings: WebsiteSettings) => {
+							this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+								response,
+								websiteSettings,
+								this.activatedRoute?.snapshot?.queryParams,
 							);
-						} else {
-							this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
-						}
-					});
-				}
-			},
-		);
+							this.jobHiringManagers = response.basic_details.hiring_managers;
+							this.jobApprovers = response.basic_details.approvers;
+							this.numberOfApplications = response.applicants_count;
+							if (response?.job_extra_fields?.length) {
+								this.fillExtraFieldsValuesFromResponse(
+									jobExtraFieldsGroup?.job_extra_fields,
+									response?.job_extra_fields,
+								);
+							} else {
+								this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+							}
+						},
+					);
+				});
+			}
+		});
 	}
 
 	// setup default unit approvers and hiring managers in case of copying a job post by manipulating job post details response
@@ -269,6 +254,7 @@ export class JobSubmitComponent implements OnInit {
 			...data,
 			...copyJobObject,
 		};
+		this.loading = true;
 		this.jobPostListService.createWithFullDetails(data).subscribe(
 			() => {
 				this.toastService.show(
@@ -282,7 +268,6 @@ export class JobSubmitComponent implements OnInit {
 				);
 				this.doExtraActions().then(() => {
 					this.activeModal.close();
-					this.loading = false;
 				});
 			},
 			_ => {
@@ -318,9 +303,6 @@ export class JobSubmitComponent implements OnInit {
 				_ => {
 					this.loading = false;
 				},
-				() => {
-					this.loading = false;
-				},
 			);
 	}
 
@@ -350,7 +332,6 @@ export class JobSubmitComponent implements OnInit {
 					});
 					this.doExtraActions().then(() => {
 						this.activeModal.close();
-						this.loading = false;
 					});
 				},
 				_ => {
@@ -401,7 +382,11 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	isFullDetailsChanged(isFullDetails: boolean): void {
-		this.isFullDetails = isFullDetails;
+		if (isFullDetails) {
+			this.seeFullDetails();
+		} else {
+			this.isFullDetails = isFullDetails;
+		}
 	}
 
 	getWebsiteSettings(): void {

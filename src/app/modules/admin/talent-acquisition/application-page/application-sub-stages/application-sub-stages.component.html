@@ -12,6 +12,8 @@
 					[stages]="stages"
 					[jobPost]="jobPost"
 					(refreshApplicant)="emitRefreshApplicant()"
+					(documentUpdated)="updateDocumentCounter($event)"
+					(offerUpdated)="updateDocumentCounter($event)"
 				></hyr-application-hiring-process>
 			</ng-template>
 		</li>
@@ -36,15 +38,20 @@
 		<li [ngbNavItem]="TEAM_FEEDS" (click)="changeTab(TEAM_FEEDS)" *ngIf="isTeamFeedsTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.team_feeds' | translate }}
+				<span class="text-primary"> ({{ application.team_feed_count }}) </span>
 			</a>
 			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-team-feeds [applicationId]="application._id"></hyr-application-team-feeds>
+				<hyr-application-team-feeds
+					[applicationId]="application._id"
+					(TeamFeedUpdated)="updateTeamFeedsCounter($event)"
+				></hyr-application-team-feeds>
 			</ng-template>
 		</li>
 		<li [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.rating' | translate }}
+				<span class="text-primary"> ({{ application.rating_count }}) </span>
 			</a>
 			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
@@ -78,13 +85,17 @@
 				</div>
 			</ng-template>
 		</li>
-		<li [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)">
+		<li [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)" *ngIf="isDocumentsTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.documents' | translate }}
+				<span class="text-primary"> ({{ application.documents_count }}) </span>
 			</a>
 			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-documents [applicationId]="application._id"></hyr-application-documents>
+				<hyr-application-documents
+					[applicationId]="application._id"
+					(documentUpdated)="updateDocumentCounter($event)"
+				></hyr-application-documents>
 			</ng-template>
 		</li>
 	</ul>

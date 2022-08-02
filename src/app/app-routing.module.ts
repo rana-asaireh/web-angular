@@ -59,6 +59,11 @@ const routes: Routes = [
 					import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule),
 			},
 			{
+				path: 'survey-builder',
+				loadChildren: () =>
+					import('./modules/admin/survey-builder/survey-builder.module').then(m => m.SurveyBuilderModule),
+			},
+			{
 				path: 'offer-settings',
 				loadChildren: () =>
 					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
@@ -109,9 +114,9 @@ const routes: Routes = [
 					),
 			},
 			{
-				path: 'job-exportable-fields',
+				path: 'exportable-fields',
 				loadChildren: () =>
-					import('./modules/admin/job-exportable-fields/job-exportable-fields.module').then(
+					import('./modules/admin/exportable-fields/exportable-fields.module').then(
 						m => m.JobExportableFieldsModule,
 					),
 			},
@@ -137,10 +142,29 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'form-builder',
+				loadChildren: () =>
+					import('./modules/admin/form-builder/form-builder.module').then(m => m.FormBuilderModule),
+			},
+			{
 				path: 'dynamic-documents',
 				loadChildren: () =>
 					import('./modules/admin/dynamic-document/dynamic-documents.module').then(
 						m => m.DynamicDocumentsModule,
+					),
+			},
+			{
+				path: 'assessment-builder',
+				loadChildren: () =>
+					import('./modules/admin/assessment-builder/assessment-builder.module').then(
+						m => m.AssessmentBuilderModule,
+					),
+			},
+			{
+				path: 'sorting-criteria',
+				loadChildren: () =>
+					import('./modules/admin/sorting-criteria/sorting-criteria.module').then(
+						m => m.SortingCriteriaModule,
 					),
 			},
 		],

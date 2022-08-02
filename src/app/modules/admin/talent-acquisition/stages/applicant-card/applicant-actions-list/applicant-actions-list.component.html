@@ -1,4 +1,4 @@
-<div class="d-flex">
+<div class="d-flex flex-wrap align-self-end">
 	<div *ngFor="let item of actions">
 		<hyr-button
 			*ngIf="item.isAllowed"
@@ -81,15 +81,6 @@
 		></hyr-invite-candidate-to-job-modal>
 	</ng-template>
 
-	<!--reject a candidate modal-->
-	<ng-template #rejectCandidateModal>
-		<hyr-reason-input-modal
-			[config]="rejectModalConfigInput"
-			(confirm)="rejectCandidate($event)"
-			(closeModal)="closeModal()"
-		></hyr-reason-input-modal>
-	</ng-template>
-
 	<!--rank an application modal-->
 	<ng-template #rankApplicationModal>
 		<hyr-add-rank-modal
@@ -98,5 +89,27 @@
 			(rankSubmitted)="rankApplication($event)"
 			(closeModal)="closeModal()"
 		></hyr-add-rank-modal>
+	</ng-template>
+
+	<ng-template #viewDocumentsModal>
+		<hyr-application-documents [applicationId]="applicantData._id"></hyr-application-documents>
+		<div class="modal-footer justify-content-right">
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary"
+				label="others.cancel"
+				(clicked)="closeViewDocumentsModal()"
+			></hyr-button>
+		</div>
+	</ng-template>
+
+	<ng-template #moveCandidateToNextStageModal>
+		<hyr-move-candidate-to-next-stage-modal
+			(closeModal)="closeModal()"
+			(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
+			[jobDetails]="jobDetails"
+			[applicantData]="applicantData"
+		>
+		</hyr-move-candidate-to-next-stage-modal>
 	</ng-template>
 </div>

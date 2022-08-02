@@ -3,6 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { IMAGE_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-visual-information-form',
@@ -22,6 +23,7 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			icon: 'portrait',
 			classes: 'text-primary fs-40',
 			bg: '#ffffff',
@@ -38,6 +40,7 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			accept: 'video/*',
+			extensions: VIDEO_EXTENSIONS,
 			icon: 'ondemand_video',
 			classes: 'text-primary fs-40 lg-thumb',
 			bg: '#ffffff',
@@ -73,15 +76,25 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
-		if (changes.fields.currentValue) {
+		if (changes.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
-
 			setTimeout(() => {
-				this.profilePictureControl.patchValue(changes.fields.currentValue[0].value);
-				this.profileVideoControl.patchValue(changes.fields.currentValue[1].value);
-
+				this.profilePictureControl.patchValue(changes.fields.currentValue[0]?.value);
+				this.profileVideoControl.patchValue(changes.fields.currentValue[1]?.value);
 				this.profilePhoto.value = changes.fields.currentValue[0].value;
+				if (changes.fields.currentValue[0]?.validations?.exists) {
+					this.profilePhoto.validation = {
+						...this.profilePhoto.validation,
+						required: true,
+					};
+				}
 				this.profileVideo.value = changes.fields.currentValue[1].value;
+				if (changes.fields.currentValue[1]?.validations?.exists) {
+					this.profileVideo.validation = {
+						...this.profileVideo.validation,
+						required: true,
+					};
+				}
 				// trigger ngOnChange
 				this.profilePhoto = { ...this.profilePhoto };
 				this.profileVideo = { ...this.profileVideo };

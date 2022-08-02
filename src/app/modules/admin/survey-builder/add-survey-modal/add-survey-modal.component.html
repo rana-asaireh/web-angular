@@ -1,0 +1,45 @@
+<div class="modal-header">
+	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ 'talent_acquisition.add_surveys' | translate }}
+	</h6>
+</div>
+<div class="modal-body">
+	<hyr-button
+		classes="row btn-primary mb-3 btn-sm"
+		type="button"
+		[label]="'talent_acquisition.add_surveys' | translate"
+		(clicked)="addSurvey()"
+	></hyr-button>
+	<div *ngFor="let surveyInput of surveyInputs; let i = index">
+		<div class="row justify-content-between">
+			<hyr-dynamic-input-painter
+				*ngIf="formReady"
+				[inputData]="userRolesInputs[i]"
+				[formGroup]="getFormGroupByIndex(i)"
+				class="w-40 mb-2"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				*ngIf="formReady"
+				[inputData]="surveyInputs[i]"
+				[formGroup]="getFormGroupByIndex(i)"
+				class="w-40 mb-2"
+				(dropDownSearch)="searchSurveys($event)"
+			></hyr-dynamic-input-painter>
+			<button
+				class="align-self-start mb-2 w-20 btn btn-delete bg-white primary-border mr-1 remove-survey-btn"
+				(click)="removeSurvey(i)"
+			>
+				<span class="p-2 material-icons fs-16 text-danger">delete</span>
+			</button>
+		</div>
+	</div>
+</div>
+<div class="modal-footer justify-content-center">
+	<hyr-button
+		type="button"
+		classes="btn-outline-primary"
+		label="others.cancel"
+		(clicked)="modalService.dismissAll()"
+	></hyr-button>
+	<hyr-button type="button" classes="btn-primary" label="others.submit" (clicked)="onSubmit()"></hyr-button>
+</div>

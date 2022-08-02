@@ -42,6 +42,7 @@
 		[input]="universityOrSchool"
 		(dropDownSearch)="getUniversitiesList($event, educationFormGroup(index).value.country)"
 		(dropdownCleared)="getUniversitiesList()"
+		(dropdownRemove)="onUniversityClear(index)"
 	></hyr-form-input>
 </div>
 
@@ -93,5 +94,14 @@
 	[currentlyStudying]="currentlyStudying"
 	[fieldsList]="fieldsList"
 	[index]="index"
-	class="d-flex w-100"
+	class="d-contents"
 ></hyr-education-form-dates>
+<div class="d-contents">
+	<hyr-dynamic-input-painter
+		*ngFor="let field of extendedFields"
+		[formGroup]="educationFormGroup(index)"
+		[inputData]="getInputData(field)"
+		translationsPrefix="fields_list"
+		class="col-md-3"
+	></hyr-dynamic-input-painter>
+</div>

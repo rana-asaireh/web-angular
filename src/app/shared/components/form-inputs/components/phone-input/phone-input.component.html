@@ -4,8 +4,10 @@
 		[name]="input.key"
 		[formControlName]="input.key"
 		[required]="input.validation?.required"
+		[readOnly]="input.config?.isReadOnly"
 		#intlTelInput
 		(change)="onChange()"
+		(keypress)="numberInputValidator($event)"
 		[attr.readOnly]="input?.config?.isReadOnly ? false : null"
 		[attr.disabled]="input?.config?.disabled ? false : null"
 	/>

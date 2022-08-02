@@ -66,7 +66,9 @@ import { ChecklistModalComponent } from './application-page/application-sub-stag
 import { AgencyModule } from 'src/app/modules/agency/agency.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AddRankModalComponent } from './stages/action-modals/add-rank-modal/add-rank-modal.component';
+import { MoveCandidateToNextStageModalComponent } from './stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 import { ConfirmRankModalComponent } from './stages/action-modals/add-rank-modal/confirm-rank-modal/confirm-rank-modal.component';
+import { AddSurveyModalComponent } from '../survey-builder/add-survey-modal/add-survey-modal.component';
 import { InternalDatabaseSectionComponent } from './suggested-candidates/internal-database-section/internal-database-section.component';
 import { InternalDatabaseItemComponent } from './suggested-candidates/internal-database-section/internal-database-item/internal-database-item.component';
 import { InviteCandidateToJobModalComponent } from './stages/action-modals/invite-candidate-to-job-modal/invite-candidate-to-job-modal.component';
@@ -76,6 +78,16 @@ import { DynamicDocumentModalComponent } from '../dynamic-document/dynamic-docum
 import { OfferBenefitsModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-benefits-modal/offer-benefits-modal.component';
 import { InterviewSlotDetailsComponent } from './components/bulk-interview-details-modal/interview-slot-details/interview-slot-details.component';
 import { ApplicationDocumentsComponent } from './application-page/application-sub-stages/application-documents/application-documents.component';
+import { ChecklistWithUploadModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
+import { MoveToUnsuccessfulModalComponent } from './application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
+import { OnSiteCandidateSignatureComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/on-site-candidate-signature/on-site-candidate-signature.component';
+import { SortingCriteriaModule } from '../sorting-criteria/sorting-criteria.module';
+import { SurveyTableComponent } from '../survey-builder/survey-table/survey-table.component';
+import { ShareOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/share-offer-modal/share-offer-modal.component';
+import { AssessmentActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-action-form.component';
+import { AssessmentResultComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-result/assessment-result.component';
+import { AssessmentDetailsComponent } from './application-page/application-sub-stages/application-hiring-process/assessment-action-form/assessment-details/assessment-details.component';
+import { EvaluationApproversComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-approvers/evaluation-approvers.component';
 
 const declarations = [
 	StagesComponent,
@@ -118,6 +130,7 @@ const declarations = [
 	InterviewSlotDetailsComponent,
 	JobQuestionnaireFilterModalComponent,
 	ChecklistWithUploadFormComponent,
+	ChecklistWithUploadModalComponent,
 	OfferActionFormComponent,
 	OfferDetailsFormComponent,
 	CandidateOfferLettersListComponent,
@@ -131,6 +144,7 @@ const declarations = [
 	FoldersDetailsComponent,
 	SharedOfferActionsListComponent,
 	OffersListHistoryComponent,
+	ShareOfferModalComponent,
 	EvaluationResultsComponent,
 	CandidatesListComponent,
 	CandidateProfileComponent,
@@ -139,6 +153,9 @@ const declarations = [
 	ChecklistCategoryComponent,
 	ChecklistModalComponent,
 	AddRankModalComponent,
+	MoveCandidateToNextStageModalComponent,
+	AddSurveyModalComponent,
+	SurveyTableComponent,
 	ConfirmRankModalComponent,
 	InternalDatabaseSectionComponent,
 	InternalDatabaseItemComponent,
@@ -149,9 +166,17 @@ const declarations = [
 	CalculateBenchmarkFormComponent,
 	DynamicDocumentModalComponent,
 	ApplicationDocumentsComponent,
+	OnSiteCandidateSignatureComponent,
+	MoveToUnsuccessfulModalComponent,
 ];
 @NgModule({
-	declarations: [...declarations],
+	declarations: [
+		...declarations,
+		AssessmentActionFormComponent,
+		AssessmentResultComponent,
+		AssessmentDetailsComponent,
+		EvaluationApproversComponent,
+	],
 	imports: [
 		CommonModule,
 		TalentAcquisitionRoutingModule,
@@ -165,6 +190,7 @@ const declarations = [
 		NgbDatepickerModule,
 		AgencyModule,
 		AnalyticsModule,
+		SortingCriteriaModule,
 	],
 	exports: [declarations],
 })

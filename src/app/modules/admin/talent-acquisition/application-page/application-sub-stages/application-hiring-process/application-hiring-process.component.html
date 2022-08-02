@@ -1,6 +1,6 @@
 <div class="bg-white">
 	<hyr-interview-action-form
-		*ngIf="isInterviewActionVisible && !application?.interview_slot"
+		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
 		[interviewForm]="interviewForm"
 		[activeInterview]="activeInterview"
@@ -9,8 +9,9 @@
 		[editMode]="interviewActionFromEditMode"
 		[selectedDates]="selectedDates"
 		[jobPost]="jobPost"
+		(refreshApplicant)="refreshApplicant.emit({})"
 	></hyr-interview-action-form>
-	<div *ngIf="isInterviewActionVisible && application?.interview_slot">
+	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details
 			[interviewForm]="interviewForm"
 			[activeInterview]="interviewSlot"
@@ -21,6 +22,8 @@
 		[application]="application"
 		[jobPost]="jobPost"
 		*ngIf="isChecklistWithUploadActionVisible"
+		(checklistItemUpdated)="checklistItemUpdated()"
+		(documentUpdated)="documentUpdated.emit($event)"
 	>
 	</hyr-checklist-with-upload-action-form>
 
@@ -29,18 +32,44 @@
 		[applicationId]="application._id"
 		[application]="application"
 		[jobPost]="jobPost"
+		(offerApproved)="offerApproved($event)"
+		(offerUpdated)="offerUpdated.emit($event)"
 	>
 	</hyr-offer-action-form>
 
 	<hyr-boarding-action-form *ngIf="isBoardingListActionVisible"> </hyr-boarding-action-form>
 
+	<hyr-assessment-action-form
+		*ngIf="isAssessmentActionVisible"
+		[assessmentForm]="assessmentForm"
+		[application]="application"
+		[jobPost]="jobPost"
+		[activeAssessment]="activeAssessment"
+		[editMode]="assessmentEditMode"
+	>
+	</hyr-assessment-action-form>
+
 	<div class="row no-gutters p-3">
+		<hyr-button
+			*ngIf="canShowAddSurveysButton()"
+			classes="btn-primary mr-md-2 btn-sm"
+			type="button"
+			[label]="'talent_acquisition.add_surveys' | translate"
+			(clicked)="openAddSurveyModal()"
+		></hyr-button>
 		<div class="col-12">
+			<div *ngIf="canShowAddSurveysButton()" class="mb-3">
+				<hyr-survey-table
+					[applicationId]="application._id"
+					[addSurveyClicked]="addSurveyClicked"
+				></hyr-survey-table>
+			</div>
 			<hyr-shared-action
 				[application]="application"
 				[jobPost]="jobPost"
 				*ngIf="isProfileApprovalActionVisible"
 				(refreshApplicant)="refreshApplicant.emit({})"
+				[websiteSettings]="websiteSettings"
 			></hyr-shared-action>
 
 			<div class="pt-3">
@@ -56,21 +85,38 @@
 							classes="btn-primary mr-md-2"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
 							(clicked)="moveToTheNextStage()"
+							[disabled]="isLoading"
 						>
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2"
 							*ngIf="isInterviewActionVisible"
 							(clicked)="
-								(activeInterview && !interviewActionFromEditMode) || application?.interview_slot
+								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
 							[disabled]="inviteBtnDisabled"
 							[label]="
-								(activeInterview && !interviewActionFromEditMode) || application?.interview_slot
+								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
+							"
+						>
+						</hyr-button>
+						<hyr-button
+							classes="btn-primary mr-md-2"
+							*ngIf="canViewInviteAssessmentButton()"
+							(clicked)="
+								hasActiveAssessment && !assessmentEditMode
+									? enableAssessmentEditMode()
+									: inviteToAssessment()
+							"
+							[disabled]="inviteBtnDisabled"
+							[label]="
+								hasActiveAssessment && !assessmentEditMode
+									? 'talent_acquisition.re_invite_to_assessment'
+									: 'talent_acquisition.invite_to_assessment'
 							"
 						>
 						</hyr-button>

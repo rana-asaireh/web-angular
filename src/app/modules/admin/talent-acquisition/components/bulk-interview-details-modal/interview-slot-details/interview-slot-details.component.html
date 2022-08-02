@@ -30,7 +30,6 @@
 				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.end_time' | translate }}: </label>
 				<label> {{ 'talent_acquisition.timezone' | translate }}: </label>
 				<label> {{ 'talent_acquisition.duration' | translate }}: </label>
-				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.evaluation_form' | translate }}: </label>
 				<label> {{ 'talent_acquisition.type' | translate }}: </label>
 				<label *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
 					{{ 'talent_acquisition.interview_link' | translate }}:
@@ -62,9 +61,6 @@
 				<div class="mb-2">
 					{{ activeInterview.details.duration }}
 					{{ 'talent_acquisition.min' | translate }}
-				</div>
-				<div class="mb-2" *ngIf="!jobSeekerView">
-					{{ activeInterview.evaluation_form }}
 				</div>
 				<div class="mb-2">
 					<span>{{

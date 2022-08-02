@@ -13,12 +13,15 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { Language } from '@shared/models/languages.model';
-import { INPUT_BUILDER_TYPES, LANGUAGE, USER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LANGUAGE } from '@shared/constants';
 import { MetaService } from '@shared/services/meta.service';
 import { META_TAGS_NAMES } from '@shared/constants';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobCity } from '@shared/models/agency-shared-jobs.model';
+import { USER_TYPES } from '@shared/constants/users';
+import { JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -31,7 +34,6 @@ export class JobDetailsComponent implements OnInit {
 		private route: ActivatedRoute,
 		public router: Router,
 		private modalService: NgbModal,
-		private websiteSettings: WebsiteSettingsService,
 		public currentUserService: CurrentUserService,
 		private metaService: MetaService,
 		private titleService: Title,
@@ -40,30 +42,34 @@ export class JobDetailsComponent implements OnInit {
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
-	jobStatus = 'pending';
 	isLoading = false;
 	jobDetails!: JobPostGETModel;
 	apiPaths = apiPaths;
 	type = '';
-	iconUrl = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
-	ExtraFields: JobExtraFieldInput[] | undefined = [];
+	extraFields: JobExtraFieldInput[] | undefined = [];
 	USER_TYPES = USER_TYPES;
 	websiteSettingsData!: WebsiteSettings;
+	canApply = false;
+	canShare = false;
+	isAllShareOptionsOff = false;
+	encodeURIComponent = encodeURIComponent;
 
 	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettingsData = settings;
+			this.checkSharingOptions();
+		});
+
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;
-			this.websiteSettings.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-				this.websiteSettingsData = settings;
-				this.getJobDetails(this.jobId);
-			});
+			this.getJobDetails(this.jobId);
 		});
 	}
 
 	formatExtraFields(): void {
-		this.ExtraFields = this.jobDetails?.job_extra_fields?.map(field => {
+		this.extraFields = this.jobDetails?.job_extra_fields?.map(field => {
 			field.values = field?.values?.map((value: any) => {
 				const currentValue = { value: '', comment: '' };
 				if (value?.option) {
@@ -82,7 +88,7 @@ export class JobDetailsComponent implements OnInit {
 			}
 			return field;
 		});
-		this.ExtraFields = this.ExtraFields?.filter(
+		this.extraFields = this.extraFields?.filter(
 			field =>
 				this.checkExtraFieldIfExists(field) &&
 				!this.websiteSettingsService.isHiddenField(field.label) &&
@@ -97,21 +103,14 @@ export class JobDetailsComponent implements OnInit {
 				this.formatExtraFields();
 				// translate main sections
 				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-					[
-						'languages',
-						'job_city',
-						'job_country',
-						'experience_level',
-						'functional_area',
-						'sector',
-						'minimum_education',
-						'job_type',
-						'gender',
-						'marital_status',
-					].map((value: string) => {
-						if (value === 'languages') {
+					Object.values(JOB_DETAILS_FIELDS).map((value: string) => {
+						if (value === JOB_DETAILS_FIELDS.LANGUAGES) {
 							this.jobDetails.preferable.languages.forEach((language: Language) => {
 								translateDropDownField(language);
+							});
+						} else if (value === JOB_DETAILS_FIELDS.JOB_CITY) {
+							this.jobDetails.extra_details.job_city.forEach((jobCity: JobCity) => {
+								translateDropDownField(jobCity);
 							});
 						} else if (this.jobDetails.extra_details[value]) {
 							translateDropDownField(this.jobDetails.extra_details[value]);
@@ -147,9 +146,26 @@ export class JobDetailsComponent implements OnInit {
 					this.getMainInfoList();
 				}
 				this.updateMeta(data);
+				this.initRoles();
 			},
 			() => {},
 		);
+	}
+
+	initRoles(): void {
+		// This code is to handle edge cases in case the cron job didn't run yet
+		const expiryDate = new Date(this.jobDetails.extra_details.expiry_date);
+		const startDate = new Date(this.jobDetails.extra_details.start_date);
+		const currentDate = new Date();
+		if (
+			expiryDate >= currentDate &&
+			startDate <= currentDate &&
+			this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE
+		) {
+			this.canApply = true;
+		}
+		this.canShare =
+			this.jobDetails.latest_status.status.name === JOB_STATUS.PUBLISHED_ACTIVE && !this.isAllShareOptionsOff;
 	}
 
 	updateMeta(data: JobPostGETModel): void {
@@ -170,14 +186,14 @@ export class JobDetailsComponent implements OnInit {
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.KEYWORDS,
-				content: this.websiteSettingsData.site_keywords?.toString(),
+				content: this.websiteSettingsData?.site_keywords?.toString(),
 			},
 			{
 				property: 'og:' + META_TAGS_NAMES.IMAGE,
-				content: this.websiteSettingsData.default_social_sharing_image
+				content: this.websiteSettingsData?.default_social_sharing_image
 					? apiPaths.files.getFile.replace(
 							'{file_key}',
-							this.websiteSettingsData.default_social_sharing_image,
+							this.websiteSettingsData?.default_social_sharing_image,
 					  )
 					: '',
 			},
@@ -251,7 +267,7 @@ export class JobDetailsComponent implements OnInit {
 
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
-		modal.componentInstance.url = window.location.href;
+		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobDetails._id}`;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
@@ -274,7 +290,7 @@ export class JobDetailsComponent implements OnInit {
 		}
 
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
+		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false) {
 			return false;
 		}
 
@@ -298,5 +314,19 @@ export class JobDetailsComponent implements OnInit {
 			return value?.job_seeker || value?.job_post;
 		}
 		return value;
+	}
+
+	checkSharingOptions(): void {
+		if (this.websiteSettingsData?.social_media) {
+			const {
+				show_facebook_icon,
+				show_twitter_icon,
+				show_whatsapp_icon,
+				show_linkedIn_icon,
+			} = this.websiteSettingsData.social_media;
+			if (!show_facebook_icon && !show_twitter_icon && !show_whatsapp_icon && !show_linkedIn_icon) {
+				this.isAllShareOptionsOff = true;
+			}
+		}
 	}
 }

@@ -1,0 +1,34 @@
+<h6 class="fs-16">{{ 'technical_settings.zoom' | translate }}</h6>
+<div class="d-flex w-100">
+	<hyr-dynamic-input-painter [inputData]="zoomInterviewLink" [formGroup]="zoomFormGroup"> </hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter class="ml-2" [inputData]="zoomInterviewPassCode" [formGroup]="zoomFormGroup">
+	</hyr-dynamic-input-painter>
+</div>
+<h6 class="fs-16 mt-2">{{ 'technical_settings.microsoft_teams.title' | translate }}</h6>
+<div class="d-flex">
+	<hyr-dynamic-input-painter [inputData]="microSoftInterviewLink" [formGroup]="microsoftFormGroup">
+	</hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter class="ml-2" [inputData]="microSoftInterviewPassCode" [formGroup]="microsoftFormGroup">
+	</hyr-dynamic-input-painter>
+</div>
+
+<h6 class="fs-16 mt-2">{{ 'technical_settings.google_meet' | translate }}</h6>
+<div class="d-flex">
+	<hyr-dynamic-input-painter [inputData]="meetInterviewLink" [formGroup]="meetFormGroup"> </hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter class="ml-2" [inputData]="meetInterviewPassCode" [formGroup]="meetFormGroup">
+	</hyr-dynamic-input-painter>
+</div>
+<h6 class="fs-16 mt-2">{{ 'technical_settings.webex' | translate }}</h6>
+<div class="d-flex">
+	<hyr-dynamic-input-painter [inputData]="webexInterviewLink" [formGroup]="webexFormGroup">
+	</hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter class="ml-2" [inputData]="webexInterviewPassCode" [formGroup]="webexFormGroup">
+	</hyr-dynamic-input-painter>
+</div>
+<h6 class="fs-16 mt-2">{{ 'technical_settings.other' | translate }}</h6>
+<div class="d-flex">
+	<hyr-dynamic-input-painter [inputData]="otherInterviewLink" [formGroup]="otherFormGroup">
+	</hyr-dynamic-input-painter>
+	<hyr-dynamic-input-painter class="ml-2" [inputData]="otherInterviewPassCode" [formGroup]="otherFormGroup">
+	</hyr-dynamic-input-painter>
+</div>

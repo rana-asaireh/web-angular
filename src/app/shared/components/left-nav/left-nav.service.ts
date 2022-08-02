@@ -1,10 +1,12 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
-import { LeftNavItem } from '../../models/left-nav.model';
-import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
+import { LeftNavItem } from '@shared/models/left-nav.model';
+import { EXPORTABLE_FIELD_TYPE } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',
@@ -34,7 +36,11 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/dashboard',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.isSuperAdmin(),
+				hasPermission:
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+					this.currentUserService.hasPermission(FIXED_ROLES.hiring_manager.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
 			},
 			{
 				section: 'man_power_plane',
@@ -48,7 +54,9 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					this.currentUserService.isSuperAdmin(),
+					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
 			},
 			{
 				section: 'man_power_plane',
@@ -227,6 +235,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/locations',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.notice_periods',
+										link: '/admin/dropdown-values/job-seeker/notice-periods',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -318,6 +331,21 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/age-groups',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.notice_periods',
+										link: '/admin/dropdown-values/job-post/notice-periods',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.rejection_reasons',
+										link: '/admin/dropdown-values/job-post/rejection-reasons',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.hospitals',
+										link: '/admin/dropdown-values/job-post/hospitals',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -367,6 +395,16 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/internal-database/project-subfields',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.specialties-types',
+										link: '/admin/dropdown-values/internal-database/specialties-types',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.specialties-levels',
+										link: '/admin/dropdown-values/internal-database/specialties-levels',
+										hasPermission: true,
+									},
 								],
 							},
 						],
@@ -379,12 +417,20 @@ export class LeftNavService {
 							this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_REQUISITION_CREATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST),
+							this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 						children: [
 							{
 								title: 'settings.offer_settings.offer_letter',
 								link: '/admin/offer-settings/offer-letter',
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST),
+							},
+							{
+								title: 'settings.offer_settings.routing_docs',
+								link: '/admin/offer-settings/routing-docs',
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.ROUTING_DOC_LIST) &&
+									websiteSettings.show_routing_docs,
 							},
 							{
 								title: 'settings.offer_settings.offer_requisition',
@@ -399,7 +445,8 @@ export class LeftNavService {
 								hasPermission:
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST),
+									this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 								children: [
 									{
 										title: 'settings.offer_settings.salary_scale_structure',
@@ -426,9 +473,8 @@ export class LeftNavService {
 									{
 										title: 'settings.offer_settings.benefits_and_deductions',
 										link: '/admin/offer-settings/salary-scale/benefits',
-										// TODO:: should implement correct permession
 										hasPermission: this.currentUserService.hasPermission(
-											ADMIN_ROLES.SALARY_RANGE_LIST,
+											ADMIN_ROLES.SALARY_BENEFITS_LIST,
 										),
 									},
 								],
@@ -454,7 +500,12 @@ export class LeftNavService {
 						title: 'settings.stages_builder.stages_builder',
 						link: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
-						hasPermission: true,
+						hasPermission:
+							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_DELETE),
 					},
 					{
 						title: 'settings.theme.branding_theme',
@@ -474,6 +525,14 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
 					{
+						title: 'settings.survey.survey_builder',
+						link: '/admin/survey-builder',
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_LIST),
+					},
+					{
 						title: 'settings.visa_management.visa_management',
 						link: '/admin/visa-management',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.VISA_MANAGEMENT_LIST),
@@ -490,8 +549,56 @@ export class LeftNavService {
 					},
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
-						link: '/admin/job-exportable-fields',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_EXPORTABLE_FIELDS_LIST),
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
+						link: '',
+						children: [
+							{
+								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_POST}_exportable_fields`,
+								link: '/admin/exportable-fields/' + EXPORTABLE_FIELD_TYPE.JOB_POST,
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EXPORTABLE_FIELDS_LIST,
+								),
+							},
+							{
+								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_APPLICATION}_exportable_fields`,
+								link: '/admin/exportable-fields/' + EXPORTABLE_FIELD_TYPE.JOB_APPLICATION,
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EXPORTABLE_FIELDS_LIST,
+								),
+							},
+						],
+					},
+					{
+						title: 'settings.form_builder.reg_form_builder',
+						link: '/admin/form-builder',
+						hasPermission:
+							websiteSettings.dynamic_registration_form &&
+							(this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE)),
+						children: [
+							{
+								title: 'settings.form_builder.fields_builder',
+								link: '/admin/form-builder/fields-builder',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.REGISTRATION_FORM_FIELD_LIST,
+								),
+							},
+							{
+								title: 'settings.form_builder.reg_form_builder',
+								link: '/admin/form-builder/registration-form',
+								hasPermission:
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_CREATE) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_UPDATE) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.REGISTRATION_FORM_DELETE),
+							},
+						],
+					},
+					{
+						title: 'settings.sorting_criteria.sorting_criteria',
+						link: '/admin/sorting-criteria',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA),
 					},
 					{
 						title: 'settings.dictionary.dictionary',
@@ -505,6 +612,11 @@ export class LeftNavService {
 								isDictionaryCategory: true,
 							};
 						}),
+					},
+					{
+						title: 'assessment_builder.assessment_builder',
+						link: '/admin/assessment-builder',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_LIST),
 					},
 				],
 			},
@@ -535,6 +647,16 @@ export class LeftNavService {
 				icon: '<span class="material-icons-outlined">sms</span>',
 				children: [],
 				link: '/system-admin/sms-settings',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'login-providers',
+				title: 'technical_settings.login_providers.login_providers',
+				id: '14',
+				icon: '<span class="material-icons-outlined">input</span>',
+				children: [],
+				link: '/system-admin/login-providers',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},

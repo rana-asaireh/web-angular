@@ -9,11 +9,13 @@ import {
 	VISA_MANAGEMENT,
 } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { City } from '@shared/models/countries-and-cities.model';
 import { Item } from '@shared/models/dropdown-values.model';
 import { DynamicDocument, DynamicDocumentsList, DynamicDocumentVariable } from '@shared/models/dynamic-document.model';
 import { Education } from '@shared/models/education.model';
 import { Stage } from '@shared/models/stages.model';
 import { VisaManagementItemGetModel } from '@shared/models/visa-management.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 import { combineLatest, Observable, Subscriber } from 'rxjs';
@@ -29,6 +31,7 @@ export class DynamicDocumentService {
 		private listService: ListService,
 		private visaManagementService: VisaManagementService,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
@@ -67,10 +70,24 @@ export class DynamicDocumentService {
 		application: Applicant,
 		currentAnswer: any,
 		currentStage?: Stage,
+		hospitalId?: string,
 	): Observable<DynamicDocument> {
 		return new Observable(subscribe => {
-			this.getById(id).subscribe(
-				(data: DynamicDocument) => {
+			const dataLoader = [this.getById(id)];
+			if (hospitalId) {
+				dataLoader.push(
+					this.listService.getItem(
+						apiPaths.admin.dropdownValues.hospital,
+						hospitalId,
+						DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+						true,
+					),
+				);
+			}
+
+			combineLatest(dataLoader).subscribe(
+				([data, hospital]) => {
+					const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || 'EN';
 					if (data) {
 						const documentContent = data.content;
 						let educationInformationTable = '<table><tbody>';
@@ -134,7 +151,10 @@ export class DynamicDocumentService {
 							{ name: '${Candidate_Phone_Number}', value: application?.jobseeker?.mobile_number },
 							{
 								name: '${The_City_Of_Work}',
-								value: application?.job_post?.extra_details?.job_city?.job_post,
+								value:
+									application?.job_post?.extra_details?.job_city
+										?.map((jobCity: City) => jobCity.job_post)
+										?.join(', ') || '',
 							},
 							{ name: '${Candidate_Email}', value: application?.jobseeker?.email },
 							{ name: '${Candidate_Gender}', value: application?.jobseeker?.gender?.job_seeker },
@@ -176,6 +196,23 @@ export class DynamicDocumentService {
 									'{file_key}',
 									application.jobseeker.profile_picture,
 								)} />`,
+							},
+							{
+								name: '${Hospital_Name}',
+								value: hospital ? (hospital as any)?.translations[lang]?.job_post : '',
+							},
+							{
+								name: '${Age}',
+								value: () => {
+									if (application.jobseeker?.date_of_birth) {
+										return (
+											new Date().getFullYear() -
+											new Date(application.jobseeker?.date_of_birth).getFullYear() +
+											''
+										);
+									}
+									return '';
+								},
 							},
 						];
 

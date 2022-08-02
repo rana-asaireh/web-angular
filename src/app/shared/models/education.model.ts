@@ -1,4 +1,5 @@
 import { Item } from './dropdown-values.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface Education {
 	currently_studying: boolean;
@@ -12,4 +13,5 @@ export interface Education {
 	grade: number;
 	start_date: Date;
 	end_date: Date;
+	translations: Translation;
 }

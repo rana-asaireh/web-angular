@@ -7,12 +7,12 @@ import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { USER_TYPES } from '@shared/constants';
-import { Location } from '@angular/common';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
+import { USER_TYPES } from '@shared/constants/users';
+import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -29,11 +29,31 @@ export class ApplicationPageComponent implements OnInit {
 	recruitersStr = '';
 	isAdmin = false;
 	isAgency = false;
+	actions: string[] = [
+		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+		APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
+		APPLICANT_ACTIONS_KEYS.PICTURE_AS_PDF,
+		APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
+		APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO,
+		APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
+		APPLICANT_ACTIONS_KEYS.ADD_TAG,
+		APPLICANT_ACTIONS_KEYS.RATE_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
+		APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
+		APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER,
+		APPLICANT_ACTIONS_KEYS.SHARE_WITH_AGENCY,
+		APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
+		APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS,
+		APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
+		APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
+		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+	];
+	query = this.route.snapshot.queryParams;
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private currentUserService: CurrentUserService,
-		private location: Location,
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		private tagsService: TagsService,
@@ -100,10 +120,6 @@ export class ApplicationPageComponent implements OnInit {
 			}
 			this.recruitersStr = arr.join(', ');
 		}
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 
 	addTags(event: any): void {

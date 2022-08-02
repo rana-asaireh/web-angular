@@ -1,16 +1,15 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { DEBOUNCE_TIME, getPaginationInitials, LANGUAGE } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE, LIMIT_10 } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
-import { Observable, Subject } from 'rxjs';
-import { debounceTime, map, switchMap } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CandidateSearchService } from './services/candidate-search.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-candidate-search',
@@ -19,46 +18,69 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 })
 export class CandidateSearchComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN };
+	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN, limit: 10 };
 	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;
 	loadCandidateSubject = new Subject<any>();
 	term = '';
 	filterFormGroupValue = {};
 	customParams = {};
+	updateCachedSection = true;
+	reInitFilterCategoryList = true;
+	selectedCheckboxes: any = {};
+	searchData!: ElasticResponse;
+	numberOfCardsToShow = LIMIT_10;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
 		private currentUserService: CurrentUserService,
+		public route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		this.loadCandidateSubject
-			.pipe(
-				debounceTime(DEBOUNCE_TIME),
-				switchMap(() => this.loadCandidates()),
-			)
-			.subscribe(() => {});
+		this.initializeCandidateSearch();
 	}
 
-	loadCandidates(): Observable<any> {
+	initializeCandidateSearch(): void {
+		this.loadCandidates(false);
+	}
+
+	loadCandidates(listCandidates: boolean = true): any {
+		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
 		this.searchQuery.page = this.pagination?.page;
-		return this.candidateSearchService.get(this.searchQuery).pipe(
-			map((data: ElasticResponse) => {
+		Object.keys(this.searchQuery).forEach((prop: string) => {
+			if (!activeCheckboxes[prop] && prop !== 'lang' && prop !== 'page') {
+				delete this.searchQuery[prop];
+			}
+		});
+
+		this.searchQuery = {
+			...this.searchQuery,
+			...activeCheckboxes,
+			limit: this.numberOfCardsToShow,
+			...this.customParams,
+		};
+
+		return this.candidateSearchService
+			.get({ ...this.searchQuery, ...this.route.snapshot.queryParams })
+			.subscribe((data: ElasticResponse) => {
+				this.searchData = JSON.parse(JSON.stringify(data));
 				const response = this.processFilterService.parseResponse({
 					data,
 					page: this.pagination.page,
 					customFields: this.customParams,
 				});
-				this.candidates = response.responseData;
+				if (listCandidates) {
+					this.candidates = response.responseData;
+				}
 				this.filters = response.filters;
-				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				scrollTo();
-			}),
-		);
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.numberOfCardsToShow);
+			});
 	}
+
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadCandidates().subscribe();
@@ -72,7 +94,17 @@ export class CandidateSearchComponent implements OnInit {
 		}
 	}
 
+	setCardsLimits(limit: number): void {
+		if (limit > LIMIT_10) {
+			this.pagination.page = 1;
+		}
+		this.numberOfCardsToShow = limit;
+		this.loadCandidates();
+	}
+
 	searchForCandidate($event?: any, page = 1): void {
+		this.updateCachedSection = true;
+		this.reInitFilterCategoryList = true;
 		if ($event) {
 			this.term = $event?.query || '';
 		}
@@ -81,8 +113,10 @@ export class CandidateSearchComponent implements OnInit {
 			page: this.pagination.page,
 			term: this.term,
 			lang: this.currentUserService.getCurrentLanguage(),
+			limit: this.numberOfCardsToShow,
 			...this.customParams,
 		};
+
 		if (this.filterFormGroupValue) {
 			this.searchQuery = {
 				...this.searchQuery,
@@ -90,22 +124,34 @@ export class CandidateSearchComponent implements OnInit {
 			};
 		}
 		this.loadCandidateSubject.next();
+		this.loadCandidates();
 	}
 
 	filter($event: any): void {
 		this.filterFormGroupValue = $event;
 		this.searchForCandidate();
 	}
+
 	reset(): void {
 		this.filters = null;
 		this.candidates = undefined;
+		this.updateCachedSection = true;
+		this.reInitFilterCategoryList = false;
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
 		this.searchQuery = {
 			page: 1,
 			term: '',
 			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
+			limit: 10,
 		};
 		this.term = '';
 		this.filterFormGroupValue = '';
+		this.selectedCheckboxes = {};
+		this.route.snapshot.queryParams = {};
+		this.initializeCandidateSearch();
+		this.numberOfCardsToShow = LIMIT_10;
 	}
 }

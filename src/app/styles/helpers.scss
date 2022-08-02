@@ -79,6 +79,10 @@ ngb-pagination {
 	background-color: $light;
 }
 
+.bg-light-grey {
+	background-color: $light-grey;
+}
+
 .bg-light-danger {
 	background-color: $light-danger;
 }
@@ -194,6 +198,18 @@ ngb-pagination {
 	flex-basis: auto;
 }
 
+.flex-grow-3 {
+	flex: 3;
+}
+
+.flex-grow-auto {
+	flex: auto;
+}
+
+.flex-grow-initial {
+	flex: initial;
+}
+
 .outline-none {
 	outline: none;
 }
@@ -203,12 +219,12 @@ ngb-pagination {
 }
 
 .form-control {
-	font-size: 16px !important;
+	font-size: 16px;
 }
 
 .form-control-md {
 	input,
-	button {
+	button:not(.btn-sm) {
 		height: 40px;
 	}
 }
@@ -235,6 +251,9 @@ ngb-pagination {
 
 .mh-100-per {
 	min-height: 100%;
+}
+.d-contents {
+	display: contents;
 }
 
 .print-only {

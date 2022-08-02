@@ -15,12 +15,14 @@ export class MainBenefitItemFormComponent implements OnChanges {
 	@Output() removeMainBenefit = new EventEmitter();
 	@Output() showSelectBenefitType = new EventEmitter();
 	@Output() percentageUpdated = new EventEmitter();
+	@Output() nameUpdated = new EventEmitter();
 	@Input() benefitsToShow: FormArray = new FormArray([]);
 	@Input() mainBenefits: FormArray = new FormArray([]);
 	@Input() mainBenefitFormGroup: FormGroup = new FormGroup({});
 	@Input() availableLanguages: Language[] = [];
 	@Input() amount!: InputBase;
 	@Input() percentage!: InputBase;
+	@Input() formula!: InputBase;
 	namesList!: FormArray;
 
 	ngOnChanges(): void {

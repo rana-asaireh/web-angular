@@ -18,7 +18,9 @@ import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Language } from '@shared/models/language';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DropDownValue } from '@shared/models/marital.model';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -27,6 +29,7 @@ import { DropDownValue } from '@shared/models/marital.model';
 })
 export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() unit: Unit | null = null;
+	websiteSettings!: WebsiteSettings;
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
@@ -35,6 +38,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Output() formCreated = new EventEmitter<NgForm | null>();
 	@Output() levelChanged = new EventEmitter<any>();
 	@ViewChild('f') formReference: NgForm | null = null;
+	enableAssignRecruiter = false;
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
 	@Input() availableLanguages: Language[] = [];
@@ -75,6 +79,16 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			isSearchable: true,
 		},
 	});
+	canAssignRecruiter: InputBase<string | boolean> = new Checkbox({
+		key: 'can_assign_recruiter',
+		label: 'man_power_plan.assign_recruiter',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	});
 	selectedLevel: Level | undefined;
 	currentLanguage = '';
 
@@ -83,6 +97,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		private fullNamePipe: FullNamePipe,
 		private fb: FormBuilder,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -92,6 +107,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.parent,
 			this.hiringManagers,
 			this.approvers,
+			this.canAssignRecruiter,
 		]);
 
 		this.form.addControl(
@@ -110,8 +126,15 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				}),
 			),
 		);
+		this.loadWebsiteSettings();
+		this.enableAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
+		});
+	}
 	nameGroup(index: number): FormGroup {
 		const translationFormArray: FormArray = this.form.get('translations') as FormArray;
 		const translationFormGroup: FormGroup = translationFormArray?.controls[index] as FormGroup;
@@ -126,7 +149,13 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
-	mapUnitsToDropOptions(unitList: any[]): DropDownValue[] {
+	mapUnitsToDropOptions(
+		unitList: any[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
 		return unitList.map((unit, index) => {
 			return {
 				id: index,
@@ -136,7 +165,13 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
-	mapHiringMangersToDropOptions(hiringMangers: any[]): DropDownValue[] {
+	mapHiringMangersToDropOptions(
+		hiringMangers: any[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
 		return hiringMangers.map((hiringManger, index) => {
 			return {
 				id: index,
@@ -168,6 +203,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				parent: this.unit?.parent,
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
+				can_assign_recruiter: this.unit?.can_assign_recruiter,
 			});
 			if (this.level?.config) {
 				this.level.config.isReadOnly = true;

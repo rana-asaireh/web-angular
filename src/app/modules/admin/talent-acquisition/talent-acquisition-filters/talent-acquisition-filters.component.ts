@@ -10,7 +10,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
-import { RegistrationFormItemModel } from '@shared/models/registration-form-item.model';
+import { RegistrationForm } from '@shared/models/registration-form.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -24,16 +25,19 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	@Input() filters: Filters | null = null;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() loadDefaultValues = false;
+	@Input() reInitFilterCategoryList = false;
+	@Input() searchData!: ElasticResponse;
+	@Output() queryParamsChanged: EventEmitter<any> = new EventEmitter();
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
 	webSiteSettings: WebsiteSettings | null = null;
 	filterSchema: any[] = [];
-	registrationForms!: RegistrationFormItemModel[];
+	registrationForms!: RegistrationForm[];
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
 		public processFiltersService: ProcessFiltersService,
-		private route: ActivatedRoute,
+		private activatedRoute: ActivatedRoute,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
 		private registrationFormService: RegistrationFormService,
@@ -51,11 +55,12 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (this.reInitFilterCategoryList) {
+			this.formGroup.reset();
+		}
 		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
 			if (simpleChanges.filters?.currentValue && this.filters && this.webSiteSettings) {
 				this.fillFilterSections();
-			} else {
-				this.setupDefaultFiltersData();
 			}
 		});
 	}
@@ -71,26 +76,16 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				this.registrationForms || undefined,
 			);
 			// attach selected values to the form
-			this.processFiltersService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, true);
+			this.processFiltersService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, true, {});
 		}
 	}
 
-	setupDefaultFiltersData(): void {
-		if (this.loadDefaultValues) {
-			this.talentAcquisitionFilterService.getDefaultFilters().subscribe((value: FilterAccordionSection[]) => {
-				this.filterSections = value;
-			});
-		} else {
-			this.filterSections = this.talentAcquisitionFilterService.getFilterFacets({}, undefined);
-		}
+	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any; selectedCheckboxes: {} }): void {
+		this.filterFormSubmitted(data.formGroupValue, data.selectedCheckboxes);
 	}
 
-	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
-		this.filterFormSubmitted(data.formGroupValue);
-	}
-
-	filterFormSubmitted(formGroupValue: any): void {
-		this.filterSubmit(formGroupValue);
+	filterFormSubmitted(formGroupValue: any, selectedCheckboxes = {}): void {
+		this.filterSubmit(formGroupValue, false, selectedCheckboxes);
 	}
 
 	getFilterItemIndex(key: string): number {
@@ -108,7 +103,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		});
 	}
 
-	filterSubmit(formGroupValue: any, isOnLoad = false): void {
+	filterSubmit(formGroupValue: any, isOnLoad = false, selectedCheckboxes = {}): void {
 		this.filterSchema = [
 			{
 				name: 'registration_form',
@@ -273,13 +268,29 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				name: 'agency',
 				control: formGroupValue?.agency,
 			},
+			{
+				name: 'grading_system',
+				control: formGroupValue?.educationalInformation?.grading_system,
+				single: true,
+			},
+			{
+				name: 'education_grade_from',
+				control: formGroupValue?.educationalInformation?.education_grade_from,
+				single: true,
+			},
+			{
+				name: 'education_grade_to',
+				control: formGroupValue?.educationalInformation?.education_grade_to,
+				single: true,
+			},
 			...this.talentAcquisitionFilterService.getInternalDatabaseFilterValues(formGroupValue),
 		];
-		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name]) || !isOnLoad) {
+		if (this.filterSchema.some((item: any) => this.activatedRoute.snapshot.queryParams[item.name]) || !isOnLoad) {
 			this.filter.emit({
 				filterSchema: this.filterSchema,
 				isOnLoad,
 				formValue: this.formGroup.value,
+				selectedCheckboxes,
 			});
 		}
 	}

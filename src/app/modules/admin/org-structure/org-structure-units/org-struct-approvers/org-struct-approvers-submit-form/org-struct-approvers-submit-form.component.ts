@@ -89,7 +89,7 @@ export class OrgUnitExtraApproversFormComponent implements OnInit {
 	getUsersList(searchQuery: any = ''): Promise<any> {
 		return new Promise(resolve => {
 			this.usersService
-				.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }), limit: 1000 })
+				.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }), limit: 4000 })
 				.subscribe((users: { docs: User[] }) => {
 					this.adminOptions = users.docs.map((user: User, index: number) => {
 						return {

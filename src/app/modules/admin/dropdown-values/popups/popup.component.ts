@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -6,7 +6,8 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { IMAGE_EXTENSIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 
@@ -23,6 +24,7 @@ export class CreatePopupComponent implements OnInit {
 		inputValue: string;
 		fields?: any;
 	}[] = [];
+	@Input() extraFields?: DynamicInput[];
 
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
@@ -81,6 +83,7 @@ export class CreatePopupComponent implements OnInit {
 		validation: { required: true },
 		config: {
 			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 		},
 	});
@@ -101,6 +104,7 @@ export class CreatePopupComponent implements OnInit {
 		private toast: ToastService,
 		private translate: TranslateService,
 		private dictonaryService: DictionaryService,
+		private ref: ChangeDetectorRef,
 	) {
 		this.modal = activeModal;
 	}
@@ -151,6 +155,12 @@ export class CreatePopupComponent implements OnInit {
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
 		this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
+		const extraValue = {};
+		this.extraFields?.forEach((field: DynamicInput) => {
+			extraValue[field.key] = field.value;
+		});
+		this.ref.detectChanges();
+		this.form.patchValue(extraValue);
 	}
 
 	get translationsFormGroup(): FormGroup {

@@ -11,6 +11,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Location } from '@angular/common';
 import { MetaService } from '@shared/services/meta.service';
 import { Title } from '@angular/platform-browser';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-job-post-details-page',
@@ -19,10 +22,12 @@ import { Title } from '@angular/platform-browser';
 })
 export class JobPostDetailsPageComponent implements OnInit {
 	jobPost!: JobPost;
+	websiteSettings!: WebsiteSettings;
 	id = '';
 	units: { unitName: string; levelName: string }[] = [];
 	showDeleteButton = true;
-	isAdmin = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -35,6 +40,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 		private location: Location,
 		private metaService: MetaService,
 		private titleService: Title,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,7 +48,20 @@ export class JobPostDetailsPageComponent implements OnInit {
 			this.id = params.get('jobPostId') as string;
 			this.loadJobPost();
 		});
-		this.isAdmin = this.currentUserService.getUserType() === 'Admin';
+		this.initRoles();
+		this.loadWebsiteSettings();
+	}
+
+	initRoles(): void {
+		this.canUpdate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+
+		this.canDelete =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 	}
 
 	loadJobPost(): void {
@@ -64,6 +83,12 @@ export class JobPostDetailsPageComponent implements OnInit {
 				{ name: META_TAGS_NAMES.TYPE, content: 'article' },
 			]);
 			this.titleService.setTitle(data.basic_details.title);
+		});
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSettings = data;
 		});
 	}
 

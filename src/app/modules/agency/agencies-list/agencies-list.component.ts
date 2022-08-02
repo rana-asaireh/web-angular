@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
-import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -18,7 +18,8 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { scrollTo } from '@shared/utilities/scroll-to';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -40,6 +41,7 @@ export class AgenciesListComponent implements OnInit {
 	params = {}; // search api query params
 	websiteSettings!: WebsiteSettings;
 	selectedFilter = FilterStatusOptions.ACTIVE;
+	reInitFilterCategoryList = false;
 
 	constructor(
 		private translateService: TranslateService,
@@ -51,6 +53,8 @@ export class AgenciesListComponent implements OnInit {
 		private translate: TranslateService,
 		private filterService: FiltersSchemaService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -140,18 +144,26 @@ export class AgenciesListComponent implements OnInit {
 		status: FilterStatusOptions = FilterStatusOptions.ACTIVE,
 		isOnLoad = false,
 	): void {
-		this.agencyService.searchAgencies({ page, ...filters, status }).subscribe((data: any) => {
-			const response = this.processFilterService.parseResponse({
-				data,
-				page: this.pagination.page,
+		this.agencyService
+			.searchAgencies({
+				page,
+				...filters,
+				status,
+				lang: this.currentUserService.getCurrentLanguage(),
+				...this.activatedRoute.snapshot.queryParams,
+			})
+			.subscribe((data: any) => {
+				const response = this.processFilterService.parseResponse({
+					data,
+					page: this.pagination.page,
+				});
+				this.searchLoading = false;
+				this.agenciesList = response.responseData;
+				this.filters = response.filters;
+				this.fillFilterSections(isOnLoad);
+				this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
+				scrollTo();
 			});
-			this.searchLoading = false;
-			this.agenciesList = response.responseData;
-			this.filters = response.filters;
-			this.fillFilterSections(isOnLoad);
-			this.setPagination(page, data?.hits?.total?.value, this.pagination.pageSize);
-			scrollTo();
-		});
 	}
 
 	fillFilterSections(isOnLoad = false): void {
@@ -221,6 +233,11 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	filterChanged(event: any, isOnLoad = false): void {
+		// TODO:: to be enhanced on refactor
+		this.reInitFilterCategoryList = false;
+		setTimeout(() => {
+			this.reInitFilterCategoryList = isOnLoad;
+		});
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
@@ -259,7 +276,7 @@ export class AgenciesListComponent implements OnInit {
 			},
 		];
 		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
-		this.getAgenciesList(1, this.params, undefined, isOnLoad);
+		this.getAgenciesList(1, this.params, this.selectedFilter, isOnLoad);
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
@@ -281,12 +298,27 @@ export class AgenciesListComponent implements OnInit {
 		this.getAgenciesList(page, this.params, this.selectedFilter);
 	}
 
+	queryParamsChanged(): void {
+		this.getAgenciesList();
+	}
+
 	reset(): void {
+		this.reInitFilterCategoryList = false;
 		this.params = {};
 		this.formGroup.patchValue({
 			filter: 'active',
 		});
+		this.selectedFilter = FilterStatusOptions.ACTIVE;
+		setTimeout(() => {
+			this.reInitFilterCategoryList = true;
+		});
+		this.processFilterService.resetURLExceptActiveTab();
 		this.filtersFormGroup.reset();
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
 	}
 
 	getWebsiteSettings(): void {

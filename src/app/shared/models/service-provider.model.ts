@@ -1,10 +1,11 @@
 export interface ServiceProvider {
 	_id: string;
 	name: string;
-	fields: string[];
+	required_fields: any;
 	service_provider_group: string;
 	createdAt?: Date;
 	updatedAt?: Date;
+	enabled?: boolean;
 }
 
 export interface SmsSettings {

@@ -1,5 +1,3 @@
-import { TranslateService } from '@ngx-translate/core';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FillFieldsService } from '../../services/fill-fields.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
@@ -7,10 +5,11 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrenciesService } from '@shared/services/currencies/currencies.service';
+import { Item, List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-professional-information-form',
@@ -92,7 +91,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		value: '',
 		label: 'job_seeker.notice_period',
 		placeholder: 'job_seeker.notice_period',
-		options: NOTICE_PERIODS.slice(),
+		options: [],
 		config: {
 			isSearchable: true,
 		},
@@ -133,6 +132,11 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			min: 0,
 		},
 	});
+	preferredCurrency: InputBase<string> = new Dropdown({
+		key: 'preferred_currency',
+		value: '',
+		label: 'job_seeker.preferred_currency',
+	});
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -140,8 +144,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		private listService: ListService,
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
-		private websiteSettings: WebsiteSettingsService,
-		private translateService: TranslateService,
+		private currenciesService: CurrenciesService,
 	) {}
 
 	ngOnInit(): void {
@@ -152,8 +155,9 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.getFunctionalAreasList();
 		this.getExperienceLevelsList();
 		this.getHighestEducationList();
-		this.loadCurrency();
+		this.getCurrencies();
 		this.getJobTypes();
+		this.getNoticePeriods();
 		this.formGroup.addControl(
 			'professional_experience',
 			this.fb.group({
@@ -166,6 +170,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				highest_education: this.inputsGenerator.generateFormControl(this.highestEducation),
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
 				notice_period: this.inputsGenerator.generateFormControl(this.noticePeriod),
+				preferred_currency: this.inputsGenerator.generateFormControl(this.preferredCurrency),
 			}),
 		);
 		this.ref.detectChanges();
@@ -193,17 +198,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		}
 	}
 
-	loadCurrency(): void {
-		this.websiteSettings.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
-			const currency = result.default_currency;
-			this.expectedMonthlySalary.label = `${this.translateService.instant(
-				'job_seeker.expected_monthly_salary',
-			)} (${currency})`;
-			this.lastMonthSalary.label = `${this.translateService.instant(
-				'job_seeker.last_month_salary',
-			)} (${currency})`;
-		});
-	}
 	getSectorsList(searchQuery: any = ''): void {
 		this.listService
 			.getList(
@@ -239,6 +233,19 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				this.fillFieldsService.fillDropDownValues(this.jobType, this.sectionFormData, data.docs);
 			});
 	}
+
+	getNoticePeriods(): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.noticePeriods,
+				{ limit: 200 },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe((data: List) => {
+				this.fillFieldsService.fillDropDownValues(this.noticePeriod, this.sectionFormData, data.docs);
+			});
+	}
+
 	getExperienceLevelsList(searchQuery: any = ''): void {
 		this.listService
 			.getList(
@@ -261,5 +268,17 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.functionalArea, this.sectionFormData, data.docs);
 			});
+	}
+
+	getCurrencies(searchQuery: string = ''): void {
+		this.currenciesService.getAllCurrencies({ name: searchQuery }).subscribe((data: List) => {
+			this.preferredCurrency.options = data.docs.map((currency: Item, index: number) => {
+				return {
+					id: index,
+					key: currency._id,
+					value: currency.name,
+				};
+			});
+		});
 	}
 }

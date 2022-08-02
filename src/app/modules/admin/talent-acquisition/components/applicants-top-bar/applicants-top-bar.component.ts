@@ -1,10 +1,15 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { APPLICATION_STAGES } from '@shared/constants';
+import { APPLICATION_STAGES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { FormGroup } from '@angular/forms';
+import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -12,7 +17,11 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./applicants-top-bar.component.scss'],
 })
 export class ApplicantsTopBarComponent implements OnInit, OnChanges {
-	constructor(public modalService: NgbModal, private translate: TranslateService) {}
+	constructor(
+		public modalService: NgbModal,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
@@ -31,24 +40,77 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		final_stage: false,
 		count: 0,
 	};
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() jobQuestionnaireId: string | undefined;
+	@Input() scoringCriteriaClone!: SortingCriteriaModel[];
 	@Input() isLoading = false;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
+	@Output() sortApplicantsClicked = new EventEmitter<any>();
 	@Output() questionnaireFilterSubmitted = new EventEmitter<any>();
+	@Output() sortingCriteriaUpdated = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
 	@ViewChild('jobQuestionnaireFilterModal') jobQuestionnaireFilterModal: any;
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
+	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
 	filters: string[] = [];
 	questionnaireName = '';
 	interviewStage = false;
+	sortType = 'desc';
+	sortBy = '';
 	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
+	canAccessSuggestedCandidates = false;
+	canUploadCV = false;
+	canBulkFeedback = false;
+	canAccessApplicantAnalysis = false;
+	canUpdateScoringCriteria = false;
+	sortApplicantsByList: DynamicInput = {
+		key: 'sort_applicants_by',
+		label: '',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		placeholder: 'talent_acquisition.sort_applicants_by',
+		options: [
+			{ _id: 'rank', option: this.translate.instant('talent_acquisition.rank') },
+			{ _id: 'matching_score', option: this.translate.instant('talent_acquisition.matching_score') },
+			{
+				_id: 'years_of_experience',
+				option: this.translate.instant('talent_acquisition.years_of_experience'),
+			},
+			{
+				_id: 'expected_monthly_salary:desc',
+				option: this.translate.instant('talent_acquisition.expected_monthly_salary'),
+			},
+			{ _id: 'application_date', option: this.translate.instant('talent_acquisition.application_date') },
+			{ _id: 'special_criteria', option: this.translate.instant('talent_acquisition.special_criteria') },
+		],
+		config: {
+			hideTopLabel: true,
+			classes: 'w-100',
+		},
+	};
+	sortTypeInput: DynamicInput = {
+		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+		key: 'sort_type',
+		label: '',
+		config: {
+			classes: 'w-100',
+			hideTopLabel: true,
+			isNgbRadio: true,
+			values: [
+				{ value: 'asc', label: this.translate.instant('others.asc') },
+				{ value: 'desc', label: this.translate.instant('others.desc') },
+			],
+		},
+		validations: { exists: true },
+	};
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.initRoles();
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.activeStage?.currentValue) {
@@ -56,6 +118,10 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
 		}
+	}
+
+	updateScoringCriteria(): void {
+		this.showModal(this.sortingCriteriaModal, 'xl');
 	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {
@@ -67,9 +133,26 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	closeModal(): void {
 		this.isLoading = false;
+		this.sortingCriteriaUpdated.emit();
 		this.modalService.dismissAll();
 	}
 
+	initRoles(): void {
+		this.canAccessSuggestedCandidates =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+
+		this.canUploadCV =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+
+		this.canBulkFeedback =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE);
+
+		this.canAccessApplicantAnalysis =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
+	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
 		this.filters = questionnaireFilter.filters.map(
 			filter => `${this.translate.instant(filter?.label || '')} : ${filter.answer.join(', ')}`,
@@ -86,5 +169,50 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			return { label: filter.label, answer: filter.answer };
 		});
 		return data;
+	}
+
+	canViewSuggestedCandidates(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SUGGESTED_CANDIDATES)
+		);
+	}
+
+	canUploadCv(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPLOAD_CV)
+		);
+	}
+
+	canViewAnalytics(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_ANALYTICS)
+		);
+	}
+
+	sortApplicantsBy($event: any): void {
+		this.sortBy = $event.event.id;
+		this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+	}
+
+	sortTypeChanged($event: any): void {
+		this.sortType = $event.event.value;
+		if (this.sortBy) {
+			this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+		}
 	}
 }

@@ -1,40 +1,87 @@
-import { Component, Input, EventEmitter, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
+import { Component, Input, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { downloadFile } from '@shared/utilities/download-file';
+import { Stage } from '@shared/models/stages.model';
+import { apiPaths } from '@shared/api-paths';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Applicant } from '@shared/models/applicant';
+import { OnSiteCandidateSignatureComponent } from '../on-site-candidate-signature/on-site-candidate-signature.component';
+import { OFFER_STATUS } from '@shared/constants';
+import { ShareOfferModalComponent } from './share-offer-modal/share-offer-modal.component';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
 	templateUrl: './candidate-offer-letters-list.component.html',
 	styleUrls: ['./candidate-offer-letters-list.component.scss'],
 })
-export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
+export class CandidateOfferLettersListComponent implements OnInit {
+	@Output() offerShared = new EventEmitter<any>();
+	@Output() offerApproversUpdated = new EventEmitter<any>();
+	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
+	@Output() offerUpdated = new EventEmitter<void>();
+	@Input() activeOffer!: HiringOfferModel;
+	@Input() applicationId!: string;
+	@Input() application!: Applicant;
+	@Input() currentStageId = '';
+	@Input() jobPost!: JobPostGETModel;
+	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
+	currentStageClone?: Stage;
+	selectedOfferId = '';
+	websiteSettings!: WebsiteSettings;
+	withRoutingDoc = false;
+
 	constructor(
 		public modalService: NgbModal,
 		private filesService: FilesService,
 		public translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
-	@Output() offerShared = new EventEmitter<any>();
-	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
-	@Input() activeOffer!: HiringOfferModel;
-	@Input() applicationId!: string;
-	@Input() currentStageId = '';
-	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
-	selectedOfferId = '';
+	ngOnInit(): void {
+		this.getWebsiteSettings();
+		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
+	}
 
-	ngOnInit(): void {}
-
-	ngOnChanges(): void {}
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.websiteSettings = settings;
+			if (settings.show_routing_docs) {
+				this.isOfferWithRoutingDoc();
+			}
+		});
+	}
 
 	previewOffer(): void {
 		if (this.activeOffer.offer_file) {
-			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
-				if (this.activeOffer.offer_file) {
-					downloadFileUsingBlob(this.activeOffer.offer_file, res);
+			downloadFile(
+				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.activeOffer.offer_file)),
+				this.activeOffer.offer_file,
+			);
+		}
+	}
+
+	isOfferWithRoutingDoc(): void {
+		const currentClonedStage = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
+
+		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
+	}
+
+	// TODO:: hide when routing doc disabled
+	previewRoutingDoc(): void {
+		if (this.activeOffer.routing_doc_file) {
+			this.filesService.getFile(this.activeOffer.routing_doc_file).subscribe(res => {
+				if (this.activeOffer.routing_doc_file) {
+					downloadFileUsingBlob(this.activeOffer.routing_doc_file, res);
 				}
 			});
 		}
@@ -42,27 +89,24 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 
 	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
 		this.selectedOfferId = offerId;
-
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			isApproversFirst
-				? `talent_acquisition.are_you_sure_want_to_share_this_offer_with_approvers`
-				: 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_candidate',
-		);
-
+		const modal = this.modalService.open(ShareOfferModalComponent, { centered: true });
+		modal.componentInstance.approversList = this.activeOffer.approvers.filter((approver: Approver) => {
+			return approver.approver;
+		});
+		modal.componentInstance.approversUpdated = this.activeOffer.approvers_updated;
+		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.result
-			.then(() => {
-				this.shareOfferLetter(isApproversFirst);
+			.then((data: any) => {
+				this.offerApproversUpdated.emit({
+					approvers: data,
+					applicationId: this.applicationId,
+					selectedOfferId: this.selectedOfferId,
+					approversUpdated: this.activeOffer.approvers_updated,
+					isApproversFirst,
+				});
 			})
 			.catch(() => {})
 			.finally();
-	}
-
-	shareOfferLetter(isApproversFirst: boolean): void {
-		this.offerShared.emit({
-			selectedOfferId: this.selectedOfferId,
-			isApproversFirst,
-		});
 	}
 
 	regenerateNewOffer(): void {
@@ -91,18 +135,29 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	canShareOfferToCandidate(): boolean {
 		return (
 			(!this.activeOffer.approvers_first &&
-				this.activeOffer.approved_by_jobseeker.approved === 3 &&
+				this.activeOffer.approved_by_jobseeker.approved === OFFER_STATUS.WAITING &&
 				this.activeOffer.approved_by_approvers !== 0) ||
 			(this.activeOffer.approvers_first &&
 				this.activeOffer.shared_with_approvers === true &&
 				this.activeOffer.approved_by_approvers === 1 &&
-				this.activeOffer.approvers.length === 0)
+				this.activeOffer.approved_by_jobseeker.approved === OFFER_STATUS.WAITING)
 		);
 	}
 
 	showOffersHistoryModal(): void {
 		this.modalService.open(this.offersHistoryListModal, { centered: true }).result.then(
 			() => {},
+			() => {},
+		);
+	}
+
+	showSignatureModal(): void {
+		const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
+		modal.componentInstance.jobOffer = this.activeOffer;
+		modal.result.then(
+			() => {
+				this.offerUpdated.emit();
+			},
 			() => {},
 		);
 	}

@@ -1,4 +1,4 @@
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,19 +7,34 @@ import { map } from 'rxjs/operators';
 import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
 import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
-import { APPLICATION_STAGES } from '@shared/constants';
+import { ALL_OPTIONS_ID, APPLICATION_STAGES, LANGUAGE } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { upperCase } from '@shared/utilities/string';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { JobCity } from '@shared/models/agency-shared-jobs.model';
+import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
+import { Comment } from '@shared/models/team-feeds.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class TalentAcquisitionService {
-	constructor(private http: HttpClient) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private translateFieldService: TranslateFieldService,
+		private translateService: TranslateService,
+	) {}
 
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
@@ -85,9 +100,12 @@ export class TalentAcquisitionService {
 	 * reject candidate
 	 * @return Observable
 	 */
-	rejectCandidate(applicationId: string, reason: string): Observable<Applicants> {
+	rejectCandidate(
+		applicationId: string,
+		reason: { reason?: string; caused_by: string; rejection_reason: string; notify_candidate: boolean },
+	): Observable<Applicants> {
 		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, { reason })
+			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, reason)
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -288,12 +306,22 @@ export class TalentAcquisitionService {
 	 * get candidate history
 	 * @return Observable
 	 */
-	getCandidateHistory(jobSeekerId: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getCandidateHistory(jobSeekerId: string): Observable<ElasticResponse> {
+		return this.http
+			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`)
+			.pipe(
+				map((data: ElasticResponse) => {
+					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+						data.hits?.hits?.forEach((hit: Hit) => {
+							translateDropDownField(hit._source?.job_post?.extra_details?.job_country);
+							hit._source?.job_post?.extra_details?.job_city?.forEach((jobCity: JobCity) => {
+								translateDropDownField(jobCity);
+							});
+						});
+					}
+					return data;
+				}),
+			);
 	}
 
 	/**
@@ -437,10 +465,25 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	moveToStage(applicationId: string, stageId: string): Observable<any> {
-		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, {
+	getApplicantData(id: string): Observable<Applicant> {
+		return this.http
+			.get<Applicant>(`${apiPaths.admin.talentAcquisition.getApplicantData.replace('{id}', id)}`)
+			.pipe(
+				map((data: Applicant) => {
+					return data;
+				}),
+			);
+	}
+
+	moveToStage(applicationId: string, stageId: string, notifyCandidate: boolean, htmlProfile = ''): Observable<any> {
+		const data: { stage: string; notifyCandidate: boolean; html_profile?: string } = {
 			stage: stageId,
-		});
+			notifyCandidate,
+		};
+		if (htmlProfile !== '') {
+			data.html_profile = htmlProfile;
+		}
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, data);
 	}
 
 	// post a comment in team feeds
@@ -455,8 +498,17 @@ export class TalentAcquisitionService {
 	}
 
 	getProcessLogs(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
-			map((data: any) => {
+		const lang = (this.currentUserService.getCurrentLanguage() || 'EN').toUpperCase();
+		return this.http.get<ProcessLogs>(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
+			map((data: ProcessLogs) => {
+				// Format Reason
+				data.stages.forEach((stage: StageObj) => {
+					stage.comments.forEach((comment: Comment) => {
+						if (comment.rejection_reason && comment.rejection_reason?._id !== ALL_OPTIONS_ID) {
+							comment.reason = comment.rejection_reason.translations[lang].name;
+						}
+					});
+				});
 				return data;
 			}),
 		);
@@ -479,6 +531,20 @@ export class TalentAcquisitionService {
 					return !otherBars.includes(item.name);
 				});
 
+				mainBarsData.forEach((item: any) => {
+					item.name = this.translateFieldService.translateField(item, 'name');
+					if (Array.isArray(item.values)) {
+						item.values?.forEach((value: any) => {
+							if (value.name === 'Unknown') {
+								value.name = this.translateService.instant('others.unknown');
+							} else if (!value.translations) {
+								value.name = this.translateService.instant(`others.${value.name}`);
+							} else {
+								value.name = this.translateFieldService.translateField(value);
+							}
+						});
+					}
+				});
 				// calculate total and other value
 				mainBarsData.forEach((value: any) => {
 					value.total = 0;
@@ -488,7 +554,7 @@ export class TalentAcquisitionService {
 
 					if (100 - Math.ceil(value.total)) {
 						value.values.push({
-							name: 'Other',
+							name: this.translateService.instant('others.other'),
 							percentage: 100 - Math.ceil(value.total),
 						});
 					}
@@ -532,23 +598,31 @@ export class TalentAcquisitionService {
 	 * accept profile by hiring manager
 	 * @return Observable
 	 */
-	acceptApplicant(applicant: string, reason: string): Observable<any> {
-		return this.http
-			.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), reason && { reason })
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+	acceptApplicant(applicant: string, reason: string, approverId: string = ''): Observable<any> {
+		const data: { reason?: string; approver_id?: string } = {};
+		if (reason) {
+			data.reason = reason;
+		}
+		if (approverId !== '') {
+			data.approver_id = approverId;
+		}
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), data).pipe(
+			map((res: any) => {
+				return res;
+			}),
+		);
 	}
-	rejectApplicant(applicant: string, reason: string): Observable<any> {
-		return this.http
-			.put(apiPaths.admin.talentAcquisition.rejectApplicant.replace('{id}', applicant), { reason })
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
+
+	rejectApplicant(applicant: string, reason: string, approverId: string = ''): Observable<any> {
+		const data: { reason: string; approver_id?: string } = { reason };
+		if (approverId !== '') {
+			data.approver_id = approverId;
+		}
+		return this.http.put(apiPaths.admin.talentAcquisition.rejectApplicant.replace('{id}', applicant), data).pipe(
+			map((res: any) => {
+				return res;
+			}),
+		);
 	}
 
 	getSharedApplications(options: any): Observable<SharedApplicationsList> {
@@ -577,7 +651,7 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	submitEvaluation(interviewId: string, evaluationData: any): Observable<any> {
+	submitSurvey(interviewId: string, evaluationData: any): Observable<any> {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.submitEvaluation.replace('{id}', interviewId)}`,
 			evaluationData,
@@ -633,8 +707,33 @@ export class TalentAcquisitionService {
 	}
 
 	getApplicationDocuments(applicationId: string): Observable<ApplicantDocument[]> {
-		return this.http.get(
-			apiPaths.admin.talentAcquisition.findApplicationDocuments.replace('{id}', applicationId),
-		) as Observable<ApplicantDocument[]>;
+		return this.http
+			.get(apiPaths.admin.talentAcquisition.findApplicationDocuments.replace('{id}', applicationId))
+			.pipe(
+				map((data: any) => {
+					const lang = upperCase(this.currentUserService.getCurrentLanguage());
+					data.forEach((item: DropdownListItem) => {
+						if (item.translations) {
+							item.name = item.translations[lang].name;
+						}
+					});
+
+					return data;
+				}),
+			) as Observable<ApplicantDocument[]>;
+	}
+
+	exportApplications(params: { [key: string]: string | string[] } = {}): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportApplications, { params });
+	}
+
+	acceptRejectInterview(
+		id: string,
+		data: { status: number; reason: string; approver?: string },
+	): Observable<InterviewGETModel> {
+		return this.http.put<InterviewGETModel>(
+			apiPaths.admin.talentAcquisition.acceptRejectInterview.replace('{id}', id),
+			data,
+		);
 	}
 }

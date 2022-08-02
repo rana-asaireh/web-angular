@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants';
-import { User } from '../../models/user.model';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { User } from '@shared/models/user.model';
 import { properCase, removeNonWord } from '../../utilities/string';
 import { Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -39,13 +40,16 @@ export class UserCardComponent implements OnInit {
 						currentUser.roles.length &&
 						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
 					'';
-				this.userLogo = apiPaths.files.getFile.replace('{file_key}', currentUser.profile_picture);
+				this.userLogo = apiPaths.files.getFile.replace(
+					'{file_key}',
+					encodeURIComponent(currentUser.profile_picture),
+				);
 			}
 		});
 
 		this.currentUserService.profilePictureObservable$.subscribe(logo => {
 			if (logo) {
-				this.userLogo = apiPaths.files.getFile.replace('{file_key}', logo);
+				this.userLogo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logo));
 				this.userLogoLoadingError = false;
 			}
 		});
@@ -54,6 +58,5 @@ export class UserCardComponent implements OnInit {
 	logout(): void {
 		this.currentUserService.removeUserData();
 		this.router.navigateByUrl('/auth');
-		window.location.reload();
 	}
 }

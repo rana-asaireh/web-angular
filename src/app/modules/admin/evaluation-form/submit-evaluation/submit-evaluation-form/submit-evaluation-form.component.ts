@@ -1,10 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { CategoriesService } from '../select-category/categories.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ADMIN_ROLES, EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { EVALUATION_FORM_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
@@ -14,6 +13,8 @@ import {
 	EvaluationMarkingCriterion,
 	RecommendationOption,
 } from '@shared/models/evaluation-forms.model';
+import { CategoriesService } from '@shared/components/survey-components/select-category/categories.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -88,7 +89,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	// add new category locally
 	addNewCategory(categoryName: string): void {
 		this.categoriesService.addNewCategory(this.categoriesList, categoryName).subscribe(
-			data => {
+			(data: any) => {
 				this.categoriesList = data;
 				// activate the new custom checkbox
 				document?.getElementById(this.removeSpaces(categoryName))?.click();
@@ -200,17 +201,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				criterion => criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION,
 			).length;
 
-			if (numberOfFreeQuestions && totalInnerWeight >= 100 && !allQuestionsAreYesNo) {
-				// total weight of weighted questions should be < 100
-				this.toastService.show(
-					this.translate.instant('settings.evaluation_form.inner_weights_should_be_less_than_100'),
-					{
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-				return false;
-			} else if (!numberOfFreeQuestions && totalInnerWeight !== 100 && !allQuestionsAreYesNo) {
+			if (!numberOfFreeQuestions && totalInnerWeight !== 100 && !allQuestionsAreYesNo) {
 				// total weight of weighted questions should be exactly 100
 				this.toastService.show(
 					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),

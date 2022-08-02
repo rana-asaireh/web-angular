@@ -5,6 +5,11 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { City } from '@shared/models/countries-and-cities.model';
+import { LANGUAGE } from '@shared/constants';
+import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,27 +24,49 @@ export class JobSeekerJobsService {
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getJobsList(params: any): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.jobPost}`, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getJobsList(params: any): Observable<JobPosts> {
+		return this.http
+			.get<JobPosts>(`${apiPaths.jobSeeker.jobPost}`, { params })
+			.pipe(
+				map((data: JobPosts) => {
+					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+						data.docs?.forEach((jobPost: JobPostGETModel) => {
+							translateDropDownField(jobPost.extra_details?.job_country);
+							jobPost.extra_details?.job_city?.forEach((jobCity: City) => {
+								translateDropDownField(jobCity);
+							});
+						});
+					}
+					return data;
+				}),
+			);
 	}
 	/**
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getPublicJobsList(params = {}): Observable<any> {
+	getPublicJobsList(params = {}): Observable<ElasticResponse> {
 		params = {
 			...params,
 			lang: this.currentUserService.getCurrentLanguage(),
 		};
-		return this.http.get(`${apiPaths.jobSeeker.publicJobPost}`, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+		return this.http
+			.get<ElasticResponse>(`${apiPaths.jobSeeker.publicJobPost}`, { params })
+			.pipe(
+				map((data: ElasticResponse) => {
+					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+						data.hits?.hits?.forEach((hit: Hit) => {
+							translateDropDownField(hit._source.extra_details?.experience_level);
+							translateDropDownField(hit._source.extra_details?.job_country);
+							hit._source?.extra_details?.job_city?.forEach((jobCity: City) => {
+								translateDropDownField(jobCity);
+							});
+							translateDropDownField(hit._source.extra_details?.sector);
+						});
+					}
+					return data;
+				}),
+			);
 	}
 
 	/**
@@ -90,9 +117,12 @@ export class JobSeekerJobsService {
 		) {
 			this.mainInfoList.push({
 				label: name,
-				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to}`,
+				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to} (${extraDetails?.salary_currency?.abbreviation})`,
+				extraValue: extraDetails?.converted_expected_monthly_salary_from
+					? `${extraDetails?.converted_expected_monthly_salary_from} - ${extraDetails?.converted_expected_monthly_salary_to} (${extraDetails?.converted_currency})`
+					: null,
 			});
-		} else if (name === 'languages') {
+		} else if (name === 'languages' && preferable?.languages?.length) {
 			this.mainInfoList.push({
 				label: name,
 				value: preferable.languages.map((language: any) => {

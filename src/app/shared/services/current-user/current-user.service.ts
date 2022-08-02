@@ -2,13 +2,16 @@ import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { LANGUAGE } from '@shared/constants';
-import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
-import { UserData } from '../../models/user.model';
+import { UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
+import { WebsiteSettingsService } from '../website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,13 +27,23 @@ export class CurrentUserService {
 	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
 	headObserver: MutationObserver | null = null;
+	isDynamicRegistrationForm = false;
+	websiteSettingsService: WebsiteSettingsService | null = null;
+	defaultLanguage = '';
 
 	constructor(
 		private localStorageService: LocalStorageService,
 		private router: Router,
 		private injector: Injector,
 		private http: HttpClient,
-	) {}
+	) {
+		setTimeout(() => {
+			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
+			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+				this.defaultLanguage = settings.default_language;
+			});
+		});
+	}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
@@ -79,7 +92,7 @@ export class CurrentUserService {
 
 	getCurrentLanguage(): string {
 		// TODO: read from user data then from local storage
-		return this.localStorageService.getLocalStorageItem('language') || 'en';
+		return this.localStorageService.getLocalStorageItem('language') || this.defaultLanguage || LANGUAGE.EN;
 	}
 	getUserPermissions(): string[] {
 		const userData = this.getUserData();
@@ -129,6 +142,11 @@ export class CurrentUserService {
 	hasFixedRole(role: string): boolean {
 		const fixedRoles = this.getUserRoles();
 		return fixedRoles.indexOf(role) > -1;
+	}
+
+	hasOnlyOneFixedRole(role: string): boolean {
+		const fixedRoles = this.getUserRoles();
+		return fixedRoles.length === 1 && fixedRoles[0] === role;
 	}
 
 	/**
@@ -186,6 +204,10 @@ export class CurrentUserService {
 		this.userData.next(userData);
 	}
 
+	showDynamicRegistrationForm(): boolean | undefined {
+		return this.getUserData()?.user?.registration_form?.dynamic_registration_form;
+	}
+
 	getUserType(): string {
 		return this.getUserData()?.user?.type;
 	}
@@ -206,6 +228,7 @@ export class CurrentUserService {
 	removeUserData(): void {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
+		this.localStorageService.removeSessionStorageItem('routeToRedirect');
 	}
 
 	logoutAndRedirect(): void {
@@ -225,12 +248,18 @@ export class CurrentUserService {
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
-				if (this.isSuperAdmin() || this.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
+				if (
+					this.isSuperAdmin() ||
+					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
+				) {
 					return '/admin/dashboard';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW) ||
+					this.hasFixedRole(FIXED_ROLES.officer.key) ||
 					this.isSuperAdmin()
 				) {
 					return '/admin/man-power-plan';
@@ -242,7 +271,7 @@ export class CurrentUserService {
 					return '/job-seeker/profile';
 				} else {
 					if (this.getRegistrationForm()) {
-						return '/job-seeker';
+						return this.showDynamicRegistrationForm() ? '/job-seeker' : '/job-seeker/complete-registration';
 					} else {
 						// show registration forms list to select from in case upload CV
 						return '/job-seeker/registration-forms-list';
@@ -254,5 +283,55 @@ export class CurrentUserService {
 				return '/system-admin';
 		}
 		return '';
+	}
+
+	/**
+	 * check if the current user roles has recruiter
+	 * @returns boolean
+	 */
+	isRecruiter(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER);
+	}
+
+	/**
+	 * check if the current user roles has hiring manager
+	 * @returns boolean
+	 */
+	isHiringManager(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
+	}
+
+	/**
+	 * check if the current user roles has interviewer
+	 * @returns boolean
+	 */
+	isInterviewer(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.INTERVIEWER);
+	}
+
+	/**
+	 * check if the current user roles has onboarding
+	 * @returns boolean
+	 */
+	isOnBoarding(): boolean {
+		return this.hasFixedRole(FIXED_ROLES_KEYS.OFFICER);
+	}
+
+	/**
+	 * check if the current user enabled Multi-factor authentication
+	 * @returns boolean
+	 */
+	isMultiFactorAuthenticated(): boolean {
+		return this.getUserData()?.user?.multi_factor_authentication_enabled;
+	}
+	/**
+	 * set user's multi-factor authentication true or false
+	 * @returns void
+	 */
+	setMultiFactorAuthentication(isMfaEnabled: boolean): void {
+		const currentUserData = this.getUserData();
+		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
+		const rememberMe = !!currentUserData;
+		this.setUserData(currentUserData, rememberMe);
 	}
 }

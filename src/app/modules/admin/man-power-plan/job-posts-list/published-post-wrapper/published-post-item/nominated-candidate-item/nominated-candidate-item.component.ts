@@ -2,13 +2,13 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFileUsingBlob } from '@shared/utilities/download-file';
+import { downloadFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { JobPostListService } from '../../../job-post-list.service';
@@ -28,7 +28,6 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
 
 	constructor(
-		private filesService: FilesService,
 		private modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
@@ -67,9 +66,10 @@ export class NominatedCandidateItemComponent implements OnInit {
 			this.nominatedCandidate.last_name
 		}_${this.translateService.instant('man_power_plan.cv')}`;
 		const fileExtension = fileKey.split('.');
-		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFileUsingBlob(fileName + '.' + fileExtension[fileExtension.length - 1], data);
-		});
+		downloadFile(
+			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
+			fileName + '.' + fileExtension[fileExtension.length - 1],
+		);
 	}
 
 	openApplyToJobModal(): void {

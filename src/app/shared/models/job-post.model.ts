@@ -6,7 +6,7 @@ import { ExperienceLevel } from './experience-levels.model';
 import { FunctionalArea } from './functional-areas.model';
 import { Gender } from './genders.model';
 import { Language } from './languages.model';
-import { DropDownValue, MaritalStatus } from './marital.model';
+import { MaritalStatus } from './marital.model';
 import { Level } from './org-structure';
 import { Sector } from './sectors.model';
 import { Skill } from './skills.model';
@@ -18,7 +18,8 @@ import { StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { Translation } from '@shared/models/translations.model';
-import { DropdownListItem } from './dropdown-list-item.model';
+import { DropdownItem } from './dropdown-list-item.model';
+import { Currency } from './currency.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -59,6 +60,8 @@ export interface BasicDetails {
 	budgeted: boolean;
 	number_of_vacancies: number;
 	job_request_limited: JobRequestLimited;
+	requisition_type?: string;
+	applicants_names?: string[];
 }
 
 export interface ExtraDetails {
@@ -75,8 +78,12 @@ export interface ExtraDetails {
 	expiry_date: string;
 	years_of_experience_from: number;
 	years_of_experience_to: number;
+	salary_currency: Currency;
 	expected_monthly_salary_from: number;
 	expected_monthly_salary_to: number;
+	converted_expected_monthly_salary_from?: number;
+	converted_expected_monthly_salary_to?: number;
+	converted_currency?: string;
 	internal_hiring: boolean;
 	job_description: string;
 	job_requirements: string;
@@ -125,9 +132,12 @@ export interface JobPostField {
 	groupLabel?: string;
 	groupClasses?: string;
 	children?: JobPostField[];
-	options?: DropDownValue[];
+	options?: {
+		key: string;
+		value: string;
+		id: number;
+	}[];
 	dropdownChanged?: (data: any) => void;
-	dropdownCleared?: (field: JobPostField) => void;
 	dropDownSearch?: (data: any, field: JobPostField) => void;
 	dropdownScrolledToEnd?: (field: JobPostField) => void;
 	configs?: {
@@ -226,6 +236,8 @@ export interface BasicDetailsPopulated {
 	number_of_vacancies: number;
 	job_request_limited: JobRequestLimited;
 	final_approvers?: Approver[];
+	requisition_type?: string;
+	applicants_names?: string[];
 }
 
 export interface ExtraDetailsPopulated {
@@ -244,15 +256,22 @@ export interface ExtraDetailsPopulated {
 	years_of_experience_to: number;
 	expected_monthly_salary_from: number;
 	expected_monthly_salary_to: number;
+	salary_currency: Currency;
+	converted_expected_monthly_salary_from?: number;
+	converted_expected_monthly_salary_to?: number;
+	converted_currency?: string;
 	internal_hiring: boolean;
+	targeted_org_structures: string[];
 	job_description: string;
 	job_requirements: string;
 	joining_date: string;
 	immediately: boolean;
 	salary_scale_units: any;
-	age_group?: DropdownListItem;
+	age_group?: DropdownItem;
 	jobseeker_registration_form: string[];
-	certifications?: DropdownListItem[];
+	certifications?: DropdownItem[];
+	similar_job_titles?: string[];
+	similar_majors?: string[];
 }
 
 export interface PreferablePopulated {
@@ -277,6 +296,7 @@ export interface SelectionCriteriaPopulated {
 	gender: boolean;
 	language: boolean;
 	age_group: boolean;
+	education_level: boolean;
 	jobseeker_registration_form: boolean;
 	_id: string;
 }
@@ -291,6 +311,7 @@ export interface ExternalShare {
 	_id: string;
 	with: string;
 	at: Date;
+	action?: string;
 }
 
 export interface JobPostGETModel {

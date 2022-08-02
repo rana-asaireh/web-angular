@@ -30,7 +30,7 @@
 		<th>
 			{{ 'internal_database.vacation_rotation' | translate }}
 		</th>
-		<th *ngIf="isEditMode">
+		<th class="text-right" *ngIf="isEditMode">
 			{{ 'internal_database.action' | translate }}
 		</th>
 	</tr>
@@ -80,7 +80,7 @@
 			</td>
 			<td>{{ item.remark }}<span *ngIf="!item.remark">-</span></td>
 			<td>{{ item.vacation }}<span *ngIf="!item.vacation && item.vacation !== 0">-</span></td>
-			<td *ngIf="isEditMode">
+			<td class="d-flex justify-content-end text-right" *ngIf="isEditMode">
 				<hyr-button type="button" classes="text-primary mr-1" icon="edit" (clicked)="edit.emit(i)"></hyr-button>
 				<hyr-button type="button" classes="text-danger" icon="delete" (clicked)="delete.emit(i)"></hyr-button>
 			</td>

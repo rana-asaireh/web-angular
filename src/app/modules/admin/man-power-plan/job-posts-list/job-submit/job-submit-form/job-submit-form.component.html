@@ -5,7 +5,7 @@
 				{{ 'man_power_plan.job_information' | translate }}
 			</h2>
 		</div>
-		<div class="d-flex flex-wrap w-100 px-2 pt-3">
+		<div class="d-flex flex-wrap w-100 px-2 pt-3" *ngIf="finishAddingBasicDetailsControls">
 			<div class="col-md-6">
 				<hyr-form-input
 					[input]="jobTemplates"
@@ -86,6 +86,7 @@
 									<hyr-form-input
 										[input]="orgStructureLevelHiringManagersSchemas[i]"
 										[form]="orgStructureLevelHiringManagers"
+										(dropDownSearch)="hiringManagersDropdownSearch($event, level)"
 									></hyr-form-input>
 								</div>
 							</div>
@@ -120,6 +121,7 @@
 								<hyr-form-input
 									[input]="orgStructureLevelApproverSchemas[i]"
 									[form]="orgStructureLevelControlLevelApprover"
+									(dropDownSearch)="approversDropdownSearch($event)"
 								></hyr-form-input>
 							</div>
 						</div>
@@ -130,8 +132,21 @@
 						<label class="text-headings mb-0 px-3 mt-2">
 							{{ 'man_power_plan.recruiters' | translate }}
 						</label>
-						<div class="col-md-3">
-							<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
+						<div class="d-flex flex-wrap px-3 mt-2" *ngIf="!jobPostSubmitService.canEditRecruiters">
+							<div class="d-flex" *ngFor="let recruiter of jobRecruiters">
+								<label
+									class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
+								>
+									{{ recruiter.full_name }}
+								</label>
+							</div>
+						</div>
+						<div class="col-md-3" *ngIf="jobPostSubmitService.canEditRecruiters && recruiters">
+							<hyr-form-input
+								[input]="recruiters"
+								[form]="form"
+								(dropDownSearch)="recruitersDropdownSearch($event)"
+							></hyr-form-input>
 						</div>
 					</div>
 				</div>
@@ -222,7 +237,6 @@
 									[field]="field"
 									class="w-100"
 									(dropdownChanged)="dropdownChanged($event, field)"
-									(dropdownCleared)="dropdownCleared(field)"
 									(dropDownSearch)="dropDownSearch($event, field)"
 									(checkboxUpdated)="checkboxUpdated($event, field)"
 									(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
@@ -272,6 +286,7 @@
 				<div class="page-head py-3">
 					<h2 class="fs-16 m-0 text-capitalize">
 						{{ 'man_power_plan.visible_to_jobseeker' | translate }}
+						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</h2>
 				</div>
 				<div class="row px-4 mt-3">
@@ -316,37 +331,66 @@
 			[numberOfApplications]="numberOfApplications"
 		></hyr-job-stage-list>
 	</div>
-	<div
-		class="bg-white primary-border primary-radius light-shadow mt-3"
-		*ngIf="isFullDetails && registrationFormsDropdown.options && registrationFormsDropdown.options.length > 1"
-	>
-		<div class="page-head py-3">
-			<h2 class="fs-16 m-0">
-				{{ 'man_power_plan.targeted_jobseeker_registration_forms' | translate }}
-			</h2>
-		</div>
-		<div class="p-4">
-			<hyr-form-input [form]="form" [input]="registrationFormsDropdown"></hyr-form-input>
-		</div>
-	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
-				{{ 'settings.dropdown_values.certificates' | translate }}
+				{{ 'settings.sorting_criteria.sorting_criteria' | translate }}
 			</h2>
 		</div>
-		<div class="p-4">
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="certificates"></hyr-dynamic-input-painter>
+		<div class="d-flex py-3">
+			<div class="col-md-6">
+				<hyr-form-input [input]="similarJobTitles" [form]="form"></hyr-form-input>
+			</div>
+			<div class="col-md-6">
+				<hyr-form-input [input]="similarMajors" [form]="form"></hyr-form-input>
+			</div>
 		</div>
 	</div>
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
-		<div class="page-head py-3">
-			<h2 class="fs-16 m-0">
-				{{ 'man_power_plan.age_group' | translate }}
-			</h2>
+	<div class="d-flex" *ngIf="isFullDetails">
+		<div class="col-md-8 px-0 pr-2">
+			<div class="bg-white primary-border primary-radius light-shadow mt-3">
+				<div class="page-head py-3">
+					<h2 class="fs-16 m-0">
+						{{ 'man_power_plan.additional_information' | translate }}
+					</h2>
+				</div>
+				<div class="p-4 d-flex flex-wrap">
+					<div
+						class="col-md-6 pr-2 px-0 mb-2"
+						*ngIf="registrationFormsDropdown.options && registrationFormsDropdown.options.length > 1"
+					>
+						<hyr-form-input [form]="form" [input]="registrationFormsDropdown"></hyr-form-input>
+					</div>
+					<div class="col-md-6 pr-2 px-0">
+						<hyr-dynamic-input-painter
+							[formGroup]="form"
+							[inputData]="ageGroup"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-md-12 pr-2 px-0">
+						<hyr-dynamic-input-painter
+							[formGroup]="form"
+							[inputData]="certificates"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+			</div>
 		</div>
-		<div class="p-4">
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="ageGroup"></hyr-dynamic-input-painter>
+		<div class="col-md-4 px-0 mt-3">
+			<div class="bg-white primary-border primary-radius light-shadow mh-100-per">
+				<div class="page-head py-3">
+					<h2 class="fs-16 m-0">
+						{{ 'man_power_plan.requisition_type' | translate }}
+						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+					</h2>
+				</div>
+				<div class="p-4 d-flex">
+					<hyr-job-requisition-form
+						[formGroup]="form"
+						[initialValue]="formInitialValue"
+					></hyr-job-requisition-form>
+				</div>
+			</div>
 		</div>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
@@ -396,7 +440,7 @@
 					</hyr-form-input>
 				</div>
 			</div>
-			<div class="error-messages text-danger fs-11">
+			<div class="text-danger fs-11">
 				<div
 					*ngIf="
 						form.controls.benefitsFormGroup?.touched && form.controls.benefitsFormGroup?.errors?.required

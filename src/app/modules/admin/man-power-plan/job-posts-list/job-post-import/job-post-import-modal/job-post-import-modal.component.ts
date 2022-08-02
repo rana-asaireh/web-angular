@@ -7,7 +7,12 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { BULK_JOB_POST_IMPORT_TYPE, BULK_UPLOAD_SHEET_NAME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	BULK_JOB_POST_IMPORT_TYPE,
+	BULK_UPLOAD_SHEET_NAME,
+	EXCEL_EXTENSIONS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { Observable, Subject } from 'rxjs';
 import { JobPostListService } from '../../job-post-list.service';
@@ -66,6 +71,7 @@ export class JobPostImportModalComponent implements OnInit {
 			label: '',
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
 				icon: 'upload_file',
 				classes: 'text-primary fs-40',
@@ -106,10 +112,23 @@ export class JobPostImportModalComponent implements OnInit {
 				const rows: any[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_UPLOAD_SHEET_NAME);
+					let header: Excel.Row;
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
-							const rowObject = this.jobPostImportService.parseRow(row);
-							rows.push(rowObject);
+							try {
+								const rowObject = this.jobPostImportService.parseRow(row, header);
+								rows.push(rowObject);
+							} catch (e: any) {
+								this.toastService.show(
+									this.translateService.instant(`${e?.message} at row: ${index}`),
+									{
+										classname: 'bg-danger text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
+							}
+						} else {
+							header = row;
 						}
 					});
 					if (rows.length) {

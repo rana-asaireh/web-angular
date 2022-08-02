@@ -5,8 +5,8 @@ import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.comp
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Applicant } from '@shared/models/applicant';
+import { TOAST_DEFAULT_DELAY, STAGE_ORDER } from '@shared/constants';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -21,6 +21,11 @@ import { InternalDatabaseService } from 'src/app/modules/admin/internal-database
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { DownloadProfileService } from '../../../services/download-profile.service';
+import { MoveToUnsuccessfulModalComponent } from '../../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
+import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
+import { ApplicantAction } from '@shared/models/applicant-action';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -39,6 +44,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private internalDatabaseService: InternalDatabaseService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private downloadProfileService: DownloadProfileService,
 	) {}
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
@@ -47,6 +53,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() applicationRanked = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
+	@Output() candidateMovedToNextStage = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -56,12 +63,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	//  TODO:: should be same with apply modal
 	@ViewChild('inviteCandidateToJobModal') inviteCandidateToJobModal: any;
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
-	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@ViewChild('rankApplicationModal') rankApplicationModal: any;
+	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
+	@ViewChild('moveCandidateToNextStageModal') moveCandidateToNextStageModal: any;
 	@Input() applicantData!: Applicant;
-	@Input() jobDetails!: JobPost;
+	@Input() jobDetails!: JobPost | JobPostGETModel;
 	shareToAgencyModalReference: NgbModalRef | null = null;
-	actionsList: any = [];
+	actionsList: ApplicantAction[] = [];
 	activeModalAction = '';
 	actionsMethods = {
 		shortlist: () => this.moveToShortList(),
@@ -71,32 +79,48 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
-	rejectModalConfigInput = {
-		labels: {
-			modalTitle: 'talent_acquisition.reject_candidate',
-			textAreaLabel: 'talent_acquisition.reason',
-			confirmButtonLabel: 'talent_acquisition.reject',
-			cancelButtonLabel: 'talent_acquisition.cancel',
-		},
-		validation: {
-			required: true,
-			max: 255,
-		},
-	};
 
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
 			{
-				key: 'rank_application',
+				key: APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+				icon: 'description',
+				modal: this.viewDocumentsModal,
+				size: 'lg',
+				title: 'talent_acquisition.view_documents',
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
+				icon: 'arrow_forward',
+				modal: this.moveCandidateToNextStageModal,
+				title: 'talent_acquisition.move_candidate_to_next_stage',
+				isAllowed: this.permissionsService.isAllowedAction(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
+					this.applicantData.current_stage,
+				),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
 				icon: 'trending_up',
 				modal: this.rankApplicationModal,
 				title: 'talent_acquisition.rank_application',
-				isAllowed: this.permissionsService.isAllowedAction('rank_application'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RANK),
 			},
 			{
-				key: 'show_profile',
+				key: APPLICANT_ACTIONS_KEYS.PICTURE_AS_PDF,
+				icon: 'picture_as_pdf',
+				type: 'custom',
+				action: () => {
+					this.downloadJobSeekerProfile(this.applicantData.jobseeker);
+				},
+				title: 'candidate_search.download_profile',
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
 				icon: 'person',
 				type: 'custom',
 				action: () => {
@@ -105,74 +129,81 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					);
 				},
 				title: 'candidate_search.show_profile',
-				isAllowed: this.permissionsService.isAllowedAction('show_profile'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE),
 			},
 			{
-				key: 'profile_video',
+				key: APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO,
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
-				isAllowed: this.permissionsService.isAllowedAction('profile_video'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_PROFILE_VIDEO),
 			},
 			{
-				key: 'reject_applicant',
+				key: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT,
 				icon: 'highlight_off',
-				modal: this.rejectCandidateModal,
+				type: 'custom',
+				action: () => {
+					this.openRejectCandidateModal();
+				},
 				title: 'talent_acquisition.reject_candidate',
-				isAllowed: this.permissionsService.isAllowedAction('reject_applicant'),
+				isAllowed: this.permissionsService.isAllowedAction(
+					ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
+					this.applicantData.current_stage,
+				),
 			},
 			{
-				key: 'show_applicant_cv',
+				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
 				icon: 'attach_file',
 				title: 'talent_acquisition.show_cv',
 				actionName: 'showCV',
 				type: 'link',
-				isAllowed: this.permissionsService.isAllowedAction('show_applicant_cv'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_CV),
 			},
 			{
-				key: 'add_tag',
+				key: APPLICANT_ACTIONS_KEYS.ADD_TAG,
 				icon: 'local_offer',
 				title: 'talent_acquisition.add_tags',
 				modal: this.addTagModal,
 				actionName: 'addTag',
-				isAllowed: this.permissionsService.isAllowedAction('add_tag'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
 			},
 			{
-				key: 'rate_applicant',
+				key: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT,
 				icon: 'stars',
 				title: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
-				isAllowed: this.permissionsService.isAllowedAction('rate_applicant'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
 			},
 			{
-				key: 'show_applicant_history',
+				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
 				icon: 'format_align_justify',
-				title: 'talent_acquisition.show_history',
+				title: 'talent_acquisition.SHOW_HISTORY',
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
-				isAllowed: this.permissionsService.isAllowedAction('show_applicant_history'),
+				size: 'lg',
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_HISTORY),
 			},
 			{
-				key: 'add_to_folder',
+				key: APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
 				icon: 'move_to_inbox',
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
-				isAllowed: this.permissionsService.isAllowedAction('add_to_folder'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
 			},
 			{
-				key: 'remove_from_folder',
+				key: APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER,
 				icon: 'unarchive',
 				type: 'confirmation',
 				title: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
-				isAllowed: this.permissionsService.isAllowedAction('remove_from_folder'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER),
 			},
 			{
 				actionName: 'shareToAgency',
-				key: 'share_with_agency',
+				key: APPLICANT_ACTIONS_KEYS.SHARE_WITH_AGENCY,
 				icon: 'ios_share',
 				action: () => {
 					this.shareToAgency();
@@ -180,54 +211,58 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.share_with_agency',
 				message: 'share_with_agency',
 				type: 'custom',
-				isAllowed: this.permissionsService.isAllowedAction('share_to_agency', {
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY, {
 					applicationData: this.applicantData,
 					jobDetails: this.jobDetails,
 				}),
 			},
 			{
-				key: 'view_internal_database_fields',
+				key: APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
 				icon: 'visibility',
 				title: 'talent_acquisition.view_internal_database_fields',
 				type: 'custom',
 				action: () => {
 					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed:
-					this.router.url.includes('candidate-search') &&
-					this.permissionsService.isAllowedAction('view_internal_database_fields', {
-						applicationData: this.applicantData,
-						websiteSettings: this.websiteSettings,
-					}),
+				isAllowed: this.permissionsService.isAllowedAction('view_internal_database_fields', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
 			},
 			{
-				key: 'edit_internal_database_fields',
+				key: APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS,
 				icon: 'edit',
 				title: 'talent_acquisition.edit_internal_database_fields',
 				type: 'custom',
 				action: () => {
 					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed:
-					this.router.url.includes('candidate-search') &&
-					this.permissionsService.isAllowedAction('edit_internal_database_fields', {
-						applicationData: this.applicantData,
-						websiteSettings: this.websiteSettings,
-					}),
+				isAllowed: this.permissionsService.isAllowedAction('edit_internal_database_fields', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
 			},
 			{
-				key: 'move_to_internal_database',
+				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
 				icon: 'exit_to_app',
 				title: 'talent_acquisition.move_to_internal_database',
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_database',
 				actionName: 'moveToInternalDatabase',
-				isAllowed:
-					this.router.url.includes('candidate-search') &&
-					this.permissionsService.isAllowedAction('move_to_internal_database', {
-						applicationData: this.applicantData,
-						websiteSettings: this.websiteSettings,
-					}),
+				isAllowed: this.permissionsService.isAllowedAction('move_to_internal_database', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
+				icon: 'feed',
+				type: 'custom',
+				action: () => {
+					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
+				},
+				title: 'candidate_search.show_job_details',
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),
 			},
 		];
 
@@ -235,7 +270,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.actionsList.push({
 				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
-				key: 'apply_applicant',
+				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 				icon: 'fact_check',
 				title: settings.can_apply_candidate_to_job
 					? 'candidate_search.shortlist_against_a_job'
@@ -244,23 +279,48 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					? 'supre_to_move_this_candidate_to_applied'
 					: 'invite_candidate_to_apply',
 				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
 			});
 		});
 
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
+			// if no actions were passed all action list will be assigned
 			if (!this.actions.length) {
 				this.actions = this.actionsList;
 			} else {
-				this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.key) > -1);
+				// if actions were passed, only assign the ones passed.
+				this.actions = this.actionsList.filter((action: ApplicantAction) => this.actions.includes(action.key));
 			}
 		});
 	}
-
+	canMoveCandidateToNextStage(): boolean {
+		if (
+			this.applicantData.current_stage.stage.order === STAGE_ORDER.JUNK ||
+			this.applicantData.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL ||
+			this.applicantData.current_stage.stage.order === STAGE_ORDER.SUCCESSFUL
+		) {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.cant_move_candidate_from_stage', {
+					current_stage: this.applicantData.current_stage.stage.name,
+				}),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return false;
+		}
+		return true;
+	}
 	showModal(action: any): void {
+		if (action.key === 'move_candidate_to_next_stage') {
+			if (!this.canMoveCandidateToNextStage()) {
+				return;
+			}
+		}
 		this.activeModalAction = action.action;
-		const modalSize = action.actionName === 'showHistory' ? 'lg' : 'md';
+		const modalSize = action.size || 'md';
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -359,6 +419,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	shareProfileVideo(): void {}
 
+	closeViewDocumentsModal(): void {
+		this.closeModal();
+	}
+
 	shortToJob(selectedJob: string): void {
 		this.talentAcquisitionService.shortToJob(this.applicantData._id, selectedJob).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_shortlisted_to_job_successfully', {
@@ -378,13 +442,17 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	rejectCandidate(reason: string): void {
+	rejectCandidate(reason: {
+		rejection_reason: string;
+		caused_by: string;
+		reason?: string;
+		notify_candidate: boolean;
+	}): void {
 		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.closeModal();
 		});
 	}
 
@@ -512,8 +580,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadApplicantCV(): void {
-		const fileKey =
-			this.applicantData.job_seeker_cv || this.applicantData.jobseeker.cvs.find(cv => cv.default)?.file;
+		let fileKey = '';
+
+		if (this.applicantData.jobseeker.cvs.find(cv => cv.default)) {
+			fileKey = this.applicantData.jobseeker.cvs.find(cv => cv.default).file;
+		} else if (this.applicantData.jobseeker.cvs[0]) {
+			fileKey = this.applicantData.jobseeker.cvs[0]?.file;
+		} else if (this.applicantData.job_seeker_cv) {
+			fileKey = this.applicantData.job_seeker_cv;
+		}
+
 		const fullNamePipe = new FullNamePipe();
 		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {
@@ -525,9 +601,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		}
 		const fileExtension = fileKey.split('.');
 		downloadFile(
-			apiPaths.files.getFile.replace('{file_key}', fileKey),
+			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey)),
 			fileName + '.' + fileExtension[fileExtension.length - 1],
 		);
+	}
+
+	downloadJobSeekerProfile(jobSeeker: JobSeeker): void {
+		this.downloadProfileService.generatePdfTemplate(jobSeeker).subscribe((profileTemplate: any) => {
+			this.downloadProfileService.downloadProfile(profileTemplate).subscribe((data: any) => {
+				console.log('download => ', data);
+				downloadFile(
+					apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
+					data.file_key,
+				);
+			});
+		});
 	}
 
 	removeFromFolder(): void {
@@ -575,5 +663,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	addTags($event: any): void {
 		this.tagsAdded.emit($event);
 		this.closeModal();
+	}
+
+	openRejectCandidateModal(): void {
+		const ref = this.modalService.open(MoveToUnsuccessfulModalComponent);
+		ref.componentInstance.enableNotifyCandidate = true;
+		const unsuccessfulStage = this.applicantData.job_post?.stages_clone?.find(
+			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
+		);
+		if (unsuccessfulStage) {
+			ref.componentInstance.stage = unsuccessfulStage?.name;
+		}
+		ref.result
+			.then(reason => {
+				this.rejectCandidate(reason);
+			})
+			.catch(() => {});
 	}
 }
