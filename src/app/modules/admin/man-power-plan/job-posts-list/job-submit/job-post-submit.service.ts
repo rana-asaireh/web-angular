@@ -137,6 +137,7 @@ export class JobPostSubmitService {
 					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
 					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
 					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+					joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
 				},
 			};
 		}
@@ -203,6 +204,7 @@ export class JobPostSubmitService {
 				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
 				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
 				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+				joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
 			},
 			preferable: {
 				skills: formData.skills,

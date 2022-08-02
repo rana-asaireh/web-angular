@@ -233,6 +233,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		}),
+		isJoiningDateVisible: new Checkbox({
+			key: 'isJoiningDateVisible',
+			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			value: false,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
 	};
 	extraDetailsFields: JobPostField[] = [
 		{
@@ -511,6 +522,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			groupLabel: 'joining_date',
 			groupClasses: 'col-md-6 mb-3',
+			visibilityField: 'isJoiningDateVisible',
 			children: [
 				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
 				{ classes: 'col-md-5', key: 'immediately' },
@@ -1007,6 +1019,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			'isMaritalStatusVisible',
 			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isMaritalStatusVisible),
 		);
+		this.form.addControl(
+			'isJoiningDateVisible',
+			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isJoiningDateVisible),
+		);
 		this.form.addControl('similar_job_titles', this.inputsGenerator.generateFormControl(this.similarJobTitles));
 		this.form.addControl('similar_majors', this.inputsGenerator.generateFormControl(this.similarMajors));
 		// in full details mode
@@ -1317,6 +1333,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isGenderVisible: this.formInitialValue.hiddenFields?.gender,
 				isMaritalStatusVisible: this.formInitialValue.hiddenFields?.marital_status,
 				isMonthlySalaryVisible: this.formInitialValue.hiddenFields?.monthly_salary_range,
+				isJoiningDateVisible: this.formInitialValue.hiddenFields?.joining_date,
 			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);

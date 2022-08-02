@@ -305,6 +305,7 @@ export interface HiddenFields {
 	gender: boolean;
 	monthly_salary_range: boolean;
 	marital_status: boolean;
+	joining_date: boolean;
 }
 
 export interface ExternalShare {
