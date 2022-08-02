@@ -566,17 +566,32 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	searchApprovers(event: SearchEvent): void {
-		this.usersService
-			.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
-			.subscribe((adminsList: AdminsList) => {
-				event.input.options = adminsList.docs.map((admin: Admin) => {
-					return {
-						id: 0,
-						key: admin._id,
-						value: admin.full_name,
-					};
-				});
+		const params = [
+			{ name: 'status', value: 'active' },
+			{ name: 'name', value: event?.data?.term || '' },
+		];
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, params).subscribe((adminsList: AdminsList) => {
+			event.input.options = adminsList.docs.map((admin: Admin) => {
+				return {
+					id: 0,
+					key: admin._id,
+					value: admin.full_name,
+				};
 			});
+		});
+	}
+
+	approversDropdownCleared(event: { event: { input: InputBase } }): void {
+		const params = [{ name: 'status', value: 'active' }];
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, params).subscribe((adminsList: AdminsList) => {
+			event.event.input.options = adminsList.docs.map((admin: Admin) => {
+				return {
+					id: 0,
+					key: admin._id,
+					value: admin.full_name,
+				};
+			});
+		});
 	}
 
 	interviewTimeTypeClicked($event: any): void {

@@ -164,6 +164,7 @@
 				[inputData]="approvers"
 				[formGroup]="interviewForm"
 				(dropDownSearch)="searchApprovers($event)"
+				(dropDownCleared)="approversDropdownCleared($event)"
 			></hyr-dynamic-input-painter>
 			<hr class="w-100" />
 		</div>
