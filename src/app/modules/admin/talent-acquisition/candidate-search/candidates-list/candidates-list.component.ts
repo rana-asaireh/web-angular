@@ -135,7 +135,6 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		]);
 		this.reInitFilterCategoryList = true;
 		this.processFilterService.resetURLExceptActiveTab();
-		this.searchReset.emit();
 		this.searchBarForm.reset();
 		this.numberOfSelectedCards = LIMIT_10;
 	}
@@ -152,6 +151,5 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		setTimeout(() => {
 			this.reInitFilterCategoryList = true;
 		});
-		this.searchSubmitted.emit($event);
 	}
 }

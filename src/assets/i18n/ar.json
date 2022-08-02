@@ -263,7 +263,8 @@
             "users.org_structure": "تحديد الهيكل التنظيمي",
             "users.role": "حدد الدور",
             "users.can_receive_applicant": "استقبال طلب",
-            "users.can_request_job": "طلب وظيفة"
+            "users.can_request_job": "طلب وظيفة",
+            "users.job_title": "مسمى وظيفي"
         },
         "dropdown_values": {
             "job_seeker": "الباحث عن عمل",
@@ -943,7 +944,8 @@
                 "recruitment_use_only": "(لاستخدام فريق التوظيف فقط)",
                 "candidate_interview": "مقابلة المرشح",
                 "evaluation_form": "استمارة تقييم"
-            }
+            },
+            "save_as_draft": "حفظ كمسودة"
         },
         "org_structure": {
             "organization_settings": "إعدادات المؤسسة",
@@ -2570,11 +2572,16 @@
         "invite_candidate": "دعوة المرشح",
         "profile_shared_with_hiring_managers": "مشاركة الملف الشخصي للمرشح مع مدراء التوظيف",
         "on": "على",
+        "allow_move_to_previous_stage":"السماح بالانتقال إلى المرحلة السابقة",
         "by_recruiter": "بواسطة مسؤول التوظيف",
         "profile_has_been_rejected_by_hiring_manager": "تم رفض الملف الشخصي من قبل مدير التوظيف",
         "profile_has_been_accepted_by_hiring_manager": "تم قبول الملف الشخصي من قبل مدير التوظيف",
         "move_to_stage_confirmation_popup_header": "الانتقال إلى مرحلة التأكيد {{next_stage}}",
         "move_to_stage_confirmation_popup_body": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى مرحلة التأكيد؟ {{next_stage}}؟",
+        "back_to_stage_confirmation_popup_header": "الرجوع إلى تأكيد المرحلة {{next_stage}}",
+        "back_to_stage_confirmation_popup_body": "هل أنت متأكد أنك تريد ارجاع هذا المرشح إلى المرحلة {{next_stage}}؟",
+        "back_to_stage_warning_msg": "يرجى ملاحظة أنه سيتم إزالة جميع البيانات الموجودة في المرحلة الحالية",
+        "cant_back_to_previous_stage": "لا يمكن العودة إلى المرحلة السابقة",
         "accept": "قبول",
         "reject": "رفض",
         "has_shared_with_you": "شارك معك",
@@ -2684,6 +2691,7 @@
         "custom": "مخصص",
         "in_number_of_days": "في {{days}} يوم",
         "status": "حالة",
+        "evaluation_draft_saved_successfully": "تم حفظ المسودة بنجاح!",
         "evaluation_submitted_successfully": "تم إرسال التقييم بنجاح",
         "submit_evaluation_confirmation_header": "هل أنت متأكد أنك تريد تقديم تقييمك؟",
         "submit_evaluation_confirmation_body": "لن تتمكن من إعادة إرسال هذا التقييم",
@@ -2714,9 +2722,10 @@
         "waiting_candidate_action": "انتظار إجراء المرشح",
         "candidate": "مرشح",
         "move_to_on boarding": "الانتقال إلى عملية التهيئة",
-        "move_to_stage": "انتقال إلى {{stage}}",
+        "move_to_stage": "الانتقال إلى {{stage}}",
         "add_surveys": "اضافة استبيانات",
         "Can't add more": "لا يمكن اضافة المزيد",
+        "back_to_stage": "الرجوع إلى {{stage}}",
         "document_confirmation_message_rejection": "هل أنت متأكد أنك تريد رفض هذا المستند؟",
         "rejection_reason_placeholder": "الرجاء إدخال سبب الرفض",
         "rejection_done_successfully": "تم رفض المستند بنجاح",

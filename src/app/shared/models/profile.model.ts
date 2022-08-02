@@ -165,5 +165,5 @@ export interface Profile {
 	created_at?: Date;
 	last_login_date?: Date;
 	preferred_currency?: Currency;
-	uploaded_by:UploadedBy
+	uploaded_by: UploadedBy;
 }

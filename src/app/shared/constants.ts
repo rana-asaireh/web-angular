@@ -174,6 +174,8 @@ export const IN_CHARGE = {
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 
 export const STAGE_ORDER = {
+	APPLIED: 1,
+	REVIEWED: 2,
 	UNSUCCESSFUL: 1000,
 	JUNK: 2000,
 	SUCCESSFUL: 999,
@@ -199,6 +201,7 @@ export const INPUT_BUILDER_TYPES = {
 	UPLOAD: 'upload',
 	DATE: 'date',
 	PHONE: 'phone',
+	TIME_PICKER: 'timePicker',
 };
 
 export const EXTENDED_INPUT_BUILDER_TYPES = {
@@ -553,6 +556,10 @@ export const ACTION_STATUS = {
 	REJECTED: 'rejected',
 	WAITING: 'waiting',
 	UNKNOWN: 'Unknown',
+};
+export const PROFILE_SHARE_STATUS = {
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
 };
 
 export enum EVALUATION_APPROVAL_STATUS {

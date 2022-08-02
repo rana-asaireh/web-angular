@@ -50,6 +50,7 @@ export class ApplicationPageComponent implements OnInit {
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 	];
 	query = this.route.snapshot.queryParams;
+
 	constructor(
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
