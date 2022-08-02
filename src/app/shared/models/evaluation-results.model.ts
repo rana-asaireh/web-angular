@@ -5,6 +5,7 @@ export interface EvaluationResult {
 	evaluation_form: EvaluationFormGetModel;
 	score: number;
 	by: any;
+	submitted: boolean;
 	created_at: Date;
 	updated_at: Date;
 }

@@ -200,6 +200,8 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 			}
 			return 0;
 		});
+		// Needed for ng-select to update option values
+		this.fieldSchema.options = [...this.fieldSchema.options];
 		// check for the option if it in the first 10 items, else load its details from backend and add it to the list
 		this.checkIfCurrentValueExist();
 		this.ref.detectChanges();

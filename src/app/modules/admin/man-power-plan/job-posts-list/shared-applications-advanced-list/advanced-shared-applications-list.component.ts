@@ -8,7 +8,6 @@ import { Pagination } from '@shared/models/pagination.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 
 @Component({
@@ -62,7 +61,6 @@ export class AdvancedSharedApplicantsComponent implements OnInit {
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
 			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicantsList.limit);
-			scrollTo();
 		});
 	}
 

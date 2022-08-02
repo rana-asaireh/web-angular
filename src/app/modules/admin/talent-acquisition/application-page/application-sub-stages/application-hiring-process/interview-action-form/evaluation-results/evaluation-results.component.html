@@ -27,14 +27,20 @@
 			</div>
 		</div>
 		<div class="d-flex flex-column align-items-md-end">
-			<label *ngIf="evaluationResult.score" class="fs-14 font-weight-bold text-success">
+			<label
+				*ngIf="evaluationResult.score && evaluationResult.submitted"
+				class="fs-14 font-weight-bold text-success"
+			>
 				{{ 'talent_acquisition.completed' | translate }}
 			</label>
-			<label *ngIf="!evaluationResult.score" class="fs-14 font-weight-bold text-warning">
+			<label
+				*ngIf="!evaluationResult.score || !evaluationResult.submitted"
+				class="fs-14 font-weight-bold text-warning"
+			>
 				{{ 'talent_acquisition.pending' | translate }}
 			</label>
 			<hyr-button
-				*ngIf="canViewEvaluation && evaluationResult.score"
+				*ngIf="canViewEvaluation && evaluationResult.score && evaluationResult.submitted"
 				label="talent_acquisition.view_evaluation_form"
 				classes="btn-sm btn-outline-primary fs-13"
 				(clicked)="

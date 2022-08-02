@@ -16,7 +16,6 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute } from '@angular/router';
 
@@ -84,7 +83,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 				this.postCount = data?.hits?.total?.value;
 				this.fillFilterSections();
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
-				scrollTo();
 			});
 	}
 

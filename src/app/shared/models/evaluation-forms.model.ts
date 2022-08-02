@@ -70,4 +70,5 @@ export interface EvaluationFormSubmitModel {
 
 export interface EvaluationSubmitModel {
 	evaluation_form: EvaluationFormSubmitModel;
+	submitted?: boolean;
 }

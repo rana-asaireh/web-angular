@@ -104,6 +104,43 @@
 									"
 								></hyr-form-input>
 							</div>
+							<hr />
+							<label class="text-headings my-2">
+								{{ 'man_power_plan.hiring_managers' | translate }}
+							</label>
+							<div class="row">
+								<hyr-dynamic-input-painter
+									*ngFor="let input of hiringManagerInputs"
+									[disabled]="!formGroup.value.org_structure_units[input.key]"
+									class="col-12 col-md-4"
+									[inputData]="input"
+									[formGroup]="hiringManagersFormGroup"
+									(dropDownSearch)="hiringManagersDropdownSearch($event)"
+								></hyr-dynamic-input-painter>
+							</div>
+							<hr />
+							<label class="text-headings my-2">
+								{{ 'man_power_plan.approvers' | translate }}
+							</label>
+							<div class="row">
+								<hyr-dynamic-input-painter
+									*ngFor="let input of approverInputs"
+									[disabled]="!formGroup.value.org_structure_units[input.key]"
+									class="col-12 col-md-4"
+									[inputData]="input"
+									[formGroup]="approversFormGroup"
+									(dropDownSearch)="approversDropdownSearch($event)"
+								></hyr-dynamic-input-painter>
+							</div>
+							<hr />
+							<div *ngIf="orgStructureLevelSchemas?.length" class="row">
+								<hyr-dynamic-input-painter
+									class="col-md-4 col-12"
+									[inputData]="recruiters"
+									[formGroup]="formGroup"
+									(dropDownSearch)="recruitersDropdownSearch($event)"
+								></hyr-dynamic-input-painter>
+							</div>
 						</div>
 					</div>
 				</div>

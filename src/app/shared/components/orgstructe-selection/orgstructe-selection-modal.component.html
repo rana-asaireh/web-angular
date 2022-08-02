@@ -3,8 +3,10 @@
 		{{ 'others.orgstruct_selection' | translate }}
 	</h6>
 </div>
+
 <div class="modal-body">
 	<div class="form-group">
+		<hyr-skeleton-loader *ngIf="isLoading"></hyr-skeleton-loader>
 		<hyr-form-input [input]="orgStructDropdown" [form]="formGroup" (dropdownChanged)="orgStructureChange($event)">
 		</hyr-form-input>
 	</div>
@@ -16,5 +18,6 @@
 		label="others.cancel"
 		(clicked)="modal.dismiss()"
 	></hyr-button>
-	<hyr-button classes="btn-primary mx-1" label="others.submit" (clicked)="submitForm()"> </hyr-button>
+	<hyr-button classes="btn-primary mx-1" label="others.submit" (clicked)="submitForm()" [disabled]="this.isLoading">
+	</hyr-button>
 </div>

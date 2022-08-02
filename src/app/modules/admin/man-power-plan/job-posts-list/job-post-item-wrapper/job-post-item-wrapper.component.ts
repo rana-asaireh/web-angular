@@ -14,7 +14,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOB_STATUS } from '@shared/constants/jobs';
@@ -187,7 +186,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				}
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				this.fillFilterSections(isOnLoad);
-				scrollTo();
 			});
 	}
 
@@ -268,12 +266,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			isStatus: true,
 			children: [],
 		};
-		for (const status of this.statusList) {
-			if (status.name.includes('Requested')) {
-				(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
-				this.statuses.push({ name: status.name, id: this.type + status._id });
-			}
-		}
+		// TODO:: to check later if needed
+		// for (const status of this.statusList) {
+		// 	if (status.name.includes('Requested')) {
+		// 		(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
+		// 		this.statuses.push({ name: status.name, id: this.type + status._id });
+		// 	}
+		// }
 		this.filterSections.push(statusSection);
 		this.filterSections = this.filterSections.slice();
 	}

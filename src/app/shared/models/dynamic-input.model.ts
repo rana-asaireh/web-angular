@@ -70,6 +70,7 @@ export interface DynamicInputConfigs {
 	rows?: number;
 	meridian?: boolean;
 	spinners?: boolean;
+	can_accept_custom_values?: boolean;
 }
 
 export interface Validations {
