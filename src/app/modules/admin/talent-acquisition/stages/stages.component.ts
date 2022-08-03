@@ -34,8 +34,8 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES } from '@shared/constants/roles';
 import { TalentAcquisitionFiltersServiceService } from '../talent-acquisition-filters/talent-acquisition-filters-service.service';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-stages',

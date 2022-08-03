@@ -1,0 +1,32 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+
+@Component({
+	selector: 'hyr-interview-action-details',
+	templateUrl: './interview-action-details.component.html',
+	styleUrls: ['./interview-action-details.component.scss'],
+})
+export class InterviewActionDetailsComponent implements OnInit {
+	@Input() interview!: InterviewGETModel;
+	isAdmin = false;
+	acceptedMessage = '';
+	rejectedMessage = '';
+
+	constructor(private currentUserService: CurrentUserService, private translate: TranslateService) {}
+
+	ngOnInit(): void {
+		this.isAdmin = this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter();
+		this.setupMessages();
+	}
+
+	setupMessages(): void {
+		this.acceptedMessage = this.isAdmin
+			? this.translate.instant('job_seeker.accepted_this_interview')
+			: this.translate.instant('job_seeker.accepted_interview');
+		this.rejectedMessage = this.isAdmin
+			? this.translate.instant('job_seeker.rejected_this_interview')
+			: this.translate.instant('job_seeker.rejected_interview');
+	}
+}

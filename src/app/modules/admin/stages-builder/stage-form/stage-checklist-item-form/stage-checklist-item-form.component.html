@@ -1,8 +1,8 @@
 <div class="modal-header border-0">
-	<h5 *ngIf="!editMode" class="modal-title m-auto text-nowrap" id="modal-title">
+	<h5 *ngIf="!editMode" class="modal-title m-auto text-nowrap">
 		{{ 'settings.stages_builder.add_new_check_list_item' | translate }}
 	</h5>
-	<h5 *ngIf="editMode" class="modal-title m-auto text-nowrap" id="modal-title">
+	<h5 *ngIf="editMode" class="modal-title m-auto text-nowrap">
 		{{ 'settings.stages_builder.edit_check_list_item' | translate }}
 	</h5>
 </div>
@@ -165,7 +165,7 @@
 		</div>
 	</div>
 
-	<div class="d-flex flex-column border-bottom" *ngIf="form && showCanApprove">
+	<div class="d-flex flex-column border-bottom" *ngIf="form">
 		<label class="mt-2">{{ 'settings.stages_builder.can_approve' | translate }}</label>
 		<div class="d-flex justify-content-between">
 			<hyr-form-input
