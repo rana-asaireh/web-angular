@@ -4433,8 +4433,9 @@
         "zoom":"Zoom",
         "webex":"Cisco Webex",
         "other":"Other",
-        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled"
-
+        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
+        "evaluation_form_settings":"Evaluation Form Settings",
+        "evaluation_form_score":"Evaluation Form Score"
     },
     "internal_database": {
         "current_status": "Current Status",

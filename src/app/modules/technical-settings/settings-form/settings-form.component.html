@@ -235,25 +235,41 @@
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
 		</div>
-		<h6 class="fs-16">
-			{{ 'technical_settings.security_settings' | translate }}
-		</h6>
-		<div class="d-flex w-100 my-3">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="multiFactorAuthentication"
-			></hyr-dynamic-input-painter>
+		<div class="border-top mt-4 mb-3 pt-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.security_settings' | translate }}
+			</h6>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="multiFactorAuthentication"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
-		<hyr-social-media-settings
-			[websiteSettings]="websiteSettings"
-			(updateValue)="updateSocialMediaFormValue($event)"
-		></hyr-social-media-settings>
-
-		<div class="d-flex w-100 my-3">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="defaultLanguage"
-			></hyr-dynamic-input-painter>
+		<div class="border-top mt-4 mb-3 pt-3">
+			<hyr-social-media-settings
+				[websiteSettings]="websiteSettings"
+				(updateValue)="updateSocialMediaFormValue($event)"
+			></hyr-social-media-settings>
+		</div>
+		<div class="border-top mt-4 mb-3 pt-3">
+			<h6 class="fs-16">
+				{{ 'technical_settings.evaluation_form_settings' | translate }}
+			</h6>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="evaluationFormScore"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
+		<div class="border-top">
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="defaultLanguage"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 		<hyr-button label="others.submit" classes="btn-primary mt-3" (clicked)="formSubmitted()"></hyr-button>
 	</form>

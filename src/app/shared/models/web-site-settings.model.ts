@@ -60,6 +60,7 @@ export interface WebsiteSettings {
 	show_candidate_document: boolean;
 	online_meeting: OnlineMeetingOption;
 	interview_evaluation_approval_enabled: boolean;
+	evaluation_form_score: any;
 }
 
 export interface WebsiteSettingsDefaultValues {

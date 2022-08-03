@@ -59,6 +59,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
 	canApprove = false;
 	allSubmitted = false;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -93,6 +94,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			if (websiteSettings.interview_evaluation_approval_enabled) {
 				this.checkApproval();
 			}
+			this.websiteSettings = websiteSettings;
+			this.scoreFullMark = this.websiteSettings.evaluation_form_score;
 		});
 	}
 
@@ -247,7 +250,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		}
 		if (score) {
 			modal.componentInstance.disableForm = !!this.currentEvaluation?.submitted;
-			modal.componentInstance.totalScore = score / 20.0; // convert the score to out of 5
+			modal.componentInstance.totalScore =
+				this.websiteSettings.evaluation_form_score === 100 ? score : score / 20.0; // convert the score to out of 5
 		}
 		modal.result
 			.then(
@@ -367,5 +371,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
 			this.evaluationFormSubmitted.emit();
 		});
+	}
+
+	calculateScore(): number | undefined {
+		if (this.currentEvaluation && this.currentEvaluation.score) {
+			return this.scoreFullMark === 100 ? this.currentEvaluation?.score : this.currentEvaluation.score / 20;
+		}
+		return undefined;
 	}
 }

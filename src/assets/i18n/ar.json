@@ -4020,7 +4020,9 @@
         "mfa_enable":"تفعيل المصادقة متعددة العوامل",
         "security_settings":"اعدادات الامن",
         "offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
-        "acceptance_reason_required": "سبب القبول هو حقل اجباري"
+        "acceptance_reason_required": "سبب القبول هو حقل اجباري",
+        "evaluation_form_settings":"اعدادات نموذج التقييم",
+        "evaluation_form_score":"علامة نموذج التقييم"
     },
     "data_translations": {
         "Engineering & Construction": "الهندسة و البناء",
