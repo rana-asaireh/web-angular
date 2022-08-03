@@ -50,7 +50,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	selectAllJobs = false;
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
-		label: 'man_power_plan.requisition_type',
+		label: 'requisition_type',
+		config: { translationsPrefix: 'man_power_plan' },
 		options: [
 			{ id: 0, key: 'sent', value: 'sent' },
 			{ id: 1, key: 'received', value: 'received' },

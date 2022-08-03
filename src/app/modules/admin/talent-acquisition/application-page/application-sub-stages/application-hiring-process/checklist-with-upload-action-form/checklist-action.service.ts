@@ -107,8 +107,7 @@ export class ChecklistActionService {
 	}
 
 	checkIfCheckListWithUploadStageReady(checklistValues: ChecklistResponse[] | undefined): boolean | undefined {
-		const result = checklistValues?.every(this.checkAllCheckListWithUploadReady);
-		return result;
+		return checklistValues?.every(this.checkAllCheckListWithUploadReady);
 	}
 	checkAllCheckListWithUploadReady = (checklist: ChecklistResponse) => {
 		return (
@@ -116,10 +115,8 @@ export class ChecklistActionService {
 			((checklist.actions[0]?.input_definition?.answer !== undefined ||
 				checklist.actions[0]?.file ||
 				checklist.actions[0]?.input_definition.dynamic_document) &&
-				(checklist.checklist.can_confirm.length
-					? checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.ACCEPTED ||
-					  checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.CONFIRMED
-					: true))
+				(checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.ACCEPTED ||
+					checklist.actions[0].response?.status === CHECKLIST_STATUS_CODE.CONFIRMED))
 		);
 	};
 }

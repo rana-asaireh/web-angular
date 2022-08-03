@@ -20,6 +20,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { generateDateObject } from '@shared/utilities/dates';
+import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -359,6 +360,22 @@ export class DynamicInputPainterComponent implements OnChanges {
 							: this.inputData.answer?.toString()
 						: '',
 					validation: { required: this.inputData?.validations?.exists },
+				});
+				this.addSchemaControl();
+				break;
+			case this.inputBuilderTypes.TIME_PICKER:
+				this.inputSchema = new TimePicker({
+					key: this.inputData.key || this.inputData.label,
+					label: this.inputData.label,
+					validation: {
+						...this.inputData?.validations,
+						required: this.inputData?.validations?.exists,
+					},
+					config: {
+						isReadOnly: this.disabled,
+						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,
+						...this.inputData?.config,
+					},
 				});
 				this.addSchemaControl();
 				break;

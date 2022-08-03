@@ -605,8 +605,9 @@ export class LeftNavService {
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 						children: dictionaryCategories.map(category => {
+							console.log('category', category.title);
 							return {
-								title: `${category.title}`,
+								title: `settings.dictionary.${category.title}`,
 								link: `/admin/dictionary/${category.link}`,
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 								isDictionaryCategory: true,

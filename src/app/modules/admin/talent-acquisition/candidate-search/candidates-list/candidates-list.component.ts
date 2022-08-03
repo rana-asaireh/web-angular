@@ -135,13 +135,16 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 		]);
 		this.reInitFilterCategoryList = true;
 		this.processFilterService.resetURLExceptActiveTab();
-		this.searchReset.emit();
 		this.searchBarForm.reset();
 		this.numberOfSelectedCards = LIMIT_10;
 	}
 
 	submitSearch($event: any): void {
-		this.reInitFilterCategoryList = false;
+		const currentTerm = this.route.snapshot?.queryParams?.term || '';
+		const newTerm = $event.query || '';
+		if (currentTerm !== newTerm) {
+			this.reInitFilterCategoryList = false;
+		}
 		this.processFilterService.setupURLFilters(
 			{
 				...this.route.snapshot.queryParams,
@@ -149,9 +152,10 @@ export class CandidatesListComponent implements OnInit, AfterViewInit {
 			},
 			this.filterSchema,
 		);
-		setTimeout(() => {
-			this.reInitFilterCategoryList = true;
-		});
-		this.searchSubmitted.emit($event);
+		if (currentTerm !== newTerm) {
+			setTimeout(() => {
+				this.reInitFilterCategoryList = true;
+			});
+		}
 	}
 }
