@@ -97,8 +97,11 @@ import { EvaluationRecommendationComponent } from '@shared/components/survey-com
 import { SelectCategoryComponent } from '@shared/components/survey-components/select-category/select-category.component';
 import { FormTopSectionComponent } from '@shared/components/survey-components/form-top-section/form-top-section.component';
 import { AddCategoryFormComponent } from '@shared/components/survey-components/select-category/add-category-form/add-category-form.component';
-
+import { InterviewSlotDetailsComponent } from '@shared/components/interviews/interview-slot-details/interview-slot-details.component';
+import { InterviewActionDetailsComponent } from '@shared/components/interview-action-details/interview-action-details.component';
+import { JobInterviewStageComponent } from '@shared/components/interviews/job-interview-stage/job-interview-stage.component';
 const components = [
+	InterviewActionDetailsComponent,
 	TextBoxComponent,
 	DropdownComponent,
 	RadioComponent,
@@ -109,6 +112,8 @@ const components = [
 	ButtonComponent,
 	FormInputComponent,
 	BtnSpinnerComponent,
+	JobInterviewStageComponent,
+	InterviewSlotDetailsComponent,
 	HeaderComponent,
 	LogoComponent,
 	ModalComponent,

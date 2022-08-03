@@ -48,7 +48,7 @@ import { JobDegree, JobTemplate } from '@shared/models/job-template.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { IntegrationsService } from '@shared/services/integrations/integrations.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
@@ -469,7 +469,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return this.isOfficerAndCanApprove;
 		} else {
 			// check if recruiter or super admin
-			return this.item.can_confirm?.includes(IN_CHARGE.RECRUITER) || this.currentUserService.isSuperAdmin();
+			return (
+				this.currentUserService.isSuperAdmin() ||
+				this.item.can_confirm?.includes(IN_CHARGE.RECRUITER) ||
+				(this.lastAction?.response?.status === 2 &&
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER))
+			);
 		}
 	}
 
@@ -665,8 +670,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				);
 			}
 		}
-
 		const whoDidTheLastAction = this.lastAction?.created_by;
+		if (
+			whoDidTheLastAction?.type === USER_TYPES.ADMIN &&
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+		) {
+			return !this.item.incharge.includes(IN_CHARGE.RECRUITER);
+		}
 		return (
 			whoDidTheLastAction?.type !== USER_TYPES.ADMIN &&
 			(this.currentUserObject?._id === whoDidTheLastAction?._id ||

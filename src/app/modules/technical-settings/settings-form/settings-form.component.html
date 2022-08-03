@@ -108,6 +108,12 @@
 					(FormUpdated)="updateMeetingInterviewForm($event)"
 				>
 				</hyr-meeting-interview-default-values-form>
+				<div class="d-flex my-3">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="suggestInterviewDate"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 		<div class="my-3">
@@ -126,6 +132,10 @@
 			></hyr-dynamic-input-painter>
 			<hyr-dynamic-input-painter
 				[inputData]="profileActionAutomated"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				[inputData]="recruiterCanAcceptInterview"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
 		</div>
@@ -166,7 +176,7 @@
 				[inputData]="performanceMeasurementEnabled"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
-			<div class="d-flex flex-column">
+			<div class="d-flex flex-column align-items-start">
 				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 				<hyr-form-input [input]="canSeeAllUploadedDocuments" [form]="formGroup"></hyr-form-input>
 			</div>
@@ -271,6 +281,7 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
+
 		<hyr-button label="others.submit" classes="btn-primary mt-3" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

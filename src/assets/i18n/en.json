@@ -1470,6 +1470,30 @@
             "accept_custom_values":"Accept custom values"
         },
         "dictionary": {
+            "Agency": "Agency",
+            "Assessment builder": "Assessment builder",
+            "Candidate search": "Candidate search",
+            "Data translations": "Data translations",
+            "Fields list": "Fields list",
+            "Forget password": "Forget password",
+            "Home page": "Home page",
+            "Internal database": "Internal database",
+            "Interview": "Interview",
+            "Job seeker": "Job seeker",
+            "Landing page": "Landing page",
+            "Login": "Login",
+            "Man power plan": "Man power plan",
+            "Others": "Others",
+            "Page not found": "Page not found",
+            "Registration": "Registration",
+            "Reset multi factor authentication": "Reset multi factor authentication",
+            "Reset password": "Reset password",
+            "Settings": "Settings",
+            "Signup": "Signup",
+            "Talent acquisition": "Talent acquisition",
+            "Technical settings": "Technical settings",
+            "User settings": "User settings",
+            "Validation": "Validation",
             "create_new": "Create New",
             "export_excel_file": "Export Excel File",
             "key": "Key",
@@ -1941,10 +1965,13 @@
         "interview_rejected_successfully": "Interview Rejected Successfully",
         "reason_for_rejection_title": "Reason For Rejection",
         "save": "Save",
-        "you_have_accepted_this_interview": "You have accepted this interview",
-        "you_have_rejected_this_interview": "You have rejected this interview",
+        "accepted_this_interview": "Accepted this interview",
+        "rejected_this_interview": "Rejected this interview",
+        "accepted_interview": "Accepted interview",
+        "rejected_interview": "Rejected interview",
         "pending_recruiter_action": "pending recruiter's action",
         "accept_interview_confirmation_title": "Accept Interview",
+        "accept_reject_interview_title": "Accept/Reject interview",
         "accept_interview_confirmation_body": "Are you sure you want to accept this interview?",
         "select_time_slot": "Select your preferred time slot",
         "selected_time_slot": "Selected time slot",
@@ -2001,6 +2028,8 @@
         "view_documents":"View Documents"
     },
     "others": {
+        "at": "at",
+        "take_action_on_interview": "Accept / Reject interview",
         "accept": "Accept",
         "reject": "Reject",
         "asc": "Asc",
@@ -2477,6 +2506,7 @@
         "targeted_org_structures": "Targeted organization structure"
     },
     "talent_acquisition": {
+        "accept_reject_the_interview_on_behalf_of_the_candidate" : "Accept/Reject the interview on behalf of the candidate",
         "view_candidate_details": "View Candidate details",
         "offer_approval":"Offer Approval",
         "profile_approval" : "Profile Approval",
@@ -3002,7 +3032,8 @@
         "accept_evaluation_result_msg": "Are you sure you want to accept this evaluation?",
         "reject_evaluation_result_msg": "Are you sure you want to reject this evaluation?",
         "evaluation_accepted_successfully": "Evluation Accepted successfully!",
-        "evaluation_rejected_successfully": "Evaluation rejected successfully!"
+        "evaluation_rejected_successfully": "Evaluation rejected successfully!",
+        "suggest_interview_date":"Suggest Interview Date"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
@@ -3958,7 +3989,7 @@
             "our_main_asset": "Our Main Asset",
             "team_share_commitment": "Team Share Commitment",
             "offer": "Offer",
-            "employee_benefit": "EMPLOYEE BENIFIT",
+            "employee_benefit": "EMPLOYEE BENEFIT",
             "believe_human_factor": "Believe Human Factor",
             "rewarding_salaries": "Rewarding Salaries",
             "housing": "Housing",
@@ -3968,7 +3999,7 @@
             "personal_loan": "Personal Loan",
             "local_international": "Local International Training Opportunities",
             "annual_raise": "Annual Raise",
-            "gym_memebership": "GYM Memebership",
+            "gym_memebership": "GYM Membership",
             "get_started_instantly": "Get Started Instantly",
             "join_as_experienced": "Join As Experienced Hire Fresh",
             "coop_program": "Coop Program Summer Training",
@@ -4354,6 +4385,7 @@
         "interviews": "Interviews",
         "interview_time_zone": "Interview Time Zone",
         "show_routing_docs": "Show Routing Docs",
+        "can_recruiter_accept_interview": "The recruiter can accept the interview",
         "stages_settings": "Stages Settings",
         "add_national_id": "Add National ID",
         "default_values": "Default Values",
@@ -4433,9 +4465,11 @@
         "zoom":"Zoom",
         "webex":"Cisco Webex",
         "other":"Other",
-        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
         "evaluation_form_settings":"Evaluation Form Settings",
-        "evaluation_form_score":"Evaluation Form Score"
+        "evaluation_form_score":"Evaluation Form Score",
+        "suggest_interview_date":"Suggest Interview Date",
+        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled"
+
     },
     "internal_database": {
         "current_status": "Current Status",

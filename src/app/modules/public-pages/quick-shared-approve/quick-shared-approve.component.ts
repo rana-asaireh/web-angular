@@ -127,7 +127,7 @@ export class QuickSharedApproveComponent implements OnInit {
 			(data: { comment: string }) => {
 				if (action) {
 					this.talentAcquisitionService
-						.acceptApplicant(this.application._id, data.comment, this.approver._id)
+						.acceptApplicant(this.application._id, data.comment, undefined, this.approver._id)
 						.subscribe(() => {
 							this.toastService.show(
 								this.translateService.instant('talent_acquisition.profile_accepted_successfully'),
