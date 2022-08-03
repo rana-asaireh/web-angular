@@ -605,10 +605,19 @@ export class TalentAcquisitionService {
 	 * accept profile by hiring manager
 	 * @return Observable
 	 */
-	acceptApplicant(applicant: string, reason: string, approverId: string = ''): Observable<any> {
-		const data: { reason?: string; approver_id?: string } = {};
+	acceptApplicant(
+		applicant: string,
+		reason: string,
+		dates?: { dates?: Date[]; timezone?: string },
+		approverId: string = '',
+	): Observable<any> {
+		const data: { reason?: string; approver_id?: string; dates?: Date[]; timezone?: string } = {};
 		if (reason) {
 			data.reason = reason;
+		}
+		if (dates) {
+			data.dates = dates.dates;
+			data.timezone = dates.timezone;
 		}
 		if (approverId !== '') {
 			data.approver_id = approverId;

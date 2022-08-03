@@ -1,0 +1,18 @@
+.remove-btn {
+	right: 26px;
+	z-index: 10;
+	:host-context([dir='rtl']) {
+		.remove-btn {
+			right: initial;
+			left: 1px;
+		}
+	}
+}
+.btn {
+	justify-content: flex-end;
+	:host-context([dir='rtl']) {
+		.btn {
+			justify-content: flex-start;
+		}
+	}
+}

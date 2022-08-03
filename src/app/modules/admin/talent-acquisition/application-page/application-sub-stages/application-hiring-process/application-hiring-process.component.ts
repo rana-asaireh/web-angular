@@ -12,6 +12,7 @@ import {
 	MEETING_LINK_SOURCE,
 	VISA_MANAGEMENT,
 	SUBMISSION_STATUS,
+	INTERVIEW_CHANNEL,
 	EVALUATION_APPROVAL_STATUS,
 } from '@shared/constants';
 import { Applicant, CurrentStage, InterviewSlotGET, Stage2 } from '@shared/models/applicant';
@@ -42,7 +43,7 @@ import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/m
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
-import { dateToTimeZoneUTC } from '@shared/utilities/dates';
+import { dateToTimeZoneUTC, generateDateObject } from '@shared/utilities/dates';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
 @Component({
@@ -192,7 +193,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isAssessmentActionVisible = false;
 
 			// Reset interview form
-			this.interviewForm = new FormGroup({});
+			this.resetInterviewToDefault();
 
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
@@ -786,5 +787,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.activeAssessment?.status || '',
 					)))
 		);
+	}
+	resetInterviewToDefault(): void {
+		this.interviewForm.reset();
+		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
+		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
+		this.interviewForm?.get('date')?.setValue(generateDateObject(new Date()));
+		this.interviewForm?.get('time')?.setValue({
+			hour: new Date().getHours(),
+			minute: new Date().getMinutes(),
+		});
 	}
 }

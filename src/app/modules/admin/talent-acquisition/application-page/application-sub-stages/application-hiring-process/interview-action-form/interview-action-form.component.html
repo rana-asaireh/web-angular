@@ -170,7 +170,7 @@
 		<div class="px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
 			<label class="mb-1 w-100">{{ 'talent_acquisition.interview_duration' | translate }}</label>
 			<div
-				class="btn-group btn-group-toggle w-100"
+				class="btn-group btn-group-toggle w-100 flex-wrap"
 				ngbRadioGroup
 				name="interviewDuration"
 				formControlName="interviewDuration"
@@ -309,6 +309,16 @@
 					<div class="text-danger fs-11" *ngIf="interviewFormSubmitted && !selectedDatesLength">
 						<div class="my-1">
 							{{ 'talent_acquisition.one_date_should_be_selected_at_least' | translate }}
+						</div>
+					</div>
+				</div>
+				<div *ngIf="websiteSettings?.suggest_interview_date && suggestedDates?.dates?.length">
+					<h3 class="my-3 fs-20 text-headings">Suggested Date ({{ suggestedDates?.timezone }})</h3>
+					<div class="d-flex w-100 flex-wrap">
+						<div *ngFor="let date of suggestedDates?.dates">
+							<label class="px-3 py-2 bg-info rounded text-white mr-1">
+								{{ date | localizedDate: 'd/MM/y  h:mm a':'GMT+' }}</label
+							>
 						</div>
 					</div>
 				</div>

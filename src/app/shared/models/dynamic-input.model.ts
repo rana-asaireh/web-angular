@@ -67,6 +67,9 @@ export interface DynamicInputConfigs {
 	withDeleted?: boolean;
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
+	rows?: number;
+	meridian?: boolean;
+	spinners?: boolean;
 	can_accept_custom_values?: boolean;
 }
 

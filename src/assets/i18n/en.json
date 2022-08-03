@@ -2996,6 +2996,7 @@
                 "started": "Started"
             }
         },
+        "suggest_interview_date":"Suggest Interview Date",
         "approvers": "Approvers",
         "accept_evaluation_result": "Accept evaluation result",
         "reject_evaluation_result": "Reject evaluation result",
@@ -4433,6 +4434,7 @@
         "zoom":"Zoom",
         "webex":"Cisco Webex",
         "other":"Other",
+        "suggest_interview_date":"Suggest Interview Date",
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled"
 
     },
