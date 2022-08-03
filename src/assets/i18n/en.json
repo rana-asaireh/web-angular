@@ -274,7 +274,8 @@
             "users.org_structure": "Select Organization",
             "users.role": "Select Role",
             "users.can_receive_applicant": "Receive Applicant",
-            "users.can_request_job": "Request job"
+            "users.can_request_job": "Request job",
+            "users.job_title": "User Job Title"
         },
         "dropdown_values": {
             "specialty_type": "Specialty Type",
@@ -907,7 +908,8 @@
                 "recruitment_use_only": "(Recruitment Team use only)",
                 "candidate_interview": "Candidate Interview",
                 "evaluation_form": "Evaluation form"
-            }
+            },
+            "save_as_draft": "Save as Draft"
         },
         "survey": {
             "filled_survey_error_msg": "Your survey already filled",
@@ -2710,6 +2712,10 @@
         "profile_has_been_accepted_by_hiring_manager": "profile has been accepted by hiring manager",
         "move_to_stage_confirmation_popup_header": "Move to {{next_stage}} stage confirmation",
         "move_to_stage_confirmation_popup_body": "Are you sure you want to move this candidate to {{next_stage}} stage?",
+        "back_to_stage_confirmation_popup_header": "Back to {{previous_stage}} stage confirmation",
+        "back_to_stage_confirmation_popup_body": "Are you sure you want to back this candidate to {{previous_stage}} stage?",
+        "back_to_stage_warning_msg": "Please note that all data in current stage will removed.",
+        "cant_back_to_previous_stage": "can't back to the previous stage",
         "accept": "Accept",
         "reject": "Reject",
         "has_shared_with_you": "has shared with you",
@@ -2820,6 +2826,7 @@
         "in_number_of_days": "In {{days}} days",
         "status": "Status",
         "evaluation_submitted_successfully": "Evaluation submitted successfully",
+        "evaluation_draft_saved_successfully": "Evaluation draft saved successfully",
         "survey_submitted_successfully": "Survey submitted successfully",
         "submit_evaluation_confirmation_header": "Are you sure you want to submit your evaluation?",
         "submit_survey_confirmation_header": "Are you sure you want to submit your survey?",
@@ -2853,6 +2860,7 @@
         "candidate": "Candidate",
         "move_to_on boarding": "Move To On Boarding",
         "move_to_stage": "Move to {{stage}}",
+        "back_to_stage": "Back to {{stage}}",
         "add_surveys": "Add Surveys",
         "cant_add_more": "Can't add more",
         "document_confirmation_message_rejection": "are you sure you want to reject this document?",
@@ -2896,6 +2904,7 @@
         "rank_application": "Rank Application",
         "view_documents": "View Documents",
         "move_candidate_to_next_stage": "Move Candidate to Next Stage",
+        "move_candidate_to_previous_stage": "Move Candidate to Previous Stage",
         "rank": "Rank",
         "the_following_jobseekers_have_the_same_rank": "The following jobseekers have the same rank",
         "are_you_sure_you_want_to_rank_application_with_same_value": "Are you sure you want to rank this application with the same value?",
@@ -4210,6 +4219,7 @@
             "copy": "All Rights Are Reserved - Ministry of Sport"
         },
         "tadawul": {
+            "home": "Home",
             "year_and_above": "2 years and above",
             "experienced": "Experienced",
             "zero_experience": "0 experience",
@@ -4337,6 +4347,7 @@
         "copyright": "Copyright ©2022- Tadawul Group"
     },
     "technical_settings": {
+        "allow_move_to_previous_stage": "Allow move to previous stage",
         "profile_action_automated": "Accept/Reject profile action automated",
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",

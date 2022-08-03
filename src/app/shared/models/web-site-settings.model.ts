@@ -47,6 +47,7 @@ export interface WebsiteSettings {
 	filter_by_org: boolean;
 	acceptance_reason_required: boolean;
 	profile_action_automated: boolean;
+	allow_move_to_previous_stage: boolean;
 	bayanati_settings?: {
 		enabled: boolean;
 	};

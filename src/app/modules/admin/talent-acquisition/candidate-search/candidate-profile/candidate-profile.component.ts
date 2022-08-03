@@ -21,9 +21,9 @@ import { TagsService } from 'src/app/modules/job-seeker/profile/profile-componen
 	styleUrls: ['./candidate-profile.component.scss'],
 })
 export class CandidateProfileComponent implements OnInit {
+	@Input() extendedFields: any = {};
 	profile!: Profile;
 	customSections: RegistrationFormSection[] = [];
-	@Input() extendedFields: any = {};
 	applicantObject!: any;
 	actions = [
 		'rate_applicant',

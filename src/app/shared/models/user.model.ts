@@ -37,6 +37,7 @@ export interface User {
 	can_request_job?: boolean;
 	can_receive_applicant?: boolean;
 	multi_factor_authentication_enabled: boolean;
+	job_title?: string;
 }
 export interface UsersList {
 	docs?: User[];
