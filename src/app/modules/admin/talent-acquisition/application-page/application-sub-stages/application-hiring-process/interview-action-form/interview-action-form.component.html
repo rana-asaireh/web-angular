@@ -183,7 +183,8 @@
 				class="mt-2 w-100"
 				[inputData]="approvers"
 				[formGroup]="interviewForm"
-				(dropDownSearch)="searchApprovers($event)"
+				(dropDownSearch)="approversDropdownSearch($event)"
+				(dropDownCleared)="approversDropdownCleared($event)"
 			></hyr-dynamic-input-painter>
 			<hr class="w-100" />
 		</div>
