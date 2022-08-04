@@ -23,7 +23,7 @@
 				}})</span
 			>
 			<hyr-button
-				*ngIf="(evaluationFilled && hasPermission) || currentApprover"
+				*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
 				label="talent_acquisition.view_evaluation_form"
 				classes="btn-sm btn-outline-primary"
 				(clicked)="viewEvaluation()"
@@ -39,10 +39,7 @@
 				classes="btn-sm btn-primary mt-3"
 				(clicked)="redirectToJobDetails()"
 			></hyr-button>
-			<div
-				class="d-flex mt-3"
-				*ngIf="currentApprover && interview.interviewers?.length === interview.evaluation?.length"
-			>
+			<div class="d-flex mt-3" *ngIf="currentApprover && allSubmitted">
 				<hyr-button
 					label="talent_acquisition.accept"
 					classes="btn-sm btn-success mr-2"

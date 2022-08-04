@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { PROFILE_SHARE_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
@@ -18,6 +18,7 @@ import { TalentAcquisitionService } from '../../../../services/talent-acquisitio
 import { Admin } from '@shared/models/admin.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -50,7 +51,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	evaluationFormLayoutContent = '';
 	document = document;
 	isApproveReasonRequired = false;
-
+	sharedProfileAction = '';
 	constructor(
 		private fullNamePipe: FullNamePipe,
 		private currentUserService: CurrentUserService,
@@ -123,18 +124,26 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	}
 
 	openAcceptRejectModal(accept: boolean): void {
+		let modalReference;
 		if (accept) {
+			this.sharedProfileAction = PROFILE_SHARE_STATUS.ACCEPTED;
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
 			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
+			modalReference = this.modalService.open(AcceptProfileModalComponent);
+			modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 		} else {
+			this.sharedProfileAction = PROFILE_SHARE_STATUS.REJECTED;
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
 			this.modalConfigInput.validation.required = true;
+			modalReference = this.modalService.open(this.reasonModal);
 		}
-		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(
-			() => {},
+			(result: any) => {
+				// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
+				this.modalConfirmed(result);
+			},
 			() => {},
 		);
 	}
@@ -143,20 +152,22 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		this.modalService.dismissAll();
 	}
 
-	modalConfirmed(event: any): void {
+	modalConfirmed(event: { comment: string; dates?: Date[]; timezone?: string }): void {
 		this.closeModal();
-		if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.accept_profile' && this.application) {
+		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.application) {
 			// accept
-			this.talentAcquisitionService.acceptApplicant(this.application._id, event).subscribe(() => {
-				this.refreshApplicant.emit({});
-				this.toastService.show('talent_acquisition.profile_accepted_successfully', {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
+			this.talentAcquisitionService
+				.acceptApplicant(this.application._id, event.comment, { dates: event.dates, timezone: event.timezone })
+				.subscribe(() => {
+					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.refreshApplicant.emit({});
 				});
-			});
 		} else if (this.application) {
 			// reject
-			this.talentAcquisitionService.rejectApplicant(this.application._id, event).subscribe(() => {
+			this.talentAcquisitionService.rejectApplicant(this.application._id, event.comment).subscribe(() => {
 				this.refreshApplicant.emit({});
 				this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 					classname: 'bg-success text-light',

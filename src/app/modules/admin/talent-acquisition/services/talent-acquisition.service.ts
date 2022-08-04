@@ -486,6 +486,13 @@ export class TalentAcquisitionService {
 		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, data);
 	}
 
+	backToStage(applicationId: string, stage: string): Observable<Applicant> {
+		return this.http.put<Applicant>(
+			`${apiPaths.admin.talentAcquisition.backToStage.replace('{id}', applicationId)}`,
+			{ stage },
+		);
+	}
+
 	// post a comment in team feeds
 	postComment(applicationId: string, comment: string): Observable<any> {
 		return this.http
@@ -598,10 +605,19 @@ export class TalentAcquisitionService {
 	 * accept profile by hiring manager
 	 * @return Observable
 	 */
-	acceptApplicant(applicant: string, reason: string, approverId: string = ''): Observable<any> {
-		const data: { reason?: string; approver_id?: string } = {};
+	acceptApplicant(
+		applicant: string,
+		reason: string,
+		dates?: { dates?: Date[]; timezone?: string },
+		approverId: string = '',
+	): Observable<any> {
+		const data: { reason?: string; approver_id?: string; dates?: Date[]; timezone?: string } = {};
 		if (reason) {
 			data.reason = reason;
+		}
+		if (dates) {
+			data.dates = dates.dates;
+			data.timezone = dates.timezone;
 		}
 		if (approverId !== '') {
 			data.approver_id = approverId;

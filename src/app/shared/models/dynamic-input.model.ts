@@ -68,6 +68,9 @@ export interface DynamicInputConfigs {
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
 	can_accept_custom_values?: boolean;
+	rows?: number;
+	meridian?: boolean;
+	spinners?: boolean;
 }
 
 export interface Validations {

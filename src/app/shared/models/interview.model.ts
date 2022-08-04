@@ -16,8 +16,13 @@ export interface Response {
 	reason: string;
 	created_at: Date;
 	updated_at: Date;
+	by?: InterviewByResponse;
 }
-
+export interface InterviewByResponse {
+	at: Date;
+	name: string;
+	user: string;
+}
 export interface SlotResponse {
 	_id: string;
 	accepted: boolean;
@@ -63,6 +68,7 @@ export interface Evaluation {
 	evaluation_form: EvaluationFormGetModel;
 	score: number;
 	by: Evaluator;
+	submitted: boolean;
 }
 
 export interface Interviewer {

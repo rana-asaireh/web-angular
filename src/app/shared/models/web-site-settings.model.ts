@@ -44,9 +44,11 @@ export interface WebsiteSettings {
 	prevent_candidate_from_apply_more_than_job: boolean;
 	hidden_fields: string[];
 	show_routing_docs?: boolean;
+	can_recruiter_accept_interview: boolean;
 	filter_by_org: boolean;
 	acceptance_reason_required: boolean;
 	profile_action_automated: boolean;
+	allow_move_to_previous_stage: boolean;
 	bayanati_settings?: {
 		enabled: boolean;
 	};
@@ -58,6 +60,7 @@ export interface WebsiteSettings {
 	performance_measurement_enabled: boolean;
 	show_candidate_document: boolean;
 	online_meeting: OnlineMeetingOption;
+	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
 }
 

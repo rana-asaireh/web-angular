@@ -12,9 +12,10 @@ import {
 	MEETING_LINK_SOURCE,
 	VISA_MANAGEMENT,
 	SUBMISSION_STATUS,
+	INTERVIEW_CHANNEL,
 	EVALUATION_APPROVAL_STATUS,
 } from '@shared/constants';
-import { Applicant, CurrentStage, InterviewSlotGET } from '@shared/models/applicant';
+import { Applicant, CurrentStage, InterviewSlotGET, Stage2 } from '@shared/models/applicant';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -42,8 +43,9 @@ import { MoveToUnsuccessfulModalComponent } from './move-to-unsuccessful-modal/m
 import { AddSurveyModalComponent } from '../../../../survey-builder/add-survey-modal/add-survey-modal.component';
 import { MoveCandidateToNextStageModalComponent } from '../../../stages/action-modals/move-candidate-to-next-stage-modal/move-candidate-to-next-stage-modal.component';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
-import { dateToTimeZoneUTC } from '@shared/utilities/dates';
+import { dateToTimeZoneUTC, generateDateObject } from '@shared/utilities/dates';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -58,6 +60,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
 	nextStage: Stage | null = null;
+	previousStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	checklistValues!: ChecklistResponse[];
 	currentStage!: Stage;
@@ -134,6 +137,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
+			this.previousStage = this.getPreviousStage(this.application, this.stages);
 			const currentStage = this.getCurrentStage(this.application);
 			this.canShowAddSurveysButton();
 			if (currentStage) {
@@ -180,6 +184,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.application?.currentValue) {
+			this.isLoading = false;
 			this.isInterviewActionVisible = false;
 			this.isOfferCycleActionVisible = false;
 			this.isChecklistWithUploadActionVisible = false;
@@ -187,10 +192,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isProfileApprovalActionVisible = false;
 			this.isAssessmentActionVisible = false;
 
+			// Reset interview form
+			this.resetInterviewToDefault();
+
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 				this.successfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
 				this.nextStage = this.getNextStage(this.application, this.stages);
+				this.previousStage = this.getPreviousStage(this.application, this.stages);
 				this.unsuccessfulModalConfigInput.labels.modalTitle = this.translateService.instant(
 					'talent_acquisition.move_to_stage',
 					{ stage: this.unsuccessfulStage?.name },
@@ -266,11 +275,27 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
+	moveToThePreviousStage(): void {
+		this.isLoading = true;
+		const modalReference = this.modalService.open(MoveCandidateToPreviousStageModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.jobDetails = this.jobPost;
+		modalReference.componentInstance.applicantData = this.application;
+		modalReference.result.then(
+			() => {
+				this.refreshApplicant.emit({});
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
 	moveToTheNextStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToNextStageModalComponent, {
 			size: 'lg',
 		});
-		modalReference.componentInstance.next_stage = this.nextStage;
 		modalReference.componentInstance.jobDetails = this.jobPost;
 		modalReference.componentInstance.applicantData = this.application;
 		modalReference.result.then(
@@ -349,6 +374,40 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						);
 				});
 		});
+	}
+
+	getPreviousStage(application: Applicant, stages: Stage[]): Stage | null {
+		const currentStageIndex = stages.findIndex((stage: Stage) => {
+			return stage._id === application.current_stage.stage._id;
+		});
+		if (
+			application.stages &&
+			(application.current_stage.stage.order === STAGE_ORDER.JUNK ||
+				application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL)
+		) {
+			const applicationCurrentStage = application.stages.findIndex((stage: Stage2) => {
+				return stage.stage._id === application.current_stage.stage._id;
+			});
+			const previousStageId = application.stages[applicationCurrentStage - 1].stage._id;
+			const previousStageIndex = stages.findIndex((stage: Stage) => {
+				return stage._id === previousStageId;
+			});
+			// If the current stage = scrap stage, then the previous stage is the revision stage
+			if (application.current_stage.stage.order === STAGE_ORDER.JUNK && previousStageIndex !== -1) {
+				return stages[previousStageIndex + 1];
+			} else if (
+				application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL &&
+				previousStageIndex !== -1
+			) {
+				// If the current stage = unsuccessful stage, the previous stage is the stage from which the
+				// application moved to the unsuccessful stage
+				return stages[previousStageIndex];
+			}
+		}
+		if (currentStageIndex > 0 && stages[currentStageIndex - 1]) {
+			return stages[currentStageIndex - 1];
+		}
+		return null;
 	}
 
 	getNextStage(application: Applicant, stages: Stage[]): Stage | null {
@@ -530,6 +589,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			}
 		});
 		return numberOfNotRequiredNumber;
+	}
+
+	canShowMoveToPreviousStageButton(currentStage: CurrentStage): boolean {
+		return (
+			this.websiteSettings.allow_move_to_previous_stage &&
+			currentStage.stage.order !== STAGE_ORDER.APPLIED &&
+			currentStage.stage.order !== STAGE_ORDER.REVIEWED
+		);
 	}
 
 	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
@@ -720,5 +787,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.activeAssessment?.status || '',
 					)))
 		);
+	}
+	resetInterviewToDefault(): void {
+		this.interviewForm.reset();
+		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
+		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
+		this.interviewForm?.get('date')?.setValue(generateDateObject(new Date()));
+		this.interviewForm?.get('time')?.setValue({
+			hour: new Date().getHours(),
+			minute: new Date().getMinutes(),
+		});
 	}
 }

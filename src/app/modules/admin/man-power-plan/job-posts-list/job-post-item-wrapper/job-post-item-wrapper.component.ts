@@ -14,7 +14,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { JOB_STATUS } from '@shared/constants/jobs';
@@ -51,7 +50,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	selectAllJobs = false;
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
-		label: 'man_power_plan.requisition_type',
+		label: 'requisition_type',
+		config: { translationsPrefix: 'man_power_plan' },
 		options: [
 			{ id: 0, key: 'sent', value: 'sent' },
 			{ id: 1, key: 'received', value: 'received' },
@@ -187,7 +187,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				}
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, this.pagination.pageSize);
 				this.fillFilterSections(isOnLoad);
-				scrollTo();
 			});
 	}
 

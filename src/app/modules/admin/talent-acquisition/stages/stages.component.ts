@@ -26,7 +26,6 @@ import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSectio
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
 import { InterviewActionComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
@@ -35,8 +34,8 @@ import { AuthService } from 'src/app/modules/auth/auth.service';
 import { Subscription } from 'rxjs';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES } from '@shared/constants/roles';
 import { TalentAcquisitionFiltersServiceService } from '../talent-acquisition-filters/talent-acquisition-filters-service.service';
+import { FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-stages',
@@ -284,7 +283,6 @@ export class StagesComponent implements OnInit {
 				this.setAllSelected(true);
 			}
 			this.setPagination(this.applicantsList.page, data?.hits?.total?.value, this.applicationsLimits);
-			scrollTo();
 		});
 		if (this.interviewStage) {
 			this.loadApplicationActiveInterview();
@@ -464,16 +462,36 @@ export class StagesComponent implements OnInit {
 				control: formGroupValue?.professionalInformation?.functionalAreas,
 			},
 			{
+				name: 'functionalAreas',
+				control: formGroupValue?.professionalInformation?.functionalAreas,
+			},
+			{
 				name: 'sector',
 				control: formGroupValue?.professionalInformation?.sectors,
+			},
+			{
+				name: 'sectors',
+				control: formGroupValue?.professionalInformation?.sectors,
+			},
+			{
+				name: 'highestEducation',
+				control: formGroupValue?.educationalInformation?.highestEducation,
 			},
 			{
 				name: 'highest_education',
 				control: formGroupValue?.educationalInformation?.highestEducation,
 			},
 			{
+				name: 'jobTypes',
+				control: formGroupValue?.professionalInformation?.jobTypes,
+			},
+			{
 				name: 'current_job_type',
 				control: formGroupValue?.professionalInformation?.jobTypes,
+			},
+			{
+				name: 'experienceLevels',
+				control: formGroupValue?.professionalInformation?.experienceLevels,
 			},
 			{
 				name: 'experience_level',
@@ -484,6 +502,10 @@ export class StagesComponent implements OnInit {
 				control: formGroupValue?.professionalInformation?.notice_period,
 			},
 			{
+				name: 'studyMajorsList',
+				control: formGroupValue?.educationalInformation?.studyMajorsList,
+			},
+			{
 				name: 'study_field',
 				control: formGroupValue?.educationalInformation?.studyMajorsList,
 			},
@@ -492,8 +514,16 @@ export class StagesComponent implements OnInit {
 				control: formGroupValue?.educationalInformation?.languages,
 			},
 			{
+				name: 'nationalities',
+				control: formGroupValue?.demographicallyInformation?.nationalities,
+			},
+			{
 				name: 'nationality',
 				control: formGroupValue?.demographicallyInformation?.nationalities,
+			},
+			{
+				name: 'visaStatuses',
+				control: formGroupValue?.demographicallyInformation?.visaStatuses,
 			},
 			{
 				name: 'visa_status',
@@ -505,6 +535,10 @@ export class StagesComponent implements OnInit {
 			},
 			{
 				name: 'marital_status',
+				control: formGroupValue?.demographicallyInformation?.maritalStatuses,
+			},
+			{
+				name: 'maritalStatuses',
 				control: formGroupValue?.demographicallyInformation?.maritalStatuses,
 			},
 			{
@@ -557,6 +591,11 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 			{
+				name: 'companyName',
+				control: formGroupValue?.professionalInformation?.companyName,
+				single: true,
+			},
+			{
 				name: 'university',
 				control: formGroupValue?.educationalInformation?.university,
 				single: true,
@@ -578,6 +617,11 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 			{
+				name: 'mobileNumber',
+				control: formGroupValue?.personalInformation?.mobileNumber,
+				single: true,
+			},
+			{
 				name: 'mobile',
 				control: formGroupValue?.personalInformation?.mobileNumber,
 				single: true,
@@ -593,8 +637,18 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 			{
+				name: 'referenceIdNumber',
+				control: formGroupValue?.personalInformation?.referenceIdNumber,
+				single: true,
+			},
+			{
 				name: 'reference_id',
 				control: formGroupValue?.personalInformation?.referenceIdNumber,
+				single: true,
+			},
+			{
+				name: 'drivingLicense',
+				control: formGroupValue?.otherInformation?.drivingLicense,
 				single: true,
 			},
 			{
@@ -603,13 +657,28 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 			{
+				name: 'elevatorPitch',
+				control: formGroupValue?.otherInformation?.elevatorPitch,
+				single: true,
+			},
+			{
 				name: 'elevator_pitch',
 				control: formGroupValue?.otherInformation?.elevatorPitch,
 				single: true,
 			},
 			{
+				name: 'profilePicture',
+				control: formGroupValue?.otherInformation?.profilePicture,
+				single: true,
+			},
+			{
 				name: 'profile_pic',
 				control: formGroupValue?.otherInformation?.profilePicture,
+				single: true,
+			},
+			{
+				name: 'lastActive',
+				control: formGroupValue?.otherInformation?.lastActive,
 				single: true,
 			},
 			{
@@ -673,10 +742,9 @@ export class StagesComponent implements OnInit {
 		this.selectedApplicantsIds = [];
 		this.selectedAll = false;
 		this.setAllSelected(false);
-		this.processFilterService.resetUrlFilters(this.filterSchema);
-		this.processFilterService.resetURLExceptActiveTab();
-		this.getApplicantsList(this.jobId, this.activeStage._id);
 		this.formGroup.reset();
+		this.urlParams = {};
+		this.processFilterService.resetURLExceptActiveTab();
 	}
 
 	onSelectFirstPage(event: { checked: boolean }): void {

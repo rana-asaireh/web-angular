@@ -81,20 +81,20 @@ export class InterviewerInformationFormComponent implements OnInit {
 
 	initializeForm(): void {
 		const schemas = [this.date, this.role];
+		const userData = this.currentUserService.getUserData();
 
-		if (this.interviewerInformation?.name) {
+		if (this.isPreview) {
 			// if the evaluation is submitted just display the full name
-			this.name.value = this.interviewerInformation.name;
+			this.name.value = this.interviewerInformation?.name;
 			schemas.push(this.name);
 		} else {
 			// if the evaluation is not submitted show first name & last name fields
-			const userData = this.currentUserService.getUserData();
 			this.firstName.value = userData.user.first_name;
 			this.lastName.value = userData.user.last_name;
 			schemas.push(this.firstName);
 			schemas.push(this.lastName);
 		}
-		this.role.value = this.interviewerInformation?.role || '';
+		this.role.value = this.interviewerInformation?.role || userData.user?.job_title || '';
 		this.date.value = generateDateObject(this.interviewerInformation?.date || new Date());
 
 		this.interviewerInformationForm = this.inputGeneratorService.generateFormGroup(schemas);

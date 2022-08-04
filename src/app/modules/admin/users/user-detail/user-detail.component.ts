@@ -102,6 +102,11 @@ export class UserDetailComponent implements OnInit {
 		},
 		value: true,
 	};
+	jobTitle: DynamicInput = {
+		key: 'job_title',
+		label: 'settings.admin.users.job_title',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,

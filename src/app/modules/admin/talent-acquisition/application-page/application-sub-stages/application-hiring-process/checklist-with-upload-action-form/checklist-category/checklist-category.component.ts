@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { USER_TYPES } from '@shared/constants/users';
-import { FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-checklist-category',
@@ -80,7 +80,8 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			// if super admin, can do anything, if recruiter, need to see it to approve/reject
 			if (
 				this.currentUserService.isSuperAdmin() ||
-				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
+				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 			) {
 				return true;
 			}

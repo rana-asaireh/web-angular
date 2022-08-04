@@ -92,6 +92,26 @@
 					</div>
 				</div>
 			</div>
+			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
+				<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
+
+				<div *ngIf="!activeInterview.details.response">
+					<div>
+						{{
+							('talent_acquisition.accept_reject_the_interview_on_behalf_of_the_candidate' | translate) +
+								': '
+						}}
+					</div>
+					<div class="w-100 d-flex mt-2">
+						<hyr-button
+							type="button"
+							classes="btn-primary btn-sm"
+							label="others.take_action_on_interview"
+							(clicked)="doActionOnInterview()"
+						></hyr-button>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
 	<div *ngIf="evaluationResults.length && interviewersForActiveInterview.length" class="bg-body">
@@ -152,8 +172,9 @@
 				<label class="w-50 mb-0">{{ interviewersLabels[i] }}</label>
 				<hyr-dynamic-input-painter
 					[inputData]="evaluationFormInput"
-					[formGroup]="evaluationFormsFormGroup"
+					[formGroup]="evaluationFromGroup"
 					class="w-50"
+					(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 					(dropDownSearch)="searchEvaluationForms($event)"
 				></hyr-dynamic-input-painter>
 			</div>
@@ -162,14 +183,15 @@
 				class="mt-2 w-100"
 				[inputData]="approvers"
 				[formGroup]="interviewForm"
-				(dropDownSearch)="searchApprovers($event)"
+				(dropDownSearch)="approversDropdownSearch($event)"
+				(dropDownCleared)="approversDropdownCleared($event)"
 			></hyr-dynamic-input-painter>
 			<hr class="w-100" />
 		</div>
 		<div class="px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
 			<label class="mb-1 w-100">{{ 'talent_acquisition.interview_duration' | translate }}</label>
 			<div
-				class="btn-group btn-group-toggle w-100"
+				class="btn-group btn-group-toggle w-100 flex-wrap"
 				ngbRadioGroup
 				name="interviewDuration"
 				formControlName="interviewDuration"
@@ -214,7 +236,11 @@
 				name="interviewTimeType"
 				formControlName="interviewTimeType"
 			>
-				<label ngbButtonLabel class="btn-outline-primary" *ngFor="let type of interviewTimeType">
+				<label
+					ngbButtonLabel
+					class="btn-outline-primary text-capitalize"
+					*ngFor="let type of interviewTimeType"
+				>
 					<input ngbButton type="radio" [value]="type" (click)="interviewTimeTypeClicked($event)" />
 					{{ type | translate }}
 				</label>
@@ -304,6 +330,16 @@
 					<div class="text-danger fs-11" *ngIf="interviewFormSubmitted && !selectedDatesLength">
 						<div class="my-1">
 							{{ 'talent_acquisition.one_date_should_be_selected_at_least' | translate }}
+						</div>
+					</div>
+				</div>
+				<div *ngIf="websiteSettings?.suggest_interview_date && suggestedDates?.dates?.length">
+					<h3 class="my-3 fs-20 text-headings">Suggested Date ({{ suggestedDates?.timezone }})</h3>
+					<div class="d-flex w-100 flex-wrap">
+						<div *ngFor="let date of suggestedDates?.dates">
+							<label class="px-3 py-2 bg-info rounded text-white mr-1">
+								{{ date | localizedDate: 'd/MM/y  h:mm a':'GMT+' }}</label
+							>
 						</div>
 					</div>
 				</div>

@@ -45,6 +45,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -147,6 +149,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
 	interviewersLabels: string[] = [];
+	suggestedDates?: { dates: Date[]; by: string; timezone: string; stage: string; _id: string };
 
 	approvers: DynamicInput = {
 		key: 'approvers',
@@ -170,6 +173,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private timezonesService: TimezonesService,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -181,6 +185,41 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
+	}
+
+	canRecruiterAcceptInterview(): boolean {
+		// this option is available to the super admin or recruiter if and only if the technical settings (can_recruiter_accept_interview) is enabled
+		return (
+			this.websiteSettings.can_recruiter_accept_interview &&
+			(this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter())
+		);
+	}
+
+	doActionOnInterview(): void {
+		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.modalHeader = this.translateService.instant(
+			'job_seeker.accept_reject_interview_title',
+		);
+		modalReference.componentInstance.jobApplication = this.application;
+		modalReference.result.then(
+			(data: boolean) => {
+				if (data) {
+					this.refreshApplicant.emit();
+				}
+			},
+			() => {},
+		);
+	}
+	initializeSuggestedDate(): void {
+		this.suggestedDates = {
+			dates: [],
+			by: '',
+			timezone: '',
+			stage: '',
+			_id: '',
+		};
 	}
 
 	loadWebsiteSettings(): void {
@@ -213,12 +252,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			if (this.editMode && !this.formPrepared) {
 				this.showInterviewSetup();
 			} else if (this.editMode && this.formPrepared) {
-				this.interviewForm.reset();
-				// if the interview form is visible & the form is already created reload all interviewers
-				this.loadInterviewers().subscribe(data => {
-					this.interviewersDropdown.options = populateDropDownItems(data.docs);
-				});
-				this.setInterviewFormDefaultValues();
+				this.resetInterviewForm();
 			}
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
@@ -231,6 +265,37 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadLocation(this.activeInterview.details.address);
 			}
 		}
+		if (simpleChanges.application && this.application) {
+			// fixes the case where 2 interview stages are after each other
+			this.initializeSuggestedDate();
+			/* This function itrates in reverse to look for nearest profile share stage without any interview between them,
+			 in order to use the profile share suggested dates */
+			let foundCurrentStage = false;
+			if (this.application.job_post) {
+				for (let i = this.jobPost.stages_clone.length - 1; i >= 0; i--) {
+					const item = this.jobPost?.stages_clone[i];
+					if (!foundCurrentStage && this.application?.current_stage.stage?._id === item?._id) {
+						foundCurrentStage = true;
+					} else if (foundCurrentStage && item?.actions?.[0]?.name === 'Interview') {
+						break;
+					} else if (foundCurrentStage && item?.actions?.[0]?.name === 'profile_approval') {
+						this.suggestedDates = this.application.interview_suggested_dates.find(
+							date => date.stage === item._id,
+						);
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	resetInterviewForm(): void {
+		this.interviewForm.reset();
+		// if the interview form is visible & the form is already created reload all interviewers
+		this.loadInterviewers().subscribe(data => {
+			this.interviewersDropdown.options = populateDropDownItems(data.docs);
+		});
+		this.setInterviewFormDefaultValues();
 	}
 
 	loadTimeZones(): Observable<Timezone[]> {
@@ -292,8 +357,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
 			);
 		}
-		this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
-		this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
+		this.interviewForm?.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
+		this.interviewForm?.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 	}
 
 	prepareInterViewForm(): void {
@@ -505,6 +570,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.setInterviewTimeZoneDefaultValue();
 	}
 
+	get evaluationFromGroup(): FormGroup {
+		return this.interviewForm.get('evaluationForms') as FormGroup;
+	}
+
 	setInterviewTimeZoneDefaultValue(): void {
 		if (this.websiteSettings.default_values?.interview_time_zone) {
 			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
@@ -557,18 +626,28 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	searchApprovers(event: SearchEvent): void {
-		this.usersService
-			.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, [{ name: 'status', value: 'active' }])
-			.subscribe((adminsList: AdminsList) => {
-				event.input.options = adminsList.docs.map((admin: Admin) => {
-					return {
-						id: 0,
-						key: admin._id,
-						value: admin.full_name,
-					};
-				});
+	approversDropdownSearch(event: SearchEvent): void {
+		this.searchApprovers(event.input, event.data?.term);
+	}
+
+	approversDropdownCleared(event: { event: { input: InputBase } }): void {
+		this.searchApprovers(event.event.input);
+	}
+
+	searchApprovers(input: InputBase, term: string = ''): void {
+		const params = [
+			{ name: 'status', value: 'active' },
+			{ name: 'name', value: term },
+		];
+		this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.INTERVIEWER, params).subscribe((adminsList: AdminsList) => {
+			input.options = adminsList.docs.map((admin: Admin, index: number) => {
+				return {
+					id: index,
+					key: admin._id,
+					value: admin.full_name,
+				};
 			});
+		});
 	}
 
 	interviewTimeTypeClicked($event: any): void {
@@ -768,6 +847,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.loadInterviewers(event.data.term).subscribe(data => {
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
 		});
+	}
+
+	evaluationFormDropdownChanged(event: any, index: number): void {
+		const currentInterviewers = (this.interviewForm.value.interviewers as string[]) || [];
+		this.evaluationFromGroup.addControl(
+			`evaluationForm${currentInterviewers[index]}`,
+			new FormControl(event.event.id),
+		);
 	}
 
 	interviewersDropdownChanged(): void {

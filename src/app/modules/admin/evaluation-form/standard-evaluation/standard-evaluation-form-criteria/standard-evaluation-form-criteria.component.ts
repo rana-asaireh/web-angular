@@ -38,12 +38,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	}
 
 	addCriteriaValueToForm(): void {
-		let inputKey = '';
-		if (this.isPreview) {
-			inputKey = this.criterion.display_name || this.index.toString();
-		} else {
-			inputKey = this.criterion._id;
-		}
+		const inputKey = this.criterion._id;
 		this.criterionValue = new Radio({
 			key: inputKey,
 			label: '',

@@ -17,6 +17,8 @@ import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { NavigationEnd, Router } from '@angular/router';
 import { ElasticResponse } from '@shared/models/elastic.model';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
 	selector: 'hyr-left-side-filter',
@@ -64,6 +66,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	expandSectionsAboveWindowSize = 1025;
 	cachedSections: any = {};
 	clickedFilterCategoryName = '';
+	formSubmittedSubject = new Subject<any>();
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -260,11 +263,21 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		}
 
 		this.selectedOptionValue = $event?.data?.control?.value;
-		this.filterChanged.emit({ section, formGroupValue, selectedCheckboxes: this.selectedCheckboxes });
+		if (this.formSubmittedSubject.observers.length === 0) {
+			this.formSubmittedSubject.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(filterQuery => {
+				this.filterChanged.emit(filterQuery);
+			});
+		}
+		this.formSubmittedSubject.next({ section, formGroupValue, selectedCheckboxes: this.selectedCheckboxes });
 	}
 
 	rangeChanged(section: any, $event: any): void {
 		this.formGroup.get(section?.key)?.setValue($event);
-		this.filterChanged.emit({ section, formGroupValue: this.formGroup.value });
+		if (this.formSubmittedSubject.observers.length === 0) {
+			this.formSubmittedSubject.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(filterQuery => {
+				this.filterChanged.emit(filterQuery);
+			});
+		}
+		this.formSubmittedSubject.next({ section, formGroupValue: this.formGroup.value });
 	}
 }
