@@ -364,7 +364,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 				: evaluationInformationItem.score;
 		});
 		// the calculated score is out of 100, convert it to out of 5
-		this.totalScore = this.scoreFullMark === 100 ? this.totalScore : this.totalScore / 20.0;
+		this.totalScore = (this.totalScore / 100.0) * this.scoreFullMark;
 	}
 
 	ngOnDestroy(): void {

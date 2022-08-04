@@ -250,8 +250,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		}
 		if (score) {
 			modal.componentInstance.disableForm = !!this.currentEvaluation?.submitted;
-			modal.componentInstance.totalScore =
-				this.websiteSettings.evaluation_form_score === 100 ? score : score / 20.0; // convert the score to out of 5
+			modal.componentInstance.totalScore = (score / 100.0) * this.scoreFullMark; // convert the score to out of 5
 		}
 		modal.result
 			.then(
@@ -375,7 +374,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	calculateScore(): number | undefined {
 		if (this.currentEvaluation && this.currentEvaluation.score) {
-			return this.scoreFullMark === 100 ? this.currentEvaluation?.score : this.currentEvaluation.score / 20;
+			return (this.currentEvaluation.score / 100.0) * this.scoreFullMark;
 		}
 		return undefined;
 	}
