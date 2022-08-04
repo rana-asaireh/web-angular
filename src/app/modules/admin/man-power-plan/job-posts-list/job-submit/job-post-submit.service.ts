@@ -318,7 +318,9 @@ export class JobPostSubmitService {
 					internalHiring: jobPost.extra_details.internal_hiring,
 					jobDescription: jobPost.extra_details.job_description,
 					jobRequirements: jobPost.extra_details.job_requirements,
-					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
+					joiningDate: jobPost.extra_details.immediately
+						? generateDateObject(new Date())
+						: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
 					salaryScaleLevels,
 					age_group: jobPost.extra_details.age_group?._id,
