@@ -710,14 +710,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: '',
 			values: [
 				{
-					value: true,
+					value: 'yes',
 					label: 'yes',
 				},
 				{
-					value: false,
+					value: 'no',
 					label: 'no',
 				},
+				{
+					value: 'both',
+					label: 'both',
+				},
 			],
+			classes: 'w-100',
+			validation: { required: true },
+			value: 'both',
 		},
 	];
 	// visibleToJobseeker radio button

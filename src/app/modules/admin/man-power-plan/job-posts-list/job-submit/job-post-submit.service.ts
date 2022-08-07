@@ -185,7 +185,7 @@ export class JobPostSubmitService {
 					? formData.expectedMonthlySalaryTo
 					: undefined,
 				salary_currency: formData.salaryCurrency,
-				internal_hiring: !!formData.internalHiring,
+				internal_hiring: formData.internalHiring,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
 				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
