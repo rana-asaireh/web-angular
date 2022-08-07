@@ -41,7 +41,9 @@ export class DownloadProfileService {
 						}
 						let fieldValue = '';
 						if (workExperience[fieldKey]?._id) {
-							fieldValue = workExperience[fieldKey]?.translations[currentLang]?.job_seeker;
+							fieldValue =
+								workExperience[fieldKey]?.translations?.[currentLang]?.job_seeker ||
+								workExperience[fieldKey]?.job_seeker;
 						} else if (Array.isArray(workExperience[fieldKey])) {
 							fieldValue = workExperience[fieldKey].join(', ');
 						} else if (
