@@ -280,16 +280,16 @@
 			</div>
 		</div>
 	</div>
-	<div class="d-flex flex-wrap">
+	<div class="d-flex flex-wrap align-items-stretch">
 		<div class="col-md-6 px-0 pl-0 pr-md-2 mt-3" *ngIf="isFullDetails">
-			<div class="bg-white primary-border primary-radius light-shadow">
+			<div class="bg-white primary-border primary-radius light-shadow h-100">
 				<div class="page-head py-3">
 					<h2 class="fs-16 m-0 text-capitalize">
 						{{ 'man_power_plan.visible_to_jobseeker' | translate }}
 						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</h2>
 				</div>
-				<div class="row px-4 mt-3">
+				<div class="d-flex row px-2 pt-3 align-items-center">
 					<hyr-job-post-field
 						[formGroup]="form"
 						[field]="visibleToJobseekerField"
@@ -309,16 +309,23 @@
 						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</h2>
 				</div>
-				<div class="d-flex px-2 mt-3">
+				<div class="d-flex p-2 align-items-center">
 					<hyr-job-post-field
 						*ngFor="let field of internalHiringFields"
 						[formGroup]="form"
+						class="col-md"
 						[field]="field"
 						[ngClass]="field.classes || field.groupClasses || ''"
 						(dropdownChanged)="dropdownChanged($event, field)"
 						(dropDownSearch)="dropDownSearch($event, field)"
 					>
 					</hyr-job-post-field>
+					<hyr-dynamic-input-painter
+						*ngIf="targetedOrgStructureEnabled && form.value?.internalHiring"
+						class="col-md"
+						[inputData]="targetedOrgStructures"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
 				</div>
 			</div>
 		</div>
