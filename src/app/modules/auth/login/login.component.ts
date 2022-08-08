@@ -150,7 +150,7 @@ export class LoginComponent implements OnInit {
 		}
 		if (routeToRedirect) {
 			this.localStorageService.removeSessionStorageItem('routeToRedirect');
-			this.router.navigate([routeToRedirect]);
+			this.router.navigateByUrl(routeToRedirect);
 		}
 	};
 
