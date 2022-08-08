@@ -309,7 +309,7 @@
 						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</h2>
 				</div>
-				<div class="d-flex p-2 align-items-center">
+				<div class="d-flex row px-2 pt-3">
 					<hyr-job-post-field
 						*ngFor="let field of internalHiringFields"
 						[formGroup]="form"
@@ -321,7 +321,7 @@
 					>
 					</hyr-job-post-field>
 					<hyr-dynamic-input-painter
-						*ngIf="targetedOrgStructureEnabled && form.value?.internalHiring"
+						*ngIf="targetedOrgStructureEnabled && form.value?.internalHiring === 'yes'"
 						class="col-md"
 						[inputData]="targetedOrgStructures"
 						[formGroup]="form"

@@ -30,6 +30,7 @@ export class EditEmployeeFormComponent implements OnInit {
 	specialtyItems: SelectedSpecialtyItem[] = [];
 	jobsSeekerId = '';
 	internalDatabaseFields: InternalDatabaseFields | undefined;
+	loading = false;
 
 	constructor(
 		private router: Router,
@@ -49,6 +50,7 @@ export class EditEmployeeFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		this.loading = true;
 		const payload = {
 			additional_info: this.prepareAdditionalInformationPayload(),
 			key_talents: this.prepareKeyTalentsPayload(),
@@ -65,6 +67,7 @@ export class EditEmployeeFormComponent implements OnInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
+			this.loading = false;
 		});
 	}
 
