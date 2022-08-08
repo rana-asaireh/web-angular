@@ -20,6 +20,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 		levels: [],
 		final_approvers: [],
 		_id: '',
+		logo: '',
 	};
 	constructor(
 		private orgStructureService: OrgStructureService,

@@ -191,6 +191,7 @@ export interface OrgStructure {
 	org_structure: string;
 	unit: string;
 	name?: string;
+	logo: string;
 }
 
 export interface Admin {

@@ -13,6 +13,9 @@ import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.compo
 import { OrgUnitExtraApproversComponent } from '../org-struct-approvers/org-struct-approvers.component';
 import { Language } from '@shared/models/language';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-org-units-list',
@@ -33,6 +36,8 @@ export class OrgUnitsListComponent implements OnInit {
 	canDelete = false;
 	openedUnits: { [param: string]: boolean } = {};
 	availableLanguages: Language[] = [];
+	orgLogo=''
+	websiteSetting!:WebsiteSettings
 
 	constructor(
 		private orgUnitsList: OrgStructureUnitsService,
@@ -42,10 +47,12 @@ export class OrgUnitsListComponent implements OnInit {
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
 		private currentUserService: CurrentUserService,
+		private websiteSettingService:WebsiteSettingsService
 	) {}
 
 	ngOnInit(): void {
 		this.orgStructureId = this.route.snapshot.params.id;
+		this.loadWebsiteSettings()
 		this.loadOrgStructureLevels();
 		this.initRoles();
 		this.getAvailableSystemLanguages();
@@ -57,9 +64,16 @@ export class OrgUnitsListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
 	}
 
+	loadWebsiteSettings():void{
+		this.websiteSettingService.websiteSettingsObservable$.subscribe((data)=>{
+			this.websiteSetting = data;
+		})
+	}
+
 	loadOrgStructureLevels(): void {
 		this.orgStructureService.getItem(this.orgStructureId).subscribe((data: OrgStructure) => {
 			this.orgStructure = data;
+				this.loadLogo();
 			if (data.levels.length) {
 				this.selectedLevelId = data.levels[0]._id;
 				this.getDirectLevelUnits();
@@ -173,5 +187,11 @@ export class OrgUnitsListComponent implements OnInit {
 		} else {
 			this.openedUnits[event.item._id] = false;
 		}
+	}
+	loadLogo():void{
+			this.orgLogo= apiPaths.files.getFile.replace(
+				'{file_key}',
+				encodeURIComponent(this.orgStructure?.logo || this.websiteSetting?.logo),
+			);
 	}
 }
