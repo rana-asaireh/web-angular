@@ -8,7 +8,6 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object';
 import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
@@ -71,10 +70,13 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 		this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
 		if (
 			this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-			this.activeInterview.details.address &&
-			isObjectId(this.activeInterview.details.address) // if this is an id, then load location else it's old data
+			this.activeInterview.details.address
 		) {
-			this.loadLocation(this.activeInterview.details.address);
+			if (typeof this.activeInterview.details.address === 'string') {
+				this.loadLocation(this.activeInterview.details.address);
+			} else {
+				this.interviewLocation = this.activeInterview.details.address;
+			}
 		}
 	}
 
@@ -135,7 +137,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 	}
 
 	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
+		this.locationsService.getLocationById(id, true).subscribe(data => {
 			this.interviewLocation = data;
 		});
 	}

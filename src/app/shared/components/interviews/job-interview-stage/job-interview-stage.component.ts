@@ -19,9 +19,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
 import { LocationGetModel } from '@shared/models/locations.model';
-import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { MapComponent } from '@shared/components/map/map.component';
-import { isObjectId } from '@shared/utilities/object';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -56,7 +54,6 @@ export class JobInterviewStageComponent implements OnInit {
 	selectedSlot = '';
 	interviewTimeType = INTERVIEW_TIME_TYPE;
 	interviewChannel = INTERVIEW_CHANNEL;
-	interviewLocation: LocationGetModel | undefined;
 	TIME_ZONES = TIME_ZONES;
 	interviewAvailableTime: InputBase<any> = new Dropdown({
 		key: 'interviewAvailableTime',
@@ -78,7 +75,6 @@ export class JobInterviewStageComponent implements OnInit {
 		private inputsGeneratorService: InputsGeneratorService,
 		private modalService: NgbModal,
 		private datePipe: DatePipe,
-		private locationsService: LocationsService,
 		private processFilterService: ProcessFiltersService,
 		private talentAcquisitionService: TalentAcquisitionService,
 	) {
@@ -164,14 +160,6 @@ export class JobInterviewStageComponent implements OnInit {
 							this.interview.details.duration,
 							this.interview.details.timezone,
 						);
-					}
-					if (
-						this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-						this.interview.details.address &&
-						isObjectId(this.interview.details.address)
-					) {
-						// if this is an id, then load location else it's old data
-						this.loadLocation(this.interview.details.address);
 					}
 				}
 			});
@@ -261,12 +249,6 @@ export class JobInterviewStageComponent implements OnInit {
 		if (this.reasonForm.valid) {
 			modal.close();
 		}
-	}
-
-	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
-			this.interviewLocation = data;
-		});
 	}
 
 	openLocationOnMap(location: LocationGetModel): void {
