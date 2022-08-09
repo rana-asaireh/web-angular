@@ -1404,7 +1404,9 @@
             "set_as_background": "وضع كخلفية",
             "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
             "same_field_already_added": "الحقل المركب يحتوي نفس الحقل مضاف مسبقا",
-            "flat_field": "حقل مسطح"
+            "flat_field": "حقل مسطح",
+            "accept_custom_values":"السماح بإضافة قيم من قبل المستخدم",
+            "minimum_age":"الحد الإدنى للعمر"
         },
         "dictionary": {
             "Assessment builder": "منشئ التقييمات",
@@ -1696,7 +1698,8 @@
         "Still Studying?": "هل لا زلت تدرس؟",
         "Certificate": "الشهادات",
         "Institute Name": "اسم المعهد",
-        "Document": "المستند"
+        "Document": "المستند",
+        "minimum_age_is":"العمر المسموح هو"
     },
     "job_seeker": {
         "view_job_details_button": "تفاصيل الوظيفة",

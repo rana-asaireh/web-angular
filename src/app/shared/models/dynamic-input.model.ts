@@ -71,6 +71,8 @@ export interface DynamicInputConfigs {
 	rows?: number;
 	meridian?: boolean;
 	spinners?: boolean;
+	custom_hint?: string;
+	custom_hint_variable?: any;
 }
 
 export interface Validations {
@@ -83,6 +85,7 @@ export interface Validations {
 	isIn?: any;
 	isBoolean?: boolean;
 	pattern?: RegExp;
+	minAge?: number;
 }
 
 export interface Option {

@@ -35,6 +35,9 @@ export class InputBuilderService {
 					max: formValues.max,
 				}),
 				...(isNotNullable(formValues.accepted_upload_types) && { isIn: formValues.accepted_upload_types }),
+				...(!!(isNotNullable(formValues.minAge) && (formValues.inputLength || formValues.minAge)) && {
+					minAge: formValues.minAge,
+				}),
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
@@ -46,6 +49,10 @@ export class InputBuilderService {
 					can_accept_custom_values: formValues.can_accept_custom_values,
 				}),
 				show_filter_as: formValues.show_filter_as,
+				...(isNotNullable(formValues.minAge) && {
+					custom_hint: `fields_list.minimum_age_is`,
+					custom_hint_variable: formValues.minAge,
+				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

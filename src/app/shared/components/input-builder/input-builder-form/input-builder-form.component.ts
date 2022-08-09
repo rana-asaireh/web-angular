@@ -254,6 +254,18 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			switchSize: 'sm',
 		},
 	};
+	minAge: DynamicInput = {
+		key: 'minAge',
+		label: 'settings.form_builder.minimum_age',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: false,
+		},
+		validations: {
+			isFloat: true,
+		},
+	};
 	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
@@ -348,6 +360,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
+			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || '18'];
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -647,5 +660,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	ngOnDestroy(): void {
 		// on destroy remove controls
 		this.removeAllControls();
+	}
+
+	log($event: any): void {
+		console.log($event);
 	}
 }
