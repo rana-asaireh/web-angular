@@ -7,6 +7,7 @@ import { AnalyticsDetailsModalComponent } from '@shared/components/analytics/ana
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { HIDDEN_FIELDS } from '@shared/constants';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -42,6 +43,7 @@ export class DashboardWrapperComponent implements OnInit {
 	decimalPipe = new DecimalPipe('en-Us');
 	searchQuery = '';
 	hiddenFields = HIDDEN_FIELDS;
+	formGroup = new FormGroup({});
 
 	constructor(
 		private dashboardService: DashboardService,

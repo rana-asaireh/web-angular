@@ -432,6 +432,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	stageTemplatesEnabled: DynamicInput = {
+		key: 'stage_templates_enabled',
+		label: 'technical_settings.stage_templates_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	canSeeAllUploadedDocuments = new Checkbox({
 		key: 'show_candidate_document',
@@ -599,6 +610,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
+			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			if (formValue.job_post_country_of_residence) {
@@ -775,6 +787,7 @@ export class SettingsFormComponent implements OnInit {
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
+				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {

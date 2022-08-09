@@ -230,6 +230,7 @@ export class JobPostSubmitService {
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
+			stage_template: formData.stage_template,
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 		} as JobPost;
 	}
@@ -407,6 +408,7 @@ export class JobPostSubmitService {
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
 			hiddenFields: jobPost.hidden_fields,
 			// stages clone
+			stage_template: jobPost.stage_template,
 			stages_clone: jobPost.stages_clone,
 			requisition_type: queryParams?.requisition_type
 				? queryParams?.requisition_type

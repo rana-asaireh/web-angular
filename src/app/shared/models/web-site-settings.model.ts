@@ -62,6 +62,7 @@ export interface WebsiteSettings {
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
+	stage_templates_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

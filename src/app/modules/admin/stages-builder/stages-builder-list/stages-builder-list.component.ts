@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -31,6 +31,7 @@ export class StagesBuilderListComponent implements OnInit {
 
 	pagination: Pagination = getPaginationInitials();
 	currentlyDraggedIndex = -1;
+	templateId?: string;
 
 	constructor(
 		private stagesBuilderService: StagesBuilderService,
@@ -39,11 +40,15 @@ export class StagesBuilderListComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.loadStages();
+		this.activatedRoute.paramMap.subscribe(params => {
+			this.templateId = params.get('templateId') || '';
+			this.loadStages();
+		});
 	}
 
 	initRoles(): void {
@@ -66,6 +71,7 @@ export class StagesBuilderListComponent implements OnInit {
 				status: this.searchQuery.status,
 				sort: 'order:asc',
 				limit: 4000,
+				template: this.templateId || '',
 			})
 			.subscribe(
 				(res: StagesList) => {
@@ -103,7 +109,11 @@ export class StagesBuilderListComponent implements OnInit {
 	}
 
 	createNew(): void {
-		this.router.navigate([`admin/stages-builder/create`]);
+		if (this.templateId) {
+			this.router.navigate([`admin/stages-builder/templates/update/${this.templateId}/create`]);
+		} else {
+			this.router.navigate([`admin/stages-builder/create`]);
+		}
 	}
 
 	onEdit(item: Stage): void {

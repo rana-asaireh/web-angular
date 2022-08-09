@@ -9,7 +9,7 @@ import { JobPostListService } from '../../../man-power-plan/job-posts-list/job-p
 import { UsersList } from '@shared/models/user.model';
 import { UsersService } from '../../../users/services/users.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
-import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
@@ -21,6 +21,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { DashboardService } from '../../service/dashboard.service';
 
 @Component({
 	selector: 'hyr-advanced-search',
@@ -28,8 +29,8 @@ import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 	styleUrls: ['./advanced-search.component.scss'],
 })
 export class AdvancedSearchComponent implements OnInit {
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() searchSubmitted = new EventEmitter();
-	formGroup: FormGroup = new FormGroup({});
 	jobType: InputBase<string> = new Dropdown({
 		key: 'job_type',
 		label: 'dashboard.job_type',
@@ -103,6 +104,7 @@ export class AdvancedSearchComponent implements OnInit {
 		private fb: FormBuilder,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private dashboardService: DashboardService,
 	) {}
 
 	ngOnInit(): void {
@@ -123,16 +125,14 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	initializeForm(): void {
-		this.formGroup = this.inputsGenerator.generateFormGroup([
-			this.jobType,
-			this.jobStatus,
-			this.postedFrom,
-			this.postedTo,
-			this.byUser,
-			this.country,
-			this.city,
-			this.orgStructure,
-		]);
+		this.formGroup.addControl(this.jobType.key, this.inputsGenerator.generateFormControl(this.jobType));
+		this.formGroup.addControl(this.jobStatus.key, this.inputsGenerator.generateFormControl(this.jobStatus));
+		this.formGroup.addControl(this.postedFrom.key, this.inputsGenerator.generateFormControl(this.postedFrom));
+		this.formGroup.addControl(this.postedTo.key, this.inputsGenerator.generateFormControl(this.postedTo));
+		this.formGroup.addControl(this.byUser.key, this.inputsGenerator.generateFormControl(this.byUser));
+		this.formGroup.addControl(this.country.key, this.inputsGenerator.generateFormControl(this.country));
+		this.formGroup.addControl(this.city.key, this.inputsGenerator.generateFormControl(this.city));
+		this.formGroup.addControl(this.orgStructure.key, this.inputsGenerator.generateFormControl(this.orgStructure));
 		if (this.byUser.config) {
 			this.byUser.config.isReadOnly =
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
@@ -343,39 +343,12 @@ export class AdvancedSearchComponent implements OnInit {
 
 	onSubmit(): void {
 		// generate query string
-		this.generateQueryString();
+		this.queryString = this.dashboardService.generateQueryString(this.formGroup);
 		this.searchSubmitted.emit(this.queryString.toString());
 	}
 
-	generateQueryString(): void {
-		this.queryString = new URLSearchParams();
-		if (this.formGroup.value.posted_from) {
-			this.formGroup.value.posted_from = yearMonthDay(this.formGroup.value.posted_from);
-		}
-		if (this.formGroup.value.posted_to) {
-			this.formGroup.value.posted_to = yearMonthDay(this.formGroup.value.posted_to);
-		}
-
-		for (const key of Object.keys(this.formGroup.value)) {
-			if (
-				(Array.isArray(this.formGroup.value[key]) && this.formGroup.value[key].length) ||
-				(!Array.isArray(this.formGroup.value[key]) && this.formGroup.value[key])
-			) {
-				if (key === 'org_structure_units') {
-					Object.values(this.formGroup.value[key]).forEach((levelId: any) => {
-						if (levelId) {
-							this.queryString.append(key, levelId);
-						}
-					});
-				} else {
-					this.queryString.set(key, this.formGroup.value[key]);
-				}
-			}
-		}
-	}
-
 	exportToExcel(): void {
-		this.generateQueryString();
+		this.queryString = this.dashboardService.generateQueryString(this.formGroup);
 		this.queryString.set('lang', this.currentUserService?.getCurrentLanguage()?.toUpperCase());
 		this.jobPostListService.exportDashboardJobs(this.queryString.toString()).subscribe(() => {
 			this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {

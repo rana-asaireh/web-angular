@@ -506,6 +506,13 @@ export const apiPaths = {
 			deleteCategoryItem:
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			getActions: environment.apiPath + '/application-stages/actions',
+			templates: {
+				list: `${environment.apiPath}/stage-templates`,
+				findById: `${environment.apiPath}/stage-templates/{id}`,
+				create: `${environment.apiPath}/stage-templates`,
+				update: `${environment.apiPath}/stage-templates/{id}`,
+				delete: `${environment.apiPath}/stage-templates/{id}`,
+			},
 		},
 		dictionary: {
 			getAll: `${environment.apiPath}/dictionary/`,
@@ -693,6 +700,7 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+		funnelAnalytics: `${environment.apiPath}/dashboard/funnel-analytics`,
 		getHiringTypesDetails: `${environment.apiPath}/dashboard/hiring-types-details/{id}`,
 		getHiringSourceDetails: `${environment.apiPath}/dashboard/hiring-sources-details/{id}`,
 		getApplicantsByCountryDetails: `${environment.apiPath}/dashboard/applicants-locations-details/{id}`,

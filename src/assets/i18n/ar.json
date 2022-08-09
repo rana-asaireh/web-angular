@@ -1245,7 +1245,22 @@
             "cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
             "on_site_candidate_signature": "توقيع المرشح في الموقع",
             "allowed_joining_days": "تواريخ الانضمام المسموحة",
-            "is_hospital": "هل هو مستشفى؟"
+            "is_hospital": "هل هو مستشفى؟",
+            "templates": {
+                "header": "قوالب المراحل",
+                "create": "انشاء قال جديد",
+                "update": "تعديل القالب",
+                "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
+                "template_updated_msg": "تم تعديل القالب بنجاح",
+                "delete_template_confirmation_title": "حذف القالب",
+                "delete_template_confirmation_body": "هل أنت متأكد أنك تريد حذف القالب؟",
+                "template_delete_successfully": "تم حذف القالب بنجاح",
+                "restore_template_confirmation_title": "استعادة القالب",
+                "restore_template_confirmation_body": "هل أنت متأكد انك تريد استعادة القالب؟",
+                "template_restore_successfully": "تم إستعادة القالب بنجاح",
+                "ar_name": "اسم القالب بالعربية",
+                "en_name": "اسم القالب بالانجليزية"
+            }
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
@@ -2343,7 +2358,8 @@
         "export_applications": "تصدير الطلبات",
         "additional": "إضافي",
         "requisition_type": "نوع الطلب",
-        "additional_information": "معلومة اضافية"
+        "additional_information": "معلومة اضافية",
+        "stage_template": "قالب المراحل"
     },
     "talent_acquisition": {
         "accept_reject_the_interview_on_behalf_of_the_candidate": "قبول/رفض المقابلة نيابة عن المرشح",
@@ -5049,7 +5065,8 @@
             "zoom": "زووم",
             "webex": "سيسكو ويب اكس",
             "other": "اخرى",
-            "suggest_interview_date": "اقتراح موعد المقابلة"
+            "suggest_interview_date": "اقتراح موعد المقابلة",
+            "stage_templates_enabled": "تفعيل قوالب المراحل"
         },
         "user_settings": {
             "change_password": "تعديل كلمة السر",

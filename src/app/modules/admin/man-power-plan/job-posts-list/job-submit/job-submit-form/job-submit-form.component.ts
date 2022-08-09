@@ -833,7 +833,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobRequestEndDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
-	stageList!: Stage[];
+	stageList: Stage[] = [];
 	registrationForms: RegistrationForm[] = [];
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
@@ -956,6 +956,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	finishAddingBasicDetailsControls = false;
 	language = LANGUAGE.EN;
 	targetedOrgStructureEnabled = false;
+	stageTemplatesEnabled = false;
 	filteredHiringManagers: { [param: string]: string } = {};
 
 	constructor(
@@ -1033,6 +1034,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.filterByOrg = websiteSettings.filter_by_org;
 			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
+			this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
 		});
 	}
 
@@ -1612,8 +1614,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.extraDetailsFields.forEach(field => this.loadDropdownByFieldName(field.key));
 			this.getRegistrationForms();
 			this.loadBenefits();
-			this.getStages();
 			this.loadCurrencies({ loadDefault: true });
+		}
+		if (!this.stageTemplatesEnabled) {
+			this.getStages();
 		}
 	}
 
