@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AnalysisItem, AnalysisItemValue } from '@shared/models/dashboard-data.model';
 import { ANALYTICS_BARS_DEFAULT_LIMIT, INPUT_BUILDER_TYPES } from '@shared/constants';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -131,6 +131,20 @@ export class FunnelAnalyticsComponent implements OnChanges, OnInit {
 			.subscribe(data => {
 				this.analysisItem = data;
 				this.getLimitedValues();
+			});
+	}
+
+	stageTemplateSearch(event: SearchEvent): void {
+		this.stagesBuilderService
+			.getTemplates({ query: event?.data?.term || '' })
+			.subscribe((stageTemplateList: StageTemplateList) => {
+				event.input.options = stageTemplateList.docs.map((template: StageTemplate, index: number) => {
+					return {
+						id: index,
+						key: template._id || '',
+						value: template.name,
+					};
+				});
 			});
 	}
 }

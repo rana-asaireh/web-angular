@@ -9,7 +9,8 @@
 		[inputData]="stagesTemplate"
 		[formGroup]="form"
 		(dropDownChanged)="stageTemplateChanged()"
-		(dropDownCleared)="stageTemplateCleared()"
+		(dropDownCleared)="stageTemplateCleared($event)"
+		(dropDownSearch)="stageTemplateSearch($event)"
 		[disabled]="!!numberOfApplications && !isCopy"
 	></hyr-dynamic-input-painter>
 	<hyr-dynamic-input-painter

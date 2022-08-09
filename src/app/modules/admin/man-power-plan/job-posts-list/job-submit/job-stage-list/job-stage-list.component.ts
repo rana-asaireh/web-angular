@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Stage, StagesList, StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -144,17 +144,32 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelectedIds);
 	}
 
-	stageTemplateCleared(): void {
+	stageTemplateCleared(event: { event: SearchEvent }): void {
 		this.stagesDropdown = {
 			...this.stagesDropdown,
 			options: [],
 		};
+		this.stageTemplateSearch(event.event);
 	}
 
 	stageTemplateChanged(): void {
 		if (this.form.value.stage_template) {
 			this.loadStages(this.form.value.stage_template, true);
 		}
+	}
+
+	stageTemplateSearch(event: SearchEvent): void {
+		this.stagesBuilderService
+			.getTemplates({ query: event?.data?.term || '' })
+			.subscribe((stageTemplates: StageTemplateList) => {
+				event.input.options = stageTemplates.docs?.map((template: StageTemplate, index: number) => {
+					return {
+						id: index,
+						key: template._id || '',
+						value: template.name,
+					};
+				});
+			});
 	}
 
 	loadStages(stageTemplate: string, clearClone = false): void {

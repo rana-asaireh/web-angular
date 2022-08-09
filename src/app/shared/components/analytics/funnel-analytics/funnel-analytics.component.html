@@ -8,6 +8,8 @@
 			[inputData]="stageTemplates"
 			[formGroup]="formGroup"
 			(dropDownChanged)="stageTemplateChanged()"
+			(dropDownSearch)="stageTemplateSearch($event)"
+			(dropDownCleared)="stageTemplateSearch($event.event)"
 		></hyr-dynamic-input-painter>
 	</div>
 	<div class="d-flex flex-column justify-content-between p-4">
