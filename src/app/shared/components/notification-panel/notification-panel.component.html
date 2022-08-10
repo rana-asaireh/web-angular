@@ -1,0 +1,5 @@
+<div class="notification-panel-container" (click)="showNotificationPanelClicked.emit()">
+	<aside class="position-fixed bg-white h-100" [ngClass]="isNotificationPanelShown ? 'open' : ''">
+		notification list {{ isNotificationPanelShown }}
+	</aside>
+</div>

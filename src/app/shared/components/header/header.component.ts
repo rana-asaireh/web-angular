@@ -1,5 +1,5 @@
 import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 
 @Component({
@@ -9,6 +9,7 @@ import { CurrentUserService } from '../../services/current-user/current-user.ser
 })
 export class HeaderComponent implements OnInit {
 	@Input() showBurgerMenu = false;
+	@Output() showNotificationPanelClicked = new EventEmitter();
 	isNavbarCollapsed = true;
 	isAuthenticated = false;
 
