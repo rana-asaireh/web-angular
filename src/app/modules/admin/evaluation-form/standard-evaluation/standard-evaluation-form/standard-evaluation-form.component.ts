@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import {
 	Category,
+	Criterion,
 	EvaluationMarkingCriterion,
 	EvaluationSubmitModel,
 	InterviewerInformation,
@@ -337,7 +338,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			).length;
 			return {
 				categoryId: category._id,
-				score: 0,
+				score: this.calculateCategoryScore(Object.values(category.criteria), category.weight) || 0,
 				allFreeQuestions: numberOfFreeQuestions === category.criteria.length,
 				weight: category.weight,
 			};
@@ -372,5 +373,14 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		if (oldStyle) {
 			oldStyle.remove();
 		}
+	}
+
+	calculateCategoryScore(categoryInformation: Criterion[], weight: number): number {
+		let categoryScore = 0;
+		categoryInformation.forEach((criterion: any) => {
+			categoryScore += (criterion.value * criterion.weight) / 100.0;
+		});
+		categoryScore = (categoryScore * weight) / 100.0;
+		return categoryScore;
 	}
 }
