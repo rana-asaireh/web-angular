@@ -22,6 +22,9 @@ export class StagesTemplatesFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		config: {
+			classes: 'mb-3',
+		},
 	};
 	enName: DynamicInput = {
 		key: 'en',
@@ -29,6 +32,9 @@ export class StagesTemplatesFormComponent implements OnInit {
 		label: 'settings.stages_builder.templates.en_name',
 		validations: {
 			exists: true,
+		},
+		config: {
+			classes: 'mb-3',
 		},
 	};
 	templateId?: string;

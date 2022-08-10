@@ -1,23 +1,15 @@
-<div class="bg-white mb-2">
-	<div class="page-head rounded-bottom align-items-center">
-		<h2 class="text-capitalize fs-20 m-0">
-			{{ 'settings.stages_builder.templates.update' | translate }}
-		</h2>
-	</div>
-	<div class="p-3">
-		<div class="row mb-3">
-			<hyr-dynamic-input-painter
-				class="col-md-6"
-				[inputData]="arName"
-				[formGroup]="formGroup"
-			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				class="col-md-6"
-				[inputData]="enName"
-				[formGroup]="formGroup"
-			></hyr-dynamic-input-painter>
+<div class="row">
+	<div class="bg-white mb-2 col-md-4 p-0 pl-2">
+		<div class="page-head rounded-bottom align-items-center">
+			<h2 class="text-capitalize fs-20 m-0">
+				{{ 'settings.stages_builder.templates.update' | translate }}
+			</h2>
 		</div>
-		<hyr-button label="others.submit" classes="btn-primary" (clicked)="updateTemplate()"></hyr-button>
+		<div class="p-3">
+			<hyr-dynamic-input-painter [inputData]="arName" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter [inputData]="enName" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			<hyr-button label="others.submit" classes="btn-primary" (clicked)="updateTemplate()"></hyr-button>
+		</div>
 	</div>
+	<hyr-stages-builder-list class="col-md-8" [hideDragPlaceholder]="true"></hyr-stages-builder-list>
 </div>
-<hyr-stages-builder-list></hyr-stages-builder-list>

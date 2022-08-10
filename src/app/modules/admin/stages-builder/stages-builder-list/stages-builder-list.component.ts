@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -19,6 +19,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 	styleUrls: ['./stages-builder-list.component.scss'],
 })
 export class StagesBuilderListComponent implements OnInit {
+	@Input() hideDragPlaceholder = false;
 	list: StagesList | null = null;
 	canCreate = false;
 	canUpdate = false;

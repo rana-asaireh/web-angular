@@ -40,9 +40,9 @@ export class StagesTemplatesListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_CREATE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ASSESSMENTS_DELETE);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_TEMPLATE_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_TEMPLATE_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_TEMPLATE_DELETE);
 	}
 
 	getTemplates(): void {

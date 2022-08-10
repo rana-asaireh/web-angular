@@ -4,7 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPostListService } from '../../../man-power-plan/job-posts-list/job-post-list.service';
 import { UsersList } from '@shared/models/user.model';
 import { UsersService } from '../../../users/services/users.service';
@@ -22,6 +22,13 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { DashboardService } from '../../service/dashboard.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
+import { StagesBuilderService } from '../../../stages-builder/stages-builder.service';
+import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-advanced-search',
@@ -91,6 +98,7 @@ export class AdvancedSearchComponent implements OnInit {
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelsObj: any = {};
+	websiteSettings!: WebsiteSettings;
 	queryString!: URLSearchParams;
 
 	constructor(
@@ -105,6 +113,9 @@ export class AdvancedSearchComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private dashboardService: DashboardService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private modalService: NgbModal,
+		private stagesBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -122,6 +133,7 @@ export class AdvancedSearchComponent implements OnInit {
 			this.formGroup.controls[this.byUser.key].disable();
 			this.formGroup.controls[this.orgStructure.key].disable();
 		}
+		this.loadWebsiteSettings();
 	}
 
 	initializeForm(): void {
@@ -205,6 +217,12 @@ export class AdvancedSearchComponent implements OnInit {
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
 		return prefix + removeSpaces(level?.name) + level?.order;
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
+		});
 	}
 
 	addLevelsFormGroup(): void {
@@ -348,8 +366,48 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	exportToExcel(): void {
+		if (this.websiteSettings.stage_templates_enabled) {
+			this.stagesBuilderService
+				.getTemplates({ limit: '1000' })
+				.subscribe((stageTemplateList: StageTemplateList) => {
+					const stageTemplateInput: DynamicInput = {
+						key: 'stage_templates',
+						label: 'man_power_plan.stage_template',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						options: stageTemplateList.docs.map((template: StageTemplate) => {
+							return {
+								_id: template._id || '',
+								option: template.name,
+							};
+						}),
+						config: {
+							multiple: true,
+							closeOnSelect: false,
+						},
+					};
+					const ref = this.modalService.open(ModalComponent);
+					ref.componentInstance.type = MODAL_TYPES.FORM;
+					ref.componentInstance.inputs = [stageTemplateInput];
+					ref.componentInstance.header = this.translateService.instant('man_power_plan.stage_template');
+					ref.result
+						.then((formValue: { stage_templates: string[] }) => {
+							this.submitExportRequest(formValue.stage_templates);
+						})
+						.catch(() => {});
+				});
+		} else {
+			this.submitExportRequest();
+		}
+	}
+
+	submitExportRequest(stageTemplates?: string[]): void {
 		this.queryString = this.dashboardService.generateQueryString(this.formGroup);
 		this.queryString.set('lang', this.currentUserService?.getCurrentLanguage()?.toUpperCase());
+		if (stageTemplates?.length) {
+			stageTemplates.forEach((stageTemplate: string) => {
+				this.queryString.append('stage_templates', stageTemplate);
+			});
+		}
 		this.jobPostListService.exportDashboardJobs(this.queryString.toString()).subscribe(() => {
 			this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {
 				classname: 'bg-success text-light',

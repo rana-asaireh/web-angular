@@ -266,6 +266,10 @@ export const ADMIN_ROLES = {
 	ASSESSMENTS_CREATE: 'assessments_create',
 	ASSESSMENTS_UPDATE: 'assessments_update',
 	ASSESSMENTS_DELETE: 'assessments_delete',
+	STAGE_TEMPLATE_LIST: 'stageTemplate_list',
+	STAGE_TEMPLATE_CREATE: 'stageTemplate_create',
+	STAGE_TEMPLATE_UPDATE: 'stageTemplate_update',
+	STAGE_TEMPLATE_DELETE: 'stageTemplate_delete',
 };
 
 export const FIXED_ROLES = {
