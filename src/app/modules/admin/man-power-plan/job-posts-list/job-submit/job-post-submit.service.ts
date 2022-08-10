@@ -188,7 +188,7 @@ export class JobPostSubmitService {
 				internal_hiring: !!formData.internalHiring,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
-				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
+				joining_date: formData.immediately ? yearMonthDay(new Date()) : yearMonthDay(formData.joiningDate),
 				immediately: !!formData.immediately,
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)

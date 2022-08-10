@@ -1353,11 +1353,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const joiningDate = this.extraDetailsFields[joiningDateIndex];
 
 				if (joiningDate) {
-					joiningDate.disabled = true;
 					joiningDate.children = [{ classes: 'col-md-5', key: 'immediately' }];
 					this.extraDetailsFields.splice(joiningDateIndex, 1, { ...joiningDate });
 					this.ref.detectChanges();
-					this.form.controls.joiningDate.disable();
 				}
 			}
 		}
