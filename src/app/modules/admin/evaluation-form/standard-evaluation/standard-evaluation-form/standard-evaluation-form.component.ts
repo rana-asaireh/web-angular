@@ -377,8 +377,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 
 	calculateCategoryScore(categoryInformation: Criterion[], weight: number): number {
 		let categoryScore = 0;
-		categoryInformation.forEach((criterion: any) => {
-			categoryScore += (criterion.value * criterion.weight) / 100.0;
+		categoryInformation.forEach((criterion: Criterion) => {
+			categoryScore += ((criterion.value ?? 0) * criterion.weight) / 100.0;
 		});
 		categoryScore = (categoryScore * weight) / 100.0;
 		return categoryScore;
