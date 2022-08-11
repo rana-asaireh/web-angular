@@ -47,6 +47,8 @@ import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
+import { Stage } from '@shared/models/stages.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -68,8 +70,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;
+	@Input() editableMode = true;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
+	stageToView!: Stage;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
 
@@ -174,6 +178,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -181,10 +186,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.getStageToView();
 		const today = new Date();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
+	}
+
+	getStageToView(): void {
+		if (!this.editableMode) {
+			this.talentAcquisitionService.stageToViewObservable$.subscribe((stageToView: any) => {
+				this.stageToView = stageToView;
+			});
+		}
 	}
 
 	canRecruiterAcceptInterview(): boolean {

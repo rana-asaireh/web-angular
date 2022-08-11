@@ -15,6 +15,7 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChecklistCategoryComponent implements OnChanges, OnInit {
+	@Input() editableMode = true;
 	@Input() category!: ActionCategory;
 	@Input() currentStage: Stage | null = null;
 	@Input() application!: Applicant;

@@ -29,6 +29,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
+	@Input() editableMode = true;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@ViewChild('reasonModal') reasonModal: any;
 	modalConfigInput = {
@@ -64,6 +65,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.getStageToView();
 		if (this.application) {
 			this.getActiveInterview(this.application?._id).subscribe(data => {
 				const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
@@ -78,6 +80,16 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 		this.getActiveLayout();
 		this.checkIfReasonRequired();
+	}
+
+	getStageToView(): void {
+		if (!this.editableMode) {
+			this.talentAcquisitionService.stageToViewObservable$.subscribe((stageToView: any) => {
+				this.sharedWithHiringManager = this.application.shared.filter(
+					sharedItem => sharedItem.stage === stageToView._id,
+				);
+			});
+		}
 	}
 
 	checkIfReasonRequired(): void {

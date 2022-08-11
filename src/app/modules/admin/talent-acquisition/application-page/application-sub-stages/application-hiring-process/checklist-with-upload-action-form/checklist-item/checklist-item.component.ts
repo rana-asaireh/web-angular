@@ -58,6 +58,7 @@ import { USER_TYPES } from '@shared/constants/users';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChecklistItemComponent implements OnInit, OnChanges {
+	@Input() editableMode = true;
 	@Input() item!: CheckListItem;
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;
@@ -516,6 +517,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	canApproveReject(): boolean {
+		if (!this.editableMode) {
+			return false;
+		}
 		const officerApproversTurn = this.item?.officer_approvers?.some(
 			officer => officer._id === this.currentUserObject?._id,
 		);

@@ -17,7 +17,7 @@
 					label="talent_acquisition.confirm"
 					classes="mx-1 btn-outline-primary"
 					(clicked)="checklistItemApproval(true)"
-					*ngIf="canConfirm()"
+					*ngIf="editableMode && canConfirm()"
 				></hyr-button>
 
 				<!-- rejected action allows lower role to re upload doc -->
@@ -72,7 +72,7 @@
 			></hyr-dynamic-input-painter>
 			<div class="d-flex justify-content-end my-2">
 				<hyr-button
-					*ngIf="enabledChecklistItem && item.input_definition?.type !== DYNAMIC_DOCUMENT"
+					*ngIf="editableMode && enabledChecklistItem && item.input_definition?.type !== DYNAMIC_DOCUMENT"
 					classes="btn-outline-primary btn-sm"
 					(clicked)="onSaveClicked()"
 					label="talent_acquisition.save"
@@ -80,6 +80,7 @@
 				></hyr-button>
 				<hyr-button
 					*ngIf="
+						editableMode &&
 						enabledChecklistItem &&
 						item.input_definition?.type === DYNAMIC_DOCUMENT &&
 						(!item.input_definition?.is_hospital || itemValue?.hospital)

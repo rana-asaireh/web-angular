@@ -1,5 +1,5 @@
 import { Profile } from '@shared/models/profile.model';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -9,7 +9,7 @@ import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CandidateSearchService } from '../candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { STAGE_ORDER, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
@@ -20,6 +20,8 @@ import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 	styleUrls: ['./application-page.component.scss'],
 })
 export class ApplicationPageComponent implements OnInit {
+	@Output() stageToViewChange = new EventEmitter();
+	stageToView!: Stage;
 	applicationId = '';
 	application!: Applicant;
 	jobPost!: JobPost;
@@ -78,6 +80,10 @@ export class ApplicationPageComponent implements OnInit {
 		});
 	}
 
+	setStageToView($event: Stage): void {
+		this.stageToView = $event;
+	}
+
 	loadApplication(): void {
 		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
 			this.application = data;
@@ -90,7 +96,22 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
 			this.jobPost = data;
 			if (this.isAdmin) {
-				this.stages = data.stages_clone;
+				this.stages = data.stages_clone.map(stage => {
+					if (this.application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL) {
+						if (
+							this.application.current_stage.stage.order >= stage.order &&
+							this.application.stages?.find(appStage => appStage.stage._id === stage._id)
+						) {
+							stage.clickable = true;
+						}
+					} else if (
+						this.application.current_stage.stage.order >= stage.order &&
+						this.application.current_stage.stage.order !== STAGE_ORDER.JUNK
+					) {
+						stage.clickable = true;
+					}
+					return stage;
+				});
 			}
 			this.getHiringMgrString();
 			this.getRecruiterString();

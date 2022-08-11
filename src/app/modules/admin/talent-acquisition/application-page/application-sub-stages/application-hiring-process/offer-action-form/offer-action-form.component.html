@@ -18,6 +18,8 @@
 	</div>
 	<div *ngIf="activeOffer && isOffersListShown">
 		<hyr-candidate-offer-letters-list
+			[stageToView]="stageToView"
+			[editableMode]="editableMode"
 			(offerShared)="offerShared($event)"
 			(offerApproversUpdated)="offerApproversUpdated($event)"
 			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"

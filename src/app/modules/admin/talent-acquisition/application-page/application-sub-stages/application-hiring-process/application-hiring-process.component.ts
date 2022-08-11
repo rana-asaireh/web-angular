@@ -52,6 +52,7 @@ import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/acti
 	styleUrls: ['./application-hiring-process.component.scss'],
 })
 export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
+	@Input() stageToView!: Stage;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() stages: Stage[] = [];
@@ -86,11 +87,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			max: 255,
 		},
 	};
+	editableMode = true;
 	isInterviewActionVisible = false;
 	isChecklistWithUploadActionVisible = false;
 	isOfferCycleActionVisible = false;
 	isBoardingListActionVisible = false;
 	isProfileApprovalActionVisible = false;
+	isInterviewStageToViewActionVisible = false;
+	isChecklistWithUploadStageToViewActionVisible = false;
+	isOfferCycleStageToViewActionVisible = false;
+	isProfileApprovalStageToViewActionVisible = false;
 	interviewSlot!: InterviewSlotGET;
 	websiteSettings!: WebsiteSettings;
 	msalAuthSubscription!: Subscription;
@@ -182,8 +188,24 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.application?.currentValue) {
+	viewStageChange(): void {
+		this.isInterviewStageToViewActionVisible = false;
+		this.isChecklistWithUploadStageToViewActionVisible = false;
+		this.isOfferCycleStageToViewActionVisible = false;
+		this.isProfileApprovalStageToViewActionVisible = false;
+		if (this.stageToView.order < this.currentStage.order) {
+			this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
+			this.editableMode = false;
+			if (this.checkStageToViewActionVisible(STAGE_ACTIONS.INTERVIEW, this.stageToView)) {
+				this.loadActiveInterviewAndEvaluationResults(this.application._id, this.stageToView._id);
+				this.isInterviewStageToViewActionVisible = true;
+			} else if (this.checkStageToViewActionVisible(STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD, this.stageToView)) {
+				this.isChecklistWithUploadStageToViewActionVisible = true;
+			} else if (this.checkStageToViewActionVisible(STAGE_ACTIONS.OFFER_CYCLE, this.stageToView)) {
+				this.isOfferCycleStageToViewActionVisible = true;
+			} else if (this.checkStageToViewActionVisible(STAGE_ACTIONS.PROFILE_APPROVAL, this.stageToView)) {
+				this.isProfileApprovalStageToViewActionVisible = true;
+			}
 			this.isLoading = false;
 			this.isInterviewActionVisible = false;
 			this.isOfferCycleActionVisible = false;
@@ -191,44 +213,69 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isBoardingListActionVisible = false;
 			this.isProfileApprovalActionVisible = false;
 			this.isAssessmentActionVisible = false;
+		} else {
+			this.editableMode = true;
+			this.setUpStageData();
+		}
+	}
 
-			// Reset interview form
-			this.resetInterviewToDefault();
+	setUpStageData(): void {
+		this.isLoading = false;
+		this.isInterviewStageToViewActionVisible = false;
+		this.isChecklistWithUploadStageToViewActionVisible = false;
+		this.isOfferCycleStageToViewActionVisible = false;
+		this.isProfileApprovalStageToViewActionVisible = false;
+		this.isInterviewActionVisible = false;
+		this.isOfferCycleActionVisible = false;
+		this.isChecklistWithUploadActionVisible = false;
+		this.isBoardingListActionVisible = false;
+		this.isProfileApprovalActionVisible = false;
+		this.isAssessmentActionVisible = false;
 
-			if (this.application) {
-				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
-				this.successfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
-				this.nextStage = this.getNextStage(this.application, this.stages);
-				this.previousStage = this.getPreviousStage(this.application, this.stages);
-				this.unsuccessfulModalConfigInput.labels.modalTitle = this.translateService.instant(
-					'talent_acquisition.move_to_stage',
-					{ stage: this.unsuccessfulStage?.name },
-				);
-				const currentStage = this.getCurrentStage(this.application);
-				if (currentStage) {
-					this.currentStage = currentStage;
-				}
-				if (this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage)) {
-					this.isInterviewActionVisible = true;
-					// load the active interview and its evaluation results
-					this.loadActiveInterviewAndEvaluationResults(
-						this.application._id,
-						this.application.current_stage.stage._id,
-					);
-				} else if (
-					this.checkActionVisible(STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage)
-				) {
-					this.isChecklistWithUploadActionVisible = true;
-				} else if (this.checkActionVisible(STAGE_ACTIONS.OFFER_CYCLE, this.application.current_stage)) {
-					this.isOfferCycleActionVisible = true;
-				} else if (this.checkActionVisible(STAGE_ACTIONS.BOARDING_LIST, this.application.current_stage)) {
-					this.isBoardingListActionVisible = true;
-				} else if (this.checkActionVisible(STAGE_ACTIONS.PROFILE_APPROVAL, this.application.current_stage)) {
-					this.isProfileApprovalActionVisible = true;
-				} else if (this.checkActionVisible(STAGE_ACTIONS.ASSESSMENT, this.application.current_stage)) {
-					this.loadActiveAssessment(this.application._id, this.application.current_stage.stage._id);
-				}
+		// Reset interview form
+		this.resetInterviewToDefault();
+
+		if (this.application) {
+			this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
+			this.successfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.SUCCESSFUL);
+			this.nextStage = this.getNextStage(this.application, this.stages);
+			this.previousStage = this.getPreviousStage(this.application, this.stages);
+			this.unsuccessfulModalConfigInput.labels.modalTitle = this.translateService.instant(
+				'talent_acquisition.move_to_stage',
+				{ stage: this.unsuccessfulStage?.name },
+			);
+			const currentStage = this.getCurrentStage(this.application);
+			if (currentStage) {
+				this.currentStage = currentStage;
 			}
+			if (this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage)) {
+				this.isInterviewActionVisible = true;
+				// load the active interview and its evaluation results
+				this.loadActiveInterviewAndEvaluationResults(
+					this.application._id,
+					this.application.current_stage.stage._id,
+				);
+			} else if (this.checkActionVisible(STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage)) {
+				this.isChecklistWithUploadActionVisible = true;
+			} else if (this.checkActionVisible(STAGE_ACTIONS.OFFER_CYCLE, this.application.current_stage)) {
+				this.isOfferCycleActionVisible = true;
+			} else if (this.checkActionVisible(STAGE_ACTIONS.BOARDING_LIST, this.application.current_stage)) {
+				this.isBoardingListActionVisible = true;
+			} else if (this.checkActionVisible(STAGE_ACTIONS.PROFILE_APPROVAL, this.application.current_stage)) {
+				this.isProfileApprovalActionVisible = true;
+			} else if (this.checkActionVisible(STAGE_ACTIONS.ASSESSMENT, this.application.current_stage)) {
+				this.loadActiveAssessment(this.application._id, this.application.current_stage.stage._id);
+			}
+		}
+	}
+
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (simpleChanges.stageToView?.currentValue) {
+			this.viewStageChange();
+		}
+		if (simpleChanges.application?.currentValue) {
+			this.setUpStageData();
+			// this.refreshApplicant.emit({});
 		}
 	}
 
@@ -418,6 +465,22 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return stages[currentStageIndex + 1];
 		}
 		return null;
+	}
+
+	checkStageToViewActionVisible(action: string, stage: Stage): boolean {
+		if (
+			!!stage?.actions?.find((act: StageAction) => act.name === action) ||
+			stage.fixed_name?.toLowerCase() === action.toLowerCase() ||
+			stage.name?.toLowerCase() === action.toLowerCase()
+		) {
+			return (
+				this.isCurrentUseAJobPostRecruiter() ||
+				this.isCurrentUserAnAgencyWithInchargeChecklistItem() ||
+				(action === STAGE_ACTIONS.PROFILE_APPROVAL &&
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
+			);
+		}
+		return false;
 	}
 
 	checkActionVisible(action: string, currentStage: CurrentStage): boolean {
