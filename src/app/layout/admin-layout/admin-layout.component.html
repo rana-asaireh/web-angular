@@ -6,7 +6,7 @@
 		></hyr-header>
 	</div>
 	<hyr-notification-panel
-		*ngIf="isNotificationPanelShown"
+		[ngClass]="isNotificationPanelShown ? '' : 'd-none'"
 		[isNotificationPanelShown]="isNotificationPanelShown"
 		(showNotificationPanelClicked)="isNotificationPanelShown = false"
 	></hyr-notification-panel>
