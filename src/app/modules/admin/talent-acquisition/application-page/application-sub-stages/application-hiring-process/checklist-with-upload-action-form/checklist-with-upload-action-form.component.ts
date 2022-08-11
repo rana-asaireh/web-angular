@@ -27,17 +27,17 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.getStageToView();
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
 		}
-		this.getStageToView();
 	}
 
 	getStageToView(): void {
 		if (!this.editableMode) {
 			this.talentAcquisitionService.stageToViewObservable$.subscribe((stageToView: any) => {
 				this.currentStage = stageToView;
-				this.application.current_stage = stageToView;
+				this.loadChecklistValues();
 			});
 		}
 	}

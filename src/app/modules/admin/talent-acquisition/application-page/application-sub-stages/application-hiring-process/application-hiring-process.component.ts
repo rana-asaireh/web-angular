@@ -94,6 +94,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isBoardingListActionVisible = false;
 	isProfileApprovalActionVisible = false;
 	isInterviewStageToViewActionVisible = false;
+	isAssessmentStageToViewActionVisible = false;
 	isChecklistWithUploadStageToViewActionVisible = false;
 	isOfferCycleStageToViewActionVisible = false;
 	isProfileApprovalStageToViewActionVisible = false;
@@ -189,6 +190,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	viewStageChange(): void {
+		this.isAssessmentStageToViewActionVisible = false;
 		this.isInterviewStageToViewActionVisible = false;
 		this.isChecklistWithUploadStageToViewActionVisible = false;
 		this.isOfferCycleStageToViewActionVisible = false;
@@ -205,6 +207,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.isOfferCycleStageToViewActionVisible = true;
 			} else if (this.checkStageToViewActionVisible(STAGE_ACTIONS.PROFILE_APPROVAL, this.stageToView)) {
 				this.isProfileApprovalStageToViewActionVisible = true;
+			} else if (this.checkStageToViewActionVisible(STAGE_ACTIONS.ASSESSMENT, this.stageToView)) {
+				this.isAssessmentStageToViewActionVisible = true;
+				this.loadActiveAssessment(this.application._id, this.stageToView._id);
 			}
 			this.isLoading = false;
 			this.isInterviewActionVisible = false;
@@ -221,6 +226,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	setUpStageData(): void {
 		this.isLoading = false;
+		this.isAssessmentStageToViewActionVisible = false;
 		this.isInterviewStageToViewActionVisible = false;
 		this.isChecklistWithUploadStageToViewActionVisible = false;
 		this.isOfferCycleStageToViewActionVisible = false;

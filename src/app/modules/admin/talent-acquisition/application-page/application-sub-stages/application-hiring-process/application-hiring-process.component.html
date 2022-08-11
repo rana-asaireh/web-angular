@@ -42,7 +42,7 @@
 	<hyr-boarding-action-form *ngIf="isBoardingListActionVisible"> </hyr-boarding-action-form>
 
 	<hyr-assessment-action-form
-		*ngIf="isAssessmentActionVisible"
+		*ngIf="isAssessmentActionVisible || isAssessmentStageToViewActionVisible"
 		[assessmentForm]="assessmentForm"
 		[application]="application"
 		[jobPost]="jobPost"
