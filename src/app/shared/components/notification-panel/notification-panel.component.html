@@ -1,4 +1,8 @@
-<div class="notification-panel-container" (click)="showNotificationPanelClicked.emit()">
+<div
+	class="notification-panel-container"
+	(click)="showNotificationPanelClicked.emit()"
+	[ngClass]="isNotificationPanelShown ? 'open' : ''"
+>
 	<aside class="position-fixed bg-white h-100" [ngClass]="isNotificationPanelShown ? 'open' : ''">
 		<div class="p-3 d-flex justify-content-between border-bottom">
 			<h2 class="fs-18">Notification</h2>
