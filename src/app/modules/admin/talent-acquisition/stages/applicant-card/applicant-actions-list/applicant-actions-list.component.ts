@@ -79,7 +79,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
-
+	isLoading = false;
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
@@ -494,15 +494,22 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	applyToJob(selectedJob: string): void {
+		this.isLoading = true;
 		this.candidateSearchService
 			.moveToAppliedStage({ job_post: selectedJob, job_seeker: this.applicantData?.jobseeker?._id })
-			.subscribe(() => {
-				this.toastService.show('candidate_search.candidate_added_to_job_successfully', {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.closeModal();
-			});
+			.subscribe(
+				() => {
+					this.toastService.show('candidate_search.candidate_added_to_job_successfully', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.isLoading = false;
+					this.closeModal();
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	// invite candidate to apply to the job
