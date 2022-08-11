@@ -46,6 +46,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
+	DEFAULT_MINIMUM_AGE = '18';
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
@@ -260,7 +261,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: false,
 		},
 		validations: {
 			isFloat: true,
@@ -360,7 +360,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
-			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || '18'];
+			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || this.DEFAULT_MINIMUM_AGE];
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -660,9 +660,5 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	ngOnDestroy(): void {
 		// on destroy remove controls
 		this.removeAllControls();
-	}
-
-	log($event: any): void {
-		console.log($event);
 	}
 }
