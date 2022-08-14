@@ -103,10 +103,12 @@ export class SalaryBenefitsListComponent implements OnInit {
 			.finally();
 	}
 	getBenefitNationalities(benefit: any): string {
-		return benefit?.candidate_nationalities
-			?.map((nationality: any) => {
-				return nationality.job_post;
-			})
-			.join(', ');
+		return (
+			benefit?.candidate_nationalities
+				?.map((nationality: any) => {
+					return nationality.job_post;
+				})
+				.join(', ') || 'All'
+		);
 	}
 }
