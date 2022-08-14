@@ -25,7 +25,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
 	@Output() offerUpdated = new EventEmitter<void>();
-	@Input() stageToView!: Stage;
+	@Input() stageToView: Stage | undefined;
 	@Input() editableMode = true;
 	@Input() activeOffer!: HiringOfferModel;
 	@Input() applicationId!: string;
@@ -54,7 +54,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	}
 
 	showStageToView(): void {
-		if (!this.editableMode) {
+		if (!this.editableMode && this.stageToView) {
 			this.currentStageId = this.stageToView?._id;
 		}
 	}

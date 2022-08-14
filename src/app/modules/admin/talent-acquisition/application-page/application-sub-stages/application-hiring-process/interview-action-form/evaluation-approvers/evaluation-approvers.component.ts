@@ -10,7 +10,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 	styleUrls: ['./evaluation-approvers.component.scss'],
 })
 export class EvaluationApproversComponent implements OnChanges {
-	@Input() editableMode = false;
+	@Input() editableMode = true;
 	@Input() activeInterview?: InterviewGETModel;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;

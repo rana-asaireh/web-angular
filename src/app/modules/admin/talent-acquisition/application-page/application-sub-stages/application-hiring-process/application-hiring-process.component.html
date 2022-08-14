@@ -1,6 +1,6 @@
 <div class="bg-white">
 	<hyr-interview-action-form
-		*ngIf="(isInterviewActionVisible || isInterviewStageToViewActionVisible) && !hasActiveInterview"
+		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
 		[interviewForm]="interviewForm"
 		[activeInterview]="activeInterview"
@@ -12,7 +12,7 @@
 		[jobPost]="jobPost"
 		(refreshApplicant)="refreshApplicant.emit({})"
 	></hyr-interview-action-form>
-	<div *ngIf="(isInterviewActionVisible || isInterviewStageToViewActionVisible) && hasActiveInterview">
+	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details
 			[interviewForm]="interviewForm"
 			[activeInterview]="interviewSlot"
@@ -23,13 +23,13 @@
 		[currentStage]="currentStage"
 		[application]="application"
 		[jobPost]="jobPost"
-		*ngIf="isChecklistWithUploadActionVisible || isChecklistWithUploadStageToViewActionVisible"
+		*ngIf="isChecklistWithUploadActionVisible"
 		(checklistItemUpdated)="checklistItemUpdated()"
 		(documentUpdated)="documentUpdated.emit($event)"
 	>
 	</hyr-checklist-with-upload-action-form>
 	<hyr-offer-action-form
-		*ngIf="isOfferCycleActionVisible || isOfferCycleStageToViewActionVisible"
+		*ngIf="isOfferCycleActionVisible"
 		[applicationId]="application._id"
 		[application]="application"
 		[jobPost]="jobPost"
@@ -42,7 +42,7 @@
 	<hyr-boarding-action-form *ngIf="isBoardingListActionVisible"> </hyr-boarding-action-form>
 
 	<hyr-assessment-action-form
-		*ngIf="isAssessmentActionVisible || isAssessmentStageToViewActionVisible"
+		*ngIf="isAssessmentActionVisible"
 		[assessmentForm]="assessmentForm"
 		[application]="application"
 		[jobPost]="jobPost"
@@ -67,7 +67,7 @@
 				></hyr-survey-table>
 			</div>
 			<hyr-shared-action
-				*ngIf="isProfileApprovalActionVisible || isProfileApprovalStageToViewActionVisible"
+				*ngIf="isProfileApprovalActionVisible"
 				[application]="application"
 				[editableMode]="editableMode"
 				[jobPost]="jobPost"

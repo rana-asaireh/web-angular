@@ -21,7 +21,7 @@ import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 })
 export class ApplicationPageComponent implements OnInit {
 	@Output() stageToViewChange = new EventEmitter();
-	stageToView!: Stage;
+	stageToView: Stage | undefined;
 	applicationId = '';
 	application!: Applicant;
 	jobPost!: JobPost;
@@ -96,22 +96,22 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
 			this.jobPost = data;
 			if (this.isAdmin) {
-				this.stages = data.stages_clone.map(stage => {
-					if (this.application.current_stage.stage.order === STAGE_ORDER.UNSUCCESSFUL) {
-						if (
-							this.application.current_stage.stage.order >= stage.order &&
-							this.application.stages?.find(appStage => appStage.stage._id === stage._id)
-						) {
+				const currentStageOrder = this.application.current_stage.stage.order;
+				if (currentStageOrder !== STAGE_ORDER.JUNK) {
+					this.stages = data.stages_clone.map((stage: Stage) => {
+						if (currentStageOrder === STAGE_ORDER.UNSUCCESSFUL) {
+							if (
+								currentStageOrder >= stage.order &&
+								this.application.stages?.find(appStage => appStage.stage._id === stage._id)
+							) {
+								stage.clickable = true;
+							}
+						} else if (currentStageOrder >= stage.order) {
 							stage.clickable = true;
 						}
-					} else if (
-						this.application.current_stage.stage.order >= stage.order &&
-						this.application.current_stage.stage.order !== STAGE_ORDER.JUNK
-					) {
-						stage.clickable = true;
-					}
-					return stage;
-				});
+						return stage;
+					});
+				}
 			}
 			this.getHiringMgrString();
 			this.getRecruiterString();
