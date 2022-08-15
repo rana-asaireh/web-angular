@@ -115,6 +115,7 @@ export class SalaryRangeComponent implements OnInit {
 		const modalReference = this.modalService.open(SubmitSalaryRangeComponent, {
 			size: 'lg',
 		});
+		modalReference.componentInstance.title = 'settings.offer_settings.add_salary_range';
 		modalReference.result.then(
 			() => {
 				modalReference.close();
@@ -128,6 +129,7 @@ export class SalaryRangeComponent implements OnInit {
 
 	onEdit({ row }: { row: TableRow; index: number }): void {
 		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'xl' });
+		modal.componentInstance.title = 'settings.offer_settings.edit_salary_range';
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		modal.componentInstance.salaryRange = salaryRange;
 		modal.result.then(
