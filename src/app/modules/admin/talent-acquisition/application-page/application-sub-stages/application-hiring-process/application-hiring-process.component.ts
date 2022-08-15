@@ -482,17 +482,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	checkActionVisible(action: string, currentStage: CurrentStage): boolean {
 		// TODO: do not depend on fixed_name
-		if (
-			!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action) ||
-			currentStage.stage.fixed_name?.toLowerCase() === action.toLowerCase() ||
-			currentStage.stage.name?.toLowerCase() === action.toLowerCase()
-		) {
-			return (
-				this.isCurrentUseAJobPostRecruiter() ||
-				this.isCurrentUserAnAgencyWithInchargeChecklistItem() ||
-				(action === STAGE_ACTIONS.PROFILE_APPROVAL &&
-					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
-			);
+		if (this.editableMode) {
+			if (
+				!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action) ||
+				currentStage.stage.fixed_name?.toLowerCase() === action.toLowerCase() ||
+				currentStage.stage.name?.toLowerCase() === action.toLowerCase()
+			) {
+				return (
+					this.isCurrentUseAJobPostRecruiter() ||
+					this.isCurrentUserAnAgencyWithInchargeChecklistItem() ||
+					(action === STAGE_ACTIONS.PROFILE_APPROVAL &&
+						this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
+				);
+			}
+			return false;
 		}
 		return false;
 	}

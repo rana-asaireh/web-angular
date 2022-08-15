@@ -43,7 +43,7 @@
 			[disabled]="!enabledChecklistItem"
 		></hyr-dynamic-input-painter>
 		<hyr-form-input
-			*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type"
+			*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type && editableMode"
 			[form]="formGroup"
 			[input]="inputField"
 			class="d-flex"
