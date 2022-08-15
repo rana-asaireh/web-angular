@@ -134,7 +134,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
 		this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
 		if (!this.isVisaDropdown && !this.isBayanatiGrade) {
-			this.checklistItemInputDefinition = this.item.input_definition;
+			setTimeout(() => {
+				this.checklistItemInputDefinition = {
+					...this.item.input_definition,
+					answer: this.item.input_definition?.answer,
+				};
+			});
 			this.checkIfChecklistRequired();
 		} else if (this.isVisaDropdown) {
 			this.prepareVisaConditions();
