@@ -186,7 +186,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	viewStageChange(): void {
 		if (this.stageToView) {
-			if (this.stageToView.order < this.currentStage.order) {
+			if (this.stageToView.order < this.currentStage?.order) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
 			} else {
