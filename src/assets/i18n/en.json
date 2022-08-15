@@ -4466,6 +4466,8 @@
         "zoom":"Zoom",
         "webex":"Cisco Webex",
         "other":"Other",
+        "evaluation_form_settings":"Evaluation Form Settings",
+        "evaluation_form_score":"Evaluation Form Score",
         "suggest_interview_date":"Suggest Interview Date",
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled"
 

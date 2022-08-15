@@ -5050,7 +5050,9 @@
             "zoom": "زووم",
             "webex": "سيسكو ويب اكس",
             "other": "اخرى",
-            "suggest_interview_date": "اقتراح موعد المقابلة"
+            "suggest_interview_date": "اقتراح موعد المقابلة",
+            "evaluation_form_settings":"اعدادات نموذج التقييم",
+            "evaluation_form_score":"علامة نموذج التقييم"
         },
         "user_settings": {
             "change_password": "تعديل كلمة السر",
