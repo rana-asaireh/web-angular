@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_OFFER_LINK_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
@@ -113,16 +113,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	offerShared($event: any): void {
-		this.applicationDetailService.shareOfferLetter($event).subscribe(() => {
+		this.applicationDetailService.shareOfferLetter($event).subscribe((response: { data: any; type: string }) => {
 			this.getApplicationOffers(true);
-			if (!$event.canUpdateApprovers) {
-				this.toastService.show(
-					this.translationService.instant('talent_acquisition.offer_shared_with_approver'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
+			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS) {
+				this.toastMessage('talent_acquisition.offer_shared_with_approver');
+			} else {
+				this.toastMessage('talent_acquisition.offer_shared_with_candidate');
 			}
 		});
 	}
@@ -131,20 +127,18 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		if (canUpdateApprovers && !$event.approversUpdated) {
 			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
-				this.toastService.show(
-					this.translationService.instant('talent_acquisition.offer_approvers_updated_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-
-				this.offerShared({
-					selectedOfferId: $event.selectedOfferId,
-					isApproversFirst: $event.isApproversFirst,
-					approversUpdated: $event.approversUpdated,
-					canUpdateApprovers,
-				});
+				this.toastMessage('talent_acquisition.offer_approvers_updated_successfully');
+				if ($event.updatedApproversThroughShareWithCandidateModal) {
+					this.getApplicationOffers(true);
+					this.toastMessage('talent_acquisition.offer_shared_with_approver');
+				} else {
+					this.offerShared({
+						selectedOfferId: $event.selectedOfferId,
+						isApproversFirst: $event.isApproversFirst,
+						approversUpdated: $event.approversUpdated,
+						canUpdateApprovers,
+					});
+				}
 			});
 		} else {
 			this.offerShared({
@@ -157,5 +151,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	regenerateNewOfferClicked(): void {
 		this.isGenerateNewOfferShown = true;
 		this.isOffersListShown = false;
+	}
+
+	toastMessage(message: string): void {
+		this.toastService.show(this.translationService.instant(message), {
+			classname: 'bg-success text-light',
+			delay: TOAST_DEFAULT_DELAY,
+		});
 	}
 }

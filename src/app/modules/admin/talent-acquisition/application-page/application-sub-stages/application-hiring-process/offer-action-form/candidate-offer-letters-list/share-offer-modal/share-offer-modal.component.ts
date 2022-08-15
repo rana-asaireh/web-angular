@@ -44,7 +44,7 @@ export class ShareOfferModalComponent implements OnInit {
 		value: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: {
-			exists: false,
+			exists: true,
 		},
 		config: {
 			hideTopLabel: true,
@@ -153,6 +153,8 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	submitForm(): void {
-		this.activeModal.close(this.formGroup.value.levels);
+		if (this.levels.valid) {
+			this.activeModal.close(this.formGroup.value.levels);
+		}
 	}
 }
