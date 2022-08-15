@@ -710,14 +710,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: '',
 			values: [
 				{
-					value: true,
+					value: 'yes',
 					label: 'yes',
 				},
 				{
-					value: false,
+					value: 'no',
 					label: 'no',
 				},
+				{
+					value: 'both',
+					label: 'both',
+				},
 			],
+			classes: 'w-100',
+			validation: { required: true },
 		},
 	];
 	// visibleToJobseeker radio button
@@ -1290,6 +1296,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.form.controls.internalHiring) {
+			this.form.controls.internalHiring.patchValue('both');
+		}
 		if (changes?.jobExtraFields?.currentValue) {
 			this.jobExtraFields = changes.jobExtraFields.currentValue;
 		}
