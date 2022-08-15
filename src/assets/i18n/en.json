@@ -2506,6 +2506,7 @@
         "targeted_org_structures": "Targeted organization structure"
     },
     "talent_acquisition": {
+        "no_offer_to_preview": "No offer to preview",
         "accept_reject_the_interview_on_behalf_of_the_candidate" : "Accept/Reject the interview on behalf of the candidate",
         "view_candidate_details": "View Candidate details",
         "offer_approval":"Offer Approval",

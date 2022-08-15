@@ -2346,6 +2346,7 @@
         "additional_information": "معلومة اضافية"
     },
     "talent_acquisition": {
+        "no_offer_to_preview": "لا يوجد عرض لرؤيته",
         "accept_reject_the_interview_on_behalf_of_the_candidate": "قبول/رفض المقابلة نيابة عن المرشح",
         "notify_candidate": "اشعار المرشح",
         "add_new_tag": "اضف اشارة جديدة",
