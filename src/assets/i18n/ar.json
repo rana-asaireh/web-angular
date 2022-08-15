@@ -2675,6 +2675,7 @@
         "please_add_your_signature": "الرجاء اضافة توقيعك",
         "please_add_joining_date": "الرجاء ادخال تاريخ انضمامك",
         "offer_shared_with_approver": "عرض مشترك مع المعتمد",
+        "offer_shared_with_candidate": "عرض مشترك مع المرشح",
         "offer_approvers_updated_successfully": "تم تحديث الموافقة على العرض بنجاح!",
         "at_stage": "في المرحلة",
         "funnel_analytics": "تحليلات مخروطية",
@@ -5116,7 +5117,9 @@
             "zoom": "زووم",
             "webex": "سيسكو ويب اكس",
             "other": "اخرى",
-            "suggest_interview_date": "اقتراح موعد المقابلة"
+            "suggest_interview_date": "اقتراح موعد المقابلة",
+            "evaluation_form_settings":"اعدادات نموذج التقييم",
+            "evaluation_form_score":"علامة نموذج التقييم"
         },
         "user_settings": {
             "change_password": "تعديل كلمة السر",

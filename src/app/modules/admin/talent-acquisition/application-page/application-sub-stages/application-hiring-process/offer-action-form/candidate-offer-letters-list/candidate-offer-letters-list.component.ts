@@ -103,6 +103,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 					selectedOfferId: this.selectedOfferId,
 					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
+					updatedApproversThroughShareWithCandidateModal:
+						!isApproversFirst && data.length && data[0].approver ? true : false,
 				});
 			})
 			.catch(() => {})

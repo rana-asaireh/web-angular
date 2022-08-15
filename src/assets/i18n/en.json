@@ -2839,7 +2839,8 @@
         "please_add_your_signature": "Please Add Your Signature",
         "please_add_joining_date": "Please Add Your Joining Date",
         "approve_offer": "Approve Offer",
-        "offer_shared_with_approver": "Offer Shared with approver",
+        "offer_shared_with_approver": "Offer Shared With Approver",
+        "offer_shared_with_candidate": "Offer Shared With Candidate",
         "offer_approvers_updated_successfully": "Offer Approvers Updated Successfully",
         "at_stage": "At stage",
         "funnel_analytics": "Funnel Analytics",
@@ -4530,6 +4531,8 @@
         "zoom":"Zoom",
         "webex":"Cisco Webex",
         "other":"Other",
+        "evaluation_form_settings":"Evaluation Form Settings",
+        "evaluation_form_score":"Evaluation Form Score",
         "suggest_interview_date":"Suggest Interview Date",
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled"
 
