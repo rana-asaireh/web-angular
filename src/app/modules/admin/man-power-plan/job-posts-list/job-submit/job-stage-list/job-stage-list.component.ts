@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
+import { Option } from '@shared/components/form-inputs/input-base';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Stage, StagesList, StageTemplate, StageTemplateList } from '@shared/models/stages.model';
@@ -135,8 +136,8 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		this.initializeForm(selectedStagesIds);
 	}
 
-	stagesChanged(event: any): void {
-		const selectedStages = event.event.id as any[];
+	stagesChanged(event: { event: { id: Option[] } }): void {
+		const selectedStages = event.event.id;
 		// keep the stages in the right order and keep the fixed stages
 		const orderedSelectedIds = this.stageList
 			.filter(stage => selectedStages.find(selectedStage => selectedStage.key === stage._id) || stage.fixed)
