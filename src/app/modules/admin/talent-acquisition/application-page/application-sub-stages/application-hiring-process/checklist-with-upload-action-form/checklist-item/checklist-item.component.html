@@ -40,7 +40,7 @@
 			[inputData]="hospitalsInput"
 			[formGroup]="formGroup"
 			(dropDownChanged)="saveItem()"
-			[disabled]="!enabledChecklistItem"
+			[disabled]="!enabledChecklistItem || !editableMode"
 		></hyr-dynamic-input-painter>
 		<hyr-form-input
 			*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type && editableMode"
@@ -68,7 +68,7 @@
 				*ngIf="checklistItemInputDefinition"
 				[formGroup]="formGroup"
 				[inputData]="checklistItemInputDefinition"
-				[disabled]="!enabledChecklistItem"
+				[disabled]="!enabledChecklistItem || !editableMode"
 			></hyr-dynamic-input-painter>
 			<div class="d-flex justify-content-end my-2">
 				<hyr-button
@@ -76,7 +76,7 @@
 					classes="btn-outline-primary btn-sm"
 					(clicked)="onSaveClicked()"
 					label="talent_acquisition.save"
-					[disabled]="(isVisaDropdown && isCandidate) || isLoading"
+					[disabled]="(isVisaDropdown && isCandidate) || isLoading || !editableMode"
 				></hyr-button>
 				<hyr-button
 					*ngIf="
