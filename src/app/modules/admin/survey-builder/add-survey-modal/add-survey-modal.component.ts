@@ -116,8 +116,14 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		this.userRolesOptions = [
 			{ _id: SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER, option: SURVEY_USER_ROLES_OPTIONS.HIRING_MANAGER },
 			{ _id: SURVEY_USER_ROLES_OPTIONS.CANDIDATE, option: SURVEY_USER_ROLES_OPTIONS.CANDIDATE },
-			{ _id: SURVEY_USER_ROLES_OPTIONS.RECRUITER, option: SURVEY_USER_ROLES_OPTIONS.RECRUITER },
 		];
+		// if the job application has recruiter then add recruiter as option to user roles dropdown list
+		if (this.application.job_post.basic_details.recruiters.length) {
+			this.userRolesOptions.push({
+				_id: SURVEY_USER_ROLES_OPTIONS.RECRUITER,
+				option: SURVEY_USER_ROLES_OPTIONS.RECRUITER,
+			});
+		}
 		// if the job application has onboarding officer then add officer as option to user roles dropdown list
 		if (this.isApplicationHasOnboardingOfficer) {
 			this.userRolesOptions.push({
@@ -142,6 +148,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	}
 
 	removeSurvey(index: number): void {
+		this.formArrays.controls.splice(index, 1);
 		this.surveyInputs.splice(index, 1);
 	}
 
