@@ -138,7 +138,7 @@
 	</div>
 	<div
 		[formGroup]="interviewForm"
-		*ngIf="interviewTabInitialized && editMode && editableMode"
+		*ngIf="interviewTabInitialized && editMode"
 		class="d-flex flex-column align-items-start bg-white"
 		[ngClass]="{ 'p-5': fullWidth, 'p-3': !fullWidth }"
 	>
@@ -177,6 +177,7 @@
 					class="w-50"
 					(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 					(dropDownSearch)="searchEvaluationForms($event)"
+					[disabled]="!editableMode"
 				></hyr-dynamic-input-painter>
 			</div>
 			<hyr-dynamic-input-painter
@@ -186,6 +187,7 @@
 				[formGroup]="interviewForm"
 				(dropDownSearch)="approversDropdownSearch($event)"
 				(dropDownCleared)="approversDropdownCleared($event)"
+				[disabled]="!editableMode"
 			></hyr-dynamic-input-painter>
 			<hr class="w-100" />
 		</div>
@@ -202,7 +204,13 @@
 					class="btn-outline-primary d-flex align-items-center justify-content-center"
 					*ngFor="let duration of interviewDurations"
 				>
-					<input ngbButton type="radio" [value]="duration" (click)="interviewDurationsClicked($event)" />
+					<input
+						[disabled]="!editableMode"
+						ngbButton
+						type="radio"
+						[value]="duration"
+						(click)="interviewDurationsClicked($event)"
+					/>
 					{{ duration !== INTERVIEW_DURATIONS_CUSTOM ? duration : '' }}
 					<span class="mx-1">{{
 						(duration !== INTERVIEW_DURATIONS_CUSTOM
@@ -242,7 +250,13 @@
 					class="btn-outline-primary text-capitalize"
 					*ngFor="let type of interviewTimeType"
 				>
-					<input ngbButton type="radio" [value]="type" (click)="interviewTimeTypeClicked($event)" />
+					<input
+						[disabled]="!editableMode"
+						ngbButton
+						type="radio"
+						[value]="type"
+						(click)="interviewTimeTypeClicked($event)"
+					/>
 					{{ type | translate }}
 				</label>
 			</div>
@@ -399,6 +413,7 @@
 					[inputData]="meetingLinkSource"
 					[formGroup]="interviewForm"
 					(checkboxUpdated)="meetingTypeUpdated()"
+					[disabled]="!editableMode"
 				></hyr-dynamic-input-painter>
 				<span
 					*ngIf="
@@ -417,9 +432,6 @@
 				<hyr-form-input [input]="interviewPassCode" [form]="interviewForm"></hyr-form-input>
 			</div>
 		</div>
-	</div>
-	<div *ngIf="interviewTabInitialized && editMode && !editableMode">
-		{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
 	</div>
 	<div *ngIf="bulkInterview" class="modal-footer justify-content-center border-0 py-3">
 		<hyr-button

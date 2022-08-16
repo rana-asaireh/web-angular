@@ -371,6 +371,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				multiple: true,
 				isSearchable: true,
+				isReadOnly: !this.editableMode,
 			},
 			validation: {
 				required: true,
@@ -389,6 +390,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.interview_channel.',
 			config: {
 				hideTopLabel: true,
+				isReadOnly: !this.editableMode,
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
@@ -403,6 +405,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 				pattern: URL_REGEX,
 			},
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
@@ -415,6 +420,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
+				isReadOnly: !this.editableMode,
 				isSearchable: true,
 			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
@@ -431,6 +437,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: this.bulkInterview ? 'talent_acquisition.start_date' : 'talent_acquisition.date',
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.toDate = new Datepicker({
 			key: 'toDate',
@@ -438,6 +447,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.end_date',
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.time = new TimePicker({
 			key: 'time',
@@ -446,6 +458,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
+				isReadOnly: !this.editableMode,
 			},
 		});
 
@@ -456,6 +469,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
+				isReadOnly: !this.editableMode,
 			},
 		});
 
@@ -472,6 +486,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					value: timezone.name,
 				};
 			}),
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.customDuration = new TextBox({
 			key: 'customDuration',
@@ -482,11 +499,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 				min: 1,
 			},
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.meetingLinkType = new Radio({
 			key: 'meetingLinkType',
 			label: '',
 			config: {
+				isReadOnly: !this.editableMode,
 				hideTopLabel: true,
 				classes: 'align-items-baseline',
 				values: [
@@ -534,6 +555,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
+				isReadOnly: !this.editableMode,
 				isSearchable: true,
 			},
 			options: populateDropDownItems(this.locationList.docs),

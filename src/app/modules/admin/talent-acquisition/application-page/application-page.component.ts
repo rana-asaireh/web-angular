@@ -96,7 +96,13 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
 			this.jobPost = data;
 			if (this.isAdmin) {
-				const currentStageOrder = this.application.current_stage.stage.order;
+				const cuurentStageClone = data.stages_clone.find(
+					(stage: Stage) => stage._id === this.application.current_stage.stage._id,
+				);
+				let currentStageOrder = 0;
+				if (cuurentStageClone) {
+					currentStageOrder = cuurentStageClone.order;
+				}
 				if (currentStageOrder !== STAGE_ORDER.JUNK) {
 					this.stages = data.stages_clone.map((stage: Stage) => {
 						if (currentStageOrder === STAGE_ORDER.UNSUCCESSFUL) {

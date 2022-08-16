@@ -8,11 +8,8 @@
 			isGenerateNewOfferShown
 		"
 	>
-		<span *ngIf="!editableMode">
-			{{ 'talent_acquisition.no_offer_to_preview' | translate }}
-		</span>
 		<hyr-offer-details-form
-			*ngIf="editableMode"
+			[editableMode]="editableMode"
 			[applicationId]="applicationId"
 			[jobPost]="jobPost"
 			[application]="application"
