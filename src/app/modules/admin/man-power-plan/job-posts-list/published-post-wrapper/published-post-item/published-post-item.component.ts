@@ -66,12 +66,8 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.id = this.jobPost._id;
-		if (this.jobPost.extra_details) {
-			this.numberOfDaysOpen = getDifferenceInDays(
-				new Date(this.jobPost.extra_details.expiry_date),
-				new Date(this.jobPost.extra_details.start_date),
-			);
-		}
+		this.calculateNumberOfDayOpen();
+
 		this.init();
 		this.lastStage =
 			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
@@ -320,6 +316,27 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		);
 		if (allShareOptionsOff) {
 			this.actions = this.jobPostListService.canShareJob(this.actions);
+		}
+	}
+
+	calculateNumberOfDayOpen(): void {
+		let flag = false;
+		let date = new Date();
+
+		for (const status of this.jobPost.status_history) {
+			if (status.status.name === 'Published - Active') {
+				date = new Date(status.at);
+				flag = true;
+			} else if (flag) {
+				this.numberOfDaysOpen += getDifferenceInDays(date, new Date(status.at));
+				flag = false;
+			}
+		}
+		if (flag) {
+			this.numberOfDaysOpen += getDifferenceInDays(date, new Date());
+		}
+		if (this.numberOfDaysOpen === 0) {
+			this.numberOfDaysOpen = 1;
 		}
 	}
 }
