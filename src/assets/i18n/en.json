@@ -159,7 +159,8 @@
             "certificate": "Certificate",
             "job_title": "Job Title",
             "study_major": "Study Major",
-            "driving_license": "Driving Licence"
+            "driving_license": "Driving Licence",
+            "age": "Age"
         },
         "exportable_fields": {
             "extra": "Extra Field",

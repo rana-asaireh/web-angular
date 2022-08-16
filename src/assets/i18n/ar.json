@@ -157,7 +157,8 @@
             "certificate": "الشهادة",
             "job_title": "المسمى الوظيفي",
             "study_major": "التخصص الدراسي",
-            "driving_license": "رخصة القيادة"
+            "driving_license": "رخصة القيادة",
+            "age": "العمر"
 
 
         },
