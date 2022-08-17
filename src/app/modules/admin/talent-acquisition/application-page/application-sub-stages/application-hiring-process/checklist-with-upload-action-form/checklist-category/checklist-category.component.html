@@ -6,6 +6,7 @@
 	<ng-container *ngFor="let item of category.check_list; let itemsIndex = index; trackBy: trackById">
 		<div class="p-3" [ngClass]="[itemsIndex ? 'border-top' : '']">
 			<!-- Checklist item -->
+			00000000 {{ item.input_definition?.answer }}
 			<hyr-checklist-item
 				*ngIf="currentStage"
 				[editableMode]="editableMode"

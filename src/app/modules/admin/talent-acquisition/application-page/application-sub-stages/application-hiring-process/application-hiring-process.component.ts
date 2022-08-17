@@ -141,10 +141,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			this.previousStage = this.getPreviousStage(this.application, this.stages);
 			const currentStage = this.getCurrentStage(this.application);
-			this.canShowAddSurveysButton();
 			if (currentStage) {
 				this.currentStage = currentStage;
+				this.stageToView = currentStage;
 			}
+			this.canShowAddSurveysButton();
 			if (this.application?.interview_slot) {
 				const interviewSlotId: string = (this.application.interview_slot as Slot)?._id
 					? (this.application.interview_slot as Slot)?._id
@@ -268,6 +269,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
+		console.log('stage to view', this.stageToView);
 		if (simpleChanges.stageToView?.currentValue) {
 			this.viewStageChange();
 		}
