@@ -24,16 +24,20 @@ import { TranslateService } from '@ngx-translate/core';
 import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { Filters } from '@shared/models/filterAccordionSection.model';
+import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class TalentAcquisitionService {
+	allFiltersAggregations: Filters | null = null;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
 		private translateService: TranslateService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	optionsList: any[] = [];
@@ -74,12 +78,23 @@ export class TalentAcquisitionService {
 	 * get applicants list
 	 * @return Observable
 	 */
-	getApplicantsList(params = {}): Observable<ElasticResponse> {
-		return this.http.get(apiPaths.admin.talentAcquisition.applicantsList, { params }).pipe(
-			map((data: any) => {
-				return data as ElasticResponse;
-			}),
-		);
+	getApplicantsList(params: any = {}): Observable<ElasticResponse> {
+		// will use allFiltersAggregations as a caching ref to avoid backend recalculate it all times
+		if (Object.keys(this.processFilterService.getAllAggregations()).length) {
+			this.allFiltersAggregations = this.processFilterService.getAllAggregations();
+		}
+		return this.http
+			.get(apiPaths.admin.talentAcquisition.applicantsList, {
+				params: {
+					...params,
+					page_load: (!this.allFiltersAggregations || params?.page_load) + '',
+				},
+			})
+			.pipe(
+				map((data: any) => {
+					return data as ElasticResponse;
+				}),
+			);
 	}
 
 	/**
