@@ -4541,7 +4541,9 @@
         "evaluation_form_settings":"Evaluation Form Settings",
         "evaluation_form_score":"Evaluation Form Score",
         "suggest_interview_date":"Suggest Interview Date",
-        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled"
+        "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
+        "company_name":"Company Name",
+        "company_website":"Company Website"
 
     },
     "internal_database": {
