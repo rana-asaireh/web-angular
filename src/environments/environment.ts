@@ -4,7 +4,7 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'https://master.staging.hyrdd.io/api',
+	apiPath: 'http://localhost:8001/api',
 	recaptchaSiteKey: '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
 	ipInfoKey: 'c58f7056415042',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',
