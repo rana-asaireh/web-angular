@@ -22,7 +22,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { DashboardService } from '../../service/dashboard.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -37,6 +36,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class AdvancedSearchComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() searchSubmitted = new EventEmitter();
 	jobType: InputBase<string> = new Dropdown({
 		key: 'job_type',
@@ -98,7 +98,6 @@ export class AdvancedSearchComponent implements OnInit {
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelsObj: any = {};
-	websiteSettings!: WebsiteSettings;
 	queryString!: URLSearchParams;
 
 	constructor(
@@ -113,7 +112,6 @@ export class AdvancedSearchComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private dashboardService: DashboardService,
-		private websiteSettingsService: WebsiteSettingsService,
 		private modalService: NgbModal,
 		private stagesBuilderService: StagesBuilderService,
 	) {}
@@ -133,7 +131,6 @@ export class AdvancedSearchComponent implements OnInit {
 			this.formGroup.controls[this.byUser.key].disable();
 			this.formGroup.controls[this.orgStructure.key].disable();
 		}
-		this.loadWebsiteSettings();
 	}
 
 	initializeForm(): void {
@@ -217,12 +214,6 @@ export class AdvancedSearchComponent implements OnInit {
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
 		return prefix + removeSpaces(level?.name) + level?.order;
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-		});
 	}
 
 	addLevelsFormGroup(): void {
@@ -385,11 +376,13 @@ export class AdvancedSearchComponent implements OnInit {
 							closeOnSelect: false,
 						},
 					};
-					const ref = this.modalService.open(ModalComponent);
-					ref.componentInstance.type = MODAL_TYPES.FORM;
-					ref.componentInstance.inputs = [stageTemplateInput];
-					ref.componentInstance.header = this.translateService.instant('man_power_plan.stage_template');
-					ref.result
+					const modalReference = this.modalService.open(ModalComponent);
+					modalReference.componentInstance.type = MODAL_TYPES.FORM;
+					modalReference.componentInstance.inputs = [stageTemplateInput];
+					modalReference.componentInstance.header = this.translateService.instant(
+						'man_power_plan.stage_template',
+					);
+					modalReference.result
 						.then((formValue: { stage_templates: string[] }) => {
 							this.submitExportRequest(formValue.stage_templates);
 						})

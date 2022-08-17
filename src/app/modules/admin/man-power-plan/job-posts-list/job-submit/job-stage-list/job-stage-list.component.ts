@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Option } from '@shared/components/form-inputs/input-base';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { INPUT_BUILDER_TYPES, LANGUAGE } from '@shared/constants';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Stage, StagesList, StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -52,26 +52,30 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			if (websiteSettings.stage_templates_enabled) {
-				this.stagesBuilderService.getTemplates().subscribe((templates: StageTemplateList) => {
-					this.stagesTemplate = {
-						key: 'stage_template',
-						label: 'man_power_plan.stage_template',
-						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-						config: {
-							classes: 'mb-2',
-						},
-						validations: {
-							exists: true,
-						},
-						options: templates.docs?.map((template: StageTemplate) => {
-							return {
-								_id: template._id || '',
-								option: template.name,
-							};
-						}),
-					};
-				});
+				this.buildTemplatesInput();
 			}
+		});
+	}
+
+	buildTemplatesInput(): void {
+		this.stagesBuilderService.getTemplates().subscribe((templates: StageTemplateList) => {
+			this.stagesTemplate = {
+				key: 'stage_template',
+				label: 'man_power_plan.stage_template',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				config: {
+					classes: 'mb-2',
+				},
+				validations: {
+					exists: true,
+				},
+				options: templates.docs?.map((template: StageTemplate) => {
+					return {
+						_id: template._id || '',
+						option: template.name,
+					};
+				}),
+			};
 		});
 	}
 
@@ -117,7 +121,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			...this.stagesDropdown,
 			options: this.stageList.map(stage => {
 				let name = stage.name;
-				if (stage.translations && this.translateService.currentLang !== 'en') {
+				if (stage.translations && this.translateService.currentLang !== LANGUAGE.EN) {
 					name = stage.translations[this.translateService.currentLang.toUpperCase()].name;
 				}
 				return {

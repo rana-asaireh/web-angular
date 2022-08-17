@@ -8,6 +8,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants';
 import { HIDDEN_FIELDS } from '@shared/constants';
 import { FormGroup } from '@angular/forms';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -44,6 +45,7 @@ export class DashboardWrapperComponent implements OnInit {
 	searchQuery = '';
 	hiddenFields = HIDDEN_FIELDS;
 	formGroup = new FormGroup({});
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private dashboardService: DashboardService,
@@ -58,8 +60,9 @@ export class DashboardWrapperComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.defaultCurrency = settings.default_currency;
+			this.websiteSettings = settings;
 		});
 	}
 
