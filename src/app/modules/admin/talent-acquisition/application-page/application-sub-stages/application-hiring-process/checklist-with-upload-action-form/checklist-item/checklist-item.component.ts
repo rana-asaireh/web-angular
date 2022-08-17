@@ -66,7 +66,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() fullWidth = false;
 	@Input() jobPost: JobPostGETModel | null = null;
-	@Input() batata: any;
 	@Output() checklistItemUpdated = new EventEmitter();
 	@Output() documentUpdated = new EventEmitter();
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
@@ -125,38 +124,33 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		// const test = {...JSON.parse(JSON.stringify(this.currentCategory.check_list?.find((clItem) => clItem._id === this.item._id)))}
-		// console.log('testtesttesttesttesttest', test)
-		// console.log('currentCategorycurrentCategorycurrentCategory', test.input_definition.answer)
-		//
-		// // console.log('iteeeeeeeem input_definition', this.item.input_definition)
-		// console.log('iteeeeeeeem niij', this.item.input_definition?.answer)
-		this.currentUserObject = this.currentUserService.getUserData().user;
-		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-		this.isOfficerAndCanApprove =
-			(this.item.document || this.item.two_way_upload || this.item.input_definition?.type === DYNAMIC_DOCUMENT) &&
-			this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
-		this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
-		this.prepareForm();
-		this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
-		this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
-		if (!this.isVisaDropdown && !this.isBayanatiGrade) {
-			// console.log('this.checklistItemInputDefinition 11111111', this.item.input_definition)
-
-			this.checklistItemInputDefinition = {
-				...this.item.input_definition,
-				answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)?.input_definition
-					?.answer,
-			};
-			this.ref.detectChanges();
-			// console.log('iteeeeeeeem vvvvvvvvvvvvvvvv', this.item.input_definition)
-			this.checkIfChecklistRequired();
-		} else if (this.isVisaDropdown) {
-			this.prepareVisaConditions();
-		} else if (this.isBayanatiGrade) {
-			this.loadBayanatiGradOptions();
-		}
-		this.loadWaitingMessage();
+		setTimeout(() => {
+			this.currentUserObject = this.currentUserService.getUserData().user;
+			this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+			this.isOfficerAndCanApprove =
+				(this.item.document ||
+					this.item.two_way_upload ||
+					this.item.input_definition?.type === DYNAMIC_DOCUMENT) &&
+				this.checkOfficersCanDoActions(this.item?.officer_approvers || []);
+			this.isOfficerAndInCharge = this.checkOfficersCanDoActions(this.item?.incharge_officers || []);
+			this.prepareForm();
+			this.isVisaDropdown = this.item.input_definition?.type === VISA_MANAGEMENT;
+			this.isBayanatiGrade = this.item.input_definition?.type === BAYANATI_GRADE;
+			if (!this.isVisaDropdown && !this.isBayanatiGrade) {
+				this.checklistItemInputDefinition = {
+					...this.item.input_definition,
+					answer: this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)
+						?.input_definition?.answer,
+				};
+				this.ref.detectChanges();
+				this.checkIfChecklistRequired();
+			} else if (this.isVisaDropdown) {
+				this.prepareVisaConditions();
+			} else if (this.isBayanatiGrade) {
+				this.loadBayanatiGradOptions();
+			}
+			this.loadWaitingMessage();
+		}, 1000);
 	}
 
 	loadWaitingMessage(): void {
@@ -188,16 +182,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log('this.lastAction?.input_definition', this.lastAction?.input_definition);
-		console.log(
-			'this.currentCategory.check_list?.find((clItem) => clItem._id === this.item._id)',
-			this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)?.input_definition,
-		);
-		console.log(
-			'this.currentCategory.check_list?.find((clItem) => clItem._id === this.item._id)',
-			this.currentCategory.check_list?.find(clItem => clItem._id === this.item._id)?.input_definition?.value,
-		);
-		// console.log('this.currentCategory.check_list?.find((clItem) => clItem._id === this.item._id)', changes.itemValue?.currentValue.actions?.find((clItem) => clItem._id === this.item._id)?.input_definition?.value)
 		if (changes.itemValue?.currentValue) {
 			this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 			if (this.item?.input_definition) {
@@ -205,7 +189,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 				this.item.input_definition.comment = this.lastAction?.input_definition.comment;
 
-				// console.log('changes.itemValue?.currentValue', this.lastAction)
 				if (this.item?.input_definition?.answer?.[0] && this.isVisaDropdown && this.needsVisa) {
 					// reload visa after answer change
 					this.getSelectedVisa(this.item.input_definition?.answer[0]);

@@ -186,8 +186,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	viewStageChange(): void {
+		this.isInterviewActionVisible = false;
+		this.isOfferCycleActionVisible = false;
+		this.isChecklistWithUploadActionVisible = false;
+		this.isBoardingListActionVisible = false;
+		this.isProfileApprovalActionVisible = false;
+		this.isAssessmentActionVisible = false;
+		const currentStageOrder = this.application.current_stage.stage.order;
 		if (this.stageToView) {
-			if (this.stageToView.order < this.currentStage?.order) {
+			this.currentStage = this.stageToView;
+			if (this.stageToView.order < currentStageOrder) {
 				this.talentAcquisitionService.propagatestageToViewObservable(this.stageToView);
 				this.editableMode = false;
 			} else {
@@ -218,13 +226,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				'talent_acquisition.move_to_stage',
 				{ stage: this.unsuccessfulStage?.name },
 			);
-			const currentStage = this.getCurrentStage(this.application);
 			let stageToViewId = this.stageToView?._id;
 			if (!stageToViewId) {
 				stageToViewId = this.application.current_stage.stage._id;
-			}
-			if (currentStage) {
-				this.currentStage = currentStage;
 			}
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
@@ -269,7 +273,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		console.log('stage to view', this.stageToView);
 		if (simpleChanges.stageToView?.currentValue) {
 			this.viewStageChange();
 		}

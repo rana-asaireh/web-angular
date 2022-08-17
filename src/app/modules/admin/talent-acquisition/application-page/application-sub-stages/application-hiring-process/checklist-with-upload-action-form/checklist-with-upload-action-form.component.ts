@@ -36,7 +36,6 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	getStageToView(): void {
 		if (!this.editableMode) {
 			this.talentAcquisitionService.stageToViewObservable$.subscribe((stageToView: any) => {
-				console.log('stageToViewstageToViewstageToView', stageToView);
 				this.currentStage = { ...stageToView };
 				this.loadChecklistValues();
 			});

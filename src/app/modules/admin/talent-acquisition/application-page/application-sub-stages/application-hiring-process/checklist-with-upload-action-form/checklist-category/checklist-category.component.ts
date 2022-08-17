@@ -36,9 +36,7 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	fillItems(): void {
 		this.category.check_list =
 			this.category?.check_list?.filter(item => {
-				// console.log('item', item)
 				if (item && item.input_definition) {
-					// console.log('item.input_definitionitem.input_definition', item.input_definition.answer)
 					item.input_definition.value = item.input_definition.answer;
 				}
 				return this.showChecklistItem(item);
