@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -37,12 +37,14 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	};
 	stagesTemplate?: DynamicInput;
 	isCopy = false;
+	stageTemplateEnabled = false;
 
 	constructor(
 		private translateService: TranslateService,
 		private router: Router,
 		private stagesBuilderService: StagesBuilderService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -51,6 +53,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
 			if (websiteSettings.stage_templates_enabled) {
 				this.buildTemplatesInput();
 			}
@@ -76,6 +79,15 @@ export class JobStageListComponent implements OnInit, OnChanges {
 					};
 				}),
 			};
+			if (!this.stageClone?.length) {
+				this.ref.detectChanges();
+				if (templates.docs?.length === 1) {
+					this.form.patchValue({
+						[this.stagesTemplate.key]: templates.docs[0]._id,
+					});
+					this.stageTemplateChanged();
+				}
+			}
 		});
 	}
 
@@ -85,7 +97,11 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			this.loadStages(this.stageTemplate || '');
 		}
 		if (changes.stageClone?.currentValue || changes.stageList?.currentValue) {
-			this.stageTemplateChanged();
+			if (this.stageTemplateEnabled) {
+				this.stageTemplateChanged();
+			} else {
+				this.initializeStageListAndStagesDropdown(this.isCopy);
+			}
 		}
 		if (changes.numberOfApplications && this.numberOfApplications && !this.isCopy) {
 			this.form.get(this.stagesDropdown.key)?.disable();
