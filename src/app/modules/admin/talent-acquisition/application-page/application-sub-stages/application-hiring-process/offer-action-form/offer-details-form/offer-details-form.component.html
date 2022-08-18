@@ -110,7 +110,7 @@
 				>
 				</hyr-button>
 				<hyr-button
-					*ngIf="!isOfferEditModeActive"
+					*ngIf="!isOfferEditModeActive && editableMode"
 					label="talent_acquisition.replace_variables_preview"
 					class="w-100"
 					classes="btn-outline-primary mt-3 px-3 w-100"
@@ -120,6 +120,7 @@
 				>
 				</hyr-button>
 				<hyr-button
+					*ngIf="editableMode"
 					[label]="
 						isGenerateNewOfferDisabled ? 'talent_acquisition.generating' : 'talent_acquisition.generate'
 					"
@@ -135,7 +136,7 @@
 				</label>
 			</div>
 			<hyr-calculate-benchmark-form
-				*ngIf="websiteSettings?.internal_database"
+				*ngIf="websiteSettings?.internal_database && editableMode"
 				[candidate]="application.jobseeker"
 			></hyr-calculate-benchmark-form>
 		</div>
@@ -157,6 +158,7 @@
 							</div>
 							<div *ngIf="!currentOfferLetter?.is_document">
 								<hyr-editor
+									[editorConfig]="editorConfig"
 									(changed)="offerEditorInputChanged($event)"
 									[editorData]="offerEditorContent"
 									[isDisabled]="!isOfferEditModeActive"
