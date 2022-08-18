@@ -45,6 +45,7 @@
 
 	<hyr-assessment-action-form
 		*ngIf="isAssessmentActionVisible"
+		[editableMode]="editableMode"
 		[assessmentForm]="assessmentForm"
 		[application]="application"
 		[jobPost]="jobPost"
