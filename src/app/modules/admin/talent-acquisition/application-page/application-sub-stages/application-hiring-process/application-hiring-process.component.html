@@ -2,6 +2,7 @@
 	<hyr-interview-action-form
 		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
+		[stageToView]="stageToView"
 		[interviewForm]="interviewForm"
 		[activeInterview]="activeInterview"
 		[evaluationResults]="evaluationResults"
@@ -31,6 +32,7 @@
 	<hyr-offer-action-form
 		*ngIf="isOfferCycleActionVisible"
 		[applicationId]="application._id"
+		[currentStageToView]="stageToView"
 		[application]="application"
 		[jobPost]="jobPost"
 		[editableMode]="editableMode"
@@ -69,6 +71,7 @@
 			<hyr-shared-action
 				*ngIf="isProfileApprovalActionVisible"
 				[application]="application"
+				[stageToView]="stageToView"
 				[editableMode]="editableMode"
 				[jobPost]="jobPost"
 				(refreshApplicant)="refreshApplicant.emit({})"

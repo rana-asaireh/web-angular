@@ -18,6 +18,7 @@ import { Stage } from '@shared/models/stages.model';
 })
 export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Input() editableMode = true;
+	@Input() currentStageToView: Stage | undefined;
 	@Input() applicationId = '';
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
@@ -44,6 +45,9 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.currentStageToView.currentValue) {
+			this.getStageToView();
+		}
 		if (changes.application?.currentValue) {
 			this.getApplicationOffers();
 		}

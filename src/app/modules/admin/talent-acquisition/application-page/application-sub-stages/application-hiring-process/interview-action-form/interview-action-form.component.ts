@@ -47,6 +47,7 @@ import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Stage } from '@shared/models/stages.model';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
@@ -58,6 +59,7 @@ export interface SelectedDates {
 })
 export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
+	@Input() stageToView: Stage | undefined;
 	@Input() activeInterview: InterviewGETModel | undefined;
 	@Input() interviewForm: FormGroup = new FormGroup({});
 	@Input() editMode = false;
@@ -72,7 +74,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
-
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
@@ -265,16 +266,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadLocation(this.activeInterview.details.address);
 			}
 		}
-		if (simpleChanges.application && this.application) {
+		if ((simpleChanges.application && this.application) || simpleChanges.stageToView) {
 			// fixes the case where 2 interview stages are after each other
 			this.initializeSuggestedDate();
+			const currentStageId = this.editableMode
+				? this.application.current_stage.stage?._id
+				: this.stageToView?._id;
 			/* This function itrates in reverse to look for nearest profile share stage without any interview between them,
 			 in order to use the profile share suggested dates */
 			let foundCurrentStage = false;
 			if (this.application.job_post) {
 				for (let i = this.jobPost.stages_clone.length - 1; i >= 0; i--) {
 					const item = this.jobPost?.stages_clone[i];
-					if (!foundCurrentStage && this.application?.current_stage.stage?._id === item?._id) {
+					if (!foundCurrentStage && currentStageId === item?._id) {
 						foundCurrentStage = true;
 					} else if (foundCurrentStage && item?.actions?.[0]?.name === 'Interview') {
 						break;
