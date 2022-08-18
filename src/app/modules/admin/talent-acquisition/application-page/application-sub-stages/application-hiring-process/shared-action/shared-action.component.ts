@@ -105,7 +105,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.stageToView.currentValue) {
+		if (changes.stageToView?.currentValue) {
 			this.getStageToView();
 		}
 		if (changes.application && changes.application.currentValue) {

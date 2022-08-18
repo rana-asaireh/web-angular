@@ -45,7 +45,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.currentStageToView.currentValue) {
+		if (changes.currentStageToView && changes.currentStageToView.currentValue) {
 			this.getStageToView();
 		}
 		if (changes.application?.currentValue) {
