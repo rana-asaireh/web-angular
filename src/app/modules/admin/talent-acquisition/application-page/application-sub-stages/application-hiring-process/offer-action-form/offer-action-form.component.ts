@@ -59,6 +59,11 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				this.stageToView = stageToView;
 				this.getApplicationOffers();
 			});
+		} else {
+			if (this.currentStageToView) {
+				this.stageToView = this.currentStageToView;
+				this.getApplicationOffers();
+			}
 		}
 	}
 

@@ -91,6 +91,10 @@ export class SharedActionComponent implements OnInit, OnChanges {
 					sharedItem => sharedItem.stage === stageToView._id,
 				);
 			});
+		} else {
+			this.sharedWithHiringManager = this.application.shared.filter(
+				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
+			);
 		}
 	}
 
