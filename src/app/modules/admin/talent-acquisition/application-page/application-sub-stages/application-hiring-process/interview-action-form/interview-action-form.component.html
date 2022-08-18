@@ -92,7 +92,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview() && editableMode">
+			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
 				<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
 
 				<div *ngIf="!activeInterview.details.response">
@@ -104,6 +104,7 @@
 					</div>
 					<div class="w-100 d-flex mt-2">
 						<hyr-button
+							*ngIf="editableMode"
 							type="button"
 							classes="btn-primary btn-sm"
 							label="others.take_action_on_interview"

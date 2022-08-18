@@ -266,8 +266,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadLocation(this.activeInterview.details.address);
 			}
 		}
-		if ((simpleChanges.application && this.application) || simpleChanges.stageToView) {
+		if (this.application && (simpleChanges.application || (this.stageToView && simpleChanges.stageToView))) {
 			// fixes the case where 2 interview stages are after each other
+			this.showInterviewSetup();
 			this.initializeSuggestedDate();
 			const currentStageId = this.editableMode
 				? this.application.current_stage.stage?._id
