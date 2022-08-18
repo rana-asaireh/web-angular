@@ -3,4 +3,5 @@
 	size="sm"
 	[activatePrevious]="true"
 	[activeStepIndex]="getActiveStageIndex()"
+	(stepSelected)="stageToViewChange.emit($event)"
 ></hyr-arrow-stepper>

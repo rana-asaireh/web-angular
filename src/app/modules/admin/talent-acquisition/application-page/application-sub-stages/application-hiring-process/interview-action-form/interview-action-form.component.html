@@ -92,7 +92,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
+			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview() && editableMode">
 				<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
 
 				<div *ngIf="!activeInterview.details.response">
@@ -131,6 +131,7 @@
 		class="bg-body py-3"
 	>
 		<hyr-evaluation-approvers
+			[editableMode]="editableMode"
 			[activeInterview]="activeInterview"
 			(refreshApplicant)="refreshApplicant.emit()"
 		></hyr-evaluation-approvers>
@@ -176,6 +177,7 @@
 					class="w-50"
 					(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 					(dropDownSearch)="searchEvaluationForms($event)"
+					[disabled]="!editableMode"
 				></hyr-dynamic-input-painter>
 			</div>
 			<hyr-dynamic-input-painter
@@ -185,6 +187,7 @@
 				[formGroup]="interviewForm"
 				(dropDownSearch)="approversDropdownSearch($event)"
 				(dropDownCleared)="approversDropdownCleared($event)"
+				[disabled]="!editableMode"
 			></hyr-dynamic-input-painter>
 			<hr class="w-100" />
 		</div>
@@ -201,7 +204,13 @@
 					class="btn-outline-primary d-flex align-items-center justify-content-center"
 					*ngFor="let duration of interviewDurations"
 				>
-					<input ngbButton type="radio" [value]="duration" (click)="interviewDurationsClicked($event)" />
+					<input
+						[disabled]="!editableMode"
+						ngbButton
+						type="radio"
+						[value]="duration"
+						(click)="interviewDurationsClicked($event)"
+					/>
 					{{ duration !== INTERVIEW_DURATIONS_CUSTOM ? duration : '' }}
 					<span class="mx-1">{{
 						(duration !== INTERVIEW_DURATIONS_CUSTOM
@@ -241,7 +250,13 @@
 					class="btn-outline-primary text-capitalize"
 					*ngFor="let type of interviewTimeType"
 				>
-					<input ngbButton type="radio" [value]="type" (click)="interviewTimeTypeClicked($event)" />
+					<input
+						[disabled]="!editableMode"
+						ngbButton
+						type="radio"
+						[value]="type"
+						(click)="interviewTimeTypeClicked($event)"
+					/>
 					{{ type | translate }}
 				</label>
 			</div>
@@ -398,6 +413,7 @@
 					[inputData]="meetingLinkSource"
 					[formGroup]="interviewForm"
 					(checkboxUpdated)="meetingTypeUpdated()"
+					[disabled]="!editableMode"
 				></hyr-dynamic-input-painter>
 				<span
 					*ngIf="
@@ -417,7 +433,6 @@
 			</div>
 		</div>
 	</div>
-
 	<div *ngIf="bulkInterview" class="modal-footer justify-content-center border-0 py-3">
 		<hyr-button
 			label="others.cancel"
