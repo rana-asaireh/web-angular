@@ -1,7 +1,6 @@
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { InterviewSlot, InterviewSlots } from '@shared/models/applicant';
@@ -24,24 +23,31 @@ import { TranslateService } from '@ngx-translate/core';
 import { ProcessLogs, StageObj } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class TalentAcquisitionService {
-	constructor(
-		private http: HttpClient,
-		private currentUserService: CurrentUserService,
-		private translateFieldService: TranslateFieldService,
-		private translateService: TranslateService,
-	) {}
-
+	private stageToViewObservable = new BehaviorSubject<any>({});
+	stageToViewObservable$ = this.stageToViewObservable.asObservable();
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
 		REVIEWED_STAGES: 'Applications Received By Stage',
 		SUCCESS_RATIO: 'Success Ratio',
 		DAYS_TO_HIRE: 'Days To Hire',
 	};
+
+	propagatestageToViewObservable(stageToView: Stage): void {
+		this.stageToViewObservable.next(stageToView);
+	}
+
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private translateFieldService: TranslateFieldService,
+		private translateService: TranslateService,
+	) {}
 
 	/**
 	 * get stages list

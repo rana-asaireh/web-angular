@@ -34,20 +34,24 @@
 				</div>
 				<div *ngIf="canShareOfferToApprovers() || canShareOfferToCandidate()">
 					<hyr-button
-						*ngIf="canShareOfferToApprovers()"
+						*ngIf="canShareOfferToApprovers() && editableMode"
 						label="talent_acquisition.share_with_approvers"
 						classes="btn-sm mt-2 btn-primary mx-1"
 						(clicked)="showShareOfferModal(activeOffer._id, true)"
 					></hyr-button>
 					<hyr-button
-						*ngIf="canShareOfferToCandidate()"
+						*ngIf="canShareOfferToCandidate() && editableMode"
 						label="talent_acquisition.share_with_candidate"
 						classes="btn-sm mt-2 btn-primary mx-1"
 						(clicked)="showShareOfferModal(activeOffer._id, false)"
 					></hyr-button>
 				</div>
 				<hyr-button
-					*ngIf="canShareOfferToCandidate() && this.currentStageClone?.on_site_candidate_signature"
+					*ngIf="
+						canShareOfferToCandidate() &&
+						this.currentStageClone?.on_site_candidate_signature &&
+						editableMode
+					"
 					label="talent_acquisition.on_site_candidate_signature"
 					classes="btn-sm mt-2 btn-primary mx-1"
 					(clicked)="showSignatureModal()"
@@ -56,7 +60,7 @@
 					<hyr-button
 						label="talent_acquisition.re_generate_new_offer"
 						classes="btn-sm btn-primary mt-2 mx-1"
-						*ngIf="canGenerateNewOffer()"
+						*ngIf="canGenerateNewOffer() && editableMode"
 						(clicked)="regenerateNewOffer()"
 					></hyr-button>
 					<hyr-button
