@@ -321,23 +321,24 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	calculateNumberOfDayOpen(): void {
-		let flag = false;
-		let date = new Date();
-		const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+		let isPreviousPublishedJobIsActive = false;
+		let publishedActiveDate = new Date();
+		const MS_PER_DAY = 1000 * 60 * 60 * 24;
 		for (const status of this.jobPost.status_history) {
 			if (status.status.name === JOB_STATUS.PUBLISHED_ACTIVE) {
-				date = new Date(status.at);
-				flag = true;
-			} else if (flag) {
-				this.numberOfDaysOpen += getDifferenceInMS(date, new Date(status.at));
-				flag = false;
+				publishedActiveDate = new Date(status.at);
+				isPreviousPublishedJobIsActive = true;
+			} else if (isPreviousPublishedJobIsActive) {
+				this.numberOfDaysOpen += getDifferenceInMS(publishedActiveDate, new Date(status.at));
+				isPreviousPublishedJobIsActive = false;
 			}
 		}
-		if (flag) {
-			this.numberOfDaysOpen += getDifferenceInMS(date, new Date());
+		if (isPreviousPublishedJobIsActive) {
+			this.numberOfDaysOpen += getDifferenceInMS(publishedActiveDate, new Date());
 		}
-		this.numberOfDaysOpen = Math.ceil(this.numberOfDaysOpen / _MS_PER_DAY);
+		this.numberOfDaysOpen = Math.ceil(this.numberOfDaysOpen / MS_PER_DAY);
 
+		// make open jobs equal 1 when open job
 		if (this.numberOfDaysOpen === 0) {
 			this.numberOfDaysOpen = 1;
 		}
