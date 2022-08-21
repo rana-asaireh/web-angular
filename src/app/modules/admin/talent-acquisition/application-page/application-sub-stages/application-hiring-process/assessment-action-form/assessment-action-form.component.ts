@@ -20,6 +20,7 @@ import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/ser
 	styleUrls: ['./assessment-action-form.component.scss'],
 })
 export class AssessmentActionFormComponent implements OnChanges {
+	@Input() editableMode = true;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() assessmentForm: FormGroup = new FormGroup({});

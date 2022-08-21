@@ -19,6 +19,7 @@ import { Admin } from '@shared/models/admin.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -29,6 +30,8 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
+	@Input() editableMode = true;
+	@Input() stageToView: Stage | undefined;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@ViewChild('reasonModal') reasonModal: any;
 	modalConfigInput = {
@@ -78,6 +81,21 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 		this.getActiveLayout();
 		this.checkIfReasonRequired();
+		this.getStageToView();
+	}
+
+	getStageToView(): void {
+		if (!this.editableMode) {
+			this.talentAcquisitionService.stageToViewObservable$.subscribe((stageToView: Stage) => {
+				this.sharedWithHiringManager = this.application.shared.filter(
+					sharedItem => sharedItem.stage === stageToView._id,
+				);
+			});
+		} else {
+			this.sharedWithHiringManager = this.application.shared.filter(
+				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
+			);
+		}
 	}
 
 	checkIfReasonRequired(): void {
@@ -87,6 +105,9 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.stageToView.currentValue) {
+			this.getStageToView();
+		}
 		if (changes.application && changes.application.currentValue) {
 			this.sharedWithHiringManager = this.application.shared.filter(
 				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
