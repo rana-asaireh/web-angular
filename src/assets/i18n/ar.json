@@ -2084,7 +2084,6 @@
     
     "validation": {
         
-        "This title is already used":"test",
         "is_required": "حقل اجباري",
         "should_less_than": "يجب أن يكون أقل من",
         "should_more_than": "يجب أن يكون أكثر من",
