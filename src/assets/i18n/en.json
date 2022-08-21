@@ -2561,7 +2561,6 @@
         "demographically_information": "Demographically Information",
         "personal_information": "Personal Information",
         "other_information": "Other Information",
-        "uploaded_by": "Uploaded by",
         "created_by": "Created by",
         "junk": "Junk",
         "select": "Select",
@@ -3036,7 +3035,11 @@
         "reject_evaluation_result_msg": "Are you sure you want to reject this evaluation?",
         "evaluation_accepted_successfully": "Evluation Accepted successfully!",
         "evaluation_rejected_successfully": "Evaluation rejected successfully!",
-        "suggest_interview_date":"Suggest Interview Date"
+        "suggest_interview_date":"Suggest Interview Date",
+        "internal":"Internal",
+        "external":"External",
+        "referred_by":"Referred by {{name}}",
+        "registration_form":"Registration Form"
     },
     "candidate_search": {
         "show_job_details": "Show job details",
