@@ -25,6 +25,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { JOB_STATUS } from '@shared/constants/jobs';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -324,7 +325,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		let date = new Date();
 		const _MS_PER_DAY = 1000 * 60 * 60 * 24;
 		for (const status of this.jobPost.status_history) {
-			if (status.status.name === 'Published - Active') {
+			if (status.status.name === JOB_STATUS.PUBLISHED_ACTIVE) {
 				date = new Date(status.at);
 				flag = true;
 			} else if (flag) {
