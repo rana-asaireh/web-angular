@@ -13,7 +13,7 @@ import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { getDifferenceInDays } from '@shared/utilities/dates';
+import { getDifferenceInMS } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
@@ -322,19 +322,21 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	calculateNumberOfDayOpen(): void {
 		let flag = false;
 		let date = new Date();
-
+		const _MS_PER_DAY = 1000 * 60 * 60 * 24;
 		for (const status of this.jobPost.status_history) {
 			if (status.status.name === 'Published - Active') {
 				date = new Date(status.at);
 				flag = true;
 			} else if (flag) {
-				this.numberOfDaysOpen += getDifferenceInDays(date, new Date(status.at));
+				this.numberOfDaysOpen += getDifferenceInMS(date, new Date(status.at));
 				flag = false;
 			}
 		}
 		if (flag) {
-			this.numberOfDaysOpen += getDifferenceInDays(date, new Date());
+			this.numberOfDaysOpen += getDifferenceInMS(date, new Date());
 		}
+		this.numberOfDaysOpen = Math.ceil(this.numberOfDaysOpen / _MS_PER_DAY);
+
 		if (this.numberOfDaysOpen === 0) {
 			this.numberOfDaysOpen = 1;
 		}
