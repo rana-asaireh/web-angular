@@ -2056,6 +2056,9 @@
         "reset_multi_factor_updated_successfully": "تم اعادة ضبط المصادقة متعددة العوامل"
     },
     "validation": {
+        "validation_error": "خطأ التحقق من الصحة",
+        "This_title_is_already_used" : "عنوان النموذج : {{value}} مستخدم بالفعل",
+        "this_job_code_is_already_used" : "الكود الوظيفي : {{value}} مستخدم بالفعل",
         "is_required": "حقل اجباري",
         "should_less_than": "يجب أن يكون أقل من",
         "should_more_than": "يجب أن يكون أكثر من",
