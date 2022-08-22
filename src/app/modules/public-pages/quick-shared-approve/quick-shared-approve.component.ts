@@ -23,7 +23,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
 		OFFER_ACTION: 'offer-action',
-		JOB_REQUESTION_ACTION: 'job_requestion-action',
+		JOB_REQUESTION_ACTION: 'job-requestion-action',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
