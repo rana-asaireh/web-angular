@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
@@ -12,6 +12,8 @@ import { PublicAction } from '@shared/models/public-action-modal';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { JobPostListService } from '../../admin/man-power-plan/job-posts-list/job-post-list.service';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -21,6 +23,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	PUBLIC_PAGE_ACTIONS = {
 		PROFILE_ACTION: 'profile-action',
 		OFFER_ACTION: 'offer-action',
+		JOB_REQUESTION_ACTION: 'job_requestion-action',
 	};
 	application!: Applicant;
 	jobSeeker!: JobSeeker;
@@ -46,6 +49,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	};
 
 	constructor(
+		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
 		private modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -67,10 +71,14 @@ export class QuickSharedApproveComponent implements OnInit {
 
 	setupPageData(id: string): void {
 		this.applicationDetailService.getSharedOfferDetails(id).subscribe((data: PublicAction) => {
-			this.application = data.job_application;
-			this.offer = data.offer;
-			this.jobSeeker = data.job_application.jobseeker;
-			this.jobPost = data.job_application.job_post;
+			if (data.job_application) {
+				this.application = data.job_application;
+				this.jobSeeker = data?.job_application?.jobseeker;
+				this.jobPost = data?.job_application?.job_post;
+			} else if (data.job_post) {
+				this.jobPost = data.job_post;
+			}
+			this.offer = data?.offer;
 			this.approver = data.approver;
 			this.actionType = data.action;
 			this.pageInformationReady = true;
@@ -201,11 +209,59 @@ export class QuickSharedApproveComponent implements OnInit {
 				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
 				commentRequired: !action,
 			},
+			[this.PUBLIC_PAGE_ACTIONS.JOB_REQUESTION_ACTION]: {
+				title: action ? 'talent_acquisition.accept' : 'talent_acquisition.reject',
+				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
+				commentRequired: !action,
+			},
 		};
 		this.modalConfigInput.labels.modalTitle = actionModalInit[actionType].title;
 		this.modalConfigInput.labels.textAreaLabel = textAreaLabel;
 		this.modalConfigInput.validation.required = actionModalInit[actionType].commentRequired;
 		this.modalConfigInput.labels.confirmButtonLabel = actionModalInit[actionType].confirmButtonLabel;
+	}
+
+	openJobRequestionActionModal(action: boolean): void {
+		const actiotToPerform = action ? JOB_POST_ITEM_ACTIONS.APPROVE_JOB : JOB_POST_ITEM_ACTIONS.REJECT_JOB;
+		if (action) {
+			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+			modalReference.componentInstance.body = this.translateService.instant(
+				this.modalConfigInput.labels.modalTitle,
+			);
+			modalReference.result
+				.then(() => {
+					this.jobPostListService
+						.performAction(this.jobPost._id, actiotToPerform, { approverId: this.approver._id })
+						.subscribe(() => {
+							this.toastService.show(this.translateService.instant('man_power_plan.success'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.pageInformationReady = false;
+						});
+				})
+				.catch(() => {});
+		} else {
+			const modalReference = this.modalService.open(ReasonInputModalComponent);
+			modalReference.componentInstance.config = this.modalConfigInput;
+			modalReference.componentInstance.enableNotifyCandidate = false;
+			modalReference.result
+				.then(data => {
+					this.jobPostListService
+						.performAction(this.jobPost._id, actiotToPerform, {
+							reason: data.comment,
+							approverId: this.approver._id,
+						})
+						.subscribe(() => {
+							this.toastService.show(this.translateService.instant('man_power_plan.success'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.pageInformationReady = false;
+						});
+				})
+				.catch(() => {});
+		}
 	}
 
 	openActionModal(actionType: string, action: boolean): void {
@@ -217,6 +273,9 @@ export class QuickSharedApproveComponent implements OnInit {
 				break;
 			case this.PUBLIC_PAGE_ACTIONS.OFFER_ACTION:
 				this.openOfferActionModal({ offerId: this.offer._id, action });
+				break;
+			case this.PUBLIC_PAGE_ACTIONS.JOB_REQUESTION_ACTION:
+				this.openJobRequestionActionModal(action);
 				break;
 		}
 	}
