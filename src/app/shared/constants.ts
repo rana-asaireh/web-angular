@@ -567,3 +567,8 @@ export enum EVALUATION_APPROVAL_STATUS {
 	ACCEPTED = 1,
 	REJECTED = 0,
 }
+
+export enum JOB_OFFER_LINK_TYPES {
+	SHARE_WITH_APPROVERS = 'Share With Approvers',
+	SHARE_WITH_CANDIDATE = 'Share With Candidate',
+}

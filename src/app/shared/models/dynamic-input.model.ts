@@ -73,6 +73,7 @@ export interface DynamicInputConfigs {
 	spinners?: boolean;
 	custom_hint?: string;
 	custom_hint_variable?: any;
+	icon?: string;
 }
 
 export interface Validations {

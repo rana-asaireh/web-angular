@@ -18,6 +18,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	modal: NgbActiveModal;
 	salaryRange: SalaryRange | null = null;
+	title!: string;
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,

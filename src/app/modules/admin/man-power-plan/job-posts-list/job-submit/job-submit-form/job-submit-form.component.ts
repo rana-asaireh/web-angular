@@ -233,6 +233,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				switchSize: 'sm',
 			},
 		}),
+		isJoiningDateVisible: new Checkbox({
+			key: 'isJoiningDateVisible',
+			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			value: false,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
 	};
 	extraDetailsFields: JobPostField[] = [
 		{
@@ -511,6 +522,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			groupLabel: 'joining_date',
 			groupClasses: 'col-md-6 mb-3',
+			visibilityField: 'isJoiningDateVisible',
 			children: [
 				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
 				{ classes: 'col-md-5', key: 'immediately' },
@@ -710,14 +722,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: '',
 			values: [
 				{
-					value: true,
+					value: 'yes',
 					label: 'yes',
 				},
 				{
-					value: false,
+					value: 'no',
 					label: 'no',
 				},
+				{
+					value: 'both',
+					label: 'both',
+				},
 			],
+			classes: 'w-100',
+			validation: { required: true },
 		},
 	];
 	// visibleToJobseeker radio button
@@ -1007,6 +1025,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			'isMaritalStatusVisible',
 			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isMaritalStatusVisible),
 		);
+		this.form.addControl(
+			'isJoiningDateVisible',
+			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isJoiningDateVisible),
+		);
 		this.form.addControl('similar_job_titles', this.inputsGenerator.generateFormControl(this.similarJobTitles));
 		this.form.addControl('similar_majors', this.inputsGenerator.generateFormControl(this.similarMajors));
 		// in full details mode
@@ -1290,6 +1312,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (this.form.controls.internalHiring) {
+			this.form.controls.internalHiring.patchValue('both');
+		}
 		if (changes?.jobExtraFields?.currentValue) {
 			this.jobExtraFields = changes.jobExtraFields.currentValue;
 		}
@@ -1317,6 +1342,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				isGenderVisible: this.formInitialValue.hiddenFields?.gender,
 				isMaritalStatusVisible: this.formInitialValue.hiddenFields?.marital_status,
 				isMonthlySalaryVisible: this.formInitialValue.hiddenFields?.monthly_salary_range,
+				isJoiningDateVisible: this.formInitialValue.hiddenFields?.joining_date,
 			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
@@ -1800,6 +1826,38 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
 			);
 			if (!firstCall) {
+				this.orgStructureLevelApproverSchemas.forEach(schema => {
+					if (
+						schema.key ===
+						this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
+					) {
+						selectedUnit?.approvers?.forEach((approver: Admin) => {
+							if (!schema.options?.some((option: Option) => option.key === approver._id)) {
+								schema.options?.push({
+									id: -1,
+									key: approver._id,
+									value: approver.full_name,
+								});
+							}
+						});
+					}
+				});
+				this.orgStructureLevelHiringManagersSchemas.forEach(schema => {
+					if (
+						schema.key ===
+						this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level)
+					) {
+						selectedUnit?.hiring_managers?.forEach((hiringManager: Admin) => {
+							if (!schema.options?.some((option: Option) => option.key === hiringManager._id)) {
+								schema.options?.push({
+									id: -1,
+									key: hiringManager._id,
+									value: hiringManager.full_name,
+								});
+							}
+						});
+					}
+				});
 				this.orgStructureLevelControlLevelApprover
 					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
 					?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));

@@ -40,6 +40,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() evaluationFormName = '';
 	@Input() interviewId = '';
 	@Input() themeContent = '';
+	@Input() scoreFullMark = 5;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -61,7 +62,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		validation: { required: true },
 	});
 	evaluationInformation: { categoryId: string; score: number; allFreeQuestions: boolean; weight: number }[] = [];
-	scoreFullMark = 5;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	themeVariables: ThemeVariables = {
 		isRadio: true,
@@ -364,7 +364,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 				: evaluationInformationItem.score;
 		});
 		// the calculated score is out of 100, convert it to out of 5
-		this.totalScore = this.totalScore / 20.0;
+		this.totalScore = (this.totalScore / 100.0) * this.scoreFullMark;
 	}
 
 	ngOnDestroy(): void {

@@ -25,6 +25,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Output() offerApproversUpdated = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
 	@Output() offerUpdated = new EventEmitter<void>();
+	@Input() stageToView: Stage | undefined;
+	@Input() editableMode = true;
 	@Input() activeOffer!: HiringOfferModel;
 	@Input() applicationId!: string;
 	@Input() application!: Applicant;
@@ -48,6 +50,13 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
+		this.showStageToView();
+	}
+
+	showStageToView(): void {
+		if (!this.editableMode && this.stageToView) {
+			this.currentStageId = this.stageToView?._id;
+		}
 	}
 
 	getWebsiteSettings(): void {
@@ -103,6 +112,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 					selectedOfferId: this.selectedOfferId,
 					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
+					updatedApproversThroughShareWithCandidateModal:
+						!isApproversFirst && data.length && data[0].approver ? true : false,
 				});
 			})
 			.catch(() => {})

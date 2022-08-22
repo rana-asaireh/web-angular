@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_OFFER_LINK_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Approver, HiringOfferModel } from '@shared/models/hiring-offer.model';
@@ -8,6 +8,8 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -15,28 +17,53 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 	styleUrls: ['./offer-action-form.component.scss'],
 })
 export class OfferActionFormComponent implements OnInit, OnChanges {
-	constructor(
-		private applicationDetailService: ApplicationDetailService,
-		private toastService: ToastService,
-		private translationService: TranslateService,
-		private currentUserService: CurrentUserService,
-	) {}
+	@Input() editableMode = true;
+	@Input() currentStageToView: Stage | undefined;
 	@Input() applicationId = '';
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() activeOffer: any;
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
+	@Output() offerApproved = new EventEmitter<boolean>();
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = false;
 	isOfferApprovedByApprovers = false;
 	isOfferApprovedByJobseeker = false;
-	@Output() offerApproved = new EventEmitter<boolean>();
-	ngOnInit(): void {}
+	stageToView!: Stage;
+
+	constructor(
+		private applicationDetailService: ApplicationDetailService,
+		private toastService: ToastService,
+		private translationService: TranslateService,
+		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
+
+	ngOnInit(): void {
+		this.getStageToView();
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.currentStageToView.currentValue) {
+			this.getStageToView();
+		}
 		if (changes.application?.currentValue) {
 			this.getApplicationOffers();
+		}
+	}
+
+	getStageToView(): void {
+		if (!this.editableMode) {
+			this.talentAcquisitionService.stageToViewObservable$.subscribe((stageToView: any) => {
+				this.stageToView = stageToView;
+				this.getApplicationOffers();
+			});
+		} else {
+			if (this.currentStageToView) {
+				this.stageToView = this.currentStageToView;
+				this.getApplicationOffers();
+			}
 		}
 	}
 
@@ -77,52 +104,53 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		if (this.applicationId) {
 			this.isOfferApprovedByJobseeker = false;
 			this.isOfferApprovedByApprovers = false;
-			this.applicationDetailService
-				.getApplicationOffersHistory(this.applicationId, this.application.current_stage.stage._id, active)
-				.subscribe((data: HiringOfferModel[]) => {
-					// if the request to get active then fill active offer
-					if (active) {
-						this.activeOffer = data.find((offer: HiringOfferModel) => {
-							return offer.active_offer;
-						});
-
-						// if no active offer then show offer form
-						if (!this.activeOffer) {
-							this.isGenerateNewOfferShown = true;
-							this.isOffersListShown = false;
-						} else {
-							this.isOffersListShown = true;
-							this.activeOffer?.approvers.sort((firstApprover: Approver, secondApprover: Approver) => {
-								return firstApprover.order - secondApprover.order;
+			const currentStage = this.editableMode ? this.application.current_stage.stage._id : this.stageToView?._id;
+			if (currentStage) {
+				this.applicationDetailService
+					.getApplicationOffersHistory(this.applicationId, currentStage, active)
+					.subscribe((data: HiringOfferModel[]) => {
+						// if the request to get active then fill active offer
+						if (active) {
+							this.activeOffer = data.find((offer: HiringOfferModel) => {
+								return offer.active_offer;
 							});
-							if (this.activeOffer.approved_by_approvers === 1) {
-								this.isOfferApprovedByApprovers = true;
-							}
-							if (this.activeOffer.approved_by_jobseeker.approved === 1) {
-								this.isOfferApprovedByJobseeker = true;
-							}
-							if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {
-								this.offerApproved.emit(true);
+
+							// if no active offer then show offer form
+							if (!this.activeOffer) {
+								this.isGenerateNewOfferShown = true;
+								this.isOffersListShown = false;
 							} else {
-								this.offerApproved.emit(false);
+								this.isOffersListShown = true;
+								this.activeOffer?.approvers.sort(
+									(firstApprover: Approver, secondApprover: Approver) => {
+										return firstApprover.order - secondApprover.order;
+									},
+								);
+								if (this.activeOffer.approved_by_approvers === 1) {
+									this.isOfferApprovedByApprovers = true;
+								}
+								if (this.activeOffer.approved_by_jobseeker.approved === 1) {
+									this.isOfferApprovedByJobseeker = true;
+								}
+								if (this.isOfferApprovedByApprovers && this.isOfferApprovedByJobseeker) {
+									this.offerApproved.emit(true);
+								} else {
+									this.offerApproved.emit(false);
+								}
 							}
 						}
-					}
-				});
+					});
+			}
 		}
 	}
 
 	offerShared($event: any): void {
-		this.applicationDetailService.shareOfferLetter($event).subscribe(() => {
+		this.applicationDetailService.shareOfferLetter($event).subscribe((response: { data: any; type: string }) => {
 			this.getApplicationOffers(true);
-			if (!$event.canUpdateApprovers) {
-				this.toastService.show(
-					this.translationService.instant('talent_acquisition.offer_shared_with_approver'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
+			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS) {
+				this.toastMessage('talent_acquisition.offer_shared_with_approver');
+			} else {
+				this.toastMessage('talent_acquisition.offer_shared_with_candidate');
 			}
 		});
 	}
@@ -131,20 +159,18 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		if (canUpdateApprovers && !$event.approversUpdated) {
 			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
-				this.toastService.show(
-					this.translationService.instant('talent_acquisition.offer_approvers_updated_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-
-				this.offerShared({
-					selectedOfferId: $event.selectedOfferId,
-					isApproversFirst: $event.isApproversFirst,
-					approversUpdated: $event.approversUpdated,
-					canUpdateApprovers,
-				});
+				this.toastMessage('talent_acquisition.offer_approvers_updated_successfully');
+				if ($event.updatedApproversThroughShareWithCandidateModal) {
+					this.getApplicationOffers(true);
+					this.toastMessage('talent_acquisition.offer_shared_with_approver');
+				} else {
+					this.offerShared({
+						selectedOfferId: $event.selectedOfferId,
+						isApproversFirst: $event.isApproversFirst,
+						approversUpdated: $event.approversUpdated,
+						canUpdateApprovers,
+					});
+				}
 			});
 		} else {
 			this.offerShared({
@@ -157,5 +183,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	regenerateNewOfferClicked(): void {
 		this.isGenerateNewOfferShown = true;
 		this.isOffersListShown = false;
+	}
+
+	toastMessage(message: string): void {
+		this.toastService.show(this.translationService.instant(message), {
+			classname: 'bg-success text-light',
+			delay: TOAST_DEFAULT_DELAY,
+		});
 	}
 }

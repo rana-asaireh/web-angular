@@ -4,6 +4,7 @@ import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
 import { Applicant } from '@shared/models/applicant';
+import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-form',
@@ -11,6 +12,7 @@ import { Applicant } from '@shared/models/applicant';
 	styleUrls: ['./checklist-with-upload-action-form.component.scss'],
 })
 export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
+	@Input() editableMode = true;
 	@Input() application!: Applicant;
 	@Input() currentStage: Stage | null = null;
 	@Input() jobPost!: JobPostGETModel;
@@ -19,13 +21,27 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	checklistValues!: ChecklistResponse[];
 	loaded = false;
 
-	constructor(private checklistActionService: ChecklistActionService) {}
+	constructor(
+		private checklistActionService: ChecklistActionService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
 	ngOnInit(): void {
+		this.getStageToView();
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
 		}
 	}
+
+	getStageToView(): void {
+		if (!this.editableMode) {
+			this.talentAcquisitionService.stageToViewObservable$.subscribe((stageToView: any) => {
+				this.currentStage = { ...stageToView };
+				this.loadChecklistValues();
+			});
+		}
+	}
+
 	ngOnChanges(): void {
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();

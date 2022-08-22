@@ -9,6 +9,7 @@
 		"
 	>
 		<hyr-offer-details-form
+			[editableMode]="editableMode"
 			[applicationId]="applicationId"
 			[jobPost]="jobPost"
 			[application]="application"
@@ -18,6 +19,8 @@
 	</div>
 	<div *ngIf="activeOffer && isOffersListShown">
 		<hyr-candidate-offer-letters-list
+			[stageToView]="stageToView"
+			[editableMode]="editableMode"
 			(offerShared)="offerShared($event)"
 			(offerApproversUpdated)="offerApproversUpdated($event)"
 			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
