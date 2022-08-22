@@ -1763,7 +1763,8 @@
         "Still Studying?": "Still Studying?",
         "Certificate": "Certificate",
         "Institute Name": "Institute Name",
-        "Document": "Document"
+        "Document": "Document",
+        "Preferred Currency": "Preferred Currency"
     },
     "job_seeker": {
         "major": "Major",

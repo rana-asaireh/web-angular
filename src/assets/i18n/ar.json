@@ -1697,7 +1697,8 @@
         "Still Studying?": "هل لا زلت تدرس؟",
         "Certificate": "الشهادات",
         "Institute Name": "اسم المعهد",
-        "Document": "المستند"
+        "Document": "المستند",
+        "Preferred Currency": "العملة المفضلة"
     },
     "job_seeker": {
         "view_job_details_button": "تفاصيل الوظيفة",
