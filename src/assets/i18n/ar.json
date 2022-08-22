@@ -267,6 +267,30 @@
             "users.job_title": "مسمى وظيفي"
         },
         "dropdown_values": {
+            "hospital": "مستشفى",
+            "project_field": "مجال المشروع",
+            "project_sub_field": "المشروع الفرعي",
+            "job_type": "نوع الوظيفة",
+            "minimum_education": "الحد الأدنى من التعليم",
+            "languages_known":"اللغات المعروفة",
+            "country_of_the_job": "بلد الوظيفة",
+            "job_questions_groups": "مجموعة أسئلة الوظيفة",
+            "category": "الفئة",
+            "product": "المنتج",
+            "specialty": "التخصص",
+            "specialty_type": "نوع التخصص",
+            "specialty_level": "مستوى التخصص",
+            "key_talent": "الموهبة الرئيسية",
+            "performance_result": "نتيجة الأداء",
+            "current_status": "الحالة الحالية",
+            "visa_statuses": "حالات التأشيرة",
+            "marital_statuses": "الأحوال الزوجية",
+            "experience_levels": "مستويات الخبرة",
+            "study_majors": "التخصصات الدراسية",
+            "education_levels": "مستويات التعليم",
+            "cities": "المدن",
+            "countries": "الدول",
+            "functional_areas": "الاماكن العاملة",
             "job_seeker": "الباحث عن عمل",
             "job_post": "إعلان الوظيفة",
             "universities": "الجامعات",
@@ -1405,7 +1429,9 @@
             "set_as_background": "وضع كخلفية",
             "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
             "same_field_already_added": "الحقل المركب يحتوي نفس الحقل مضاف مسبقا",
-            "flat_field": "حقل مسطح"
+            "flat_field": "حقل مسطح",
+            "visa_management" : "قائمة تأشيرات منسدلة",
+            "bayanati_grade" : "درجة البيانات"
         },
         "dictionary": {
             "Assessment builder": "منشئ التقييمات",
@@ -2056,7 +2082,9 @@
     "reset_multi_factor_authentication":{
         "reset_multi_factor_updated_successfully": "تم اعادة ضبط المصادقة متعددة العوامل"
     },
+    
     "validation": {
+        
         "is_required": "حقل اجباري",
         "should_less_than": "يجب أن يكون أقل من",
         "should_more_than": "يجب أن يكون أكثر من",
