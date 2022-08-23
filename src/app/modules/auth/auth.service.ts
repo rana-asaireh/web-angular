@@ -39,8 +39,7 @@ export class AuthService {
 			)
 			.pipe(
 				map((userData: any) => {
-					this.currentUser.setUserData(userData, loginData.rememberMe);
-					return userData;
+					return { userData, rememberMe: loginData.rememberMe };
 				}),
 			);
 	}

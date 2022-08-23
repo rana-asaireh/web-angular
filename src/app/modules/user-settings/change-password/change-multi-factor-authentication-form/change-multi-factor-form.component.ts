@@ -47,7 +47,7 @@ export class ChangeMultiFactorFormComponent implements OnInit {
 
 	openMultiFactorAuthenticationModal(data: any, action: actions): void {
 		const model = this.modalService.open(MultiFactorAuthenticationModalComponent);
-		model.componentInstance.qrCode = data?.qrcode;
+		model.componentInstance.qrCode = data?.qr_code;
 		model.componentInstance.user = data?.user;
 		model.componentInstance.action = action;
 		model.result.then((result: any) => {
