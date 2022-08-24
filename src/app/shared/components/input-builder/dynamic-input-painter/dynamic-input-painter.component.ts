@@ -77,9 +77,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		if (this.inputData) {
-			if (typeof this.inputData.answer === 'undefined') {
-				this.inputData.answer = this.inputData.value;
-			}
 			if (this.translationsPrefix) {
 				this.inputData.config = {
 					...this.inputData.config,
