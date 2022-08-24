@@ -44,6 +44,7 @@
 	<hyr-button
 		[label]="canUpdateApprovers && !approversUpdated ? 'talent_acquisition.update_and_share' : 'others.share'"
 		classes="btn-primary px-3 text-capitalize"
+		[disabled]="!formGroup.valid"
 		(clicked)="submitForm()"
 	>
 	</hyr-button>

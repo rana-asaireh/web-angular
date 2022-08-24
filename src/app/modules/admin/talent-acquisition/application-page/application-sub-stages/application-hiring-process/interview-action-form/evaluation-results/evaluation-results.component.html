@@ -13,7 +13,7 @@
 				<div class="d-flex">
 					<div class="col-3">{{ 'talent_acquisition.score' | translate }}:</div>
 					<span *ngIf="evaluationResult.score">
-						{{ evaluationResult.score / 20 | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark }}
+						{{ calculateScore(evaluationResult.score) | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark }}
 					</span>
 					<span *ngIf="!evaluationResult.score">-</span>
 				</div>

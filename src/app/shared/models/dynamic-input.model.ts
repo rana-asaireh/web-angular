@@ -71,6 +71,7 @@ export interface DynamicInputConfigs {
 	rows?: number;
 	meridian?: boolean;
 	spinners?: boolean;
+	icon?: string;
 }
 
 export interface Validations {

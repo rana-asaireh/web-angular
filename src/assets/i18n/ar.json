@@ -1041,7 +1041,7 @@
             "create_new": "انشاء جديد",
             "from": "من",
             "to": "إلى",
-            "add_salary_rage": "أضف نطاق الرواتب",
+            "add_salary_range": "أضف نطاق الرواتب",
             "delete_salary_range": "حذف نطاق الرواتب",
             "delete_salary_range_message": "هل أنت متأكد أنك تريد حذف نطاق الراتب؟",
             "salary_scale_updated_successfully": "تم تحديث سلم الرواتب بنجاح",
@@ -1130,7 +1130,8 @@
             "above_range_offer_requisition": "طلب العرض فوق النطاق",
             "generate_in_candidate_currency": "إنشاء بعملة المرشح",
             "select_benefit": "اختر المزايا/ الخصومات",
-            "content_is_required": "المحتوى مطلوب"
+            "content_is_required": "المحتوى مطلوب",
+            "edit_salary_range": "تعديل نطاق الرواتب"
         },
         "email_templates": {
             "email_templates": "قوالب البريد الإلكتروني",
@@ -2343,7 +2344,8 @@
         "export_applications": "تصدير الطلبات",
         "additional": "إضافي",
         "requisition_type": "نوع الطلب",
-        "additional_information": "معلومة اضافية"
+        "additional_information": "معلومة اضافية",
+        "both":"كلاهما"
     },
     "talent_acquisition": {
         "accept_reject_the_interview_on_behalf_of_the_candidate": "قبول/رفض المقابلة نيابة عن المرشح",
@@ -2674,6 +2676,7 @@
         "please_add_your_signature": "الرجاء اضافة توقيعك",
         "please_add_joining_date": "الرجاء ادخال تاريخ انضمامك",
         "offer_shared_with_approver": "عرض مشترك مع المعتمد",
+        "offer_shared_with_candidate": "عرض مشترك مع المرشح",
         "offer_approvers_updated_successfully": "تم تحديث الموافقة على العرض بنجاح!",
         "at_stage": "في المرحلة",
         "funnel_analytics": "تحليلات مخروطية",
@@ -4926,6 +4929,9 @@
                 "follow_us": "Follow Us On",
                 "copy": "© 2022 Alinma Bank"
             },
+            "tadawul": {
+                "home": "الصفحة الرئيسية"
+            },
             "mos": {
                 "one_step": "خطوة واحدة تفصلك عن وظيفتك الجديدة",
                 "find_jobs": "العثور على وظائف",
@@ -4962,6 +4968,69 @@
                 "retrieve_login_data": "استرجاع بيانات تسجيل الدخول",
                 "create_new_account": "انشاء حساب جديد",
                 "copy": "جميع الحقوق محفوظة - وزارة الرياضة"
+            },
+            "tharwah": {
+                "explore_your": "Explore Your Future with Tharwah.",
+                "we_are_looking": "We’re looking for extraordinary people To join our team ",
+                "find_jobs": "Find Jobs",
+                "current_openings": "Current Openings",
+                "view_all_jobs": "View All Jobs",
+                "life_tharwah": "Life @ Tharwah",
+                "together_we_can": "Together We Can Build Something Meaningful",
+                "recruitment_process": "Recruitment Process ",
+                "recruitment_process_desc": "Recruitment outsourcing contributes to providing an added value to our clients, as well as allowing us to provide Saudi employees with a business model that contributes the sustainability, of employment, especially for emerging companies and international companies newly established in the Saudi market.  ",
+                "application": "Application",
+                "initial_interview": "Initial Interview",
+                "final_interview": "Final Interview",
+                "assessment": "Assessment",
+                "decision": "Decision",
+                "offer": "Offer",
+                "be_part_of": "Be part of Tharwah family",
+                "be_part_of_desc": "A secondment is a temporary transfer to another role or business area away from your primary job. It allows you to get first-hand experience of another industry, organization or job role, so you can truly understand what it involves.",
+                "gain_experience": "Gain Experience",
+                "gain_experience_desc": "Secondees might work in roles similar to their current positions, but they usually gain experience by learning new skills or exploring a new industry.",
+                "lowrisk_opportunity": "Low-risk Opportunity",
+                "lowrisk_opportunity_desc": "A secondment allows you to explore career opportunities while your company continues to employ you. If you decide that the new position isn’t right for you, you can return you previous job.",
+                "thoughts_from_our_team": "Thoughts From Our Team",
+                "contact_info": "Contact Info",
+                "quick_links": "Quick Links",
+                "refund_policy": "Refund Policy",
+                "term_conditions": "Term and Conditions",
+                "quality_policy": "Quality Policy",
+                "copyright": "© COPY RIGHT 2012-2022 THARWAH"
+            },
+            "tsfe": {
+                "one_step": "One Step Closer To Your New Job",
+                "view_all_opening": "View All Openings",
+                "about_us": "About Us",
+                "about_us_desc_one": "The Sovereign Fund of Egypt aims to attract private investments to Egypt and promote and co-invest in state-owned assets to maximize their value and efficiency for the Egyptian economy. We plan to create partnerships with local and international institutions, DFIs, and other sovereign funds in transactions that unlock wealth, stimulate growth, and lead to higher employment and private sector participation in the Egyptian Economy all whilst growing our portfolio for generations to come.",
+                "about_us_desc_two": "The Sovereign Fund of Egypt is run in accordance with international Private Equity fund of fund standards by veterans of the regional and global financial industry, with a modus operandi designed along world-class benchmarks.",
+                "about_us_desc_three": "Today, we are looking for individuals who will help us turn this new strategy into a reality. We are in the market for people with an entrepreneurial mindset looking to create mammoth-size results to join us on the ground level and build a legacy for growth. In short, we are looking for leaders who will help us drive the change we want to see for the future of Egypt.",
+                "read_more": "Read More",
+                "how_do_we_hire": "How Do We Hire?",
+                "application": "Application",
+                "initial_interview": "Initial Interview",
+                "final_interview": "Final Interview",
+                "assessment": "Assessment",
+                "decision": "Decision",
+                "offer": "Offer",
+                "life_tsfe": "Life @ TSFE",
+                "together_we_can": "Together We Can Build Something Meaningful",
+                "play_video": "Play Video",
+                "tsfe": "TSFE",
+                "definition": "Definition",
+                "definition_desc_one": "The Sovereign Fund of Egypt (TSFE) is a privately managed investment fund.",
+                "definition_desc_two": "Provide investors access to carefully crafted unique investment opportunities.",
+                "definition_desc_three": "Governed by a special law purposely drafted to safeguard its autonomy and independence.",
+                "definition_desc_four": "Partnerships and co-investments with private investors.",
+                "purpose": "Purpose",
+                "purpose_desc_one": "With the objective of stimulating private investments in Egypt’s  underutilized assets to unlock value and create wealth for future generations.",
+                "purpose_desc_two": "By monetizing Egypt’s wealth of resources including nature, talent, heritage and scale.",
+                "purpose_desc_three": "Enabling it to become an innovative, agile investor operating similarly to other SWFs around the world.",
+                "purpose_desc_four": "To inject capital and best-practice management strategies to unlock value",
+                "current_open_vacancies": "Current Openings",
+                "view_all_jobs": "View all Jobs",
+                "copyright": "Copyrights 2022 The Sovereign Fund of Egypt. All Rights Reserved. "
             }
         },
         "technical_settings": {
@@ -5049,7 +5118,9 @@
             "zoom": "زووم",
             "webex": "سيسكو ويب اكس",
             "other": "اخرى",
-            "suggest_interview_date": "اقتراح موعد المقابلة"
+            "suggest_interview_date": "اقتراح موعد المقابلة",
+            "evaluation_form_settings":"اعدادات نموذج التقييم",
+            "evaluation_form_score":"علامة نموذج التقييم"
         },
         "user_settings": {
             "change_password": "تعديل كلمة السر",

@@ -5,9 +5,12 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { OrgStructure } from '@shared/models/org-structure';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',
@@ -24,7 +27,10 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		levels: [],
 		final_approvers: [],
 		_id: '',
+		logo: '',
 	};
+	isUploading = false;
+	websiteSetting!: WebsiteSettings;
 
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -59,14 +65,18 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		},
 	});
 
+	logoUpload: DynamicInput | undefined;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.loadWebsiteSettings();
+	}
 
 	ngOnChanges(): void {
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
@@ -84,6 +94,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 					}),
 				]),
 			);
+			this.initializeUploadLogo();
 		}
 	}
 
@@ -113,6 +124,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
 			this.levels.patchValue(this.orgItemDetails.levels);
 		}
+		this.initializeUploadLogo(true);
 	}
 
 	addLevel(): void {
@@ -148,5 +160,36 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			this.formGroup.value.main = false;
 			this.formSubmitted.emit(this.formGroup.value);
 		}
+	}
+
+	initializeUploadLogo(patchValue: boolean = false): void {
+		this.logoUpload = {
+			key: 'logo',
+			label: '',
+			type: INPUT_BUILDER_TYPES.UPLOAD,
+			config: {
+				accept: 'image/*',
+				extensions: IMAGE_EXTENSIONS,
+				hideTopLabel: true,
+				icon: 'upload_file',
+				classes: 'text-primary fs-40',
+				showPreviewContainer: true,
+			},
+		};
+		if (patchValue) {
+			this.logoUpload.answer = [
+				this.orgItemDetails?.logo?.length ? this.orgItemDetails?.logo : this.websiteSetting?.logo,
+			];
+		}
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.websiteSetting = data;
+		});
+	}
+
+	uploadStatus($event: { isUploading: boolean }): void {
+		this.isUploading = $event.isUploading;
 	}
 }
