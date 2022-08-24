@@ -2348,6 +2348,11 @@
         "both":"كلاهما"
     },
     "talent_acquisition": {
+        "evaluation_results" : "نتائج التقييم",
+        "view_evaluation_forms" : "عرض نماذج التقييم",
+        "view_interview_details" : "عرض تفاصيل المقابلة",
+        "interviews_history_list" :"قائمة تاريخ المقابلات",
+        "interviews_history": "تاريخ المقابلات",
         "accept_reject_the_interview_on_behalf_of_the_candidate": "قبول/رفض المقابلة نيابة عن المرشح",
         "notify_candidate": "اشعار المرشح",
         "add_new_tag": "اضف اشارة جديدة",

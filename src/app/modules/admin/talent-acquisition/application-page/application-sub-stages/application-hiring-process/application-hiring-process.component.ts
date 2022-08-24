@@ -73,6 +73,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	unsuccessfulStage: Stage | undefined;
 	successfulStage: Stage | undefined;
 	activeInterview: InterviewGETModel | undefined;
+	interviewsHistory: InterviewGETModel[] | undefined;
 	addSurveyClicked = 0;
 	unsuccessfulModalConfigInput = {
 		labels: {
@@ -238,11 +239,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
 		this.talentAcquisitionService
-			.getInterviews({ active_interview: 'active' }, applicationId, '', stageId)
+			.getInterviews({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
 			.subscribe(activeInterview => {
 				const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
 					.responseData;
 				if (responseData.docs.length) {
+					this.interviewsHistory = responseData.docs;
 					this.activeInterview = responseData.docs[0];
 					this.talentAcquisitionService.getEvaluationResults(responseData.docs[0]._id).subscribe(data => {
 						this.evaluationResults = data;
