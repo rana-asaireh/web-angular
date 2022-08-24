@@ -245,14 +245,14 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	performJobRequisitionAction(action: boolean, data: { comment: string } = { comment: '' }): void {
-		const actiotToPerform = action ? JOB_POST_ITEM_ACTIONS.APPROVE_JOB : JOB_POST_ITEM_ACTIONS.REJECT_JOB;
+		const actionToPerform = action ? JOB_POST_ITEM_ACTIONS.APPROVE_JOB : JOB_POST_ITEM_ACTIONS.REJECT_JOB;
 		const bodyInfo: { approverId: string; reason?: string } = {
 			approverId: this.approver._id,
 		};
 		if (!action && data.comment) {
 			bodyInfo.reason = data.comment;
 		}
-		this.jobPostListService.performAction(this.jobPost._id, actiotToPerform, bodyInfo).subscribe(() => {
+		this.jobPostListService.performAction(this.jobPost._id, actionToPerform, bodyInfo).subscribe(() => {
 			this.toastService.show(this.translateService.instant('man_power_plan.success'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
