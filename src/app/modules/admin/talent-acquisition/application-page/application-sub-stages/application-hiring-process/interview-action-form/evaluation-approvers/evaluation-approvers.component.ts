@@ -27,7 +27,7 @@ export class EvaluationApproversComponent implements OnChanges {
 					(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 				) &&
 				this.activeInterview?.evaluation?.filter((evaluation: Evaluation) => evaluation.submitted)?.length >=
-					this.activeInterview?.approvers?.length
+					this.activeInterview?.interviewers?.length
 			);
 		}
 	}

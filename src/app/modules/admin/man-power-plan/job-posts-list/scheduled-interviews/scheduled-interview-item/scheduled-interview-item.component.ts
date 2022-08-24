@@ -341,7 +341,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		if (this.interview?.evaluation?.length) {
 			this.allSubmitted =
 				this.interview.evaluation.filter(evaluation => evaluation.submitted).length >=
-				this.interview?.approvers?.length;
+				this.interview?.interviewers?.length;
 		}
 	}
 
