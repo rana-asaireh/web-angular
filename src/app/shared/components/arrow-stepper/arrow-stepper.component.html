@@ -6,10 +6,10 @@
 			size,
 			step.name ? '' : 'd-none',
 			activatePrevious && i <= activeStepIndex ? 'bg-primary text-white' : '',
-			clickable ? 'cursor-pointer' : '',
-			clickable && highlightedStep === i ? 'bg-primary text-white' : ''
+			clickable || step.clickable ? 'cursor-pointer' : '',
+			(clickable || step.clickable) && highlightedStep === i ? 'bg-primary text-white' : ''
 		]"
-		(click)="clickable ? setActiveStep(step, i) : ''"
+		(click)="clickable || step.clickable ? setActiveStep(step, i) : ''"
 		[ngbTooltip]="subTitle"
 	>
 		<div class="d-flex flex-column align-items-start justify-content-center h-100 py-2 pl-5 inner-text">

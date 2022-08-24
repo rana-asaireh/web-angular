@@ -19,7 +19,7 @@
 				{{ 'talent_acquisition.on' | translate }}
 				{{ sharedWithHiringManager[0].at | localizedDate: 'long' }}.
 			</div>
-			<div class="d-md-flex flex-md-column align-items-end w-md-25">
+			<div class="d-md-flex flex-md-column align-items-end w-md-25" *ngIf="editableMode">
 				<div class="d-flex justify-content-md-end">
 					<hyr-button
 						type="button"

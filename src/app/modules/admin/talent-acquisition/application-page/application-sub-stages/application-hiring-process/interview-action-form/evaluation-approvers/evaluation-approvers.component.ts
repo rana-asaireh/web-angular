@@ -10,6 +10,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 	styleUrls: ['./evaluation-approvers.component.scss'],
 })
 export class EvaluationApproversComponent implements OnChanges {
+	@Input() editableMode = true;
 	@Input() activeInterview?: InterviewGETModel;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
@@ -26,7 +27,7 @@ export class EvaluationApproversComponent implements OnChanges {
 					(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 				) &&
 				this.activeInterview?.evaluation?.filter((evaluation: Evaluation) => evaluation.submitted)?.length >=
-					this.activeInterview?.approvers?.length
+					this.activeInterview?.interviewers?.length
 			);
 		}
 	}
