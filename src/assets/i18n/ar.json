@@ -1004,7 +1004,7 @@
             "unit.you_can_select_multiple": "يمكنك اختيار متعددة",
             "unit.created_successfully": "تم إنشاؤه بنجاح",
             "add_new_unit": "إضافة منظمة جديدة",
-            "organization": "منظمة",
+            "organization": "منظمة {{name}}",
             "approvers": "المعتمدين:",
             "hiring_managers": "مديري التوظيف:",
             "preview": "معاينة",

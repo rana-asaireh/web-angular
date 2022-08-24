@@ -1014,7 +1014,7 @@
             "unit.you_can_select_multiple": "you can select multiple",
             "unit.created_successfully": "Created Successfully",
             "add_new_unit": "add new organization",
-            "organization": "organization",
+            "organization": "{{name}} organization",
             "approvers": "approvers:",
             "hiring_managers": "hiring managers:",
             "preview": "preview",
