@@ -80,7 +80,7 @@
 			#select
 			class="select-menu w-100"
 			[bindLabel]="input?.config?.can_accept_custom_values ? 'value' : 'name'"
-			bindValue="key"
+			[bindValue]="input?.config?.can_accept_custom_values ? 'key' : ''"
 			[items]="input.options || tagsList"
 			[formControlName]="input.key"
 			[addTag]="addNewTag.bind(this)"

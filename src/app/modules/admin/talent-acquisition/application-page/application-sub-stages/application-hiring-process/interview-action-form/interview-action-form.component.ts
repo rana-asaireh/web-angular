@@ -35,7 +35,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel, LocationList } from '@shared/models/locations.model';
-import { isObjectId } from '@shared/utilities/object';
+import { MapComponent } from '@shared/components/map/map.component';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
@@ -46,6 +46,7 @@ import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { AcceptRejectInterviewModalComponent } from '../../../../stages/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
+import { Stage } from '@shared/models/stages.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -58,6 +59,7 @@ export interface SelectedDates {
 })
 export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
+	@Input() stageToView: Stage | undefined;
 	@Input() activeInterview: InterviewGETModel | undefined;
 	@Input() interviewsHistory: InterviewGETModel[] | undefined;
 	@Input() interviewForm: FormGroup = new FormGroup({});
@@ -68,10 +70,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;
+	@Input() editableMode = true;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
-
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
@@ -113,7 +115,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	meetingLinkType!: Radio;
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
-	interviewLocation: LocationGetModel | undefined;
 	timezones: Timezone[] = [];
 	TIME_ZONES = TIME_ZONES;
 	localizedDatePipe: LocalizedDatePipe;
@@ -256,24 +257,21 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
-			if (
-				this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-				this.activeInterview.details.address &&
-				isObjectId(this.activeInterview.details.address) // if this is an id, then load location else it's old data
-			) {
-				this.loadLocation(this.activeInterview.details.address);
-			}
 		}
-		if (simpleChanges.application && this.application) {
+		if (this.application && (simpleChanges.application || (this.stageToView && simpleChanges.stageToView))) {
 			// fixes the case where 2 interview stages are after each other
+			this.showInterviewSetup();
 			this.initializeSuggestedDate();
+			const currentStageId = this.editableMode
+				? this.application.current_stage.stage?._id
+				: this.stageToView?._id;
 			/* This function itrates in reverse to look for nearest profile share stage without any interview between them,
 			 in order to use the profile share suggested dates */
 			let foundCurrentStage = false;
 			if (this.application.job_post) {
 				for (let i = this.jobPost.stages_clone.length - 1; i >= 0; i--) {
 					const item = this.jobPost?.stages_clone[i];
-					if (!foundCurrentStage && this.application?.current_stage.stage?._id === item?._id) {
+					if (!foundCurrentStage && currentStageId === item?._id) {
 						foundCurrentStage = true;
 					} else if (foundCurrentStage && item?.actions?.[0]?.name === 'Interview') {
 						break;
@@ -370,6 +368,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				multiple: true,
 				isSearchable: true,
+				isReadOnly: !this.editableMode,
 			},
 			validation: {
 				required: true,
@@ -388,6 +387,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.interview_channel.',
 			config: {
 				hideTopLabel: true,
+				isReadOnly: !this.editableMode,
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
@@ -402,6 +402,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 				pattern: URL_REGEX,
 			},
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
@@ -414,6 +417,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
+				isReadOnly: !this.editableMode,
 				isSearchable: true,
 			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
@@ -430,6 +434,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: this.bulkInterview ? 'talent_acquisition.start_date' : 'talent_acquisition.date',
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.toDate = new Datepicker({
 			key: 'toDate',
@@ -437,6 +444,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.end_date',
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.time = new TimePicker({
 			key: 'time',
@@ -445,6 +455,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
+				isReadOnly: !this.editableMode,
 			},
 		});
 
@@ -455,6 +466,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
+				isReadOnly: !this.editableMode,
 			},
 		});
 
@@ -471,6 +483,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					value: timezone.name,
 				};
 			}),
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.customDuration = new TextBox({
 			key: 'customDuration',
@@ -481,11 +496,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 				min: 1,
 			},
+			config: {
+				isReadOnly: !this.editableMode,
+			},
 		});
 		this.meetingLinkType = new Radio({
 			key: 'meetingLinkType',
 			label: '',
 			config: {
+				isReadOnly: !this.editableMode,
 				hideTopLabel: true,
 				classes: 'align-items-baseline',
 				values: [
@@ -533,6 +552,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
+				isReadOnly: !this.editableMode,
 				isSearchable: true,
 			},
 			options: populateDropDownItems(this.locationList.docs),
@@ -870,10 +890,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
-			this.interviewLocation = data;
-		});
+	openLocationOnMap(location: LocationGetModel): void {
+		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
+		modalReference.componentInstance.placeToSearchFor = location.address;
+		modalReference.componentInstance.width = '100%';
+		modalReference.componentInstance.height = '500';
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
 	}
 
 	submit(): void {

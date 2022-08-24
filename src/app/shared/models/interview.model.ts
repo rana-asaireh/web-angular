@@ -2,6 +2,7 @@ import { Applicant } from './applicant';
 import { EvaluationFormGetModel } from './evaluation-forms.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Admin } from './admin.model';
+import { LocationGetModel } from './locations.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -39,7 +40,7 @@ export interface InterviewDetails {
 	online_meetings: OnlineMeeting[];
 	created_at: Date;
 	updated_at: Date;
-	address?: string;
+	address?: LocationGetModel;
 	response?: Response;
 }
 

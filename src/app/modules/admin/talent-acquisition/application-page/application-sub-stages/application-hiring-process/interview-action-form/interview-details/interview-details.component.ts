@@ -42,9 +42,9 @@ export class InterviewDetailsComponent implements OnChanges {
 			if (
 				this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
 				this.interview.details.address &&
-				isObjectId(this.interview.details.address) // if this is an id, then load location else it's old data
+				isObjectId(this.interview.details.address._id) // if this is an id, then load location else it's old data
 			) {
-				this.loadLocation(this.interview.details.address);
+				this.loadLocation(this.interview.details.address._id);
 			}
 		}
 	}

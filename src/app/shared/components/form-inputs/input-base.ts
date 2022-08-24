@@ -10,6 +10,8 @@ export interface FormInputConfig<T> {
 	options?: { id: number; key: string; value: string; [key: string]: any }[];
 	config?: Record<string, any>;
 	withDelete?: boolean;
+	custom_hint?: string;
+	custom_hint_variable?: any;
 }
 
 export class InputBase<T = {}> {

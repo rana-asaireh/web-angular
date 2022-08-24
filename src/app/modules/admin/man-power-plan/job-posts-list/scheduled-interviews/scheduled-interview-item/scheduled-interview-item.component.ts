@@ -19,8 +19,6 @@ import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
-import { isObjectId } from '@shared/utilities/object';
-import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -53,7 +51,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	fullNamePipe = new FullNamePipe();
 	interviewChannel = INTERVIEW_CHANNEL;
 	scoreFullMark = 5;
-	interviewLocation: LocationGetModel | undefined;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	currentApprover?: InterviewApprover;
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
@@ -67,7 +64,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
-		private locationsService: LocationsService,
 		private router: Router,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -78,14 +74,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
-		if (
-			this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-			this.interview.details.address &&
-			isObjectId(this.interview.details.address)
-		) {
-			// if this is an id, then load location else it's old data
-			this.loadLocation(this.interview.details.address);
-		}
 		this.loadWebsiteSettings();
 	}
 
@@ -334,21 +322,15 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	checkApproval(): void {
 		const loggedInUser = this.currentUserService.getUserData().user;
-		this.currentApprover = this.interview.approvers.find(approver => approver.approver._id === loggedInUser._id);
-		this.canApprove = !this.interview.approvers.some(
+		this.currentApprover = this.interview.approvers?.find(approver => approver.approver._id === loggedInUser._id);
+		this.canApprove = !this.interview.approvers?.some(
 			(approver: InterviewApprover) => approver.status === EVALUATION_APPROVAL_STATUS.REJECTED,
 		);
 		if (this.interview?.evaluation?.length) {
 			this.allSubmitted =
 				this.interview.evaluation.filter(evaluation => evaluation.submitted).length >=
-				this.interview?.approvers?.length;
+				this.interview?.interviewers?.length;
 		}
-	}
-
-	loadLocation(id: string): void {
-		this.locationsService.getLocationById(id).subscribe(data => {
-			this.interviewLocation = data;
-		});
 	}
 
 	openLocationOnMap(location: LocationGetModel): void {
