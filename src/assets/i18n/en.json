@@ -1468,7 +1468,8 @@
             "same_field_already_added": "Composite Contains Same Field Already Added",
             "flat_field": "Flat Field",
             "dynamic_document": "Dynamic Document",
-            "accept_custom_values":"Accept custom values"
+            "accept_custom_values":"Accept custom values",
+            "minimum_age":"Minimum Age"
         },
         "dictionary": {
             "Agency": "Agency",
@@ -1764,7 +1765,8 @@
         "Certificate": "Certificate",
         "Institute Name": "Institute Name",
         "Document": "Document",
-        "Preferred Currency": "Preferred Currency"
+        "Preferred Currency": "Preferred Currency",
+        "minimum_age_is":"Minimum age is"
     },
     "job_seeker": {
         "major": "Major",

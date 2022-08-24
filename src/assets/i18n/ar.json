@@ -1431,7 +1431,9 @@
             "same_field_already_added": "الحقل المركب يحتوي نفس الحقل مضاف مسبقا",
             "flat_field": "حقل مسطح",
             "visa_management" : "قائمة تأشيرات منسدلة",
-            "bayanati_grade" : "درجة البيانات"
+            "bayanati_grade" : "درجة البيانات",
+            "accept_custom_values":"السماح بإضافة قيم من قبل المستخدم",
+            "minimum_age":"الحد الإدنى للعمر"
         },
         "dictionary": {
             "Assessment builder": "منشئ التقييمات",
@@ -1724,6 +1726,7 @@
         "Certificate": "الشهادات",
         "Institute Name": "اسم المعهد",
         "Document": "المستند",
+        "minimum_age_is":"العمر المسموح هو",
         "Preferred Currency": "العملة المفضلة"
     },
     "job_seeker": {
